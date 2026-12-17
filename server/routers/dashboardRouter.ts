@@ -11,8 +11,9 @@ import { getDb } from "../db";
 import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
 import { readPracticeReviewCounts } from "../practiceReviewEligibility";
 import { READINESS_MODEL_VERSION } from "../_core/readiness";
-import { questionAttempts, studentProfiles, aiChatSessions, examDates, questions, bookmarks, examOutcomes, examResults } from "../../drizzle/schema";
-import { and, eq, sql, desc, gte, or, isNull } from "drizzle-orm";
+import { questionAttempts, studentProfiles, aiChatSessions, examDates, questions, bookmarks, examOutcomes, examResults, userFeedback } from "../../drizzle/schema";
+import { and, eq, sql, desc, gte, lt, or, isNull } from "drizzle-orm";
+import { EXAM_FOLLOWUP_MAX_DAYS_AFTER } from "../examDateRecords";
 import { getResourcesForProfile } from "../resourceIndex";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
@@ -78,6 +79,11 @@ export const dashboardRouter = router({
       courseKey: z.string().min(1).max(64),
       result: z.enum(["passed", "failed"]),
       examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      /** Optional "how well did Echelon prepare you" (1-5); required to send a comment. */
+      prepRating: z.number().int().min(1).max(5).optional(),
+      comment: z.string().trim().max(1000).optional(),
+    }).refine(input => !input.comment || input.prepRating !== undefined, {
+      message: "Choose a rating to send a comment.", path: ["prepRating"],
     }))
     .mutation(async ({ ctx, input }) => {
       const { userId, email } = resolveDashboardIdentity(ctx);
@@ -128,8 +134,49 @@ export const dashboardRouter = router({
           ...values,
         });
       }
+      if (input.prepRating !== undefined) {
+        // After-exam feedback joins the existing feedback list on the admin page.
+        await db.insert(userFeedback).values({
+          userId: userId ?? null,
+          email: memberEmail,
+          examType: course.courseKey,
+          rating: input.prepRating,
+          comment: input.comment ? `[${input.result === "passed" ? "Passed" : "Did not pass"}] ${input.comment}` : `[${input.result === "passed" ? "Passed" : "Did not pass"}]`,
+          feedbackType: "post_exam",
+          province: course.provinceOrRegion,
+        });
+      }
       return { success: true, courseKey: course.courseKey };
     }),
+
+  /**
+   * The learner's most recent exam date that has passed (within the follow-up
+   * window) and has no recorded result yet, so the dashboard can ask how it went.
+   */
+  pendingExamResult: publicProcedure.query(async ({ ctx }) => {
+    const { email } = resolveDashboardIdentity(ctx);
+    if (!email) return null;
+    const db = await getDb();
+    if (!db) return null;
+    const lookupEmail = email.trim().toLowerCase();
+    const todayStart = new Date();
+    todayStart.setUTCHours(0, 0, 0, 0);
+    const windowStart = new Date(todayStart.getTime() - EXAM_FOLLOWUP_MAX_DAYS_AFTER * 24 * 60 * 60 * 1000);
+    const past = await db.select({ productKey: examDates.productKey, examDate: examDates.examDate })
+      .from(examDates)
+      .where(and(eq(examDates.email, lookupEmail), lt(examDates.examDate, todayStart), gte(examDates.examDate, windowStart)))
+      .orderBy(desc(examDates.examDate))
+      .limit(5);
+    for (const row of past) {
+      const course = resolveCourseKey(row.productKey);
+      if (!course?.isActive) continue;
+      const [outcome] = await db.select({ id: examOutcomes.id }).from(examOutcomes)
+        .where(and(eq(examOutcomes.memberEmail, lookupEmail), eq(examOutcomes.courseKey, course.courseKey)))
+        .limit(1);
+      if (!outcome) return { courseKey: course.courseKey, courseName: course.shortName, examDate: row.examDate.toISOString().slice(0, 10) };
+    }
+    return null;
+  }),
 
   myExamOutcome: publicProcedure
     .input(z.object({ courseKey: z.string().min(1).max(64) }))

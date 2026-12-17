@@ -4,6 +4,15 @@ import { resolveCourseKey } from "../shared/courseRegistry";
 import type { Database } from "./stripe/eventLedger";
 
 export const EXAM_REMINDER_INTERVALS = [30, 14, 7, 1] as const;
+/**
+ * After-exam follow-ups, stored in the same history as negative days: -1 is
+ * the day after the exam ("how did it go?"), -7 is a single reminder a week
+ * later when no result has been recorded.
+ */
+export const EXAM_FOLLOWUP_INTERVALS = [-1, -7] as const;
+/** A follow-up is only sent for an exam in the last three weeks, so old dates are never mailed. */
+export const EXAM_FOLLOWUP_MAX_DAYS_AFTER = 21;
+const RECORDABLE_INTERVALS: readonly number[] = [...EXAM_REMINDER_INTERVALS, ...EXAM_FOLLOWUP_INTERVALS];
 
 export function normalizeExamDateKey(email: string, productKey: string) {
   const normalizedEmail = email.trim().toLowerCase();
@@ -26,7 +35,7 @@ export function parseExamCalendarDate(value: string) {
 
 export function parseReminderHistory(value: string): number[] {
   const parsed: unknown = JSON.parse(value);
-  if (!Array.isArray(parsed) || parsed.some(n => !EXAM_REMINDER_INTERVALS.includes(n as any)))
+  if (!Array.isArray(parsed) || parsed.some(n => !RECORDABLE_INTERVALS.includes(n as any)))
     throw new Error("Invalid exam reminder history");
   return [...new Set(parsed as number[])].sort((a, b) => b - a);
 }
@@ -59,7 +68,7 @@ export async function removeExamDate(db: Writer, email: string, productKey: stri
 
 /** A late email acknowledgement must not mark a replacement date as reminded. */
 export async function recordExamReminder(db: Database, row: typeof examDates.$inferSelect, interval: number) {
-  if (!EXAM_REMINDER_INTERVALS.includes(interval as any)) throw new Error("Invalid reminder interval");
+  if (!RECORDABLE_INTERVALS.includes(interval)) throw new Error("Invalid reminder interval");
   await db.update(examDates).set({
     remindersSent: sql`IF(JSON_CONTAINS(${examDates.remindersSent}, ${String(interval)}),
       ${examDates.remindersSent}, JSON_ARRAY_APPEND(${examDates.remindersSent}, '$', ${interval}))`,

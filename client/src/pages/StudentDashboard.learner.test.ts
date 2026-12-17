@@ -11,7 +11,7 @@ vi.mock("react", async importOriginal => {
   const actual = await importOriginal<typeof import("react")>();
   return { ...actual, useState: (initial: unknown) => actual.useState(initial === "study" ? "progress" : initial) };
 });
-vi.mock("wouter", () => ({ useSearch: () => state.search }));
+vi.mock("wouter", () => ({ useSearch: () => state.search, useLocation: () => ["/dashboard", vi.fn()] }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: null, loading: false, isAuthenticated: false }) }));
 vi.mock("@/_core/hooks/useLogout", () => ({ useLogout: () => ({ logout: vi.fn(), isPending: false }) }));

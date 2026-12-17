@@ -1801,7 +1801,7 @@ export default function Admin() {
                               {EXAM_TYPE_LABELS[row.examType] ?? row.examType}
                             </span>
                             <span style={{ padding: "3px 10px", borderRadius: 100, background: row.feedbackType === "quiz_gate" ? "#FEF9C3" : "#DBEAFE", color: row.feedbackType === "quiz_gate" ? "#A16207" : "#1D4ED8", fontSize: 10, fontWeight: 700 }}>
-                              {{ quiz_gate: "Trial Gate", session_complete: "Session End", dashboard: "Dashboard", quick10: "Quick 10", mock_exam: "Mock Exam", first_high_score: "Practice Milestone" }[row.feedbackType] ?? row.feedbackType}
+                              {{ quiz_gate: "Trial Gate", session_complete: "Session End", dashboard: "Dashboard", quick10: "Quick 10", mock_exam: "Mock Exam", first_high_score: "Practice Milestone", post_exam: "After Exam" }[row.feedbackType] ?? row.feedbackType}
                             </span>
                             <span style={{ fontSize: 10, color: "#475569" }}>{formatDate(row.createdAt)}</span>
                           </div>
