@@ -295,6 +295,7 @@ export const teamFlexRouter = router({
     .input(z.object({
       organizationName: z.string().trim().min(2).max(200),
       orgId: z.number().int().positive().optional(),
+      expectNewOrganization: z.boolean().optional(),
       managerEmail: z.string().email().optional(),
       billingEmail: z.string().email().optional(),
       province: z.enum(["ontario", "western", "nova-scotia"]),
@@ -333,6 +334,9 @@ export const teamFlexRouter = router({
       const managerEmail = ctxEmail || namedManager;
       if (!managerEmail) throw new TRPCError({ code: "BAD_REQUEST", message: "Please provide your manager email address." });
       const ownedOrganization = ctxEmail ? await resolveManagedOrganization(ctx, { orgId: input.orgId, allowMissing: true, ownerOnly: true }) : null;
+      if (input.expectNewOrganization && ownedOrganization != null) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The order recipient has changed. Review your organizations before checkout." });
+      }
       const orgId = ownedOrganization?.id ?? null;
       const billingEmail = normalizeEmail(input.billingEmail ?? managerEmail);
 

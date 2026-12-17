@@ -31,13 +31,13 @@ beforeAll(async () => {
           if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:null,orderId:91};}
           if(op.path==='teamFlex.checkoutIdentity')return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
-          if(op.path==='teamFlex.checkoutOrganizations')return f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
+          if(op.path==='teamFlex.checkoutOrganizations'){const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
           if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
           if(op.path==='stripe.getCommercialAvailability')return{products:(f.products||['oit','class1-water']).map(key=>({key}))};
           return null;
         };let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},e=>{if(live)observer.error(e)});return()=>{live=false};
       })]});
-      const root=createRoot(document.getElementById('root'));window.__unmount=()=>root.unmount();root.render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}><SiteLanguageProvider initial='en'>{f.teams?<Teams/>:<FlexOrderBuilder/>}</SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
+      function Route(){const[show,setShow]=React.useState(true);window.__hideRoute=()=>setShow(false);window.__showRoute=()=>setShow(true);return show?(f.teams?<Teams/>:<FlexOrderBuilder/>):<p>Other route</p>;}const root=createRoot(document.getElementById('root'));window.__unmount=()=>root.unmount();root.render(<trpc.Provider client={rpc} queryClient={qc}><QueryClientProvider client={qc}><SiteLanguageProvider initial='en'><Route/></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
     ` },
   });
   script = result.outputFiles[0].text;
@@ -130,7 +130,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await details(p); expect(await ack(p).count()).toBe(0); await checkout(p).click();
       await p.waitForFunction(() => (window as any).__writes.length === 1);
       expect((await writes(p))[0].input).toMatchObject({ managerEmail: "billing@echelon.test", overlapAcknowledged: false });
-      expect((await writes(p))[0].input.orgId).toBeUndefined();
+      expect((await writes(p))[0].input.orgId).toBeUndefined(); expect((await writes(p))[0].input.expectNewOrganization).toBe(true);
     });
   });
   it("blocks a coverage failure and recovers through its explicit retry", async () => {
@@ -169,7 +169,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
     await journey({ signed: true, organizations: [], dashboardOrganizations: [{ id: 70, name: "Delegated utility", status: "active" }], nullCoverage: true }, 390, async p => {
       await details(p); expect(await checkout(p).isEnabled()).toBe(true); expect(await ack(p).count()).toBe(0);
       await checkout(p).click(); await p.waitForFunction(() => (window as any).__writes.length === 1);
-      expect((await writes(p))[0].input.orgId).toBeUndefined();
+      expect((await writes(p))[0].input.orgId).toBeUndefined(); expect((await writes(p))[0].input.expectNewOrganization).toBe(true);
     });
   });
   it("locks plan switching while signed-in Flex checkout is in flight", async () => {
@@ -364,6 +364,26 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.waitForTimeout(200); expect(await writes(p)).toEqual([]);
     });
   });
+  it("never queues an offline guest order after route-only unmount with persistent provider", async () => {
+    await journey({},390,async p=>{
+      await details(p);await p.evaluate(()=>(window as any).__online.setOnline(false));
+      await checkout(p).click();await p.waitForTimeout(50);
+      await p.evaluate(()=>(window as any).__hideRoute());await p.getByText("Other route",{exact:true}).waitFor();
+      await p.evaluate(()=>(window as any).__online.setOnline(true));
+      await p.waitForTimeout(200);expect(await writes(p)).toEqual([]);
+    });
+  });
+  it("hides prior buyer names on remount until fresh owner discovery finishes", async () => {
+    await journey({signed:true,organizations:[{id:7,name:"Previous private A",status:"active"},{id:8,name:"Previous private B",status:"active"}]},390,async p=>{
+      await p.getByRole("combobox",{name:"Existing organization"}).waitFor();
+      await p.evaluate(()=>(window as any).__hideRoute());await p.getByText("Other route",{exact:true}).waitFor();
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.email="next@echelon.test";w.__fixture.organizations=[];w.__fixture.nullCoverage=true;w.__fixture.deferOwners=true;await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity",type:"all"});w.__showRoute();});
+      await p.getByText(/Manager: next@echelon.test/).waitFor();await p.waitForFunction(()=>!!(window as any).__releaseOwners);
+      expect(await p.getByRole("combobox",{name:"Existing organization"}).count()).toBe(0);
+      await p.evaluate(()=>(window as any).__releaseOwners());await p.waitForTimeout(100);
+      expect(await p.getByRole("combobox",{name:"Existing organization"}).count()).toBe(0);expect(await writes(p)).toEqual([]);
+    });
+  });
   it("accepts a deliberate guest click after a completed within-task availability restoration", async () => {
     await journey({}, 390, async p => {
       await details(p);
@@ -388,7 +408,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);
       await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
       expect((await writes(p))[0].input).toMatchObject({managerEmail:"next@echelon.test"});
-      expect((await writes(p))[0].input.orgId).toBeUndefined();
+      expect((await writes(p))[0].input.orgId).toBeUndefined(); expect((await writes(p))[0].input.expectNewOrganization).toBe(true);
     });
   });
   it("requires a deliberate new-organization choice after the last selected team disappears", async () => {
@@ -399,7 +419,16 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.getByRole("button",{name:"Start a new organization order",exact:true}).click();
       await p.waitForFunction(()=>!(document.querySelector(".teams-checkout-button")as HTMLButtonElement)?.disabled);
       await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
-      expect((await writes(p))[0].input.orgId).toBeUndefined();
+      expect((await writes(p))[0].input.orgId).toBeUndefined(); expect((await writes(p))[0].input.expectNewOrganization).toBe(true);
     });
   });
+  it("requires a fresh online guest click after refusing offline dispatch", async () => {
+    await journey({},390,async p=>{
+      await details(p);await p.evaluate(()=>(window as any).__online.setOnline(false));
+      await checkout(p).click();await p.waitForTimeout(80);expect(await writes(p)).toEqual([]);
+      await p.evaluate(()=>(window as any).__online.setOnline(true));await p.waitForTimeout(150);expect(await writes(p)).toEqual([]);
+      await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);expect(await writes(p)).toHaveLength(1);
+    });
+  });
+
 });

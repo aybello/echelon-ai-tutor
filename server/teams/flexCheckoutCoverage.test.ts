@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrpcContext } from "../_core/context";
 const m = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), db: vi.fn(), stripe: vi.fn() }));
+vi.mock("../commercialAvailability", () => ({ ORGANIZATION_COMMERCE_ENABLED: true, getCommercialAvailability: vi.fn() }));
+vi.mock("../_core/env", () => ({ ENV: { appBaseUrl: "https://echeloninstitute.ca", isProduction: false } }));
 vi.mock("../db", () => ({ getDb: m.db }));
 vi.mock("../stripe/stripe", () => ({ stripe: { checkout: { sessions: { create: m.stripe } } } }));
 vi.mock("./resolveManagerOrganization", () => ({
@@ -11,7 +13,7 @@ vi.mock("./resolveManagerOrganization", () => ({
 import { teamFlexRouter } from "../routers/teamFlexRouter";
 import { allowedCourseKeysForOrg } from "../stripe/subscriptionProducts";
 function caller(email: string | null = null) {
-  return teamFlexRouter.createCaller({ user: null, studentEmail: email, req: { headers: {} }, res: {} } as TrpcContext);
+  return teamFlexRouter.createCaller({ user: null, studentEmail: email, req: { headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" } }, res: {} } as TrpcContext);
 }
 beforeEach(() => { vi.clearAllMocks(); });
 describe("read-only Flex checkout coverage", () => {
@@ -50,4 +52,23 @@ describe("read-only Flex checkout coverage", () => {
     expect(await caller("new@echelon.test").checkoutCoverage({})).toBeNull();
     expect(m.resolve).toHaveBeenCalledWith(expect.anything(), { orgId: undefined, allowMissing: true, ownerOnly: true });
   });
+});
+
+describe("Flex reviewed new-recipient boundary", () => {
+  it("rejects a newly resolved existing team before database or Stripe writes", async () => {
+    m.resolve.mockResolvedValue({ id: 41, province: "ontario", tier: "course-pass" });
+    m.db.mockResolvedValue(null);
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], ...{ expectNewOrganization: true } })).rejects.toMatchObject({ code: "PRECONDITION_FAILED", message: expect.stringMatching(/recipient.*changed/i) });
+    expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
+  });
+  it.each([
+    { expected: true, owned: null },
+    { expected: undefined, owned: { id: 41, province: "ontario" } },
+    { expected: false, owned: { id: 41, province: "ontario" } },
+  ])("preserves unchanged processing for expectation $expected and matching or legacy resolution", async ({ expected, owned }) => {
+    m.resolve.mockResolvedValue(owned); m.db.mockResolvedValue(null);
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectNewOrganization: expected })).rejects.toMatchObject({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    expect(m.db).toHaveBeenCalledOnce(); expect(m.stripe).not.toHaveBeenCalled();
+  });
+
 });
