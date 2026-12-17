@@ -1,7 +1,7 @@
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { listRecentLearners, readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
 import { adminAssessmentScope, learnerAssessmentDetailInput, readAssessmentDetails, readAssessmentSessions } from "../assessmentActivityRead";
-import { readGameActivity } from "../gameAnalytics";
+import { readGameActivity, readGamePlayers } from "../gameAnalytics";
 import { validateApprovalSteps } from "../questionApproval";
 import { TRPCError } from "@trpc/server";
 import { purchaseEmailOutbox } from "../../drizzle/schema";
@@ -76,6 +76,8 @@ export const adminRouter = router({
   learnerCohortComparison: adminProcedure.input(z.object({ learner: learnerSelection, days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readLearnerCohortComparison(input.learner, input.days)),
   learnerAssessments: adminProcedure.input(z.object({ learner: learnerSelection, days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readAssessmentSessions(adminAssessmentScope(input.learner), input.days)),
   learnerAssessmentDetails: adminProcedure.input(learnerAssessmentDetailInput.extend({ learner: learnerSelection }).strict()).query(({ input }) => readAssessmentDetails(adminAssessmentScope(input.learner), input)),
+  /** Who played course games in the window; signed-in players matched to their account or verified email. */
+  gamePlayers: adminProcedure.input(z.object({ days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readGamePlayers(input.days)),
   gameActivity: adminProcedure.input(z.object({ days: z.union([z.literal(7), z.literal(30)]) }).strict()).query(({ input }) => readGameActivity(input.days)),
   getCeuKpis: adminProcedure.query(async () => {
     const db = await getDb();
