@@ -237,6 +237,10 @@ const WpiClass4WaterCollFlashcards = lazy(() => import("./pages/WpiClass4WaterCo
 const Class1WaterDistQuiz = lazy(() => import("./pages/Class1WaterDistQuiz"));
 const Class1WaterDistMockExam = lazy(() => import("./pages/Class1WaterDistMockExam"));
 const Class1WaterDistFlashcards = lazy(() => import("./pages/Class1WaterDistFlashcards"));
+const LimitedSurfaceWaterQuiz = lazy(() => import("./pages/LimitedSurfaceWaterQuiz"));
+const LimitedSurfaceWaterMockExam = lazy(() => import("./pages/LimitedSurfaceWaterMockExam"));
+const LimitedSurfaceWaterFlashcards = lazy(() => import("./pages/LimitedSurfaceWaterFlashcards"));
+const LimitedSurfaceWaterGames = lazy(() => import("./pages/LimitedSurfaceWaterGames"));
 const Class2WaterDistQuiz = lazy(() => import("./pages/Class2WaterDistQuiz"));
 const Class2WaterDistMockExam = lazy(() => import("./pages/Class2WaterDistMockExam"));
 const Class2WaterDistFlashcards = lazy(() => import("./pages/Class2WaterDistFlashcards"));
@@ -446,6 +450,10 @@ function Router() {
         <Route path={"/wpi-class4-water-coll-mock"} component={WpiClass4WaterCollMockExam} />
         {/* Ontario Water Distribution sub-courses */}
         <Route path={"/class1-water-dist"} component={Class1WaterDistQuiz} />
+        <Route path={"/limited-surface-water"} component={LimitedSurfaceWaterQuiz} />
+        <Route path={"/limited-surface-water-mock"} component={LimitedSurfaceWaterMockExam} />
+        <Route path={"/limited-surface-water-flashcards"} component={LimitedSurfaceWaterFlashcards} />
+        <Route path={"/limited-surface-water-games"} component={LimitedSurfaceWaterGames} />
         <Route path={"/class1-water-dist-mock"} component={Class1WaterDistMockExam} />
         <Route path={"/class1-water-dist-flashcards"} component={Class1WaterDistFlashcards} />
         <Route path={"/class2-water-dist"} component={Class2WaterDistQuiz} />

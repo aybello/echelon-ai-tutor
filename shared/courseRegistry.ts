@@ -317,6 +317,26 @@ const REGISTRY: CourseEntry[] = [
     aliases: [],
     isActive: true,
   },
+  // ── Ontario Limited System ────────────────────────────────────────────────
+  {
+    courseKey: "limited-surface-water",
+    displayName: "Limited System Surface Water",
+    shortName: "Limited Surface Water",
+    provinceOrRegion: "ontario",
+    examFamily: "ontario",
+    track: "water-treatment",
+    classLevel: 0,
+    quizPath: "/limited-surface-water",
+    mockExamPath: "/limited-surface-water-mock",
+    flashcardPath: "/limited-surface-water-flashcards",
+    formulaPath: null,
+    productKey: "limited-surface-water",
+    subscriptionTier: "class1",
+    questionBankKey: "limited-surface-water",
+    teamAssignable: true,
+    aliases: [],
+    isActive: true,
+  },
   // ── Ontario Water Distribution ────────────────────────────────────────────
   {
     courseKey: "class1-water-dist",

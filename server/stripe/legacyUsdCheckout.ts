@@ -7,6 +7,7 @@
  */
 export const LEGACY_INDIVIDUAL_USD_PRICES: Readonly<Record<string, number>> = {
   "oit": 3_500,
+  "limited-surface-water": 3_500,
   "oit-ww": 3_500,
   "class1-water": 6_900,
   "class2-water": 10_900,

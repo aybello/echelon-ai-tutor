@@ -264,6 +264,15 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
     priceCAD: 29900,
     examTypes: ["wpi-class4-water-coll"],
   },
+  // ── Ontario Limited System ─────────────────────────────────────────────────
+  {
+    key: "limited-surface-water",
+    shortName: "Limited Surface Water",
+    name: "Limited System Surface Water Practice Pass",
+    description: "Ontario Limited System Surface Water Certificate — 500 original practice questions in metric units covering Ontario drinking water rules, surface water sources, small-system filtration, UV and chlorination, sampling and adverse results, equipment, safety and water math. Independent preparation; not affiliated with OWWCO. Adaptive practice, AI Tutor, score history. Unlimited attempts.",
+    priceCAD: 4900,
+    examTypes: ["limited-surface-water"],
+  },
   // ── Ontario Water Distribution sub-courses ─────────────────────────────────
   {
     key: "class1-water-dist",
@@ -616,6 +625,7 @@ export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
   "wpi-class3-water-coll":  { quizPath: "/wpi-class3-water-coll",     mockPath: "/wpi-class3-water-coll-mock" },
   "wpi-class4-water-coll":  { quizPath: "/wpi-class4-water-coll",     mockPath: "/wpi-class4-water-coll-mock" },
   "class1-water-dist":      { quizPath: "/class1-water-dist",         mockPath: "/class1-water-dist-mock" },
+  "limited-surface-water":  { quizPath: "/limited-surface-water",     mockPath: "/limited-surface-water-mock" },
   "class2-water-dist":      { quizPath: "/class2-water-dist",         mockPath: "/class2-water-dist-mock" },
   "class3-water-dist":      { quizPath: "/class3-water-dist",         mockPath: "/class3-water-dist-mock" },
   "class4-water-dist":      { quizPath: "/class4-water-dist",         mockPath: "/class4-water-dist-mock" },
@@ -674,6 +684,7 @@ export const TEAM_COURSES_ONTARIO: TeamCourseOption[] = [
   { key: "class4-ww",    label: "Class 4 — Wastewater Treatment", tier: "class4" },
   { key: "wqa",                label: "Water Quality Analyst (WQA)",        tier: "class4" },
   { key: "class1-water-dist",   label: "Class 1 — Water Distribution and Supply",       tier: "class1" },
+  { key: "limited-surface-water", label: "Limited System Surface Water",            tier: "class1" },
   { key: "class1-wastewater-coll", label: "Class 1 — Wastewater Collection",  tier: "class1" },
   { key: "class2-water-dist",   label: "Class 2 — Water Distribution and Supply",       tier: "class2" },
   { key: "class2-wastewater-coll", label: "Class 2 — Wastewater Collection",  tier: "class2" },
