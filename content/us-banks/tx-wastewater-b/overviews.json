@@ -81,7 +81,7 @@
    },
    {
     "heading": "Blower and Dewatering Loads",
-    "body": "Check blower capacity against peak oxygen demand for carbon oxidation and nitrification, using oxygen transfer under actual plant conditions. Rate dewatering capacity by the dry solids that accumulate between runs divided by the operating hours available per run."
+    "body": "Check blower capacity against peak oxygen demand for carbon oxidation and nitrification, using oxygen transfer under actual plant conditions. Rate dewatering capacity by the dry solids produced over the full operating cycle, including idle and operating hours, divided by the scheduled dewatering hours in that cycle."
    },
    {
     "heading": "Hydraulic Profile",
@@ -93,7 +93,7 @@
    "For equalization, turn the excess flow rate into a volume using the duration of the surge.",
    "For dewatering, count only the hours the unit is scheduled to run."
   ],
-  "formulaHint": "Equalization storage (gal) = accumulated inflow minus release during the surge (sum of excess gpm × interval minutes); dewatering capacity (lb dry solids/hr) = lb dry solids accumulated between runs ÷ operating hours per run."
+  "formulaHint": "Equalization storage (gal) = accumulated inflow minus release during the surge (sum of excess gpm × interval minutes); dewatering capacity (lb dry solids/hr) = lb dry solids produced during the full operating cycle ÷ scheduled dewatering hours in that cycle."
  },
  "Safety": {
   "title": "Safety",
@@ -153,7 +153,7 @@
   ],
   "examTips": [
    "Check both oxygen criteria before selecting a BOD₅ dilution.",
-   "Match composite sampler triggers to discharge volume, not elapsed time.",
+   "For a flow-proportional composite, match sampler triggers to discharge volume; follow the permit or sampling plan for the required composite method.",
    "Use collection records, not receipt order or temperature, to resolve sample identity."
   ],
   "formulaHint": "SVI (mL/g) = 30-minute settled sludge volume (mL/L) × 1,000 (mg/g) ÷ MLSS (mg/L)."
