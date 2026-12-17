@@ -7,7 +7,7 @@ import { quebecBank } from "../../../shared/quebecBanks";
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const qcKeys = ["qc-opa", "qc-ord"];
 const standard = INDIVIDUAL_PRODUCTS.filter(product =>
-  !product.key.startsWith("us-") && !qcKeys.includes(product.key),
+  !product.key.startsWith("us-") && !qcKeys.includes(product.key) && product.key !== "limited-surface-water",
 );
 const pricing = read("client/src/pages/Pricing.tsx");
 
@@ -24,6 +24,12 @@ describe("released standard-course question copy", () => {
       expect(product.description, product.key).toContain("1,000+");
       expect(pricingBlock(product.key), product.key).toContain('features: ["1,000+ practice questions"');
     }
+  });
+
+  it("advertises Limited System Surface Water with its 500-question bank", () => {
+    const product = INDIVIDUAL_PRODUCTS.find(item => item.key === "limited-surface-water");
+    expect(product?.description).toContain("500 original practice questions");
+    expect(pricingBlock("limited-surface-water")).toContain('tr("500 practice questions"');
   });
 
   it.each(qcKeys)("keeps the separate French %s offer scoped to its 250-question bank", key => {

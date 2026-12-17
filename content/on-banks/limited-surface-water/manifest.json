@@ -1,0 +1,86 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "limited-surface-water",
+  "state": "ON",
+  "stream": "water-treatment",
+  "label": "Ontario Limited System Surface Water Operator",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for the Ontario Limited System Surface Water Certificate exam, covering Ontario drinking water rules, surface water sources, small-system filtration and disinfection, sampling and adverse results, equipment and safety, with metric water math. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 160,
+  "sha256": "09838216534cdfd76dcce7087c87b347e25fc04e3aadcc60d7b6b933c9188101",
+  "modules": {
+    "Ontario regulations and certification": 37,
+    "Sampling, testing and adverse results": 36,
+    "Treatment and filtration": 58,
+    "Equipment, operations and maintenance": 110,
+    "Safety": 30,
+    "Source water and water quality": 28,
+    "Disinfection": 39,
+    "Water math": 162
+  },
+  "difficulty": {
+    "easy": 152,
+    "medium": 303,
+    "hard": 45
+  },
+  "topics": {
+    "Ontario drinking water law and operator certification": 29,
+    "Sampling, testing and adverse results": 11,
+    "Small system surface water treatment": 11,
+    "Small system equipment and operation": 12,
+    "Small system safety": 5,
+    "Log removal": 4,
+    "Source water and water quality (small surface water systems)": 23,
+    "Treatment and filtration (small surface water systems)": 24,
+    "Disinfection (small surface water systems)": 28,
+    "Equipment, operations and maintenance (small surface water systems)": 83,
+    "Sampling, testing and adverse results (small surface water systems)": 15,
+    "Safety (small surface water systems)": 20,
+    "Surface water and GUDI sources": 4,
+    "Cartridge filters and UV": 4,
+    "Hypochlorite feed": 1,
+    "Hypochlorite first aid": 1,
+    "Hypochlorite and residual testing": 7,
+    "UV and cartridge operation": 8,
+    "Storage, pumps and controls": 6,
+    "Sample collection and handling": 6,
+    "Ontario obligations": 8,
+    "Events and emergencies": 2,
+    "Working safely at small systems": 4,
+    "Disinfection practice": 4,
+    "Small system treatment choices": 4,
+    "Small system routines": 4,
+    "Units": 2,
+    "Field testing": 3,
+    "Notifying users": 1,
+    "Small system equipment checks": 6,
+    "Small system water math (metric)": 160
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 160,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 340,
+      "longestRate": 0.3382352941176471,
+      "shortestRate": 0.06470588235294118,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

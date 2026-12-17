@@ -88,6 +88,19 @@ describe("validateOneTimeCheckout", () => {
     expect(result.paymentIntentId).toBe("pi_test_xyz");
   });
 
+  it("accepts Limited Surface Water only at the approved CA$49 catalogue price, never as a legacy USD purchase", () => {
+    const productKey = "limited-surface-water";
+    const session = makeSession({
+      metadata: { product_key: productKey },
+      currency: "cad",
+      amount_subtotal: 4_900,
+      amount_total: 4_900,
+    });
+    expect(validateOneTimeCheckout(session)).toMatchObject({ productKey, currency: "cad", amountPaidCents: 4_900 });
+    expect(() => validateOneTimeCheckout({ ...session, currency: "usd", amount_subtotal: 3_500, amount_total: 3_500 })).toThrow("unsupported historical USD price");
+    expect(() => validateOneTimeCheckout({ ...session, amount_subtotal: 3_500 })).toThrow("does not match the product catalogue");
+  });
+
   it("rejects a subscription Checkout session even when payment_status is paid", () => {
     const session = makeSession({ mode: "subscription" });
     expect(() => validateOneTimeCheckout(session)).toThrow("not a one-time purchase checkout");

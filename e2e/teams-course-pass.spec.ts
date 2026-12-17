@@ -76,6 +76,20 @@ async function closePracticeOptions(page: Page) {
   if (await options.getAttribute("open") !== null) await options.locator("summary").click();
 }
 
+async function waitForRecordedGuides(email: string, courseKey: string, minimum: number) {
+  const db = await mysql.createConnection(process.env.DATABASE_URL!);
+  try {
+    await expect.poll(async () => {
+      const [sessions] = await db.execute<mysql.RowDataPacket[]>(
+        "SELECT courseKey, activeSeconds FROM learning_activity_sessions WHERE studentEmail = ? AND activityType = 'process_guide'",
+        [email],
+      );
+      expect(sessions.every(session => session.courseKey === courseKey)).toBe(true);
+      return sessions.filter(session => session.activeSeconds > 0).length;
+    }, { message: "Keep the lesson open until its active study time is persisted" }).toBeGreaterThanOrEqual(minimum);
+  } finally { await db.end(); }
+}
+
 function paceGeneralApiWindow(page: Page) {
   let remaining = 100;
   let windowEndsAt = 0;
@@ -193,11 +207,16 @@ test(`${COURSE_NAME}: invitation, activation, mock recovery and manager reportin
     await operatorPage.unroute("**/api/trpc/training.start*");
     await operatorPage.getByRole("button", { name: "Retry saving" }).click();
     await expect(operatorPage.getByText("Recording active study time.", { exact: true })).toBeVisible();
+    // "Recording" can acknowledge start with zero seconds. Keep the recovered
+    // lesson open until its time is saved, rather than relying on pagehide.
+    await waitForRecordedGuides(OPERATOR_EMAIL, COURSE_KEY, 1);
     await operatorPage.goto("/equipment-lab");
     await expect(operatorPage.getByRole("combobox", { name: "Study-hours course" })).toHaveValue(COURSE_KEY);
     await operatorPage.getByRole("combobox", { name: "Study-hours course" }).click();
     await expect(operatorPage.getByText("Recording active study time.", { exact: true })).toBeVisible();
-    await operatorPage.waitForTimeout(1500);
+    // The one-second tick accumulates time, but the five-second heartbeat saves
+    // it. Observe the second positive session before unloading this lesson.
+    await waitForRecordedGuides(OPERATOR_EMAIL, COURSE_KEY, 2);
     await operatorPage.goto(claimUrl!);
     // The invitation was consumed on claim. Recovery requires exact-pass choice.
     const passPicker = operatorPage.getByRole("combobox", { name: "Choose a Course Pass", exact: true });

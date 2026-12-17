@@ -53,7 +53,7 @@ export const LEGACY_INDIVIDUAL_USD_PRICES: Readonly<Record<string, number>> = {
  * us-texas-class-d-water) have since moved to native USD pricing, so they are
  * no longer CAD-only; they are validated as native-USD products instead.
  */
-export const POST_CUTOVER_CAD_ONLY_PRODUCTS: readonly string[] = ["qc-opa", "qc-ord"];
+export const POST_CUTOVER_CAD_ONLY_PRODUCTS: readonly string[] = ["qc-opa", "qc-ord", "limited-surface-water"];
 
 export function legacyUsdSubtotalForProduct(productKey: string): number | undefined {
   return LEGACY_INDIVIDUAL_USD_PRICES[productKey];

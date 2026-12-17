@@ -42,6 +42,7 @@ export const COMMERCIAL_RELEASE_PRODUCT_KEYS = [
   "wpi-class3-water-coll",
   "wpi-class4-water-coll",
   "class1-water-dist",
+  "limited-surface-water",
   "class2-water-dist",
   "class3-water-dist",
   "class4-water-dist",

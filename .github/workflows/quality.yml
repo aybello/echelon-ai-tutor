@@ -90,6 +90,10 @@ jobs:
             node scripts/exam-bank-gap-1000-acceptance.mjs --acknowledge-disposable-local-database
       - name: Validate exact OIT batch-release package
         run: node scripts/release-oit-question-banks.mjs
+      - name: Validate the exact Ontario Limited Surface Water package and guarded importer
+        run: >-
+          env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
+          node --require ./scripts/test-safety.cjs --test scripts/limited-surface-water-release.test.mjs
       - name: Validate governed Class IV exam releases
         run: node --test scripts/collectionReview.test.mjs scripts/export-wpi-class4-collection-review.test.mjs scripts/recovery/releaseWpiClass4Collection.test.mjs scripts/recovery/releaseWpiClass4Treatment.test.mjs
       - name: Validate exact exam-review inputs and guarded release transactions

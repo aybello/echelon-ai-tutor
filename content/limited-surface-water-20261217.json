@@ -1,0 +1,25 @@
+{
+  "releaseKey": "limited-surface-water-20261217",
+  "sourceCommit": "d4092e04639feaa5313ee1775f9cbd5144e011d8",
+  "reviewAttribution": "owner-authorized-release:pr383:2026-12-17",
+  "bankKeys": [
+    "limited-surface-water"
+  ],
+  "packages": [
+    {
+      "key": "limited-surface-water",
+      "state": "ON",
+      "stream": "water-treatment",
+      "count": 500,
+      "files": {
+        "config.json": "d9ab98c7c19fe1c912507bed2ae814c159bb64813e214860fd236f302b407ed0",
+        "manifest.json": "5449ff592be459dee90f1e3476fa356b98d390e8b2a64a5ed0fd358c2d1f5d6f",
+        "REVIEW-RESULT.md": "c8de78dc2c9a5dd3f82e422b7c0a68ea462c6fd7c9c7a68e02f626531e3ce65a",
+        "source/conceptual.txt": "b3d3c8b1e67076f483e7458cbc64354df1b0218b5d6284ee50dd11bd3c009a72",
+        "source/calculations.txt": "ec2a6534d2f80add084184cc48a426a12f9ee93cdc936a793ff8892b6c56a2b8",
+        "questions/bank-500.json": "09838216534cdfd76dcce7087c87b347e25fc04e3aadcc60d7b6b933c9188101",
+        "overviews.json": "8afa2b8d92eb8fb4ff61fb98d47a0c842f332fffc35cc53c6c90f2576828e1c5"
+      }
+    }
+  ]
+}

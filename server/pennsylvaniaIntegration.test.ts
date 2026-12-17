@@ -16,12 +16,12 @@ import { FREE_EXAM_TYPES } from "./_core/access";
 import { getAllSubscriptionExamTypes, allowedCourseKeysForOrg } from "./stripe/subscriptionProducts";
 
 describe("Pennsylvania exact course identity and scope", () => {
-  it("preserves exactly 154 active non-309A courses (134 original plus the 20 five-state banks) and the 38 game courses alongside Quebec", () => {
+  it("preserves exactly 155 active non-309A courses (134 original, the 20 five-state banks and Ontario Limited Surface Water) and the 38 game courses alongside Quebec", () => {
     const keys = getAllActiveCourseKeys().filter(key => key !== "electrician-309a" && getCourseByKey(key)?.examFamily !== "qc-state");
-    expect(keys).toHaveLength(154);
-    expect(new Set(keys).size).toBe(154);
+    expect(keys).toHaveLength(155);
+    expect(new Set(keys).size).toBe(155);
     // Only the owner-authorized independent banks join the active, non-game cohort.
-    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).sort());
+    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey as string).concat("limited-surface-water").sort());
   });
   it.each(PENNSYLVANIA_BANKS)("registers $courseKey with a paid offer but without a bank alias or automatic access grant", bank => {
     const course = getCourseByKey(bank.courseKey)!;

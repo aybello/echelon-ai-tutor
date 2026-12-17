@@ -38,6 +38,7 @@ const ONTARIO_COURSES: CourseOption[] = [
   { key: "class1-water", label: "Class 1 Water Treatment", band: "class1" },
   { key: "class1-ww", label: "Class 1 Wastewater Treatment", band: "class1" },
   { key: "class1-water-dist", label: "Class 1 Water Distribution and Supply", band: "class1" },
+  { key: "limited-surface-water", label: "Limited System Surface Water", band: "oit" },
   { key: "class1-wastewater-coll", label: "Class 1 Wastewater Collection", band: "class1" },
   { key: "class2-water", label: "Class 2 Water Treatment", band: "class2" },
   { key: "class2-ww", label: "Class 2 Wastewater Treatment", band: "class2" },

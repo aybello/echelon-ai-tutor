@@ -44,6 +44,16 @@ describe('targeted notes release', () => {
       for (const [module, note] of Object.entries(notes)) expect(note.title).toBe(module);
     }
   });
+  it('loads the approved Ontario Limited Surface Water notes with all eight question modules', () => {
+    const [b] = loadNotes(['limited-surface-water']);
+    expect(b.bankKey).toBe('limited-surface-water');
+    expect(b.modules).toHaveLength(8);
+    expect(b.sourceSha256).toBe('8afa2b8d92eb8fb4ff61fb98d47a0c842f332fffc35cc53c6c90f2576828e1c5');
+    const notes = JSON.parse(b.overviewsJson);
+    expect(Object.keys(notes).sort()).toEqual(b.modules);
+    expect(Buffer.byteLength(b.overviewsJson, 'utf8')).toBeLessThanOrEqual(65535);
+    for (const [module, note] of Object.entries(notes)) expect(note.title).toBe(module);
+  });
   it('dry-run persists preimage and writes no database rows', async () => {
     const f = fixture(); const receipt = await f.run();
     expect(receipt.mode).toBe('dry-run'); expect(f.writes).toEqual([]);
