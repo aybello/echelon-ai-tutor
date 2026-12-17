@@ -16,20 +16,24 @@ import LandingNav from "@/components/LandingNav";
 import { useGuideOverview } from "@/hooks/useGuideProgress";
 import { GUIDE_REGISTRY } from "@/lib/guideRegistry";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { tr, useT } from "@/lib/siteLanguage";
 
-const LEARNING_LOOP = [
-  { label: "See it", detail: "Follow the system", icon: Eye },
-  { label: "Understand it", detail: "Learn why it works", icon: BookOpen },
-  { label: "Operate it", detail: "Read field conditions", icon: Wrench },
-  { label: "Remember it", detail: "Lock in exam points", icon: Brain },
-  { label: "Prove it", detail: "Practise the topic", icon: BadgeCheck },
+// Built while rendering so the wording follows the site language.
+const learningLoop = () => [
+  { label: tr("See it", "Voir"), detail: tr("Follow the system", "Suivre le procédé"), icon: Eye },
+  { label: tr("Understand it", "Comprendre"), detail: tr("Learn why it works", "Savoir pourquoi ça fonctionne"), icon: BookOpen },
+  { label: tr("Operate it", "Exploiter"), detail: tr("Read field conditions", "Lire les conditions sur le terrain"), icon: Wrench },
+  { label: tr("Remember it", "Retenir"), detail: tr("Lock in exam points", "Fixer les points d'examen"), icon: Brain },
+  { label: tr("Prove it", "Démontrer"), detail: tr("Practise the topic", "Pratiquer le sujet"), icon: BadgeCheck },
 ];
 
 export default function Guides() {
+  const t = useT();
   usePageMeta({
-    title: "Interactive Process Guides for Water Operators",
-    description: "Explore interactive drinking water, wastewater, distribution, collection, pumping, instrumentation and chemical feed guides. Save progress and practise each topic for your operator exam.",
+    title: t("Interactive Process Guides for Water Operators", "Guides interactifs des procédés pour opérateurs"),
+    description: t("Explore interactive drinking water, wastewater, distribution, collection, pumping, instrumentation and chemical feed guides. Save progress and practise each topic for your operator exam.", "Explorez des guides interactifs sur l'eau potable, les eaux usées, la distribution, la collecte, le pompage, l'instrumentation et le dosage des produits chimiques. Les guides sont en anglais."),
   });
+  const LEARNING_LOOP = learningLoop();
 
   const progress = useGuideOverview();
   const completedTotal = GUIDE_REGISTRY.reduce(
@@ -83,19 +87,19 @@ export default function Guides() {
         <div className="guides-hero__inner" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 1.45fr) minmax(310px, .55fr)", gap: 64, alignItems: "end", position: "relative" }}>
           <div>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 11px", borderRadius: 99, border: "1px solid rgba(255,255,255,.15)", background: "rgba(255,255,255,.06)", color: "#9CC5FF", fontSize: 10, fontWeight: 800, letterSpacing: ".12em", marginBottom: 24 }}>
-              ECHELON PROCESS GUIDES
+              {t("ECHELON PROCESS GUIDES", "GUIDES DES PROCÉDÉS ECHELON")}
             </div>
             <h1 style={{ margin: 0, maxWidth: 760, fontSize: 58, lineHeight: 1.02, letterSpacing: "-.045em", fontWeight: 850 }}>
-              Understand the system.<br />Practise the exam.
+              {t("Understand the system.", "Comprenez le procédé.")}<br />{t("Practise the exam.", "Pratiquez l'examen.")}
             </h1>
             <p style={{ maxWidth: 680, margin: "22px 0 0", color: "#B8C6D9", fontSize: 17, lineHeight: 1.72 }}>
-              Interactive technical guides that connect process flow, equipment behaviour and operator decisions to the certification questions you need to master.
+              {t("Interactive technical guides that connect process flow, equipment behaviour and operator decisions to the certification questions you need to master.", "Des guides techniques interactifs qui relient le cheminement du procédé, le comportement de l'équipement et les décisions de l'opérateur aux questions de certification à maîtriser. Les guides sont offerts en anglais.")}
             </p>
           </div>
 
           <div className="guides-hero__stats" style={{ background: "rgba(255,255,255,.075)", border: "1px solid rgba(255,255,255,.13)", borderRadius: 18, padding: 20, backdropFilter: "blur(12px)", maxWidth: 380 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 11 }}>
-              <span style={{ color: "#D6E2F2", fontSize: 12, fontWeight: 700 }}>Your guide progress</span>
+              <span style={{ color: "#D6E2F2", fontSize: 12, fontWeight: 700 }}>{t("Your guide progress", "Votre progression")}</span>
               <span style={{ color: "#fff", fontSize: 19, fontWeight: 850 }}>{completedTotal}/{totalSteps}</span>
             </div>
             <div style={{ height: 7, borderRadius: 99, background: "rgba(255,255,255,.12)", overflow: "hidden" }}>
@@ -104,14 +108,14 @@ export default function Guides() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 18 }}>
               <div style={{ padding: "12px 13px", borderRadius: 12, background: "rgba(255,255,255,.06)" }}>
                 <div style={{ fontSize: 21, fontWeight: 850 }}>{startedGuides}</div>
-                <div style={{ color: "#9FB0C5", fontSize: 10, marginTop: 2 }}>Guides started</div>
+                <div style={{ color: "#9FB0C5", fontSize: 10, marginTop: 2 }}>{t("Guides started", "Guides commencés")}</div>
               </div>
               <div style={{ padding: "12px 13px", borderRadius: 12, background: "rgba(255,255,255,.06)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 21, fontWeight: 850 }}><Bookmark size={17} /> {bookmarksTotal}</div>
-                <div style={{ color: "#9FB0C5", fontSize: 10, marginTop: 2 }}>Topics saved</div>
+                <div style={{ color: "#9FB0C5", fontSize: 10, marginTop: 2 }}>{t("Topics saved", "Sujets enregistrés")}</div>
               </div>
             </div>
-            <div style={{ marginTop: 13, color: "#8093AA", fontSize: 9, lineHeight: 1.5 }}>Progress is saved automatically on this device.</div>
+            <div style={{ marginTop: 13, color: "#8093AA", fontSize: 9, lineHeight: 1.5 }}>{t("Progress is saved automatically on this device.", "La progression est enregistrée automatiquement sur cet appareil.")}</div>
           </div>
         </div>
       </header>
@@ -134,10 +138,10 @@ export default function Guides() {
         <section className="guides-section" style={{ maxWidth: 1180, margin: "0 auto", padding: "76px 24px 40px" }}>
           <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 24, marginBottom: 28, flexWrap: "wrap" }}>
             <div>
-              <div style={{ color: "#0B63CE", fontSize: 10, fontWeight: 850, letterSpacing: ".13em", marginBottom: 9 }}>CHOOSE A SYSTEM</div>
-              <h2 style={{ margin: 0, color: "#0B1F38", fontSize: 31, lineHeight: 1.15, letterSpacing: "-.025em" }}>Learn the plant as one connected system.</h2>
+              <div style={{ color: "#0B63CE", fontSize: 10, fontWeight: 850, letterSpacing: ".13em", marginBottom: 9 }}>{t("CHOOSE A SYSTEM", "CHOISISSEZ UN PROCÉDÉ")}</div>
+              <h2 style={{ margin: 0, color: "#0B1F38", fontSize: 31, lineHeight: 1.15, letterSpacing: "-.025em" }}>{t("Learn the plant as one connected system.", "Apprenez l'installation comme un tout.")}</h2>
             </div>
-            <p style={{ margin: 0, maxWidth: 430, color: "#63758B", fontSize: 13, lineHeight: 1.65 }}>Select your jurisdiction and certification level inside any guide. Echelon sends you to the matching practice course and topic.</p>
+            <p style={{ margin: 0, maxWidth: 430, color: "#63758B", fontSize: 13, lineHeight: 1.65 }}>{t("Select your jurisdiction and certification level inside any guide. Echelon sends you to the matching practice course and topic.", "Choisissez votre territoire et votre niveau de certification dans chaque guide. Echelon vous dirige vers le cours et le sujet de pratique correspondants.")}</p>
           </div>
 
           <div className="guides-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 18 }}>
@@ -174,7 +178,7 @@ export default function Guides() {
                     <p style={{ margin: 0, minHeight: 60, color: "#63758B", fontSize: 12, lineHeight: 1.65 }}>{guide.description}</p>
 
                     <div style={{ marginTop: 17, padding: "11px 12px", borderRadius: 11, background: "#F7F9FC", border: "1px solid #E8EDF3" }}>
-                      <div style={{ color: "#8090A4", fontSize: 8, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase" }}>Track through the system</div>
+                      <div style={{ color: "#8090A4", fontSize: 8, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase" }}>{t("Track through the system", "Parcours dans le procédé")}</div>
                       <div style={{ color: "#31445C", fontSize: 10, fontWeight: 750, marginTop: 4 }}>{guide.metric}</div>
                     </div>
 
@@ -185,14 +189,14 @@ export default function Guides() {
                     {started && (
                       <div style={{ marginTop: 17 }}>
                         <div style={{ display: "flex", justifyContent: "space-between", color: "#728297", fontSize: 9, fontWeight: 700, marginBottom: 5 }}>
-                          <span>{completed} of {guide.stepCount} topics complete</span><span>{percent}%</span>
+                          <span>{t(`${completed} of ${guide.stepCount} topics complete`, `${completed} sujets terminés sur ${guide.stepCount}`)}</span><span>{percent}%</span>
                         </div>
                         <div style={{ height: 5, borderRadius: 99, background: "#E8EDF3", overflow: "hidden" }}><div style={{ height: "100%", width: `${percent}%`, background: guide.accent }} /></div>
                       </div>
                     )}
 
                     <Link href={href} className="guide-card__cta" style={{ marginTop: 20, display: "inline-flex", alignItems: "center", gap: 7, color: guide.accent, fontSize: 11, fontWeight: 850, textDecoration: "none" }}>
-                      {started ? "Continue guide" : "Start guide"} <ArrowRight size={15} />
+                      {started ? t("Continue guide", "Continuer le guide") : t("Start guide", "Commencer le guide")} <ArrowRight size={15} />
                     </Link>
                   </div>
                 </article>
@@ -206,12 +210,12 @@ export default function Guides() {
             <div style={{ display: "flex", alignItems: "flex-start", gap: 18 }}>
               <div style={{ width: 48, height: 48, borderRadius: 14, background: "#fff", display: "grid", placeItems: "center", color: "#0B63CE", boxShadow: "0 5px 16px rgba(11,99,206,.12)", flexShrink: 0 }}><Building2 size={24} /></div>
               <div>
-                <div style={{ color: "#0B63CE", fontSize: 9, fontWeight: 850, letterSpacing: ".12em", marginBottom: 8 }}>FOR UTILITIES AND TRAINING TEAMS</div>
-                <h2 style={{ margin: 0, fontSize: 24, lineHeight: 1.22, letterSpacing: "-.02em" }}>See where operators understand the process and where they need support.</h2>
-                <p style={{ margin: "10px 0 0", color: "#5C7087", fontSize: 12, lineHeight: 1.65, maxWidth: 760 }}>Use the guides alongside Echelon’s practice analytics to help managers connect process topics with readiness patterns, not question counts alone.</p>
+                <div style={{ color: "#0B63CE", fontSize: 9, fontWeight: 850, letterSpacing: ".12em", marginBottom: 8 }}>{t("FOR UTILITIES AND TRAINING TEAMS", "POUR LES SERVICES PUBLICS ET LES ÉQUIPES DE FORMATION")}</div>
+                <h2 style={{ margin: 0, fontSize: 24, lineHeight: 1.22, letterSpacing: "-.02em" }}>{t("See where operators understand the process and where they need support.", "Voyez ce que vos opérateurs comprennent et où ils ont besoin de soutien.")}</h2>
+                <p style={{ margin: "10px 0 0", color: "#5C7087", fontSize: 12, lineHeight: 1.65, maxWidth: 760 }}>{t("Use the guides alongside Echelon’s practice analytics to help managers connect process topics with readiness patterns, not question counts alone.", "Utilisez les guides avec les analyses de pratique d’Echelon pour aider les gestionnaires à relier les sujets des procédés à la préparation, et pas seulement au nombre de questions.")}</p>
               </div>
             </div>
-            <Link href="/teams" style={{ minHeight: 42, display: "inline-flex", alignItems: "center", gap: 8, padding: "0 16px", background: "#071A33", color: "#fff", borderRadius: 10, textDecoration: "none", fontSize: 11, fontWeight: 850, whiteSpace: "nowrap" }}>Explore Teams <ArrowRight size={15} /></Link>
+            <Link href="/teams" style={{ minHeight: 42, display: "inline-flex", alignItems: "center", gap: 8, padding: "0 16px", background: "#071A33", color: "#fff", borderRadius: 10, textDecoration: "none", fontSize: 11, fontWeight: 850, whiteSpace: "nowrap" }}>{t("Explore Teams", "Découvrir Équipes")} <ArrowRight size={15} /></Link>
           </div>
         </section>
       </main>

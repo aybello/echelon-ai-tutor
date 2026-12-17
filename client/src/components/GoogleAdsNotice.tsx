@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
+import { useT } from "@/lib/siteLanguage";
 import { ADS_CHOICE_EVENT, ADS_CHOICE_KEY, adsMeasurement, readAdsChoice, setAdsChoice, type AdsChoice } from "@/lib/googleAds";
 
 function useAdsChoice() {
@@ -43,15 +44,16 @@ export default function GoogleAdsMeasurement() {
 
 export function PrivacyAdsControls() {
   const { choice, choose, error } = useAdsChoice();
+  const t = useT();
   const browserOptOut = window.navigator.globalPrivacyControl || window.navigator.doNotTrack === "1";
   return (
     <div id="advertising-measurement" style={{ scrollMarginTop: 90 }}>
-      <p role="status">Google Ads measurement is <strong>{choice === "denied" ? "off" : "enabled with regional cookie limits"}</strong>.{browserOptOut ? " Your browser sends a privacy opt-out signal, which we respect." : " You can turn measurement off here without affecting course access."}</p>
+      <p role="status">{t("Google Ads measurement is", "La mesure Google Ads est")} <strong>{choice === "denied" ? t("off", "désactivée") : t("enabled with regional cookie limits", "activée, avec des limites de témoins selon la région")}</strong>.{browserOptOut ? t(" Your browser sends a privacy opt-out signal, which we respect.", " Votre navigateur envoie un signal de refus, que nous respectons.") : t(" You can turn measurement off here without affecting course access.", " Vous pouvez désactiver la mesure ici sans perdre l'accès à vos cours.")}</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <button type="button" style={buttonStyle} onClick={() => choose("denied")}>Turn ad measurement off</button>
-        <button type="button" disabled={Boolean(browserOptOut)} style={{ ...buttonStyle, opacity: browserOptOut ? 0.5 : 1 }} onClick={() => choose("allowed")}>Turn ad measurement on</button>
+        <button type="button" style={buttonStyle} onClick={() => choose("denied")}>{t("Turn ad measurement off", "Désactiver la mesure publicitaire")}</button>
+        <button type="button" disabled={Boolean(browserOptOut)} style={{ ...buttonStyle, opacity: browserOptOut ? 0.5 : 1 }} onClick={() => choose("allowed")}>{t("Turn ad measurement on", "Activer la mesure publicitaire")}</button>
       </div>
-      {error && <p role="alert">Your browser could not save this change. Use your browser's privacy controls to block Google advertising requests.</p>}
+      {error && <p role="alert">{t("Your browser could not save this change. Use your browser's privacy controls to block Google advertising requests.", "Votre navigateur n'a pas pu enregistrer ce changement. Utilisez les paramètres de confidentialité de votre navigateur pour bloquer les requêtes publicitaires de Google.")}</p>}
     </div>
   );
 }

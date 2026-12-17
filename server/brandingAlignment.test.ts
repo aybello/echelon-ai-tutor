@@ -109,7 +109,7 @@ describe("bounded company positioning alignment", () => {
     expect(about).toContain("refetchOnWindowFocus: true");
     expect(about).toContain("latestChangelogTimestamp(changelogQuery.data ?? [])");
     expect(about).toContain("entries={changelogQuery.data}");
-    expect(about).toContain("Last updated: {changelogUpdatedAt}");
+    expect(about).toContain('{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}');
     expect(about).toContain("Older entries may describe retired products or prices");
     expect(about).toContain("identified a clear gap in Canada's water sector");
   });

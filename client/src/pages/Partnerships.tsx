@@ -10,43 +10,48 @@ import LandingNav from "@/components/LandingNav";
 import TrainingShowcase from "@/components/TrainingShowcase";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { tr, useT } from "@/lib/siteLanguage";
 
-const PARTNER_TYPES = [
+// Built while rendering so the wording follows the site language.
+const partnerTypes = () => [
   {
     icon: Factory,
-    title: "Municipal Utilities",
-    body: "Assign courses to your operators, track certification progress, and ensure your team meets regulatory requirements. Bulk seat pricing available for teams of 5 or more.",
+    title: tr("Municipal Utilities", "Services publics municipaux"),
+    body: tr("Assign courses to your operators, track certification progress, and ensure your team meets regulatory requirements. Bulk seat pricing available for teams of 5 or more.", "Attribuez des cours à vos opérateurs, suivez leur progression vers la certification et assurez-vous que votre équipe respecte les exigences réglementaires. Prix de groupe offerts à partir de 5 licences."),
   },
   {
     icon: GraduationCap,
-    title: "Training Providers",
-    body: "Supplement your in-person or online training programs with Echelon's question banks and AI tutor. White-label and co-branded options available for established training organizations.",
+    title: tr("Training Providers", "Formateurs"),
+    body: tr("Supplement your in-person or online training programs with Echelon's question banks and AI tutor. White-label and co-branded options available for established training organizations.", "Complétez vos formations en classe ou en ligne avec les banques de questions et le tuteur IA d'Echelon. Options en marque blanche ou en coimage offertes aux organismes de formation établis."),
   },
   {
     icon: Landmark,
-    title: "Colleges & Universities",
-    body: "Integrate Echelon into environmental technology, civil engineering, or water resources programs. Student group pricing and curriculum alignment support available.",
+    title: tr("Colleges & Universities", "Cégeps, collèges et universités"),
+    body: tr("Integrate Echelon into environmental technology, civil engineering, or water resources programs. Student group pricing and curriculum alignment support available.", "Intégrez Echelon aux programmes de technologie de l'environnement, de génie civil ou de gestion de l'eau. Prix de groupe pour étudiants et soutien à l'arrimage aux programmes offerts."),
   },
   {
     icon: Handshake,
-    title: "Industry Associations",
-    body: "Partner with Echelon to offer discounted access to your members. Our content is independently developed and aligned to published certification outlines across Ontario, BC, Alberta, Saskatchewan, and Manitoba.",
+    title: tr("Industry Associations", "Associations professionnelles"),
+    body: tr("Partner with Echelon to offer discounted access to your members. Our content is independently developed and aligned to published certification outlines across Ontario, Quebec, BC, Alberta, Saskatchewan, and Manitoba.", "Associez-vous à Echelon pour offrir un accès à prix réduit à vos membres. Notre contenu est élaboré de façon indépendante et aligné sur les plans de certification publiés au Québec, en Ontario, en Colombie-Britannique, en Alberta, en Saskatchewan et au Manitoba."),
   },
 ];
 
-const BENEFITS = [
+const benefits = () => [
   // Verified against the authoritative learner-visible bank count on 2026-10-30.
-  { stat: "24,100+", label: "Practice questions across the course catalogue" },
-  { stat: "5", label: "Provinces supported (ON, BC, AB, SK, MB)" },
-  { stat: "4", label: "WPI streams (Water, Wastewater, Distribution, Collection)" },
-  { stat: "AI", label: "Tutor with confidence scoring and pattern detection" },
+  { stat: "24,100+", label: tr("Practice questions across the course catalogue", "Questions de pratique dans l'ensemble du catalogue") },
+  { stat: "6", label: tr("Provinces supported (ON, QC, BC, AB, SK, MB)", "Provinces couvertes (ON, QC, C.-B., AB, SK, MB)") },
+  { stat: "4", label: tr("WPI streams (Water, Wastewater, Distribution, Collection)", "Volets WPI (eau potable, eaux usées, distribution, collecte)") },
+  { stat: tr("AI", "IA"), label: tr("Tutor with confidence scoring and pattern detection", "Tuteur qui mesure la confiance et repère les tendances") },
 ];
 
 export default function Partnerships() {
+  const t = useT();
   usePageMeta({
-    title: "Partnerships — Echelon Institute | Utility & Institutional Partners",
-    description: "Partner with Echelon Institute to provide AI-powered water and wastewater operator exam prep to your team, students, or members. Bulk pricing, white-label, and curriculum integration available.",
+    title: t("Partnerships — Echelon Institute | Utility & Institutional Partners", "Partenariats — Echelon Institute | Services publics et établissements"),
+    description: t("Partner with Echelon Institute to provide AI-powered water and wastewater operator exam prep to your team, students, or members. Bulk pricing, white-label, and curriculum integration available.", "Associez-vous à Echelon Institute pour offrir à votre équipe, à vos étudiants ou à vos membres une préparation aux examens d'opérateur appuyée par l'IA. Prix de groupe, marque blanche et intégration aux programmes offerts."),
   });
+  const PARTNER_TYPES = partnerTypes();
+  const BENEFITS = benefits();
 
   const { isAuthenticated } = useAuth({ lazy: true });
   const [form, setForm] = useState({ name: "", org: "", email: "", type: "", message: "" });
@@ -75,7 +80,7 @@ export default function Partnerships() {
     } catch (error) {
       const invalidInput = (error as { data?: { code?: string } }).data?.code === "BAD_REQUEST";
       if (invalidInput) inquiryRef.current = null;
-      setSubmitError(invalidInput ? "Please check your form fields. Name, organization and a message of at least 10 characters are required." : "We could not confirm that your inquiry was saved. Retry safely below; your original form has been kept.");
+      setSubmitError(invalidInput ? tr("Please check your form fields. Name, organization and a message of at least 10 characters are required.", "Vérifiez les champs du formulaire. Le nom, l'organisation et un message d'au moins 10 caractères sont requis.") : tr("We could not confirm that your inquiry was saved. Retry safely below; your original form has been kept.", "Nous n'avons pas pu confirmer l'enregistrement de votre demande. Vous pouvez réessayer sans risque ci-dessous; votre formulaire a été conservé."));
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
@@ -106,7 +111,7 @@ export default function Partnerships() {
             textTransform: "uppercase" as const,
             marginBottom: 24,
           }}>
-            Partnerships
+            {t("Partnerships", "Partenariats")}
           </div>
           <h1 style={{
             fontSize: "clamp(28px, 5vw, 44px)",
@@ -116,7 +121,7 @@ export default function Partnerships() {
             lineHeight: 1.15,
             letterSpacing: "-0.02em",
           }}>
-            Train Your Team.<br />Meet Your Compliance Goals.
+            {t("Train Your Team.", "Formez votre équipe.")}<br />{t("Meet Your Compliance Goals.", "Atteignez vos objectifs de conformité.")}
           </h1>
           <p style={{
             fontSize: 17,
@@ -125,7 +130,7 @@ export default function Partnerships() {
             margin: "0 auto 36px",
             maxWidth: 560,
           }}>
-            Echelon Institute partners with utilities, training providers, colleges, and industry associations to deliver AI-powered exam prep at scale.
+            {t("Echelon Institute partners with utilities, training providers, colleges, and industry associations to deliver AI-powered exam prep at scale.", "Echelon Institute collabore avec des services publics, des formateurs, des établissements d'enseignement et des associations professionnelles pour offrir à grande échelle une préparation aux examens appuyée par l'IA.")}
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" as const }}>
             <a href="/teams" style={{
@@ -138,7 +143,7 @@ export default function Partnerships() {
               textDecoration: "none",
               display: "inline-block",
             }}>
-              View Team Pricing
+              {t("View Team Pricing", "Voir les prix pour équipes")}
             </a>
             <a href="#contact" style={{
               background: "rgba(255,255,255,0.1)",
@@ -151,7 +156,7 @@ export default function Partnerships() {
               border: "1px solid rgba(255,255,255,0.2)",
               display: "inline-block",
             }}>
-              Contact Us
+              {t("Contact Us", "Nous joindre")}
             </a>
           </div>
         </div>
@@ -183,10 +188,10 @@ export default function Partnerships() {
       {/* Partner types */}
       <section style={{ padding: "72px 24px", maxWidth: 960, margin: "0 auto" }}>
         <h2 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: "0 0 12px", letterSpacing: "-0.01em" }}>
-          Who We Work With
+          {t("Who We Work With", "Avec qui nous travaillons")}
         </h2>
         <p style={{ fontSize: 15, color: "#64748B", margin: "0 0 40px", lineHeight: 1.7 }}>
-          We work with organizations across the water sector to make certification prep accessible and effective.
+          {t("We work with organizations across the water sector to make certification prep accessible and effective.", "Nous travaillons avec des organisations de tout le secteur de l'eau pour rendre la préparation à la certification accessible et efficace.")}
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 20 }}>
           {PARTNER_TYPES.map((p) => (
@@ -209,19 +214,19 @@ export default function Partnerships() {
       <section style={{ background: "#0F172A", padding: "72px 24px" }}>
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: "#fff", margin: "0 0 12px", letterSpacing: "-0.01em" }}>
-            What Partners Get
+            {t("What Partners Get", "Ce que nos partenaires obtiennent")}
           </h2>
           <p style={{ fontSize: 15, color: "rgba(255,255,255,0.55)", margin: "0 0 40px", lineHeight: 1.7 }}>
-            Every partnership includes access to the full Echelon platform with dedicated support.
+            {t("Every partnership includes access to the full Echelon platform with dedicated support.", "Chaque partenariat comprend l'accès à toute la plateforme Echelon et un soutien dédié.")}
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
             {[
-              { icon: BarChart3, title: "Team Dashboard", body: "Assign courses, track completion rates, and monitor certification readiness across your entire team." },
-              { icon: CircleDollarSign, title: "Bulk Seat Pricing", body: "Significant discounts for teams of 5 or more. Custom pricing for large utilities and training organizations." },
-              { icon: Target, title: "Content Alignment", body: "We align course content to your provincial regulatory framework and exam body requirements." },
-              { icon: Handshake, title: "Dedicated Support", body: "A dedicated account manager for onboarding, training, and ongoing support throughout your partnership." },
-              { icon: ClipboardList, title: "Compliance Reporting", body: "Export operator progress reports for regulatory audits and internal compliance documentation." },
-              { icon: Wrench, title: "Custom Integration", body: "API access and LMS integration available for established training providers and educational institutions." },
+              { icon: BarChart3, title: t("Team Dashboard", "Tableau de bord d'équipe"), body: t("Assign courses, track completion rates, and monitor certification readiness across your entire team.", "Attribuez des cours, suivez les taux d'achèvement et surveillez la préparation à la certification de toute votre équipe.") },
+              { icon: CircleDollarSign, title: t("Bulk Seat Pricing", "Prix de groupe"), body: t("Significant discounts for teams of 5 or more. Custom pricing for large utilities and training organizations.", "Rabais importants à partir de 5 licences. Prix sur mesure pour les grands services publics et les organismes de formation.") },
+              { icon: Target, title: t("Content Alignment", "Contenu aligné"), body: t("We align course content to your provincial regulatory framework and exam body requirements.", "Nous alignons le contenu des cours sur le cadre réglementaire de votre province et les exigences de l'organisme d'examen.") },
+              { icon: Handshake, title: t("Dedicated Support", "Soutien dédié"), body: t("A dedicated account manager for onboarding, training, and ongoing support throughout your partnership.", "Un gestionnaire de compte dédié pour l'intégration, la formation et le soutien tout au long du partenariat.") },
+              { icon: ClipboardList, title: t("Compliance Reporting", "Rapports de conformité"), body: t("Export operator progress reports for regulatory audits and internal compliance documentation.", "Exportez des rapports de progression des opérateurs pour les audits réglementaires et la documentation interne.") },
+              { icon: Wrench, title: t("Custom Integration", "Intégration sur mesure"), body: t("API access and LMS integration available for established training providers and educational institutions.", "Accès API et intégration à votre plateforme d'apprentissage offerts aux formateurs établis et aux établissements d'enseignement.") },
             ].map((item) => (
               <div key={item.title} style={{
                 background: "rgba(255,255,255,0.05)",
@@ -241,10 +246,10 @@ export default function Partnerships() {
       {/* Contact form */}
       <section id="contact" style={{ padding: "72px 24px", maxWidth: 640, margin: "0 auto" }}>
         <h2 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: "0 0 12px", letterSpacing: "-0.01em" }}>
-          Get in Touch
+          {t("Get in Touch", "Écrivez-nous")}
         </h2>
         <p style={{ fontSize: 15, color: "#64748B", margin: "0 0 36px", lineHeight: 1.7 }}>
-          Tell us about your organization and what you are looking for. We will respond within one business day.
+          {t("Tell us about your organization and what you are looking for. We will respond within one business day.", "Parlez-nous de votre organisation et de vos besoins. Nous répondons en un jour ouvrable.")}
         </p>
 
         {submitted ? (
@@ -256,9 +261,9 @@ export default function Partnerships() {
             textAlign: "center",
           }}>
             <div style={{ fontSize: 40, marginBottom: 16 }}><CircleCheck size={28} color="#1757B8" aria-hidden="true" /></div>
-            <div style={{ fontSize: 18, fontWeight: 700, color: "#15803D", marginBottom: 8 }}>Inquiry received</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: "#15803D", marginBottom: 8 }}>{t("Inquiry received", "Demande reçue")}</div>
             <p style={{ fontSize: 14, color: "#166534", margin: 0 }}>
-              Your inquiry has been saved for follow-up. No email application is required. Our team will review your organization and partnership request.
+              {t("Your inquiry has been saved for follow-up. No email application is required. Our team will review your organization and partnership request.", "Votre demande a été enregistrée pour suivi. Aucun courriel supplémentaire n'est nécessaire. Notre équipe examinera votre organisation et votre demande de partenariat.")}
             </p>
           </div>
         ) : (
@@ -270,7 +275,7 @@ export default function Partnerships() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
               <div>
                 <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
-                  Your Name *
+                  {t("Your Name *", "Votre nom *")}
                 </label>
                 <input
                   required
@@ -279,7 +284,7 @@ export default function Partnerships() {
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Jane Smith"
+                  placeholder={t("Jane Smith", "Marie Tremblay")}
                   style={{
                     width: "100%", padding: "10px 14px", borderRadius: 8,
                     border: "1px solid #D1D5DB", fontSize: 14, outline: "none",
@@ -289,7 +294,7 @@ export default function Partnerships() {
               </div>
               <div>
                 <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
-                  Organization *
+                  {t("Organization *", "Organisation *")}
                 </label>
                 <input
                   required
@@ -298,7 +303,7 @@ export default function Partnerships() {
                   type="text"
                   value={form.org}
                   onChange={(e) => setForm({ ...form, org: e.target.value })}
-                  placeholder="Example Municipal Utility"
+                  placeholder={t("Example Municipal Utility", "Service public municipal (exemple)")}
                   style={{
                     width: "100%", padding: "10px 14px", borderRadius: 8,
                     border: "1px solid #D1D5DB", fontSize: 14, outline: "none",
@@ -309,7 +314,7 @@ export default function Partnerships() {
             </div>
             <div>
               <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
-                Work Email *
+                {t("Work Email *", "Courriel professionnel *")}
               </label>
               <input
                 required
@@ -318,7 +323,7 @@ export default function Partnerships() {
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="your work email"
+                placeholder={t("your work email", "votre courriel professionnel")}
                 style={{
                   width: "100%", padding: "10px 14px", borderRadius: 8,
                   border: "1px solid #D1D5DB", fontSize: 14, outline: "none",
@@ -328,7 +333,7 @@ export default function Partnerships() {
             </div>
             <div>
               <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
-                Partnership Type
+                {t("Partnership Type", "Type de partenariat")}
               </label>
               <select
                 disabled={submitting || !!inquiryRef.current}
@@ -340,17 +345,17 @@ export default function Partnerships() {
                   background: "#fff", boxSizing: "border-box" as const,
                 }}
               >
-                <option value="">Select a type…</option>
-                <option value="Municipal Utility">Municipal Utility</option>
-                <option value="Training Provider">Training Provider</option>
-                <option value="College or University">College or University</option>
-                <option value="Industry Association">Industry Association</option>
-                <option value="Other">Other</option>
+                <option value="">{t("Select a type…", "Choisir un type…")}</option>
+                <option value="Municipal Utility">{t("Municipal Utility", "Service public municipal")}</option>
+                <option value="Training Provider">{t("Training Provider", "Formateur")}</option>
+                <option value="College or University">{t("College or University", "Cégep, collège ou université")}</option>
+                <option value="Industry Association">{t("Industry Association", "Association professionnelle")}</option>
+                <option value="Other">{t("Other", "Autre")}</option>
               </select>
             </div>
             <div>
               <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
-                Message *
+                {t("Message *", "Message *")}
               </label>
               <textarea
                 required
@@ -359,7 +364,7 @@ export default function Partnerships() {
                 disabled={submitting || !!inquiryRef.current}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Tell us about your team size, certification goals, and what you are looking for in a partnership…"
+                placeholder={t("Tell us about your team size, certification goals, and what you are looking for in a partnership…", "Parlez-nous de la taille de votre équipe, de vos objectifs de certification et de ce que vous attendez d'un partenariat…")}
                 rows={5}
                 style={{
                   width: "100%", padding: "10px 14px", borderRadius: 8,
@@ -383,10 +388,10 @@ export default function Partnerships() {
                 opacity: submitting ? 0.7 : 1,
               }}
             >
-              {submitting ? "Saving…" : submitError ? "Retry inquiry" : "Send Partnership Inquiry"}
+              {submitting ? t("Saving…", "Enregistrement…") : submitError ? t("Retry inquiry", "Réessayer") : t("Send Partnership Inquiry", "Envoyer la demande de partenariat")}
             </button>
             <p className="partnerships-contact-caption" style={{ fontSize: 12, color: "#9CA3AF", margin: 0, textAlign: "center" as const }}>
-              Or email us directly at{" "}
+              {t("Or email us directly at", "Ou écrivez-nous directement à")}{" "}
               <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8" }}>abello@echeloninstitute.ca</a>
             </p>
           </form>

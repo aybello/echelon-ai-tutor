@@ -17,6 +17,8 @@ import {
   teamRegionExamFamily,
 } from "@shared/teamPricing";
 import { isNovaScotiaCourseSupported } from "@shared/novaScotiaPreparation";
+import { useT, tr, currentSiteLanguage } from "@/lib/siteLanguage";
+import { frLabel } from "@/lib/frenchLabels";
 
 interface FlexItem {
   courseKey: string;
@@ -97,7 +99,7 @@ function getItemPrice(province: CanadianTeamRegion, band: CourseOption["band"], 
 }
 
 function formatCAD(cents: number): string {
-  return new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
+  return new Intl.NumberFormat(currentSiteLanguage() === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
 }
 
 const MAX_ROWS = 20;
@@ -145,6 +147,7 @@ function QueryFailure({ label, retry }: { label: string; retry: () => void }) {
 
 export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChange }: { initialRegion?: CanadianTeamRegion; onCheckoutBusyChange?: (busy: boolean) => void } = {}) {
   const queryClient = useQueryClient();
+  const t = useT();
   const [province, setProvince] = useState<CanadianTeamRegion>(initialRegion);
   const [organizationName, setOrganizationName] = useState("");
   const [billingEmail, setBillingEmail] = useState("");
@@ -369,10 +372,10 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const handleSubmit = async () => {
     const revision = renderedRevision;
     if (scope.current.revision !== revision || !ready || submitting.current || createOrder.isPending || createOrder.isSuccess) return;
-    if (organizationName.trim().length < 2) return toast.error("Enter your organization name (at least two characters).");
-    if (!billingEmail.trim() || !billingEmail.includes("@")) return toast.error("Enter a valid billing email.");
+    if (organizationName.trim().length < 2) return toast.error(tr("Enter your organization name (at least two characters).", "Entrez le nom de votre organisation (au moins deux caractères)."));
+    if (!billingEmail.trim() || !billingEmail.includes("@")) return toast.error(tr("Enter a valid billing email.", "Entrez un courriel de facturation valide."));
     const manager = signedInEmail || (sameEmail ? billingEmail : managerEmail);
-    if (!manager.trim() || !manager.includes("@")) return toast.error("Enter a valid manager email.");
+    if (!manager.trim() || !manager.includes("@")) return toast.error(tr("Enter a valid manager email.", "Entrez un courriel de gestionnaire valide."));
     const token = ++attempt.current;
     const active = () => mounted.current && attempt.current === token;
     submitting.current = true;
@@ -443,8 +446,8 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   return (
     <Card className="teams-redesign__flex-order border-0 bg-white shadow-lg">
       <CardHeader>
-        <CardTitle className="text-xl text-gray-900">Build a Teams Flex order</CardTitle>
-        <p className="text-sm text-gray-500">Buy named, course-specific licences for 3 or 6 months. You can combine both terms in one order, and add more seats later as your team grows.</p>
+        <CardTitle className="text-xl text-gray-900">{t("Build a Teams Flex order", "Préparer une commande Équipes Flex")}</CardTitle>
+        <p className="text-sm text-gray-500">{t("Buy named, course-specific licences for 3 or 6 months. You can combine both terms in one order, and add more seats later as your team grows.", "Achetez des licences nominatives par cours, pour 3 ou 6 mois. Vous pouvez combiner les deux durées dans une même commande et ajouter des licences plus tard, à mesure que votre équipe grandit.")}</p>
       </CardHeader>
       <CardContent>
         {identity.isError && <QueryFailure label="Could not verify your checkout identity." retry={() => void identity.refetch()} />}
@@ -453,67 +456,67 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       <fieldset disabled={outcomeUnknown || checking || createOrder.isPending || createOrder.isSuccess} className="min-w-0 space-y-5">
         {availability.isError && <QueryFailure label="Could not load released course availability." retry={() => void availability.refetch()} />}
         <div className="space-y-1.5">
-          <Label htmlFor="flex-organization-name" className="font-medium text-gray-700">Organization name</Label>
-          <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => { setAcknowledged(null); setOrganizationName(event.target.value); }} placeholder="City or organization" maxLength={200} />
-          <p id="flex-organization-name-hint" className="text-xs text-gray-400">For a new organization this name appears after payment. Adding licences to an existing team does not rename it.</p>
+          <Label htmlFor="flex-organization-name" className="font-medium text-gray-700">{t("Organization name", "Nom de l'organisation")}</Label>
+          <Input id="flex-organization-name" aria-describedby="flex-organization-name-hint" value={organizationName} onChange={(event) => { setAcknowledged(null); setOrganizationName(event.target.value); }} placeholder={t("City or organization", "Ville ou organisation")} maxLength={200} />
+          <p id="flex-organization-name-hint" className="text-xs text-gray-400">{t("For a new organization this name appears after payment. Adding licences to an existing team does not rename it.", "Pour une nouvelle organisation, ce nom s'affiche après le paiement. Ajouter des licences à une équipe existante ne la renomme pas.")}</p>
           {identityReady && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && selectedOrg && <p className="text-sm text-gray-700">Licences will be added to {selectedOrg.name}.</p>}
           {identityReady && !!signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && needsSelection && !managed.length && <div><p role="alert" className="text-sm text-red-700">The selected recipient is no longer available. There are no managed organizations to choose from.</p><Button type="button" variant="outline" onClick={() => { setAcknowledged(null); setSelection({ email: signedInEmail, id: "new" }); }}>Start a new organization order</Button></div>}
-          {identityReady && !!signedInEmail && (managed.length > 1 || (managed.length === 1 && needsSelection)) && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">Existing organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder="Choose the team receiving licences" /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
+          {identityReady && !!signedInEmail && (managed.length > 1 || (managed.length === 1 && needsSelection)) && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">{t("Existing organization", "Organisation existante")}</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder={t("Choose the team receiving licences", "Choisissez l'équipe qui recevra les licences")} /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
           {coverageRead.failed && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={ownersRead.retry} />}
           {coverageEnabled && (coverage.isError || coverageMismatch) && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={() => { void organizations.refetch(); void coverage.refetch(); }} />}
           {coverageEnabled && !coverageReady && !coverage.isError && !coverageMismatch && <p role="status" className="text-sm text-gray-500">Checking Annual coverage…</p>}
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="flex-region" className="font-medium text-gray-700">Province or region</Label>
+          <Label htmlFor="flex-region" className="font-medium text-gray-700">{t("Province or region", "Province ou région")}</Label>
           <Select value={province} onValueChange={(value) => { if (!isCanadianTeamRegion(value)) return; setAcknowledged(null); setProvince(value); setItems([blankRow()]); }}>
             <SelectTrigger id="flex-region" aria-describedby="flex-region-hint" className="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
-              {CANADIAN_TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{TEAM_REGION_LABELS[teamRegion]}</SelectItem>)}
+              {CANADIAN_TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{frLabel(TEAM_REGION_LABELS[teamRegion])}</SelectItem>)}
             </SelectContent>
           </Select>
-          <p id="flex-region-hint" className="text-xs text-gray-500">Changing the region clears the course selections in this order.</p>
+          <p id="flex-region-hint" className="text-xs text-gray-500">{t("Changing the region clears the course selections in this order.", "Changer de région efface les cours choisis dans cette commande.")}</p>
           {regionMismatch && <p role="alert" className="text-sm text-red-700">Choose the region of the selected organization.</p>}
-          {province === "nova-scotia" && <p className="text-xs leading-relaxed text-gray-500">Nova Scotia operators prepare with the shared WPI exam content. Distribution and collection are certified to Class III.</p>}
+          {province === "nova-scotia" && <p className="text-xs leading-relaxed text-gray-500">{t("Nova Scotia operators prepare with the shared WPI exam content. Distribution and collection are certified to Class III.", "Les opérateurs de la Nouvelle-Écosse se préparent avec le contenu commun des examens WPI. La distribution et la collecte sont certifiées jusqu'à la classe III.")}</p>}
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="flex-billing-email" className="font-medium text-gray-700">Billing email</Label>
-          <Input id="flex-billing-email" aria-describedby="flex-billing-email-hint" type="email" value={billingEmail} onChange={(event) => { setAcknowledged(null); setBillingEmail(event.target.value); }} placeholder="Where the invoice and receipt should go" />
-          <p id="flex-billing-email-hint" className="text-xs text-gray-400">Stripe sends the receipt and paid invoice to this address.</p>
+          <Label htmlFor="flex-billing-email" className="font-medium text-gray-700">{t("Billing email", "Courriel de facturation")}</Label>
+          <Input id="flex-billing-email" aria-describedby="flex-billing-email-hint" type="email" value={billingEmail} onChange={(event) => { setAcknowledged(null); setBillingEmail(event.target.value); }} placeholder={t("Where the invoice and receipt should go", "Où envoyer la facture et le reçu")} />
+          <p id="flex-billing-email-hint" className="text-xs text-gray-400">{t("Stripe sends the receipt and paid invoice to this address.", "Stripe envoie le reçu et la facture acquittée à cette adresse.")}</p>
         </div>
 
         <div className="space-y-1.5">
-          {!identityReady ? <p role="status" className="text-sm text-gray-500">{identity.isError ? "Checkout identity unavailable." : "Verifying checkout identity…"}</p> : signedInEmail ? <p className="text-sm text-gray-600">Manager: {signedInEmail}. Signed-in purchases remain managed by your verified account. Billing may use another email. To name a different manager, sign out and use guest procurement for a new organization; this form cannot transfer an existing team.</p> : <><label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
+          {!identityReady ? <p role="status" className="text-sm text-gray-500">{identity.isError ? "Checkout identity unavailable." : "Verifying checkout identity…"}</p> : signedInEmail ? <p className="text-sm text-gray-600">{t(`Manager: ${signedInEmail}. Signed-in purchases remain managed by your verified account. Billing may use another email. To name a different manager, sign out and use guest procurement for a new organization; this form cannot transfer an existing team.`, `Gestionnaire : ${signedInEmail}. Les achats faits en étant connecté restent gérés par votre compte vérifié. La facturation peut utiliser un autre courriel. Pour nommer un autre gestionnaire, déconnectez-vous et commandez comme invité pour une nouvelle organisation; ce formulaire ne peut pas transférer une équipe existante.`)}</p> : <><label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
             <input type="checkbox" checked={sameEmail} onChange={(event) => { setAcknowledged(null); setSameEmail(event.target.checked); }} className="rounded border-gray-300" />
-            Manager email is the same as billing email
+            {t("Manager email is the same as billing email", "Le courriel du gestionnaire est le même que celui de facturation")}
           </label>
-          {!sameEmail && <div className="mt-2"><Label htmlFor="flex-manager-email" className="font-medium text-gray-700">Manager email</Label><Input id="flex-manager-email" aria-describedby="flex-manager-email-hint" type="email" value={managerEmail} onChange={(event) => { setAcknowledged(null); setManagerEmail(event.target.value); }} placeholder="Who will assign licences to operators" className="mt-1" /><p id="flex-manager-email-hint" className="mt-1 text-xs text-gray-400">This person manages operator licences and the team dashboard.</p></div>}
+          {!sameEmail && <div className="mt-2"><Label htmlFor="flex-manager-email" className="font-medium text-gray-700">{t("Manager email", "Courriel du gestionnaire")}</Label><Input id="flex-manager-email" aria-describedby="flex-manager-email-hint" type="email" value={managerEmail} onChange={(event) => { setAcknowledged(null); setManagerEmail(event.target.value); }} placeholder={t("Who will assign licences to operators", "Personne qui attribuera les licences aux opérateurs")} className="mt-1" /><p id="flex-manager-email-hint" className="mt-1 text-xs text-gray-400">{t("This person manages operator licences and the team dashboard.", "Cette personne gère les licences des opérateurs et le tableau de bord de l'équipe.")}</p></div>}
           </>}
         </div>
 
         <div className="space-y-3">
-          <Label className="font-medium text-gray-700">Course licences</Label>
+          <Label className="font-medium text-gray-700">{t("Course licences", "Licences de cours")}</Label>
           {items.map((item, index) => {
             const row = eligible.find(candidate => candidate.item === item);
             return <div key={index} className="space-y-2 rounded-lg bg-gray-50 p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <Select value={item.courseKey} disabled={!availability.isSuccess} onValueChange={(value) => updateItem(index, "courseKey", value)}>
-                  <SelectTrigger aria-label={`Course for row ${index + 1}`} className="min-w-[200px] flex-1"><SelectValue placeholder={availability.isLoading ? "Checking courses…" : "Select a released course"} /></SelectTrigger>
-                  <SelectContent>{courses.map((option) => <SelectItem key={option.key} value={option.key}>{option.label}</SelectItem>)}</SelectContent>
+                  <SelectTrigger aria-label={t(`Course for row ${index + 1}`, `Cours, ligne ${index + 1}`)} className="min-w-[200px] flex-1"><SelectValue placeholder={availability.isLoading ? "Checking courses…" : "Select a released course"} /></SelectTrigger>
+                  <SelectContent>{courses.map((option) => <SelectItem key={option.key} value={option.key}>{frLabel(option.label)}</SelectItem>)}</SelectContent>
                 </Select>
                 <Select value={String(item.termMonths)} onValueChange={(value) => { if (value === "3" || value === "6") updateItem(index, "termMonths", value === "3" ? 3 : 6); }}>
-                  <SelectTrigger aria-label={`Term for row ${index + 1}`} className="w-28"><SelectValue /></SelectTrigger>
-                  <SelectContent><SelectItem value="3">3 months</SelectItem><SelectItem value="6">6 months</SelectItem></SelectContent>
+                  <SelectTrigger aria-label={t(`Term for row ${index + 1}`, `Durée, ligne ${index + 1}`)} className="w-28"><SelectValue /></SelectTrigger>
+                  <SelectContent><SelectItem value="3">{t("3 months", "3 mois")}</SelectItem><SelectItem value="6">{t("6 months", "6 mois")}</SelectItem></SelectContent>
                 </Select>
-                <Input aria-label={`Quantity for row ${index + 1}`} type="number" min={1} max={MAX_QUANTITY} step={1} className="w-16 text-center" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(event.target.valueAsNumber) || 1)))} />
-                {items.length > 1 && <Button aria-label={`Remove course row ${index + 1}`} variant="ghost" size="sm" className="teams-flex-remove h-8 px-2 text-red-500" onClick={() => removeItem(index)}>Remove</Button>}
+                <Input aria-label={t(`Quantity for row ${index + 1}`, `Quantité, ligne ${index + 1}`)} type="number" min={1} max={MAX_QUANTITY} step={1} className="w-16 text-center" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(event.target.valueAsNumber) || 1)))} />
+                {items.length > 1 && <Button aria-label={t(`Remove course row ${index + 1}`, `Retirer la ligne ${index + 1}`)} variant="ghost" size="sm" className="teams-flex-remove h-8 px-2 text-red-500" onClick={() => removeItem(index)}>{t("Remove", "Retirer")}</Button>}
               </div>
               {row && <div className="flex justify-between px-1 text-xs text-gray-500"><span>{formatCAD(row.unitPrice)} × {item.quantity}</span><span className="font-medium text-gray-700">{formatCAD(row.unitPrice * item.quantity)}</span></div>}
               {!row && item.courseKey && availability.isSuccess && <p className="text-xs text-red-700">Choose a released course for this region or remove this row.</p>}
             </div>;
           })}
-          <Button variant="outline" size="sm" disabled={items.length >= MAX_ROWS} onClick={addItem} className="text-xs">Add another course or term</Button>
+          <Button variant="outline" size="sm" disabled={items.length >= MAX_ROWS} onClick={addItem} className="text-xs">{t("Add another course or term", "Ajouter un autre cours ou une autre durée")}</Button>
         </div>
 
         {coverageReady && overlap.length > 0 && <div className="space-y-2 text-sm text-gray-700">
@@ -522,16 +525,16 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
           <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" checked={overlapAcknowledged} onChange={event => setAcknowledged(event.target.checked ? fingerprint : null)} />I understand these courses match the recorded Annual tier and want separate Flex licences.</label>
         </div>}
         <div className="space-y-2 border-t pt-4">
-          <div className="flex justify-between text-sm"><span className="text-gray-600">Subtotal ({totalLicences} licence{totalLicences === 1 ? "" : "s"})</span><span className="font-medium">{formatCAD(subtotal)}</span></div>
-          {discount > 0 && <div className="flex justify-between text-sm text-green-700"><span>Graduated order discount ({(discount * 100).toFixed(1)}% effective)</span><span className="font-medium">−{formatCAD(discountAmount)}</span></div>}
-          <div className="flex justify-between border-t pt-2 text-base font-bold"><span>Total before tax</span><span>{formatCAD(total)}</span></div>
-          {discount > 0 && <p className="text-right text-xs text-green-600">You save {formatCAD(discountAmount)} through volume pricing.</p>}
+          <div className="flex justify-between text-sm"><span className="text-gray-600">{t(`Subtotal (${totalLicences} licence${totalLicences === 1 ? "" : "s"})`, `Sous-total (${totalLicences} licence${totalLicences === 1 ? "" : "s"})`)}</span><span className="font-medium">{formatCAD(subtotal)}</span></div>
+          {discount > 0 && <div className="flex justify-between text-sm text-green-700"><span>{t(`Graduated order discount (${(discount * 100).toFixed(1)}% effective)`, `Rabais dégressif sur la commande (${(discount * 100).toFixed(1).replace(".", ",")} % effectif)`)}</span><span className="font-medium">−{formatCAD(discountAmount)}</span></div>}
+          <div className="flex justify-between border-t pt-2 text-base font-bold"><span>{t("Total before tax", "Total avant taxes")}</span><span>{formatCAD(total)}</span></div>
+          {discount > 0 && <p className="text-right text-xs text-green-600">{t(`You save ${formatCAD(discountAmount)} through volume pricing.`, `Vous économisez ${formatCAD(discountAmount)} grâce aux prix selon le volume.`)}</p>}
         </div>
 
         <Button className="teams-checkout-button w-full bg-gradient-to-r from-blue-600 to-blue-500 py-3 font-semibold text-white" onClick={handleSubmit} disabled={!ready || checking || createOrder.isPending || createOrder.isSuccess}>
-          {checking || createOrder.isPending ? "Creating secure checkout…" : `Proceed to secure checkout — ${formatCAD(total)}`}
+          {checking || createOrder.isPending ? t("Creating secure checkout…", "Création du paiement sécurisé…") : t(`Proceed to secure checkout — ${formatCAD(total)}`, `Passer au paiement sécurisé — ${formatCAD(total)}`)}
         </Button>
-        <p className="text-center text-xs text-gray-400">Unused licences can be reassigned. Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.</p>
+        <p className="text-center text-xs text-gray-400">{t("Unused licences can be reassigned. Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.", "Les licences inutilisées peuvent être réattribuées. Activez chaque laissez-passer dans les 12 mois suivant le paiement. La période d'étude de 3 ou 6 mois commence à l'activation.")}</p>
       </fieldset>
       {checking && !writing.current && !createOrder.isPending && !createOrder.isSuccess && <Button type="button" variant="outline" onClick={() => {
         if (!submitting.current || writing.current) return;

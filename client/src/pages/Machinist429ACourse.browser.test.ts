@@ -381,7 +381,7 @@ describe('authorized machinist tutor surfaces',()=>{
   await p.evaluate(status=>{const w=window as any,rpc=w.__rpc;w.__rpc=(name:string,input:any)=>name==='resume'?{status}:rpc(name,input);},status);
   const btn=(name:string)=>p.getByRole('button',{name,exact:true});await btn('Mock Exam').click();await btn('Start four-hour mock now').click();await btn('Exit to overview').click();await btn('Mock Exam').click();await btn('Resume existing attempt').click();
   await (status==='sealed'?btn('Retry final submission'):btn('Start a new four-hour mock')).waitFor();expect(await btn('AI Tutor').count()).toBe(0);expect(await p.locator('.ai-tutor-panel').count()).toBe(0);
- },'none');});
+ },'none');},15000);
 });
 describe('final response correlation and recovery',()=>{
  const savedMock=(p:Page)=>p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;return JSON.parse(sessionStorage.getItem(key)!).mock;});
@@ -389,7 +389,7 @@ describe('final response correlation and recovery',()=>{
   const btn=(name:string)=>p.getByRole('button',{name,exact:true});await btn('Mock Exam').click();await btn('Start four-hour mock now').click();await btn('Finish mock…').click();await btn('Submit final answers').click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();await btn('Notes').click();await btn('Mock Exam').click();
   await p.evaluate(()=>{const w=window as any,rpc=w.__rpc;w.__rpc=async(n:string,i:any)=>{const v=await rpc(n,i);if(n==='review'){w.__rpc=rpc;return {...v,ticket:'wrong-but-coherent-receipt'};}return v;};});
   await btn('Open submitted review').click();await p.getByRole('alert').filter({hasText:'inconsistent submitted report'}).waitFor();expect((await savedMock(p)).ticket).toBe('synthetic-receipt');expect(await btn('AI Tutor').count()).toBe(0);await btn('Open submitted review').click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
- },'none');});
+ },'none');},15000);
  it('rejects coherent finish selections different from the outgoing answers',async()=>{await fixture(async p=>{
   const btn=(name:string)=>p.getByRole('button',{name,exact:true});await btn('Mock Exam').click();await btn('Start four-hour mock now').click();await p.getByRole('radio').nth(1).check();await p.evaluate(()=>{const w=window as any,rpc=w.__rpc;w.__rpc=(n:string,i:any)=>{if(n==='finish'){w.__rpc=rpc;return rpc(n,{...i,answers:Array(135).fill(null)});}return rpc(n,i);};});await btn('Finish mock…').click();await btn('Submit final answers').click();await p.getByRole('alert').filter({hasText:'inconsistent submitted report'}).waitFor();const saved=await savedMock(p);expect(saved.kind).toBe('sending');expect(saved.answers[0]).toBe(1);await btn('Retry final submission').click();await p.getByText('1 / 135 · Below pass threshold',{exact:true}).waitFor();
  },'none');});

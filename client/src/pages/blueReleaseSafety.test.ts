@@ -10,8 +10,8 @@ describe("blue redesign purchase and accessibility safeguards", () => {
     expect(flex).toMatch(/className="teams-checkout-button[^"\n]*"\s+onClick=\{handleSubmit\}/);
     expect(css).toMatch(/\.teams-checkout-button[\s\S]*?background:\s*var\(--teams-teal\)\s*!important/);
     for (const name of ["flex-organization-name", "flex-billing-email"]) expect(flex).toContain(name);
-    expect(flex).toContain('aria-label={`Course for row ${index + 1}`}');
-    expect(flex).toContain('aria-label={`Quantity for row ${index + 1}`}');
+    expect(flex).toContain('aria-label={t(`Course for row ${index + 1}`, `Cours, ligne ${index + 1}`)}');
+    expect(flex).toContain('aria-label={t(`Quantity for row ${index + 1}`, `Quantité, ligne ${index + 1}`)}');
   });
   it("gives U.S. pricing disclosure and navigation a stable readable section", () => {
     const page = read("client/src/pages/USLanding.tsx");
