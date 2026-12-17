@@ -32,9 +32,9 @@ async function mockStudy(page: Page, steps: unknown) {
 }
 
 const cases: { name: string; steps: unknown; labels: string[]; bodies: string[]; omitted?: string }[] = [
-  { name: "canonical", steps: [{ l: "Identify", c: identify }, { l: "Calculate", c: formula }], labels: ["IDENTIFY", "CALCULATE"], bodies: [identify, formula] },
-  { name: "legacy beta q20 aliases", steps: [{ label: "Identify", content: identify }, { label: "Calculate", content: formula }], labels: ["IDENTIFY", "CALCULATE"], bodies: [identify, formula] },
-  { name: "malformed objects mixed with valid steps", steps: [null, 42, "invalid", {}, { l: {}, c: { unsafe: "value" } }, { label: "Calculate", content: formula }], labels: ["CALCULATE"], bodies: [formula] },
+  { name: "canonical", steps: [{ l: "Identify", c: identify }, { l: "Calculate", c: formula }], labels: ["Identify", "Calculate"], bodies: [identify, formula] },
+  { name: "legacy beta q20 aliases", steps: [{ label: "Identify", content: identify }, { label: "Calculate", content: formula }], labels: ["Identify", "Calculate"], bodies: [identify, formula] },
+  { name: "mixed plain-string and object steps with malformed entries", steps: [null, 42, identify, {}, { l: {}, c: { unsafe: "value" } }, { label: "Calculate", content: formula }], labels: ["Calculate"], bodies: [identify, formula] },
   { name: "missing fields", steps: [{ l: "Bodyless entry" }, { label: "Empty body", content: "" }, { content: formula }], labels: [], bodies: [formula], omitted: "Bodyless entry" },
   { name: "entirely unusable steps", steps: [null, {}, { label: "Bodyless entry" }, { l: 3, c: {} }], labels: [], bodies: [], omitted: "Bodyless entry" },
 ];
@@ -55,11 +55,13 @@ for (const fixture of cases) {
     await expect(page.getByRole("button", { name: "Hide worked solution", exact: true })).toBeVisible();
     await expect(page.getByTestId("practice-question")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Something went wrong", exact: true })).toHaveCount(0);
-    const bodies = page.locator('div[style*="JetBrains Mono"]');
+    const bodies = page.locator(".practice-solution-body");
     await expect(bodies).toHaveText(fixture.bodies);
     for (let i = 0; i < fixture.bodies.length; i++) await expect(bodies.nth(i)).toBeVisible();
-    for (const label of fixture.labels) await expect(page.getByText(label, { exact: true })).toBeVisible();
-    if (fixture.omitted) await expect(page.getByText(fixture.omitted.toUpperCase(), { exact: true })).toHaveCount(0);
+    const labels = page.locator(".practice-solution-label");
+    await expect(labels).toHaveText(fixture.labels);
+    for (let i = 0; i < fixture.labels.length; i++) await expect(labels.nth(i)).toBeVisible();
+    if (fixture.omitted) await expect(page.getByText(fixture.omitted, { exact: true })).toHaveCount(0);
     const fallback = page.getByText("Worked solution steps are unavailable for this question.", { exact: true });
     if (fixture.bodies.length === 0) await expect(fallback).toBeVisible();
     else await expect(fallback).toHaveCount(0);
