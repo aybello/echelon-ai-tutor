@@ -29,11 +29,11 @@ beforeAll(async () => {
         const run=async()=>{
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
-          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='teamFlex.createOrder'&&f.deferOrder)await new Promise(resolve=>{window.__releaseOrder=()=>resolve();});if(op.path==='teamFlex.createOrder'&&f.rejectOrder)throw TRPCClientError.from({error:{message:'Annual coverage has changed. Review coverage before checkout.',code:-32012,data:{code:'PRECONDITION_FAILED'}}});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:f.orderUrl||null,orderId:91};}
+          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='teamFlex.createOrder'&&f.deferOrder)await new Promise(resolve=>{window.__releaseOrder=()=>resolve();});if(op.path==='teamFlex.createOrder'&&f.lostOrderResponse){window.__completedOrders=(window.__completedOrders||0)+1;throw TRPCClientError.from(new Error('Synthetic response connection lost'));}if(op.path==='teamFlex.createOrder'&&f.unavailableOrder)throw TRPCClientError.from({error:{message:'Unknown or unavailable course: class1-water',code:-32600,data:{code:'BAD_REQUEST'}}});if(op.path==='teamFlex.createOrder'&&f.rejectOrder)throw TRPCClientError.from({error:{message:'Annual coverage has changed. Review coverage before checkout.',code:-32012,data:{code:'PRECONDITION_FAILED'}}});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:f.orderUrl||null,orderId:91};}
           if(op.path==='teamFlex.checkoutIdentity'){if(f.deferIdentity)await new Promise(resolve=>{window.__releaseIdentity=()=>resolve();});return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};}
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations'){if(op.input?.expectedManagerEmail&&op.input.expectedManagerEmail!==(f.signed?(f.email||'manager@echelon.test'):''))throw TRPCClientError.from({error:{message:'Checkout identity changed',code:-32001,data:{code:'UNAUTHORIZED'}}});const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
-          if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
+          if(op.path==='teamFlex.checkoutCoverage'){if(f.deferCoverage)await new Promise(resolve=>{window.__releaseCoverage=()=>resolve();});const id=op.input.orgId;if(!f.signed&&id)throw TRPCClientError.from({error:{message:'Sign in as the organization manager to add licences to an existing team.',code:-32001,data:{code:'UNAUTHORIZED'}}});return f.nullCoverage?null:f.signed?{orgId:id||7,province:'ontario',allowedCourseKeys:f.coverage||['oit']}:null;}
           if(op.path==='stripe.getCommercialAvailability')return{products:(f.products||['oit','class1-water']).map(key=>({key}))};
           return null;
         };let live=true;run().then(data=>{if(live){observer.next({result:{data}});observer.complete();}},e=>{if(live)observer.error(e)});return()=>{live=false};
@@ -565,6 +565,34 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.evaluate(()=>(window as any).__fixture.fail=null);await retry.click();
       const link=p.getByRole("link",{name:"Continue to secure checkout",exact:true});await link.waitFor();
       expect(await link.getAttribute("href")).toBe("https://checkout.echelon.test/session-a");expect(await writes(p)).toHaveLength(1);expect(await checkout(p).isDisabled()).toBe(true);
+    });
+  });
+
+  it("locks a dispatched order when its success response is lost", async () => {
+    await journey({lostOrderResponse:true},390,async p=>{
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>(window as any).__completedOrders===1);await p.waitForTimeout(150);
+      expect(await checkout(p).isDisabled()).toBe(true);await p.getByRole("alert").filter({hasText:/Do not submit again/}).waitFor();
+      await p.evaluate(()=>(window as any).__fixture.lostOrderResponse=false);await p.waitForTimeout(100);expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  it("refreshes released courses after the server rejects an unavailable order", async () => {
+    await journey({unavailableOrder:true},390,async p=>{
+      await details(p);await p.getByLabel("Quantity for row 1",{exact:true}).fill("9");await p.getByRole("button",{name:"Add another course or term"}).click();
+      await p.getByRole("combobox",{name:"Course for row 2",exact:true}).click();await p.getByRole("option",{name:"Class 1 Water Treatment",exact:true}).click();
+      await p.evaluate(()=>(window as any).__fixture.products=["oit"]);await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
+      await expect.poll(()=>p.getByText("Total before tax",{exact:true}).locator("..").innerText()).toContain("351.00");expect(await checkout(p).isDisabled()).toBe(true);
+      await p.getByText("Choose a released course for this region or remove this row.",{exact:true}).waitFor();expect(await writes(p)).toHaveLength(1);
+    });
+  });
+  it("withholds a completed order when coverage discovers sign-out before identity", async () => {
+    await journey({signed:true,coverage:[],deferOrder:true,orderUrl:"https://checkout.echelon.test/session-a"},390,async p=>{
+      const navigations:string[]=[];p.on("request",r=>{if(r.url().startsWith("https://checkout.echelon.test/"))navigations.push(r.url());});
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(async()=>{const w=window as any;w.__fixture.signed=false;w.__fixture.deferIdentity=true;await w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutCoverage"});w.__releaseOrder();});
+      await p.waitForTimeout(150);expect(navigations).toEqual([]);expect(await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).count()).toBe(0);expect(await p.getByText(/order #91/).count()).toBe(0);expect(await writes(p)).toHaveLength(1);
+      await p.waitForFunction(()=>!!(window as any).__releaseIdentity);
+      await p.evaluate(()=>{const w=window as any;w.__fixture.signed=true;w.__fixture.deferIdentity=false;w.__releaseIdentity();});
+      await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).waitFor();expect(await writes(p)).toHaveLength(1);expect(await checkout(p).isDisabled()).toBe(true);
     });
   });
 

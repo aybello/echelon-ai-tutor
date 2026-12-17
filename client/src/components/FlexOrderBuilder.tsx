@@ -156,6 +156,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const submitting = useRef(false);
   const attempt = useRef(0);
   const writing = useRef(false);
+  const dispatched = useRef(false);
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
@@ -261,12 +262,24 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
     identity: identity.data, owners: organizations.data, coverage: currentCoverage,
     signedInEmail, recipient, coverageEnabled, items,
   };
+  const submittedCoverage = useRef<{ hash: string; rejection?: unknown; identityUpdatesAtRejection?: number } | null>(null);
+  const [coverageRejections, setCoverageRejections] = useState(0);
+  useEffect(() => {
+    if (coverageRejections > 0) void refreshIdentity();
+  }, [coverageRejections, refreshIdentity]);
   const latest = useRef(watched);
   latest.current = watched;
   useEffect(() => queryClient.getQueryCache().subscribe(event => {
     if (event.type !== "updated" && event.type !== "removed") return;
     const { queryHash, state } = event.query;
     const w = latest.current;
+    const submitted = submittedCoverage.current;
+    if (submitted && submitted.hash === queryHash && event.type === "updated" && state.status === "error"
+      && (state.error as typeof coverage.error)?.data?.code === "UNAUTHORIZED" && submitted.rejection !== state.error) {
+      submitted.rejection = state.error;
+      submitted.identityUpdatesAtRejection = queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutIdentity, undefined, "query"))?.dataUpdateCount ?? 0;
+      setCoverageRejections(count => count + 1);
+    }
     const success = event.type !== "removed" && state.status === "success";
     const authoritative = success && state.fetchStatus === "idle";
     const changed = (expected: unknown) => JSON.stringify(state.data) !== JSON.stringify(expected);
@@ -307,6 +320,8 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       if (!live.ownersReady || ownerState?.status !== "success" || ownerState.fetchStatus !== "idle") return false;
     }
     const cached = queryClient.getQueryState<typeof identity.data>(getQueryKey(trpc.teamFlex.checkoutIdentity, undefined, "query"));
+    const rejectedAt = submittedCoverage.current?.identityUpdatesAtRejection;
+    if (rejectedAt !== undefined && (!cached || cached.dataUpdateCount <= rejectedAt)) return false;
     return cached?.status === "success" && cached.fetchStatus === "idle" && !!cached.data && (cached.data.managerEmail?.trim().toLowerCase() ?? "") === buyer.email;
   };
   const createOrder = trpc.teamFlex.createOrder.useMutation({
@@ -314,12 +329,19 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
     retry: false,
     onMutate: () => {
       if (!canDispatchOrder()) throw new Error("Reconnect and review your order before checkout.");
+      dispatched.current = true;
     },
     onSuccess: (data) => { if (data.url && isSubmittedBuyer()) window.location.href = data.url; },
-    onError: (error) => {
+    onError: async (error) => {
       scope.current.revision++;
       setAcknowledged(null);
-      if (error.data?.code === "UNAUTHORIZED") {
+      const code = error.data?.code;
+      if (dispatched.current && !(code && ["BAD_REQUEST", "UNAUTHORIZED", "FORBIDDEN", "PRECONDITION_FAILED", "CONFLICT", "TOO_MANY_REQUESTS"].includes(code))) return;
+      dispatched.current = false;
+      submittedCoverage.current = null;
+      if (code === "BAD_REQUEST") {
+        await availability.refetch();
+      } else if (code === "UNAUTHORIZED") {
         void identity.refetch();
         ownersRead.retry();
       } else if (error.data?.code === "PRECONDITION_FAILED") {
@@ -328,7 +350,8 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       toast.error(error.message);
     },
   });
-  const ready = identityReady && availability.isSuccess && availability.fetchStatus === "idle" && coverageReady && !regionMismatch && rowsValid && (!overlap.length || overlapAcknowledged);
+  const outcomeUnknown = createOrder.isError && dispatched.current;
+  const ready = !outcomeUnknown && identityReady && availability.isSuccess && availability.fetchStatus === "idle" && coverageReady && !regionMismatch && rowsValid && (!overlap.length || overlapAcknowledged);
   const addItem = () => {
     setAcknowledged(null);
     setItems(current => current.length < MAX_ROWS ? [...current, blankRow()] : current);
@@ -388,6 +411,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       }
       writing.current = true;
       submittedBuyer.current = identityScope;
+      submittedCoverage.current = signedInEmail && selectedOrgId !== undefined ? { hash: watched.coverageKey } : null;
       await createOrder.mutateAsync({
         organizationName: organizationName.trim(),
         orgId: currentCoverage?.orgId,
@@ -406,7 +430,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
     } finally {
       if (active()) {
         setChecking(false);
-        if (!orderCreated) {
+        if (!orderCreated && !dispatched.current) {
           writing.current = false;
           submitting.current = false;
           onCheckoutBusyChange?.(false);
@@ -424,7 +448,8 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
       <CardContent>
         {identity.isError && <QueryFailure label="Could not verify your checkout identity." retry={() => void identity.refetch()} />}
         {signedInEmail && (ownersRead.failed || (ownersRead.ready && organizations.isError)) && <QueryFailure label="Could not load your managed organizations." retry={ownersRead.failed ? ownersRead.retry : () => void organizations.refetch()} />}
-      <fieldset disabled={checking || createOrder.isPending || createOrder.isSuccess} className="min-w-0 space-y-5">
+      {outcomeUnknown && <p role="alert" className="mt-4 text-sm text-red-700">Your order may already have been created. Do not submit again. Contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> to check its status.</p>}
+      <fieldset disabled={outcomeUnknown || checking || createOrder.isPending || createOrder.isSuccess} className="min-w-0 space-y-5">
         {availability.isError && <QueryFailure label="Could not load released course availability." retry={() => void availability.refetch()} />}
         <div className="space-y-1.5">
           <Label htmlFor="flex-organization-name" className="font-medium text-gray-700">Organization name</Label>
