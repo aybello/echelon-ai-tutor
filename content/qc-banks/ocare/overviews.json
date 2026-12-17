@@ -1,0 +1,161 @@
+{
+  "Aspects réglementaires": {
+    "title": "Aspects réglementaires",
+    "intro": "Ce module couvre le cadre légal d'un petit système de captage et de distribution: le Règlement sur la qualité de l'eau potable, la compétence exigée, la déclaration du responsable et les principales normes. Il compte pour environ 13 % de l'examen.",
+    "keyPoints": [
+      {
+        "heading": "Le Règlement et ses normes",
+        "body": "Le Règlement sur la qualité de l'eau potable fixe les normes et les contrôles. Les normes de qualité sont aux annexes 1 et 2. À retenir: aucun E. coli, turbidité 5 UTN, nitrates-nitrites 10,0 mg/L (en azote), plomb 0,005 mg/L, arsenic 0,010 mg/L, manganèse 0,12 mg/L, fluorures 1,50 mg/L, uranium 0,020 mg/L, THM 80 µg/L. Le fer n'est pas normé dans les figures confirmées."
+      },
+      {
+        "heading": "Personne reconnue compétente",
+        "body": "Dans une installation qui dessert au moins une résidence, les tâches d'opération et de suivi, y compris les prélèvements et les mesures sur place, sont faites par une personne reconnue compétente, remplaçants compris. Certaines tâches, comme la réparation d'une conduite, peuvent être faites sous sa supervision immédiate. Un plombier peut remplacer une pièce sur un équipement hors service, mais la remise en service revient à la personne compétente."
+      },
+      {
+        "heading": "Déclaration et avis",
+        "body": "Le responsable transmet sa déclaration dans les 30 jours après la mise en service ou un changement de propriétaire. Lors d'une contamination fécale, le laboratoire avise le responsable, le ministère, la santé publique et le MAPAQ. Le responsable transmet ses mesures correctives et prévient les réseaux voisins qui pourraient recevoir l'eau non conforme."
+      },
+      {
+        "heading": "L'examen OCaRE",
+        "body": "Certificat délivré par le ministère de l'Emploi et de la Solidarité sociale. Examen écrit à choix multiple de 30 à 40 questions, 3 heures, note de passage 60 %, après la formation obligatoire."
+      }
+    ],
+    "examTips": [
+      "Les questions « le Règlement publie-t-il un délai chiffré » attendent souvent « non »: ne choisissez pas un délai inventé.",
+      "Apprenez les normes avec leur unité: 0,005 mg/L pour le plomb n'est pas 0,05 mg/L."
+    ]
+  },
+  "Prélèvements d'échantillons": {
+    "title": "Prélèvements d'échantillons",
+    "intro": "Les prélèvements sont la tâche la plus fréquente de l'opérateur OCaRE et valent environ 20 % de l'examen. Il faut connaître le nombre d'échantillons, l'endroit, la technique, la conservation et le registre.",
+    "keyPoints": [
+      {
+        "heading": "Combien et où",
+        "body": "On recherche les coliformes totaux et E. coli. Pour 21 à 1 000 personnes: 2 échantillons par mois, au moins 7 jours entre eux. Dans un réseau qui alimente plusieurs bâtiments, au moins 50 % viennent des extrémités; cette règle ne vise pas un système d'un seul bâtiment. Turbidité: 12 par an, un par mois, au centre du réseau. Plomb et cuivre: entre le 1er juillet et le 1er octobre. Pour un réseau non chloré, l'outil du ministère calcule la fréquence."
+      },
+      {
+        "heading": "Mesures sur place",
+        "body": "Avec une eau chlorée, on mesure le chlore résiduel libre à chaque prélèvement; avec des chloramines, le chlore libre et le chlore total. On ne mesure jamais le chlore dans le flacon du laboratoire, car son neutralisant fausse la lecture. On vérifie l'analyseur avec un étalon et on utilise un réactif non périmé."
+      },
+      {
+        "heading": "Technique",
+        "body": "On choisit un robinet représentatif, sans adoucisseur ni filtre, on retire l'aérateur si possible, on laisse couler, on ne rince pas le flacon stérile, on ne touche pas l'intérieur du bouchon et on remplit jusqu'au trait sans déborder. Pour le plomb, c'est au contraire le premier jet qui compte."
+      },
+      {
+        "heading": "Conservation et registre",
+        "body": "Glacière propre, au froid sans congélation, vers un laboratoire accrédité, selon ses jours d'ouverture. On inscrit le point, l'heure et la mesure de chlore sur le formulaire. Un échantillon qui ne peut arriver à temps est repris. Les résultats sont gardés au registre et comparés aux résultats antérieurs."
+      }
+    ],
+    "examTips": [
+      "Distinguez l'eau de réseau (on laisse couler) et le plomb (premier jet).",
+      "Si une réponse propose de modifier un résultat ou de le remplacer par une moyenne, elle est fausse: on vérifie et on avise le responsable."
+    ],
+    "formulaHint": "Nombre d'échantillons aux extrémités = total × 50 %, arrondi vers le haut."
+  },
+  "Situations hors normes": {
+    "title": "Situations hors normes",
+    "intro": "Environ 20 % de l'examen porte sur ce qu'on fait quand l'eau n'est pas conforme ou que l'installation a un problème: avis d'ébullition, reprises, causes et communication.",
+    "keyPoints": [
+      {
+        "heading": "E. coli et avis d'ébullition",
+        "body": "Avec E. coli, le responsable demande aux usagers de faire bouillir l'eau au moins une minute pour boire, cuisiner, laver les aliments crus, faire des glaçons et se brosser les dents. Une école affiche l'avis à tous les points d'accès à l'eau dès qu'elle est informée. Les pages publiques ne décrivent pas de règle de levée de l'avis."
+      },
+      {
+        "heading": "Échantillonnage de reprise",
+        "body": "Après correction, on reprend selon la taille du réseau (par exemple 1 par jour pour 150 personnes, 2 par jour pour 420 personnes, 4 par jour pour 2 800 personnes), sur deux jours espacés de moins de 72 heures, avec la mesure du désinfectant résiduel si l'eau est désinfectée. Le retour à la conformité se démontre par l'absence de coliformes totaux sur ces deux jours."
+      },
+      {
+        "heading": "Autres paramètres",
+        "body": "Nitrates: reprise de 1 échantillon par jour pendant deux jours après correction; bouillir ne les retire pas et ils sont dangereux pour les nourrissons. Plomb et THM: le responsable démontre au ministère l'efficacité des mesures. Un dépassement de manganèse suit la procédure de non-conformité."
+      },
+      {
+        "heading": "Réagir sur le terrain",
+        "body": "Eau trouble après la pluie, inondation de la tête de puits, panne de pompe, panne de désinfection, déversement: on vérifie, on applique la procédure ou le plan d'urgence et on avise le responsable. On consigne chaque événement et on ne corrige jamais un résultat au registre."
+      }
+    ],
+    "examTips": [
+      "Les réponses « attendre », « ignorer » ou « ajouter du chlore pour faire disparaître » sont des pièges.",
+      "Pour la reprise, retenez le nombre par jour selon la population et l'écart de moins de 72 heures."
+    ]
+  },
+  "Installations de captage": {
+    "title": "Installations de captage",
+    "intro": "Environ 17 % de l'examen. Un petit réseau puise surtout dans un puits tubulaire, un puits de surface ou une source captée. Il faut savoir protéger, inspecter et entretenir l'ouvrage.",
+    "keyPoints": [
+      {
+        "heading": "Protéger l'ouvrage",
+        "body": "Le tubage dépasse le sol, le terrain s'éloigne du puits, le scellement empêche l'eau de surface de descendre le long du tubage et le couvercle est étanche et verrouillé. L'évent est grillagé contre les insectes et les petits animaux. Une couche peu perméable, comme l'argile, protège naturellement la nappe."
+      },
+      {
+        "heading": "Sources de contamination",
+        "body": "Épandage de fumier, installations septiques et hydrocarbures près du puits sont des risques. Un puits abandonné non obturé est une voie directe vers l'aquifère. Des travaux près du puits peuvent ouvrir des voies d'infiltration."
+      },
+      {
+        "heading": "Inspecter et noter",
+        "body": "On cherche un tubage corrodé, un scellement fissuré, un couvercle mal ajusté ou un drainage déficient. Au registre: niveaux, débit, état de l'ouvrage et anomalies. On ne pompe pas au point d'abaisser trop le niveau ou d'endommager l'ouvrage."
+      },
+      {
+        "heading": "Pompe et qualité",
+        "body": "Le pressostat démarre et arrête la pompe selon la pression. Des démarrages trop fréquents indiquent souvent un réservoir qui a perdu son coussin d'air. Le radon et l'arsenic peuvent venir naturellement des roches; l'odeur d'œuf pourri vient du sulfure d'hydrogène. Après une intervention, une personne compétente remet en service, avec désinfection au besoin."
+      }
+    ],
+    "examTips": [
+      "La bonne réponse protège la tête du puits contre l'eau de surface.",
+      "Le niveau statique est mesuré pompe arrêtée; le niveau dynamique pendant le pompage."
+    ],
+    "formulaHint": "Rabattement = niveau dynamique − niveau statique; débit spécifique = débit ÷ rabattement."
+  },
+  "Principaux traitements domestiques": {
+    "title": "Principaux traitements domestiques",
+    "intro": "Environ 7 % de l'examen. On reconnaît les appareils courants et leurs limites.",
+    "keyPoints": [
+      {
+        "heading": "Ce que fait chaque appareil",
+        "body": "Le chlorateur désinfecte et laisse un résiduel. L'UV inactive les micro-organismes au passage, sans résiduel. Le charbon actif réduit certains goûts, odeurs et composés organiques. L'osmose inverse retire une grande partie des sels et substances dissoutes. L'adoucisseur modifie la composition de l'eau."
+      },
+      {
+        "heading": "Conditions pour l'UV",
+        "body": "L'eau doit être claire: un préfiltre retire les particules, et on nettoie la gaine, car les dépôts bloquent le rayonnement."
+      },
+      {
+        "heading": "Entretien et suivi",
+        "body": "Un filtre mal entretenu peut abriter des bactéries. Chaque appareil traite des contaminants précis, et on prélève avant et après pour démontrer qu'il fonctionne. Les exigences du Règlement s'appliquent à l'eau distribuée, même avec un appareil."
+      }
+    ],
+    "examTips": [
+      "Un appareil ne remplace pas les analyses réglementaires.",
+      "Bouillir ne retire pas les nitrates ni les autres substances dissoutes."
+    ]
+  },
+  "Réseau de distribution d'eau potable": {
+    "title": "Réseau de distribution d'eau potable",
+    "intro": "Le plus gros module, environ 23 % de l'examen: composantes, qualité de l'eau dans le réseau, raccordements croisés, bris, conduites neuves, hiver et réservoir sous pression.",
+    "keyPoints": [
+      {
+        "heading": "Composantes et vannes",
+        "body": "Conduites, vannes, réservoir sous pression, entrées de service avec robinet d'arrêt. On manœuvre les vannes régulièrement et lentement pour éviter le coup de bélier, et on tient le plan à jour. Les purgeurs d'air aux points hauts évacuent l'air."
+      },
+      {
+        "heading": "Qualité dans le réseau",
+        "body": "L'eau stagne dans les culs-de-sac et le chlore se consomme vers les extrémités; on rince périodiquement. Une eau rouge après une manœuvre vient de dépôts de fer remis en suspension. Une pression basse peut aspirer des contaminants."
+      },
+      {
+        "heading": "Raccordements croisés",
+        "body": "Un lien entre l'eau potable et une eau non potable, comme un boyau dans une piscine, peut causer un siphonnement. On protège par un espace d'air ou un dispositif antirefoulement adapté, vérifié périodiquement. Un trop-plein n'est pas raccordé directement à l'égout."
+      },
+      {
+        "heading": "Bris et conduites neuves",
+        "body": "On isole d'abord le secteur, on garde si possible une légère pression, on utilise des pièces propres et désinfectées, puis on rince. On fait localiser les autres réseaux et on protège la tranchée. Conduite neuve: nettoyage, désinfection avec temps de contact, rinçage, prélèvement, puis raccordement. La concentration de désinfection suit le devis ou la norme applicable; la solution est neutralisée avant le rejet."
+      },
+      {
+        "heading": "Hiver et réservoir",
+        "body": "Les conduites passent sous la profondeur de gel. Un débit de nuit élevé révèle des fuites. Le coussin d'air du réservoir maintient la pression et limite les démarrages; on le vérifie réservoir vide, et une soupape de sûreté protège contre la surpression."
+      }
+    ],
+    "examTips": [
+      "Dans un bris, la première réponse est d'isoler le secteur.",
+      "Un problème chez un seul usager se cherche d'abord à son entrée de service."
+    ],
+    "formulaHint": "Volume d'une conduite = 3,1416 × rayon² × longueur; pression (kPa) = hauteur (m) × 9,81."
+  }
+}
