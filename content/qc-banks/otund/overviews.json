@@ -1,0 +1,108 @@
+{
+ "Échantillonnage selon le Règlement": {
+  "title": "Échantillonnage selon le Règlement",
+  "intro": "Ce module couvre le prélèvement, la conservation et le transport des échantillons, les normes du Règlement sur la qualité de l'eau potable et les avis à donner lors d'un dépassement.",
+  "keyPoints": [
+   {"heading": "Prélever et conserver", "body": "On ne rince pas le flacon bactériologique, qui est stérile et peut contenir un neutralisant du chlore. Le chlore se mesure dans un échantillon distinct. Les échantillons voyagent dans une glacière avec agent réfrigérant, sans congélation, et le formulaire est rempli sur place."},
+   {"heading": "Fréquences", "body": "Le minimum mensuel dépend de la population : 2 par mois jusqu'à 1 000 personnes, 8 de 1 001 à 8 000, 1 par 1 000 personnes de 8 001 à 100 000, puis 100 plus 1 par tranche de 10 000 personnes au-delà de 100 000. Au moins 50 % sont prélevés aux extrémités, sauf pour un seul bâtiment."},
+   {"heading": "Normes à retenir", "body": "L'eau doit être exempte d'E. coli. Coliformes totaux : au plus 10 par 100 mL en dénombrement; avec 21 échantillons ou plus sur 30 jours, au moins 90 % exempts; avec moins de 21, un seul positif au plus. Turbidité 5 UTN, THM totaux 80 µg/L, nitrates et nitrites (en N) 10,0 mg/L, manganèse 0,12 mg/L."},
+   {"heading": "Avis et responsabilités", "body": "Avec E. coli, on avise immédiatement les usagers de faire bouillir l'eau au moins une minute. Le laboratoire avise le responsable, le ministère et la santé publique, et le MAPAQ en cas de contamination fécale. Le responsable avertit les réseaux voisins susceptibles de recevoir l'eau, et met à jour sa déclaration dans les 30 jours suivant une modification."}
+  ],
+  "examTips": ["Moins de 21 échantillons sur 30 jours : un seul positif permis.", "Écoles et établissements de santé affichent l'avis à tous les points d'eau dès qu'ils sont informés.", "Ne confondez pas THM (80 µg/L) et acides haloacétiques (60 µg/L)."],
+  "formulaHint": "Échantillons (plus de 100 000 personnes) = 100 + (population - 100 000) / 10 000 ; extrémités = 50 % du nombre prescrit ; échantillons exempts minimaux = nombre x 0,90"
+ },
+ "Captage et pompage d'eau souterraine": {
+  "title": "Captage et pompage d'eau souterraine",
+  "intro": "Le préposé protège l'ouvrage de captage, surveille ses niveaux et son rendement, et fait fonctionner les pompes de puits sans dépasser la capacité de l'aquifère.",
+  "keyPoints": [
+   {"heading": "L'ouvrage", "body": "Le tubage soutient le forage et, scellé, bloque l'eau de surface. La crépine laisse entrer l'eau et retient le sable. Une nappe captive est protégée par une couche peu perméable et souvent sous pression."},
+   {"heading": "Problèmes", "body": "Après une inondation, on soupçonne une contamination. Une odeur d'œuf pourri vient du sulfure d'hydrogène. L'entartrage et les bactéries du fer colmatent la crépine; la réhabilitation exige un retour contrôlé en service."},
+   {"heading": "Protection de la pompe", "body": "La sonde de bas niveau arrête la pompe avant la marche à sec. Le clapet de retenue garde la colonne pleine. Des déclenchements sur surcharge suggèrent une pompe bloquée par du sable ou des dépôts."},
+   {"heading": "Exploitation", "body": "On respecte la capacité d'exploitation, on alterne les puits et on consigne niveaux, débit, heures de marche et anomalies. On prélève périodiquement l'eau brute à la tête du puits."}
+  ],
+  "examTips": ["Rabattement = dynamique - statique.", "Si le repère est au-dessus du sol, soustrayez sa hauteur de la lecture."],
+  "formulaHint": "Capacité spécifique = débit / rabattement ; volume (m³) = débit (L/s) x temps (s) / 1 000"
+ },
+ "Pompage de l'eau potable dans le réseau": {
+  "title": "Pompage de l'eau potable dans le réseau",
+  "intro": "Les pompes et réservoirs maintiennent la pression et la réserve du réseau. L'opérateur comprend leurs combinaisons, protège l'aspiration et entretient l'équipement.",
+  "keyPoints": [
+   {"heading": "Combinaisons de pompes", "body": "En parallèle, les débits s'additionnent, mais le total reste sous le double à cause des pertes. En série, les hauteurs s'additionnent. Un surpresseur qui aspire trop fort peut créer une dépression en amont."},
+   {"heading": "Mécanique", "body": "Une garniture mécanique ne doit pas fuir; une tresse laisse un filet d'eau. Après une intervention, on vérifie l'alignement et le sens de rotation. Trop de graisse fait chauffer les roulements."},
+   {"heading": "Réservoirs", "body": "Le réservoir surélevé donne la pression et une réserve. On règle l'écart marche-arrêt pour limiter les démarrages, on surveille le temps de séjour et on garde les écrans du trop-plein et des évents intacts."},
+   {"heading": "Instruments et essais", "body": "On compare le débitmètre à la baisse du réservoir. Un démarreur progressif limite les à-coups. Un essai de rendement compare la courbe actuelle à la courbe d'origine."}
+  ],
+  "examTips": ["Débit proportionnel à la vitesse, hauteur au carré, puissance au cube.", "Eau chaude au refoulement : vanne fermée ou débit très faible."],
+  "formulaHint": "Hauteur (m) = (refoulement - aspiration) / 9,81 ; puissance (kW) = débit (m³/s) x hauteur x 9,81 / rendement ; énergie spécifique = kWh / m³"
+ },
+ "Fonctionnement du réseau d'aqueduc": {
+  "title": "Fonctionnement du réseau d'aqueduc",
+  "intro": "Le tiers de l'examen OTUND porte sur l'exploitation du réseau : rinçage, vannes, bornes, espaces clos, fuites, raccordements croisés, travaux, réparation et mise en service.",
+  "keyPoints": [
+   {"heading": "Rinçage", "body": "On prépare une séquence écrite de manœuvres, on rince des grosses conduites vers les petites et on surveille la pression des secteurs voisins. Le printemps et l'automne conviennent le mieux."},
+   {"heading": "Vannes et bornes", "body": "On vérifie le sens de fermeture et le nombre de tours, on manœuvre lentement les grosses vannes et on garde les boîtes dégagées. Une borne s'ouvre au complet pour garder son drain fermé et doit se vidanger après usage."},
+   {"heading": "Espaces clos et air", "body": "Avant d'entrer dans une chambre, on mesure l'oxygène et les gaz, avec un surveillant à l'extérieur. Une chambre de purgeur inondée présente un risque d'aspiration. L'air aux points hauts cause eau laiteuse et crachements."},
+   {"heading": "Raccordements croisés", "body": "Le siphonnement vient d'une baisse de pression du réseau; la contre-pression, d'une pression plus forte dans le bâtiment. Un espace d'air protège le remplissage d'une citerne. Les dispositifs antirefoulement sont vérifiés périodiquement."},
+   {"heading": "Travaux et réparation", "body": "On suit le plan d'intervention, on creuse à la main près du gaz et on éloigne les déblais du bord. Lors d'un bris, on isole d'abord. Les pièces sont lavées à l'eau chlorée et une section souillée est rincée et désinfectée."},
+   {"heading": "Mise en service", "body": "Tuyaux bouchés à l'entreposage, remplissage lent, résiduel vérifié en fin de contact, rinçage puis prélèvement. Un résultat non conforme oblige à reprendre les étapes. Une conduite temporaire se désinfecte aussi."}
+  ],
+  "examTips": ["Bris circulaire d'une conduite en fonte : mouvement du sol.", "Compteur qui tourne sans consommation : fuite dans le bâtiment.", "Au retour de l'eau, laisser couler l'eau froide jusqu'à ce qu'elle soit claire."],
+  "formulaHint": "Volume (m³) = 3,1416 x rayon² x longueur ; vitesse = débit / section ; chute (%) = (statique - résiduelle) / statique x 100 ; fuites (m³/j) = débit excédentaire (L/s) x 86,4"
+ },
+ "Systèmes de service": {
+  "title": "Systèmes de service",
+  "intro": "L'électricité d'appoint, le chauffage, la ventilation, l'air comprimé et la télésurveillance permettent à la station de fonctionner et d'alerter l'opérateur en tout temps.",
+  "keyPoints": [
+   {"heading": "Génératrice", "body": "On vérifie le transfert de charge et le redémarrage des pompes, on renouvelle le diesel entreposé et on garde le chauffe-bloc branché l'hiver. Chaque essai est consigné."},
+   {"heading": "Bâtiment", "body": "L'éclairage d'urgence est vérifié. Sans ventilation, on ne travaille pas dans un local de dosage. Le thermostat reste au-dessus du point de congélation."},
+   {"heading": "Air comprimé", "body": "Des démarrages fréquents du compresseur signalent une fuite. Le sécheur protège les actionneurs contre l'humidité et le gel. La soupape de sûreté protège le réservoir."},
+   {"heading": "Alarmes et cadenassage", "body": "Les alarmes vont à l'opérateur de garde, et les points de consigne sont contrôlés. Une fausse alarme exige de corriger l'instrument. Chaque travailleur pose son cadenas et vérifie l'absence d'énergie."}
+  ],
+  "examTips": ["Carburant à ajouter = consommation x durée - volume présent.", "Fausse alarme ignorée = vraie alarme manquée."],
+  "formulaHint": "Autonomie (h) = carburant (L) / consommation (L/h) ; énergie (kWh) = kW x h"
+ },
+ "Gestion des stocks": {
+  "title": "Gestion des stocks",
+  "intro": "Le magasin doit contenir les bons produits, en bon état et en quantité suffisante pour couvrir les délais de livraison et les imprévus.",
+  "keyPoints": [
+   {"heading": "Seuil et inventaire", "body": "Le seuil de commande couvre la consommation pendant le délai de livraison, plus une réserve. Un inventaire physique corrige les écarts avec le registre."},
+   {"heading": "Produits", "body": "L'hypochlorite se commande en quantités raisonnables, car il perd sa concentration. Les étiquettes restent lisibles. Un contenant fissuré est refusé ou isolé et l'écart est signalé."},
+   {"heading": "Pièces critiques", "body": "Un registre des colliers, joints et pièces de rechange permet de réparer un bris sans attendre une commande."}
+  ],
+  "examTips": ["Pas d'étiquette = risque d'erreur de dosage ou de mélange dangereux.", "Seuil = consommation pendant le délai + réserve."]
+ },
+ "Traitement des plaintes": {
+  "title": "Traitement des plaintes",
+  "intro": "Une plainte bien traitée protège la santé des usagers et révèle souvent un problème du réseau ou de la station.",
+  "keyPoints": [
+   {"heading": "Questions de départ", "body": "Depuis quand, à quels robinets, eau chaude ou froide, et les voisins sont-ils touchés? Ces réponses situent le problème dans le bâtiment ou dans le réseau."},
+   {"heading": "Problèmes courants", "body": "Eau colorée seulement à l'eau chaude : chauffe-eau. Goût de chlore dans tout un secteur : vérifier la dose et le résiduel. Taches noires sur les appareils sanitaires : manganèse."},
+   {"heading": "Suivi", "body": "On consigne les vérifications, les mesures prises et la réponse donnée. Pendant un avis d'ébullition, on rappelle de faire bouillir l'eau au moins une minute pour boire et cuisiner."}
+  ],
+  "examTips": ["Plaintes regroupées = cause dans le réseau.", "Plainte isolée = commencer par la plomberie de l'usager."]
+ },
+ "Dosage de réactifs chimiques": {
+  "title": "Dosage de réactifs chimiques",
+  "intro": "Sans filtration, les réactifs servent surtout à séquestrer le fer et le manganèse, à corriger le pH et à désinfecter. Le dosage doit suivre le débit d'eau réellement pompé.",
+  "keyPoints": [
+   {"heading": "Séquestrant et pH", "body": "Le polyphosphate garde le fer et le manganèse en solution pour éviter l'eau colorée, sans les retirer. On l'injecte avant le chlore. L'hydroxyde de sodium hausse le pH pour réduire la corrosivité, mais il est très corrosif pour la peau et les yeux."},
+   {"heading": "Pompes doseuses", "body": "La pompe doseuse est asservie à la pompe de puits pour n'injecter que lorsque l'eau circule. Si le débit change sans asservissement, on ajuste la pompe doseuse. On nettoie le clapet d'injection et on vérifie le débit à la colonne d'étalonnage."},
+   {"heading": "Sécurité", "body": "Les réservoirs reposent dans un bassin de rétention. Les bacs préparés portent la date et la concentration. Une éclaboussure dans les yeux se rince au moins quinze minutes à la douche oculaire."}
+  ],
+  "examTips": ["Débit à x % de course = débit à 100 % x x / 100.", "Eau à ajouter = volume visé - volume de concentré."],
+  "formulaHint": "Masse (kg/j) = dose x débit (m³/j) / 1 000 ; dose (mg/L) = L/j x g/L / m³/j ; C1 x V1 = C2 x V2"
+ },
+ "Désinfection et rechloration": {
+  "title": "Désinfection et rechloration",
+  "intro": "Dans une station sans filtration, la désinfection est la principale barrière. Elle doit satisfaire la demande de l'eau souterraine, fournir un temps de contact suffisant et maintenir un résiduel jusqu'aux usagers.",
+  "keyPoints": [
+   {"heading": "Chimie du chlore", "body": "L'ammoniac naturel forme des chloramines avec le chlore; au-delà du point critique, le chlore ajouté apparaît surtout sous forme libre. Le sulfure d'hydrogène et le fer augmentent la demande."},
+   {"heading": "Temps de contact", "body": "Le CT combine concentration et temps. Le facteur d'efficacité d'un réservoir est souvent inférieur à 1 à cause des courts-circuits. Le temps de contact doit être atteint avant le premier usager."},
+   {"heading": "Équipement", "body": "On compare chaque jour la consommation de produit au volume traité. Pour le chlore gazeux : détecteur près du plancher, appareil respiratoire autonome, trousse de réparation et procédure de changement de bonbonne, avec vérification à la vapeur d'ammoniaque."},
+   {"heading": "Résiduel et rechloration", "body": "On mesure à la sortie et dans le réseau, on vérifie l'analyseur par une mesure manuelle et on contrôle le réactif DPD. Le poste de rechloration complète le résiduel entrant sans surdoser."},
+   {"heading": "Interruption", "body": "Une panne de dosage exige de rétablir la désinfection ou d'appliquer la procédure, avec une pompe de rechange prête. Le responsable évalue ensuite les avis et les vérifications."}
+  ],
+  "examTips": ["Rechloration : dose = résiduel visé - résiduel entrant, si la demande est négligeable.", "Hypochlorite qui a perdu 15 % : multiplier la concentration par 0,85."],
+  "formulaHint": "Dose = demande + résiduel ; CT = C x T ; temps effectif = volume x facteur / débit ; masse (kg/j) = dose x L/s x 0,0864"
+ }
+}

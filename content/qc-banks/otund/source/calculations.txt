@@ -30,3 +30,68 @@ Une pompe absorbe 18 kW à 1 780 tr/min. Quelle puissance théorique absorbera-t
 Un réservoir cylindrique de 9 m de diamètre voit son niveau baisser de 2,2 m en une heure sans alimentation. Quel débit moyen a quitté le réservoir, en L/s?|Débit (L/s) = 3,1416 x rayon² x baisse (m) x 1 000 / 3 600|3.1416*4.5*4.5*2.2*1000/3600|L/s|1|140, 155.5, 9.9|h
 Un réservoir de 600 m³ est rempli à 35 L/s pendant que le réseau en tire 20 L/s. Combien d'heures pour passer de vide à plein?|Temps (h) = volume (m³) x 1 000 / (entrée - sortie) / 3 600|600*1000/(35-20)/3600|h|1|4.8, 3, 8.3|m
 Un réservoir rectangulaire mesure 12 m sur 8 m. Son niveau monte de 0,75 m. Quel volume d'eau a été ajouté?|Volume (m³) = longueur x largeur x hausse du niveau|12*8*0.75|m³|0|96, 20, 128|e
+@Fonctionnement du réseau d'aqueduc|GUIDEOTUND|Volumes et vitesses
+Quel volume d'eau contiennent 480 m de conduite de 250 mm de diamètre intérieur?|Volume (m³) = 3,1416 x rayon² x longueur|3.1416*0.125*0.125*480|m³|1|94.2, 47.1, 2.9|m
+Une conduite de 100 mm de diamètre intérieur mesure 85 m. Quel volume contient-elle, en litres?|Volume (L) = 3,1416 x rayon² x longueur x 1 000|3.1416*0.05*0.05*85*1000|L|0|2670, 26704, 425|m
+Une conduite de 300 mm transporte 55 L/s. Quelle est la vitesse de l'eau?|Vitesse (m/s) = débit (m³/s) / (3,1416 x rayon²)|0.055/(3.1416*0.15*0.15)|m/s|2|0.19, 3.11, 0.39|m
+Pour rincer une conduite de 150 mm, on vise 1,5 m/s. Quel débit faut-il en L/s?|Débit (L/s) = vitesse x 3,1416 x rayon² x 1 000|1.5*3.1416*0.075*0.075*1000|L/s|1|106, 2.4, 53|h
+@Fonctionnement du réseau d'aqueduc|GUIDEOTUND|Durée de rinçage et de vidange
+Une conduite contient 18 m³. On veut renouveler deux fois ce volume avec une borne qui débite 25 L/s. Combien de minutes faut-il?|Temps (min) = volume total (m³) x 1 000 / débit (L/s) / 60|2*18*1000/25/60|min|0|12, 1440, 48|m
+Une borne coule à 32 L/s pendant 35 minutes. Quel volume d'eau a-t-elle rejeté?|Volume (m³) = débit (L/s) x temps (s) / 1 000|32*35*60/1000|m³|1|1.1, 1120, 54.9|e
+Pour vidanger 42 m³ d'une conduite avant une réparation, on ouvre une borne qui débite 20 L/s. Combien de minutes faut-il?|Temps (min) = volume (m³) x 1 000 / débit (L/s) / 60|42*1000/20/60|min|0|126, 2100, 14|m
+@Fonctionnement du réseau d'aqueduc|GUIDEOTUND|Pression et essais de borne
+La pression statique est de 480 kPa et la pression résiduelle de 345 kPa pendant un essai de borne. Quelle est la chute de pression en pourcentage?|Chute (%) = (statique - résiduelle) / statique x 100|(480-345)/480*100|%|1|39.1, 71.9, 135|m
+La pression à une borne est de 420 kPa. Une autre borne se trouve 15 m plus haut sur la même conduite, sans écoulement. Quelle pression lit-on à la borne haute?|Pression haute = pression basse - dénivelé (m) x 9,81|420-15*9.81|kPa|0|567, 405, 435|h
+Un manomètre indique 380 kPa à une borne. À quelle hauteur d'eau cela correspond-il?|Hauteur (m) = pression (kPa) / 9,81|380/9.81|m|1|3727.8, 38, 3.9|e
+@Fonctionnement du réseau d'aqueduc|GUIDEOTUND|Pertes d'eau
+Une fuite perd 1,2 L/s. Quel volume perd-elle en une semaine?|Volume (m³) = débit (L/s) x 86 400 x 7 / 1 000|1.2*86400*7/1000|m³|0|104, 8, 87|m
+Le débit minimal de nuit d'un secteur est de 9 L/s, dont 3 L/s de consommation légitime estimée. Quel volume de fuites estime-t-on par jour?|Fuites (m³/j) = (débit de nuit - consommation légitime) x 86 400 / 1 000|(9-3)*86400/1000|m³/j|0|778, 259, 21600|h
+Une station produit 1 650 m³/j et la consommation mesurée des usagers est de 1 320 m³/j. Quel pourcentage de l'eau produite est perdu ou non mesuré?|Pertes (%) = (production - consommation) / production x 100|(1650-1320)/1650*100|%|0|25, 80, 330|m
+@Fonctionnement du réseau d'aqueduc|GUIDEOTUND|Essai d'étanchéité et tranchées
+Un devis fictif accorde 0,012 L/h par mm de diamètre et par 100 m. Quelle perte est admise pour 250 m de conduite de 150 mm pendant 2 h?|Perte admise (L) = facteur x diamètre x (longueur / 100) x durée|0.012*150*250/100*2|L|1|4.5, 18, 90|h
+Une tranchée mesure 22 m de long, 1,2 m de large et 2,4 m de profondeur. Quel volume de déblais en sort-il?|Volume (m³) = longueur x largeur x profondeur|22*1.2*2.4|m³|1|25.6, 52.8, 29.3|e
+Une équipe a mis 2 h 40 min à réparer un bris qui privait 85 usagers d'eau. Combien d'heures-usagers sans eau cela représente-t-il?|Heures-usagers = durée (h) x nombre d'usagers|(2+40/60)*85|heures-usagers|0|200, 3400, 32|m
+@Systèmes de service|GUIDEOTUND|Autonomie et consommation
+Une génératrice consomme 22 L/h et son réservoir contient 880 L. Combien d'heures peut-elle fonctionner?|Autonomie (h) = volume (L) / consommation (L/h)|880/22|h|0|19360, 4, 858|e
+Une génératrice doit tenir 96 h pendant une tempête. Elle consomme 16 L/h et contient déjà 900 L. Combien de litres faut-il ajouter?|Ajout (L) = consommation x durée - volume déjà présent|16*96-900|L|0|1536, 2436, 56|h
+Un compresseur de 7,5 kW fonctionne 5 h par jour. Quelle énergie consomme-t-il en 30 jours?|Énergie (kWh) = puissance x heures par jour x jours|7.5*5*30|kWh|0|38, 150, 225|m
+@Dosage de réactifs chimiques|GUIDEOTUND|Étalonnage
+Pendant un essai de 90 secondes, la colonne d'étalonnage baisse de 75 mL. Quel est le débit de la pompe doseuse en L/h?|Débit (L/h) = volume (mL) / temps (s) x 3 600 / 1 000|75/90*3600/1000|L/h|1|0.8, 50, 300|m
+Une pompe doseuse doit injecter 18 L par jour. Quel débit en mL/min faut-il régler?|Débit (mL/min) = volume (L/j) x 1 000 / 1 440|18*1000/1440|mL/min|1|0.8, 750, 1.3|m
+Une pompe doseuse débite 2,4 L/h à 100 % de course. Quel débit théorique donne-t-elle à 65 % de course?|Débit = débit à 100 % x pourcentage de course / 100|2.4*65/100|L/h|2|3.69, 0.84, 156|e
+@Dosage de réactifs chimiques|GUIDEOTUND|Dose et masses
+Une station traite 1 800 m³/j avec une dose de polyphosphate de 2,0 mg/L. Quelle masse de produit faut-il par jour?|Masse (kg/j) = dose (mg/L) x débit (m³/j) / 1 000|2.0*1800/1000|kg/j|1|900, 0.9, 36|m
+Il faut 3,2 kg/j d'hydroxyde de sodium pur. La solution utilisée contient 25 % de produit actif. Quelle masse de solution faut-il?|Masse de solution = masse active / fraction active|3.2/0.25|kg/j|1|0.8, 80, 3.5|m
+Une pompe injecte 12 L/j d'une solution à 100 g/L dans 2 400 m³/j. Quelle dose est appliquée?|Dose (mg/L) = volume (L/j) x concentration (g/L) / débit (m³/j)|12*100/2400|mg/L|2|5, 200, 0.05|h
+Une station traite 35 L/s. Quel volume traite-t-elle par jour?|Volume (m³/j) = débit (L/s) x 86 400 / 1 000|35*86400/1000|m³/j|0|126, 840, 3024000|e
+Une solution doit fournir 4,5 kg/j de produit actif. Elle contient 150 g/L. Quel volume faut-il injecter par jour?|Volume (L/j) = masse (kg/j) x 1 000 / concentration (g/L)|4.5*1000/150|L/j|0|675, 3, 33|m
+@Dosage de réactifs chimiques|GUIDEOTUND|Dilution et autonomie
+On prépare 150 L de solution à 5 % à partir d'un produit à 50 %. Quel volume de produit concentré faut-il?|Volume concentré = concentration visée x volume visé / concentration du produit|5*150/50|L|0|1500, 30, 10|h
+Combien d'eau faut-il ajouter au produit concentré de la question précédente pour obtenir les 150 L de solution?|Eau (L) = volume visé - volume de concentré|150-5*150/50|L|0|15, 165, 1350|h
+Un bac contient 320 L de solution. La pompe en consomme 0,9 L/h en marche continue. Combien de jours d'autonomie reste-t-il?|Autonomie (j) = volume (L) / (débit (L/h) x 24)|320/(0.9*24)|j|1|355.6, 288, 6.9|m
+La consommation de produit était de 6,0 kg/j pour 2 000 m³/j. Le débit monte à 2 600 m³/j à dose égale. Quelle masse faut-il par jour?|Nouvelle masse = masse initiale x (nouveau débit / débit initial)|6.0*2600/2000|kg/j|1|4.6, 8.6, 12|m
+@Désinfection et rechloration|GUIDEOTUND|Dose, demande et résiduel
+Une eau reçoit 2,1 mg/L de chlore et le résiduel libre mesuré est de 0,7 mg/L. Quelle est la demande?|Demande = dose - résiduel|2.1-0.7|mg/L|1|2.8, 3, 0.7|e
+La demande d'une eau souterraine est de 1,6 mg/L. On vise 0,6 mg/L de résiduel. Quelle dose faut-il?|Dose = demande + résiduel visé|1.6+0.6|mg/L|1|1, 0.6, 2.7|e
+Une station de puits traite 2 900 m³/j à une dose de 2,2 mg/L. Quelle masse de chlore faut-il par jour?|Masse (kg/j) = dose (mg/L) x débit (m³/j) / 1 000|2.2*2900/1000|kg/j|2|1.32, 6380, 63.8|m
+Une station traite 28 L/s à une dose de 1,8 mg/L. Quelle masse de chlore faut-il par jour?|Masse (kg/j) = dose x débit (L/s) x 86 400 / 1 000 000|1.8*28*86400/1000000|kg/j|2|50.4, 0.05, 15.56|h
+@Désinfection et rechloration|GUIDEOTUND|Produits chlorés
+Il faut 5,0 kg/j de chlore actif. L'hypochlorite de sodium livré contient 12 % de chlore actif en masse. Quelle masse de produit faut-il?|Masse de produit = masse de chlore actif / fraction active|5.0/0.12|kg/j|1|0.6, 60, 5.1|m
+Une solution d'hypochlorite contient 110 g/L de chlore. Il faut 3,3 kg de chlore par jour. Quel volume de solution faut-il?|Volume (L/j) = masse (kg/j) x 1 000 / concentration (g/L)|3.3*1000/110|L/j|0|363, 3, 300|m
+Une pompe injecte 0,8 L/h d'une solution à 120 g/L dans un débit de 60 m³/h. Quelle dose de chlore cela donne-t-il?|Dose (mg/L) = débit de solution (L/h) x concentration (g/L) / débit d'eau (m³/h)|0.8*120/60|mg/L|2|0.4, 5760, 9|h
+Il faut 1,95 kg/j de chlore actif. L'hypochlorite de calcium titre 65 %. Quelle masse de produit faut-il?|Masse = masse de chlore actif / titre|1.95/0.65|kg/j|1|1.3, 127, 2.6|m
+Une solution d'hypochlorite à 120 g/L a perdu 15 % de sa concentration pendant l'entreposage. Quelle est sa concentration actuelle?|Concentration = concentration initiale x (1 - perte)|120*(1-0.15)|g/L|0|18, 138, 105|m
+@Désinfection et rechloration|GUIDEOTUND|Bonbonnes de chlore gazeux
+Une bonbonne pesait 61,4 kg à 7 h et 58,2 kg à 7 h le lendemain. La station a traité 1 900 m³. Quelle dose moyenne a été appliquée?|Dose (mg/L) = masse utilisée (kg) x 1 000 / volume traité (m³)|(61.4-58.2)*1000/1900|mg/L|2|3.2, 0.59, 32.3|h
+Une bonbonne contient 68 kg de chlore. La station en utilise 4,25 kg par jour. Combien de jours durera la bonbonne?|Durée (j) = masse disponible (kg) / consommation (kg/j)|68/4.25|j|0|289, 64, 6|e
+@Désinfection et rechloration|GUIDEOTUND|Temps de contact et CT
+Un réservoir de contact de 240 m³ a un facteur d'efficacité de 0,5. Le débit de pointe est de 120 m³/h. Quel est le temps de contact effectif en minutes?|Temps (min) = volume x facteur / débit (m³/h) x 60|240*0.5/120*60|min|0|120, 30, 1|h
+Le résiduel libre est de 0,9 mg/L à la sortie et le temps de contact effectif est de 35 minutes. Quel CT est obtenu?|CT = concentration (mg/L) x temps (min)|0.9*35|mg·min/L|1|38.9, 35.9, 3.5|m
+Un CT de 15 mg·min/L est requis et le temps de contact effectif est de 25 minutes. Quel résiduel minimal faut-il?|Concentration = CT / temps|15/25|mg/L|2|375, 1.67, 10|m
+Une conduite de contact de 300 mm mesure 400 m et le débit est de 20 L/s. En supposant un facteur de 1, quel est le temps de contact en minutes?|Temps (min) = 3,1416 x rayon² x longueur x 1 000 / débit (L/s) / 60|3.1416*0.15*0.15*400*1000/20/60|min|1|94.2, 1.4, 942.5|h
+@Désinfection et rechloration|GUIDEOTUND|Rechloration
+Le résiduel entrant dans un poste de rechloration est de 0,15 mg/L. On vise 0,65 mg/L à la sortie, avec une demande négligeable. Quelle dose faut-il ajouter?|Dose = résiduel visé - résiduel entrant|0.65-0.15|mg/L|2|0.8, 0.65, 0.1|e
+Un poste de rechloration traite 9 L/s et ajoute 0,5 mg/L. Quelle masse de chlore utilise-t-il par jour?|Masse (kg/j) = dose x débit (L/s) x 86 400 / 1 000 000|0.5*9*86400/1000000|kg/j|2|4.5, 38.88, 0.05|h
+Le résiduel passe de 0,85 mg/L à la station à 0,25 mg/L à l'extrémité du réseau. Quel pourcentage du résiduel a été perdu?|Perte (%) = (départ - arrivée) / départ x 100|(0.85-0.25)/0.85*100|%|0|29, 60, 240|m
+@Désinfection et rechloration|GUIDEOTUND|Désinfection d'un réservoir
+Un réservoir de 450 m³ doit recevoir une dose théorique de 10 mg/L selon la procédure de l'exploitant. Quelle masse de chlore actif faut-il?|Masse (kg) = dose x volume (m³) / 1 000|10*450/1000|kg|1|45, 0.5, 450|e
