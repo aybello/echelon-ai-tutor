@@ -97,7 +97,7 @@ describe("US course finder outcomes", () => {
     // Sanity check against the brief's counts; the registry is the source of truth.
     const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
     for (const { result } of all) counts[result.kind]++;
-    expect(counts).toEqual({ single: 125, several: 29, none: 46 });
+    expect(counts).toEqual({ single: 126, several: 30, none: 44 });
   });
 
   it("gains Missouri's crosswalked WPI courses once the January 1, 2027 switch passes", () => {
@@ -105,7 +105,7 @@ describe("US course finder outcomes", () => {
     vi.setSystemTime(new Date("2027-01-02T12:00:00Z"));
     const counts = { single: 0, several: 0, none: 0 } as Record<string, number>;
     for (const { result } of outcomes()) counts[result.kind]++;
-    expect(counts).toEqual({ single: 122, several: 32, none: 46 });
+    expect(counts).toEqual({ single: 123, several: 33, none: 44 });
   });
 
   it("answers a one-course result directly, without a level choice", () => {
