@@ -21,7 +21,7 @@ describe("Pennsylvania exact course identity and scope", () => {
     expect(keys).toHaveLength(155);
     expect(new Set(keys).size).toBe(155);
     // Only the owner-authorized independent banks join the active, non-game cohort.
-    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey).concat("limited-surface-water").sort());
+    expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey as string).concat("limited-surface-water").sort());
   });
   it.each(PENNSYLVANIA_BANKS)("registers $courseKey with a paid offer but without a bank alias or automatic access grant", bank => {
     const course = getCourseByKey(bank.courseKey)!;
