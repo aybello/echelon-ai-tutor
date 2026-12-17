@@ -95,11 +95,11 @@
  },
  "Groundwater systems": {
   "title": "Groundwater systems",
-  "intro": "This module covers well water levels, confined aquifer pressure, and the functions of common well components. It also explains how to collect a sample that represents one untreated well, recognize signs of hardness, and calculate daily chlorine demand from flow and applied dose.",
+  "intro": "This module covers well water levels, confined aquifer pressure, and the functions of common well components. It also explains how to collect a sample that represents one untreated well, recognize signs of hardness, and calculate daily chlorine requirement from flow and applied dose.",
   "keyPoints": [
    {
     "heading": "Static level and drawdown",
-    "body": "Static water level is the depth to water after the well has stopped pumping and fully recovered. Drawdown at a given pumping rate is the stabilized pumping depth minus the static depth, with both depths measured from the same reference point."
+    "body": "Static water level is the depth to water after the well has stopped pumping and fully recovered. Drawdown is the pumping water depth minus the static depth, with both depths measured from the same reference point. Record the pumping rate and elapsed pumping time; after stabilization, the difference is the stabilized drawdown."
    },
    {
     "heading": "Confined aquifer pressure",
@@ -135,7 +135,7 @@
    },
    {
     "heading": "Jar tests and pH",
-    "body": "Coagulation pH affects how well alum forms floc that can settle. If jars with the same alum dose and otherwise matching conditions produce different settled turbidity, the difference points to the effect of pH."
+    "body": "Coagulation pH affects how well alum forms floc that can settle. If jars at different controlled pH values have the same alum dose and otherwise matching conditions, a difference in settled turbidity points to the effect of pH."
    },
    {
     "heading": "Settling and filter head loss",

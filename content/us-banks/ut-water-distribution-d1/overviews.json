@@ -65,7 +65,7 @@
   "keyPoints": [
    {
     "heading": "Pump Curve and Shutoff Head",
-    "body": "Shutoff head is the maximum head a centrifugal pump produces while running at zero flow with its discharge closed. Far to the right of the best efficiency point, flow is higher and head is lower, but the motor may draw more power and become overloaded."
+    "body": "Shutoff head is the head a centrifugal pump produces while running at zero flow with its discharge closed. Far to the right of the best efficiency point, flow is higher and head is lower, but the motor may draw more power and become overloaded."
    },
    {
     "heading": "Motor Switching and Overheating",
@@ -109,7 +109,7 @@
    },
    {
     "heading": "From dose to feed rate",
-    "body": "A dose in mg/L describes how much chemical is needed per volume of water. Multiply the dose by the flow in million gallons per day and the conversion factor 8.34 to get the required feed rate in pounds per day."
+    "body": "A dose in mg/L describes how much chemical is needed per volume of water. Multiply the dose by the flow in million gallons per day and the conversion factor 8.34 to get pounds per day of the substance specified by the dose. For a diluted product, use its strength to calculate the required product feed rate."
    }
   ],
   "examTips": [
