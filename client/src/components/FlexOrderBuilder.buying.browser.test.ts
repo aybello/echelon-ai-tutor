@@ -513,4 +513,21 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
     });
   });
 
+  it("recovers an existing payment link after the same buyer identity refresh completes", async () => {
+    await journey({signed:true,coverage:[],deferOrder:true,orderUrl:"https://checkout.echelon.test/session-a"},390,async p=>{
+      const navigations:string[]=[];p.on("request",r=>{if(r.url().startsWith("https://checkout.echelon.test/"))navigations.push(r.url());});
+      await details(p);await checkout(p).click();await p.waitForFunction(()=>!!(window as any).__releaseOrder);
+      await p.evaluate(()=>{const w=window as any;w.__fixture.deferIdentity=true;void w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity"});});
+      await p.waitForFunction(()=>!!(window as any).__releaseIdentity);await p.evaluate(()=>(window as any).__releaseOrder());
+      await p.getByRole("alert").filter({hasText:"Do not submit again"}).waitFor();
+      expect(await p.getByRole("link",{name:"Continue to secure checkout",exact:true}).count()).toBe(0);expect(navigations).toEqual([]);
+      await p.evaluate(()=>{const w=window as any;w.__fixture.deferIdentity=false;w.__releaseIdentity();});
+      const link=p.getByRole("link",{name:"Continue to secure checkout",exact:true});await link.waitFor();
+      expect(await link.getAttribute("href")).toBe("https://checkout.echelon.test/session-a");
+      expect(await checkout(p).isDisabled()).toBe(true);expect(await writes(p)).toHaveLength(1);
+      await p.evaluate(()=>{const w=window as any;w.__fixture.deferIdentity=true;void w.__qc.refetchQueries({predicate:(q:any)=>q.queryKey[0].join(".")==="teamFlex.checkoutIdentity"});});
+      await p.getByRole("alert").filter({hasText:"Do not submit again"}).waitFor();expect(await link.count()).toBe(0);
+    });
+  });
+
 });

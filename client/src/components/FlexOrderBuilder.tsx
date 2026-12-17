@@ -508,7 +508,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         setChecking(false);
         onCheckoutBusyChange?.(false);
       }}>Cancel checkout check</Button>}
-      {createOrder.isSuccess && (!isSubmittedBuyer() ? <p role="alert" className="mt-4 text-sm text-red-700">Do not submit again. Contact support for help with checkout.</p> : !createOrder.data.url && <p role="alert" className="mt-4 text-sm text-red-700">Checkout link unavailable for order #{createOrder.data.orderId}. Do not submit again. Contact support at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> with this order reference.</p>)}
+      {createOrder.isSuccess && (!isSubmittedBuyer() ? <p role="alert" className="mt-4 text-sm text-red-700">Do not submit again. Contact support for help with checkout.</p> : createOrder.data.url ? <a className="mt-4 block text-blue-700 underline" href={createOrder.data.url} onClick={event => { if (!isSubmittedBuyer()) event.preventDefault(); }}>Continue to secure checkout</a> : <p role="alert" className="mt-4 text-sm text-red-700">Checkout link unavailable for order #{createOrder.data.orderId}. Do not submit again. Contact support at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> with this order reference.</p>)}
       </CardContent>
     </Card>
   );
