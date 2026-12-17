@@ -12,6 +12,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
@@ -68,8 +69,13 @@ const NAV_FR: Record<string, string> = {
   "Explore Echelon": "Explorer Echelon", "Everything you need, in one place.": "Tout ce qu'il vous faut, au même endroit.",
   "Course options": "Cours offerts", "Admin dashboard": "Tableau de bord admin", "Echelon Institute home": "Accueil Echelon Institute",
 };
+/** "OPA et ORD, en français", from the live Quebec courses in the registry. */
+function quebecMenuDescription(): string {
+  const list = frenchCodeList(quebecCourseCodes());
+  return list ? `${list}, en français` : "Certificats de qualification, en français";
+}
 const QUEBEC_COURSE_LINKS = [
-  { label: "Cours du Québec", href: "/quebec#qc-certificats", description: "OPA et ORD, en français" },
+  { label: "Cours du Québec", href: "/quebec#qc-certificats", description: quebecMenuDescription() },
 ];
 
 const HOMEPAGE_RESOURCE_LINKS = [

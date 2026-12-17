@@ -1,6 +1,8 @@
 import { regionalDiscoverySearch, canonicalPage, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 import { classifyAppRoute } from "../shared/appRoutes";
+import { resolveCourseKey } from "../shared/courseRegistry";
+import { frenchCodeList, quebecCourseCodes } from "../shared/quebecCourseCodes";
 
 export function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -40,8 +42,11 @@ export function prepareAppFallback(template: string, url: string, hostname?: str
   const privatePage = route.kind === "private";
   const activityPage = route.kind === "public" && /^\/courses\/[a-z0-9-]+\/interactive$/.test(route.path);
   const quebecStudyPage = route.kind === "public" && /^\/quebec\/(?:pratique|examen|cartes)\//.test(route.path);
-  const title = quebecStudyPage ? "Pratique OPA et ORD | Echelon Institute" : missing ? "Page Not Found | Echelon Institute" : "Skilled Trades Study Resources | Echelon Institute";
-  const description = quebecStudyPage ? "Questions de pratique, examen blanc et cartes de révision en français pour les certificats OPA et ORD du Québec." : missing ? "The requested page does not exist. Browse Echelon courses and study resources." : "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.";
+  // A study page names its own certificate (/quebec/pratique/qc-opa → OPA).
+  const quebecCourse = quebecStudyPage ? resolveCourseKey(route.path.split("/")[3] ?? "") : undefined;
+  const quebecCodes = (quebecCourse ? quebecCourseCodes([quebecCourse])[0] : undefined) ?? (frenchCodeList(quebecCourseCodes()) || "Québec");
+  const title = quebecStudyPage ? `Pratique ${quebecCodes} | Echelon Institute` : missing ? "Page Not Found | Echelon Institute" : "Skilled Trades Study Resources | Echelon Institute";
+  const description = quebecStudyPage ? `Questions de pratique, examen blanc et cartes de révision en français pour ${quebecCourse ? `le certificat ${quebecCodes}` : `les certificats ${quebecCodes}`} du Québec.` : missing ? "The requested page does not exist. Browse Echelon courses and study resources." : "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.";
   const canonical = !missing && !privatePage && !activityPage && !quebecStudyPage ? canonicalPage(hostname, { indexable: true, path: route.path })?.href : null;
   const head = `<meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="${missing || privatePage || activityPage || quebecStudyPage ? "noindex, nofollow" : "index, follow"}" />
