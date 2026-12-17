@@ -26,6 +26,7 @@ import {
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav, { ECHELON_LOGO_URL } from "@/components/SiteNav";
+import { CoursePractice, useAcademyResume } from "@/components/academy/CoursePractice";
 import CeuLearningDiagram from "@/components/CeuLearningDiagram";
 import { observeCeuShellLayout } from "@/lib/ceuShellLayout";
 import { ceuModuleSlides } from "@shared/ceuSlides";
@@ -163,6 +164,10 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   );
   const completedModules = course?.modules.filter(module => moduleComplete(record, module.id)).length ?? 0;
   const allModulesComplete = !!course && completedModules === course.modules.length;
+  useAcademyResume(
+    course && identity.data?.signedIn && !identity.isFetching && !recordQuery.isFetching && !recordQuery.isError ? record : null,
+    allModulesComplete, setView, setSubmittedAttemptId
+  );
   const finalEntry = ceuFinalEntry(record);
 
   const assessment = trpc.ceu.assessment.useQuery(
@@ -472,12 +477,12 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
             {!signedIn ? (
               <section className="ceu-enrol-card">
                 <div>
-                  <h2>Open course inspection</h2>
-                  <p>Browse every lesson slide and sample question without an account. Sign in only to save progress, submit a graded final exam and receive a non-credit pilot certificate.</p>
+                  <h2>Preview this course</h2>
+                  <p>Explore all lessons for free. Sign in to save your place, take the final exam and earn a non-credit pilot certificate.</p>
                 </div>
                 <div className="ceu-enrol-actions">
-                  <button type="button" className="ceu-secondary-button" onClick={() => setView("lesson")}>Open all lessons <ArrowRight size={18} /></button>
-                  <button type="button" className="ceu-primary-button" onClick={openFinal}>Preview sample questions <ArrowRight size={18} /></button>
+                  <button type="button" className="ceu-primary-button" onClick={() => setView("lesson")}>Open all lessons <ArrowRight size={18} /></button>
+                  <button type="button" className="ceu-secondary-button" onClick={openFinal}>Preview sample questions <ArrowRight size={18} /></button>
                 </div>
               </section>
             ) : recordQuery.isLoading ? (
@@ -510,10 +515,12 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
                   <strong>{Math.round((completedModules / course.modules.length) * 100)}% complete</strong>
                 </div>
                 <div className="ceu-progress-track" aria-label={`${completedModules} of ${course.modules.length} modules complete`}><span style={{ width: `${(completedModules / course.modules.length) * 100}%` }} /></div>
-                <p>{record.completion ? "Course passed. Your pilot certificate is ready." : `Next: ${activeModule.title}, slide ${(activeModuleRecord?.slideIndex ?? 0) + 1} of ${slides.length}`}</p>
+                <p>{record.completion ? "Course passed. Your pilot certificate is ready." : `Next: ${activeModule.title}, slide ${(activeModuleRecord?.resumeSlideIndex ?? activeModuleRecord?.slideIndex ?? 0) + 1} of ${slides.length}`}</p>
                 <button type="button" className="ceu-primary-button" onClick={() => setView(record.completion ? "certificate" : "lesson")}>{record.completion ? "View certificate" : "Continue learning"} <ChevronRight size={18} /></button>
               </section>
             )}
+
+            <CoursePractice courseKey={course.key} moduleIds={course.modules.map(module => module.id)} />
 
             <section className="ceu-module-list" aria-labelledby="ceu-module-list-title">
               <div className="ceu-section-row"><h2 id="ceu-module-list-title">Course modules</h2><span>{completedModules} of {course.modules.length} modules done</span></div>
@@ -542,7 +549,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
             {getCeuCourseByKey(course.key)?.cover && <img className="ceu-overview-cover" src={getCeuCourseByKey(course.key)!.cover!.src} alt={getCeuCourseByKey(course.key)!.cover!.alt} />}
             <section className="ceu-info-card"><h2>How this course works</h2><ol><li><b>1</b><span>Work through the lesson slides at your own pace.</span></li><li><b>2</b><span>Use optional quick checks to reinforce the ideas.</span></li><li><b>3</b><span>Pass the final exam with 80% or higher.</span></li><li><b>4</b><span>Download your non-credit pilot certificate after you pass.</span></li></ol></section>
             <section className="ceu-info-card"><h2>What you will be able to do</h2><ul>{course.modules.flatMap(module => module.objectives).slice(0, 5).map(objective => <li key={objective}><Check size={17} />{objective}</li>)}</ul></section>
-            <section className="ceu-reminder-card"><CircleCheck size={20} /><span>Your place saves as you learn. Check the saving status before you leave.</span></section>
+            <section className="ceu-reminder-card"><CircleCheck size={20} /><span>{record ? "Check the saving status before you leave." : "Sign in and start a learning record to save your place."}</span></section>
             <PilotDisclosure />
           </aside>
         </div>

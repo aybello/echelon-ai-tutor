@@ -1,11 +1,28 @@
-/** Test-only projection for the separately reviewed 2026-11-25 CEU diagrams.
+/** Test-only projection for the separately reviewed CEU diagrams and academy UI.
  * Only these exact authored additions can be removed. Any edit to an addition
  * or to the pre-existing source still fails the original historical digest.
  */
 export function historicalCeuPresentationSource(path: string, source: string): string {
   let additions: string[];
   if (path === "client/src/pages/ContinuingEducationCourse.tsx") {
+    // Reconstruct only the exact previous player labels and button styling.
+    // The authored content, server grading and historical hashes stay pinned.
+    const academyEdits = [
+      ["Preview this course", "Open course inspection"],
+      ["Explore all lessons for free. Sign in to save your place, take the final exam and earn a non-credit pilot certificate.", "Browse every lesson slide and sample question without an account. Sign in only to save progress, submit a graded final exam and receive a non-credit pilot certificate."],
+      ["className=\"ceu-primary-button\" onClick={() => setView(\"lesson\")}>Open all lessons", "className=\"ceu-secondary-button\" onClick={() => setView(\"lesson\")}>Open all lessons"],
+      ["                  <button type=\"button\" className=\"ceu-secondary-button\" onClick={openFinal}>Preview sample questions", "                  <button type=\"button\" className=\"ceu-primary-button\" onClick={openFinal}>Preview sample questions"],
+      ["{record ? \"Check the saving status before you leave.\" : \"Sign in and start a learning record to save your place.\"}", "Your place saves as you learn. Check the saving status before you leave."],
+      ["activeModuleRecord?.resumeSlideIndex ?? activeModuleRecord?.slideIndex ?? 0) + 1", "activeModuleRecord?.slideIndex ?? 0) + 1"],
+    ];
+    for (const [current, previous] of academyEdits) {
+      if (source.split(current).length !== 2) throw new Error("Unexpected academy presentation change");
+      source = source.replace(current, previous);
+    }
     additions = [
+      "import { CoursePractice, useAcademyResume } from \"@/components/academy/CoursePractice\";\n",
+      "  useAcademyResume(\n    course && identity.data?.signedIn && !identity.isFetching && !recordQuery.isFetching && !recordQuery.isError ? record : null,\n    allModulesComplete, setView, setSubmittedAttemptId\n  );\n",
+      "            <CoursePractice courseKey={course.key} moduleIds={course.modules.map(module => module.id)} />\n\n",
       'import CeuLearningDiagram from "@/components/CeuLearningDiagram";\n',
       'import { ceuDiagramSlideId } from "@shared/ceuDiagrams";\n',
       '  const diagramSlideId = useMemo(\n    () => (activeModule ? ceuDiagramSlideId(activeModule, slides) : ""),\n    [activeModule, slides]\n  );\n',

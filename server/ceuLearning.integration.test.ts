@@ -80,6 +80,8 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
     expect(
       await learner.start({ ...enrollment, learnerName: "Changed Name" })
     ).toEqual(initial);
+    expect(await other.myLearning()).toEqual([]);
+    expect(await learner.myLearning()).toMatchObject([{courseKey, state:"lesson", completed:0, slide:1}]);
     await other.start({ ...enrollment, operatorNumber: "90000782" });
     const id = course.modules[0].id;
     let result = await learner.save({
@@ -214,6 +216,8 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
       })
     ).rejects.toMatchObject({ code: "BAD_REQUEST" });
     expect((await other.myRecord({ courseKey }))?.completion).toBeUndefined();
+    expect(await other.myLearning()).toMatchObject([{courseKey, state:"lesson", certificate:null}]);
+    expect(await learner.myLearning()).toMatchObject([{courseKey, state:"certificate"}]);
   }, 30000);
   it("issues a certificate at 80% after saved slides, without practice, evaluation or time gates", async () => {
     const currentLearner = ceuRouter.createCaller(ctx(emails[2]));
@@ -278,6 +282,9 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
       recordedMinutes: 0,
     });
     expect((await currentLearner.myRecord({ courseKey }))?.completion).toEqual(r.completion);
+    const summary = await currentLearner.myLearning();
+    expect(summary).toMatchObject([{courseKey, state:"certificate", certificate:{score:passingCount,total:questions.length}}]);
+    expect(JSON.stringify(summary)).not.toMatch(/Slide Learner|operatorNumber|@example|exerciseSeed|draft|answers|attemptId|audit|manifest|correctIndex/);
   }, 30000);
   it("enforces one daily time budget across different courses", async () => {
     const second = ceuCourse("ceu-instrumentation-scada")!;

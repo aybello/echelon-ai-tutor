@@ -70,7 +70,9 @@ for (const course of [math, hydraulics, safety, new0, new1, new2, new3]) {
 
 test("catalog has all registered courses and working cover images", async ({ page }) => {
   await page.goto("/#/continuing-education");
-  await expect(page.getByRole("link", { name: "Open pilot course", exact: true })).toHaveCount(CEU_COURSES.length);
+  await expect(page.locator(".academy-card")).toHaveCount(6);
+  await page.getByRole("button", {name:"Show all 28 courses"}).click();
+  await expect(page.locator(".academy-card a")).toHaveCount(CEU_COURSES.length);
   for (const course of CEU_COURSES) {
     await expect(page.getByRole("heading", { name: course.title, exact: true })).toBeVisible();
   }
@@ -80,4 +82,71 @@ test("catalog has all registered courses and working cover images", async ({ pag
     await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
   }
   await page.screenshot({ path: "test-results/ui-workspace/foundation-catalog.png", fullPage: true });
+});
+
+test("academy search, paths, outlines and a visitor's record work on a phone",async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/#/continuing-education?previewAnonymous=1");
+  const search=page.getByRole("searchbox",{name:"Search courses and topics"});
+  await expect(search).toBeVisible();
+  const water=page.getByRole("button",{name:/^Wastewater/});
+  expect((await water.boundingBox())!.y).toBeLessThan(844);
+  await water.click();
+  await search.fill("solids retention");
+  await expect(page.locator(".academy-card")).toHaveCount(2);
+  await page.getByRole("button",{name:/^Outline · Activated Sludge/}).click();
+  await expect(page.getByRole("dialog")).toContainText("Solids inventory");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await search.fill("xyzzy");
+  await page.getByRole("button",{name:"Clear filters"}).click();
+  await expect(page.locator(".academy-card")).toHaveCount(6);
+  await page.getByRole("button",{name:"My learning"}).click();
+  await expect(page.locator(".academy-empty")).toContainText("Sign in");
+  await page.getByRole("button",{name:"Plant scenarios"}).click();
+  await expect(page.locator(".academy-card")).toHaveCount(3);
+  expect(await page.locator("body").evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("the practice route gives feedback and a working handover with no WebGL",async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.addInitScript(()=>{
+    const getContext=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...rest:unknown[]){
+      return type.startsWith("webgl")?null:Reflect.apply(getContext,this,[type,...rest]);
+    } as typeof getContext;
+  });
+  await page.goto("/#/continuing-education");
+  await page.locator(".academy-signal").click();
+  await expect(page.getByRole("heading",{name:"Why is turbidity rising?"})).toBeVisible();
+  await page.getByRole("button",{name:/Assume the filter/}).click();
+  await expect(page.getByRole("status")).toContainText("Reconsider");
+  await page.getByRole("button",{name:/Compare the filter trend/}).click();
+  await page.getByRole("button",{name:"Inspect equipment",exact:true}).click();
+  await expect(page.locator(".academy-inspector")).toContainText("3D unavailable");
+  await page.getByRole("group",{name:"Equipment parts"}).getByRole("button").first().click();
+  await expect(page.locator(".academy-observation strong")).toHaveText(/inlet/i);
+  expect(await page.locator("body").evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("button",{name:"Write the handover"}).click();
+  await page.getByRole("button",{name:/The readings disagree/}).click();
+  await expect(page.getByRole("status")).toContainText("Scenario complete");
+  await expect(page.getByRole("link",{name:"Water Treatment Process Control"})).toHaveAttribute("href",/ceu-water-treatment-process-control/);
+  await page.getByRole("button",{name:"Start over"}).click();
+  await expect(page.getByRole("heading",{name:"Why is turbidity rising?"})).toBeVisible();
+});
+
+test("a visitor can compare two solids boundaries, inspect equipment and return to the same slide",async ({page})=>{
+  await page.goto("/#/continuing-education/ceu-activated-sludge-troubleshooting?previewAnonymous=1");
+  await page.getByRole("button",{name:"Open all lessons"}).click();
+  await page.getByRole("button",{name:/Why the boundary defines/}).click();
+  await page.setViewportSize({width:390,height:844});
+  const model=page.locator(".field-guide");
+  await expect(model).toContainText("15.3 days");
+  await model.getByRole("checkbox").check();
+  await expect(model).toContainText("18.0 days");
+  await model.getByRole("button",{name:/Inspect aeration basin/}).click();
+  await expect(page.getByRole("dialog")).toContainText("Aeration basin");
+  await page.keyboard.press("Escape");
+  await expect(model.getByRole("checkbox")).toBeChecked();
+  expect(await page.locator("body").evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(390);
 });

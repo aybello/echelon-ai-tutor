@@ -1,0 +1,251 @@
+.field-guide.ceu-learning-diagram {
+  --field: #1556af;
+  --wash: #eff6ff;
+  --edge: #bfd7f6;
+  background: var(--wash);
+  border-color: var(--edge);
+  padding: clamp(15px, 2vw, 26px);
+  border-radius: 15px;
+  font-size: 16px;
+  color: #122d46;
+  line-height: 1.5;
+  overflow: visible;
+}
+.field-guide:is([data-family="treatment"], [data-family="control"]) {
+  --field: #006a61;
+  --wash: #edf9f7;
+  --edge: #b5dfd9;
+}
+.field-guide:is([data-family="calculation"], [data-family="safety"]) {
+  --field: #924618;
+  --wash: #fff8ed;
+  --edge: #f5d3b6;
+}
+.field-guide .field-label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--field);
+  font-size: 12px;
+  font-weight: 730;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ceu-lesson-card .field-guide h2 {
+  color: #0e2740;
+  font-size: clamp(20px, 1.7vw, 25px);
+  margin: 9px 0 16px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.field-pair,
+.field-boundary,
+.field-reading {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.field-pair > div,
+.field-boundary > * {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid var(--edge);
+}
+.field-pair dt,
+.field-reading label {
+  color: #38516b;
+  font-size: 15px;
+  font-weight: 550;
+}
+.field-pair dd,
+.field-boundary b,
+.field-guide output {
+  font-weight: 690;
+  font-size: clamp(18px, 1.45vw, 23px);
+  color: var(--field);
+  line-height: 1.3;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.field-guide p {
+  font-size: 16px;
+  margin: 12px 0 0;
+  line-height: 1.56;
+  color: #18384c;
+}
+.field-reveal,
+.field-tools a,
+.field-train button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  font-size: 15px;
+  font-weight: 660;
+  color: var(--field);
+  cursor: pointer;
+}
+.field-reveal[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.field-reveal:hover,
+.field-tools a:hover {
+  text-decoration: underline;
+}
+.field-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 14px;
+  padding-top: 15px;
+  border-top: 1px solid var(--edge);
+}
+.field-reading {
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+}
+.field-reading input {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  min-height: 36px;
+  cursor: pointer;
+  accent-color: var(--field);
+}
+.field-scale {
+  background: #ccd9e5;
+  height: 16px;
+  border-radius: 4px;
+  position: relative;
+}
+.field-scale div {
+  background: var(--field);
+  height: 100%;
+  border-radius: 4px;
+}
+.field-scale i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  border-left: 2px solid #102238;
+}
+.field-ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 7px;
+  color: #29435b;
+  font-size: 13px;
+}
+.field-ticks span:last-child {
+  text-align: right;
+}
+.field-boundary label {
+  display: block;
+  cursor: pointer;
+}
+.field-boundary label[data-active="true"] {
+  border-color: var(--field);
+  box-shadow: 0 0 0 1px var(--field);
+}
+.field-boundary input {
+  accent-color: var(--field);
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.field-train {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.field-train button {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 9px;
+  text-align: left;
+}
+.field-train button[aria-pressed="true"] {
+  color: white;
+  background: var(--field);
+}
+.ceu-reading figure:has(svg) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ceu-lesson-card .ceu-reading svg[viewBox] {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .field-pair,
+  .field-reading {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .field-pair > div,
+  .field-boundary > * {
+    padding: 12px;
+  }
+  .field-pair dt,
+  .field-reveal {
+    font-size: 14px;
+  }
+  .field-train {
+    display: grid;
+  }
+  .field-reading {
+    margin-bottom: 18px;
+  }
+  .field-reading input {
+    margin-bottom: 0;
+  }
+  .field-ticks {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .field-boundary {
+    gap: 6px;
+  }
+  .field-boundary > * {
+    font-size: 14px;
+    padding: 10px;
+    justify-content: space-between;
+  }
+  .field-boundary label {
+    display: flex;
+    gap: 2px;
+  }
+  .field-boundary b {
+    font-size: 16px;
+  }
+  .field-boundary + output {
+    font-size: 16px;
+  }
+  .ops-ceu-workspace .ceu-lesson-card .field-guide {
+    margin-top: 18px;
+  }
+  .ops-ceu-workspace .ceu-lesson-stage {
+    padding-top: 12px;
+  }
+  .ops-ceu-workspace .ceu-lesson-card .ceu-reading svg[viewBox] {
+    min-width: 380px;
+  }
+}
+@media (max-width: 360px) {
+  .field-boundary {
+    grid-template-columns: 1fr;
+  }
+}
