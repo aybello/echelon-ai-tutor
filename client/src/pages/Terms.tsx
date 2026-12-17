@@ -3,21 +3,24 @@
 import SiteNav from "@/components/SiteNav";
 import { INDIVIDUAL_REFUND_SUMMARY, REFUND_CONTACT_EMAIL, TEAM_REFUND_SUMMARY } from "@shared/refundPolicy";
 import { usePageMeta } from "@/hooks/usePageMeta";
-
-const LOGO_URL =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
+import { useSiteLanguage } from "@/lib/siteLanguage";
+import TermsFr from "./legal/TermsFr";
+import { LegalSection, LEGAL_LOGO_URL as LOGO_URL } from "./legal/LegalSection";
 
 export default function Terms() {
+  const { language } = useSiteLanguage();
+  const fr = language === "fr";
   usePageMeta({
-    title: "Terms of Use | Echelon Institute",
-    description: "Terms and conditions for using the Echelon Institute exam preparation platform.",
-    keywords: "terms of use, terms and conditions, Echelon Institute",
+    title: fr ? "Conditions d'utilisation | Echelon Institute" : "Terms of Use | Echelon Institute",
+    description: fr ? "Conditions d'utilisation de la plateforme de préparation aux examens Echelon Institute." : "Terms and conditions for using the Echelon Institute exam preparation platform.",
+    keywords: fr ? "conditions d'utilisation, Echelon Institute" : "terms of use, terms and conditions, Echelon Institute",
   });
 
   return (
     <div className="public-redesign public-redesign-legal" style={{ fontFamily: "'Sora', sans-serif", background: "#F1F5F9", minHeight: "100vh" }}>
       <SiteNav currentPath="/terms" />
       <div className="public-legal-content" style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px 120px" }}>
+        {fr ? <TermsFr /> : <>
 
         {/* Header */}
         <div className="public-legal-header" style={{ textAlign: "center", marginBottom: 48 }}>
@@ -34,7 +37,7 @@ export default function Terms() {
 
         <LegalSection title="2. Description of Service">
           <p>Echelon Institute is an independent exam preparation platform for water and wastewater operators in Canada and the United States. We provide practice questions, mock exams, AI-assisted tutoring, flashcards, and study resources.</p>
-          <p><strong>Echelon is not affiliated with or endorsed by MOECP, OWWCO, WPI, EOCP, or a US state certifying authority.</strong> Ontario certification is administered through the Ontario operator-certification framework; EOCP serves British Columbia and Yukon. Candidates are responsible for confirming current requirements with their own authority.</p>
+          <p><strong>Echelon is not affiliated with or endorsed by MOECP, OWWCO, WPI, EOCP, Quebec's Ministère de l'Emploi et de la Solidarité sociale, or a US state certifying authority.</strong> Ontario certification is administered through the Ontario operator-certification framework; EOCP serves British Columbia and Yukon; Quebec certificates of qualification are issued by the Ministère de l'Emploi et de la Solidarité sociale. Candidates are responsible for confirming current requirements with their own authority.</p>
         </LegalSection>
 
         <LegalSection title="3. Accounts and Access">
@@ -89,17 +92,7 @@ export default function Terms() {
         <LegalSection title="11. Contact">
           <p>Questions about these Terms? Email <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#3B82F6" }}>abello@echeloninstitute.ca</a>.</p>
         </LegalSection>
-      </div>
-    </div>
-  );
-}
-
-function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="public-legal-section" style={{ marginBottom: 32, background: "#fff", borderRadius: 12, border: "1px solid #E2E8F0", padding: "24px 28px" }}>
-      <h2 style={{ fontSize: 16, fontWeight: 800, color: "#0F172A", margin: "0 0 14px" }}>{title}</h2>
-      <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.8 }}>
-        {children}
+        </>}
       </div>
     </div>
   );

@@ -3,21 +3,24 @@
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PrivacyAdsControls } from "@/components/GoogleAdsNotice";
-
-const LOGO_URL =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
+import { useSiteLanguage } from "@/lib/siteLanguage";
+import PrivacyFr from "./legal/PrivacyFr";
+import { LegalSection, LEGAL_LOGO_URL as LOGO_URL } from "./legal/LegalSection";
 
 export default function Privacy() {
+  const { language } = useSiteLanguage();
+  const fr = language === "fr";
   usePageMeta({
-    title: "Privacy & Security | Echelon Institute",
-    description: "How Echelon Institute collects, uses, and protects your personal information.",
-    keywords: "privacy policy, data security, Echelon Institute",
+    title: fr ? "Confidentialité et sécurité | Echelon Institute" : "Privacy & Security | Echelon Institute",
+    description: fr ? "Comment Echelon Institute recueille, utilise et protège vos renseignements personnels." : "How Echelon Institute collects, uses, and protects your personal information.",
+    keywords: fr ? "politique de confidentialité, sécurité des données, Echelon Institute" : "privacy policy, data security, Echelon Institute",
   });
 
   return (
     <div className="public-redesign public-redesign-legal" style={{ fontFamily: "'Sora', sans-serif", background: "#F1F5F9", minHeight: "100vh" }}>
       <SiteNav currentPath="/privacy" />
       <div className="public-legal-content" style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px 120px" }}>
+        {fr ? <PrivacyFr /> : <>
 
         {/* Header */}
         <div className="public-legal-header" style={{ textAlign: "center", marginBottom: 48 }}>
@@ -82,7 +85,7 @@ export default function Privacy() {
             <li><strong>Deletion:</strong> Request deletion of your account and associated data.</li>
             <li><strong>Portability:</strong> Download or request an export of your practice and training-hours history.</li>
           </ul>
-          <p>To exercise a right or make a privacy complaint, email <a href="mailto:abello@echeloninstitute.ca?subject=Privacy%20Request" style={{ color: "#3B82F6" }}>abello@echeloninstitute.ca</a>. We may need to verify your identity. If you are not satisfied with our response, you may contact the Office of the Privacy Commissioner of Canada or the applicable provincial/state regulator.</p>
+          <p>To exercise a right or make a privacy complaint, email <a href="mailto:abello@echeloninstitute.ca?subject=Privacy%20Request" style={{ color: "#3B82F6" }}>abello@echeloninstitute.ca</a>. We may need to verify your identity. If you are not satisfied with our response, you may contact the Office of the Privacy Commissioner of Canada or the applicable provincial/state regulator, such as Quebec's Commission d'accès à l'information.</p>
         </LegalSection>
 
         <LegalSection title="8. Cookies and Analytics Storage">
@@ -112,17 +115,7 @@ export default function Privacy() {
           <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px" }}>Questions about privacy or data handling?</p>
           <a href="mailto:abello@echeloninstitute.ca?subject=Privacy%20Question" style={{ color: "#3B82F6", fontWeight: 700, fontSize: 13 }}>Email abello@echeloninstitute.ca →</a>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="public-legal-section" style={{ marginBottom: 32, background: "#fff", borderRadius: 12, border: "1px solid #E2E8F0", padding: "24px 28px" }}>
-      <h2 style={{ fontSize: 16, fontWeight: 800, color: "#0F172A", margin: "0 0 14px" }}>{title}</h2>
-      <div style={{ fontSize: 14, color: "#475569", lineHeight: 1.8 }}>
-        {children}
+        </>}
       </div>
     </div>
   );

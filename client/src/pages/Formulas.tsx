@@ -6,6 +6,7 @@ import FormulaSourceNotes from "@/components/FormulaSourceNotes";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useT } from "@/lib/siteLanguage";
 import SiteNav from "@/components/SiteNav";
 import { getAllCourses } from "@shared/courseRegistry";
 
@@ -748,8 +749,9 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
 
 // ── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function Formulas() {
+  const t = useT();
   usePageMeta({
-    title: "Operator Exam Formula Library",
+    title: t("Operator Exam Formula Library", "Formules pour les examens d'opérateur"),
     description: `${CATEGORIES.reduce((sum, c) => sum + c.formulas.length, 0)} core water and wastewater operator exam formulas (metric units) with worked examples and exam tips, plus links to the Ontario, western Canada and US formula sheets.`,
     path: "/formulas",
     noindex: true
@@ -812,13 +814,13 @@ export default function Formulas() {
       {/* ── COMPACT HEADER ── */}
       <header className="formulas-intro" style={{ background: "#fff", borderBottom: "1px solid #E5E7EB", padding: "20px 24px 14px" }}>
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
-          <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#1757B8", letterSpacing: "0.06em", textTransform: "uppercase" }}>Canada and the United States</p>
-          <h1 style={{ fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 800, color: "#000", margin: "4px 0 6px" }}>Formula library</h1>
+          <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#1757B8", letterSpacing: "0.06em", textTransform: "uppercase" }}>{t("Canada and the United States", "Canada et États-Unis")}</p>
+          <h1 style={{ fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 800, color: "#000", margin: "4px 0 6px" }}>{t("Formula library", "Formules")}</h1>
           <p style={{ margin: 0, fontSize: 15, color: "#000", lineHeight: 1.5 }}>
-            Find the formula sheet for your exam below. The core formulas on this page use metric units and come with worked examples.
+            {t("Find the formula sheet for your exam below. The core formulas on this page use metric units and come with worked examples.", "Trouvez ci-dessous la feuille de formules de votre examen. Les formules de cette page sont en unités métriques, avec des exemples résolus, et sont présentées en anglais. Les cours du Québec comprennent leurs propres questions de calcul, en français.")}
           </p>
           <details className="formula-sheet-picker" style={{ marginTop: 12 }}>
-            <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 15, color: "#1757B8", minHeight: 44, display: "flex", alignItems: "center" }}>Find the formula sheet for your exam</summary>
+            <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 15, color: "#1757B8", minHeight: 44, display: "flex", alignItems: "center" }}>{t("Find the formula sheet for your exam", "Trouver la feuille de formules de votre examen")}</summary>
             <div style={{ display: "grid", gap: 14, padding: "6px 0 10px" }}>
               {SHEET_GROUPS.map(group => (
                 <div key={group.label}>
@@ -833,11 +835,11 @@ export default function Formulas() {
             </div>
           </details>
           <p style={{ margin: "6px 0 0", fontSize: 15 }}>
-            <Link href="/math-practice" style={{ color: "#1757B8", fontWeight: 700 }}>Practise calculation questions →</Link>
+            <Link href="/math-practice" style={{ color: "#1757B8", fontWeight: 700 }}>{t("Practise calculation questions →", "Pratiquer les questions de calcul (en anglais) →")}</Link>
           </p>
           <div style={{ marginTop: 18, padding: "16px 18px", borderRadius: 14, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: "#0F172A", letterSpacing: "0.06em", textTransform: "uppercase" }}>Start with the common calculations</div>
-            <p style={{ margin: "5px 0 12px", color: "#475569", fontSize: 13, lineHeight: 1.5 }}>Search by a formula name, variable, category, or the wording of an exam question.</p>
+            <div style={{ fontSize: 12, fontWeight: 800, color: "#0F172A", letterSpacing: "0.06em", textTransform: "uppercase" }}>{t("Start with the common calculations", "Commencez par les calculs courants")}</div>
+            <p style={{ margin: "5px 0 12px", color: "#475569", fontSize: 13, lineHeight: 1.5 }}>{t("Search by a formula name, variable, category, or the wording of an exam question.", "Cherchez par nom de formule, variable, catégorie ou formulation d'une question d'examen (en anglais).")}</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               {["CT Value", "Flow Rate", "Detention Time", "SVI", "Pump Power"].map(term => (
                 <button key={term} type="button" onClick={() => { setSearchQuery(term); setActiveCategory(null); window.scrollTo({ top: 230, behavior: "smooth" }); }} style={{ minHeight: 38, padding: "0 12px", borderRadius: 999, border: "1px solid #CBD5E1", background: "#fff", color: "#1757B8", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
@@ -861,8 +863,8 @@ export default function Formulas() {
             <input
               className="search-input"
               type="search"
-              aria-label="Search formulas"
-              placeholder="Search formulas, e.g. 'CT value', 'SVI', 'flow rate'"
+              aria-label={t("Search formulas", "Chercher une formule")}
+              placeholder={t("Search formulas, e.g. 'CT value', 'SVI', 'flow rate'", "Chercher, p. ex. « CT value », « SVI », « flow rate »")}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               style={{ flex: "1 1 240px", minHeight: 44, padding: "8px 14px", borderRadius: 10, border: "1.5px solid #CBD5E1", background: "#fff", color: "#000", fontSize: 15, fontFamily: "inherit", boxSizing: "border-box" }}
@@ -880,7 +882,7 @@ export default function Formulas() {
               Print
             </button>
           </div>
-          <div style={{ display: "flex", gap: 8, flexWrap: "nowrap", overflowX: "auto", paddingBottom: 2 }} role="group" aria-label="Formula categories">
+          <div style={{ display: "flex", gap: 8, flexWrap: "nowrap", overflowX: "auto", paddingBottom: 2 }} role="group" aria-label={t("Formula categories", "Catégories de formules")}>
             <button className="cat-chip" onClick={() => setActiveCategory(null)}
               style={{ minHeight: 40, padding: "0 14px", borderRadius: 20, border: `1.5px solid ${!activeCategory ? "#1757B8" : "#CBD5E1"}`, background: !activeCategory ? "#EFF6FF" : "#fff", color: !activeCategory ? "#1757B8" : "#000", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}>
               All ({totalFormulas})
