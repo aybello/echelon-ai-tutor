@@ -37,7 +37,7 @@ function CourseInterestForm({ course, onClose }: { course: CeuCourse; onClose: (
           }}>
             {error && <p role="alert">{error}</p>}
             <label htmlFor={`ceu-email-${course.key}`}>{tr("Work email", "Courriel professionnel")}</label>
-            <input id={`ceu-email-${course.key}`} type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder={tr("you@example.com", "vous@exemple.com")} />
+            <input id={`ceu-email-${course.key}`} type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder={tr("you@example.com", "vous@example.com")} />
             <button type="submit" disabled={joinWaitlist.isPending}>{joinWaitlist.isPending ? tr("Saving request", "Enregistrement") : tr("Request updates", "Recevoir les mises à jour")}</button>
           </form>
         )}
