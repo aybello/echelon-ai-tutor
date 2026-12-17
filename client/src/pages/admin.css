@@ -468,3 +468,32 @@
 .admin-games-popular strong { color: var(--admin-ink); }
 .admin-games-activity :is(select, button):focus-visible { outline: 3px solid var(--admin-focus); outline-offset: 3px; }
 @media (max-width: 700px) { .admin-games-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .admin-games-popular { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+/* Views inside one sidebar entry (Leads: all / trials / waitlist; Learners: activity / mock scores). */
+.admin-subviews { display: flex; flex-wrap: wrap; gap: 6px; margin: -10px 0 20px; padding: 4px; width: fit-content; max-width: 100%; border: 1px solid #DCE5EB; border-radius: 12px; background: #fff; }
+.admin-subviews button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: #36505F; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.admin-subviews button[aria-pressed="true"] { background: #15283A; color: #fff; }
+.admin-subviews button:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+
+/* Product metrics grouped into plain-language sections. */
+.admin-metric-groups { display: grid; gap: 22px; }
+.admin-metric-group h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 10px; color: #15283A; font-size: 15px; font-weight: 800; }
+.admin-metric-group h3 span { color: #64748B; font-size: 13px; font-weight: 500; }
+.admin-metric-group .admin-product-metrics { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.admin-metric-group .admin-product-metric { min-height: 0; overflow-wrap: anywhere; }
+.admin-metric-group .admin-product-metric strong { font-size: 26px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Overview period switch and per-card period tags. */
+.admin-period-select { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; margin-right: 12px; font-size: 13px; font-weight: 700; color: #36505F; }
+.admin-period-select select { min-height: 38px; padding: 0 10px; border: 1px solid #CBD5E1; border-radius: 9px; background: #fff; font: inherit; }
+.admin-period-tag { display: inline-block; width: fit-content; padding: 2px 8px; border-radius: 999px; background: #EEF4F8; color: #36505F; font-size: 11px; font-style: normal; font-weight: 700; }
+
+/* Wide tables scroll sideways on phones instead of squeezing the page. */
+.admin-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.admin-table-scroll > table { min-width: 640px; }
+@media (max-width: 640px) {
+  .admin-period-select { margin: 8px 0 0; }
+  .admin-overview-header { flex-wrap: wrap; }
+  .admin-subviews { width: 100%; }
+  .admin-subviews button { flex: 1 1 auto; }
+}

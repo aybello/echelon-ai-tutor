@@ -242,14 +242,19 @@ export const adminRouter = router({
     .query(({ input }) => readExamResultsReport(input.days, OWNER_EMAIL)),
 
   /** Owner-facing product, conversion, team-usage, and outcome signals. */
-  getProductKpis: adminProcedure.query(async () => {
+  getProductKpis: adminProcedure
+    .input(z.object({ days: z.union([z.literal(7), z.literal(30), z.literal(90)]) }).strict().optional())
+    .query(async ({ input }) => {
+    const periodDays = input?.days ?? 30;
     const db = await getDb();
     if (!db) throw new Error("Database unavailable");
 
     const now = new Date();
-    const since30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+    // The reporting period (30 days unless the overview asks for 7 or 90).
+    const since30 = new Date(now.getTime() - periodDays * 24 * 60 * 60 * 1000);
     const since7 = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-    const since60 = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
+    // Retention needs 30 extra days of history before the period starts.
+    const since60 = new Date(now.getTime() - (periodDays + 30) * 24 * 60 * 60 * 1000);
 
     const [events, retentionEvents, exactTrainingEventCounts, outcomes, recentPurchases, [seatCapacity], [assignedSeats], [coursePassSeats]] = await Promise.all([
       getAllProductKpiJourneyEvents(db, since30),
@@ -381,7 +386,7 @@ export const adminRouter = router({
     };
 
     return {
-      periodDays: 30,
+      periodDays,
       generatedAt: now,
       funnel: {
         marketingPageViews: eventCount("marketing_page_viewed"),

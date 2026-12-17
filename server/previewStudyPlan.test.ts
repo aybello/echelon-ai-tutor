@@ -188,6 +188,6 @@ describe("preview study plan keeps unconverted learners reachable", () => {
     expect(admin).toContain("previewGateHits");
     expect(admin).toContain('completionReason === "preview_gate"');
     const ui = read("client/src/pages/Admin.tsx");
-    expect(ui).toContain("Paywall email capture");
+    expect(ui).toContain("Gave email after the preview");
   });
 });
