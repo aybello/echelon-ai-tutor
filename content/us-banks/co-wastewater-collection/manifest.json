@@ -1,0 +1,87 @@
+{
+  "version": "2026-12-17-v1",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "co-wastewater-collection",
+  "state": "CO",
+  "stream": "wastewater-collection",
+  "label": "Colorado Wastewater Collection Operator (Classes 1-4)",
+  "numberRange": {
+    "start": 1,
+    "end": 250,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Colorado wastewater collection operator certification (Classes 1 to 4), organized by the Colorado certification framework plus general collection system practice. Not an official exam or answer key.",
+  "file": "questions/bank-250.json",
+  "count": 250,
+  "calculations": 63,
+  "sha256": "2b34c97cedacf28dea12757c2f29ec2247f730ad0bd99cd1c8b97e6630e4c34a",
+  "modules": {
+    "Colorado operator certification rules": 13,
+    "Collection system basics": 70,
+    "Pipe materials and construction": 20,
+    "Inspection and maintenance": 23,
+    "Inflow and infiltration": 21,
+    "Lift stations": 42,
+    "Odor and corrosion control": 16,
+    "Safety": 17,
+    "Regulations and programs": 20,
+    "Rehabilitation": 8
+  },
+  "difficulty": {
+    "easy": 107,
+    "medium": 124,
+    "hard": 19
+  },
+  "topics": {
+    "Colorado certification framework": 13,
+    "System types and components": 19,
+    "Hydraulics and design": 12,
+    "Materials and installation": 15,
+    "Cleaning": 10,
+    "Inspection and assessment": 10,
+    "Sources and control": 9,
+    "Operation and maintenance": 14,
+    "Hydrogen sulfide": 6,
+    "Collection system safety": 13,
+    "SSOs and CMOM": 9,
+    "Repair and renewal": 8,
+    "Wastewater characteristics": 6,
+    "Roots and easements": 3,
+    "Customer service and emergencies": 5,
+    "Pumps and motors": 8,
+    "Records and mapping": 4,
+    "Capacity": 4,
+    "Testing and inspection": 5,
+    "Ventilation and odor": 4,
+    "Hazards in the field": 4,
+    "Program management": 6,
+    "Slope and grade": 7,
+    "Velocity and flow": 12,
+    "Pipe and structure volumes": 8,
+    "Wet well and pumping": 12,
+    "Pumps and power": 8,
+    "Flow estimates": 8,
+    "Chemical dosing": 6,
+    "Detention time": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 250,
+    "calculations": 63,
+    "answerPositions": [
+      62,
+      63,
+      62,
+      63
+    ],
+    "answerCues": {
+      "conceptualCount": 187,
+      "longestRate": 0.33689839572192515,
+      "shortestRate": 0.06951871657754011,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
