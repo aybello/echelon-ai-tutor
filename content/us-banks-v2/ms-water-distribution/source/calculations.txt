@@ -1,0 +1,169 @@
+# Mississippi Water Distribution Operator (Class E). Calculations; the builder recomputes each answer from its expression.
+@Distribution system components and storage|EPASDWA|Storage calculations
+A cylindrical tank is 50 ft in diameter and 30 ft high. How many gallons does it hold when full?|Gallons = 0.785 x D x D x H x 7.48|0.785*50*50*30*7.48|gal|0|1761540,1761,58875|m
+A tank is 60 ft in diameter. The level drops 4.5 ft overnight. How many gallons were used?|Gallons = 0.785 x D x D x drop x 7.48|0.785*60*60*4.5*7.48|gal|0|12717,9512,3532|m
+A rectangular reservoir is 100 ft by 80 ft and 15 ft deep. How many million gallons does it hold?|MG = L x W x D x 7.48 / 1,000,000|100*80*15*7.48/1000000|MG|2|0.12,8.98,120.00|m
+A 0.5 MG tank receives 200 gpm and supplies 550 gpm. How many hours until it drains from full?|Hours = gallons / (outflow - inflow) / 60|500000/(550-200)/60|hr|1|15.2,1428.6,10.6|h
+A 1.0 MG tank turns over once every 3 days. What fraction of its volume is replaced each day?|Fraction = 1 / days|1/3|fraction|2|3.00,0.13,0.50|m
+Water in a tank is 92 ft above the base. What pressure would a gauge read at the base?|psi = feet x 0.433|92*0.433|psi|1|212.5,9.2,4.3|e
+A tank overflow is at 145 ft and the customer's tap is at 25 ft elevation. What is the static pressure at the tap?|psi = (overflow - tap) x 0.433|(145-25)*0.433|psi|1|62.8,277.2,120.0|m
+@Valves and hydrants|EPASDWA|Hydrant and valve calculations
+A pitot gauge reads 36 psi on a 2.5-inch hydrant outlet with a coefficient of 0.9. What is the flow? (Q = 29.84 x c x d x d x square root of P; square root of 36 is 6)|Q = 29.84 x c x d x d x sqrt(P)|29.84*0.9*2.5*2.5*6|gpm|0|1119,168,6043|h
+A hydrant flows 1,000 gpm for 20 minutes during flushing. How many gallons are used?|Gallons = gpm x minutes|1000*20|gal|0|50,1020,200000|e
+Static pressure is 80 psi and residual pressure is 60 psi during a flow test. What is the pressure drop?|Drop = static - residual|80-60|psi|0|140,60,80|e
+A valve needs 3 turns per inch of diameter. How many turns to close a 12-inch valve?|Turns = 3 x diameter|3*12|turns|0|4,15,9|e
+A crew exercises 45 valves a day. How many working days to exercise 1,800 valves?|Days = valves / valves per day|1800/45|days|0|81000,1845,30|m
+A pressure drop from 80 psi to 60 psi equals what loss in feet of head?|Feet = psi x 2.31|(80-60)*2.31|ft|1|8.7,20.0,184.8|m
+A system has 600 hydrants. How many should be inspected each month to inspect all of them each year?|Hydrants per month = total / 12|600/12|hydrants|0|7200,12,600|e
+@Main installation, repair and disinfection|EPASDWA|Main disinfection and pipe calculations
+How many gallons are in 1,000 ft of 8-inch main?|Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*1000*7.48|gal|0|1305,3916,652|m
+How many gallons are in 600 ft of 12-inch main?|Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*1*1*600*7.48|gal|0|471,1762,4488|m
+A new main holds 5,000 gallons and is disinfected at 25 mg/L. How many pounds of chlorine are needed?|Pounds = MG x mg/L x 8.34|0.005*25*8.34|lb|2|0.13,125.00,10.43|h
+Using 65% calcium hypochlorite, how many pounds of product deliver 1.04 lb of chlorine?|Pounds of product = pounds of chlorine / 0.65|1.04/0.65|lb|2|0.68,1.04,6.50|m
+How many gallons of 5.25% bleach (8.34 lb/gal, about 0.44 lb chlorine per gallon) supply 1.32 lb of chlorine?|Gallons = lb chlorine / lb per gallon|1.32/0.44|gal|0|1,6,2|m
+A leakage test allows 0.66 gallons per hour per 1,000 ft. How much is allowed for 2,500 ft?|Allowed = rate x (length / 1,000)|0.66*2500/1000|gal/hr|2|1650.00,0.26,2.65|h
+A trench is 4 ft wide, 6 ft deep and 300 ft long. How many cubic yards of soil are removed?|Cubic yards = L x W x D / 27|300*4*6/27|cu yd|0|7200,800,24|m
+A main is flushed at 5 ft/s. How many feet does water travel in 2 minutes?|Distance = velocity x seconds|5*120|ft|0|10,240,1200|m
+@Pumping, pressure and hydraulics|EPASDWA|Pumping and pressure calculations
+Convert 70 psi to feet of head.|Feet = psi x 2.31|70*2.31|ft|1|30.3,16.2,72.3|e
+Convert 115 ft of head to psi.|psi = feet x 0.433|115*0.433|psi|1|265.7,4.98,11.5|e
+A pump moves 1,200 gpm against 180 ft of head. What is the water horsepower?|Water hp = gpm x head / 3,960|1200*180/3960|hp|1|5.5,216000.0,30.3|m
+A pump needs 54.5 water hp and is 78% efficient. What is the brake horsepower?|Brake hp = water hp / efficiency|54.5/0.78|hp|1|42.5,54.5,23.5|m
+Water flows at 900 gpm through an 8-inch main. What is the velocity? (cfs = gpm / 448.8)|Velocity = cfs / (0.785 x D x D)|900/448.8/(0.785*(8/12)*(8/12))|ft/s|2|2.01,0.32,11.49|h
+A pump runs 14 hours a day at 750 gpm. How many gallons per day?|Gallons = gpm x 60 x hours|750*60*14|gal|0|10500,45000,756000|m
+A booster pump raises pressure from 45 psi to 75 psi. How many feet of head does it add?|Feet = (75 - 45) x 2.31|(75-45)*2.31|ft|1|13.0,173.3,30.0|m
+A 75 hp motor runs 12 hours a day at $0.11 per kWh. What is the daily energy cost? (1 hp = 0.746 kW)|Cost = hp x 0.746 x hours x rate|75*0.746*12*0.11|$|2|99.00,671.40,8.25|h
+A main loses 12 ft of head per 1,000 ft. How much head is lost over 3,500 ft?|Loss = rate x (length / 1,000)|12*3500/1000|ft|0|12,292,3512|m
+A customer is 210 ft below a tank's water level. What is the static pressure?|psi = feet x 0.433|210*0.433|psi|1|485.1,21.0,9.1|e
+@Cross-connection control|EPASDWA|Cross-connection calculations
+An air gap must be at least twice the supply pipe diameter. What is the minimum gap for a 0.75-inch supply?|Gap = 2 x diameter|2*0.75|in|2|0.38,0.75,2.75|e
+A utility has 1,250 backflow assemblies and 1,040 were tested this year. What percent were tested?|Percent = tested / total x 100|1040/1250*100|%|1|120.2,1.2,8.3|m
+An RP assembly relief valve must open while the differential is still at least 2.0 psi. On test it opens at 1.4 psi. How far below the 2.0 psi minimum is it?|Difference = 2 - reading|2-1.4|psi|1|3.4,1.4,1.0|h
+@Water quality in the distribution system|EPASDWA|Water quality calculations
+A tank of 750,000 gallons is dosed to raise residual by 1.0 mg/L. How many pounds of chlorine are needed?|Pounds = MG x mg/L x 8.34|0.75*1.0*8.34|lb|2|0.75,8.34,62.55|m
+A 12-inch main must be flushed at 5 ft/s. How many gpm is needed? (gpm = ft/s x area x 448.8)|gpm = velocity x 0.785 x D x D x 448.8|5*0.785*1*1*448.8|gpm|0|881,4488,3925|h
+Residual at the plant is 1.6 mg/L and at the far end is 0.3 mg/L. What is the residual loss?|Loss = start - end|1.6-0.3|mg/L|1|1.9,0.3,1.6|e
+What percent of the plant residual remains at the far end if plant residual is 1.6 mg/L and far-end residual is 0.4 mg/L?|Percent = far end / plant x 100|0.4/1.6*100|%|0|400,4,75|m
+A system serves 8,200 people and uses 1.15 MGD. What is the use per person per day?|Gallons per person = gallons per day / people|1150000/8200|gpcd|0|9430,14,7130|m
+Monochloramine is formed at a chlorine-to-ammonia-nitrogen ratio of 4.5 to 1. How much ammonia-N is needed for 3.6 mg/L chlorine?|Ammonia-N = chlorine / 4.5|3.6/4.5|mg/L|1|16.2,1.0,4.5|h
+Flushing used 85,000 gallons from a 400,000-gallon tank. What percent of the tank was used?|Percent = used / volume x 100|85000/400000*100|%|2|4.71,0.21,85.00|m
+@Meters and services|EPASDWA|Meter and service calculations
+A meter reads 48,260 cubic feet one month and 49,140 the next. How many gallons were used? (7.48 gal per cu ft)|Gallons = (new - old) x 7.48|(49140-48260)*7.48|gal|0|880,118,367584|m
+A meter test passes 10 gallons, and the meter registers 9.6 gallons. What is the meter accuracy?|Accuracy = registered / actual x 100|9.6/10*100|%|0|104,10,4|e
+A system produced 410 MG last year and billed 352 MG. What percent was nonrevenue water?|Percent = (produced - billed) / produced x 100|(410-352)/410*100|%|1|16.5,85.9,58.0|m
+A leaking service loses 0.25 gpm. How many gallons does it lose per year?|Gallons = gpm x 1,440 x 365|0.25*1440*365|gal|0|360,13140,9125|m
+A customer uses 7,500 gallons a month. At $4.20 per 1,000 gallons, what is the usage charge?|Charge = (gallons / 1,000) x rate|7500/1000*4.20|$|2|315.00,1.79,3.15|e
+A 5/8-inch meter is tested at 0.25 gpm and registers 23 gallons when 25 gallons pass. What is the accuracy?|Accuracy = registered / actual x 100|23/25*100|%|0|109,23,2|m
+A system has 3,400 meters and replaces 6% each year. How many meters are replaced each year?|Meters = total x percent / 100|3400*6/100|meters|0|56667,20,2040|m
+@Monitoring and regulations|EPASDWA|Monitoring calculations
+A system collected 40 routine coliform samples, and 3 were total coliform positive. What percent were positive?|Percent = positive / total x 100|3/40*100|%|1|13.3,0.1,30.0|m
+Quarterly HAA5 results at a site are 0.048, 0.066, 0.071 and 0.052 mg/L. What is the locational running annual average?|LRAA = sum / 4|(0.048+0.066+0.071+0.052)/4|mg/L|3|0.071,0.237,0.048|h
+Ten lead samples sorted from lowest to highest have 0.004, 0.006, 0.006, 0.008, 0.009, 0.011, 0.012, 0.014, 0.016 and 0.021 mg/L. What is the 90th percentile lead level?|90th percentile of ten samples = the ninth value counting up from the lowest|0.016|mg/L|3|0.021,0.014,0.011|h
+A system breaks 18 mains a year on 120 miles of main. What is the break rate per 100 miles?|Rate = breaks / miles x 100|18/120*100|breaks/100 mi|1|0.2,6.7,1.5|m
+@Safety|EPASDWA|Safety calculations
+A trench is 8 ft deep in Type C soil with a 1.5 to 1 slope. How far back must each wall be sloped?|Distance = depth x 1.5|8*1.5|ft|0|5,8,16|m
+A trench is 10 ft deep. A ladder must extend 3 ft above the top. How long a ladder is needed at minimum?|Length = depth + 3|10+3|ft|0|7,10,30|e
+A work zone taper uses one cone every 20 ft over a 200 ft taper. How many cones are needed, counting both ends?|Cones = taper length / spacing + 1|200/20+1|cones|0|10,220,9|m
+A 1-ton chlorine container holds 2,000 lb. At 45 lb per day, how many days will it last?|Days = pounds / use per day|2000/45|days|0|90000,2045,4|m
+@Valves and hydrants|EPASDWA|Hydrant and valve calculations
+Static pressure is 72 psi and residual pressure falls to 54 psi during a hydrant test. What percent drop is that?|Percent drop = (static - residual) / static x 100|(72-54)/72*100|%|1|33.3,75.0,18.0|m
+@Main installation, repair and disinfection|EPASDWA|Main disinfection and pipe calculations
+A repair isolates 450 ft of 16-inch main. How many gallons must be drained? |Gallons = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(16/12)*(16/12)*450*7.48|gal|0|627,2350,9395|m
+@Pumping, pressure and hydraulics|EPASDWA|Pumping and pressure calculations
+Two identical pumps in parallel each deliver 650 gpm at the system head. About how much flow do they deliver together at that head?|Total = pump 1 + pump 2|650+650|gpm|0|650,325,2600|m
+@Distribution system components and storage|EPASDWA|Storage calculations
+A standpipe is 24 ft in diameter and holds water 49 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*24*24*49*7.48|gal|0|16573,331451,82863|m
+A tank holds 1,000,000 gallons and the system uses 1,400 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|1000000/(1400*60)|hr|1|23.8,6.0,14.9|m
+A standpipe is 16 ft in diameter and holds water 76 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*16*16*76*7.48|gal|0|1142417,11424,228483|m
+A tank holds 450,000 gallons and the system uses 2,250 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|450000/(2250*60)|hr|1|0.3,6.7,1.7|m
+A standpipe is 26 ft in diameter and holds water 91 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*26*26*91*7.48|gal|0|722419,180605,451512|m
+A tank holds 1,200,000 gallons and the system uses 1,250 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|1200000/(1250*60)|hr|1|160.0,1.6,32.0|m
+A standpipe is 32 ft in diameter and holds water 52 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*32*32*52*7.48|gal|0|31266,625323,156331|m
+A tank holds 350,000 gallons and the system uses 650 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|350000/(650*60)|hr|1|17.9,4.5,11.2|m
+A standpipe is 38 ft in diameter and holds water 63 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*38*38*63*7.48|gal|0|5341694,53417,1068339|m
+A tank holds 750,000 gallons and the system uses 1,600 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|750000/(1600*60)|hr|1|0.8,15.6,3.9|m
+A standpipe is 16 ft in diameter and holds water 56 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*16*16*56*7.48|gal|0|168356,42089,105223|m
+A tank holds 250,000 gallons and the system uses 700 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|250000/(700*60)|hr|1|59.5,0.6,11.9|m
+A standpipe is 24 ft in diameter and holds water 74 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*24*24*74*7.48|gal|0|25028,500559,125140|m
+A tank holds 1,150,000 gallons and the system uses 2,350 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|1150000/(2350*60)|hr|1|16.3,4.1,10.2|m
+A standpipe is 26 ft in diameter and holds water 61 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*26*26*61*7.48|gal|0|2421295,24213,484259|m
+A standpipe is 38 ft in diameter and holds water 83 ft deep. How many gallons does it hold?|gal = 0.785 x D x D x H x 7.48|0.785*38*38*83*7.48|gal|0|70375,1407494,351873|m
+A tank holds 200,000 gallons and the system uses 1,650 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|200000/(1650*60)|hr|1|4.0,1.0,2.5|m
+A tank holds 1,100,000 gallons and the system uses 700 gpm with no inflow. How many hours will the tank last?|hours = gallons / (gpm x 60)|1100000/(700*60)|hr|1|261.9,2.6,52.4|m
+@Main installation, repair and disinfection|EPASDWA|Main disinfection and pipe calculations
+A trench is 5 ft wide, 9.5 ft deep and 250 ft long. How many cubic yards are excavated?|yd3 = W x D x L / 27|5.0*9.5*250/27|yd3|1|879.6,219.9,549.8|m
+A trench is 4.5 ft wide, 8 ft deep and 210 ft long. How many cubic yards are excavated?|yd3 = W x D x L / 27|4.5*8.0*210/27|yd3|1|2800.0,28.0,560.0|m
+A new main holds 13,500 gallons. How many pounds of chlorine are needed for a 100 mg/L disinfection dose?|lb = MG x mg/L x 8.34|13500/1000000*100*8.34|lb|2|1.13,22.52,5.63|m
+A new main holds 35,500 gallons. How many pounds of chlorine are needed for a 50 mg/L disinfection dose?|lb = MG x mg/L x 8.34|35500/1000000*50*8.34|lb|2|29.61,7.40,18.50|m
+How many gallons are in 2,450 ft of 18-inch main?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(18/12)*(18/12)*2450*7.48|gal|0|323683,3237,64737|m
+How many gallons are in 2,300 ft of 12-inch main?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(12/12)*(12/12)*2300*7.48|gal|0|1351,27010,6753|m
+A trench is 2 ft wide, 9 ft deep and 50 ft long. How many cubic yards are excavated?|yd3 = W x D x L / 27|2.0*9.0*50/27|yd3|1|66.7,16.7,41.7|m
+How many gallons are in 2,350 ft of 16-inch main?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(16/12)*(16/12)*2350*7.48|gal|0|245311,2453,49062|m
+A new main holds 21,500 gallons. How many pounds of chlorine are needed for a 50 mg/L disinfection dose?|lb = MG x mg/L x 8.34|21500/1000000*50*8.34|lb|2|0.90,17.93,4.48|m
+How many gallons are in 2,700 ft of 10-inch main?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(10/12)*(10/12)*2700*7.48|gal|0|22019,5505,13762|m
+A trench is 4.5 ft wide, 6.5 ft deep and 190 ft long. How many cubic yards are excavated?|yd3 = W x D x L / 27|4.5*6.5*190/27|yd3|1|2058.3,20.6,411.7|m
+How many gallons are in 750 ft of 8-inch main?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*750*7.48|gal|0|196,3915,979|m
+A new main holds 40,000 gallons. How many pounds of chlorine are needed for a 25 mg/L disinfection dose?|lb = MG x mg/L x 8.34|40000/1000000*25*8.34|lb|2|16.68,4.17,10.43|m
+A trench is 3 ft wide, 9 ft deep and 380 ft long. How many cubic yards are excavated?|yd3 = W x D x L / 27|3.0*9.0*380/27|yd3|1|3800.0,38.0,760.0|m
+A new main holds 22,500 gallons. How many pounds of chlorine are needed for a 100 mg/L disinfection dose?|lb = MG x mg/L x 8.34|22500/1000000*100*8.34|lb|2|1.88,37.53,9.38|m
+How many gallons are in 1,400 ft of 12-inch main?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(12/12)*(12/12)*1400*7.48|gal|0|16441,4110,10276|m
+A new main holds 42,500 gallons. How many pounds of chlorine are needed for a 25 mg/L disinfection dose?|lb = MG x mg/L x 8.34|42500/1000000*25*8.34|lb|2|88.61,0.89,17.72|m
+A new main holds 58,500 gallons. How many pounds of chlorine are needed for a 25 mg/L disinfection dose?|lb = MG x mg/L x 8.34|58500/1000000*25*8.34|lb|2|1.22,24.39,6.10|m
+How many gallons are in 2,650 ft of 8-inch main?|gal = 0.785 x D(ft) x D(ft) x L x 7.48|0.785*(8/12)*(8/12)*2650*7.48|gal|0|13831,3458,8645|m
+A new main holds 14,000 gallons. How many pounds of chlorine are needed for a 25 mg/L disinfection dose?|lb = MG x mg/L x 8.34|14000/1000000*25*8.34|lb|2|29.19,0.29,5.84|m
+@Pumping, pressure and hydraulics|EPASDWA|Pumping and pressure calculations
+A storage tank water level is 135 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|135*0.433|psi|1|116.9,29.2,73.1|e
+A storage tank water level is 165 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|165*0.433|psi|1|714.4,7.1,142.9|e
+A booster pump moves 700 gpm against 135 ft of head at 75 percent efficiency. What is the brake horsepower?|BHP = gpm x head / (3,960 x efficiency)|700*135/(3960*75/100)|hp|2|3.18,63.64,15.91|m
+A 10-inch main carries 600 gpm. What is the velocity in ft/s?|V = (gpm / 448.8) / (0.785 x D(ft) x D(ft))|(600/448.8)/(0.785*(10/12)*(10/12))|ft/s|2|4.90,1.23,3.07|m
+A booster pump moves 450 gpm against 190 ft of head at 75 percent efficiency. What is the brake horsepower?|BHP = gpm x head / (3,960 x efficiency)|450*190/(3960*75/100)|hp|2|287.88,2.88,57.58|m
+A storage tank water level is 110 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|110*0.433|psi|1|4.8,95.3,23.8|e
+A 10-inch main carries 500 gpm. What is the velocity in ft/s?|V = (gpm / 448.8) / (0.785 x D(ft) x D(ft))|(500/448.8)/(0.785*(10/12)*(10/12))|ft/s|2|4.09,1.02,2.55|m
+A booster pump moves 800 gpm against 135 ft of head at 70 percent efficiency. What is the brake horsepower?|BHP = gpm x head / (3,960 x efficiency)|800*135/(3960*70/100)|hp|2|389.61,3.90,77.92|m
+A booster pump moves 400 gpm against 165 ft of head at 80 percent efficiency. What is the brake horsepower?|BHP = gpm x head / (3,960 x efficiency)|400*165/(3960*80/100)|hp|2|2.08,41.67,10.42|m
+A 10-inch main carries 925 gpm. What is the velocity in ft/s?|V = (gpm / 448.8) / (0.785 x D(ft) x D(ft))|(925/448.8)/(0.785*(10/12)*(10/12))|ft/s|2|7.56,1.89,4.73|m
+A 6-inch main carries 100 gpm. What is the velocity in ft/s?|V = (gpm / 448.8) / (0.785 x D(ft) x D(ft))|(100/448.8)/(0.785*(6/12)*(6/12))|ft/s|2|11.35,0.11,2.27|m
+A booster pump moves 1,000 gpm against 65 ft of head at 65 percent efficiency. What is the brake horsepower?|BHP = gpm x head / (3,960 x efficiency)|1000*65/(3960*65/100)|hp|2|2.53,50.51,12.63|m
+A storage tank water level is 220 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|220*0.433|psi|1|190.5,47.6,119.1|e
+A storage tank water level is 180 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|180*0.433|psi|1|779.4,7.8,155.9|e
+A 6-inch main carries 325 gpm. What is the velocity in ft/s?|V = (gpm / 448.8) / (0.785 x D(ft) x D(ft))|(325/448.8)/(0.785*(6/12)*(6/12))|ft/s|2|0.37,7.38,1.84|m
+A storage tank water level is 215 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|215*0.433|psi|1|186.2,46.5,116.4|e
+A 12-inch main carries 450 gpm. What is the velocity in ft/s?|V = (gpm / 448.8) / (0.785 x D(ft) x D(ft))|(450/448.8)/(0.785*(12/12)*(12/12))|ft/s|2|12.77,0.13,2.55|m
+A booster pump moves 650 gpm against 55 ft of head at 70 percent efficiency. What is the brake horsepower?|BHP = gpm x head / (3,960 x efficiency)|650*55/(3960*70/100)|hp|2|1.29,25.79,6.45|m
+A 8-inch main carries 750 gpm. What is the velocity in ft/s?|V = (gpm / 448.8) / (0.785 x D(ft) x D(ft))|(750/448.8)/(0.785*(8/12)*(8/12))|ft/s|2|9.58,2.39,5.99|m
+A storage tank water level is 150 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|150*0.433|psi|1|649.5,6.5,129.9|e
+A storage tank water level is 155 ft above a customer's tap. What is the static pressure at the tap?|psi = ft x 0.433|155*0.433|psi|1|6.7,134.2,33.6|e
+@Valves and hydrants|EPASDWA|Hydrant and valve calculations
+A hydrant is flushed at 1,500 gpm for 5 minutes. How many gallons are used?|gal = gpm x minutes|1500*5|gal|0|75000,750,15000|e
+A hydrant is flushed at 1,350 gpm for 15 minutes. How many gallons are used?|gal = gpm x minutes|1350*15|gal|0|2025,40500,10125|e
+A hydrant is flushed at 1,300 gpm for 6 minutes. How many gallons are used?|gal = gpm x minutes|1300*6|gal|0|15600,3900,9750|e
+A hydrant is flushed at 1,100 gpm for 17 minutes. How many gallons are used?|gal = gpm x minutes|1100*17|gal|0|187000,1870,37400|e
+A hydrant is flushed at 750 gpm for 25 minutes. How many gallons are used?|gal = gpm x minutes|750*25|gal|0|1875,37500,9375|e
+A hydrant is flushed at 1,150 gpm for 27 minutes. How many gallons are used?|gal = gpm x minutes|1150*27|gal|0|62100,15525,38812|e
+A hydrant is flushed at 1,350 gpm for 14 minutes. How many gallons are used?|gal = gpm x minutes|1350*14|gal|0|189000,1890,37800|e
+A hydrant is flushed at 1,050 gpm for 13 minutes. How many gallons are used?|gal = gpm x minutes|1050*13|gal|0|1365,27300,6825|e
+A hydrant is flushed at 1,450 gpm for 35 minutes. How many gallons are used?|gal = gpm x minutes|1450*35|gal|0|101500,25375,63438|e
+@Meters and services|EPASDWA|Meter and service calculations
+A meter test passes 70 gallons through a calibrated tank and the meter registers 67.2 gallons. What is the meter accuracy in percent?|Accuracy % = registered / actual x 100|67.2/70*100|%|1|86.4,92.0,4.0|e
+A meter read 62,700 cubic feet last month and 64,960 cubic feet this month. How many gallons were used?|gal = (new - old) x 7.48|(64960-62700)*7.48|gal|0|33810,8452,21131|m
+A meter test passes 25 gallons through a calibrated tank and the meter registers 22.5 gallons. What is the meter accuracy in percent?|Accuracy % = registered / actual x 100|22.5/25*100|%|1|81.0,86.0,10.0|e
+A meter read 27,710 cubic feet last month and 29,370 cubic feet this month. How many gallons were used?|gal = (new - old) x 7.48|(29370-27710)*7.48|gal|0|1242,24834,6208|m
+A meter test passes 30 gallons through a calibrated tank and the meter registers 28.5 gallons. What is the meter accuracy in percent?|Accuracy % = registered / actual x 100|28.5/30*100|%|1|85.5,91.0,5.0|e
+A meter read 40,680 cubic feet last month and 41,140 cubic feet this month. How many gallons were used?|gal = (new - old) x 7.48|(41140-40680)*7.48|gal|0|34408,344,6882|m
+A meter read 82,670 cubic feet last month and 83,260 cubic feet this month. How many gallons were used?|gal = (new - old) x 7.48|(83260-82670)*7.48|gal|0|441,8826,2207|m
+A meter read 23,420 cubic feet last month and 23,790 cubic feet this month. How many gallons were used?|gal = (new - old) x 7.48|(23790-23420)*7.48|gal|0|5535,1384,3460|m
+A meter test passes 65 gallons through a calibrated tank and the meter registers 67 gallons. What is the meter accuracy in percent?|Accuracy % = registered / actual x 100|67.0/65*100|%|1|92.8,99.1,82.5|e
+A meter read 10,160 cubic feet last month and 12,610 cubic feet this month. How many gallons were used?|gal = (new - old) x 7.48|(12610-10160)*7.48|gal|0|1833,36652,9163|m
+A meter read 52,180 cubic feet last month and 54,180 cubic feet this month. How many gallons were used?|gal = (new - old) x 7.48|(54180-52180)*7.48|gal|0|29920,7480,18700|m
+A meter test passes 55 gallons through a calibrated tank and the meter registers 50.1 gallons. What is the meter accuracy in percent?|Accuracy % = registered / actual x 100|50.1/55*100|%|1|82.0,87.1,8.9|e
+A meter test passes 95 gallons through a calibrated tank and the meter registers 90.2 gallons. What is the meter accuracy in percent?|Accuracy % = registered / actual x 100|90.2/95*100|%|1|85.5,90.9,5.1|e
+A meter test passes 85 gallons through a calibrated tank and the meter registers 77.4 gallons. What is the meter accuracy in percent?|Accuracy % = registered / actual x 100|77.4/85*100|%|1|82.0,87.1,8.9|e
+@Water quality in the distribution system|EPASDWA|Water quality calculations
+A zone of 2.8 MGD needs its chlorine residual raised by 0.8 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|2.8*0.8*8.34|lb/day|1|1.9,37.4,9.3|m
+A zone of 2 MGD needs its chlorine residual raised by 0.8 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|2.0*0.8*8.34|lb/day|1|26.7,6.7,16.7|m
+A zone of 0.4 MGD needs its chlorine residual raised by 0.4 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|0.4*0.4*8.34|lb/day|1|13.3,0.1,2.7|m
+A zone of 2.6 MGD needs its chlorine residual raised by 0.7 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|2.6*0.7*8.34|lb/day|1|1.5,30.4,7.6|m
+A zone of 2.7 MGD needs its chlorine residual raised by 1 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|2.7*1.0*8.34|lb/day|1|45.0,11.3,28.1|m
+A zone of 2.3 MGD needs its chlorine residual raised by 1 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|2.3*1.0*8.34|lb/day|1|191.8,1.9,38.4|m
+A zone of 2.6 MGD needs its chlorine residual raised by 0.4 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|2.6*0.4*8.34|lb/day|1|0.9,17.3,4.3|m
+A zone of 1 MGD needs its chlorine residual raised by 1.3 mg/L at a booster station. How many pounds per day of chlorine are needed?|lb/day = MGD x mg/L x 8.34|1.0*1.3*8.34|lb/day|1|21.7,5.4,13.6|m

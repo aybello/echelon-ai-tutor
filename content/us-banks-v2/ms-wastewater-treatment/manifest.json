@@ -1,0 +1,84 @@
+{
+  "version": "2026-12-17-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ms-wastewater-treatment",
+  "state": "MS",
+  "stream": "wastewater-treatment",
+  "label": "Mississippi Wastewater Treatment Operator (Classes I-IV)",
+  "numberRange": {
+    "start": 1,
+    "end": 500,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Practice questions for Mississippi wastewater treatment operator certification (Classes I to IV), organized by the MDEQ certification framework plus general wastewater practice. Not an official exam or answer key.",
+  "file": "questions/bank-500.json",
+  "count": 500,
+  "calculations": 150,
+  "sha256": "c4ae04a263c4c6fcb99707a886e6c6b575dfad89cc88bc5b93a5301eddbe9842",
+  "modules": {
+    "Mississippi operator certification rules": 10,
+    "Wastewater characteristics": 56,
+    "Preliminary and primary treatment": 50,
+    "Activated sludge and secondary treatment": 103,
+    "Lagoons and ponds": 35,
+    "Disinfection": 30,
+    "Solids handling and digestion": 65,
+    "Pumps, equipment and maintenance": 35,
+    "Laboratory and process control": 29,
+    "Permits, regulations and reporting": 26,
+    "Safety": 27,
+    "Nutrient removal": 19,
+    "Plant operations": 15
+  },
+  "difficulty": {
+    "easy": 134,
+    "medium": 271,
+    "hard": 95
+  },
+  "topics": {
+    "Mississippi certification framework": 10,
+    "Wastewater characteristics": 32,
+    "Preliminary and primary treatment": 27,
+    "Activated sludge and secondary treatment": 63,
+    "Lagoons and ponds": 24,
+    "Disinfection": 18,
+    "Solids handling and digestion": 45,
+    "Pumps, equipment and maintenance": 24,
+    "Laboratory and process control": 25,
+    "Permits, regulations and reporting": 23,
+    "Safety": 25,
+    "Nutrient removal": 19,
+    "Additional treatment topics": 9,
+    "Plant operations": 6,
+    "Loading calculations": 24,
+    "Primary treatment calculations": 23,
+    "Activated sludge calculations": 40,
+    "Lagoon calculations": 11,
+    "Disinfection calculations": 12,
+    "Solids calculations": 20,
+    "Pump calculations": 11,
+    "Laboratory calculations": 4,
+    "Permit calculations": 3,
+    "Safety calculations": 2
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 500,
+    "calculations": 150,
+    "answerPositions": [
+      125,
+      125,
+      125,
+      125
+    ],
+    "answerCues": {
+      "conceptualCount": 350,
+      "longestRate": 0.2857142857142857,
+      "shortestRate": 0.11142857142857143,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}
