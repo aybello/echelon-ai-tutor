@@ -1,18 +1,20 @@
-import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect, useLayoutEffect } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer } from "@react-three/drei";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Pump } from "./equipment/Pump";
-import type { SceneProps } from "./equipment/SceneParts";
+import { EquipmentStudioFinish, type SceneProps } from "./equipment/SceneParts";
 
 interface PumpProps extends SceneProps {
   onReady: () => void;
   onLost: () => void;
 }
 
-// The closer view from the suction side exposes the vanes in the cutaway.
+// A lower three-quarter view exposes the vanes and gives the motor real depth.
 function FittedPump({ onReady, onLost, ...props }: PumpProps) {
   const { camera, size, gl, invalidate } = useThree();
+  const firstFrame = useRef(false);
   useLayoutEffect(() => {
-    camera.zoom = Math.min(size.width / 7.55, size.height / 4.65);
+    camera.zoom = Math.min(size.width / 7.65, size.height / 4.65);
     camera.updateProjectionMatrix();
     invalidate();
   }, [camera, size, invalidate]);
@@ -20,16 +22,20 @@ function FittedPump({ onReady, onLost, ...props }: PumpProps) {
   useEffect(() => {
     const surface = gl.domElement;
     surface.addEventListener("webglcontextlost", onLost);
-    const frame = requestAnimationFrame(onReady);
-    return () => {
-      cancelAnimationFrame(frame);
-      surface.removeEventListener("webglcontextlost", onLost);
-    };
-  }, [gl, onLost, onReady]);
+    return () => surface.removeEventListener("webglcontextlost", onLost);
+  }, [gl, onLost]);
+
+  // Fiber renders after its frame callbacks. The microtask runs after that first
+  // draw, rather than reporting readiness just because the component mounted.
+  useFrame(() => {
+    if (firstFrame.current) return;
+    firstFrame.current = true;
+    queueMicrotask(onReady);
+  });
 
   return (
-    <group position={[-0.12, 0.28, 0]}>
-      <Pump {...props} />
+    <group position={[-0.08, 0.2, 0]}>
+      <EquipmentStudioFinish><Pump {...props} /></EquipmentStudioFinish>
     </group>
   );
 }
@@ -39,14 +45,25 @@ export default function HomepagePumpScene(props: PumpProps) {
   return (
     <Canvas
       orthographic
+      shadows
       frameloop={props.animate ? "always" : "demand"}
       dpr={[1, 1.6]}
-      camera={{ position: [-8.8, 4.65, 11.5], zoom: 45 }}
+      camera={{ position: [-7.8, 3.9, 12.5], zoom: 45 }}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
     >
-      <hemisphereLight args={["#f2f8ff", "#9cbbd7", 1.9]} />
-      <directionalLight position={[-5, 8, 5]} intensity={2.8} />
-      <directionalLight position={[5, 3, -5]} color="#bbd9ff" intensity={2} />
+      <hemisphereLight args={["#f5faff", "#7894b1", 1.25]} />
+      <directionalLight position={[-4, 7, 6]} intensity={3.1} castShadow shadow-mapSize={[512, 512]} shadow-bias={-0.001} shadow-camera-left={-5} shadow-camera-right={5} shadow-camera-top={4} shadow-camera-bottom={-4} />
+      <directionalLight position={[5, 2, -5]} color="#9dd8ff" intensity={2.2} />
+      <directionalLight position={[-6, 1, -2]} color="#ffe2b3" intensity={0.8} />
+      <Environment resolution={64} frames={1}>
+        <Lightformer position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[8, 5, 1]} intensity={2.5} color="#ffffff" />
+        <Lightformer position={[-5, 1, 4]} rotation={[0, Math.PI / 3, 0]} scale={[3, 5, 1]} intensity={2} color="#deeeff" />
+        <Lightformer position={[5, 2, -4]} rotation={[0, -Math.PI / 3, 0]} scale={[3, 4, 1]} intensity={1.5} color="#a7d3ff" />
+      </Environment>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.3, -1.53, 0]} receiveShadow raycast={() => null}>
+        <planeGeometry args={[12, 9]} />
+        <shadowMaterial transparent opacity={0.16} />
+      </mesh>
       <FittedPump {...props} />
     </Canvas>
   );

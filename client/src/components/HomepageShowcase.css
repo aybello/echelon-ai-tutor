@@ -29,7 +29,7 @@
 .pump-preview__stage {
   position: relative; isolation: isolate;
   height: clamp(218px, 53cqw, 335px);
-  background: radial-gradient(ellipse at 50% 36%, #fff 0%, #f2f8fe 64%, #ebf3fc);
+  background: radial-gradient(ellipse at 43% 32%, #fff 0%, #eff6fd 57%, #dae8f7 100%);
   border-bottom: 1px solid var(--demo-line);
 }
 .pump-preview__stage::before {
@@ -44,6 +44,10 @@
 .pump-preview__canvas, .pump-diagram { position: absolute; inset: 4% 0 6%; width: 100%; height: 90%; cursor: pointer; }
 .pump-diagram { padding: 28px; }
 .pump-diagram g[data-selected="true"] { fill: #21b9bb; stroke: #095762; }
+.pump-preview__loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #455c76; font-size: 14px; }
+.pump-preview__loading-ring { width: 36px; height: 36px; border: 2px solid #bfd1e7; border-top-color: #1757b8; border-radius: 50%; animation: pump-loading-turn 1s linear infinite; }
+@keyframes pump-loading-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pump-preview__loading-ring { animation: none; } }
 .homepage-showcase .pump-preview__stage h2 {
   position: absolute; z-index: 1; top: 16px; left: 22px; margin: 0;
   color: var(--demo-ink); font: 750 16px/1.2 Manrope, system-ui, sans-serif;

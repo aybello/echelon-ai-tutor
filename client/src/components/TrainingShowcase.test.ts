@@ -11,6 +11,18 @@ afterAll(() => vi.unstubAllGlobals());
 const render = (compact = false) => renderToStaticMarkup(createElement(TrainingShowcase, { compact }));
 
 describe("finished training showcase", () => {
+  it("makes custom equipment assembly and training support explicit on both surfaces", () => {
+    for (const html of [render(true), render()]) {
+      expect(html).toContain("Need to show how your equipment is built?");
+      expect(html).toContain("3D equipment models");
+      expect(html).toContain("animated assembly");
+      expect(html).toContain("cutaways");
+      expect(html).toContain("Discuss your equipment project");
+    }
+    const landing = readFileSync("client/src/pages/Landing.tsx", "utf8");
+    expect(landing).toMatch(/<details\s+open\s+className="homepage-disclosure homepage-tours"/);
+  });
+
   it("shows both Peel examples on home and all four finished examples on Partnerships", () => {
     const compact = render(true), full = render();
     expect(compact.match(/<video\b/g)).toHaveLength(2);

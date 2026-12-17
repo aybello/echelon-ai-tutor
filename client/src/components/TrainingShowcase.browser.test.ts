@@ -17,7 +17,7 @@ beforeAll(async () => {
   });
   script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   css = result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ headless: true, executablePath: chromium.executablePath(), args: ["--no-sandbox"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
@@ -56,6 +56,7 @@ for (const width of [320, 390, 1440]) {
     await page.locator(".training-showcase video").first().dispatchEvent("loadeddata");
     expect(await page.getByRole("status").count()).toBe(0);
     expect(await page.getByRole("link", { name: "Talk about your plant or equipment", exact: true }).getAttribute("href")).toBe("#contact");
+    expect(await page.getByRole("link", { name: "Discuss your equipment project", exact: true }).getAttribute("href")).toBe("#contact");
     expect(errors).toEqual([]);
     await context.close();
   }, 30000);
@@ -70,10 +71,11 @@ it("features only the two Peel walkthroughs on the compact homepage showcase", a
   await page.goto("https://training-showcase.echelon.test/?compact");
   await page.waitForSelector(".training-showcase video");
   expect(await page.locator(".training-showcase video").count()).toBe(2);
-  expect(await page.locator(".training-showcase h3").allTextContents()).toEqual([
+  expect(await page.locator(".training-showcase__card h3").allTextContents()).toEqual([
     "Arthur P. Kennedy Water Treatment Plant", "Peel Region Wastewater Treatment",
   ]);
   expect(await page.getByRole("link", { name: "Talk about your plant or equipment", exact: true }).getAttribute("href")).toBe("/partnerships#contact");
+  expect(await page.getByRole("link", { name: "Discuss your equipment project", exact: true }).getAttribute("href")).toBe("/partnerships#contact");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await context.close();
 }, 30000);

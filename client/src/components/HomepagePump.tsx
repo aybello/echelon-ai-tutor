@@ -42,6 +42,7 @@ function usePumpMotion(active: boolean) {
   const stage = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [load, setLoad] = useState(false);
+  const [unsupported, setUnsupported] = useState(false);
   const [paused, setPaused] = useState(true);
   useEffect(() => {
     const target = stage.current;
@@ -62,21 +63,18 @@ function usePumpMotion(active: boolean) {
     };
   }, []);
 
-  // The diagram works immediately. Wait for the preview to stay on screen
-  // before creating a WebGL context and compiling shaders. A visitor heading
-  // straight for the menu or course finder can skip that work entirely.
+  // Load as soon as the active preview is visible. The drawing is a genuine
+  // compatibility fallback, not a different first frame of the 3D experience.
   useEffect(() => {
-    if (!active || !inView || load) return;
-    const timer = window.setTimeout(() => {
-      if (supportsWebGL2()) setLoad(true);
-    }, 1000);
-    return () => window.clearTimeout(timer);
-  }, [active, inView, load]);
+    if (!active || !inView || load || unsupported) return;
+    if (supportsWebGL2()) setLoad(true);
+    else setUnsupported(true);
+  }, [active, inView, load, unsupported]);
 
-  return { stage, load, inView, paused, setPaused };
+  return { stage, load, unsupported, inView, paused, setPaused };
 }
 
-// Small, selectable section drawing for browsers without WebGL and during load.
+// Small, selectable section drawing only for browsers without working WebGL.
 function PumpDiagram({
   active,
   select,
@@ -198,8 +196,9 @@ export default function HomepagePump({ active }: { active: boolean }) {
   const [lost, setLost] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
   const onLost = useCallback(() => setLost(true), []);
-  const { stage, load, inView, paused, setPaused } = usePumpMotion(active);
+  const { stage, load, unsupported, inView, paused, setPaused } = usePumpMotion(active);
   const showModel = ready && !lost;
+  const showFallback = unsupported || lost;
   const current = parts[index];
   const select = (id: string) => {
     const i = parts.findIndex(part => part.id === id);
@@ -210,7 +209,7 @@ export default function HomepagePump({ active }: { active: boolean }) {
 
   return (
     <div className="pump-preview">
-      <div className="pump-preview__stage" ref={stage}>
+      <div className="pump-preview__stage" ref={stage} data-pump-state={showFallback ? "unavailable" : showModel ? "ready" : "loading"}>
         <h2>{t("Centrifugal pump", "Pompe centrifuge")}</h2>
         {showModel && (
           <button
@@ -226,12 +225,19 @@ export default function HomepagePump({ active }: { active: boolean }) {
             {paused ? <Play size={16} /> : <Pause size={16} />}
           </button>
         )}
-        {!showModel && <PumpDiagram active={current.id} select={select} />}
+        {showFallback && <PumpDiagram active={current.id} select={select} />}
+        {!showModel && !showFallback && (
+          <div className="pump-preview__loading" role="status">
+            <span className="pump-preview__loading-ring" aria-hidden="true" />
+            <span>{t("Loading 3D pump", "Chargement de la pompe 3D")}</span>
+          </div>
+        )}
         {load && !lost && (
           <div
             className="pump-preview__canvas"
             aria-hidden="true"
             hidden={!active}
+            style={{ visibility: showModel ? "visible" : "hidden" }}
           >
             <SceneBoundary onLost={onLost}>
               <Suspense fallback={null}>

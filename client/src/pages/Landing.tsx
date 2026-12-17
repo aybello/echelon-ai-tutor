@@ -313,7 +313,7 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
           <p className="homepage-availability-note">{t("Tools vary by course. Water OIT and Ontario Class 1 Water also include five deeper games, from Calculation Ladder to Exam Escape Room. Ontario 309A offers free practice and mock exams, not interactive games.", "Les outils varient selon le cours. Les cours du Québec comprennent la pratique, l'examen blanc, les cartes mémoire et le Tuteur IA, en français. Les jeux interactifs sont offerts pour certains cours de l'Ontario, en anglais.")}</p>
         </section>
 
-        <details className="homepage-disclosure homepage-tours" onToggle={event => {
+        <details open className="homepage-disclosure homepage-tours" onToggle={event => {
           if (!event.currentTarget.open) event.currentTarget.querySelectorAll("video").forEach(video => video.pause());
         }}>
           <summary><Play size={16} aria-hidden="true" /> {t("Watch narrated plant tours", "Voir les visites commentées (en anglais)")} <ChevronDown size={18} aria-hidden="true" /></summary>

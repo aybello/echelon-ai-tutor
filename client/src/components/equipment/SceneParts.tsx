@@ -44,6 +44,10 @@ export const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
 export const section = (s: SceneProps) =>
   s.view === "exploded" || s.view === "cutaway";
 export const NO_RAYCAST = () => null;
+const StudioFinishContext = createContext(false);
+export function EquipmentStudioFinish({ children }: { children: ReactNode }) {
+  return <StudioFinishContext.Provider value={true}>{children}</StudioFinishContext.Provider>;
+}
 const PartContext = createContext<{
   id: string;
   active: boolean;
@@ -98,13 +102,18 @@ export function Surface({
 }) {
   const p = useContext(PartContext),
     mineral = color === CONCRETE || color === SAND;
+  const studio = useContext(StudioFinishContext);
+  const selectedColor = useMemo(() => studio && p?.active
+    ? new THREE.Color(color).lerp(new THREE.Color(TEAL), 0.28)
+    : p?.active ? TEAL : color, [studio, p?.active, color]);
+  const polished = color === LIGHT || color === STEEL || color === DARK || color === "#e69b35";
   return (
     <meshStandardMaterial
-      color={p?.active ? TEAL : color}
+      color={selectedColor}
       emissive={p?.active ? TEAL : "#000000"}
-      emissiveIntensity={p?.active ? 0.24 : 0}
-      roughness={mineral ? 0.86 : 0.42}
-      metalness={mineral ? 0 : 0.24}
+      emissiveIntensity={p?.active ? studio ? 0.08 : 0.24 : 0}
+      roughness={mineral ? 0.86 : studio ? polished ? 0.24 : 0.34 : 0.42}
+      metalness={mineral ? 0 : studio ? polished ? 0.72 : 0.36 : 0.24}
       opacity={opacity}
       transparent={opacity < 1}
       depthWrite={opacity === 1}
@@ -149,9 +158,10 @@ export function Cylinder({
   n = 28,
   color,
 }: Solid & { r: number; h: number; b?: number; n?: number }) {
+  const studio = useContext(StudioFinishContext);
   return (
     <mesh position={at} rotation={rot} castShadow {...usePartMesh()}>
-      <cylinderGeometry args={[r, b, h, n]} />
+      <cylinderGeometry args={[r, b, h, studio && n === 28 ? 64 : n]} />
       <Surface color={color} />
     </mesh>
   );
@@ -232,6 +242,7 @@ export function Plate({
   passive,
   name,
 }: Solid & { shape: THREE.Shape; depth: number; name?: string }) {
+  const studio = useContext(StudioFinishContext);
   return (
     <mesh
       name={name}
@@ -242,7 +253,7 @@ export function Plate({
       {...usePartMesh(passive)}
     >
       <extrudeGeometry
-        args={[shape, { depth, bevelEnabled: false, curveSegments: 32 }]}
+        args={[shape, { depth, bevelEnabled: studio, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2, curveSegments: 32 }]}
       />
       <Surface color={color} opacity={opacity} />
     </mesh>

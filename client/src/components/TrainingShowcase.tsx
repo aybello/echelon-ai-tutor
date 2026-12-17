@@ -85,6 +85,16 @@ export default function TrainingShowcase({ compact = false }: TrainingShowcasePr
         </p>
       </header>
 
+      <aside className="training-showcase__equipment-offer" aria-label={t("Custom equipment visualisation", "Visualisation d'équipement sur mesure")}>
+        <div>
+          <h3>{t("Need to show how your equipment is built?", "Vous voulez montrer comment votre équipement est assemblé?")}</h3>
+          <p>{t("We can help with custom 3D equipment models, animated assembly and build-up sequences, cutaways, and plant walkthroughs. Show how your equipment works, explain a process or train your team.", "Nous pouvons créer des modèles 3D d'équipement sur mesure, des séquences animées d'assemblage, des vues en coupe et des visites d'installations. Montrez le fonctionnement de votre équipement, expliquez un procédé ou formez votre équipe.")}</p>
+        </div>
+        <a className="training-showcase__cta" href={compact ? "/partnerships#contact" : "#contact"}>
+          {t("Discuss your equipment project", "Parlons de votre projet d'équipement")}
+        </a>
+      </aside>
+
       <div className="training-showcase__grid">
         {examples.map((example) => (
           <TrainingCard key={example.id} example={example} onPlay={handlePlay} />
