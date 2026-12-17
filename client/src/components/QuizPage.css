@@ -122,3 +122,56 @@
   .practice-screen.learning-redesign .practice-tutor-slot { height: min(70dvh, 600px); }
   .study-mock-workspace .mes-nav-btns { position: static; bottom: auto; }
 }
+
+/* The course bar already identifies the course and active study mode on phones. */
+@media (max-width: 767px) {
+  .practice-screen.learning-redesign .practice-header { padding: 4px 14px 0; }
+  .practice-screen.learning-redesign .practice-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+  }
+  .practice-screen .practice-title-row { grid-column: 1 / -1; }
+  .practice-screen:has(.echelon-course-bar) .practice-title-row {
+    position: absolute; width: 1px; height: 1px;
+    clip-path: inset(50%); white-space: nowrap; overflow: hidden;
+  }
+  .practice-screen.learning-redesign .practice-session-stats {
+    grid-column: 1; grid-row: 2; gap: 2px 10px; min-width: 0;
+    margin: 0; padding: 6px 0; font-size: 13px;
+  }
+  .practice-screen .practice-options {
+    grid-column: 2; grid-row: 2; margin: 0;
+    min-width: 0; border: none;
+  }
+  .practice-screen.learning-redesign .practice-options:not([open]) { background: transparent !important; }
+  .practice-screen.learning-redesign .practice-options summary {
+    min-height: 44px; padding: 5px 0 5px 6px; gap: 6px;
+    font-size: 13px; color: var(--echelon-blue, #1757b8) !important;
+  }
+  .practice-screen .practice-options:not([open], [data-filtered]) summary span { display: none; }
+  .practice-screen .practice-options:is([open], [data-filtered]) {
+    grid-column: 1 / -1; grid-row: 3; background: white;
+  }
+  .practice-screen .practice-options:is([open], [data-filtered]) summary { padding-inline: 8px; }
+  .practice-screen .practice-options summary strong { flex-shrink: 0; }
+  .practice-screen .practice-options summary svg { flex-shrink: 0; }
+  .practice-screen .practice-options summary span { min-width: 0; }
+  .practice-screen .practice-quick-links { margin: 0 0 12px; flex-wrap: wrap; overflow: visible; }
+  .practice-screen .practice-quick-links :is(a, button) { min-height: 44px; white-space: normal; }
+  .practice-screen .practice-progress { grid-column: 1 / -1; grid-row: 4; margin: 2px 0; height: 5px; }
+  .practice-screen .practice-preview-banner {
+    grid-column: 1 / -1; grid-row: 5; gap: 8px; padding: 0;
+    margin: 0; border: 0; background: transparent;
+  }
+  .practice-screen .practice-preview-banner p { color: #384e67; line-height: 1.3; text-wrap: pretty; }
+  .practice-screen .practice-preview-unlock {
+    min-height: 44px; max-width: 46%; padding: 4px 0 4px 6px; background: transparent;
+    color: var(--echelon-blue, #1757b8); text-align: right; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .practice-screen.learning-redesign .practice-content { padding: 10px 10px 24px; }
+  .practice-screen.learning-redesign .qs-question-card { border-radius: var(--echelon-radius-card, 14px) !important; }
+  .practice-screen.learning-redesign [data-testid="practice-question"] { margin: 12px 0 16px !important; font-size: 17px !important; }
+  .practice-screen .qs-question-card button.qs-option { min-height: 52px; }
+}

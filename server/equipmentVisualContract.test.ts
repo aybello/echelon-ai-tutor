@@ -5,7 +5,7 @@ import { EQUIPMENT_DIAGRAM_MODELS } from "../client/src/lib/equipmentDiagramMode
 
 const sceneFile = (name: string) => readFileSync(new URL("../client/src/components/"+name+".tsx",import.meta.url),"utf8");
 const dispatcher = sceneFile("EquipmentUnitScene");
-const scene = dispatcher + sceneFile("equipment/SceneParts") + sceneFile("equipment/ProcessParts");
+const scene = dispatcher + sceneFile("equipment/Pump") + sceneFile("equipment/SceneParts") + sceneFile("equipment/ProcessParts");
 const stage = readFileSync(new URL("../client/src/components/EquipmentThreeStage.tsx", import.meta.url), "utf8");
 const detail = readFileSync(new URL("../client/src/pages/EquipmentDetail.tsx", import.meta.url), "utf8");
 const hub = readFileSync(new URL("../client/src/pages/EquipmentLab.tsx", import.meta.url), "utf8");

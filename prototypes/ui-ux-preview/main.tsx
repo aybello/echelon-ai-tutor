@@ -22,6 +22,10 @@ import OrgDashboard from "@/pages/OrgDashboard";
 import ContinuingEducationCourse from "@/pages/ContinuingEducationCourse";
 import ContinuingEducation from "@/pages/ContinuingEducation";
 import Landing from "@/pages/Landing";
+import EquipmentLab from "@/pages/EquipmentLab";
+import EquipmentDetail from "@/pages/EquipmentDetail";
+import { findEquipment } from "@shared/equipmentRegistry";
+import SeoLandingPage from "@/pages/SeoLandingPage";
 import Pricing from "@/pages/Pricing";
 import Admin from "@/pages/Admin";
 import Account from "@/pages/Account";
@@ -63,7 +67,7 @@ function PracticePreview() {
     headerExtra={<><QuizModeBar currentMode={quiz.quizMode} onModeChange={quiz.handleModeChange} examType="class1-water" onSettingsOpen={() => quiz.setSettingsOpen(true)} missedCount={quiz.missedCount} />{quiz.settingsOpen && <QuizSettingsDrawer totalQuestions={questions.length} onClose={() => quiz.setSettingsOpen(false)} settings={quiz.quizSettings} onApply={quiz.handleSettingsApply} />}</>}
   />;
 }
-const routes=[ ["/homepage","Homepage"], ["/pricing","Pricing"], ["/class1-water","Practice"], ["/flashcards","Flashcards"], ["/formulas-water1","Formulas"], ["/account","Account"], ["/", "Course finder"], ["/dashboard","Learner dashboard"], ["/team","Manager dashboard"], ["/admin","Admin"], ["/mock","Mock exam"], [`/continuing-education/${course.key}`,"CEU course"] ];
+const routes=[ ["/homepage","Homepage"], ["/equipment-lab","Equipment Lab"], ["/courses/oit","OIT course"], ["/pricing","Pricing"], ["/class1-water","Practice"], ["/flashcards","Flashcards"], ["/formulas-water1","Formulas"], ["/account","Account"], ["/", "Course finder"], ["/dashboard","Learner dashboard"], ["/team","Manager dashboard"], ["/admin","Admin"], ["/mock","Mock exam"], [`/continuing-education/${course.key}`,"CEU course"] ];
 function scrollPreviewSection(id: string) {
   const element = document.getElementById(id);
   if(element) window.scrollTo({top:element.getBoundingClientRect().top + window.scrollY - 90,behavior:"instant"});
@@ -71,6 +75,8 @@ function scrollPreviewSection(id: string) {
 function Preview() {
   const [path,navigate] = useLocation();
   const view = path.split("?")[0];
+  const equipment = view.startsWith("/equipment-lab/") ? findEquipment(view.slice("/equipment-lab/".length)) : undefined;
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
   useEffect(() => { void queryClient.invalidateQueries({queryKey:[["auth", "me"]]}); }, [view]);
   useEffect(() => {
     const section = new URLSearchParams(path.split("?")[1] ?? "").get("previewSection");
@@ -94,7 +100,8 @@ function Preview() {
         scrollPreviewSection(href.slice(1));
         return;
       }
-      if(href.includes("-exam") || href.includes("mock")) navigate("/mock");
+      if(href.startsWith("/equipment-lab") || /^\/(?:courses|canada)\/[^/?]+(?:\?|$)/.test(href)) navigate(href);
+      else if(href.includes("-exam") || href.includes("mock")) navigate("/mock");
       else if(href.startsWith("/continuing-education")) { window.location.hash = href; window.location.reload(); }
       else if(href.startsWith("/dashboard")) navigate("/dashboard");
       else if(href.startsWith("/team")) navigate("/team");
@@ -112,7 +119,11 @@ function Preview() {
   return <>
     <header className="preview-review-bar"><div><strong>Echelon · Current product workspace</strong><span>Isolated sample data. No payments or customer records.</span></div><nav aria-label="Preview screens">{routes.map(([href,label]) => <button key={href} type="button" aria-pressed={view===href} onClick={() => navigate(href)}>{label}</button>)}</nav></header>
     <ErrorBoundary key={view}>{view === "/" ? <div className="marketing-workspace"><SiteNav currentPath="/" /><section className="landing-hero-section"><CoursePathHero /></section><main className="preview-course-surface"><CourseFinder /></main></div>
-    :view === "/homepage" ? <Landing /> :view === "/pricing" ? <Pricing /> :view === "/dashboard" ? <StudentDashboard /> : view === "/team" ? <OrgDashboard />
+    :view === "/homepage" ? <div className="echelon-system-shell"><Landing /></div>
+    :equipment ? <div className="echelon-system-shell"><EquipmentDetail equipment={equipment} /></div>
+    :view.startsWith("/equipment-lab") ? <div className="echelon-system-shell"><EquipmentLab /></div>
+    :view.startsWith("/courses/") || view.startsWith("/canada/") ? <div className="echelon-system-shell"><SeoLandingPage /></div>
+    :view === "/pricing" ? <Pricing /> :view === "/dashboard" ? <StudentDashboard /> : view === "/team" ? <OrgDashboard />
     :view === "/admin" ? <Admin /> :view === "/account" ? <Account /> :view === "/formulas-water1" ? <FormulasWater1 />
     :view === "/flashcards" ? <FlashcardShell questions={questions} examName="Class 1 Water Treatment" examType="class1-water" backPath="/class1-water" modules={["Coagulation & Flocculation", "Sedimentation"]} />
     :view === "/continuing-education" ? <ContinuingEducation />

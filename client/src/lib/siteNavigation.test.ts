@@ -28,10 +28,8 @@ import SiteNav, { COURSE_LINKS, NAV_LINKS, RESOURCE_LINKS } from "../components/
 
 const PRIMARY_LABELS = [
   "Courses",
+  "Continuing education",
   "Teams",
-  "Partnerships",
-  "Jobs",
-  "Blog",
   "US",
   "Resources",
 ];
@@ -110,14 +108,11 @@ describe("primary navigation hierarchy", () => {
     expectLabelsInOrder(links, ["My courses", ...PRIMARY_LABELS.slice(1)]);
   });
 
-  it("keeps Partnerships as a direct primary route and never hides it inside Resources", () => {
+  it("keeps secondary links out of the main row and retains the direct employer route", () => {
     const links = desktopLinks("/about", "marketing");
-    expect(links).toContain(
-      '<a href="/partnerships" class="echelon-nav-link">Partnerships</a>'
-    );
-    expect(links).not.toContain(
-      'href="/partnerships" class="echelon-resource-link"'
-    );
+    for (const href of ["/partnerships", "/blog", "/jobs"]) expect(links).not.toContain(`href="${href}"`);
+    expect(links).toContain('href="/teams"');
+    expect(desktopLinks("/teams", "marketing")).toContain('href="/partnerships"');
   });
 });
 
@@ -179,8 +174,7 @@ describe("admin navigation visibility", () => {
 describe("primary navigation active state", () => {
   for (const { label, href } of [
     { label: "Partnerships", href: "/partnerships" },
-    { label: "Jobs", href: "/jobs" },
-    { label: "Blog", href: "/blog" },
+    { label: "Continuing education", href: "/continuing-education" },
   ]) {
     it(`marks ${label} as current only on its own route family`, () => {
       for (const route of [href, `${href}/sample`, `${href}?page=2`]) {
@@ -195,6 +189,13 @@ describe("primary navigation active state", () => {
       }
     });
   }
+
+  it.each(["/jobs", "/blog"])("highlights Resources for %s and its children", route => {
+    for (const path of [route, route + "/article"]) {
+      expect(desktopLinks(path, "marketing")).toMatch(/echelon-resources"><button[^>]*is-active[^>]*>Resources/);
+    }
+    expect(desktopLinks(route + "-unrelated", "marketing")).not.toMatch(/echelon-resources"><button[^>]*is-active/);
+  });
 
   it.each(["/teams", "/teams/sample", "/teams?page=2", "/us/teams"])("uses employer navigation rather than a learner Teams tab on %s", route => {
     const html = renderNavigation(route);

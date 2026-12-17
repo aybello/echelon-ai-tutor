@@ -67,7 +67,10 @@ describe("pinned Class 3–4 Claude publication", () => {
       "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "61d236275966e570611aa7b2f2ea16a075d041ff2656b7a99a23c6008d5337da",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
-      "client/src/pages/Landing.css": "23537714718f892d1f006dfa7a27658f5a568b6b207ca33f0db1efa1e0f86a87",
+      // PR #381 changes the homepage, shared controls and course page presentation.
+      "client/src/pages/Landing.css": "62be62a046f0ef27031ef40e0a8877ce27334b383552025c41ebde6e80dcbb9b",
+      "client/src/styles/FullSiteRedesign.css": "4c3eb57bc379aad734bed84d62b725f0b880279a4a33a1be23e2adff13b4d845",
+      "client/src/styles/PublicRedesign.css": "b8c15e4ece81cea4c6c4611cc539fdaf88778bd8c83e368b674d396c220aaeec",
       "prototypes/ui-ux-preview/preview.css": "6fed1c4753629ffb3fcd84583a73fcfb4cdb5e63be022edb787249257f92cc85",
     };
     for (const [path, hash] of Object.entries(protectedHashes)) expect(sha(path === "server/interactiveContent/engine/releaseExclusions.json" ? historicalExclusionBytes : historicalAuthoringBytes(path)), path).toBe(hash);

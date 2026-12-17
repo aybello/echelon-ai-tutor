@@ -317,7 +317,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="public-redesign public-redesign-seo min-h-screen bg-slate-50 text-slate-900">
       <SiteNav currentPath={course.path} variant="marketing" />
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20">

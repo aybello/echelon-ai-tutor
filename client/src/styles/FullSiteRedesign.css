@@ -18,8 +18,8 @@
   --echelon-surface: #ffffff;
   --echelon-surface-soft: #edf4fc;
   --echelon-focus: #1757b8;
-  --echelon-radius-control: 6px;
-  --echelon-radius-card: 8px;
+  --echelon-radius-control: 10px;
+  --echelon-radius-card: 14px;
   --echelon-shadow-sm: 0 1px 2px rgba(16, 37, 63, 0.04), 0 10px 24px rgba(16, 37, 63, 0.05);
   --echelon-shadow-md: 0 18px 40px rgba(16, 37, 63, 0.11);
 
@@ -59,6 +59,10 @@
   color: var(--echelon-navy);
 }
 
+/* Allow dark cards and banners to supply their own heading colour. */
+.echelon-system-shell .text-white > :is(h1, h2, h3, h4, h5, h6),
+.echelon-system-shell .public-redesign-seo .from-slate-950 h1 { color: inherit; }
+
 .echelon-system-shell :is(code, kbd, samp, .formula-mono, [data-echelon-mono]) {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -96,6 +100,7 @@
 .echelon-system-shell .echelon-global-nav {
   min-height: 68px;
   height: 68px;
+  padding-inline: max(24px, calc((100% - 1240px) / 2));
   border-bottom-color: var(--echelon-line);
   background: rgba(255, 255, 255, 0.97);
   box-shadow: 0 1px 0 rgba(16, 37, 63, 0.03);
@@ -118,10 +123,10 @@
 }
 
 .echelon-system-shell .echelon-nav-link {
-  border-radius: 5px;
+  border-radius: var(--echelon-radius-control);
   color: var(--echelon-copy);
   font-family: "Source Sans 3", system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -132,7 +137,7 @@
 }
 
 .echelon-system-shell :is(.echelon-pricing-link, .echelon-dashboard-link, .echelon-account-link, .echelon-menu-button) {
-  border-radius: 5px;
+  border-radius: var(--echelon-radius-control);
   font-family: Manrope, system-ui, sans-serif;
 }
 
@@ -153,16 +158,27 @@
 }
 
 .echelon-system-shell .echelon-dashboard-link:hover { background: #e3ecef; }
-.echelon-system-shell .echelon-account-link { color: #fff; background: var(--echelon-blue); border-radius: 999px; }
+.echelon-system-shell .echelon-account-link { color: #fff; background: var(--echelon-blue); border-radius: var(--echelon-radius-control); }
 .echelon-system-shell .echelon-account-link:hover { background: #10458f; }
 
 .echelon-system-shell :is(.echelon-courses-menu, .echelon-resources-menu, .echelon-mobile-menu) {
-  border-radius: 8px;
+  border-radius: var(--echelon-radius-card);
   border-color: var(--echelon-line);
   box-shadow: var(--echelon-shadow-md);
 }
 
-.echelon-system-shell .echelon-resource-link { border-radius: 5px; }
+.echelon-system-shell .echelon-resources-menu {
+  display: grid; grid-template-columns: 1fr 1fr; width: 500px;
+  max-height: calc(100dvh - 84px); overflow-y: auto;
+}
+.echelon-system-shell .echelon-resource-link { border-radius: var(--echelon-radius-control); }
+.echelon-system-shell .echelon-resource-link[aria-current="page"] { background: var(--echelon-teal-soft); }
+.echelon-system-shell .echelon-resource-link small {
+  color: #475a72; font: 400 13px/1.3 "Source Sans 3", sans-serif;
+  letter-spacing: normal; text-transform: none;
+}
+.echelon-system-shell .echelon-mobile-resources a { display: flex; align-items: center; min-height: 42px; font-size: 14px; }
+.echelon-system-shell .echelon-mobile-actions a { min-height: 44px; font-size: 14px; }
 .echelon-system-shell .echelon-resource-link:hover { background: var(--echelon-surface-soft); }
 .echelon-system-shell .echelon-resource-link span { color: var(--echelon-navy); font-family: Manrope, system-ui, sans-serif; }
 
@@ -245,7 +261,7 @@
 }
 
 @media (max-width: 720px) {
-  .echelon-system-shell .echelon-global-nav { min-height: 60px; height: 60px; }
+  .echelon-system-shell .echelon-global-nav { padding-inline: 12px; min-height: 60px; height: 60px; }
   .echelon-system-shell .echelon-menu-backdrop { inset-block-start: 60px; }
   .echelon-system-shell .echelon-mobile-menu { top: 60px; }
 }
