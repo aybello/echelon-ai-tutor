@@ -38,7 +38,7 @@ class SceneBoundary extends Component<
   }
 }
 
-function usePumpMotion() {
+function usePumpMotion(active: boolean) {
   const stage = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [load, setLoad] = useState(false);
@@ -50,21 +50,29 @@ function usePumpMotion() {
     const update = () => setPaused(preference.matches);
     update();
     preference.addEventListener("change", update);
-    const visible = (shown: boolean) => {
-      setInView(shown);
-      if (shown && supportsWebGL2()) setLoad(true);
-    };
     const observer =
       typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(([entry]) => visible(entry.isIntersecting))
+        ? new IntersectionObserver(([entry]) => setInView(entry.isIntersecting))
         : null;
     if (observer) observer.observe(target);
-    else visible(true);
+    else setInView(true);
     return () => {
       observer?.disconnect();
       preference.removeEventListener("change", update);
     };
   }, []);
+
+  // The diagram works immediately. Wait for the preview to stay on screen
+  // before creating a WebGL context and compiling shaders. A visitor heading
+  // straight for the menu or course finder can skip that work entirely.
+  useEffect(() => {
+    if (!active || !inView || load) return;
+    const timer = window.setTimeout(() => {
+      if (supportsWebGL2()) setLoad(true);
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [active, inView, load]);
+
   return { stage, load, inView, paused, setPaused };
 }
 
@@ -190,7 +198,7 @@ export default function HomepagePump({ active }: { active: boolean }) {
   const [lost, setLost] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
   const onLost = useCallback(() => setLost(true), []);
-  const { stage, load, inView, paused, setPaused } = usePumpMotion();
+  const { stage, load, inView, paused, setPaused } = usePumpMotion(active);
   const showModel = ready && !lost;
   const current = parts[index];
   const select = (id: string) => {
