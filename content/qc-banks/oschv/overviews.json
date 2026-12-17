@@ -1,0 +1,77 @@
+{
+ "Échantillonnage selon le Règlement": {"title": "Échantillonnage selon le Règlement", "intro": "Sans filtration, la qualité de l'eau brute et le suivi de la désinfection sont au cœur du contrôle. Ce module couvre les prélèvements, les normes et les mesures en cas de dépassement.",
+  "keyPoints": [
+   {"heading": "Bien prélever", "body": "On suit le programme d'échantillonnage, on laisse couler le robinet, on évite les aérateurs et on ne touche ni le goulot ni l'intérieur du bouchon. Les échantillons voyagent au froid sans congélation, avec le formulaire du laboratoire accrédité."},
+   {"heading": "Fréquences", "body": "De 21 à 1 000 personnes : 2 par mois, à au moins 7 jours d'intervalle. 50 % aux extrémités si plusieurs bâtiments. Turbidité : 12 par an au centre du réseau. Plomb et cuivre : entre le 1er juillet et le 1er octobre."},
+   {"heading": "Normes utiles", "body": "Nitrites 1,0 mg/L (en N), nitrates et nitrites 10,0 mg/L, plomb 0,005 mg/L, chlorates 0,8 mg/L, bromates 0,010 mg/L. Moins de 21 échantillons sur 30 jours : un seul positif aux coliformes totaux."},
+   {"heading": "Dépassements", "body": "La reprise se fait sur deux jours espacés de moins de 72 heures; avec une eau désinfectée, on mesure aussi le résiduel. Le retour à la conformité exige deux jours sans coliformes totaux. Les pages publiques ne fixent pas de délai chiffré pour lever un avis d'ébullition."},
+   {"heading": "Suivi de la station", "body": "On mesure le pH avec le chlore et la transmittance UV de l'eau brute, avec des méthodes normalisées lorsqu'applicable."}
+  ],
+  "examTips": ["Nitrites seuls 1,0 mg/L; nitrates + nitrites 10,0 mg/L.", "Turbidité de la source = risque direct pour la désinfection sans filtration."],
+  "formulaHint": "Extrémités = 50 % ; exempts minimaux = nombre x 0,90 ; chlore combiné = total - libre"},
+ "Contrôle de l'opération de la station": {"title": "Contrôle de l'opération de la station", "intro": "L'opérateur règle la production selon la demande, la réserve, l'eau brute et les résultats de désinfection, et tient des registres fidèles.",
+  "keyPoints": [
+   {"heading": "Production", "body": "Une hausse soudaine de turbidité peut obliger à réduire ou arrêter la production. La rotation des réacteurs UV répartit les heures des lampes. Le niveau minimal du réservoir de contact protège le CT."},
+   {"heading": "Registres", "body": "Le registre officiel contient le chlore, le pH, la température, le débit et la turbidité. Une donnée manquante est documentée, jamais inventée. Les changements de consigne sont consignés avec leur raison."},
+   {"heading": "Interventions", "body": "Si un analyseur tombe en panne, on fait des mesures manuelles. Une baisse rapide du réservoir la nuit signale un bris ou une forte consommation."}
+  ],
+  "examTips": ["Débit (L/s) = volume (m³) x 1 000 / secondes.", "Tendance historique = repérer l'encrassement lent des gaines."],
+  "formulaHint": "Volume (m³) = L/s x h x 3,6 ; autonomie (h) = volume / demande (m³/j) x 24"},
+ "Approvisionnement et pompage de l'eau brute": {"title": "Approvisionnement et pompage de l'eau brute", "intro": "La prise d'eau de surface est exposée aux variations rapides de qualité. Le dégrilleur, le tamis, les conduites et les pompes doivent fournir une eau régulière à la désinfection.",
+  "keyPoints": [
+   {"heading": "Prise d'eau", "body": "La tournée vérifie la grille, les débris, le niveau et les signes de pollution. Le frasil peut colmater la grille l'hiver. Un déversement ou une fleur d'eau de cyanobactéries déclenche la procédure d'urgence."},
+   {"heading": "Dégrillage et tamisage", "body": "Le dégrilleur retient les gros débris et le tamis des débris plus fins. La différence de niveau indique le besoin de nettoyage. On cadenasse avant d'intervenir et on élimine les débris selon la procédure."},
+   {"heading": "Pompes et conduite", "body": "La protection de bas niveau arrête les pompes. La cavitation fait un bruit de gravier. On manœuvre les vannes et on vérifie les purgeurs pour éviter l'air piégé."}
+  ],
+  "examTips": ["Orage sur le bassin versant = turbidité et micro-organismes en hausse.", "Microcystines : 1,5 µg/L."],
+  "formulaHint": "Puissance (kW) = Q (m³/s) x H x 9,81 ; vitesse = débit / section ; volume = 3,1416 x r² x L"},
+ "Pompage de l'eau potable dans le réseau": {"title": "Pompage de l'eau potable dans le réseau", "intro": "Les pompes de distribution aspirent après la réserve, qui assure le temps de contact, et maintiennent une pression sûre dans le réseau.",
+  "keyPoints": [
+   {"heading": "Pompes", "body": "On alterne la pompe de tête, on vérifie l'alignement après une intervention et le sens de rotation après un travail électrique. Une pompe qui tourne sans débit : vanne fermée, désamorçage ou rotation inversée."},
+   {"heading": "Protection", "body": "Le clapet de retenue empêche le retour d'eau, le réservoir antibélier et le variateur limitent les coups de bélier, la protection de surcharge protège le moteur."},
+   {"heading": "Réservoirs et pression", "body": "Une basse pression favorise le refoulement. Les évents ont des écrans. On évite les séjours trop longs et on vérifie les commandes en cas d'alarme de haut niveau."}
+  ],
+  "examTips": ["Pompe réparée : remise en service par une personne reconnue compétente, désinfection au besoin.", "Hauteur ∝ vitesse²."],
+  "formulaHint": "Pression (kPa) = hauteur x 9,81 ; puissance = Q x H x 9,81 / rendement"},
+ "Désinfection au chlore et par rayonnement UV": {"title": "Désinfection au chlore et par rayonnement UV", "intro": "Dans une station de surface sans filtration, les UV inactivent les parasites résistants au chlore et le chlore inactive bactéries et virus tout en protégeant le réseau.",
+  "keyPoints": [
+   {"heading": "Poste à l'hypochlorite", "body": "On vérifie la ventilation, les dépôts de sel, la solution mère de concentration connue et l'étalonnage de la pompe par drop test ou pesée. L'hypochlorite de calcium se dissout avec soin et reste loin des matières organiques."},
+   {"heading": "Chlore et CT", "body": "On contrôle l'action à la sortie de la réserve. Le CT exigé augmente en eau froide et à pH élevé. Si le libre baisse alors que le total reste stable, du chlore se combine, par exemple avec l'ammoniac."},
+   {"heading": "UV", "body": "La dose est le produit de l'intensité par le temps. Le débit validé, la transmittance, la turbidité et la propreté des gaines déterminent l'efficacité. Les lampes se réchauffent après une coupure et vieillissent avec les heures."},
+   {"heading": "Exploitation UV", "body": "On vérifie le capteur avec une référence, on équilibre les réacteurs en parallèle et on suit la procédure en cas de basse intensité ou de gaine brisée. Les lampes usées contiennent du mercure."},
+   {"heading": "Sous-produits et urgences", "body": "Sans filtration, la matière organique favorise les THM. On optimise la dose de chlore et on s'appuie sur les UV. Toute interruption est consignée et le responsable décide des mesures."}
+  ],
+  "examTips": ["UV = pas de résiduel; chlore = résiduel.", "Débit au-dessus du débit validé = dose UV non démontrée."],
+  "formulaHint": "Dose UV = intensité x temps ; temps (s) = volume / débit (m³/h) x 3 600 ; CT = C x T ; dose (mg/L) = L/h x g/L / m³/h"},
+ "Systèmes de service": {"title": "Systèmes de service", "intro": "L'alimentation électrique, le chauffage, la ventilation, l'air comprimé et les alarmes sont essentiels quand la désinfection dépend de lampes UV.",
+  "keyPoints": [
+   {"heading": "Électricité", "body": "Une coupure éteint les lampes UV. Une alimentation sans interruption évite les microcoupures et la génératrice s'essaie sous charge."},
+   {"heading": "Bâtiment", "body": "On protège les locaux contre le gel et la condensation, et on sépare la ventilation du local d'hypochlorite de celle de la salle électrique."},
+   {"heading": "Alarmes et sécurité", "body": "Les alarmes de basse intensité et de bas chlore vont à l'opérateur de garde; on teste la chaîne au complet. Une valeur figée signale un analyseur défectueux. On cadenasse avant d'ouvrir une armoire de ballasts."}
+  ],
+  "examTips": ["Énergie (kWh) = kW x h.", "Plan d'urgence affiché et à jour."],
+  "formulaHint": "Autonomie (h) = carburant (L) / consommation (L/h)"},
+ "Gestion des stocks": {"title": "Gestion des stocks", "intro": "Les pièces critiques des réacteurs UV et les produits de désinfection doivent être disponibles et en bon état.",
+  "keyPoints": [
+   {"heading": "Pièces UV", "body": "On garde une lampe et une gaine de rechange et on prévoit les achats selon les heures de fonctionnement des lampes."},
+   {"heading": "Hypochlorite", "body": "Entreposage au frais, à l'abri de la lumière et des acides; rotation des contenants les plus anciens; hypochlorite de calcium au sec dans des contenants fermés."},
+   {"heading": "Approvisionnement", "body": "Le seuil de commande tient compte des retards possibles, comme les routes fermées au dégel. On vérifie chaque livraison et on n'utilise jamais un produit non identifié."}
+  ],
+  "examTips": ["Vieil hypochlorite = moins de chlore et plus de chlorates.", "Étiquette illisible = produit isolé."]},
+ "Traitement des plaintes": {"title": "Traitement des plaintes", "intro": "Dans une station sans filtration, les plaintes suivent souvent les épisodes de pluie, d'algues ou de changement de dosage.",
+  "keyPoints": [
+   {"heading": "Lier aux données", "body": "On compare chaque plainte aux registres de la station : turbidité de l'eau brute et traitée, dose et résiduel de chlore."},
+   {"heading": "Plaintes typiques", "body": "Goût de terre en été : algues. Taches brunes : fer ou manganèse. Eau blanchâtre qui s'éclaircit : bulles d'air. Odeur seulement à l'eau chaude : chauffe-eau."},
+   {"heading": "Santé et suivi", "body": "Des troubles digestifs dans plusieurs familles sont transmis sans délai au responsable. On rappelle l'usager après la correction."}
+  ],
+  "examTips": ["Eau trouble après une pluie : vérifier la turbidité à la station.", "Goût de chlore récent : vérifier la dose et le résiduel."]},
+ "Dosage de réactifs chimiques": {"title": "Dosage de réactifs chimiques", "intro": "En plus du désinfectant, la station dose souvent des réactifs pour corriger le pH et limiter la corrosion. Le guide insiste sur l'étalonnage et le contrôle à chaque étape.",
+  "keyPoints": [
+   {"heading": "Réactifs", "body": "La soude caustique hausse le pH; elle est très corrosive et cristallise au froid. L'orthophosphate forme une couche protectrice contre la corrosion. On ajuste le pH après la désinfection lorsque c'est possible."},
+   {"heading": "Équipement", "body": "Pompe doseuse, doseur volumétrique et doseur saturateur. On étalonne par drop test ou par pesée, on vérifie chaque jour et on garde les poudres au sec."},
+   {"heading": "Préparation et injection", "body": "On calcule les quantités pour la concentration voulue, on utilise les facteurs stœchiométriques au besoin, on injecte en écoulement turbulent et on sépare les points d'injection des réactifs incompatibles."},
+   {"heading": "Contrôle", "body": "On mesure pH, turbidité, chlore, couleur et carbone organique total aux étapes prévues, on étalonne le pH-mètre avec des tampons et on consigne chaque réglage."}
+  ],
+  "examTips": ["C1 x V1 = C2 x V2 pour les solutions mères.", "Volume de solution (L) = masse (kg) / densité."],
+  "formulaHint": "Masse (kg/j) = dose x m³/j / 1 000 ; débit doseur (kg/h) = g / min x 0,06 ; dose = L/h x g/L / m³/h"}
+}

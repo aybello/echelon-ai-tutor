@@ -61,3 +61,36 @@ La transmittance UV passe de 88 % à 72 % après une crue. Quelle est la baisse 
 @Désinfection au chlore et par rayonnement UV|GUIDEOSCHV|Réservoirs et conduites
 Une réserve de 250 m³ doit recevoir une dose théorique de 10 mg/L selon la procédure de l'exploitant. Quelle masse de chlore actif faut-il?|Masse (kg) = dose x volume / 1 000|10*250/1000|kg|1|25, 0.4, 2500|m
 Pour déchlorer 6 000 L d'eau à 40 mg/L, on utilise un facteur de 1,8 kg de thiosulfate par kg de chlore donné par le fabricant. Quelle masse de thiosulfate faut-il?|Masse (kg) = 1,8 x concentration x volume (L) / 1 000 000|1.8*40*6000/1000000|kg|2|0.24, 4.32, 432|h
+@Systèmes de service|GUIDEOSCHV|Énergie
+Trois réacteurs UV consomment chacun 4,5 kW et fonctionnent en continu. Quelle énergie consomment-ils en 30 jours?|Énergie (kWh) = puissance totale x 24 x jours|3*4.5*24*30|kWh|0|3240, 324, 97200|m
+Une génératrice consomme 26 L/h et son réservoir contient 1 250 L. Combien d'heures d'autonomie offre-t-elle?|Autonomie (h) = volume / consommation|1250/26|h|1|32500, 2.1, 1224|e
+@Dosage de réactifs chimiques|GUIDEOSCHV|Masse et dose
+Une station traite 2 800 m³/j avec une dose de soude caustique de 6 mg/L. Quelle masse de soude pure faut-il par jour?|Masse (kg/j) = dose x débit (m³/j) / 1 000|6*2800/1000|kg/j|1|466.7, 1.7, 168|m
+La soude caustique livrée contient 25 % de produit actif. Il faut 16,8 kg/j de produit actif. Quelle masse de solution faut-il?|Masse de solution = masse active / fraction active|16.8/0.25|kg/j|1|4.2, 21, 6720|m
+La solution de soude à 25 % a une densité de 1,27 kg/L. Quel volume correspond à 67,2 kg de solution?|Volume (L) = masse (kg) / densité (kg/L)|67.2/1.27|L|1|85.3, 67.2, 21.3|h
+Une station traite 2 800 m³/j avec une dose d'orthophosphate de 1,5 mg/L. Quelle masse faut-il par jour?|Masse (kg/j) = dose x débit / 1 000|1.5*2800/1000|kg/j|1|1866.7, 42, 0.5|m
+On a utilisé 54 kg de soude pure pour traiter 9 000 m³. Quelle dose moyenne a été appliquée?|Dose (mg/L) = masse (kg) x 1 000 / volume (m³)|54*1000/9000|mg/L|1|0.6, 166.7, 486|m
+Une station traite 38 L/s avec une dose de 4 mg/L. Quelle masse de réactif faut-il par jour?|Masse (kg/j) = dose x débit (L/s) x 86 400 / 1 000 000|4*38*86400/1000000|kg/j|1|152, 0.15, 3.3|h
+@Dosage de réactifs chimiques|GUIDEOSCHV|Solutions mères
+On prépare 300 L de solution à 5 % à partir d'un produit à 25 %. Quel volume de produit concentré faut-il?|Volume concentré = concentration visée x volume / concentration du produit|5*300/25|L|0|1500, 75, 12|m
+Combien d'eau faut-il ajouter au concentré de la question précédente pour obtenir 300 L?|Eau = volume visé - volume concentré|300-5*300/25|L|0|60, 360, 1500|h
+On dissout 15 kg de produit sec dans de l'eau pour obtenir 500 L de solution. Quelle est la concentration en g/L?|Concentration (g/L) = masse (kg) x 1 000 / volume (L)|15*1000/500|g/L|0|0.03, 33, 7500|m
+Une solution contient 30 g/L de produit. Il faut 2,4 kg/j. Quel volume de solution faut-il injecter chaque jour?|Volume (L/j) = masse (kg/j) x 1 000 / concentration (g/L)|2.4*1000/30|L/j|0|72, 13, 12|m
+Une solution à 30 g/L est injectée à 3,5 L/h dans 110 m³/h. Quelle dose est appliquée?|Dose (mg/L) = débit de solution x concentration / débit d'eau|3.5*30/110|mg/L|2|9.43, 0.01, 105|h
+@Dosage de réactifs chimiques|GUIDEOSCHV|Étalonnage
+Un doseur de produit sec délivre 380 g en 4 minutes lors d'une pesée. Quel est son débit en kg/h?|Débit (kg/h) = masse (g) / temps (min) x 60 / 1 000|380/4*60/1000|kg/h|2|95, 1.58, 22.8|m
+Un doseur sec doit fournir 7,2 kg/h. Il délivre 4,8 kg/h au réglage 40 %. En supposant une relation proportionnelle, quel réglage faut-il?|Réglage (%) = réglage actuel x débit voulu / débit actuel|40*7.2/4.8|%|0|27, 43, 288|h
+Un drop test montre une baisse de 140 mL en 3 minutes. Quel est le débit de la pompe en L/h?|Débit (L/h) = mL / min x 60 / 1 000|140/3*60/1000|L/h|1|46.7, 0.4, 25.2|m
+Une pompe doseuse débite 5 L/h à 100 % de course. Quel débit donne-t-elle à 45 % de course?|Débit = débit maximal x course / 100|5*45/100|L/h|2|11.11, 0.45, 9|e
+Une pompe doit injecter 40 L/j. Quel débit faut-il régler en mL/min?|Débit (mL/min) = L/j x 1 000 / 1 440|40*1000/1440|mL/min|1|0.03, 666.7, 57.6|m
+@Dosage de réactifs chimiques|GUIDEOSCHV|Autonomie et consommation
+Un réservoir de soude contient 1 400 L de solution. La station en utilise 53 L/j. Combien de jours d'autonomie reste-t-il?|Autonomie (j) = volume / consommation|1400/53|j|0|74200, 2, 1347|e
+Une trémie contient 225 kg de produit sec et le doseur en utilise 7,5 kg/j. Combien de jours d'autonomie reste-t-il?|Autonomie (j) = masse / consommation|225/7.5|j|0|1688, 3, 233|e
+La consommation de réactif passe de 16 kg/j à 21 kg/j avec le même débit. De quel pourcentage a-t-elle augmenté?|Hausse (%) = (nouvelle - ancienne) / ancienne x 100|(21-16)/16*100|%|1|23.8, 76.2, 5|m
+La station traite 2 600 m³/j en été et 1 900 m³/j en hiver, à dose égale de 5 mg/L. De combien de kg/j la consommation estivale dépasse-t-elle celle d'hiver?|Écart (kg/j) = dose x (débit d'été - débit d'hiver) / 1 000|5*(2600-1900)/1000|kg/j|1|13, 9.5, 3500|h
+@Dosage de réactifs chimiques|GUIDEOSCHV|Déchloration et neutralisation
+Pour neutraliser 2,0 kg de chlore, on utilise un facteur de 1,8 kg de thiosulfate par kg de chlore donné par le fabricant. Quelle masse de thiosulfate faut-il?|Masse = facteur x masse de chlore|1.8*2.0|kg|1|1.1, 0.9, 38|m
+Une eau de rinçage de 12 m³ contient 25 mg/L de chlore. Quelle masse de chlore contient-elle?|Masse (kg) = concentration x volume (m³) / 1 000|25*12/1000|kg|2|300, 2.08, 0.48|m
+Le thiosulfate est livré en solution à 30 % et il en faut 0,54 kg de produit pur. Quelle masse de solution faut-il?|Masse de solution = masse pure / fraction|0.54/0.30|kg|1|0.2, 16.2, 0.5|h
+@Dosage de réactifs chimiques|GUIDEOSCHV|Coût des réactifs
+Une station utilise 16,8 kg/j de soude pure. Le produit coûte 1,10 $ par kg de produit pur. Quel est le coût mensuel sur 30 jours?|Coût ($) = masse (kg/j) x prix ($/kg) x jours|16.8*1.10*30|$|0|5544, 18, 458|m
