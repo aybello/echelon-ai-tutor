@@ -50,6 +50,12 @@ beforeEach(() => { state.missedCount = 0; vi.stubGlobal("React", React); });
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("shared desktop quiz layout", () => {
+  it("keeps current course metadata visible when practice options are collapsed", () => {
+    const subtitle = "821 questions · Ontario Class 2 Water Treatment";
+    const html = render({ examType: "class2-water", courseSubtitle: subtitle });
+    expect(html.replace(/<details\b[^]*?<\/details>/g, "")).toContain(subtitle);
+  });
+
   it("does not reserve or render an empty rail, including answers without named topics", () => {
     for (const history of [[], [{ correct: true }], [{ module: "  ", correct: false }]]) {
       const html = render({ history });

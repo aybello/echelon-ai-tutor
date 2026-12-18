@@ -320,7 +320,6 @@ export default function QuizShell({
     : canonicalCourse?.examFamily === "western" && usContext.isUS
       ? `${usContext.state?.name ?? "US"} · Shared WPI preparation · Confirm your local exam requirements`
       : courseSubtitle;
-  const showExamContext = canonicalCourse?.examFamily === "us-state" || canonicalCourse?.examFamily === "us-wpi" || usContext.isUS;
   const clearedUnavailableModuleRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -790,10 +789,7 @@ export default function QuizShell({
           </div>
           <PracticeOptions modules={modules} selectedModule={selectedModule} onModuleChange={onModuleChange}
             hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={onCalcOnlyToggle}>
-            <div className="practice-title-row"><div>
-              <strong>{courseTitle}</strong>
-              {!showExamContext && displaySubtitle && <p>{displaySubtitle}</p>}
-            </div></div>
+            <div className="practice-title-row"><strong>{courseTitle}</strong></div>
             {headerExtra}
           </PracticeOptions>
           {sessionTotal && (
@@ -801,7 +797,7 @@ export default function QuizShell({
               <span style={{ width: `${progress}%` }} />
             </div>
           )}
-          {showExamContext && displaySubtitle && <p className="practice-exam-context">{displaySubtitle}</p>}
+          {displaySubtitle && <p className="practice-exam-context">{displaySubtitle}</p>}
           {isFreePreview && (
             <div className="practice-preview-banner" role="note">
               <p><LockKeyhole size={15} aria-hidden="true" /><strong>{t("preview.label")}</strong> · {t("preview.used", { used: Math.min(history.length, freeLimit), limit: freeLimit })}</p>
