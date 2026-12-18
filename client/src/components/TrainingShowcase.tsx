@@ -3,7 +3,7 @@ import { TRAINING_EXAMPLES } from "@/lib/trainingExamples";
 import { useSiteLanguage, useT } from "@/lib/siteLanguage";
 import "./TrainingShowcase.css";
 
-type TrainingShowcaseProps = { compact?: boolean };
+type TrainingShowcaseProps = { compact?: boolean; playlist?: boolean };
 
 type TrainingCardProps = {
   example: (typeof TRAINING_EXAMPLES)[number];
@@ -56,18 +56,68 @@ function TrainingCard({ example, onPlay }: TrainingCardProps) {
   );
 }
 
-export default function TrainingShowcase({ compact = false }: TrainingShowcaseProps) {
+export default function TrainingShowcase({ compact = false, playlist = false }: TrainingShowcaseProps) {
   const t = useT();
   const sectionRef = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState(0);
   const examples = compact
     ? TRAINING_EXAMPLES.filter(({ id }) => id === "peel-water-treatment" || id === "peel-wastewater-treatment")
     : TRAINING_EXAMPLES;
 
-  function handlePlay(event: SyntheticEvent<HTMLVideoElement>) {
-    const current = event.currentTarget;
+  function pauseOthers(current?: HTMLVideoElement) {
     sectionRef.current?.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
       if (video !== current && !video.paused) video.pause();
     });
+  }
+
+  function handlePlay(event: SyntheticEvent<HTMLVideoElement>) {
+    pauseOthers(event.currentTarget);
+  }
+
+  if (playlist) {
+    return (
+      <section ref={sectionRef} id="training-examples" className="partners-wrap partners-tours"
+        aria-labelledby="training-examples-title">
+        <p className="partners-label">{t("3D training examples", "Exemples de formation 3D")}</p>
+        <h2 id="training-examples-title">{t("Take a tour of a treatment plant", "Visitez une usine de traitement")}</h2>
+        <p>{t("Choose a walkthrough to see how operators can follow a process or look inside a machine. Each video includes English captions.",
+          "Choisissez une visite pour suivre un procédé ou voir l’intérieur d’une machine. La narration et les sous-titres sont en anglais.")}</p>
+        <div className="partners-playlist">
+          <div id="partners-player" aria-live="polite">
+            {examples.map((example, i) => (
+              <div key={example.id} hidden={selected !== i}>
+                <TrainingCard example={example} onPlay={handlePlay} />
+              </div>
+            ))}
+          </div>
+          <div role="group" aria-label={t("Choose a video", "Choisissez une vidéo")}>
+            {examples.map((example, i) => (
+              <button type="button" key={example.id} aria-pressed={selected === i} aria-controls="partners-player"
+                onClick={() => {
+                  if (selected === i) return;
+                  pauseOthers();
+                  setSelected(i);
+                }}>
+                <img loading="lazy" src={example.posterSrc} alt="" width="112" height="63" />
+                <span>{example.title}
+                  <small>{selected === i && t("Selected · ", "Sélection · ")}{example.durationLabel}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="partners-caption">{t("These independent examples illustrate equipment and processes. They are not operating procedures. The featured municipalities did not commission or endorse them.",
+          "Ces exemples indépendants illustrent des procédés et des équipements. Ils ne remplacent pas les procédures d’exploitation. Les municipalités présentées n’ont ni commandé ni approuvé ces vidéos.")}</p>
+        <aside className="partners-custom">
+          <div>
+            <h3>{t("Need a walkthrough of your own?", "Une visite de votre installation ?")}</h3>
+            <p>{t("We can model your equipment in 3D, show a cutaway or animate an assembly step by step.",
+              "Nous pouvons modéliser vos équipements en 3D, montrer une vue en coupe ou animer un assemblage étape par étape.")}</p>
+          </div>
+          <a className="partners-button" href="#contact">{t("Discuss a walkthrough", "Parler d’une visite 3D")}</a>
+        </aside>
+      </section>
+    );
   }
 
   return (
