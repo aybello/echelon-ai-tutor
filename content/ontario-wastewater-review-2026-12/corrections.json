@@ -11,12 +11,20 @@
         "Conduct a full laboratory analysis before reporting anything."
       ],
       "correctIndex": 2,
-      "explanation": "Under Ontario's Environmental Protection Act and specific regulations, operators have a duty to immediately report adverse conditions, such as unauthorized discharges, to the MECP and take all reasonable steps to prevent or mitigate the impact."
+      "explanation": "Under Ontario's Environmental Protection Act and specific regulations, operators have a duty to immediately report adverse conditions, such as unauthorized discharges, to the MECP and take all reasonable steps to prevent or mitigate the impact.",
+      "steps": null
     },
     "set": {
-      "explanation": "Start the facility’s incident procedure promptly. Identify the discharge, initiate required notifications under the approval and applicable spill rules, and take safe mitigation measures within your training. Document the actions and times."
+      "explanation": "Activate the incident plan and initiate the required notifications immediately. Take safe control measures within your training. Record observations and actions without delaying notification.",
+      "question": "An Ontario wastewater plant identifies a spill requiring immediate notification. Which response addresses the immediate duty?",
+      "options": [
+        "Completing the shift log and recording weather conditions",
+        "Collecting samples to estimate the amount released",
+        "Starting required notifications and safe spill control",
+        "Preparing a report on equipment performance"
+      ]
     },
-    "reason": "Tie the response to applicable spill and approval duties instead of a blanket adverse-condition rule."
+    "reason": "The original prompt leaves the discharge trigger unclear and includes choices telling learners to delay. The revised case supplies the trigger and separates immediate notifications from later records. Confirm the applicable provincial duties before release."
   },
   {
     "bankKey": "class1-wastewater",
@@ -30,7 +38,8 @@
         "Hydrogen sulfide"
       ],
       "correctIndex": 3,
-      "explanation": "Hydrogen sulfide (H2S) gas is characterized by its distinct rotten egg odor, which is often prevalent in anaerobic conditions within wastewater collection systems and treatment plants."
+      "explanation": "Hydrogen sulfide (H2S) gas is characterized by its distinct rotten egg odor, which is often prevalent in anaerobic conditions within wastewater collection systems and treatment plants.",
+      "steps": null
     },
     "set": {
       "question": "An operator reports a rotten-egg odour near a sewer access opening. What can this observation establish?",
@@ -56,7 +65,8 @@
         "To only report adverse conditions that result in equipment failure."
       ],
       "correctIndex": 1,
-      "explanation": "Operators are legally obligated to promptly report all adverse conditions, such as spills, bypasses, or exceedances of effluent limits, to the Ministry of the Environment, Conservation and Parks (MECP) as per regulatory requirements."
+      "explanation": "Operators are legally obligated to promptly report all adverse conditions, such as spills, bypasses, or exceedances of effluent limits, to the Ministry of the Environment, Conservation and Parks (MECP) as per regulatory requirements.",
+      "steps": null
     },
     "set": {
       "question": "An Ontario sewage works has a site-specific notification deadline for a bypass. Where should the operator verify the current deadline and reporting conditions?",
@@ -82,7 +92,8 @@
         "Above 50 mg/L."
       ],
       "correctIndex": 1,
-      "explanation": "Operators typically aim for a measurable chlorine residual (e.g., 0.5-2.0 mg/L) after the contact chamber to ensure effective disinfection, while also considering the need for dechlorination before discharge."
+      "explanation": "Operators typically aim for a measurable chlorine residual (e.g., 0.5-2.0 mg/L) after the contact chamber to ensure effective disinfection, while also considering the need for dechlorination before discharge.",
+      "steps": null
     },
     "set": {
       "question": "A plant specifies a total chlorine residual of 0.5 to 1.0 mg/L at the contact tank outlet before dechlorination. Which result confirms that target at the time of sampling?",
@@ -108,10 +119,11 @@
         "Having a fully charged cell phone for communication."
       ],
       "correctIndex": 1,
-      "explanation": "Confined space entry requires strict adherence to safety protocols, including a permit, atmospheric testing for oxygen, H2S, LEL, and CO, and having a standby person, as per Ontario's O. Reg. 632/05."
+      "explanation": "Confined space entry requires strict adherence to safety protocols, including a permit, atmospheric testing for oxygen, H2S, LEL, and CO, and having a standby person, as per Ontario's O. Reg. 632/05.",
+      "steps": null
     },
     "set": {
-      "explanation": "The entry permit records the controls required by the confined-space plan. The hazard assessment determines what to test for and how to control other risks, including unexpected flow and hazardous energy. Confirm the attendant and rescue arrangements before entry.",
+      "explanation": "Check the entry permit against the written plan and confirm the required controls are in place. Verify the atmospheric test results, isolation of flow and hazardous energy, the attendant and on-site rescue arrangements before entry.",
       "question": "Before a crew enters a designated confined space, which check confirms that the site’s entry requirements are in place?",
       "options": [
         "Check the equipment list and maintenance dates.",
@@ -120,7 +132,7 @@
         "Check that communication devices are fully charged."
       ]
     },
-    "reason": "Avoid treating one fixed list of gas sensors as a complete confined-space hazard assessment."
+    "reason": "The correct choice includes all required controls. The permit documents the controls, and the revised explanation makes verification of atmospheric testing explicit."
   },
   {
     "bankKey": "class1-wastewater",
@@ -134,7 +146,8 @@
         "A centre that sells spill cleanup supplies"
       ],
       "correctIndex": 1,
-      "explanation": "The Spills Action Centre (1-800-268-6060) is Ontario's 24/7 reporting hotline. Operators must contact it immediately for spills, bypasses of untreated/partially treated sewage, and other adverse conditions."
+      "explanation": "The Spills Action Centre (1-800-268-6060) is Ontario's 24/7 reporting hotline. Operators must contact it immediately for spills, bypasses of untreated/partially treated sewage, and other adverse conditions.",
+      "steps": null
     },
     "set": {
       "question": "A sewage spill meets the criteria for immediate notification to Ontario’s environmental spill-reporting service. Which provincial service receives this report?",
@@ -144,9 +157,9 @@
         "The Ontario Clean Water Agency",
         "The Workplace Safety and Insurance Board"
       ],
-      "explanation": "The Spills Action Centre receives provincial environmental spill reports around the clock. Initiate the required notifications promptly. Follow the incident plan for other contacts, safe containment and documentation."
+      "explanation": "Call the Spills Action Centre immediately for this reportable spill. Follow the incident plan for other required contacts, safe containment and documentation."
     },
-    "reason": "Separate the reporting service from blanket assumptions about which incidents require a call."
+    "reason": "The federal contact directory lists the Ontario Spills Action Centre. The scenario explicitly requires immediate notification, so the explanation must preserve that timing."
   },
   {
     "bankKey": "class1-wastewater",
@@ -160,7 +173,8 @@
         "A normal operational procedure during peak flows"
       ],
       "correctIndex": 1,
-      "explanation": "A bypass diverts wastewater around some or all treatment processes. It is generally prohibited except during emergencies, essential maintenance, or when no feasible alternative exists, and must be reported to the MECP."
+      "explanation": "A bypass diverts wastewater around some or all treatment processes. It is generally prohibited except during emergencies, essential maintenance, or when no feasible alternative exists, and must be reported to the MECP.",
+      "steps": null
     },
     "set": {
       "question": "During a storm, a plant diverts some wastewater around secondary treatment. What determines whether this bypass is permitted?",
@@ -186,19 +200,20 @@
         "The person who designed the plant"
       ],
       "correctIndex": 1,
-      "explanation": "The ORO is the certified operator designated by the owner/operating authority as having overall responsibility for ensuring the wastewater facility operates in compliance with all applicable regulations and the ECA."
+      "explanation": "The ORO is the certified operator designated by the owner/operating authority as having overall responsibility for ensuring the wastewater facility operates in compliance with all applicable regulations and the ECA.",
+      "steps": null
     },
     "set": {
-      "question": "At an Ontario sewage works, which responsibility distinguishes the designated overall responsible operator from an operator in charge of a particular shift?",
+      "question": "An Ontario wastewater plant has a different operator in charge on each shift. Which designation carries responsibility for operating the facility across those shifts?",
       "options": [
-        "Coordinating sample pickups for the shift",
-        "Holding overall responsibility for facility operation",
-        "Assigning routine tasks for a single shift",
-        "Recording readings during the morning rounds"
+        "The operator in charge of the previous shift",
+        "The facility’s overall responsible operator",
+        "The operator in charge of the current shift",
+        "The operator who signed the shift handover"
       ],
-      "explanation": "The overall responsible operator has responsibility for operation of the facility as a whole. An operator in charge oversees operations during the period for which that person is designated."
+      "explanation": "The overall responsible operator has responsibility for operation of the facility as a whole. Each operator in charge has duties during the period of that designation."
     },
-    "reason": "The previous answer repeated the title without explaining the responsibility."
+    "reason": "The current key repeats the role name. A scenario spanning several shifts tests the difference between overall facility responsibility and an operator-in-charge designation. Check the statutory designations with the Ontario reviewer."
   },
   {
     "bankKey": "class1-wastewater",
@@ -212,19 +227,20 @@
         "25%"
       ],
       "correctIndex": 1,
-      "explanation": "Methane's LEL is 5% (by volume in air). Below 5%, there is insufficient fuel for ignition. Above 15% (UEL), there is insufficient oxygen. Between 5-15% is the explosive range. Confined space entry requires < 10% LEL."
+      "explanation": "Methane's LEL is 5% (by volume in air). Below 5%, there is insufficient fuel for ignition. Above 15% (UEL), there is insufficient oxygen. Between 5-15% is the explosive range. Confined space entry requires < 10% LEL.",
+      "steps": null
     },
     "set": {
-      "question": "A methane-calibrated monitor displays 100% LEL during a methane-only test. What does this reading mean?",
+      "question": "On a methane-calibrated gas monitor, what does the 100% LEL mark on the scale represent for methane in air?",
       "options": [
-        "The test gas consists entirely of methane.",
-        "The test gas has reached methane’s lower flammable limit.",
-        "The test gas has reached methane’s upper flammable limit.",
-        "The test gas contains no oxygen."
+        "A methane concentration of 100% by volume",
+        "The configured lower flammable limit for methane",
+        "The configured upper flammable limit for methane",
+        "An oxygen concentration of zero by volume"
       ],
-      "explanation": "The display gives a percentage of the monitor’s configured lower explosive limit. A reading of 100% LEL indicates the lower boundary of the flammable range. The reading does not give the percentage of methane by volume. Follow the site’s gas alarm procedure."
+      "explanation": "The combustible gas scale expresses concentration as a percentage of the configured lower explosive limit. The 100% mark represents that limit. An instrument at full scale may be over range. Follow the site’s gas alarm procedure."
     },
-    "reason": "Make the concentration basis explicit and remove the blanket 10% LEL entry rule."
+    "reason": "A methane-only atmosphere can imply pure methane, and a full-scale display can mask an over-range condition. Test the scale definition in air without claiming an exact measured concentration."
   },
   {
     "bankKey": "class1-wastewater",
@@ -238,7 +254,8 @@
         "To measure biogas production rate"
       ],
       "correctIndex": 1,
-      "explanation": "A 4-gas monitor continuously measures O2 (19.5-23%), LEL (<10%), H2S (<10 ppm), and CO (<25 ppm) to verify safe atmospheric conditions before and during confined space entry or work in potentially hazardous areas."
+      "explanation": "A 4-gas monitor continuously measures O2 (19.5-23%), LEL (<10%), H2S (<10 ppm), and CO (<25 ppm) to verify safe atmospheric conditions before and during confined space entry or work in potentially hazardous areas.",
+      "steps": null
     },
     "set": {
       "question": "A portable monitor has sensors for oxygen, combustible gas, hydrogen sulfide and carbon monoxide. What can its readings establish at the sampling point?",
@@ -264,19 +281,20 @@
         "To prevent the formation of disinfection by-products."
       ],
       "correctIndex": 2,
-      "explanation": "Contact time is critical for chlorine to effectively penetrate and inactivate pathogenic microorganisms, ensuring adequate disinfection."
+      "explanation": "Contact time is critical for chlorine to effectively penetrate and inactivate pathogenic microorganisms, ensuring adequate disinfection.",
+      "steps": null
     },
     "set": {
-      "question": "A chlorine residual test specifies a reading within a set time after adding the reagent. Why is this timing different from the contact time in the disinfection tank?",
+      "question": "A DPD colour test for chlorine residual specifies when to read the sample after adding reagent. What does this timing control?",
       "options": [
-        "It measures the time required to mix chlorine in the tank.",
-        "It measures the chlorine demand over the full treatment cycle.",
-        "It controls when the test’s colour reaction is measured.",
-        "It measures the time needed to inactivate microorganisms."
+        "The mixing time in the disinfection tank",
+        "The time allowed to satisfy the chlorine demand",
+        "The interval for colour development in the sample",
+        "The time wastewater spends in the contact tank"
       ],
       "explanation": "The test method sets the reading time so the colour represents the intended residual. Contact time in the tank describes how long wastewater is exposed to disinfectant."
     },
-    "reason": "Distinguish disinfection exposure from the reagent timing used during a residual test."
+    "reason": "A chlorine test may use another measurement principle. Naming a DPD colour test makes the answer specific to the method."
   },
   {
     "bankKey": "class1-wastewater",
@@ -290,7 +308,8 @@
         "To check ventilation fan operation"
       ],
       "correctIndex": 1,
-      "explanation": "Pre-entry testing verifies atmospheric conditions are safe (O2: 19.5-23%, LEL: <10%, H2S: <10 ppm, CO: <25 ppm) before anyone enters. Testing must be done from outside the space, at multiple levels (top, middle, bottom)."
+      "explanation": "Pre-entry testing verifies atmospheric conditions are safe (O2: 19.5-23%, LEL: <10%, H2S: <10 ppm, CO: <25 ppm) before anyone enters. Testing must be done from outside the space, at multiple levels (top, middle, bottom).",
+      "steps": null
     },
     "set": {
       "question": "A confined-space assessment identifies possible gas layers in a wet well. Why does the pre-entry testing plan specify samples at several depths?",
@@ -316,7 +335,8 @@
         "Above 20.0 mg/L (very high residual)."
       ],
       "correctIndex": 1,
-      "explanation": "A chlorine residual of 0.5 to 2.0 mg/L is typically maintained for a specified contact time to ensure effective disinfection before dechlorination."
+      "explanation": "A chlorine residual of 0.5 to 2.0 mg/L is typically maintained for a specified contact time to ensure effective disinfection before dechlorination.",
+      "steps": null
     },
     "set": {
       "question": "A laboratory reports a total chlorine residual of 0.8 mg/L and a free chlorine residual of 0.2 mg/L in the same wastewater sample. What accounts for the difference?",
@@ -342,7 +362,8 @@
         "Never required in wastewater plants"
       ],
       "correctIndex": 1,
-      "explanation": "Respiratory protection ranges from N95 masks (dust/bioaerosols) to half-face cartridge respirators (chemical vapours) to full-face or powered air-purifying respirators, selected based on the specific hazard and concentration."
+      "explanation": "Respiratory protection ranges from N95 masks (dust/bioaerosols) to half-face cartridge respirators (chemical vapours) to full-face or powered air-purifying respirators, selected based on the specific hazard and concentration.",
+      "steps": null
     },
     "set": {
       "question": "Why is an air-purifying respirator unsuitable for an oxygen-deficient atmosphere?",
@@ -408,7 +429,8 @@
         "The grit removal rate at the headworks"
       ],
       "correctIndex": 2,
-      "explanation": "Parallel units only perform as intended when flow is distributed evenly, which is set by the inlet gates or valves."
+      "explanation": "Parallel units only perform as intended when flow is distributed evenly, which is set by the inlet gates or valves.",
+      "steps": null
     },
     "set": {
       "question": "Two identical primary clarifiers are designed for equal flow and both are fully available. Verified inlet readings show that one receives most of the plant flow. Which equipment directly controls the split?",
@@ -451,30 +473,30 @@
       ]
     },
     "set": {
-      "question": "An aeration tank holds 900 m³ at a mixed liquor suspended solids (MLSS) concentration of 2,000 mg/L. It receives 1,800 m³/d at 200 mg/L BOD. For this exercise, calculate the food-to-microorganism ratio on an MLSS basis, to two decimal places.",
+      "question": "An aeration tank holds 900 m³ of mixed liquor with 2,000 mg/L of volatile suspended solids (MLVSS). Its feed is 1,800 m³/d at 200 mg/L BOD₅. What is the food-to-microorganism ratio, to two decimal places?",
       "options": [
-        "0.10 kg BOD/(kg MLSS·d)",
-        "0.40 kg BOD/(kg MLSS·d)",
-        "0.20 kg BOD/(kg MLSS·d)",
-        "2.00 kg BOD/(kg MLSS·d)"
+        "0.10 kg BOD₅/(kg MLVSS·d)",
+        "0.40 kg BOD₅/(kg MLVSS·d)",
+        "0.20 kg BOD₅/(kg MLVSS·d)",
+        "2.00 kg BOD₅/(kg MLVSS·d)"
       ],
-      "explanation": "The feed carries 360 kg BOD/d and the tank holds 1,800 kg MLSS. Dividing the daily load by that inventory gives 0.20 kg BOD/(kg MLSS·d). A calculation based on volatile suspended solids would require the MLVSS concentration.",
+      "explanation": "The feed delivers 360 kg BOD₅ per day. The tank contains 1,800 kg MLVSS. Dividing the daily load by the volatile solids inventory gives 0.20 kg BOD₅/(kg MLVSS·d).",
       "steps": [
         {
-          "l": "Daily BOD load",
-          "c": "1,800 m³/d × 200 mg/L ÷ 1,000 = 360 kg BOD/d"
+          "l": "Daily BOD₅ load",
+          "c": "1,800 m³/d × 200 mg/L ÷ 1,000 = 360 kg BOD₅/d"
         },
         {
-          "l": "MLSS inventory",
-          "c": "900 m³ × 2,000 mg/L ÷ 1,000 = 1,800 kg MLSS"
+          "l": "MLVSS inventory",
+          "c": "900 m³ × 2,000 mg/L ÷ 1,000 = 1,800 kg MLVSS"
         },
         {
-          "l": "Ratio on an MLSS basis",
-          "c": "360 ÷ 1,800 = 0.20 kg BOD/(kg MLSS·d)"
+          "l": "Food-to-microorganism ratio",
+          "c": "360 ÷ 1,800 = 0.20 kg BOD₅/(kg MLVSS·d)"
         }
       ]
     },
-    "reason": "State the MLSS basis explicitly so the exercise does not imply that MLSS and MLVSS are interchangeable measures of biomass."
+    "reason": "The WPI formula uses BOD₅ load and MLVSS inventory. Making those inputs explicit gives 360 ÷ 1,800 = 0.20 while preserving the keyed number."
   },
   {
     "bankKey": "class1-wastewater",
@@ -505,30 +527,34 @@
       ]
     },
     "set": {
-      "question": "An aeration tank holds 1,250 m³ at a mixed liquor suspended solids (MLSS) concentration of 2,000 mg/L. It receives 2,800 m³/d at 200 mg/L BOD. For this exercise, calculate the food-to-microorganism ratio on an MLSS basis, to three decimal places.",
+      "question": "An aeration tank contains 1,250 m³ at 2,500 mg/L mixed liquor suspended solids (MLSS). The volatile fraction is 80% by mass. The tank receives 2,800 m³/d at 200 mg/L BOD₅. What is the food-to-microorganism ratio using mixed liquor volatile suspended solids (MLVSS), to three decimal places?",
       "options": [
-        "0.112 kg BOD/(kg MLSS·d)",
-        "0.448 kg BOD/(kg MLSS·d)",
-        "0.224 kg BOD/(kg MLSS·d)",
-        "2.240 kg BOD/(kg MLSS·d)"
+        "0.179 kg BOD₅/(kg MLVSS·d)",
+        "0.448 kg BOD₅/(kg MLVSS·d)",
+        "0.224 kg BOD₅/(kg MLVSS·d)",
+        "0.280 kg BOD₅/(kg MLVSS·d)"
       ],
-      "explanation": "The feed carries 560 kg BOD/d and the tank holds 2,500 kg MLSS. Dividing the daily load by that inventory gives 0.224 kg BOD/(kg MLSS·d). A calculation based on volatile suspended solids would require the MLVSS concentration.",
+      "explanation": "Only 80% of the suspended solids are volatile. The tank contains 2,500 kg MLVSS, so the daily BOD₅ load of 560 kg gives a ratio of 0.224 kg BOD₅/(kg MLVSS·d).",
       "steps": [
         {
-          "l": "Daily BOD load",
-          "c": "2,800 m³/d × 200 mg/L ÷ 1,000 = 560 kg BOD/d"
+          "l": "Daily BOD₅ load",
+          "c": "2,800 m³/d × 200 mg/L ÷ 1,000 = 560 kg BOD₅/d"
         },
         {
           "l": "MLSS inventory",
-          "c": "1,250 m³ × 2,000 mg/L ÷ 1,000 = 2,500 kg MLSS"
+          "c": "1,250 m³ × 2,500 mg/L ÷ 1,000 = 3,125 kg MLSS"
         },
         {
-          "l": "Ratio on an MLSS basis",
-          "c": "560 ÷ 2,500 = 0.224 kg BOD/(kg MLSS·d)"
+          "l": "MLVSS inventory",
+          "c": "3,125 kg MLSS × 0.80 = 2,500 kg MLVSS"
+        },
+        {
+          "l": "Food-to-microorganism ratio",
+          "c": "560 ÷ 2,500 = 0.224 kg BOD₅/(kg MLVSS·d)"
         }
       ]
     },
-    "reason": "State the MLSS basis explicitly so the exercise does not imply that MLSS and MLVSS are interchangeable measures of biomass."
+    "reason": "This variant tests the volatile fraction. The tank contains 3,125 kg MLSS and 2,500 kg MLVSS. The ratio is 560 ÷ 2,500 = 0.224. Using all the MLSS would give 0.179."
   },
   {
     "bankKey": "class1-wastewater",
@@ -559,30 +585,34 @@
       ]
     },
     "set": {
-      "question": "An aeration tank holds 1,080 m³ at a mixed liquor suspended solids (MLSS) concentration of 2,500 mg/L. It receives 3,600 m³/d at 180 mg/L BOD. For this exercise, calculate the food-to-microorganism ratio on an MLSS basis, to two decimal places.",
+      "question": "Two aeration tanks in parallel receive a combined flow of 3,600 m³/d at 180 mg/L BOD₅. Each tank holds 540 m³ at 2,500 mg/L mixed liquor volatile suspended solids (MLVSS). What is the food-to-microorganism ratio for the two tanks together, to two decimal places?",
       "options": [
-        "0.12 kg BOD/(kg MLSS·d)",
-        "0.48 kg BOD/(kg MLSS·d)",
-        "0.24 kg BOD/(kg MLSS·d)",
-        "2.40 kg BOD/(kg MLSS·d)"
+        "0.12 kg BOD₅/(kg MLVSS·d)",
+        "0.48 kg BOD₅/(kg MLVSS·d)",
+        "0.24 kg BOD₅/(kg MLVSS·d)",
+        "2.40 kg BOD₅/(kg MLVSS·d)"
       ],
-      "explanation": "The feed carries 648 kg BOD/d and the tank holds 2,700 kg MLSS. Dividing the daily load by that inventory gives 0.24 kg BOD/(kg MLSS·d). A calculation based on volatile suspended solids would require the MLVSS concentration.",
+      "explanation": "Use the total load entering both tanks and the MLVSS in both tanks. Dividing 648 kg BOD₅/d by 2,700 kg MLVSS gives 0.24 kg BOD₅/(kg MLVSS·d).",
       "steps": [
         {
-          "l": "Daily BOD load",
-          "c": "3,600 m³/d × 180 mg/L ÷ 1,000 = 648 kg BOD/d"
+          "l": "Combined daily BOD₅ load",
+          "c": "3,600 m³/d × 180 mg/L ÷ 1,000 = 648 kg BOD₅/d"
         },
         {
-          "l": "MLSS inventory",
-          "c": "1,080 m³ × 2,500 mg/L ÷ 1,000 = 2,700 kg MLSS"
+          "l": "Total aeration volume",
+          "c": "2 × 540 m³ = 1,080 m³"
         },
         {
-          "l": "Ratio on an MLSS basis",
-          "c": "648 ÷ 2,700 = 0.24 kg BOD/(kg MLSS·d)"
+          "l": "Combined MLVSS inventory",
+          "c": "1,080 m³ × 2,500 mg/L ÷ 1,000 = 2,700 kg MLVSS"
+        },
+        {
+          "l": "Food-to-microorganism ratio",
+          "c": "648 ÷ 2,700 = 0.24 kg BOD₅/(kg MLVSS·d)"
         }
       ]
     },
-    "reason": "State the MLSS basis explicitly so the exercise does not imply that MLSS and MLVSS are interchangeable measures of biomass."
+    "reason": "The combined feed must be paired with the inventory in both operating tanks. The daily load is 648 kg BOD₅ and total MLVSS is 2,700 kg. Their ratio is 0.24."
   },
   {
     "bankKey": "class1-wastewater",
@@ -596,7 +626,8 @@
         "Send the newest operator in first because the job will be quick"
       ],
       "correctIndex": 0,
-      "explanation": "Confined spaces in wastewater plants can hold low oxygen and toxic or flammable gases that cannot be detected reliably by smell. Atmospheric testing before entry, and as required during entry, is a core part of a safe entry procedure."
+      "explanation": "Confined spaces in wastewater plants can hold low oxygen and toxic or flammable gases that cannot be detected reliably by smell. Atmospheric testing before entry, and as required during entry, is a core part of a safe entry procedure.",
+      "steps": null
     },
     "set": {
       "question": "A wet well entry plan identifies oxygen deficiency, flammable gas and hydrogen sulfide as potential hazards. Which measurements directly assess these atmospheric hazards?",
@@ -622,7 +653,8 @@
         "A wet well"
       ],
       "correctIndex": 3,
-      "explanation": "A wet well is an enclosed space with limited entry and exit that is not designed for continuous occupancy, which makes it a confined space. Open walkways and offices do not have those features."
+      "explanation": "A wet well is an enclosed space with limited entry and exit that is not designed for continuous occupancy, which makes it a confined space. Open walkways and offices do not have those features.",
+      "steps": null
     },
     "set": {
       "question": "A wet well is partly enclosed and was never designed for continuous human occupancy. Which additional finding makes it a confined space under Ontario’s definition?",
@@ -648,7 +680,8 @@
         "Close the hatch so the gases settle before doing anything"
       ],
       "correctIndex": 1,
-      "explanation": "Many confined space deaths are would-be rescuers overcome by the same atmosphere. The attendant uses the retrieval system and summons trained rescuers with proper equipment instead of entering."
+      "explanation": "Many confined space deaths are would-be rescuers overcome by the same atmosphere. The attendant uses the retrieval system and summons trained rescuers with proper equipment instead of entering.",
+      "steps": null
     },
     "set": {
       "question": "An entrant in a confined space stops responding. Which responsibility belongs to the attendant stationed outside?",
@@ -674,7 +707,8 @@
         "Sign the work order and assume the equipment is safe"
       ],
       "correctIndex": 2,
-      "explanation": "Trying the controls and testing for residual pressure or other stored energy confirms the isolation actually worked. A lock on a switch is not proof on its own that the equipment is de-energized."
+      "explanation": "Trying the controls and testing for residual pressure or other stored energy confirms the isolation actually worked. A lock on a switch is not proof on its own that the equipment is de-energized.",
+      "steps": null
     },
     "set": {
       "question": "A maintenance crew has applied locks and tags to a pump system. Which evidence confirms that the hazardous energy controls are effective before work begins?",
@@ -754,7 +788,8 @@
         "Applying chlorine to the filter surface to control biomass"
       ],
       "correctIndex": 3,
-      "explanation": "Ponding is typically caused by excessive biomass growth or media clogging. Chlorinating the filter for a period helps control and slough the excess growth; flushing with high recirculation, forking the surface or resting the filter are other remedies. Adding nutrients would increase growth, reducing hydraulic loading worsens clogging, and trickling filter media is not backwashed."
+      "explanation": "Ponding is typically caused by excessive biomass growth or media clogging. Chlorinating the filter for a period helps control and slough the excess growth; flushing with high recirculation, forking the surface or resting the filter are other remedies. Adding nutrients would increase growth, reducing hydraulic loading worsens clogging, and trickling filter media is not backwashed.",
+      "steps": null
     },
     "set": {
       "question": "A trickling filter develops patches of surface ponding after a wet-weather flow surge. The cause is unknown. Which observation would best distinguish uneven distribution from a restriction in the media?",
@@ -780,7 +815,8 @@
         "Reducing the waste activated sludge (WAS) flow rate"
       ],
       "correctIndex": 2,
-      "explanation": "Filamentous bulking can often be controlled by adding a selective toxicant like chlorine or hydrogen peroxide to the RAS stream, which targets the filamentous bacteria without significantly harming the floc-forming bacteria."
+      "explanation": "Filamentous bulking can often be controlled by adding a selective toxicant like chlorine or hydrogen peroxide to the RAS stream, which targets the filamentous bacteria without significantly harming the floc-forming bacteria.",
+      "steps": null
     },
     "set": {
       "question": "A secondary clarifier shows poor settling and microscopy confirms filamentous bulking. Evening surveys show very low dissolved oxygen near the aeration basin inlet, despite normal readings at the outlet. Which investigation best tests whether oxygen limitation is contributing?",
@@ -806,7 +842,8 @@
         "Application rates are determined solely by the nitrogen content"
       ],
       "correctIndex": 1,
-      "explanation": "O. Reg. 267/03 mandates site-specific approvals, nutrient management plans, and adherence to setback distances and application rates to prevent environmental and health risks from biosolids land application."
+      "explanation": "O. Reg. 267/03 mandates site-specific approvals, nutrient management plans, and adherence to setback distances and application rates to prevent environmental and health risks from biosolids land application.",
+      "steps": null
     },
     "set": {
       "question": "An Ontario plant plans to send treated sewage biosolids to a farm as a non-agricultural source material. Which information is needed to assess whether the proposed application is suitable for that field?",
@@ -832,7 +869,8 @@
         "It is ineffective at removing phosphorus."
       ],
       "correctIndex": 2,
-      "explanation": "Lime addition often results in a substantial increase in sludge volume due to the formation of calcium carbonate and calcium phosphate precipitates, and can require pH adjustment."
+      "explanation": "Lime addition often results in a substantial increase in sludge volume due to the formation of calcium carbonate and calcium phosphate precipitates, and can require pH adjustment.",
+      "steps": null
     },
     "set": {
       "question": "A plant adds lime for phosphorus removal. Phosphorus in the effluent falls, but the mass of solids sent to dewatering increases. Which process best explains the extra solids?",
@@ -858,7 +896,8 @@
         "Higher effluent temperature"
       ],
       "correctIndex": 1,
-      "explanation": "Fouling (scaling or biological growth) on the quartz sleeves reduces the amount of UV light reaching the water, directly impacting transmittance."
+      "explanation": "Fouling (scaling or biological growth) on the quartz sleeves reduces the amount of UV light reaching the water, directly impacting transmittance.",
+      "steps": null
     },
     "set": {
       "question": "A UV reactor’s intensity reading declines over several weeks. A separate bench test shows stable UV transmittance in the incoming water. Lamp output and the intensity sensor check out. What should the operator investigate next?",
@@ -884,7 +923,8 @@
         "Class A biosolids contain more heavy metals than Class B."
       ],
       "correctIndex": 1,
-      "explanation": "Class A biosolids meet higher pathogen reduction standards, allowing for broader use in areas with potential public contact."
+      "explanation": "Class A biosolids meet higher pathogen reduction standards, allowing for broader use in areas with potential public contact.",
+      "steps": null
     },
     "set": {
       "question": "A laboratory reports the pathogen category of an Ontario sewage biosolids batch proposed for agricultural use. Which additional result would directly help assess a separate chemical restriction on land application?",
@@ -1022,7 +1062,8 @@
         "To establish property boundaries for the treatment plant site"
       ],
       "correctIndex": 1,
-      "explanation": "The ECA is a legal instrument issued by the MECP that authorizes the construction, alteration, or operation of facilities that may discharge contaminants into the environment, including wastewater treatment plants."
+      "explanation": "The ECA is a legal instrument issued by the MECP that authorizes the construction, alteration, or operation of facilities that may discharge contaminants into the environment, including wastewater treatment plants.",
+      "steps": null
     },
     "set": {
       "question": "An Ontario municipal plant is planning a new treatment train. Which document should the project team check for the works already authorized at the site and any conditions on their operation?",
@@ -1094,7 +1135,8 @@
         "To define the operational procedures for plant maintenance."
       ],
       "correctIndex": 0,
-      "explanation": "An Environmental Compliance Approval (ECA) issued under the EPA specifies the conditions and limits under which a wastewater treatment plant can operate, including effluent discharge standards."
+      "explanation": "An Environmental Compliance Approval (ECA) issued under the EPA specifies the conditions and limits under which a wastewater treatment plant can operate, including effluent discharge standards.",
+      "steps": null
     },
     "set": {
       "question": "An Ontario plant’s approval lists a total phosphorus objective of 0.6 mg/L and a limit of 1.0 mg/L for the same averaging period. The verified average is 0.8 mg/L. What should the operator record for this parameter?",
@@ -1133,21 +1175,21 @@
       ]
     },
     "set": {
-      "question": "A rectangular secondary clarifier has a level floor beneath a 30 m by 10 m settling zone. The average blanket depth rises from 0.6 m to 1.0 m across that zone. By how much has the volume occupied by the blanket increased?",
+      "question": "A rectangular secondary clarifier has a level floor beneath a 30 m by 10 m settling zone. The average height of the sludge blanket above the floor rises from 0.6 m to 1.0 m across that zone. By how much has the volume occupied by the blanket increased?",
       "options": [
         "90 m³",
         "120 m³",
         "180 m³",
         "300 m³"
       ],
-      "explanation": "The additional blanket volume is the plan area multiplied by the change in depth. The volume change alone does not reveal whether solids concentration, settleability or sludge removal has changed.",
+      "explanation": "Multiply the plan area by the increase in blanket height above the floor. This change in volume alone cannot distinguish a change in solids concentration from a change in settleability or sludge withdrawal.",
       "steps": [
         {
           "l": "Find the settling area",
           "c": "30 m × 10 m = 300 m²"
         },
         {
-          "l": "Find the change in depth",
+          "l": "Find the increase in blanket height",
           "c": "1.0 m − 0.6 m = 0.4 m"
         },
         {
@@ -1156,7 +1198,7 @@
         }
       ]
     },
-    "reason": "A high blanket has several causes. Replace a blanket recommendation to increase wasting with a measured volume change."
+    "reason": "Blanket depth may be reported as distance down from the water surface. Measure thickness upward from the floor so that the change is unambiguously positive. The increase is 30 × 10 × (1.0 − 0.6) = 120 m³."
   },
   {
     "bankKey": "class2-wastewater",
@@ -1170,7 +1212,8 @@
         "Composting food waste with biosolids"
       ],
       "correctIndex": 1,
-      "explanation": "Composting mixes dewatered biosolids with bulking agent (wood chips, sawdust) and maintains aerobic conditions. Thermophilic temperatures (55-65°C for 3+ days) achieve pathogen destruction. Product: stable, odour-free Class A material for soil amendment."
+      "explanation": "Composting mixes dewatered biosolids with bulking agent (wood chips, sawdust) and maintains aerobic conditions. Thermophilic temperatures (55-65°C for 3+ days) achieve pathogen destruction. Product: stable, odour-free Class A material for soil amendment.",
+      "steps": null
     },
     "set": {
       "question": "An operator blends wood chips into dewatered biosolids before aerobic composting. What is the main physical benefit of this bulking agent?",
@@ -1196,7 +1239,8 @@
         "Air drying in covered buildings"
       ],
       "correctIndex": 1,
-      "explanation": "Thermal dryers (drum, belt, fluidized bed) evaporate water using hot air/gas. Product: 90-95% TS pellets/granules. Benefits: Class A pathogen reduction, volume reduction (90%), storable/transportable, marketable as fertilizer. High energy cost."
+      "explanation": "Thermal dryers (drum, belt, fluidized bed) evaporate water using hot air/gas. Product: 90-95% TS pellets/granules. Benefits: Class A pathogen reduction, volume reduction (90%), storable/transportable, marketable as fertilizer. High energy cost.",
+      "steps": null
     },
     "set": {
       "question": "A thermal dryer increases the solids content of dewatered biosolids from 25% to 90%. Which conclusion follows directly from these measurements?",
@@ -1222,19 +1266,20 @@
         "Foam is always beneficial"
       ],
       "correctIndex": 1,
-      "explanation": "Biological foam causes: Nocardia (brown, greasy), Microthrix (grey, viscous). Control: reduce SRT (below organism's minimum), anoxic selectors, RAS chlorination (0.002-0.008 kg Cl₂/kg MLSS/day), surface wasting, water sprays, and antifoam chemicals."
+      "explanation": "Biological foam causes: Nocardia (brown, greasy), Microthrix (grey, viscous). Control: reduce SRT (below organism's minimum), anoxic selectors, RAS chlorination (0.002-0.008 kg Cl₂/kg MLSS/day), surface wasting, water sprays, and antifoam chemicals.",
+      "steps": null
     },
     "set": {
-      "question": "A persistent brown foam has appeared on an aeration basin. Which observation would most strongly support a biological cause linked to filamentous organisms?",
+      "question": "A persistent brown foam has appeared on an aeration basin. An operator compares foam and mixed liquor samples at equal solids concentrations using the same microscopy procedure. Which finding most strongly supports biological foaming?",
       "options": [
-        "The foam is thickest near the inlet during peak flow.",
-        "At equal solids concentrations, microscopy shows a higher proportion of filaments in the foam.",
-        "A grab sample shows more suspended solids in the foam than in the effluent.",
-        "The foam layer is thicker on the downwind side of the basin."
+        "The foam contains more dispersed floc particles per field.",
+        "The foam contains more filaments per field.",
+        "Both samples contain similar numbers of free-swimming ciliates.",
+        "The mixed liquor contains fewer mineral particles per field."
       ],
-      "explanation": "Comparing the organisms in the foam and mixed liquor tests whether filaments are enriched in the foam. Colour, wind and foam depth alone cannot identify the cause. Confirm the diagnosis before selecting a control strategy."
+      "explanation": "Some filamentous organisms promote persistent foam. A higher filament count in the foam than in the mixed liquor under comparable conditions supports this explanation. Differences in floc or mineral particles alone cannot establish it. Confirm the diagnosis before choosing a control strategy."
     },
-    "reason": "Remove an unqualified chemical dose and focus on evidence for the cause of foaming."
+    "reason": "The previous choice implied a comparison without naming the other sample and stood out by length. Compare foam with mixed liquor on the same solids basis. Enrichment supports a diagnosis without proving causation."
   },
   {
     "bankKey": "class2-wastewater",
@@ -1248,19 +1293,20 @@
         "Chlorine stored for emergencies"
       ],
       "correctIndex": 1,
-      "explanation": "Effluent disinfection targets: achieve required fecal coliform/E. coli limits (typically <200 CFU/100mL) while minimizing residual chlorine toxicity to aquatic life. Typical: 0.5-2.0 mg/L applied, 0.1-0.5 mg/L residual after contact. May require dechlorination."
+      "explanation": "Effluent disinfection targets: achieve required fecal coliform/E. coli limits (typically <200 CFU/100mL) while minimizing residual chlorine toxicity to aquatic life. Typical: 0.5-2.0 mg/L applied, 0.1-0.5 mg/L residual after contact. May require dechlorination.",
+      "steps": null
     },
     "set": {
-      "question": "A plant measures chlorine residual at the outlet of the contact tank and again after dechlorination. Why are both sampling points useful?",
+      "question": "An operator measures total chlorine residual at the contact tank outlet and again at the final discharge after dechlorination. What is the purpose of comparing these readings?",
       "options": [
-        "Both readings independently measure the number of surviving bacteria.",
-        "They measure residuals after contact and after removal.",
-        "They give the applied chlorine dose and the incoming ammonia concentration.",
-        "Both readings can be averaged to determine the actual contact time."
+        "To verify the applied chlorine dose and the actual contact time",
+        "To assess chlorine persistence and subsequent removal",
+        "To measure incoming ammonia and calculate chlorine demand",
+        "To count surviving bacteria and confirm the required reduction"
       ],
-      "explanation": "The first reading helps assess the disinfection process. The second checks the residual after removal to protect the receiving water. Interpret each against the plant’s requirements and use microbiological tests to assess organism counts."
+      "explanation": "The first reading shows how much chlorine remains after the contact period. The second helps verify dechlorination before discharge to protect aquatic life. Check each reading against the plant’s requirements. Use microbiological testing to assess organism counts."
     },
-    "reason": "Remove unsupported universal disinfection targets and distinguish the purposes of two sampling locations."
+    "reason": "The prior answer simply repeated the sampling locations. Ask what the readings tell the operator. Neither residual establishes the organism count, chlorine dose or hydraulic contact time."
   },
   {
     "bankKey": "class2-wastewater",
@@ -1274,7 +1320,8 @@
         "Only a historical concern"
       ],
       "correctIndex": 1,
-      "explanation": "Cyanide destruction (alkaline chlorination): Stage 1 (pH>10, Cl₂): CN⁻ → CNO⁻. Stage 2 (pH 8-9, excess Cl₂): CNO⁻ → CO₂ + N₂. Alternative: hydrogen peroxide, ozone, or UV/H₂O₂. Required for: metal finishing, mining, and chemical manufacturing wastewater."
+      "explanation": "Cyanide destruction (alkaline chlorination): Stage 1 (pH>10, Cl₂): CN⁻ → CNO⁻. Stage 2 (pH 8-9, excess Cl₂): CNO⁻ → CO₂ + N₂. Alternative: hydrogen peroxide, ozone, or UV/H₂O₂. Required for: metal finishing, mining, and chemical manufacturing wastewater.",
+      "steps": null
     },
     "set": {
       "question": "An industrial discharge may contain cyanide. Why is effective industrial pretreatment important to a municipal activated sludge plant receiving that flow?",
@@ -1300,7 +1347,8 @@
         "100 mg/L for all parameters"
       ],
       "correctIndex": 1,
-      "explanation": "Typical Ontario secondary treatment limits: CBOD₅ 25 mg/L, TSS 25 mg/L, TP 1.0 mg/L (monthly averages). More stringent for sensitive receivers. Some plants also have: NH₃-N limits (seasonal or year-round), TN limits, and E. coli limits."
+      "explanation": "Typical Ontario secondary treatment limits: CBOD₅ 25 mg/L, TSS 25 mg/L, TP 1.0 mg/L (monthly averages). More stringent for sensitive receivers. Some plants also have: NH₃-N limits (seasonal or year-round), TN limits, and E. coli limits.",
+      "steps": null
     },
     "set": {
       "question": "Two Ontario wastewater plants have the same facility classification. Their operators are comparing total phosphorus compliance results. Which information should they verify before determining whether each plant met its approval limit?",
@@ -1326,7 +1374,8 @@
         "Only reporting complete plant bypasses"
       ],
       "correctIndex": 1,
-      "explanation": "Bypasses (partial or full treatment bypass) must be reported to MECP and MOH. Information: date/time, duration, estimated volume, cause, receiving water, and corrective actions. Plants must minimize bypass frequency and volume through proper capacity management."
+      "explanation": "Bypasses (partial or full treatment bypass) must be reported to MECP and MOH. Information: date/time, duration, estimated volume, cause, receiving water, and corrective actions. Plants must minimize bypass frequency and volume through proper capacity management.",
+      "steps": null
     },
     "set": {
       "question": "A high-flow event has diverted part of a plant’s flow around a treatment stage. The shift supervisor has started the required notification procedure. Which information best supports the event record?",
@@ -1406,7 +1455,8 @@
         "Only pumping faster during peaks"
       ],
       "correctIndex": 1,
-      "explanation": "Peak flow strategies: equalization basins (store and release), step feed (distribute influent along aeration basin), contact stabilization (short aeration + RAS reaeration), high-rate clarification, and as last resort, controlled bypass with disinfection."
+      "explanation": "Peak flow strategies: equalization basins (store and release), step feed (distribute influent along aeration basin), contact stabilization (short aeration + RAS reaeration), high-rate clarification, and as last resort, controlled bypass with disinfection.",
+      "steps": null
     },
     "set": {
       "question": "A plant has an approved flow equalization basin with spare storage. A brief rainstorm is expected to push the incoming flow above the secondary process’s hydraulic capacity. How can the basin reduce the peak load on that process?",
@@ -1432,10 +1482,11 @@
         "Assessing chemical storage capacity"
       ],
       "correctIndex": 1,
-      "explanation": "Capacity assessment evaluates each unit process: hydraulic capacity (peak flow), organic capacity (BOD loading), and solids capacity (clarifiers, sludge handling). Triggered at: 80% rated capacity, compliance issues, or before approving new sewer connections."
+      "explanation": "Capacity assessment evaluates each unit process: hydraulic capacity (peak flow), organic capacity (BOD loading), and solids capacity (clarifiers, sludge handling). Triggered at: 80% rated capacity, compliance issues, or before approving new sewer connections.",
+      "steps": null
     },
     "set": {
-      "question": "A plant’s average flow is well below its rated hydraulic capacity. A proposed industrial connection would add little flow but substantial biodegradable organic matter. What assessment would best identify a treatment capacity constraint?",
+      "question": "An activated sludge plant’s average flow is well below its rated hydraulic capacity. A proposed industrial connection would add little flow but substantial biodegradable organic matter. What assessment would best identify a treatment capacity constraint?",
       "options": [
         "Compare the projected average flow with the inlet channel capacity.",
         "Compare expected oxygen demand with aeration capacity.",
@@ -1444,7 +1495,7 @@
       ],
       "explanation": "A high-strength waste stream can increase oxygen demand even when it contributes little volume. Comparing expected loading with actual process capacity can identify a constraint missed by a flow-only assessment."
     },
-    "reason": "Avoid an unsupported universal trigger for a capacity study and assess organic loading separately from flow."
+    "reason": "The aeration comparison is useful only for a plant with an aerated process. Identify activated sludge explicitly so the keyed answer follows from the plant described."
   },
   {
     "bankKey": "class2-wastewater",
@@ -1458,7 +1509,8 @@
         "Improved solids separation in the clarifier"
       ],
       "correctIndex": 1,
-      "explanation": "Excessive disc submergence in an RBC system reduces the effective surface area of the discs exposed to the air, which limits oxygen transfer to the biofilm and can hinder biological treatment efficiency."
+      "explanation": "Excessive disc submergence in an RBC system reduces the effective surface area of the discs exposed to the air, which limits oxygen transfer to the biofilm and can hinder biological treatment efficiency.",
+      "steps": null
     },
     "set": {
       "question": "The liquid level rises in a rotating biological contactor, leaving more of each disc submerged. With rotation speed unchanged and no supplemental aeration, what direct effect can this have on the biofilm?",
@@ -1600,7 +1652,8 @@
         "No reporting is required for small overflows"
       ],
       "correctIndex": 1,
-      "explanation": "SSO causes: I&I during wet weather, blockages, pump failures, or structural failures. Reporting: immediate verbal notification to MECP Spills Action Centre and local MOH, followed by written report. Must document: location, volume, duration, cause, receiving water, and corrective actions."
+      "explanation": "SSO causes: I&I during wet weather, blockages, pump failures, or structural failures. Reporting: immediate verbal notification to MECP Spills Action Centre and local MOH, followed by written report. Must document: location, volume, duration, cause, receiving water, and corrective actions.",
+      "steps": null
     },
     "set": {
       "question": "After a sewer blockage, untreated wastewater escapes through a maintenance hole upstream of the plant. The crew activates the incident response plan. What information best helps the response team assess exposure to the public and receiving waters?",
@@ -1639,26 +1692,30 @@
       ]
     },
     "set": {
-      "question": "An aeration basin receives 2,400 kg/d of BOD₅. Its volume is 5,000 m³ and the mixed liquor suspended solids (MLSS) concentration is 2,800 mg/L. Using MLSS as the biomass estimate, what is the food-to-microorganism ratio to two decimal places?",
+      "question": "An aeration basin receives 2,400 kg/d of BOD₅ and has an active volume of 5,000 m³. The mixed liquor suspended solids (MLSS) concentration is 3,500 mg/L, of which 80% is volatile. Using mixed liquor volatile suspended solids (MLVSS), what is the food-to-microorganism ratio to two decimal places?",
       "options": [
-        "1.17 kg BOD₅/(kg MLSS·d)",
-        "0.48 kg BOD₅/(kg MLSS·d)",
-        "0.06 kg BOD₅/(kg MLSS·d)",
-        "0.17 kg BOD₅/(kg MLSS·d)"
+        "0.14 kg BOD₅/(kg MLVSS·d)",
+        "0.48 kg BOD₅/(kg MLVSS·d)",
+        "0.69 kg BOD₅/(kg MLVSS·d)",
+        "0.17 kg BOD₅/(kg MLVSS·d)"
       ],
-      "explanation": "The basin contains 14,000 kg of MLSS. Divide the daily BOD₅ load by this mass. A ratio based on volatile solids would require a separate MLVSS value.",
+      "explanation": "Use the volatile fraction of the mixed liquor solids to estimate microorganism mass. The basin contains 14,000 kg of MLVSS. Dividing the daily BOD₅ load by this mass gives 0.17 kg BOD₅/(kg MLVSS·d).",
       "steps": [
         {
-          "l": "Calculate the mass of MLSS",
-          "c": "5,000 m³ × 2.8 kg/m³ = 14,000 kg MLSS"
+          "l": "Find the MLVSS concentration",
+          "c": "3,500 mg/L × 0.80 = 2,800 mg/L = 2.8 kg/m³"
         },
         {
-          "l": "Divide the daily load by the solids mass",
-          "c": "2,400 ÷ 14,000 ≈ 0.17 kg BOD₅/(kg MLSS·d)"
+          "l": "Find the mass of MLVSS",
+          "c": "5,000 m³ × 2.8 kg/m³ = 14,000 kg MLVSS"
+        },
+        {
+          "l": "Divide the daily load by the volatile solids mass",
+          "c": "2,400 kg BOD₅/d ÷ 14,000 kg MLVSS ≈ 0.17 kg BOD₅/(kg MLVSS·d)"
         }
       ]
     },
-    "reason": "Use the stated MLSS basis throughout. The original stem requested an MLVSS result without providing MLVSS."
+    "reason": "The WPI formula uses MLVSS. A stated 80% volatile fraction of 3,500 mg/L MLSS gives 2,800 mg/L MLVSS and 14,000 kg in the basin. The ratio is 0.17143, or 0.17 to two decimals. Using all MLSS would give 0.14."
   },
   {
     "bankKey": "class2-wastewater",
@@ -2083,7 +2140,7 @@
     },
     "set": {
       "question": "A denitrification stage treats 4,800 m³/d and reduces nitrate as N from 12 mg/L to 2 mg/L. Site trials give a dose of 2.86 kg of glucose per kg of nitrate nitrogen removed. How much glucose is required each day, to one decimal place?",
-      "explanation": "Use the measured dose per kilogram of nitrate nitrogen removed. The concentration decreases by 10 mg/L, so the daily nitrogen removal is 48 kg.",
+      "explanation": "The 10 mg/L decrease equals 48 kg of nitrate nitrogen removed per day. Apply the glucose dose measured in the site trials. The theoretical oxygen equivalent of 2.86 kg O₂ per kg of nitrate nitrogen describes a different quantity and cannot establish a glucose dose.",
       "steps": [
         {
           "l": "Find the concentration change",
@@ -2099,7 +2156,7 @@
         }
       ]
     },
-    "reason": "A strict less-than target cannot be treated as equality. The dose factor also needs to be a supplied site value, distinct from a theoretical oxygen equivalent."
+    "reason": "A 10 mg/L decrease at 4,800 m³/d removes 48 kg N/d. The given site factor gives 137.28 kg/d, rounded to 137.3. The same number, 2.86, also appears in an oxygen-equivalent relationship with different units. Explain the distinction to avoid teaching a universal glucose dose."
   },
   {
     "bankKey": "class3-wastewater",
@@ -2113,7 +2170,21 @@
         "11 days"
       ],
       "correctIndex": 1,
-      "explanation": "SRT = (V × MLSS) / (WAS flow × WAS conc.)"
+      "explanation": "SRT = (V × MLSS) / (WAS flow × WAS conc.)",
+      "steps": [
+        {
+          "l": "Step 1 — MLSS mass in reactor",
+          "c": "2,800 m³ × 4.5 kg/m³ = 12,600 kg"
+        },
+        {
+          "l": "Step 2 — WAS removed daily",
+          "c": "210 m³/d × 8 kg/m³ = 1,680 kg/d"
+        },
+        {
+          "l": "Step 3 — SRT",
+          "c": "12,600 kg / 1,680 kg/d = 7.5 days"
+        }
+      ]
     },
     "set": {
       "question": "An aeration basin holds 2,800 m³ of mixed liquor at 4,500 mg/L MLSS. The plant wastes 210 m³/d of sludge at 8,000 mg/L. Using only the aeration basin inventory and neglecting effluent solids, what is the solids retention time?",
@@ -2486,7 +2557,7 @@
       ]
     },
     "set": {
-      "question": "Secondary treatment receives 19,200 m³/d at 215 mg/L BOD. The combined aeration tank surface area is 670 m². What is the BOD load per 1,000 m² of surface area, rounded to the nearest kg/d per 1,000 m²?",
+      "question": "A plant compares BOD loads per 1,000 m² of aeration tank footprint for a land-use report. Secondary treatment receives 19,200 m³/d at 215 mg/L BOD. The tanks occupy 670 m² in total. What load should the plant report, rounded to the nearest kg/d per 1,000 m²?",
       "explanation": "The daily BOD load is 4,128 kg across 670 m². Scale it by 1,000 ÷ 670 to express the load per 1,000 m².",
       "options": [
         "6,161 kg/d per 1,000 m²",
@@ -2509,7 +2580,7 @@
         }
       ]
     },
-    "reason": "The original answer of 6,164 does not follow from 4,128 kg/d divided by 670 m². Preserve full precision until the final conversion."
+    "reason": "The arithmetic gives 4,128 kg/d × 1,000 ÷ 670 = 6,161.194… kg/d per 1,000 m². Identify the footprint comparison as an internal reporting measure to avoid suggesting that tank surface area alone establishes activated sludge treatment capacity."
   },
   {
     "bankKey": "class3-wastewater",
@@ -2523,7 +2594,8 @@
         "Open the hatch and wait one minute, then enter without testing"
       ],
       "correctIndex": 2,
-      "explanation": "Hydrogen sulfide can incapacitate rapidly and smell is unreliable, so evacuation, testing, ventilation, and a controlled confined space entry are required."
+      "explanation": "Hydrogen sulfide can incapacitate rapidly and smell is unreliable, so evacuation, testing, ventilation, and a controlled confined space entry are required.",
+      "steps": null
     },
     "set": {
       "question": "A worker becomes dizzy near an open wet well where hydrogen sulphide may be present. What should the supervisor do first?",
@@ -2549,19 +2621,20 @@
         "Send one operator in alone to check conditions"
       ],
       "correctIndex": 0,
-      "explanation": "Hydrogen sulfide can overcome a worker without warning and smell is unreliable, so testing, ventilation, and a full confined space procedure are required."
+      "explanation": "Hydrogen sulfide can overcome a worker without warning and smell is unreliable, so testing, ventilation, and a full confined space procedure are required.",
+      "steps": null
     },
     "set": {
       "question": "A wet well is a designated confined space with a potential hydrogen sulphide hazard. Which arrangement supports authorized entry?",
-      "explanation": "Follow the site’s confined space program. Before entry, verify the hazard assessment, entry permit, isolation, atmospheric testing, ventilation, attendant, communications and rescue arrangements. Maintain monitoring and other controls as required by the plan.",
+      "explanation": "Follow the written confined space plan. Before entry, confirm the hazard assessment, completed permit, isolation, atmospheric testing, ventilation, attendant, communications and protective equipment. Verify that enough trained personnel are immediately available to start on-site rescue with the required equipment. Maintain monitoring and controls as the plan requires.",
       "options": [
-        "Verify permit controls, isolation, gas monitoring, ventilation, attendant and rescue readiness",
-        "Verify the gas readings, then finish the entry permit when the work is complete",
+        "Verify permit, isolation, air tests, ventilation, attendant and on-site rescue team",
+        "Verify gas readings and isolation, then complete the entry permit once work is finished",
         "Confirm ventilation and an attendant, then arrange rescue support if an alarm sounds",
-        "Confirm the isolation and permit, then use the previous shift’s atmospheric readings"
+        "Confirm the isolation and permit, then rely on the previous shift’s atmospheric readings"
       ]
     },
-    "reason": "The earlier key omits rescue readiness and makes it too easy to select the only detailed option. Require a complete site-specific entry plan."
+    "reason": "Make rescue readiness concrete. CCOHS describes Ontario’s requirement for people trained in on-site rescue, first aid, CPR and the required equipment to be immediately available. A plan to arrange assistance after an alarm leaves a gap."
   },
   {
     "bankKey": "class3-wastewater",
@@ -2575,7 +2648,8 @@
         "Shut down the entire plant before assessing any hazards"
       ],
       "correctIndex": 2,
-      "explanation": "Life safety and electrical isolation come first, while critical treatment is maintained where it can be done safely. Chasing full capacity or property protection during flooding puts staff at risk."
+      "explanation": "Life safety and electrical isolation come first, while critical treatment is maintained where it can be done safely. Chasing full capacity or property protection during flooding puts staff at risk.",
+      "steps": null
     },
     "set": {
       "question": "Floodwater is approaching the main electrical room during peak flow. What should the emergency leader prioritize?",
@@ -2601,7 +2675,8 @@
         "As a minor note filed with the routine housekeeping"
       ],
       "correctIndex": 0,
-      "explanation": "Severe possible harm keeps a risk high priority even when the event is rare. It stays open until controls are actually in place and verified."
+      "explanation": "Severe possible harm keeps a risk high priority even when the event is rare. It stays open until controls are actually in place and verified.",
+      "steps": null
     },
     "set": {
       "question": "A release of hydrogen sulphide in the headworks is unlikely but could seriously harm staff. How should the supervisor document this hazard in the risk register?",

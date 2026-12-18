@@ -101,6 +101,14 @@ export function reviewedShape(row, includeSteps = false) {
   return shape;
 }
 
+/** Share the planner's exact field comparison with read-only content audits. */
+export function differingReviewedFields(row, expected) {
+  const guardSteps = "steps" in expected;
+  const live = reviewedShape(row, guardSteps);
+  const fields = guardSteps ? ALL_FIELDS : CORE_FIELDS;
+  return fields.filter(f => JSON.stringify(live[f]) !== JSON.stringify(expected[f]));
+}
+
 /** Pure check: every live row must equal its reviewed `expected` value exactly. */
 export function planQuestionCorrections(liveRows, corrections) {
   const problems = [];
@@ -108,10 +116,7 @@ export function planQuestionCorrections(liveRows, corrections) {
     const key = `${c.bankKey}#${c.questionNum}`;
     const row = liveRows.get(key);
     if (!row) { problems.push(`${key}: not found`); continue; }
-    const guardSteps = "steps" in c.expected;
-    const live = reviewedShape(row, guardSteps);
-    const fields = guardSteps ? ALL_FIELDS : CORE_FIELDS;
-    const differs = fields.filter(f => JSON.stringify(live[f]) !== JSON.stringify(c.expected[f]));
+    const differs = differingReviewedFields(row, c.expected);
     if (differs.length) problems.push(`${key}: changed since review (${differs.join(", ")})`);
   }
   assert(problems.length === 0, `Corrections do not match the live questions:\n${problems.join("\n")}`);

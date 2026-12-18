@@ -28,10 +28,10 @@ const processHashes = new Map<number, string>([
   [2391, "cd7d13051848f345223114447588671b80e67696e8ae47daa7cdb62bd558a90b"],
   [2395, "07bed8764ad821054294f1e3430cd27e09a5f889d92239d1a769dad7eeb6f762"],
   [2399, "383d4f226dd3a0b96e00e6270d1fd995557ae60e035d8abd914df9c996177e43"],
-  // Activated sludge food-to-microorganism ratio, revised MLSS basis only
-  [2392, "39c2a5b39d8e4884b66b44b3c4ce0e4ec98be53c06e1e5f4578db3faf5774633"],
-  [2396, "fc741145c121a451a2f5c52441489e839950a8e07f6eed33a1760c72bb989484"],
-  [2400, "6d6ba2d5cf2fabc67428b2f161bd1bd4a4a319a6bd49cf2c638b859bba5a62be"],
+  // Activated sludge food-to-microorganism ratio, reviewed BOD₅ load and MLVSS inventory
+  [2392, "d1ba0f973dd233f9b559134d021074296971db6ced2d51fb694c8926318d84bd"],
+  [2396, "dc8fc7f533de9d54ad17e93f7f6168c8f55425eb852b8b501ce6ebfe297cbae4"],
+  [2400, "cb5ef186a6424a15ed3ef88fc5d234e1fb00c8d7fe15a4bc6b9d2b8560efc52f"],
   // Dry solids inventory and cake production, revised capture basis for 2445
   [2444, "795f506d91d659459f87898311f5eeb11f136f5b2f06f5affd6f325d103a169c"],
   [2445, "dabbcf1e6db0286a859e47cd024c67677fb2b0f8127b0eede9c459446c903eb0"],
