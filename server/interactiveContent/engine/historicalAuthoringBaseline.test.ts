@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { historicalAuthoringBytes, historicalTeamsPresentationSource } from "./historicalAuthoringBaseline";
+import { beforeTeamSubscriptions, historicalAuthoringBytes, historicalTeamsPresentationSource } from "./historicalAuthoringBaseline";
 import counts from "../../../docs/claude-class34-counts-20261115.json";
 
 const path = "client/src/styles/TeamsRedesign.css";
-const css = readFileSync(path, "utf8");
+const current = readFileSync(path, "utf8");
+const css = beforeTeamSubscriptions(current);
 const expected = counts.protectedHashes[path];
 const sha = (source: string | Buffer) => createHash("sha256").update(source).digest("hex");
 // Exact lines added by approved visual-only commit 2f831a1c74df5cc29bdb91f428788bfcd96f662c.
@@ -23,6 +24,23 @@ const addition = `  .teams-redesign--manager .workspace-view-tabs.workspace-view
   }
 `;
 const error = "Historical Teams projection requires the exact reviewed desk addition";
+
+describe("public Teams subscription styles", () => {
+  it("recovers the exact pre-subscription stylesheet alongside the current desk", () => {
+    expect(sha(css)).toBe("371d4a7eec9eb6822d6ac3f71ef274c18a6508fc0581523b2200b6c0da142f76");
+    expect(current.split(addition)).toHaveLength(2);
+  });
+  it("rejects edits to the new public rules, the shared rules and the desk before projecting", () => {
+    for (const change of [
+      current.replace(".teams-plan-grid", ".other-grid"),
+      current.replace(".teams-checkout-button", ".other-button"),
+      current.replace(addition, "") + addition,
+    ]) {
+      expect(change).not.toBe(current);
+      expect(() => beforeTeamSubscriptions(change)).toThrow("Unexpected Teams subscription stylesheet change");
+    }
+  });
+});
 
 describe("exact historical Training & Licence Desk presentation projection", () => {
   it("restores the unchanged original protected hash through the actual authoring reader", () => {
