@@ -1,118 +1,70 @@
+/**
+ * One-time six-month results request. No cron registration or automatic send.
+ * See docs/exam-followup-review.md for private preview and approval steps.
+ */
+import { realpathSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadPrivateRecipients } from "./lib/privateRecipients.mjs";
 import nodemailer from "nodemailer";
+import { getDb } from "../server/db";
+import { deliverReviewedExamCatchups, examCatchupDigest, readExamCatchups } from "../server/jobs/examCatchup";
+import { loadPrivateRecipients, readPrivateRecipientList } from "./lib/privateRecipients.mjs";
 
-const RECIPIENTS = loadPrivateRecipients({
-  path: process.env.PRIVATE_RECIPIENTS_FILE,
-  approval: process.env.OUTREACH_APPROVAL,
-  repoRoot: fileURLToPath(new URL("..", import.meta.url)),
-});
-
-const HTML_BODY = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body style="margin:0;padding:0;background:#F8FAFC;font-family:'Segoe UI',Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;padding:40px 0;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.08);max-width:600px;width:100%;">
-        <!-- Header -->
-        <tr>
-          <td style="background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 50%,#0E7490 100%);padding:32px 40px;text-align:center;">
-            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp" alt="Echelon Institute" width="48" style="margin-bottom:12px;display:block;margin-left:auto;margin-right:auto;">
-            <p style="color:#7DD3FC;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin:0;">Echelon Institute</p>
-          </td>
-        </tr>
-        <!-- Body -->
-        <tr>
-          <td style="padding:40px 40px 32px;">
-            <p style="font-size:16px;color:#334155;line-height:1.7;margin:0 0 20px;">Hi there,</p>
-            <p style="font-size:16px;color:#334155;line-height:1.7;margin:0 0 20px;">I wanted to reach out personally — you've been putting in the work on Echelon, and I'd love to know how it's going.</p>
-            <p style="font-size:16px;color:#0F172A;font-weight:700;margin:0 0 12px;">Did you sit your certification exam?</p>
-            <p style="font-size:16px;color:#334155;line-height:1.7;margin:0 0 20px;">If you did, I'd love to hear how it went. Your outcome helps us understand what's working and where we can improve for future operators.</p>
-            <p style="font-size:16px;color:#334155;line-height:1.7;margin:0 0 28px;">And if Echelon helped you prepare — even a little — a Google review goes a long way for us as a small, independent platform built specifically for Canadian operators.</p>
-            <!-- CTA Button -->
-            <table cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
-              <tr>
-                <td style="background:linear-gradient(135deg,#1D4ED8,#0E7490);border-radius:10px;padding:14px 28px;">
-                  <a href="https://g.page/r/CWsjBbkUlS8rEBM/review" target="_blank" style="color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;display:block;">⭐ Leave a Google Review</a>
-                </td>
-              </tr>
-            </table>
-            <p style="font-size:16px;color:#334155;line-height:1.7;margin:0 0 32px;">Either way, thank you for studying with us. It means a lot.</p>
-            <p style="font-size:15px;color:#0F172A;margin:0;">— Ay Bello<br>
-            <span style="color:#64748B;font-size:14px;">Founder, Echelon Institute</span></p>
-          </td>
-        </tr>
-        <!-- Footer -->
-        <tr>
-          <td style="background:#F1F5F9;padding:20px 40px;border-top:1px solid #E2E8F0;">
-            <p style="font-size:12px;color:#94A3B8;margin:0;text-align:center;">
-              <a href="https://echeloninstitute.ca" style="color:#1D4ED8;text-decoration:none;">echeloninstitute.ca</a> &nbsp;·&nbsp; 289-788-1885 &nbsp;·&nbsp; abello@echeloninstitute.ca
-            </p>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>
-`;
-
-const TEXT_BODY = `Hi there,
-
-I wanted to reach out personally — you've been putting in the work on Echelon, and I'd love to know how it's going.
-
-Did you sit your certification exam? If you did, I'd love to hear how it went. Your outcome helps us understand what's working and where we can improve for future operators.
-
-And if Echelon helped you prepare — even a little — a Google review goes a long way for us as a small, independent platform built specifically for Canadian operators.
-
-Leave a Google Review: https://g.page/r/CWsjBbkUlS8rEBM/review
-
-Either way, thank you for studying with us. It means a lot.
-
-— Ay Bello
-Founder, Echelon Institute
-echeloninstitute.ca | 289-788-1885`;
+const repoRoot = realpathSync(fileURLToPath(new URL("..", import.meta.url)));
+const env = process.env;
 
 async function main() {
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT ?? 587),
-    secure: false,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  });
-
-  console.log(`Sending to ${RECIPIENTS.length} recipients...`);
-  let sent = 0;
-  let failed = 0;
-
-  for (const email of RECIPIENTS) {
-    try {
-      await transporter.sendMail({
-        from: `"Ay Bello — Echelon Institute" <${process.env.SMTP_USER}>`,
-        to: email,
-        subject: "How did your exam go? 🎓",
-        text: TEXT_BODY,
-        html: HTML_BODY,
-      });
-      console.log("Recipient delivery completed.");
-      sent++;
-      // Small delay to avoid rate limiting
-      await new Promise(r => setTimeout(r, 300));
-    } catch (err) {
-      console.error("Recipient delivery failed; inspect private provider logs.");
-      failed++;
-    }
+  const args = process.argv.slice(2);
+  const mode = args[0] ?? "--preview";
+  if (args.length > 1 || !["--preview", "--send-approved"].includes(mode)) {
+    throw new Error("Unknown mode");
   }
-
-  console.log(`\nDone. Sent: ${sent}, Failed: ${failed}`);
+  const input = { path: env.PRIVATE_RECIPIENTS_FILE, repoRoot };
+  const sending = mode === "--send-approved";
+  const approved: string[] | undefined = sending
+    ? loadPrivateRecipients({ ...input, approval: env.OUTREACH_APPROVAL })
+    : input.path ? readPrivateRecipientList(input) : undefined;
+  if (sending && (!approved?.length || !env.EXAM_FOLLOWUP_REVIEW_SHA256 || !env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS)) {
+    throw new Error("Missing reviewed list, digest or SMTP configuration");
+  }
+  const db = await getDb();
+  if (!db) throw new Error("The exam database is unavailable");
+  const candidates = await readExamCatchups(db, new Date(), approved);
+  if (!sending) {
+    if (env.EXAM_FOLLOWUP_REVIEW_FILE) {
+      const path = resolve(env.EXAM_FOLLOWUP_REVIEW_FILE);
+      const directory = realpathSync(dirname(path));
+      if (directory === repoRoot || directory.startsWith(repoRoot + "/")) throw new Error("Use a private location");
+      const review = candidates.map(({ email, course, row, message }) => ({
+        email, course: course.courseKey, examDate: row.examDate.toISOString().slice(0, 10),
+        subject: message.subject, text: message.text,
+      }));
+      writeFileSync(join(directory, basename(path)), JSON.stringify(review, null, 2), { mode: 0o600, flag: "wx" });
+    }
+    console.log(JSON.stringify({
+      mode: "preview", candidates: candidates.length, sent: 0,
+      reviewedDigest: approved && approved.length === candidates.length ? examCatchupDigest(candidates) : null,
+    }));
+    return;
+  }
+  if (candidates.length !== approved!.length) throw new Error("Recipients changed since review");
+  const port = Number(env.SMTP_PORT ?? 587);
+  const transport = nodemailer.createTransport({
+    host: env.SMTP_HOST, port, secure: port === 465,
+    requireTLS: !["127.0.0.1", "::1", "localhost"].includes(env.SMTP_HOST!),
+    auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
+    connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 30_000,
+  });
+  const results = await deliverReviewedExamCatchups(db, candidates, env.EXAM_FOLLOWUP_REVIEW_SHA256!, (to, message) =>
+    transport.sendMail({
+      ...message, to, from: { name: "Ay Bello — Echelon Institute", address: env.SMTP_USER! },
+      replyTo: "abello@echeloninstitute.ca",
+    }));
+  console.log(JSON.stringify(results));
 }
 
-main().catch(() => { console.error("Private outreach failed."); process.exitCode = 1; });
+// Never put names, recipient addresses or SMTP errors in a shared terminal log.
+main().then(() => process.exit(0), () => {
+  console.error("Follow-up stopped. Check private input, approval, database and delivery records before retrying.");
+  process.exit(1);
+});

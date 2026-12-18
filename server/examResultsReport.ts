@@ -8,7 +8,7 @@
 import { and, desc, eq, gte, lt, ne } from "drizzle-orm";
 import { examDates, examOutcomes, userFeedback } from "../drizzle/schema";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import { parseReminderHistory } from "./examDateRecords";
+import { examFollowupWorkKeys, readCompletedExamFollowupKeys } from "./examFollowupLedger";
 import { getDb } from "./db";
 
 export type ReportOutcome = {
@@ -19,7 +19,7 @@ export type ReportOutcome = {
   readinessScoreAtOutcome: number | null;
   recordedAt: Date;
 };
-export type ReportExamDate = { email: string; productKey: string; examDate: Date; remindersSent: string };
+export type ReportExamDate = Pick<typeof examDates.$inferSelect, "email" | "productKey" | "examDate">;
 export type ReportFeedback = { email: string | null; examType: string; rating: number; comment: string | null; createdAt: Date };
 
 type Counts = { passed: number; failed: number; noShow: number; passRate: number | null };
@@ -60,6 +60,7 @@ export function parseFeedbackComment(comment: string | null): { result: "passed"
 export function summarizeExamResults(input: {
   outcomes: ReportOutcome[];
   examDates: ReportExamDate[];
+  completedFollowupKeys?: ReadonlySet<string>;
   feedback: ReportFeedback[];
   recentLimit?: number;
 }): ExamResultsReport {
@@ -83,14 +84,17 @@ export function summarizeExamResults(input: {
 
   const passed = count(results, "passed"), failed = count(results, "failed");
   const answeredKeys = new Set(results.map(row => `${normalize(row.memberEmail)}|${row.courseKey}`));
+  const counted = new Set<string>();
   let firstEmailsSent = 0, remindersSent = 0, answered = 0;
   for (const row of input.examDates) {
-    let history: number[];
-    try { history = parseReminderHistory(row.remindersSent); } catch { continue; }
-    if (!history.includes(-1) && !history.includes(-7)) continue;
+    // A single catch-up email can retire both -1 and -7 reminder windows.
+    // Count the first completed send once, even for aliases of the same exam.
+    const sent = examFollowupWorkKeys(row).filter(key => input.completedFollowupKeys?.has(key));
+    if (!sent.length || counted.has(sent[0])) continue;
+    counted.add(sent[0]);
     firstEmailsSent++;
-    if (history.includes(-1) && history.includes(-7)) remindersSent++;
-    const course = resolveCourseKey(row.productKey)?.courseKey ?? row.productKey;
+    remindersSent += sent.length - 1;
+    const course = resolveCourseKey(row.productKey.trim().toLowerCase())?.courseKey ?? row.productKey;
     if (answeredKeys.has(`${normalize(row.email)}|${course}`)) answered++;
   }
 
@@ -135,11 +139,12 @@ export async function readExamResultsReport(days: number, ownerEmail: string): P
       memberEmail: examOutcomes.memberEmail, courseKey: examOutcomes.courseKey, result: examOutcomes.result,
       orgId: examOutcomes.orgId, readinessScoreAtOutcome: examOutcomes.readinessScoreAtOutcome, recordedAt: examOutcomes.recordedAt,
     }).from(examOutcomes).where(and(gte(examOutcomes.recordedAt, since), ne(examOutcomes.memberEmail, owner))),
-    db.select({ email: examDates.email, productKey: examDates.productKey, examDate: examDates.examDate, remindersSent: examDates.remindersSent })
+    db.select({ email: examDates.email, productKey: examDates.productKey, examDate: examDates.examDate })
       .from(examDates).where(and(gte(examDates.examDate, since), lt(examDates.examDate, today), ne(examDates.email, owner))),
     db.select({ email: userFeedback.email, examType: userFeedback.examType, rating: userFeedback.rating, comment: userFeedback.comment, createdAt: userFeedback.createdAt })
       .from(userFeedback).where(and(eq(userFeedback.feedbackType, "post_exam"), gte(userFeedback.createdAt, since)))
       .orderBy(desc(userFeedback.createdAt)).limit(1000),
   ]);
-  return summarizeExamResults({ outcomes, examDates: dates, feedback });
+  const completedFollowupKeys = await readCompletedExamFollowupKeys(db, dates);
+  return summarizeExamResults({ outcomes, examDates: dates, completedFollowupKeys, feedback });
 }

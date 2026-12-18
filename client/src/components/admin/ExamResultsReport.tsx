@@ -51,8 +51,8 @@ export default function ExamResultsReport({ enabled }: { enabled: boolean }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 12 }}>
           <Stat label="Pass rate" value={formatAdminPercent(data.totals.passRate)} note={`${data.totals.passed} passed · ${data.totals.failed} did not pass${data.totals.noShow ? ` · ${data.totals.noShow} no-show` : ""}`} />
           <Stat label="Results recorded" value={data.totals.recorded} note={`${data.totals.selfReported} by learners · ${data.totals.managerRecorded} by team managers`} />
-          <Stat label="Follow-up emails sent" value={data.followUp.firstEmailsSent} note={`${data.followUp.remindersSent} also got the week-later reminder · ${data.followUp.pastExamDates} exam dates passed in this range`} />
-          <Stat label="Answered after an email" value={formatAdminPercent(data.followUp.responseRate)} note={`${data.followUp.answered} of ${data.followUp.firstEmailsSent} emailed learners recorded a result`} />
+          <Stat label="Follow-up emails sent" value={data.followUp.firstEmailsSent + data.followUp.remindersSent} note={`${data.followUp.firstEmailsSent} initial requests · ${data.followUp.remindersSent} reminders · ${data.followUp.pastExamDates} past exam dates in this range`} />
+          <Stat label="Results for exams with follow-up" value={formatAdminPercent(data.followUp.responseRate)} note={`${data.followUp.answered} of ${data.followUp.firstEmailsSent} exams with a follow-up have a recorded result`} />
           <Stat label="How well Echelon prepared them" value={data.feedback.averageRating === null ? "—" : `${data.feedback.averageRating}/5`} note={`${data.feedback.count} ratings · ${[5, 4, 3, 2, 1].map(score => `${score}★ ${data.feedback.ratingCounts[score as 1 | 2 | 3 | 4 | 5]}`).join(" · ")}`} />
         </div>
         <p style={{ margin: 0, fontSize: 12, color: "#64748B" }}>

@@ -144,7 +144,21 @@ export function safeCurrentDestination(destination: string): string {
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);
   }
+  if (url.pathname === "/dashboard" && params.has("course")) {
+    const result = dashboardExamResult(url.searchParams);
+    if (result) params.set("examResult", result);
+  }
   return `${url.pathname}${params.size ? `?${params}` : ""}${url.hash === "#courses" ? url.hash : ""}`;
+}
+
+/** A follow-up link can preselect an answer only for one explicit, active course. */
+export function dashboardExamResult(query: URLSearchParams): "passed" | "failed" | undefined {
+  const results = query.getAll("examResult");
+  if (results.length !== 1 || (results[0] !== "passed" && results[0] !== "failed")) return;
+  const keys = query.getAll("course");
+  if (keys.length !== 1) return;
+  const course = resolveCourseKey(keys[0]);
+  if (course?.isActive && course.courseKey === keys[0]) return results[0];
 }
 
 export function signInHref(destination: string): string {

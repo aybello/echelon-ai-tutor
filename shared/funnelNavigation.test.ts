@@ -83,6 +83,26 @@ describe("safe sign-in continuation", () => {
     expect(courseCatalogueHref(false)).toBe("/#courses");
     expect(courseCatalogueHref(true)).toBe("/us/courses");
   });
+
+  it.each(["passed", "failed"])("carries only the selected %s answer and course through dashboard sign-in", result => {
+    const destination = `/dashboard?course=class1-water&examResult=${result}`;
+    const href = signInHref(`${destination}&token=private&email=learner%40example.test&next=%2Fquiz&examDate=2025-01-01#exam-result`);
+    expect(new URLSearchParams(href.split("?")[1]).get("next")).toBe(destination);
+  });
+
+  it.each([
+    "/dashboard?examResult=passed",
+    "/dashboard?course=unknown&examResult=passed",
+    "/dashboard?course=class1-wastewater&examResult=passed", // alias, not a canonical course
+    "/dashboard?course=oit&course=class1-water&examResult=passed",
+    "/dashboard?course=oit&examResult=passed&examResult=failed",
+    "/dashboard?course=oit&examResult=Passed",
+    "/dashboard?course=oit&examResult=no_show",
+    "/dashboard?course=oit&examResult=failed%26token%3Dprivate",
+    "/class1-water?course=class1-water&examResult=passed",
+  ])("drops an ambiguous or unrelated result from %s", destination => {
+    expect(safeCurrentDestination(destination)).not.toContain("examResult");
+  });
 });
 
 // Released US state banks are sold from their own course card on the US
