@@ -126,7 +126,9 @@ async function resolveManagerOrg(
 function requireVerifiedOperator(
   ctx: { user: { id: number; email?: string | null } | null; studentEmail?: string | null },
 ): { email: string; userId: number | null } {
-  const email = (ctx.user?.email ?? ctx.studentEmail ?? "").toLowerCase().trim();
+  // A pass must never pair an OAuth user ID with a separate email session.
+  const sessionEmail = ctx.user ? ctx.user.email : ctx.studentEmail;
+  const email = (sessionEmail ?? "").toLowerCase().trim();
   if (!email) {
     throw new TRPCError({ code: "UNAUTHORIZED", message: "Verify your email to continue." });
   }
