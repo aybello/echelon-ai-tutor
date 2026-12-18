@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { reviewedClass1MathArea } from "./ontarioClass1Math";
+import { canSnapshotMockSteps, selectMappedMockQuestions } from "./mockExamSession";
 import rawManifest from "./wastewaterMockAreaManifest.json";
 import { reviewedWastewaterMockArea, WASTEWATER_MOCK_AREAS, type WastewaterAreaQuestion, type WastewaterMockArea } from "../shared/ontarioWastewaterMock";
 
@@ -46,6 +48,8 @@ export type ClassifiedWastewaterQuestion = WastewaterAreaQuestion & {
   question: string;
   options: readonly string[];
   correctIndex: number;
+  steps?: unknown;
+  isCalc?: boolean;
 };
 
 /** Exact parsed content, with option order and Unicode/whitespace unchanged.
@@ -63,7 +67,13 @@ export function createWastewaterMockAreaResolver(input: unknown) {
   const manifest = wastewaterMockAreaManifestSchema.parse(input);
   const excluded = Object.fromEntries(bankKeys.map(bank => [bank, new Set(manifest.banks[bank].excludedQuestionNums)]));
   return (bankKey: string, question: ClassifiedWastewaterQuestion): WastewaterMockArea | null => {
-    if (!bankKeys.some(bank => bank === bankKey) || !Number.isSafeInteger(question.id) || question.id <= 0) return null;
+    if (!Number.isSafeInteger(question.id) || question.id <= 0) return null;
+    // Class III has reviewed chapter mappings only. Never use a Class I/II
+    // snapshot identity for it, even when the same question number exists.
+    if (bankKey === "class3-wastewater") {
+      return canSnapshotMockSteps(question.steps) ? reviewedWastewaterMockArea(bankKey, question) : null;
+    }
+    if (!bankKeys.some(bank => bank === bankKey)) return null;
     const bank = manifest.banks[bankKey as typeof bankKeys[number]];
     const entry = bank.entries[String(question.id)];
     // A recognized identity never falls back after a content edit: reclassify it.
@@ -74,11 +84,52 @@ export function createWastewaterMockAreaResolver(input: unknown) {
         ? WASTEWATER_MOCK_AREAS[entry.area] : null;
     }
     if (excluded[bankKey].has(question.id)) return null;
+    if (bankKey === "class1-wastewater" && question.isCalc && canSnapshotMockSteps(question.steps)) {
+      const mathArea = reviewedClass1MathArea(bankKey, question);
+      if (mathArea) return mathArea;
+    }
     // Keep the established explicit-approved and exact legacy-area behavior
     // for identities outside this classified snapshot only; never guess text.
     return reviewedWastewaterMockArea(bankKey, question);
   };
 }
 
-/** Imported only by startMock; never practice, grading/history or client code. */
+/** Only for mock selection and offline/administrative checks. */
 export const resolveWastewaterMockArea = createWastewaterMockAreaResolver(rawManifest);
+
+// Class I outline, pp. 6–9. The later approved expansion may be absent
+// on older installations. Retain exact topic quotas there. Never borrow
+// from another topic, invent an area, or alter a stored question.
+export function wastewaterMockPlan<T extends ClassifiedWastewaterQuestion>(
+  bank: string, pool: readonly T[], targets: Readonly<Record<string, number>>,
+) {
+  const areaOf = (q: T) => resolveWastewaterMockArea(bank, q);
+  const original = { targets, bucket: areaOf, class1MathMix: false };
+  if (bank !== "class1-wastewater") return original;
+  const { process, laboratory } = WASTEWATER_MOCK_AREAS;
+  const split: Record<string, number> = {
+    ...targets, [process]: targets[process] - 9, [laboratory]: targets[laboratory] - 1,
+    processCalculations: 9, labCalculations: 1,
+  };
+  const bucket = (q: T) => {
+    const area = areaOf(q);
+    if (!area || !q.isCalc) return area;
+    if (area === process) return "processCalculations";
+    if (area === laboratory) return "labCalculations";
+    return null;
+  };
+  const remaining = { ...split };
+  for (const q of pool) {
+    const group = bucket(q);
+    if (group) remaining[group]--;
+  }
+  return Object.values(remaining).some(n => n > 0)
+    ? original : { targets: split, bucket, class1MathMix: true };
+}
+
+export function selectWastewaterMockQuestions<T extends ClassifiedWastewaterQuestion>(
+  bank: string, pool: readonly T[], targets: Readonly<Record<string, number>>, count: number, random = Math.random,
+) {
+  const plan = wastewaterMockPlan(bank, pool, targets);
+  return selectMappedMockQuestions(pool, plan.targets, count, plan.bucket, random);
+}
