@@ -53,7 +53,8 @@ describe("admin ledger and captured lead completeness", () => {
     // get worked as a cold lead who never bought.
     expect(leadSection).not.toContain('eq(subscriptions.status, "active")');
     expect(leadSection).toContain('eq(teamFlexOrders.status, "paid")');
-    expect(leadSection).toContain('eq(organizations.billingType, "stripe")');
+    // Both annual and six-month subscribers count as buyers in lead triage.
+    expect(leadSection).toContain('inArray(organizations.billingType, ["stripe", "stripe-6m"])');
     expect(leadSection).toContain("organizations.stripeSubscriptionId} IS NOT NULL");
     expect(leadSection).toContain("refundedAt} IS NULL");
   });
