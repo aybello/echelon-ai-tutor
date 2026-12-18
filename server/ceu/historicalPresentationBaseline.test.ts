@@ -28,6 +28,11 @@ describe("exact historical CEU presentation projection", () => {
     expect(() => historicalCeuPresentationSource(tsxPath, tsx.replace("[activeModule, slides]", "[activeModule]"))).toThrow();
     expect(() => historicalCeuPresentationSource(tsxPath, tsx + 'import CeuLearningDiagram from "@/components/CeuLearningDiagram";\n')).toThrow();
   });
+  it("also pins the exact academy additions without masking unrelated changes", () => {
+    expect(() => historicalCeuPresentationSource(tsxPath, tsx.replace("Preview this course", "Changed preview"))).toThrow();
+    expect(() => historicalCeuPresentationSource(tsxPath, tsx.replace("useAcademyResume(", "other("))).toThrow();
+    expect(() => historicalCeuPresentationSource(tsxPath, tsx.replace('variant="overview"', 'variant="card"'))).toThrow();
+  });
   it("rejects any modified diagram stylesheet appendix", () => {
     expect(() => historicalCeuPresentationSource(cssPath, css.replace("margin: 28px 0 32px", "margin: 99px"))).toThrow();
   });

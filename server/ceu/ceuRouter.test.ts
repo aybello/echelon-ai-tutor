@@ -29,6 +29,7 @@ describe("CEU public API boundary", () => {
   });
   it("rejects anonymous enrollment, record, exercise, heartbeat and final access", async () => {
     const caller = ceuRouter.createCaller(ctx());
+    await expect(caller.myLearning()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     await expect(caller.myRecord({ courseKey })).rejects.toMatchObject({
       code: "UNAUTHORIZED",
     });

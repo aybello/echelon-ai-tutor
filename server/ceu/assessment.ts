@@ -1,3 +1,4 @@
+import { previousCeuCourse } from "./catalogue";
 import { randomInt } from "node:crypto";
 import type { CeuCurriculum, CeuExamItem } from "../../shared/ceuLearning";
 import legacyData from "./legacyAssessments.json";
@@ -28,8 +29,10 @@ export function issueCeuExam(course: CeuCurriculum): CeuExamItem[] {
 /** Missing manifests belong to legacy drafts/results and retain their original ordering. */
 export function ceuExamQuestions(course: CeuCurriculum, manifest?: CeuExamItem[]) {
   const archived = legacy[course.key];
-  if (!manifest) return archived?.primary ?? course.finalAssessment;
+  const previous = previousCeuCourse(course.key);
+  if (!manifest) return archived?.primary ?? previous?.finalAssessment ?? course.finalAssessment;
   const pool = [...course.finalAssessment, ...(course.alternateFinalAssessment ?? []),
+    ...(previous?.finalAssessment ?? []), ...(previous?.alternateFinalAssessment ?? []),
     ...(archived?.primary ?? []), ...(archived?.alternate ?? [])];
   return manifest.map(item => {
     const q = pool.find(question => question.id === item.questionId);

@@ -1,0 +1,882 @@
+{
+  "ceu-water-treatment-concepts-source-and-train-f1": {
+    "prompt": "A river intake receives runoff after heavy rain. Which paired change best fits a pulse of soil and leaf material?",
+    "choices": [
+      "Turbidity rises and colour deepens",
+      "Turbidity falls and hardness rises",
+      "Hardness falls and turbidity drops",
+      "Chloride rises and colour fades"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fine soil scatters light and dissolved organic material can add colour. Neither response requires a change in hardness."
+  },
+  "ceu-water-treatment-concepts-source-and-train-f2": {
+    "prompt": "Which pair of problems points most directly to dissolved minerals in deep groundwater?",
+    "choices": [
+      "Storm colour and silt",
+      "Scaling and iron staining",
+      "Leaf debris and fine clay",
+      "Algal taste and surface scum"
+    ],
+    "correctIndex": 1,
+    "explanation": "Contact with rock can add calcium, magnesium and iron. Screening alone cannot remove dissolved minerals."
+  },
+  "ceu-water-treatment-concepts-source-and-train-f3": {
+    "prompt": "A utility funds erosion controls upstream of its intake. Where should the first direct benefit be visible during storms?",
+    "choices": [
+      "Longer hydraulic contact in storage",
+      "Increased filter media depth",
+      "Less sediment entering the intake",
+      "Faster settling of a given floc size"
+    ],
+    "correctIndex": 2,
+    "explanation": "Source protection reduces the incoming burden. It does not change the dimensions or hydraulics of the treatment units."
+  },
+  "ceu-water-treatment-concepts-source-and-train-f4": {
+    "prompt": "In a conventional plant with sedimentation ahead of granular filters, where does water crossing the settling weir go next?",
+    "choices": [
+      "Rapid mixing",
+      "Clearwell storage",
+      "Flocculation basin",
+      "Granular filtration"
+    ],
+    "correctIndex": 3,
+    "explanation": "The filters capture particles that remain after the larger floc settles."
+  },
+  "ceu-water-treatment-concepts-source-and-train-f5": {
+    "prompt": "A settling basin passes unusually heavy floc to a filter at the usual flow. What change is most likely?",
+    "choices": [
+      "Head loss builds faster",
+      "Backwash water demand falls",
+      "Media grains become coarser",
+      "The clean bed becomes deeper"
+    ],
+    "correctIndex": 0,
+    "explanation": "Extra solids fill the spaces between grains and use up the filter’s holding capacity sooner."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-f1": {
+    "prompt": "Which chemical supplies aluminium ions for particle destabilization during rapid mixing?",
+    "choices": [
+      "Ferric chloride",
+      "Aluminium sulfate",
+      "Calcium hydroxide",
+      "Sodium carbonate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Alum supplies aluminium. Ferric chloride supplies iron, while the other two chemicals are commonly used to change water chemistry."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-f2": {
+    "prompt": "After an alum increase, operators see a much larger pH drop than usual. Which source-water change helps explain this?",
+    "choices": [
+      "A lower suspended solids load",
+      "An increase in buffer capacity",
+      "A decline in alkalinity",
+      "Higher calcium hardness alone"
+    ],
+    "correctIndex": 2,
+    "explanation": "Alum reactions consume alkalinity. With less buffering available, the same addition can cause a greater pH change."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-f3": {
+    "prompt": "The feed rate is steady, but samples taken just beyond the rapid mixer show large differences in coagulant concentration across the channel. What does this suggest?",
+    "choices": [
+      "Insufficient filter depth",
+      "Floc carryover at the weir",
+      "Loss of disinfectant contact",
+      "Uneven chemical dispersion"
+    ],
+    "correctIndex": 3,
+    "explanation": "A rapid mixer should distribute the chemical across the flow. The location of these differences points to dispersion."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-f4": {
+    "prompt": "Which observation best indicates effective flocculation after chemical dispersion?",
+    "choices": [
+      "Small flocs grow during gentle mixing",
+      "Large flocs fragment near the paddles",
+      "Dense solids collect in the hopper",
+      "Grains expand as washwater rises"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flocculation promotes collisions and growth while limiting shear. A hopper collects solids after they settle."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-f5": {
+    "prompt": "A tracer reaches the settling basin outlet early along one side wall while much of the basin exchanges slowly. What does this pattern indicate?",
+    "choices": [
+      "Complete basin mixing",
+      "Hydraulic short-circuiting",
+      "Even surface loading",
+      "Uniform plug flow"
+    ],
+    "correctIndex": 1,
+    "explanation": "A preferential path carries part of the flow through the basin faster than the nominal residence time suggests."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-f1": {
+    "prompt": "A granular filter is near the end of a long run. Head loss is high and the verified outlet turbidity is rising. What is the strongest explanation?",
+    "choices": [
+      "Normal ripening after a wash",
+      "Low solids capture in a clean bed",
+      "Solids loading with breakthrough",
+      "Improved retention at stable loading"
+    ],
+    "correctIndex": 2,
+    "explanation": "The accumulated solids restrict flow. A concurrent rise in outlet particles suggests the filter may also be losing capture."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-f2": {
+    "prompt": "Why might an operator route initial filtrate to waste after a wash, under the approved return-to-service procedure?",
+    "choices": [
+      "To settle floc before it enters the filter",
+      "To supply upward flow for media expansion",
+      "To replenish the spent washwater tank",
+      "To divert early filtrate while quality recovers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Early filtrate may carry fines or residual wash solids. Routing it away from finished water protects the next barrier during recovery."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-f3": {
+    "prompt": "In a conventional downflow dual-media filter, which layer order promotes solids capture through the bed depth?",
+    "choices": [
+      "Coarse anthracite above finer sand",
+      "Fine anthracite above coarser sand",
+      "Support gravel above fine sand",
+      "Fine sand above coarse anthracite"
+    ],
+    "correctIndex": 0,
+    "explanation": "Coarser, lighter anthracite at the inlet takes larger particles first. Finer sand below collects smaller particles."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-f4": {
+    "prompt": "Clearwell inlet residual is stable. Summer water temperature rises and the tank turns over less often. Why might outlet residual fall?",
+    "choices": [
+      "Faster turnover at lower demand",
+      "Faster decay over a longer stay",
+      "Lower decay at higher temperature",
+      "Less demand over a shorter stay"
+    ],
+    "correctIndex": 1,
+    "explanation": "Warmer conditions can accelerate chlorine reactions. A longer residence time gives those reactions more time to consume residual."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-f5": {
+    "prompt": "A worksheet lists disinfectant residual in mg/L and effective contact time in minutes. Which expression gives CT?",
+    "choices": [
+      "Flow rate ÷ basin volume",
+      "Residual ÷ contact time",
+      "Residual × effective time",
+      "Applied dose × flow rate"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiplication gives mg·min/L. Use the applicable residual and a supported contact time for the defined segment."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-f1": {
+    "prompt": "Which log best connects a source change, a coagulation adjustment and performance of the downstream barriers?",
+    "choices": [
+      "Filter flow, head loss, wash rate, run length and media depth",
+      "Intake flow, temperature, raw colour, alkalinity and hardness",
+      "Dose, feed tank level, delivery volume and pump stroke",
+      "Raw turbidity, pH, dose, filtrate turbidity and outlet residual"
+    ],
+    "correctIndex": 3,
+    "explanation": "Following a change through the train requires evidence of the incoming condition, the adjustment, particle removal and disinfection."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-f2": {
+    "prompt": "Coagulation pH has drifted below the established jar-test range after an alum change. Which check addresses the chemistry most directly?",
+    "choices": [
+      "Verify the pH, feed and alkalinity",
+      "Compare inlet and outlet residuals",
+      "Review clearwell level and flow history",
+      "Inspect the filter washwater troughs"
+    ],
+    "correctIndex": 0,
+    "explanation": "The meter, actual alum delivery and buffering capacity all affect the interpretation of a low coagulation pH."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-f3": {
+    "prompt": "Under a paper-log procedure requiring a readable original, which correction leaves the strongest audit trail?",
+    "choices": [
+      "Enter the corrected value on the next shift without a reference",
+      "Strike once, enter the correction, reason, date and initials",
+      "Copy the corrected readings onto a clean replacement sheet",
+      "Rewrite the figure in place and add the date in the margin"
+    ],
+    "correctIndex": 1,
+    "explanation": "The original entry, revised value, reason, author and timing must remain traceable under the stated procedure."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-f4": {
+    "prompt": "A filter reaches terminal head loss earlier each week while outlet turbidity stays low. Which records best narrow down the reason?",
+    "choices": [
+      "Intake pH, disinfectant use and water age",
+      "Well drawdown, static pressure and pumping hours",
+      "Starting head loss, washes and applied solids",
+      "Outlet residual, contact time and storage level"
+    ],
+    "correctIndex": 2,
+    "explanation": "Starting head loss reveals incomplete cleaning. Compare it with wash records and the incoming solids burden at comparable flow."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-f5": {
+    "prompt": "A confirmed trend reaches the site escalation criterion. Which response best supports the next operator’s decision?",
+    "choices": [
+      "Send a proposed cause with the routine weekly report",
+      "Collect the next shift’s data before sending a summary",
+      "Report the most recent value without the event history",
+      "Escalate now with the trend, checks and open concerns"
+    ],
+    "correctIndex": 3,
+    "explanation": "The trigger is already met. Timely escalation with facts and actions helps the responsible operator decide what else is required."
+  },
+  "ceu-water-treatment-concepts-source-and-train-a1": {
+    "prompt": "Which source normally responds most slowly to a short burst of muddy runoff?",
+    "choices": [
+      "An open hillside reservoir",
+      "A shallow stream intake",
+      "A deep confined aquifer",
+      "A river-fed settling pond"
+    ],
+    "correctIndex": 2,
+    "explanation": "A protected confined aquifer is less directly connected to storm runoff than the three surface sources."
+  },
+  "ceu-water-treatment-concepts-source-and-train-a2": {
+    "prompt": "Which observation most strongly suggests that a source is directly influenced by surface runoff?",
+    "choices": [
+      "Iron staining persists in winter",
+      "Temperature varies little by season",
+      "Hardness stays high through the year",
+      "Colour and turbidity surge after rain"
+    ],
+    "correctIndex": 3,
+    "explanation": "The rapid response to rainfall makes a surface pathway worth investigating. A source classification still needs the appropriate assessment."
+  },
+  "ceu-water-treatment-concepts-source-and-train-a3": {
+    "prompt": "A utility compares a protected deep well with a nearby river. What difference would be typical for the raw well water?",
+    "choices": [
+      "Less suspended sediment",
+      "Greater daily temperature swings",
+      "More floating plant debris",
+      "Lower dissolved mineral content"
+    ],
+    "correctIndex": 0,
+    "explanation": "The subsurface can remove suspended particles while water in contact with rock may retain dissolved constituents."
+  },
+  "ceu-water-treatment-concepts-source-and-train-a4": {
+    "prompt": "Which sequence prepares fine particles for gravity removal in a conventional plant?",
+    "choices": [
+      "Grow floc, settle, then rapidly mix",
+      "Destabilize, grow floc, then settle",
+      "Settle, disperse alum, then filter",
+      "Screen, disinfect, then aerate"
+    ],
+    "correctIndex": 1,
+    "explanation": "Coagulation reduces repulsion, gentle mixing grows floc and gravity separates the heavier aggregates."
+  },
+  "ceu-water-treatment-concepts-source-and-train-a5": {
+    "prompt": "A clearwell provides the credited contact period for post-filtration chlorination. Which action starts that stage?",
+    "choices": [
+      "Send settled water to the filters",
+      "Add coagulant to the raw water",
+      "Mix disinfectant into the filtered stream",
+      "Transfer wash residuals to waste"
+    ],
+    "correctIndex": 2,
+    "explanation": "The contact segment begins at the specified application and mixing point. The facility basis defines the time and residual used."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-a1": {
+    "prompt": "Which pairing correctly identifies the metal supplied by a coagulant?",
+    "choices": [
+      "Aluminium sulfate and iron",
+      "Ferric sulfate and aluminium",
+      "Alum and calcium",
+      "Ferric chloride and iron"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ferric compounds supply iron. Alum is an aluminium compound."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-a2": {
+    "prompt": "A jar develops a cloud of fresh metal hydroxide that traps fine particles as it forms. Which removal mechanism is this?",
+    "choices": [
+      "Sweep flocculation",
+      "Polymer bridging",
+      "Gravity screening",
+      "Surface straining"
+    ],
+    "correctIndex": 0,
+    "explanation": "A growing precipitate enmeshes the particles. Bridging instead involves chains linking particle surfaces."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-a3": {
+    "prompt": "Under matched jar-test conditions, a dose above the best-performing range leaves finer particles and higher settled turbidity. What could explain the reversal?",
+    "choices": [
+      "The larger dose extended settling time",
+      "Excess dose restabilized particles",
+      "The dose increased the filter loading",
+      "The higher dose reduced sample depth"
+    ],
+    "correctIndex": 1,
+    "explanation": "Overdosing can reverse particle charge or shift pH away from a useful range. Check pH and repeatability before assigning a mechanism."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-a4": {
+    "prompt": "Why is mixing energy often reduced in successive flocculation compartments?",
+    "choices": [
+      "To increase turbulence at the outlet",
+      "To accelerate chemical feed at entry",
+      "To protect larger flocs from shear",
+      "To disperse the first dose faster"
+    ],
+    "correctIndex": 2,
+    "explanation": "As aggregates grow they become susceptible to breakage. Gentler downstream mixing preserves them."
+  },
+  "ceu-water-treatment-concepts-coagulation-sedimentation-a5": {
+    "prompt": "What does a blanket-depth measurement locate in a conventional settling basin?",
+    "choices": [
+      "The centreline of the inlet pipe",
+      "The submerged edge of the outlet weir",
+      "The depth of the scum at the water surface",
+      "The upper surface of accumulated sludge"
+    ],
+    "correctIndex": 3,
+    "explanation": "The blanket is a zone of concentrated settled solids. Its interface helps operators monitor accumulation and carryover risk."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-a1": {
+    "prompt": "What materials commonly form the active layers of a conventional dual-media drinking water filter?",
+    "choices": [
+      "Anthracite and silica sand",
+      "Plastic mesh and ceramic rings",
+      "Silica sand and settling plates",
+      "Support gravel and limestone"
+    ],
+    "correctIndex": 0,
+    "explanation": "Anthracite and sand provide layers with different grain sizes. Support gravel has a separate structural and hydraulic role."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-a2": {
+    "prompt": "What does a conventional filter underdrain do during filtration and backwash?",
+    "choices": [
+      "Spread raw water and mix in coagulant",
+      "Collect filtrate and distribute washwater",
+      "Skim surface solids and divert wash waste",
+      "Support troughs and measure turbidity"
+    ],
+    "correctIndex": 1,
+    "explanation": "The underdrain receives downward filtrate and, during backwash, distributes upward flow across the bed."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-a3": {
+    "prompt": "One filter produces a brief turbidity spike that barely changes the combined reading. Why retain individual traces?",
+    "choices": [
+      "Combined flow increases media depth",
+      "Pooling samples sharpens brief peaks",
+      "Blending can hide a weak unit",
+      "All filters share one head loss"
+    ],
+    "correctIndex": 2,
+    "explanation": "A low-flow filter may contribute little to the blended value even during a significant local excursion."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-a4": {
+    "prompt": "For a stated test period, what does applied chlorine dose minus measured total residual represent?",
+    "choices": [
+      "Combined residual",
+      "Contact time",
+      "Free residual",
+      "Chlorine demand"
+    ],
+    "correctIndex": 3,
+    "explanation": "The difference represents consumption over that period on the stated basis. Total residual includes free and combined fractions."
+  },
+  "ceu-water-treatment-concepts-filtration-disinfection-a5": {
+    "prompt": "What information does a verified chlorine residual immediately before distribution provide?",
+    "choices": [
+      "Disinfectant remaining at entry",
+      "Lowest residual in the network",
+      "Time spent in the clearwell",
+      "Chlorine demand at the farthest tap"
+    ],
+    "correctIndex": 0,
+    "explanation": "The measurement describes that location and time. Downstream demand, mixing and time can change it."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-a1": {
+    "prompt": "Why include water temperature in the jar-test record when comparing winter and summer data?",
+    "choices": [
+      "It fixes the delivered mass of alum",
+      "It influences floc growth and settling",
+      "It gives the raw-water alkalinity",
+      "It determines the basin surface area"
+    ],
+    "correctIndex": 1,
+    "explanation": "Water temperature affects viscosity and reaction rates. A result from one season may not transfer to another."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-a2": {
+    "prompt": "What makes a time-ordered control chart useful compared with a single monthly mean?",
+    "choices": [
+      "It converts site targets to legal limits",
+      "It removes the effects of sampling time",
+      "It shows when shifts and excursions occur",
+      "It identifies the cause of each excursion"
+    ],
+    "correctIndex": 2,
+    "explanation": "A chart preserves the sequence of observations against reference lines so a shift can be investigated."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-a3": {
+    "prompt": "Which entry best supports reconstructing an unusual filter run during shift handover?",
+    "choices": [
+      "Daily plant total, date and supervisor roster",
+      "Weekly mean turbidity and target run length",
+      "Run duration and the planned wash schedule",
+      "Timed readings, filter ID, action and author"
+    ],
+    "correctIndex": 3,
+    "explanation": "A later reviewer needs the affected unit, observations, sequence, intervention and accountable operator."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-a4": {
+    "prompt": "Clearwell inlet residual is steady, outlet residual falls and overnight demand declines. Which record helps test a water-age explanation?",
+    "choices": [
+      "Tank level and exchange flow history",
+      "Filter media depth and grain size",
+      "Intake screen differential pressure",
+      "Coagulant deliveries and batch numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tank volume and the flow actually exchanged help estimate residence time. A stagnant zone still needs investigation."
+  },
+  "ceu-water-treatment-concepts-monitoring-records-troubleshooting-a5": {
+    "prompt": "An abnormal reading has been checked and the duty supervisor needs a decision brief. Which details are most useful?",
+    "choices": [
+      "Shift staffing, planned work and training dates",
+      "Time, point, trend, checks and decision needed",
+      "Target value, design capacity and annual mean",
+      "Equipment age, supplier and purchase date"
+    ],
+    "correctIndex": 1,
+    "explanation": "A useful escalation tells the recipient what happened, what was verified and what decision is outstanding."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-f1": {
+    "prompt": "During a storm, influent flow doubles as measured BOD concentration falls by half. What happens to the incoming daily BOD load if these conditions hold?",
+    "choices": [
+      "It stays at the same load",
+      "It falls by half",
+      "It doubles with the flow",
+      "It rises by about one half"
+    ],
+    "correctIndex": 0,
+    "explanation": "Load is proportional to flow times concentration. Twice the flow at half the concentration carries the same mass per day."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-f2": {
+    "prompt": "Which test estimates the oxygen microorganisms use while breaking down biodegradable matter under specified conditions?",
+    "choices": [
+      "Total suspended solids",
+      "Biochemical oxygen demand",
+      "Dissolved oxygen at collection",
+      "Specific electrical conductance"
+    ],
+    "correctIndex": 1,
+    "explanation": "The BOD test measures oxygen consumption during incubation. A dissolved oxygen reading at collection alone cannot show that demand."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-f3": {
+    "prompt": "Influent flow surges while the number of clarifiers in service stays fixed. Which effect should the operator anticipate?",
+    "choices": [
+      "A larger total settling surface",
+      "More time available for settling",
+      "Higher hydraulic loading per unit",
+      "A lower surface overflow rate"
+    ],
+    "correctIndex": 2,
+    "explanation": "Flow per unit area increases. Solids can reach the outlet before they have time to settle."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-f4": {
+    "prompt": "A pump shows abrasive wear and a tank has deposits of dense mineral particles. Which incoming material best explains both observations?",
+    "choices": [
+      "Fibrous screening debris",
+      "Floating oils and grease",
+      "Dissolved mineral salts",
+      "Dense sand and small gravel"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dense grit wears moving surfaces and settles in quiet zones. Screening rags alone will not remove this fraction."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-f5": {
+    "prompt": "Which stream consists mainly of material settled from screened sewage before biological treatment?",
+    "choices": [
+      "Primary sludge",
+      "Return activated sludge",
+      "Screenings from the inlet",
+      "Waste activated sludge"
+    ],
+    "correctIndex": 0,
+    "explanation": "Primary sludge is the settled material withdrawn before the secondary biological process. Return and waste activated sludge come from the biological system."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-f1": {
+    "prompt": "Rags begin wrapping around a pump immediately downstream of the inlet screens. Which record is most relevant?",
+    "choices": [
+      "Clarifier sludge withdrawal logs",
+      "Screen cleaning and bypass history",
+      "Aeration blower operating hours",
+      "Grit hopper discharge intervals"
+    ],
+    "correctIndex": 1,
+    "explanation": "The screen is the barrier intended to intercept fibrous debris. Check its condition, openings and whether flow bypassed it."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-f2": {
+    "prompt": "Dense sand collects in the aeration basin even though the inlet screen is intact. What is the best upstream check?",
+    "choices": [
+      "Return rate of activated sludge",
+      "Detention in the contact channel",
+      "Flow conditions in the grit chamber",
+      "Mesh size of the sludge press"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sand can pass through screening. The grit unit needs suitable hydraulic conditions for selective settling."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-f3": {
+    "prompt": "During a short storm peak, primary effluent suspended solids rise as flow over the weirs increases. What mechanism fits the timing?",
+    "choices": [
+      "Lower overflow rate at fixed area",
+      "Longer detention at peak loading",
+      "Improved capture of fine particles",
+      "Reduced settling time at peak flow"
+    ],
+    "correctIndex": 3,
+    "explanation": "The same tank receives more volume per time. Increased surface loading can carry settleable solids into the outlet."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-f4": {
+    "prompt": "Which operating records help explain a recent loss of primary solids capture?",
+    "choices": [
+      "Influent solids, flow and sludge withdrawal",
+      "Lamp hours, light intensity and UV transmittance",
+      "Oxygen demand, air rate and diffuser pressure",
+      "Cake solids, belt tension and polymer delivery"
+    ],
+    "correctIndex": 0,
+    "explanation": "The entering load, hydraulic conditions and removal of stored solids all affect a primary clarifier."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-f5": {
+    "prompt": "A primary sludge hopper has gone much longer than normal between withdrawals. Why might sludge start floating?",
+    "choices": [
+      "Extra settling time dissolves the particles",
+      "Gas forms in septic deposits and lifts solids",
+      "Grit loses density during extended storage",
+      "The outlet weir traps fine bubbles in the inlet"
+    ],
+    "correctIndex": 1,
+    "explanation": "As retained organic sludge decomposes under anaerobic conditions, gas bubbles may attach to solids and lift them."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-f1": {
+    "prompt": "A verified dissolved oxygen drop follows an unexpected blower shutdown at steady organic loading. What changed first?",
+    "choices": [
+      "Biomass washout reduced demand",
+      "Incoming ammonia load increased",
+      "Oxygen supply fell below uptake",
+      "Solids retention time doubled"
+    ],
+    "correctIndex": 2,
+    "explanation": "The blower event directly reduces oxygen delivery. Existing oxygen uptake can then draw down the available dissolved oxygen."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-f2": {
+    "prompt": "More active biomass is retained in an aeration tank. Oxygen uptake increases while transfer stays fixed. What happens if uptake exceeds transfer?",
+    "choices": [
+      "Dissolved oxygen increases",
+      "The aeration volume grows",
+      "Effluent flow decreases",
+      "Dissolved oxygen declines"
+    ],
+    "correctIndex": 3,
+    "explanation": "When uptake exceeds supply, microorganisms consume the available dissolved oxygen faster than it is replenished."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-f3": {
+    "prompt": "A flow surge coincides with a rising secondary blanket and visible particles over the outlet weir. What is the immediate concern?",
+    "choices": [
+      "Loss of organic solids in the effluent",
+      "Low solids content in the raw sewage",
+      "A buildup of grit ahead of the screens",
+      "Reduced oxygen uptake in the inlet sewer"
+    ],
+    "correctIndex": 0,
+    "explanation": "The rising blanket and particles crossing the weir point to carryover. Hydraulic stress and settleability both warrant review."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-f4": {
+    "prompt": "The solids boundary includes the aeration basin and secondary clarifier. Which change directly increases the mass deliberately removed from this system?",
+    "choices": [
+      "Moving sludge to the clarifier hopper",
+      "Increasing daily waste sludge solids",
+      "Sending more mixed liquor to the clarifier",
+      "Returning settled sludge more often"
+    ],
+    "correctIndex": 1,
+    "explanation": "Wasting exports solids across the boundary. Returning sludge or moving it between the two units changes its distribution."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-f5": {
+    "prompt": "The mixed liquor settles more slowly in repeat samples at similar solids concentrations. Which interpretation is supported?",
+    "choices": [
+      "A toxic discharge has been confirmed",
+      "The influent flow must have doubled",
+      "A shift in sludge settling behaviour",
+      "Oxygen supply is the proven cause"
+    ],
+    "correctIndex": 2,
+    "explanation": "The tests show a change in separation. Process conditions and microbial observations are needed to investigate the cause."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-f1": {
+    "prompt": "Which measurements help explain weak disinfection performance in a UV channel?",
+    "choices": [
+      "Screen head loss, grit depth and inlet flow",
+      "Chlorine dose, residual and tank level",
+      "Sludge age, blanket depth and wasting",
+      "Lamp intensity, transmittance and flow"
+    ],
+    "correctIndex": 3,
+    "explanation": "UV delivery depends on lamp output, passage of light through the water and the exposure time available at the current flow."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-f2": {
+    "prompt": "A chlorinated effluent must meet a strict total residual chlorine limit at the outfall. Which process targets the remaining chlorine?",
+    "choices": [
+      "Dechlorination",
+      "Primary clarification",
+      "Grit separation",
+      "Aerobic digestion"
+    ],
+    "correctIndex": 0,
+    "explanation": "A controlled dechlorination process reduces residual chlorine to protect aquatic life. The discharge approval determines the required result."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-f3": {
+    "prompt": "Final effluent BOD and suspended solids rise together. Operators see floc crossing the secondary weir. What could link the two changes?",
+    "choices": [
+      "Reduced oxygen demand in the discharge",
+      "Organic particles escaped clarification",
+      "More grit settled in the inlet chamber",
+      "Improved removal of particulate matter"
+    ],
+    "correctIndex": 1,
+    "explanation": "Escaping biological floc contributes both suspended mass and biodegradable material that can exert oxygen demand."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-f4": {
+    "prompt": "Effluent suspended solids have risen over a week. What comparison best supports an early investigation?",
+    "choices": [
+      "Compare the weekly mean with annual electricity costs",
+      "Review the latest result against the pump nameplate",
+      "Compare flows, blanket depths and settling results",
+      "Match sample times to chemical delivery invoices"
+    ],
+    "correctIndex": 2,
+    "explanation": "Time-aligned data can show whether deteriorating separation or hydraulic stress coincided with the rising effluent solids."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-f5": {
+    "prompt": "Which record best reconstructs the sequence of a brief treatment upset?",
+    "choices": [
+      "A monthly average with the operator roster",
+      "An undated summary of the suspected failure",
+      "A maintenance plan listing equipment capacities",
+      "A timed log of readings, actions and observations"
+    ],
+    "correctIndex": 3,
+    "explanation": "Original, attributed records tie what was observed to actions and responses. Averaging can hide a short event."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-a1": {
+    "prompt": "Which material contributes to the total suspended solids result in a standard wastewater sample?",
+    "choices": [
+      "Salts remaining in the filtrate",
+      "Oxygen consumed during incubation",
+      "Dried residue on the test filter",
+      "Water lost during evaporation"
+    ],
+    "correctIndex": 2,
+    "explanation": "TSS is the mass retained and dried under the specified method per volume of sample. It includes organic and inorganic particles."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-a2": {
+    "prompt": "Two plants report the same influent BOD concentration. What additional measurement is needed to compare the daily incoming mass?",
+    "choices": [
+      "Aeration basin oxygen concentration",
+      "Mean influent water temperature",
+      "Primary settling tank surface area",
+      "Daily volume treated at each inlet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mass over a period is the representative concentration multiplied by the matching volume, with consistent units."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-a3": {
+    "prompt": "An otherwise separate sanitary sewer receives groundwater through cracked joints. How is this extra flow classified?",
+    "choices": [
+      "Infiltration",
+      "Direct storm inflow",
+      "Internal recycle",
+      "Industrial discharge"
+    ],
+    "correctIndex": 0,
+    "explanation": "Infiltration enters through defects below ground. Direct inflow reaches the sewer through connections such as storm drains."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-a4": {
+    "prompt": "What separation is a grit chamber designed to achieve?",
+    "choices": [
+      "Separate biological floc from treated water",
+      "Settle grit while lighter organics pass",
+      "Trap fibrous debris against a metal rack",
+      "Float oils by attaching fine bubbles"
+    ],
+    "correctIndex": 1,
+    "explanation": "The hydraulic conditions favour removal of dense, abrasive particles while keeping lighter organic material moving."
+  },
+  "ceu-wastewater-treatment-concepts-characteristics-and-train-a5": {
+    "prompt": "What is the main biological function of the aeration basin in an activated sludge plant?",
+    "choices": [
+      "Concentrate settled solids in a hopper",
+      "Inactivate pathogens before final discharge",
+      "Support aerobic removal of organic matter",
+      "Separate settleable grit from incoming flow"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mixing and oxygen transfer support aerobic organisms that consume biodegradable material. Separation follows in the secondary clarifier."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-a1": {
+    "prompt": "A plant adds a fine screen behind a coarse rack. Which additional material should it intercept?",
+    "choices": [
+      "Dissolved organic compounds",
+      "Suspended bacterial cells",
+      "Fine mineral salts in solution",
+      "Smaller pieces of fibrous debris"
+    ],
+    "correctIndex": 3,
+    "explanation": "The smaller openings capture debris that passes through a coarse rack. A screen does not separate dissolved material."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-a2": {
+    "prompt": "What is a likely mechanical benefit of effective grit removal ahead of treatment pumps?",
+    "choices": [
+      "Less abrasive wear on impellers",
+      "Less rag winding on shafts",
+      "Lower dissolved mineral content",
+      "Fewer electrical overloads from moisture"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sand and gravel can erode impellers and other moving parts. Fibrous material is primarily a screening concern."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-a3": {
+    "prompt": "Where does clarified liquid leave a conventional gravity settling tank?",
+    "choices": [
+      "Through the sludge hopper",
+      "Over the discharge weir",
+      "Via the scraper drive",
+      "Below the inlet screen"
+    ],
+    "correctIndex": 1,
+    "explanation": "The weir collects clarified liquid near the surface. The hopper collects dense material from below."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-a4": {
+    "prompt": "Flow and loading vary across the day. Which records best support a daily mass removal calculation for primary treatment?",
+    "choices": [
+      "Daily inlet flow and the outlet turbidity peak",
+      "One simultaneous pair of grab concentrations",
+      "Matched daily inlet and outlet solids mass loads",
+      "An inlet grab and the next day’s outlet mean"
+    ],
+    "correctIndex": 2,
+    "explanation": "Daily removal compares incoming and outgoing mass across a defined boundary and interval. Use representative sampling and matching volumes, considering storage changes."
+  },
+  "ceu-wastewater-treatment-concepts-preliminary-and-primary-a5": {
+    "prompt": "A long-retained sludge develops foul odours and gas after oxygen is depleted. What condition is most consistent with this?",
+    "choices": [
+      "Hydraulic short-circuiting",
+      "Aerobic stabilization",
+      "Mineral precipitation",
+      "Septic sludge formation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Septic conditions can develop when retained material decomposes without oxygen. Follow the facility’s gas hazard procedures."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-a1": {
+    "prompt": "During aerobic treatment of organic matter, which products are commonly formed?",
+    "choices": [
+      "New cells and carbon dioxide",
+      "Methane and molecular oxygen",
+      "Chloride and dissolved oxygen",
+      "Grit and mineral deposits"
+    ],
+    "correctIndex": 0,
+    "explanation": "Microorganisms use some organic material for growth and oxidize some to carbon dioxide and water."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-a2": {
+    "prompt": "Which two functions do aeration systems commonly provide in a mixed liquor basin?",
+    "choices": [
+      "Screening and grit removal",
+      "Mixing and transfer of oxygen",
+      "Filtration and disinfection",
+      "Settling and sludge storage"
+    ],
+    "correctIndex": 1,
+    "explanation": "The system supplies oxygen and keeps mixed liquor in contact with the incoming substrate. Some installations also use separate mixers."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-a3": {
+    "prompt": "What does a rise in measured MLSS at unchanged basin volume establish?",
+    "choices": [
+      "More living cells in the whole plant",
+      "A higher fraction of active bacteria",
+      "More suspended solids in the basin",
+      "Faster settling in the clarifier"
+    ],
+    "correctIndex": 2,
+    "explanation": "MLSS includes microbial and non-microbial suspended solids. Multiplying it by volume gives a suspended mass estimate, without measuring activity."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-a4": {
+    "prompt": "What does the secondary sludge blanket depth help an operator assess?",
+    "choices": [
+      "How much grit reaches the inlet channel",
+      "How well the lamps transmit ultraviolet light",
+      "How much air the blowers deliver",
+      "How close settled solids are to the outlet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tracking the interface between settled solids and clarified liquid helps identify accumulation and carryover risk."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-a5": {
+    "prompt": "At the same inventory and effluent solids loss, what happens to calculated solids retention time when more dry solids are wasted per day?",
+    "choices": [
+      "It decreases",
+      "It increases",
+      "It stays constant",
+      "It follows the recycle rate"
+    ],
+    "correctIndex": 0,
+    "explanation": "Solids retention time is inventory divided by the rate of solids loss. A larger denominator reduces the quotient."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-a1": {
+    "prompt": "Which chemical can provide disinfection and leave a measurable chlorine residual in treated effluent?",
+    "choices": [
+      "Sodium bicarbonate",
+      "Sodium hypochlorite",
+      "Ferric chloride",
+      "Sodium bisulfite"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hypochlorite forms disinfecting chlorine species. Bisulfite is used to reduce chlorine residual."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-a2": {
+    "prompt": "What observation most directly tests whether dechlorination achieved its purpose?",
+    "choices": [
+      "Dissolved oxygen above the outfall",
+      "Turbidity before the contact chamber",
+      "Outlet total residual chlorine level",
+      "Free ammonia at the aeration basin inlet"
+    ],
+    "correctIndex": 2,
+    "explanation": "The relevant residual at the designated point is the direct measure of remaining chlorine. Verify it using the specified method."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-a3": {
+    "prompt": "Why can high effluent solids reduce the effectiveness of UV disinfection?",
+    "choices": [
+      "Particles shorten the wavelength of the lamps",
+      "Solids increase the UV light reaching cells",
+      "Solids neutralize the chlorine left by UV",
+      "Particles can shield microorganisms from UV"
+    ],
+    "correctIndex": 3,
+    "explanation": "Particles can absorb or block radiation. Organisms inside aggregates may receive less exposure than the lamp output suggests."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-a4": {
+    "prompt": "A downstream oxygen reading falls after a discharge change. Which evidence helps evaluate the discharge contribution?",
+    "choices": [
+      "Paired oxygen and flow data above and below",
+      "An annual average of downstream temperature",
+      "A single downstream sample collected after recovery",
+      "One outlet oxygen value from the previous month"
+    ],
+    "correctIndex": 0,
+    "explanation": "Upstream conditions, flow, timing and other influences matter. A downstream change by itself cannot establish a single cause."
+  },
+  "ceu-wastewater-treatment-concepts-effluent-monitoring-records-a5": {
+    "prompt": "A corrected monitoring result is issued after a shift ends. Which record lets the next operator trace the change?",
+    "choices": [
+      "An unsigned note beside the new result",
+      "Linked versions with the time and reason",
+      "A separate spreadsheet with the revised mean",
+      "A replacement number in the monthly summary"
+    ],
+    "correctIndex": 1,
+    "explanation": "A linked correction preserves sample identity, what changed, when and why, so affected decisions can be reviewed."
+  }
+}

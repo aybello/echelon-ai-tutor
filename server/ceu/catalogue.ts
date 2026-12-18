@@ -27,7 +27,9 @@ import hydraulics from "./courses/ceu-basic-hydraulics.json" with { type: "json"
 import math from "./courses/ceu-basic-math.json" with { type: "json" };
 import waterConcepts from "./courses/ceu-water-treatment-concepts.json" with { type: "json" };
 import wastewaterConcepts from "./courses/ceu-wastewater-treatment-concepts.json" with { type: "json" };
-export const ceuCurricula = [
+import { reviseCourse } from "./revisions";
+
+const previousEdition = [
   safety, hydraulics, math, waterConcepts, wastewaterConcepts, new0, new1, new2, new3,
   c0,
   c1,
@@ -49,6 +51,12 @@ export const ceuCurricula = [
   n11,
   n12,
 ] as CeuCurriculum[];
+export const ceuCurricula = previousEdition.map(reviseCourse);
+
+export function previousCeuCourse(key: string) {
+  return previousEdition.find(c => c.key === key);
+}
+
 export function ceuCourse(key: string) {
   return ceuCurricula.find(c => c.key === key);
 }

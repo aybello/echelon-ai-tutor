@@ -1,0 +1,313 @@
+.ceu-lesson-card .ceu-reading .ceu-schematic {
+  margin: 24px auto;
+  max-width: 580px;
+  border: 1px solid #d5e3ee;
+  background: #fafdff;
+  border-radius: 14px;
+  padding: clamp(6px, 1vw, 18px);
+}
+.ceu-lesson-card .ceu-reading figure.ceu-schematic svg[viewBox] {
+  display: block;
+  min-width: 0;
+}
+.ceu-schematic figcaption {
+  border-top: 1px solid #d5e3ee;
+  margin-top: 12px;
+  padding: 12px 6px 4px;
+  color: #354f64;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.ceu-print-reference {
+  display: block;
+  line-height: 1.5;
+  color: #223951;
+}
+.ceu-print-reference span {
+  display: block;
+  color: #53667a;
+  font-weight: 500;
+}
+.ceu-module-scope {
+  background: #fff8ed;
+  border-left: 3px solid #bb702f;
+  margin-top: 24px;
+  padding: 14px 18px;
+  color: #633718;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ceu-module-scope p {
+  margin: 4px 0 0;
+}
+.ceu-module-scope a {
+  display: inline-block;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lesson-experiment {
+  --ink: #102e49;
+  --water: #1464ad;
+  --other: #007467;
+  --gap: clamp(14px, 3vw, 28px);
+  margin: 28px 0 6px;
+  color: var(--ink);
+  border: 1px solid #c5dbe8;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f4f9fd, #edf8f6);
+  line-height: 1.48;
+  overflow: hidden;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.experiment-heading {
+  padding: var(--gap) var(--gap) 0;
+}
+.experiment-heading > span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--other);
+  font-weight: 800;
+}
+.lesson-experiment .experiment-heading h2 {
+  color: var(--ink);
+  font-weight: 750;
+  font-size: clamp(20px, 4cqi, 25px);
+  line-height: 1.23;
+  letter-spacing: -0.023em;
+  margin: 9px 0;
+}
+.lesson-experiment .experiment-heading p {
+  margin: 0;
+  color: #415a70;
+  font-size: 15px;
+}
+.experiment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px var(--gap) 0;
+}
+.experiment-options button {
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  font-weight: 650;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 9px;
+  color: var(--ink);
+  border: 1px solid #b4ccdf;
+  min-height: 44px;
+  cursor: pointer;
+}
+.experiment-options button:hover {
+  border-color: var(--water);
+}
+.experiment-options button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.experiment-options button:focus-visible {
+  outline: 3px solid #2176c2;
+  outline-offset: 2px;
+}
+.experiment-plot {
+  margin: var(--gap);
+  padding: clamp(12px, 3cqi, 22px);
+  background: white;
+  border: 1px solid #d9e5eb;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.experiment-plot > svg[viewBox] {
+  font-family: inherit;
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  width: min(100%, 430px);
+  display: block;
+  margin: 0 auto;
+}
+.lesson-experiment figcaption {
+  display: grid;
+  gap: 5px;
+  padding: 0 var(--gap) var(--gap);
+  font-size: 15px;
+  color: #354f64;
+}
+.lesson-experiment figcaption strong {
+  color: var(--other);
+  font-size: 18px;
+  line-height: 1.35;
+}
+.experiment-bars {
+  display: grid;
+  gap: 16px;
+}
+.experiment-bars > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+.experiment-bars i,
+.experiment-stack {
+  display: flex;
+  grid-column: 1 / -1;
+  height: 12px;
+  border-radius: 5px;
+  background: #edf2f6;
+  overflow: hidden;
+}
+.experiment-bars i span,
+.experiment-stack i {
+  background: var(--water);
+}
+.experiment-bars > div:last-child i span,
+.experiment-stack i + i {
+  background: var(--other);
+}
+.experiment-stack {
+  height: 38px;
+}
+.experiment-stack i + i {
+  box-shadow: inset 2px 0 white;
+}
+.experiment-parts dl {
+  margin: 12px 0 0;
+}
+.experiment-parts dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+}
+.experiment-parts dt {
+  margin-right: auto;
+}
+.experiment-parts dd {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.experiment-parts dt::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 7px;
+  background: var(--water);
+}
+.experiment-parts dl > div + div dt::before {
+  background: var(--other);
+}
+.experiment-vessels {
+  display: flex;
+  justify-content: space-evenly;
+  text-align: center;
+  gap: 10px;
+}
+.experiment-vessels > div {
+  display: grid;
+  flex: 1;
+}
+.experiment-vessels > div > div {
+  justify-self: center;
+  position: relative;
+  width: min(100%, 116px);
+  height: 110px;
+  background: #f0f6fb;
+  border: 2px solid #59768c;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  margin: 4px 0 10px;
+  overflow: hidden;
+}
+.experiment-vessels > div > .is-cylinder {
+  width: 55px;
+  background: #d9eef8;
+  height: 155px;
+}
+.experiment-vessels > div > div::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 12px;
+  background: repeating-linear-gradient(
+    0deg,
+    #23425a 0 1px,
+    transparent 1px 10%
+  );
+}
+.experiment-vessels i {
+  position: absolute;
+  inset: auto 0 0;
+  border-top: 2px solid var(--water);
+  background: linear-gradient(90deg, #62abe8, #9ad5f5 28%, #4d9fdf);
+}
+.experiment-vessels .is-cylinder i {
+  background: #c78a45;
+  border-color: #955925;
+}
+.lesson-experiment .experiment-chain {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+}
+.experiment-chain li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+.experiment-chain li span {
+  background: #e9f3fb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  flex: 1;
+  padding: 12px 6px;
+}
+.experiment-chain li svg {
+  width: 17px;
+  flex: none;
+}
+@container (max-width: 440px) {
+  .experiment-plot {
+    font-size: 14px;
+  }
+  .experiment-chain,
+  .experiment-chain li {
+    flex-direction: column;
+  }
+  .experiment-chain li span {
+    width: 100%;
+  }
+  .experiment-chain li svg {
+    transform: rotate(90deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .experiment-bars i span,
+  .experiment-stack i {
+    transition: width 260ms ease-out;
+  }
+  .experiment-vessels i {
+    transition: height 260ms ease-out;
+  }
+}
+
+.ceu-lesson-card .ceu-reading figure:has(svg) {
+  max-width: 580px;
+  margin-inline: auto;
+}

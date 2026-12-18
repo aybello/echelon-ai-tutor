@@ -5,7 +5,7 @@ import { ceuLearningDailyTime, ceuLearningRecords } from "../drizzle/schema";
 import { getDb } from "./db";
 import { ceuRouter } from "./routers/ceuRouter";
 import { ceuExamQuestions } from "./ceu/assessment";
-import { ceuCourse } from "./ceu/catalogue";
+import { ceuCourse, ceuCurricula } from "./ceu/catalogue";
 import { exerciseFor } from "./ceu/exerciseBank";
 import {
   moduleMinimumMinutes,
@@ -20,6 +20,7 @@ const emails = [
   `${prefix}-a@example.test`,
   `${prefix}-b@example.test`,
   `${prefix}-slides@example.test`,
+  `${prefix}-catalogue@example.test`,
 ];
 const ctx = (email: string) =>
   ({ studentEmail: email, user: null, req: {}, res: {} }) as TrpcContext;
@@ -80,6 +81,8 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
     expect(
       await learner.start({ ...enrollment, learnerName: "Changed Name" })
     ).toEqual(initial);
+    expect(await other.myLearning()).toEqual([]);
+    expect(await learner.myLearning()).toMatchObject([{courseKey, state:"lesson", completed:0, slide:1}]);
     await other.start({ ...enrollment, operatorNumber: "90000782" });
     const id = course.modules[0].id;
     let result = await learner.save({
@@ -214,6 +217,8 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
       })
     ).rejects.toMatchObject({ code: "BAD_REQUEST" });
     expect((await other.myRecord({ courseKey }))?.completion).toBeUndefined();
+    expect(await other.myLearning()).toMatchObject([{courseKey, state:"lesson", certificate:null}]);
+    expect(await learner.myLearning()).toMatchObject([{courseKey, state:"certificate"}]);
   }, 30000);
   it("issues a certificate at 80% after saved slides, without practice, evaluation or time gates", async () => {
     const currentLearner = ceuRouter.createCaller(ctx(emails[2]));
@@ -278,6 +283,9 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
       recordedMinutes: 0,
     });
     expect((await currentLearner.myRecord({ courseKey }))?.completion).toEqual(r.completion);
+    const summary = await currentLearner.myLearning();
+    expect(summary).toMatchObject([{courseKey, state:"certificate", certificate:{score:passingCount,total:questions.length}}]);
+    expect(JSON.stringify(summary)).not.toMatch(/Slide Learner|operatorNumber|@example|exerciseSeed|draft|answers|attemptId|audit|manifest|correctIndex/);
   }, 30000);
   it("enforces one daily time budget across different courses", async () => {
     const second = ceuCourse("ceu-instrumentation-scada")!;
@@ -371,4 +379,65 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
       );
     expect(ledger.seconds).toBeLessThanOrEqual(57);
   });
+
+  it.each(ceuCurricula)(
+    "saves every real module then fails and passes on retry for $key",
+    async course => {
+      const courseKey = course.key;
+      const cli = ceuRouter.createCaller(ctx(emails[3]));
+      let r = (await cli.start({
+        courseKey,
+        learnerName: "Review Record",
+        operatorNumber: "90000064",
+      }))!;
+      const update = async (
+        action: Parameters<typeof cli.save>[0]["action"]
+      ) => {
+        r = (await cli.save({ courseKey, revision: r.revision, action }))
+          .record;
+      };
+      for (const mod of course.modules) {
+        const max = ceuModuleSlideCount(mod) - 1;
+        for (let index = 1; index <= max; index++)
+          await update({
+            type: "slideProgress",
+            moduleId: mod.id,
+            slideIndex: index,
+          });
+        await update({
+          type: "completeModule",
+          moduleId: mod.id,
+          slideIndex: max,
+        });
+        expect(
+          (await cli.myRecord({ courseKey }))?.modules[mod.id].completedAt
+        ).toBeTruthy();
+      }
+      for (const misses of [1, 0]) {
+        await update({ type: "beginExam" });
+        const { manifest, attemptId } = r.assessmentDraft!;
+        const questions = ceuExamQuestions(course, manifest),
+          count = Math.ceil(questions.length * 0.8) - misses;
+        const answers = questions.map((q, i) =>
+          i < count ? q.correctIndex : (q.correctIndex + 1) % 4
+        );
+        await update({
+          type: "examDraft",
+          attemptId,
+          answers,
+          flaggedQuestionIndexes: [0],
+        });
+        expect(
+          (await cli.myRecord({ courseKey }))?.assessmentDraft?.answers
+        ).toEqual(answers);
+        await update({ type: "exam", attemptId, answers });
+        const result = await cli.results({ courseKey, attemptId });
+        expect(result.score).toBe(count);
+        expect(result.review.length).toBe(questions.length - count);
+        expect(result.passed).toBe(!misses);
+        expect(!!(await cli.myRecord({ courseKey }))?.completion).toBe(!misses);
+      }
+    },
+    60000
+  );
 });

@@ -20,6 +20,11 @@ export function formatWWOCSUpload(
           throw new Error(
             "Each exported record needs a completion and a numeric WWOCS operator ID."
           );
+        // A later course approval must never turn a pilot completion into credit.
+        if (completion.approvedWwocsCourseId !== approvedCourseId)
+          throw new Error(
+            "Only records awarded under this approved WWOCS course ID may be exported."
+          );
         const date = torontoDate(completion.at).replaceAll("-", "");
         return `${completion.operatorNumber};${approvedCourseId};${date}`;
       })

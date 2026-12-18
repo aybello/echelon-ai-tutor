@@ -65,6 +65,8 @@ describe("pinned Class 3–4 Claude publication", () => {
       "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "1fdeebd514c63c4d1e161bdab79e5f587e8020875f296671c9f5d77765177f99",
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
+      // The academy replaces the static lesson sample with a three-stage shift scenario.
+      "client/src/pages/CeuOperatorLessonDemo.css": "99af84e4dee63a53967b4d15ade7eb86569f5c9f3c8314c585d8ce688fbfc0e6",
       // PR #381 changes the homepage, shared controls and course page presentation.
       "client/src/pages/Landing.css": "62be62a046f0ef27031ef40e0a8877ce27334b383552025c41ebde6e80dcbb9b",
       "client/src/styles/FullSiteRedesign.css": "4c3eb57bc379aad734bed84d62b725f0b880279a4a33a1be23e2adff13b4d845",

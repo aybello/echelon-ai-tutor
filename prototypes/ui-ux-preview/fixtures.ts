@@ -1,3 +1,4 @@
+import { academyProgress } from "../../shared/ceuAcademy";
 import { ceuCurricula } from "../../server/ceu/catalogue";
 /** Fictional preview fixtures only. No customer records, database, email or payments. */
 import curriculum from "../../server/ceu/courses/ceu-sampling-data-quality.json" with { type: "json" };
@@ -86,6 +87,7 @@ export function previewResult(path: string, input: any): any {
     case "teamFlex.getFlexProgress": return [{ licenceId: 101, operatorEmail: "taylor@example.test", courseKey: "wpi-class4-water-coll", status: "active", totalAttempts: 100, correctAttempts: 73, accuracy: 73, readinessScore: 58, activityAvailable: true, readinessAvailable: true, daysActive30: 3, accessEndsAt: "2027-06-01T18:00:00.000Z" }];
     case "ceu.identity": return anonymous ? { signedIn: false } : { signedIn: true, email: "jordan@example.test" };
     case "ceu.course": return clone({ ...course, modules: course.modules.map(module => ({ ...module, checks: module.checks.map(({correctIndex, explanation, ...question}) => question) })), finalQuestionCount: course.finalAssessment.length, finalAssessment: undefined, alternateFinalAssessment: undefined });
+    case "ceu.myLearning": return anonymous ? [] : [academyProgress(course, record)];
     case "ceu.myRecord": return anonymous ? null : clone(record);
     case "ceu.assessment": return record.assessmentDraft ? course.finalAssessment.map(({correctIndex,explanation,...question}) => question) : [];
     case "ceu.finalPreview":

@@ -3,7 +3,7 @@ import { ceuCurricula, publicCeuCourse } from "./catalogue";
 import { CEU_COURSES } from "../../shared/ceuCourses";
 
 describe("CEU curriculum release integrity", () => {
-  it("has seventeen distinct curricula matching public metadata and planned activities", () => {
+  it("has 28 distinct curricula matching public metadata and planned activities", () => {
     expect(ceuCurricula).toHaveLength(28);
     expect(new Set(ceuCurricula.map(c => c.key)).size).toBe(28);
     expect(ceuCurricula.filter(c => c.plannedMinutes === 600)).toHaveLength(3);
@@ -49,6 +49,7 @@ describe("CEU curriculum release integrity", () => {
         expect(m.facilitatorGuide.length).toBeGreaterThan(200);
         expect(m.rubric.length).toBeGreaterThanOrEqual(3);
         expect(m.checks).toHaveLength(6);
+        for (const q of m.checks) expect(q.objective).toBe(m.id);
         expect(
           c.finalAssessment.filter(q => q.objective === m.id)
         ).toHaveLength(5);

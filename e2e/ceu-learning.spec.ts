@@ -2,7 +2,8 @@ import { CEU_COURSES } from "../shared/ceuCourses";
 import { expect, test, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { SignJWT } from "jose";
 import { randomUUID } from "node:crypto";
-import mysql from "mysql2/promise";
+import { createRequire } from "node:module";
+import type { RowDataPacket } from "mysql2/promise";
 import { readFileSync } from "node:fs";
 import type { CeuCurriculum } from "../shared/ceuLearning";
 import { ceuModuleSlideCount } from "../shared/ceuSlides";
@@ -44,6 +45,9 @@ async function connection() {
   if (!process.env.DATABASE_URL || !['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) {
     throw Error("Disposable database and local server required for CEU fixtures.");
   }
+  // Keep mysql2 on the preloaded test-safety CommonJS hook. Playwright's
+  // ESM loader otherwise constructs an unvalidated connection on Node 22.
+  const mysql = createRequire(import.meta.url)("mysql2/promise") as typeof import("mysql2/promise");
   return mysql.createConnection(process.env.DATABASE_URL);
 }
 
@@ -51,7 +55,7 @@ async function connection() {
 async function markRemainingModulesComplete(email: string, course: CeuCurriculum) {
   const db = await connection();
   try {
-    const [rows] = await db.execute<mysql.RowDataPacket[]>(
+    const [rows] = await db.execute<RowDataPacket[]>(
       "SELECT stateJson FROM ceu_learning_records WHERE studentEmail=? AND courseKey=?",
       [email, course.key]
     );
@@ -99,9 +103,11 @@ test.afterAll(async () => {
 test("public CEU courses offer lessons and separate sample questions", async ({ page }, testInfo) => {
   await page.goto("/continuing-education");
   await expect(page.getByRole("main")).toHaveCount(1);
-  await expect(page.getByRole("link", { name: "Open pilot course", exact: true })).toHaveCount(CEU_COURSES.length);
+  await expect(page.locator(".academy-card")).toHaveCount(6);
+  await page.getByRole("button", {name:"Show all 28 courses"}).click();
+  await expect(page.locator(".academy-card a")).toHaveCount(CEU_COURSES.length);
   await expect(page.getByRole("heading", { name: "Lessons, final exam, certificate.", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Review course outline", exact: true }).first().click();
+  await page.getByRole("button", { name: /^Outline · Basic Safety/ }).first().click();
   await expect(page.locator(".ceu-completion")).toContainText("Score at least 80% on the final exam");
   await expect(page.locator(".ceu-completion")).toContainText("optional quick checks");
 
@@ -159,6 +165,10 @@ test("signed-in learner completes a lesson, passes the protected final and recei
   await page.reload();
   await page.getByRole("button", { name: "Continue learning", exact: true }).click();
   await expect(page.getByText(`Slide 2 of ${firstSlideCount}`, { exact: true })).toBeVisible();
+  await page.goto("/continuing-education?view=learning");
+  await expect(page.locator(".academy-record")).toContainText("Slide 2");
+  await page.getByRole("link", { name: "Continue learning", exact: true }).click();
+  await expect(page.getByText(`Slide 2 of ${firstSlideCount}`, { exact: true })).toBeVisible();
   for (let index = 3; index <= firstSlideCount; index++) {
     await saveClick(page, page.getByRole("button", { name: "Next", exact: true }));
     await expect(page.getByText(`Slide ${index} of ${firstSlideCount}`, { exact: true })).toBeVisible();
@@ -189,6 +199,10 @@ test("signed-in learner completes a lesson, passes the protected final and recei
       await page.getByRole("navigation", { name: "Course workspace navigation" }).getByRole("button", { name: "Final exam", exact: true }).click();
       await expect(page.locator(".ceu-exam-question-card h1")).toHaveText(prompt);
       await expect(page.getByRole("radio", { name: question.choices[question.correctIndex], exact: true })).toBeChecked();
+      await page.goto("/continuing-education?view=learning");
+      await page.getByRole("link", { name: "Resume exam" }).click();
+      await expect(page.locator(".ceu-exam-question-card h1")).toHaveText(prompt);
+      await expect(page.getByRole("radio", { name: question.choices[question.correctIndex], exact: true })).toBeChecked();
     } else {
       await saveClick(page, group.getByRole("radio", { name: question.choices[question.correctIndex], exact: true }));
     }
@@ -208,6 +222,9 @@ test("signed-in learner completes a lesson, passes the protected final and recei
   await expect(page.locator("#ceu-certificate")).not.toContainText(/contact hours|recorded minutes|0 minutes/i);
   await expect(page.locator("#ceu-certificate")).toContainText("No approved CEUs, operator qualification or regulatory recognition awarded.");
 
+  await page.goto("/continuing-education?view=learning");
+  await page.getByRole("link", {name:"View certificate"}).click();
+  await expect(page.locator("#ceu-certificate")).toContainText("Example Learner");
   const other = await browser.newContext();
   try {
     await loginFixture(other, emails[1]);
@@ -217,4 +234,35 @@ test("signed-in learner completes a lesson, passes the protected final and recei
   } finally {
     await other.close();
   }
+});
+
+test("a learner can compare CT rules, read the jar screen and identify print references", async ({ page }) => {
+  async function visit(key: string, module: number, slide: number) {
+    await page.goto("/continuing-education/ceu-" + key);
+    await page.getByRole("button", { name: "Open all lessons", exact: true }).click();
+    if (module > 1) await page.locator(".ceu-sidebar-module > button").nth(module - 1).press("Enter");
+    for (let i = 1; i < slide; i++)
+      await page.getByRole("button", { name: "Next", exact: true }).press("Enter");
+  }
+
+  await visit("disinfection-ct", 2, 6);
+  const example = page.getByRole("figure", { name: "Read between adjacent pH entries" });
+  await expect(example).toContainText("80 ÷ 105 ≈ 0.76");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const interpolate = example.getByRole("button", { name: "Interpolate" });
+  await interpolate.press("Space");
+  await expect(interpolate).toHaveAttribute("aria-pressed", "true");
+  await expect(example).toContainText("80 ÷ 91.4 ≈ 0.88");
+  await expect(page.getByLabel("Ontario applicability")).toBeVisible();
+  expect(await example.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+
+  await visit("coagulation-filtration", 1, 5);
+  const chart = page.getByRole("img", { name: /Jar 4 has the lowest eligible mean/ });
+  await expect(chart).toBeVisible();
+  await expect(chart.locator("text").filter({ hasText: "Low pH" })).toHaveCount(2);
+
+  await visit("sludge-thickening", 1, 1);
+  const sources = page.locator(".ceu-source-strip");
+  await expect(sources.locator(".ceu-print-reference").first()).toContainText("Print reference");
+  await expect(sources.locator("a:not([href]), a[href='']")).toHaveCount(0);
 });

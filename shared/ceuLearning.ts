@@ -126,6 +126,8 @@ export interface CeuLearningRecord {
     name: string;
     operatorNumber: string;
     courseId: string;
+    /** Only an approved edition can record this at award time. Absent on every pilot. */
+    approvedWwocsCourseId?: string;
     recordedMinutes: number;
     finalScore: number;
     finalTotal: number;
