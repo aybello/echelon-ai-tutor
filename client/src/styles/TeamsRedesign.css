@@ -410,18 +410,18 @@
     text-align: center;
   }
   /* Keep long selected course names and three-digit quantities legible. */
-  .teams-redesign--public .teams-redesign__flex-order .teams-flex-course {
+  .teams-redesign--public .teams-redesign__flex-order [aria-label^="Course for row "] {
     min-height: 44px;
     height: auto;
     white-space: normal;
     text-align: left;
   }
-  .teams-redesign--public .teams-redesign__flex-order .teams-flex-course [data-slot="select-value"] {
+  .teams-redesign--public .teams-redesign__flex-order [aria-label^="Course for row "] [data-slot="select-value"] {
     display: block;
     -webkit-line-clamp: unset;
     overflow: visible;
   }
-  .teams-redesign--public .teams-redesign__flex-order .teams-flex-quantity {
+  .teams-redesign--public .teams-redesign__flex-order [aria-label^="Quantity for row "] {
     width: 5rem;
     padding-inline: 0.375rem;
   }

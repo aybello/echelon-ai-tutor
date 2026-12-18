@@ -475,12 +475,12 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
             return <div key={index} className="space-y-2 rounded-lg bg-gray-50 p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <Select value={item.courseKey} disabled={!availability.isSuccess} onValueChange={(value) => updateItem(index, "courseKey", value)}>
-                  <SelectTrigger aria-label={t(`Course for row ${index + 1}`, `Cours, ligne ${index + 1}`)} className="teams-flex-course min-w-[200px] flex-1"><SelectValue placeholder={availability.isLoading ? t("Checking courses…", "Vérification des cours…") : t("Select a released course", "Sélectionnez un cours")} /></SelectTrigger>
+                  <SelectTrigger aria-label={t(`Course for row ${index + 1}`, `Cours, ligne ${index + 1}`)} className="min-w-[200px] flex-1 max-[681px]:min-h-11 max-[681px]:data-[size=default]:h-auto max-[681px]:whitespace-normal max-[681px]:text-left max-[681px]:*:data-[slot=select-value]:line-clamp-none!"><SelectValue placeholder={availability.isLoading ? t("Checking courses…", "Vérification des cours…") : t("Select a released course", "Sélectionnez un cours")} /></SelectTrigger>
                   <SelectContent>{courses.map((option) => <SelectItem key={option.key} value={option.key}>{frLabel(option.label)}</SelectItem>)}</SelectContent>
                 </Select>
                 <label className="flex items-center gap-2 text-sm">
                   {t("Qty", "Qté")}
-                  <Input aria-label={t(`Quantity for row ${index + 1}`, `Quantité, ligne ${index + 1}`)} type="number" min={1} max={MAX_QUANTITY} step={1} className="teams-flex-quantity w-16 text-center font-normal" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(event.target.valueAsNumber) || 1)))} />
+                  <Input aria-label={t(`Quantity for row ${index + 1}`, `Quantité, ligne ${index + 1}`)} type="number" min={1} max={MAX_QUANTITY} step={1} className="w-16 text-center font-normal max-[681px]:w-20 max-[681px]:px-1.5" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(event.target.valueAsNumber) || 1)))} />
                 </label>
                 {items.length > 1 && <Button aria-label={t(`Remove course row ${index + 1}`, `Retirer la ligne ${index + 1}`)} variant="ghost" size="sm" className="teams-flex-remove ml-auto h-8 px-2 text-red-500" onClick={() => removeItem(index)}>{t("Remove", "Retirer")}</Button>}
               </div>

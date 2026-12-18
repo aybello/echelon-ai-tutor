@@ -11,6 +11,7 @@ test.beforeEach(async ({ page, baseURL }) => {
       const names = decodeURIComponent(url.pathname.split("/api/trpc/")[1]).split(",");
       const results = names.map(name => {
         const data = name === "training.managerSummary" ? { operators: [] }
+          : name === "teamFlex.checkoutIdentity" ? { managerEmail: null }
           : name === "stripe.getCommercialAvailability" ? { products: [] }
           : name === "stripe.getMySubscriptionsForEmailSession" ? { subscriptions: [] }
           : null;
@@ -43,7 +44,7 @@ async function expectMenuWithoutPricing(page: Page, width: number) {
     await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
     const menu = page.locator(".echelon-mobile-menu");
     await expect(menu).toBeVisible();
-    for (const name of ["Courses", "Jobs", "Blog", "About"]) {
+    for (const name of ["Teams", "Jobs", "Blog", "About Echelon"]) {
       await expect(menu.getByRole("link", { name, exact: true })).toBeVisible();
     }
   } else {
@@ -64,6 +65,8 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("button", { name: /^Start 5-seat .* plan/ })).toBeEnabled();
     await page.getByRole("button", { name: "Build a Flex order", exact: true }).click();
     await expect(page.getByText("Build a Teams Flex order", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Each pass gives one operator 6 months/)).toBeVisible();
+    await expect(page.getByRole("combobox", { name: /Term for row/ })).toHaveCount(0);
     await expect(page.getByRole("button", { name: /^Proceed to secure checkout/ })).toBeVisible();
     await expectNoIndividualPricing(page);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -87,7 +90,7 @@ for (const width of [1280, 390]) {
       await page.goto(path);
       await expect(page.getByRole("navigation", { name: "Global navigation", exact: true })).toBeVisible();
       if (width < 1160) await page.getByRole("button", { name: "Open navigation menu", exact: true }).click();
-      const pricing = page.locator(width < 1160 ? ".echelon-mobile-menu" : ".echelon-desktop-links").getByRole("link", { name: "Pricing", exact: true });
+      const pricing = page.locator(width < 1160 ? ".echelon-mobile-menu" : ".echelon-nav-actions").getByRole("link", { name: "Pricing", exact: true });
       await expect(pricing).toBeVisible();
       await expect(pricing).toHaveAttribute("href", "/pricing");
     }
