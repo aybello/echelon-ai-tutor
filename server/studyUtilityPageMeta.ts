@@ -401,16 +401,19 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
   },
   {
     path: "/partnerships",
-    title: "Partnerships & Reseller Program | Echelon Institute",
+    title: "Operator Training Partnerships | Echelon Institute",
     description:
-      "Partner with Echelon Institute — training providers, utility associations, and municipal training coordinators can offer Canadian operator exam prep to their teams.",
-    h1: "Partnerships and Reseller Program",
+      "Plan group exam preparation or a custom 3D training walkthrough for water and wastewater operators. Explore examples, team pricing and partnership options.",
+    h1: "Bring your plant into the classroom.",
     changefreq: "monthly",
     priority: "0.5",
     bodyHtml: `
-      <h2>Bring Echelon to Your Members</h2>
-      <p>Echelon partners with training providers, utility associations, municipal training coordinators, and Indigenous water services organizations to deliver Canadian-built operator exam preparation. Bulk seats, custom branding, and reporting are available.</p>
-      <p>Contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> to discuss a partnership, or <a href="${SITE_URL}/teams">view Echelon Teams</a> for utility and municipal plans.</p>
+      <h2>Operator training partnerships</h2>
+      <p>Utilities, training providers, colleges and industry associations can plan group exam preparation for water and wastewater operators. Assign licences, invite operators and follow study progress. <a href="${SITE_URL}/teams">View team pricing</a> or explore <a href="${SITE_URL}/municipal-solutions">municipal solutions</a>.</p>
+      <h2>3D plant and equipment walkthroughs</h2>
+      <p>Use a narrated plant tour, equipment cutaway or animated assembly to teach a process. Our independent examples include drinking water treatment, wastewater treatment and a dewatering centrifuge.</p>
+      <h2>Discuss a project</h2>
+      <p>Email <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> with your training goal, group size and timing.</p>
     `,
   },
 ];

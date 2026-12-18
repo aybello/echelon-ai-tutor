@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { partnershipInventory } from "./partnershipInventory";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
 
@@ -79,11 +80,31 @@ describe("Echelon technical visual identity", () => {
     }
   });
 
-  it("keeps the Partnerships proof point aligned with the verified learner-visible question count", () => {
+  it("uses published operator bank counts on Partnerships and counts shared banks only once", () => {
     const partnerships = read("client/src/pages/Partnerships.tsx");
-    expect(partnerships).toContain('stat: "24,100+"');
-    expect(partnerships).not.toContain('stat: "18,000+"');
-    expect(partnerships).toContain("authoritative learner-visible bank count on 2026-10-30");
+    expect(partnerships).toContain("trpc.stripe.getCommercialAvailability.useQuery");
+    expect(partnerships).toContain("partnershipInventory(catalogue.data?.products)");
+    expect(partnerships).not.toMatch(/18,000\+|24,100\+/);
+    expect(partnershipInventory([
+      { key: "class1-water", questionCount: 1004 },
+      { key: "class1", questionCount: 1004 },
+      { key: "us-class1-water", questionCount: 200 },
+      { key: "qc-opa", questionCount: 250 },
+      { key: "electrician-309a", questionCount: 200 },
+    ])).toEqual({ questions: 1454, canada: 1254, us: 200, banks: 3, live: true });
+  });
+
+  it("dates the verified catalogue snapshot when live inventory is unavailable or inconsistent", () => {
+    const snapshot = partnershipInventory(undefined);
+    expect(snapshot).toEqual({ questions: 66898, canada: 36956, us: 29942, banks: 157, live: false });
+    expect(read("client/src/pages/Partnerships.tsx")).toContain("December 18, 2026");
+    expect(partnershipInventory([])).toEqual(snapshot);
+    expect(partnershipInventory([{ key: "oit", questionCount: -1 }])).toEqual(snapshot);
+    expect(partnershipInventory([{ key: "unknown", questionCount: 1000 }])).toEqual(snapshot);
+    expect(partnershipInventory([
+      { key: "class1-water", questionCount: 1004 },
+      { key: "class1", questionCount: 850 },
+    ])).toEqual(snapshot);
   });
 
   it("uses a professional study-guidance mark instead of a robot mascot for the Tutor", () => {
