@@ -32,6 +32,13 @@ for (const [width, language] of [[1440, "en"], [390, "fr"], [320, "en"]] as cons
     const playlist = main.locator("#training-examples");
     await expect(playlist.getByRole("heading", { level: 2 })).toBeInViewport();
     await expect(main.locator(".partners-facts strong").first()).toHaveText(fr ? "1 400" : "1,400");
+    await expect(main.locator(".partners-facts li").nth(1)).toContainText(fr
+      ? "Licences d’abonnement au Canada" : "Canadian subscription licences");
+    await expect(main.locator(".partners-questions details").first()).toContainText(fr
+      ? "Les abonnements d’équipe au Canada couvrent de 5 à 500 opérateurs."
+      : "Canadian team subscriptions cover 5 to 500 operators.");
+    await expect(main.locator(".partners-questions details").first()).toContainText(fr
+      ? "Teams Flex à paiement unique" : "One-time Teams Flex Course Passes");
     await expect(main.locator(".partners-questions details").nth(1)).toContainText(fr ? "2 banques" : "2 operator exam banks");
     const videos = playlist.getByRole("button");
     await expect(videos).toHaveCount(4);

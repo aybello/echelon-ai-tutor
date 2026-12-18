@@ -29,7 +29,7 @@ function Introduction({ inventory }: { inventory: OperatorInventory }) {
         ? t("Operator practice questions across Canada and the US", "Questions d’exercice au Canada et aux États-Unis")
         : t(`Operator practice questions as of ${inventoryDate("en")}`, `Questions d’exercice au ${inventoryDate("fr")}`),
     },
-    { stat: "5–500", label: t("Operator licences per team order", "Licences par commande d’équipe") },
+    { stat: "5–500", label: t("Canadian subscription licences", "Licences d’abonnement au Canada") },
     { stat: String(TRAINING_EXAMPLES.length), label: t("Narrated 3D training examples", "Exemples de formation 3D commentés") },
   ];
   return (
@@ -190,8 +190,8 @@ function InquiryGuide({ inventory }: { inventory: OperatorInventory }) {
       <div className="partners-questions">
         <details>
           <summary>{t("How does team pricing work?", "Comment fonctionnent les tarifs d’équipe ?")}<ChevronDown aria-hidden="true" /></summary>
-          <p>{t("Order 5 to 500 operator licences. Volume discounts start with the 10th licence and apply only to licences in each discount band.",
-            "Commandez de 5 à 500 licences. Les rabais commencent à la 10e licence et s’appliquent uniquement aux licences de chaque tranche.")}{" "}
+          <p>{t("Canadian team subscriptions cover 5 to 500 operators. Volume discounts start with the 10th licence and apply only to licences in each discount band. One-time Teams Flex Course Passes have separate per-course terms.",
+            "Les abonnements d’équipe au Canada couvrent de 5 à 500 opérateurs. Les rabais commencent à la 10e licence et s’appliquent uniquement aux licences de chaque tranche. Les forfaits de cours Teams Flex à paiement unique ont des conditions propres à chaque cours.")}{" "}
             <Link href="/teams">{t("Calculate your price", "Calculer votre tarif")}</Link>
           </p>
         </details>
