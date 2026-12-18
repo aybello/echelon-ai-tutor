@@ -107,7 +107,12 @@ describe("Teams buying regressions", () => {
     const t = render("teams"); const copy = text(t);
     expect(copy).toMatch(/single.stream[^]*449/i);
     expect(copy).toContain("CA$549");
-    expect(copy).toMatch(/Ontario OIT[^]*49[^]*6.month/i);
+    const flex = text(button(t, "Teams Flex"));
+    expect(flex).toContain("CA$49");
+    expect(flex).toContain("Ontario OIT");
+    expect(flex).toContain("Pay once · 6 months from activation");
+    expect(button(t, "Teams Annual").props["aria-pressed"]).toBe(true);
+    expect(text(button(t, "Teams 6-Month"))).toContain("CA$329");
     expect(copy).not.toContain("Historical customer recovery");
   });
 });

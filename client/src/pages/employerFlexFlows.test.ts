@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTeamCourseOptions } from "../../../shared/courseRegistry";
+import { isEmployerPath } from "../../../shared/sitePolicy";
 
 const state = vi.hoisted(() => ({
   token: "a".repeat(64), email: "operator@employer.test" as string | null,
@@ -177,6 +178,14 @@ describe("manager product terms and existing server contracts", () => {
     const manager = source("./OrgDashboard.tsx");
     expect(manager.match(/overview\.allowedCourseKeys\.includes\(opt\.key\)/g)).toHaveLength(2);
   });
+  it("shows six-month billing to a manager with All Streams and Flex", () => {
+    state.overview = { ...state.overview, billingType: "stripe-6m" };
+    state.licences = [assigned()];
+    const html = renderManager();
+    expect(html).toContain("billed every 6 months");
+    expect(html).not.toContain("Annual access");
+    expect(html).toContain("Course Passes");
+  });
   it("removes annual assumptions for Flex-only organizations and retains mixed Annual plus Flex", () => {
     state.overview = { ...state.overview, tier: "course-pass", billingType: "course-pass", seatsTotal: 0, stripeSubscriptionId: null };
     state.licences = [assigned()];
@@ -238,10 +247,12 @@ describe("manager product terms and existing server contracts", () => {
   });
   it("uses the shared navigation owner's employer claim and partnerships-route contract", () => {
     const nav = source("../components/SiteNav.tsx");
-    const policy = source("../../../shared/sitePolicy.ts");
     expect(nav).toContain("const isEmployerRoute = isEmployerPath(currentPath)");
-    expect(policy).toContain('["/teams", "/team", "/us/teams", "/partnerships", "/course-pass/claim"]');
-    expect(policy).toContain('path === root || path.startsWith(root + "/")');
+    for (const root of ["/teams", "/team", "/us/teams", "/partnerships", "/municipal-solutions", "/course-pass/claim"]) {
+      expect(isEmployerPath(root)).toBe(true);
+      expect(isEmployerPath(root + "/details")).toBe(true);
+      expect(isEmployerPath(root + "-other")).toBe(false);
+    }
     expect(nav).toContain('const dashboardHref = isEmployerRoute ? "/team"');
     expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b/);
   });

@@ -1,6 +1,19 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { publicPlans, phonePlans } from "./historicalTeamsPublicStyles";
 import { historicalCeuPresentationSource } from "../../ceu/historicalPresentationBaseline";
+
+// A change anywhere in the current stylesheet must fail before we restore
+// the earlier plan sections. Manager and desk rules come from the live file.
+export function beforeTeamSubscriptions(source: string): string {
+  if (createHash("sha256").update(source).digest("hex") !== "716b8c69ab023f5081e1cbf8e1283dd43bb27c76a80b60acbe2ad190d88e4cad") {
+    throw new Error("Unexpected Teams subscription stylesheet change");
+  }
+  const beforePlans = source.slice(0, source.indexOf("/* Leave room for keyboard focus"));
+  const shared = source.slice(source.indexOf(".teams-checkout-button,\n"), source.indexOf("@media (max-width: 680px) {"));
+  const afterPlans = source.slice(source.indexOf("  /* Keep long selected course names"));
+  return beforePlans + publicPlans + shared + phonePlans + afterPlans;
+}
 
 /** Test-only projection of the approved Nov 30 desk-only responsive addition
  * from 2f831a1c74df5cc29bdb91f428788bfcd96f662c. Preserve the original CSS hash;
@@ -40,7 +53,7 @@ export function historicalAuthoringBytes(path: string): Buffer {
     return Buffer.from(historicalCeuPresentationSource(path, bytes.toString("utf8")));
   }
   if (path === "client/src/styles/TeamsRedesign.css") {
-    return Buffer.from(historicalTeamsPresentationSource(bytes.toString("utf8")));
+    return Buffer.from(historicalTeamsPresentationSource(beforeTeamSubscriptions(bytes.toString("utf8"))));
   }
   if (path !== "scripts/game-authoring/build.ts") return bytes;
   let source = bytes.toString("utf8");

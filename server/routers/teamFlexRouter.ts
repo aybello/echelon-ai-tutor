@@ -164,6 +164,7 @@ export const teamFlexRouter = router({
       return org ? {
         orgId: org.id,
         province: org.province,
+        ...(org.billingType === "stripe-6m" ? { sixMonth: true } : {}),
         allowedCourseKeys: org.tier && org.province ? allowedCourseKeysForOrg(org.tier, org.province) : [],
       } : null;
     }),
@@ -363,7 +364,7 @@ export const teamFlexRouter = router({
         return { ...item, courseKey: course.courseKey };
       });
 
-      // ── Check Annual overlap ────────────────────────────────────────────────
+      // ── Check subscription overlap ────────────────────────────────────────────────
       const [org] = orgId ? await db.select().from(organizations).where(eq(organizations.id, orgId)).limit(1) : [];
       const annualCourses = org?.tier && org.province ? allowedCourseKeysForOrg(org.tier, org.province) : [];
       const overlapping = normalizedItems.filter(item => annualCourses.includes(item.courseKey));
@@ -371,13 +372,13 @@ export const teamFlexRouter = router({
         const actual = Array.from(new Set(overlapping.map(item => item.courseKey))).sort();
         const reviewed = Array.from(new Set(input.acknowledgedOverlapCourseKeys)).sort();
         if (actual.length !== reviewed.length || actual.some((key, index) => key !== reviewed[index])) {
-          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Annual coverage has changed. Review coverage before checkout." });
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Team coverage has changed. Review coverage before checkout." });
         }
       }
       if (overlapping.length > 0 && !input.overlapAcknowledged) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: `Overlap detected: ${overlapping.map(i => i.courseKey).join(", ")} are already covered by your Annual plan. Acknowledge to proceed.`,
+          message: `Overlap detected: ${overlapping.map(i => i.courseKey).join(", ")} match your recorded team plan. Acknowledge to proceed.`,
         });
       }
 

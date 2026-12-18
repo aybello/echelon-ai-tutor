@@ -17,7 +17,7 @@ describe("municipal procurement receipts", () => {
   });
 
   it("prices the request on the server, not from client input", () => {
-    expect(source).toContain("getTeamTotalPriceCents(input.region, input.tier, input.seats)");
+    expect(source).toContain("getTeamTotalPriceCents(input.region, input.tier, input.seats, input.termMonths)");
   });
 
   it("binds the receipt to the whole priced payload", () => {
@@ -27,7 +27,7 @@ describe("municipal procurement receipts", () => {
     // does not match what Echelon actually recorded.
     const key = source.slice(source.indexOf("const payloadHash"), source.indexOf("const requestText"));
     expect(key).toContain("createHash");
-    for (const field of ["input.requestKey", "input.kind", "input.email", "input.organization", "input.region", "tier", "totalCents"]) {
+    for (const field of ["input.requestKey", "input.kind", "input.email", "input.organization", "input.region", "tier", "termMonths", "totalCents"]) {
       expect(key, `idempotency key must cover ${field}`).toContain(field);
     }
     expect(source).toContain("requestKey: idempotencyKey");

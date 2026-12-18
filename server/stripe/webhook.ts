@@ -16,12 +16,13 @@ import { TIER_LABELS, PROVINCE_LABELS, type SubscriptionTier as ST, type Subscri
 import { PRODUCT_STUDY_PATHS } from "./products";
 import { eq, and } from "drizzle-orm";
 import { normalizeEmail } from "../_core/access";
-import { getSubscriptionPeriod } from "./subscriptionPeriod";
+import { getSubscriptionPeriod, invoiceSubscriptionId } from "./subscriptionPeriod";
 import { trackEvent } from "../analytics";
 import { ENV } from "../_core/env";
 import { provisionOrgFromWebhook } from "./provisionOrg";
 import { processOrgInvoice, classifyInvoiceSubscription } from "./processOrgInvoice";
 import { recordOrganizationInvoiceConversion } from "./recordOrgInvoiceAnalytics";
+import { isSixMonthContract, validateSixMonthIdentity } from "./sixMonthContract";
 import type { SubscriptionProvince } from "./subscriptionProducts";
 import {
   INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
@@ -312,6 +313,19 @@ export function registerStripeWebhook(app: Express) {
           const seats = liveSubscription.items.data[0]?.quantity ?? 0;
           const { currentPeriodStart, currentPeriodEnd } = getSubscriptionPeriod(liveSubscription);
 
+          const termMonths = isSixMonthContract(liveSubscription) ? 6 : 12;
+          if (termMonths === 6) {
+            try {
+              validateSixMonthIdentity(liveSubscription);
+            } catch {
+              return res.status(503).json({ error: "Invalid six-month Teams subscription" });
+            }
+            // The service also proves the current invoice before any access write.
+            if (liveSubscription.status !== "active") {
+              return res.json({ received: true });
+            }
+          }
+
           if (!managerEmail || !orgName || !province || !tier || seats < 1 || !currentPeriodEnd) {
             await notifyOwner({
               title: "Team provisioning metadata is incomplete",
@@ -333,12 +347,13 @@ export function registerStripeWebhook(app: Express) {
             province,
             tier,
             seats,
+            termMonths,
             currentPeriodStart,
             currentPeriodEnd,
             status: liveSubscription.status === "active" ? "active" : liveSubscription.status === "past_due" ? "past_due" : "cancelled",
           });
 
-          if (result.state === "completed" || result.state === "already_completed") {
+          if (result.state === "completed" || result.state === "already_completed" || result.state === "ignored") {
             // Team conversion events are emitted only from the first successful
             // paid invoice below. Provisioning can precede payment and must not
             // be interpreted as a completed purchase.
@@ -389,9 +404,13 @@ export function registerStripeWebhook(app: Express) {
                   eq(organizationMembers.role, "operator"),
                   eq(organizationMembers.status, "assigned"),
                 ));
-              await db.update(organizations).set({ status: "cancelled" }).where(eq(organizations.id, orgId));
-              await db.update(subscriptions).set({ status: "expired" }).where(eq(subscriptions.orgId, orgId));
-              await db.update(organizationMembers).set({ status: "revoked", revokedAt: new Date() }).where(eq(organizationMembers.orgId, orgId));
+              await db.transaction(async tx => {
+                await tx.select({ id: organizations.id }).from(organizations)
+                  .where(eq(organizations.id, orgId)).limit(1).for("update");
+                await tx.update(organizations).set({ status: "cancelled" }).where(eq(organizations.id, orgId));
+                await tx.update(subscriptions).set({ status: "expired" }).where(eq(subscriptions.orgId, orgId));
+                await tx.update(organizationMembers).set({ status: "revoked", revokedAt: new Date() }).where(eq(organizationMembers.orgId, orgId));
+              });
               await trackEvent("subscription_cancelled", {
                 email: orgRow[0].managerEmail,
                 orgId,
@@ -434,7 +453,7 @@ export function registerStripeWebhook(app: Express) {
 
       if (event.type === "invoice.payment_succeeded") {
         const invoice = event.data.object as any;
-        const stripeSubscriptionId = invoice.subscription;
+        const stripeSubscriptionId = invoiceSubscriptionId(invoice);
         if (stripeSubscriptionId) {
           try {
             const db = await getDb();
@@ -464,9 +483,13 @@ export function registerStripeWebhook(app: Express) {
 
             if (invoiceRoute === "organization") {
               const org = orgRow[0];
+              const termMonths = isSixMonthContract(liveSub) ? 6 : 12;
+              // A delayed invoice must not reinstate a cancelled contract.
+              if (termMonths === 6 && liveSub.status !== "active") return res.json({ received: true });
               const result = await processOrgInvoice(db, {
                 stripeEventId: event.id,
                 stripeInvoiceId: invoice.id ?? "",
+                termMonths,
                 stripeSubscriptionId,
                 amountPaid: invoice.amount_paid ?? 0,
                 billingReason: invoice.billing_reason ?? null,
@@ -474,6 +497,7 @@ export function registerStripeWebhook(app: Express) {
                 invoicePdfUrl: invoice.invoice_pdf ?? null,
                 organization: org,
               });
+              if (result.state === "ignored") return res.json({ received: true });
               if (result.state === "completed" || result.state === "already_completed") {
                 const analyticsContext = {
                   source: liveSub.metadata?.analytics_source || "unknown",
@@ -490,14 +514,15 @@ export function registerStripeWebhook(app: Express) {
                     stripeEventId: event.id,
                     org,
                     identityHash: analyticsIdentityHash,
+                    termMonths,
                     attribution: analyticsContext,
                   });
                 }
                 if (result.state === "completed" && invoice.billing_reason === "subscription_cycle") {
                   await trackEvent("subscription_renewed", {
                     orgId: org.id,
-                    productKey: "teams-all-access",
-                    extra: { subscriptionType: "organization" },
+                    productKey: termMonths === 6 ? "teams-six-month" : "teams-all-access",
+                    extra: { subscriptionType: "organization", termMonths },
                   });
                 }
                 return res.json({ received: true });
@@ -558,10 +583,7 @@ export function registerStripeWebhook(app: Express) {
 
       if (event.type === "invoice.payment_failed") {
         const invoice = event.data.object as any;
-        const stripeSubscriptionId =
-          typeof invoice.subscription === "string"
-            ? invoice.subscription
-            : invoice.subscription?.id;
+        const stripeSubscriptionId = invoiceSubscriptionId(invoice);
 
         if (stripeSubscriptionId) {
           try {
@@ -580,7 +602,7 @@ export function registerStripeWebhook(app: Express) {
               await db
                 .update(organizations)
                 .set({ status: "past_due" })
-                .where(eq(organizations.id, organization.id));
+                .where(and(eq(organizations.id, organization.id), eq(organizations.status, "active")));
               // Keep operator access active during Stripe's retry window.
               // Do not revoke members or expire their managed subscriptions here.
               await notifyOwner({

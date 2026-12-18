@@ -185,6 +185,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
   const coverageEnabled = canReadCoverage && ownerScope !== null && coverageRead.ready;
   const coverage = trpc.teamFlex.checkoutCoverage.useQuery({ orgId: selectedOrgId }, { enabled: coverageEnabled, retry: false, staleTime: 0 });
   const currentCoverage = coverageEnabled && coverage.isSuccess ? coverage.data : undefined;
+  const overlapTerm = currentCoverage?.sixMonth ? "six-month" : "Annual";
   const coverageMismatch = coverageEnabled && coverage.isSuccess && selectedOrgId !== currentCoverage?.orgId;
   const coverageReady = !signedInEmail || (coverageEnabled && coverage.isSuccess && coverage.fetchStatus === "idle" && !coverageMismatch);
   if (coverageEnabled && coverageReady && currentCoverage === null && recipient && recipient.id === undefined) {
@@ -361,7 +362,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         if (!active()) return;
         if (scope.current.revision !== revision || !fresh.isSuccess || JSON.stringify(fresh.data) !== JSON.stringify(currentCoverage)) {
           setAcknowledged(null);
-          toast.error("Review the current Annual coverage before checkout.");
+          toast.error("Review the current team coverage before checkout.");
           return;
         }
       }
@@ -378,7 +379,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
           || !matchesSnapshot(queryClient.getQueryState(getQueryKey(trpc.teamFlex.checkoutCoverage, { orgId: selectedOrgId }, "query")), currentCoverage)
         ))) {
         setAcknowledged(null);
-        toast.error("Review the current Annual coverage before checkout.");
+        toast.error("Review the current team coverage before checkout.");
         return;
       }
       if (!active() || scope.current.revision !== revision) return;
@@ -435,9 +436,9 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
           {identityReady && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && selectedOrg && <p className="text-sm text-gray-700">Licences will be added to {selectedOrg.name}.</p>}
           {identityReady && !!signedInEmail && ownersRead.ready && organizations.isSuccess && organizations.fetchStatus === "idle" && needsSelection && !managed.length && <div><p role="alert" className="text-sm text-red-700">The selected recipient is no longer available. There are no managed organizations to choose from.</p><Button type="button" variant="outline" onClick={() => { setAcknowledged(null); setSelection({ email: signedInEmail, id: "new" }); }}>Start a new organization order</Button></div>}
           {identityReady && !!signedInEmail && (managed.length > 1 || (managed.length === 1 && needsSelection)) && <div className="space-y-1.5"><Label htmlFor="flex-existing-organization">{t("Existing organization", "Organisation existante")}</Label><Select value={selectedOrgId ? String(selectedOrgId) : ""} onValueChange={value => { setAcknowledged(null); setSelection({ email: signedInEmail, id: Number(value) }); }}><SelectTrigger id="flex-existing-organization"><SelectValue placeholder={t("Choose the team receiving licences", "Choisissez l'équipe qui recevra les licences")} /></SelectTrigger><SelectContent>{managed.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent></Select></div>}
-          {coverageRead.failed && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={ownersRead.retry} />}
-          {coverageEnabled && (coverage.isError || coverageMismatch) && <QueryFailure label={coverage.error?.message ?? "Could not verify Annual coverage for this organization."} retry={() => { void organizations.refetch(); void coverage.refetch(); }} />}
-          {coverageEnabled && !coverageReady && !coverage.isError && !coverageMismatch && <p role="status" className="text-sm text-gray-500">Checking Annual coverage…</p>}
+          {coverageRead.failed && <QueryFailure label={coverage.error?.message ?? "Could not verify team coverage for this organization."} retry={ownersRead.retry} />}
+          {coverageEnabled && (coverage.isError || coverageMismatch) && <QueryFailure label={coverage.error?.message ?? "Could not verify team coverage for this organization."} retry={() => { void organizations.refetch(); void coverage.refetch(); }} />}
+          {coverageEnabled && !coverageReady && !coverage.isError && !coverageMismatch && <p role="status" className="text-sm text-gray-500">Checking team coverage…</p>}
         </div>
 
         <div className="space-y-1.5">
@@ -492,9 +493,9 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         </div>
 
         {coverageReady && overlap.length > 0 && <div className="space-y-2 text-sm text-gray-700">
-          <p>Courses matching the organization’s recorded Annual tier: {overlap.map(course => course.label).join(", ")}.</p>
-          <p>This does not confirm current Annual access.</p>
-          <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" checked={overlapAcknowledged} onChange={event => setAcknowledged(event.target.checked ? fingerprint : null)} />I understand these courses match the recorded Annual tier and want separate Flex licences.</label>
+          <p>Courses matching the organization’s recorded {overlapTerm} tier: {overlap.map(course => course.label).join(", ")}.</p>
+          <p>This does not confirm current {overlapTerm} access.</p>
+          <label className="flex cursor-pointer items-center gap-2"><input type="checkbox" checked={overlapAcknowledged} onChange={event => setAcknowledged(event.target.checked ? fingerprint : null)} />I understand these courses match the recorded {overlapTerm} tier and want separate Flex licences.</label>
         </div>}
         <div className="space-y-2 border-t pt-4">
           <div className="flex justify-between text-sm"><span className="text-gray-600">{t(`Subtotal (${totalLicences} licence${totalLicences === 1 ? "" : "s"})`, `Sous-total (${totalLicences} licence${totalLicences === 1 ? "" : "s"})`)}</span><span className="font-medium">{formatCAD(subtotal)}</span></div>

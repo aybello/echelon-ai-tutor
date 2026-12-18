@@ -24,6 +24,9 @@ import type { Request, Response } from "express";
 import { getTableName, type SQL } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { hiringOrders, purchases } from "../../drizzle/schema";
+import { CATALOGUE_VERSION, TEAMS_SIX_MONTH_ALL_ACCESS_CENTS } from "../../shared/pricingCatalogue";
+import { teamBandsForRegion } from "../../shared/teamPricing";
+import { buildLookupKey } from "./teamGraduatedPrice";
 import * as email from "../email";
 
 const {
@@ -792,6 +795,45 @@ describe("Stripe webhook handler — Course Pass refunds and disputes", () => {
 });
 
 describe("Stripe webhook handler — org provisioning delegation", () => {
+  it.each([
+    { status: "active", months: 6, http: 200, provision: true },
+    { status: "incomplete", months: 6, http: 200, provision: false },
+    { status: "past_due", months: 6, http: 200, provision: false },
+    { status: "active", months: 1, http: 503, provision: false },
+  ])("checks six-month metadata against a $status subscription billed every $months months", async ({ status, months, http, provision }) => {
+    const response = makeResponse();
+    mockConstructEvent.mockReturnValue({
+      id: "evt_half", type: "customer.subscription.updated", data: { object: { id: "sub_half" } },
+    });
+    mockRetrieveSubscription.mockResolvedValue({
+      id: "sub_half", customer: "cus_half", status,
+      items: { data: [{
+        id: "si_half", quantity: 10, current_period_start: 1798761600, current_period_end: 1814400000,
+        price: { id: "price_half", currency: "cad", tax_behavior: "exclusive", billing_scheme: "tiered", tiers_mode: "graduated",
+          recurring: { interval: "month", interval_count: months },
+          metadata: { list_price_cents: String(TEAMS_SIX_MONTH_ALL_ACCESS_CENTS), catalogue_version: CATALOGUE_VERSION,
+            stream_tier: "all-access", term_months: "6" },
+          lookup_key: buildLookupKey("all-access", TEAMS_SIX_MONTH_ALL_ACCESS_CENTS, CATALOGUE_VERSION, "cad", teamBandsForRegion("ontario"), 6) },
+      }] },
+      metadata: {
+        type: "org", manager_email: "manager@example.test", org_name: "Synthetic Utility",
+        subscription_province: "ontario", subscription_tier: "all-access", term_months: "6",
+      },
+    });
+    mockGetDb.mockResolvedValue({});
+    mockProvisionOrg.mockResolvedValue({ state: "completed", orgId: 42 });
+    await captureWebhookHandler()(makeRequest(), response);
+    expect(response.statusCode).toBe(http);
+    if (provision) {
+      expect(mockProvisionOrg).toHaveBeenCalledWith({}, expect.objectContaining({
+        termMonths: 6, seats: 10, tier: "all-access",
+        currentPeriodStart: new Date(1798761600000), currentPeriodEnd: new Date(1814400000000),
+      }));
+    } else {
+      expect(mockProvisionOrg).not.toHaveBeenCalled();
+    }
+  });
+
   it("delegates a live org subscription to provisionOrgFromWebhook", async () => {
     const handler = captureWebhookHandler();
     const response = makeResponse();
@@ -848,7 +890,11 @@ describe("Stripe webhook handler — org provisioning delegation", () => {
 });
 
 describe("Stripe webhook handler — invoice-before-org", () => {
-  it("returns 503 when an org invoice arrives before provisioning", async () => {
+  it.each([
+    { subscription: "sub_team_early" },
+    { parent: { subscription_details: { subscription: "sub_team_early" } } },
+    { parent: { subscription_details: { subscription: { id: "sub_team_early" } } } },
+  ])("returns 503 when an org invoice arrives before provisioning (%#)", async reference => {
     const handler = captureWebhookHandler();
     const response = makeResponse();
 
@@ -858,7 +904,7 @@ describe("Stripe webhook handler — invoice-before-org", () => {
       data: {
         object: {
           id: "in_early",
-          subscription: "sub_team_early",
+          ...reference,
           amount_paid: 872500,
           billing_reason: "subscription_create",
         },
@@ -1441,5 +1487,28 @@ describe("registered handler closing Hiring findings", () => {
       const response = makeResponse(); await handler(makeRequest(), response); expect(response.statusCode).toBe(503);
     }
     expect(store.writes).toEqual([]); expectHiringIsolation(store);
+  });
+});
+
+
+describe("organization cancellation payment-failure fence", () => {
+  it("requires active durable status in the payment-failure UPDATE predicate", async () => {
+    mockConstructEvent.mockReturnValue({ id: "evt_cancelled_late_failure", type: "invoice.payment_failed",
+      data: { object: { id: "in_old_failed", subscription: "sub_cancelled_team" } } });
+    const where = vi.fn().mockResolvedValue([{ affectedRows: 0 }]);
+    const update = vi.fn(() => ({ set: vi.fn(() => ({ where })) }));
+    const database = {
+      select: vi.fn(() => ({ from: vi.fn(() => ({ where: vi.fn(() => ({
+        limit: vi.fn().mockResolvedValue([{ id: 42, name: "Synthetic Utility", managerEmail: "owner@example.test" }]),
+      })) })) })), update,
+    };
+    mockGetDb.mockResolvedValue(database);
+    const response = makeResponse();
+    await captureWebhookHandler()(makeRequest(), response);
+    expect(response.statusCode).toBe(200);
+    expect(update).toHaveBeenCalledTimes(1);
+    const predicate = new MySqlDialect().sqlToQuery(where.mock.calls[0][0] as SQL);
+    expect(predicate.sql).toContain("`organizations`.`status`");
+    expect(predicate.params).toEqual([42, "active"]);
   });
 });

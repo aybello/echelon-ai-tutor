@@ -6,7 +6,7 @@
 import Stripe from "stripe";
 import { eq } from "drizzle-orm";
 import { getDb } from "../db";
-import { purchases, subscriptions } from "../../drizzle/schema";
+import { purchases, subscriptions, organizations } from "../../drizzle/schema";
 import { normalizeEmail } from "../_core/access";
 import { getSubscriptionPeriod } from "../stripe/subscriptionPeriod";
 import { isSubscriptionProvince, isSubscriptionTier, subscriptionProvinceForOrg, type SubscriptionTier as ST, type SubscriptionProvince as SP } from "../stripe/subscriptionProducts";
@@ -169,6 +169,12 @@ export async function runSubscriptionReconciliation(): Promise<SubscriptionRecon
       try {
         if (sub.metadata?.type === "team_hiring_addon" || sub.metadata?.hiring_type === "team_hiring_addon") {
           skipped.push(`${sub.id}: Hiring subscription handled by dedicated reconciler`);
+          continue;
+        }
+        const [organization] = await db.select({ id: organizations.id }).from(organizations)
+          .where(eq(organizations.stripeSubscriptionId, sub.id)).limit(1);
+        if (sub.metadata?.type === "org" || sub.metadata?.term_months === "6" || organization) {
+          skipped.push(`${sub.id}: organization subscription requires organization fulfilment`);
           continue;
         }
         const tierMetadata = sub.metadata?.subscription_tier;

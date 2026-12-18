@@ -30,7 +30,8 @@ describe("Texas published course identity", () => {
   it.each(["/us-texas-class-d-water", "/us-texas-class-d-water-mock", "/us-texas-class-d-water-flashcards", "/formulas-us-texas-class-d-water"])("keeps %s in Texas/US rather than Ontario or Class I", currentPath => {
     const html = renderToStaticMarkup(createElement(SiteNav, { currentPath }));
     expect(html).toContain("Texas / Class D Water");
-    expect(html).toContain('href="/us"');
+    // The US domain uses its own root as the course navigation home.
+    expect(html).toContain('aria-label="Echelon Institute home" href="/"');
     expect(html).not.toContain("Ontario</small>");
     expect(html).not.toContain("US Class I</small>");
     expect(html).not.toContain("province=BC");

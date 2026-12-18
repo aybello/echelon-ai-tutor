@@ -17,6 +17,10 @@ const partnerTypes = () => [
   {
     icon: Factory,
     title: tr("Municipal Utilities", "Services publics municipaux"),
+    link: {
+      href: "/municipal-solutions",
+      label: tr("Explore custom dashboards and automation", "Tableaux de bord et automatisation sur mesure"),
+    },
     body: tr("Assign courses to your operators, track certification progress, and ensure your team meets regulatory requirements. Bulk seat pricing available for teams of 5 or more.", "Attribuez des cours à vos opérateurs, suivez leur progression vers la certification et assurez-vous que votre équipe respecte les exigences réglementaires. Prix de groupe offerts à partir de 5 licences."),
   },
   {
@@ -205,6 +209,11 @@ export default function Partnerships() {
               <div style={{ fontSize: 32, marginBottom: 14 }}><p.icon size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#0F172A", marginBottom: 10 }}>{p.title}</div>
               <p style={{ fontSize: 13, color: "#475569", lineHeight: 1.75, margin: 0 }}>{p.body}</p>
+              {p.link && (
+                <a href={p.link.href} className="mt-3 inline-block text-sm font-semibold text-[#1757b8] underline underline-offset-4 hover:text-[#10458f]">
+                  {p.link.label}
+                </a>
+              )}
             </div>
           ))}
         </div>

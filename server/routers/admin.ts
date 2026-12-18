@@ -1057,7 +1057,7 @@ export const adminRouter = router({
           .from(teamFlexOrders)
           .where(eq(teamFlexOrders.status, "paid")),
         db.select({ email: organizations.managerEmail }).from(organizations)
-          .where(and(eq(organizations.status, "active"), eq(organizations.billingType, "stripe"), sql`${organizations.stripeSubscriptionId} IS NOT NULL`)),
+          .where(and(eq(organizations.status, "active"), inArray(organizations.billingType, ["stripe", "stripe-6m"]), sql`${organizations.stripeSubscriptionId} IS NOT NULL`)),
       ]);
       const paying = new Set(
         [...payingRows, ...subscriberRows, ...teamBuyerRows, ...payingOrganizations].map(row =>

@@ -1,7 +1,7 @@
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { formatProductPrice, PRODUCT_STUDY_PATHS } from "../shared/products";
-import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
+import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS, US_TEAM_ALIASES } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
  * Server-Side Rendering for Static Public Pages
@@ -48,6 +48,7 @@ import {
   TEAM_FLEX_FROM_CENTS,
   TEAMS_ALL_ACCESS_MIN_SEATS,
   TEAMS_ALL_ACCESS_PRICE_CENTS,
+  TEAMS_SIX_MONTH_ALL_ACCESS_CENTS,
 } from "../shared/pricingCatalogue";
 import { INDIVIDUAL_REFUND_SUMMARY, REFUND_CONTACT_EMAIL, TEAM_REFUND_SUMMARY } from "../shared/refundPolicy";
 
@@ -405,13 +406,16 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Paid passes include course-specific practice questions and study tools. Question counts, flashcards, notes and other resources vary by course. See the course page for the exact included tools and practice-exam settings.</p>
 
       <h2>Team Plans for Utilities and Municipalities</h2>
-      <p>Echelon offers two team models for utilities, municipalities, training organizations, and Indigenous water authorities. Both include named-operator accounts, a shared manager dashboard, progress reporting, and volume discounts.</p>
+      <p>Echelon offers three team plans for utilities, municipalities, training organizations, and Indigenous water authorities. All include named-operator accounts, a shared manager dashboard, progress reporting, and volume discounts.</p>
 
       <h3>Teams Flex</h3>
       <p>Each named operator gets 6 months of access to one released certification course from activation. Teams Flex is a one-time purchase with no five-seat minimum and starts at ${formatCad(TEAM_FLEX_FROM_CENTS)} per operator for Ontario OIT. It is best for a specific upcoming exam or a cohort studying different certifications.</p>
 
+      <h3>Teams 6-Month</h3>
+      <p>All four streams cost ${formatCad(TEAMS_SIX_MONTH_ALL_ACCESS_CENTS)} per operator for six months. This subscription requires at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and renews every six months until cancelled.</p>
+
       <h3>Teams Annual</h3>
-      <p>Give each named operator one annual stream plan from CA$449 per year, or All Streams for ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} per operator per year. Annual plans require at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and are best for ongoing workforce development. <a href="${SITE_URL}/teams">Review Echelon Teams</a> or contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>.</p>
+      <p>Give each named operator one annual stream plan from CA$449 per year, or All Streams for ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} per operator per year. Annual plans require at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and renew yearly until cancelled. <a href="${SITE_URL}/teams">Review Echelon Teams</a> or contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>.</p>
 
       <h3>Graduated Volume Discounts</h3>
       <p>Seats 1–9 are list price; seats 10–24 receive 10% off; seats 25–49 receive 15% off; and seats 50 or more receive 20% off. Discounts apply by seat band rather than retroactively to every seat.</p>
@@ -1067,6 +1071,8 @@ export const STATIC_PAGE_META: PageMeta[] = [
     bodyHtml: `
       <h2>Certification Preparation for Utilities and Municipalities</h2>
       <p>Echelon Teams lets managers assign course access, monitor learner activity, and support operators preparing for water and wastewater certification exams.</p>
+      <h2>Team subscriptions</h2>
+      <p>Teams 6-Month renews every six months at ${formatCad(TEAMS_SIX_MONTH_ALL_ACCESS_CENTS)} per operator for All Streams. Teams Annual renews yearly at CA$449 per operator for one stream or ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} for All Streams. Both have a five-seat minimum and graduated discounts. Prices exclude tax.</p>
       <h2>Flexible Team Access</h2>
       <p>Teams Flex gives each named operator 6 months of access to one course from activation. Combine courses in one order. Payment records include downloadable receipts and invoices.</p>
       <h2>Independent Training Platform</h2>
@@ -1087,7 +1093,7 @@ STATIC_PAGE_META.push(
 export function regionalPageMeta(meta: PageMeta, hostname?: string): PageMeta {
   const usHost = siteForHostname(hostname)?.region === "US";
   const selected = usHost && meta.path === "/" ? STATIC_PAGE_META.find(item => item.path === "/us")!
-    : usHost && ["/teams", "/partnerships"].includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
+    : usHost && US_TEAM_ALIASES.includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
   const copy = { ...selected, path: meta.path, hostname };
   if ((usHost && meta.path === "/") || meta.path === "/us") Object.assign(copy, US_DOCUMENTS.home, { h1: "Prepare for your operator exam." });
   // Public navigation is relative so the visitor remains on the chosen host.
@@ -1273,6 +1279,7 @@ Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO
 - Manitoba Exam Prep: ${SITE_URL}/canada/manitoba
 - Course Catalogue: ${SITE_URL}/#courses
 - Teams: ${SITE_URL}/teams
+- Custom Software for Municipalities: ${SITE_URL}/municipal-solutions
 - US Operator Exam Prep: ${SITE_URL}/us
 - US Courses: ${SITE_URL}/us/courses
 - US States: ${SITE_URL}/us/states

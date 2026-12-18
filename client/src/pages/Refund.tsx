@@ -54,8 +54,8 @@ export default function Refund() {
           <p>If you purchased the wrong exam type by mistake, we can transfer your purchase to the correct exam type instead of issuing a refund — just email us.</p>
         </LegalSection>
 
-        <LegalSection title="Annual Subscriptions">
-          <p>Subscriptions auto-renew annually. You may cancel at any time from your <Link href="/account"><span style={{ color: "#3B82F6", cursor: "pointer" }}>Account page</span></Link> using the "Manage Subscription" link. After cancellation:</p>
+        <LegalSection title="Subscriptions">
+          <p>Teams 6-Month subscriptions renew every six months. Annual subscriptions renew yearly. Managers can cancel from team billing in the manager dashboard. For personal subscriptions, cancel at any time from your <Link href="/account"><span style={{ color: "#3B82F6", cursor: "pointer" }}>Account page</span></Link> using the "Manage Subscription" link. After cancellation:</p>
           <ul>
             <li>Your access continues until the end of the current billing period.</li>
             <li>You will not be charged at the next renewal date.</li>

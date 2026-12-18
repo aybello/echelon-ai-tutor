@@ -1,31 +1,17 @@
-import { and, eq, sql } from "drizzle-orm";
-import { organizations, subscriptions } from "../../drizzle/schema";
+import { and, eq } from "drizzle-orm";
+import { organizations, subscriptions, stripeEventLog } from "../../drizzle/schema";
 import { sendOrgPaymentConfirmationEmail } from "../email";
 import { getOrganizationTierLabel } from "./subscriptionProducts";
-import {
-  claimStripeEvent,
-  markStripeEventCompleted,
-  markStripeEventFailed,
-  type Database,
-} from "./eventLedger";
+import { claimStripeEvent, markStripeEventCompleted, markStripeEventFailed, type Database } from "./eventLedger";
 import { getSubscriptionPeriod } from "./subscriptionPeriod";
+import { getPaidSixMonthContract, isSixMonthContract } from "./sixMonthContract";
+import { initializeOrganizationRenewalTerm } from "./renewalTerm";
 import { stripe } from "./stripe";
 
-export type InvoiceSubscriptionRoute =
-  | "organization"
-  | "organization_pending"
-  | "individual";
-
-export function classifyInvoiceSubscription(input: {
-  isOrganizationSubscription: boolean;
-  organizationExists: boolean;
-}): InvoiceSubscriptionRoute {
-  if (input.isOrganizationSubscription && !input.organizationExists) {
-    return "organization_pending";
-  }
-  if (input.isOrganizationSubscription) {
-    return "organization";
-  }
+export type InvoiceSubscriptionRoute = "organization" | "organization_pending" | "individual";
+export function classifyInvoiceSubscription(input: { isOrganizationSubscription: boolean; organizationExists: boolean }): InvoiceSubscriptionRoute {
+  if (input.isOrganizationSubscription && !input.organizationExists) return "organization_pending";
+  if (input.isOrganizationSubscription || input.organizationExists) return "organization";
   return "individual";
 }
 
@@ -33,136 +19,101 @@ export interface ProcessOrgInvoiceInput {
   stripeEventId: string;
   stripeInvoiceId: string;
   stripeSubscriptionId: string;
+  termMonths?: 6 | 12;
   amountPaid: number;
   billingReason: string | null;
   hostedInvoiceUrl: string | null;
   invoicePdfUrl: string | null;
-  organization: {
-    id: number;
-    name: string;
-    managerEmail: string;
-    tier: string;
-    province?: string;
-    seatsTotal: number;
-    status: string;
-  };
+  organization: { id: number; name: string; managerEmail: string; tier: string; province?: string; seatsTotal: number; status: string };
 }
-
 export type ProcessOrgInvoiceResult =
   | { state: "completed" | "already_completed" }
+  | { state: "ignored"; reason: string }
   | { state: "retryable_failure"; error: string };
-
 export interface ProcessOrgInvoiceDependencies {
   sendPaymentEmail: typeof sendOrgPaymentConfirmationEmail;
-  retrieveSubscription: (id: string) => Promise<{ current_period_start: number; current_period_end: number }>;
+  retrieveSubscription: (id: string) => Promise<any>;
+  retrieveInvoice?: (id: string) => Promise<any>;
 }
-
 export const productionProcessOrgInvoiceDependencies: ProcessOrgInvoiceDependencies = {
   sendPaymentEmail: sendOrgPaymentConfirmationEmail,
-  retrieveSubscription: async (id: string) => {
-    const sub = await stripe.subscriptions.retrieve(id) as any;
-    return { current_period_start: sub.current_period_start, current_period_end: sub.current_period_end };
-  },
+  retrieveSubscription: id => stripe.subscriptions.retrieve(id),
 };
 
-export async function processOrgInvoice(
-  db: Database,
-  input: ProcessOrgInvoiceInput,
-  dependencies: ProcessOrgInvoiceDependencies = productionProcessOrgInvoiceDependencies,
-): Promise<ProcessOrgInvoiceResult> {
+export async function processOrgInvoice(db: Database, input: ProcessOrgInvoiceInput,
+  dependencies: ProcessOrgInvoiceDependencies = productionProcessOrgInvoiceDependencies): Promise<ProcessOrgInvoiceResult> {
   const claim = await claimStripeEvent(db, {
-    stripeEventId: input.stripeEventId,
-    eventType: "invoice.payment_succeeded",
-    stripeObjectId: input.stripeInvoiceId,
-    orgId: input.organization.id,
+    stripeEventId: input.stripeEventId, eventType: "invoice.payment_succeeded",
+    stripeObjectId: input.stripeInvoiceId, orgId: input.organization.id,
   });
-
-  if (claim.state === "completed") {
-    return { state: "already_completed" };
-  }
-
-  if (claim.state === "busy") {
-    // Return retryable so the webhook returns 503 and Stripe retries
-    return { state: "retryable_failure", error: "Event is already being processed" };
-  }
-
+  if (claim.state === "completed") return { state: "already_completed" };
+  if (claim.state === "busy") return { state: "retryable_failure", error: "Event is already being processed" };
   const { token } = claim;
-
   try {
     let currentPeriodEnd: Date | null = null;
-    let currentPeriodStart: Date | null = null;
-
-      if (!claim.event.dbProcessed) {
-        const subData = await dependencies.retrieveSubscription(input.stripeSubscriptionId);
-        const fakeSub = { current_period_start: subData.current_period_start, current_period_end: subData.current_period_end };
-        const period = getSubscriptionPeriod(fakeSub as any);
-        currentPeriodEnd = period.currentPeriodEnd;
-        currentPeriodStart = period.currentPeriodStart;
-
-      if (!currentPeriodEnd) {
-        throw new Error(`Could not resolve currentPeriodEnd for org invoice ${input.stripeInvoiceId}`);
+    let ignored: string | null = null;
+    if (!claim.event.dbProcessed) {
+      const subData = await dependencies.retrieveSubscription(input.stripeSubscriptionId);
+      const [stored] = await db.select().from(organizations).where(eq(organizations.id, input.organization.id)).limit(1);
+      if (!stored || stored.stripeSubscriptionId !== input.stripeSubscriptionId) throw new Error("Invoice organization ownership mismatch");
+      const sixMonth = isSixMonthContract(subData, stored.billingType) || input.termMonths === 6;
+      if (sixMonth && subData.id !== input.stripeSubscriptionId) throw new Error("Six-month subscription ownership mismatch");
+      const paid = sixMonth ? await getPaidSixMonthContract(subData,
+        dependencies.retrieveInvoice ?? ((id: string) => stripe.invoices.retrieve(id)), input.stripeInvoiceId) : null;
+      if (sixMonth && !paid) {
+        await markStripeEventCompleted(db, input.stripeEventId, token);
+        return { state: "ignored", reason: "Invoice does not prove the current paid six-month contract" };
       }
-
-      await db.update(organizations)
-        .set({
-          status: "active",
-          termEnd: currentPeriodEnd,
-          ...(currentPeriodStart ? { termStart: currentPeriodStart } : {}),
-        })
-        .where(eq(organizations.id, input.organization.id));
-
-      await db.update(subscriptions)
-        .set({ status: "active", currentPeriodEnd })
-        .where(and(
-          eq(subscriptions.orgId, input.organization.id),
-          eq(subscriptions.status, "active"),
-        ));
-
-      // Mark DB work done but email still pending
-      // Use raw SQL to update within the same token guard
-      await db.execute(sql`
-        UPDATE stripe_event_log
-        SET
-          dbProcessed = true,
-          status = 'db_completed_email_pending',
-          lastError = NULL
-        WHERE stripeEventId = ${input.stripeEventId}
-          AND processingToken = ${token}
-      `);
+      const period = paid ?? getSubscriptionPeriod(subData);
+      currentPeriodEnd = period.currentPeriodEnd;
+      const { currentPeriodStart } = period;
+      if (!currentPeriodEnd) throw new Error(`Could not resolve currentPeriodEnd for org invoice ${input.stripeInvoiceId}`);
+      await db.transaction(async tx => {
+        // The claim lock prevents a reclaimed worker from committing business writes.
+        const [owned] = await tx.select().from(stripeEventLog).where(and(
+          eq(stripeEventLog.stripeEventId, input.stripeEventId), eq(stripeEventLog.processingToken, token),
+        )).limit(1).for("update");
+        if (!owned || owned.dbProcessed) throw new Error("Stripe event claim is no longer owned");
+        // Assignment, cancellation and positive writers serialize on the same row.
+        const [organization] = await tx.select().from(organizations)
+          .where(eq(organizations.id, input.organization.id)).limit(1).for("update");
+        if (!organization || organization.stripeSubscriptionId !== input.stripeSubscriptionId) throw new Error("Invoice organization ownership changed");
+        if (organization.status === "cancelled") ignored = "Organization contract is cancelled";
+        else if (organization.termEnd && organization.termEnd > currentPeriodEnd!) ignored = "Older invoice cannot move the paid term backwards";
+        if (!ignored) {
+          if (currentPeriodStart) await initializeOrganizationRenewalTerm(tx as any, organization.id, currentPeriodStart, currentPeriodEnd!);
+          const seats = paid ? (organization.termStart?.getTime() === currentPeriodStart?.getTime()
+            ? Math.max(organization.seatsTotal, paid.seats) : paid.seats) : organization.seatsTotal;
+          await tx.update(organizations).set({ status: "active", termEnd: currentPeriodEnd!,
+            ...(currentPeriodStart ? { termStart: currentPeriodStart } : {}), ...(paid ? { seatsTotal: seats, billingType: "stripe-6m" } : {}),
+          }).where(eq(organizations.id, organization.id));
+          await tx.update(subscriptions).set({ status: "active", currentPeriodEnd: currentPeriodEnd! }).where(and(
+            eq(subscriptions.orgId, organization.id), eq(subscriptions.status, "active"),
+          ));
+        }
+        await tx.update(stripeEventLog).set({ dbProcessed: true, status: "db_completed_email_pending", lastError: null })
+          .where(and(eq(stripeEventLog.stripeEventId, input.stripeEventId), eq(stripeEventLog.processingToken, token)));
+      });
     } else {
-      // DB already done on prior attempt — re-fetch period end from org row
-      const orgRow = await db.select({ termEnd: organizations.termEnd }).from(organizations).where(eq(organizations.id, input.organization.id)).limit(1);
-      currentPeriodEnd = orgRow[0]?.termEnd ?? null;
+      const [organization] = await db.select().from(organizations).where(eq(organizations.id, input.organization.id)).limit(1);
+      currentPeriodEnd = organization?.termEnd ?? null;
+      if (organization?.status === "cancelled") ignored = "Organization contract is cancelled";
     }
-
-    if (!currentPeriodEnd) {
-      throw new Error("Could not resolve period end for payment email");
+    if (ignored) {
+      await markStripeEventCompleted(db, input.stripeEventId, token);
+      return { state: "ignored", reason: ignored };
     }
-
-    // Determine email language from billing_reason
-    const billingReason = input.billingReason ?? "";
-    const amountFormatted = `CA$${(input.amountPaid / 100).toFixed(2)}`;
-
+    if (!currentPeriodEnd) throw new Error("Could not resolve period end for payment email");
     await dependencies.sendPaymentEmail({
-      managerEmail: input.organization.managerEmail,
-      orgName: input.organization.name,
-      seats: input.organization.seatsTotal,
-      tierLabel: getOrganizationTierLabel(input.organization.tier, input.organization.province),
-      amountFormatted,
-      periodEnd: currentPeriodEnd,
-      hostedInvoiceUrl: input.hostedInvoiceUrl,
-      invoicePdfUrl: input.invoicePdfUrl,
-      billingReason,
+      managerEmail: input.organization.managerEmail, orgName: input.organization.name, seats: input.organization.seatsTotal,
+      tierLabel: getOrganizationTierLabel(input.organization.tier, input.organization.province) + (input.termMonths === 6 ? " · billed every 6 months" : ""),
+      amountFormatted: `CA$${(input.amountPaid / 100).toFixed(2)}`, periodEnd: currentPeriodEnd,
+      hostedInvoiceUrl: input.hostedInvoiceUrl, invoicePdfUrl: input.invoicePdfUrl, billingReason: input.billingReason ?? "",
     });
-
     await markStripeEventCompleted(db, input.stripeEventId, token);
     return { state: "completed" };
-
   } catch (error) {
     await markStripeEventFailed(db, input.stripeEventId, token, error);
-    return {
-      state: "retryable_failure",
-      error: error instanceof Error ? error.message : String(error),
-    };
+    return { state: "retryable_failure", error: error instanceof Error ? error.message : String(error) };
   }
 }

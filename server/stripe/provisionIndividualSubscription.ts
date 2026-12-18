@@ -1,7 +1,7 @@
 import { notifyOwner } from "../_core/notification";
 import { trackEvent } from "../analytics";
 import { and, eq } from "drizzle-orm";
-import { stripeEventLog, subscriptions } from "../../drizzle/schema";
+import { stripeEventLog, subscriptions, organizations } from "../../drizzle/schema";
 import { normalizeEmail } from "../_core/access";
 import { sendSubscriptionConfirmationEmail } from "../email";
 import { stripe } from "./stripe";
@@ -90,6 +90,9 @@ export async function provisionIndividualSubscription(
           .where(owned)
           .for("update");
         if (!owner) throw new Error("Subscription event claim lost");
+        const [organization] = await tx.select({ id: organizations.id }).from(organizations)
+          .where(eq(organizations.stripeSubscriptionId, sub.id)).limit(1).for("update");
+        if (organization || sub.metadata?.type === "org") throw new Error("Organization subscriptions cannot become individual access");
         const values = {
           email,
           tier,

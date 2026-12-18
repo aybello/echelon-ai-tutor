@@ -3,11 +3,11 @@ import { getTableName } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { organizations, organizationMembers, organizationTermUsage, subscriptions, purchases, teamFlexLicences } from "../../drizzle/schema";
 
-const state = vi.hoisted(() => ({ db: null as any, send: vi.fn(), otp: vi.fn(), portal: vi.fn(), updateStripe: vi.fn(), session: vi.fn(), clearSession: vi.fn(), token: vi.fn() }));
+const state = vi.hoisted(() => ({ db: null as any, send: vi.fn(), otp: vi.fn(), portal: vi.fn(), retrieveStripe: vi.fn(), updateStripe: vi.fn(), session: vi.fn(), clearSession: vi.fn(), token: vi.fn() }));
 vi.mock("../db", () => ({ getDb: async () => state.db }));
 vi.mock("../email", () => ({ sendTeamEnrollmentEmail: state.send, sendOperatorStudyReminderEmail: state.send, sendOtpEmail: state.otp }));
 vi.mock("../analytics", () => ({ trackEvent: vi.fn(), hashAnalyticsAnonymousId: vi.fn() }));
-vi.mock("../stripe/stripe", () => ({ stripe: { billingPortal: { sessions: { create: state.portal } }, subscriptions: { update: state.updateStripe } } }));
+vi.mock("../stripe/stripe", () => ({ stripe: { billingPortal: { sessions: { create: state.portal } }, subscriptions: { retrieve: state.retrieveStripe, update: state.updateStripe } } }));
 vi.mock("../_core/emailSession", () => ({ issueVerifiedEmailSessionCookie: state.session, clearVerifiedEmailSessionCookie: state.clearSession }));
 vi.mock("../_core/subscriptionToken", () => ({ issueSubscriptionToken: state.token }));
 // Claim concurrency is covered by emailOtp.test.ts; this suite exercises live entitlement rechecks.
@@ -44,6 +44,7 @@ function organization(overrides = {}) {
 /** Fully mocked Drizzle builder. Evaluates predicates on JS rows, not a SQL engine. */
 function mockedDatabase() {
   const dialect = new MySqlDialect();
+  let transactionDepth = 0;
   function matches(condition: any, tables: Record<string, any>) {
     if (!condition) return true;
     const { sql, params } = dialect.sqlToQuery(condition);
@@ -64,20 +65,28 @@ function mockedDatabase() {
   }
   const db: any = {
     execute: vi.fn(async () => []),
+    lock: vi.fn((table: any, mode: string) => {
+      if (!transactionDepth || table !== organizations || mode !== "update") throw new Error("Expected a transaction-scoped organization FOR UPDATE lock");
+    }),
     select: (projection?: any) => ({ from: (table: any) => {
-      const name = getTableName(table); let joined: any; let condition: any;
+      const name = getTableName(table); let joined: any; let condition: any; let limit: number | undefined;
       const result = () => {
         const source: Record<string, any>[] = rows(table).flatMap(row => joined ? rows(joined).filter(other => row.orgId === other.id).map(other => ({ [name]: row, [getTableName(joined)]: other })) : [{ [name]: row }]);
         const filtered = source.filter(tables => matches(condition, tables));
         if (projection?.usageCount || projection?.cnt) return [{ usageCount: filtered.length, cnt: filtered.length }];
-        return filtered.map(tables => !projection ? { ...tables[name] } : Object.fromEntries(Object.entries(projection).map(([key, column]: [string, any]) => {
+        const selected = filtered.map(tables => !projection ? { ...tables[name] } : Object.fromEntries(Object.entries(projection).map(([key, column]: [string, any]) => {
           if (column === organizations) return [key, { ...tables.organizations }];
           const columnTable = column?.table ? getTableName(column.table) : name;
           return [key, tables[columnTable]?.[column?.name]];
         })));
+        return limit === undefined ? selected : selected.slice(0, limit);
       };
       const query: any = { innerJoin: (t: any) => { joined = t; return query; }, where: (c: any) => { condition = c; return query; },
-        limit: (n: number) => Promise.resolve(result().slice(0, n)), orderBy: () => query, groupBy: () => query,
+        limit: (n: number) => { limit = n; return query; }, orderBy: () => query, groupBy: () => query,
+        for: (mode: string) => {
+          if (limit !== 1) throw new Error("Expected limit(1) before the organization lock");
+          db.lock(table, mode); return query;
+        },
         then: (resolve: any, reject: any) => Promise.resolve().then(result).then(resolve, reject) };
       return query;
     } }),
@@ -87,7 +96,12 @@ function mockedDatabase() {
       for (const row of rows(table)) if (matches(condition, { [getTableName(table)]: row })) Object.assign(row, values);
       return [{ affectedRows: 1 }];
     } }) }),
-    transaction: async (run: any) => { const before = structuredClone(data); try { return await run(db); } catch (error) { data = before; throw error; } },
+    transaction: vi.fn(async (run: any) => {
+      const before = structuredClone(data); transactionDepth++;
+      try { return await run(db); }
+      catch (error) { data = before; throw error; }
+      finally { transactionDepth--; }
+    }),
   };
   return db;
 }
@@ -98,6 +112,7 @@ beforeEach(() => {
   for (const table of [organizations, organizationMembers, organizationTermUsage, subscriptions, purchases, teamFlexLicences]) data.set(getTableName(table), []);
   state.db = mockedDatabase(); organization();
   for (const mock of [state.send, state.otp, state.portal, state.updateStripe, state.session, state.clearSession, state.token]) mock.mockReset().mockResolvedValue(undefined);
+  state.retrieveStripe.mockReset().mockResolvedValue({ items: { data: [{ id: "si_synthetic", quantity: 10 }] } });
 });
 afterEach(() => { vi.useRealTimers(); state.db = null; });
 
@@ -204,7 +219,48 @@ describe("owner-only delegation, billing and the shared Annual ledger", () => {
     expect(await billing.createBillingPortalSession({ scope: "team", orgId: 1 })).toEqual({ url: "https://billing.example.test" });
     expect(state.portal).toHaveBeenCalledWith(expect.objectContaining({ customer: "cus_synthetic" }));
     expect(await billing.updateTeamSeats({ orgId: 1, seats: 10 })).toMatchObject({ success: true, seats: 10, unchanged: true });
+    expect(state.db.transaction).toHaveBeenCalledTimes(1);
+    expect(state.db.lock).toHaveBeenCalledWith(organizations, "update");
+    expect(state.retrieveStripe).toHaveBeenCalledTimes(1);
+    expect(state.retrieveStripe).toHaveBeenCalledWith("sub_synthetic");
     expect(state.updateStripe).not.toHaveBeenCalled();
+  });
+  describe("primary-owner billing with a stale DB quantity of 10 and live quantity of 20", () => {
+    beforeEach(() => {
+      state.retrieveStripe.mockResolvedValue({ items: { data: [{ id: "si_synthetic", quantity: 20 }] } });
+    });
+    function expectLiveRead() {
+      expect(state.db.transaction).toHaveBeenCalledTimes(1);
+      expect(state.db.lock).toHaveBeenCalledTimes(1);
+      expect(state.db.lock).toHaveBeenCalledWith(organizations, "update");
+      expect(state.retrieveStripe).toHaveBeenCalledTimes(1);
+      expect(state.retrieveStripe).toHaveBeenCalledWith("sub_synthetic");
+      expect(state.db.lock.mock.invocationCallOrder[0]).toBeLessThan(state.retrieveStripe.mock.invocationCallOrder[0]);
+    }
+    it.each([15, 10])("blocks requested %i without a Stripe write or ledger mutation", async seats => {
+      const before = snapshot();
+      await expect(stripeRouter.createCaller(ctx()).updateTeamSeats({ orgId: 1, seats })).rejects.toThrow("Seat reductions take effect at renewal");
+      expectLiveRead();
+      expect(state.updateStripe).not.toHaveBeenCalled();
+      expect(snapshot()).toEqual(before);
+    });
+    it("treats requested 20 as unchanged without lowering Stripe or the stored ledger", async () => {
+      const before = snapshot();
+      await expect(stripeRouter.createCaller(ctx()).updateTeamSeats({ orgId: 1, seats: 20 })).resolves.toEqual({ success: true, seats: 20, unchanged: true });
+      expectLiveRead();
+      expect(state.updateStripe).not.toHaveBeenCalled();
+      expect(snapshot()).toEqual(before);
+    });
+    it("permits requested 25 only as a prorated increase without rewriting the ledger", async () => {
+      const before = snapshot();
+      await expect(stripeRouter.createCaller(ctx()).updateTeamSeats({ orgId: 1, seats: 25 })).resolves.toEqual({ success: true, seats: 25 });
+      expectLiveRead();
+      expect(state.updateStripe).toHaveBeenCalledTimes(1);
+      expect(state.updateStripe).toHaveBeenCalledWith("sub_synthetic", {
+        items: [{ id: "si_synthetic", quantity: 25 }], proration_behavior: "create_prorations",
+      });
+      expect(snapshot()).toEqual(before);
+    });
   });
   it.each(["operator", "manager", "delegated_manager"])("rejects unsafe existing %s membership without mutation", async role => {
     member(delegate, { role, status: "revoked", courseKey: "class1-water" }); const before = snapshot();
@@ -243,7 +299,7 @@ describe("owner-only delegation, billing and the shared Annual ledger", () => {
     const billing = stripeRouter.createCaller(ctx(email));
     await expect(billing.createBillingPortalSession({ scope: "team", orgId: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(billing.updateTeamSeats({ orgId: 1, seats: 15 })).rejects.toMatchObject({ code: "FORBIDDEN" });
-    expect(state.portal).not.toHaveBeenCalled(); expect(state.updateStripe).not.toHaveBeenCalled(); expect(snapshot()).toEqual(before);
+    expect(state.portal).not.toHaveBeenCalled(); expect(state.retrieveStripe).not.toHaveBeenCalled(); expect(state.updateStripe).not.toHaveBeenCalled(); expect(snapshot()).toEqual(before);
   });
   it("owner and multiple delegates assign from exactly the same named ten-operator ledger", async () => {
     member(); member("second@example.test");
