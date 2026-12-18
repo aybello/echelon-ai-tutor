@@ -1,6 +1,6 @@
 # Echelon Institute — Business Vision & Strategy
 
-> **Maintenance note:** This file is the persistent memory anchor for the Echelon project. It must be updated at the end of every session where meaningful work was done. When context is compacted across sessions, re-read this file first.
+> **Historical strategy and planning notes.** The figures, offers and target dates below reflect earlier planning. For current work, start with the [project guide](docs/project/README.md), [vision](docs/project/VISION.md) and [decisions](docs/project/DECISIONS.md). Keep the original notes here for context.
 
 ---
 

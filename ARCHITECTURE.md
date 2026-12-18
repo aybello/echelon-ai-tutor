@@ -3,17 +3,11 @@
 > **Read this file before building any feature.**
 > Update it whenever you add something reusable.
 
-## GitHub Sync
+## Working across branches
 
-This project is mirrored to **https://github.com/aybello/echelon-ai-tutor**.
+Use the [project guide](docs/project/README.md) and [repository instructions](AGENTS.md) when coordinating changes in [aybello/echelon-ai-tutor](https://github.com/aybello/echelon-ai-tutor). Check related pull requests and their base branches before editing. Share work on the intended feature branch when authorized. Manus handles deployment separately.
 
-After every session where changes are made, push to GitHub as the final step:
-
-```bash
-git push github main
-```
-
-The `github` remote is already configured. This keeps the repo in sync so the other Manus account can pull the latest changes.
+This reference spans several releases. Check current code and the [decision record](docs/project/DECISIONS.md) before relying on older examples of access, pricing or page design.
 
 ---
 
