@@ -181,6 +181,17 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
         await dialog.getByLabel("Contact name").fill("Synthetic manager");
         await dialog.getByLabel("Work email").fill("manager@echelon.test");
         await dialog.getByRole("checkbox").check();
+        for (const id of ["inquiry-organization", "inquiry-region", "inquiry-contact-name", "inquiry-work-email", "callback-phone", "callback-time", "inquiry-requirements"]) {
+          const field = dialog.locator(`#${id}`);
+          await field.focus();
+          const clearance = await field.evaluate(control => {
+            const label = document.querySelector(`label[for="${control.id}"]`)!;
+            const gap = control.getBoundingClientRect().top - label.getBoundingClientRect().bottom;
+            const style = getComputedStyle(control);
+            return gap - parseFloat(style.outlineWidth) - parseFloat(style.outlineOffset);
+          });
+          expect(clearance, `Focus ring must clear the ${id} label`).toBeGreaterThanOrEqual(2);
+        }
         await dialog.getByLabel("Phone for a callback", { exact: true }).fill("4165550100");
         await dialog.getByLabel("Preferred callback time and time zone (optional)").fill("Monday Eastern");
         await dialog.getByRole("checkbox").uncheck();

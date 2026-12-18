@@ -406,13 +406,13 @@ export default function Teams() {
                 </div>
               )}
             </div> :
-            <form className="mt-4 space-y-3" onSubmit={event => {event.preventDefault();requestInquiry();}}>
+            <form className="space-y-4" onSubmit={event => {event.preventDefault();requestInquiry();}}>
               <div><Label htmlFor="inquiry-organization">{t("Organization", "Organisation")}</Label><Input id="inquiry-organization" required maxLength={200} value={organizationName} onChange={e=>setOrganizationName(e.target.value)} /></div>
               <div>
                 <Label htmlFor="inquiry-region">{t("Province or region", "Province ou région")}</Label>
                 <Select value={region} disabled={sendInquiry.isPending} onValueChange={value => { if (isCanadianTeamRegion(value)) setRegion(value); }}>
-                  <SelectTrigger id="inquiry-region" className="mt-2"><SelectValue /></SelectTrigger>
-                  <SelectContent>{CANADIAN_TEAM_REGION_VALUES.map(teamRegion => <SelectItem key={teamRegion} value={teamRegion}>{frLabel(TEAM_REGION_LABELS[teamRegion])}</SelectItem>)}</SelectContent>
+                  <SelectTrigger id="inquiry-region" className="w-full"><SelectValue /></SelectTrigger>
+                  <SelectContent className="z-[203]">{CANADIAN_TEAM_REGION_VALUES.map(teamRegion => <SelectItem key={teamRegion} value={teamRegion}>{frLabel(TEAM_REGION_LABELS[teamRegion])}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
               <div><Label htmlFor="inquiry-contact-name">{t("Contact name", "Personne-ressource")}</Label><Input id="inquiry-contact-name" required maxLength={100} value={contactName} onChange={e=>setContactName(e.target.value)} /></div>
@@ -420,7 +420,7 @@ export default function Teams() {
               <div>
                 <Label htmlFor="callback-phone">{t("Phone for a callback", "Téléphone pour un rappel")}</Label>
                 <Input id="callback-phone" type="tel" autoComplete="tel" disabled={!callbackRequested} required={callbackRequested} maxLength={32} value={callbackPhone} onChange={e=>setCallbackPhone(e.target.value)} />
-                {!callbackRequested && <p className="mt-1 text-xs text-slate-500">{t("If you would like a callback, check the box below to enter your number.", "Pour demander un rappel, cochez la case ci-dessous avant de saisir votre numéro.")}</p>}
+                {!callbackRequested && <p className="mt-2 text-xs text-slate-500">{t("If you would like a callback, check the box below to enter your number.", "Pour demander un rappel, cochez la case ci-dessous avant de saisir votre numéro.")}</p>}
               </div>
               <label className="flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" checked={callbackRequested} onChange={e => {
                 const checked = e.target.checked;
