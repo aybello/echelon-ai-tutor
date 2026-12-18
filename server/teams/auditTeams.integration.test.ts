@@ -15,7 +15,7 @@ const external = vi.hoisted(() => {
   const checkoutRun = Date.now();
   return { portal: vi.fn().mockResolvedValue({ url: "https://billing.example.test" }), update: vi.fn().mockResolvedValue({}), checkout: vi.fn().mockImplementation(async () => ({ id: `cs_audit_${checkoutRun}_${++checkoutSequence}`, url: "https://checkout.example.test" })) };
 });
-vi.mock("../stripe/stripe", () => ({ stripe: { billingPortal: { sessions: { create: external.portal } }, subscriptions: { retrieve: vi.fn().mockResolvedValue({ items: { data: [{ id: "si_audit" }] } }), update: external.update }, checkout: { sessions: { create: external.checkout } } } }));
+vi.mock("../stripe/stripe", () => ({ stripe: { billingPortal: { sessions: { create: external.portal } }, subscriptions: { retrieve: vi.fn().mockResolvedValue({ items: { data: [{ id: "si_audit", quantity: 5 }] } }), update: external.update }, checkout: { sessions: { create: external.checkout } } } }));
 vi.mock("../email", () => ({ sendTeamEnrollmentEmail: vi.fn(), sendWelcomeOnboardingEmail: vi.fn(), sendConfirmationEmail: vi.fn(), sendOperatorStudyReminderEmail: vi.fn(), sendCoursePassInvitationEmail: vi.fn() }));
 vi.mock("../analytics", () => ({ trackEvent: vi.fn().mockResolvedValue(undefined) }));
 vi.mock("../_core/notification", () => ({ notifyOwner: vi.fn() }));
