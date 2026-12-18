@@ -19,10 +19,20 @@ export function createPumpVoluteGeometry(): BufferGeometry {
     }
     return (low + high) / 2;
   };
-  const vertex = (x: number, outer: boolean, side: number, t: number) => {
+  // Each cross-section has the same port boundary for all 64 segments. Solve
+  // it once per wall, not again for each repeated triangle vertex.
+  const boundaries = new Map(xs.map(x => {
     const halfSpan = Math.sqrt(Math.max(0, port.radius ** 2 - (x - port.x) ** 2));
-    const start = side === 0 ? 0 : angleAtZ(port.z + halfSpan, outer);
-    const end = side === 0 ? angleAtZ(port.z - halfSpan, outer) : Math.PI * 2;
+    const wall = (outer: boolean) => ({
+      start: angleAtZ(port.z + halfSpan, outer),
+      end: angleAtZ(port.z - halfSpan, outer),
+    });
+    return [x, { inner: wall(false), outer: wall(true) }] as const;
+  }));
+  const vertex = (x: number, outer: boolean, side: number, t: number) => {
+    const boundary = boundaries.get(x)![outer ? "outer" : "inner"];
+    const start = side === 0 ? 0 : boundary.start;
+    const end = side === 0 ? boundary.end : Math.PI * 2;
     const angle = start + (end - start) * t, r = radius(angle, outer);
     return new Vector3(x, -0.1 + r * Math.sin(angle), -r * Math.cos(angle));
   };

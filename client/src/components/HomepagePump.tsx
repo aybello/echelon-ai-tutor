@@ -19,7 +19,9 @@ import { Link } from "wouter";
 import { useT } from "@/lib/siteLanguage";
 import { supportsWebGL2 } from "@/lib/webglSupport";
 
-const PumpScene = lazy(() => import("./HomepagePumpScene"));
+let scenePromise: Promise<typeof import("./HomepagePumpScene")> | undefined;
+const loadPumpScene = () => (scenePromise ??= import("./HomepagePumpScene"));
+const PumpScene = lazy(loadPumpScene);
 
 // A failed WebGL driver or chunk should affect only the optional 3D layer.
 class SceneBoundary extends Component<
@@ -44,6 +46,11 @@ function usePumpMotion(active: boolean) {
   const [load, setLoad] = useState(false);
   const [unsupported, setUnsupported] = useState(false);
   const [paused, setPaused] = useState(true);
+  // Download while the homepage is opening, including on phones where the pump
+  // starts below the fold. The observer still gates the actual WebGL renderer.
+  useEffect(() => {
+    if (active) void loadPumpScene().catch(() => { /* SceneBoundary owns visible failure. */ });
+  }, [active]);
   useEffect(() => {
     const target = stage.current;
     if (!target) return;
@@ -63,8 +70,8 @@ function usePumpMotion(active: boolean) {
     };
   }, []);
 
-  // Load as soon as the active preview is visible. The drawing is a genuine
-  // compatibility fallback, not a different first frame of the 3D experience.
+  // Create the renderer only for the visible active preview. Its module can
+  // already be ready; the drawing remains a genuine compatibility fallback.
   useEffect(() => {
     if (!active || !inView || load || unsupported) return;
     if (supportsWebGL2()) setLoad(true);
