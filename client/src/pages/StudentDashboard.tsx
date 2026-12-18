@@ -8,7 +8,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useLocation, useSearch } from "wouter";
-import { signInHref } from "@shared/funnelNavigation";
+import { dashboardExamResult, signInHref } from "@shared/funnelNavigation";
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
 import { withUSStudyContext } from "@shared/usStudyContext";
@@ -126,11 +126,13 @@ export default function StudentDashboard() {
   const { logout: handleDashboardLogout, isPending: logoutPending } = useLogout();
   const utils = trpc.useUtils();
   const dashboardSearch = useSearch();
-  const requestedCourse = new URLSearchParams(dashboardSearch).get("course");
+  const dashboardParams = new URLSearchParams(dashboardSearch);
+  const requestedCourse = dashboardParams.get("course");
+  const requestedResult = dashboardExamResult(dashboardParams);
   const selectedCourseKey = requestedCourse ? resolveCourseKey(requestedCourse)?.courseKey : undefined;
   const dashboardDestination = `/dashboard${dashboardSearch ? `?${dashboardSearch}` : ""}`;
 
-  const [dashboardView, setDashboardView] = useState<"study" | "progress">("study");
+  const [dashboardView, setDashboardView] = useState<"study" | "progress">(requestedResult ? "progress" : "study");
   const [otpEmail, setOtpEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [otpStep, setOtpStep] = useState<"email" | "code">("email");
@@ -140,15 +142,13 @@ export default function StudentDashboard() {
   // FIX 8: Inline exam date picker state
   const [inlineExamDate, setInlineExamDate] = useState("");
   const [inlineDateSaving, setInlineDateSaving] = useState(false);
-  const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed">("passed");
-  const [outcomeDate, setOutcomeDate] = useState("");
+  const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed">(requestedResult ?? "passed");
+  const [editedOutcomeDate, setEditedOutcomeDate] = useState<string>();
   const [outcomeSaved, setOutcomeSaved] = useState(false);
   const [editingOutcome, setEditingOutcome] = useState(false);
   const [prepRating, setPrepRating] = useState<number | undefined>();
   const [outcomeComment, setOutcomeComment] = useState("");
   const [, navigate] = useLocation();
-  // The after-exam email links here with ?course=…&examResult=passed|failed.
-  const requestedResult = new URLSearchParams(dashboardSearch).get("examResult");
   const setExamDateMutation = trpc.examDate.set.useMutation({
     onSuccess: () => {
       setInlineDateSaving(false);
@@ -168,6 +168,7 @@ export default function StudentDashboard() {
   // Determine if the user is authenticated via either OAuth or email OTP
   const emailSession = dashboardMe.data?.email ?? null;
   const hasAccess = isAuthenticated || !!emailSession;
+  const authResolved = !authLoading && !dashboardMe.isLoading;
   const displayName = user?.name?.split(" ")[0] ?? emailSession?.split("@")[0] ?? "Operator";
 
   const handleSendOtp = async () => {
@@ -217,17 +218,40 @@ export default function StudentDashboard() {
     },
   });
   const pendingExamResult = trpc.dashboard.pendingExamResult.useQuery(undefined, { enabled: hasAccess, retry: false });
+  const pendingDate = pendingExamResult.data?.courseKey === outcomeCourseKey ? pendingExamResult.data.examDate : undefined;
+  // Older bookings fall outside the dashboard prompt window. Look up only a
+  // result link's exact course, using the same verified identity as the server.
+  const learnerEmail = (isAuthenticated ? user?.email : emailSession)?.trim().toLowerCase();
+  const needsBooking = Boolean(authResolved && learnerEmail && requestedResult && selectedCourseKey
+    && !pendingExamResult.isLoading && !pendingDate);
+  const booking = trpc.examDate.get.useQuery(
+    { email: learnerEmail ?? "", productKey: selectedCourseKey ?? "" },
+    { enabled: needsBooking, retry: false },
+  );
+  const bookedDate = needsBooking && !booking.isError && booking.data?.productKey === outcomeCourseKey
+    ? booking.data.examDate.slice(0, 10)
+    : undefined;
+  const today = new Date().toISOString().slice(0, 10);
+  const savedDate = pendingDate ?? bookedDate;
+  // An empty string is an intentional edit. A late response must not replace it.
+  const outcomeDate = editedOutcomeDate ?? (savedDate && savedDate < today ? savedDate : "");
+  const canSaveResult = Boolean(outcomeDate && outcomeDate <= today && !reportExamOutcome.isPending);
   useEffect(() => {
-    if (requestedResult !== "passed" && requestedResult !== "failed") return;
-    setOutcomeResult(requestedResult);
-    setEditingOutcome(true);
+    // A second course's prompt can open on the same dashboard without a remount.
+    setEditedOutcomeDate(undefined);
+    setPrepRating(undefined);
+    setOutcomeComment("");
+    setOutcomeSaved(false);
+    setEditingOutcome(Boolean(requestedResult));
+    setOutcomeResult(requestedResult ?? "passed");
+  }, [learnerEmail, outcomeCourseKey, requestedResult]);
+  useEffect(() => {
+    // The email opens an editable form. Only the Save Result button submits it.
+    if (!requestedResult || !authResolved || !hasAccess) return;
     setDashboardView("progress");
-    window.setTimeout(() => document.getElementById("exam-result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
-  }, [requestedResult]);
-  useEffect(() => {
-    // Fill the exam date from the saved date the follow-up refers to.
-    if (!outcomeDate && pendingExamResult.data && pendingExamResult.data.courseKey === outcomeCourseKey) setOutcomeDate(pendingExamResult.data.examDate);
-  }, [pendingExamResult.data, outcomeCourseKey, outcomeDate]);
+    const timer = window.setTimeout(() => document.getElementById("exam-result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    return () => window.clearTimeout(timer);
+  }, [requestedResult, selectedCourseKey, authResolved, hasAccess]);
   const openExamResult = (courseKey: string, result: "passed" | "failed") =>
     navigate(`/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}`);
   const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
@@ -318,7 +342,6 @@ export default function StudentDashboard() {
   }, [difficultyBreakdown.data]);
 
   /* ── Auth gate — MUST be before any early return to respect Rules of Hooks ── */
-  const authResolved = !authLoading && !dashboardMe.isLoading;
   useEffect(() => {
     if (authResolved && !hasAccess) {
       window.location.replace(signInHref(dashboardDestination));
@@ -666,7 +689,7 @@ export default function StudentDashboard() {
               </label>
               <label style={{ color: "#475569", fontSize: 11, fontWeight: 700 }}>
                 {tr("Official exam date", "Date de l’examen officiel")}
-                <input type="date" max={new Date().toISOString().slice(0, 10)} value={outcomeDate} onChange={event => setOutcomeDate(event.target.value)} style={{ display: "block", marginTop: 4, padding: "8px 10px", border: "1px solid #CBD5E1", borderRadius: 8 }} />
+                <input type="date" max={today} value={outcomeDate} onChange={event => setEditedOutcomeDate(event.target.value)} style={{ display: "block", marginTop: 4, padding: "8px 10px", border: "1px solid #CBD5E1", borderRadius: 8 }} />
               </label>
               <label style={{ color: "#475569", fontSize: 11, fontWeight: 700 }}>
                 {tr("How well did Echelon prepare you? (optional)", "Echelon vous a-t-il bien préparé? (facultatif)")}
@@ -685,7 +708,7 @@ export default function StudentDashboard() {
               </label>}
               <button
                 type="button"
-                disabled={!outcomeDate || reportExamOutcome.isPending}
+                disabled={!canSaveResult}
                 onClick={() => reportExamOutcome.mutate({
                   courseKey: outcomeCourseKey,
                   result: outcomeResult,
@@ -693,7 +716,7 @@ export default function StudentDashboard() {
                   prepRating,
                   comment: prepRating !== undefined && outcomeComment.trim() ? outcomeComment.trim() : undefined,
                 })}
-                style={{ padding: "9px 14px", border: 0, borderRadius: 8, background: outcomeDate ? "#0F766E" : "#CBD5E1", color: "#fff", fontSize: 12, fontWeight: 800, cursor: outcomeDate ? "pointer" : "not-allowed" }}
+                style={{ padding: "9px 14px", border: 0, borderRadius: 8, background: canSaveResult ? "#0F766E" : "#CBD5E1", color: "#fff", fontSize: 12, fontWeight: 800, cursor: canSaveResult ? "pointer" : "not-allowed" }}
               >
                 {reportExamOutcome.isPending ? tr("Saving…", "Enregistrement…") : tr("Save Result", "Enregistrer le résultat")}
               </button>

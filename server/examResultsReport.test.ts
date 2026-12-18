@@ -1,5 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { parseFeedbackComment, summarizeExamResults, type ReportOutcome } from "./examResultsReport";
+import { createRequire } from "node:module";
+import { drizzle } from "drizzle-orm/mysql-proxy";
+import { describe, expect, it, vi } from "vitest";
+import { getDb } from "./db";
+import { examEmailWorkKey } from "./examFollowupLedger";
+import { parseFeedbackComment, readExamResultsReport, summarizeExamResults, type ReportOutcome } from "./examResultsReport";
+
+vi.mock("./db", () => ({ getDb: vi.fn() }));
 
 const day = (d: number) => new Date(Date.UTC(2026, 11, d, 12));
 const outcome = (email: string, courseKey: string, result: ReportOutcome["result"], recordedAt: Date, extra: Partial<ReportOutcome> = {}): ReportOutcome =>
@@ -28,14 +34,73 @@ describe("exam results report", () => {
     const report = summarizeExamResults({
       outcomes: [outcome("a@x.test", "class1-water", "passed", day(9))],
       examDates: [
-        { email: "a@x.test", productKey: "class1-water", examDate: day(5), remindersSent: "[30,14,7,1,-1]" },
-        { email: "b@x.test", productKey: "class1-water", examDate: day(2), remindersSent: "[1,-1,-7]" },
-        { email: "c@x.test", productKey: "oit", examDate: day(1), remindersSent: "[7,1]" },
-        { email: "d@x.test", productKey: "oit", examDate: day(1), remindersSent: "broken" },
+        { email: "a@x.test", productKey: "class1-water", examDate: day(5) },
+        { email: "b@x.test", productKey: "class1-water", examDate: day(2) },
+        { email: "c@x.test", productKey: "oit", examDate: day(1) },
+        { email: "d@x.test", productKey: "oit", examDate: day(1) },
       ],
+      completedFollowupKeys: new Set([
+        examEmailWorkKey("a@x.test", "class1-water", day(5), -1),
+        examEmailWorkKey("b@x.test", "class1-water", day(2), -1),
+        examEmailWorkKey("b@x.test", "class1-water", day(2), -7),
+      ]),
       feedback: [],
     });
     expect(report.followUp).toEqual({ pastExamDates: 4, firstEmailsSent: 2, remindersSent: 1, answered: 1, responseRate: 50 });
+  });
+
+  it("counts a single catch-up request once across course aliases and ignores other dates and courses", () => {
+    const report = summarizeExamResults({
+      outcomes: [outcome("a@x.test", "class1-water", "passed", day(9))],
+      examDates: [
+        { email: " A@x.test ", productKey: " CLASS1 ", examDate: day(1) },
+        { email: "a@x.test", productKey: "class1-water", examDate: day(1) },
+      ],
+      completedFollowupKeys: new Set([
+        examEmailWorkKey("a@x.test", "class1-water", day(1), -7),
+        examEmailWorkKey("a@x.test", "class1-water", day(2), -1),
+        examEmailWorkKey("a@x.test", "class1-ww", day(1), -1),
+      ]),
+      feedback: [],
+    });
+    expect(report.followUp).toMatchObject({ firstEmailsSent: 1, remindersSent: 0, answered: 1, responseRate: 100 });
+  });
+
+  it("reads only completed sends even when both missed windows were retired or a history write was interrupted", async () => {
+    // Execute the real Drizzle predicates against an isolated, in-memory database.
+    const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
+    const sqlite = new DatabaseSync(":memory:");
+    try {
+      sqlite.exec(`
+        CREATE TABLE exam_dates (email TEXT, productKey TEXT, examDate TEXT, remindersSent TEXT);
+        CREATE TABLE exam_outcomes (memberEmail TEXT, courseKey TEXT, result TEXT, orgId INTEGER, readinessScoreAtOutcome INTEGER, recordedAt TEXT);
+        CREATE TABLE user_feedback (email TEXT, examType TEXT, rating INTEGER, comment TEXT, createdAt TEXT, feedbackType TEXT);
+        CREATE TABLE scheduled_work (workKey TEXT PRIMARY KEY, status TEXT);
+        INSERT INTO exam_outcomes VALUES ('catchup@x.test', 'oit', 'passed', 0, NULL, '2020-02-02 12:00:00'),
+                                         ('uncertain@x.test', 'oit', 'failed', 0, NULL, '2020-02-02 12:00:00');
+      `);
+      const date = new Date("2020-01-01T12:00:00Z");
+      const add = (email: string, history: string, first?: string, week?: string) => {
+        sqlite.prepare("INSERT INTO exam_dates VALUES (?, 'oit', '2020-01-01 12:00:00', ?)").run(email, history);
+        const receipt = sqlite.prepare("INSERT INTO scheduled_work VALUES (?, ?)");
+        if (first) receipt.run(examEmailWorkKey(email, "oit", date, -1), first);
+        if (week) receipt.run(examEmailWorkKey(email, "oit", date, -7), week);
+      };
+      add("catchup@x.test", "[-1,-7]", undefined, "completed");
+      add("both@x.test", "[-1,-7]", "completed", "completed");
+      add("interrupted@x.test", "[]", "completed", "failed");
+      add("uncertain@x.test", "[-1,-7]", "uncertain", "pending");
+      add("missing@x.test", "[-1,-7]");
+      add("owner@x.test", "[-1,-7]", "completed", "completed");
+      const db = drizzle(async (sql, params) => ({
+        rows: sqlite.prepare(sql).all(...params).map(row => Object.values(row)),
+      }));
+      vi.mocked(getDb).mockResolvedValueOnce(db as unknown as NonNullable<Awaited<ReturnType<typeof getDb>>>);
+      const report = await readExamResultsReport(0, "owner@x.test");
+      expect(report.followUp).toEqual({ pastExamDates: 5, firstEmailsSent: 3, remindersSent: 1, answered: 1, responseRate: 33.3 });
+    } finally {
+      sqlite.close();
+    }
   });
 
   it("summarizes ratings and splits the result tag from the comment", () => {

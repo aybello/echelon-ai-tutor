@@ -1,0 +1,180 @@
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { chromium, type Browser, type Page } from "@playwright/test";
+import { existsSync } from "node:fs";
+import { build } from "esbuild";
+import { examResultUrl } from "../../../server/jobs/examFollowupEmail";
+
+let browser: Browser;
+let script: string;
+const origin = "https://exam.fixture.invalid";
+
+beforeAll(async () => {
+  // Use the real Account, OTP and Dashboard pages. Neither OTP nor results leave the fixture.
+  const mocks: Record<string, string> = {
+    "@/_core/hooks/useAuth": "export const useAuth=()=>({loading:false,isAuthenticated:false});",
+    "@/_core/hooks/useLogout": "export const useLogout=()=>({isPending:false});",
+    "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
+    "@/lib/trpc": `
+      import {useQuery} from "@tanstack/react-query";
+      const email = "learner@example.test";
+      const queries = {
+        "dashboardAuth.me": sessionStorage.verified ? {email} : null,
+        "dashboard.studyFocus": {courseKey:"oit"},
+        "dashboard.dailyActivity": [], "dashboard.recentSessions": [], "dashboard.aiSessionHistory": [],
+        "dashboard.difficultyBreakdown": [], "dashboard.courseBreakdown": [],
+        "dashboard.pendingExamResult": JSON.parse(sessionStorage.pending || "null"),
+      };
+      const branch = path => new Proxy({}, {get: (_,key) => {
+        if (key === "useUtils") return () => branch("");
+        if (key === "invalidate") return () => {};
+        if (key === "useQuery" && path === "examDate.get") return (input, options) => useQuery({
+          ...options, queryKey:[path,input], queryFn:() => {
+            sessionStorage.lookups = JSON.stringify([...JSON.parse(sessionStorage.lookups || "[]"), input]);
+            return JSON.parse(sessionStorage.booking || "null");
+          }
+        });
+        if (key === "useQuery") return () => ({data:queries[path],isLoading:false});
+        if (key === "useMutation") return options => ({isPending:false, mutate(input) {
+          if (path === "emailOtp.requestOtp") return options.onSuccess({sent:true});
+          if (path === "emailOtp.verifyOtp") {
+            sessionStorage.verified = "yes";
+            return options.onSuccess({valid:true, email, examTypes:["class1-water"]});
+          }
+          if (path !== "dashboard.reportExamOutcome") throw new Error("Unexpected mutation "+path);
+          sessionStorage.saves = JSON.stringify([...JSON.parse(sessionStorage.saves || "[]"),input]);
+          options.onSuccess({success:true});
+        }});
+        return branch(path ? path+"."+key : key);
+      }});
+      export const trpc = branch("");
+    `,
+  };
+  for (const name of ["SiteNav", "LandingNav", "StudyHomeCard", "Quick10Button", "GamesCard", "GamesPassButton", "ExamDateTracker"]) {
+    mocks["@/components/" + name] = "export default ()=>null;";
+  }
+  const result = await build({
+    bundle: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
+    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import {createRoot} from "react-dom/client";
+      import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
+      import Account from "./client/src/pages/Account";
+      import OtpLogin from "./client/src/pages/OtpLogin";
+      import StudentDashboard from "./client/src/pages/StudentDashboard";
+      const Page = location.pathname === "/account" ? Account : location.pathname === "/login/otp" ? OtpLogin : StudentDashboard;
+      createRoot(document.getElementById("root")).render(<QueryClientProvider client={new QueryClient()}><Page/></QueryClientProvider>);
+    ` },
+    alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
+    plugins: [{ name: "offline-dashboard", setup(builder) {
+      builder.onResolve({filter:/^@\//}, args => args.path in mocks ? {path:args.path, namespace:"mock"} : undefined);
+      builder.onLoad({filter:/.*/, namespace:"mock"}, args => ({loader:"js", resolveDir:process.cwd(), contents:mocks[args.path]}));
+    } }],
+  });
+  script = result.outputFiles[0].text;
+  browser = await chromium.launch({ headless:true, executablePath:existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined });
+}, 30_000);
+afterAll(async () => { await browser?.close(); });
+
+async function fixture(run: (page: Page) => Promise<void>) {
+  const page = await browser.newPage({ viewport:{width:390, height:844}, serviceWorkers:"block" });
+  page.setDefaultTimeout(5000);
+  await page.route("**/*", route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === "/fixture.js") return route.fulfill({ contentType:"application/javascript", body:script });
+    if (!route.request().isNavigationRequest()) return route.abort();
+    return route.fulfill({ contentType:"text/html", body:'<!doctype html><div id="root"></div><script src="/fixture.js"></script>' });
+  });
+  try { await run(page); } finally { await page.close(); }
+}
+
+const saves = (page: Page) => page.evaluate(() => JSON.parse(sessionStorage.saves || "[]"));
+const lookups = (page: Page) => page.evaluate(() => JSON.parse(sessionStorage.lookups || "[]"));
+
+it("returns a signed-out learner to their selected result and requires a date and explicit Save Result", async () => {
+  await fixture(async page => {
+    const link = new URL(examResultUrl("class1-water", "failed"));
+    await page.goto(origin + link.pathname + link.search + link.hash);
+    await page.getByPlaceholder("jane@example.com").fill("learner@example.test");
+    expect(await lookups(page)).toEqual([]);
+    await page.getByRole("button", {name:"Sign In with Code"}).click();
+    await page.getByRole("button", {name:"Send Code"}).click();
+    const digits = page.locator('input[inputmode="numeric"]');
+    for (let i = 0; i < 6; i++) await digits.nth(i).fill("314159"[i]);
+    await page.getByRole("link", {name:"Continue"}).click();
+    await page.locator("#exam-result").waitFor();
+    expect(new URL(page.url()).search).toBe(link.search);
+    expect(await page.getByRole("combobox", {name:"Result", exact:true}).inputValue()).toBe("failed");
+    // No pending result and no saved booking. A date must be entered manually.
+    const date = page.getByLabel("Official exam date");
+    const save = page.getByRole("button", {name:"Save Result"});
+    expect(await date.inputValue()).toBe("");
+    expect(await save.isDisabled()).toBe(true);
+    await date.fill("2025-01-31");
+    expect(await saves(page)).toEqual([]);
+    await save.click();
+    expect(await saves(page)).toEqual([{courseKey:"class1-water", result:"failed", examDate:"2025-01-31"}]);
+  });
+}, 20_000);
+
+it("only preselects a result for its explicit course and never borrows another course's date", async () => {
+  await fixture(async page => {
+    await page.addInitScript(() => {
+      sessionStorage.verified = "yes";
+      sessionStorage.pending = JSON.stringify({courseKey:"oit", courseName:"OIT", examDate:"2025-02-01"});
+    });
+    await page.goto(origin + "/dashboard?examResult=failed");
+    await page.getByRole("button", {name:"Study", exact:true}).waitFor();
+    expect(await page.locator("#exam-result").count()).toBe(0);
+    expect(await lookups(page)).toEqual([]);
+    await page.goto(origin + "/dashboard?course=class1-water&examResult=passed");
+    expect(await page.getByRole("combobox", {name:"Result", exact:true}).inputValue()).toBe("passed");
+    const date = page.getByLabel("Official exam date");
+    expect(await date.inputValue()).toBe("");
+    await date.fill("2025-01-31");
+    await page.getByRole("button", {name:"I passed", exact:true}).click();
+    await expect.poll(() => date.inputValue()).toBe("2025-02-01");
+    expect(await saves(page)).toEqual([]);
+  });
+}, 15_000);
+
+it("prefills an older booking only on an explicit result link and respects the learner's edits", async () => {
+  await fixture(async page => {
+    await page.addInitScript(() => {
+      sessionStorage.verified = "yes";
+      sessionStorage.booking = JSON.stringify({productKey:"class1-water", examDate:"2025-01-31T12:00:00.000Z"});
+    });
+    await page.goto(origin + "/dashboard?course=class1-water");
+    await page.getByRole("button", {name:"Study", exact:true}).waitFor();
+    expect(await lookups(page)).toEqual([]);
+    await page.goto(origin + "/dashboard?course=class1-water&examResult=passed&email=other%40example.test&examDate=2024-09-30");
+    const date = page.getByLabel("Official exam date");
+    const save = page.getByRole("button", {name:"Save Result"});
+    await expect.poll(() => date.inputValue()).toBe("2025-01-31");
+    expect(await lookups(page)).toEqual([{email:"learner@example.test", productKey:"class1-water"}]);
+    await date.fill("");
+    expect(await save.isDisabled()).toBe(true);
+    await date.fill("2099-12-01");
+    expect(await save.isDisabled()).toBe(true);
+    await date.fill("2025-02-02");
+    expect(await saves(page)).toEqual([]);
+    await save.click();
+    expect(await saves(page)).toEqual([{courseKey:"class1-water", result:"passed", examDate:"2025-02-02"}]);
+  });
+}, 15_000);
+
+it.each([
+  {productKey:"oit", examDate:"2025-01-31T12:00:00.000Z"},
+  {productKey:"class1-water", examDate:"2037-12-31T12:00:00.000Z"},
+])("ignores an unrelated or upcoming $productKey booking dated $examDate", async booking => {
+  await fixture(async page => {
+    await page.addInitScript(value => {
+      sessionStorage.verified = "yes";
+      sessionStorage.booking = JSON.stringify(value);
+    }, booking);
+    await page.goto(origin + "/dashboard?course=class1-water&examResult=failed");
+    await page.waitForFunction(() => Boolean(sessionStorage.lookups));
+    expect(await page.getByLabel("Official exam date").inputValue()).toBe("");
+    expect(await page.getByRole("button", {name:"Save Result"}).isDisabled()).toBe(true);
+    expect(await saves(page)).toEqual([]);
+  });
+}, 15_000);

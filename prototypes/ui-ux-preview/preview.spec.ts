@@ -666,6 +666,8 @@ test("admin mobile drawer preserves focus containment, disclosures and selected 
   await expect(drawer.getByRole("link", {name:"Back to website"})).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(drawer.getByRole("button", {name:"Close navigation",exact:true})).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(drawer.getByRole("link", {name:"Echelon Institute home",exact:true})).toBeFocused();
   const customers=drawer.locator("summary", {hasText:/^Customers$/});
   await customers.focus();
   await page.keyboard.press("Enter");

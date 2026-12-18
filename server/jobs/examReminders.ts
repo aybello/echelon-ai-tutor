@@ -1,12 +1,13 @@
 import { renderEchelonEmail } from "../emailDesign";
 import { and, eq } from "drizzle-orm";
-import { EXAM_FOLLOWUP_INTERVALS, EXAM_FOLLOWUP_MAX_DAYS_AFTER, EXAM_REMINDER_INTERVALS, normalizeExamDateKey, parseReminderHistory, recordExamReminder } from "../examDateRecords";
+import { EXAM_FOLLOWUP_INTERVALS, EXAM_FOLLOWUP_MAX_DAYS_AFTER, EXAM_REMINDER_INTERVALS, parseReminderHistory, recordExamReminder } from "../examDateRecords";
 import { examOutcomes } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { localeForCourse } from "../../shared/studyLocale";
 import { renderExamFollowupEmail } from "./examFollowupEmail";
 import type { Database } from "../stripe/eventLedger";
-import { deliverOnce, workKey } from "./durableWork";
+import { deliverOnce } from "./durableWork";
+import { examEmailWorkKey } from "../examFollowupLedger";
 /**
  * Exam Date Reminder Job
  * Runs daily at 8:00 AM UTC. Checks all exam_dates rows and sends
@@ -254,10 +255,12 @@ export async function deliverCurrentExamReminder(
   const interval = Math.min(...intervals);
   const [current] = await db.select().from(examDates)
     .where(and(eq(examDates.id, scanned.id), eq(examDates.examDate, scanned.examDate))).limit(1);
-  if (!current || parseReminderHistory(current.remindersSent).includes(interval)) return false;
-  const key = normalizeExamDateKey(current.email, current.productKey);
-  const delivered = await deliverOnce(db, workKey("exam-email",
-    `${key.email}:${key.productKey}:${current.examDate.toISOString().slice(0,10)}:${interval}`), send);
+  if (!current || current.email !== scanned.email || current.productKey !== scanned.productKey ||
+      current.courseKey !== scanned.courseKey) return false;
+  const history = parseReminderHistory(current.remindersSent);
+  if (intervals.some(pending => history.includes(pending))) return false;
+  const key = examEmailWorkKey(current.email, current.productKey, current.examDate, interval);
+  const delivered = await deliverOnce(db, key, send);
   for (const pending of intervals) await recordExamReminder(db, current, pending);
   return delivered;
 }
