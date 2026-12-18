@@ -474,7 +474,8 @@ class Audit:
                 raise AssertionError("Anonymous practice scoring did not return success")
             explanation = page.locator(".practice-explanation")
             await expect(explanation).to_be_visible()
-            await expect(explanation).to_contain_text(re.compile(r"Correct!|Incorrect"))
+            # Read the announced result, not incidental words in the explanation.
+            await expect(explanation).to_have_accessible_name(re.compile(r"^(?:Correct!?$|Incorrect\b)"))
             content = page.locator(".practice-explanation-content")
             if not await content.count() or len((await content.inner_text()).strip()) < 15:
                 raise AssertionError("Answer result lacks substantive explanation content")
