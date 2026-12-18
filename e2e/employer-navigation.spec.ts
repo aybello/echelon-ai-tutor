@@ -101,7 +101,8 @@ test("learner mobile pricing keeps Ontario, western and US course context", asyn
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [path, href] of [
     ["/formulas-water1?province=ON", "/pricing?product=class1-water&province=ON"],
-    ["/formulas-wpi-class1?province=BC", "/pricing?product=wpi-class1-water&province=BC"],
+    ["/formulas-wpi-class1?province=BC", "/pricing"],
+    ["/formulas-wpi-class1?course=wpi-class1-water&province=BC", "/pricing?product=wpi-class1-water&province=BC"],
     ["/formulas-us-texas-class-d-water?country=US&state=TX", "/pricing?product=us-texas-class-d-water&country=US&state=TX"],
   ]) {
     await page.goto(path);
