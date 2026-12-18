@@ -84,6 +84,30 @@ async function selections(page: Page) {
 
 describe("HomepageCourseDiscovery actual render", () => {
   for (const width of [390, 1440]) {
+    it(`separates Limited System Surface Water from OIT and opens the matching quiz at ${width}px`, async () => {
+      const page = await render({ width, initialProvince: "on" });
+      try {
+        await page.getByLabel("2. System").selectOption("water-treatment");
+        const level = page.getByLabel("3. Level");
+        expect(await level.getByRole("option", { name: "Operator-in-Training (OIT)", exact: true }).count()).toBe(1);
+        expect(await level.getByRole("option", { name: "Limited System Surface Water", exact: true }).count()).toBe(1);
+        await level.selectOption({ label: "Limited System Surface Water" });
+        expect(await level.inputValue()).toBe("limited-surface-water");
+        expect(await page.locator(".course-finder-result strong").innerText()).toBe("Limited System Surface Water");
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/limited-surface-water?province=ON");
+        expect(await page.getByRole("link", { name: "View access plans" }).getAttribute("href")).toBe("/pricing?product=limited-surface-water&province=ON");
+        await level.selectOption({ label: "Operator-in-Training (OIT)" });
+        expect(await level.inputValue()).toBe("oit");
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/quiz?province=ON");
+        await page.goBack();
+        expect(await level.inputValue()).toBe("limited-surface-water");
+        expect(await level.locator("option:checked").innerText()).toBe("Limited System Surface Water");
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      } finally { await page.close(); }
+    });
+  }
+
+  for (const width of [390, 1440]) {
     it(`defaults to Canada, with one heading and separate trade/team links at ${width}px`, async () => {
       const page = await render({ width, initialProvince: "on" });
       try {

@@ -1,8 +1,35 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FINDER_PROVINCES, getFinderCourses, getFinderTrackLabel, getUSFinderCourses, resolveUSFinder, usStateHasNoCourses } from "./courseFinder";
+import { FINDER_FR, FINDER_PROVINCES, getFinderCourses, getFinderLevelLabel, getFinderTrackLabel, getUSFinderCourses, resolveUSFinder, usStateHasNoCourses } from "./courseFinder";
 import { US_STATE_NAMES } from "../../../shared/usStateNames";
 import { getStateByCode, matchedUSCourses, independentUSPracticeCourses, usCourseHref, US_STREAMS } from "../../../shared/usExamRouting";
 import { usCoursePassHref } from "../../../shared/funnelNavigation";
+
+describe("Ontario certificate labels", () => {
+  it("names the limited-system certificate instead of labelling it OIT", () => {
+    const courses = getFinderCourses("on", "water-treatment");
+    const limited = courses.find(course => course.courseKey === "limited-surface-water")!;
+    expect(getFinderLevelLabel(limited)).toBe("Limited System Surface Water");
+    expect(limited.quizPath).toBe("/limited-surface-water");
+    const labels = courses.map(getFinderLevelLabel);
+    expect(labels.filter(label => label === "Operator-in-Training (OIT)")).toHaveLength(1);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+
+  it("preserves both actual OIT course labels and ordinary class labels", () => {
+    for (const [track, key] of [["water-treatment", "oit"], ["wastewater-treatment", "oit-ww"]]) {
+      const course = getFinderCourses("on", track).find(course => course.courseKey === key)!;
+      expect(getFinderLevelLabel(course)).toBe("Operator-in-Training (OIT)");
+    }
+    for (const course of getFinderCourses("on", "water-treatment").filter(course => course.classLevel > 0)) {
+      expect(getFinderLevelLabel(course)).toBe(`Class ${course.classLevel}`);
+    }
+  });
+
+  it("provides a distinct French label for the limited-system certificate", () => {
+    expect(FINDER_FR["Limited System Surface Water"]).toBe("Réseau limité d’eau de surface");
+    expect(FINDER_FR["Operator-in-Training (OIT)"]).toBe("Opérateur en formation (OIT)");
+  });
+});
 
 describe("Nova Scotia course finder", () => {
   it("offers Nova Scotia and only the published treatment and network class ranges", () => {
