@@ -31,5 +31,16 @@
     "height": 130,
     "sha256": "4025684eb96b308ed7e0bc95f08558c736cc9a21cc5bad3675803bedd3ab996f",
     "logoDisplayAllowed": true
+  },
+  {
+    "slug": "clearford",
+    "name": "Clearford",
+    "sourcePage": "https://clearford.com/",
+    "sourceAsset": "https://clearford.com/wp-content/uploads/2026/01/Clearford_logo2023-768x156.png",
+    "runtimeUrl": "/organizations/clearford-f0c19002.png",
+    "width": 768,
+    "height": 156,
+    "sha256": "f0c19002c7a85fe4667e635d2cc0b431efd248882df24310570cdd9ba204e35a",
+    "logoDisplayAllowed": true
   }
 ]

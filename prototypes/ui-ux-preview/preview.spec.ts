@@ -1,11 +1,20 @@
 import { expect, test } from "./mediaFixture";
 import { course } from "./fixtures";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-test("homepage managed organization logos all load offline on phone, tablet and desktop", async ({page}) => {
+test("homepage managed and public organization logos all load offline on phone, tablet and desktop", async ({page}) => {
   const organizations = JSON.parse(await readFile(new URL("../../client/src/lib/trustedOrganizations.json", import.meta.url), "utf8"));
   const organizationCount = organizations.length;
+  // Direct HTTP requests bypass the managed-storage Playwright fixture.
+  for (const organization of organizations) {
+    if (!organization.runtimeUrl.startsWith("/organizations/")) continue;
+    const response = await page.request.get(organization.runtimeUrl);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/png");
+    expect(createHash("sha256").update(await response.body()).digest("hex")).toBe(organization.sha256);
+  }
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({width, height:844});
     await page.goto("/#/homepage");

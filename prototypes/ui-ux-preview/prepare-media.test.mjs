@@ -11,6 +11,7 @@ safety.assertPreloaded();
 const fixtureUrl = new URL("./fixtures/trusted-logos.json", import.meta.url);
 const fixtures = JSON.parse(await readFile(fixtureUrl, "utf8"));
 const organizations = JSON.parse(await readFile(new URL("../../client/src/lib/trustedOrganizations.json", import.meta.url), "utf8"));
+const managed = organizations.filter(item => item.runtimeUrl.startsWith("/manus-storage/"));
 const sources = JSON.parse(await readFile(new URL("./media-sources.json", import.meta.url), "utf8"));
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
@@ -107,10 +108,11 @@ function assertSourceInventory(assets) {
 }
 
 test("all approved managed logo paths have byte-identical, small offline fixtures", async () => {
-  assert.equal(fixtures.length, organizations.length);
+  assert.deepEqual(managed.map(item => item.slug).sort(), ["city-of-quinte-west", "city-of-winnipeg", "utilities-kingston"]);
+  assert.equal(fixtures.length, managed.length);
   assert.ok((await readFile(fixtureUrl)).length < 150_000);
   const logos = decodeTrustedLogos(fixtures, organizations);
-  assert.deepEqual(logos.map(asset => asset.storagePath).sort(), organizations.map(asset => asset.runtimeUrl).sort());
+  assert.deepEqual(logos.map(asset => asset.storagePath).sort(), managed.map(asset => asset.runtimeUrl).sort());
   for (const [index, logo] of logos.entries()) {
     assert.equal(sha256(logo.bytes), fixtures[index].sha256);
     if (fixtures[index].extension === "png") {
@@ -119,6 +121,25 @@ test("all approved managed logo paths have byte-identical, small offline fixture
       assert.match(logo.bytes.toString("utf8"), /<svg\b/);
     }
   }
+});
+
+test("the public Clearford PNG is verified in place and never mirrored", async () => {
+  const clearford = organizations.find(item => item.slug === "clearford");
+  assert.ok(clearford);
+  assert.equal(clearford.runtimeUrl, `/organizations/clearford-${clearford.sha256.slice(0, 8)}.png`);
+  const bytes = await readFile(new URL(`../../client/public${clearford.runtimeUrl}`, import.meta.url));
+  assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(sha256(bytes), clearford.sha256);
+  assert.deepEqual(decodeTrustedLogos([], [clearford]), []);
+  assert.throws(() => decodeTrustedLogos([], [clearford, clearford]), /approved client manifest/);
+  for (const change of [
+    { logoDisplayAllowed: false }, { logoDisplayAllowed: "true" },
+    { runtimeUrl: "/organizations/../clearford.png" }, { runtimeUrl: clearford.sourceAsset },
+  ]) {
+    assert.throws(() => decodeTrustedLogos([], [{ ...clearford, ...change }]), /approved client manifest/);
+  }
+  const drifted = { ...clearford, sha256: clearford.sha256.slice(0, 8) + "0".repeat(56) };
+  assert.throws(() => decodeTrustedLogos([], [drifted]), /Public logo checksum mismatch/);
 });
 
 test("missing, duplicate, unregistered or drifted logo fixture paths fail closed", () => {
@@ -169,13 +190,13 @@ test("every current TRAINING_EXAMPLES poster has one registered, byte-verified f
   }
 });
 
-test("offline preparation retains all pinned CEU originals and registers every approved logo", async () => {
+test("offline preparation retains all pinned CEU originals and mirrors only managed logos", async () => {
   assertSourceInventory(sources);
   const output = await mkdtemp(path.join(tmpdir(), "echelon-preview-media-test-"));
   try {
     const manifest = await prepareMedia(output);
-    assert.equal(manifest.length, sources.length + organizations.length);
-    assert.equal(new Set(manifest.map(asset => asset.storagePath)).size, sources.length + organizations.length);
+    assert.equal(manifest.length, sources.length + managed.length);
+    assert.equal(new Set(manifest.map(asset => asset.storagePath)).size, sources.length + managed.length);
     assert.deepEqual(JSON.parse(await readFile(path.join(output, "assets.json"), "utf8")), manifest);
     for (const asset of [...sources, ...fixtures]) {
       const registered = manifest.find(item => item.storagePath === asset.storagePath);

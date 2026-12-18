@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { customers } from "@/lib/trustedOrganizations";
 import { useT } from "@/lib/siteLanguage";
 import "./TrustedOrganizations.css";
@@ -34,7 +35,7 @@ export default function TrustedOrganizations() {
             <h2 id="trusted-organizations-title" className="trusted-organizations-heading">{heading}</h2>
           </div>
           <div className="trusted-organizations-viewport">
-            <div className="trusted-organizations-track">
+            <div className="trusted-organizations-track" style={{ "--customer-count": customers.length } as CSSProperties}>
               {[false, true].map(duplicate => (
                 <ul
                   key={String(duplicate)}

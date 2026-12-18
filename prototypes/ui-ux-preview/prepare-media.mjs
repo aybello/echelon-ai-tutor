@@ -1,17 +1,35 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-/** Only test fixtures; the client continues to request its managed-storage URLs. */
+/** Vite serves public logos directly. Only managed uploads need offline fixtures. */
 export function decodeTrustedLogos(fixtures, organizations) {
-  if (fixtures.length !== organizations.length) {
-    throw new Error("Trusted logo fixtures must cover every organization");
-  }
+  const managed = [];
   const seen = new Set();
+  for (const organization of organizations) {
+    const { runtimeUrl, slug, sha256, logoDisplayAllowed } = organization;
+    if (runtimeUrl.startsWith("/manus-storage/")) {
+      managed.push(organization);
+      continue;
+    }
+    if (logoDisplayAllowed !== true || seen.has(runtimeUrl) || !/^[a-z0-9-]+$/.test(slug)
+      || !/^[a-f0-9]{64}$/.test(sha256) || runtimeUrl !== `/organizations/${slug}-${sha256.slice(0, 8)}.png`) {
+      throw new Error("Public logo does not match the approved client manifest");
+    }
+    seen.add(runtimeUrl);
+    const bytes = readFileSync(new URL(`../../client/public${runtimeUrl}`, import.meta.url));
+    if (createHash("sha256").update(bytes).digest("hex") !== sha256) {
+      throw new Error("Public logo checksum mismatch");
+    }
+  }
+  if (fixtures.length !== managed.length) {
+    throw new Error("Trusted logo fixtures must cover every organization using managed storage");
+  }
   return fixtures.map(asset => {
-    const organization = organizations.find(item => item.runtimeUrl === asset.storagePath);
+    const organization = managed.find(item => item.runtimeUrl === asset.storagePath);
     if (!organization || organization.logoDisplayAllowed !== true || seen.has(asset.storagePath)
       || !/^\/manus-storage\/[\w-]+\.(png|svg)$/.test(asset.storagePath)
       || !["png", "svg"].includes(asset.extension)
