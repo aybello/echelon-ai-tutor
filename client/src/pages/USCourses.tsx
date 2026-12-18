@@ -1,3 +1,5 @@
+import NYWastewaterGuide from "@/components/NYWastewaterGuide";
+import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import USCourseCard from "@/components/USCourseCard";
 import { usCataloguePassHref } from "@/lib/usCoursePass";
 import { Link, useLocation, useSearch } from "wouter";
@@ -15,8 +17,8 @@ export default function USCourses() {
   const state = getStateByCode(requestedState);
   const requestedStream = query.get("stream");
   const stream = US_STREAMS.find(item => item.key === requestedStream);
-  const invalidState = !!requestedState && !state;
-  const invalidStream = !!requestedStream && !stream;
+  const invalidState = query.getAll("state").length > 1 || (query.has("state") && !state);
+  const invalidStream = query.getAll("stream").length > 1 || (query.has("stream") && !stream);
   const invalidFilter = invalidState || invalidStream;
   const courses = invalidFilter ? [] : state ? matchedUSCourses(state, stream?.key) : sharedUSCourses(stream?.key);
   const practiceCourses = invalidFilter ? [] : independentUSPracticeCourses(state, stream?.key)
@@ -25,6 +27,9 @@ export default function USCourses() {
   // cancelled checkout) is shown once, first. It is honoured only when this
   // exact page lists it, so an unknown or mismatched key selects nothing.
   const choices = [...courses, ...practiceCourses];
+  const guideStream = !invalidFilter && !choices.length && stream && hasNYGuide(state?.code, stream.key) ? stream.key : undefined;
+  const requestedGrade = query.getAll("grade").length > 1 ? "" : query.get("grade");
+  const grade = guideStream && nyGrade(guideStream, requestedGrade)?.grade;
   const selected = selectedUSCatalogueCourse(choices, query.get("usProduct"));
   const notSelected = (course: CourseEntry) => course.courseKey !== selected?.courseKey;
   const texasClassD = state?.code === "TX" ? courses.find(course => course.courseKey === "us-texas-class-d-water" && notSelected(course)) : undefined;
@@ -48,24 +53,26 @@ export default function USCourses() {
   const mixedPrograms = coveragePrograms.filter(item => item.coverage.kind === "state-with-wpi-component");
   const unavailablePrograms = coveragePrograms.filter(item => item.coverage.kind === "state-specific");
   usePageMeta({ title: "US Operator Exam Courses | Echelon Institute", description: "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation for other streams and class levels." });
-  const select = (key: "state" | "stream" | "usProduct", value: string) => {
+  const select = (key: "state" | "stream" | "usProduct" | "grade", value: string) => {
     const next = new URLSearchParams(search);
     if (value) next.set(key, value); else next.delete(key);
     // A changed filter makes the old selection stale; drop it rather than risk
     // presenting a course from a different state or stream as the choice.
+    if (key !== "grade") next.delete("grade");
     if (key !== "usProduct") next.delete("usProduct");
     navigate(`/us/courses${next.size ? `?${next}` : ""}`);
   };
   return <USPageLayout>
     <USHero title="US operator exam courses">
-      <p>{state ? `Review the courses listed for ${state.name}. Check your local class or grade before choosing a pass.` : "Choose your state and certification stream to find the courses available for your exam."} Independent practice banks are listed separately from confirmed program matches.</p>
+      {guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade to see the topics and try a calculation. A full course is not available yet.</p>
+        : <p>{state ? `Review the courses listed for ${state.name}. Check your local class or grade before choosing a pass.` : "Choose your state and certification stream to find the courses available for your exam."} Independent practice banks are listed separately from confirmed program matches.</p>}
       <div className="us-filters">
-        <label>State<select value={state?.code ?? (invalidState ? "invalid" : "")} onChange={event => select("state", event.target.value)}>
+        <label>State<select value={invalidState ? "invalid" : state?.code ?? ""} onChange={event => select("state", event.target.value)}>
           <option value="">All US courses, no state selected</option>
           {invalidState && <option value="invalid">Unrecognized state</option>}
           {Object.values(US_STATE_CONFIGS).map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
         </select></label>
-        <label>Certification stream<select value={stream?.key ?? (invalidStream ? "invalid" : "")} onChange={event => select("stream", event.target.value)}>
+        <label>Certification stream<select value={invalidStream ? "invalid" : stream?.key ?? ""} onChange={event => select("stream", event.target.value)}>
           <option value="">All streams</option>
           {invalidStream && <option value="invalid">Unrecognized stream</option>}
           {US_STREAMS.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
@@ -83,23 +90,26 @@ export default function USCourses() {
     <main className="us-main">
       {!state && !invalidFilter && <div className="us-notice"><h2>Check your state before buying</h2><p>The catalogue includes standardized WPI preparation and independent practice banks. Confirm which exam and grade your authority uses.</p><Link href={stream ? `/us/states?stream=${stream.key}` : "/us/states"} className="us-action">Find your state</Link></div>}
       <section id="course-prices" className="us-course-section" aria-labelledby="us-prices-title">
-        <h2 id="us-prices-title">Course prices and access</h2>
-        {!choices.length && <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>}
-        {choices.length > 0 && <p>Try 15 questions free. Each pass covers one course for 12 months. Prices are in US dollars (US$) or Canadian dollars (CA$). Applicable taxes appear at checkout.</p>}
-        {invalidState ? <div className="us-empty" role="status">That state is not recognized. Choose a state from the list.</div>
-          : invalidStream ? <div className="us-empty" role="status">That certification stream is not recognized. Choose a stream from the list.</div>
-          : availableStreams.length > 0 && state && stream ? <div className="us-empty">
-            <p role="status">No {stream.label.toLowerCase()} course is listed for {state.name} yet.</p>
-            <strong>Other streams available in {state.name}</strong>
-            <div className="us-actions">{availableStreams.map(item => <Link className="us-action us-action-secondary" key={item.key}
-              href={`/us/courses?state=${state.code}&stream=${item.key}#course-prices`}>{item.label}</Link>)}</div>
-          </div>
-          : !courses.length && !practiceCourses.length ? <p className="us-empty" role="status">No courses are listed for this selection. Check the exam guide for official sources.</p>
-          : query.get("usProduct") && !selected ? <p role="status">Your requested course is not listed for this selection. Review the options below before choosing a course.</p>
-          : null}
-        {selected && <div className="us-card-grid us-course-grid" data-selected-course={selected.courseKey}>
-          <USCourseCard key={selected.courseKey} course={selected} state={state} selected independent={practiceCourses.some(course => course.courseKey === selected.courseKey)} />
-        </div>}
+        {guideStream ? <NYWastewaterGuide stream={guideStream} requested={requestedGrade}
+          onSelect={value => select("grade", value)} /> : <>
+          <h2 id="us-prices-title">Course prices and access</h2>
+          {!choices.length && <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>}
+          {choices.length > 0 && <p>Try 15 questions free. Each pass covers one course for 12 months. Prices are in US dollars (US$) or Canadian dollars (CA$). Applicable taxes appear at checkout.</p>}
+          {invalidState ? <div className="us-empty" role="status">That state is not recognized. Choose a state from the list.</div>
+            : invalidStream ? <div className="us-empty" role="status">That certification stream is not recognized. Choose a stream from the list.</div>
+            : availableStreams.length > 0 && state && stream ? <div className="us-empty">
+              <p role="status">No {stream.label.toLowerCase()} course is listed for {state.name} yet.</p>
+              <strong>Other streams available in {state.name}</strong>
+              <div className="us-actions">{availableStreams.map(item => <Link className="us-action us-action-secondary" key={item.key}
+                href={`/us/courses?state=${state.code}&stream=${item.key}#course-prices`}>{item.label}</Link>)}</div>
+            </div>
+            : !courses.length && !practiceCourses.length ? <p className="us-empty" role="status">No courses are listed for this selection. Check the exam guide for official sources.</p>
+            : query.get("usProduct") && !selected ? <p role="status">Your requested course is not listed for this selection. Review the options below before choosing a course.</p>
+            : null}
+          {selected && <div className="us-card-grid us-course-grid" data-selected-course={selected.courseKey}>
+            <USCourseCard key={selected.courseKey} course={selected} state={state} selected independent={practiceCourses.some(course => course.courseKey === selected.courseKey)} />
+          </div>}
+        </>}
       </section>
       {nationalTexasLink && <div className="us-notice">
         <h2>Studying for Texas Class D?</h2>
@@ -121,14 +131,14 @@ export default function USCourses() {
         <div className="us-card-grid us-course-grid">{otherPracticeCourses.map(course =>
           <USCourseCard key={course.courseKey} course={course} state={state} stream={stream?.key} independent />)}</div>
       </section>}
-      {state && <div className="us-notice">
+      {state && !invalidFilter && <div className="us-notice">
         <details data-state-coverage="source-backed">
           <summary><strong>{state.name}: source-backed course routes</strong></summary>
           <p>Confirmed shared WPI matches and separately registered state-specific practice are shown above when available. Other credentials need separate preparation.</p>
           <ul className="us-coverage-summary"><li><strong>WPI Direct:</strong> {directPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State program + WPI component:</strong> {mixedPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State-specific / no shared course:</strong> {unavailablePrograms.length} {stream ? "selected stream" : "stream(s)"}</li></ul>
           {coveragePrograms.map(({ program, streamLabel, coverage }) => <p key={program.stream} className="us-coverage-note" data-program-coverage={coverage.kind}><strong>{streamLabel} · {coverage.label}.</strong> {coverage.note}</p>)}
         </details>
-        <Link href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}`} className="us-action us-action-secondary">View {state.name} exam details</Link>
+        <Link href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}${grade ? `&grade=${grade}` : ""}`} className="us-action us-action-secondary">View {state.name} exam details</Link>
       </div>}
     </main>
   </USPageLayout>;

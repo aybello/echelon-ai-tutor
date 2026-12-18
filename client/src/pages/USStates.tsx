@@ -5,17 +5,27 @@ import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, matchedUSCourses, usCatalogueCourses } from "@shared/usExamRouting";
 
 export default function USStates() {
-  const streamKey = new URLSearchParams(useSearch()).get("stream");
-  const stream = US_STREAMS.find(item => item.key === streamKey);
+  const streamKeys = new URLSearchParams(useSearch()).getAll("stream");
+  const stream = US_STREAMS.find(item => item.key === streamKeys[0]);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   usePageMeta({ title: "US Operator Exam Routes by State | Echelon Institute", description: "Find your state and certification stream. Check official sources, confirmed shared WPI preparation and state-specific course needs." });
+  if (streamKeys.length > 1 || (streamKeys.length === 1 && !stream)) {
+    return <USPageLayout>
+      <USHero title="Find your state">
+        <p role="alert">We couldn’t identify the certification stream in this link.</p>
+      </USHero>
+      <main className="us-main">
+        <Link className="us-action" href="/us/states">Show all streams</Link>
+      </main>
+    </USPageLayout>;
+  }
+  const needle = search.trim().toLowerCase();
   const states = Object.values(US_STATE_CONFIGS).filter(state => {
     const programs = state.programs.filter(program => !stream || program.stream === stream.key);
     const hasShared = programs.some(program => isSharedProgram(program));
     const hasDedicated = programs.some(program => ["wpi-customized", "state-specific", "mixed"].includes(resolveUSProgram(program).examSystem));
-    const needle = search.trim().toLowerCase();
-    const matchesSearch = !needle || [state.name, state.code, ...state.programs.map(program => program.authorityName)].some(value => value.toLowerCase().includes(needle));
+    const matchesSearch = !needle || [state.name, state.code, ...programs.map(program => program.authorityName)].some(value => value.toLowerCase().includes(needle));
     return matchesSearch && (filter === "all" || (filter === "shared" && hasShared) || (filter === "dedicated" && hasDedicated));
   });
   return <USPageLayout>

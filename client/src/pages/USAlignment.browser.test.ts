@@ -309,27 +309,70 @@ it.each([
   });
 }, 10000);
 
-it("offers only other New York streams when the requested one is empty", async () => {
-  await fixture("/us?state=NY&stream=wastewater-treatment", 390, async page => {
+for (const width of [320, 390, 1280]) it(`keeps New York grade study separate from paid courses at ${width}px`, async () => {
+  await fixture("/us?state=NY&stream=wastewater-treatment", width, async page => {
     const tile = page.locator('.us-stream-tile[href*="stream=wastewater-treatment"]');
     expect(await tile.textContent()).toContain("No courses listed");
     expect(await page.locator(".usl-course-grid").count()).toBe(0);
-    expect(await page.getByRole("link", { name: "Browse other New York courses" }).getAttribute("href")).toBe("/us/courses?state=NY");
-    await tile.click();
-    const empty = page.locator(".us-empty");
-    await empty.waitFor();
+    await page.getByRole("link", { name: "Open the free grade guide" }).click();
+    const guide = page.locator("[data-ny-guide]");
+    await guide.waitFor();
+    expect(await page.locator("[data-us-purchase], [data-ny-grade], .us-course-grid").count()).toBe(0);
+    expect(await guide.getByRole("button").count()).toBe(8);
+    await guide.getByRole("button", { name: "Grade 2", exact: true }).click();
+    expect(await guide.getByRole("link", { name: /outline/ }).getAttribute("href")).toContain("OperatorClassII_");
+    await guide.getByRole("button", { name: "Grade 2A", exact: true }).click();
+    expect(new URL(page.url()).searchParams.get("grade")).toBe("2A");
+    expect(await guide.getByRole("link", { name: /outline/ }).getAttribute("href")).toContain("WastewaterTreatment-%E2%80%93-Class-2.pdf");
+    const answer = guide.getByLabel("Your answer");
+    await answer.fill("1,20");
+    await answer.press("Enter");
+    const status = guide.locator("form [role=status]");
+    expect(await status.innerText()).toContain("Enter a number");
+    await answer.fill("12");
+    await answer.press("Enter");
+    expect(await status.innerText()).toContain("Try again");
+    await answer.fill("120");
+    await guide.getByRole("button", { name: "Check answer" }).click();
+    expect(await status.innerText()).toContain("Correct.");
+    await guide.getByText("Show worked solution").click();
+    expect(await guide.locator("details p").isVisible()).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.goBack({ waitUntil: "commit" });
+    await guide.locator('[data-ny-grade="2"]').waitFor();
+    expect(await answer.inputValue()).toBe("");
+    expect(await guide.locator("details[open]").count()).toBe(0);
+    await page.goForward({ waitUntil: "commit" });
+    await guide.locator('[data-ny-grade="2A"]').waitFor();
+    await page.getByRole("link", { name: "View New York exam details" }).click();
+    const back = page.getByRole("link", { name: "Return to Grade 2A study guide" });
+    expect(await back.getAttribute("href")).toBe("/us/courses?state=NY&stream=wastewater-treatment&grade=2A");
+    await back.click();
+    await guide.locator('[data-ny-grade="2A"]').waitFor();
+    await page.getByLabel("Certification stream").selectOption("wastewater-collection");
+    await page.locator('[data-ny-guide="wastewater-collection"]').waitFor();
+    expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+    expect(await guide.getByRole("button").count()).toBe(4);
+    await guide.getByRole("button", { name: "Grade 2" }).click();
+    expect(await guide.getByRole("link", { name: /outline/ }).getAttribute("href")).toContain("Collection-%E2%80%93-Class-2.pdf");
     expect(await page.locator("[data-us-purchase]").count()).toBe(0);
-    const alternatives = empty.getByRole("link");
-    expect(await alternatives.count()).toBeGreaterThan(0);
-    for (const href of await alternatives.evaluateAll(links => links.map(link => link.getAttribute("href")))) {
-      expect(href).toMatch(/^\/us\/courses\?state=NY&stream=/);
-      expect(href).not.toContain("wastewater-treatment");
-    }
-    await alternatives.first().click();
-    await page.locator("[data-us-purchase]").first().waitFor();
-    expect(await page.getByRole("combobox", { name: "State", exact: true }).inputValue()).toBe("NY");
+    await page.getByRole("combobox", { name: "State", exact: true }).selectOption("TX");
+    expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+    expect(await guide.count()).toBe(0);
   });
-}, 10000);
+}, 20000);
+
+it("rejects an activated sludge grade on a collection link and clears stale products", async () => {
+  await fixture("/us/courses?state=NY&stream=wastewater-collection&grade=2A&usProduct=ny-water-treatment", 390, async page => {
+    expect(await page.getByRole("alert").innerText()).toContain("couldn’t match that grade");
+    expect(await page.locator("[data-ny-grade], [data-us-purchase]").count()).toBe(0);
+    await page.getByRole("button", { name: "Grade 1", exact: true }).click();
+    expect(new URL(page.url()).searchParams.has("usProduct")).toBe(false);
+    await page.reload();
+    await page.locator('[data-ny-grade="1"]').waitFor();
+    expect(await page.locator("[data-us-purchase]").count()).toBe(0);
+  });
+});
 
 it("retains the stream through state discovery and offers only available classes", async () => {
   await fixture("/us/courses?state=AK&stream=water-treatment", 390, async page => {

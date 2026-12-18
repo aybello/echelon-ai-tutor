@@ -72,3 +72,23 @@ it("renders Pennsylvania exact bank links with paid access and non-official copy
   expect(html).toContain("buy 12 months of access to this course.");
   expect(html).toContain("Not an official exam blueprint");
 });
+
+it("offers separate New York grade guides without treating them as bank access", () => {
+  slug = "new-york";
+  for (const stream of ["wastewater-treatment", "wastewater-collection"]) {
+    search = `stream=${stream}&grade=2A`;
+    const html = renderToStaticMarkup(createElement(USStatePage));
+    const section = html.split(`data-program="${stream}"`)[1].split("</section>")[0];
+    expect(section).toContain(`/us/courses?state=NY&amp;stream=${stream}`);
+    expect(section).not.toContain("data-us-purchase");
+    expect(section.includes("grade=2A")).toBe(stream === "wastewater-treatment");
+  }
+});
+
+it("keeps invalid stream links from showing all purchases", () => {
+  for (search of ["stream=invalid", "stream=", "stream=water-treatment&stream=water-distribution"]) {
+    const html = renderToStaticMarkup(createElement(USStatePage));
+    expect(html).toContain("Show all streams");
+    expect(html).not.toContain("data-us-purchase");
+  }
+});

@@ -1,3 +1,4 @@
+import { hasNYGuide } from "@/lib/nyWastewaterGuide";
 import { NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { useId } from "react";
 import { useLocation, useSearch } from "wouter";
@@ -94,6 +95,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       : buildPricingHref(course.courseKey, province)
     : null;
   const independent = isUS && state && course && !matchedUSCourses(state, track).some(item => item.courseKey === course.courseKey);
+  const freeGuide = isUS && usResult?.kind === "none" && hasNYGuide(state?.code, track);
   const stateGuideHref = state ? `/us/states/${state.slug}${track ? `?stream=${track}` : ""}` : null;
   const quizHref = course ? isUS ? usCourseHref(course, "practice", state?.code) : courseProvinceHref(course.quizPath, course.courseKey, province) : null;
   const regionLabel = isUS ? t("State", "État") : "Province";
@@ -123,7 +125,10 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
         : isUS && usResult?.kind === "several" ? <p>{t(`Choose from ${courses.length} ${trackLabel.toLowerCase()} courses for ${state?.name}. Check the class or local grade on your exam notice.`, `Choisissez parmi les ${courses.length} cours offerts dans ce domaine pour ${state?.name}. Vérifiez le niveau sur votre avis d'examen.`)}</p>
         : isUS ? <p>{t("Choose your state and system to find your course. You can try practice questions before buying.", "Choisissez votre État et votre domaine pour trouver votre cours. Vous pouvez essayer des questions avant d'acheter.")}</p>
         : <p>{t("Select all three options to open the right course. You can try practice questions before buying.", "Faites les trois choix pour ouvrir le bon cours. Vous pouvez essayer des questions avant d'acheter.")}</p>}
-      {isUS && usResult?.kind === "none" && state && !stateIsEmpty && (
+      {freeGuide && <a className="workspace-primary" href={`/us/courses?state=NY&stream=${track}`}>
+        {t("Open the free grade guide", "Voir le guide gratuit par niveau")} <ArrowRight size={17} />
+      </a>}
+      {isUS && !freeGuide && usResult?.kind === "none" && state && !stateIsEmpty && (
         <a className="workspace-text-link" href={catalogueHref}>
           {t(`Browse other ${state.name} courses`, `Autres cours pour ${state.name}`)}
         </a>
