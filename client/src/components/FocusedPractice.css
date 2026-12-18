@@ -248,7 +248,7 @@
 .practice-review-focus { background: #eef5ff; border-radius: 10px; margin: 22px 0 8px; padding: 12px 16px; line-height: 1.5; font-size: 15px; }
 .practice-review-focus strong { display: block; color: var(--blue); font-size: 13px; }
 .practice-misses summary { font-weight: 650; display: flex; align-items: center; justify-content: space-between; padding: 14px 0; cursor: pointer; }
-.practice-misses[open] svg { transform: rotate(180deg); }
+.practice-misses[open] > summary > svg { transform: rotate(180deg); }
 .practice-misses li { list-style: decimal; margin: 0 0 12px 20px; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .practice-misses strong { color: #087452; display: block; margin: 6px 0; }
 .practice-result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }

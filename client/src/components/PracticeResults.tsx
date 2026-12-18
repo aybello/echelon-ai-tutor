@@ -2,17 +2,14 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import { summariseByModule } from "./PracticeSessionRail";
+import type { AnyQuizQuestion } from "./QuizShell";
+import { practiceOptionText } from "@/lib/practiceOptionText";
 import { useStudyText } from "@/lib/studyLocale";
 
 type Answer = {
   module?: string;
   correct?: boolean;
-  questionObj?: {
-    question: string;
-    options: string[];
-    correctIndex: number;
-    explanation?: string;
-  };
+  questionObj?: AnyQuizQuestion & { correctIndex: number };
 };
 
 interface ResultsProps {
@@ -23,6 +20,7 @@ interface ResultsProps {
   mockHref?: string;
   onRestart: () => void;
   onFeedback?: () => void;
+  renderQuestionSupplement?: (question: AnyQuizQuestion) => ReactNode;
   children?: ReactNode;
 }
 
@@ -33,6 +31,7 @@ export function PracticeResults({
   courseLabel,
   onRestart,
   onFeedback,
+  renderQuestionSupplement,
   mockHref,
   children,
 }: ResultsProps) {
@@ -99,9 +98,10 @@ export function PracticeResults({
                 ({ questionObj: q }, i) =>
                   q && (
                     <li key={i}>
+                      {renderQuestionSupplement?.(q)}
                       <p>{q.question}</p>
                       {q.options?.[q.correctIndex] && (
-                        <strong>{q.options[q.correctIndex]}</strong>
+                        <strong>{practiceOptionText(q.options[q.correctIndex])}</strong>
                       )}
                       {q.explanation && <p>{q.explanation}</p>}
                     </li>

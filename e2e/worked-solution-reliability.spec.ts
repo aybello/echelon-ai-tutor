@@ -51,6 +51,7 @@ for (const fixture of cases) {
     await expect(page.getByTestId("practice-question")).toContainText(questionText);
     await page.locator(".qs-question-card button[aria-pressed]").first().click();
     await page.getByRole("button", { name: "Confirm Answer", exact: true }).click();
+    await expect(page.locator(".practice-explanation")).toHaveAccessibleName(/Correct answer · C 180 kg/);
     await page.getByRole("button", { name: "Show worked solution", exact: true }).click();
     await expect(page.getByRole("button", { name: "Hide worked solution", exact: true })).toBeVisible();
     await expect(page.getByTestId("practice-question")).toBeVisible();

@@ -1,6 +1,7 @@
 /** Shared practice screen. Course pages supply content, tools and session actions. */
 import { BookOpen, Calculator, Check, CircleCheck, Clock3, Flag, GraduationCap, LockKeyhole, Sparkles, Target, X } from "lucide-react";
 import { class1OptionOrder, class1DisplayLetter } from "@/lib/class1OptionOrder";
+import { practiceOptionText } from "@/lib/practiceOptionText";
 import React, { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import { toast } from "sonner";
 import { TutorPanelPlacement } from "./TutorPanelPlacement";
@@ -51,7 +52,8 @@ export interface QuizQuestion {
   id?: number;
   question: string;
   options: string[];
-  correctAnswer: number;
+  correctAnswer?: number;
+  correctIndex?: number;
   correct?: number;          // alias used by some question banks
   explanation?: string;
   steps?: { l: string; c: string }[];
@@ -627,6 +629,7 @@ export default function QuizShell({
           />
         )}
         <PracticeResults history={history} correctCount={correctCount} wrongCount={wrongCount} courseLabel={courseLabel}
+          renderQuestionSupplement={renderQuestionSupplement}
           onRestart={onResetSession}
           mockHref={mockExamHref ? withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
           onFeedback={examType && history.length >= FEEDBACK_MIN_QUESTIONS ? () => setShowSessionFeedback(true) : undefined}>
@@ -675,6 +678,7 @@ export default function QuizShell({
   const isQuestionLoading = questionStatus === "loading";
   const correctIdx = current.correctAnswer ?? current.correct ?? (current as any).correctIndex ?? 0;
   const correctLetter = class1DisplayLetter(examType, current.id, current.options.length, correctIdx);
+  const correctOption = confirmed && !gate ? practiceOptionText(current.options[correctIdx] ?? "") : "";
   const isCalculation = current.isCalc === true || current.isCalc === "yes";
 
   // Only interpret the delivered question, after submission. Existing trade
@@ -901,9 +905,7 @@ export default function QuizShell({
           {/* Answer options */}
           <div className="practice-choices">
             {class1OptionOrder(examType, current.id, current.options.length).map((idx, displayIndex) => {
-              const rawOpt: string = current.options[idx];
-              // Strip any baked-in letter prefix (e.g. "A. ", "B. ") to avoid doubling
-              const opt = rawOpt.replace(/^[A-Da-d][.):]\s*/, "");
+              const opt = practiceOptionText(current.options[idx]);
               const isSelected = selected === idx;
               const isCorrect  = confirmed && idx === correctIdx;
               const isWrong    = confirmed && isSelected && idx !== correctIdx;
@@ -945,7 +947,12 @@ export default function QuizShell({
             <div className="practice-result-label" id="practice-result" style={{ color: selected === correctIdx ? "#15803D" : "#C2410C" }}>
               {selected === correctIdx ? <CircleCheck size={19} aria-hidden="true" /> : <GraduationCap size={20} aria-hidden="true" />}
               {selected === correctIdx ? t("quiz.correct") : selected === null ? t("timer.timeUp") : t("quiz.incorrect")}
-              {selected !== correctIdx && <span>{t("practice.answerLetter", { letter: correctLetter })}</span>}
+              {selected !== correctIdx && (
+                <span>
+                  {t("practice.answerLetter", { letter: correctLetter })}
+                  <span className="sr-only"> {correctOption}</span>
+                </span>
+              )}
             </div>
             {current.explanation ? (
               <div className="practice-explanation-content" style={{ fontSize: 15, color: "#374151", lineHeight: 1.7 }}>
@@ -965,7 +972,7 @@ export default function QuizShell({
                   );
                 })}
               </div>
-            ) : <p>{current.options[correctIdx]}</p>}
+            ) : <p>{correctOption}</p>}
 
             {visual && <PracticeVisualGuide key={current.id} visual={visual} />}
             <div className="practice-study-tools">

@@ -29,6 +29,7 @@ vi.mock("@/components/QuizSkeleton", () => ({ default: () => null }));
 vi.mock("@/components/PracticeQuestionStatus", () => ({ default: () => null }));
 
 import QuizShell, { type QuizShellProps } from "./QuizShell";
+import { Electrician309ADiagram } from "./electrician309a/Electrician309ADiagrams";
 
 const noop = () => {};
 function render(overrides: Partial<QuizShellProps> = {}) {
@@ -140,10 +141,67 @@ describe("the practice feedback sequence", () => {
   });
 
   it("localizes a timed-out question and retains the timer as a separate status", () => {
-    const html = render({ current, history, examType: "qc-opa", confirmed: true, selected: null });
+    const html = render({
+      current: { ...current, options: ["A. Première", "B. Deuxième"] },
+      history, examType: "qc-opa", confirmed: true, selected: null,
+    });
     expect(html).toContain("Question 1 sur 15");
-    expect(html).toContain("Bonne réponse · B");
+    expect(html).toContain('Bonne réponse · B<span class="sr-only"> Deuxième</span>');
+    expect(html).not.toContain("Correct answer");
     expect(html).not.toContain("Mauvaise réponse");
+  });
+
+  it("keeps the correct text alongside the displayed letter for a shuffled answer", () => {
+    const html = render({
+      current: { ...current, options: ["A. First", "B. Second", "C. Third", "D. Fourth"] },
+      history, confirmed: true, selected: 0,
+    });
+    const displayed = html.match(/data-result="correct"[^>]*><span[^>]*>([A-D])<\/span>/)?.[1];
+    expect(displayed).toBeDefined();
+    expect(displayed).not.toBe("B");
+    expect(html).toContain(`Correct answer · ${displayed}<span class="sr-only"> Second</span>`);
+    expect(html).not.toContain("B. Second");
+  });
+
+  it("keeps repeated trade figures upright with distinct SVG references in the missed review", () => {
+    const html = render({
+      current: null, examType: "electrician-309a", wrongCount: 2,
+      history: [1, 2].map(id => ({
+        correct: false, questionObj: { ...current, id, diagramId: "309A-D03", options: ["A) First", "B) Second"] },
+      })),
+      renderQuestionSupplement: q => q.diagramId === "309A-D03"
+        ? React.createElement(Electrician309ADiagram, { id: q.diagramId }) : null,
+    });
+    expect(html.match(/<figure /g)).toHaveLength(2);
+    expect(html).toContain("<strong>Second</strong>");
+    const figures = [...html.matchAll(/<figure [^]*?<\/figure>/g)].map(match => match[0]);
+    const ids = new Set<string>();
+    for (const figure of figures) {
+      const instance = figure.match(/<title id="([^"]+)-title"/)?.[1];
+      expect(instance).toBeDefined();
+      expect(figure).toContain(`aria-labelledby="${instance}-title ${instance}-desc"`);
+      expect(figure).toContain(`<desc id="${instance}-desc"`);
+      expect(figure).toContain(`url(#${instance}-arrow)`);
+      expect(figure).toContain(`<marker id="${instance}-arrow"`);
+      ids.add(instance!);
+    }
+    expect(ids.size).toBe(2);
+    const styles = css("FocusedPractice.css");
+    const rotations: string[] = [];
+    styles.walkRules(rule => { if (rule.selector.includes(".practice-misses[open]")) rotations.push(rule.selector); });
+    expect(rotations).toEqual([".practice-misses[open] > summary > svg"]);
+  });
+
+  it("keeps the review, unanswered tally, and feedback action in French", () => {
+    const html = render({
+      current: null, examType: "qc-opa", correctCount: 4,
+      history: [...Array(4).fill({ correct: true }), { module: "Pompes", questionObj: current }],
+    });
+    expect(html).toContain("4 bonnes réponses sur 5");
+    expect(html).toContain("Sans réponse · 1");
+    expect(html).toContain("Erreurs ou sans réponse · 1");
+    expect(html).toContain("Donner mon avis");
+    expect(html).not.toContain("Share feedback");
   });
 
   it("shows the actual short session and the missed answer in the report", () => {
