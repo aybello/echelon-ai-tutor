@@ -1,7 +1,7 @@
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { formatProductPrice, PRODUCT_STUDY_PATHS } from "../shared/products";
-import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS } from "../shared/sitePolicy";
+import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS, US_TEAM_ALIASES } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
  * Server-Side Rendering for Static Public Pages
@@ -1093,7 +1093,7 @@ STATIC_PAGE_META.push(
 export function regionalPageMeta(meta: PageMeta, hostname?: string): PageMeta {
   const usHost = siteForHostname(hostname)?.region === "US";
   const selected = usHost && meta.path === "/" ? STATIC_PAGE_META.find(item => item.path === "/us")!
-    : usHost && ["/teams", "/partnerships"].includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
+    : usHost && US_TEAM_ALIASES.includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
   const copy = { ...selected, path: meta.path, hostname };
   if ((usHost && meta.path === "/") || meta.path === "/us") Object.assign(copy, US_DOCUMENTS.home, { h1: "Prepare for your operator exam." });
   // Public navigation is relative so the visitor remains on the chosen host.
@@ -1279,6 +1279,7 @@ Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO
 - Manitoba Exam Prep: ${SITE_URL}/canada/manitoba
 - Course Catalogue: ${SITE_URL}/#courses
 - Teams: ${SITE_URL}/teams
+- Custom Software for Municipalities: ${SITE_URL}/municipal-solutions
 - US Operator Exam Prep: ${SITE_URL}/us
 - US Courses: ${SITE_URL}/us/courses
 - US States: ${SITE_URL}/us/states

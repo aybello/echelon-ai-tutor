@@ -48,6 +48,7 @@ export const RESOURCE_LINKS = [
 /** French labels for the Quebec section. Same menu, same links, in French. */
 const NAV_FR: Record<string, string> = {
   "Courses": "Cours", "Teams": "Équipes", "Partnerships": "Partenariats", "Jobs": "Emplois", "Blog": "Blogue",
+  "Municipal solutions": "Solutions municipales", "Custom software and automation for utilities": "Logiciels sur mesure et automatisation pour les services publics",
   "Plant tours and training projects": "Visites d’installations et projets de formation",
   "Water and wastewater careers": "Carrières en eau potable et en eaux usées",
   "Resources": "Ressources", "Pricing": "Tarifs", "Dashboard": "Tableau de bord", "My account": "Mon compte",
@@ -81,7 +82,9 @@ const QUEBEC_COURSE_LINKS = [
   { label: "Cours du Québec", href: "/quebec#qc-certificats", description: quebecMenuDescription() },
 ];
 
+const MUNICIPAL_LINK = { label: "Municipal solutions", href: "/municipal-solutions", description: "Custom software and automation for utilities" };
 const PUBLIC_RESOURCE_LINKS = [
+  MUNICIPAL_LINK,
   ...RESOURCE_LINKS.filter(item => item.href !== "/continuing-education"),
   { label: "Partnerships", href: "/partnerships", description: "Plant tours and training projects" },
   { label: "Jobs", href: "/jobs", description: "Water and wastewater careers" },
@@ -251,7 +254,7 @@ export default function SiteNav({
   const resourceLinks = regionalUS ? [
     { label: "US study resources", href: resourcesHref, description: "Guides, formulas and exam references" },
     ...RESOURCE_LINKS.filter(item => !["/career"].includes(item.href)).map(item => item.href === "/continuing-education" ? { ...item, label: "Noncredit learning", description: "Lessons without state CEU approval" } : item),
-  ] : standardMenu ? PUBLIC_RESOURCE_LINKS : RESOURCE_LINKS;
+  ] : standardMenu ? PUBLIC_RESOURCE_LINKS : [MUNICIPAL_LINK, ...RESOURCE_LINKS];
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
   const destination = `${currentPath.split("?")[0]}${search ? `?${search}` : ""}`;
   const accountHref = isSignedIn ? "/account" : signInHref(destination);

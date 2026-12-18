@@ -63,8 +63,8 @@ describe("regional site policy", () => {
     expect(isEmployerPath("/Teams")).toBe(true);
     expect(countryEntry("US")).toBe("https://echelonpass.com/");
     expect(countryEntry("CA", true)).toBe("https://echeloninstitute.ca/partnerships");
-    for (const path of ["/teams", "/team/login", "/us/teams", "/partnerships", "/course-pass/claim"]) expect(isEmployerPath(path)).toBe(true);
-    for (const path of ["/teamwork", "/us/teams-evil", "/courses", "/account"]) expect(isEmployerPath(path)).toBe(false);
+    for (const path of ["/teams", "/team/login", "/us/teams", "/partnerships", "/municipal-solutions/#contact", "/course-pass/claim"]) expect(isEmployerPath(path)).toBe(true);
+    for (const path of ["/teamwork", "/us/teams-evil", "/municipal-solutions-extra", "/courses", "/account"]) expect(isEmployerPath(path)).toBe(false);
     expect(courseEmailOrigin("us-state")).toBe("https://echelonpass.com");
     expect(courseEmailOrigin("western")).toBe("https://echeloninstitute.ca");
   });

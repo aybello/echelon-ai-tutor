@@ -10,12 +10,13 @@
  *   - /{course}-mock, /{course}-flashcards, /formulas-{...} for every active course
  *   - Standalone hubs: /formulas, /math-practice, /career, /chem-calc, /lab, /command,
  *     /process, /wastewater, /distribution-guide, /collection-guide, /pumping,
- *     /instrumentation, /partnerships
+ *     /instrumentation, /partnerships, /municipal-solutions
  *
  * The `PageMeta` shape and JSON-LD helpers live in pageSsr.ts and are re-imported here.
  */
 
 import { getAllCourses, type CourseEntry } from "../shared/courseRegistry";
+import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { quebecBank } from "../shared/quebecBanks";
 
@@ -378,6 +379,25 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
       <h2>SCADA, PLCs, and Feedback Control</h2>
       <p>Walk through SCADA architecture, PLCs, HMIs, common sensors (pressure, level, flow, chlorine residual, turbidity), and feedback loops used in water and wastewater plants, with topic-linked practice questions from the Class 2–4 courses.</p>
       <p><a href="${SITE_URL}/pumping">Continue to pumping systems</a> or <a href="${SITE_URL}/process">return to the treatment process guide</a>.</p>
+    `,
+  },
+  {
+    path: "/municipal-solutions",
+    ...MUNICIPAL_SOLUTIONS_META.en,
+    h1: "Custom solutions for municipalities",
+    changefreq: "monthly",
+    priority: "0.6",
+    bodyHtml: `
+      <p><a href="${SITE_URL}/municipal-solutions#examples">Explore examples</a> or <a href="${SITE_URL}/municipal-solutions#project">discuss a municipal project</a>.</p>
+      <section id="examples">
+        <h2>Digital inspections, reports and training</h2>
+        <p>Operators can record inspections in the field, automate recurring reports and review results on a custom dashboard. Interactive training can walk operators through their own plant and equipment.</p>
+      </section>
+      <section id="project">
+        <h2>Discuss your project</h2>
+        <p>Tell Echelon Institute which task your team wants to improve and how you handle it today.</p>
+        <noscript><a href="mailto:abello@echeloninstitute.ca">Email Echelon Institute</a></noscript>
+      </section>
     `,
   },
   {

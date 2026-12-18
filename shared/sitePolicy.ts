@@ -34,9 +34,13 @@ export function marketingRegion(hostname: string | undefined, path: string): Sit
   return siteForHostname(hostname)?.region === "US" || clean === "/us" || clean?.startsWith("/us/") ? "US" : "CA";
 }
 
+/** These Canadian employer pages share the US team enquiry page on the US host. */
+export const US_TEAM_ALIASES: readonly string[] = ["/teams", "/partnerships", "/municipal-solutions"];
+const EMPLOYER_PATHS = [...US_TEAM_ALIASES, "/team", "/us/teams", "/course-pass/claim"];
+
 export function isEmployerPath(raw: string): boolean {
   const path = pathOnly(raw)?.toLowerCase();
-  return !!path && ["/teams", "/team", "/us/teams", "/partnerships", "/course-pass/claim"].some(root => path === root || path.startsWith(root + "/"));
+  return !!path && EMPLOYER_PATHS.some(root => path === root || path.startsWith(root + "/"));
 }
 
 /** Only validated state/stream context crosses regional discovery pages. */
@@ -67,7 +71,7 @@ export function canonicalPage(hostname: string | undefined, document: { indexabl
   const course = courseSlug ? resolveCourseKey(courseSlug) : getAllCourses().find(item => [item.quizPath, item.mockExamPath, item.flashcardPath, item.formulaPath].includes(path));
   const usCourse = course?.examFamily === "us-wpi" || course?.examFamily === "us-state";
   const usHost = siteForHostname(hostname)?.region === "US";
-  const employerAlias = usHost && ["/teams", "/partnerships"].includes(path);
+  const employerAlias = usHost && US_TEAM_ALIASES.includes(path);
   const region: SiteRegion = document.usOnly || usCourse || path === "/us" || path.startsWith("/us/") || employerAlias || (usHost && path === "/") ? "US" : "CA";
   const canonicalPath = path === "/us" ? "/" : employerAlias ? "/us/teams" : path;
   return { region, path: canonicalPath, href: SITE_ORIGINS[region] + canonicalPath, locale: region === "US" ? "en_US" : "en_CA" };

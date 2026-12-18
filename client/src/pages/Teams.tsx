@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { CheckCircle2, Users, FileText, CalendarClock, ArrowRight, BookOpen, Check, LockKeyhole, ChevronDown, Layers3, RotateCw, ArrowDown } from "lucide-react";
 import {
   type TeamStreamTier,
@@ -372,6 +372,12 @@ export default function Teams() {
           <h2>{t("Included with every plan", "Inclus dans chaque forfait")}</h2>
           <ul className="teams-benefits">{features().map(feature => <li key={feature}><CheckCircle2 size={19} aria-hidden="true"/>{feature}</li>)}</ul>
         </section>
+        <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-2 text-sm text-slate-600">
+          {t("Need custom software or training for your water utility?", "Besoin de logiciels ou de formations sur mesure pour votre service des eaux?")}
+          <Link href="/municipal-solutions" className="font-semibold text-[#1757b8] underline underline-offset-4 hover:text-[#10458f]">
+            {t("Explore municipal solutions", "Découvrez nos solutions municipales")}
+          </Link>
+        </p>
       </main>
       {inquiryOpen && <Dialog open onOpenChange={open => { if (!open) closeInquiry(); }}>
         <DialogContent className="teams-redesign-dialog w-[calc(100vw-2rem)] max-w-lg max-h-[90vh] overflow-y-auto bg-white">

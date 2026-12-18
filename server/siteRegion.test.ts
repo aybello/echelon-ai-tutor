@@ -7,6 +7,7 @@ import { registerPageSsrRoutes } from "./pageSsr";
 import { prepareAppFallback } from "./staticHead";
 import { buildDynamicSitemap } from "./blogSsr";
 import { hostnameFromAuthority, regionalRobots } from "../shared/sitePolicy";
+import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
 
 const template = readFileSync("client/index.html", "utf8");
 const servers: Server[] = [];
@@ -50,9 +51,27 @@ describe("regional initial HTML", () => {
     expect(employerMissing.status).toBe(404);
     expect(employerMissing.html).not.toMatch(/href="(?:\/pricing|\/us\/courses)/);
   });
+  it("serves the municipal software page with Canadian employer navigation and one canonical URL", async () => {
+    const get = await setup();
+    const { status, html } = await get("www.echeloninstitute.ca", "/municipal-solutions/?source=partner");
+    const url = "https://echeloninstitute.ca/municipal-solutions";
+    expect(status).toBe(200);
+    expect(html).toContain(`<title>${MUNICIPAL_SOLUTIONS_META.en.title}</title>`);
+    expect(html).toContain(`name="description" content="${MUNICIPAL_SOLUTIONS_META.en.description}"`);
+    expect(html.match(/rel="canonical"/g)).toHaveLength(1);
+    expect(html).toContain(`rel="canonical" href="${url}"`);
+    expect(html).toContain(`property="og:url" content="${url}"`);
+    expect(html).toContain('name="robots" content="index, follow"');
+    for (const section of ["examples", "project"]) {
+      expect(html).toContain(`href="/municipal-solutions#${section}"`);
+      expect(html).toContain(`id="${section}"`);
+    }
+    expect(html).toContain('href="/team/login"');
+    expect(html).not.toContain('href="/pricing"');
+  });
   it("serves useful new resources and enquiry pages without employer diversion", async () => {
     const get = await setup();
-    for (const path of ["/us/teams", "/teams", "/partnerships"]) {
+    for (const path of ["/us/teams", "/teams", "/partnerships", "/municipal-solutions"]) {
       const {status, html} = await get("echelonpass.com", path);
       expect(status).toBe(200); expect(html).toContain('rel="canonical" href="https://echelonpass.com/us/teams"');
       expect(html).toContain("mailto:abello@echeloninstitute.ca");
@@ -85,6 +104,8 @@ describe("regional initial HTML", () => {
     expect(us).not.toMatch(/echeloninstitute\.ca|<loc>[^<]*\/jobs<|<loc>https:\/\/echelonpass.com\/us<\/loc>/);
     expect(us.match(/<loc>https:\/\/echelonpass.com\/<\/loc>/g)).toHaveLength(1);
     expect(ca).not.toContain("echelonpass.com"); expect(ca).toContain("https://echeloninstitute.ca/jobs");
+    expect(ca).toContain("<loc>https://echeloninstitute.ca/municipal-solutions</loc>");
+    expect(us).not.toContain("/municipal-solutions");
     expect(regionalRobots("www.echelonpass.com")).toContain("Sitemap: https://echelonpass.com/sitemap.xml");
   });
   it("preserves validated source pricing context and exposes actual native prices", async () => {

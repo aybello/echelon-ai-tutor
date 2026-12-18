@@ -12,6 +12,8 @@ import {
   type Database,
 } from "./eventLedger";
 import { initializeOrganizationRenewalTerm } from "./renewalTerm";
+import { getPaidSixMonthContract, isSixMonthContract } from "./sixMonthContract";
+import { stripe } from "./stripe";
 import {
   getOrganizationTierLabel,
   type OrganizationSubscriptionTier,
@@ -35,6 +37,7 @@ export interface ProvisionOrgInput {
 
 export type ProvisionOrgResult =
   | { state: "completed" | "already_completed"; orgId: number }
+  | { state: "ignored"; reason: string }
   | { state: "busy" }
   | { state: "retryable_failure"; error: string };
 
@@ -43,6 +46,8 @@ export type ProvisionOrgResult =
   sendOwnerNotification: typeof notifyOwner;
   ensureManager: typeof grantSeat;
   initializeRenewalTerm: typeof initializeOrganizationRenewalTerm;
+  retrieveSubscription?: (id: string) => Promise<any>;
+  retrieveInvoice?: (id: string) => Promise<any>;
 }
 
 export const productionProvisionOrgDependencies: ProvisionOrgDependencies = {
@@ -79,12 +84,32 @@ export async function provisionOrgFromWebhook(
 
   try {
     if (!claim.event.dbProcessed) {
+      const [stored] = await db.select().from(organizations)
+        .where(eq(organizations.stripeSubscriptionId, input.stripeSubscriptionId)).limit(1);
+      if (input.termMonths === 6 || stored?.billingType === "stripe-6m") {
+        const live = await (dependencies.retrieveSubscription ?? ((id: string) => stripe.subscriptions.retrieve(id)))(input.stripeSubscriptionId);
+        if (live.id !== input.stripeSubscriptionId) throw new Error("Six-month subscription ownership mismatch");
+        if (!isSixMonthContract(live, stored?.billingType)) throw new Error("Six-month contract identity changed");
+        const paid = await getPaidSixMonthContract(live, dependencies.retrieveInvoice ?? ((id: string) => stripe.invoices.retrieve(id)));
+        if (!paid) {
+          await markStripeEventCompleted(db, input.stripeEventId, token);
+          return { state: "ignored", reason: "No paid current six-month invoice" };
+        }
+        input = { ...input, termMonths: 6, seats: paid.seats, currentPeriodStart: paid.currentPeriodStart,
+          currentPeriodEnd: paid.currentPeriodEnd, status: "active" };
+      }
+    }
+    if (!claim.event.dbProcessed) {
       await db.transaction(async tx => {
+        const [owned] = await tx.select().from(stripeEventLog).where(and(
+          eq(stripeEventLog.stripeEventId, input.stripeEventId), eq(stripeEventLog.processingToken, token),
+        )).limit(1).for("update");
+        if (!owned || owned.dbProcessed) throw new Error("Stripe event claim is no longer owned");
         const existing = await tx
           .select()
           .from(organizations)
           .where(eq(organizations.stripeSubscriptionId, input.stripeSubscriptionId))
-          .limit(1);
+          .limit(1).for("update");
 
         let organization: typeof organizations.$inferSelect;
 
@@ -114,12 +139,17 @@ export async function provisionOrgFromWebhook(
           organization = inserted[0];
         } else {
           orgId = existing[0].id;
+          if (existing[0].status === "cancelled") throw new Error("Organization contract is cancelled");
+          if (input.termMonths === 6 && existing[0].termEnd && existing[0].termEnd > input.currentPeriodEnd) {
+            throw new Error("Six-month event would move the paid term backwards");
+          }
 
           await tx.update(organizations).set({
             name: input.orgName,
             province: input.province,
             tier: input.tier,
-            seatsTotal: input.seats,
+            seatsTotal: existing[0].termStart?.getTime() === input.currentPeriodStart?.getTime()
+              ? Math.max(existing[0].seatsTotal, input.seats) : input.seats,
             managerEmail: input.managerEmail,
             ...(input.termMonths === 6 ? { billingType: "stripe-6m" } : {}),
             stripeCustomerId: input.stripeCustomerId,
@@ -242,6 +272,10 @@ export async function provisionOrgFromWebhook(
     return { state: "completed", orgId: organization.id };
 
   } catch (error) {
+    if (error instanceof Error && error.message === "Organization contract is cancelled") {
+      await markStripeEventCompleted(db, input.stripeEventId, token);
+      return { state: "ignored", reason: error.message };
+    }
     await markStripeEventFailed(db, input.stripeEventId, token, error);
     return {
       state: "retryable_failure",

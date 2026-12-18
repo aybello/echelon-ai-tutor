@@ -77,6 +77,7 @@ describe("study-utility SSR page metadata", () => {
       "/lab",
       "/command",
       "/partnerships",
+      "/municipal-solutions",
     ];
     for (const hub of requiredHubs) {
       expect(pathsInStatic.has(hub)).toBe(true);
