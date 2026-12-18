@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 type DiagramNode = { label: string; detail: string };
 
@@ -41,13 +41,15 @@ export function Electrician309ADiagram({ id, caption }: { id: Electrician309ADia
   const gap = 34;
   const startX = 18;
   const y = 76;
-  const markerId = `${id}-arrow`;
+  // A session review may show the same diagram beside multiple questions.
+  const instance = `${id}-${useId()}`;
+  const markerId = `${instance}-arrow`;
 
   return (
     <figure className="w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <svg viewBox={`0 0 ${width} 230`} className="h-auto w-full" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
-        <title id={`${id}-title`}>{diagram.title}</title>
-        <desc id={`${id}-desc`}>{diagram.description} {diagram.nodes.map((node) => `${node.label}: ${node.detail}.`).join(" ")}</desc>
+      <svg viewBox={`0 0 ${width} 230`} className="h-auto w-full" role="img" aria-labelledby={`${instance}-title ${instance}-desc`}>
+        <title id={`${instance}-title`}>{diagram.title}</title>
+        <desc id={`${instance}-desc`}>{diagram.description} {diagram.nodes.map((node) => `${node.label}: ${node.detail}.`).join(" ")}</desc>
         <defs><marker id={markerId} markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1E3A5F" /></marker></defs>
         <text x="18" y="28" fill="#0f172a" fontSize="20" fontWeight="700">{diagram.title}</text>
         <text x="18" y="50" fill="#475569" fontSize="13">{diagram.description}</text>

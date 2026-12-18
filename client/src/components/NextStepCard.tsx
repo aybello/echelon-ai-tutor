@@ -22,7 +22,7 @@ export default function NextStepCard({ courseKey, className = "", forceDocumentN
   if (query.isLoading) {
     return <p role="status" className={`text-sm text-muted-foreground ${className}`}>Finding your next step…</p>;
   }
-  if (query.isError || !query.data) return null;
+  if (query.isError || !query.data?.step) return null;
 
   const { step } = query.data;
   // Completed quizzes initialize mode/module on mount, so query-only steps need a fresh document.
