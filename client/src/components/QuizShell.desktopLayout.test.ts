@@ -159,3 +159,19 @@ describe("the practice feedback sequence", () => {
     expect(render({ current: null, history, questionStatus: "loading" })).not.toContain("Session Complete");
   });
 });
+
+describe("optional calculation diagrams", () => {
+  const current = {
+    id: 23, isCalc: true, module: "Calculations", correctIndex: 0,
+    question: "A rectangular contact chamber is 20 m long, 5 m wide, and 3 m deep. The flow rate is 2,160 m³/day. What is the theoretical detention time in minutes?",
+    options: ["200 minutes", "300 minutes"],
+  };
+  it("offers a verified diagram only in unlocked, submitted feedback", () => {
+    expect(render({ current })).not.toContain("Explore diagram");
+    const props = { current, selected: 1, confirmed: true };
+    expect(render(props)).toContain("Explore diagram");
+    expect(render({ ...props, gate: React.createElement("div") })).not.toContain("Explore diagram");
+    expect(render({ ...props, current: { ...current, correctIndex: 1 } })).not.toContain("Explore diagram");
+    expect(render({ ...props, renderQuestionSupplement: () => null })).not.toContain("Explore diagram");
+  });
+});

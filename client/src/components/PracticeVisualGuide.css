@@ -1,0 +1,33 @@
+.pv-guide { background: white; border: 1px solid #c8daf1; border-radius: 13px; margin-top: 14px; overflow-wrap: anywhere; }
+.pv-guide button { color: #1356ab; background: none; cursor: pointer; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.pv-guide button svg { flex-shrink: 0; }
+.pv-guide button.pv-toggle { text-align: left; width: 100%; padding: 12px 16px !important; font-size: 14px !important; font-weight: 650; }
+.pv-toggle svg:last-child { margin-left: auto; }
+.pv-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.pv-guide button.pv-toggle:hover { color: #123968; }
+.pv-graphics { background: radial-gradient(#c9dbee 0.7px, transparent 0.8px) 0 0 / 16px 16px, linear-gradient(140deg,#f6fbff,#eef5ff); border-block: 1px solid #dae7f5; padding: 8px; }
+.pv-graphics > svg { display: block; width: 100%; max-width: 416px; height: auto; margin: auto; fill: #193f63; font-size: 17px; font-weight: 630; }
+.pv-graphics .pv-basin { max-width: 500px; }
+.pv-caption, .pv-angle, .pv-data { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pv-angle { justify-content: center; font-size: 13px; font-weight: 640; padding: 0 4px; color: #224969; }
+.pv-angle input { min-height: 34px; flex: 1 1 94px; min-width: 60px; max-width: 200px; cursor: pointer; accent-color: #1868ae; }
+.pv-caption { padding: 0 16px; font-size: 12px; color: #465a72; }
+.pv-guide .pv-caption button { padding: 4px !important; font-size: 13px !important; font-weight: 640; min-height: 40px !important; }
+.pv-data { padding: 10px 0; border-block: 1px solid #dee8f3; color: #485f72; }
+.pv-data b { color: #0d385b; margin-left: 4px; }
+.pv-interpret { padding: 0 16px 16px; font-size: 14px; line-height: 1.55; color: #162e4d; }
+.pv-interpret p { margin: 10px 0; }
+.pv-equation { padding: 12px; border-radius: 9px; color: #0e4073; background: #eef6ff; font-variant-numeric: tabular-nums; font-weight: 610; white-space: pre-line; }
+.pv-comparison { padding: 20px; display: grid; gap: 22px; color: #144165; font-size: 15px; }
+.pv-comparison span { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.pv-comparison > div > div { background: #dce6f1; border-radius: 5px; }
+.pv-comparison i { display: block; background: #c17924; height: 22px; border-radius: 5px; }
+.pv-comparison > div + div i { background: #0f83a5; }
+.pv-stream { animation: pv-flow 3s linear infinite; }
+@keyframes pv-flow { to { stroke-dashoffset: -94; } }
+@media (max-width:520px) {
+  .pv-guide button.pv-toggle { padding: 10px !important; font-size: 13px !important; }
+  .pv-caption { padding: 0 8px; gap: 0 4px; font-size: 11px; }
+  .pv-interpret { padding: 0 10px 12px; }
+  .pv-data b { display: block; margin-left: 0; }
+}

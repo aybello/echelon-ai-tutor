@@ -16,6 +16,8 @@ import ProductPulse from "@/components/ProductPulse";
 import { shouldShowReviewPrompt, GOOGLE_REVIEW_URL, markReviewPromptShown, markAsReviewed } from "@/lib/reviewFunnel";
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
+import { practiceVisual } from "../lib/practiceVisual";
+import PracticeVisualGuide from "./PracticeVisualGuide";
 import { PracticeResults } from "./PracticeResults";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
 import { StudyLocaleProvider } from "@/lib/studyLocale";
@@ -675,6 +677,11 @@ export default function QuizShell({
   const correctLetter = class1DisplayLetter(examType, current.id, current.options.length, correctIdx);
   const isCalculation = current.isCalc === true || current.isCalc === "yes";
 
+  // Only interpret the delivered question, after submission. Existing trade
+  // diagrams keep their own renderer and unrecognized prompts stay text-only.
+  const visual = confirmed && !gate && isCalculation && locale === "en" && !renderQuestionSupplement
+    ? practiceVisual(current, correctIdx) : null;
+
   // Formula link for current question
   const formulaLink = questionFormulaHref(
     current.formulaLink ?? (formulaLinks && current.module ? formulaLinks[current.module] : undefined),
@@ -960,6 +967,7 @@ export default function QuizShell({
               </div>
             ) : <p>{current.options[correctIdx]}</p>}
 
+            {visual && <PracticeVisualGuide key={current.id} visual={visual} />}
             <div className="practice-study-tools">
               {current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>
                 <Calculator size={16} />{showSteps ? t("practice.hideSteps") : t("practice.showSteps")}
