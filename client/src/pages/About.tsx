@@ -272,8 +272,8 @@ export default function About() {
             <h2 id="about-story-title">{t("From the study guide to the plant floor", "Du guide d’étude à l’usine")}</h2>
             <p>{t("In 2025, ", "En 2025, ")}<strong>Ay Bello</strong>{t(" identified a clear gap in Canada's water sector. Operators studying for their exams had few ways to see what happens inside the equipment they work with.",
               " a constaté une lacune dans la formation des opérateurs au Canada. En préparant leurs examens, ils avaient peu d’occasions de voir ce qui se passe à l’intérieur des équipements qu’ils utilisent.")}</p>
-            <p>{t("Ay founded Echelon Institute to help operators learn by exploring that equipment. An environmental engineer-in-training (EIT), he holds a master’s in Digital Transformation and Innovation from the University of Ottawa.",
-              "Ay a fondé Echelon Institute pour permettre aux opérateurs d’explorer ces équipements. Ingénieur stagiaire en environnement (EIT), il est titulaire d’une maîtrise en transformation numérique et innovation de l’Université d’Ottawa.")}</p>
+            <p>{t("Ay founded Echelon Institute to help operators learn by exploring that equipment. An environmental engineer-in-training (EIT), he holds a Master of Engineering in Engineering Management from the University of Ottawa.",
+              "Ay a fondé Echelon Institute pour permettre aux opérateurs d’explorer ces équipements. Ingénieur stagiaire en environnement (EIT), il est titulaire d’une maîtrise en génie (gestion de l’ingénierie) de l’Université d’Ottawa.")}</p>
             <p>{t("We launched in Ontario in 2026 with practice questions for operators-in-training. Today, you can trace the flow through a clarifier, try an exam question and ask the AI tutor to walk you through a calculation.",
               "En 2026, nous avons lancé nos premiers exercices pour les opérateurs en formation de l’Ontario. Aujourd’hui, vous pouvez suivre le trajet de l’eau dans un décanteur, répondre à une question d’examen et demander au tuteur IA de détailler un calcul.")}</p>
             <Link href="/equipment-lab#clarifier" className="about-link">

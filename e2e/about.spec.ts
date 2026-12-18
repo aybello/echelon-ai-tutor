@@ -33,6 +33,12 @@ for (const [width, language] of [[1365, "en"], [390, "fr"], [320, "en"]] as cons
     await main.getByRole("link", { name: french ? "Notre histoire" : "Our story" }).click();
     await expect(page).toHaveURL(/\/about#our-story$/);
     await expect(main.getByText("Ay Bello", { exact: true })).toBeInViewport();
+    await expect(main.locator("#our-story")).toContainText(french
+      ? "maîtrise en génie (gestion de l’ingénierie)"
+      : "Master of Engineering in Engineering Management");
+    await expect(main.locator("#our-story")).not.toContainText(french
+      ? "transformation numérique et innovation"
+      : "Digital Transformation and Innovation");
 
     const diagram = main.getByRole("figure");
     const pins = diagram.getByRole("group").getByRole("button");
