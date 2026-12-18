@@ -17,6 +17,7 @@ export const FINDER_FR: Record<string, string> = {
   "Water distribution": "Distribution de l'eau potable", "Water distribution and supply": "Distribution et approvisionnement en eau potable",
   "Wastewater collection": "Collecte des eaux usées", "Water quality analyst": "Analyste de la qualité de l'eau",
   "Water Quality Analyst": "Analyste de la qualité de l'eau", "Operator-in-Training (OIT)": "Opérateur en formation (OIT)",
+  "Limited System Surface Water": "Réseau limité d’eau de surface",
 };
 
 export const FINDER_TRACKS = [
@@ -52,7 +53,7 @@ export function getFinderCourses(province: string, track: string): CourseEntry[]
 export function getFinderLevelLabel(course: CourseEntry): string {
   if (course.examFamily === "qc-state") return course.displayName.replace(/, qualification du Québec$/, "");
   if (course.track === "water-quality") return "Water Quality Analyst";
-  if (course.classLevel === 0) return "Operator-in-Training (OIT)";
+  if (course.classLevel === 0) return course.track === "oit" ? "Operator-in-Training (OIT)" : course.displayName;
   return `Class ${course.classLevel}`;
 }
 
