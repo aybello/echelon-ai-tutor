@@ -15,7 +15,7 @@ import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { resolvePurchaseGateOffer } from "@shared/checkoutOffer";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
-import { readCheckoutJurisdiction } from "@/lib/checkoutJurisdiction";
+import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { getStoredAccessToken, useQcAccess, type QcStudyScope } from "@/hooks/useQcAccess";
 
 /** Read the email stored after a completed purchase or sign-in for access lookup. */
@@ -141,11 +141,11 @@ export default function PurchaseGate({
   const [localAccess] = useState(() => isLocallyPurchased(examType) || isSubscriptionCovered(examType));
   const [, navigate] = useLocation();
   const searchString = useSearch();
-  const jurisdiction = readCheckoutJurisdiction(searchString);
   const { isAuthenticated, user, loading: authLoading } = useAuth();
-  const { isUS } = useGeoRegion();
+  const { isUS: geoUS } = useGeoRegion();
   const offer = resolvePurchaseGateOffer({ productKey, productName, price });
   const course = resolveCourseKey(productKey);
+  const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily);
   const isQuebec = course?.examFamily === "qc-state";
   const bypass = !isQuebec && (isPreviewModeActive() || freeAccess);
   const qc = useQcAccess(examType, isQuebec, user?.id, authLoading);
@@ -166,13 +166,12 @@ export default function PurchaseGate({
       productKey,
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
       locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
-      currency: "cad",
       province: course?.examFamily === "qc-state" ? undefined : jurisdiction,
       utmSource: "purchase-gate",
       visitorId: getAnonymousAnalyticsId(),
       analyticsContext: {
         ...getMarketingAttribution(window.location.pathname),
-        province: course?.examFamily === "qc-state" ? "unknown" : isUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
+        province: (course?.examFamily === "qc-state" || isUSStudy) ? "unknown" : geoUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
         surface: "purchase-gate",
       },
     });
@@ -443,7 +442,7 @@ export default function PurchaseGate({
             </Link>
           )}
 
-          <Link href={isQuebec ? "/quebec#qc-certificats" : courseCatalogueHref(isUS)}>
+          <Link href={isQuebec ? "/quebec#qc-certificats" : courseCatalogueHref(isUSStudy || geoUS)}>
             <button
               style={{
                 width: "100%",

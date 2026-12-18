@@ -233,6 +233,8 @@ describe("HomepageCourseDiscovery actual render", () => {
       const none = page.locator("[data-finder-none]");
       expect(await none.innerText()).toContain("We do not have a wastewater treatment course for New York yet.");
       expect(await none.getByRole("link").getAttribute("href")).toBe("/us/states/new-york?stream=wastewater-treatment");
+      const browse = page.getByRole("link", { name: "Browse other New York courses" });
+      expect(await browse.getAttribute("href")).toBe("/us/courses?state=NY");
       expect(await page.getByLabel("3. Level").count()).toBe(0);
       expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
       expect(await page.getByRole("link", { name: "View access plans" }).count()).toBe(0);

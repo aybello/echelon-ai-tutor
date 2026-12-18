@@ -7,7 +7,9 @@ import TrainingShowcase from "@/components/TrainingShowcase";
 import USPageLayout from "@/components/USPageLayout";
 import USProductDemo from "@/components/USProductDemo";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { US_STREAMS, sharedUSCourses, usCourseHref } from "@/lib/stateConfig";
+import { US_STREAMS, sharedUSCourses, usCourseHref, getStateByCode, matchedUSCourses, usCatalogueCourses, selectedUSCatalogueCourse } from "@shared/usExamRouting";
+import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
+import { formatProductPrice } from "@shared/products";
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
 import "./USLanding.css";
 
@@ -37,8 +39,23 @@ export default function USLanding() {
   };
   const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}`;
   const dedicatedCourses = sharedUSCourses().filter(course => course.examFamily === "us-wpi");
-  const firstCourse = dedicatedCourses[0];
+  const stateConfig = getStateByCode(stateCode);
+  const filtered = stateConfig ? usCatalogueCourses(stateConfig, streamKey) : dedicatedCourses;
+  const example = selectedUSCatalogueCourse(filtered, query.get("usProduct"))
+    ?? (!stateConfig || filtered.length === 1 ? filtered[0] : undefined);
+  const formulaHref = example && usCourseHref(example, "formula", stateConfig?.code);
+  const practiceHref = example && usCourseHref(example, "practice", stateConfig?.code);
+  const mockHref = example && usCourseHref(example, "mock", stateConfig?.code);
   const streamSummary = (stream: string) => {
+    if (stateConfig) {
+      const count = usCatalogueCourses(stateConfig, stream).length;
+      const matched = matchedUSCourses(stateConfig, stream).length;
+      const range = [
+        matched > 0 && `${matched} matched`,
+        count > matched && `${count - matched} independent`,
+      ].filter(Boolean).join(" · ");
+      return { count, range };
+    }
     const courses = sharedUSCourses(stream);
     const levels = courses.map(course => course.classLevel).filter(level => level > 0);
     const low = Math.min(...levels), high = Math.max(...levels);
@@ -70,7 +87,7 @@ export default function USLanding() {
           <p className="usl-note">Exam providers and local grades differ by state. Independent practice banks are listed separately from confirmed exam matches. <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link></p>
         </section>
 
-        {dedicatedCourses.length > 0 && (
+        {!state && dedicatedCourses.length > 0 && (
           <section className="usl-band" aria-labelledby="us-start-title">
             <div className="us-main">
               <div className="usl-heading">
@@ -79,8 +96,9 @@ export default function USLanding() {
                 <p>Dedicated US Class I courses, written in US customary units with worked calculation steps.</p>
               </div>
               <div className="usl-course-grid">
-                {dedicatedCourses.map(course => (
-                  <article className="us-card usl-course" key={course.courseKey} data-course-key={course.courseKey}>
+                {dedicatedCourses.map(course => {
+                  const product = usCatalogueProduct(course);
+                  return <article className="us-card usl-course" key={course.courseKey} data-course-key={course.courseKey}>
                     <span className="us-badge">Dedicated US Class I course</span>
                     <h3>{course.displayName}</h3>
                     <p>15 free practice questions, then 12 months of access with a course pass.</p>
@@ -89,8 +107,9 @@ export default function USLanding() {
                       <Link href={usCourseHref(course, "mock")!} className="us-action us-action-secondary">Mock exam</Link>
                       {course.flashcardPath && <Link href={usCourseHref(course, "flashcards")!} className="us-action us-action-secondary">Flashcards</Link>}
                     </div>
-                  </article>
-                ))}
+                    {product && <Link href={usCataloguePassHref(course)} className="us-text-link" aria-label={`View course pass for ${course.displayName} · ${formatProductPrice(product)}`}>View course pass · {formatProductPrice(product)} <ArrowRight size={16} aria-hidden="true" /></Link>}
+                  </article>;
+                })}
               </div>
             </div>
           </section>
@@ -100,7 +119,8 @@ export default function USLanding() {
           <div className="usl-heading">
             <span className="us-kicker">Four streams</span>
             <h2 id="us-stream-title">Browse by stream</h2>
-            <p>Dedicated US Class I courses cover water treatment and water distribution in US customary units. Shared WPI preparation spans Classes I–IV across the four streams.</p>
+            {state ? <p>See which {state.name} streams have confirmed program matches or independent practice. Check your exam and local grade before buying.</p>
+              : <p>Dedicated US Class I courses cover water treatment and water distribution in US customary units. Shared WPI preparation spans Classes I–IV across the four streams.</p>}
           </div>
           <div className="usl-stream-grid">
             {US_STREAMS.map(item => {
@@ -110,8 +130,8 @@ export default function USLanding() {
                   <span className="usl-stream-icon">{STREAM_DETAILS[item.key]?.icon}</span>
                   <h3>{item.label}</h3>
                   <p>{STREAM_DETAILS[item.key]?.description}</p>
-                  <span className="usl-stream-meta">{summary.count} courses{summary.range ? ` · ${summary.range}` : ""}</span>
-                  <span className="usl-stream-link">{state ? `View courses for ${state.name}` : "View courses"} <ArrowRight size={16} aria-hidden="true" /></span>
+                  <span className="usl-stream-meta">{summary.count ? `${summary.count} ${state ? "" : "WPI "}${summary.count === 1 ? "course" : "courses"}` : "No courses listed"}{summary.range ? ` · ${summary.range}` : ""}</span>
+                  <span className="usl-stream-link">{state ? summary.count ? `View courses for ${state.name}` : `Check ${state.name} options` : "View courses"} <ArrowRight size={16} aria-hidden="true" /></span>
                 </Link>
               );
             })}
@@ -123,7 +143,7 @@ export default function USLanding() {
             <div className="usl-heading">
               <span className="us-kicker">More than a question bank</span>
               <h2 id="us-tools-title">Learn it. Practice it. Put it to the test.</h2>
-              <p>Study tools vary by course. Each one opens in the same workspace, so you can try it before you decide.</p>
+              <p>Study tools vary by course. {example ? `Explore the tools for ${example.displayName}.` : "Choose your course in the finder to open its study tools."}</p>
             </div>
             <div className="usl-stages">
               <article className="usl-stage">
@@ -131,21 +151,21 @@ export default function USLanding() {
                 <h3>Get past the part that stops you.</h3>
                 <p>Break down calculations with worked solutions, then review the formulas and flashcards. Try 10 free AI Tutor messages per course, with a daily allowance for active course-pass holders.</p>
                 <ul><li>Step-by-step calculation support</li><li>Formula references in US units</li><li>Flashcards by topic</li></ul>
-                {firstCourse && <Link href={usCourseHref(firstCourse, "formula")!} className="us-text-link">Open the US formula sheets <ArrowRight size={16} aria-hidden="true" /></Link>}
+                {formulaHref && <Link href={formulaHref} className="us-text-link">Open the US formula sheets <ArrowRight size={16} aria-hidden="true" /></Link>}
               </article>
               <article className="usl-stage usl-stage-featured">
                 <div className="usl-stage-top"><PencilLine size={24} aria-hidden="true" /><span>02 / Practice</span></div>
                 <h3>Work the questions yourself.</h3>
                 <p>Practice by topic and read the explanation for every answer, right or wrong, so you know why before you move on.</p>
                 <ul><li>Topic practice, course by course</li><li>Explanations for every answer</li><li>15 free questions per course</li></ul>
-                {firstCourse && <Link href={usCourseHref(firstCourse, "practice")!} className="us-text-link">Try a practice question <ArrowRight size={16} aria-hidden="true" /></Link>}
+                {practiceHref && <Link href={practiceHref} className="us-text-link">Try a practice question <ArrowRight size={16} aria-hidden="true" /></Link>}
               </article>
               <article className="usl-stage">
                 <div className="usl-stage-top"><ClipboardCheck size={24} aria-hidden="true" /><span>03 / Rehearse the exam</span></div>
                 <h3>Find the gaps before exam day.</h3>
                 <p>Work against the clock in timed mock exams, then use your results and topic accuracy to plan the next session.</p>
                 <ul><li>Timed mock exams and review</li><li>Results by topic</li><li>Progress dashboard</li></ul>
-                {firstCourse && <Link href={usCourseHref(firstCourse, "mock")!} className="us-text-link">Open a timed mock exam <ArrowRight size={16} aria-hidden="true" /></Link>}
+                {mockHref && <Link href={mockHref} className="us-text-link">Open a timed mock exam <ArrowRight size={16} aria-hidden="true" /></Link>}
               </article>
             </div>
           </div>

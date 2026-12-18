@@ -13,7 +13,7 @@ import { useStudyLocale } from "@/lib/studyLocale";
 import { buildPreviewDiagnostic } from "@shared/previewDiagnostic";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
 import { buildPricingHref } from "@shared/funnelNavigation";
-import { readCheckoutJurisdiction } from "@/lib/checkoutJurisdiction";
+import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 
 const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
@@ -89,8 +89,7 @@ export default function QuizGate({
   const [, navigate] = useLocation();
   const searchString = useSearch();
   const pricingHref = buildPricingHref(productKey, new URLSearchParams(searchString).get("province"), searchString);
-  const jurisdiction = readCheckoutJurisdiction(searchString);
-  const { isUS } = useGeoRegion();
+  const { isUS: geoUS } = useGeoRegion();
   const [checkoutError, setCheckoutError] = useState("");
   const [mounted, setMounted] = useState(false);
   const diagnosticTracked = useRef(false);
@@ -115,6 +114,7 @@ export default function QuizGate({
 
   const offer = resolveQuizGateOffer(productKey);
   const course = productKey ? resolveCourseKey(productKey) : undefined;
+  const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily);
   // The gate is reached from both the product key and the bank key, so either
   // may be the one that identifies the course. Without a course there is no
   // course language to read, so the surrounding screen's locale decides, and
@@ -199,13 +199,12 @@ export default function QuizGate({
       productKey,
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
       locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
-      currency: "cad",
       province: course?.examFamily === "qc-state" ? undefined : jurisdiction,
       utmSource: "quiz-diagnostic",
       visitorId: getAnonymousAnalyticsId(),
       analyticsContext: {
         ...getMarketingAttribution(window.location.pathname),
-        province: course?.examFamily === "qc-state" ? "unknown" : isUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
+        province: (course?.examFamily === "qc-state" || isUSStudy) ? "unknown" : geoUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
         surface: "quiz-gate",
       },
     });

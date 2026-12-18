@@ -30,6 +30,7 @@ vi.mock("@/components/CheckoutContactModal", () => ({ default: () => null }));
 vi.mock("@/components/NotifyModal", () => ({ default: () => null }));
 
 import SiteNav from "@/components/SiteNav";
+import { otpSuccessDestination, sanitizeAccountNext } from "@/pages/accountAccess";
 import CourseFinder from "@/components/CourseFinder";
 import PurchaseGate from "@/components/PurchaseGate";
 import Pricing from "@/pages/Pricing";
@@ -120,6 +121,18 @@ describe("rendered funnel navigation", () => {
     const html = selectedPricingArea();
     expect(html).toContain("Your requested course is not currently open for purchase");
     expect(html).not.toContain("Get OIT Pass");
+  });
+
+  it("returns a signed-out buyer to the selected US course price after email verification", () => {
+    state.path = "/us/courses";
+    state.search = "state=TX&stream=water-distribution&usProduct=us-texas-class-d-water&token=synthetic";
+    window.location.hash = "#course-prices";
+    const html = render(SiteNav, { currentPath: state.path });
+    const href = html.match(/href="(\/account\?next=[^"]+)"/)?.[1];
+    expect(href).toBeTruthy();
+    const next = new URL(href!, "https://echelon.example.test").searchParams.get("next")!;
+    expect(otpSuccessDestination(sanitizeAccountNext(next), false))
+      .toBe("/us/courses?state=TX&stream=water-distribution&usProduct=us-texas-class-d-water#course-prices");
   });
 
   it("renders safe sign-in and dashboard destinations from the current course", () => {

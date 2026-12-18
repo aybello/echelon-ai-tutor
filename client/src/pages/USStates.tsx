@@ -1,24 +1,27 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
-import { US_STATE_CONFIGS, isSharedProgram, resolveUSProgram } from "@/lib/stateConfig";
+import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, matchedUSCourses, usCatalogueCourses } from "@shared/usExamRouting";
 
 export default function USStates() {
+  const streamKey = new URLSearchParams(useSearch()).get("stream");
+  const stream = US_STREAMS.find(item => item.key === streamKey);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   usePageMeta({ title: "US Operator Exam Routes by State | Echelon Institute", description: "Find your state and certification stream. Check official sources, confirmed shared WPI preparation and state-specific course needs." });
   const states = Object.values(US_STATE_CONFIGS).filter(state => {
-    const hasShared = state.programs.some(program => isSharedProgram(program));
-    const hasDedicated = state.programs.some(program => ["wpi-customized", "state-specific", "mixed"].includes(resolveUSProgram(program).examSystem));
+    const programs = state.programs.filter(program => !stream || program.stream === stream.key);
+    const hasShared = programs.some(program => isSharedProgram(program));
+    const hasDedicated = programs.some(program => ["wpi-customized", "state-specific", "mixed"].includes(resolveUSProgram(program).examSystem));
     const needle = search.trim().toLowerCase();
     const matchesSearch = !needle || [state.name, state.code, ...state.programs.map(program => program.authorityName)].some(value => value.toLowerCase().includes(needle));
     return matchesSearch && (filter === "all" || (filter === "shared" && hasShared) || (filter === "dedicated" && hasDedicated));
   });
   return <USPageLayout>
     <USHero title="Find your state">
-      <span className="us-badge">All 50 state exam routes mapped</span>
-      <p>Exam systems can differ between water treatment, distribution, wastewater treatment and collection within the same state. Select a state to see source-backed program details and the Echelon preparation that matches your route.</p>
+      <span className="us-badge">Exam guides for all 50 states</span>
+      <p>Select a state to see its exam requirements and available courses. Confirmed program matches and independent practice banks are listed separately.</p>
       <div className="us-filters">
         <label>Search states or authorities<input type="search" placeholder="State name, abbreviation or authority" value={search} onChange={event => setSearch(event.target.value)} /></label>
         <label>Show states<select value={filter} onChange={event => setFilter(event.target.value)}>
@@ -28,11 +31,18 @@ export default function USStates() {
     </USHero>
     <main className="us-main">
       <p role="status">{states.length} state routes shown. Open a state to check the exact stream, class and available preparation.</p>
-      <div className="us-card-grid">{states.map(state => <Link key={state.code} href={`/us/states/${state.slug}`} className="us-card us-state-card">
-        <span className="us-code">{state.code}</span><strong>{state.name}</strong>
-        <small>{state.programs.some(program => isSharedProgram(program)) ? "Confirmed shared WPI route for selected programs" : "Check local exam requirements"}</small>
-        {state.programs.some(program => ["wpi-customized", "state-specific", "mixed"].includes(resolveUSProgram(program).examSystem)) && <small>Dedicated preparation needed for selected programs</small>}
-      </Link>)}</div>
+      {stream && <p>Showing availability for <strong>{stream.label}</strong>. <Link className="us-text-link" href="/us/states">Show all streams</Link></p>}
+      <div className="us-card-grid">{states.map(state => {
+        const total = usCatalogueCourses(state, stream?.key).length;
+        const matched = matchedUSCourses(state, stream?.key).length;
+        const independent = total - matched;
+        return <Link key={state.code} href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}`} className="us-card us-state-card">
+          <span className="us-code">{state.code}</span><strong>{state.name}</strong>
+          {matched > 0 && <small>{matched} confirmed program {matched === 1 ? "match" : "matches"}</small>}
+          {independent > 0 && <small>{independent} independent practice {independent === 1 ? "bank" : "banks"}</small>}
+          {!total && <small>No course listed for this stream. Check the state guide.</small>}
+        </Link>;
+      })}</div>
       {states.length === 0 && <p className="us-empty">No states match. Clear the search or choose another filter.</p>}
     </main>
   </USPageLayout>;

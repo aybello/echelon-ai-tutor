@@ -138,3 +138,27 @@
   .us-page .echelon-account-link { justify-content: center; width: 44px; padding-inline: 0; }
   .us-page .echelon-account-link > span { display: none; }
 }
+
+/* Course browsing, selected passes and smaller screens. */
+.us-page .us-course-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); margin-top: 16px; }
+.us-page .us-course-card { display: flex; flex-direction: column; min-width: 0; }
+.us-page .us-course-summary { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.us-page .us-course-summary .us-actions { margin-top: auto; gap: 6px 12px; font-size: .94rem; }
+.us-page .us-course-summary .us-action { padding-inline: 14px; }
+.us-page .us-course-summary p { color: var(--us-muted); font-size: .96rem; }
+.us-page .us-course-scope { align-self: start; color: #195599; font-size: .875rem; font-weight: 700; margin-bottom: 10px; }
+.us-page .us-course-scope[data-independent] { color: #475569; }
+.us-page .us-course-grid[data-selected-course] .us-course-card { border-color: var(--us-blue); box-shadow: 0 6px 20px #163c7010; }
+.us-page .us-course-summary .us-kicker { margin-bottom: 6px; }
+.us-page #combined-water, .us-page #us-selected-course { scroll-margin-top: calc(var(--us-header-height) + 112px); }
+.us-page #us-selected-course { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
+.us-page #us-selected-course:focus-visible { outline: 2px solid var(--us-blue); outline-offset: 4px; border-radius: 4px; }
+.us-page .us-course-card [data-us-purchase] { border-top: 1px solid var(--us-line); padding-top: 16px; }
+.us-page .us-course-card [data-us-purchase] ul { list-style: disc; }
+.us-page .us-course-card .us-purchase-button { width: 100%; }
+.us-page .us-course-card .us-course-details { margin-top: 16px; }
+.us-page .us-notice > details > summary { cursor: pointer; min-height: 44px; }
+@media (min-width: 800px) {
+  .us-page .us-course-card:only-child { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
+  .us-page .us-course-card:only-child [data-us-purchase] { align-self: center; border-top: 0; padding: 0 0 0 24px; border-left: 1px solid var(--us-line); }
+}

@@ -98,8 +98,24 @@ describe("US native purchase control", { timeout: 20000 }, () => {
     } finally { await owned.close(); }
   });
 
-  it("never renders a buy control for a held bank", async () => {
-    const page = await mount(390, "future-us-bank", { products: [{ key: "future-us-bank" }] });
+  it.each([
+    ["us-class1-water", "US$129"],
+    ["us-class1-water-dist", "US$129"],
+    ["us-texas-class-d-water", "US$129"],
+    ["wpi-class2-water", "CA$199"],
+  ])("uses the exact native product for %s without sending client prices", async (key, price) => {
+    const page = await mount(320, key, { products: [{ key }] });
+    try {
+      const buy = page.getByRole("button", { name: `Buy course pass · ${price}`, exact: true });
+      expect(await buy.isEnabled()).toBe(true);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      await buy.click();
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: key, utmSource: "us-course-catalogue" }]);
+    } finally { await page.close(); }
+  });
+
+  it.each(["future-us-bank", "oit", "class1-water", "wpi-class1-water"])("never renders a buy control for a held or unrelated product %s", async key => {
+    const page = await mount(390, key, { products: [{ key }] });
     try { await page.waitForFunction(() => Boolean((window as any).__rendered)); expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }
   });
 });

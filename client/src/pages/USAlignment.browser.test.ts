@@ -289,3 +289,56 @@ it('keeps matched courses visible and invalid filters honestly empty', async () 
     expect(await page.locator('.us-empty').textContent()).toContain('That state is not recognized');
   });
 });
+
+
+it.each([
+  ["TX", "water-distribution", "us-texas-class-d-water", "US$129"],
+  ["AK", "water-treatment", "wpi-class2-water", "CA$199"],
+  ["AK", "water-treatment", "us-class1-water", "US$129"],
+])("keeps %s / %s / %s selected from finder to pass", async (state, stream, key, price) => {
+  await fixture(`/us?state=${state}&stream=${stream}&usProduct=${key}`, 320, async page => {
+    const access = page.getByRole("link", { name: "View access plans", exact: true });
+    expect(await access.getAttribute("href")).toBe(`/us/courses?country=US&state=${state}&stream=${stream}&usProduct=${key}#course-prices`);
+    await access.click();
+    const chosen = page.locator(`[data-selected-course="${key}"]`);
+    await chosen.waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === "us-selected-course");
+    expect(await chosen.getByRole("button", { name: `Buy course pass · ${price}`, exact: true }).isDisabled()).toBe(true);
+    expect(await page.locator(`[data-us-purchase="${key}"]`).count()).toBe(1);
+    expect(await chosen.getByRole("link", { name: "Practice Quiz", exact: true }).getAttribute("href")).toContain(`?country=US&state=${state}`);
+  });
+}, 10000);
+
+it("offers only other New York streams when the requested one is empty", async () => {
+  await fixture("/us?state=NY&stream=wastewater-treatment", 390, async page => {
+    const tile = page.locator('.us-stream-tile[href*="stream=wastewater-treatment"]');
+    expect(await tile.textContent()).toContain("No courses listed");
+    expect(await page.locator(".usl-course-grid").count()).toBe(0);
+    expect(await page.getByRole("link", { name: "Browse other New York courses" }).getAttribute("href")).toBe("/us/courses?state=NY");
+    await tile.click();
+    const empty = page.locator(".us-empty");
+    await empty.waitFor();
+    expect(await page.locator("[data-us-purchase]").count()).toBe(0);
+    const alternatives = empty.getByRole("link");
+    expect(await alternatives.count()).toBeGreaterThan(0);
+    for (const href of await alternatives.evaluateAll(links => links.map(link => link.getAttribute("href")))) {
+      expect(href).toMatch(/^\/us\/courses\?state=NY&stream=/);
+      expect(href).not.toContain("wastewater-treatment");
+    }
+    await alternatives.first().click();
+    await page.locator("[data-us-purchase]").first().waitFor();
+    expect(await page.getByRole("combobox", { name: "State", exact: true }).inputValue()).toBe("NY");
+  });
+}, 10000);
+
+it("retains the stream through state discovery and offers only available classes", async () => {
+  await fixture("/us/courses?state=AK&stream=water-treatment", 390, async page => {
+    await page.locator(".us-subnav a").nth(1).click();
+    const guide = page.locator('.us-state-card[href="/us/states/alaska?stream=water-treatment"]');
+    expect(await guide.textContent()).toContain("4 confirmed program matches");
+    await guide.click();
+    expect(await page.locator("[data-program]").first().getAttribute("data-program")).toBe("water-treatment");
+    expect(await page.getByRole("link", { name: "View Water Treatment courses", exact: true }).getAttribute("href"))
+      .toBe("/us/courses?state=AK&stream=water-treatment");
+  });
+}, 10000);

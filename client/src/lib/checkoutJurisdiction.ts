@@ -1,3 +1,4 @@
+import type { ExamFamily } from "@shared/courseRegistry";
 import { PROVINCE_STORAGE_KEY } from "@/hooks/useProvince";
 
 export const CANADIAN_JURISDICTIONS = ["ON", "BC", "AB", "SK", "MB", "NS"] as const;
@@ -18,4 +19,12 @@ export function readCheckoutJurisdiction(search: string, storedProvince?: string
   } catch {
     return undefined;
   }
+}
+
+/** A saved Canadian preference does not belong to a US study session. Keep explicit province restrictions. */
+export function readIndividualCheckoutContext(search: string, family?: ExamFamily) {
+  const usCourse = family === "us-state" || family === "us-wpi";
+  const usStudy = family === "western" && new URLSearchParams(search).get("country") === "US";
+  const isUSStudy = usCourse || usStudy;
+  return { isUSStudy, jurisdiction: readCheckoutJurisdiction(search, isUSStudy ? null : undefined) };
 }

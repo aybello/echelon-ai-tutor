@@ -80,7 +80,7 @@ export const stripeRouter = router({
    * the public CAD offer set and are surfaced only once released.
    */
   getProducts: publicProcedure.query(() => {
-    return INDIVIDUAL_PRODUCTS.map(p => ({
+    return INDIVIDUAL_PRODUCTS.filter(p => productCurrency(p) === "cad").map(p => ({
       key: p.key,
       name: p.name,
       description: p.description,
@@ -108,8 +108,7 @@ export const stripeRouter = router({
       utmSource: z.string().max(128).optional(),
       utmMedium: z.string().max(128).optional(),
       utmCampaign: z.string().max(128).optional(),
-      // Individual Exam Passes are priced in CAD. Keeping this input optional
-      // preserves older clients while preventing geographic currency selection.
+      // Legacy clients may send CAD. Only the canonical product sets currency.
       currency: z.literal("cad").optional().default("cad"),
       province: z.enum(["ON", "BC", "AB", "SK", "MB", "NS"]).optional(),
       // The visitor's site language. It only changes the language of Stripe's
@@ -204,6 +203,9 @@ export const stripeRouter = router({
           analytics_surface: input.analyticsContext?.surface ?? "unknown",
           checkout_province: requestedProvince ?? "",
           site_locale: input.locale ?? "en",
+          // Only the validated site can select the receipt region. A shared
+          // WPI product has the same key and native price on both sites.
+          ...(siteForHostname(new URL(appBaseUrl).hostname)?.region === "US" ? { checkout_site: "US" } : {}),
           ...individualExamPassCheckoutMetadata(),
         },
         allow_promotion_codes: true,
@@ -254,9 +256,8 @@ export const stripeRouter = router({
     }))
     .mutation(async ({ input, ctx }) => {
       try {
-        const session = await stripe.checkout.sessions.retrieve(input.sessionId, {
-          expand: ["customer_details"],
-        });
+        // customer_details is already on the Session, not an expandable ID.
+        const session = await stripe.checkout.sessions.retrieve(input.sessionId);
         // Use canonical validator — never trust client-supplied productKey
         const checkout = validateOneTimeCheckout(session);
         const { email, productKey } = checkout;

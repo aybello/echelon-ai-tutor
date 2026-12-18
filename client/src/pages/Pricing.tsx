@@ -3,7 +3,7 @@
 // Stripe Checkout integration via tRPC
 
 import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { BarChart3, BookOpen, Building2, Gift, LibraryBig, Lightbulb, PencilLine, Repeat, Ruler, Smartphone, Target, User } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
 import { useGeoRegion } from "@/hooks/useGeoRegion";
@@ -23,7 +23,9 @@ import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPric
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
-import { readCheckoutJurisdiction } from "@/lib/checkoutJurisdiction";
+import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
+import { resolveCourseKey } from "@shared/courseRegistry";
+import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getSubscriptionExamTypes, EXAM_LABELS } from "@/lib/examMeta";
 import { useProvince } from "@/hooks/useProvince";
 import {
@@ -103,6 +105,9 @@ interface Product {
 }
 
 const FLASHCARD_ROUTES: Record<string, string> = {
+  "us-class1-water": "/us-class1-water-flashcards",
+  "us-class1-water-dist": "/us-class1-water-dist-flashcards",
+  "us-texas-class-d-water": "/us-texas-class-d-water-flashcards",
   "oit": "/oit-water-flashcards",
   "oit-ww": "/oit-ww-flashcards",
   "class1-water": "/class1-water-flashcards",
@@ -686,7 +691,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "us-class1-water",
     name: tr("US Class I Water Treatment Practice Pass", "Accès aux exercices de classe I en traitement de l’eau aux États-Unis"),
     shortName: tr("US Class I Water", "Eau de classe I aux États-Unis"),
-    description: "200 original practice questions across five reviewed treatment areas, written in US customary units against the WPI Class 1 Water Treatment Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
+    description: tr("200 original practice questions across five reviewed treatment areas, written in US customary units against the WPI Class 1 Water Treatment Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.", "Les exercices couvrent cinq domaines du traitement de l’eau, en unités américaines, selon les critères WPI de classe I. Vérifiez les exigences auprès de votre État."),
     priceCAD: sharedPrice("us-class1-water"),
     examTypes: ["us-class1-water"],
     badge: tr("United States", "États-Unis"),
@@ -701,7 +706,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "us-texas-class-d-water",
     name: tr("Texas Class D Water Practice Pass", "Accès aux exercices de classe D sur l’eau au Texas"),
     shortName: tr("Texas Class D Water", "Eau de classe D au Texas"),
-    description: "120 original practice questions based on the public TCEQ Class D topic scope, with worked calculation steps and state-specific study context. Confirm your current requirements with TCEQ.",
+    description: tr("120 original practice questions based on the public TCEQ Class D topic scope, with worked calculation steps and state-specific study context. Confirm your current requirements with TCEQ.", "Les exercices couvrent les sujets de classe D publiés par la TCEQ, avec calculs détaillés et contexte du Texas. Vérifiez les exigences auprès de la TCEQ."),
     priceCAD: sharedPrice("us-texas-class-d-water"),
     examTypes: ["us-texas-class-d-water"],
     badge: "Texas",
@@ -716,7 +721,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "us-class1-water-dist",
     name: tr("US Class I Water Distribution Practice Pass", "Accès aux exercices de classe I en distribution d’eau aux États-Unis"),
     shortName: tr("US Class I Distribution", "Distribution de classe I aux États-Unis"),
-    description: "198 original practice questions across four reviewed distribution areas, written in US customary units against the WPI Class 1 Water Distribution Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
+    description: tr("198 original practice questions across four reviewed distribution areas, written in US customary units against the WPI Class 1 Water Distribution Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.", "Les exercices couvrent quatre domaines de la distribution d’eau, en unités américaines, selon les critères WPI de classe I. Vérifiez les exigences auprès de votre État."),
     priceCAD: sharedPrice("us-class1-water-dist"),
     examTypes: ["us-class1-water-dist"],
     badge: tr("United States", "États-Unis"),
@@ -738,6 +743,7 @@ function CheckoutButton({
   style,
   province,
   jurisdiction,
+  usCourseHref,
 }: {
   productKey: string;
   label: string;
@@ -745,23 +751,44 @@ function CheckoutButton({
   style?: React.CSSProperties;
   province?: "ontario" | "western" | "nova-scotia" | "unknown";
   jurisdiction?: "ON" | "BC" | "AB" | "SK" | "MB" | "NS";
+  usCourseHref?: string;
 }) {
   const tr = useT();
   const trackProductSelection = trpc.funnelAnalytics.track.useMutation();
+  const access = trpc.stripe.checkAccess.useQuery({ examType: productKey }, {
+    enabled: Boolean(usCourseHref), retry: 1, staleTime: 30_000,
+  });
+  const inFlight = useRef(false);
+  const [failed, setFailed] = useState(false);
+  function checkoutFailed() {
+    inFlight.current = false;
+    setFailed(true);
+  }
   const createSession = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: (data) => {
-      if (data.url) {
-        window.location.href = data.url;
-      }
+      if (data.url) window.location.href = data.url;
+      else checkoutFailed();
     },
-    onError: (err) => {
-      console.error("[Checkout] Error:", err);
-      alert(tr("Something went wrong. Please try again.", "Une erreur s’est produite. Veuillez réessayer."));
-    },
+    onError: checkoutFailed,
   });
 
+  if (usCourseHref && access.data?.hasAccess) {
+    return <Link href={usCourseHref}>{tr("You already have access. Open course →", "Vous avez déjà accès au cours. Ouvrir →")}</Link>;
+  }
+  if (usCourseHref && access.isError) {
+    return <div role="alert">
+      {tr("We could not verify your access.", "Impossible de vérifier votre accès.")}{" "}
+      <button type="button" onClick={() => void access.refetch()}>{tr("Check access again", "Vérifier à nouveau")}</button>
+    </div>;
+  }
+  if (usCourseHref && (access.isLoading || !access.data)) {
+    return <p role="status">{tr("Checking existing course access…", "Vérification de votre accès au cours…")}</p>;
+  }
+
   function handleClick() {
-    if (disabled) return;
+    if (disabled || createSession.isPending || inFlight.current) return;
+    inFlight.current = true;
+    setFailed(false);
     const attribution = {
       ...getMarketingAttribution("/pricing"),
       province: province ?? "ontario",
@@ -775,7 +802,6 @@ function CheckoutButton({
     createSession.mutate({
       productKey,
       locale: currentSiteLanguage(),
-      currency: "cad",
       province: jurisdiction,
       visitorId: getAnonymousAnalyticsId(),
       analyticsContext: {
@@ -785,33 +811,38 @@ function CheckoutButton({
     });
   }
 
+  const busy = createSession.isPending || inFlight.current;
   return (
-    <button
-      onClick={handleClick}
-      disabled={disabled || createSession.isPending}
-      style={{
-        padding: "11px 0",
-        borderRadius: 10,
-        background: disabled
-          ? "#E2E8F0"
-          : "linear-gradient(135deg, #1D4ED8, #0E7490)",
-        color: disabled ? "#94A3B8" : "#fff",
-        border: "none",
-        fontSize: 13,
-        fontWeight: 700,
-        cursor: disabled ? "not-allowed" : "pointer",
-        fontFamily: "inherit",
-        width: "100%",
-        transition: "opacity 0.15s",
-        opacity: createSession.isPending ? 0.7 : 1,
-        whiteSpace: "nowrap",
-        overflow: "hidden",
-        textOverflow: "ellipsis",
-        ...style,
-      }}
-    >
-      {createSession.isPending ? tr("Opening secure checkout…", "Ouverture de la page de paiement sécurisé…") : disabled ? tr("Coming Soon", "Bientôt disponible") : label}
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={handleClick}
+        disabled={disabled || busy}
+        aria-busy={busy}
+        style={{
+          padding: "11px 0",
+          borderRadius: 10,
+          background: disabled
+            ? "#E2E8F0"
+            : "linear-gradient(135deg, #1D4ED8, #0E7490)",
+          color: disabled ? "#94A3B8" : "#fff",
+          border: "none",
+          fontSize: 13,
+          fontWeight: 700,
+          cursor: disabled ? "not-allowed" : "pointer",
+          fontFamily: "inherit",
+          width: "100%",
+          transition: "opacity 0.15s",
+          opacity: createSession.isPending ? 0.7 : 1,
+          minHeight: 44,
+          whiteSpace: "normal",
+          ...style,
+        }}
+      >
+        {busy ? tr("Opening secure checkout…", "Ouverture de la page de paiement sécurisé…") : disabled ? tr("Coming Soon", "Bientôt disponible") : label}
+      </button>
+      {failed && <p role="alert">{tr("Checkout could not open. Please try again.", "Impossible d’ouvrir le paiement. Veuillez réessayer.")}</p>}
+    </>
   );
 }
 
@@ -1228,16 +1259,27 @@ export default function Pricing() {
   const tr = useT();
   const { region: geoRegion, isUS } = useGeoRegion();
   // The validated URL is authoritative, including reload and browser Back.
-  const searchString = useSearch();
+  const pricingSearch = new URLSearchParams(useSearch());
   const { province: savedProvince } = useProvince();
   const [, navigate] = useLocation();
-  const pricingSearch = new URLSearchParams(searchString);
-  if (!pricingSearch.has("province") && savedProvince === "ns") pricingSearch.set("province", "NS");
-  const pricingSelection = readPricingSelection(pricingSearch.toString());
+  // A direct visit to the US domain should open its catalogue. Explicit Canadian
+  // links, including a selected province, keep their original jurisdiction.
+  const host = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host);
+  const requestedKey = pricingSearch.get("product");
+  if (siteForHostname(host)?.region === "US" && !pricingSearch.has("country") &&
+      !pricingSearch.has("province") && !pricingSearch.has("tab") &&
+      (!requestedKey || requestedKey.startsWith("us-") || requestedKey.startsWith("wpi-"))) {
+    pricingSearch.set("country", "US");
+  }
+  if (!pricingSearch.has("province") && pricingSearch.get("country") !== "US" && savedProvince === "ns") {
+    pricingSearch.set("province", "NS");
+  }
+  const searchString = pricingSearch.toString();
+  const pricingSelection = readPricingSelection(searchString);
   const selectedProvince = pricingSelection.province;
   const isWpi = selectedProvince !== "ON";
   const usStudyContext = readUSStudyContext(searchString);
-  const isUSPreparation = usStudyContext.isUS && isWpi;
+  const isUSPreparation = usStudyContext.isUS && isWpi && selectedProvince !== "NS";
   const invalidUSState = isUSPreparation && new URLSearchParams(searchString).has("state") && !usStudyContext.state;
   // BC is a legacy WPI routing default, not a US learner's certifying authority.
   const provinceInfo = PROVINCES(tr).find(p => p.code === selectedProvince)!;
@@ -1245,12 +1287,12 @@ export default function Pricing() {
   const basePricingAttribution = getMarketingAttribution("/pricing");
   const pricingAttribution = {
     ...basePricingAttribution,
-    province: isUS ? ("unknown" as const) : basePricingAttribution.province,
+    province: isUSPreparation || isUS ? ("unknown" as const) : basePricingAttribution.province,
   };
   usePageMeta({
     title: tr("Pricing — Echelon Institute", "Tarifs — Echelon Institute"),
     description: isUSPreparation
-      ? tr("US shared WPI preparation. Confirm your local exam and requirements before purchase. Individual Exam Pass prices and checkout are in CAD.", "Préparation commune aux examens WPI aux États-Unis. Vérifiez l’examen et les exigences de votre région avant l’achat. Les tarifs des accès individuels aux examens et le paiement sont en CAD.")
+      ? tr("Choose a US Class I or Texas Class D pass in USD, or shared WPI preparation in CAD. Check your state’s exam requirements before buying.", "Choisissez un cours de classe I aux États-Unis ou de classe D au Texas en USD, ou un cours WPI commun en CAD. Vérifiez les exigences de votre État avant l’achat.")
       : isUS
       ? tr("Affordable Practice Passes for US water and wastewater operators. WPI Class I–IV, all 4 streams. Start free.", "Accès abordables à la pratique pour les opérateurs en eau potable et en eaux usées aux États-Unis. WPI de classe I–IV, les 4 filières. Commencez gratuitement.")
       : tr("Affordable Practice Passes for every Canadian water and wastewater operator certification level. OIT, Class 1–4 Water, Class 1–4 Wastewater, and WQA.", "Accès abordables à la pratique pour tous les niveaux de certification des opérateurs en eau potable et en eaux usées au Canada. OIT, eau potable de classe 1–4, eaux usées de classe 1–4 et WQA."),
@@ -1303,18 +1345,14 @@ export default function Pricing() {
     staleTime: 60_000,
   });
   const liveQuestionCounts = useMemo(
-    () => new Map((commercialAvailability.data?.products ?? []).map((product) => [product.key, product.questionCount])),
-    [commercialAvailability.data?.products],
+    () => new Map((commercialAvailability.isError ? [] : commercialAvailability.data?.products ?? [])
+      .map((product) => [product.key, product.questionCount] as const)),
+    [commercialAvailability.data?.products, commercialAvailability.isError],
   );
   const liveProductKeys = useMemo(() => new Set(liveQuestionCounts.keys()), [liveQuestionCounts]);
-  // Three contexts, not two. A dedicated US course is only ever offered under
-  // an explicit US context, and never appears in an Ontario or Canadian WPI
-  // list. The US context keeps the shared WPI courses it already offered and
-  // adds the dedicated US courses on top, so no US learner loses an option.
-  // This is catalogue visibility only. Currency stays CAD and entitlements are
-  // unchanged.
+  // The study region governs visibility. The selected product governs currency.
   const offeredInContext = (key: string) => {
-    if (usStudyContext.isUS) return key.startsWith("us-") || key.startsWith("wpi-");
+    if (isUSPreparation) return key.startsWith("us-") || key.startsWith("wpi-");
     if (selectedProvince === "NS") return isNovaScotiaCourseSupported(key);
     if (isWpi) return key.startsWith("wpi-");
     return !key.startsWith("wpi-") && !key.startsWith("us-");
@@ -1332,10 +1370,11 @@ export default function Pricing() {
       ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} verified questions across ${relevantIndividualProducts.length} currently available course${relevantIndividualProducts.length === 1 ? "" : "s"}`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées dans ${relevantIndividualProducts.length} cours actuellement offert${relevantIndividualProducts.length === 1 ? "" : "s"}`)
       : tr("No course is currently open for purchase.", "Aucun cours n’est actuellement offert à l’achat.");
 
-  const { selectedProductKey: selectedIndividualKey } = availablePricingSelection(
+  const { selectedProductKey } = availablePricingSelection(
     searchString, commercialAvailability.data ? liveProductKeys : undefined,
   );
-  const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedIndividualKey);
+  const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedProductKey);
+  const selectedIndividualKey = selectedIndividualProduct?.key ?? "";
   const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
 
@@ -1351,7 +1390,7 @@ export default function Pricing() {
         <div className="pricing-hero-badge">{isUSPreparation ? tr("US operator certification preparation", "Préparation à la certification des opérateurs aux États-Unis") : isUS ? tr("US Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées aux États-Unis") : tr("Canadian Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées au Canada")}</div>
         <h1>{isUSPreparation ? <>{tr("Choose Your US Exam", "Choisissez votre préparation")}<br />{tr("Preparation.", "aux examens américains.")}</> : <>{tr("Invest in Your Certification.", "Investissez dans votre certification.")}<br />{tr("Earn It Back in Your First Paycheck.", "Récupérez votre investissement dès votre première paie.")}</>}</h1>
         {isUSPreparation ? (
-          <p>{tr("Choose dedicated Texas Class D Water preparation, a US Class I WPI-aligned course, or shared WPI preparation where it matches your exam. Every Individual Exam Pass includes 12 months of access from successful payment, unlimited practice, the AI Tutor, and step-by-step solutions. Prices and checkout are in CAD.", "Choisissez une préparation spécifique à l’examen Texas Class D Water, un cours américain de classe I conforme aux critères de WPI ou une préparation commune de WPI si elle correspond à votre examen. Chaque accès individuel à un examen comprend 12 mois d’accès à compter de la confirmation du paiement, des exercices illimités, le Tuteur IA et des solutions étape par étape. Les prix et le paiement sont en CAD.")}</p>
+          <p>{tr("Choose one course for 12 months of access from successful payment. Your pass includes unlimited practice, the AI Tutor and step-by-step solutions.", "Choisissez un cours pour 12 mois d’accès à compter de la confirmation du paiement. Votre accès comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
         ) : (
           <p>{tr("Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.", "Choisissez un accès individuel de 12 mois à un examen pour un seul cours de certification. Chaque accès payant comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}<br />{isUS ? tr("Operators who pass Class III–IV earn $80K–$120K+.", "Les opérateurs qui réussissent les examens de classe III–IV gagnent $80K–$120K+.") : tr("Operators who pass Class 3–4 earn $85K–$130K+.", "Les opérateurs qui réussissent les examens de classe 3–4 gagnent $85K–$130K+.")} Your preparation costs less than one day's pay.</p>
         )}
@@ -1368,10 +1407,13 @@ export default function Pricing() {
           <div className="province-selector" style={{ marginTop: 24 }}>
             <div className="province-selector-label">{tr("US exam preparation", "Préparation aux examens américains")}</div>
             <div className="province-wpi-note" style={{ maxWidth: 640, lineHeight: 1.6, textAlign: "left" }}>
-              <strong>{usStudyContext.state ? `Study context: ${usStudyContext.state.name}` : tr("US study context: no valid state selected", "Contexte d’étude aux États-Unis : aucun État valide sélectionné")}</strong>
+              <strong>{usStudyContext.state ? tr(`Study context: ${usStudyContext.state.name}`, `État sélectionné : ${usStudyContext.state.name}`) : tr("US study context: no valid state selected", "Contexte d’étude aux États-Unis : aucun État valide sélectionné")}</strong>
               {invalidUSState && <div role="alert">{tr("State not recognized. No state exam match is confirmed.", "État non reconnu. Aucune correspondance avec un examen de cet État n’est confirmée.")}</div>}
               <div>{tr("Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope. US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. State context does not confirm exam fit.", "Texas Class D Water est un cours distinct propre à cet État, fondé sur les sujets d’examen publiés par la TCEQ. Les cours américains de classe I et les cours communs de WPI vous préparent au contenu des examens normalisés, et non aux règles locales d’un État en particulier. Avant l’achat, confirmez votre examen local, votre filière, votre classe, l’édition de l’examen et votre admissibilité auprès de votre organisme de certification. L’indication de votre État ne confirme pas que la préparation convient à votre examen.")}</div>
-              <div style={{ marginTop: 8 }}><strong>{tr("All prices and checkout charges are in Canadian dollars (CAD).", "Tous les prix et les frais facturés au moment du paiement sont en dollars canadiens (CAD).")}</strong></div>
+              <div style={{ marginTop: 8 }}><strong>{tr("US Class I and Texas Class D passes are billed in US dollars (USD). Shared WPI passes are billed in Canadian dollars (CAD).", "Les cours de classe I aux États-Unis et de classe D au Texas sont facturés en dollars américains (USD). Les cours WPI communs sont facturés en dollars canadiens (CAD).")}</strong></div>
+              <Link href={`/us/courses${usStudyContext.state ? `?state=${usStudyContext.state.code}` : ""}#course-prices`} style={{ display: "inline-block", marginTop: 10, color: "#BAE6FD" }}>
+                {tr("Browse state courses and prices →", "Voir les cours et les tarifs par État →")}
+              </Link>
             </div>
           </div>
         ) : (
@@ -1413,7 +1455,7 @@ export default function Pricing() {
         )}
         <div style={{ marginTop: 16, fontSize: 13 }}>
           {isUSPreparation ? <Link href="/pricing?province=ON" style={{ color: "#BAE6FD" }}>{tr("Looking for Canadian preparation?", "Vous cherchez une préparation aux examens canadiens?")}</Link> : <Link href="/pricing?country=US&state=TX&product=us-texas-class-d-water" style={{ color: "#BAE6FD" }}>{tr("US preparation, including Texas Class D Water →", "Préparation aux examens américains, y compris Texas Class D Water →")}</Link>}
-          {isUSPreparation && <p>Texas is currently an individual Exam Pass only; it cannot be assigned through Teams. <Link href="/us/states" style={{ color: "#BAE6FD" }}>{tr("Check your state’s exam route", "Vérifiez le parcours d’examen de votre État")}</Link>.</p>}
+          {isUSPreparation && <p>{tr("Texas is currently an individual Exam Pass only. It cannot be assigned through Teams.", "Le cours du Texas est offert uniquement à titre individuel. On ne peut pas l’attribuer par Teams.")} <Link href="/us/states" style={{ color: "#BAE6FD" }}>{tr("Check your state’s exam route", "Vérifiez le parcours d’examen de votre État")}</Link>.</p>}
         </div>
       </div>
 
@@ -1426,11 +1468,12 @@ export default function Pricing() {
             <p style={{ margin: 0, fontSize: 12, color: "#64748B", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>{tr("Step 1", "Étape 1")}</p>
             <h2 id="pricing-path-heading" style={{ margin: "6px 0 0", color: "#0F172A", fontSize: 26, fontWeight: 900 }}>{tr("Who is buying access?", "Qui achète l’accès?")}</h2>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
             <button
               type="button"
               onClick={() => {
                 setBuyerType("individual");
+                document.getElementById("individual-course-picker")?.focus();
                 funnelAnalytics.mutate({ event: "buyer_path_selected", buyerType: "individual", visitorId: getAnonymousAnalyticsId(), ...pricingAttribution });
               }}
               style={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", padding: 22, borderRadius: 16, background: buyerType === "individual" ? "linear-gradient(135deg, #EFF6FF, #ECFEFF)" : "#fff", border: buyerType === "individual" ? "2px solid #2563EB" : "1.5px solid #E2E8F0", boxShadow: buyerType === "individual" ? "0 10px 24px rgba(37,99,235,0.12)" : "none" }}
@@ -1444,14 +1487,14 @@ export default function Pricing() {
               type="button"
               onClick={() => {
                 funnelAnalytics.mutate({ event: "buyer_path_selected", buyerType: "team", visitorId: getAnonymousAnalyticsId(), ...pricingAttribution });
-                window.location.href = "/teams";
+                window.location.href = isUSPreparation ? "/us/teams" : "/teams";
               }}
               style={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", padding: 22, borderRadius: 16, background: buyerType === "team" ? "linear-gradient(135deg, #F0FDFA, #ECFEFF)" : "#fff", border: buyerType === "team" ? "2px solid #0D9488" : "1.5px solid #E2E8F0", boxShadow: buyerType === "team" ? "0 10px 24px rgba(13,148,136,0.12)" : "none" }}
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For my team", "Pour mon équipe")}</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose a six-month or annual subscription, or buy individual course passes with Teams Flex.", "Choisissez un abonnement de six ou douze mois ou achetez des accès par cours avec Équipes Flex.")}</p>
-              <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>{tr("Build a team plan →", "Créez un forfait d’équipe →")}</div>
+              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{isUSPreparation ? tr("Tell us your state, operator count and exam goals so we can confirm course fit.", "Indiquez votre État, le nombre d’opérateurs et les examens visés pour vérifier les cours qui conviennent.") : tr("Choose a six-month or annual subscription, or buy individual course passes with Teams Flex.", "Choisissez un abonnement de six ou douze mois ou achetez des accès par cours avec Équipes Flex.")}</p>
+              <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>{isUSPreparation ? tr("Discuss US team training →", "Discuter de la formation aux États-Unis →") : tr("Build a team plan →", "Créez un forfait d’équipe →")}</div>
             </button>
           </div>
 
@@ -1662,6 +1705,12 @@ export default function Pricing() {
                   id="individual-course-picker"
                   value={selectedIndividualKey}
                   onChange={e => {
+                    if (!e.target.value && isUSPreparation) {
+                      const next = new URLSearchParams({ country: "US" });
+                      if (usStudyContext.state) next.set("state", usStudyContext.state.code);
+                      navigate(`/pricing?${next}`);
+                      return;
+                    }
                     navigate(buildPricingHref(e.target.value, selectedProvince, searchString));
                     // Changing the picker is browsing, not buying. Only the buy
                     // button reports purchase intent, so the funnel measures
@@ -1681,7 +1730,9 @@ export default function Pricing() {
               {selectedIndividualProduct ? (
                 <div className="product-grid-1" style={{ marginBottom: 24 }}>
                   <ProductCard
+                    key={selectedIndividualProduct.key}
                     product={selectedIndividualProduct}
+                    usPricingSearch={isUSPreparation ? searchString : undefined}
                     verifiedQuestionCount={liveQuestionCounts.get(selectedIndividualProduct.key)}
                     isWpi={isWpi}
                     wpiLabel={isWpi ? WPI_WATER_LABELS(tr)[selectedIndividualProduct.key] : undefined}
@@ -1725,7 +1776,7 @@ export default function Pricing() {
           </div>
           {!isWpi && (
             <div className="product-grid-5">
-              {INDIVIDUAL(tr).filter(p => p.key === "oit" || (p.key.includes("-water") && !p.key.startsWith("wpi-"))).map(product => (
+              {INDIVIDUAL(tr).filter(p => p.key === "oit" || (p.key.includes("-water") && !p.key.startsWith("wpi-") && !p.key.startsWith("us-"))).map(product => (
                 <ProductCard key={product.key} product={product} isWpi={false} wpiLabel={undefined} />
               ))}
             </div>
@@ -1922,10 +1973,10 @@ export default function Pricing() {
           {tr("Planning team access?", "Vous prévoyez un accès pour votre équipe?")}
         </h3>
         <p style={{ color: "#94A3B8", fontSize: 14, margin: 0, maxWidth: 480, lineHeight: 1.6 }}>
-          {tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex, Teams 6-Month and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex, Équipes 6 mois et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
+          {isUSPreparation ? tr("US team training is arranged by enquiry. Contact us to discuss certification needs and access for your operators.", "La formation d’équipe aux États-Unis est offerte sur demande. Communiquez avec nous au sujet de la certification et de l’accès de vos opérateurs.") : tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex, Teams 6-Month and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex, Équipes 6 mois et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
         </p>
         <a
-          href="/teams"
+          href={isUSPreparation ? "/us/teams" : "/teams"}
           className="pricing-team-cta"
           style={{
             marginTop: 8,
@@ -1940,7 +1991,7 @@ export default function Pricing() {
             letterSpacing: 0.2,
           }}
         >
-          {tr("View team launch details →", "Voir les détails du lancement pour les équipes →")}
+          {isUSPreparation ? tr("Ask about US team training →", "Se renseigner sur la formation aux États-Unis →") : tr("View team launch details →", "Voir les détails du lancement pour les équipes →")}
         </a>
       </div>
 
@@ -1956,11 +2007,11 @@ export default function Pricing() {
             },
             {
               q: tr("What if I need access for several operators or courses?", "Que faire si j’ai besoin d’un accès pour plusieurs opérateurs ou plusieurs cours?"),
-              a: tr("Individual Exam Passes cover one course for one learner. Teams Flex supports course-specific licences for named operators. Teams 6-Month covers all four streams. Teams Annual supports year-round organizational access.", "Chaque accès individuel à un examen couvre un cours pour un apprenant. Teams Flex offre des licences par cours pour des opérateurs désignés. Équipes 6 mois couvre les quatre volets. Teams Annual offre un accès à l’année pour les organisations.")
+              a: isUSPreparation ? tr("Each pass covers one course for one learner. Contact Echelon about training for multiple US operators.", "Chaque accès couvre un cours pour un apprenant. Communiquez avec Echelon pour la formation de plusieurs opérateurs aux États-Unis.") : tr("Individual Exam Passes cover one course for one learner. Teams Flex supports course-specific licences for named operators. Teams 6-Month covers all four streams. Teams Annual supports year-round organizational access.", "Chaque accès individuel à un examen couvre un cours pour un apprenant. Teams Flex offre des licences par cours pour des opérateurs désignés. Équipes 6 mois couvre les quatre volets. Teams Annual offre un accès à l’année pour les organisations.")
             },
             {
               q: tr("How do I access my passes after purchase?", "Comment retrouver mes accès après l’achat?"),
-              a: tr("After checkout, you'll receive a Stripe receipt to your email. Visit echeloninstitute.ca/account and enter your purchase email to restore access on any device. Enter the six-digit verification code sent to your purchase email to sign in on that device.", "Après le paiement, vous recevrez un reçu de Stripe par courriel. Visitez echeloninstitute.ca/account et entrez l’adresse courriel utilisée lors de l’achat pour rétablir votre accès sur n’importe quel appareil. Entrez le code de vérification à six chiffres envoyé à cette adresse courriel pour vous connecter sur cet appareil.")
+              a: isUSPreparation ? tr("Open My Account on this site and enter the email used for your purchase. Use the six-digit code sent to that address to restore access.", "Ouvrez Mon compte sur ce site et entrez l’adresse courriel utilisée lors de l’achat. Utilisez le code à six chiffres envoyé à cette adresse pour rétablir votre accès.") : tr("After checkout, you'll receive a Stripe receipt to your email. Visit echeloninstitute.ca/account and enter your purchase email to restore access on any device. Enter the six-digit verification code sent to your purchase email to sign in on that device.", "Après le paiement, vous recevrez un reçu de Stripe par courriel. Visitez echeloninstitute.ca/account et entrez l’adresse courriel utilisée lors de l’achat pour rétablir votre accès sur n’importe quel appareil. Entrez le code de vérification à six chiffres envoyé à cette adresse courriel pour vous connecter sur cet appareil.")
             },
             {
               q: tr("Can I use Echelon on my phone or tablet?", "Puis-je utiliser Echelon sur mon téléphone ou ma tablette?"),
@@ -1972,12 +2023,12 @@ export default function Pricing() {
             },
             {
               q: tr("How do Teams / utility plans work?", "Comment fonctionnent les forfaits Teams / services publics?"),
-              a: tr("Teams Flex gives each named operator 6 months of access to one course. Teams 6-Month covers all four streams and renews every six months. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan.", "Teams Flex donne à chaque opérateur désigné 6 mois d’accès à un cours. Équipes 6 mois couvre les quatre volets et se renouvelle tous les six mois. Teams Annual offre aux organisations un accès à l’année par volet. Visitez la page Teams pour créer un forfait.")
+              a: isUSPreparation ? tr("For US teams, contact Echelon with your state, certification streams and operator count. US team checkout is unavailable online.", "Pour les équipes des États-Unis, indiquez votre État, les filières visées et le nombre d’opérateurs. Le paiement en ligne pour les équipes américaines est indisponible.") : tr("Teams Flex gives each named operator 6 months of access to one course. Teams 6-Month covers all four streams and renews every six months. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan.", "Teams Flex donne à chaque opérateur désigné 6 mois d’accès à un cours. Équipes 6 mois couvre les quatre volets et se renouvelle tous les six mois. Teams Annual offre aux organisations un accès à l’année par volet. Visitez la page Teams pour créer un forfait.")
             },
             {
               q: isUSPreparation ? tr("Is Echelon affiliated with WPI or my state certifying authority?", "Echelon est-il affilié à WPI ou à l’organisme de certification de mon État?") : tr("Is Echelon affiliated with MOECP, OWWCO, EOCP, or WPI?", "Echelon est-il affilié à MOECP, à OWWCO, à EOCP ou à WPI?"),
               a: isUSPreparation
-                ? tr("No. Echelon Institute is an independent preparation provider, not affiliated with or endorsed by WPI or your certifying authority. Our courses cover standardized exam content, not any one state's local rules. Confirm your local exam and requirements before purchase; checkout is in CAD.", "Non. Echelon Institute est un fournisseur indépendant de services de préparation aux examens, sans affiliation ni approbation de la part de WPI ou de votre organisme de certification. Nos cours couvrent le contenu des examens normalisés, et non les règles locales d’un État en particulier. Vérifiez l’examen et les exigences applicables dans votre région avant l’achat; le paiement se fait en CAD.")
+                ? tr("Echelon Institute is independent. WPI and state authorities do not endorse our courses. Confirm your exam, class and local requirements with your certifying authority before buying.", "Echelon Institute est indépendant. Ni WPI ni les autorités des États n’approuvent nos cours. Avant d’acheter, confirmez votre examen, votre classe et les exigences locales auprès de votre organisme de certification.")
                 : tr("No. Echelon Institute is an independent exam prep platform. We are not affiliated with, endorsed by, or the official certifying body for any provincial or national certification program. We help operators prepare — the official exams are administered by your provincial authority.", "Non. Echelon Institute est une plateforme indépendante de préparation aux examens. Nous ne sommes affiliés à aucun programme de certification provincial ou national, ne sommes approuvés par aucun de ces programmes et ne sommes l’organisme de certification officiel d’aucun d’entre eux. Nous aidons les opérateurs à se préparer — les examens officiels sont administrés par votre autorité provinciale.")
             },
             {
@@ -2014,17 +2065,23 @@ function ProductCard({
   wpiLabel,
   isUS = false,
   verifiedQuestionCount,
+  usPricingSearch,
 }: {
   product: Product;
   isWpi?: boolean;
   wpiLabel?: { shortName: string; description: string; badge?: string };
   isUS?: boolean;
   verifiedQuestionCount?: number;
+  usPricingSearch?: string;
 }) {
   const tr = useT();
-  const searchString = useSearch();
-  const jurisdiction = readCheckoutJurisdiction(searchString);
-  const isUSPreparation = readUSStudyContext(searchString).isUS && product.key.startsWith("wpi-");
+  const currentSearch = useSearch();
+  const searchString = usPricingSearch ?? currentSearch;
+  const { jurisdiction } = readIndividualCheckoutContext(searchString, resolveCourseKey(product.key)?.examFamily);
+  const isUSPreparation = Boolean(usPricingSearch) && product.key.startsWith("wpi-");
+  const price = priceLabel(product.key, product.priceCAD);
+  const quizPath = PRODUCT_STUDY_PATHS[product.key]?.quizPath;
+  const quizHref = quizPath && courseProvinceHref(quizPath, product.key, new URLSearchParams(searchString).get("province"), searchString);
   const displayName = isWpi && wpiLabel ? wpiLabel.shortName : product.shortName;
   const displayDesc = isUSPreparation
     ? SHARED_PRODUCTS.find(item => item.key === product.key)!.description
@@ -2037,7 +2094,7 @@ function ProductCard({
   const questionCount = verifiedQuestionCount?.toLocaleString("en-CA") ?? (qMatch ? qMatch[1] : null);
   const displayFeatures = product.features?.map((feature, index) =>
     index === 0 && verifiedQuestionCount
-      ? `${verifiedQuestionCount.toLocaleString("en-CA")} verified practice questions`
+      ? tr(`${verifiedQuestionCount.toLocaleString("en-CA")} verified practice questions`, `${verifiedQuestionCount.toLocaleString("fr-CA")} questions de pratique validées`)
       : isUSPreparation && feature === "BC / AB / SK / MB" ? tr("WPI standardized content", "Contenu normalisé de WPI") : feature,
   );
 
@@ -2069,7 +2126,7 @@ function ProductCard({
       <div style={{ padding: "14px 16px 0", flex: 1, display: "flex", flexDirection: "column" }}>
 
         {/* Header row: label tag + question count + badge */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 10 }}>
           <span style={{
             background: product.bg, color: product.color,
             fontSize: 10, fontWeight: 700, padding: "3px 9px", borderRadius: 6,
@@ -2126,7 +2183,7 @@ function ProductCard({
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
             <span style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", lineHeight: 1 }}>
-              {priceLabel(product.key, product.priceCAD)}
+              {price}
             </span>
             {product.available && (
               <span style={{
@@ -2150,13 +2207,14 @@ function ProductCard({
       <div style={{ padding: "0 16px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
         <CheckoutButton
           productKey={product.key}
-          label={`Get ${product.shortName} Pass →`}
+          label={usPricingSearch ? tr(`Buy course pass · ${price}`, `Acheter le cours · ${price}`) : `Get ${product.shortName} Pass →`}
+          usCourseHref={usPricingSearch ? quizHref : undefined}
           disabled={!product.available}
-          province={isUS ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : "ontario"}
+          province={usPricingSearch || isUS ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : "ontario"}
           jurisdiction={jurisdiction}
         />
-        {product.available && PRODUCT_STUDY_PATHS[product.key]?.quizPath && (
-          <Link href={courseProvinceHref(PRODUCT_STUDY_PATHS[product.key].quizPath, product.key, new URLSearchParams(searchString).get("province"), searchString)} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#64748B", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
+        {product.available && quizHref && (
+          <Link href={quizHref} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#64748B", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
             {tr("Try Free →", "Essayer gratuitement →")}
           </Link>
         )}

@@ -1,0 +1,73 @@
+import { useEffect, useRef } from "react";
+import { Link } from "wouter";
+import { usCourseHref, type USStateConfig } from "@/lib/stateConfig";
+import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
+import { usCoursePassHref } from "@shared/funnelNavigation";
+import type { CourseEntry } from "@shared/courseRegistry";
+import { formatProductPrice } from "@shared/products";
+import UsCoursePurchase from "./UsCoursePurchase";
+
+type CourseCardProps = {
+  course: CourseEntry;
+  state?: USStateConfig;
+  independent?: boolean;
+  selected?: boolean;
+};
+
+function describeCourse({ course, state, independent }: CourseCardProps) {
+  if (independent) return {
+    label: "Independent practice · free preview",
+    description: "Original practice questions. Not an official exam blueprint or a confirmed match for your exam.",
+  };
+  if (course.courseKey === "us-texas-class-d-water") return {
+    label: "Texas-specific preparation",
+    description: "Covers Texas water treatment and water distribution. Includes 120 original questions based on the public TCEQ Class D topic scope. Echelon is an independent preparation provider and is not endorsed by TCEQ.",
+  };
+  if (course.examFamily === "us-state") return {
+    label: "State-specific practice · free preview",
+    description: "Original practice in US customary units. Not an official exam blueprint. Try the free preview, or buy 12 months of access to this course.",
+  };
+  return {
+    label: course.examFamily === "us-wpi" ? "Dedicated US Class I course" : "Shared WPI preparation",
+    description: (state ? `Confirmed ${state.name} program match. ` : "") + (course.examFamily === "us-wpi"
+      ? "Written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps."
+      : "Confirm your authority's exam version and local class before choosing this course."),
+  };
+}
+
+export default function USCourseCard(props: CourseCardProps) {
+  const { course, state, selected, independent } = props;
+  const { label, description } = describeCourse(props);
+  const titleId = selected ? "us-selected-course" : `course-${course.courseKey}`;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!selected || !heading.current) return;
+    heading.current.focus({ preventScroll: true });
+    heading.current.scrollIntoView({ block: "start" });
+  }, [selected, course.courseKey]);
+
+  // Browsing the entire country should not trigger a separate access check
+  // for every bank. Expand checkout only for a state or a chosen course.
+  const expanded = Boolean(state || selected);
+  const product = !expanded && usCatalogueProduct(course);
+  const practice = usCourseHref(course, "practice", state?.code);
+  const mock = usCourseHref(course, "mock", state?.code);
+  const flashcards = usCourseHref(course, "flashcards", state?.code);
+  if (!practice) return null;
+  return <article className="us-card us-course-card" data-course-key={course.courseKey} aria-labelledby={titleId}>
+    <div className="us-course-summary">
+      {selected && <strong className="us-kicker">Your selected course{state ? ` · ${state.name}` : ""}</strong>}
+      <span className="us-course-scope" data-independent={independent || undefined}>{label}</span>
+      <h3 id={titleId} ref={heading} tabIndex={selected ? -1 : undefined}>{course.displayName}</h3>
+      <p>{description}</p>
+      <div className="us-actions">
+        <Link href={practice} className="us-action us-action-secondary" aria-describedby={titleId}>Practice Quiz</Link>
+        {mock && <Link href={mock} className="us-text-link" aria-describedby={titleId}>Mock Exam</Link>}
+        {flashcards && <Link href={flashcards} className="us-text-link" aria-describedby={titleId}>Flashcards</Link>}
+      </div>
+    </div>
+    {expanded && <UsCoursePurchase courseKey={course.courseKey} stateCode={state?.code} describedBy={titleId} />}
+    {product && <Link href={usCoursePassHref(course.courseKey) ?? usCataloguePassHref(course)}
+      className="us-action us-course-details" aria-describedby={titleId}>View course pass · {formatProductPrice(product)}</Link>}
+  </article>;
+}

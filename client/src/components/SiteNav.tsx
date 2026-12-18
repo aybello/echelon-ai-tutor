@@ -256,7 +256,10 @@ export default function SiteNav({
     ...RESOURCE_LINKS.filter(item => !["/career"].includes(item.href)).map(item => item.href === "/continuing-education" ? { ...item, label: "Noncredit learning", description: "Lessons without state CEU approval" } : item),
   ] : standardMenu ? PUBLIC_RESOURCE_LINKS : [MUNICIPAL_LINK, ...RESOURCE_LINKS];
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
-  const destination = `${currentPath.split("?")[0]}${search ? `?${search}` : ""}`;
+  const destinationPath = currentPath.split(/[?#]/)[0];
+  const priceAnchor = destinationPath === "/us/courses" && typeof window !== "undefined" &&
+    window.location.hash === "#course-prices" ? "#course-prices" : "";
+  const destination = `${destinationPath}${search ? `?${search}` : ""}${priceAnchor}`;
   const accountHref = isSignedIn ? "/account" : signInHref(destination);
   const courseProvince = new URLSearchParams(search).get("province");
   const usContext = readUSStudyContext(search);

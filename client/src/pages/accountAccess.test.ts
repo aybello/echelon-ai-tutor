@@ -3,6 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAllCourses, getCourseByKey } from "@shared/courseRegistry";
+import { sharedUSCourses } from "@shared/usExamRouting";
+import { readTutorStudyLocale } from "@shared/usStudyContext";
+import { getFormulaStudyLinks } from "@/lib/courseNavigation";
 import { managerAccountDestination } from "@/lib/managerAccountRoute";
 import { otpSuccessDestination, purchasedCourseNavigation, sanitizeAccountNext } from "./accountAccess";
 
@@ -122,6 +125,57 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("canonical purchased-course destinations", () => {
+  it("restores US tutor context for every shared WPI course on the US account page", () => {
+    window.location.host = "www.echelonpass.com";
+    state.otp = "learner@example.test";
+    const shared = sharedUSCourses().filter(course => course.examFamily === "western");
+    expect(shared.length).toBeGreaterThan(0);
+    state.courses = shared.map(course => course.courseKey);
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    for (const course of shared) {
+      for (const path of [course.quizPath, course.mockExamPath, course.flashcardPath]) {
+        expect(links).toContain(`${path}?country=US`);
+      }
+      const formula = links.find(href => href.startsWith(`${course.formulaPath}?`) &&
+        new URLSearchParams(href.split("?")[1]).get("course") === course.courseKey);
+      expect(formula, course.courseKey).toBeTruthy();
+      const study = getFormulaStudyLinks(course.formulaPath!, formula.split("?")[1]);
+      expect(study.practiceHref).toBe(`${course.quizPath}?country=US`);
+    }
+  });
+  it.each([true, false])("keeps the verified WPI course and US context after checkout (OTP %s)", requiresSignIn => {
+    window.location.host = "echelonpass.com:443";
+    window.location.search = "?session_id=cs_fixture&product=oit&state=TX&next=https://example.invalid";
+    const productKey = "wpi-class2-wastewater";
+    const markup = verifiedPurchase({ productKey, requiresSignIn, purchaseCurrent: !requiresSignIn });
+    for (const path of ["/wpi-class2-wastewater", "/wpi-class2-wastewater-mock"]) {
+      const destination = `${path}?country=US`;
+      const href = requiresSignIn ? `/login/otp?next=${encodeURIComponent(destination)}` : destination;
+      expect(markup).toContain(`href="${href}"`);
+      const next = requiresSignIn ? new URLSearchParams(href.split("?")[1]).get("next")! : href;
+      expect(readTutorStudyLocale(productKey, otpSuccessDestination(next, false).split("?")[1])).toEqual({ usCountry: "US" });
+    }
+  });
+  it.each(["echeloninstitute.ca", "echelonpass.com.invalid", "echelonpass.com:8080"])(
+    "ignores US URL hints on %s for account and purchase links", host => {
+      window.location.host = host;
+      state.search = "country=US&state=TX";
+      window.location.search = "?session_id=cs_fixture&" + state.search;
+      const productKey = "wpi-class2-water";
+      state.otp = "learner@example.test";
+      state.courses = [productKey];
+      expect(html(Account)).toContain('href="/wpi-class2-water"');
+      state.slots = [];
+      expect(verifiedPurchase({ productKey })).toContain('href="/login/otp?next=%2Fwpi-class2-water"');
+    },
+  );
+  it("leaves Canadian-only WPI and Ontario courses unchanged on a US account", () => {
+    window.location.host = "echelonpass.com";
+    state.otp = "learner@example.test";
+    state.courses = ["wpi-class1-water", "wpi-class1-water-dist", "class2-water"];
+    const markup = html(Account);
+    for (const key of state.courses) expect(markup).toContain(`href="${getCourseByKey(key)!.quizPath}"`);
+  });
   it.each([1, 2, 3, 4].flatMap(level => [`class${level}-water-dist`, `class${level}-wastewater-coll`]))("uses the registry paths and label for %s", key => {
     const course = getCourseByKey(key)!;
     const navigation = purchasedCourseNavigation(key)!;

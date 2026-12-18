@@ -59,6 +59,18 @@ describe("canonical individual funnel context", () => {
     expect(readPricingSelection("product=class3-water&province=unsafe").province).toBe("ON");
   });
 
+  it("preserves an explicit province or a validated state on a US-site cancellation", () => {
+    const origin = "https://echelonpass.com";
+    const key = "wpi-class3-water";
+    expect(individualCheckoutCancelPath(key, `${origin}/pricing?province=NS`, origin))
+      .toBe("/pricing?product=wpi-class3-water&province=NS");
+    expect(individualCheckoutCancelPath(key, `${origin}/us/courses?state=WA&token=synthetic`, origin))
+      .toBe("/pricing?product=wpi-class3-water&country=US&state=WA");
+    expect(individualCheckoutCancelPath(key, "https://echeloninstitute.ca/us/courses?state=WA", "https://echeloninstitute.ca"))
+      .toBe("/pricing?product=wpi-class3-water&country=US&state=WA");
+    expect(buildPricingHref("us-class1-water", "NS", "country=US")).toBe("/pricing?province=NS");
+  });
+
   it("cancellation uses only the validated purchased product and safe same-site province", () => {
     const origin = "https://echelon.example.test";
     expect(individualCheckoutCancelPath("wpi-class3-water", `${origin}/pricing?product=oit&province=AB`, origin)).toBe("/pricing?product=wpi-class3-water&province=AB");
@@ -68,6 +80,37 @@ describe("canonical individual funnel context", () => {
 });
 
 describe("safe sign-in continuation", () => {
+  it.each([
+    "/us/courses?state=CA",
+    "/us/courses?usProduct=wpi-class3-water#course-prices",
+    "/us/courses?stream=water-treatment#course-prices",
+    "/us/courses?state=TX&stream=water-treatment&usProduct=us-texas-class-d-water#course-prices",
+    "/us/courses?country=US&state=TX&stream=water-distribution&usProduct=tx-water-c-distribution#course-prices",
+    "/us/courses?state=WA&stream=water-treatment&usProduct=wpi-class3-water#course-prices",
+    "/us/courses?stream=wastewater-treatment&usProduct=abc-wastewater-treatment#course-prices",
+  ])("retains the exact US catalogue filter and matching course for %s", destination => {
+    expect(new URLSearchParams(signInHref(destination).split("?")[1]).get("next")).toBe(destination);
+  });
+
+  it.each([
+    ["state=TX&stream=water-treatment&usProduct=tx-water-c-distribution", "state=TX&stream=water-treatment"],
+    ["state=TX&usProduct=ny-water-distribution", "state=TX"],
+    ["state=CA&usProduct=class1-water", "state=CA"],
+    ["state=XX&usProduct=tx-water-c-distribution", ""],
+    ["stream=unknown&usProduct=tx-water-c-distribution", ""],
+    ["state=TX&usProduct=tx-water-c-surface&usProduct=tx-water-c-groundwater", "state=TX"],
+    ["state=ny&token=synthetic&email=example%40example.test&next=%2Faccount&usProduct=%2Flogin", "state=NY"],
+  ])("drops unsafe or mismatched selections from %s without choosing a substitute", (query, expected) => {
+    expect(safeCurrentDestination(`/us/courses?${query}#token`))
+      .toBe(`/us/courses${expected ? `?${expected}` : ""}`);
+  });
+
+  it("restricts catalogue-only query fields and the prices anchor to /us/courses", () => {
+    const query = "?state=TX&stream=water-treatment&usProduct=tx-water-c-surface#course-prices";
+    expect(safeCurrentDestination("/pricing" + query)).toBe("/pricing");
+    expect(safeCurrentDestination("/us/states/texas" + query)).toBe("/us/states/texas");
+  });
+
   it("retains the full allowed dashboard course query and pricing selection", () => {
     const destination = "/dashboard?course=wpi-class1-wastewater";
     expect(new URLSearchParams(signInHref(destination).split("?")[1]).get("next")).toBe(destination);

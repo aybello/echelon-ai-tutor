@@ -4,6 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getCourseByKey } from "@shared/courseRegistry";
 
+import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, matchedUSCourses } from "@shared/usExamRouting";
+import { usCatalogueProduct } from "@/lib/usCoursePass";
+
 let search = "state=AK&stream=water-treatment";
 
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
@@ -91,4 +94,60 @@ it("describes Florida's dedicated distribution preview without Pennsylvania copy
   expect(html).toContain("Try the free preview, or buy 12 months of access to this course.");
   expect(html).not.toContain("Pennsylvania-specific");
   expect(html).not.toContain("Full Pennsylvania");
+});
+
+
+describe("Course availability by state and stream", () => {
+  it("provides a paid route in all 50 states, with only listed courses in each stream", () => {
+    const states = Object.values(US_STATE_CONFIGS);
+    expect(states).toHaveLength(50);
+    for (const state of states) {
+      const all = usCatalogueCourses(state);
+      expect(all.length, state.name).toBeGreaterThan(0);
+      for (const course of all) {
+        expect(usCatalogueProduct(course)?.key, `${state.name}: ${course.courseKey}`).toBe(course.courseKey);
+      }
+      const available = US_STREAMS.filter(item => usCatalogueCourses(state, item.key).length);
+      for (const stream of US_STREAMS) {
+        const query = `state=${state.code}&stream=${stream.key}`;
+        const html = renderCourses(query);
+        const keys = usCatalogueCourses(state, stream.key).map(course => course.courseKey).sort();
+        const offered = Array.from(html.matchAll(/data-us-purchase="([^"]+)"/g), match => match[1]).sort();
+        expect(offered, query).toEqual(keys);
+        const matches = matchedUSCourses(state, stream.key);
+        expect(html.match(/data-independent="true"/g) ?? [], query).toHaveLength(keys.length - matches.length);
+        if (!keys.length) {
+          expect(html, query).toContain(`Other streams available in ${state.name}`);
+          for (const other of available) expect(html).toContain(`/us/courses?state=${state.code}&amp;stream=${other.key}#course-prices`);
+        }
+      }
+    }
+  }, 20000);
+
+  it("keeps a selected bank independent and never substitutes an unrelated requested course", () => {
+    const selected = renderCourses("state=CA&stream=water-treatment&usProduct=ca-water-treatment-t1");
+    expect(selected).toContain('data-selected-course="ca-water-treatment-t1"');
+    expect(selected).toContain("Independent practice · free preview");
+    expect(selected.match(/data-course-key="ca-water-treatment-t1"/g)).toHaveLength(1);
+    const wrongState = renderCourses("state=CA&stream=water-treatment&usProduct=us-texas-class-d-water");
+    expect(wrongState).not.toContain("data-selected-course");
+    expect(wrongState).toContain("Your requested course is not listed for this selection.");
+    expect(wrongState).not.toContain("us-texas-class-d-water");
+    const badStream = renderCourses("state=TX&stream=invalid&usProduct=us-texas-class-d-water");
+    expect(badStream).toContain("That certification stream is not recognized.");
+    expect(badStream).not.toContain("data-us-purchase");
+  });
+
+  it("opens one pass at a time without checking every bank in the national catalogue", () => {
+    const first = renderCourses("");
+    expect(first).not.toContain("data-us-purchase");
+    expect(first).toContain("state=TX&amp;stream=water-treatment&amp;usProduct=us-texas-class-d-water#course-prices");
+    expect(renderCourses("stream=water-distribution")).toContain("state=TX&amp;stream=water-distribution&amp;usProduct=us-texas-class-d-water#course-prices");
+    expect(renderCourses("stream=wastewater-treatment")).not.toContain("us-texas-class-d-water");
+    expect(first).toContain("View course pass · CA$199");
+    expect(first).toContain("View course pass · US$129");
+    const requested = renderCourses("country=US&stream=water-treatment&usProduct=us-class1-water");
+    expect(requested.match(/data-us-purchase=/g)).toHaveLength(1);
+    expect(requested).toContain('data-us-purchase="us-class1-water"');
+  });
 });

@@ -12,7 +12,7 @@ describe("Pricing commercial availability", () => {
     expect(source).not.toContain("Team purchasing is temporarily paused");
   });
 
-  it("routes the Team buyer path to the Teams plan builder", () => {
-    expect(source).toContain('window.location.href = "/teams"');
+  it("routes US inquiries and Canadian team purchases to their own pages", () => {
+    expect(source).toContain('window.location.href = isUSPreparation ? "/us/teams" : "/teams"');
   });
 });

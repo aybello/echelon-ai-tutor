@@ -1,25 +1,29 @@
 import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
-import { getReleasedUSProduct } from "@shared/usCommercialRelease";
+import { usCatalogueProduct } from "@/lib/usCoursePass";
+import { usCourseHref, type USStateCode } from "@/lib/stateConfig";
 import { getCourseByKey } from "@shared/courseRegistry";
 import "./UsCoursePurchase.css";
 
 /**
- * The course pass offer for one released US state bank.
+ * The course pass offer for one course in the US catalogue.
  *
  * Viewing it never starts a payment: checkout begins only on a deliberate tap,
  * and only once the server's live commercial list contains this exact key. The
  * server stays the authority on currency, amount and access; nothing here sends
  * a currency or a price.
  */
-export default function UsCoursePurchase({ courseKey, source = "us-course-catalogue" }: {
+export default function UsCoursePurchase({ courseKey, stateCode, describedBy, source = "us-course-catalogue" }: {
   courseKey: string;
+  stateCode?: USStateCode;
+  describedBy?: string;
   /** Where the offer was shown, recorded as the checkout's utmSource. */
   source?: string;
 }) {
-  const product = getReleasedUSProduct(courseKey);
   const course = getCourseByKey(courseKey);
+  const practiceHref = course && usCourseHref(course, "practice", stateCode);
+  const product = course && practiceHref ? usCatalogueProduct(course) : undefined;
   const [error, setError] = useState("");
   // React state updates after a render, so two taps in the same frame would
   // both see isPending as false. A ref is set synchronously by the first tap,
@@ -39,12 +43,12 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
     },
     onError: () => { inFlight.current = false; setError("Checkout could not open. Please try again."); },
   });
-  if (!product || !course) return null;
+  if (!product || !course || !practiceHref) return null;
 
   if (owned.data?.hasAccess === true) {
     return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>
       <p style={{ margin: "0 0 10px", color: "#334155" }}><strong>You already have this course pass.</strong> No need to buy it again.</p>
-      <a className="us-action us-purchase-button" href={course.quizPath}>Open {course.displayName}</a>
+      <a className="us-action us-purchase-button" href={course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water" ? course.quizPath : practiceHref}>Open {course.displayName}</a>
     </div>;
   }
 
@@ -72,7 +76,7 @@ export default function UsCoursePurchase({ courseKey, source = "us-course-catalo
     <ul style={{ margin: "0 0 12px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>
       {inclusions.map(item => <li key={item}>{item}</li>)}
     </ul>
-    <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending} aria-busy={pending}
+    <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending} aria-busy={pending} aria-describedby={describedBy}
       style={{ maxWidth: "100%", whiteSpace: "normal", opacity: status !== "available" || pending ? 0.6 : 1, cursor: pending ? "wait" : status === "available" ? "pointer" : "not-allowed" }}
       onClick={() => {
         if (status !== "available" || inFlight.current) return;
