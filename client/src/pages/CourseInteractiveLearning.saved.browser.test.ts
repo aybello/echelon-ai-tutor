@@ -24,6 +24,7 @@ beforeAll(async () => {
       builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", resolveDir: process.cwd(), contents: {
         wouter: `import React from 'react';
+          export const useLocation=()=>['/courses/oit/interactive',()=>{}];
           export const useRoute=()=>[true,{courseKey:'oit'}];export const useSearch=()=>'';
           export const Link=({children,...props})=>React.createElement('a',props,children);`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,

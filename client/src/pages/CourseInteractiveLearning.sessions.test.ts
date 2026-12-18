@@ -31,6 +31,7 @@ beforeAll(async () => {
           const listeners=new Set();const subscribe=f=>{listeners.add(f);return()=>listeners.delete(f)};const snapshot=()=>window.__route;
           window.__routeTo=course=>{window.__route={course};listeners.forEach(f=>f())};
           export const useRoute=()=>[true,{courseKey:useSyncExternalStore(subscribe,snapshot).course}];
+          export const useLocation=()=>['/courses/'+useSyncExternalStore(subscribe,snapshot).course+'/interactive',()=>{}];
           export const useSearch=()=>'';export const Link=({children,...props})=>React.createElement('a',props,children);`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
         "@/lib/trpc": `import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';

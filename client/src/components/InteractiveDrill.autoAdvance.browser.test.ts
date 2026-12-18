@@ -63,10 +63,10 @@ async function withDrill(run: (page: Page) => Promise<void>, options: Options = 
   await context.routeWebSocket("**/*", socket => { sockets.push(socket.url()); socket.close(); });
   try {
     await page.setContent('<!doctype html><html><body><button id="outside">Outside drill</button><div id="root"></div></body></html>');
-    // Freeze before mounting: assertions do not consume the feedback delay.
-    const now = new Date("2026-01-01T00:00:00Z");
-    await page.clock.install({ time: now });
-    await page.clock.pauseAt(now);
+    // The installed clock ticks immediately. Give pauseAt a future target
+    // and freeze before mounting so assertions never consume the feedback delay.
+    await page.clock.install({ time: new Date("2025-12-31T00:00:00Z") });
+    await page.clock.pauseAt(new Date("2026-01-01T00:00:00Z"));
     await page.evaluate(({ data, options }) => {
       const state = window as any;
       state.__drillExamples = data;
@@ -90,18 +90,18 @@ async function withDrill(run: (page: Page) => Promise<void>, options: Options = 
         Object.defineProperty(window, name, { configurable: true, get: () => storage });
       }
     }, { data: examples, options });
-    await page.addStyleTag({ content: css });
-    await page.addScriptTag({ content: script });
-    await heading(page, "Synthetic auto one");
-    await run(page);
-  } finally {
     try {
+      await page.addStyleTag({ content: css });
+      await page.addScriptTag({ content: script });
+      await heading(page, "Synthetic auto one");
+      await run(page);
+    } finally {
       expect(await page.evaluate(() => (window as any).__storageWrites)).toEqual([]);
       expect(requests).toEqual([]);
       expect(sockets).toEqual([]);
       expect(errors).toEqual([]);
-    } finally { await context.close(); }
-  }
+    }
+  } finally { await context.close(); }
 }
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
