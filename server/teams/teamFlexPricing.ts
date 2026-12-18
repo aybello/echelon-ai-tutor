@@ -1,39 +1,36 @@
-/**
- * Teams Flex pricing.
- *
- * Flex is a one-time, course-specific licence for a named operator. Launch
- * terms are deliberately limited to 3 and 6 months. A 12-month Individual
- * Exam Pass is a different product and is never recreated as a Flex licence.
- */
-import { calculateBlendedDiscount } from "../../shared/pricingCatalogue";
+import {
+  calculateBlendedDiscount,
+  COURSE_PASS_BAND_PRICES,
+  isValidCoursePassTerm,
+  type CoursePassBandPrices,
+  type CoursePassTerm,
+} from "../../shared/pricingCatalogue";
 
-export type TeamFlexTermMonths = 3 | 6;
+export type TeamFlexTermMonths = CoursePassTerm;
+export const isValidFlexTerm = isValidCoursePassTerm;
 
-export function isValidFlexTerm(months: number): months is TeamFlexTermMonths {
-  return months === 3 || months === 6;
-}
-
-export interface PricingBandConfig {
-  threeMonthCents: number;
-  sixMonthCents: number;
-}
-
-/** Authoritative launch price matrix, in CAD cents. */
-export const TEAM_PRICES_CAD: Record<string, Record<string, PricingBandConfig>> = {
+/** Public pricing uses the same six-month catalogue as the order builder. */
+export const TEAM_PRICES_CAD: Record<string, Record<string, CoursePassBandPrices>> = {
   ontario: {
-    oit: { threeMonthCents: 3900, sixMonthCents: 4900 },
-    class1: { threeMonthCents: 5900, sixMonthCents: 7900 },
-    class2: { threeMonthCents: 8900, sixMonthCents: 11900 },
-    class3: { threeMonthCents: 14900, sixMonthCents: 19900 },
-    class4: { threeMonthCents: 17900, sixMonthCents: 23900 },
-    wqa: { threeMonthCents: 8900, sixMonthCents: 11900 },
+    oit: COURSE_PASS_BAND_PRICES[4900],
+    class1: COURSE_PASS_BAND_PRICES[9900],
+    class2: COURSE_PASS_BAND_PRICES[14900],
+    class3: COURSE_PASS_BAND_PRICES[24900],
+    class4: COURSE_PASS_BAND_PRICES[29900],
+    wqa: COURSE_PASS_BAND_PRICES[14900],
   },
   western: {
-    class1: { threeMonthCents: 8900, sixMonthCents: 11900 },
-    class2: { threeMonthCents: 11900, sixMonthCents: 15900 },
-    class3: { threeMonthCents: 14900, sixMonthCents: 19900 },
-    class4: { threeMonthCents: 17900, sixMonthCents: 23900 },
+    class1: COURSE_PASS_BAND_PRICES[14900],
+    class2: COURSE_PASS_BAND_PRICES[19900],
+    class3: COURSE_PASS_BAND_PRICES[24900],
+    class4: COURSE_PASS_BAND_PRICES[29900],
   },
+};
+
+// Preserve the existing one-time 90-day retake fees independently of new-sale terms.
+const RETAKE_EXTENSION_CENTS: Record<string, Record<string, number>> = {
+  ontario: { oit: 975, class1: 1475, class2: 2225, class3: 3725, class4: 4475, wqa: 2225 },
+  western: { class1: 2225, class2: 2975, class3: 3725, class4: 4475 },
 };
 
 export const FLEX_VOLUME_TIERS = [
@@ -88,14 +85,12 @@ export function getFlexListPrice(
   if (!familyPrices) throw new Error(`Unknown exam family: ${examFamily}`);
   const bandPrices = familyPrices[pricingBand];
   if (!bandPrices) throw new Error(`Unknown pricing band: ${pricingBand} for ${examFamily}`);
-  return termMonths === 3 ? bandPrices.threeMonthCents : bandPrices.sixMonthCents;
+  if (!isValidFlexTerm(termMonths)) throw new Error("New Teams Flex passes require a six-month term.");
+  return bandPrices.sixMonthCents;
 }
 
-/** One optional, non-repeatable 90-day retake extension costs 25% of the 3-month Flex price. */
 export function getRetakeExtensionPrice(examFamily: string, pricingBand: string): number {
-  const familyPrices = TEAM_PRICES_CAD[examFamily];
-  if (!familyPrices) throw new Error(`Unknown exam family: ${examFamily}`);
-  const bandPrices = familyPrices[pricingBand];
-  if (!bandPrices) throw new Error(`Unknown pricing band: ${pricingBand} for ${examFamily}`);
-  return Math.round(bandPrices.threeMonthCents * 0.25);
+  const fee = RETAKE_EXTENSION_CENTS[examFamily]?.[pricingBand];
+  if (typeof fee !== "number") throw new Error(`Unknown retake pricing band: ${examFamily}/${pricingBand}`);
+  return fee;
 }

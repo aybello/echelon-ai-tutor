@@ -104,7 +104,7 @@ describe("owner-authorized US individual paid sales", () => {
     expect(validateOrgCourseKeys(["class1-water"], "stream-water", "ontario")).toEqual(["class1-water"]);
     expect(validateOrgCourseKeys(["wpi-class1-water-dist"], "stream-water-dist", "western")).toEqual(["wpi-class1-water-dist"]);
     expect(getCourseKeyPricingBand("class1-water")).toMatchObject({ examFamily: "ontario", pricingBand: "class1" });
-    expect(getFlexListPrice("ontario", "class1", 3)).toBe(5900);
+    expect(getFlexListPrice("ontario", "class1", 6)).toBe(7900);
     expect(getFlexListPrice("western", "class1", 6)).toBe(11900);
     for (const bank of active) {
       expect(() => getCourseKeyPricingBand(bank.courseKey)).toThrow(/Unknown/);

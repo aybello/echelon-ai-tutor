@@ -15,7 +15,9 @@ describe("homepage employer offer scope", () => {
   });
   it("qualifies the lowest Flex price by course, term and supported region", () => {
     expect(teams).toContain("Ontario OIT");
-    expect(teams).toContain("3-month");
+    expect(teams).toContain("6-month licence");
+    expect(teams).toContain("licence de 6 mois");
+    expect(teams).not.toMatch(/3-month|3 mois/);
     expect(teams).toContain("Ontario, Western Canada and Nova Scotia");
     expect(teams).toContain("Quebec employer");
     expect(teams).toContain("employeurs du Québec");

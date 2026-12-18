@@ -126,7 +126,7 @@ it("keeps new US employer checkout enquiry-only even with a Canadian province", 
 
 it("blocks US Flex and Hiring acquisition before database or Stripe writes", async () => {
   const ctx = { user: null, studentEmail: null, req: { headers: { host: "echelonpass.com", origin: "https://echelonpass.com" } }, res: {} } as TrpcContext;
-  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }], overlapAcknowledged: false })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 6 }], overlapAcknowledged: false })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   await expect(stripeRouter.createCaller(ctx).createHiringCheckout({ orgId: 1 })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
 });
@@ -134,7 +134,7 @@ it("blocks US Flex and Hiring acquisition before database or Stripe writes", asy
 it("rejects unknown employer authority with a US Origin before any writes", async () => {
   const ctx = { user: null, studentEmail: null, req: { headers: { host: "preview.example.test", origin: "https://echelonpass.com" } }, res: {} } as TrpcContext;
   await expect(stripeRouter.createCaller(ctx).createTeamCheckout({ orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 5 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
-  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }] })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 6 }] })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   expect(mocks.getDb).not.toHaveBeenCalled(); expect(mocks.create).not.toHaveBeenCalled();
 });
 
@@ -144,7 +144,7 @@ it("accepts configured development loopback authority before Flex business valid
   mocks.getDb.mockResolvedValue(null);
   try {
     const ctx = { user: null, studentEmail: null, req: { headers: { host: "localhost:3000", origin: "http://localhost:3000" } }, res: {} } as TrpcContext;
-    await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 3 }] })).rejects.not.toMatchObject({ code: "BAD_REQUEST", message: "Unsupported request origin." });
+    await expect(teamFlexRouter.createCaller(ctx).createOrder({ managerEmail: "manager@example.test", organizationName: "Synthetic utility", province: "ontario", items: [{ courseKey: "oit", quantity: 1, termMonths: 6 }] })).rejects.not.toMatchObject({ code: "BAD_REQUEST", message: "Unsupported request origin." });
     expect(mocks.getDb).toHaveBeenCalled();
     expect(mocks.create).not.toHaveBeenCalled();
   } finally { ENV.appBaseUrl = previous; }

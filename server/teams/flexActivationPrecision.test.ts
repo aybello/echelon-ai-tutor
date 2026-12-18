@@ -17,7 +17,7 @@ function databaseTimestamp(date: Date): Date {
   return new Date(Math.round(date.getTime() / 1000) * 1000);
 }
 
-function activationDatabase() {
+function activationDatabase(termMonths = 12) {
   let row: Record<string, any> = {
     id: 42,
     organizationId: 7,
@@ -25,7 +25,7 @@ function activationDatabase() {
     invitedEmail: "operator@example.test",
     operatorUserId: null,
     status: "assigned",
-    termMonths: 12,
+    termMonths,
     activationDeadline: new Date("2027-10-02T00:00:00Z"),
   };
   const set = vi.fn((values: Record<string, any>) => ({
@@ -52,6 +52,17 @@ afterEach(() => {
 });
 
 describe("Course Pass activation at database timestamp precision", () => {
+  it.each([
+    [3, "2027-01-02T07:19:54.000Z"],
+    [6, "2027-04-02T07:19:54.000Z"],
+  ] as const)("honours the stored %i-month term regardless of current checkout options", async (months, expiry) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-02T07:19:54.000Z"));
+    activationDatabase(months);
+    const activated = await activateFlexLicence(42, "operator@example.test", null);
+    expect(activated.accessEndsAt.toISOString()).toBe(expiry);
+  });
+
   it.each([0, 499, 500, 750, 999])("grants immediate access at %ims without a future start", async milliseconds => {
     const now = new Date("2026-10-02T07:19:54.000Z");
     now.setUTCMilliseconds(milliseconds);

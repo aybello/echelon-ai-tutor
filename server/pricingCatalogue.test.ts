@@ -18,14 +18,14 @@ import {
 describe("Echelon pricing catalogue", () => {
   it("keeps 12-month Individual Exam Pass pricing separate from Teams Flex", () => {
     expect(INDIVIDUAL_PRICES_CAD.oit).toBe(4_900);
-    expect(getCoursePassPrice("oit", 3)).toBe(3_900);
     expect(getCoursePassPrice("oit", 6)).toBe(4_900);
-    expect(getCoursePassPrice("class1-water", 3)).toBe(5_900);
     expect(getCoursePassPrice("class1-water", 6)).toBe(7_900);
   });
 
-  it("removes the twelve-month Flex term from the launch catalogue", () => {
-    expect(isValidCoursePassTerm(3)).toBe(true);
+  it("accepts only six months for new Flex purchases", () => {
+    expect(isValidCoursePassTerm(3)).toBe(false);
+    // @ts-expect-error Exercise runtime validation for stale or untyped clients.
+    expect(() => getCoursePassPrice("oit", 3)).toThrow(/six-month/);
     expect(isValidCoursePassTerm(6)).toBe(true);
     expect(isValidCoursePassTerm(12)).toBe(false);
   });
@@ -42,10 +42,10 @@ describe("Echelon pricing catalogue", () => {
     expect(calculateGraduatedTotal(10_000, 10).totalCents).toBe(99_000);
     expect(calculateBlendedDiscount(10)).toBeCloseTo(0.01);
     const mixed = calculateCoursePassOrderTotal([
-      { courseKey: "oit", termMonths: 3, quantity: 5 },
+      { courseKey: "oit", termMonths: 6, quantity: 5 },
       { courseKey: "class1-water", termMonths: 6, quantity: 5 },
     ]);
-    expect(mixed.totalCents).toBeGreaterThan(0);
+    expect(mixed.totalCents).toBe(63_360);
     expect(mixed.lineItems).toHaveLength(2);
   });
 

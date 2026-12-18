@@ -45,7 +45,7 @@ export default function Terms() {
             <li>Access is tied to the email address used at checkout. You are responsible for keeping your email address accurate.</li>
             <li>You may restore access on any device by entering your purchase email on the Account page.</li>
             <li>You may not share, sell, or transfer your access to another person.</li>
-            <li>Access lasts for the term shown at checkout. Individual products may have a different term from Team annual licences and three- or six-month Course Passes.</li>
+            <li>Access lasts for the term shown at checkout. New Teams Flex Course Passes provide six months of access from activation. Existing passes retain their original terms.</li>
           </ul>
         </LegalSection>
 

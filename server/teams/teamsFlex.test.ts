@@ -8,29 +8,42 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // ─── Pricing Tests ────────────────────────────────────────────────────────────
 
 describe("Teams Flex pricing", () => {
-  it("Ontario OIT: 3-month = $39, 6-month = $49", async () => {
-    const { getFlexListPrice } = await import("./teamFlexPricing");
-    expect(getFlexListPrice("ontario", "oit", 3)).toBe(3900);
-    expect(getFlexListPrice("ontario", "oit", 6)).toBe(4900);
+  it.each([
+    ["ontario", "oit", 4900, 975],
+    ["ontario", "class1", 7900, 1475],
+    ["ontario", "class2", 11900, 2225],
+    ["ontario", "class3", 19900, 3725],
+    ["ontario", "class4", 23900, 4475],
+    ["ontario", "wqa", 11900, 2225],
+    ["western", "class1", 11900, 2225],
+    ["western", "class2", 15900, 2975],
+    ["western", "class3", 19900, 3725],
+    ["western", "class4", 23900, 4475],
+  ] as const)("preserves the six-month price and retake fee for %s %s", async (family, band, pass, extension) => {
+    const { getFlexListPrice, getRetakeExtensionPrice } = await import("./teamFlexPricing");
+    expect(getFlexListPrice(family, band, 6)).toBe(pass);
+    expect(getRetakeExtensionPrice(family, band)).toBe(extension);
   });
 
-  it("Ontario Class 1: 3-month = $59, 6-month = $79", async () => {
-    const { getFlexListPrice } = await import("./teamFlexPricing");
-    expect(getFlexListPrice("ontario", "class1", 3)).toBe(5900);
-    expect(getFlexListPrice("ontario", "class1", 6)).toBe(7900);
+  it.each(["ontario", "western", "nova-scotia"])("matches the buyer’s six-month quote for every %s course", async region => {
+    const { getTeamCourseOptions } = await import("../../shared/products");
+    const { getCoursePassPrice } = await import("../../shared/pricingCatalogue");
+    const { getCourseKeyPricingBand, getFlexListPrice } = await import("./teamFlexPricing");
+    const courses = getTeamCourseOptions(region);
+    expect(courses.length).toBeGreaterThan(0);
+    for (const { key } of courses) {
+      const { examFamily, pricingBand } = getCourseKeyPricingBand(key);
+      expect(getFlexListPrice(examFamily, pricingBand, 6), key).toBe(getCoursePassPrice(key, 6));
+    }
   });
 
-  it("Western Class 1: 3-month = $89, 6-month = $119", async () => {
-    const { getFlexListPrice } = await import("./teamFlexPricing");
-    expect(getFlexListPrice("western", "class1", 3)).toBe(8900);
-    expect(getFlexListPrice("western", "class1", 6)).toBe(11900);
-  });
-
-  it("accepts only the supported 3- and 6-month terms", async () => {
-    const { isValidFlexTerm } = await import("./teamFlexPricing");
+  it("only accepts six months for new orders", async () => {
+    const { isValidFlexTerm, getFlexListPrice } = await import("./teamFlexPricing");
     expect(isValidFlexTerm(12)).toBe(false);
-    expect(isValidFlexTerm(3)).toBe(true);
+    expect(isValidFlexTerm(3)).toBe(false);
     expect(isValidFlexTerm(6)).toBe(true);
+    // @ts-expect-error An outdated client cannot be quoted the six-month price silently.
+    expect(() => getFlexListPrice("ontario", "oit", 3)).toThrow(/six-month/);
   });
 
   it("uses a graduated blended discount without retroactive threshold cliffs", async () => {
@@ -49,16 +62,6 @@ describe("Teams Flex pricing", () => {
     expect(totalAt25).toBeGreaterThan(totalAt24);
   });
 
-  it("retake extension = 25% of 3-month price", async () => {
-    const { getRetakeExtensionPrice } = await import("./teamFlexPricing");
-    // Ontario OIT: 25% of $39 = $9.75
-    expect(getRetakeExtensionPrice("ontario", "oit")).toBe(975);
-    // Ontario class1: 25% of $59 = $14.75
-    expect(getRetakeExtensionPrice("ontario", "class1")).toBe(1475);
-    // Western class1: 25% of $89 = $22.25
-    expect(getRetakeExtensionPrice("western", "class1")).toBe(2225);
-  });
-
   it("getCourseKeyPricingBand correctly maps course keys", async () => {
     const { getCourseKeyPricingBand } = await import("./teamFlexPricing");
     expect(getCourseKeyPricingBand("oit")).toEqual({ examFamily: "ontario", pricingBand: "oit", courseLevel: null });
@@ -66,17 +69,17 @@ describe("Teams Flex pricing", () => {
     expect(getCourseKeyPricingBand("wpi-class3-water")).toEqual({ examFamily: "western", pricingBand: "class3", courseLevel: 3 });
   });
 
-  it("mixed-term order prices correctly with volume discount", async () => {
+  it("multi-course order prices correctly with volume discount", async () => {
     const { getFlexListPrice, getTeamFlexVolumeDiscount } = await import("./teamFlexPricing");
-    // Brian's order: 10 Class I (3mo) + 7 Class II (6mo) + 6 Class III (3mo) + 2 Class IV (6mo) = 25 licences
+    // 25 six-month licences across all four WPI classes.
     const totalLicences = 10 + 7 + 6 + 2;
     expect(totalLicences).toBe(25);
     const discount = getTeamFlexVolumeDiscount(totalLicences);
     expect(discount).toBeCloseTo(0.066);
 
-    const item1 = getFlexListPrice("western", "class1", 3) * 10; // Class I 3mo
+    const item1 = getFlexListPrice("western", "class1", 6) * 10; // Class I 6mo
     const item2 = getFlexListPrice("western", "class2", 6) * 7;  // Class II 6mo
-    const item3 = getFlexListPrice("western", "class3", 3) * 6;  // Class III 3mo
+    const item3 = getFlexListPrice("western", "class3", 6) * 6;  // Class III 6mo
     const item4 = getFlexListPrice("western", "class4", 6) * 2;  // Class IV 6mo
     const subtotal = item1 + item2 + item3 + item4;
     const discounted = Math.round(subtotal * (1 - discount));

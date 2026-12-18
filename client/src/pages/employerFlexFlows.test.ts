@@ -234,7 +234,7 @@ describe("manager product terms and existing server contracts", () => {
     expect(state.buttons.find(item => Array.isArray(item.children) && item.children.includes("Resend"))?.disabled).toBe(true);
   });
   it("discloses the unchanged activation window before Flex checkout", () => {
-    expect(source("../components/FlexOrderBuilder.tsx")).toContain("Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.");
+    expect(source("../components/FlexOrderBuilder.tsx")).toContain("Activate each pass within 12 months of purchase. Once activated, the pass stays with that operator.");
   });
   it("uses the shared navigation owner's employer claim and partnerships-route contract", () => {
     const nav = source("../components/SiteNav.tsx");

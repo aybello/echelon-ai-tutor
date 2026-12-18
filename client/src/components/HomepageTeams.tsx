@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight, Briefcase, ChevronDown, FileSignature, Gauge, UserX } from "lucide-react";
 import { useT } from "@/lib/siteLanguage";
 import { customers } from "@/lib/trustedOrganizations";
-import { COURSE_PASS_BAND_PRICES, TEAMS_ALL_ACCESS_MIN_SEATS, VOLUME_BANDS } from "@shared/pricingCatalogue";
+import { TEAM_FLEX_FROM_CENTS, TEAMS_ALL_ACCESS_MIN_SEATS, VOLUME_BANDS } from "@shared/pricingCatalogue";
 import { getTeamBasePriceCents } from "@shared/teamPricing";
 import "./HomepageTeams.css";
 
@@ -11,9 +11,8 @@ const cad = (cents: number) => `CA$${(cents / 100).toLocaleString("en-CA", { max
 /** Starting prices use the shared catalogue; course and term limits stay visible below. */
 export function teamPriceSummary() {
   const annualFrom = getTeamBasePriceCents("ontario", "stream-water");
-  const flexFrom = Math.min(...Object.values(COURSE_PASS_BAND_PRICES).map(band => band.threeMonthCents));
   const maxDiscount = Math.round(Math.max(...VOLUME_BANDS.map(band => band.rate)) * 100);
-  return { annualFrom: cad(annualFrom), flexFrom: cad(flexFrom), minSeats: TEAMS_ALL_ACCESS_MIN_SEATS, maxDiscount };
+  return { annualFrom: cad(annualFrom), flexFrom: cad(TEAM_FLEX_FROM_CENTS), minSeats: TEAMS_ALL_ACCESS_MIN_SEATS, maxDiscount };
 }
 
 type SampleOperator = { name: string; course: string; last: string; estimate: number; status: "ready" | "track" | "exam" | "stalled" };
@@ -93,7 +92,7 @@ export default function HomepageTeams() {
         <div className="homepage-teams-offer">
           <dl className="homepage-teams-plans">
             <div><dt>{t("Teams Annual", "Équipes annuel")}</dt><dd><strong>{t(`From ${price.annualFrom}`, `À partir de ${price.annualFrom}`)}</strong> {t("per operator / year for one stream", "par opérateur / an pour une filière")}</dd><dd><small>{t(`${price.minSeats}-licence minimum. Graduated pricing: ${price.maxDiscount}% off licences 50 onward, not the whole order.`, `Minimum de ${price.minSeats} licences. Tarification progressive : rabais de ${price.maxDiscount} % dès la 50e licence, pas sur toute la commande.`)}</small></dd></div>
-            <div><dt>{t("Teams Flex", "Équipes Flex")}</dt><dd><strong>{t(`From ${price.flexFrom}`, `À partir de ${price.flexFrom}`)}</strong> {t("per operator", "par opérateur")}</dd><dd><small>{t("Ontario OIT, 3-month licence. Other courses and 6-month terms vary.", "OIT Ontario, licence de 3 mois. Les prix des autres cours et des licences de 6 mois varient.")}</small></dd></div>
+            <div><dt>{t("Teams Flex", "Équipes Flex")}</dt><dd><strong>{t(`From ${price.flexFrom}`, `À partir de ${price.flexFrom}`)}</strong> {t("per operator", "par opérateur")}</dd><dd><small>{t("Ontario OIT, 6-month licence. Prices vary by course and region.", "OIT en Ontario, licence de 6 mois. Les prix varient selon le cours et la région.")}</small></dd></div>
             <div><dt>{t("Municipalities", "Municipalités")}</dt><dd><strong>{t("Quote, PO or pilot", "Soumission, bon de commande ou projet pilote")}</strong></dd><dd><small>{t("Try it with 3 operators before you commit", "Essayez avec 3 opérateurs avant de vous engager")}</small></dd></div>
           </dl>
           <div className="homepage-teams-actions">

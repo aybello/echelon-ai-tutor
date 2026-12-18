@@ -157,7 +157,7 @@ describe("client FAQ hydration copy", () => {
     const answer = answers.get("How long does access last?")!;
     expect(answer).toContain("For paid operator courses");
     expect(answer).toContain("12 months of access to one selected course from successful payment");
-    expect(answer).toContain("Teams Flex licences use the 3- or 6-month term displayed at checkout, subject to the activation deadline.");
+    expect(answer).toContain("New Teams Flex passes give each operator 6 months of access from activation. Activate within 12 months of purchase.");
     expect(answer).toContain("Ontario 309A practice and mock exams are free.");
   });
   it("limits the paid preview claim and explicitly preserves free 309A practice and mocks", () => {

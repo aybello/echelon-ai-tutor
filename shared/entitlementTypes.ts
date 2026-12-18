@@ -7,7 +7,7 @@
 
 export type EntitlementType =
   | "individual_exam_pass"   // Individual purchase, one course, recorded term
-  | "teams_course_pass"      // Teams Flex, 3/6 month, one course per operator
+  | "teams_course_pass"      // Teams Flex, purchased term, one course per operator
   | "teams_all_access"       // Teams Annual, annual stream or all-stream access
   | "legacy";                // Grandfathered: old subscriptions, bundles, etc.
 

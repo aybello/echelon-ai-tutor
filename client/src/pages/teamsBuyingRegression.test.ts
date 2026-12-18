@@ -66,8 +66,8 @@ afterEach(() => vi.unstubAllGlobals());
 describe("Teams buying regressions", () => {
   it("does not lower a nine-licence preview when an empty row is added", () => {
     let t = render("flex"); selectCourse(t, "oit"); t = render("flex"); quantity(t, "9"); t = render("flex");
-    const before = total(t); expect(before).toContain("351.00");
-    button(t, "Add another course or term").props.onClick(); t = render("flex");
+    const before = total(t); expect(before).toContain("441.00");
+    button(t, "Add another course").props.onClick(); t = render("flex");
     expect(total(t)).toBe(before);
     expect(text(t)).toContain("Subtotal (9 licences)");
   });
@@ -77,9 +77,9 @@ describe("Teams buying regressions", () => {
   });
   it("cannot add more than twenty order rows, even if its handler is repeated", () => {
     let t = render("flex");
-    for (let i = 0; i < 25; i++) { button(t, "Add another course or term").props.onClick(); t = render("flex"); }
+    for (let i = 0; i < 25; i++) { button(t, "Add another course").props.onClick(); t = render("flex"); }
     expect(all(t).filter(e => String(e.props["aria-label"] ?? "").startsWith("Quantity for row "))).toHaveLength(20);
-    expect(button(t, "Add another course or term").props.disabled).toBe(true);
+    expect(button(t, "Add another course").props.disabled).toBe(true);
   });
   it("exposes the selected region inside the direct pilot dialog", () => {
     vi.stubGlobal("window", { location: { search: "?request=pilot" }, localStorage: { getItem: () => null } });
@@ -107,7 +107,7 @@ describe("Teams buying regressions", () => {
     const t = render("teams"); const copy = text(t);
     expect(copy).toMatch(/single.stream[^]*449/i);
     expect(copy).toContain("CA$549");
-    expect(copy).toMatch(/Ontario OIT[^]*3.month[^]*39/i);
+    expect(copy).toMatch(/Ontario OIT[^]*49[^]*6.month/i);
     expect(copy).not.toContain("Historical customer recovery");
   });
 });
