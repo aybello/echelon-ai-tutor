@@ -22,7 +22,7 @@ export default function TermsFr() {
           <li>L'accès est lié à l'adresse courriel utilisée lors du paiement. Vous devez garder votre adresse courriel à jour.</li>
           <li>Vous pouvez rétablir l'accès sur n'importe quel appareil en entrant votre courriel d'achat à la page Compte.</li>
           <li>Vous ne pouvez pas partager, vendre ou transférer votre accès à une autre personne.</li>
-          <li>L'accès dure pendant la période indiquée au paiement. Les produits individuels peuvent avoir une durée différente de celle des licences annuelles Équipes et des laissez-passer de cours de trois ou six mois.</li>
+          <li>L'accès dure pendant la période indiquée au paiement. Les nouveaux laissez-passer Équipes Flex donnent accès au cours pendant six mois à compter de l’activation. Les laissez-passer existants conservent leur durée initiale.</li>
         </ul>
       </LegalSection>
 

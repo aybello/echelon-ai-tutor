@@ -84,6 +84,9 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.getByLabel("Courriel de facturation", { exact: true }).fill("billing@echelon.test");
       await p.getByRole("combobox", { name: "Cours, ligne 1", exact: true }).click();
       await p.getByRole("option", { name: "OIT eau potable", exact: true }).click();
+      expect(await p.getByRole("combobox", { name: /Durée/ }).count()).toBe(0);
+      expect(await p.locator("body").innerText()).toContain("6 mois");
+      expect(await p.locator("body").innerText()).not.toContain("3 mois");
       await p.getByLabel("Quantité, ligne 1", { exact: true }).fill("101");
       expect(await p.getByLabel("Quantité, ligne 1", { exact: true }).inputValue()).toBe("100");
       await p.getByText("Total avant taxes", { exact: true }).waitFor();
@@ -94,18 +97,41 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
   });
 
   for (const width of [390, 1440]) {
+    it(`quotes seven six-month wastewater passes at CA$793 before tax at ${width}px`, async () => {
+      const items = [
+        { courseKey: "class1-ww", termMonths: 6, quantity: 3 },
+        { courseKey: "class2-ww", termMonths: 6, quantity: 3 },
+        { courseKey: "class3-ww", termMonths: 6, quantity: 1 },
+      ];
+      await journey({ products: items.map(item => item.courseKey), deferOrder: true }, width, async p => {
+        await p.getByLabel("Organization name", { exact: true }).fill("Synthetic utility");
+        await p.getByLabel("Billing email", { exact: true }).fill("billing@echelon.test");
+        for (const [index, item] of items.entries()) {
+          const row = index + 1;
+          if (index) await p.getByRole("button", { name: "Add another course" }).click();
+          await p.getByRole("combobox", { name: `Course for row ${row}` }).click();
+          await p.getByRole("option", { name: `Class ${row} Wastewater Treatment`, exact: true }).click();
+          await p.getByLabel(`Quantity for row ${row}`).fill(String(item.quantity));
+        }
+        expect(await p.getByRole("combobox", { name: /Term for row/ }).count()).toBe(0);
+        expect(await p.getByText("Total before tax", { exact: true }).locator("..").innerText()).toContain("793.00");
+        await checkout(p).click();
+        await expect.poll(() => writes(p)).toEqual([{ path: "teamFlex.createOrder", input: expect.objectContaining({ items }) }]);
+      });
+    });
+
     it(`keeps blank rows out of the preview and enforces row/quantity limits at ${width}px`, async () => {
       await journey({}, width, async p => {
         await details(p); await p.getByLabel("Quantity for row 1", { exact: true }).fill("9");
         const summary = () => p.getByText("Total before tax", { exact: true }).locator("..");
-        expect(await summary().innerText()).toContain("351.00");
-        await p.getByRole("button", { name: "Add another course or term" }).click();
-        expect(await summary().innerText()).toContain("351.00"); expect(await checkout(p).isDisabled()).toBe(true);
+        expect(await summary().innerText()).toContain("441.00");
+        await p.getByRole("button", { name: "Add another course" }).click();
+        expect(await summary().innerText()).toContain("441.00"); expect(await checkout(p).isDisabled()).toBe(true);
         await p.getByLabel("Quantity for row 1", { exact: true }).fill("101");
         expect(await p.getByLabel("Quantity for row 1", { exact: true }).inputValue()).toBe("100");
-        for (let i = 2; i < 20; i++) await p.getByRole("button", { name: "Add another course or term" }).click();
+        for (let i = 2; i < 20; i++) await p.getByRole("button", { name: "Add another course" }).click();
         expect(await p.getByRole("spinbutton").count()).toBe(20);
-        expect(await p.getByRole("button", { name: "Add another course or term" }).isDisabled()).toBe(true);
+        expect(await p.getByRole("button", { name: "Add another course" }).isDisabled()).toBe(true);
         expect(await writes(p)).toEqual([]);
       });
     });
@@ -119,7 +145,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
         await p.getByLabel("Quantity for row 1", { exact: true }).fill("1"); expect(await ack(p).isChecked()).toBe(false);
         await ack(p).check(); await checkout(p).click();
         await p.waitForFunction(() => (window as any).__writes.length === 1);
-        expect(await writes(p)).toEqual([{ path: "teamFlex.createOrder", input: expect.objectContaining({ orgId: 7, overlapAcknowledged: true, items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }] }) }]);
+        expect(await writes(p)).toEqual([{ path: "teamFlex.createOrder", input: expect.objectContaining({ orgId: 7, overlapAcknowledged: true, items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }] }) }]);
       });
     });
     it(`shows the region and clears withdrawn callback details at ${width}px`, async () => {
@@ -290,12 +316,12 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
   });
   it("invalidates overlap acknowledgement when a nonoverlapping row becomes unavailable then returns", async () => {
     await journey({ signed: true }, 390, async p => {
-      await details(p); await p.getByRole("button", { name: "Add another course or term" }).click();
+      await details(p); await p.getByRole("button", { name: "Add another course" }).click();
       await p.getByRole("combobox", { name: "Course for row 2", exact: true }).click();
       await p.getByRole("option", { name: "Class 1 Water Treatment", exact: true }).click();
       await ack(p).check();
       await p.evaluate(() => { const w=window as any;w.__qc.setQueriesData({ predicate: (q: any) => q.queryKey[0].join(".") === "stripe.getCommercialAvailability" }, { products: [{ key: "oit" }] }); });
-      await p.getByText("Choose a released course for this region or remove this row.", { exact: true }).waitFor();
+      await p.getByText("Choose an available course for this region or remove this row.", { exact: true }).waitFor();
       expect(await ack(p).isChecked()).toBe(false);
       await p.evaluate(() => { const w=window as any;w.__qc.setQueriesData({ predicate: (q: any) => q.queryKey[0].join(".") === "stripe.getCommercialAvailability" }, { products: [{ key: "oit" }, { key: "class1-water" }] }); });
       await p.waitForTimeout(50); expect(await ack(p).isChecked()).toBe(false); expect(await checkout(p).isDisabled()).toBe(true);
@@ -324,7 +350,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
   });
   it("invalidates consent when a selected course disappears and returns within one task", async () => {
     await journey({ signed: true }, 390, async p => {
-      await details(p); await p.getByRole("button", { name: "Add another course or term" }).click();
+      await details(p); await p.getByRole("button", { name: "Add another course" }).click();
       await p.getByRole("combobox", { name: "Course for row 2", exact: true }).click();
       await p.getByRole("option", { name: "Class 1 Water Treatment", exact: true }).click();
       await ack(p).check();
@@ -593,11 +619,11 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
   });
   it("refreshes released courses after the server rejects an unavailable order", async () => {
     await journey({unavailableOrder:true},390,async p=>{
-      await details(p);await p.getByLabel("Quantity for row 1",{exact:true}).fill("9");await p.getByRole("button",{name:"Add another course or term"}).click();
+      await details(p);await p.getByLabel("Quantity for row 1",{exact:true}).fill("9");await p.getByRole("button",{name:"Add another course"}).click();
       await p.getByRole("combobox",{name:"Course for row 2",exact:true}).click();await p.getByRole("option",{name:"Class 1 Water Treatment",exact:true}).click();
       await p.evaluate(()=>(window as any).__fixture.products=["oit"]);await checkout(p).click();await p.waitForFunction(()=>(window as any).__writes.length===1);
-      await expect.poll(()=>p.getByText("Total before tax",{exact:true}).locator("..").innerText()).toContain("351.00");expect(await checkout(p).isDisabled()).toBe(true);
-      await p.getByText("Choose a released course for this region or remove this row.",{exact:true}).waitFor();expect(await writes(p)).toHaveLength(1);
+      await expect.poll(()=>p.getByText("Total before tax",{exact:true}).locator("..").innerText()).toContain("441.00");expect(await checkout(p).isDisabled()).toBe(true);
+      await p.getByText("Choose an available course for this region or remove this row.",{exact:true}).waitFor();expect(await writes(p)).toHaveLength(1);
     });
   });
   it("withholds a completed order when coverage discovers sign-out before identity", async () => {

@@ -1,6 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import { scoredMockQuestionNums } from "../server/mockExamSession";
-import mysql from "mysql2/promise";
+import { createRequire } from "node:module";
+import type { RowDataPacket } from "mysql2/promise";
+
+// Load the fixture driver through the preloaded test-safety connection guard.
+const mysql = createRequire(import.meta.url)("mysql2/promise") as typeof import("mysql2/promise");
 
 const MAILPIT_URL = process.env.MAILPIT_URL ?? "http://127.0.0.1:8025";
 
@@ -80,7 +84,7 @@ async function waitForRecordedGuides(email: string, courseKey: string, minimum: 
   const db = await mysql.createConnection(process.env.DATABASE_URL!);
   try {
     await expect.poll(async () => {
-      const [sessions] = await db.execute<mysql.RowDataPacket[]>(
+      const [sessions] = await db.execute<RowDataPacket[]>(
         "SELECT courseKey, activeSeconds FROM learning_activity_sessions WHERE studentEmail = ? AND activityType = 'process_guide'",
         [email],
       );
@@ -230,7 +234,7 @@ test(`${COURSE_NAME}: invitation, activation, mock recovery and manager reportin
     const db = await mysql.createConnection(process.env.DATABASE_URL!);
     try {
       await expect.poll(async () => {
-        const [sessions] = await db.execute<mysql.RowDataPacket[]>("SELECT courseKey, activeSeconds FROM learning_activity_sessions WHERE studentEmail = ? AND activityType = 'process_guide'", [OPERATOR_EMAIL]);
+        const [sessions] = await db.execute<RowDataPacket[]>("SELECT courseKey, activeSeconds FROM learning_activity_sessions WHERE studentEmail = ? AND activityType = 'process_guide'", [OPERATOR_EMAIL]);
         expect(sessions.every(s => s.courseKey === COURSE_KEY)).toBe(true);
         return sessions.filter(s => s.activeSeconds > 0).length;
       }).toBeGreaterThanOrEqual(2);
@@ -301,7 +305,7 @@ test(`${COURSE_NAME}: invitation, activation, mock recovery and manager reportin
     const db = await mysql.createConnection(process.env.DATABASE_URL!);
     try {
       await expect.poll(async () => {
-        const [sessions] = await db.execute<mysql.RowDataPacket[]>(
+        const [sessions] = await db.execute<RowDataPacket[]>(
           "SELECT score, total FROM learning_activity_sessions WHERE studentEmail = ? AND activityType = 'mock_exam' ORDER BY startedAt DESC LIMIT 1",
           [OPERATOR_EMAIL],
         );
@@ -338,12 +342,12 @@ test(`${COURSE_NAME}: invitation, activation, mock recovery and manager reportin
       await operatorPage.unroute("**/api/trpc/*flashcard.updateProgress*");
       await operatorPage.getByRole("button", { name: "Retry", exact: true }).click();
       await expect.poll(async () => {
-        const [rows] = await db.execute<mysql.RowDataPacket[]>("SELECT knownIds FROM flashcard_progress_state WHERE email = ? AND examType = ?", [OPERATOR_EMAIL, COURSE_KEY]);
+        const [rows] = await db.execute<RowDataPacket[]>("SELECT knownIds FROM flashcard_progress_state WHERE email = ? AND examType = ?", [OPERATOR_EMAIL, COURSE_KEY]);
         return rows.length ? JSON.parse(rows[0].knownIds).length : 0;
       }).toBe(101);
       await operatorPage.reload();
       await expect(operatorPage.locator(".fc-inner")).toBeVisible();
-      const [rows] = await db.execute<mysql.RowDataPacket[]>("SELECT knownIds FROM flashcard_progress_state WHERE email = ? AND examType = ?", [OPERATOR_EMAIL, COURSE_KEY]);
+      const [rows] = await db.execute<RowDataPacket[]>("SELECT knownIds FROM flashcard_progress_state WHERE email = ? AND examType = ?", [OPERATOR_EMAIL, COURSE_KEY]);
       expect(JSON.parse(rows[0].knownIds)).toHaveLength(101);
     } finally { await db.end(); }
   }

@@ -18,6 +18,7 @@ import CheckoutContactModal from "@/components/CheckoutContactModal";
 import NotifyModal from "@/components/NotifyModal";
 import LandingNav from "@/components/LandingNav";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
+import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice } from "@shared/products";
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
@@ -31,6 +32,8 @@ import {
   getTeamEffectiveDiscountPct,
   getTeamSavingsCents,
 } from "@shared/teamPricing";
+
+const flexFrom = TEAM_FLEX_FROM_CENTS / 100;
 
 /** Helper: get the canonical CAD price from shared/products.ts by product key */
 function sharedPrice(key: string): number {
@@ -1127,7 +1130,7 @@ function TeamSeatCalculator() {
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(20,184,166,0.12)", border: "1px solid rgba(45,212,191,0.35)" }}>
           <div style={{ color: "#5EEAD4", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>Teams Flex</div>
           <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("One operator · one course", "Un opérateur · un cours")}</div>
-          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr("Choose a 3- or 6-month term for each named operator. One-time payment, no five-seat minimum, from CA$39.", "Choisissez une durée de 3 ou 6 mois pour chaque opérateur désigné. Paiement unique, sans minimum de cinq places, à partir de CA$39.")}</p>
+          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr(`Each pass gives one operator 6 months of access from activation. One-time payment, no five-seat minimum. From CA$${flexFrom} for Ontario OIT.`, `Chaque laissez-passer donne à un opérateur 6 mois d’accès dès l’activation. Paiement unique, sans minimum de cinq places. À partir de ${flexFrom} $ CA pour le cours OIT en Ontario.`)}</p>
           <div style={{ color: "#99F6E4", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("Best for a specific exam or mixed certification cohort.", "Idéal pour un examen précis ou un groupe visant différentes certifications.")}</div>
         </div>
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(59,130,246,0.14)", border: "1px solid rgba(96,165,250,0.4)" }}>
@@ -1200,7 +1203,7 @@ function TeamSeatCalculator() {
       {/* Course Passes note + CTA */}
       <div style={{ textAlign: "center" }}>
         <p style={{ margin: "0 0 16px", color: "#94A3B8", fontSize: 13 }}>
-          {tr("Need targeted exam prep instead?", "Vous cherchez plutôt une préparation ciblée à un examen?")} <strong style={{ color: "#E2E8F0" }}>{tr("Teams Flex Course Passes", "Les accès aux cours Teams Flex")}</strong> {tr("start at CA$39/operator for 3 months.", "sont offerts à partir de CA$39/opérateur pour 3 mois.")}
+          {tr("Need targeted exam prep instead?", "Vous cherchez plutôt une préparation ciblée à un examen?")} <strong style={{ color: "#E2E8F0" }}>{tr("Teams Flex Course Passes", "Les accès aux cours Teams Flex")}</strong> {tr(`start at CA$${flexFrom} per operator for 6 months.`, `sont offerts à partir de ${flexFrom} $ CA par opérateur pour 6 mois.`)}
         </p>
         <Link href="/teams" style={{ display: "inline-block", cursor: "pointer", fontFamily: "inherit", borderRadius: 10, padding: "13px 22px", background: "linear-gradient(135deg, #2563EB, #14B8A6)", color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>{tr("Build a Team Plan →", "Créez un forfait d’équipe →")}</Link>
       </div>
@@ -1434,7 +1437,7 @@ export default function Pricing() {
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For my team", "Pour mon équipe")}</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Build an annual stream plan or combine 3- and 6-month course-specific licences in one order.", "Créez un forfait annuel par filière ou combinez des licences de 3 et 6 mois propres à chaque cours dans une seule commande.")}</p>
+              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose an annual stream plan or buy 6-month passes for individual courses.", "Choisissez un forfait annuel par filière ou achetez des laissez-passer de 6 mois par cours.")}</p>
               <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>{tr("Build a team plan →", "Créez un forfait d’équipe →")}</div>
             </button>
           </div>
@@ -1956,7 +1959,7 @@ export default function Pricing() {
             },
             {
               q: tr("How do Teams / utility plans work?", "Comment fonctionnent les forfaits Teams / services publics?"),
-              a: tr("Teams Flex supports 3- or 6-month course-specific licences for named operators. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan.", "Teams Flex offre des licences de 3 ou 6 mois par cours pour des opérateurs désignés. Teams Annual offre aux organisations un accès à l’année par volet. Visitez la page Teams pour créer un forfait.")
+              a: tr("Teams Flex gives each named operator 6 months of access to one course. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan.", "Teams Flex donne à chaque opérateur désigné 6 mois d’accès à un cours. Teams Annual offre aux organisations un accès à l’année par volet. Visitez la page Teams pour créer un forfait.")
             },
             {
               q: isUSPreparation ? tr("Is Echelon affiliated with WPI or my state certifying authority?", "Echelon est-il affilié à WPI ou à l’organisme de certification de mon État?") : tr("Is Echelon affiliated with MOECP, OWWCO, EOCP, or WPI?", "Echelon est-il affilié à MOECP, à OWWCO, à EOCP ou à WPI?"),

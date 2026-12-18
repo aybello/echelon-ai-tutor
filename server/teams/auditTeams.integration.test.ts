@@ -25,7 +25,7 @@ const paidEmail = `paid-${suffix}@example.test`;
 const annualEmail = `annual-${suffix}@example.test`;
 const newManagers = [`new-manager-${suffix}@example.test`, `new-oauth-manager-${suffix}@example.test`];
 const syntheticModule = `Synthetic paid module ${suffix}`;
-vi.mock("../commercialAvailability", () => ({ ORGANIZATION_COMMERCE_ENABLED: true, ORGANIZATION_COMMERCE_HOLD_MESSAGE: "Synthetic hold", getCommercialAvailability: vi.fn().mockResolvedValue([{ key: "class3-water-dist" }]) }));
+vi.mock("../commercialAvailability", () => ({ ORGANIZATION_COMMERCE_ENABLED: true, ORGANIZATION_COMMERCE_HOLD_MESSAGE: "Synthetic hold", getCommercialAvailability: vi.fn().mockResolvedValue([{ key: "class3-water-dist" }, { key: "class1-ww" }, { key: "class2-ww" }, { key: "class3-ww" }]) }));
 const course = "class3-water-dist";
 const now = new Date();
 const past = new Date(now.getTime() - 5 * 86400000), future = new Date(now.getTime() + 90 * 86400000);
@@ -102,7 +102,7 @@ suite("October 3 team boundary regressions (isolated synthetic database)", () =>
   });
   it("rejects a signed-in purchaser naming another manager before checkout or order creation", async () => {
     external.checkout.mockClear();
-    await expect(appRouter.createCaller(ctx(manager)).teamFlex.createOrder({ organizationName: "Synthetic procurement", managerEmail: "different@example.test", billingEmail: "billing@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 3, quantity: 1 }] })).rejects.toThrow(/manager|signed.in/i);
+    await expect(appRouter.createCaller(ctx(manager)).teamFlex.createOrder({ organizationName: "Synthetic procurement", managerEmail: "different@example.test", billingEmail: "billing@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 6, quantity: 1 }] })).rejects.toThrow(/manager|signed.in/i);
     expect(external.checkout).not.toHaveBeenCalled();
   });
   it("requires explicit selection for multiple active owned organizations and never grants a legacy member ownership", async () => {
@@ -149,18 +149,43 @@ suite("October 3 team boundary regressions (isolated synthetic database)", () =>
     await expect(appRouter.createCaller(ctx(learner)).teamFlex.getFlexProgress({ orgId })).rejects.toThrow("not a manager");
   });
   it("supports guest procurement as a new pending organization without transferring an existing team", async () => {
-    const result = await appRouter.createCaller(ctx(null)).teamFlex.createOrder({ organizationName: "Synthetic guest procurement", managerEmail: manager, billingEmail: "procurement@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 3, quantity: 1 }] });
+    const result = await appRouter.createCaller(ctx(null)).teamFlex.createOrder({ organizationName: "Synthetic guest procurement", managerEmail: manager, billingEmail: "procurement@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 6, quantity: 1 }] });
     const [order] = await db.select().from(teamFlexOrders).where(eq(teamFlexOrders.id, result.orderId));
     expect(order.managerEmail).toBe(manager); expect(order.organizationId).not.toBe(orgId); expect(order.purchaserUserId).toBeNull();
     const [newOrg] = await db.select().from(organizations).where(eq(organizations.id, order.organizationId));
     expect(newOrg).toMatchObject({ status: "pending", seatsTotal: 0, managerEmail: manager });
     expect((await db.select().from(organizations).where(eq(organizations.id, orgId)))[0].managerEmail).toBe(manager);
   });
+  it("saves and quotes the same seven six-month course passes in the order and Stripe checkout", async () => {
+    external.checkout.mockClear();
+    const result = await appRouter.createCaller(ctx(null)).teamFlex.createOrder({
+      organizationName: "Synthetic training cohort",
+      managerEmail: manager,
+      province: "ontario",
+      items: [
+        { courseKey: "class1-ww", termMonths: 6, quantity: 3 },
+        { courseKey: "class2-ww", termMonths: 6, quantity: 3 },
+        { courseKey: "class3-ww", termMonths: 6, quantity: 1 },
+      ],
+    });
+    const [order] = await db.select().from(teamFlexOrders).where(eq(teamFlexOrders.id, result.orderId));
+    expect(order).toMatchObject({ totalLicences: 7, totalBeforeTaxCents: 79300, status: "pending" });
+    const rows = await db.select().from(teamFlexOrderItems).where(eq(teamFlexOrderItems.orderId, result.orderId));
+    expect(rows).toHaveLength(3);
+    expect(rows.every(row => row.termMonths === 6)).toBe(true);
+    expect(external.checkout).toHaveBeenCalledOnce();
+    expect(external.checkout).toHaveBeenCalledWith(expect.objectContaining({
+      line_items: [[3, 7900], [3, 11900], [1, 19900]].map(([quantity, unit_amount]) => ({
+        quantity,
+        price_data: expect.objectContaining({ currency: "cad", unit_amount }),
+      })),
+    }));
+  });
   it("honors a new signed-in manager with a separate billing contact and rejects OAuth/email manager mismatch", async () => {
     for (const identity of [ctx(newManagers[0]), ctx(newManagers[1], 800)]) {
-      await expect(appRouter.createCaller(identity).teamFlex.createOrder({ organizationName: "Synthetic buyer", managerEmail: "different@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 3, quantity: 1 }] })).rejects.toThrow("Signed-in checkout");
+      await expect(appRouter.createCaller(identity).teamFlex.createOrder({ organizationName: "Synthetic buyer", managerEmail: "different@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 6, quantity: 1 }] })).rejects.toThrow("Signed-in checkout");
       const email = identity.user?.email ?? identity.studentEmail!;
-      const result = await appRouter.createCaller(identity).teamFlex.createOrder({ organizationName: "Synthetic buyer", managerEmail: email!, billingEmail: "billing@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 3, quantity: 1 }] });
+      const result = await appRouter.createCaller(identity).teamFlex.createOrder({ organizationName: "Synthetic buyer", managerEmail: email!, billingEmail: "billing@example.test", province: "ontario", items: [{ courseKey: course, termMonths: 6, quantity: 1 }] });
       const [order] = await db.select().from(teamFlexOrders).where(eq(teamFlexOrders.id, result.orderId));
       expect(order.managerEmail).toBe(email); expect(order.purchaserUserId).toBe(identity.user?.id ?? null);
     }

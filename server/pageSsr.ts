@@ -45,6 +45,7 @@ import {
 } from "../shared/seoCatalog";
 import {
   INDIVIDUAL_PRICES_CAD,
+  TEAM_FLEX_FROM_CENTS,
   TEAMS_ALL_ACCESS_MIN_SEATS,
   TEAMS_ALL_ACCESS_PRICE_CENTS,
 } from "../shared/pricingCatalogue";
@@ -407,7 +408,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon offers two team models for utilities, municipalities, training organizations, and Indigenous water authorities. Both include named-operator accounts, a shared manager dashboard, progress reporting, and volume discounts.</p>
 
       <h3>Teams Flex</h3>
-      <p>Assign one released certification course to one named operator for 3 or 6 months. Teams Flex is a one-time purchase with no five-seat minimum and starts at CA$39 per operator. It is best for a specific upcoming exam or a cohort studying different certifications.</p>
+      <p>Each named operator gets 6 months of access to one released certification course from activation. Teams Flex is a one-time purchase with no five-seat minimum and starts at ${formatCad(TEAM_FLEX_FROM_CENTS)} per operator for Ontario OIT. It is best for a specific upcoming exam or a cohort studying different certifications.</p>
 
       <h3>Teams Annual</h3>
       <p>Give each named operator one annual stream plan from CA$449 per year, or All Streams for ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} per operator per year. Annual plans require at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and are best for ongoing workforce development. <a href="${SITE_URL}/teams">Review Echelon Teams</a> or contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>.</p>
@@ -1067,7 +1068,7 @@ export const STATIC_PAGE_META: PageMeta[] = [
       <h2>Certification Preparation for Utilities and Municipalities</h2>
       <p>Echelon Teams lets managers assign course access, monitor learner activity, and support operators preparing for water and wastewater certification exams.</p>
       <h2>Flexible Team Access</h2>
-      <p>Choose 3 or 6 months of access and assign seats to the courses each operator needs. Payment records include downloadable receipts and invoices.</p>
+      <p>Teams Flex gives each named operator 6 months of access to one course from activation. Combine courses in one order. Payment records include downloadable receipts and invoices.</p>
       <h2>Independent Training Platform</h2>
       <p>Echelon Institute is an independent preparation provider and is not affiliated with or endorsed by a certifying authority. <a href="${SITE_URL}/teams">Explore Teams</a> or <a href="mailto:abello@echeloninstitute.ca">contact Echelon</a>.</p>
     `,

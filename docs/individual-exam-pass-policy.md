@@ -26,7 +26,7 @@ Historical purchase rows retain their recorded access terms. This policy does no
 | Product | Access rule |
 |---|---|
 | Individual Exam Pass | One learner, one selected course, 12 calendar months from successful payment |
-| Teams Flex | Course-specific organizational licences for three or six months |
+| Teams Flex | Course-specific organizational licences for six months from activation |
 | Retake Extension | One additional 90-day period, subject to the applicable original-term rules |
 | Teams Annual | Year-round, stream-wide organizational access under the annual agreement |
 

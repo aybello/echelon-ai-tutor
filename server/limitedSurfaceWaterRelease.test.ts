@@ -31,13 +31,11 @@ describe('owner-approved Ontario Limited Surface Water release', () => {
     expect(getUnlockedExamTypes(key)).toEqual([key]);
   });
 
-  it('uses the existing OIT Flex prices for both supported terms', () => {
+  it('uses the six-month OIT Flex price', () => {
     const band = getCourseKeyPricingBand(key);
     expect(band).toEqual({ examFamily: 'ontario', pricingBand: 'oit', courseLevel: null });
-    for (const term of [3, 6] as const) {
-      expect(getCoursePassPrice(key, term)).toBe(getCoursePassPrice('oit', term));
-      expect(getFlexListPrice(band.examFamily, band.pricingBand, term)).toBe(getCoursePassPrice(key, term));
-    }
+    expect(getCoursePassPrice(key, 6)).toBe(getCoursePassPrice('oit', 6));
+    expect(getFlexListPrice(band.examFamily, band.pricingBand, 6)).toBe(4900);
   });
 
   it('is assignable only in Ontario Teams and covered by the approved Ontario bundles', () => {

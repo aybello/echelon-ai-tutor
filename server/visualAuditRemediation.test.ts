@@ -72,7 +72,7 @@ describe("live visual-audit remediation", () => {
     expect(pricing).toContain("off those seats");
     expect(teams).toContain("Stripe checkout and paid invoice");
     expect(teams).toContain("createTeamCheckout.mutate");
-    expect(teams).toContain("Combine 3- and 6-month licences in one order.");
+    expect(teams).toContain("Each operator gets 6 months of access to one course. Combine courses in one order.");
     expect(teams).toContain("Blended discount:");
   });
 

@@ -146,7 +146,7 @@ export const PLATFORM_RELEASES = [
     badge: "Improvement",
     badgeColor: "#0F766E",
     title: "Clearer Teams purchasing and administration",
-    body: "Teams Annual offers a named-operator stream plan from CA$449 per year or All Streams at CA$549, with a five-seat minimum. Teams Flex provides course-specific 3- or 6-month licences from CA$39. Municipalities can request a quotation or pilot review and optionally ask for a callback; a request is not an invoice or activated pilot. Nova Scotia uses shared WPI preparation with treatment Classes I–IV and distribution/collection Classes I–III. Admin history, sales reconciliation and enquiry follow-up are clearer. Historical prices and retired products below are not current offers.",
+    body: "Teams Annual offers a named-operator stream plan from CA$449 per year or All Streams at CA$549, with a five-seat minimum. Teams Flex provides course-specific licences for named operators. See the Teams page for current terms and prices. Municipalities can request a quotation or pilot review and optionally ask for a callback; a request is not an invoice or activated pilot. Nova Scotia uses shared WPI preparation with treatment Classes I–IV and distribution/collection Classes I–III. Admin history, sales reconciliation and enquiry follow-up are clearer. Historical prices and retired products below are not current offers.",
     sortOrder: -10_100,
     visible: true,
     createdAt: new Date("2026-10-14T12:00:00.000Z"),

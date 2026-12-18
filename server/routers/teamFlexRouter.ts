@@ -25,10 +25,11 @@ import {
   getCourseKeyPricingBand,
   getTeamFlexVolumeDiscount,
   getFlexListPrice,
-  isValidFlexTerm,
+  FLEX_VOLUME_TIERS,
   type TeamFlexTermMonths,
 } from "../teams/teamFlexPricing";
 import { allowedCourseKeysForOrg } from "../stripe/subscriptionProducts";
+import { TEAM_FLEX_TERM_MONTHS } from "../../shared/pricingCatalogue";
 import { teamRegionExamFamily } from "../../shared/teamPricing";
 import { isNovaScotiaCourseSupported } from "../../shared/novaScotiaPreparation";
 import {
@@ -174,12 +175,7 @@ export const teamFlexRouter = router({
       const prices = TEAM_PRICES_CAD[teamRegionExamFamily(input.province)];
       return {
         prices,
-        volumeTiers: [
-          { min: 1, max: 9, rate: 0 },
-          { min: 10, max: 24, rate: 0.10 },
-          { min: 25, max: 49, rate: 0.15 },
-          { min: 50, max: null, rate: 0.20 },
-        ],
+        volumeTiers: FLEX_VOLUME_TIERS,
       };
     }),
 
@@ -306,7 +302,9 @@ export const teamFlexRouter = router({
       province: z.enum(["ontario", "western", "nova-scotia"]),
       items: z.array(z.object({
         courseKey: z.string().min(1),
-        termMonths: z.union([z.literal(3), z.literal(6)]),
+        termMonths: z.literal(TEAM_FLEX_TERM_MONTHS, {
+          error: "New Teams Flex passes have a six-month term. Refresh the page and review your order before checkout.",
+        }),
         quantity: z.number().int().min(1).max(100),
       })).min(1).max(20),
       overlapAcknowledged: z.boolean().default(false),
@@ -400,10 +398,6 @@ export const teamFlexRouter = router({
       }> = [];
 
       for (const item of normalizedItems) {
-        if (!isValidFlexTerm(item.termMonths)) {
-          throw new TRPCError({ code: "BAD_REQUEST", message: `Invalid term: ${item.termMonths}. Choose 3 or 6 months.` });
-        }
-
         const bandResult = getCourseKeyPricingBand(item.courseKey);
         const { examFamily, pricingBand, courseLevel } = bandResult;
 

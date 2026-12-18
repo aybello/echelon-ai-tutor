@@ -8,12 +8,14 @@
 | Product | Customer use | Term | New-sale price |
 |---|---|---:|---:|
 | Individual Exam Pass | One learner, one released course | Permanent | Current individual course price |
-| Teams Flex | Named operator, one released course | 3 or 6 months | Ontario OIT: CA$39 or CA$49. Other released courses use their approved course-band prices. |
+| Teams Flex | Named operator, one released course | 6 months from activation | Ontario OIT at CA$49. Other released courses use their approved course-band prices. |
 | Retake Extension | One approved extension for an activated Teams Flex licence | 90 days | Current checkout price |
 | Teams Annual, one stream | Named operator, one annual stream | 12 months, renewing subscription | CA$449 per operator per year before graduated volume discounts |
 | Teams Annual, All Streams | Named operator, all released streams | 12 months, renewing subscription | CA$549 per operator per year before graduated volume discounts |
 
 Teams Annual has a five-seat minimum. Teams Flex has no five-seat minimum. Both checkout paths calculate prices on the server and issue a Stripe Checkout session only after validating the requested product.
+
+Existing orders keep their purchased terms, including any three-month passes. Complete outstanding Stripe sessions against the stored order. Reject stale checkout forms requesting a retired term before creating an order. The activation deadline remains 12 months from payment fulfilment.
 
 ## Course availability
 

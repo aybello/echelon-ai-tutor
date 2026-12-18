@@ -4,7 +4,7 @@
  * CANONICAL PRICING CATALOGUE — Single source of truth for Echelon Institute.
  * Three products:
  *   1. Individual Exam Pass (12 months, per-course, one learner)
- *   2. Teams Flex Course Pass (3/6-month, per-course, named operator)
+ *   2. Teams Flex Course Pass (6-month, per-course, named operator)
  *   3. Teams Annual (one stream CA$449/operator/year or All Streams CA$549/operator/year)
  *
  * Volume discounts (graduated seat-band, NOT retroactive):
@@ -19,7 +19,9 @@
 // ── Types ────────────────────────────────────────────────────────────────────
 
 export type ProductType = "individual_exam_pass" | "teams_course_pass" | "teams_all_access";
-export type CoursePassTerm = 3 | 6;
+// New purchases only. Fulfilment and activation use the term stored on the order.
+export const TEAM_FLEX_TERM_MONTHS = 6;
+export type CoursePassTerm = typeof TEAM_FLEX_TERM_MONTHS;
 
 export interface IndividualPricing {
   courseKey: string;
@@ -81,29 +83,22 @@ export const INDIVIDUAL_PRICES_CAD: Record<string, number> = {
 // ── Teams Flex Course Pass Prices (per pricing band) ─────────────────────────
 
 export interface CoursePassBandPrices {
-  threeMonthCents: number;
   sixMonthCents: number;
 }
 
-/**
- * Pricing bands by annual price tier.
- * Key = annual price in cents. Value = term prices.
- * The spec defines these tiers:
- *   CA$49 individual 12-month pass → 3mo: $39, 6mo: $49
- *   CA$99 individual 12-month pass → 3mo: $59, 6mo: $79
- *   CA$149 individual 12-month pass → 3mo: $89, 6mo: $119
- *   CA$199 individual 12-month pass → 3mo: $119, 6mo: $159
- *   CA$249 individual 12-month pass → 3mo: $149, 6mo: $199
- *   CA$299 individual 12-month pass → 3mo: $179, 6mo: $239
- */
+/** Six-month Teams Flex list prices, keyed by the individual course price in CAD cents. */
 export const COURSE_PASS_BAND_PRICES: Record<number, CoursePassBandPrices> = {
-  4900:  { threeMonthCents: 3900,  sixMonthCents: 4900 },
-  9900:  { threeMonthCents: 5900,  sixMonthCents: 7900 },
-  14900: { threeMonthCents: 8900,  sixMonthCents: 11900 },
-  19900: { threeMonthCents: 11900, sixMonthCents: 15900 },
-  24900: { threeMonthCents: 14900, sixMonthCents: 19900 },
-  29900: { threeMonthCents: 17900, sixMonthCents: 23900 },
+  4900:  { sixMonthCents: 4900 },
+  9900:  { sixMonthCents: 7900 },
+  14900: { sixMonthCents: 11900 },
+  19900: { sixMonthCents: 15900 },
+  24900: { sixMonthCents: 19900 },
+  29900: { sixMonthCents: 23900 },
 };
+
+export const TEAM_FLEX_FROM_CENTS = Math.min(
+  ...Object.values(COURSE_PASS_BAND_PRICES).map(band => band.sixMonthCents),
+);
 
 // ── Teams All-Access ────────────────────────────────────────────────────────
 
@@ -217,11 +212,8 @@ export function getCoursePassPrice(courseKey: string, termMonths: CoursePassTerm
   const bandPrices = COURSE_PASS_BAND_PRICES[annualPrice];
   if (!bandPrices) throw new Error(`No Course Pass band for annual price ${annualPrice} (course: ${courseKey})`);
 
-  switch (termMonths) {
-    case 3: return bandPrices.threeMonthCents;
-    case 6: return bandPrices.sixMonthCents;
-    default: throw new Error(`Invalid term: ${termMonths}. Must be 3 or 6.`);
-  }
+  if (!isValidCoursePassTerm(termMonths)) throw new Error("New Teams Flex passes require a six-month term.");
+  return bandPrices.sixMonthCents;
 }
 
 /**
@@ -295,5 +287,5 @@ export function calculateCoursePassOrderTotal(
  * Check if a term is valid for Course Pass.
  */
 export function isValidCoursePassTerm(months: number): months is CoursePassTerm {
-  return months === 3 || months === 6;
+  return months === TEAM_FLEX_TERM_MONTHS;
 }

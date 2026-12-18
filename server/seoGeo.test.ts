@@ -223,7 +223,8 @@ describe("SEO and geographic landing-page contract", () => {
     for (const source of [pricing, pricingSsr]) {
       expect(source).toContain("Teams Flex");
       expect(source).toContain("Teams Annual");
-      expect(source).toMatch(/3- or 6-month|3 or 6 months/);
+      expect(source).toContain("6 months of access");
+      expect(source).not.toMatch(/3- or 6-month|3 or 6 months|CA\$39/);
       expect(source).toContain("five-seat minimum");
     }
   });

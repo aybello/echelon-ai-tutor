@@ -16,6 +16,29 @@ function caller(email: string | null = null) {
   return teamFlexRouter.createCaller({ user: null, studentEmail: email, req: { headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" } }, res: {} } as TrpcContext);
 }
 beforeEach(() => { vi.clearAllMocks(); });
+describe("Flex terms for new purchases", () => {
+  it.each(["ontario", "western", "nova-scotia"] as const)("advertises only six-month prices in %s", async province => {
+    const { prices } = await caller().getFlexPricing({ province });
+    expect(prices.class1).toEqual({ sixMonthCents: province === "ontario" ? 7900 : 11900 });
+    for (const band of Object.values(prices)) expect(Object.keys(band)).toEqual(["sixMonthCents"]);
+  });
+
+  it.each([3, 12, undefined])("rejects a stale or missing term (%s) before creating any order", async termMonths => {
+    await expect(caller().createOrder({
+      organizationName: "Synthetic utility",
+      managerEmail: "manager@echelon.test",
+      province: "ontario",
+      items: [
+        { courseKey: "class1-ww", termMonths: 6, quantity: 1 },
+        // @ts-expect-error Simulate an old client submitting an unsupported term.
+        { courseKey: "class2-ww", termMonths, quantity: 1 },
+      ],
+    })).rejects.toMatchObject({ code: "BAD_REQUEST", message: expect.stringMatching(/six-month term/) });
+    expect(m.db).not.toHaveBeenCalled();
+    expect(m.stripe).not.toHaveBeenCalled();
+  });
+});
+
 describe("read-only Flex checkout coverage", () => {
   it("does not discover organizations for a guest", async () => {
     expect(await caller().checkoutOrganizations()).toEqual([]);
@@ -62,16 +85,16 @@ describe("Flex reviewed new-recipient boundary", () => {
     { email: "manager@echelon.test", expected: undefined },
   ])("preserves matching or legacy buyer expectation $expected for $email", async ({ email, expected }) => {
     m.resolve.mockResolvedValue(null); m.db.mockResolvedValue(null);
-    await expect(caller(email).createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectVerifiedManager: expected })).rejects.toMatchObject({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    await expect(caller(email).createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }], expectVerifiedManager: expected })).rejects.toMatchObject({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
     expect(m.resolve).toHaveBeenCalledTimes(email ? 1 : 0); expect(m.db).toHaveBeenCalledOnce(); expect(m.stripe).not.toHaveBeenCalled();
   });
   it("rejects a guest-reviewed purchase after the same email becomes verified before any resolution or write", async () => {
     m.resolve.mockResolvedValue(null); m.db.mockResolvedValue(null);
-    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectVerifiedManager: false, expectNewOrganization: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }], expectVerifiedManager: false, expectNewOrganization: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
   });
   it("rejects changed verified buyer with an identity-refresh error before writes", async () => {
-    await expect(caller("next@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectVerifiedManager: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(caller("next@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }], expectVerifiedManager: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
   });
   it("rejects owner discovery for a different displayed manager before reading names", async () => {
@@ -81,13 +104,13 @@ describe("Flex reviewed new-recipient boundary", () => {
   });
   it("rejects an expired verified session before treating reviewed checkout as guest procurement", async () => {
     m.db.mockResolvedValue(null);
-    await expect(caller().createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], ...{ expectVerifiedManager: true } })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(caller().createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }], ...{ expectVerifiedManager: true } })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     expect(m.resolve).not.toHaveBeenCalled(); expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
   });
   it("rejects a newly resolved existing team before database or Stripe writes", async () => {
     m.resolve.mockResolvedValue({ id: 41, province: "ontario", tier: "course-pass" });
     m.db.mockResolvedValue(null);
-    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], ...{ expectNewOrganization: true } })).rejects.toMatchObject({ code: "PRECONDITION_FAILED", message: expect.stringMatching(/recipient.*changed/i) });
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }], ...{ expectNewOrganization: true } })).rejects.toMatchObject({ code: "PRECONDITION_FAILED", message: expect.stringMatching(/recipient.*changed/i) });
     expect(m.db).not.toHaveBeenCalled(); expect(m.stripe).not.toHaveBeenCalled();
   });
   it.each([
@@ -96,7 +119,7 @@ describe("Flex reviewed new-recipient boundary", () => {
     { expected: false, owned: { id: 41, province: "ontario" } },
   ])("preserves unchanged processing for expectation $expected and matching or legacy resolution", async ({ expected, owned }) => {
     m.resolve.mockResolvedValue(owned); m.db.mockResolvedValue(null);
-    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }], expectNewOrganization: expected })).rejects.toMatchObject({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", province: "ontario", items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }], expectNewOrganization: expected })).rejects.toMatchObject({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
     expect(m.db).toHaveBeenCalledOnce(); expect(m.stripe).not.toHaveBeenCalled();
   });
 
@@ -106,7 +129,7 @@ describe("Flex reviewed overlap snapshot", () => {
   it("rejects newly overlapping keys before a transaction when the tier changed after review", async () => {
     m.resolve.mockResolvedValue({id:41,province:"ontario",tier:"all-access"});m.availability.mockResolvedValue([{key:"oit"},{key:"class1-ww"}]);
     const db={select:vi.fn(),from:vi.fn(),where:vi.fn(),limit:vi.fn().mockResolvedValue([{id:41,province:"ontario",tier:"all-access"}]),transaction:vi.fn()};db.select.mockReturnValue(db);db.from.mockReturnValue(db);db.where.mockReturnValue(db);m.db.mockResolvedValue(db);
-    await expect(caller("manager@echelon.test").createOrder({organizationName:"Synthetic utility",managerEmail:"manager@echelon.test",orgId:41,province:"ontario",items:[{courseKey:"oit",termMonths:3,quantity:1},{courseKey:"class1-ww",termMonths:3,quantity:1}],overlapAcknowledged:true,...{acknowledgedOverlapCourseKeys:["oit"]}})).rejects.toMatchObject({code:"PRECONDITION_FAILED",message:expect.stringMatching(/coverage.*changed/i)});
+    await expect(caller("manager@echelon.test").createOrder({organizationName:"Synthetic utility",managerEmail:"manager@echelon.test",orgId:41,province:"ontario",items:[{courseKey:"oit",termMonths:6,quantity:1},{courseKey:"class1-ww",termMonths:6,quantity:1}],overlapAcknowledged:true,...{acknowledgedOverlapCourseKeys:["oit"]}})).rejects.toMatchObject({code:"PRECONDITION_FAILED",message:expect.stringMatching(/coverage.*changed/i)});
     expect(db.transaction).not.toHaveBeenCalled();expect(m.stripe).not.toHaveBeenCalled();
   });
   it.each([
@@ -120,7 +143,7 @@ describe("Flex reviewed overlap snapshot", () => {
     m.availability.mockResolvedValue([{ key: "oit" }, { key: "class1-ww" }]);
     const db = { select: vi.fn(), from: vi.fn(), where: vi.fn(), limit: vi.fn().mockResolvedValue([{ id: 41, province: "ontario", tier }]), transaction: vi.fn().mockRejectedValue(new Error("Synthetic transaction boundary, no writes")) };
     db.select.mockReturnValue(db); db.from.mockReturnValue(db); db.where.mockReturnValue(db); m.db.mockResolvedValue(db);
-    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", orgId: 41, province: "ontario", items: [{ courseKey: "oit", termMonths: 3, quantity: 1 }, { courseKey: "class1-ww", termMonths: 3, quantity: 1 }], overlapAcknowledged: true, acknowledgedOverlapCourseKeys: reviewed })).rejects.toMatchObject({ code: reachesTransaction ? "INTERNAL_SERVER_ERROR" : "PRECONDITION_FAILED" });
+    await expect(caller("manager@echelon.test").createOrder({ organizationName: "Synthetic utility", managerEmail: "manager@echelon.test", orgId: 41, province: "ontario", items: [{ courseKey: "oit", termMonths: 6, quantity: 1 }, { courseKey: "class1-ww", termMonths: 6, quantity: 1 }], overlapAcknowledged: true, acknowledgedOverlapCourseKeys: reviewed })).rejects.toMatchObject({ code: reachesTransaction ? "INTERNAL_SERVER_ERROR" : "PRECONDITION_FAILED" });
     expect(db.transaction).toHaveBeenCalledTimes(reachesTransaction ? 1 : 0);
     expect(m.stripe).not.toHaveBeenCalled();
   });

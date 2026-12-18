@@ -26,7 +26,9 @@ describe("crawlable pricing", () => {
     expect(body).toContain("Teams Annual");
     expect(body).toContain(`CA$${TEAMS_ALL_ACCESS_PRICE_CENTS / 100}`);
     expect(body).toMatch(/require at least 5 operators/i);
-    expect(body).toMatch(/one released certification course/i);
+    expect(body).toMatch(/6 months of access to one released certification course from activation/i);
+    expect(body).toContain("starts at CA$49 per operator for Ontario OIT");
+    expect(body).not.toMatch(/3 or 6 months|CA\$39\b/i);
   });
 
   it("states the graduated discounts and exact refund limits", () => {

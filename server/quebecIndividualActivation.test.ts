@@ -53,7 +53,6 @@ describe.each(keys)("%s individual release", key => {
     }
     expect(getCourseSeoPage(key)).toBeUndefined();
     for (const province of ["ontario", "western", "nova-scotia"]) expect(isValidCourseKey(key, province)).toBe(false);
-    expect(() => getCoursePassPrice(key, 3)).toThrow();
     expect(() => getCoursePassPrice(key, 6)).toThrow();
   });
 });

@@ -8,13 +8,12 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
-import { calculateBlendedDiscount } from "@shared/pricingCatalogue";
+import { calculateBlendedDiscount, getCoursePassPrice, TEAM_FLEX_TERM_MONTHS } from "@shared/pricingCatalogue";
 import {
   type CanadianTeamRegion,
   TEAM_REGION_LABELS,
   CANADIAN_TEAM_REGION_VALUES,
   isCanadianTeamRegion,
-  teamRegionExamFamily,
 } from "@shared/teamPricing";
 import { isNovaScotiaCourseSupported } from "@shared/novaScotiaPreparation";
 import { useT, tr, currentSiteLanguage } from "@/lib/siteLanguage";
@@ -22,82 +21,55 @@ import { frLabel } from "@/lib/frenchLabels";
 
 interface FlexItem {
   courseKey: string;
-  termMonths: 3 | 6;
   quantity: number;
 }
 
 interface CourseOption {
   key: string;
   label: string;
-  band: "oit" | "class1" | "class2" | "class3" | "class4" | "wqa";
 }
 
 const ONTARIO_COURSES: CourseOption[] = [
-  { key: "oit", label: "OIT Water", band: "oit" },
-  { key: "oit-ww", label: "OIT Wastewater", band: "oit" },
-  { key: "class1-water", label: "Class 1 Water Treatment", band: "class1" },
-  { key: "class1-ww", label: "Class 1 Wastewater Treatment", band: "class1" },
-  { key: "class1-water-dist", label: "Class 1 Water Distribution and Supply", band: "class1" },
-  { key: "limited-surface-water", label: "Limited System Surface Water", band: "oit" },
-  { key: "class1-wastewater-coll", label: "Class 1 Wastewater Collection", band: "class1" },
-  { key: "class2-water", label: "Class 2 Water Treatment", band: "class2" },
-  { key: "class2-ww", label: "Class 2 Wastewater Treatment", band: "class2" },
-  { key: "class2-water-dist", label: "Class 2 Water Distribution and Supply", band: "class2" },
-  { key: "class2-wastewater-coll", label: "Class 2 Wastewater Collection", band: "class2" },
-  { key: "class3-water", label: "Class 3 Water Treatment", band: "class3" },
-  { key: "class3-ww", label: "Class 3 Wastewater Treatment", band: "class3" },
-  { key: "class3-water-dist", label: "Class 3 Water Distribution and Supply", band: "class3" },
-  { key: "class3-wastewater-coll", label: "Class 3 Wastewater Collection", band: "class3" },
-  { key: "class4-water", label: "Class 4 Water Treatment", band: "class4" },
-  { key: "class4-ww", label: "Class 4 Wastewater Treatment", band: "class4" },
-  { key: "class4-water-dist", label: "Class 4 Water Distribution and Supply", band: "class4" },
-  { key: "class4-wastewater-coll", label: "Class 4 Wastewater Collection", band: "class4" },
-  { key: "wqa", label: "Water Quality Analyst", band: "wqa" },
+  { key: "oit", label: "OIT Water" },
+  { key: "oit-ww", label: "OIT Wastewater" },
+  { key: "class1-water", label: "Class 1 Water Treatment" },
+  { key: "class1-ww", label: "Class 1 Wastewater Treatment" },
+  { key: "class1-water-dist", label: "Class 1 Water Distribution and Supply" },
+  { key: "limited-surface-water", label: "Limited System Surface Water" },
+  { key: "class1-wastewater-coll", label: "Class 1 Wastewater Collection" },
+  { key: "class2-water", label: "Class 2 Water Treatment" },
+  { key: "class2-ww", label: "Class 2 Wastewater Treatment" },
+  { key: "class2-water-dist", label: "Class 2 Water Distribution and Supply" },
+  { key: "class2-wastewater-coll", label: "Class 2 Wastewater Collection" },
+  { key: "class3-water", label: "Class 3 Water Treatment" },
+  { key: "class3-ww", label: "Class 3 Wastewater Treatment" },
+  { key: "class3-water-dist", label: "Class 3 Water Distribution and Supply" },
+  { key: "class3-wastewater-coll", label: "Class 3 Wastewater Collection" },
+  { key: "class4-water", label: "Class 4 Water Treatment" },
+  { key: "class4-ww", label: "Class 4 Wastewater Treatment" },
+  { key: "class4-water-dist", label: "Class 4 Water Distribution and Supply" },
+  { key: "class4-wastewater-coll", label: "Class 4 Wastewater Collection" },
+  { key: "wqa", label: "Water Quality Analyst" },
 ];
 
 const WESTERN_COURSES: CourseOption[] = [
-  { key: "wpi-class1-water", label: "WPI Class 1 Water Treatment", band: "class1" },
-  { key: "wpi-class1-wastewater", label: "WPI Class 1 Wastewater Treatment", band: "class1" },
-  { key: "wpi-class1-water-dist", label: "WPI Class 1 Water Distribution", band: "class1" },
-  { key: "wpi-class1-water-coll", label: "WPI Class 1 Wastewater Collection", band: "class1" },
-  { key: "wpi-class2-water", label: "WPI Class 2 Water Treatment", band: "class2" },
-  { key: "wpi-class2-wastewater", label: "WPI Class 2 Wastewater Treatment", band: "class2" },
-  { key: "wpi-class2-water-dist", label: "WPI Class 2 Water Distribution", band: "class2" },
-  { key: "wpi-class2-water-coll", label: "WPI Class 2 Wastewater Collection", band: "class2" },
-  { key: "wpi-class3-water", label: "WPI Class 3 Water Treatment", band: "class3" },
-  { key: "wpi-class3-wastewater", label: "WPI Class 3 Wastewater Treatment", band: "class3" },
-  { key: "wpi-class3-water-dist", label: "WPI Class 3 Water Distribution", band: "class3" },
-  { key: "wpi-class3-water-coll", label: "WPI Class 3 Wastewater Collection", band: "class3" },
-  { key: "wpi-class4-water", label: "WPI Class 4 Water Treatment", band: "class4" },
-  { key: "wpi-class4-wastewater", label: "WPI Class 4 Wastewater Treatment", band: "class4" },
-  { key: "wpi-class4-water-dist", label: "WPI Class 4 Water Distribution", band: "class4" },
-  { key: "wpi-class4-water-coll", label: "WPI Class 4 Wastewater Collection", band: "class4" },
+  { key: "wpi-class1-water", label: "WPI Class 1 Water Treatment" },
+  { key: "wpi-class1-wastewater", label: "WPI Class 1 Wastewater Treatment" },
+  { key: "wpi-class1-water-dist", label: "WPI Class 1 Water Distribution" },
+  { key: "wpi-class1-water-coll", label: "WPI Class 1 Wastewater Collection" },
+  { key: "wpi-class2-water", label: "WPI Class 2 Water Treatment" },
+  { key: "wpi-class2-wastewater", label: "WPI Class 2 Wastewater Treatment" },
+  { key: "wpi-class2-water-dist", label: "WPI Class 2 Water Distribution" },
+  { key: "wpi-class2-water-coll", label: "WPI Class 2 Wastewater Collection" },
+  { key: "wpi-class3-water", label: "WPI Class 3 Water Treatment" },
+  { key: "wpi-class3-wastewater", label: "WPI Class 3 Wastewater Treatment" },
+  { key: "wpi-class3-water-dist", label: "WPI Class 3 Water Distribution" },
+  { key: "wpi-class3-water-coll", label: "WPI Class 3 Wastewater Collection" },
+  { key: "wpi-class4-water", label: "WPI Class 4 Water Treatment" },
+  { key: "wpi-class4-wastewater", label: "WPI Class 4 Wastewater Treatment" },
+  { key: "wpi-class4-water-dist", label: "WPI Class 4 Water Distribution" },
+  { key: "wpi-class4-water-coll", label: "WPI Class 4 Wastewater Collection" },
 ];
-
-/** Mirrors server/teams/teamFlexPricing.ts. Server pricing remains authoritative at checkout. */
-const PRICES: Record<string, Record<CourseOption["band"], { three: number; six: number }>> = {
-  ontario: {
-    oit: { three: 3900, six: 4900 },
-    class1: { three: 5900, six: 7900 },
-    class2: { three: 8900, six: 11900 },
-    class3: { three: 14900, six: 19900 },
-    class4: { three: 17900, six: 23900 },
-    wqa: { three: 8900, six: 11900 },
-  },
-  western: {
-    oit: { three: 0, six: 0 },
-    class1: { three: 8900, six: 11900 },
-    class2: { three: 11900, six: 15900 },
-    class3: { three: 14900, six: 19900 },
-    class4: { three: 17900, six: 23900 },
-    wqa: { three: 0, six: 0 },
-  },
-};
-
-function getItemPrice(province: CanadianTeamRegion, band: CourseOption["band"], termMonths: 3 | 6): number {
-  const price = PRICES[teamRegionExamFamily(province)][band];
-  return termMonths === 3 ? price.three : price.six;
-}
 
 function formatCAD(cents: number): string {
   return new Intl.NumberFormat(currentSiteLanguage() === "fr" ? "fr-CA" : "en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
@@ -105,7 +77,7 @@ function formatCAD(cents: number): string {
 
 const MAX_ROWS = 20;
 const MAX_QUANTITY = 100;
-const blankRow = (): FlexItem => ({ courseKey: "", termMonths: 3, quantity: 1 });
+const blankRow = (): FlexItem => ({ courseKey: "", quantity: 1 });
 
 function useScopedRead(key: string | null, cancel: () => Promise<void>, read: () => Promise<{ isSuccess: boolean; fetchStatus: string }>) {
   const [result, setResult] = useState<{ key: string; ok: boolean } | null>(null);
@@ -230,8 +202,8 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
     .filter((course) => availability.isSuccess && availableKeys.has(course.key));
   const eligible = items.flatMap(item => {
     const course = courses.find(candidate => candidate.key === item.courseKey);
-    if (!course || (item.termMonths !== 3 && item.termMonths !== 6) || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_QUANTITY) return [];
-    return [{ item, course, unitPrice: getItemPrice(province, course.band, item.termMonths) }];
+    if (!course || !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_QUANTITY) return [];
+    return [{ item, course, unitPrice: getCoursePassPrice(course.key, TEAM_FLEX_TERM_MONTHS) }];
   });
   const rowsValid = items.length >= 1 && items.length <= MAX_ROWS && eligible.length === items.length;
   const totalLicences = eligible.reduce((sum, { item }) => sum + item.quantity, 0);
@@ -425,7 +397,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         managerEmail: manager.trim().toLowerCase(),
         billingEmail: billingEmail.trim().toLowerCase(),
         province,
-        items,
+        items: items.map(item => ({ ...item, termMonths: TEAM_FLEX_TERM_MONTHS })),
         overlapAcknowledged,
         acknowledgedOverlapCourseKeys: Array.from(new Set(overlap.map(course => course.key))).sort(),
       });
@@ -448,7 +420,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
     <Card className="teams-redesign__flex-order border-0 bg-white shadow-lg">
       <CardHeader>
         <CardTitle className="text-xl text-gray-900">{t("Build a Teams Flex order", "Préparer une commande Équipes Flex")}</CardTitle>
-        <p className="text-sm text-gray-500">{t("Buy named, course-specific licences for 3 or 6 months. You can combine both terms in one order, and add more seats later as your team grows.", "Achetez des licences nominatives par cours, pour 3 ou 6 mois. Vous pouvez combiner les deux durées dans une même commande et ajouter des licences plus tard, à mesure que votre équipe grandit.")}</p>
+        <p className="text-sm text-gray-500">{t("Each pass gives one operator 6 months of access to one course from activation. Combine courses in a single order.", "Chaque laissez-passer donne à un opérateur 6 mois d’accès à un cours à compter de l’activation. Regroupez plusieurs cours dans une même commande.")}</p>
       </CardHeader>
       <CardContent>
         {identity.isError && <QueryFailure label="Could not verify your checkout identity." retry={() => void identity.refetch()} />}
@@ -503,21 +475,20 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
             return <div key={index} className="space-y-2 rounded-lg bg-gray-50 p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <Select value={item.courseKey} disabled={!availability.isSuccess} onValueChange={(value) => updateItem(index, "courseKey", value)}>
-                  <SelectTrigger aria-label={t(`Course for row ${index + 1}`, `Cours, ligne ${index + 1}`)} className="min-w-[200px] flex-1"><SelectValue placeholder={availability.isLoading ? "Checking courses…" : "Select a released course"} /></SelectTrigger>
+                  <SelectTrigger aria-label={t(`Course for row ${index + 1}`, `Cours, ligne ${index + 1}`)} className="min-w-[200px] flex-1 max-[681px]:min-h-11 max-[681px]:data-[size=default]:h-auto max-[681px]:whitespace-normal max-[681px]:text-left max-[681px]:*:data-[slot=select-value]:line-clamp-none!"><SelectValue placeholder={availability.isLoading ? t("Checking courses…", "Vérification des cours…") : t("Select a released course", "Sélectionnez un cours")} /></SelectTrigger>
                   <SelectContent>{courses.map((option) => <SelectItem key={option.key} value={option.key}>{frLabel(option.label)}</SelectItem>)}</SelectContent>
                 </Select>
-                <Select value={String(item.termMonths)} onValueChange={(value) => { if (value === "3" || value === "6") updateItem(index, "termMonths", value === "3" ? 3 : 6); }}>
-                  <SelectTrigger aria-label={t(`Term for row ${index + 1}`, `Durée, ligne ${index + 1}`)} className="w-28"><SelectValue /></SelectTrigger>
-                  <SelectContent><SelectItem value="3">{t("3 months", "3 mois")}</SelectItem><SelectItem value="6">{t("6 months", "6 mois")}</SelectItem></SelectContent>
-                </Select>
-                <Input aria-label={t(`Quantity for row ${index + 1}`, `Quantité, ligne ${index + 1}`)} type="number" min={1} max={MAX_QUANTITY} step={1} className="w-16 text-center" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(event.target.valueAsNumber) || 1)))} />
-                {items.length > 1 && <Button aria-label={t(`Remove course row ${index + 1}`, `Retirer la ligne ${index + 1}`)} variant="ghost" size="sm" className="teams-flex-remove h-8 px-2 text-red-500" onClick={() => removeItem(index)}>{t("Remove", "Retirer")}</Button>}
+                <label className="flex items-center gap-2 text-sm">
+                  {t("Qty", "Qté")}
+                  <Input aria-label={t(`Quantity for row ${index + 1}`, `Quantité, ligne ${index + 1}`)} type="number" min={1} max={MAX_QUANTITY} step={1} className="w-16 text-center font-normal max-[681px]:w-20 max-[681px]:px-1.5" value={item.quantity} onChange={(event) => updateItem(index, "quantity", Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(event.target.valueAsNumber) || 1)))} />
+                </label>
+                {items.length > 1 && <Button aria-label={t(`Remove course row ${index + 1}`, `Retirer la ligne ${index + 1}`)} variant="ghost" size="sm" className="teams-flex-remove ml-auto h-8 px-2 text-red-500" onClick={() => removeItem(index)}>{t("Remove", "Retirer")}</Button>}
               </div>
               {row && <div className="flex justify-between px-1 text-xs text-gray-500"><span>{formatCAD(row.unitPrice)} × {item.quantity}</span><span className="font-medium text-gray-700">{formatCAD(row.unitPrice * item.quantity)}</span></div>}
-              {!row && item.courseKey && availability.isSuccess && <p className="text-xs text-red-700">Choose a released course for this region or remove this row.</p>}
+              {!row && item.courseKey && availability.isSuccess && <p className="text-xs text-red-700">{t("Choose an available course for this region or remove this row.", "Choisissez un cours offert dans cette région ou retirez cette ligne.")}</p>}
             </div>;
           })}
-          <Button variant="outline" size="sm" disabled={items.length >= MAX_ROWS} onClick={addItem} className="text-xs">{t("Add another course or term", "Ajouter un autre cours ou une autre durée")}</Button>
+          <Button variant="outline" size="sm" disabled={items.length >= MAX_ROWS} onClick={addItem} className="text-xs">{t("Add another course", "Ajouter un autre cours")}</Button>
         </div>
 
         {coverageReady && overlap.length > 0 && <div className="space-y-2 text-sm text-gray-700">
@@ -535,7 +506,7 @@ export function FlexOrderBuilder({ initialRegion = "ontario", onCheckoutBusyChan
         <Button className="teams-checkout-button w-full bg-gradient-to-r from-blue-600 to-blue-500 py-3 font-semibold text-white" onClick={handleSubmit} disabled={!ready || checking || createOrder.isPending || createOrder.isSuccess}>
           {checking || createOrder.isPending ? t("Creating secure checkout…", "Création du paiement sécurisé…") : t(`Proceed to secure checkout — ${formatCAD(total)}`, `Passer au paiement sécurisé — ${formatCAD(total)}`)}
         </Button>
-        <p className="text-center text-xs text-gray-400">{t("Unused licences can be reassigned. Activate each pass within 12 months of payment fulfilment. The purchased 3- or 6-month study term starts on activation.", "Les licences inutilisées peuvent être réattribuées. Activez chaque laissez-passer dans les 12 mois suivant le paiement. La période d'étude de 3 ou 6 mois commence à l'activation.")}</p>
+        <p className="text-center text-xs text-gray-400">{t("Unused licences can be reassigned. Activate each pass within 12 months of purchase. Once activated, the pass stays with that operator.", "Les licences inutilisées peuvent être réattribuées. Activez chaque laissez-passer dans les 12 mois suivant le paiement. Une fois activé, le laissez-passer reste attribué à cet opérateur.")}</p>
       </fieldset>
       {checking && !writing.current && !createOrder.isPending && !createOrder.isSuccess && <Button type="button" variant="outline" onClick={() => {
         if (!submitting.current || writing.current) return;
