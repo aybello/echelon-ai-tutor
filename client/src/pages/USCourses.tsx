@@ -1,3 +1,6 @@
+import { CoursePracticeCount } from "@/components/CoursePracticeCount";
+import { inventoryDate } from "@shared/operatorInventory";
+import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { useEffect, useRef } from "react";
 import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { Link, useLocation, useSearch } from "wouter";
@@ -8,6 +11,8 @@ import { usCatalogueCourses, selectedUSCatalogueCourse } from "@shared/usExamRou
 import type { CourseEntry } from "@shared/courseRegistry";
 
 export default function USCourses() {
+  const inventory = useOperatorInventory();
+  const texasCount = inventory.countFor("us-texas-class-d-water");
   const search = useSearch();
   const [, navigate] = useLocation();
   const query = new URLSearchParams(search);
@@ -78,6 +83,7 @@ export default function USCourses() {
           <article className="us-card" data-course-key={selected.courseKey} aria-labelledby="us-selected-course">
             <span className="us-badge">Your selected course</span>
             <h3 id="us-selected-course" ref={selectedHeading} tabIndex={-1}>{selected.displayName}</h3>
+            <CoursePracticeCount inventory={inventory} courseKey={selected.courseKey} />
             <p>{selected.examFamily === "us-state" ? "Original practice in US customary units. Not an official exam blueprint. Try the free preview, or buy 12 months of access to this course." : selected.examFamily === "us-wpi"
               ? "Written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps."
               : "Confirm your authority's exam version and local class before choosing this course."}</p>
@@ -94,7 +100,7 @@ export default function USCourses() {
         <h2>Texas Class D Water</h2>
         <div className="us-card-grid"><article className="us-card" data-course-key="us-texas-class-d-water">
           <span className="us-badge">Texas-specific preparation</span><h3>Texas Class D Water</h3>
-          <p>Covers Texas water treatment and water distribution. Includes 120 original questions based on the public TCEQ Class D topic scope, worked calculation steps, AI Tutor support and a timed mock exam. Echelon is an independent preparation provider and is not endorsed by TCEQ.</p>
+          <p>Covers Texas water treatment and water distribution. Includes {texasCount ? `${texasCount} ` : ""}original questions based on the public TCEQ Class D topic scope, worked calculation steps, AI Tutor support and a timed mock exam. Echelon is an independent preparation provider and is not endorsed by TCEQ.{texasCount && !inventory.live && ` Count as of ${inventoryDate("en")}.`}</p>
           <div className="us-actions">
             <Link href={usCourseHref(texasClassD, "practice", state?.code)!} className="us-action">Practice Quiz</Link>
             <Link href={usCourseHref(texasClassD, "mock", state?.code)!} className="us-action us-action-secondary">Mock Exam</Link>
@@ -106,6 +112,7 @@ export default function USCourses() {
         <h2>{item.label}</h2>
         <div className="us-card-grid">{streamCourses.filter(course => course.track === item.key).map(course => <article key={course.courseKey} className="us-card" data-course-key={course.courseKey}>
           <span className="us-badge">{course.examFamily === "us-state" ? "State-specific practice · free preview" : course.examFamily === "us-wpi" ? "Dedicated US Class I course" : "Shared WPI preparation"}</span><h3>{course.displayName}</h3>
+          <CoursePracticeCount inventory={inventory} courseKey={course.courseKey} />
           <p>{course.examFamily === "us-state" ? "Original practice in US customary units. Not an official exam blueprint. Try the free preview, or buy 12 months of access to this course." : course.examFamily === "us-wpi"
             ? "Written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps."
             : state ? `Confirmed ${state.name} program match. Review the local class names on the state page.` : "Confirm your authority's exam version and local class before choosing this course."}</p>
@@ -123,6 +130,7 @@ export default function USCourses() {
         <div className="us-card-grid">{otherPracticeCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
           <span className="us-badge">Independent practice · free preview</span>
           <h3>{course.displayName}</h3>
+          <CoursePracticeCount inventory={inventory} courseKey={course.courseKey} />
           <div className="us-actions"><Link href={usCourseHref(course, "practice", state?.code)!} className="us-action">Practice Quiz</Link><Link href={usCourseHref(course, "mock", state?.code)!} className="us-action us-action-secondary">Mock Exam</Link>{course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state?.code)!} className="us-action us-action-secondary">Flashcards</Link>}</div>
           <UsCoursePurchase courseKey={course.courseKey} />
         </article>)}</div>

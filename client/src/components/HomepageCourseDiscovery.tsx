@@ -1,4 +1,6 @@
-import { useId, type KeyboardEvent } from "react";
+import { inventoryDate } from "@shared/operatorInventory";
+import { FinderInventory } from "@/hooks/useOperatorInventory";
+import { useContext, useId, type KeyboardEvent } from "react";
 import { ArrowUpRight, Cog, Droplets, Zap } from "lucide-react";
 import { useLocation, useSearch } from "wouter";
 import type { ExamFamily } from "@shared/courseRegistry";
@@ -28,6 +30,8 @@ export default function HomepageCourseDiscovery({
 }: HomepageCourseDiscoveryProps) {
   const id = useId();
   const t = useT();
+  const inventory = useContext(FinderInventory);
+  const format = (value: number) => value.toLocaleString(t("en-CA", "fr-CA"));
   const [location, navigate] = useLocation();
   const search = useSearch();
   const requestedCountry = new URLSearchParams(search).get("finderCountry");
@@ -89,6 +93,12 @@ export default function HomepageCourseDiscovery({
         ))}
       </div>
 
+      <p className="homepage-course-discovery__inventory">
+        <strong>{format(inventory.questions)} {t("operator practice questions", "questions de pratique pour les opérateurs")}</strong>
+        <span>{format(inventory.canada)} {t("for Canada", "pour le Canada")} · {format(inventory.us)} {t("for the US", "pour les États-Unis")}</span>
+        {!inventory.live && <small>{t(`As of ${inventoryDate("en")}`, `Au ${inventoryDate("fr")}`)}</small>}
+      </p>
+
       {/* Selections live in separate URL keys, so switching never discards either path. */}
       <div
         className="homepage-course-discovery__panel"
@@ -121,7 +131,6 @@ export default function HomepageCourseDiscovery({
           </a>
         </div>
         {country === "canada" && <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />}
-        <p className="homepage-course-discovery__intro">{t("Our 35 standard Ontario and WPI course banks each include 1,000+ practice questions. Other course totals vary.", "Nos 35 banques de l’Ontario et WPI comprennent chacune plus de 1 000 questions en anglais. Les cours du Québec sont en français. Les totaux varient selon le cours.")}</p>
       </div>
 
       <div

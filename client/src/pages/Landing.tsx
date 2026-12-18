@@ -1,3 +1,5 @@
+import { operatorCountAnswer } from "@shared/operatorInventory";
+import { FinderInventory, useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { Link, useSearch } from "wouter";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -170,6 +172,7 @@ function ContactSection() {
  * page in French with the course finder opened on Québec.
  */
 export default function Landing({ quebec = false }: { quebec?: boolean; params?: unknown } = {}) {
+  const inventory = useOperatorInventory();
   const t = useT();
   usePageMeta(quebec ? {
     title: "Préparation aux examens des opérateurs en eau potable du Québec",
@@ -276,7 +279,9 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
           <span id="find-course" className="homepage-anchor-target" aria-hidden="true" />
           {/* Quebec "Pricing" and course links land here too. */}
           <span id="qc-certificats" className="homepage-anchor-target" aria-hidden="true" />
-          <HomepageCourseDiscovery initialProvince={finderProvince} onProvinceSelected={handleProvinceSelect} onCourseSelected={recordCourseBrowse} />
+          <FinderInventory.Provider value={inventory}>
+            <HomepageCourseDiscovery initialProvince={finderProvince} onProvinceSelected={handleProvinceSelect} onCourseSelected={recordCourseBrowse} />
+          </FinderInventory.Provider>
           <div className="homepage-preview-entry">
             <button ref={previewTriggerRef} type="button" className="homepage-preview-button" aria-expanded={showOitPreviewChoice} aria-controls="oit-preview-choice" onClick={() => setShowOitPreviewChoice((value) => !value)}>
               <Play size={14} fill="currentColor" aria-hidden="true" /> {t("New to the field? Try a free OIT preview", "Nouveau dans le domaine? Essayez un aperçu OIT gratuit (en anglais)")}
@@ -346,6 +351,7 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
         <section id="faq" className="homepage-section homepage-faq-section" aria-labelledby="homepage-faq-title">
           <div className="homepage-section-heading"><span className="homepage-kicker">{t("Before you start", "Avant de commencer")}</span><h2 id="homepage-faq-title">{t("Common questions", "Questions fréquentes")}</h2></div>
           <div className="homepage-faq-list">
+            <FaqItem question={t("How many practice questions are available?", "Combien de questions de pratique sont offertes?")} answer={operatorCountAnswer(inventory, currentSiteLanguage())} />
             <FaqItem question={t("Can I try a course before I buy?", "Puis-je essayer un cours avant d'acheter?")} answer={t("Yes. Paid operator courses include a free practice preview without an account or credit card. Ontario 309A practice and mock exams are free.", "Oui. Les cours payants pour opérateurs comprennent un aperçu de pratique gratuit, sans compte ni carte de crédit. La pratique et les examens blancs 309A de l'Ontario sont gratuits.")} />
             <FaqItem question={t("How does course access work?", "Comment fonctionne l'accès aux cours?")} answer={t("For paid operator courses, an Individual Exam Pass provides 12 months of access to one selected course from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.", "Pour les cours payants, un accès individuel donne 12 mois d'accès à un cours choisi à partir du paiement, ou l'accès peut venir d'une licence d'équipe attribuée. La pratique et les examens blancs 309A de l'Ontario sont gratuits.")} />
             <FaqItem question={t("Do the questions match the real exam?", "Les questions correspondent-elles au vrai examen?")} answer={t("The question banks are designed around relevant exam blueprints and reviewed through Echelon's content-quality process. Echelon is an independent preparation provider; confirm current requirements with your certifying authority.", "Les banques de questions sont conçues selon les plans d'examen pertinents. Echelon est un fournisseur de préparation indépendant; confirmez les exigences actuelles auprès de votre organisme de certification. Au Québec, c'est le ministère du Travail, de l'Emploi et de la Solidarité sociale.")} />

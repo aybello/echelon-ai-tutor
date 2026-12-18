@@ -1,3 +1,6 @@
+import { CoursePracticeCount } from "@/components/CoursePracticeCount";
+import { inventoryDate } from "@shared/operatorInventory";
+import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { Link, useParams } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -5,6 +8,8 @@ import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, independentUSPracticeCourses, usCourseHref, usProgramLabel, resolveUSProgram } from "@/lib/stateConfig";
 
 export default function USStatePage() {
+  const inventory = useOperatorInventory();
+  const texasCount = inventory.countFor("us-texas-class-d-water");
   const params = useParams<{ slug: string }>();
   const state = getStateBySlug(params.slug ?? "");
   usePageMeta({ title: state ? `${state.name} Operator Exam Routes | Echelon Institute` : "State Not Found | Echelon Institute", description: state ? `Check ${state.name} water and wastewater exam programs, official sources and confirmed shared WPI course matches. State-specific courses are listed separately.` : "The requested state page does not exist.", noindex: !state });
@@ -31,7 +36,9 @@ export default function USStatePage() {
           <p className="us-coverage-note"><strong>{coverage.label}.</strong> {coverage.note}</p>
           {program.authorityUrl && <a href={program.authorityUrl} target="_blank" rel="noopener noreferrer">Official program information</a>}
           {courses.length > 0 ? <div className="us-card-grid" style={{ marginTop: 22 }}>{courses.map(course => <article key={course.courseKey} className="us-card" data-course-key={course.courseKey}>
-            <h3>{course.displayName}</h3>{state.code === "PA" && <p>Original practice in US customary units. Not an official exam blueprint. Try 15 free questions, or buy 12 months of access to this course.</p>}<div className="us-actions">
+            <h3>{course.displayName}</h3>
+            <CoursePracticeCount inventory={inventory} courseKey={course.courseKey} />
+            {state.code === "PA" && <p>Original practice in US customary units. Not an official exam blueprint. Try 15 free questions, or buy 12 months of access to this course.</p>}<div className="us-actions">
               <Link href={usCourseHref(course, "practice", state.code)!} className="us-action">Practice</Link>
               <Link href={usCourseHref(course, "mock", state.code)!} className="us-action us-action-secondary">Mock Exam</Link>
               {course.flashcardPath && <Link href={usCourseHref(course, "flashcards", state.code)!} className="us-action us-action-secondary">Flashcards</Link>}
@@ -43,6 +50,7 @@ export default function USStatePage() {
             <p>Try 15 original questions. Not an official exam blueprint. Course passes include 12 months of access with a one-time payment.</p>
             <div className="us-card-grid">{practiceCourses.map(course => <article className="us-card" key={course.courseKey} data-course-key={course.courseKey}>
               <h4>{course.displayName}</h4>
+              <CoursePracticeCount inventory={inventory} courseKey={course.courseKey} />
               <Link href={usCourseHref(course, "practice", state.code)!} className="us-action">Practice Quiz</Link>
               <UsCoursePurchase courseKey={course.courseKey} />
             </article>)}</div>
@@ -52,7 +60,7 @@ export default function USStatePage() {
       })}
       {state.code === "TX" && <section className="us-card us-program" data-course-key="us-texas-class-d-water">
         <span className="us-badge">Texas-specific preparation</span><h2>Texas Class D Water</h2>
-        <p>Covers Texas water treatment and water distribution. This combined course includes 120 original questions based on the public TCEQ Class D topic scope, worked calculation steps, AI Tutor support and a timed mock exam. Echelon is an independent preparation provider and is not endorsed by TCEQ.</p>
+        <p>Covers Texas water treatment and water distribution. This combined course includes {texasCount ? `${texasCount} ` : ""}original questions based on the public TCEQ Class D topic scope, worked calculation steps, AI Tutor support and a timed mock exam. Echelon is an independent preparation provider and is not endorsed by TCEQ.{texasCount && !inventory.live && ` Count as of ${inventoryDate("en")}.`}</p>
         <div className="us-actions">
           <Link href="/us-texas-class-d-water" className="us-action">Practice</Link>
           <Link href="/us-texas-class-d-water-mock" className="us-action us-action-secondary">Mock Exam</Link>

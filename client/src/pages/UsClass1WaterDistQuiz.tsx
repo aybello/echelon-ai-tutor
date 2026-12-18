@@ -136,7 +136,7 @@ export default function UsClass1WaterDistQuiz() {
           productName="US Class I Water Distribution Practice Pass"
           priceLabel="CA$149"
           paidFeatures={[
-            "198 original US Class I Water Distribution questions with cited sources",
+            "Original US Class I Water Distribution questions with cited sources",
             "Timed mock exam (100 questions, 2 hrs)",
             "Worked step-by-step solutions on every calculation",
             "AI Tutor explanations and module performance tracking",

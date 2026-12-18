@@ -12,5 +12,5 @@ export function resolveQuestionBankTotal(
 
 export function formatQuestionBankCount(totalQuestions: unknown): string {
   const total = resolveQuestionBankTotal(totalQuestions);
-  return total > 0 ? `${total} questions` : "Full question bank";
+  return total > 0 ? `${total.toLocaleString("en-CA")} questions` : "Full question bank";
 }

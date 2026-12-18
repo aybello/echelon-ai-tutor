@@ -8,6 +8,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Expert Distribution Systems": { bg: "#DBEAFE", color: "#1D4ED8" },
@@ -27,11 +28,11 @@ const MODULE_ICONS: Record<string, string> = {
 export default function WpiClass4WaterDistQuiz() {
   usePageMeta({
     title: "WPI Class 4 Water Distribution Practice Questions",
-    description: "Practice Questions for WPI Class 4 Water Distribution operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    description: "Practice Questions for WPI Class 4 Water Distribution operator certification exam. Practise with questions aligned to Canadian provincial standards.",
     noindex: true
   });
 
-  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wpi-class4-water-dist", "lazy");
+  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wpi-class4-water-dist", "lazy");
   const allQuestions = dbQuestions;
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
@@ -57,7 +58,7 @@ export default function WpiClass4WaterDistQuiz() {
       currentPath="/wpi-class4-water-dist"
       courseLabel="WPI Class 4 · Water Distribution"
       courseTitle="WPI Class 4 Water Distribution Quiz"
-      courseSubtitle="Canada & US · ABC/WPI Standard · Class IV"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class IV`}
       headerGradient="linear-gradient(135deg, #0369A1 0%, #0E7490 100%)"
       headerIcon="🚰"
       headerActions={[
@@ -139,7 +140,6 @@ export default function WpiClass4WaterDistQuiz() {
           productName="WPI Class 4 Water Distribution Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "1,000+ WPI Class 4 Water Distribution questions — unlimited attempts",
             "Timed mock exam (100 questions, 2 hrs)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",

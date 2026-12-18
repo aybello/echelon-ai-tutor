@@ -33,7 +33,7 @@ const MODULE_ICONS: Record<string, string> = {
 export default function LimitedSurfaceWaterQuiz() {
   usePageMeta({
     title: "Ontario Limited System Surface Water Practice Questions",
-    description: "500 practice questions for the Ontario Limited System Surface Water Certificate exam: Ontario drinking water rules, small-system filtration, UV and chlorination, sampling and adverse results, safety and metric water math.",
+    description: "Practice questions for the Ontario Limited System Surface Water Certificate exam: Ontario drinking water rules, small-system filtration, UV and chlorination, sampling and adverse results, safety and metric water math.",
     noindex: true
   });
   const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions: bankTotal, isLoading: bankLoading, dbUnavailable } = useQuestionBank("limited-surface-water", "lazy");

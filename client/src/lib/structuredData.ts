@@ -1,5 +1,6 @@
 /** Factual, registry-backed JSON-LD for the public landing page. */
 import { COURSE_SEO_PAGES, SITE_URL } from "@shared/seoCatalog";
+import { operatorCountAnswer, operatorInventory } from "@shared/operatorInventory";
 
 const LOGO_URL =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/favicon-512_1eb3c09e.png";
@@ -85,6 +86,10 @@ export const courseCatalogSchema = {
 };
 
 const faqs = [
+  {
+    question: "How many practice questions are available?",
+    answer: operatorCountAnswer(operatorInventory(), "en"),
+  },
   {
     question: "How can I try Echelon before paying?",
     answer:

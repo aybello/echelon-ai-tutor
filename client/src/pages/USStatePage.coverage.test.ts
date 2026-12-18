@@ -13,6 +13,11 @@ vi.mock("wouter", () => ({
   useParams: () => ({ slug }),
 }));
 
+vi.mock("@/lib/trpc", () => ({
+  trpc: { stripe: { getCommercialAvailability: { useQuery: () => ({
+    data: { products: [{ key: "us-texas-class-d-water", questionCount: 135 }] },
+  }) } } },
+}));
 vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { courseKey: string }) => createElement("div", { "data-us-purchase": courseKey }, "USD course pass") }));
 
 import USStatePage from "./USStatePage";
@@ -29,6 +34,7 @@ describe("Texas Class D state-page scope", () => {
     const html = renderToStaticMarkup(createElement(USStatePage));
     expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
     expect(html).toContain("Covers Texas water treatment and water distribution");
+    expect(html).toContain("135 original questions");
     expect(html).toContain("Texas-specific preparation");
   });
 });

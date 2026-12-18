@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
   mockProps: undefined as any, flashcardProps: undefined as any,
   boundaryProps: undefined as any, structuredData: undefined as any,
   metadata: [] as any[], bankKeys: [] as string[],
+  catalogue: undefined as { products: Array<{ key: string; questionCount: number }> } | undefined,
 }));
 vi.mock("react", async original => {
   const actual: any = await original();
@@ -39,6 +40,7 @@ vi.mock("@/lib/trpc", () => ({ trpc: {
   useUtils: () => ({ client: { stripe: { checkAccess: { query: qcAccessQuery } } } }),
   quiz: { getBankMeta: { useQuery: () => ({ data: { totalQuestions: 650 } }) } },
   stripe: {
+    getCommercialAvailability: { useQuery: () => ({ data: state.catalogue }) },
     createCheckoutSession: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },
     checkAccess: { useQuery: () => ({ data: { hasAccess: state.hasAccess }, isLoading: false }) },
   },
@@ -95,6 +97,7 @@ const render = (component: React.ComponentType<any>, props = {}) => {
 };
 beforeEach(() => {
   qcAccessQuery.mockClear();
+  state.catalogue = undefined;
   state.search = ""; state.courseKey = "oit"; state.track = "water"; state.hasAccess = false;
   state.mockProps = undefined; state.flashcardProps = undefined; state.boundaryProps = undefined;
   state.structuredData = undefined; state.metadata = []; state.bankKeys = [];
@@ -208,13 +211,30 @@ it.each([
   expect(state.bankKeys).toEqual([`wpi-class${level}-wastewater-coll`]);
 });
 
-it("shows the verified 1,000+ lower bound on all Collection cards without changing prices or routes", () => {
+it("limits live WPI counts to the western banks and reflects changed course counts", () => {
+  state.track = "wastewater";
+  state.catalogue = { products: [
+    { key: "wpi-class1-wastewater", questionCount: 1112 },
+    { key: "wpi-class4-wastewater", questionCount: 1239 },
+    { key: "class1-ww", questionCount: 2398 },
+  ] };
+  const html = render(WpiLanding);
+  expect(html).toContain("2,351");
+  expect(html).toContain("Practice questions across 2 WPI banks");
+  expect(html).toContain("1,112 questions");
+  expect(html).toContain("1,239 questions");
+  expect(html).not.toMatch(/2,398|1,000 questions|Question counts as of/);
+});
+
+it("shows the dated WPI inventory on all Collection cards without changing prices or routes", () => {
   state.track = "collection";
   const html = render(WpiLanding);
+  expect(html).toContain("16,107");
+  expect(html).toContain("Question counts as of");
   const cards = [...html.matchAll(/<div class="wpi-class-card"[\s\S]*?(?=<div class="wpi-class-card"|<\/section>)/g)].map(match => match[0]);
   expect(cards).toHaveLength(4);
   for (const [index, price] of [149, 199, 249, 299].entries()) {
-    expect(cards[index]).toContain("1,000+ questions");
+    expect(cards[index]).toContain("1,000 questions");
     expect(cards[index]).toContain(`CA$${price}`);
     expect(cards[index]).toContain(`href="/wpi-class${index + 1}-water-coll"`);
   }
