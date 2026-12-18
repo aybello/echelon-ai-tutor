@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { InteractiveDrill } from "@/components/InteractiveDrill";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { introductoryInteractiveDrills } from "@/lib/introductoryInteractiveDrills";
+import SiteHomeLink from "@/components/SiteHomeLink";
 import "./InteractiveLearning.css";
 
 export default function InteractiveLearning() {
@@ -16,7 +17,7 @@ export default function InteractiveLearning() {
     <div className="interactive-learning">
       <nav className="interactive-learning__header" aria-label="Interactive learning navigation">
         <div className="interactive-learning__header-inner">
-          <Link href="/" className="interactive-learning__brand"><img src="/echelon-logo.webp" alt="" width="32" height="32" /> Echelon Institute</Link>
+          <SiteHomeLink currentPath="/interactive-learning" className="interactive-learning__brand" aria-label="Echelon Institute home"><img src="/echelon-logo.webp" alt="" width="32" height="32" /> Echelon Institute</SiteHomeLink>
           <Link href="/oit" className="interactive-learning__back">← OIT overview</Link>
         </div>
       </nav>

@@ -1,3 +1,5 @@
+import { academyProgress } from "../../shared/ceuAcademy";
+import { getCeuCourseByKey } from "../../shared/ceuCourses";
 import { TRPCError } from "@trpc/server";
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -229,6 +231,24 @@ export const ceuRouter = router({
   identity: publicProcedure.query(({ ctx }) => ({
     signedIn: !!identityEmail(resolveVerifiedIdentity(ctx)),
   })),
+  myLearning: publicProcedure.query(async ({ ctx }) => {
+    const email = emailFor(ctx);
+    const db = await dbFor();
+    const { courseKey, courseVersion, stateJson, studentEmail } = ceuLearningRecords;
+    const rows = await db
+      .select({ courseKey, courseVersion, stateJson })
+      .from(ceuLearningRecords)
+      .where(eq(studentEmail, email));
+    return rows
+      .flatMap(row => {
+        if (!getCeuCourseByKey(row.courseKey)) return [];
+        const course = ceuCourse(row.courseKey);
+        // Match myRecord, which opens the current edition only.
+        if (!course || course.version !== row.courseVersion) return [];
+        return [academyProgress(course, parseRecord(row.stateJson))];
+      })
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }),
   myRecord: publicProcedure
     .input(courseInput)
     .query(({ ctx, input }) => readRecord(emailFor(ctx), input.courseKey)),

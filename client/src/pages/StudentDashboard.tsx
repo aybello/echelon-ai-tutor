@@ -396,6 +396,9 @@ export default function StudentDashboard() {
               <BookOpen size={14} style={{ display: "inline", marginRight: 6, verticalAlign: -2 }} aria-hidden="true" />
               {tr("My Courses", "Mes cours")}
             </a>
+            <a className="study-training-link inline-flex min-h-11 items-center rounded-lg border border-teal-200 bg-teal-50 px-3 text-sm font-bold text-teal-900" href="/continuing-education?view=learning">
+              {tr("Operator Academy", "Académie des opérateurs")}
+            </a>
             <a className="study-training-link" href="/training-hours" style={{
               background: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 8,
               padding: "7px 14px", color: "#1D4ED8", fontSize: 13, fontWeight: 700, cursor: "pointer",

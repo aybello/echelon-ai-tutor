@@ -1,6 +1,7 @@
 .site-footer { padding: 54px max(20px, calc((100% - 1128px) / 2)) 26px; border-top: 1px solid #20384f; background: #0B1D30; color: #fff; font-family: "Source Sans 3", system-ui, sans-serif; text-align: left; }
 .site-footer-main { display: flex; justify-content: space-between; gap: 50px; }
 .site-footer-brand { display: flex; align-items: start; gap: 10px; max-width: 325px; }
+footer.site-footer.site-footer a.site-footer-brand { color: inherit !important; text-decoration: none; }
 .site-footer-logo { width: 30px; height: 30px; flex: 0 0 auto; object-fit: contain; filter: brightness(0) invert(1); }
 .site-footer-brand strong { font-family: Manrope, "Source Sans 3", system-ui, sans-serif; font-size: 15px; }
 .site-footer-brand p { margin: 8px 0 0; color: #d2dde2; font-size: 13px; line-height: 1.5; }

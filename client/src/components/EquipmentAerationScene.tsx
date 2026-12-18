@@ -329,12 +329,14 @@ function Handrail({
 
 export default function EquipmentAerationScene({
   parts,
+  labelLayer,
   view,
   activePart,
   onSelectPart,
   animate,
 }: {
   parts: readonly EquipmentPart[];
+  labelLayer: React.RefObject<HTMLDivElement>;
   view: EquipmentView;
   activePart: string;
   onSelectPart: (id: string) => void;
@@ -780,6 +782,7 @@ export default function EquipmentAerationScene({
       {!exploded && view !== "top" ? (
         <>
           <Html
+            portal={labelLayer}
             center
             position={[-halfL - 1.75, -0.18, 0]}
             zIndexRange={[8, 0]}
@@ -790,6 +793,7 @@ export default function EquipmentAerationScene({
             </span>
           </Html>
           <Html
+            portal={labelLayer}
             center
             position={[halfL + 1.5, 0.3, 0]}
             zIndexRange={[8, 0]}
@@ -800,6 +804,7 @@ export default function EquipmentAerationScene({
             </span>
           </Html>
           <Html
+            portal={labelLayer}
             center
             position={[0, GRADE_Y - 0.78, halfW * 0.66]}
             zIndexRange={[8, 0]}
@@ -827,14 +832,15 @@ export default function EquipmentAerationScene({
               // distanceFactor is a perspective-camera feature. This stage uses
               // an orthographic camera, where it blows the label up to tens of
               // thousands of pixels and covers the whole scene.
-              <Html key={part.id} position={pos} center zIndexRange={[10, 0]}>
+              <Html portal={labelLayer} key={part.id} position={pos} center zIndexRange={[10, 0]}>
                 <button
                   type="button"
                   onClick={e => {
                     e.stopPropagation();
                     onSelectPart(part.id);
                   }}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border bg-white px-2 py-1 text-[10px] font-semibold shadow-sm"
+                  aria-pressed={isOn(part.id)}
+                  className="pointer-events-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border bg-white p-1 sm:px-2 text-[10px] font-semibold shadow-sm"
                   style={{
                     borderColor: isOn(part.id) ? ACCENT : "#cbd5e1",
                     color: isOn(part.id) ? ACCENT : "#0f172a",
@@ -846,7 +852,7 @@ export default function EquipmentAerationScene({
                   >
                     {i + 1}
                   </span>
-                  {part.label}
+                  <span className="max-sm:sr-only">{part.label}</span>
                 </button>
               </Html>
             );

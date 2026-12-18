@@ -108,6 +108,7 @@ export default function EquipmentThreeStage({
   const reduced = usePrefersReducedMotion();
   const exploded = view === "exploded";
   const animate = shouldAnimate(flowing, reduced, exploded);
+  const labelLayer = useRef<HTMLDivElement>(null!);
   const controlsRef = useRef<{ update: () => void } | null>(null);
 
   // Three.js here requires WebGL 2. Use the one shared probe the rest of the
@@ -132,6 +133,11 @@ export default function EquipmentThreeStage({
 
   return (
     <div className="relative h-[380px] bg-[#F8FAFC] sm:h-[500px] lg:h-[560px]">
+      {/* Keep the label portal independent of the canvas event target. Orbit
+          controls can change the connected node while switching views. */}
+      {equipment.sceneId === "aeration-basin" && (
+        <div ref={labelLayer} className="pointer-events-none absolute inset-0 z-10 overflow-hidden" />
+      )}
       <Canvas
         orthographic
         shadows
@@ -170,6 +176,7 @@ export default function EquipmentThreeStage({
 
         {equipment.sceneId === "aeration-basin" ? (
           <EquipmentAerationScene
+            labelLayer={labelLayer}
             parts={equipment.parts}
             view={view}
             activePart={activePart}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { useSiteLanguage } from "@/lib/siteLanguage";
+import SiteHomeLink from "./SiteHomeLink";
 import "./SiteFooter.css";
 
 // Same mark as the header. Kept local so pages that stub the navigation in tests still render a footer.
@@ -13,10 +14,10 @@ export default function SiteFooter({ note, locale: fixedLocale }: { note?: React
   if (locale === "fr") return (
     <footer className="site-footer" lang="fr">
       <div className="site-footer-main">
-        <div className="site-footer-brand">
+        <SiteHomeLink className="site-footer-brand" aria-label="Accueil Echelon Institute">
           <img className="site-footer-logo" src={ECHELON_LOGO_URL} alt="" width={30} height={30} />
           <div><strong>Echelon Institute</strong><p>Préparation aux examens propulsée par l'IA, apprentissage interactif et formation continue pour les métiers spécialisés, à commencer par l'eau potable et les eaux usées.</p></div>
-        </div>
+        </SiteHomeLink>
         <nav className="site-footer-links" aria-label="Navigation du pied de page">
           <div><strong>Explorer</strong><Link href="/quebec#qc-certificats">Trouver mon cours</Link><Link href="/continuing-education">Formation continue</Link><Link href="/guides">Guides d'étude</Link><Link href="/formulas">Formules</Link></div>
           <div><strong>Équipes</strong><Link href="/teams">Formation d'équipe</Link><Link href="/partnerships">Partenariats</Link><Link href="/jobs">Emplois</Link></div>
@@ -32,10 +33,10 @@ export default function SiteFooter({ note, locale: fixedLocale }: { note?: React
   return (
     <footer className="site-footer">
       <div className="site-footer-main">
-        <div className="site-footer-brand">
+        <SiteHomeLink className="site-footer-brand" aria-label="Echelon Institute home">
           <img className="site-footer-logo" src={ECHELON_LOGO_URL} alt="" width={30} height={30} />
           <div><strong>Echelon Institute</strong><p>AI-powered exam preparation, interactive learning and continuing education for the skilled-trades workforce, starting with water and wastewater.</p></div>
-        </div>
+        </SiteHomeLink>
         <nav className="site-footer-links" aria-label="Footer navigation">
           <div><strong>Explore</strong><Link href="/#find-course">Find your course</Link><Link href="/continuing-education">Continuing education</Link><Link href="/guides">Study guides</Link><Link href="/formulas">Formula library</Link></div>
           <div><strong>Teams</strong><Link href="/teams">Team training</Link><Link href="/partnerships">Partnerships</Link><Link href="/jobs">Jobs</Link></div>

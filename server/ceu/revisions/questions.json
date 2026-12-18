@@ -1,0 +1,112 @@
+{
+  "ceu-basic-hydraulics-friction-pumps-c6": {
+    "prompt": "At the proposed flow, which comparison should the operator make when checking a pump for cavitation risk?",
+    "choices": [
+      "Available NPSH exceeds required NPSH by the specified margin",
+      "Required NPSH exceeds available NPSH by the specified margin",
+      "Available NPSH equals the discharge head at the duty point",
+      "Available NPSH just equals the published NPSH requirement"
+    ],
+    "correctIndex": 0,
+    "explanation": "Available head comes from the system. Read the pump requirement at this flow and check the margin specified for this service. Equality leaves no margin. The published requirement can already reflect measurable head loss from cavitation."
+  },
+  "ceu-basic-instrumentation-measurement-fundamentals-c5": {
+    "prompt": "A technician compares readings with standards, checks a tolerance and then changes the zero setting. Which term describes each task in order?",
+    "choices": [
+      "Verification, adjustment, calibration",
+      "Calibration, verification, adjustment",
+      "Calibration, adjustment, verification",
+      "Adjustment, calibration, verification"
+    ],
+    "correctIndex": 1,
+    "explanation": "Calibration establishes how indications relate to reference values. Verification tests a requirement such as a tolerance. Adjustment changes the instrument. Follow the approved procedure to recalibrate and verify after an adjustment."
+  },
+  "ceu-water-distribution-overview-quality-compliance-f5": {
+    "prompt": "A fictional steady residual point suddenly reads zero. The best next step is to:",
+    "choices": [
+      "Log the value and assume the line remains safe",
+      "Escalate as required while checking the reading",
+      "Flush the whole zone before notifying anyone",
+      "Increase the plant dose without authorization"
+    ],
+    "correctIndex": 1,
+    "explanation": "A zero may signal a real loss of residual. Follow the response plan and make any required notifications immediately while checking the instrument and repeating the test. Confirmation must never delay required action."
+  },
+  "ceu-disinfection-ct-ct-inputs-f2": {
+    "prompt": "In this teaching example, required CT at pH 7.0, 7.5 and 8.0 is 73, 88 and 105 mg·min/L respectively. Achieved CT is 90.0 mg·min/L at pH 7.4. The supplied method requires linear interpolation between adjacent entries. What is the ratio to two decimal places?",
+    "choices": [
+      "1.23",
+      "0.76",
+      "1.06",
+      "0.86"
+    ],
+    "correctIndex": 2,
+    "explanation": "The fraction from 7.0 to 7.5 is 0.4 ÷ 0.5 = 0.8. Required CT is 73 + (88 − 73) × 0.8 = 85 mg·min/L. Divide 90 by 85 to obtain 1.06. Using 73 alone would overstate the ratio."
+  },
+  "ceu-disinfection-ct-ct-inputs-a2": {
+    "prompt": "In this teaching example, required CT at pH 7.0, 7.5 and 8.0 is 73, 88 and 105 mg·min/L respectively. Free chlorine is 0.80 mg/L and supported T10 is 110 min at pH 7.75. The supplied method requires the next higher tabulated pH. What is the ratio to two decimal places?",
+    "choices": [
+      "1.21",
+      "1.00",
+      "0.84",
+      "0.91"
+    ],
+    "correctIndex": 2,
+    "explanation": "Achieved CT is 0.80 × 110 = 88 mg·min/L. The rule selects pH 8.0, giving 88 ÷ 105 ≈ 0.84. Interpolating between 88 and 105 would give 96.5 mg·min/L and a different ratio of 0.91."
+  },
+  "ceu-collection-wet-weather-response-plan-c3": {
+    "prompt": "A storm has triggered an immediate reporting duty. A pump is down and the available crew is small. How should the lead organize the response?",
+    "choices": [
+      "Start repairs and wait for a reliable volume estimate before making the call",
+      "Start a complete incident log before assigning anyone to report or respond",
+      "Protect people, initiate required calls and assign safe response and logging tasks in parallel",
+      "Start a drawdown test and wait for a capacity estimate before escalating"
+    ],
+    "correctIndex": 2,
+    "explanation": "Meet immediate duties with the facts known now and record the call. Assign safe, authorized capacity work and evidence capture concurrently. Request help if staffing is limited and send updates as facts change."
+  },
+  "ceu-activated-sludge-troubleshooting-inventory-boundary-f1": {
+    "prompt": "Supplied case values at a fictional plant: one secondary clarifier in service, 20.0 m diameter, blanket layered as an upper 0.60 m at 5,000 mg/L over a lower 0.30 m at 8,000 mg/L. What is the clarifier solids inventory on a TSS basis? Use π and round only the total to the nearest kilogram.",
+    "choices": [
+      "1,696 kg",
+      "1,838 kg",
+      "2,262 kg",
+      "1,414 kg"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiply area by the sum of each depth times its own concentration in kg/m³. π × 10² × (0.60 × 5 + 0.30 × 8) ≈ 1,696.46 kg. Averaging concentrations equally gives too much weight to the thinner layer."
+  },
+  "ceu-activated-sludge-troubleshooting-inventory-boundary-a1": {
+    "prompt": "Supplied case values, fictional plant: two secondary clarifiers in service, each 14.0 m diameter, blanket layered as an upper 0.50 m at 4,000 mg/L over a lower 0.30 m at 7,500 mg/L. What is the total clarifier solids inventory on a TSS basis? Use π and round only the total to the nearest kilogram.",
+    "choices": [
+      "1,308 kg",
+      "1,416 kg",
+      "1,847 kg",
+      "654 kg"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use both clarifiers and keep the layers separate. 2 × π × 7² × (0.50 × 4 + 0.30 × 7.5) ≈ 1,308.47 kg. Counting only one tank halves the inventory."
+  },
+  "ceu-activated-sludge-troubleshooting-nitrogen-diagnosis-a3": {
+    "prompt": "Fictional plant. Aerobic volume 2,400 m3 at MLSS 3,400 mg/L, waste sludge 70 m3/d at 8,000 mg/L, final effluent 5,600 m3/d at 18 mg/L TSS. What is the aerobic solids retention time? Round directly to one decimal place.",
+    "choices": [
+      "12.3 days",
+      "9.8 days",
+      "6.3 days",
+      "14.6 days"
+    ],
+    "correctIndex": 0,
+    "explanation": "Aerobic inventory is 2,400 × 3.4 = 8,160 kg. Daily losses are 70 × 8 + 5,600 × 0.018 = 660.8 kg/d. Divide once and round directly to tenths. 8,160 ÷ 660.8 = 12.348… d, or 12.3 d. Omitting effluent solids gives 14.6 d."
+  },
+  "ceu-wastewater-treatment-concepts-activated-sludge-basics-c3": {
+    "prompt": "What does mixed liquor suspended solids (MLSS) describe?",
+    "choices": [
+      "The concentration of all suspended solids in mixed liquor",
+      "The concentration of active microorganisms alone",
+      "The total dry mass of all solids in the aeration tank",
+      "The mass of solids leaving with final effluent each day"
+    ],
+    "correctIndex": 0,
+    "explanation": "MLSS includes microbial and other suspended material. It is measured as a concentration, often in mg/L. Multiply by the corresponding volume and convert units to estimate a mass inventory."
+  }
+}

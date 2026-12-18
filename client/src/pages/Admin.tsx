@@ -15,6 +15,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import ChangelogManager from "@/components/ChangelogManager";
 import ManagedDeskAdmin from "@/components/ManagedDeskAdmin";
 import { ECHELON_LOGO_URL } from "@/components/SiteNav";
+import SiteHomeLink from "@/components/SiteHomeLink";
 import { buildDataExplorerCsv } from "@/lib/dataExplorerCsv";
 import { consentedTrialEmails, isActionableLead, matchesLeadTriageFilter, type LeadTriageFilter } from "@shared/adminLeadTriage";
 import { describePurchaseCheck, formatReviewSteps, parseReviewOptions } from "@/lib/adminReview";
@@ -714,8 +715,10 @@ export default function Admin() {
           role={isMobileNavigation && navigationOpen ? "dialog" : undefined}
         >
           <div className="admin-sidebar-brand">
-            <img src={ECHELON_LOGO_URL} alt="Echelon Institute" width={44} height={42} />
-            <div><strong>Echelon Institute</strong><span>Administration</span></div>
+            <SiteHomeLink className="admin-sidebar-brand-link" aria-label="Echelon Institute home">
+              <img src={ECHELON_LOGO_URL} alt="Echelon Institute" width={44} height={42} />
+              <div><strong>Echelon Institute</strong><span>Administration</span></div>
+            </SiteHomeLink>
             <button type="button" className="admin-sidebar-close" aria-label="Close navigation" onClick={() => setNavigationOpen(false)}><X size={20} aria-hidden="true" /></button>
           </div>
           <nav className="admin-sidebar-navigation" aria-label="Admin sections">

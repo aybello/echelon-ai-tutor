@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import LandingNav from "@/components/LandingNav";
 import { ECHELON_LOGO_URL } from "@/components/SiteNav";
+import SiteHomeLink from "@/components/SiteHomeLink";
 import CoursePathHero from "@/components/CoursePathHero";
 import HomepageProductDemo from "@/components/HomepageProductDemo";
 import HomepageShowcase from "@/components/HomepageShowcase";
@@ -360,7 +361,7 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
 
       <footer className="homepage-footer">
         <div className="homepage-footer-main">
-          <div className="homepage-footer-brand"><img className="homepage-footer-logo" src={ECHELON_LOGO_URL} alt={t("Echelon Institute logo", "Logo Echelon Institute")} /><div><strong>Echelon Institute</strong><p>{t("AI-powered exam preparation, interactive learning and continuing education for the skilled-trades workforce, starting with water and wastewater.", "Préparation aux examens propulsée par l'IA, apprentissage interactif et formation continue pour les métiers spécialisés, à commencer par l'eau potable et les eaux usées.")}</p></div></div>
+          <SiteHomeLink className="homepage-footer-brand" aria-label={t("Echelon Institute home", "Accueil Echelon Institute")}><img className="homepage-footer-logo" src={ECHELON_LOGO_URL} alt={t("Echelon Institute logo", "Logo Echelon Institute")} /><div><strong>Echelon Institute</strong><p>{t("AI-powered exam preparation, interactive learning and continuing education for the skilled-trades workforce, starting with water and wastewater.", "Préparation aux examens propulsée par l'IA, apprentissage interactif et formation continue pour les métiers spécialisés, à commencer par l'eau potable et les eaux usées.")}</p></div></SiteHomeLink>
           <div className="homepage-footer-links">
             <div><strong>{t("Explore", "Explorer")}</strong><Link href="/#find-course">{t("Find your course", "Trouver mon cours")}</Link><Link href="/continuing-education">{t("Continuing education", "Formation continue")}</Link><Link href="/equipment-lab">{t("Equipment Lab", "Labo d’équipement")}</Link><Link href="/guides">{t("Study guides", "Guides d'étude")}</Link><Link href="/formulas">{t("Formula library", "Formules")}</Link></div>
             <div><strong>{t("Teams", "Équipes")}</strong><Link href="/teams">{t("Team training", "Formation d'équipe")}</Link><Link href="/partnerships">{t("Partnerships", "Partenariats")}</Link><Link href="/jobs">{t("Jobs", "Emplois")}</Link></div>

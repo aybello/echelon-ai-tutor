@@ -20,6 +20,12 @@ it("formats OWWCO completion upload only with a real course ID and completed num
     statement: "Pilot record",
   };
   expect(() => formatWWOCSUpload([record])).toThrow("approved WWOCS course ID");
+  expect(() => formatWWOCSUpload([record], "48")).toThrow("awarded under");
+  const pilot = structuredClone(record);
+  record.completion.approvedWwocsCourseId = "48";
+  record.completion.statement = "Fixture for an approved edition";
+  expect(() => formatWWOCSUpload([record, pilot], "48")).toThrow("awarded under");
+  expect(() => formatWWOCSUpload([record], "49")).toThrow("awarded under");
   expect(formatWWOCSUpload([record], "48")).toBe("90000064;48;20260924\r\n");
   expect(
     formatWWOCSUpload([record, record], "48").split("\r\n").filter(Boolean)
