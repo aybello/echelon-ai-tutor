@@ -6,6 +6,7 @@
 - [WPI 2025 criteria index](https://gowpi.org/services/2025-need-to-know-criteria/) requires confirmation with the certifying authority for the jurisdiction and exam date.
 - WPI 2025 [Class I](https://gowpi.org/wp-content/uploads/2026/04/WastewaterTreatment-%E2%80%93-Class-1_mh-fin.pdf), pages 4 and 6 to 9: equipment 39, treatment process 38, laboratory 10, safety/administration 13.
 - WPI 2025 [Class II](https://gowpi.org/wp-content/uploads/2026/04/WastewaterTreatment-%E2%80%93-Class-2_mh-fin.pdf), pages 4 and 6 to 9: equipment 37, treatment process 40, laboratory 10, safety/administration 13.
+- The [2025 WPI Class III guide](https://gowpi.org/wp-content/uploads/2026/04/WastewaterTreatment-%E2%80%93-Class-3_mh-fin.pdf), pages 4 and 6–9, assigns 30 questions to equipment, 40 to process, 15 to laboratory analysis and 15 to safety and administration. These match the Ontario treatment targets in `scripts/update-module-targets.mjs`.
 - The existing Echelon mock targets match those 2025 **topic** totals. The retrieved [2019 Class I](https://gowpi.org/download/6277/?tmstv=1711393194) and [2019 Class II](https://gowpi.org/download/6279/?tmstv=1711393310) guides have five different areas/totals. This repair does not silently switch outline years or claim Ontario adopted the newer exam. It retains current mock sizes, duration, scoring, and advertised topic split. It does not add a claim of cognitive/calculation quota compliance.
 - Canonical current chapter identities come from `scripts/lib/ontarioTreatmentModuleRestoration.mjs` and public `quiz.getBankMeta` metadata. The follow-up reads an owner-authorized, content-only ACTIVE export offline; no question texts, answer keys, modules, IDs, governance status or histories are changed.
 
@@ -27,6 +28,8 @@
 | Class I: Solids Handling & Biosolids | Explicit classification required | Dewatering/digestion equipment and solids processes appear in distinct areas. |
 | Class I: Regulations, Safety & Operations | Explicit classification required | The chapter includes operations as well as safety and regulatory tasks. |
 | Class I: Wastewater Collection | Explicit classification required | A separate collection topic is not wholly one wastewater-treatment exam area. |
+
+**Class III treatment.** The two restored chapters `Equipment Evaluation & Maintenance` and `Equipment Operation` share one equipment quota. `Treatment Process Monitoring`, `Laboratory Analysis` and `Security, Safety & Admin` map to process, laboratory and safety respectively. Exclude collection, unknown chapters and malformed solution steps. Any supplied objective must be an approved area matching the chapter. Class III uses no Class I or II snapshot entries. Check active coverage before release because the historical export omitted `blueprintObjective`.
 
 Exact legacy exam-area labels remain eligible without requiring retroactive review of otherwise valid banks. Unknown or ambiguous chapter labels do not count toward quotas. There is no keyword classifier, ID-range assignment, random quota substitution, or module relabelling.
 

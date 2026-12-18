@@ -1,27 +1,10 @@
 // Class 3 Wastewater Treatment — Formula Sheet
 // Covers: Advanced Activated Sludge, BNR, Anaerobic Digestion, Biosolids, Tertiary Treatment, Lab
 // Design: Teal/green brand, mirrors FormulasWW2.tsx structure
-import { useState } from "react";
+import { useWastewaterFormulaSheet, type FormulaCategory } from "@/hooks/useWastewaterFormulaSheet";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
-
-interface Formula {
-  name: string;
-  formula: string;
-  units?: string;
-  variables?: { sym: string; desc: string }[];
-  example?: { problem: string; solution: string; answer: string };
-  tip?: string;
-}
-interface FormulaCategory {
-  id: string;
-  label: string;
-  icon: string;
-  color: string;
-  bg: string;
-  formulas: Formula[];
-}
 
 const CATEGORIES: FormulaCategory[] = [
   {
@@ -60,21 +43,21 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "SOUR = (0.20 × 60 × 1000) ÷ 2,400 = 12,000 ÷ 2,400 = 5.0 mg O₂/g VSS·h",
           answer: "5.0 mg O₂/g VSS·h",
         },
-        tip: "SOUR 8–20 mg O₂/g VSS·h = healthy aerobic conditions. SOUR < 5 = low activity (old sludge, toxicity). SOUR > 25 = overloaded system.",
+        tip: "Compare SOUR against your plant’s baseline at similar temperatures and loadings. A single result cannot identify an overload or a toxic event.",
       },
       {
-        name: "Volumetric Oxygen Transfer Rate (OTR)",
+        name: "Oxygen Transfer Rate (OTR) at 20°C",
         formula: "OTR = α × SOTR × (β × C_s − C_L) ÷ C_s20",
         units: "kg O₂/h",
         variables: [
           { sym: "α", desc: "Process water correction factor (typically 0.5–0.8)" },
           { sym: "SOTR", desc: "Standard oxygen transfer rate (kg O₂/h)" },
           { sym: "β", desc: "Salinity/surface tension correction (typically 0.95–1.0)" },
-          { sym: "C_s", desc: "Saturation DO at process temperature (mg/L)" },
+          { sym: "C_s", desc: "Saturation DO at site pressure and 20°C (mg/L)" },
           { sym: "C_L", desc: "Actual process DO (mg/L)" },
           { sym: "C_s20", desc: "DO saturation at 20°C (9.09 mg/L)" },
         ],
-        tip: "α accounts for surfactants and contaminants reducing oxygen transfer. β accounts for salinity. Always derate aeration equipment using α·β factors in design.",
+        tip: "This example assumes 20°C. For a different water temperature, account for both oxygen solubility and the change in transfer rate.",
       },
       {
         name: "Nitrification Rate (NR)",
@@ -87,7 +70,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "V", desc: "Aeration basin volume (m³)" },
           { sym: "MLVSS", desc: "Mixed liquor volatile suspended solids (mg/L)" },
         ],
-        tip: "Nitrification requires SRT > 10 days at 20°C. Temperature correction: SRT doubles for every 7°C drop below 20°C. Nitrifiers are slow-growing and sensitive to pH < 6.5 and toxics.",
+        tip: "This is an apparent rate. Total Kjeldahl nitrogen (TKN) can also leave with biomass. Check the nitrogen balance before attributing all TKN loss to oxidation.",
       },
       {
         name: "Denitrification Rate (DNR)",
@@ -198,19 +181,19 @@ const CATEGORIES: FormulaCategory[] = [
         formula: "VSR (%) = (VS_in − VS_out) ÷ VS_in × 100",
         units: "%",
         variables: [
-          { sym: "VS_in", desc: "Volatile solids entering digester (kg/d or mg/L)" },
-          { sym: "VS_out", desc: "Volatile solids leaving digester (kg/d or mg/L)" },
+          { sym: "VS_in", desc: "Total volatile solids mass entering the digester (kg/d)" },
+          { sym: "VS_out", desc: "Total volatile solids mass leaving the digester (kg/d)" },
         ],
         example: {
           problem: "VS_in = 4,200 kg/d, VS_out = 2,100 kg/d. What is VSR?",
           solution: "VSR = (4,200 − 2,100) ÷ 4,200 × 100 = 50%",
           answer: "50%",
         },
-        tip: "Target VSR for mesophilic digestion: 50–60%. VSR < 40% indicates under-digestion (overloading, temperature issues, or toxicity). VSR > 65% is excellent performance.",
+        tip: "Use mass loads for the same period. If flows differ, convert each concentration to a load before comparing. A concentration drop alone can reflect dilution.",
       },
       {
         name: "Biogas Production Rate",
-        formula: "Biogas (m³/d) = VS_destroyed × 0.85 × 1000 ÷ 1000",
+        formula: "Biogas (m³/d) = VS_destroyed (kg/d) × 0.85 m³/kg",
         units: "m³ biogas/d",
         variables: [
           { sym: "VS_destroyed", desc: "Volatile solids destroyed (kg/d)" },
@@ -283,7 +266,7 @@ const CATEGORIES: FormulaCategory[] = [
         variables: [
           { sym: "Agronomic N rate", desc: "Crop nitrogen requirement (kg N/ha)" },
           { sym: "Biosolids TKN", desc: "Total Kjeldahl nitrogen in biosolids (kg N/t dry)" },
-          { sym: "Availability factor", desc: "Fraction of N available to crop (0.5–0.7 for Class B)" },
+          { sym: "Availability factor", desc: "Fraction of nitrogen available to the crop under the approved nutrient management plan" },
         ],
         tip: "Biosolids land application is governed by the applicable regulation, site conditions and approved plan. Confirm nutrient, pathogen, setback and record requirements for the specific project.",
       },
@@ -315,7 +298,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Loading rate = 800 ÷ 50 = 16 m/h",
           answer: "16 m/h",
         },
-        tip: "Typical effluent filter loading rates: 5–15 m/h for sand/anthracite dual media. Exceeding design rate causes breakthrough and poor effluent quality. Backwash when head loss reaches 2–3 m.",
+        tip: "Compare the result with the filter’s approved loading rate. Follow the facility’s backwash criteria for head loss, filtered water quality and run time.",
       },
       {
         name: "UV Dose (Disinfection)",
@@ -340,7 +323,7 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "Q_permeate", desc: "Permeate flow rate (L/h)" },
           { sym: "A_membrane", desc: "Total membrane area (m²)" },
         ],
-        tip: "Sustainable flux for MBR: 15–25 LMH. Operating above sustainable flux causes fouling and TMP increase. Backpulsing and chemical cleaning (CIP) restore flux. TMP should be < 30 kPa for healthy operation.",
+        tip: "Check the design flux and pressure range specified for the membrane. Compare results at similar temperatures and loading conditions.",
       },
       {
         name: "Transmembrane Pressure (TMP)",
@@ -351,7 +334,8 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "P_retentate", desc: "Retentate/concentrate pressure (kPa)" },
           { sym: "P_permeate", desc: "Permeate side pressure (kPa)" },
         ],
-        tip: "Rising TMP at constant flux = fouling. Sudden TMP drop = membrane breach. TMP > 50 kPa triggers chemical cleaning. Maintenance cleaning (hypochlorite) weekly; recovery cleaning (citric acid + NaOCl) monthly.",
+        tip: "At constant flux, a rise in TMP can indicate fouling. Check the membrane supplier’s limits and the approved cleaning procedure. Never mix hypochlorite with acid. The reaction can release chlorine gas.",
+        reference: { href: "https://www.cdc.gov/mmwr/preview/mmwrhtml/00015111.htm", label: "CDC report on chlorine exposure from incompatible cleaners" },
       },
     ],
   },
@@ -371,7 +355,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Removal = (28 − 1.5) ÷ 28 × 100 = 94.6%",
           answer: "94.6%",
         },
-        tip: "Class 3 effluent limits often include NH₃-N < 3 mg/L (summer) and < 10 mg/L (winter). Nitrification is temperature-sensitive — expect reduced performance below 12°C.",
+        tip: "Use the facility’s Environmental Compliance Approval for the ammonia parameter, reporting basis and seasonal limits. Temperature affects nitrification, but operator class does not determine the discharge limit.",
       },
       {
         name: "Specific Conductance (Temperature Correction)",
@@ -421,18 +405,7 @@ export default function FormulasWW3() {
     noindex: true
   });
 
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
-
-  const filteredCategories = CATEGORIES.map((cat) => ({
-    ...cat,
-    formulas: cat.formulas.filter((f) =>
-      !searchTerm ||
-      f.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      f.formula.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (f.tip ?? "").toLowerCase().includes(searchTerm.toLowerCase())
-    ),
-  })).filter((cat) => cat.formulas.length > 0);
+  const { activeCategory, setActiveCategory, search, setSearch, filtered, totalFormulas } = useWastewaterFormulaSheet(CATEGORIES);
 
   return (
     <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#F8FAFC", fontFamily: "'Sora', sans-serif" }}>      <style>{`
@@ -461,7 +434,7 @@ export default function FormulasWW3() {
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
             <span style={{ background: "rgba(255,255,255,0.18)", borderRadius: 20, padding: "4px 12px", fontSize: 12, fontWeight: 600 }}>
-              {CATEGORIES.reduce((acc, c) => acc + c.formulas.length, 0)} Formulas
+              {totalFormulas} Formulas
             </span>
             <span style={{ background: "rgba(255,255,255,0.18)", borderRadius: 20, padding: "4px 12px", fontSize: 12, fontWeight: 600 }}>
               {CATEGORIES.length} Modules
@@ -485,14 +458,16 @@ export default function FormulasWW3() {
         <input
           type="text"
           placeholder="Search formulas..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          aria-label="Search formulas"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           style={{ width: "100%", padding: "12px 16px", borderRadius: 10, border: "1.5px solid #E2E8F0", fontSize: 14, marginBottom: 20, boxSizing: "border-box", outline: "none" }}
         />
 
         {/* Category tabs */}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
           <button
+            aria-pressed={activeCategory === null}
             onClick={() => setActiveCategory(null)}
             style={{ padding: "6px 14px", borderRadius: 20, border: "1.5px solid", borderColor: activeCategory === null ? "#0E7490" : "#E2E8F0", background: activeCategory === null ? "#0E7490" : "#fff", color: activeCategory === null ? "#fff" : "#64748B", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
           >
@@ -501,6 +476,7 @@ export default function FormulasWW3() {
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
+              aria-pressed={activeCategory === cat.id}
               onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}
               style={{ padding: "6px 14px", borderRadius: 20, border: "1.5px solid", borderColor: activeCategory === cat.id ? cat.color : "#E2E8F0", background: activeCategory === cat.id ? cat.color : "#fff", color: activeCategory === cat.id ? "#fff" : "#64748B", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
             >
@@ -509,9 +485,14 @@ export default function FormulasWW3() {
           ))}
         </div>
 
+        {filtered.length === 0 && (
+          <div role="status" style={{ padding: 24, textAlign: "center" }}>
+            <p>No formulas match this search and category.</p>
+            <button type="button" className="underline" onClick={() => { setSearch(""); setActiveCategory(null); }}>Clear filters</button>
+          </div>
+        )}
         {/* Formula cards */}
-        {filteredCategories
-          .filter((cat) => !activeCategory || cat.id === activeCategory)
+        {filtered
           .map((cat) => (
             <div key={cat.id} id={cat.id} style={{ marginBottom: 32, scrollMarginTop: 80 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
@@ -536,11 +517,11 @@ export default function FormulasWW3() {
                       {/* Variables */}
                       {f.variables && f.variables.length > 0 && (
                         <div style={{ marginBottom: 14 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Variables</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "#526580", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Variables</div>
                           <div style={{ display: "grid", gap: 4 }}>
                             {f.variables.map((v, j) => (
                               <div key={j} style={{ display: "flex", gap: 8, fontSize: 13 }}>
-                                <span style={{ fontFamily: "monospace", fontWeight: 700, color: cat.color, minWidth: 80 }}>{v.sym}</span>
+                                <span style={{ fontFamily: "monospace", fontWeight: 700, color: cat.color, minWidth: 80, maxWidth: "42%", flexShrink: 0, overflowWrap: "anywhere" }}>{v.sym}</span>
                                 <span style={{ color: "#475569" }}>{v.desc}</span>
                               </div>
                             ))}
@@ -551,7 +532,7 @@ export default function FormulasWW3() {
                       {/* Example */}
                       {f.example && (
                         <div style={{ background: "#F8FAFC", borderRadius: 10, padding: "14px", marginBottom: 12 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "#526580", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
                           <p style={{ fontSize: 13, color: "#1E293B", margin: "0 0 8px", fontWeight: 600 }}>{f.example.problem}</p>
                           <p style={{ fontSize: 13, color: "#475569", margin: "0 0 6px", whiteSpace: "pre-line" }}>{f.example.solution}</p>
                           <p style={{ fontSize: 13, color: cat.color, fontWeight: 700, margin: 0 }}>Answer: {f.example.answer}</p>
@@ -562,6 +543,7 @@ export default function FormulasWW3() {
                       {f.tip && (
                         <div style={{ background: `${cat.bg}`, border: `1px solid ${cat.color}30`, borderRadius: 8, padding: "10px 14px" }}>
                           <span style={{ fontSize: 12, color: "#64748B" }}>💡 <strong style={{ color: cat.color }}>Exam tip:</strong> {f.tip}</span>
+                          {f.reference && <p style={{ marginTop: 8, fontSize: 13 }}><a className="underline" href={f.reference.href}>{f.reference.label}</a></p>}
                         </div>
                       )}
                     </div>

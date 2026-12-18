@@ -59,6 +59,40 @@ describe("reviewed Ontario wastewater topic sampling", () => {
     expect(reviewedWastewaterMockArea("class2-wastewater", { module: areas.process, blueprintObjective: "unrecognized", reviewStatus: "approved" })).toBeNull();
     expect(ontarioWastewaterMockProfile("wpi-class1-wastewater")).toBeNull();
   });
+  it("maps only exact Ontario Class III treatment chapters to the four verified topic quotas", () => {
+    const bank = "class3-wastewater";
+    expect(ontarioWastewaterMockProfile(bank)?.targets).toEqual({
+      [areas.equipment]: 30, [areas.process]: 40, [areas.laboratory]: 15, [areas.safety]: 15,
+    });
+    for (const [module, area] of Object.entries({
+      "Equipment Evaluation & Maintenance": areas.equipment,
+      "Equipment Operation": areas.equipment,
+      "Treatment Process Monitoring": areas.process,
+      "Laboratory Analysis": areas.laboratory,
+      "Security, Safety & Admin": areas.safety,
+    })) {
+      expect(reviewedWastewaterMockArea(bank, { module, reviewStatus: "unreviewed" })).toBe(area);
+      expect(reviewedWastewaterMockArea(bank, { module, reviewStatus: "approved", blueprintObjective: area })).toBe(area);
+    }
+    for (const other of ["class3-ww", "class3-wastewater-coll", "wpi-class3-wastewater", "class4-wastewater"]) {
+      expect(ontarioWastewaterMockProfile(other)).toBeNull();
+    }
+    for (const other of ["class1-wastewater", "class2-wastewater"]) {
+      expect(reviewedWastewaterMockArea(other, { module: "Equipment Operation" })).toBeNull();
+    }
+  });
+  it("excludes ambiguous, stale and unapproved Class III classifications", () => {
+    const bank = "class3-wastewater";
+    const module = "Equipment Operation";
+    for (const row of [
+      { module: "Wastewater Collection", blueprintObjective: areas.equipment, reviewStatus: "approved" },
+      { module: "Equipment Operation " }, { module: "Wastewater Treatment" }, { module: "constructor" },
+      { module, reviewStatus: "rejected" }, { module, reviewStatus: "in_review" },
+      { module, blueprintObjective: areas.equipment, reviewStatus: "unreviewed" },
+      { module, blueprintObjective: areas.process, reviewStatus: "approved" },
+      { module, blueprintObjective: "Pump curve", reviewStatus: "approved" },
+    ]) expect(reviewedWastewaterMockArea(bank, row)).toBeNull();
+  });
   it("rejects duplicate IDs and invalid quotas before selection", () => {
     const pool = poolFor("class2-wastewater");
     expect(() => sample("class2-wastewater", [...pool, pool[0]])).toThrow("Duplicate");

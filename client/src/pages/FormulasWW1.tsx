@@ -2,29 +2,12 @@
 // Covers: Wastewater Characteristics, Primary/Secondary Treatment, Disinfection, Solids, Collection Systems
 // Design: Teal/blue brand, mirrors FormulasWW2.tsx structure
 
-import { useState } from "react";
+import { useWastewaterFormulaSheet, type FormulaCategory } from "@/hooks/useWastewaterFormulaSheet";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
+import WastewaterSafetyReferences, { CHLORINE_IDLH, H2S_IDLH } from "@/components/WastewaterSafetyReferences";
 import { PRIMARY_SLUDGE_FORMULA } from "@/lib/primarySludge";
-
-// ── TYPES ────────────────────────────────────────────────────────────────────
-interface Formula {
-  name: string;
-  formula: string;
-  units?: string;
-  variables?: { sym: string; desc: string }[];
-  example?: { problem: string; solution: string; answer: string };
-  tip?: string;
-}
-interface FormulaCategory {
-  id: string;
-  label: string;
-  icon: string;
-  color: string;
-  bg: string;
-  formulas: Formula[];
-}
 
 // ── FORMULA DATA ─────────────────────────────────────────────────────────────
 const CATEGORIES: FormulaCategory[] = [
@@ -294,7 +277,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "Feed Rate = 5 × 6,000 × 0.001",
           answer: "30 kg/d",
         },
-        tip: "Convert to cylinder usage: 1 kg Cl₂ = 1 kg from 100% gas cylinders. For 12.5% sodium hypochlorite: 1 kg Cl₂ ≈ 8 L solution.",
+        tip: "For a solution with 12.5% available chlorine by mass, 1 kg of available chlorine requires 1 ÷ 0.125 = 8 kg of solution. Divide the solution mass by its density in kg/L to obtain litres.",
       },
     ],
   },
@@ -374,7 +357,7 @@ const CATEGORIES: FormulaCategory[] = [
         example: {
           problem: "A 600 mm concrete pipe (n = 0.013) flows full at S = 0.002. What is the flow?",
           solution: "A = π(0.3)² = 0.283 m²; R = 0.3/2 = 0.15 m; Q = (1/0.013) × 0.283 × 0.15^(2/3) × 0.002^(1/2) ≈ 0.275 m³/s",
-          answer: "≈ 0.27 m³/s (275 L/s)",
+          answer: "≈ 0.275 m³/s (275 L/s)",
         },
         tip: "For sewer design, minimum velocity = 0.6 m/s (self-cleaning). Maximum velocity = 3 m/s (erosion limit).",
       },
@@ -395,7 +378,7 @@ const CATEGORIES: FormulaCategory[] = [
         tip: "Pump must be selected to deliver required flow at the calculated TDH. Check pump curve for operating point.",
       },
       {
-        name: "Pump Power",
+        name: "Pump Shaft Power",
         formula: "Power (kW) = (Q × ρ × g × TDH) ÷ (η × 1000)",
         units: "kW",
         variables: [
@@ -406,11 +389,11 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "η", desc: "Pump efficiency (decimal, e.g. 0.75 for 75%)" },
         ],
         example: {
-          problem: "Q = 0.05 m³/s, TDH = 20 m, efficiency = 75%. What is the pump power?",
+          problem: "Q = 0.05 m³/s, TDH = 20 m, efficiency = 75%. What shaft power does the pump require?",
           solution: "Power = (0.05 × 1,000 × 9.81 × 20) ÷ (0.75 × 1,000) = 9,810 ÷ 750",
-          answer: "13.1 kW",
+          answer: "13.1 kW shaft power",
         },
-        tip: "Motor nameplate power should exceed calculated power by 10–20% safety factor.",
+        tip: "Dividing hydraulic power by pump efficiency gives shaft power. To estimate electrical input, divide shaft power by motor efficiency.",
       },
       {
         name: "Wet Well Volume (Pump Cycling)",
@@ -440,14 +423,13 @@ const CATEGORIES: FormulaCategory[] = [
     formulas: [
       {
         name: "Confined Space Atmospheric Testing",
-        formula: "Safe Entry: O₂ = 19.5–23%, LEL < 10%, H₂S < 10 ppm, CO < 25 ppm",
+        formula: "Check oxygen, flammable hazards and toxic contaminants under the written plan.",
         variables: [
-          { sym: "O₂", desc: "Oxygen content (19.5–23% is safe range)" },
-          { sym: "LEL", desc: "Lower Explosive Limit (< 10% of LEL required)" },
-          { sym: "H₂S", desc: "Hydrogen sulphide (< 10 ppm for entry)" },
-          { sym: "CO", desc: "Carbon monoxide (< 25 ppm TWA)" },
+          { sym: "O₂", desc: "Oxygen deficiency and enrichment are both hazards." },
+          { sym: "% LEL", desc: "Percentage of the lower explosive limit. Requirements depend on the work and hazards." },
+          { sym: "H₂S, CO", desc: "Hydrogen sulphide and carbon monoxide are examples. Test for all contaminants identified by the assessment." },
         ],
-        tip: "Ontario O. Reg. 632/05 (Confined Spaces) requires atmospheric testing before and during entry. Continuous monitoring required when hazards exist.",
+        tip: "Stay out without authorization. The entry plan covers testing, isolation, ventilation, monitoring, the attendant and rescue arrangements. A single acceptable reading cannot clear a space.",
       },
       {
         name: "Effluent Limits (OWRA — Environmental Compliance Approval)",
@@ -456,17 +438,17 @@ const CATEGORIES: FormulaCategory[] = [
       },
       {
         name: "Biosolids / NASM Standards (O. Reg. 267/03 — Ontario)",
-        formula: "Pathogen Categories: CP1 (e.g., E. coli < 1,000 CFU/g TS) & CP2\nOdour: OC1–OC3 | Metals: CM1–CM2",
-        tip: "Under O. Reg. 267/03, land application of sewage biosolids (Category 3 NASM) requires an approved NASM Plan, setback compliance, and crop-specific waiting periods.",
+        formula: "Check the material category, pathogen, odour and metal criteria in the applicable nutrient management rules.",
+        tip: "Check the approved non-agricultural source material (NASM) plan, site setbacks and crop restrictions before land application.",
       },
       {
-        name: "Chlorination Safety — OEL/IDLH",
-        formula: "Cl₂: OEL-TWA = 0.5 ppm | IDLH = 10 ppm\nH₂S: OEL-TWA = 10 ppm | IDLH = 100 ppm",
+        name: "Chlorine and Hydrogen Sulphide — Emergency References",
+        formula: `${CHLORINE_IDLH} · ${H2S_IDLH}`,
         variables: [
-          { sym: "OEL-TWA", desc: "Occupational Exposure Limit — Time Weighted Average (8-hr day)" },
-          { sym: "IDLH", desc: "Immediately Dangerous to Life or Health" },
+          { sym: "OEL", desc: "Occupational exposure limit. Verify the applicable substance, averaging period and Ontario requirements." },
+          { sym: "IDLH", desc: "Immediately dangerous to life or health. These US emergency references do not establish Ontario workplace limits." },
         ],
-        tip: "WHMIS 2015 requires SDS for all hazardous chemicals. Chlorine gas detectors must be installed in chlorination rooms. Self-contained breathing apparatus (SCBA) required for Cl₂ IDLH response.",
+        tip: "If a gas alarm sounds, withdraw to safety, warn others and follow the site emergency plan. Do not attempt an unplanned rescue.",
       },
     ],
   },
@@ -483,24 +465,7 @@ export default function FormulasWW1() {
     noindex: true
   });
 
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
-
-  const filtered = CATEGORIES.map((cat) => ({
-    ...cat,
-    formulas: cat.formulas.filter((f) => {
-      if (!search) return true;
-      const q = search.toLowerCase();
-      return (
-        f.name.toLowerCase().includes(q) ||
-        f.formula.toLowerCase().includes(q) ||
-        (f.tip ?? "").toLowerCase().includes(q)
-      );
-    }),
-  })).filter((cat) => {
-    if (activeCategory && cat.id !== activeCategory) return false;
-    return cat.formulas.length > 0;
-  });
+  const { activeCategory, setActiveCategory, search, setSearch, filtered, totalFormulas } = useWastewaterFormulaSheet(CATEGORIES);
 
   return (
     <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#F8FAFC", fontFamily: "'Sora', sans-serif" }}>      <style>{`
@@ -527,13 +492,14 @@ export default function FormulasWW1() {
             <span style={{ fontSize: 36 }}>📐</span>
             <div>
               <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Class 1 Wastewater Formula Sheet</h1>
-              <p style={{ margin: 0, fontSize: 14, opacity: 0.85 }}>Ontario Operator Exam Reference — 7 Categories · 25+ Formulas</p>
+              <p style={{ margin: 0, fontSize: 14, opacity: 0.85 }}>Ontario exam reference · {CATEGORIES.length} categories · {totalFormulas} entries</p>
             </div>
           </div>
           {/* Search */}
           <input
             type="text"
             placeholder="Search formulas..."
+            aria-label="Search formulas"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             style={{ width: "100%", maxWidth: 480, padding: "10px 16px", borderRadius: 10, border: "none", fontSize: 14, outline: "none", marginTop: 8, boxSizing: "border-box" }}
@@ -545,6 +511,7 @@ export default function FormulasWW1() {
       <div style={{ background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "12px 20px", overflowX: "auto" }}>
         <div style={{ display: "flex", gap: 8, maxWidth: 800, margin: "0 auto", flexWrap: "wrap" }}>
           <button
+            aria-pressed={activeCategory === null}
             onClick={() => setActiveCategory(null)}
             style={{ padding: "5px 14px", borderRadius: 20, border: "1.5px solid " + (activeCategory === null ? BRAND : "#E2E8F0"), background: activeCategory === null ? "#EFF6FF" : "#F8FAFC", color: activeCategory === null ? BRAND : "#64748B", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}
           >
@@ -553,6 +520,7 @@ export default function FormulasWW1() {
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
+              aria-pressed={activeCategory === cat.id}
               onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}
               style={{ padding: "5px 14px", borderRadius: 20, border: "1.5px solid " + (activeCategory === cat.id ? cat.color : "#E2E8F0"), background: activeCategory === cat.id ? cat.bg : "#F8FAFC", color: activeCategory === cat.id ? cat.color : "#64748B", fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}
             >
@@ -565,17 +533,18 @@ export default function FormulasWW1() {
       {/* Formula cards */}
       <div style={{ maxWidth: 800, margin: "0 auto", padding: "28px 16px 60px" }}>
         {filtered.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#94A3B8" }}>
+          <div style={{ textAlign: "center", padding: "60px 20px", color: "#526580" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div>
             <p style={{ fontSize: 16, fontWeight: 600 }}>No formulas found for "{search}"</p>
           </div>
         )}
         {filtered.map((cat) => (
-          <div key={cat.id} id={cat.id} style={{ marginBottom: 40 }}>
+          <div key={cat.id} id={cat.id} style={{ marginBottom: 40, scrollMarginTop: 80 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
               <span style={{ fontSize: 22 }}>{cat.icon}</span>
               <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: cat.color }}>{cat.label}</h2>
             </div>
+            {cat.id === "regulations-safety" && <WastewaterSafetyReferences />}
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {cat.formulas.map((f) => (
                 <div key={f.name} style={{ background: "#fff", borderRadius: 14, border: `1.5px solid ${cat.color}22`, padding: "20px 20px 16px", boxShadow: "0 1px 6px rgba(0,0,0,0.05)" }}>
@@ -590,7 +559,7 @@ export default function FormulasWW1() {
                     <div style={{ marginBottom: 10 }}>
                       {f.variables.map((v) => (
                         <div key={v.sym} style={{ display: "flex", gap: 8, fontSize: 13, color: "#475569", marginBottom: 3 }}>
-                          <span style={{ fontWeight: 700, color: cat.color, minWidth: 60 }}>{v.sym}</span>
+                          <span style={{ fontWeight: 700, color: cat.color, minWidth: 60, maxWidth: "42%", flexShrink: 0, overflowWrap: "anywhere" }}>{v.sym}</span>
                           <span>{v.desc}</span>
                         </div>
                       ))}
@@ -598,7 +567,7 @@ export default function FormulasWW1() {
                   )}
                   {f.example && (
                     <div style={{ background: "#F8FAFC", borderRadius: 8, padding: "10px 14px", marginBottom: 10 }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: "#94A3B8", marginBottom: 4 }}>WORKED EXAMPLE</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: "#526580", marginBottom: 4 }}>WORKED EXAMPLE</div>
                       <div style={{ fontSize: 13, color: "#1E293B", marginBottom: 4 }}>{f.example.problem}</div>
                       <div style={{ fontSize: 13, color: "#475569", marginBottom: 4 }}>{f.example.solution}</div>
                       <div style={{ fontSize: 13, fontWeight: 800, color: "#059669" }}>Answer: {f.example.answer}</div>

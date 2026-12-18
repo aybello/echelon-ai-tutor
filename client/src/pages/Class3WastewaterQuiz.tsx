@@ -122,10 +122,8 @@ export default function Class3WastewaterQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="class3-ww"
-          productName="Class 3 Wastewater Treatment Practice Pass"
-          priceLabel="CA$99"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam (100 questions, 3 hours)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}
