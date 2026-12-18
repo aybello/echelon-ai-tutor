@@ -1,0 +1,44 @@
+# Designing for Echelon
+
+[Project guide](README.md) · [Design foundation](../../client/src/styles/FullSiteRedesign.css) · [Visual regression checks](../../client/src/lib/siteVisualIdentity.test.ts)
+
+An operator should recognize the equipment, understand the task and know what to do next. A manager should see what a plan covers, when it renews and how to get the crew started. Begin with the closest existing page. Preserve its working navigation, pricing, permissions and study state.
+
+## Match the surface
+
+| Area | Starting point | What to preserve |
+| --- | --- | --- |
+| Public pages | [Public styles](../../client/src/styles/PublicRedesign.css), [SiteNav](../../client/src/components/SiteNav.tsx), [US layout](../../client/src/components/USPageLayout.tsx) | A specific headline, one clear primary action and a useful example. Retain the correct host, audience, language and signed-in links. |
+| Practice and mock exams | [Study styles](../../client/src/styles/LearningRedesign.css), [QuizShell](../../client/src/components/QuizShell.tsx) | Keep the prompt, units and answer choices easy to scan. Preserve progress, feedback timing, bookmarks and the path back to study. |
+| Learner account | [Learner styles](../../client/src/styles/LearnerRedesign.css), [dashboard](../../client/src/pages/StudentDashboard.tsx) | Make the next study action obvious. Use actual course, exam date and saved progress where available. Explain empty states. |
+| Employers | [Teams styles](../../client/src/styles/TeamsRedesign.css), [manager dashboard](../../client/src/pages/OrgDashboard.tsx) | Show what a manager can assign, track and act on. Keep employer pricing and actions separate from personal purchases. |
+| Continuing education and administration | [Operations styles](../../client/src/styles/OperationsRedesign.css), [course review](../ceu-course-review-2026-12-17.md) | Keep course progress, evidence, restrictions and the next step legible. Scope changes to the intended page. |
+
+## Visual language
+
+Use the existing CSS variables and scoped styles. The values below describe the shared foundation. A component can already have its own deliberate palette.
+
+- Use **Manrope** for headings, **Source Sans 3** for body text and controls, and **IBM Plex Mono** for technical metadata. Preserve readable units, mathematical symbols and bilingual accents.
+- Use white surfaces on `--echelon-canvas` (#f3f7fc), fine `--echelon-line` borders (#d9e3ef) and `--echelon-blue` (#1757b8) for primary actions. The legacy teal token also resolves to blue. Keep status colours meaningful and pair them with text or icons.
+- The shared control and card radii are 10px and 14px. Keep focus visible around the entire control. Leave space between a label and its input so the focus ring clears the text. Connect labels and errors programmatically.
+- Use [site language helpers](../../client/src/lib/siteLanguage.tsx) for paired English and French UI. Check longer French labels, mobile wrapping and the distinction between interface language and actual course or narration language.
+
+## Equipment is part of the teaching
+
+When motion explains the equipment, prefer a working, controllable model. When a static section, chart or labelled diagram communicates the idea more clearly, use it. Choose visuals for the misconception or process they explain.
+
+| Reference | What to take from it |
+| --- | --- |
+| [Homepage pump](../../client/src/components/HomepagePump.tsx) | Expose the working parts, support controlled rotation and provide a useful first frame while loading. |
+| [Teams waterworks](../../client/src/components/TeamsWaterworks.tsx) | Give a manager a calm overview with a moving clarifier bridge, pause and manual rotation. Inspect the site from every angle for misplaced landscaping or intersecting geometry. |
+| [Municipal town](../../client/src/components/municipal/MunicipalTown.tsx) | Connect the scene to concrete municipal workflows. Keep the service examples and inquiry accessible without touching the model. |
+| [Partnerships plant in #394](https://github.com/aybello/echelon-ai-tutor/tree/5615c76b40452cd39a2f789e025c0794b4fdd478/client/src/components/partnerships) | Let a visitor move from the whole facility to a clarifier, filter beds and an exposed impeller. This example was in review at the time of writing. |
+| [Practice visual guide](../../client/src/components/PracticeVisualGuide.tsx) | Reuse a clear diagram across equivalent concepts. Confirm that a hint or illustration cannot reveal the correct choice before the learner answers. |
+
+For 3D scenes, lazy-load the renderer, provide a useful still image when WebGL is unavailable, and preserve the page layout while loading. Include named controls for touch and keyboard, a way to pause, and reduced-motion behaviour. Stop rendering offscreen and release resources on unmount. See [WebGL support](../../client/src/lib/webglSupport.ts) and [orbit controls](../../client/src/components/utilityOrbit.ts).
+
+## Show the work
+
+1. Open the actual route with its real page shell. Inspect narrow phone, typical phone and desktop widths. Useful examples are 320, 390 and 1440 pixels.
+2. Exercise the primary action and the return path. Check keyboard focus, touch, content overflow and any affected English, French, Canadian or US variants. For equipment, also test reduced motion and the fallback.
+3. Share a working preview when requested. Pair an interactive feature with a short recording or screenshots when helpful. Identify mock data, disabled submissions and anything that still needs a signed-in or deployment check.

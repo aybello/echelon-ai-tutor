@@ -1,0 +1,48 @@
+# Product and operating decisions
+
+[Project guide](README.md) · [Roadmap](ROADMAP.md)
+
+Reviewed against [84dd8338f](https://github.com/aybello/echelon-ai-tutor/commit/84dd8338fc132db7ca45dbb1547603408164fda1) on 18 December 2026. This record explains the choices behind the code. Check the linked catalogue and server rules before quoting a price, changing an entitlement or promising availability.
+
+## 1. Keep course passes and subscriptions distinct
+
+A utility may need several different exams on a single order. Another may need ongoing access for a whole crew. The six-month duration alone does not tell the buyer which agreement they have.
+
+| Offer | Access | Billing |
+| --- | --- | --- |
+| Individual Exam Pass | One selected course, 12 calendar months from successful payment | One payment in the product currency. No automatic renewal. |
+| Canadian Teams Flex | One named operator and one eligible course per pass. Different courses can share an order. Six months from activation. | One payment. Price varies by course. No automatic renewal. |
+| Canadian Teams, six months | All Streams | CA$329 per seat every six months until cancelled. |
+| Canadian Teams, annual | One stream or All Streams | CA$449 or CA$549 per seat respectively, renewing annually until cancelled. |
+
+Canadian subscription prices above are list prices before tax and volume discounts. The self-service subscription selector allows 5–500 seats. Volume discounts apply progressively to the seats in each band. Use the shared calculation for mixed Flex orders. Let checkout calculate applicable taxes for the transaction. Preserve historical terms, including retired three-month Flex purchases.
+
+**Where to verify** — [Individual policy](../individual-exam-pass-policy.md), [catalogue and bands](../../shared/pricingCatalogue.ts), [team plans](../../shared/teamPricing.ts), [Flex order pricing](../../server/teams/teamFlexPricing.ts), [Flex activation](../../server/teams/flexLicenceService.ts) and [six-month subscription contract](../../server/stripe/sixMonthContract.ts).
+
+## 2. Verify what the buyer will receive
+
+- The [site policy](../../shared/sitePolicy.ts) separates Canadian and US hosts and learner and employer journeys. Keep course, grade and study context across navigation. Use the product's currency and amount from [shared products](../../shared/products.ts).
+- A course can be visible for study before it can be sold. [Server availability](../../server/commercialAvailability.ts) checks an explicit release list, active course and current inventory. At this revision the minimum is 100 learner-visible questions per bank. A volume threshold alone cannot verify exam alignment. When counting questions across products, count each bank once.
+- US individual offers use USD. US Teams remains inquiry-only while `US_TEAM_COMMERCE_ENABLED` is false. A stored price or an existing route cannot establish that assignment and fulfilment work.
+- The server validates [individual and team checkout](../../server/routers/stripeRouter.ts) and [Flex checkout](../../server/routers/teamFlexRouter.ts). Signed payment events govern fulfilment. Preserve existing purchases, named-seat limits and [delegated manager permissions](../delegated-managers.md).
+- Keep a crew member’s assessment separate from an external applicant’s invitation. Check the organisation, permitted role and applicable term in [assessment access](../../server/recruitment/access.ts) and [Hiring](../../server/hiring/service.ts) before offering an action. A manager dashboard link alone confers no access.
+
+## 3. Make educational claims that can be checked
+
+Use [jurisdiction research](../../shared/usExamResearch.ts) and current regulator sources to distinguish local exam preparation from general practice. Keep held questions behind [question governance](../../server/questionGovernance.ts). Operator Academy materials remain non-credit unless a written approval covers the course edition, jurisdiction and permitted value. See [Academy review](../operator-academy-review.md).
+
+A training illustration of a facility does not establish an endorsement or a commissioned project. Use documented permission for public partner claims. Keep service examples distinct from commitments to deliver a particular integration.
+
+## 4. Treat outcomes and communication as separate events
+
+An exam date, a sent message, a reply and a saved exam result describe different events. Preserve the learner's explicit save step. For the one-time six-month follow-up, use the [review procedure](../exam-followup-review.md) for eligibility, suppression, recipient review and send evidence. Store private lists outside the repository. A code change or a preview cannot establish that anyone received a message.
+
+## 5. Review changes on branches and coordinate publication with Manus
+
+Use one branch per independent change. Continue an existing branch when the task calls for it. Respect any requested preview before pushing. Check dependencies between PRs and verify the integrated revision, especially when two chats worked on related files.
+
+Manus handles deployment in the current workflow. Hand over the approved revision, dependencies, applicable migration or content steps, checks and rollback notes. Follow the [production release gate](../production-release-gate.md) and [serving build verification](../build-release-verification.md). Record what the affected host actually serves. Keep release approval, data operations and outbound communications within the scope granted for that work.
+
+## Recording a change
+
+Add the date, scope, decision, reason, supporting code or review, and which earlier choice it replaces. Mark proposals as open in the roadmap until decided. Update this record alongside a change to the corresponding behaviour.
