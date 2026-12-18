@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import {
   ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight,
-  CircleCheck, CirclePlay, Factory, GraduationCap, Mail, Users, Wrench,
+  CircleCheck, CirclePlay, Factory, GraduationCap, Handshake, Mail, Users, Wrench,
 } from "lucide-react";
 import { partnershipInquirySchema, type PartnershipInquiryInput } from "@shared/partnershipInquiry";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -62,7 +62,17 @@ function Introduction({ inventory }: { inventory: OperatorInventory }) {
 
 function PartnerOptions({ onChoose }: { onChoose: (type: PartnerType) => void }) {
   const t = useT();
-  const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<PartnerType>("Municipal Utility");
+  useEffect(() => {
+    function openInvestors() {
+      if (window.location.hash !== "#investors") return;
+      setSelected("Investor");
+      document.getElementById("investors")?.scrollIntoView();
+    }
+    openInvestors();
+    window.addEventListener("hashchange", openInvestors);
+    return () => window.removeEventListener("hashchange", openInvestors);
+  }, []);
   const options = [
     {
       type: "Municipal Utility", icon: Factory,
@@ -129,11 +139,24 @@ function PartnerOptions({ onChoose }: { onChoose: (type: PartnerType) => void })
       action: t("Discuss a 3D model", "Parler d’un modèle 3D"),
       href: "#training-examples", link: t("Watch examples", "Voir les vidéos"),
     },
+    {
+      type: "Investor", icon: Handshake,
+      label: t("Investors", "Investisseurs"),
+      title: t("Where can hands-on training go next?", "Quel avenir pour la formation pratique ?"),
+      example: t("Echelon began with water and wastewater operators. We’d like to meet investors who know workforce training, industrial technology or the skilled trades.",
+        "Echelon a d’abord accompagné les opérateurs en eau potable et en eaux usées. Nous souhaitons échanger avec des investisseurs qui connaissent la formation professionnelle, les technologies industrielles ou les métiers spécialisés."),
+      tools: [
+        t("Explore how 3D models let learners see inside working equipment.", "Découvrez comment les modèles 3D révèlent l’intérieur des équipements en marche."),
+        t("Discuss the training gaps you see in your industry.", "Parlons des besoins de formation dans votre secteur."),
+      ],
+      action: t("Start a conversation", "Entrer en contact"),
+      href: "/about", link: t("Our story", "Notre histoire"),
+    },
   ] as const;
-  const option = options[index];
+  const option = options.find(item => item.type === selected) ?? options[0];
 
   return (
-    <section className="partners-options" aria-labelledby="partners-options-title">
+    <section className="partners-options" id="investors" aria-labelledby="partners-options-title">
       <div className="partners-wrap">
         <div className="partners-heading">
           <h2 id="partners-options-title">{t("How we can work together", "Comment collaborer avec nous")}</h2>
@@ -142,10 +165,10 @@ function PartnerOptions({ onChoose }: { onChoose: (type: PartnerType) => void })
           </Link>
         </div>
         <div className="partners-choices">
-          <div role="group" aria-label={t("Choose your organization", "Choisissez votre organisation")}>
-            {options.map(({ type, label, icon: Icon }, i) => (
-              <button key={type} type="button" aria-pressed={i === index} aria-controls="partner-example"
-                onClick={() => setIndex(i)}>
+          <div role="group" aria-label={t("Choose a partner type", "Choisissez un type de partenaire")}>
+            {options.map(({ type, label, icon: Icon }) => (
+              <button key={type} type="button" aria-pressed={type === option.type} aria-controls="partner-example"
+                onClick={() => setSelected(type)}>
                 <Icon aria-hidden="true" />{label}<ChevronRight aria-hidden="true" />
               </button>
             ))}
@@ -173,21 +196,32 @@ function PartnerOptions({ onChoose }: { onChoose: (type: PartnerType) => void })
   );
 }
 
-function InquiryGuide({ inventory }: { inventory: OperatorInventory }) {
+function InquiryGuide({ inventory, investor }: { inventory: OperatorInventory; investor: boolean }) {
   const t = useT();
   const count = (value: number) => value.toLocaleString(t("en-CA", "fr-CA"));
   return (
     <div className="partners-guide">
       <div>
-        <p className="partners-label">{t("Get in touch", "Nous joindre")}</p>
-        <h2 id="partners-contact-title">{t("Tell us what you’re planning", "Parlez-nous de votre projet")}</h2>
-        <p>{t("Tell us who you’re training, what they need to learn and when you’d like to start. We’ll reply by email within one business day.",
-          "Précisez à qui s’adresse la formation, les objectifs et la date de début souhaitée. Nous vous répondrons par courriel dans un délai d’un jour ouvrable.")}</p>
+        {investor ? (
+          <>
+            <p className="partners-label">{t("Investor inquiries", "Investisseurs")}</p>
+            <h2 id="partners-contact-title">{t("Introduce yourself", "Présentez-vous")}</h2>
+            <p>{t("Tell us about your background, the sectors you follow and what you’d like to discuss with Echelon. We’ll follow up by email.",
+              "Parlez-nous de votre parcours, des secteurs qui vous intéressent et de ce que vous aimeriez aborder avec Echelon. Nous vous répondrons par courriel.")}</p>
+          </>
+        ) : (
+          <>
+            <p className="partners-label">{t("Get in touch", "Nous joindre")}</p>
+            <h2 id="partners-contact-title">{t("Tell us what you’re planning", "Parlez-nous de votre projet")}</h2>
+            <p>{t("Tell us who you’re training, what they need to learn and when you’d like to start. We’ll reply by email within one business day.",
+              "Précisez à qui s’adresse la formation, les objectifs et la date de début souhaitée. Nous vous répondrons par courriel dans un délai d’un jour ouvrable.")}</p>
+          </>
+        )}
         <a className="partners-link" href="mailto:abello@echeloninstitute.ca">
           <Mail aria-hidden="true" />abello@echeloninstitute.ca
         </a>
       </div>
-      <div className="partners-questions">
+      {!investor && <div className="partners-questions">
         <details>
           <summary>{t("How does team pricing work?", "Comment fonctionnent les tarifs d’équipe ?")}<ChevronDown aria-hidden="true" /></summary>
           <p>{t("Canadian team subscriptions cover 5 to 500 operators. Volume discounts start with the 10th licence and apply only to licences in each discount band. One-time Teams Flex Course Passes have separate per-course terms.",
@@ -213,7 +247,7 @@ function InquiryGuide({ inventory }: { inventory: OperatorInventory }) {
           <p>{t("Echelon provides independent exam preparation. Your certifying authority sets the requirements and issues operator credentials.",
             "Echelon propose une préparation indépendante aux examens. Votre organisme de certification fixe les exigences et délivre les certificats.")}</p>
         </details>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -235,6 +269,7 @@ export default function Partnerships() {
   const inventory = useOperatorInventory();
   const [form, setForm] = useState(emptyForm);
   const [type, setType] = useState<PartnerType>("");
+  const investor = type === "Investor";
   const [website, setWebsite] = useState("");
   const [invalid, setInvalid] = useState<Field[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -261,14 +296,20 @@ export default function Partnerships() {
     if (submitted) receiptRef.current?.focus();
   }, [submitted]);
 
+  function choosePartnerType(choice: PartnerType) {
+    if (locked || submitted) return;
+    setType(choice);
+    if (choice === "Investor") setInvalid(fields => fields.filter(field => field !== "organization"));
+  }
   function field(name: Field) {
     return {
       id: "partner-" + name,
       name,
       value: form[name],
-      required: true,
+      required: !(investor && name === "organization"),
       "aria-invalid": invalid.includes(name),
-      "aria-describedby": invalid.includes(name) ? "error-" + name : name === "message" ? "partner-length" : undefined,
+      "aria-describedby": invalid.includes(name) ? "error-" + name : name === "message" ? "partner-length"
+        : investor && name === "organization" ? "partner-independent" : undefined,
       onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setForm({ ...form, [name]: event.target.value });
         setInvalid(invalid.filter(key => key !== name));
@@ -289,7 +330,8 @@ export default function Partnerships() {
       // Reuse the exact payload and receipt key when a response may have been lost.
       if (!inquiryRef.current) {
         const result = partnershipInquirySchema.safeParse({
-          requestKey: crypto.randomUUID(), name: form.name.trim(), organization: form.organization.trim(),
+          requestKey: crypto.randomUUID(), name: form.name.trim(),
+          organization: form.organization.trim() || (investor ? "Independent" : ""),
           email: form.email.trim(), partnershipType: type, message: form.message.trim(), website,
         });
         if (!result.success) {
@@ -324,12 +366,12 @@ export default function Partnerships() {
       <LandingNav isAuthenticated={isAuthenticated} currentPath="/partnerships" />
       <main className="partners-page">
         <Introduction inventory={inventory} />
-        <PartnerOptions onChoose={choice => { if (!locked && !submitted) setType(choice); }} />
+        <PartnerOptions onChoose={choosePartnerType} />
         <TrainingShowcase playlist />
 
         <section id="contact" className="partners-contact" tabIndex={-1} aria-labelledby="partners-contact-title">
           <div className="partners-wrap public-redesign-partnerships">
-            <InquiryGuide inventory={inventory} />
+            <InquiryGuide inventory={inventory} investor={investor} />
             {submitted ? (
               <div ref={receiptRef} tabIndex={-1} role="status" className="partners-receipt">
                 <CircleCheck aria-hidden="true" />
@@ -351,37 +393,43 @@ export default function Partnerships() {
                       {fieldError("name")}
                     </div>
                     <div>
-                      <label htmlFor="partner-organization">{t("Organization", "Organisation")}</label>
+                      <label htmlFor="partner-organization">{investor
+                        ? t("Firm (optional)", "Société (facultatif)") : t("Organization", "Organisation")}</label>
                       <input {...field("organization")} type="text" autoComplete="organization" maxLength={128}
-                        placeholder={t("Example Municipal Utility", "Service des eaux")} />
+                        placeholder={investor ? t("Firm name", "Nom de la société") : t("Example Municipal Utility", "Service des eaux")} />
+                      {investor && <p id="partner-independent">{t("Leave blank if you invest independently.", "Laissez ce champ vide si vous investissez à titre personnel.")}</p>}
                       {fieldError("organization")}
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="partner-email">{t("Work email", "Courriel professionnel")}</label>
+                    <label htmlFor="partner-email">{investor ? t("Email", "Courriel") : t("Work email", "Courriel professionnel")}</label>
                     <input {...field("email")} type="email" autoComplete="email" maxLength={320} placeholder={t("name@example.com", "nom@example.com")} />
                     {fieldError("email")}
                   </div>
                   <div>
-                    <label htmlFor="partner-type">{t("Organization type", "Type d’organisation")} <span>{t("(optional)", "(facultatif)")}</span></label>
-                    <select id="partner-type" value={type} onChange={event => setType(event.target.value as PartnerType)}>
-                      <option value="">{t("Choose an organization type", "Choisir un type d’organisation")}</option>
+                    <label htmlFor="partner-type">{t("Partner type", "Type de partenaire")} <span>{t("(optional)", "(facultatif)")}</span></label>
+                    <select id="partner-type" value={type} onChange={event => choosePartnerType(event.target.value as PartnerType)}>
+                      <option value="">{t("Choose a partner type", "Choisir un type de partenaire")}</option>
                       <option value="Municipal Utility">{t("Municipal utility", "Service d’eau municipal")}</option>
                       <option value="Training Provider">{t("Training provider", "Organisme de formation")}</option>
                       <option value="College or University">{t("College or university", "Cégep, collège ou université")}</option>
                       <option value="Industry Association">{t("Industry association", "Association professionnelle")}</option>
+                      <option value="Investor">{t("Investor", "Investisseur")}</option>
                       <option value="Other">{t("Equipment manufacturer or other", "Fabricant d’équipement ou autre")}</option>
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="partner-message">{t("What would you like to do?", "Quel est votre projet ?")}</label>
+                    <label htmlFor="partner-message">{investor ? t("What would you like to discuss?", "De quoi souhaitez-vous discuter ?") : t("What would you like to do?", "Quel est votre projet ?")}</label>
                     <textarea {...field("message")} minLength={10} maxLength={2000} rows={4}
-                      placeholder={t("We have 12 operators preparing for a water treatment exam this fall…",
+                      placeholder={investor ? t("I focus on workforce training and would like to learn about…",
+                        "Je m’intéresse à la formation professionnelle et j’aimerais en savoir plus sur…")
+                        : t("We have 12 operators preparing for a water treatment exam this fall…",
                         "Cet automne, 12 de nos opérateurs préparent un examen en traitement de l’eau…")} />
                     {fieldError("message")}
                     <div id="partner-length">
                       <span>{t("Minimum 10 characters", "10 caractères minimum")}</span>
                       <span>{form.message.length} / 2000</span>
+                      {investor && <span>{t("Please leave out financial and confidential information.", "Évitez d’inclure des renseignements financiers ou confidentiels.")}</span>}
                     </div>
                   </div>
                 </fieldset>
@@ -397,7 +445,7 @@ export default function Partnerships() {
                 )}
                 <button className="partners-button" type="submit" disabled={submitting}>
                   {submitting ? t("Saving…", "Enregistrement…") : submitError === "retry" ? t("Retry inquiry", "Réessayer")
-                    : t("Send Partnership Inquiry", "Envoyer la demande de partenariat")}
+                    : investor ? t("Send introduction", "Envoyer le message") : t("Send Partnership Inquiry", "Envoyer la demande de partenariat")}
                   <ArrowRight aria-hidden="true" />
                 </button>
               </form>

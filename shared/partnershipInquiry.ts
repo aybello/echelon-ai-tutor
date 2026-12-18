@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const PARTNERSHIP_TYPES = ["", "Municipal Utility", "Training Provider", "College or University", "Industry Association", "Other"] as const;
+export const PARTNERSHIP_TYPES = ["", "Municipal Utility", "Training Provider", "College or University", "Industry Association", "Investor", "Other"] as const;
 
 export const partnershipInquirySchema = z.object({
   requestKey: z.string().uuid(),
