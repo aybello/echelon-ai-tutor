@@ -715,11 +715,11 @@ export default function Admin() {
           role={isMobileNavigation && navigationOpen ? "dialog" : undefined}
         >
           <div className="admin-sidebar-brand">
+            <button type="button" className="admin-sidebar-close" aria-label="Close navigation" onClick={() => setNavigationOpen(false)}><X size={20} aria-hidden="true" /></button>
             <SiteHomeLink className="admin-sidebar-brand-link" aria-label="Echelon Institute home">
               <img src={ECHELON_LOGO_URL} alt="Echelon Institute" width={44} height={42} />
               <div><strong>Echelon Institute</strong><span>Administration</span></div>
             </SiteHomeLink>
-            <button type="button" className="admin-sidebar-close" aria-label="Close navigation" onClick={() => setNavigationOpen(false)}><X size={20} aria-hidden="true" /></button>
           </div>
           <nav className="admin-sidebar-navigation" aria-label="Admin sections">
             {ADMIN_NAVIGATION.map(group => {

@@ -17,12 +17,13 @@ describe("page-specific logo home links", () => {
   it("links the Admin logo and name but leaves its close control outside the anchor", () => {
     const admin = source("./Admin.tsx");
     expect(admin).toContain('import SiteHomeLink from "@/components/SiteHomeLink"');
-    const brand = admin.match(/<div className="admin-sidebar-brand">\s*<SiteHomeLink\b[^>]*className="admin-sidebar-brand-link"[^>]*>([\s\S]*?)<\/SiteHomeLink>\s*(<button[^>]*className="admin-sidebar-close"[^\n]*)/);
+    const brand = admin.match(/<div className="admin-sidebar-brand">\s*(<button[^>]*className="admin-sidebar-close"[^\n]*<\/button>)\s*<SiteHomeLink\b[^>]*className="admin-sidebar-brand-link"[^>]*>([\s\S]*?)<\/SiteHomeLink>/);
     expect(brand).not.toBeNull();
-    expect(brand![1]).toContain("src={ECHELON_LOGO_URL}");
-    expect(brand![1]).toContain("<strong>Echelon Institute</strong>");
-    expect(brand![1]).not.toMatch(/<button\b/);
-    expect(brand![2]).toContain('aria-label="Close navigation"');
-    expect(brand![2]).toContain("onClick={() => setNavigationOpen(false)}");
+    const [, closeButton, logo] = brand!;
+    expect(logo).toContain("src={ECHELON_LOGO_URL}");
+    expect(logo).toContain("<strong>Echelon Institute</strong>");
+    expect(logo).not.toMatch(/<button\b/);
+    expect(closeButton).toContain('aria-label="Close navigation"');
+    expect(closeButton).toContain("onClick={() => setNavigationOpen(false)}");
   });
 });
