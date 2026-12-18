@@ -201,6 +201,7 @@ export default function HomepagePump({ active }: { active: boolean }) {
   const [index, setIndex] = useState(0);
   const [ready, setReady] = useState(false);
   const [lost, setLost] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
   const onLost = useCallback(() => setLost(true), []);
   const { stage, load, unsupported, inView, paused, setPaused } = usePumpMotion(active);
@@ -235,10 +236,26 @@ export default function HomepagePump({ active }: { active: boolean }) {
         )}
         {showFallback && <PumpDiagram active={current.id} select={select} />}
         {!showModel && !showFallback && (
-          <div className="pump-preview__loading" role="status">
-            <span className="pump-preview__loading-ring" aria-hidden="true" />
-            <span>{t("Loading 3D pump", "Chargement de la pompe 3D")}</span>
-          </div>
+          <>
+            {active && !posterFailed && (
+              <div className="pump-preview__poster" aria-hidden="true">
+                <img
+                  src="/images/homepage-pump-first-frame-v1.webp"
+                  width={2608}
+                  height={1616}
+                  alt=""
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  onError={() => setPosterFailed(true)}
+                />
+              </div>
+            )}
+            <div className={posterFailed ? "pump-preview__loading" : "pump-preview__status"} role="status">
+              {posterFailed && <span className="pump-preview__loading-ring" aria-hidden="true" />}
+              <span>{t("Preparing interactive pump", "Préparation de la pompe interactive")}</span>
+            </div>
+          </>
         )}
         {load && !lost && (
           <div
@@ -253,7 +270,7 @@ export default function HomepagePump({ active }: { active: boolean }) {
                   view="cutaway"
                   activePart={current.id}
                   onSelectPart={select}
-                  animate={active && inView && !paused}
+                  animate={showModel && active && inView && !paused}
                   onReady={onReady}
                   onLost={onLost}
                 />
@@ -261,10 +278,10 @@ export default function HomepagePump({ active }: { active: boolean }) {
             </SceneBoundary>
           </div>
         )}
-        <p>
+        <p aria-hidden={!showModel && !showFallback}>
           {t(
-            "Select a part to see what it does",
-            "Sélectionnez une pièce pour découvrir son rôle"
+            showModel || showFallback ? "Select a part to see what it does" : "Preparing interactive pump",
+            showModel || showFallback ? "Sélectionnez une pièce pour découvrir son rôle" : "Préparation de la pompe interactive"
           )}
         </p>
       </div>
