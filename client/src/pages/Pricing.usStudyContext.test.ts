@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "@shared/products";
 import { buildPricingHref } from "@shared/funnelNavigation";
+import { sharedUSCourses } from "@shared/usExamRouting";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { SiteLanguageProvider } from "@/lib/siteLanguage";
 
@@ -125,7 +126,48 @@ describe("explicit US study context on existing individual pricing", () => {
     expect(html).toContain("12 months of access from successful payment");
   });
 
-  it.each(ALL_PRODUCTS.filter(product => product.key.startsWith("wpi-")))("retains $key and its canonical CAD price without Canadian authority labels", product => {
+  it("lists exactly the shared US catalogue plus the separate Texas course when all banks are available", () => {
+    setSearch("country=US");
+    const picker = render().split('<select id="individual-course-picker"')[1].split("</select>")[0];
+    const keys = Array.from(picker.matchAll(/<option value="([^"]+)"/g), match => match[1]);
+    expect(keys.sort()).toEqual([...sharedUSCourses().map(course => course.courseKey), "us-texas-class-d-water"].sort());
+  });
+
+  it.each(["wpi-class1-water", "wpi-class1-water-dist"])("keeps old US links to %s unselected and preserves the Canadian pass", key => {
+    window.location.host = "echelonpass.com";
+    setSearch(`product=${key}&country=US&state=NY&province=BC`);
+    const html = render();
+    expect(html).not.toContain(`<option value="${key}"`);
+    expect(html).toContain('<option value="" selected="">');
+    expect(html).not.toContain("Buy course pass ·");
+    const href = html.match(/href="(https:\/\/echeloninstitute\.ca\/pricing\?product=[^"]+)"/)?.[1];
+    expect(href).toBe(`https://echeloninstitute.ca/pricing?product=${key}&amp;province=BC`);
+    const destination = new URL(href!.replaceAll("&amp;", "&"));
+    window.location.host = destination.host;
+    setSearch(destination.search.slice(1));
+    const canadian = render();
+    expect(canadian).toMatch(new RegExp(`<option value="${key}" selected="">[^<]+CA\\$149</option>`));
+    expect(canadian).toContain("Get WPI Class I");
+    expect(canadian).toContain(`href="/${key}?province=BC"`);
+    expect(canadian).not.toContain("Study context: New York");
+    expect(canadian).not.toContain("View this WPI pass on our Canadian site");
+  });
+
+  it("offers no Canadian recovery link for unknown, unavailable or loading courses", () => {
+    setSearch("country=US&product=wpi-unknown");
+    expect(render()).not.toContain("View this WPI pass on our Canadian site");
+    setSearch("country=US&product=wpi-class1-water");
+    state.ready = false;
+    expect(render()).not.toContain("View this WPI pass on our Canadian site");
+    state.ready = true;
+    state.products = [{ key: "us-class1-water", questionCount: 400 }];
+    const html = render();
+    expect(html).not.toContain("View this WPI pass on our Canadian site");
+    expect(html).not.toContain("Buy course pass ·");
+    expect(html).toContain("Your requested course is not currently open for purchase");
+  });
+
+  it.each(ALL_PRODUCTS.filter(product => product.key.startsWith("wpi-") && !["wpi-class1-water", "wpi-class1-water-dist"].includes(product.key)))("retains shared $key and its canonical CAD price without Canadian authority labels", product => {
     setSearch(`product=${product.key}&country=US&state=NY&province=BC`);
     const html = render();
     expect(html).toContain(`<option value="${product.key}" selected="">`);

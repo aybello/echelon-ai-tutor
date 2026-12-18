@@ -26,7 +26,7 @@ beforeAll(async () => {
         getMySubscriptions:empty,getMySubscriptionsForEmailSession:empty,
         createSubscriptionCheckout:mutateNothing,
         getCommercialAvailability:{useQuery:()=>({
-          data:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class3-water"].map(key=>({key,questionCount:200}))},
+          data:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
           isError:window.statusFlag==="inventory-error"
         })},
         checkAccess:{useQuery:({examType})=>{
@@ -73,6 +73,28 @@ async function mount(page: Page, url: string, statusFlag = "", owned = "") {
 const calls = (page: Page) => page.evaluate(() => (window as any).calls);
 
 describe("US individual pricing checkout", {timeout: 20_000}, () => {
+  it("takes a bookmarked Canadian pass to the same product on the Canadian site only after a click", async () => {
+    const page = await browser.newPage();
+    try {
+      await mount(page, "https://echelonpass.com/pricing?product=wpi-class1-water-dist&state=WA");
+      const picker = page.locator("#individual-course-picker");
+      expect(await picker.inputValue()).toBe("");
+      expect(await picker.locator('option[value="wpi-class1-water-dist"]').count()).toBe(0);
+      expect(await picker.locator('option[value="us-class1-water-dist"]').count()).toBe(1);
+      expect(await calls(page)).toEqual([]);
+      const recovery = page.getByRole("link", {name: "View this WPI pass on our Canadian site"});
+      await recovery.click();
+      await page.waitForURL("https://echeloninstitute.ca/pricing?product=wpi-class1-water-dist&province=BC");
+      // Navigation is served by mount's offline route. Start the same fixture on the new origin.
+      await page.evaluate(() => { Object.assign(window, {calls: []}); });
+      await page.addScriptTag({content: script});
+      expect(await picker.inputValue()).toBe("wpi-class1-water-dist");
+      expect(await picker.locator("option:checked").innerText()).toContain("CA$149");
+      expect(await recovery.count()).toBe(0);
+      expect(await calls(page)).toEqual([]);
+    } finally { await page.close(); }
+  });
+
   it.each([
     ["https://echelonpass.com/pricing?state=TX", "us-texas-class-d-water", "US$129", "TX"],
     ["https://echeloninstitute.ca/pricing?country=US&state=WA", "wpi-class3-water", "CA$249", "WA"],

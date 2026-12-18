@@ -24,8 +24,9 @@ import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPr
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
+import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { resolveCourseKey } from "@shared/courseRegistry";
-import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
+import { hostnameFromAuthority, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
 import { getSubscriptionExamTypes, EXAM_LABELS } from "@/lib/examMeta";
 import { useProvince } from "@/hooks/useProvince";
 import {
@@ -1352,14 +1353,16 @@ export default function Pricing() {
   const liveProductKeys = useMemo(() => new Set(liveQuestionCounts.keys()), [liveQuestionCounts]);
   // The study region governs visibility. The selected product governs currency.
   const offeredInContext = (key: string) => {
-    if (isUSPreparation) return key.startsWith("us-") || key.startsWith("wpi-");
+    if (isUSPreparation) {
+      const course = resolveCourseKey(key);
+      return course && usCatalogueProduct(course)?.key === key;
+    }
     if (selectedProvince === "NS") return isNovaScotiaCourseSupported(key);
     if (isWpi) return key.startsWith("wpi-");
     return !key.startsWith("wpi-") && !key.startsWith("us-");
   };
-  const relevantIndividualProducts = INDIVIDUAL(tr).filter(product =>
-    liveProductKeys.has(product.key) && offeredInContext(product.key)
-  );
+  const liveIndividualProducts = INDIVIDUAL(tr).filter(product => liveProductKeys.has(product.key));
+  const relevantIndividualProducts = liveIndividualProducts.filter(product => offeredInContext(product.key));
   const liveQuestionTotal = relevantIndividualProducts.reduce(
     (total, product) => total + (liveQuestionCounts.get(product.key) ?? 0),
     0,
@@ -1375,6 +1378,11 @@ export default function Pricing() {
   );
   const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedProductKey);
   const selectedIndividualKey = selectedIndividualProduct?.key ?? "";
+  // A bookmarked or cancelled Canadian pass must never select its US counterpart.
+  const canadianPassHref = isUSPreparation && !commercialAvailability.isLoading && !selectedIndividualProduct
+    && selectedProductKey.startsWith("wpi-") && liveIndividualProducts.some(product => product.key === selectedProductKey && product.available)
+    ? SITE_ORIGINS.CA + buildPricingHref(selectedProductKey, selectedProvince)
+    : undefined;
   const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
 
@@ -1739,6 +1747,11 @@ export default function Pricing() {
                     isUS={isUS}
                   />
                 </div>
+              ) : canadianPassHref ? (
+                <p>
+                  {tr("For US preparation, choose a course above.", "Pour les examens américains, choisissez un cours ci-dessus.")}{" "}
+                  <a href={canadianPassHref} style={{ color: "#1757B8", textDecoration: "underline" }}>{tr("View this WPI pass on our Canadian site", "Voir ce cours WPI sur notre site canadien")}</a>
+                </p>
               ) : (
                 <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>
                   {commercialAvailability.isLoading ? tr("Checking the verified question banks available for purchase…", "Vérification des banques de questions validées offertes à l’achat…") : commercialAvailability.isError ? tr("We could not check course availability. Please reload to retry.", "Impossible de vérifier la disponibilité des cours. Veuillez recharger la page pour réessayer.") : pricingSelection.requestedProductKey ? tr("Your requested course is not currently open for purchase. Choose another course explicitly or join the course launch list.", "Le cours demandé n’est actuellement pas offert à l’achat. Sélectionnez vous-même un autre cours ou inscrivez-vous à la liste de lancement du cours.") : tr("Pick an available course above to see one clear price and your checkout option.", "Choisissez un cours disponible ci-dessus pour voir un prix unique clairement indiqué et votre option de paiement.")}
