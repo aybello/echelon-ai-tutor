@@ -299,16 +299,15 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/career",
     title: "Water Operator Career Map | Echelon Institute",
     description:
-      "Explore the Canadian water and wastewater operator career path — from OIT to Class 4 supervisor — with 2025 OCWA salary data by province.",
+      "Compare water and wastewater operator certification requirements, Job Bank wages and employer pay examples across five Canadian provinces.",
     h1: "Water Operator Career Map",
     changefreq: "monthly",
     priority: "0.7",
     bodyHtml: `
-      <h2>From OIT to Class 4 Supervisor</h2>
-      <p>The Echelon career map shows how Canadian water and wastewater operator roles progress from Operator-in-Training through Class 1–4 certification and into senior operator and supervisor positions, with typical experience and cross-training requirements.</p>
-      <h2>Real 2025 Salary Data</h2>
-      <p>Salary ranges are drawn from published OCWA operator classifications and provincial job postings, not generic industry surveys.</p>
-      <p><a href="${SITE_URL}/blog/water-operator-salary-canada-by-province-2026">Read the full salary guide by province</a>.</p>
+      <h2>Operator certification</h2>
+      <p>Review education and experience requirements in Ontario, British Columbia, Alberta, Saskatchewan and Manitoba. Ontario’s Water Quality Analyst certificate has a separate path.</p>
+      <h2>Treatment plant operator wages</h2>
+      <p>Compare provincial and regional pay for water and waste treatment plant operators across all certification levels. The November 2026 <a href="https://open.canada.ca/data/en/dataset/adad580f-76b0-4502-bd05-20c125de9116">Job Bank wage release</a> covers 2024–25. <a href="${SITE_URL}/jobs">Browse operator jobs</a> to check individual employer rates.</p>
     `,
   },
   {
