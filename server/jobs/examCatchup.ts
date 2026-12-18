@@ -8,11 +8,13 @@ import { resolveCourseKey } from "../../shared/courseRegistry";
 import {
   EXAM_FOLLOWUP_INTERVALS, EXAM_FOLLOWUP_MAX_DAYS_AFTER, normalizeExamDateKey, parseReminderHistory,
 } from "../examDateRecords";
-import { examFollowupWorkKeys } from "../examFollowupLedger";
+import { examEmailWorkKey, examFollowupWorkKeys } from "../examFollowupLedger";
 import type { Database } from "../stripe/eventLedger";
 import { deliverOnce, workKey } from "./durableWork";
 import { renderExamCatchupEmail } from "./examCatchupEmail";
 import { deliverCurrentExamReminder } from "./examReminders";
+import { normalizeEmail, resolveEntitlementsByEmail } from "../_core/access";
+import { canReceiveEmailOtp } from "../auth/emailOtpEligibility";
 
 const normalize = (email: string) => email.trim().toLowerCase();
 const courseFor = (key: string) => resolveCourseKey(key.trim().toLowerCase());
@@ -81,7 +83,9 @@ export function chooseExamCatchups(
 type Candidate = ReturnType<typeof chooseExamCatchups>[number];
 
 /** Read-only. The private list is an upper bound, never permission to contact someone. */
-export async function readExamCatchups(db: Database, asOf: Date, addresses?: string[]) {
+export async function readExamCatchups(
+  db: Database, asOf: Date, addresses?: string[], ownedAttemptKeys: ReadonlySet<string> = new Set(),
+) {
   const { from } = examCatchupWindow(asOf);
   if (addresses?.length === 0) return [];
   const allowed = addresses && new Set(addresses.map(normalize));
@@ -118,9 +122,17 @@ export async function readExamCatchups(db: Database, asOf: Date, addresses?: str
   for (let i = 0; i < keys.length; i += 500) {
     const receipts = await db.select({ key: scheduledWork.workKey }).from(scheduledWork)
       .where(inArray(scheduledWork.workKey, keys.slice(i, i + 500)));
-    for (const receipt of receipts) excluded.attempted.add(receipt.key);
+    for (const receipt of receipts) {
+      if (!ownedAttemptKeys.has(receipt.key)) excluded.attempted.add(receipt.key);
+    }
   }
-  return chooseExamCatchups(rows, asOf, excluded);
+  const eligible: Candidate[] = [];
+  for (const candidate of chooseExamCatchups(rows, asOf, excluded)) {
+    const email = normalizeEmail(candidate.email);
+    const entitlements = await resolveEntitlementsByEmail(email);
+    if (await canReceiveEmailOtp(db, email, entitlements)) eligible.push(candidate);
+  }
+  return eligible;
 }
 
 export function examCatchupDigest(candidates: Candidate[]) {
@@ -128,6 +140,8 @@ export function examCatchupDigest(candidates: Candidate[]) {
     [email, row.id, course.courseKey, row.examDate.toISOString(), message]);
   return createHash("sha256").update(JSON.stringify(messages)).digest("hex");
 }
+
+class CatchupChangedError extends Error {}
 
 /** Only used by the explicitly approved manual command. Never registered with cron. */
 export async function deliverReviewedExamCatchups(
@@ -142,11 +156,27 @@ export async function deliverReviewedExamCatchups(
     const [{ row, email, message }] = current;
     // A cross-course lock protects one mailbox. The inner date-specific receipt
     // also participates in the normal report and handles concurrent daily jobs.
-    await deliverOnce(db, campaignKey(email), async () => {
-      const delivered = await deliverCurrentExamReminder(db, row, [...EXAM_FOLLOWUP_INTERVALS],
-        () => send(email, message));
-      if (delivered) sent++;
-    });
+    try {
+      await deliverOnce(db, campaignKey(email), async () => {
+        const delivered = await deliverCurrentExamReminder(db, row, [...EXAM_FOLLOWUP_INTERVALS], async () => {
+          // Ignore only this invocation's two claims, not other prior/uncertain attempts.
+          // Recheck suppressions, results, bookings and real OTP admission after claim awaits.
+          const ownedKeys = new Set([campaignKey(email), examEmailWorkKey(
+            row.email, row.productKey, row.examDate, Math.min(...EXAM_FOLLOWUP_INTERVALS),
+          )]);
+          const final = await readExamCatchups(db, new Date(), [email], ownedKeys);
+          if (final.length !== 1 || examCatchupDigest(final) !== examCatchupDigest([approved])) {
+            // Throw instead of returning: cancellation must not complete an email receipt
+            // or acknowledge reminder history. Keep conservative attempt records.
+            throw new CatchupChangedError("Follow-up eligibility changed before delivery");
+          }
+          return send(email, message);
+        });
+        if (delivered) sent++;
+      });
+    } catch (error) {
+      if (!(error instanceof CatchupChangedError)) throw error;
+    }
   }
   return { sent, skipped: reviewed.length - sent };
 }

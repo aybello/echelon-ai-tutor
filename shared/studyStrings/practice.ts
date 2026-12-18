@@ -10,6 +10,13 @@ import type { Phrase } from "./types";
 
 export const PRACTICE_STRINGS = {
   // Session header
+  "practice.questionNumber": { en: "Question {current}", fr: "Question nº {current}" },
+  "practice.answerLetter": { en: "Correct answer · {letter}", fr: "Bonne réponse · {letter}" },
+  "practice.completedScore": { en: "{correct} of {total} correct", fr: "{correct} bonnes réponses sur {total}" },
+  "practice.unanswered": { en: "Unanswered · {count}", fr: "Sans réponse · {count}" },
+  "practice.missedCount": { en: "Missed or unanswered · {count}", fr: "Erreurs ou sans réponse · {count}" },
+  "practice.focusOn": { en: "Review next", fr: "À revoir" },
+  "practice.feedback": { en: "Share feedback", fr: "Donner mon avis" },
   "practice.playGames": { en: "🎮 Play games", fr: "🎮 Jouer aux jeux" },
   "practice.sessionAria": { en: "Practice session", fr: "Séance de pratique" },
   "practice.statCorrect": { en: "correct", fr: "bonnes réponses" },

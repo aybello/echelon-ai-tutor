@@ -55,7 +55,7 @@ beforeAll(async () => {
           if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
             // The locale catalogue is pure and has no runtime dependency, so the
             // real one runs here and this test checks the real English wording.
-            "@/lib/studyLocale", "@shared/studyLocale"].includes(args.path)) return;
+            "@/lib/studyLocale", "@shared/studyLocale", "@/lib/practiceOptionText"].includes(args.path)) return;
           return { path: args.path, namespace: "mock" };
         });
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {
@@ -113,7 +113,7 @@ beforeAll(async () => {
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
   });
   script = result.outputFiles[0].text;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, ...(process.env.UI_TEST_CHROMIUM_PATH ? { executablePath: process.env.UI_TEST_CHROMIUM_PATH } : {}) });
 }, 30000);
 
 afterAll(async () => { await browser?.close(); });

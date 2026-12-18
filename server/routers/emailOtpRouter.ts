@@ -21,11 +21,11 @@ import { recordLearnerSignIn } from "../learnerSignIn";
 
 import crypto from "crypto";
 import { TRPCError } from "@trpc/server";
-import { and, desc, eq, gt, inArray, isNull } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { emailOtpCodes, recruitmentAssignments } from "../../drizzle/schema";
+import { emailOtpCodes } from "../../drizzle/schema";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { normalizeEmail } from "../_core/access";
 import { issueSubscriptionToken } from "../_core/subscriptionToken";
@@ -37,6 +37,7 @@ import { sendOtpEmail } from "../email";
 import { trackEvent } from "../analytics";  // server/analytics.ts
 import { hasRecoverableTeamBilling } from "../teams/billingIdentity";
 import { verifyAndConsumeOtp } from "../auth/atomicVerification";
+import { canReceiveEmailOtp } from "../auth/emailOtpEligibility";
 
 const OTP_EXPIRY_MINUTES = 10;
 
@@ -66,16 +67,7 @@ export const emailOtpRouter = router({
       // Billing identity survives paid-content expiry, but grants no learner access.
       const entitlements = await resolveEntitlementsByEmail(email);
       const db = await getDb();
-      const [applicantInvitation] = db
-        ? await db.select({ id: recruitmentAssignments.id }).from(recruitmentAssignments).where(and(
-          eq(recruitmentAssignments.candidateEmail, email),
-          eq(recruitmentAssignments.accessKind, "applicant"),
-          inArray(recruitmentAssignments.status, ["invited", "active"]),
-          gt(recruitmentAssignments.expiresAtMs, Date.now()),
-          input.assignmentId ? eq(recruitmentAssignments.id, input.assignmentId) : undefined,
-        )).orderBy(desc(recruitmentAssignments.createdAtMs), desc(recruitmentAssignments.id)).limit(1)
-        : [];
-      if (!entitlements.hasAnyAccess && !entitlements.isManager && !applicantInvitation && !(await hasRecoverableTeamBilling(email))) {
+      if (!(await canReceiveEmailOtp(db, email, entitlements, input.assignmentId))) {
         console.log(`[OTP] No entitlements for ${email.replace(/(^.{3}).+@/, "$1***@")}`);
         return { sent: true };
       }

@@ -32,8 +32,10 @@ ASSETS = ROOT / "dist/public"
 class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.output = tempfile.TemporaryDirectory()
+        # A cold page loads the complete built app through Python route handlers.
+        # Keep actions and assertions short, but allow time for that initial load.
         self.audit = module.Audit(SimpleNamespace(base_url=ORIGIN, output_dir=self.output.name,
-            timeout_ms=1200, route_timeout_seconds=10, journey_timeout_seconds=15))
+            timeout_ms=5000, route_timeout_seconds=10, journey_timeout_seconds=15))
         self.playwright = await async_playwright().start()
         # This suite verifies offline transport and native site navigation.
         # Use Chromium's genuine unsupported-WebGL mode, not a mocked canvas;
@@ -119,6 +121,7 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
         page = await context.new_page()
         self.audit._request_dispositions[page] = dispositions
         page.set_default_timeout(1200)
+        page.set_default_navigation_timeout(self.audit.args.timeout_ms)
         self.calls[page] = []
         return page
 
@@ -318,7 +321,9 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
           function showExplanation() {
             const explanation = document.createElement('div');
             explanation.className = 'practice-explanation';
-            explanation.innerHTML = '<p>Incorrect</p><p class="practice-explanation-content">Multiply by sixty minutes and check the volume units.</p>';
+            explanation.setAttribute('role', 'region');
+            explanation.setAttribute('aria-labelledby', 'practice-result');
+            explanation.innerHTML = '<p id="practice-result">Incorrect</p><p class="practice-explanation-content">Multiply by sixty minutes and check the volume units.</p>';
             document.body.append(explanation);
             const next = document.createElement('button'); next.textContent = 'Next Question';
             next.onclick = () => {

@@ -497,6 +497,8 @@ test.describe("paid practice paging and saved review", () => {
       if (i === 49) {
         await expect(page.getByText("Session Complete!", { exact: true })).toBeVisible();
         const feedback = page.getByRole("dialog", { name: "Share your experience", exact: true });
+        await expect(feedback).toHaveCount(0);
+        await page.getByRole("button", { name: "Share feedback", exact: true }).click();
         await expect(feedback).toBeVisible();
         await feedback.getByRole("button", { name: "Not now", exact: true }).click();
         await expect(feedback).toHaveCount(0);
