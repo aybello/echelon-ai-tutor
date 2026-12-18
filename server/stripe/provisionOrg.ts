@@ -21,6 +21,7 @@ export interface ProvisionOrgInput {
   stripeEventId: string;
   eventType: string;
   stripeSubscriptionId: string;
+  termMonths?: 6 | 12;
   stripeCustomerId: string | null;
   orgName: string;
   managerEmail: string;
@@ -98,7 +99,7 @@ export async function provisionOrgFromWebhook(
             stripeCustomerId: input.stripeCustomerId,
             termStart: input.currentPeriodStart,
             termEnd: input.currentPeriodEnd,
-            billingType: "stripe",
+            billingType: input.termMonths === 6 ? "stripe-6m" : "stripe",
             status: input.status,
           });
 
@@ -120,6 +121,7 @@ export async function provisionOrgFromWebhook(
             tier: input.tier,
             seatsTotal: input.seats,
             managerEmail: input.managerEmail,
+            ...(input.termMonths === 6 ? { billingType: "stripe-6m" } : {}),
             stripeCustomerId: input.stripeCustomerId,
             termStart: input.currentPeriodStart,
             termEnd: input.currentPeriodEnd,
@@ -221,7 +223,7 @@ export async function provisionOrgFromWebhook(
         managerEmail: organization.managerEmail,
         orgName: organization.name,
         seats: organization.seatsTotal,
-        tierLabel: getOrganizationTierLabel(organization.tier, organization.province),
+        tierLabel: getOrganizationTierLabel(organization.tier, organization.province) + (input.termMonths === 6 ? " · renews every 6 months until cancelled" : ""),
         dashboardUrl: `${ENV.appBaseUrl}/account?next=/team`,
       });
 

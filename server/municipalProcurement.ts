@@ -31,11 +31,15 @@ const base = z.object({
 export const municipalRequestInput = z.discriminatedUnion("kind", [
   base.extend({
     kind: z.literal("quote"),
+    termMonths: z.union([z.literal(6), z.literal(12)]).default(12),
     tier: z.enum(["stream-water", "stream-wastewater", "stream-water-dist", "stream-wastewater-coll", "all-access"]),
     seats: z.number().int().min(5).max(500),
   }),
   base.extend({ kind: z.literal("pilot") }),
 ]).superRefine((input, ctx) => {
+  if (input.kind === "quote" && input.termMonths === 6 && input.tier !== "all-access") {
+    ctx.addIssue({ code: "custom", path: ["tier"], message: "Six-month subscriptions require All Streams." });
+  }
   if (input.callbackRequested !== Boolean(input.phone.replace(/\D/g, "").length >= 7)) {
     ctx.addIssue({ code: "custom", path: ["phone"], message: "To request a call, provide a valid phone number and select the callback permission. Otherwise leave the phone blank." });
   }
@@ -51,7 +55,8 @@ export const municipalProcurementRouter = router({
     // by admins, and durable even when email notifications fail.
     const isQuote = input.kind === "quote";
     const tier: TeamStreamTier | null = isQuote ? input.tier : null;
-    const totalCents = isQuote ? getTeamTotalPriceCents(input.region, input.tier, input.seats) : null;
+    const termMonths = isQuote ? input.termMonths : null;
+    const totalCents = isQuote ? getTeamTotalPriceCents(input.region, input.tier, input.seats, input.termMonths) : null;
     // Idempotency must cover the whole priced payload, not just the client
     // supplied key. Replaying one key with different seats or a different tier
     // would otherwise return the ORIGINAL receipt number while echoing the NEW
@@ -70,6 +75,7 @@ export const municipalProcurementRouter = router({
           tier,
           isQuote ? input.seats : null,
           totalCents,
+          ...(termMonths === 6 ? [termMonths] : []), // Keep existing annual and pilot retry keys stable.
           input.name,
           input.notes,
           input.phone,
@@ -85,8 +91,9 @@ export const municipalProcurementRouter = router({
       ? [
           "Request: municipal Teams price quotation and purchasing details",
           "Requested product: " + getTeamStreamLabel(input.region, input.tier),
-          "Named annual operator licences: " + input.seats,
-          "Server-calculated annual amount before tax (CAD): " + (totalCents! / 100).toFixed(2),
+          "Subscription term: " + termMonths + " months, recurring",
+          "Named operator licences: " + input.seats,
+          "Server-calculated amount per term before tax (CAD): " + (totalCents! / 100).toFixed(2),
           "Requested terms: formal quotation / PO acceptance / invoicing review",
         ].join("\n")
       : [
@@ -118,7 +125,9 @@ export const municipalProcurementRouter = router({
       region: input.region,
       tier,
       seats: isQuote ? input.seats : null,
-      annualTotalBeforeTaxCents: totalCents,
+      termMonths,
+      totalBeforeTaxCents: totalCents,
+      annualTotalBeforeTaxCents: termMonths === 12 ? totalCents : null,
       currency: "CAD" as const,
     };
   }),

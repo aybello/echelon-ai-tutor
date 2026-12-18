@@ -41,7 +41,12 @@
   position: absolute; content: ""; z-index: -1; inset: 72% 18% 13%;
   background: #25436f38; border-radius: 50%; transform: rotate(-11deg); filter: blur(12px);
 }
-.pump-preview__canvas, .pump-diagram { position: absolute; inset: 4% 0 6%; width: 100%; height: 90%; cursor: pointer; }
+.pump-preview__canvas, .pump-preview__poster, .pump-diagram { position: absolute; inset: 4% 0 6%; width: 100%; height: 90%; cursor: pointer; }
+/* The capture contains twice the camera field. Its centred 2x contain-fit uses
+   the same min(width / 8.15, height / 5.05) scale as the real responsive camera. */
+.pump-preview__poster { overflow: hidden; pointer-events: none; }
+.pump-preview__poster img { position: absolute; width: 200%; height: 200%; max-width: none; left: -50%; top: -50%; object-fit: contain; }
+.pump-preview__status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pump-diagram { padding: 28px; }
 .pump-diagram g[data-selected="true"] { fill: #21b9bb; stroke: #095762; }
 .pump-preview__loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #455c76; font-size: 14px; }
@@ -93,7 +98,7 @@
   .showcase-tabs svg { width: 16px; }
   .homepage-showcase .pump-preview__stage h2 { top: 13px; left: 14px; font-size: 14px; }
   .pump-preview__stage p { bottom: 7px; font-size: 12px; }
-  .pump-preview__canvas { inset: 9% 0 10%; height: 81%; }
+  .pump-preview__canvas, .pump-preview__poster { inset: 9% 0 10%; height: 81%; }
   .pump-preview__inspector, .tutor-example { padding: 14px 16px 7px; }
   .pump-preview__row { position: relative; display: block; }
   .pump-preview__row strong { display: block; padding-right: 96px; font-size: 18px; }

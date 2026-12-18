@@ -21,3 +21,12 @@ export function getSubscriptionPeriod(sub: any): {
     currentPeriodEnd:   endUnix   ? new Date(endUnix   * 1000) : null,
   };
 }
+
+/** Stripe moved subscription references under parent.subscription_details. */
+export function invoiceSubscriptionId(invoice: {
+  subscription?: string | { id: string } | null;
+  parent?: { subscription_details?: { subscription?: string | { id: string } | null } | null } | null;
+}): string | undefined {
+  const subscription = invoice.parent?.subscription_details?.subscription ?? invoice.subscription;
+  return typeof subscription === "string" ? subscription : subscription?.id;
+}

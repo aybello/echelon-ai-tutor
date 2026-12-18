@@ -8,7 +8,7 @@ vi.mock("./stripe", () => ({
   stripe: { prices: { list: (...args: unknown[]) => pricesList(...args), create: (...args: unknown[]) => pricesCreate(...args) } },
 }));
 
-const { buildGraduatedTiers, buildLookupKey, getOrCreateTeamAnnualPrice, resetTeamPriceCache } = await import("./teamGraduatedPrice");
+const { buildGraduatedTiers, buildLookupKey, getOrCreateTeamPrice, getOrCreateTeamAnnualPrice, resetTeamPriceCache } = await import("./teamGraduatedPrice");
 const { calculateGraduatedTotal, CATALOGUE_VERSION } = await import("../../shared/pricingCatalogue");
 const { getTeamBasePriceCents, getTeamTotalPriceCents } = await import("../../shared/teamPricing");
 
@@ -99,5 +99,23 @@ describe("annual price identity for custom US schedules", () => {
     const second = [{ min: 1, max: 9, rate: 0, label: "1-9" }, { min: 10, max: Infinity, rate: 0.2, label: "10+" }];
     expect(buildLookupKey("stream-water", 44900, CATALOGUE_VERSION, "usd", first)).not.toBe(buildLookupKey("stream-water", 44900, CATALOGUE_VERSION, "usd", second));
     expect(buildLookupKey("stream-water", 44900, CATALOGUE_VERSION, "usd")).not.toBe(base);
+  });
+});
+
+describe("six-month All Streams pricing", () => {
+  it("matches the quote at every valid seat count in each Canadian region", () => {
+    const tiers = buildGraduatedTiers(32_900);
+    for (const province of ["ontario", "western", "nova-scotia"] as const) {
+      expect(getTeamBasePriceCents(province, "all-access", 6)).toBe(32_900);
+      for (let seats = 5; seats <= 500; seats++) {
+        expect(getTeamTotalPriceCents(province, "all-access", seats, 6)).toBe(stripeGraduatedCharge(tiers, seats));
+      }
+    }
+  });
+
+  it("refuses a saved price with a different renewal interval", async () => {
+    resetTeamPriceCache();
+    pricesList.mockResolvedValue({ data: [{ id: "wrong", recurring: { interval: "year", interval_count: 1 } }] });
+    await expect(getOrCreateTeamPrice("all-access", 32_900, "cad", undefined, 6)).rejects.toThrow(/six-month/);
   });
 });

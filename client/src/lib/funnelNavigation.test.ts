@@ -156,12 +156,14 @@ describe("scoped UI/source wiring contracts", () => {
     expect(handler).not.toContain("mailto:");
     expect(source).toContain("Retry inquiry");
   });
-  it("retains the dashboard query and restricts the checkout change to individual cancellation", () => {
+  it("retains the dashboard query and the selected plan when returning from checkout", () => {
     const dashboard = readFileSync(new URL("../pages/StudentDashboard.tsx", import.meta.url), "utf8");
     const stripe = readFileSync(new URL("../../../server/routers/stripeRouter.ts", import.meta.url), "utf8");
     expect(dashboard).toContain("useSearch()");
     expect(dashboard).toContain("signInHref(dashboardDestination)");
     expect(stripe).toContain("individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl)");
-    expect(stripe).toContain("cancel_url: `${appBaseUrl}/teams`");
+    expect(stripe).toContain(
+      'cancel_url: `${appBaseUrl}/teams?plan=${input.termMonths === 6 ? "six-month" : "annual"}&seats=${input.seats}&tier=${input.tier}&region=${input.province}`'
+    );
   });
 });

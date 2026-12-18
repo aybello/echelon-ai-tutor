@@ -178,6 +178,14 @@ describe("manager product terms and existing server contracts", () => {
     const manager = source("./OrgDashboard.tsx");
     expect(manager.match(/overview\.allowedCourseKeys\.includes\(opt\.key\)/g)).toHaveLength(2);
   });
+  it("shows six-month billing to a manager with All Streams and Flex", () => {
+    state.overview = { ...state.overview, billingType: "stripe-6m" };
+    state.licences = [assigned()];
+    const html = renderManager();
+    expect(html).toContain("billed every 6 months");
+    expect(html).not.toContain("Annual access");
+    expect(html).toContain("Course Passes");
+  });
   it("removes annual assumptions for Flex-only organizations and retains mixed Annual plus Flex", () => {
     state.overview = { ...state.overview, tier: "course-pass", billingType: "course-pass", seatsTotal: 0, stripeSubscriptionId: null };
     state.licences = [assigned()];

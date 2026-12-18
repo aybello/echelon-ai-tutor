@@ -163,7 +163,7 @@ const teamProcedure = publicProcedure
 /** Dashboard/reporting eligibility must never authorize Annual learner writes. */
 function requireCurrentAnnualTerm(org: { status: string; termEnd: Date | null }) {
   if (!["active", "past_due"].includes(org.status) || !org.termEnd || org.termEnd <= new Date()) {
-    throw new TRPCError({ code: "FORBIDDEN", message: "The Annual contract term has ended or is inactive. Renew before assigning or changing Annual learner access." });
+    throw new TRPCError({ code: "FORBIDDEN", message: "The team contract has ended or is inactive. Renew before assigning or changing learner access." });
   }
 }
 
@@ -431,7 +431,7 @@ async function consumeOrReuseAnnualLicence(
     throw new TRPCError({
       code: "BAD_REQUEST",
       message:
-        `Annual operator licence limit reached. ` +
+        `Operator licence limit reached. ` +
         `${used} of ${org.seatsTotal} licences have already been used this term.`,
     });
   }

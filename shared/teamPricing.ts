@@ -1,11 +1,12 @@
 /**
- * Echelon Teams annual pricing.
+ * Echelon Teams subscription pricing.
  *
- * This module is the annual-plan pricing source used by the public calculator,
+ * This module is the subscription pricing source used by the public calculator,
  * Stripe Checkout, and organization provisioning. It deliberately separates
- * annual Teams access from the shorter Teams Flex Course Pass product.
+ * stream subscriptions from the Teams Flex Course Pass product.
  *
  * National pricing:
+ * - All streams: CA$329 per named operator every six months
  * - One stream: CA$449 per named operator, per year
  * - All streams: CA$549 per named operator, per year
  *
@@ -15,6 +16,8 @@
  */
 
 import {
+  TEAMS_SIX_MONTH_ALL_ACCESS_CENTS,
+  TEAMS_ALL_ACCESS_PRICE_CENTS,
   VOLUME_BANDS,
   calculateGraduatedTotal,
   getMarginalUnitPrice,
@@ -116,7 +119,7 @@ const NATIONAL_TEAM_BASE_PRICE: Record<TeamStreamTier, number> = {
   "stream-wastewater": 44900,
   "stream-water-dist": 44900,
   "stream-wastewater-coll": 44900,
-  "all-access": 54900,
+  "all-access": TEAMS_ALL_ACCESS_PRICE_CENTS,
 };
 
 /**
@@ -204,7 +207,17 @@ export function getTeamVolumeTier(seats: number): TeamVolumeTier {
   return tier;
 }
 
-export function getTeamBasePriceCents(region: TeamRegion, tier: TeamStreamTier): number {
+export type TeamTermMonths = 6 | 12;
+
+export function supportsTeamTerm(region: TeamRegion, tier: TeamStreamTier, termMonths: TeamTermMonths): boolean {
+  return termMonths === 12 || (termMonths === 6 && isCanadianTeamRegion(region) && tier === "all-access");
+}
+
+export function getTeamBasePriceCents(region: TeamRegion, tier: TeamStreamTier, termMonths: TeamTermMonths = 12): number {
+  if (!supportsTeamTerm(region, tier, termMonths)) {
+    throw new RangeError("Six-month team subscriptions require All Streams in Canada.");
+  }
+  if (termMonths === 6) return TEAMS_SIX_MONTH_ALL_ACCESS_CENTS;
   return TEAM_BASE_PRICE[region][tier];
 }
 
@@ -212,36 +225,40 @@ export function getTeamTotalPriceCents(
   region: TeamRegion,
   tier: TeamStreamTier,
   seats: number,
+  termMonths: TeamTermMonths = 12,
 ): number {
   getTeamVolumeTier(seats);
-  return calculateGraduatedTotal(getTeamBasePriceCents(region, tier), seats, teamBandsForRegion(region)).totalCents;
+  return calculateGraduatedTotal(getTeamBasePriceCents(region, tier, termMonths), seats, teamBandsForRegion(region)).totalCents;
 }
 
 export function getTeamEffectiveSeatPriceCents(
   region: TeamRegion,
   tier: TeamStreamTier,
   seats: number,
+  termMonths: TeamTermMonths = 12,
 ): number {
-  if (seats <= 0) return getTeamBasePriceCents(region, tier);
-  return Math.round(getTeamTotalPriceCents(region, tier, seats) / seats);
+  if (seats <= 0) return getTeamBasePriceCents(region, tier, termMonths);
+  return Math.round(getTeamTotalPriceCents(region, tier, seats, termMonths) / seats);
 }
 
 export function getTeamMarginalSeatPriceCents(
   region: TeamRegion,
   tier: TeamStreamTier,
   seats: number,
+  termMonths: TeamTermMonths = 12,
 ): number {
-  return getMarginalUnitPrice(getTeamBasePriceCents(region, tier), seats, teamBandsForRegion(region));
+  return getMarginalUnitPrice(getTeamBasePriceCents(region, tier, termMonths), seats, teamBandsForRegion(region));
 }
 
 export function getTeamEffectiveDiscountPct(
   region: TeamRegion,
   tier: TeamStreamTier,
   seats: number,
+  termMonths: TeamTermMonths = 12,
 ): number {
-  const listTotal = getTeamBasePriceCents(region, tier) * seats;
+  const listTotal = getTeamBasePriceCents(region, tier, termMonths) * seats;
   if (listTotal <= 0) return 0;
-  const actual = getTeamTotalPriceCents(region, tier, seats);
+  const actual = getTeamTotalPriceCents(region, tier, seats, termMonths);
   return Math.round(((listTotal - actual) / listTotal) * 1000) / 10;
 }
 
@@ -249,8 +266,9 @@ export function getTeamSavingsCents(
   region: TeamRegion,
   tier: TeamStreamTier,
   seats: number,
+  termMonths: TeamTermMonths = 12,
 ): number {
-  return getTeamBasePriceCents(region, tier) * seats - getTeamTotalPriceCents(region, tier, seats);
+  return getTeamBasePriceCents(region, tier, termMonths) * seats - getTeamTotalPriceCents(region, tier, seats, termMonths);
 }
 
 /** @deprecated Use getTeamEffectiveSeatPriceCents or getTeamMarginalSeatPriceCents. */
