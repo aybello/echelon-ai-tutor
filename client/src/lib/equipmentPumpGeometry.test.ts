@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from "three";
 import { createPumpVoluteGeometry, PUMP_DISCHARGE } from "./equipmentPumpGeometry";
@@ -46,5 +47,24 @@ describe("Pump volute discharge penetration", () => {
     const geometry = createPumpVoluteGeometry();
     expect(Array.from(geometry.getAttribute("position").array).every(Number.isFinite)).toBe(true);
     geometry.dispose();
+  });
+  it("avoids repeating the same boundary solve for every vertex without changing the mesh", () => {
+    const cosine = Math.cos;
+    let cosineCalls = 0;
+    Math.cos = angle => { cosineCalls++; return cosine(angle); };
+    let geometry: ReturnType<typeof createPumpVoluteGeometry> | undefined;
+    try {
+      geometry = createPumpVoluteGeometry();
+      const hash = (array: ArrayBufferView) => createHash("sha256")
+        .update(Buffer.from(array.buffer, array.byteOffset, array.byteLength)).digest("hex");
+      // Frozen from the real pre-optimization mesh, not from another generator.
+      expect(geometry.getAttribute("position").count).toBe(54612);
+      expect(hash(geometry.getAttribute("position").array)).toBe("642fe3337f3952a47357245e0320a452f2d26d072b628c36498e092770050ae5");
+      expect(hash(geometry.getAttribute("normal").array)).toBe("787b5bd096cb0723d49ab5be8c87e0402e7f773185ddc33339287bd992183390");
+      expect(cosineCalls).toBeLessThan(60000);
+    } finally {
+      Math.cos = cosine;
+      geometry?.dispose();
+    }
   });
 });
