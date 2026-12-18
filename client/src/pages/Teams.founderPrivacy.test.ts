@@ -8,7 +8,7 @@ describe("Teams page privacy", () => {
     const teams = readFileSync(join(process.cwd(), "client/src/pages/Teams.tsx"), "utf8");
     expect(teams).not.toMatch(/teams-founder-band|Built by a founder who has done this before/i);
     expect(teams).not.toMatch(/AfroPuppyYoga|Ayoola Bello/i);
-    expect(teams).toContain("Choose the right team product");
+    expect(teams).toContain("Choose a plan for your crew");
     expect(teams).toContain('import TrustedOrganizations from "@/components/TrustedOrganizations"');
     expect(teams).toContain("<TrustedOrganizations />");
     expect(teams).not.toContain("teams-customer-proof-names");
