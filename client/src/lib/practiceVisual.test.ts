@@ -49,6 +49,7 @@ describe("optional visual explanations", () => {
       answer: "200 minutes",
     });
     expect(practiceVisual(demo, 0)).toBeNull();
+    expect(practiceVisual(demo, 2)).toBeNull();
     for (const change of [
       { isCalc: false },
       { options: ["200 h"] },

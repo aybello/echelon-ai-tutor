@@ -46,8 +46,8 @@ export function practiceVisual(
 ): PracticeVisual | null {
   if (item.isCalc !== true && item.isCalc !== "yes") return null;
   const stem = item.question?.trim().replace(/\s+/g, " ");
-  const answer = item.options?.[correctIndex]
-    ?.trim()
+  const answer = (item.options?.[correctIndex] ?? "")
+    .trim()
     .replace(/^[A-D][.)]\s+/, "");
   if (!stem || !answer || stem.length > 720 || answer.length > 100) return null;
   const basin = usBasin(stem, answer);
