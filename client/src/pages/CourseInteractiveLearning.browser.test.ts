@@ -46,6 +46,7 @@ beforeAll(async () => {
               const subscribe = f => { listeners.add(f); return () => listeners.delete(f); };
               const snapshot = () => window.__route;
               export const useRoute = () => { const route=useSyncExternalStore(subscribe,snapshot); return [true,{courseKey:route.course}]; };
+              export const useLocation = () => ['/courses/' + useSyncExternalStore(subscribe,snapshot).course + '/interactive', () => {}];
               export const useSearch = () => useSyncExternalStore(subscribe,snapshot).search;
               export const Link = ({href,children,...props}) => React.createElement('a',{href,...props},children);
             `,
