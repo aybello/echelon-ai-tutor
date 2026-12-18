@@ -408,7 +408,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon offers two team models for utilities, municipalities, training organizations, and Indigenous water authorities. Both include named-operator accounts, a shared manager dashboard, progress reporting, and volume discounts.</p>
 
       <h3>Teams Flex</h3>
-      <p>Each named operator gets 6 months of access to one course from activation. Teams Flex is a one-time purchase with no five-seat minimum and starts at ${formatCad(TEAM_FLEX_FROM_CENTS)} per operator for Ontario OIT. It is best for a specific upcoming exam or a cohort studying different certifications.</p>
+      <p>Each named operator gets 6 months of access to one released certification course from activation. Teams Flex is a one-time purchase with no five-seat minimum and starts at ${formatCad(TEAM_FLEX_FROM_CENTS)} per operator for Ontario OIT. It is best for a specific upcoming exam or a cohort studying different certifications.</p>
 
       <h3>Teams Annual</h3>
       <p>Give each named operator one annual stream plan from CA$449 per year, or All Streams for ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} per operator per year. Annual plans require at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and are best for ongoing workforce development. <a href="${SITE_URL}/teams">Review Echelon Teams</a> or contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>.</p>
