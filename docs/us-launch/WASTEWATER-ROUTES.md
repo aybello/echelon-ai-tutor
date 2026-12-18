@@ -1,12 +1,12 @@
 # US wastewater catalogue routes
 
-On 18 December 2026 the catalogue code returned at least one course for **63 of 100 state and stream combinations**. Twelve states had no listing for either stream. Each cell counts once, even when several courses appear.
+On 18 December 2026 the catalogue code returned at least one course for **65 of 100 state and stream combinations**. Eleven states had no listing for either stream. Each cell counts once, even when several courses appear.
 
 | Stream | Match | Practice only | Not listed |
 | --- | ---: | ---: | ---: |
-| Treatment | 9 | 27 | 14 |
-| Collection | 8 | 19 | 23 |
-| **Total** | **17** | **46** | **37** |
+| Treatment | 10 | 27 | 13 |
+| Collection | 9 | 19 | 22 |
+| **Total** | **19** | **46** | **35** |
 
 - **Match** means at least one course has a confirmed program or class match. Other grades may still lack a course.
 - **Practice only** means the catalogue lists independent practice without a confirmed match.
@@ -17,7 +17,8 @@ The [routing code](../../shared/usExamRouting.ts) determines these results. Befo
 ## Gaps to check
 
 - **New York** has a [staged treatment bank](../../content/us-banks-v2/ny-wastewater-treatment/BUILD-NOTES.md). The [eight treatment grades](https://nywea.org/operator-certification/certification/) and [four voluntary collection grades](https://nywea.org/operator-certification/voluntary-collections/) have no confirmed shared course mappings.
-- **Nevada** uses standardized exams in both streams. **Indiana** uses them for voluntary collection. The [state records](../../shared/usExamResearch.ts) still lack evidence linking each local grade to a specific WPI class.
+- **Nevada** has seven grade-specific routes. [NWEA](https://www.nvwea.org/needtoknow) links treatment Grades II–IV and voluntary collection Grades 1–4 to the corresponding standardized ABC classes. These are 2017 guides reprinted in April 2023. Confirm the exam edition. Treatment Grade I, Restricted status and upgrade pathways remain unmapped.
+- **Indiana** uses standardized exams for voluntary collection. [IWEA](https://indianawea.org/collections-certification/) lists Classes CS-I through CS-IV. Its public materials do not yet establish a WPI class and edition for each grade. See the [state records](../../shared/usExamResearch.ts).
 - **Michigan** has defined collection classes C1–C4. [EGLE](https://www.michigan.gov/egle/about/organization/water-resources/wastewater/operator-certification/municipal/collection-system-rtb-certs) anticipates initial classifications and exams in mid to late 2028 at the earliest. This timeline covers state exams only. Voluntary credentials remain unverified.
 
 ## State directory
@@ -51,7 +52,7 @@ The [routing code](../../shared/usExamRouting.ts) determines these results. Befo
 | Missouri (MO) | Practice only | Practice only |
 | Montana (MT) | Match | Not listed |
 | Nebraska (NE) | Practice only | Not listed |
-| Nevada (NV) | Not listed | Not listed |
+| Nevada (NV) | Match | Match |
 | New Hampshire (NH) | Not listed | Practice only |
 | New Jersey (NJ) | Not listed | Not listed |
 | New Mexico (NM) | Practice only | Practice only |

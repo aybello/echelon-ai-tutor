@@ -75,6 +75,22 @@ describe("source-backed US exam routing", () => {
       hasSharedCourse: false,
     });
   });
+  it.each([
+    ["indiana", "wastewater-collection", "class-unconfirmed"],
+    ["new-york", "wastewater-treatment", "scope-unconfirmed"],
+    ["new-york", "wastewater-collection", "scope-unconfirmed"],
+    ["michigan", "wastewater-collection", "exam-not-offered"],
+  ] as const)("explains the missing course in %s %s without implying a state-specific exam", (slug, stream, kind) => {
+    const state = getStateBySlug(slug)!;
+    const record = state.programs.find(p => p.stream === stream)!;
+    const coverage = getUSProgramCoverage(record);
+    expect(coverage).toMatchObject({ kind, hasSharedCourse: false });
+    expect(coverage.label).not.toContain("State-specific");
+    expect(usCatalogueCourses(state, stream)).toEqual([]);
+  });
+  it("does not describe an exam as confirmed without a citation", () => {
+    expect(getUSProgramCoverage(program({ sources: [] })).kind).toBe("scope-unconfirmed");
+  });
   it("keeps actual local grade differences and specialist exclusions intact", () => {
     const montana = getStateBySlug("montana")!;
     expect(matchedUSCourses(montana,"water-treatment").map(item=>item.classLevel)).toEqual([1,2,3]);

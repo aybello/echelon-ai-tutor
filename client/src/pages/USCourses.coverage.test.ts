@@ -160,3 +160,16 @@ describe("Course availability by state and stream", () => {
     expect(requested).toContain('data-us-purchase="us-class1-water"');
   });
 });
+
+it("shows the Nevada edition caveat and rejects unverified treatment Grade I", () => {
+  const treatment = renderCourses("state=NV&stream=wastewater-treatment&usProduct=wpi-class1-wastewater");
+  expect(treatment).toContain("Grades II–IV");
+  expect(treatment).toContain("Confirm your exam edition");
+  expect(treatment).toContain("https://www.nvwea.org/needtoknow");
+  expect(treatment).not.toContain('data-selected-course=');
+  expect(treatment).not.toContain('data-us-purchase="wpi-class1-wastewater"');
+  const collection = renderCourses("state=NV&stream=wastewater-collection&usProduct=wpi-class1-water-coll");
+  expect(collection).toContain("collection certification is voluntary");
+  expect(collection).toContain('data-selected-course="wpi-class1-water-coll"');
+  expect(renderCourses("state=NV&stream=water-treatment")).not.toContain("nvwea.org");
+});

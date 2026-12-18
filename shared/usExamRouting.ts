@@ -50,7 +50,8 @@ export interface USStateConfig {
  * A coverage label is scoped to one state program and its cited evidence.
  * It is deliberately not a promise about every credential in a state.
  */
-export type USProgramCoverageKind = "wpi-direct" | "state-with-wpi-component" | "state-specific";
+export type USProgramCoverageKind = "wpi-direct" | "state-with-wpi-component" | "state-specific"
+  | "class-unconfirmed" | "scope-unconfirmed" | "exam-not-offered";
 export interface USProgramCoverage {
   kind: USProgramCoverageKind;
   label: string;
@@ -108,6 +109,30 @@ export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): U
       label: "State program + WPI component",
       note: "Only the listed standardized WPI classes are linked. State-specific or specialist credentials remain separate.",
       hasSharedCourse: true,
+    };
+  }
+  if (program.examSystem === "not-offered") {
+    return {
+      kind: "exam-not-offered",
+      label: "Exam currently unavailable",
+      note: "Check with the authority for the latest exam dates and requirements for your role.",
+      hasSharedCourse: false,
+    };
+  }
+  if (program.examSystem === "wpi-standardized" && program.sources.length) {
+    return {
+      kind: "class-unconfirmed",
+      label: "WPI exam confirmed, class match pending",
+      note: "The program uses a standardized exam. Confirm the WPI class for your local grade before choosing a course.",
+      hasSharedCourse: false,
+    };
+  }
+  if (["unverified", "mixed", "wpi-standardized"].includes(program.examSystem)) {
+    return {
+      kind: "scope-unconfirmed",
+      label: "Exam scope unconfirmed",
+      note: "Check the exam outline for your grade with the authority. We have no verified shared class match for this stream.",
+      hasSharedCourse: false,
     };
   }
   return {
@@ -225,6 +250,5 @@ export function usProgramLabel(evidence: USProgramEvidence, now?: Date): string 
   if (coverage.kind === "wpi-direct") return "WPI Direct";
   if (coverage.kind === "state-with-wpi-component") return "State program + WPI component";
   if ((program.directCourseKeys ?? []).length > 0) return "State-specific preparation available";
-  if (program.examSystem === "not-offered") return "Separate certification not identified";
   return coverage.label;
 }

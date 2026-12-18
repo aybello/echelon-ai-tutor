@@ -40,3 +40,22 @@ it("only attaches grade labels to verified WPI classes, including at the Missour
   expect(usLocalExamLabel(US_STATE_CONFIGS.MO, course, before)).toBeUndefined();
   expect(usLocalExamLabel(US_STATE_CONFIGS.MO, course, after)).toBe("Distribution System 1");
 });
+
+it("links only the Nevada wastewater grades with an NWEA guide naming the ABC class", () => {
+  const state = US_STATE_CONFIGS.NV;
+  for (const stream of ["wastewater-treatment", "wastewater-collection"] as const) {
+    const treatment = stream === "wastewater-treatment";
+    const evidence = state.programs.find(p => p.stream === stream)!;
+    const courses = matchedUSCourses(state, stream);
+    expect(courses.map(c => c.classLevel)).toEqual(treatment ? [2, 3, 4] : [1, 2, 3, 4]);
+    for (const course of courses) {
+      const level = course.classLevel;
+      const roman = ["", "I", "II", "III", "IV"][level];
+      expect(usCourseChoiceLabel(state, course)).toBe(`Grade ${treatment ? roman : level} · WPI Class ${roman}`);
+      const source = evidence.sources.find(s => s.title.includes(`Grade ${level} - Need to Know`));
+      expect(source?.url).toMatch(/^https:\/\/www\.nvwea\.org\/_files\/.+\.pdf$/);
+      expect(source?.evidence).toContain(`Standardized Wastewater ${treatment ? "Treatment" : "Collection"} Operator Class ${roman} exam`);
+    }
+  }
+  expect(usLocalExamLabel(state, getCourseByKey("wpi-class1-wastewater"))).toBeUndefined();
+});

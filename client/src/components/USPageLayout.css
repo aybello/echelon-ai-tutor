@@ -101,8 +101,9 @@
 .us-page .us-coverage-note { padding: 12px 16px; border-inline-start-width: 4px; border-radius: 8px; }
 .us-page :is(.us-coverage-state-with-wpi-component, [data-program-coverage='state-with-wpi-component']),
 .us-page .us-coverage-state-with-wpi-component ~ .us-coverage-note { --status-bg: #FFF5E5; --status-ink: #784400; --status-line: #E9C895; }
-.us-page :is(.us-coverage-state-specific, [data-program-coverage='state-specific']),
-.us-page .us-coverage-state-specific ~ .us-coverage-note { --status-bg: #F2F4F6; --status-ink: #414C59; --status-line: #CDD5DE; }
+.us-page :is(.us-coverage-state-specific, .us-coverage-scope-unconfirmed, .us-coverage-class-unconfirmed, .us-coverage-exam-not-offered),
+.us-page :is(.us-coverage-state-specific, .us-coverage-scope-unconfirmed, .us-coverage-class-unconfirmed, .us-coverage-exam-not-offered) ~ .us-coverage-note,
+.us-page :is([data-program-coverage='state-specific'], [data-program-coverage='scope-unconfirmed'], [data-program-coverage='class-unconfirmed'], [data-program-coverage='exam-not-offered']) { --status-bg: #F2F4F6; --status-ink: #414C59; --status-line: #CDD5DE; }
 .us-page .us-program [data-independent-practice], .us-page .us-program details { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--us-line); }
 .us-page .us-program ul { margin: 8px 0; padding-inline-start: 24px; list-style: disc; }
 .us-page .us-program a:not(.us-action) { display: inline-block; max-width: 100%; min-height: 44px; padding-block: 10px; color: var(--us-blue); font-weight: 650; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }

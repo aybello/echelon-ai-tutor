@@ -153,6 +153,15 @@ describe("US public index copy", () => {
     const alabama = stateBody("alabama");
     const alaska = stateBody("alaska");
     const california = stateBody("california");
+    expect(stateBody("michigan")).toContain("Exam currently unavailable");
+    expect(stateBody("michigan")).not.toContain("Separate certification not identified");
+    expect(stateBody("new-york")).toContain("Exam scope unconfirmed");
+    expect(stateBody("indiana")).toContain("WPI exam confirmed, class match pending");
+    const nevada = stateBody("nevada");
+    expect(nevada).toContain("NWEA grade-specific study guides");
+    expect(nevada).toContain("The guides were reprinted in 2023");
+    expect(nevada).toContain("Grade II</strong> · WPI Class II Wastewater Treatment");
+    expect(nevada).not.toContain("WPI Class I Wastewater Treatment");
     expect(alabama).toContain("WPI Direct.");
     expect(alabama).toContain("The cited state record confirms the listed WPI class matches for this stream.");
     expect(alaska).toContain("State program + WPI component.");

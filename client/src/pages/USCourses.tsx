@@ -51,7 +51,7 @@ export default function USCourses() {
   }));
   const directPrograms = coveragePrograms.filter(item => item.coverage.kind === "wpi-direct");
   const mixedPrograms = coveragePrograms.filter(item => item.coverage.kind === "state-with-wpi-component");
-  const unavailablePrograms = coveragePrograms.filter(item => item.coverage.kind === "state-specific");
+  const withoutSharedCourses = coveragePrograms.filter(item => !item.coverage.hasSharedCourse);
   usePageMeta({ title: "US Operator Exam Courses | Echelon Institute", description: "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation for other streams and class levels." });
   const select = (key: "state" | "stream" | "usProduct" | "grade", value: string) => {
     const next = new URLSearchParams(search);
@@ -95,6 +95,14 @@ export default function USCourses() {
           <h2 id="us-prices-title">Course prices and access</h2>
           {!choices.length && <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>}
           {choices.length > 0 && <p>Try 15 questions free. Each pass covers one course for 12 months. Prices are in US dollars (US$) or Canadian dollars (CA$). Applicable taxes appear at checkout.</p>}
+          {state?.code === "NV" && !invalidFilter && statePrograms.some(program => program.stream.startsWith("wastewater-")) &&
+            <p className="us-coverage-note">
+              {stream?.key === "wastewater-collection"
+                ? "Nevada collection certification is voluntary. Grades 1–4 have study guides."
+                : "Nevada treatment Grades II–IV have study guides. Treatment Grade I and Restricted status have no confirmed class match here."}
+              {" "}The wastewater guides were reprinted in 2023. Confirm your exam edition with{" "}
+              <a className="us-text-link" href="https://www.nvwea.org/needtoknow" target="_blank" rel="noopener noreferrer">NWEA</a>.
+            </p>}
           {invalidState ? <div className="us-empty" role="status">That state is not recognized. Choose a state from the list.</div>
             : invalidStream ? <div className="us-empty" role="status">That certification stream is not recognized. Choose a stream from the list.</div>
             : availableStreams.length > 0 && state && stream ? <div className="us-empty">
@@ -135,7 +143,7 @@ export default function USCourses() {
         <details data-state-coverage="source-backed">
           <summary><strong>{state.name}: source-backed course routes</strong></summary>
           <p>Confirmed shared WPI matches and separately registered state-specific practice are shown above when available. Other credentials need separate preparation.</p>
-          <ul className="us-coverage-summary"><li><strong>WPI Direct:</strong> {directPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State program + WPI component:</strong> {mixedPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State-specific / no shared course:</strong> {unavailablePrograms.length} {stream ? "selected stream" : "stream(s)"}</li></ul>
+          <ul className="us-coverage-summary"><li><strong>WPI Direct:</strong> {directPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>State program + WPI component:</strong> {mixedPrograms.length} {stream ? "selected stream" : "stream(s)"}</li><li><strong>No shared class match:</strong> {withoutSharedCourses.length} {stream ? "selected stream" : "stream(s)"}</li></ul>
           {coveragePrograms.map(({ program, streamLabel, coverage }) => <p key={program.stream} className="us-coverage-note" data-program-coverage={coverage.kind}><strong>{streamLabel} · {coverage.label}.</strong> {coverage.note}</p>)}
         </details>
         <Link href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}${grade ? `&grade=${grade}` : ""}`} className="us-action us-action-secondary">View {state.name} exam details</Link>
