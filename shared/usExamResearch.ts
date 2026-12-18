@@ -1,5 +1,5 @@
 import type { USStateResearch } from "./usExamRouting";
-/** Official program evidence retrieved through October 11, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
+/** Program evidence from October 11, 2026 with targeted updates through December 18, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
 export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "AL",
@@ -39,6 +39,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Water Grade II", "2": "Water Grade III"},
         "verifiedSharedLevels": [
           1,
           2
@@ -73,6 +74,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Water Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -106,6 +108,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Wastewater Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -139,6 +142,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Grade I (C) / Wastewater 1C"},
         "verifiedSharedLevels": [
           1
         ]
@@ -182,6 +186,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -208,6 +213,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -239,6 +245,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -265,6 +272,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -310,6 +318,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -341,6 +350,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -372,6 +382,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -403,6 +414,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -453,6 +465,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -481,6 +494,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -785,6 +799,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "WTP Class I", "2": "WTP Class II", "3": "WTP Class III", "4": "WTP Class IV"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -811,6 +826,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Small Water System Operator", "2": "DS Class I", "3": "DS Class II", "4": "DS Class III"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -1130,6 +1146,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class III", "3": "Class II", "4": "Class I"},
         "verifiedSharedLevels": [
           1,
           3,
@@ -1160,6 +1177,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Water Distribution System Operator"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1193,6 +1211,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Biological Class III"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1221,6 +1240,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Wastewater Collection System Operator"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1261,6 +1281,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "WTPO Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1284,6 +1305,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "DSO Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1378,6 +1400,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1406,6 +1429,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1646,9 +1670,14 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "note": "The current IWEA portal explicitly verifies standardized ABC Testing/WPI collection exams, unlike the other streams. The linked program document identifies this as voluntary IWEA certification, not IDEM treatment certification. Local Classes I–IV are established, but the opened sources do not explicitly match each local grade to a named WPI exam class; shared-level routing remains unverified.",
         "sources": [
           {
-            "evidence": "‘The Collection System exam is standardized test provided by ABC Testing, a WPI service.’ Lists Class I/II and Class III/IV application categories and 2026 exam dates, and directly links WPI standardized collection exam materials.",
+            "evidence": "‘The Collection System exam is standardized test provided by ABC Testing, a WPI service.’ Lists Class I/II and Class III/IV application categories and links WPI standardized collection exam materials.",
             "title": "Collection Systems Exam Portal",
             "url": "https://indianawea.org/collections-exams-portal-2/"
+          },
+          {
+            "title": "IWEA collection certification application",
+            "url": "https://indianawea.org/collections-certification/",
+            "evidence": "The application lists CS-I, CS-II, CS-III and CS-IV. It does not identify a specific WPI class or exam edition for each Indiana class."
           },
           {
             "evidence": "Calls the program ‘voluntary’; says ‘ABC provides the standardized testing materials’ and IWEA administers the program within Indiana. Names Classes I, II, III and IV and requires the appropriate certification examination.",
@@ -2162,6 +2191,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2185,6 +2215,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2293,6 +2324,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "D1 (Class 1)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2383,6 +2415,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1 (T1)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2406,6 +2439,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1 (D1)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2769,6 +2803,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [1]
       },
       {
@@ -2842,7 +2877,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "water-treatment",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's official crosswalk maps Drinking Water D to WPI Water Treatment Class I, so the Class I course is linked. Other Missouri drinking water grades are not yet mapped here."}
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's official crosswalk maps Drinking Water D to WPI Water Treatment Class I, so the Class I course is linked. Other Missouri drinking water grades are not yet mapped here.", "localLabelsByWpiClass": {"1": "Drinking Water D"}}
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
@@ -2864,7 +2899,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "water-distribution",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [2], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR maps Distribution System 1 to WPI Water Distribution Class II (not Class I), so the Class II course is linked. Other Missouri distribution levels are not yet mapped here."}
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [2], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR maps Distribution System 1 to WPI Water Distribution Class II (not Class I), so the Class II course is linked. Other Missouri distribution levels are not yet mapped here.", "localLabelsByWpiClass": {"2": "Distribution System 1"}}
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
@@ -2881,7 +2916,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "wastewater-treatment",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1, 2, 3, 4], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's table maps Wastewater D, C, B and A to WPI Wastewater Treatment Classes 1, 2, 3 and 4, so those courses are linked."}
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1, 2, 3, 4], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's table maps Wastewater D, C, B and A to WPI Wastewater Treatment Classes 1, 2, 3 and 4, so those courses are linked.", "localLabelsByWpiClass": {"1": "Wastewater D", "2": "Wastewater C", "3": "Wastewater B", "4": "Wastewater A"}}
       },
       {
         "authorityName": "Missouri Water Environment Association (MWEA), Collection Systems Committee  -  voluntary certification",
@@ -2946,6 +2981,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class 3B", "2": "Class 2B", "3": "Class 1B"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -2976,6 +3012,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class 3A", "2": "Class 2A", "3": "Class 1A"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -3011,6 +3048,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"2": "Municipal Class 1C"},
         "verifiedSharedLevels": [
           2
         ]
@@ -3151,12 +3189,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "dedicatedCourseNeeds": [],
     "limits": [
       "Assessment targets October 3, 2026 using eight official/state-designated source opens. Pages were retrieved October 4, 2026; no archived October 3 snapshot was established.",
-      "No unique Nevada or customized ABC exam syllabus was verified, so no dedicated unique-exam course is asserted. Drinking-water exam identity and grade-to-class mappings require authoritative confirmation before shared-course routing.",
+      "No unique Nevada or customized ABC exam syllabus was verified, so no dedicated unique-exam course is asserted. The drinking water evidence covers only Grade 1 in each stream.",
       "NDEP identifies drinking-water program rules as NRS 445A.875–445A.880 and NAC 445A.617–445A.652, and wastewater-treatment rules as NAC 445A.287–445A.292; this does not prove a separately tested Nevada-regulations module.",
       "NWEA's policy page says its full policy/procedures manual is unavailable while being updated for new regulations. The opened written-exam policy adds logistics, not class correspondence.",
       "Generic WPI links, delivery arrangements, reciprocity provisions and search snippets were not used as proof of standardized exam use. No operator records were accessed.",
       "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate.",
-      "December 17, 2026 recheck: NDEP's wastewater page, NWEA's FAQ, certification portal and WPI/ABC exam page confirm standardized ABC exam forms for treatment and collection, but none states which WPI class each Nevada grade takes. Shared levels stay empty."
+      "On December 18, 2026, the NWEA grade links identified seven standardized ABC classes. The guides were reprinted in April 2023. Confirm the current exam edition with NWEA. No treatment Grade I or Restricted match was established."
     ],
     "name": "Nevada",
     "streams": [
@@ -3179,6 +3217,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3202,6 +3241,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3211,7 +3251,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://ndep.nv.gov/water/operator-certification/wastewater",
         "examSystem": "wpi-standardized",
         "localLevels": "Wastewater Treatment Plant Operator Grade I, Grade II, Grade III, Grade IV; Restricted certification is a Grade I pathway, not an additional grade.",
-        "note": "Mandatory state certification. NDEP explicitly requires standardized examinations for Grades I–IV, and its designated administrator explicitly identifies standardized Wastewater Treatment Plant Operator exam forms developed through ABC. This supports the standardized exam family, but the opened sources do not explicitly map Nevada Grades I–IV to WPI Classes I–IV; shared-level routing therefore remains unverified.",
+        "note": "Treatment certification is mandatory. NWEA links Grades II, III and IV to standardized ABC treatment Classes II, III and IV. There is no verified match here for Grade I or Restricted status. The guides were reprinted in 2023. Check the current exam edition with NWEA.",
         "sources": [
           {
             "evidence": "NDEP's Bureau of Water Pollution Control administers the program; NWEA operates it under contract. Its functions include ‘Administer standardized examinations for certification Grades I through IV.’ Wastewater treatment operator certification is mandatory.",
@@ -3222,17 +3262,38 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "‘Each standardized exam form for Wastewater Treatment Plant Operator and Collection System Operator’ includes unscored pre-test items allowing ABC to evaluate new questions. The FAQ describes Nevada's participation in future standardized exams and Restricted certification after passing a Grade I exam without all eligibility requirements.",
             "title": "NWEA  -  FAQ Applications",
             "url": "https://www.nvwea.org/faq-applications"
+          },
+          {
+            "title": "NWEA grade-specific study guides",
+            "url": "https://www.nvwea.org/needtoknow",
+            "evidence": "NWEA labels the linked treatment guides by local Grade 2, 3 or 4. No Grade 1 treatment guide is listed."
+          },
+          {
+            "title": "NWEA Wastewater Operator Grade 2 - Need to Know",
+            "url": "https://www.nvwea.org/_files/ugd/317995_2ca89eedc61d417d9f56fc9098c67f44.pdf",
+            "evidence": "The grade link opens the ABC Standardized Wastewater Treatment Operator Class II exam criteria, reprinted April 2023."
+          },
+          {
+            "title": "NWEA Wastewater Operator Grade 3 - Need to Know",
+            "url": "https://www.nvwea.org/_files/ugd/317995_095051ca7f324c319b9c1a85dda31151.pdf",
+            "evidence": "The grade link opens the ABC Standardized Wastewater Treatment Operator Class III exam criteria, reprinted April 2023."
+          },
+          {
+            "title": "NWEA Wastewater Operator Grade 4 - Need to Know",
+            "url": "https://www.nvwea.org/_files/ugd/317995_3045551ecb1a4b008df1f09c27572331.pdf",
+            "evidence": "The grade link opens the ABC Standardized Wastewater Treatment Operator Class IV exam criteria, reprinted April 2023."
           }
         ],
         "stream": "wastewater-treatment",
-        "verifiedSharedLevels": []
+        "localLabelsByWpiClass": {"2": "Grade II", "3": "Grade III", "4": "Grade IV"},
+        "verifiedSharedLevels": [2, 3, 4]
       },
       {
         "authorityName": "Nevada Water Environment Association (NWEA), Board of Certification  -  voluntary certification program",
         "authorityUrl": "https://www.nvwea.org/certificationportal",
         "examSystem": "wpi-standardized",
         "localLevels": "Collection System Operator Grade 1, Grade 2, Grade 3, Grade 4; Collection System Operator Restricted status and Upgrade to Grade 1 pathway.",
-        "note": "Voluntary NWEA certification, not NDEP's mandatory wastewater-treatment credential. NWEA explicitly includes Collection System Operator in its standardized ABC exam explanation. Its portal lists Grades 1–4, but the opened sources do not explicitly establish each local grade's correspondence to a WPI class, so no shared levels are verified.",
+        "note": "Collection system certification is voluntary. NWEA links collection Grades 1 through 4 to standardized ABC collection Classes I through IV respectively. Restricted status and upgrades are separate. The guides were reprinted in 2023. Check the current exam edition with NWEA.",
         "sources": [
           {
             "evidence": "NDEP distinguishes mandatory Wastewater Treatment Plant Operator certification from voluntary programs offered by the NWEA Board of Certification, including ‘Collection System Operators.’",
@@ -3248,10 +3309,36 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "The portal lists Collection System Operator Grade 1, Grade 2, Grade 3, Grade 4, Restricted, and Upgrade to Grade 1. Collection applications and renewals moved to Certemy beginning April 2024, separately from wastewater treatment.",
             "title": "NWEA  -  The Certification Process…Online",
             "url": "https://www.nvwea.org/certificationportal"
+          },
+          {
+            "title": "NWEA grade-specific study guides",
+            "url": "https://www.nvwea.org/needtoknow",
+            "evidence": "NWEA labels four collection system operator guides by local Grade 1, 2, 3 or 4."
+          },
+          {
+            "title": "NWEA Collection Systems Operator Grade 1 - Need to Know",
+            "url": "https://www.nvwea.org/_files/ugd/317995_c12f46ff97c64f6782aaf0bcc664f6d9.pdf",
+            "evidence": "The grade link opens the ABC Standardized Wastewater Collection Operator Class I exam criteria, reprinted April 2023."
+          },
+          {
+            "title": "NWEA Collection Systems Operator Grade 2 - Need to Know",
+            "url": "https://www.nvwea.org/_files/ugd/317995_b64ecf4247be4a1ba4cb4425d6b5fc8c.pdf",
+            "evidence": "The grade link opens the ABC Standardized Wastewater Collection Operator Class II exam criteria, reprinted April 2023."
+          },
+          {
+            "title": "NWEA Collection Systems Operator Grade 3 - Need to Know",
+            "url": "https://www.nvwea.org/_files/ugd/317995_25831709c2064ff8972b03f11e3b38c8.pdf",
+            "evidence": "The grade link opens the ABC Standardized Wastewater Collection Operator Class III exam criteria, reprinted April 2023."
+          },
+          {
+            "title": "NWEA Collection Systems Operator Grade 4 - Need to Know",
+            "url": "https://www.nvwea.org/_files/ugd/317995_b13adfd85d2b419684ed5f4d1ca9dd1c.pdf",
+            "evidence": "The grade link opens the ABC Standardized Wastewater Collection Operator Class IV exam criteria, reprinted April 2023."
           }
         ],
         "stream": "wastewater-collection",
-        "verifiedSharedLevels": []
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
+        "verifiedSharedLevels": [1, 2, 3, 4]
       }
     ]
   },
@@ -3395,6 +3482,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "T-1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3418,6 +3506,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "W-1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3954,6 +4043,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Water Supply Class I", "2": "Water Supply Class II", "3": "Water Supply Class III"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -4186,6 +4276,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4209,6 +4300,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4242,6 +4334,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [1]
       },
       {
@@ -4273,6 +4366,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [1]
       }
     ]
@@ -4436,6 +4530,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1 (1T)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4459,6 +4554,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1 (1D)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4556,6 +4652,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class D", "4": "Class A"},
         "verifiedSharedLevels": [
           1,
           4
@@ -4585,6 +4682,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class D", "4": "Class A"},
         "verifiedSharedLevels": [
           1,
           4
@@ -4614,6 +4712,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Biological Class D", "4": "Biological Class A"},
         "verifiedSharedLevels": [
           1,
           4
@@ -4633,6 +4732,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Voluntary WEASC Level D", "2": "Voluntary WEASC Level C", "3": "Voluntary WEASC Level B", "4": "Voluntary WEASC Level A"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -4679,6 +4779,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4702,6 +4803,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4790,6 +4892,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4813,6 +4916,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4867,6 +4971,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"2": "Grade II"},
         "verifiedSharedLevels": [
           2
         ]
@@ -5228,6 +5333,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class 4", "2": "Class 3", "3": "Class 2", "4": "Class 1"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5285,6 +5391,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Class 4", "2": "Class 3", "3": "Class 2", "4": "Class 1"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5348,6 +5455,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "WTPO 1", "2": "WTPO 2", "3": "WTPO 3", "4": "WTPO 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5379,6 +5487,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "WDM 1", "2": "WDM 2", "3": "WDM 3", "4": "WDM 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5689,6 +5798,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -5712,6 +5822,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]

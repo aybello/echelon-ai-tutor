@@ -5,6 +5,7 @@ import { ECHELON_LOGO_URL, usMarketingCatalogueHref } from "./SiteNav";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
 import SiteHomeLink from "./SiteHomeLink";
 import "./USPageLayout.css";
+import "./USCourseCatalogue.css";
 
 const SECTIONS = [
   ["US overview", "/us"],
@@ -18,7 +19,9 @@ export default function USPageLayout({ children }: { children: ReactNode }) {
   const search = useSearch();
   const path = location.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   const coursesHref = usMarketingCatalogueHref(path, search) ?? "/us/courses";
-  const resourcesHref = `/us/resources${regionalDiscoverySearch(path, search)}`;
+  const context = regionalDiscoverySearch(path, search);
+  const resourcesHref = `/us/resources${context}`;
+  const statesHref = `/us/states${context}`;
   const employer = isEmployerPath(path);
   const home = siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? "/" : "/us";
   const sections = employer ? [["Team training", "/us/teams"], ["Manager sign-in", "/team/login"]] : SECTIONS;
@@ -29,7 +32,7 @@ export default function USPageLayout({ children }: { children: ReactNode }) {
   return <div className="us-page">
     <LandingNav currentPath={path} />
     <nav className="us-subnav" aria-label={employer ? "US team navigation" : "US course navigation"}><div className="us-main">
-      {sections.map(([label, href]) => <Link key={href} href={href === "/us/resources" ? resourcesHref : href === "/us/courses" ? coursesHref : href === "/us" ? home : href} aria-current={
+      {sections.map(([label, href]) => <Link key={href} href={href === "/us/resources" ? resourcesHref : href === "/us/states" ? statesHref : href === "/us/courses" ? coursesHref : href === "/us" ? home : href} aria-current={
         path === href || (href === "/us" && path === "/") ? "page" : href === "/us/states" && path.startsWith("/us/states/") ? "location" : undefined
       }>{label}</Link>)}
     </div></nav>

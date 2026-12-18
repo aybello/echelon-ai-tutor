@@ -30,6 +30,7 @@ vi.mock("@/components/CheckoutContactModal", () => ({ default: () => null }));
 vi.mock("@/components/NotifyModal", () => ({ default: () => null }));
 
 import SiteNav from "@/components/SiteNav";
+import { otpSuccessDestination, sanitizeAccountNext } from "@/pages/accountAccess";
 import CourseFinder from "@/components/CourseFinder";
 import PurchaseGate from "@/components/PurchaseGate";
 import Pricing from "@/pages/Pricing";
@@ -127,14 +128,17 @@ describe("rendered funnel navigation", () => {
     (window.location as any).search = "?province=ON";
     const ontario = selectedPricingArea();
     expect(ontario).not.toContain('value="us-class1-water"');
-    // The US context adds the dedicated courses and keeps the shared WPI ones
-    // that US learners could already buy.
+    // A dedicated US pass replaces only the same WPI stream and class.
     state.search = "province=BC&country=US&state=WA";
     (window.location as any).search = "?province=BC&country=US&state=WA";
     const us = selectedPricingArea();
     expect(us).toContain('value="us-class1-water"');
     expect(us).toContain('value="us-class1-water-dist"');
-    expect(us).toContain('value="wpi-class1-water"');
+    expect(us).not.toContain('value="wpi-class1-water"');
+    expect(us).not.toContain('value="wpi-class1-water-dist"');
+    for (const key of ["wpi-class2-water", "wpi-class2-water-dist", "wpi-class1-wastewater", "wpi-class1-water-coll"]) {
+      expect(us).toContain(`value="${key}"`);
+    }
   });
 
   it("keeps a requested course unselected while loading or unavailable, never choosing an unrelated offer", () => {
@@ -145,6 +149,18 @@ describe("rendered funnel navigation", () => {
     const html = selectedPricingArea();
     expect(html).toContain("Your requested course is not currently open for purchase");
     expect(html).not.toContain("Get OIT Pass");
+  });
+
+  it("returns a signed-out buyer to the selected US course price after email verification", () => {
+    state.path = "/us/courses";
+    state.search = "state=TX&stream=water-distribution&usProduct=us-texas-class-d-water&token=synthetic";
+    window.location.hash = "#course-prices";
+    const html = render(SiteNav, { currentPath: state.path });
+    const href = html.match(/href="(\/account\?next=[^"]+)"/)?.[1];
+    expect(href).toBeTruthy();
+    const next = new URL(href!, "https://echelon.example.test").searchParams.get("next")!;
+    expect(otpSuccessDestination(sanitizeAccountNext(next), false))
+      .toBe("/us/courses?state=TX&stream=water-distribution&usProduct=us-texas-class-d-water#course-prices");
   });
 
   it("renders safe sign-in and dashboard destinations from the current course", () => {

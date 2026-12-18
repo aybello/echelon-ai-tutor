@@ -1,11 +1,12 @@
-import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
+import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
+import { marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { getReleasedUSProduct } from "./usCommercialRelease";
-import { getStateByCode, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, getStateByCode, selectedUSCatalogueCourse, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 
 export const FUNNEL_PROVINCES = ["ON", "BC", "AB", "SK", "MB", "NS"] as const;
@@ -38,10 +39,11 @@ function productProvince(productKey: string, province?: string | null): FunnelPr
  * the selection can never fall through to a different one.
  */
 export function usCoursePassHref(productKey: string, search = ""): string | null {
-  if (!getReleasedUSProduct(productKey)) return null;
+  if (!getReleasedUSProduct(productKey) || hasNovaScotiaProvince(new URLSearchParams(search))) return null;
   const course = resolveCourseKey(productKey);
   if (!course?.isActive) return null;
-  const stream = course.track;
+  const stream = combinedUSWaterPracticeScope(productKey) && new URLSearchParams(search).get("stream") === "water-distribution"
+    ? "water-distribution" : course.track;
   const lists = (state?: USStateConfig) => usCatalogueCourses(state, stream).some(item => item.courseKey === productKey);
   const browsing = getStateByCode(readUSStudyContext(search).state?.code);
   const own = getStateByCode(statePracticeBank(productKey)?.stateCode);
@@ -63,7 +65,7 @@ export function readPricingSelection(search: string) {
   const key = params.get("product") ?? "";
   // /pricing has no Quebec tab. Do not select a Quebec product in another province.
   const product = quebecBank(key) ? undefined : getActiveIndividualProductByKey(key);
-  const explicitProvince = funnelProvince(params.get("province"));
+  const explicitProvince = hasNovaScotiaProvince(params) ? "NS" : funnelProvince(params.get("province"));
   const province = explicitProvince ?? (product ? productProvince(product.key) : params.get("tab") === "western" || readUSStudyContext(search).isUS ? "BC" : "ON");
   // A dedicated US course is only compatible with an explicit US context, so a
   // Canadian selection can never resolve to one. Canadian courses keep their
@@ -81,6 +83,8 @@ export function availablePricingSelection(search: string, liveKeys?: ReadonlySet
 }
 
 export function buildPricingHref(productKey?: string | null, province?: string | null, search = ""): string {
+  // An explicit picker change can leave NS. Otherwise keep the page scope.
+  if (!funnelProvince(province) && hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
   if (productKey && quebecBank(productKey)) {
     return "/quebec#qc-certificats";
   }
@@ -88,18 +92,31 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   // return the course's quiz path, which left a learner who tapped "Unlock all
   // questions" or "Pricing" on the quiz they were already taking.
   if (productKey && getReleasedUSProduct(productKey)) {
+    if (funnelProvince(province) === "NS" || hasNovaScotiaProvince(new URLSearchParams(search))) return "/pricing?province=NS";
     return usCoursePassHref(productKey, search) ?? "/us/courses#course-prices";
   }
   const product = getActiveIndividualProductByKey(productKey ?? "");
   const params = new URLSearchParams();
   if (product && (funnelProvince(province) !== "NS" || isNovaScotiaCourseSupported(product.key))) params.set("product", product.key);
   params.set("province", product ? productProvince(product.key, province) : funnelProvince(province) ?? "ON");
-  return withUSStudyContext(`/pricing?${params}`, product?.key, search);
+  // Preserve explicit Nova Scotia scope, even when a US site or link supplies
+  // a country hint. Unsupported courses must leave that picker unselected.
+  if (funnelProvince(province) === "NS") return `/pricing?${params}`;
+  // A direct link to a dedicated US pass has no query string to inherit.
+  // Without country=US the pricing selector rejects the course as Canadian.
+  const context = product?.key.startsWith("us-") && !readUSStudyContext(search).isUS ? "country=US" : search;
+  return withUSStudyContext(`/pricing?${params}`, product?.key, context);
 }
 
 export function courseProvinceHref(path: string, productKey: string, province?: string | null, search = ""): string {
   if (quebecBank(productKey)) return path;
+  if (hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
   if (funnelProvince(province) === "NS" && !isNovaScotiaCourseSupported(productKey)) return buildPricingHref(undefined, "NS");
+  if (getReleasedUSProduct(productKey)) {
+    const { state } = readUSStudyContext(search);
+    const matches = !state || statePracticeBank(productKey)?.stateCode === state.code;
+    return withUSStudyContext(path, productKey, matches ? search : "country=US");
+  }
   if (!getActiveIndividualProductByKey(productKey)) return path;
   const url = new URL(path, "https://echelon.invalid");
   url.searchParams.set("province", productProvince(productKey, province));
@@ -111,15 +128,26 @@ export function individualCheckoutCancelPath(productKey: string, referrer: strin
   if (quebecBank(productKey)) return resolveCourseKey(productKey)!.quizPath;
   let province: FunnelProvince | undefined;
   let studySearch = "";
+  let usSite = false;
   try {
+    const app = new URL(appBaseUrl);
+    usSite = siteForHostname(app.hostname)?.region === "US";
     if (referrer) {
       const url = new URL(referrer);
-      if (url.origin === new URL(appBaseUrl).origin) {
-        province = funnelProvince(url.searchParams.get("province"));
+      if (url.origin === app.origin) {
+        usSite = marketingRegion(app.hostname, url.pathname) === "US";
+        province = hasNovaScotiaProvince(url.searchParams) ? "NS" : funnelProvince(url.searchParams.get("province"));
         studySearch = url.search;
       }
     }
   } catch { /* No valid referrer: use the product's jurisdiction, never another product. */ }
+  // Some browsers omit Referer. A shared WPI buyer on our US site should
+  // still return to the same US price card, without guessing a state.
+  if (usSite && !province && !readUSStudyContext(studySearch).isUS) {
+    const context = new URLSearchParams(studySearch);
+    if (!context.has("country")) context.set("country", "US");
+    studySearch = context.toString();
+  }
   return buildPricingHref(productKey, province, studySearch);
 }
 
@@ -130,6 +158,25 @@ export function safeCurrentDestination(destination: string): string {
   try { url = new URL(destination, "https://echelon.invalid"); } catch { return "/dashboard"; }
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || /\/(?:api|account|login|logout|auth|magic|token|invite|preview|purchase-success|unsubscribe)(?:\/|$)/i.test(url.pathname)) return "/dashboard";
   const params = new URLSearchParams();
+  // The state picker also works without country=US. Rebuild the selection from
+  // the same catalogue as the destination page, never an arbitrary product ID.
+  if (url.pathname === "/us/courses" || url.pathname === "/us/courses/") {
+    const query = url.searchParams;
+    if (hasNovaScotiaProvince(query)) return "/pricing?province=NS";
+    const state = getStateByCode(query.get("state"));
+    const stream = US_STREAMS.find(item => item.key === query.get("stream"))?.key;
+    if (query.get("country") === "US") params.set("country", "US");
+    if (state) params.set("state", state.code);
+    if (stream) params.set("stream", stream);
+    const validFilters = (!query.has("state") || state !== undefined) && (!query.has("stream") || stream !== undefined);
+    const product = query.get("usProduct");
+    if (product && validFilters && ["state", "stream", "usProduct"].every(key => query.getAll(key).length <= 1)) {
+      const selected = selectedUSCatalogueCourse(usCatalogueCourses(state, stream), product);
+      if (selected) params.set("usProduct", selected.courseKey);
+    }
+    const hash = url.hash === "#course-prices" || url.hash === "#courses" ? url.hash : "";
+    return `${url.pathname}${params.size ? `?${params}` : ""}${hash}`;
+  }
   for (const key of ["course", "product", "province", "mode", "tab", "track", "panel"] as const) {
     const value = url.searchParams.get(key);
     if (!value || !/^[a-zA-Z0-9-]+$/.test(value)) continue;
@@ -139,7 +186,9 @@ export function safeCurrentDestination(destination: string): string {
     if (key === "panel" && !["notes", "tutor"].includes(value)) continue;
     params.set(key, value);
   }
-  if (url.searchParams.get("country") === "US") {
+  if (hasNovaScotiaProvince(url.searchParams)) {
+    params.set("province", "NS");
+  } else if (url.searchParams.get("country") === "US") {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);

@@ -31,15 +31,17 @@ deduped against the existing set, and cue-balanced. This matches the US activati
 model, which pins the entire bank file by hash rather than tracking per-item deltas.
 The live 250-question bank under `content/us-banks/` is left untouched.
 
-## How each build was produced and validated
+## Edit and verify a staged bank
 
-1. Append new rows to `source/conceptual.txt` / `source/calculations.txt` in the
-   live `content/us-banks/<bankKey>/`, matching the bank's module and difficulty mix.
-2. Bump `config.json` to `count: 500`, `calcCount: 150`.
-3. `node scripts/us-bank.mjs build <bankKey>` then `check <bankKey>` — this recomputes
-   every calculation, balances answer positions, and runs the answer-cue guards.
-4. Copy the validated directory here, then `git checkout` the live directory back to
-   its pinned 250 state.
+Run the builder with `--staged` from the repository root. It reads the configuration and both source files here and writes generated files to the same bank directory. It does not import questions or update the activation snapshot.
+
+```sh
+node scripts/us-bank.mjs lint ny-wastewater-treatment --staged
+node scripts/us-bank.mjs build ny-wastewater-treatment --staged
+node scripts/us-bank.mjs check ny-wastewater-treatment --staged
+```
+
+Use `check` alone to verify a build without writing files. Omission of `--staged` selects the original `content/us-banks/` tree. Keep pinned files unchanged.
 
 ## Path to activation (future, owner-authorized — not done here)
 

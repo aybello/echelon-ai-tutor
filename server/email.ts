@@ -18,10 +18,11 @@ export interface PurchaseConfirmationPayload {
   email: string;
   productName: string;
   productKey: string;
-  // Existing purchase rows use the historic `amountCAD` column. New Individual
-  // Exam Passes are CAD-only, while old queued receipts can carry USD safely.
+  // The historic amountCAD field holds the paid cents in paymentCurrency.
   amountCAD: number; // in cents
   paymentCurrency?: "cad" | "usd";
+  /** Shared WPI passes use the validated checkout site for return links. */
+  checkoutSite?: "US";
   quizPath: string;  // e.g. "/class1-ww"
   mockPath: string;  // e.g. "/class1-ww-mock"
   accessExpiresAt: Date | string | null;

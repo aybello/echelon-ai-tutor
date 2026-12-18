@@ -1,12 +1,33 @@
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "./courseRegistry";
 import { ALL_PRODUCTS } from "./products";
+import { US_COMMERCIAL_RELEASE_KEYS } from "./usCommercialRelease";
+import { readTutorStudyLocale } from "./usStudyContext";
 import { isNovaScotiaCheckoutAllowed, isNovaScotiaCourseSupported, isNovaScotiaCourseSurface, isNovaScotiaPathSupported, NOVA_SCOTIA_PREPARATION_NOTE } from "./novaScotiaPreparation";
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, funnelProvince, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination } from "./funnelNavigation";
 
 describe("Nova Scotia individual-course context", () => {
   const supported = getAllCourses().filter(course => isNovaScotiaCourseSupported(course.courseKey));
   const live = new Set(ALL_PRODUCTS.map(product => product.key));
+  it("keeps explicit NS scope on price, cancellation and sign-in links for every US bank", () => {
+    const origin = "https://echelonpass.com";
+    for (const key of US_COMMERCIAL_RELEASE_KEYS) {
+      const search = `country=US&province=NS&usProduct=${key}`;
+      expect(buildPricingHref(key, "NS")).toBe("/pricing?province=NS");
+      expect(buildPricingHref(key, null, search)).toBe("/pricing?province=NS");
+      expect(individualCheckoutCancelPath(key, `${origin}/us/courses?${search}`, origin)).toBe("/pricing?province=NS");
+      expect(safeCurrentDestination(`/us/courses?${search}`)).toBe("/pricing?province=NS");
+    }
+  });
+
+  it("keeps supported WPI study links in NS when country or state hints conflict", () => {
+    const search = "country=US&state=NY&province=NS";
+    expect(courseProvinceHref("/wpi-class2-water", "wpi-class2-water", "NS", search)).toBe("/wpi-class2-water?province=NS");
+    expect(buildPricingHref("us-class1-water", null, search)).toBe("/pricing?province=NS");
+    expect(safeCurrentDestination("/wpi-class2-water?province=BC&province=ns&country=US")).toBe("/wpi-class2-water?province=NS");
+    expect(readTutorStudyLocale("wpi-class2-water", search)).toEqual({});
+    expect(readPricingSelection("province=BC&country=US&province=ns&product=wpi-class4-water-dist")).toEqual({ province: "NS", requestedProductKey: "" });
+  });
   it("has fourteen shared WPI courses without duplicating products or altering prices", () => {
     expect(supported).toHaveLength(14);
     expect(funnelProvince("ns")).toBe("NS");

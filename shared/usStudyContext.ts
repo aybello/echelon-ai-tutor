@@ -1,9 +1,10 @@
 import { usStateIdentity, type USStateCode } from "./usStateNames";
 import { resolveCourseKey } from "./courseRegistry";
+import { hasNovaScotiaProvince } from "./novaScotiaPreparation";
 export function readUSStudyContext(search: string) {
   const query = new URLSearchParams(search);
   const identity = usStateIdentity(query.get("state"));
-  const isUS = query.get("country") === "US";
+  const isUS = query.get("country") === "US" && !hasNovaScotiaProvince(query);
   return { isUS, state: isUS ? identity : undefined };
 }
 /** Context affects labels and links, never purchases, banks, currency or entitlements. */
@@ -16,7 +17,7 @@ export function withUSStudyContext(path: string, productKey: string | null | und
   const context = readUSStudyContext(search);
   if (!context.isUS) return path;
   const url = new URL(path, "https://echelon.invalid");
-  if (url.origin !== "https://echelon.invalid") return path;
+  if (url.origin !== "https://echelon.invalid" || hasNovaScotiaProvince(url.searchParams)) return path;
   url.searchParams.delete("province");
   url.searchParams.set("country", "US");
   if (context.state) url.searchParams.set("state", context.state.code);

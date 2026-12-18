@@ -156,8 +156,9 @@ vi.mock("./_core/notification", () => ({
   notifyOwner: vi.fn(async () => true),
 }));
 
-vi.mock("stripe", () => ({
-  default: vi.fn().mockImplementation(() => ({
+// Mock the adapter so importing the router never requires a Stripe secret.
+vi.mock("./stripe/stripe", () => ({
+  stripe: {
     checkout: {
       sessions: {
         retrieve: vi.fn(async () => ({ ...currentSession })),
@@ -175,7 +176,7 @@ vi.mock("stripe", () => ({
     webhooks: {
       constructEvent: vi.fn((body, sig, secret) => ({ ...currentSession, type: "checkout.session.completed" })),
     },
-  })),
+  },
 }));
 
 // ── Context helpers ───────────────────────────────────────────────────────────

@@ -1,4 +1,7 @@
 import { getCourseByKey } from "@shared/courseRegistry";
+import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
+import { sharedUSCourses } from "@shared/usExamRouting";
+import { withUSStudyContext } from "@shared/usStudyContext";
 
 /** Keep sign-in destinations inside this application, including after URL decoding. */
 export function sanitizeAccountNext(raw: string): string {
@@ -16,15 +19,32 @@ export function otpSuccessDestination(next: string, isManager: boolean): string 
   return sanitizeAccountNext(next) || (isManager ? "/team" : "/account");
 }
 
+/** Restore the US study context only for WPI courses listed on the US site.
+ * A receipt or account URL cannot establish the learner's state or course. */
+export function sharedWpiStudyLinks(courseKey: string, authority?: string) {
+  if (siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
+  const course = sharedUSCourses().find(item => item.examFamily === "western" && item.courseKey === courseKey);
+  if (!course) return;
+  const studyPath = (path: string) => withUSStudyContext(path, courseKey, "country=US");
+  return {
+    quizPath: studyPath(course.quizPath),
+    mockPath: studyPath(course.mockExamPath),
+    flashcardPath: course.flashcardPath ? studyPath(course.flashcardPath) : undefined,
+    // Distribution and collection share sheets with treatment courses.
+    formulaPath: course.formulaPath ? studyPath(`${course.formulaPath}?course=${encodeURIComponent(courseKey)}`) : undefined,
+  };
+}
+
 /** Presentation only: call with the server-verified purchase key, never to grant access. */
-export function purchasedCourseNavigation(productKey: string) {
+export function purchasedCourseNavigation(productKey: string, authority?: string) {
   const course = getCourseByKey(productKey);
   if (!course || course.productKey !== productKey) return null;
+  const study = sharedWpiStudyLinks(productKey, authority);
   return {
     courseKey: course.courseKey,
     links: [
-      { label: `${course.displayName} — Practice Quiz`, path: course.quizPath },
-      { label: `${course.displayName} — Mock Exam`, path: course.mockExamPath },
+      { label: `${course.displayName} — Practice Quiz`, path: study?.quizPath ?? course.quizPath },
+      { label: `${course.displayName} — Mock Exam`, path: study?.mockPath ?? course.mockExamPath },
     ],
   };
 }

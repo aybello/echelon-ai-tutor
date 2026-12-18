@@ -27,18 +27,31 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function mount(width: number, key = "tx-water-c-distribution", availability: unknown = { products: [{ key: "tx-water-c-distribution" }] }, loading = false, error = false, pending = false) {
+async function mount(width: number, key = "tx-water-c-distribution", availability: unknown = { products: [{ key: "tx-water-c-distribution" }] }, loading = false, error = false, pending = false, savedNsUrl?: string) {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
   page.setDefaultTimeout(2500);
   await page.route("**/*", route => route.request().isNavigationRequest()
     ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
-  await page.goto("https://commerce.echelon.test/us/courses");
+  await page.goto(savedNsUrl ?? "https://commerce.echelon.test/us/courses");
+  if (savedNsUrl) await page.evaluate(() => localStorage.setItem("echelon_province", "ns"));
   await page.evaluate(({ key, availability, loading, error, pending }) => { Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending, __calls: [] }); }, { key, availability, loading, error, pending });
   await page.addScriptTag({ content: script });
   await page.waitForFunction(() => Boolean((window as any).__rendered));
   return page;
 }
 describe("US native purchase control", { timeout: 20000 }, () => {
+  it.each([
+    ["https://echelonpass.com/us/courses", true],
+    ["https://echelonpass.com/us/courses?country=US&province=NS", false],
+    ["https://echeloninstitute.ca/us/courses?country=US", false],
+  ] as const)("respects NS scope on %s with a saved province", async (url, available) => {
+    const page = await mount(390, undefined, undefined, false, false, false, url);
+    try {
+      expect(await page.getByRole("button", { name: /Buy course pass/ }).count()).toBe(available ? 1 : 0);
+      if (!available) expect(await page.getByRole("link", { name: "View Nova Scotia courses" }).getAttribute("href")).toBe("/pricing?province=NS");
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
+  });
   it.each([320, 390, 1280])("shows USD terms and starts only the selected product after a deliberate click at %ipx", async width => {
     const page = await mount(width);
     try {
@@ -98,8 +111,24 @@ describe("US native purchase control", { timeout: 20000 }, () => {
     } finally { await owned.close(); }
   });
 
-  it("never renders a buy control for a held bank", async () => {
-    const page = await mount(390, "future-us-bank", { products: [{ key: "future-us-bank" }] });
+  it.each([
+    ["us-class1-water", "US$129"],
+    ["us-class1-water-dist", "US$129"],
+    ["us-texas-class-d-water", "US$129"],
+    ["wpi-class2-water", "CA$199"],
+  ])("uses the exact native product for %s without sending client prices", async (key, price) => {
+    const page = await mount(320, key, { products: [{ key }] });
+    try {
+      const buy = page.getByRole("button", { name: `Buy course pass · ${price}`, exact: true });
+      expect(await buy.isEnabled()).toBe(true);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      await buy.click();
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: key, utmSource: "us-course-catalogue" }]);
+    } finally { await page.close(); }
+  });
+
+  it.each(["future-us-bank", "oit", "class1-water", "wpi-class1-water"])("never renders a buy control for a held or unrelated product %s", async key => {
+    const page = await mount(390, key, { products: [{ key }] });
     try { await page.waitForFunction(() => Boolean((window as any).__rendered)); expect(await page.getByRole("button").count()).toBe(0); } finally { await page.close(); }
   });
 });

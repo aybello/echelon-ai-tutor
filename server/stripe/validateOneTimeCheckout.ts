@@ -62,7 +62,11 @@ export function validateOneTimeCheckout(
   // CAD (a historical USD session for one is handled by the legacy allowlist).
   const nativeCurrency = product.currency ?? "cad";
   const historicalCadSubtotal = currency === "cad" ? LEGACY_CAD_TRANSITION_PRICES[productKey] : undefined;
-  if (nativeCurrency === "usd" && currency !== "usd" && historicalCadSubtotal == null) {
+  // Sessions created on the current US site must never use historic
+  // conversion prices, including the former USD prices of shared WPI passes.
+  const currentUSCheckout = session.metadata?.checkout_site === "US";
+  if ((currentUSCheckout && currency !== nativeCurrency) ||
+      (nativeCurrency === "usd" && currency !== "usd" && historicalCadSubtotal == null)) {
     throw new TRPCError({
       code: "BAD_REQUEST",
       message: "Checkout currency does not match the product.",
