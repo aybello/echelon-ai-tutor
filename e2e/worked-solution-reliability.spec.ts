@@ -34,7 +34,8 @@ async function mockStudy(page: Page, steps: unknown) {
 const cases: { name: string; steps: unknown; labels: string[]; bodies: string[]; omitted?: string }[] = [
   { name: "canonical", steps: [{ l: "Identify", c: identify }, { l: "Calculate", c: formula }], labels: ["IDENTIFY", "CALCULATE"], bodies: [identify, formula] },
   { name: "legacy beta q20 aliases", steps: [{ label: "Identify", content: identify }, { label: "Calculate", content: formula }], labels: ["IDENTIFY", "CALCULATE"], bodies: [identify, formula] },
-  { name: "malformed objects mixed with valid steps", steps: [null, 42, "invalid", {}, { l: {}, c: { unsafe: "value" } }, { label: "Calculate", content: formula }], labels: ["CALCULATE"], bodies: [formula] },
+  // Non-empty strings are supported legacy bodies. Whitespace and malformed objects are not.
+  { name: "malformed objects mixed with valid steps", steps: [null, 42, "  ", identify, {}, { l: {}, c: { unsafe: "value" } }, { label: "Calculate", content: formula }], labels: ["CALCULATE"], bodies: [identify, formula] },
   { name: "missing fields", steps: [{ l: "Bodyless entry" }, { label: "Empty body", content: "" }, { content: formula }], labels: [], bodies: [formula], omitted: "Bodyless entry" },
   { name: "entirely unusable steps", steps: [null, {}, { label: "Bodyless entry" }, { l: 3, c: {} }], labels: [], bodies: [], omitted: "Bodyless entry" },
 ];
@@ -51,20 +52,29 @@ for (const fixture of cases) {
     await expect(page.getByTestId("practice-question")).toContainText(questionText);
     await page.locator(".qs-question-card button[aria-pressed]").first().click();
     await page.getByRole("button", { name: "Confirm Answer", exact: true }).click();
+    await expect(page.locator(".practice-explanation")).toHaveAccessibleName(/Correct answer · C 180 kg/);
     await page.getByRole("button", { name: "Show worked solution", exact: true }).click();
     await expect(page.getByRole("button", { name: "Hide worked solution", exact: true })).toBeVisible();
     await expect(page.getByTestId("practice-question")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Something went wrong", exact: true })).toHaveCount(0);
-    const bodies = page.locator('div[style*="JetBrains Mono"]');
+    const solution = page.getByRole("region", { name: "Step-by-step solution", exact: true });
+    await expect(solution).toBeVisible();
+    const steps = solution.getByRole("listitem");
+    await expect(steps).toHaveCount(fixture.bodies.length);
+    const bodies = steps.locator(".practice-solution-body");
     await expect(bodies).toHaveText(fixture.bodies);
     for (let i = 0; i < fixture.bodies.length; i++) await expect(bodies.nth(i)).toBeVisible();
-    for (const label of fixture.labels) await expect(page.getByText(label, { exact: true })).toBeVisible();
-    if (fixture.omitted) await expect(page.getByText(fixture.omitted.toUpperCase(), { exact: true })).toHaveCount(0);
-    const fallback = page.getByText("Worked solution steps are unavailable for this question.", { exact: true });
+    // The visible label is uppercased by CSS. Check the rendered text in step order.
+    const labels = steps.locator(".practice-solution-label");
+    await expect(labels).toHaveText(fixture.labels, { useInnerText: true });
+    for (let i = 0; i < fixture.labels.length; i++) await expect(labels.nth(i)).toBeVisible();
+    if (fixture.omitted) await expect(solution).not.toContainText(fixture.omitted, { ignoreCase: true });
+    const fallback = solution.getByText("Worked solution steps are unavailable for this question.", { exact: true });
     if (fixture.bodies.length === 0) await expect(fallback).toBeVisible();
     else await expect(fallback).toHaveCount(0);
     expect(errors).toEqual([]);
     await page.getByRole("button", { name: "Hide worked solution", exact: true }).click();
+    await expect(solution).toBeHidden();
     await expect(page.getByTestId("practice-question")).toBeVisible();
     await expect(page.getByRole("button", { name: "Show worked solution", exact: true })).toBeVisible();
   });

@@ -312,7 +312,7 @@ Public pages use `SiteNav` + `MobileBottomNav`. No sidebar.
 | `/process-control` | `ProcessControl.tsx` | Public |
 | `/chem-calc` | `ChemCalc.tsx` | Public |
 | `/formulas` | `Formulas.tsx` | Public |
-| `/career-map` | `CareerMap.tsx` | Public |
+| `/career` | `CareerMap.tsx` | Public · [Data sources](docs/career-map-sources.md) |
 | `/oit` | OIT quiz | PurchaseGate (key: `oit`) |
 | `/oit-mock` | OIT mock exam | PurchaseGate |
 | `/oit-ww` | OIT Wastewater quiz | PurchaseGate (key: `oit-ww`) |

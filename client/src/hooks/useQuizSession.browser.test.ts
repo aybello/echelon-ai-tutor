@@ -15,6 +15,7 @@ beforeAll(async () => {
       loader: "tsx",
       contents: `
       import React, { useEffect } from 'react';
+      import { flushSync } from 'react-dom';
       import { createRoot } from 'react-dom/client';
       import { useQuizSession } from './client/src/hooks/useQuizSession';
       Math.random=()=>0;
@@ -31,6 +32,12 @@ beforeAll(async () => {
       }
       const root=createRoot(document.getElementById('root'));
       window.unmount=()=>root.unmount();
+      // Commit the timed answer before Back reads the updated session. Both
+      // actions run in one browser task so the 800 ms timer cannot win on slow CI.
+      window.expireThenGoBack = () => {
+        flushSync(() => window.session.handleTimeUp());
+        flushSync(() => window.session.goBack());
+      };
       root.render(<App/>);
     `,
     },
@@ -244,9 +251,11 @@ describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
         () => (window as any).session.current.id
       );
       await action(page, "setSelected", 2);
-      await action(page, "handleTimeUp");
-      await action(page, "goBack");
+      await page.evaluate(() => (window as any).expireThenGoBack());
       await page.waitForTimeout(1000);
+      expect(
+        await page.evaluate(() => (window as any).timedCallbackCount)
+      ).toBe(0);
       expect(
         await page.evaluate(() => (window as any).session.current.id)
       ).toBe(firstQuestion);

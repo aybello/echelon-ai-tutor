@@ -20,6 +20,8 @@ vi.mock("@/components/SiteNav", () => ({ default: () => React.createElement("hea
 vi.mock("@/components/ModuleOverview", () => ({ default: () => null }));
 vi.mock("@/components/ReportErrorModal", () => ({ default: () => null }));
 vi.mock("@/components/FeedbackModal", () => ({ default: () => null }));
+vi.mock("@/components/FeatureSuggestion", () => ({ SuggestionInvitation: () => null }));
+vi.mock("@/components/ProductPulse", () => ({ default: () => null }));
 vi.mock("@/components/NextStepCard", () => ({ default: () => null }));
 vi.mock("@/components/PreviewStudyPlanPrompt", () => ({ default: () => null }));
 vi.mock("@/components/StudyNotesTopics", () => ({ default: () => null }));
@@ -27,6 +29,7 @@ vi.mock("@/components/QuizSkeleton", () => ({ default: () => null }));
 vi.mock("@/components/PracticeQuestionStatus", () => ({ default: () => null }));
 
 import QuizShell, { type QuizShellProps } from "./QuizShell";
+import { Electrician309ADiagram } from "./electrician309a/Electrician309ADiagrams";
 
 const noop = () => {};
 function render(overrides: Partial<QuizShellProps> = {}) {
@@ -47,6 +50,12 @@ beforeEach(() => { state.missedCount = 0; vi.stubGlobal("React", React); });
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("shared desktop quiz layout", () => {
+  it("keeps current course metadata visible when practice options are collapsed", () => {
+    const subtitle = "821 questions · Ontario Class 2 Water Treatment";
+    const html = render({ examType: "class2-water", courseSubtitle: subtitle });
+    expect(html.replace(/<details\b[^]*?<\/details>/g, "")).toContain(subtitle);
+  });
+
   it("does not reserve or render an empty rail, including answers without named topics", () => {
     for (const history of [[], [{ correct: true }], [{ module: "  ", correct: false }]]) {
       const html = render({ history });
@@ -120,5 +129,113 @@ describe("shared desktop quiz layout", () => {
       }
     });
     expect(mobileTutor).toBe(true);
+  });
+});
+
+describe("the practice feedback sequence", () => {
+  const current = { id: 9, question: "Test prompt", options: ["First", "Second"], correctIndex: 1, explanation: "Reason for the answer." };
+  const history = [{ questionId: 9, correct: false }, { questionId: 10, correct: true }];
+  it("displays feedback ahead of navigation, using the reviewed position and completed progress", () => {
+    const html = render({ current, history, confirmed: true, selected: 0 });
+    expect(html).toContain("Question 1 of 15");
+    expect(html).toContain('aria-valuenow="2"');
+    expect(html).toContain("Correct answer · B");
+    expect(html).toContain("Reason for the answer.");
+    expect(html.indexOf("Next Question")).toBeGreaterThan(html.indexOf("Reason for the answer."));
+    expect(render({ current, history, selected: 0 })).not.toContain("Reason for the answer.");
+    expect(render({ current, history, selected: 0, confirmed: true, gate: React.createElement("div") })).not.toContain("Reason for the answer.");
+  });
+
+  it("localizes a timed-out question and retains the timer as a separate status", () => {
+    const html = render({
+      current: { ...current, options: ["A. Première", "B. Deuxième"] },
+      history, examType: "qc-opa", confirmed: true, selected: null,
+    });
+    expect(html).toContain("Question 1 sur 15");
+    expect(html).toContain('Bonne réponse · B<span class="sr-only"> Deuxième</span>');
+    expect(html).not.toContain("Correct answer");
+    expect(html).not.toContain("Mauvaise réponse");
+  });
+
+  it("keeps the correct text alongside the displayed letter for a shuffled answer", () => {
+    const html = render({
+      current: { ...current, options: ["A. First", "B. Second", "C. Third", "D. Fourth"] },
+      history, confirmed: true, selected: 0,
+    });
+    const displayed = html.match(/data-result="correct"[^>]*><span[^>]*>([A-D])<\/span>/)?.[1];
+    expect(displayed).toBeDefined();
+    expect(displayed).not.toBe("B");
+    expect(html).toContain(`Correct answer · ${displayed}<span class="sr-only"> Second</span>`);
+    expect(html).not.toContain("B. Second");
+  });
+
+  it("keeps repeated trade figures upright with distinct SVG references in the missed review", () => {
+    const html = render({
+      current: null, examType: "electrician-309a", wrongCount: 2,
+      history: [1, 2].map(id => ({
+        correct: false, questionObj: { ...current, id, diagramId: "309A-D03", options: ["A) First", "B) Second"] },
+      })),
+      renderQuestionSupplement: q => q.diagramId === "309A-D03"
+        ? React.createElement(Electrician309ADiagram, { id: q.diagramId }) : null,
+    });
+    expect(html.match(/<figure /g)).toHaveLength(2);
+    expect(html).toContain("<strong>Second</strong>");
+    const figures = [...html.matchAll(/<figure [^]*?<\/figure>/g)].map(match => match[0]);
+    const ids = new Set<string>();
+    for (const figure of figures) {
+      const instance = figure.match(/<title id="([^"]+)-title"/)?.[1];
+      expect(instance).toBeDefined();
+      expect(figure).toContain(`aria-labelledby="${instance}-title ${instance}-desc"`);
+      expect(figure).toContain(`<desc id="${instance}-desc"`);
+      expect(figure).toContain(`url(#${instance}-arrow)`);
+      expect(figure).toContain(`<marker id="${instance}-arrow"`);
+      ids.add(instance!);
+    }
+    expect(ids.size).toBe(2);
+    const styles = css("FocusedPractice.css");
+    const rotations: string[] = [];
+    styles.walkRules(rule => { if (rule.selector.includes(".practice-misses[open]")) rotations.push(rule.selector); });
+    expect(rotations).toEqual([".practice-misses[open] > summary > svg"]);
+  });
+
+  it("keeps the review, unanswered tally, and feedback action in French", () => {
+    const html = render({
+      current: null, examType: "qc-opa", correctCount: 4,
+      history: [...Array(4).fill({ correct: true }), { module: "Pompes", questionObj: current }],
+    });
+    expect(html).toContain("4 bonnes réponses sur 5");
+    expect(html).toContain("Sans réponse · 1");
+    expect(html).toContain("Erreurs ou sans réponse · 1");
+    expect(html).toContain("Donner mon avis");
+    expect(html).not.toContain("Share feedback");
+  });
+
+  it("shows the actual short session and the missed answer in the report", () => {
+    const html = render({
+      current: null, correctCount: 1, wrongCount: 1, sessionSize: 15, examType: "class1-water",
+      history: [{ module: "Pumps", correct: false, questionObj: current }, { module: "Valves", correct: true }],
+    });
+    expect(html).toContain("1 of 2 correct");
+    expect(html).toContain("Review next");
+    expect(html).toContain("Pumps");
+    expect(html).toContain("Second");
+    expect(html).not.toContain("Valves");
+    expect(render({ current: null, history, questionStatus: "loading" })).not.toContain("Session Complete");
+  });
+});
+
+describe("optional calculation diagrams", () => {
+  const current = {
+    id: 23, isCalc: true, module: "Calculations", correctIndex: 0,
+    question: "A rectangular contact chamber is 20 m long, 5 m wide, and 3 m deep. The flow rate is 2,160 m³/day. What is the theoretical detention time in minutes?",
+    options: ["200 minutes", "300 minutes"],
+  };
+  it("offers a verified diagram only in unlocked, submitted feedback", () => {
+    expect(render({ current })).not.toContain("Explore diagram");
+    const props = { current, selected: 1, confirmed: true };
+    expect(render(props)).toContain("Explore diagram");
+    expect(render({ ...props, gate: React.createElement("div") })).not.toContain("Explore diagram");
+    expect(render({ ...props, current: { ...current, correctIndex: 1 } })).not.toContain("Explore diagram");
+    expect(render({ ...props, renderQuestionSupplement: () => null })).not.toContain("Explore diagram");
   });
 });
