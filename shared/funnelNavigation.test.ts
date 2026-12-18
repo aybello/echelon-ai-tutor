@@ -4,7 +4,7 @@ import { quebecBank } from "./quebecBanks";
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "./usCommercialRelease";
 import { getStateByCode, usCatalogueCourses, selectedUSCatalogueCourse } from "./usExamRouting";
 import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "./products";
-import { availablePricingSelection, buildPricingHref, courseCatalogueHref, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination, signInHref, usCoursePassHref } from "./funnelNavigation";
+import { availablePricingSelection, buildPricingHref, courseCatalogueHref, courseProvinceHref, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination, signInHref, usCoursePassHref } from "./funnelNavigation";
 
 const live = new Set(ALL_PRODUCTS.map(product => product.key));
 
@@ -15,6 +15,19 @@ const live = new Set(ALL_PRODUCTS.map(product => product.key));
 const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !quebecBank(product.key));
 
 describe("canonical individual funnel context", () => {
+  it("keeps state bank study tabs in their own state and drops conflicting selections", () => {
+    const path = "/us/formula/tx-wastewater-d";
+    expect(courseProvinceHref(path, "tx-wastewater-d", null, "country=US&state=TX")).toBe(path + "?country=US&state=TX");
+    expect(courseProvinceHref(path, "tx-wastewater-d", null, "country=US&state=CA")).toBe(path + "?country=US");
+    expect(courseProvinceHref(path, "tx-wastewater-d", null, "")).toBe(path);
+  });
+
+  it("returns to the same distribution filter when cancelling a combined water pass", () => {
+    const origin = "https://echelonpass.com";
+    const path = "/us/courses?country=US&state=KS&stream=water-distribution&usProduct=ks-water-supply#course-prices";
+    expect(individualCheckoutCancelPath("ks-water-supply", origin + path, origin)).toBe(path);
+    expect(usCoursePassHref("ks-water-supply", "stream=wastewater-collection")).toContain("stream=water-treatment");
+  });
   it.each(CAD_FUNNEL_PRODUCTS)("keeps $key and its CAD price without a duplicate preview mapping", product => {
     // A dedicated US course is identified by its US context, not a province.
     const isUSCourse = product.key.startsWith("us-");

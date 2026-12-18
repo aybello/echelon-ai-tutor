@@ -39,6 +39,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Water Grade II", "2": "Water Grade III"},
         "verifiedSharedLevels": [
           1,
           2
@@ -73,6 +74,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Water Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -106,6 +108,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Wastewater Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -139,6 +142,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Grade I (C) / Wastewater 1C"},
         "verifiedSharedLevels": [
           1
         ]
@@ -182,6 +186,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -208,6 +213,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -239,6 +245,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -265,6 +272,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Provisional or Level 1", "2": "Level 2", "3": "Level 3", "4": "Level 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -310,6 +318,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -341,6 +350,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -372,6 +382,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -403,6 +414,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Grade 1", "2": "Grade 2", "3": "Grade 3", "4": "Grade 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -453,6 +465,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -481,6 +494,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -785,6 +799,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "WTP Class I", "2": "WTP Class II", "3": "WTP Class III", "4": "WTP Class IV"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -811,6 +826,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Small Water System Operator", "2": "DS Class I", "3": "DS Class II", "4": "DS Class III"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -1130,6 +1146,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class III", "3": "Class II", "4": "Class I"},
         "verifiedSharedLevels": [
           1,
           3,
@@ -1160,6 +1177,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Water Distribution System Operator"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1193,6 +1211,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Biological Class III"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1221,6 +1240,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Wastewater Collection System Operator"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1261,6 +1281,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "WTPO Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1284,6 +1305,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "DSO Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1378,6 +1400,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -1406,6 +1429,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2162,6 +2186,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2185,6 +2210,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2293,6 +2319,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "D1 (Class 1)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2383,6 +2410,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1 (T1)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2406,6 +2434,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1 (D1)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -2769,6 +2798,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [1]
       },
       {
@@ -2842,7 +2872,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "water-treatment",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's official crosswalk maps Drinking Water D to WPI Water Treatment Class I, so the Class I course is linked. Other Missouri drinking water grades are not yet mapped here."}
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's official crosswalk maps Drinking Water D to WPI Water Treatment Class I, so the Class I course is linked. Other Missouri drinking water grades are not yet mapped here.", "localLabelsByWpiClass": {"1": "Drinking Water D"}}
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
@@ -2864,7 +2894,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "water-distribution",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [2], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR maps Distribution System 1 to WPI Water Distribution Class II (not Class I), so the Class II course is linked. Other Missouri distribution levels are not yet mapped here."}
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [2], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR maps Distribution System 1 to WPI Water Distribution Class II (not Class I), so the Class II course is linked. Other Missouri distribution levels are not yet mapped here.", "localLabelsByWpiClass": {"2": "Distribution System 1"}}
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
@@ -2881,7 +2911,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "wastewater-treatment",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1, 2, 3, 4], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's table maps Wastewater D, C, B and A to WPI Wastewater Treatment Classes 1, 2, 3 and 4, so those courses are linked."}
+        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1, 2, 3, 4], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's table maps Wastewater D, C, B and A to WPI Wastewater Treatment Classes 1, 2, 3 and 4, so those courses are linked.", "localLabelsByWpiClass": {"1": "Wastewater D", "2": "Wastewater C", "3": "Wastewater B", "4": "Wastewater A"}}
       },
       {
         "authorityName": "Missouri Water Environment Association (MWEA), Collection Systems Committee  -  voluntary certification",
@@ -2946,6 +2976,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class 3B", "2": "Class 2B", "3": "Class 1B"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -2976,6 +3007,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class 3A", "2": "Class 2A", "3": "Class 1A"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -3011,6 +3043,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"2": "Municipal Class 1C"},
         "verifiedSharedLevels": [
           2
         ]
@@ -3179,6 +3212,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3202,6 +3236,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3395,6 +3430,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "T-1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3418,6 +3454,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "W-1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -3954,6 +3991,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Water Supply Class I", "2": "Water Supply Class II", "3": "Water Supply Class III"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -4186,6 +4224,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4209,6 +4248,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4242,6 +4282,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [1]
       },
       {
@@ -4273,6 +4314,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [1]
       }
     ]
@@ -4436,6 +4478,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade 1 (1T)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4459,6 +4502,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade 1 (1D)"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4556,6 +4600,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class D", "4": "Class A"},
         "verifiedSharedLevels": [
           1,
           4
@@ -4585,6 +4630,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class D", "4": "Class A"},
         "verifiedSharedLevels": [
           1,
           4
@@ -4614,6 +4660,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Biological Class D", "4": "Biological Class A"},
         "verifiedSharedLevels": [
           1,
           4
@@ -4633,6 +4680,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"1": "Voluntary WEASC Level D", "2": "Voluntary WEASC Level C", "3": "Voluntary WEASC Level B", "4": "Voluntary WEASC Level A"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -4679,6 +4727,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4702,6 +4751,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Class I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4790,6 +4840,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4813,6 +4864,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Grade I"},
         "verifiedSharedLevels": [
           1
         ]
@@ -4867,6 +4919,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-collection",
+        "localLabelsByWpiClass": {"2": "Grade II"},
         "verifiedSharedLevels": [
           2
         ]
@@ -5228,6 +5281,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Class 4", "2": "Class 3", "3": "Class 2", "4": "Class 1"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5285,6 +5339,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "wastewater-treatment",
+        "localLabelsByWpiClass": {"1": "Class 4", "2": "Class 3", "3": "Class 2", "4": "Class 1"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5348,6 +5403,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "WTPO 1", "2": "WTPO 2", "3": "WTPO 3", "4": "WTPO 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5379,6 +5435,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "WDM 1", "2": "WDM 2", "3": "WDM 3", "4": "WDM 4"},
         "verifiedSharedLevels": [
           1,
           2,
@@ -5689,6 +5746,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-treatment",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]
@@ -5712,6 +5770,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Level 1"},
         "verifiedSharedLevels": [
           1
         ]

@@ -60,6 +60,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 
     await expect(selectedCard(page)).toBeVisible();
     await expect(page.locator("#us-selected-course")).toBeFocused();
     await expect(selectedCard(page)).toContainText("US$129");
+    await expect(selectedCard(page)).toContainText("500 practice questions with worked solutions");
     await expect(buyButton(page)).toBeEnabled();
     // The chosen course appears once, not again lower in the list.
     await expect(page.locator(`[data-us-purchase="${COURSE}"]`)).toHaveCount(1);
@@ -116,7 +117,7 @@ test("a learner who already owns the course is sent to it, not asked to pay", as
   await page.goto(COURSE_PAGE);
   await expect(selectedCard(page)).toContainText("You already have this course pass.");
   await expect(buyButton(page)).toHaveCount(0);
-  await expect(selectedCard(page).getByRole("link", { name: /^Open / })).toHaveAttribute("href", `/us/practice/${COURSE}`);
+  await expect(selectedCard(page).getByRole("link", { name: /^Open / })).toHaveAttribute("href", `/us/practice/${COURSE}?country=US&state=TX`);
 });
 
 test("coming back from a cancelled payment returns to the same chosen course", async ({ page }) => {

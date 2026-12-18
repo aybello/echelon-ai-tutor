@@ -1,5 +1,5 @@
 import USCourseCard from "@/components/USCourseCard";
-import { usCatalogueCourses } from "@shared/usExamRouting";
+import { combinedUSWaterPracticeScope, usCatalogueCourses } from "@shared/usExamRouting";
 import { Link, useParams, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
@@ -15,6 +15,7 @@ export default function USStatePage() {
   const streams = selected ? [selected, ...US_STREAMS.filter(item => item !== selected)] : US_STREAMS;
   const available = !selected || usCatalogueCourses(state, selected.key).length > 0;
   const texasClassD = matchedUSCourses(state).find(course => course.courseKey === "us-texas-class-d-water");
+  const combinedWater = texasClassD ?? independentUSPracticeCourses(state).find(course => combinedUSWaterPracticeScope(course.courseKey));
   return <USPageLayout>
     <USHero title={`${state.name} operator exam preparation`}>
       <span className="us-badge">{state.code} · Source check: {US_RESEARCH_CHECKED_DATE}</span>
@@ -34,6 +35,8 @@ export default function USStatePage() {
         const courses = matches.filter(course => course.courseKey !== texasClassD?.courseKey);
         const practiceCourses = independentUSPracticeCourses(state, stream.key)
           .filter(course => !matches.some(matched => matched.courseKey === course.courseKey));
+        const hasCombinedPractice = practiceCourses.some(course => course.courseKey === combinedWater?.courseKey);
+        const otherPractice = practiceCourses.filter(course => course.courseKey !== combinedWater?.courseKey);
         return <section key={stream.key} className="us-card us-program" data-program={stream.key}>
           <span className={`us-badge us-coverage-${coverage.kind}`} data-coverage={coverage.kind}>{matches.some(course => course.examFamily === "us-state") ? "State-specific preparation available" : courses.length === 0 && practiceCourses.length > 0 ? "Independent practice available" : usProgramLabel(program)}</span><h2>{stream.label}</h2>
           {program.authorityName && <p><strong>Program authority:</strong> {program.authorityName}</p>}
@@ -42,21 +45,22 @@ export default function USStatePage() {
           <p className="us-coverage-note"><strong>{coverage.label}.</strong> {coverage.note}</p>
           {program.authorityUrl && <a href={program.authorityUrl} target="_blank" rel="noopener noreferrer">Official program information</a>}
           {hasClassD && <p><a href="#combined-water">Texas Class D covers both water treatment and distribution</a></p>}
+          {hasCombinedPractice && <p><a href="#combined-water">View independent practice for water treatment and distribution</a></p>}
           {courses.length > 0 && <div className="us-card-grid us-course-grid">{courses.map(course =>
             <USCourseCard key={course.courseKey} course={course} state={state} />)}</div>}
           {!matches.length && !practiceCourses.length && <p><strong>No state-matched course is linked for this stream yet.</strong> {program.examSystem === "not-offered" ? "Check with the authority about the certification path for your role." : "We need a verified local course or class mapping before presenting one as a match."}</p>}
-          {practiceCourses.length > 0 && <div data-independent-practice>
+          {otherPractice.length > 0 && <div data-independent-practice>
             <h3>Independent practice</h3>
             <p>Try 15 original questions. Course passes include 12 months of access with a one-time payment.</p>
-            <div className="us-card-grid us-course-grid">{practiceCourses.map(course =>
+            <div className="us-card-grid us-course-grid">{otherPractice.map(course =>
               <USCourseCard key={course.courseKey} course={course} state={state} independent />)}</div>
           </div>}
           {program.sources.length > 0 && <details><summary>Sources and exam scope</summary><ul>{program.sources.map((source, index) => <li key={`${source.url}-${index}`}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><p>{source.evidence}</p></li>)}</ul></details>}
         </section>;
       })}
-      {texasClassD && <section id="combined-water" className="us-course-section">
+      {combinedWater && <section id="combined-water" className="us-course-section" data-independent-practice={!texasClassD || undefined}>
         <h2>Combined water treatment and distribution</h2>
-        <div className="us-card-grid us-course-grid"><USCourseCard course={texasClassD} state={state} /></div>
+        <div className="us-card-grid us-course-grid"><USCourseCard course={combinedWater} state={state} independent={!texasClassD} /></div>
       </section>}
       {state.dedicatedCourseNeeds.length > 0 && <section className="us-card us-program"><h2>Dedicated course research</h2><p>{state.code === "PA" ? "Class E distribution and E4 collection practice are linked above. Other Pennsylvania credentials remain research needs. These practice banks are not official exam blueprints." : state.code === "TX" ? "Available Texas practice courses are listed above. Unlisted credentials and missing local exam mappings remain research needs." : "Available practice courses are listed above. The items below still need scope or local exam-mapping research; they are not a promise of complete coverage."}</p><ul>{state.dedicatedCourseNeeds.map(item => <li key={item}>{item}</li>)}</ul></section>}
       {state.limits.length > 0 && <section className="us-card us-program"><h2>What still needs confirmation</h2><ul>{state.limits.map(item => <li key={item}>{item}</li>)}</ul></section>}

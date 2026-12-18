@@ -237,3 +237,12 @@ describe("explicit US study context on existing individual pricing", () => {
     }
   });
 });
+
+it("shows the local credential for the selected state and WPI class at purchase", () => {
+  setSearch("product=wpi-class4-wastewater&country=US&state=VA");
+  const html = render();
+  expect(html).toContain("Virginia · Class 1");
+  expect(html).toContain('<option value="wpi-class4-wastewater" selected="">Class 1 · ');
+  setSearch("product=wpi-class4-wastewater&country=US&state=CA");
+  expect(render()).not.toContain("California · Class 1");
+});

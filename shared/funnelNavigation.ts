@@ -6,7 +6,7 @@ import { marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { getReleasedUSProduct } from "./usCommercialRelease";
-import { getStateByCode, selectedUSCatalogueCourse, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, getStateByCode, selectedUSCatalogueCourse, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 
 export const FUNNEL_PROVINCES = ["ON", "BC", "AB", "SK", "MB", "NS"] as const;
@@ -42,7 +42,8 @@ export function usCoursePassHref(productKey: string, search = ""): string | null
   if (!getReleasedUSProduct(productKey) || hasNovaScotiaProvince(new URLSearchParams(search))) return null;
   const course = resolveCourseKey(productKey);
   if (!course?.isActive) return null;
-  const stream = course.track;
+  const stream = combinedUSWaterPracticeScope(productKey) && new URLSearchParams(search).get("stream") === "water-distribution"
+    ? "water-distribution" : course.track;
   const lists = (state?: USStateConfig) => usCatalogueCourses(state, stream).some(item => item.courseKey === productKey);
   const browsing = getStateByCode(readUSStudyContext(search).state?.code);
   const own = getStateByCode(statePracticeBank(productKey)?.stateCode);
@@ -111,6 +112,11 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
   if (quebecBank(productKey)) return path;
   if (hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
   if (funnelProvince(province) === "NS" && !isNovaScotiaCourseSupported(productKey)) return buildPricingHref(undefined, "NS");
+  if (getReleasedUSProduct(productKey)) {
+    const { state } = readUSStudyContext(search);
+    const matches = !state || statePracticeBank(productKey)?.stateCode === state.code;
+    return withUSStudyContext(path, productKey, matches ? search : "country=US");
+  }
   if (!getActiveIndividualProductByKey(productKey)) return path;
   const url = new URL(path, "https://echelon.invalid");
   url.searchParams.set("province", productProvince(productKey, province));

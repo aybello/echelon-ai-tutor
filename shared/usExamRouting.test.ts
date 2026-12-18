@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getAllCourses, getCourseByKey } from "./courseRegistry";
 import { classifyAppRoute } from "./appRoutes";
 import { US_STATE_NAMES } from "./usStateNames";
-import { getStateBySlug, getUSProgramCoverage, isSharedProgram, matchedUSCourses, sharedUSCourses, usCourseHref, type USProgramEvidence, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, getStateBySlug, getUSProgramCoverage, isSharedProgram, matchedUSCourses, sharedUSCourses, usCatalogueCourses, usCourseHref, type USProgramEvidence, type USStateConfig } from "./usExamRouting";
 
 const program = (overrides: Partial<USProgramEvidence> = {}): USProgramEvidence => ({
   stream: "water-treatment", examSystem: "wpi-standardized", authorityName: "Synthetic authority", authorityUrl: "https://authority.example.test", localLevels: "Local Grade II corresponds to WPI I", verifiedSharedLevels: [1], note: "Synthetic routing fixture", sources: [{url:"https://authority.example.test/exams",title:"Official exam route",evidence:"Standardized exam and local mapping explicitly confirmed"}], ...overrides,
@@ -124,6 +124,37 @@ describe("source-backed US exam routing", () => {
   it("does not route an Ontario course through the US shared catalogue", () => {
     const course = getAllCourses().find(item => item.courseKey === "oit")!;
     expect(usCourseHref(course,"practice")).toBeNull();
+  });
+});
+
+describe("Combined public water supply practice", () => {
+  it.each([
+    ["illinois", "il-water-supply"],
+    ["kansas", "ks-water-supply"],
+    ["minnesota", "mn-water-supply"],
+  ])("lists one %s bank in both drinking water streams without adding an exam match", (slug, key) => {
+    const current = getStateBySlug(slug)!;
+    const listed = (region?: USStateConfig, stream?: string) =>
+      usCatalogueCourses(region, stream).filter(course => course.courseKey === key);
+    for (const stream of [undefined, "water-treatment", "water-distribution"]) {
+      expect(listed(current, stream)).toHaveLength(1);
+      expect(listed(undefined, stream)).toHaveLength(1);
+      expect(matchedUSCourses(current, stream).some(course => course.courseKey === key)).toBe(false);
+    }
+    for (const stream of ["wastewater-treatment", "wastewater-collection", "unknown"]) {
+      expect(listed(current, stream)).toHaveLength(0);
+      expect(listed(undefined, stream)).toHaveLength(0);
+    }
+    for (const region of US_STATE_NAMES.filter(item => item.slug !== slug)) {
+      expect(listed(getStateBySlug(region.slug), "water-distribution")).toHaveLength(0);
+    }
+  });
+
+  it("keeps the Kansas voluntary distribution exam separate from combined water supply practice", () => {
+    expect(combinedUSWaterPracticeScope("ks-water-supply")).toContain("KDHE");
+    expect(combinedUSWaterPracticeScope("ks-water-supply")).toContain("KWEA");
+    expect(combinedUSWaterPracticeScope("us-texas-class-d-water")).toBeUndefined();
+    expect(combinedUSWaterPracticeScope("unknown-water-supply")).toBeUndefined();
   });
 });
 

@@ -6,10 +6,10 @@ import { FINDER_FR, FINDER_PROVINCES, FINDER_TRACKS, getFinderCourses, getFinder
 import { useSiteLanguage, useT } from "@/lib/siteLanguage";
 import QcCoursePurchase from "@/components/QcCoursePurchase";
 import { quebecBank } from "@shared/quebecBanks";
-import { buildPricingHref, courseProvinceHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { usCataloguePassHref } from "@/lib/usCoursePass";
-import { getStateByCode, matchedUSCourses, US_STREAMS, usCourseHref } from "@shared/usExamRouting";
+import { getStateByCode, matchedUSCourses, US_STREAMS, usCourseHref, usCourseChoiceLabel } from "@shared/usExamRouting";
 import type { ExamFamily } from "@shared/courseRegistry";
 import "./StudyWorkspace.css";
 
@@ -90,7 +90,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const catalogueHref = `/us/courses${catalogueParams.size ? `?${catalogueParams}` : ""}`;
   const accessHref = course
     ? isUS
-      ? usCoursePassHref(course.courseKey, state ? `?country=US&state=${state.code}` : "?country=US") ?? usCataloguePassHref(course, state, track)
+      ? usCataloguePassHref(course, state, track)
       : buildPricingHref(course.courseKey, province)
     : null;
   const independent = isUS && state && course && !matchedUSCourses(state, track).some(item => item.courseKey === course.courseKey);
@@ -108,10 +108,10 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       {stateIsEmpty ? null : <label htmlFor={`${id}-track`}><span>2. {t("System", "Domaine")}</span><select id={`${id}-track`} value={track} disabled={!region || availableTracks.length === 0} onChange={event => choose(region, event.target.value)}>
         <option value="">{t("Select your system", "Choisissez votre domaine")}</option>{availableTracks.map(item => <option key={item.id} value={item.id}>{isUS ? item.label : place(getFinderTrackLabel(province, item.id))}</option>)}
       </select></label>}
-      {usResult?.kind === "single" ? <div className="course-finder-fixed-level"><span>3. {t("Level", "Niveau")}</span><p data-finder-single-level>{usResult.course.displayName}</p></div>
+      {usResult?.kind === "single" ? <div className="course-finder-fixed-level"><span>3. {t("Level", "Niveau")}</span><p data-finder-single-level>{usCourseChoiceLabel(state, usResult.course)}</p></div>
         : usResult?.kind === "none" || stateIsEmpty ? null
         : <label htmlFor={`${id}-course`}><span>3. {isQuebecCourse || province === "qc" ? t("Certificate", "Certificat") : t("Level", "Niveau")}</span><select id={`${id}-course`} value={courseKey} disabled={!track} onChange={event => choose(region, track, event.target.value)}>
-        <option value="">{province === "qc" ? t("Select your certificate", "Choisissez votre certificat") : t("Select your level", "Choisissez votre niveau")}</option>{courses.map(item => <option key={item.courseKey} value={item.courseKey}>{isUS ? item.displayName : place(getFinderLevelLabel(item))}</option>)}
+        <option value="">{province === "qc" ? t("Select your certificate", "Choisissez votre certificat") : t("Select your level", "Choisissez votre niveau")}</option>{courses.map(item => <option key={item.courseKey} value={item.courseKey}>{isUS ? usCourseChoiceLabel(state, item) : place(getFinderLevelLabel(item))}</option>)}
       </select></label>}
     </div>
     {!isUS && province === "ns" && <p role="note">{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>{t("Official exam guidance", "Information officielle sur l'examen")}</a></p>}

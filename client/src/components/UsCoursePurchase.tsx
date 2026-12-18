@@ -54,11 +54,11 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   if (owned.data?.hasAccess === true) {
     return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>
       <p style={{ margin: "0 0 10px", color: "#334155" }}><strong>You already have this course pass.</strong> No need to buy it again.</p>
-      <a className="us-action us-purchase-button" href={course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water" ? course.quizPath : practiceHref}>Open {course.displayName}</a>
+      <a className="us-action us-purchase-button" href={!stateCode && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water" ? course.quizPath : practiceHref}>Open {course.displayName}</a>
     </div>;
   }
 
-  const listed = availability.data?.products.some(item => item.key === courseKey) === true;
+  const listed = availability.data?.products.find(item => item.key === courseKey);
   // Inventory can resolve before identity. Do not briefly sell an already-owned
   // pass while that independent access request is still pending or has failed.
   const accessPending = owned.isLoading || (!owned.data && !owned.isError);
@@ -69,7 +69,9 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   // Inclusions come from this course's own registry entry, so they are true for
   // the course on sale rather than copied from another.
   const inclusions = [
-    "Full practice question bank with worked solutions",
+    !availability.isError && listed?.questionCount
+      ? `${listed.questionCount.toLocaleString("en-US")} practice questions with worked solutions`
+      : "Full practice question bank with worked solutions",
     "Timed mock exam",
     ...(course.flashcardPath ? ["Flashcards"] : []),
     "AI Tutor explanations",

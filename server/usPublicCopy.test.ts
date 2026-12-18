@@ -256,3 +256,11 @@ describe("US landing copy and shared presentation", () => {
     }
   });
 });
+
+it("identifies local grades and independent practice on the initial state page", () => {
+  const page = (slug: string) => STATIC_PAGE_META.find(candidate => candidate.path === "/us/states/" + slug)?.bodyHtml;
+  expect(page("virginia")).toContain("<strong>Class 1</strong> · WPI Class IV Wastewater Treatment");
+  expect(page("kansas")).toContain("state=KS&amp;stream=water-distribution&amp;usProduct=ks-water-supply");
+  expect(page("kansas")).toContain("<h3>Independent practice</h3>");
+  expect(page("kansas")).not.toContain("Echelon does not offer a course for them yet");
+});

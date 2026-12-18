@@ -38,11 +38,13 @@ export default function USLanding() {
     return `/us/courses${next.size ? `?${next}` : ""}`;
   };
   const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}`;
-  const dedicatedCourses = sharedUSCourses().filter(course => course.examFamily === "us-wpi");
+  const invalidSelection = (query.has("state") && !state) || (query.has("stream") && !streamKey);
+  const dedicatedCourses = invalidSelection ? [] : sharedUSCourses(streamKey).filter(course => course.examFamily === "us-wpi");
   const stateConfig = getStateByCode(stateCode);
-  const filtered = stateConfig ? usCatalogueCourses(stateConfig, streamKey) : dedicatedCourses;
-  const example = selectedUSCatalogueCourse(filtered, query.get("usProduct"))
-    ?? (!stateConfig || filtered.length === 1 ? filtered[0] : undefined);
+  const filtered = invalidSelection ? [] : stateConfig ? usCatalogueCourses(stateConfig, streamKey) : dedicatedCourses;
+  const example = query.has("usProduct")
+    ? selectedUSCatalogueCourse(filtered, query.get("usProduct"))
+    : !stateConfig || filtered.length === 1 ? filtered[0] : undefined;
   const formulaHref = example && usCourseHref(example, "formula", stateConfig?.code);
   const practiceHref = example && usCourseHref(example, "practice", stateConfig?.code);
   const mockHref = example && usCourseHref(example, "mock", stateConfig?.code);

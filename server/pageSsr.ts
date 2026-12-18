@@ -29,7 +29,7 @@ import { replaceAppRoot } from "./replaceAppRoot";
 import type { Express, Request, Response } from "express";
 import { WPI_PAGE_COPY, WPI_OFFICIAL_SOURCES } from "../shared/wpiContent";
 import { US_STATE_NAMES } from "../shared/usStateNames";
-import { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usCourseHref, usProgramLabel, type USStateConfig } from "../shared/usExamRouting";
+import { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usLocalExamLabel, independentUSPracticeCourses, resolveUSProgram, usCourseHref, usProgramLabel, type USStateConfig } from "../shared/usExamRouting";
 import { brandedShell } from "./staticHead";
 import { boundedPublicBlogLinks, renderPublicBlogLinks, type PublicBlogLink } from "./publicBlogIndex";
 import fs from "fs";
@@ -908,16 +908,29 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
 
 function buildUSStatePageMeta(state: USStateConfig): PageMeta {
   const body = US_STREAMS.map(stream => {
-    const program = state.programs.find(item => item.stream === stream.key)!;
+    const program = resolveUSProgram(state.programs.find(item => item.stream === stream.key)!);
     const coverage = getUSProgramCoverage(program);
     const courses = matchedUSCourses(state, stream.key).filter(course => course.courseKey !== "us-texas-class-d-water");
-    const choices = courses.length ? `<ul>${courses.map(course => `<li>${escapeHtml(course.displayName)}: <a href="${escapeHtml(usCourseHref(course, "practice", state.code)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`).join("")}</ul>` : `<p>No state-matched course is linked for this stream yet.</p>`;
+    const independent = independentUSPracticeCourses(state, stream.key)
+      .filter(course => !courses.some(match => match.courseKey === course.courseKey));
+    const choices = courses.map(course => {
+      const grade = usLocalExamLabel(state, course);
+      return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: <a href="${escapeHtml(usCourseHref(course, "practice", state.code)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
+    });
+    const practice = independent.map(course => {
+      const query = new URLSearchParams({ state: state.code, stream: stream.key, usProduct: course.courseKey });
+      return `<li><a href="/us/courses?${escapeHtml(query.toString())}#course-prices">${escapeHtml(course.displayName)}</a></li>`;
+    });
+    const texasWater = state.code === "TX" && (stream.key === "water-treatment" || stream.key === "water-distribution");
     return `<section><h2>${escapeHtml(stream.label)}</h2><p>${escapeHtml(usProgramLabel(program))}</p>
       <p><strong>Program authority:</strong> ${escapeHtml(program.authorityName || "Not confirmed")}</p>
       <p><strong>Local levels:</strong> ${escapeHtml(program.localLevels)}</p><p>${escapeHtml(program.note)}</p>
       <p><strong>${escapeHtml(coverage.label)}.</strong> ${escapeHtml(coverage.note)}</p>
       ${program.authorityUrl ? `<p><a href="${escapeHtml(program.authorityUrl)}">Official program information</a></p>` : ""}
-      ${choices}${program.sources.length ? `<h3>Sources and exam scope</h3><ul>${program.sources.map(source => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a><p>${escapeHtml(source.evidence)}</p></li>`).join("")}</ul>` : ""}</section>`;
+      ${choices.length ? `<ul>${choices.join("")}</ul>` : ""}
+      ${practice.length ? `<h3>Independent practice</h3><ul>${practice.join("")}</ul>` : ""}
+      ${!choices.length && !practice.length && !texasWater ? "<p>No course is listed for this stream yet.</p>" : ""}
+      ${program.sources.length ? `<h3>Sources and exam scope</h3><ul>${program.sources.map(source => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a><p>${escapeHtml(source.evidence)}</p></li>`).join("")}</ul>` : ""}</section>`;
   }).join("");
   const texasClassD = state.code === "TX"
     ? `<section><h2>Texas Class D Water</h2><p>Covers Texas water treatment and water distribution in one combined state-specific course.</p><p><a href="${SITE_URL}/us-texas-class-d-water?country=US&amp;state=TX">Practice</a> | <a href="${SITE_URL}/us-texas-class-d-water-mock?country=US&amp;state=TX">Mock exam</a> | <a href="${SITE_URL}/us-texas-class-d-water-flashcards?country=US&amp;state=TX">Flashcards</a></p></section>`
@@ -929,10 +942,10 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
     path: `/us/states/${state.slug}`, title: `${state.name} Operator Exam Routes | Echelon Institute`,
     description: `Check ${state.name} water and wastewater exam programs, official sources and confirmed shared WPI course matches. State-specific courses are listed separately.`,
     h1: `${state.name} operator exam preparation`, changefreq: "monthly", priority: "0.6",
-    bodyHtml: `<p>Source check: ${US_RESEARCH_CHECKED_DATE}. Courses are linked only where the standardized exam and class match are confirmed. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
-      ${dedicatedCourseNeeds.length ? `<h2>State-specific exam research</h2><p>The streams below use a state-specific exam. Echelon does not offer a course for them yet.</p><ul>${dedicatedCourseNeeds.map(note => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
+    bodyHtml: `<p>Source check: ${US_RESEARCH_CHECKED_DATE}. Independent practice is listed separately from confirmed exam matches. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
+      ${dedicatedCourseNeeds.length ? `<h2>State-specific exam research</h2><p>Check which local requirements still need separate preparation.</p><ul>${dedicatedCourseNeeds.map(note => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
       ${state.limits.length ? `<h2>What still needs confirmation</h2><ul>${state.limits.map(note => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
-      <p><a href="/us/courses?state=${state.code}">View confirmed courses</a> or <a href="/us/states">view all states</a>.</p>`,
+      <p><a href="/us/courses?state=${state.code}">View courses and practice</a> or <a href="/us/states">view all states</a>.</p>`,
   };
 }
 

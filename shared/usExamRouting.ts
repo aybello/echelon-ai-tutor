@@ -18,6 +18,8 @@ export interface USProgramEvidence {
   authorityUrl: string;
   localLevels: string;
   verifiedSharedLevels: number[];
+  /** Local names keyed by the WPI class, only where the sources identify the pairing. */
+  localLabelsByWpiClass?: Readonly<Record<number, string>>;
   note: string;
   sources: { url: string; title: string; evidence: string }[];
   /** State-specific course keys approved for this exact local program only. */
@@ -27,7 +29,7 @@ export interface USProgramEvidence {
    * (an ISO timestamp) it replaces the exam system, shared levels and note, with
    * no code change or deploy. Before that moment it has no effect at all.
    */
-  scheduledChange?: { effectiveFrom: string; examSystem: USExamSystem; verifiedSharedLevels: number[]; note: string };
+  scheduledChange?: { effectiveFrom: string; examSystem: USExamSystem; verifiedSharedLevels: number[]; localLabelsByWpiClass?: Readonly<Record<number, string>>; note: string };
 }
 export interface USStateResearch {
   code: string;
@@ -63,7 +65,7 @@ export function resolveUSProgram(program: USProgramEvidence, now: Date = new Dat
   const from = Date.parse(change.effectiveFrom);
   if (!Number.isFinite(from) || now.getTime() < from) return program;
   const { scheduledChange: _applied, ...rest } = program;
-  return { ...rest, examSystem: change.examSystem, verifiedSharedLevels: change.verifiedSharedLevels, note: change.note };
+  return { ...rest, examSystem: change.examSystem, verifiedSharedLevels: change.verifiedSharedLevels, localLabelsByWpiClass: change.localLabelsByWpiClass, note: change.note };
 }
 export const US_STATE_CONFIGS = Object.fromEntries(US_STATE_NAMES.map(identity => {
   const research = US_EXAM_RESEARCH.find(item => item.code === identity.code);
@@ -149,11 +151,41 @@ export function matchedUSCourses(state: USStateConfig, stream?: string, now?: Da
   const shared = sharedUSCourses(stream).filter(course => programs.some(program => program.stream === course.track && isSharedProgram(program) && program.verifiedSharedLevels.includes(course.classLevel)));
   return [...new Map([...direct, ...shared].map(course => [course.courseKey, course])).values()];
 }
+/** Local grade names are display-only. Never infer a credential from matching numbers. */
+export function usLocalExamLabel(state: USStateConfig | undefined, course: CourseEntry | undefined, now?: Date) {
+  if (!state || !course?.isActive || (course.examFamily !== "us-wpi" && course.examFamily !== "western")) return undefined;
+  const program = state.programs.find(item => item.stream === course.track);
+  if (!program || !matchedUSCourses(state, course.track, now).some(item => item.courseKey === course.courseKey)) return undefined;
+  return resolveUSProgram(program, now).localLabelsByWpiClass?.[course.classLevel];
+}
+
+export function usCourseChoiceLabel(state: USStateConfig | undefined, course: CourseEntry) {
+  const local = usLocalExamLabel(state, course);
+  if (!local) return course.displayName;
+  const wpi = ["", "I", "II", "III", "IV"][course.classLevel];
+  return `${local} · WPI Class ${wpi}`;
+}
+
+// These three water-supply packages include distribution mains, storage,
+// hydraulics and cross-connection control alongside treatment. Keep one bank
+// and product per state, even when learners find it through either stream.
+const combinedWaterPractice = new Map([
+  ["il-water-supply", "Practice treatment and distribution for Illinois community water supplies. Class D focuses on pumping, storage and distribution."],
+  ["mn-water-supply", "Minnesota combines treatment and distribution in one water supply certification program for Classes A through E."],
+  ["ks-water-supply", "Practice treatment and distribution for the KDHE water supply program. The voluntary KWEA Distribution Systems exam is separate."],
+]);
+
+export function combinedUSWaterPracticeScope(courseKey: string): string | undefined {
+  return combinedWaterPractice.get(courseKey);
+}
+
 /** Independent practice is not a verified state exam match or a commercial grant. */
 export function independentUSPracticeCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
   return getCoursesForFamily("us-state").filter(course => {
     const bank = statePracticeBank(course.courseKey);
-    return bank && (!state || bank.stateCode === state.code) && (!stream || bank.track === stream);
+    if (!bank || (state && bank.stateCode !== state.code)) return false;
+    return !stream || bank.track === stream
+      || (stream === "water-distribution" && combinedWaterPractice.has(course.courseKey));
   });
 }
 /**
@@ -183,6 +215,8 @@ export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "f
   if (!path) return null;
   const query = new URLSearchParams({ country: "US" });
   if (state) query.set("state", state);
+  // Treatment and distribution (or collection) can share a formula sheet.
+  if (tool === "formula") query.set("course", course.courseKey);
   return `${path}?${query}`;
 }
 export function usProgramLabel(evidence: USProgramEvidence, now?: Date): string {

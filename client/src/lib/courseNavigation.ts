@@ -1,6 +1,7 @@
 import { getAllCourses, resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
 import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
-import { withUSStudyContext } from "@shared/usStudyContext";
+import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
+import { usCourseHref } from "@shared/usExamRouting";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
@@ -55,12 +56,25 @@ export function isSharedFormulaPath(path: string): boolean {
 /** Shared sheets' own practice/mock buttons must not send distribution/collection to treatment. */
 export function getFormulaStudyLinks(path: string, search: string) {
   const course = getCourseForPath(path, search);
-  const fallback = cleanPath(path).startsWith("/formulas-us-") ? "/us/courses" : "/wpi";
+  const context = readUSStudyContext(search);
+  const fallback = context.isUS || cleanPath(path).startsWith("/formulas-us-")
+    ? usCatalogueHref(context.state?.code) : "/wpi";
   const province = new URLSearchParams(search).get("province");
+  const returnHref = (tool: "practice" | "mock") => {
+    if (!course) return fallback;
+    const target = tool === "practice" ? course.quizPath : course.mockExamPath;
+    // State banks have their own catalogue, outside the provincial pass list.
+    // A stale state must never send the learner to another course.
+    if (course.examFamily === "us-state" || course.examFamily === "us-wpi") {
+      if (context.isUS) return usCourseHref(course, tool, context.state?.code) ?? usCourseHref(course, tool) ?? fallback;
+      if (!province) return target;
+    }
+    return courseProvinceHref(target, course.courseKey, province, search);
+  };
   return {
     course,
-    practiceHref: course ? courseProvinceHref(course.quizPath, course.courseKey, province, search) : fallback,
-    mockHref: course ? courseProvinceHref(course.mockExamPath, course.courseKey, province, search) : fallback,
+    practiceHref: returnHref("practice"),
+    mockHref: returnHref("mock"),
     practiceLabel: course ? "Practice Quiz →" : "Choose a course →",
     mockLabel: course ? "Mock Exam →" : "Choose a course for mock exams →",
   };

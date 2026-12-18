@@ -23,6 +23,7 @@ import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPric
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
+import { getStateByCode, usLocalExamLabel } from "@shared/usExamRouting";
 import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -1281,6 +1282,8 @@ export default function Pricing() {
   const isWpi = selectedProvince !== "ON";
   const usStudyContext = readUSStudyContext(searchString);
   const isUSPreparation = usStudyContext.isUS && isWpi && selectedProvince !== "NS";
+  const pricingState = isUSPreparation && getStateByCode(usStudyContext.state?.code);
+  const localGrade = (key: string) => pricingState && usLocalExamLabel(pricingState, resolveCourseKey(key));
   const invalidUSState = isUSPreparation && new URLSearchParams(searchString).has("state") && !usStudyContext.state;
   // BC is a legacy WPI routing default, not a US learner's certifying authority.
   const provinceInfo = PROVINCES(tr).find(p => p.code === selectedProvince)!;
@@ -1728,9 +1731,10 @@ export default function Pricing() {
                   style={{ width: "100%", padding: "13px 14px", border: "1.5px solid #BFDBFE", borderRadius: 10, fontSize: 15, color: "#0F172A", background: "#fff", fontFamily: "inherit" }}
                 >
                   <option value="">{tr("Choose your Course Pass…", "Choisissez votre accès au cours…")}</option>
-                  {relevantIndividualProducts.map(product => (
-                    <option key={product.key} value={product.key}>{product.shortName} — {priceLabel(product.key, product.priceCAD)}</option>
-                  ))}
+                  {relevantIndividualProducts.map(product => {
+                    const grade = localGrade(product.key);
+                    return <option key={product.key} value={product.key}>{grade && `${grade} · `}{product.shortName} — {priceLabel(product.key, product.priceCAD)}</option>;
+                  })}
                 </select>
                 <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. {tr("Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.", "L'accès choisi comprend les questions de pratique, les examens blancs, les cartes mémoire, les ressources d'étude et le Tuteur IA pour ce cours.")}</p>
               </div>
@@ -2092,6 +2096,8 @@ function ProductCard({
   const searchString = usPricingSearch ?? currentSearch;
   const { jurisdiction } = readIndividualCheckoutContext(searchString, resolveCourseKey(product.key)?.examFamily);
   const isUSPreparation = Boolean(usPricingSearch) && product.key.startsWith("wpi-");
+  const pricingState = usPricingSearch ? getStateByCode(readUSStudyContext(usPricingSearch).state?.code) : undefined;
+  const grade = usLocalExamLabel(pricingState, resolveCourseKey(product.key));
   const price = priceLabel(product.key, product.priceCAD);
   const quizPath = PRODUCT_STUDY_PATHS[product.key]?.quizPath;
   const quizHref = quizPath && courseProvinceHref(quizPath, product.key, new URLSearchParams(searchString).get("province"), searchString);
@@ -2168,6 +2174,7 @@ function ProductCard({
         </div>
 
         {/* Title + description */}
+        {grade && pricingState && <p style={{ fontSize: 14, color: "#10584e", fontWeight: 700, marginBottom: 6 }}>{pricingState.name} · {grade}</p>}
         <h3 style={{ fontSize: 15, fontWeight: 800, color: "#0F172A", margin: "0 0 6px", fontFamily: "Sora, sans-serif", lineHeight: 1.3 }}>
           {displayName}
         </h3>

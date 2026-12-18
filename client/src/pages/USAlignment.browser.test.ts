@@ -342,3 +342,42 @@ it("retains the stream through state discovery and offers only available classes
       .toBe("/us/courses?state=AK&stream=water-treatment");
   });
 }, 10000);
+
+it("follows the Virginia exam notice through the finder, catalogue and formula sheet", async () => {
+  await fixture("/us?state=VA&stream=wastewater-treatment", 390, async page => {
+    await page.getByLabel("3. Level").selectOption({ label: "Class 1 · WPI Class IV" });
+    await page.getByRole("link", { name: "View access plans", exact: true }).click();
+    const chosen = page.locator('[data-selected-course="wpi-class4-wastewater"]');
+    await chosen.waitFor();
+    expect(await chosen.locator(".us-local-grade").textContent()).toBe("Virginia · Class 1");
+    expect(await chosen.locator("h3").textContent()).toBe("WPI Class IV Wastewater Treatment");
+    const formula = new URL((await chosen.getByRole("link", { name: "Formulas", exact: true }).getAttribute("href"))!, page.url());
+    expect(formula.searchParams.get("course")).toBe("wpi-class4-wastewater");
+    expect(formula.searchParams.get("state")).toBe("VA");
+    await page.getByLabel("Exam or level").selectOption({ label: "Class 4 · WPI Class I" });
+    await page.locator('[data-selected-course="wpi-class1-wastewater"]').waitFor();
+    expect(await page.locator("[data-selected-course] .us-local-grade").textContent()).toBe("Virginia · Class 4");
+    await page.getByRole("combobox", { name: "State", exact: true }).selectOption("NY");
+    expect(await page.locator("[data-selected-course]").count()).toBe(0);
+    expect(await page.getByLabel("Exam or level").count()).toBe(0);
+  });
+}, 15000);
+
+it("preserves distribution when opening a combined water supply pass", async () => {
+  await fixture("/us?state=KS&stream=water-distribution", 320, async page => {
+    await page.getByRole("link", { name: "View access plans", exact: true }).click();
+    const card = page.locator('[data-selected-course="ks-water-supply"]');
+    await card.waitFor();
+    expect(await page.getByLabel("Certification stream").inputValue()).toBe("water-distribution");
+    expect(await card.textContent()).toContain("The voluntary KWEA Distribution Systems exam is separate");
+    expect(await card.locator(".us-local-grade").count()).toBe(0);
+  });
+});
+
+it("never suggests drinking water study links for a wastewater-only selection", async () => {
+  await fixture("/us?stream=wastewater-treatment", 390, async page => {
+    expect(await page.locator(".usl-course-grid").count()).toBe(0);
+    expect(await page.getByRole("link", { name: "Try a practice question" }).count()).toBe(0);
+    expect(await page.locator(".usl-stage").getByRole("link").count()).toBe(0);
+  });
+});

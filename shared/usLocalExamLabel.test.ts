@@ -1,0 +1,42 @@
+import { expect, it } from "vitest";
+import { getCourseByKey } from "./courseRegistry";
+import { US_STATE_CONFIGS, matchedUSCourses, resolveUSProgram, usLocalExamLabel, usCourseChoiceLabel } from "./usExamRouting";
+
+const before = new Date("2027-01-01T05:59:59Z");
+const after = new Date("2027-01-01T06:00:00Z");
+
+it("uses the local name for the exact stream and WPI course, including descending class systems", () => {
+  for (const stream of ["water-treatment", "wastewater-treatment"]) {
+    const courses = matchedUSCourses(US_STATE_CONFIGS.VA, stream);
+    expect(courses.map(course => usCourseChoiceLabel(US_STATE_CONFIGS.VA, course))).toEqual([
+      "Class 4 · WPI Class I", "Class 3 · WPI Class II", "Class 2 · WPI Class III", "Class 1 · WPI Class IV",
+    ]);
+  }
+  const label = (code: keyof typeof US_STATE_CONFIGS, key: string) => usLocalExamLabel(US_STATE_CONFIGS[code], getCourseByKey(key));
+  expect(label("MT", "wpi-class2-wastewater")).toBe("Municipal Class 1C");
+  expect(label("CT", "us-class1-water-dist")).toBe("Small Water System Operator");
+  expect(label("CT", "wpi-class2-water-dist")).toBe("DS Class I");
+  expect(label("GA", "wpi-class1-wastewater")).toBe("Biological Class III");
+  expect(label("GA", "wpi-class2-wastewater")).toBeUndefined();
+  expect(label("OH", "wpi-class2-water-dist")).toBeUndefined();
+  expect(label("VA", "wpi-class1-water")).toBeUndefined();
+  expect(label("VA", "tx-wastewater-b")).toBeUndefined();
+  expect(label("CA", "ca-water-treatment-t1")).toBeUndefined();
+});
+
+it("only attaches grade labels to verified WPI classes, including at the Missouri transition", () => {
+  for (const now of [before, after]) for (const state of Object.values(US_STATE_CONFIGS)) {
+    for (const evidence of state.programs) {
+      const program = resolveUSProgram(evidence, now);
+      const levels = Object.keys(program.localLabelsByWpiClass ?? {}).map(Number);
+      // Ohio EPA directs distribution candidates to their assigned exam. Do not
+      // assume that its two published outlines correspond by number.
+      if (state.code === "OH" && program.stream === "water-distribution") expect(levels).toEqual([]);
+      else expect(levels, state.code + " " + program.stream).toEqual(program.verifiedSharedLevels);
+      if (levels.length) expect(program.sources.length).toBeGreaterThan(0);
+    }
+  }
+  const course = getCourseByKey("wpi-class2-water-dist");
+  expect(usLocalExamLabel(US_STATE_CONFIGS.MO, course, before)).toBeUndefined();
+  expect(usLocalExamLabel(US_STATE_CONFIGS.MO, course, after)).toBe("Distribution System 1");
+});
