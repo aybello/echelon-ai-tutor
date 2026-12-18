@@ -114,7 +114,7 @@ export default function ChangelogManager() {
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", marginBottom: 18, flexWrap: "wrap" }}>
           <div>
             <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{editingId == null ? "Publish a platform update" : "Edit platform update"}</div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 4 }}>Published entries appear immediately on the About page. New entries are placed first automatically.</div>
+            <div style={{ fontSize: 11, color: "#64748B", marginTop: 4 }}>New entries appear first on the <a href="/changelog" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>Platform updates page</a> when published.</div>
           </div>
           {editingId != null && (
             <button type="button" onClick={resetForm} style={{ border: "1px solid #CBD5E1", background: "#FFFFFF", borderRadius: 20, padding: "7px 12px", color: "#475569", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>Cancel edit</button>

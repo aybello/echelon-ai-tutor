@@ -211,8 +211,8 @@ describe("platform changelog", () => {
   });
 
   it("keeps the public page live and provides the missing admin editor", () => {
-    const about = fs.readFileSync(
-      path.resolve(process.cwd(), "client/src/pages/About.tsx"),
+    const publicChangelog = fs.readFileSync(
+      path.resolve(process.cwd(), "client/src/pages/Changelog.tsx"),
       "utf8",
     );
     const admin = fs.readFileSync(
@@ -228,8 +228,10 @@ describe("platform changelog", () => {
       "utf8",
     );
 
-    expect(about).not.toContain("Last updated: Aug 12, 2026");
-    expect(about).toContain("latestChangelogTimestamp");
+    expect(publicChangelog).not.toContain("Last updated: Aug 12, 2026");
+    expect(publicChangelog).toContain("latestChangelogTimestamp");
+    expect(publicChangelog).toContain("trpc.changelog.list.useQuery");
+    expect(manager).toContain('href="/changelog"');
     expect(admin).toContain('id: "changelog"');
     expect(admin).toContain("<ChangelogManager />");
     expect(manager).toContain("utils.changelog.list.invalidate()");

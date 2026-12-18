@@ -16,6 +16,7 @@ import { replaceAppRoot } from "./replaceAppRoot";
  *   /pricing   → Pricing
  *   /oit       → Ontario OIT hub
  *   /about     → About
+ *   /changelog → Platform updates
  *   /jobs      → Jobs
  *   /blog      → Blog index
  *   /wpi       → WPI hub
@@ -484,18 +485,22 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     path: "/about",
     title: "About — Echelon Institute",
     description:
-      "Echelon Institute provides AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses, supported US preparation and free Ontario 309A practice and mock exams.",
+      "Meet Echelon Institute founder Ay Bello, MEng, and see how we build and review exam preparation for water and wastewater operators and skilled trades.",
     h1: "About Echelon Institute",
     jsonLd: buildWebPageJsonLd({
       path: "/about",
       title: "About — Echelon Institute",
       description:
-        "Echelon Institute provides AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses, supported US preparation and free Ontario 309A practice and mock exams.",
+        "Meet Echelon Institute founder Ay Bello, MEng, and see how we build and review exam preparation for water and wastewater operators and skilled trades.",
       h1: "About Echelon Institute",
     }),
     bodyHtml: `
-      <h2>From the study guide to the plant floor</h2>
-      <p>In 2025, Ay Bello saw that operators preparing for certification had few ways to see inside the equipment they use. He founded Echelon Institute to give them a way to explore those processes. Echelon launched in Ontario in 2026 with practice questions for operators-in-training.</p>
+      <h2>Our founder</h2>
+      <p>In 2025, Ay Bello, MEng, saw that operators preparing for certification had few ways to see inside the equipment they use. He founded Echelon Institute to help them explore those processes. Echelon launched in Ontario in 2026 with practice questions for operators-in-training.</p>
+      <p>Ay holds a Master of Engineering in Engineering Management from the University of Ottawa.</p>
+
+      <h2>How we build and review courses</h2>
+      <p>We use published exam outlines to guide course topics, check questions and explanations, and review issues learners report. See <a href="${SITE_URL}/changelog">platform updates</a> for new courses, study tools and fixes.</p>
       <p>Follow the flow through a circular clarifier in the <a href="${SITE_URL}/equipment-lab#clarifier">Equipment Lab</a> or try the <a href="${SITE_URL}/quiz">free Ontario Water OIT preview</a> with 15 practice questions and 10 AI Tutor messages.</p>
 
       <h2>What you can study</h2>
@@ -505,6 +510,17 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Contact Us</h2>
       <p>Questions about Echelon? Reach us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>. For team and organizational inquiries, visit <a href="${SITE_URL}/teams">team training</a>.</p>
+    `,
+  },
+  {
+    path: "/changelog",
+    title: "Platform updates — Echelon Institute",
+    description: "Search Echelon Institute’s release notes for new courses, changes to study tools and bug fixes.",
+    h1: "Platform updates",
+    bodyHtml: `
+      <p>Browse new courses, changes to study tools and bug fixes from Echelon Institute. Enable JavaScript to search the latest release notes.</p>
+      <p>Older entries may describe retired products or prices. <a href="${SITE_URL}/pricing">See current pricing and terms</a>.</p>
+      <p><a href="${SITE_URL}/about">About Echelon Institute</a></p>
     `,
   },
   {

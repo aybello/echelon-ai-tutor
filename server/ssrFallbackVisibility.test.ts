@@ -48,6 +48,18 @@ describe("initial application loading display", () => {
     expect(privatePage.html).not.toContain('rel="canonical"');
     expect(privatePage.html).not.toContain("synthetic");
   });
+  it("links the About and platform updates fallbacks and keeps historical pricing qualified", () => {
+    const about = injectSeoIntoTemplate(template, META_MAP.get("/about")!);
+    const changelog = META_MAP.get("/changelog")!;
+    const updates = injectSeoIntoTemplate(template, changelog);
+    expect(about).toContain('href="https://echeloninstitute.ca/changelog"');
+    expect(updates).toContain('<link rel="canonical" href="https://echeloninstitute.ca/changelog"');
+    expect(updates).toContain(`<title>${changelog.title}</title>`);
+    expect(updates).toContain('href="https://echeloninstitute.ca/about"');
+    expect(updates).toContain("Older entries may describe retired products or prices.");
+    expect(updates).toContain('href="https://echeloninstitute.ca/pricing"');
+    expect(readFileSync("client/src/pages/Changelog.tsx", "utf8")).toContain(changelog.description);
+  });
   it("serves direct Quick 10 sessions with private metadata and rejects extra paths", () => {
     for (const path of ["/quick-10", "/quick-10?course=class1-water", "/quick-10/"]) {
       const result = prepareAppFallback(template, path);

@@ -39,6 +39,7 @@ const EquipmentDetail = lazy(() => import("./pages/EquipmentDetail"));
 const IncidentCommand = lazy(() => import("./pages/IncidentCommand"));
 const Formulas = lazy(() => import("./pages/Formulas"));
 const About = lazy(() => import("./pages/About"));
+const Changelog = lazy(() => import("./pages/Changelog"));
 const Partnerships = lazy(() => import("./pages/Partnerships"));
 const MunicipalSolutions = lazy(() => import("./pages/MunicipalSolutions"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -317,6 +318,7 @@ function Router() {
         <Route path={"/command"} component={IncidentCommand} />
         <Route path={"/formulas"} component={Formulas} />
         <Route path={"/about"} component={About} />
+        <Route path={"/changelog"} component={Changelog} />
         <Route path={"/partnerships"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USTeams : Partnerships} />
         <Route path={"/municipal-solutions"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USTeams : MunicipalSolutions} />
         <Route path={"/class1"}>{() => <Redirect to="/class1-water" />}</Route>

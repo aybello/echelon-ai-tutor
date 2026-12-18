@@ -23,8 +23,17 @@ for (const [width, language] of [[1365, "en"], [390, "fr"], [320, "en"]] as cons
         result: { data: { json: name === "changelog.list" ? updates : null } },
       })) });
     });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    if (width === 320) {
+      await page.addInitScript(() => {
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: any[]) {
+          return args[0] === "webgl2" ? null : Reflect.apply(original, this, args);
+        } as typeof original;
+      });
+    }
     await page.goto("/about");
-    const main = page.locator("main.about-page");
+    const main = page.locator(".about-page");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(french
       ? "Pour les gens qui veillent sur l’eau."
       : "Built for the people behind clean water.");
@@ -32,7 +41,8 @@ for (const [width, language] of [[1365, "en"], [390, "fr"], [320, "en"]] as cons
     await expect(finder).toHaveAttribute("href", french ? "/quebec#qc-certificats" : "/#find-course");
     await main.getByRole("link", { name: french ? "Notre histoire" : "Our story" }).click();
     await expect(page).toHaveURL(/\/about#our-story$/);
-    await expect(main.getByText("Ay Bello", { exact: true })).toBeInViewport();
+    await expect(main.getByText("Ay Bello", { exact: true })).toBeVisible();
+    await expect(main.locator("#about-story-title")).toBeInViewport();
     await expect(main.locator("#our-story")).toContainText(french
       ? "maîtrise en génie (gestion de l’ingénierie)"
       : "Master of Engineering in Engineering Management");
@@ -55,17 +65,49 @@ for (const [width, language] of [[1365, "en"], [390, "fr"], [320, "en"]] as cons
     await expect(main.getByRole("link", { name: /Equipment Lab|Explorer le labo/ })).toHaveAttribute("href", "/equipment-lab#clarifier");
     await expect(main.getByRole("link", { name: /Career map|Parcours de carrière/ })).toHaveAttribute("href", "/career");
 
-    const entries = main.locator("details");
-    await expect(entries).toHaveCount(3);
-    const toggle = main.locator('[aria-controls="about-releases"]');
-    await toggle.click();
-    await expect(entries).toHaveCount(4);
-    await entries.last().locator("summary").press("Enter");
-    await expect(main.getByText("Release notes for update 4")).toBeVisible();
+    if (width === 320) {
+      const still = diagram.locator("img");
+      await expect(still).toBeVisible();
+      await expect.poll(() => still.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBeGreaterThan(0);
+      await expect(diagram.locator("canvas")).toHaveAttribute("aria-hidden", "true");
+    } else if (await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"))) {
+      const model = diagram.locator("canvas");
+      await expect(model).toHaveAttribute("tabindex", "0");
+      const start = diagram.getByRole("button", { name: french ? "Démarrer l’animation" : "Play animation" });
+      await start.click();
+      await diagram.getByRole("button", { name: french ? "Suspendre l’animation" : "Pause animation" }).click();
+      await model.press("ArrowLeft");
+      await diagram.getByRole("button", { name: french ? "Réinitialiser la vue" : "Reset view" }).click();
+      await expect(start).toBeVisible();
+    }
+    const flow = main.getByRole("slider");
+    await expect(main.locator("output")).toContainText(french ? "20,0" : "20.0");
+    await flow.press("End");
+    await expect(main.locator("output")).toContainText(french ? "40,0" : "40.0");
+    await flow.press("Home");
+    await expect(main.locator("output")).toContainText(french ? "10,0" : "10.0");
+    await expect(main.locator("details")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await toggle.click();
-    await expect(entries).toHaveCount(3);
 
+    await main.locator('a[href="/changelog"]').click();
+    await expect(page).toHaveURL(/\/changelog$/);
+    const log = page.locator(".changelog-page");
+    await expect(log.getByRole("heading", { level: 1 })).toHaveText(french
+      ? "Nouveautés de la plateforme" : "Platform updates");
+    const entries = log.locator("details");
+    await expect(entries).toHaveCount(4);
+    const search = log.getByRole("searchbox");
+    await search.fill("notes for update 4");
+    await expect(entries).toHaveCount(1);
+    await entries.locator("summary").press("Enter");
+    await expect(log.getByText("Release notes for update 4")).toBeVisible();
+    await search.fill("missing update");
+    await expect(entries).toHaveCount(0);
+    await log.getByRole("button", { name: french ? "Effacer la recherche" : "Clear search" }).click();
+    await expect(entries).toHaveCount(4);
+    await expect(log.locator('a[href="/pricing"]')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await log.locator('a[href="/about"]').click();
     await finder.click();
     await expect(page.locator(french ? "#qc-certificats" : "#find-course")).toBeAttached();
   });
