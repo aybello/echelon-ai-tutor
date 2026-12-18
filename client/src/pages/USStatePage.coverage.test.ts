@@ -36,7 +36,7 @@ describe("Texas Class D state-page scope", () => {
     const html = renderToStaticMarkup(createElement(USStatePage));
     expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
     expect(html).toContain("Covers Texas water treatment and water distribution");
-    expect(html).toContain("135 original questions");
+    expect(html).toContain("135 practice questions");
     expect(html).toContain("Texas-specific preparation");
   });
 });
