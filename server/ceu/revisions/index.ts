@@ -2,8 +2,8 @@ import type {
   CeuCurriculum,
   CeuQuestionKey,
 } from "../../../shared/ceuLearning";
-import conceptExams from "./conceptExams.json";
-import questions from "./questions.json";
+import conceptExams from "./conceptExams.json" with { type: "json" };
+import questions from "./questions.json" with { type: "json" };
 import { reviseLessons } from "./lessons";
 import { reviseSources } from "./sources";
 
