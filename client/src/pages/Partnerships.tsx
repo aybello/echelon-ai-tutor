@@ -8,6 +8,7 @@ import { partnershipInquirySchema, type PartnershipInquiryInput } from "@shared/
 import { useAuth } from "@/_core/hooks/useAuth";
 import LandingNav from "@/components/LandingNav";
 import SiteFooter from "@/components/SiteFooter";
+import PlantExplorer from "@/components/partnerships/PlantExplorer";
 import TrainingShowcase from "@/components/TrainingShowcase";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
@@ -49,9 +50,7 @@ function Introduction({ inventory }: { inventory: Inventory }) {
             </a>
           </div>
         </div>
-        <img src="/images/partnerships-plant.webp" width="1536" height="1024" fetchPriority="high"
-          alt={t("Illustration of a treatment plant with a circular clarifier, filter beds and a cutaway pump room.",
-            "Illustration d’une usine de traitement avec un décanteur circulaire, des filtres et une salle de pompage en coupe.")} />
+        <PlantExplorer />
       </div>
       <ul className="partners-facts">
         {facts.map(({ stat, label }) => (
