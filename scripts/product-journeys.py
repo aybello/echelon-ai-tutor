@@ -638,11 +638,18 @@ class Audit:
         await self.employer_only(page)
         for region in REGIONS:
             await self.select_region(page, region)
-            scope = page.locator("main").last.get_by_role("button", name=re.compile(r"^Water Treatment\b"))
-            await scope.click()
-            await expect(page.locator("main").last).to_contain_text("Total before tax")
+            main = page.locator("main").last
+            await main.get_by_role("button", name=re.compile(r"^Single stream\b")).click()
+            stream = main.get_by_role("combobox", name="Choose a stream", exact=True)
+            await stream.click()
+            await page.get_by_role("option", name="Water Treatment", exact=True).click()
+            await expect(stream).to_contain_text("Water Treatment")
+            await expect(main).to_contain_text("Total before tax")
             if region.startswith("Nova Scotia"):
-                await expect(page.locator("main").last).to_contain_text("Water Distribution and Wastewater Collection Classes I to III")
+                await expect(main).to_contain_text("Distribution and collection cover Classes I to III.")
+        await page.get_by_role("button", name=re.compile(r"^Teams 6-Month\b")).click()
+        await expect(page.get_by_role("heading", name="Set up six-month access", exact=True)).to_be_visible()
+        await expect(page.get_by_text("Renews every 6 months until cancelled.", exact=True)).to_be_visible()
         await page.get_by_role("button", name=re.compile(r"^Teams Flex\b")).click()
         await expect(page.get_by_text("Build a Teams Flex order", exact=True)).to_be_visible()
         observations = []
@@ -673,7 +680,7 @@ class Audit:
             await menu_button.click()
             await expect(page.locator(".echelon-mobile-menu")).to_be_visible()
             await self.employer_only(page)
-        return {"detail": "Employer page and open mobile navigation have no individual pricing ads/links; Annual and Flex region/course selectors work for Ontario, Western Canada and Nova Scotia. No checkout or inquiry submitted",
+        return {"detail": "Employer page and open mobile navigation have no individual pricing ads/links; Annual and Flex region/course selectors work for Ontario, Western Canada and Nova Scotia. The six-month plan displays its renewal terms. No checkout or inquiry submitted",
                 "flexRegions": observations, "depth": "employer-configuration-only"}
 
     async def jobs(self, page: Any) -> dict[str, Any]:
