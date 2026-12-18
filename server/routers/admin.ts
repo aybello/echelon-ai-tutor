@@ -366,20 +366,22 @@ export const adminRouter = router({
      */
     const teamOrderRows = await db
       .select({
+        id: teamFlexOrders.id,
         status: teamFlexOrders.status,
         subtotalCents: teamFlexOrders.subtotalCents,
         managerEmail: teamFlexOrders.managerEmail,
+        recoveryDelivered: sql<number>`EXISTS (SELECT 1 FROM scheduled_work sw WHERE sw.workKey = CONCAT('team-recovery-order:', ${teamFlexOrders.id}) AND sw.status = 'completed')`,
       })
       .from(teamFlexOrders);
 
     const unpaidTeamOrders = teamOrderRows.filter(
-      row => row.status === "pending" || row.status === "checkout_failed",
+      row => row.status === "pending" || row.status === "checkout_failed" || row.status === "recovery_sent",
     );
     const teamPipeline = {
       ordersStarted: teamOrderRows.length,
       ordersPaid: teamOrderRows.filter(row => row.status === "paid").length,
       ordersAwaitingPayment: unpaidTeamOrders.length,
-      ordersFollowedUp: teamOrderRows.filter(row => row.status === "recovery_sent").length,
+      ordersFollowedUp: teamOrderRows.filter(row => row.status === "recovery_sent" || Number(row.recoveryDelivered) === 1).length,
       valueAwaitingPaymentCAD: Math.round(
         unpaidTeamOrders.reduce((sum, row) => sum + Number(row.subtotalCents ?? 0), 0) / 100,
       ),

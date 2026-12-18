@@ -92,6 +92,7 @@ import RecruitmentPanel, { HiringManagerPanel } from "@/components/RecruitmentPa
 import { DeskLoadState, ManagedTrainingDesk } from "@/components/ManagedTrainingDesk";
 import { isDeskAuthorizationDenial } from "@/components/managedDeskHelpers";
 import FeatureAnnouncements, { FeatureAnnouncementNewLabel } from "@/components/FeatureAnnouncements";
+import { FlexCheckoutReturn, flexCheckoutReturn } from "@/components/FlexCheckoutReturn";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function formatDate(d: Date | null | undefined): string {
   if (!d) return "—";
@@ -179,6 +180,10 @@ function MetricCard({
 export default function OrgDashboard() {
   const [, navigate] = useLocation();
   const search = useSearch();
+  const flexReturn = flexCheckoutReturn(search);
+  const [confirmedFlexOrder, setConfirmedFlexOrder] = useState<{ orderId: number; sessionId: string; orgId: number }>();
+  const confirmedFlexOrgId = flexReturn && confirmedFlexOrder?.orderId === flexReturn.orderId && confirmedFlexOrder.sessionId === flexReturn.sessionId
+    ? confirmedFlexOrder.orgId : undefined;
   const [managerView, setManagerView] = useState<"operators" | "reports" | "recruitment" | "desk">(() =>
     new URLSearchParams(search).get("view") === "desk" ? "desk" : new URLSearchParams(search).get("view") === "hiring" ? "recruitment" : "operators"
   );
@@ -219,7 +224,7 @@ export default function OrgDashboard() {
   const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>();
   const [assessmentMember, setAssessmentMember] = useState<{ orgId: number; memberId: number; label: string } | null>(null);
   const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false });
-  const orgInput = { orgId: selectedOrgId };
+  const orgInput = { orgId: selectedOrgId ?? confirmedFlexOrgId };
   function handleOrganizationChange(value: string) {
     const nextOrgId = Number(value);
     if (nextOrgId === selectedOrgId) return;
@@ -285,10 +290,9 @@ export default function OrgDashboard() {
     const params = new URLSearchParams(search);
     if (params.get("session_id")) {
       welcomeShownRef.current = true;
-      setShowWelcomeBanner(true);
       setIsPostPurchase(true);
-      // Clean up URL without reloading
-      window.history.replaceState({}, "", "/team");
+      // Keep the exact order/session reference through sign-in and refresh.
+      // A session parameter alone does not prove payment or activation.
     }
   }, [search]);
 
@@ -463,6 +467,13 @@ export default function OrgDashboard() {
 
   // ── Auth check ─────────────────────────────────────────────────────────────
 
+  if (flexReturn && !confirmedFlexOrgId) {
+    return <div className="min-h-screen bg-slate-50 px-6 py-10"><FlexCheckoutReturn key={`${flexReturn.orderId}:${flexReturn.sessionId}`} order={flexReturn} onReady={orgId => {
+      setConfirmedFlexOrder({ ...flexReturn, orgId });
+      setSelectedOrgId(orgId);
+    }} /></div>;
+  }
+
   if (overviewQuery.isLoading || (isPostPurchase && overviewQuery.isFetching)) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4 px-6 text-center">
@@ -473,7 +484,7 @@ export default function OrgDashboard() {
             </div>
             <h1 className="text-xl font-semibold text-slate-900">Setting up your team…</h1>
             <p className="text-slate-500 max-w-sm text-sm">
-              Your payment was received. We're provisioning your team dashboard — this usually takes a few seconds.
+              Checking your team dashboard. Payment and setup are verified separately before access is shown.
             </p>
             <div className="flex gap-1">
               {[0, 1, 2].map(i => (
@@ -512,7 +523,7 @@ export default function OrgDashboard() {
         {!isUnauth && billingOrgId && <div className="w-full max-w-3xl text-left"><HiringManagerPanel key={billingOrgId} orgId={billingOrgId} /></div>}
         {!isUnauth && <Button className="bg-blue-600 text-white" onClick={() => billingPortal.mutate({ ...orgInput, scope: "team" })} disabled={billingPortal.isPending}>Manage team billing</Button>}
         {!isUnauth && <a href="mailto:abello@echeloninstitute.ca" className="text-sm text-blue-700 underline">Contact team support</a>}
-        <Link href="/account">
+        <Link href={`/account?next=${encodeURIComponent(`/team${search ? `?${search}` : ""}`)}`}>
           <Button className="bg-blue-600 hover:bg-blue-700 text-white">
             Sign In
             <ChevronRight className="w-4 h-4 ml-1" />

@@ -8,7 +8,7 @@
  * - Reconciled: Stripe's currency and pre-tax subtotal must match the order.
  * - Auditable: collected tax and total are stored separately from expected amounts.
  */
-import { and, eq, sql } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "../db";
 import {
   organizations,
@@ -23,6 +23,7 @@ import { grantSeat } from "../routers/orgRouter";
 import { sendManagerOnboardingEmail } from "../email";
 import { ENV } from "../_core/env";
 import { isProvisionalCoursePassOrganization } from "./flexCheckoutOrganization";
+import { FLEX_PAYABLE_STATES, isFlexPayableState } from "./flexPaymentState";
 
 const ACTIVATION_DEADLINE_MONTHS = 12;
 
@@ -68,7 +69,7 @@ export async function fulfilFlexOrder(
   if (!order) {
     return { success: false, orderId: teamFlexOrderId, licencesCreated: 0, error: "Order not found" };
   }
-  if (order.status !== "pending" && order.status !== "paid") {
+  if (!isFlexPayableState(order.status) && order.status !== "paid") {
     return {
       success: false,
       orderId: teamFlexOrderId,
@@ -81,7 +82,7 @@ export async function fulfilFlexOrder(
   if (sessionCurrency !== order.currency) {
     await db.update(teamFlexOrders)
       .set({ status: "reconciliation_needed" })
-      .where(and(eq(teamFlexOrders.id, teamFlexOrderId), eq(teamFlexOrders.status, "pending")));
+      .where(and(eq(teamFlexOrders.id, teamFlexOrderId), inArray(teamFlexOrders.status, [...FLEX_PAYABLE_STATES])));
     await notifyOwner({
       title: "⚠️ Flex Order Currency Mismatch",
       content: `Order #${teamFlexOrderId}: expected ${order.currency}, got ${sessionCurrency}.`,
@@ -92,7 +93,7 @@ export async function fulfilFlexOrder(
   if (stripeSession.amount_subtotal !== order.totalBeforeTaxCents) {
     await db.update(teamFlexOrders)
       .set({ status: "reconciliation_needed" })
-      .where(and(eq(teamFlexOrders.id, teamFlexOrderId), eq(teamFlexOrders.status, "pending")));
+      .where(and(eq(teamFlexOrders.id, teamFlexOrderId), inArray(teamFlexOrders.status, [...FLEX_PAYABLE_STATES])));
     await notifyOwner({
       title: "⚠️ Flex Order Amount Mismatch",
       content: `Order #${teamFlexOrderId}: expected pre-tax subtotal ${order.totalBeforeTaxCents} cents, got ${stripeSession.amount_subtotal} cents. Marked reconciliation_needed.`,
@@ -123,7 +124,7 @@ export async function fulfilFlexOrder(
         managerEmail: lockedOrder.managerEmail,
       };
     }
-    if (lockedOrder.status !== "pending") {
+    if (!isFlexPayableState(lockedOrder.status)) {
       throw new Error(`Flex order #${teamFlexOrderId} is ${lockedOrder.status}`);
     }
 
@@ -197,7 +198,7 @@ export async function fulfilFlexOrder(
         taxCents: stripeSession.amount_tax,
         totalPaidCents: stripeSession.amount_total,
       })
-      .where(and(eq(teamFlexOrders.id, teamFlexOrderId), eq(teamFlexOrders.status, "pending")));
+      .where(and(eq(teamFlexOrders.id, teamFlexOrderId), inArray(teamFlexOrders.status, [...FLEX_PAYABLE_STATES])));
 
     return {
       licencesCreated: created,
@@ -247,7 +248,7 @@ export async function handleFlexCheckoutExpired(teamFlexOrderId: number): Promis
     .set({ status: "expired" })
     .where(and(
       eq(teamFlexOrders.id, teamFlexOrderId),
-      eq(teamFlexOrders.status, "pending"),
+      inArray(teamFlexOrders.status, [...FLEX_PAYABLE_STATES]),
     ));
 }
 
@@ -259,6 +260,6 @@ export async function handleFlexPaymentFailed(teamFlexOrderId: number): Promise<
     .set({ status: "payment_failed" })
     .where(and(
       eq(teamFlexOrders.id, teamFlexOrderId),
-      eq(teamFlexOrders.status, "pending"),
+      inArray(teamFlexOrders.status, [...FLEX_PAYABLE_STATES]),
     ));
 }

@@ -42,6 +42,7 @@ import {
   flexDisputeOutcome,
 } from "../teams/flexRefundDisputeHandlers";
 import { dispatchHiringEvent } from "../hiring/webhook";
+import { reportFlexPaymentFailure } from "../teams/flexPaymentAlerts";
 
 export function parseRefundLicenceIds(metadata: Record<string, string> | null | undefined): number[] {
   const raw = metadata?.licenceIds ?? metadata?.licence_ids;
@@ -147,7 +148,8 @@ export function registerStripeWebhook(app: Express) {
               console.error("[Stripe Webhook] team_flex session missing teamFlexOrderId");
               return res.json({ received: true });
             }
-            const result = await fulfilFlexOrder({
+            try {
+              const result = await fulfilFlexOrder({
               id: session.id,
               payment_intent: session.payment_intent ?? null,
               amount_total: session.amount_total ?? 0,
@@ -157,8 +159,15 @@ export function registerStripeWebhook(app: Express) {
               customer: session.customer ?? null,
               payment_status: session.payment_status ?? "unpaid",
             }, teamFlexOrderId);
-            if (!result.success) {
-              console.error(`[Stripe Webhook] Flex fulfilment failed for order #${teamFlexOrderId}: ${result.error}`);
+              if (!result.success) throw new Error(result.error ?? "Unknown fulfilment failure");
+            } catch (error) {
+              if (session.payment_status === "paid") {
+                await reportFlexPaymentFailure(db, teamFlexOrderId, session.id,
+                  error instanceof Error ? error.message : "Fulfilment failed").catch(alertError => {
+                    console.error("[Stripe Webhook] Flex setup alert failed", alertError);
+                  });
+              }
+              console.error(`[Stripe Webhook] Flex fulfilment failed for order #${teamFlexOrderId}:`, error);
               return res.status(503).json({ error: "Course Pass fulfilment is incomplete" });
             }
             return res.json({ received: true });

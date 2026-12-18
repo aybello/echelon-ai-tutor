@@ -77,20 +77,20 @@ describe("abandoned team order recovery", () => {
     expect(RECOVERY_WINDOW_DAYS).toBeLessThanOrEqual(30);
   });
 
-  it("uses a dedicated status so no order is emailed twice", () => {
+  it("retains the old recovery status only for compatibility", () => {
     expect(RECOVERY_STATUS).toBe("recovery_sent");
     expect(RECOVERY_STATUS).not.toBe("pending");
     expect(RECOVERY_STATUS).not.toBe("paid");
   });
 
-  it("marks the order only after the email is sent", () => {
-    // A delivery failure must leave the row pending so the next run retries,
-    // rather than silently discarding the lead.
+  it("records delivery separately without changing the payment state", () => {
     const source = readFileSync(join(process.cwd(), "server/jobs/abandonedTeamOrders.ts"), "utf8");
     const sendIndex = source.indexOf("sendAbandonedTeamOrderEmail(");
-    const markIndex = source.indexOf("RECOVERY_STATUS })");
+    const markIndex = source.indexOf("VALUES (${recoveryOrderKey(row.orderId)}");
     expect(sendIndex).toBeGreaterThan(-1);
     expect(markIndex).toBeGreaterThan(sendIndex);
+    expect(source).not.toContain(".update(teamFlexOrders)");
+    expect(source).toContain('claimWork(db, key, false)');
   });
 
   it("only picks up unpaid orders", () => {

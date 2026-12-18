@@ -62,6 +62,7 @@ import { buildTeamFlexBillingDocumentOptions } from "../stripe/teamBillingDocume
 import { aggregateUtcDate, resolveOrgManager } from "./orgRouter";
 import { listManagedOrganizations, managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { normalizeEmail } from "../_core/access";
+import { readFlexCheckoutStatus } from "../teams/flexCheckoutStatus";
 import {
   checkExtensionEligibility,
   createRetakeExtensionCheckout,
@@ -144,6 +145,10 @@ export const teamFlexRouter = router({
     return readAssessmentDetails(await flexAssessmentScope(input.orgId, input.licenceId), input);
   }),
   checkoutIdentity: publicProcedure.query(({ ctx }) => ({ managerEmail: managerEmailForContext(ctx) || null })),
+  checkoutStatus: publicProcedure.input(z.object({
+    orderId: z.number().int().positive(),
+    sessionId: z.string().min(4).max(255).regex(/^cs_[A-Za-z0-9_]+$/),
+  }).strict()).query(({ ctx, input }) => readFlexCheckoutStatus(ctx, input)),
   checkoutOrganizations: publicProcedure.input(z.object({ expectedManagerEmail: z.string().email().optional() }).optional()).query(async ({ ctx, input }) => {
     const managerEmail = managerEmailForContext(ctx);
     if (input?.expectedManagerEmail !== undefined && normalizeEmail(input.expectedManagerEmail) !== managerEmail) {
