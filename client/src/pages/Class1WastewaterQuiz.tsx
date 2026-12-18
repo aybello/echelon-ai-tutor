@@ -8,6 +8,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 export default function Class1WastewaterQuiz() {
   usePageMeta({
@@ -42,7 +43,7 @@ export default function Class1WastewaterQuiz() {
       currentPath="/class1-ww"
       courseLabel="Ontario Class 1 · Wastewater Treatment"
       courseTitle="Class 1 Wastewater Practice Quiz"
-      courseSubtitle={`${totalQuestions} questions · Ontario Class 1 Wastewater Treatment`}
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Ontario Class 1 Wastewater Treatment`}
       headerGradient="linear-gradient(135deg, #0F766E 0%, #065F46 100%)"
       headerIcon="♻️"
       headerActions={[
@@ -121,11 +122,8 @@ export default function Class1WastewaterQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="class1-ww"
-          productName="Class 1 Wastewater Treatment Practice Pass"
-          priceLabel="CA$99"
           paidFeatures={[
-            `${totalQuestions} Class 1 Wastewater questions — unlimited attempts`,
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam (100 questions, 3 hours)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}
