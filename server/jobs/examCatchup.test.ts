@@ -104,7 +104,19 @@ describe("manual exam result email", () => {
     expect(text).toContain(course.shortName);
     expect(text).toContain(key === "qc-opa" ? "Enregistrer le résultat" : "Save Result");
     expect(text).toContain(key === "qc-opa" ? "répondre directement" : "reply directly");
-    expect(html.match(/href="/g)).toHaveLength(2);
+    expect(html.match(/href="[^"]+examResult=/g)).toHaveLength(2);
+    for (const body of [text, html]) {
+      expect(body.match(/Ay Bello, EIT, PMP®, CSPO®, LSSBB/g)).toHaveLength(1);
+      expect(body.replaceAll("&amp;", "&")).toContain(key === "qc-opa"
+        ? "Fondateur et chef de la direction | Echelon Institute Inc."
+        : "Founder & CEO | Echelon Institute Inc.");
+      expect(body).toContain("289-788-1885");
+      expect(body).toContain("abello@echeloninstitute.ca");
+      expect(body).toContain("Suite 218, 1291 Gordon Street, Guelph, ON N1L 0M5");
+    }
+    for (const link of ["tel:+12897881885", "mailto:abello@echeloninstitute.ca", "https://echeloninstitute.ca/"]) {
+      expect(html).toContain(`href="${link}"`);
+    }
     for (const result of ["passed", "failed"] as const) {
       const url = examResultUrl(key, result);
       expect(text).toContain(url);
