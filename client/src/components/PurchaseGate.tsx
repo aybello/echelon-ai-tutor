@@ -145,7 +145,7 @@ export default function PurchaseGate({
   const { isUS: geoUS } = useGeoRegion();
   const offer = resolvePurchaseGateOffer({ productKey, productName, price });
   const course = resolveCourseKey(productKey);
-  const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily);
+  const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily, course?.courseKey);
   const isQuebec = course?.examFamily === "qc-state";
   const bypass = !isQuebec && (isPreviewModeActive() || freeAccess);
   const qc = useQcAccess(examType, isQuebec, user?.id, authLoading);

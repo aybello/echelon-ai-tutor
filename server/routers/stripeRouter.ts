@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
-import { checkoutOrigin, siteForHostname } from "../../shared/sitePolicy";
+import { checkoutOrigin, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
 import { z } from "zod";
@@ -41,7 +41,7 @@ import { savePurchaseExamDate } from "../purchaseExamDate";
 import { buildTeamSubscriptionBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
 import { funnelProvince } from "../../shared/funnelNavigation";
-import { isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
+import { hasNovaScotiaProvince, isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
 import { createHiringCheckout } from "../hiring/service";
 import {
   getCommercialAvailability,
@@ -127,15 +127,20 @@ export const stripeRouter = router({
       if (!product) throw new Error("Product not found");
       const appBaseUrl = requestCheckoutOrigin(ctx.req);
       let referrerProvince: string | undefined;
+      let usCheckout = productCurrency(product) === "usd" || siteForHostname(new URL(appBaseUrl).hostname)?.region === "US";
       try {
-        const referrer = ctx.req.headers.referer;
-        const appOrigin = appBaseUrl;
-        if (referrer && new URL(referrer).origin === appOrigin) {
-          referrerProvince = funnelProvince(new URL(referrer).searchParams.get("province"));
+        const referrer = ctx.req.headers.referer && new URL(ctx.req.headers.referer);
+        if (referrer && referrer.origin === appBaseUrl) {
+          const params = referrer.searchParams;
+          referrerProvince = hasNovaScotiaProvince(params) ? "NS" : funnelProvince(params.get("province"));
+          usCheckout ||= marketingRegion(referrer.hostname, referrer.pathname) === "US" || params.has("country", "US");
         }
       } catch { /* Untrusted or malformed referrers cannot influence eligibility. */ }
       const signedInProvince = ctx.user?.province?.toUpperCase();
-      const requestedProvince = referrerProvince ?? input.province ?? signedInProvince;
+      // A US page or a province in its URL cannot lift a signed-in NS
+      // restriction. Canadian checkouts retain their province picker.
+      const requestedProvince = input.province === "NS" || (usCheckout && signedInProvince === "NS")
+        ? "NS" : referrerProvince ?? input.province ?? signedInProvince;
       if (!isNovaScotiaCheckoutAllowed(product.key, requestedProvince)) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",

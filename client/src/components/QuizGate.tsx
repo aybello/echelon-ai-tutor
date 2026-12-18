@@ -114,7 +114,7 @@ export default function QuizGate({
 
   const offer = resolveQuizGateOffer(productKey);
   const course = productKey ? resolveCourseKey(productKey) : undefined;
-  const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily);
+  const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily, course?.courseKey);
   // The gate is reached from both the product key and the bank key, so either
   // may be the one that identifies the course. Without a course there is no
   // course language to read, so the surrounding screen's locale decides, and

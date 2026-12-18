@@ -1,4 +1,17 @@
-import { getAllCourses, resolveCourseKey } from "./courseRegistry";
+import { getAllCourses, resolveCourseKey, type ExamFamily } from "./courseRegistry";
+import { hostnameFromAuthority, siteForHostname } from "./sitePolicy";
+
+/** A conflicting second province or a US display hint must not mask an explicit NS selection. */
+export function hasNovaScotiaProvince(query: URLSearchParams): boolean {
+  return query.getAll("province").some(value => value.trim().toUpperCase() === "NS");
+}
+
+/** Only a dedicated US course on our US host can ignore a stale browser preference.
+ * This never overrides the URL's province or the server's account checks. */
+export function isDedicatedUSStudySite(family: ExamFamily | undefined, authority?: string): boolean {
+  return (family === "us-state" || family === "us-wpi")
+    && siteForHostname(hostnameFromAuthority(authority))?.region === "US";
+}
 
 // Nova Scotia's published 2021 adoption notice covers the 2017 ABC exams.
 // https://novascotia.ca/nse/water.operator.certification/docs/Standardized_exam_info.pdf
@@ -54,6 +67,11 @@ export function isNovaScotiaPathSupported(pathname: string): boolean {
 /** Distinguishes registered course routes from shared site, authentication and payment pages. */
 export function isNovaScotiaCourseSurface(pathname: string): boolean {
   return Boolean(courseForNovaScotiaPath(pathname));
+}
+
+export function isDedicatedUSStudyPath(pathname: string, authority?: string): boolean {
+  const course = courseForNovaScotiaPath(pathname);
+  return Boolean(course?.isActive && isDedicatedUSStudySite(course.examFamily, authority));
 }
 
 export function isNovaScotiaCheckoutAllowed(courseKey: string, province?: string | null): boolean {

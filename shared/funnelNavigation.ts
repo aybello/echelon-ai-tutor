@@ -1,4 +1,4 @@
-import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
+import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
@@ -39,7 +39,7 @@ function productProvince(productKey: string, province?: string | null): FunnelPr
  * the selection can never fall through to a different one.
  */
 export function usCoursePassHref(productKey: string, search = ""): string | null {
-  if (!getReleasedUSProduct(productKey)) return null;
+  if (!getReleasedUSProduct(productKey) || hasNovaScotiaProvince(new URLSearchParams(search))) return null;
   const course = resolveCourseKey(productKey);
   if (!course?.isActive) return null;
   const stream = course.track;
@@ -64,7 +64,7 @@ export function readPricingSelection(search: string) {
   const key = params.get("product") ?? "";
   // /pricing has no Quebec tab. Do not select a Quebec product in another province.
   const product = quebecBank(key) ? undefined : getActiveIndividualProductByKey(key);
-  const explicitProvince = funnelProvince(params.get("province"));
+  const explicitProvince = hasNovaScotiaProvince(params) ? "NS" : funnelProvince(params.get("province"));
   const province = explicitProvince ?? (product ? productProvince(product.key) : params.get("tab") === "western" || readUSStudyContext(search).isUS ? "BC" : "ON");
   // A dedicated US course is only compatible with an explicit US context, so a
   // Canadian selection can never resolve to one. Canadian courses keep their
@@ -82,6 +82,8 @@ export function availablePricingSelection(search: string, liveKeys?: ReadonlySet
 }
 
 export function buildPricingHref(productKey?: string | null, province?: string | null, search = ""): string {
+  // An explicit picker change can leave NS. Otherwise keep the page scope.
+  if (!funnelProvince(province) && hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
   if (productKey && quebecBank(productKey)) {
     return "/quebec#qc-certificats";
   }
@@ -89,6 +91,7 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   // return the course's quiz path, which left a learner who tapped "Unlock all
   // questions" or "Pricing" on the quiz they were already taking.
   if (productKey && getReleasedUSProduct(productKey)) {
+    if (funnelProvince(province) === "NS" || hasNovaScotiaProvince(new URLSearchParams(search))) return "/pricing?province=NS";
     return usCoursePassHref(productKey, search) ?? "/us/courses#course-prices";
   }
   const product = getActiveIndividualProductByKey(productKey ?? "");
@@ -106,6 +109,7 @@ export function buildPricingHref(productKey?: string | null, province?: string |
 
 export function courseProvinceHref(path: string, productKey: string, province?: string | null, search = ""): string {
   if (quebecBank(productKey)) return path;
+  if (hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
   if (funnelProvince(province) === "NS" && !isNovaScotiaCourseSupported(productKey)) return buildPricingHref(undefined, "NS");
   if (!getActiveIndividualProductByKey(productKey)) return path;
   const url = new URL(path, "https://echelon.invalid");
@@ -126,7 +130,7 @@ export function individualCheckoutCancelPath(productKey: string, referrer: strin
       const url = new URL(referrer);
       if (url.origin === app.origin) {
         usSite = marketingRegion(app.hostname, url.pathname) === "US";
-        province = funnelProvince(url.searchParams.get("province"));
+        province = hasNovaScotiaProvince(url.searchParams) ? "NS" : funnelProvince(url.searchParams.get("province"));
         studySearch = url.search;
       }
     }
@@ -152,6 +156,7 @@ export function safeCurrentDestination(destination: string): string {
   // the same catalogue as the destination page, never an arbitrary product ID.
   if (url.pathname === "/us/courses" || url.pathname === "/us/courses/") {
     const query = url.searchParams;
+    if (hasNovaScotiaProvince(query)) return "/pricing?province=NS";
     const state = getStateByCode(query.get("state"));
     const stream = US_STREAMS.find(item => item.key === query.get("stream"))?.key;
     if (query.get("country") === "US") params.set("country", "US");
@@ -175,7 +180,9 @@ export function safeCurrentDestination(destination: string): string {
     if (key === "panel" && !["notes", "tutor"].includes(value)) continue;
     params.set(key, value);
   }
-  if (url.searchParams.get("country") === "US") {
+  if (hasNovaScotiaProvince(url.searchParams)) {
+    params.set("province", "NS");
+  } else if (url.searchParams.get("country") === "US") {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);

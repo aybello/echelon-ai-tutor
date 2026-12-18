@@ -86,6 +86,24 @@ describe("individual checkout funnel cancellation", () => {
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
+  it.each([
+    { user: "ns", query: "province=BC&country=US", key: "tx-water-a", province: "BC" },
+    { user: "ns", query: "country=US", key: "wpi-class4-water-coll", province: "BC" },
+    { user: null, query: "province=BC&province=ns&country=US", key: "tx-water-a", province: "BC" },
+    { user: null, query: "province=BC&country=US", key: "tx-water-a", province: "NS" },
+  ] as const)("blocks conflicting NS checkout context for $key ($query)", async ({ user, query, key, province }) => {
+    const host = "echelonpass.com";
+    await expect(caller(`https://${host}/us/courses?${query}`, user, host)
+      .createCheckoutSession({ productKey: key, province })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it.each(["/us/courses?province=BC", "/pricing?country=US&province=BC"])("keeps signed-in NS scope for US links on the Canadian host: %s", async path => {
+    await expect(caller(`https://echeloninstitute.ca${path}`, "ns")
+      .createCheckoutSession({ productKey: "wpi-class4-water-dist", province: "BC" })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
   it("allows published Nova Scotia streams and enforces a signed-in Nova Scotia preference", async () => {
     await expect(caller("https://echeloninstitute.ca/pricing?province=NS").createCheckoutSession({ productKey: "wpi-class3-water-dist", province: "NS" }))
       .resolves.toEqual({ url: "https://checkout.example.test/synthetic-session" });

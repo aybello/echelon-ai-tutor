@@ -12,7 +12,7 @@ import GoogleAdsMeasurement from "./components/GoogleAdsNotice";
 import { useAuth } from "./_core/hooks/useAuth";
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "@shared/novaScotiaPreparation";
-import { funnelProvince } from "@shared/funnelNavigation";
+import { studyRouteJurisdiction } from "@/lib/checkoutJurisdiction";
 import { findEquipment } from "@shared/equipmentRegistry";
 import { useProvince } from "@/hooks/useProvince";
 import Landing from "./pages/Landing";
@@ -542,15 +542,14 @@ function NovaScotiaCourseGuard() {
   const { province: savedProvince } = useProvince();
 
   useLayoutEffect(() => {
-    const routeProvince = funnelProvince(new URLSearchParams(search).get("province"));
-    const activeProvince = routeProvince ?? savedProvince?.toUpperCase();
+    const activeProvince = studyRouteJurisdiction(location, search, savedProvince, window.location.host);
     if (activeProvince !== "NS") return;
     if (!isNovaScotiaCourseSurface(location)) return;
     if (!isNovaScotiaPathSupported(location)) {
       navigate("/?province=NS#find-course", { replace: true });
       return;
     }
-    if (!routeProvince) {
+    if (new URLSearchParams(search).get("province") !== "NS") {
       const nextSearch = new URLSearchParams(search);
       nextSearch.set("province", "NS");
       navigate(`${location}?${nextSearch.toString()}`, { replace: true });

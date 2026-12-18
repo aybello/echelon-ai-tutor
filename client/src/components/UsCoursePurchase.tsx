@@ -4,6 +4,8 @@ import { formatProductPrice } from "@shared/products";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { usCourseHref, type USStateCode } from "@/lib/stateConfig";
 import { getCourseByKey } from "@shared/courseRegistry";
+import { isNovaScotiaCheckoutAllowed } from "@shared/novaScotiaPreparation";
+import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import "./UsCoursePurchase.css";
 
 /**
@@ -22,6 +24,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   source?: string;
 }) {
   const course = getCourseByKey(courseKey);
+  const { jurisdiction } = readIndividualCheckoutContext(globalThis.window?.location?.search ?? "", course?.examFamily, courseKey);
   const practiceHref = course && usCourseHref(course, "practice", stateCode);
   const product = course && practiceHref ? usCatalogueProduct(course) : undefined;
   const [error, setError] = useState("");
@@ -44,6 +47,9 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
     onError: () => { inFlight.current = false; setError("Checkout could not open. Please try again."); },
   });
   if (!product || !course || !practiceHref) return null;
+  if (!isNovaScotiaCheckoutAllowed(courseKey, jurisdiction)) {
+    return <p role="status">This course is outside Nova Scotia’s certification scope. <a href="/pricing?province=NS">View Nova Scotia courses</a></p>;
+  }
 
   if (owned.data?.hasAccess === true) {
     return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>
