@@ -1,16 +1,5 @@
-/**
- * QuizShell — Unified quiz page layout used by all 19 quiz pages.
- *
- * Provides:
- *  - Dark gradient header with course title, subtitle, stats, and action buttons
- *  - Thin animated progress bar
- *  - Module filter pills + Calc Only toggle
- *  - Question card with answer options, confidence meter, confirm/next/prev buttons
- *  - Explanation box (correct/incorrect) with step-by-step toggle
- *  - Session-complete screen
- *  - AI Tutor drawer + Report Error modal
- */
-
+/** Shared practice screen. Course pages supply content, tools and session actions. */
+import { BookOpen, Calculator, Check, CircleCheck, Clock3, Flag, GraduationCap, LockKeyhole, Sparkles, Target, X } from "lucide-react";
 import { class1OptionOrder, class1DisplayLetter } from "@/lib/class1OptionOrder";
 import React, { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -27,6 +16,7 @@ import ProductPulse from "@/components/ProductPulse";
 import { shouldShowReviewPrompt, GOOGLE_REVIEW_URL, markReviewPromptShown, markAsReviewed } from "@/lib/reviewFunnel";
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
+import { PracticeResults } from "./PracticeResults";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
 import { StudyLocaleProvider } from "@/lib/studyLocale";
 import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
@@ -38,7 +28,7 @@ import { trpc } from "@/lib/trpc";
 import PracticeQuestionStatus from "@/components/PracticeQuestionStatus";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import PracticeSaveStatus, { useVerifiedPracticeSaveScope } from "@/components/PracticeSaveStatus";
-import { useIsMobile } from "@/hooks/useMobile";
+
 import PracticeOptions from "@/components/PracticeOptions";
 import { getPracticeGuidePath } from "@/lib/practiceResources";
 import { getCourseInteractiveHref, getCourseWorkspaceTabs } from "@/lib/courseNavigation";
@@ -49,6 +39,7 @@ import { resolveStudyNotesTopics } from "@/lib/studyNotesTopics";
 import "./StudyWorkspace.css";
 import "./PracticeWorkspace.css";
 import "./QuizPage.css";
+import "./FocusedPractice.css";
 import type { QuizMode } from "./QuizModeBar";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
 
@@ -224,29 +215,17 @@ export function canNavigateToPreviousAnswer(
   currentQuestionId: number | undefined,
   confirmed: boolean,
 ): boolean {
-  if (history.length === 0) return false;
-  if (!confirmed) return true;
-  const currentHistoryIndex = history.findIndex((entry) =>
-    typeof entry === "object"
-    && entry !== null
-    && "questionId" in entry
-    && (entry as { questionId?: unknown }).questionId === currentQuestionId,
-  );
-  return currentHistoryIndex > 0;
+  if (!confirmed) return history.length > 0;
+  return answerIndex(history, currentQuestionId) > 0;
+}
+
+function answerIndex(history: readonly unknown[], id: number | undefined) {
+  if (id == null) return -1;
+  return history.findIndex(entry => typeof entry === "object" && entry !== null &&
+    "questionId" in entry && entry.questionId === id);
 }
 
 // ─── Constants ───────────────────────────────────────────────────────────────
-
-const DIFF_COLOR: Record<string, string> = {
-  easy: "#059669",
-  medium: "#D97706",
-  hard: "#DC2626",
-};
-const DIFF_BG: Record<string, string> = {
-  easy: "#DCFCE7",
-  medium: "#FEF9C3",
-  hard: "#FEE2E2",
-};
 
 const DEFAULT_GRADIENT = "linear-gradient(135deg, #0369A1 0%, #0E7490 100%)";
 
@@ -319,7 +298,7 @@ export default function QuizShell({
   // cannot be flipped into French and a Quebec course cannot quietly appear in
   // English because of a device setting.
   const locale = localeForCourse(canonicalCourse);
-  const mobile = useIsMobile();
+
   const t = useCallback(
     (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
     [locale],
@@ -337,6 +316,7 @@ export default function QuizShell({
     : canonicalCourse?.examFamily === "western" && usContext.isUS
       ? `${usContext.state?.name ?? "US"} · Shared WPI preparation · Confirm your local exam requirements`
       : courseSubtitle;
+  const showExamContext = canonicalCourse?.examFamily === "us-state" || canonicalCourse?.examFamily === "us-wpi" || usContext.isUS;
   const clearedUnavailableModuleRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -494,21 +474,21 @@ export default function QuizShell({
 
   // ── Session-complete feedback modal ──────────────────────────────────────────
   const [showSessionFeedback, setShowSessionFeedback] = useState(false);
-  const prevHistoryLen = useRef(0);
+  const didFinish = useRef(false);
 
-  // Trigger feedback modal when session completes (current becomes null after answering questions)
-  // Only show if at least 5 questions were answered (avoids premature trigger when pool is exhausted)
+  // Results come first. Learners can request the feedback dialog after a session.
   const FEEDBACK_MIN_QUESTIONS = 5;
   useEffect(() => {
-    if (!questionStatus && !current && history.length >= FEEDBACK_MIN_QUESTIONS && prevHistoryLen.current > 0) {
-      setShowSessionFeedback(true);
+    const complete = !questionStatus && !current && history.length >= FEEDBACK_MIN_QUESTIONS;
+    if (!complete) setShowSessionFeedback(false);
+    if (complete && !didFinish.current) {
       // Increment session counter for review prompt gating
       try {
         const n = (parseInt(localStorage.getItem("echelon_session_count") ?? "0", 10) || 0) + 1;
         localStorage.setItem("echelon_session_count", String(n));
       } catch { /* ignore */ }
     }
-    prevHistoryLen.current = history.length;
+    didFinish.current = complete;
   }, [current, history.length, questionStatus]);
 
   // ── Timed mode countdown ───────────────────────────────────────────────────
@@ -579,7 +559,39 @@ export default function QuizShell({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bookmarkScopeKey, examType]);
 
-  const progress = sessionSize ? Math.min(100, (history.length / sessionSize) * 100) : 0;
+  const questionRef = useRef<HTMLParagraphElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const previousItem = useRef(current?.id);
+  const wasConfirmed = useRef(confirmed);
+  // Keep feedback above the next action even on short screens and at high zoom.
+  // Do not move focus on initial load, under a gate, or during background refresh.
+  useEffect(() => {
+    if (!current || gate || questionStatus) return;
+    const changed = previousItem.current != null && previousItem.current !== current.id;
+    const revealed = confirmed && !wasConfirmed.current;
+    previousItem.current = current.id;
+    wasConfirmed.current = confirmed;
+    if (!changed && !revealed) return;
+    const target = changed ? questionRef.current : feedbackRef.current;
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    const bounds = target.getBoundingClientRect();
+    const container = target.closest(".practice-content");
+    if (changed) {
+      container?.scrollTo({ top: 0, behavior: "instant" });
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        target.closest(".practice-screen-main")?.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    } else if (bounds.bottom > window.innerHeight - 70 || bounds.top < (container?.getBoundingClientRect().top ?? 0)) {
+      const available = window.innerHeight - Math.max(0, container?.getBoundingClientRect().top ?? 0);
+      target.scrollIntoView({ block: bounds.height + 130 < available ? "nearest" : "start", behavior: "instant" });
+    }
+  }, [current, confirmed, gate, questionStatus]);
+
+  const reviewIndex = confirmed ? answerIndex(history, current?.id) : -1;
+  const position = reviewIndex >= 0 ? reviewIndex + 1 : Math.max(1, history.length + (confirmed ? 0 : 1));
+  const sessionTotal = sessionSize && sessionSize >= Math.max(position, history.length) ? sessionSize : null;
+  const progress = sessionTotal ? history.length / sessionTotal * 100 : 0;
   const accuracy = history.length > 0 ? Math.round((correctCount / history.length) * 100) : null;
   const canGoBack = canNavigateToPreviousAnswer(history, current?.id, confirmed);
 
@@ -598,8 +610,8 @@ export default function QuizShell({
     </main>{gate}</StudyLocaleProvider>;
   }
 
+  if (!current && questionStatus === "loading") return <QuizSkeleton locale={locale} />;
   if (!current && history.length > 0) {
-    const pct = Math.round((correctCount / history.length) * 100);
     return (
       <StudyLocaleProvider locale={locale}>
       <div className="practice-page learning-redesign" style={{ minHeight: "100vh", background: "#F4F7FB", fontFamily: "'Sora', sans-serif" }}>
@@ -612,30 +624,10 @@ export default function QuizShell({
             onSubmitted={() => setShowSessionFeedback(false)}
           />
         )}
-        <div style={{ maxWidth: 560, margin: "0 auto", padding: "48px 20px" }}>
-          <div style={{
-            background: "#fff",
-            borderRadius: 20,
-            padding: "40px 36px",
-            boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
-            textAlign: "center",
-          }} className="qs-session-card">
-            <div style={{ fontSize: 52, marginBottom: 12 }}>{pct >= 70 ? "🎉" : "📚"}</div>
-            <h2 style={{ fontSize: 24, fontWeight: 800, color: "#0F172A", marginBottom: 8 }}>
-              {t("practice.sessionComplete")}
-            </h2>
-            <div style={{
-              fontSize: 40,
-              fontWeight: 900,
-              color: pct >= 70 ? "#059669" : "#DC2626",
-              marginBottom: 4,
-            }}>
-              {pct}%
-            </div>
-            <p style={{ fontSize: 14, color: "#64748B", marginBottom: 24 }}>
-              {correctCount} correct · {wrongCount} incorrect
-              {sessionSize ? ` · ${sessionSize} questions` : ""}
-            </p>
+        <PracticeResults history={history} correctCount={correctCount} wrongCount={wrongCount} courseLabel={courseLabel}
+          onRestart={onResetSession}
+          mockHref={mockExamHref ? withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
+          onFeedback={examType && history.length >= FEEDBACK_MIN_QUESTIONS ? () => setShowSessionFeedback(true) : undefined}>
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
             {timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
             {timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
@@ -670,50 +662,18 @@ export default function QuizShell({
                 {t("practice.shareGoogle")}
               </a>
             )}
-            <div className="qs-session-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <button
-                onClick={onResetSession}
-                style={{
-                  flex: 1,
-                  padding: "14px 20px",
-                  borderRadius: 12,
-                  background: headerGradient,
-                  color: "#fff",
-                  fontWeight: 800,
-                  fontSize: 15,
-                  border: "none",
-                  cursor: "pointer",
-                  fontFamily: "inherit",
-                }}
-              >
-                {t("practice.newSession")}
-              </button>
-              {mockExamHref && (
-                <Link href={withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search)} style={{ flex: 1, width: "100%", padding: "14px 20px", borderRadius: 12, background: "#fff", color: "#0369A1", fontWeight: 700, fontSize: 15, border: "1.5px solid #0369A1", cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
-                  {t("practice.mockExam")}
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
+        </PracticeResults>
       </div>
       </StudyLocaleProvider>
     );
   }
 
-  // The initial request has no prior question to keep on screen. Subsequent
-  // module changes retain their current question while the next slice arrives.
-  if (!current) {
-    if (questionStatus === "loading") return <QuizSkeleton locale={locale} />;
-    return null;
-  }
+  if (!current) return null;
 
   const isQuestionLoading = questionStatus === "loading";
   const correctIdx = current.correctAnswer ?? current.correct ?? (current as any).correctIndex ?? 0;
-  const moduleConfig = modules.find(m => m.name === current.module);
-  const moduleBg = moduleConfig?.bg ?? "#F1F5F9";
-  const moduleColor = moduleConfig?.color ?? "#475569";
-  const moduleIcon = moduleConfig?.icon ?? "📚";
+  const correctLetter = class1DisplayLetter(examType, current.id, current.options.length, correctIdx);
+  const isCalculation = current.isCalc === true || current.isCalc === "yes";
 
   // Formula link for current question
   const formulaLink = questionFormulaHref(
@@ -738,7 +698,7 @@ export default function QuizShell({
     // Children without a course of their own, such as the settings drawer, read
     // the locale from here rather than defaulting to English inside a French quiz.
     <StudyLocaleProvider locale={locale}>
-    <div className={`practice-page practice-screen learning-redesign${tutorOpen && renderAITutor ? " has-tutor" : ""}${showSessionRail ? " has-session-rail" : ""}`} style={{ background: "#F4F7FB", fontFamily: "'Sora', sans-serif", overscrollBehavior: "none" }}>
+    <div className={`practice-page practice-screen focused-practice learning-redesign${tutorOpen && renderAITutor ? " has-tutor" : ""}${showSessionRail ? " has-session-rail" : ""}`} style={{ overscrollBehavior: "none" }}>
       <style>{`
         @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
         @keyframes shake  { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
@@ -806,72 +766,41 @@ export default function QuizShell({
       <SiteNav currentPath={currentPath} />
 
       <div className="practice-screen-main">
-      {/* Save warnings belong to the quiz column, not a separate workspace grid cell. */}
-      <PracticeSaveStatus courseKey={examType} />
+
       {labPlan && <Link href={labPlan} className="inline-flex min-h-11 items-center px-4 text-sm font-semibold text-teal-800 underline">← Back to my study plan</Link>}
       <section className="practice-header" aria-label={t("practice.sessionAria")}>
         <div className="practice-header-inner">
-          <div className="practice-title-row"><div>
-            <span className="workspace-eyebrow">{courseLabel}</span>
-            <h1>{courseTitle}</h1>
-            {displaySubtitle && <p>{displaySubtitle}</p>}
-          </div></div>
           <div className="practice-session-stats" aria-live="polite">
-            <span><strong>{confirmed ? history.length : history.length + 1}{sessionSize ? ` / ${sessionSize}` : ""}</strong> questions</span>
-            <span><strong>{correctCount}</strong> {t("practice.statCorrect")}</span>
-            {accuracy !== null && <span><strong>{accuracy}%</strong> {t("practice.statAccuracy")}</span>}
+            <h1 className="practice-position">{sessionTotal
+              ? t("quiz.questionCounter", { current: position, total: sessionTotal })
+              : t("practice.questionNumber", { current: position })}</h1>
+            <span className="practice-score"><CircleCheck size={16} aria-hidden="true" /><strong>{correctCount}</strong> {t("practice.statCorrect")}</span>
+            {accuracy !== null && <span className="practice-score"><Target size={16} aria-hidden="true" /><strong>{accuracy}%</strong> {t("practice.statAccuracy")}</span>}
           </div>
-          {sessionSize ? (
-            <div className="practice-progress" role="progressbar" aria-valuemin={0} aria-valuemax={sessionSize} aria-valuenow={history.length} aria-label={t("practice.progressAria")}>
+          <PracticeOptions modules={modules} selectedModule={selectedModule} onModuleChange={onModuleChange}
+            hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={onCalcOnlyToggle}>
+            <div className="practice-title-row"><div>
+              <strong>{courseTitle}</strong>
+              {!showExamContext && displaySubtitle && <p>{displaySubtitle}</p>}
+            </div></div>
+            {headerExtra}
+          </PracticeOptions>
+          {sessionTotal && (
+            <div className="practice-progress" role="progressbar" aria-valuemin={0} aria-valuemax={sessionTotal} aria-valuenow={history.length} aria-label={t("practice.progressAria")}>
               <span style={{ width: `${progress}%` }} />
             </div>
-          ) : null}
+          )}
+          {showExamContext && displaySubtitle && <p className="practice-exam-context">{displaySubtitle}</p>}
           {isFreePreview && (
             <div className="practice-preview-banner" role="note">
-              <p><strong>{t("preview.label")}</strong> · {t("preview.used", { used: Math.min(history.length, freeLimit), limit: freeLimit })}</p>
+              <p><LockKeyhole size={15} aria-hidden="true" /><strong>{t("preview.label")}</strong> · {t("preview.used", { used: Math.min(history.length, freeLimit), limit: freeLimit })}</p>
               {canonicalCourse && usCoursePassHref(canonicalCourse.courseKey, search) && !gate
                 ? <UsQuizOffer courseKey={canonicalCourse.courseKey} search={search} onOpenChange={open => { offerOpenRef.current = open; }} />
                 : <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>}
             </div>
           )}
-          {!mobile && shortcuts}
-          <PracticeOptions modules={modules} selectedModule={selectedModule} onModuleChange={onModuleChange}
-            hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={onCalcOnlyToggle}>
-            {mobile ? <>{shortcuts}{headerExtra}</> : headerExtra}
-          </PracticeOptions>
         </div>
       </section>
-
-      {/* ── Timed mode bar ── */}
-      {timedSeconds > 0 && !confirmed && (
-        <div style={{ position: "relative", height: 4, background: "rgba(0,0,0,0.08)" }}>
-          <div style={{
-            height: "100%",
-            width: `${timerPct}%`,
-            background: timerColor,
-            transition: "width 1s linear, background 0.3s",
-          }} />
-          {/* Floating countdown badge */}
-          <div style={{
-            position: "absolute",
-            right: 12,
-            top: 6,
-            background: timerColor,
-            color: "#fff",
-            fontSize: 11,
-            fontWeight: 800,
-            padding: "2px 8px",
-            borderRadius: 100,
-            fontFamily: "'Sora', sans-serif",
-            letterSpacing: "0.04em",
-            minWidth: 36,
-            textAlign: "center",
-            boxShadow: "0 1px 4px rgba(0,0,0,0.15)",
-          }}>
-            {timeLeft}s
-          </div>
-        </div>
-      )}
       {/* ── Body ── */}
       <div className="practice-content" tabIndex={0} role="region" aria-label={t("practice.contentAria")}>
 
@@ -921,15 +850,7 @@ export default function QuizShell({
         {!gate && (<>
 
         {/* Question card */}
-        <div className="qs-question-card" style={{
-          background: "#fff",
-          borderRadius: 14,
-          padding: "16px 18px 14px",
-          boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
-          marginBottom: 10,
-          animation: "fadeUp 0.2s ease",
-          position: "relative",
-        }}>
+        <div className="qs-question-card">
           {isQuestionLoading && (
             <div role="status" aria-live="polite" style={{
               position: "absolute",
@@ -949,52 +870,29 @@ export default function QuizShell({
             </div>
           )}
           <div inert={isQuestionLoading} aria-busy={isQuestionLoading || undefined}>
-          {/* Badges row */}
-          <div className="qs-badges-row" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8, alignItems: "center" }}>
-            {current.module && (
-              <span style={{
-                padding: "3px 10px",
-                borderRadius: 100,
-                background: moduleBg,
-                color: moduleColor,
-                fontSize: 10,
-                fontWeight: 700,
-                letterSpacing: "0.04em",
-              }}>
-                {moduleIcon} {current.module}
-              </span>
-            )}
-            {current.difficulty && (
-              <span style={{
-                padding: "3px 10px",
-                borderRadius: 100,
-                background: DIFF_BG[current.difficulty] ?? "#F1F5F9",
-                color: DIFF_COLOR[current.difficulty] ?? "#475569",
-                fontSize: 10,
-                fontWeight: 700,
-              }}>
-                {difficultyLabel(current.difficulty, t)}
-              </span>
-            )}
-            <span className="qs-q-counter" style={{ fontSize: 11, color: "#94A3B8", marginLeft: "auto" }}>
-              Q{confirmed ? history.length : history.length + 1}
+          <div className="practice-question-meta">
+            <span className="practice-module">
+              {isCalculation ? <Calculator size={17} aria-hidden="true" /> : <BookOpen size={17} aria-hidden="true" />}
+              {current.module || courseLabel}
             </span>
+            {current.difficulty && <span className="practice-level" data-level={current.difficulty}>
+              <span aria-hidden="true"><i /><i /><i /></span>
+              {difficultyLabel(current.difficulty, t)}
+            </span>}
+            {timedSeconds > 0 && !confirmed && (
+              <span className="practice-clock" data-urgent={timerPct <= 25} style={{ borderColor: timerColor }}>
+                <Clock3 size={16} aria-hidden="true" />{timeLeft}s
+              </span>
+            )}
           </div>
-
           {/* Question text */}
           {renderQuestionSupplement?.(current)}
-          <p data-testid="practice-question" data-question-id={current.id} style={{
-            fontSize: "clamp(13px, 2.2vw, 15px)",
-            fontWeight: 700,
-            color: "#0F172A",
-            lineHeight: 1.5,
-            margin: "0 0 12px",
-          }}>
+          <p ref={questionRef} tabIndex={-1} data-testid="practice-question" data-question-id={current.id}>
             {current.question ?? (current as any).q}
           </p>
 
           {/* Answer options */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 10 }}>
+          <div className="practice-choices">
             {class1OptionOrder(examType, current.id, current.options.length).map((idx, displayIndex) => {
               const rawOpt: string = current.options[idx];
               // Strip any baked-in letter prefix (e.g. "A. ", "B. ") to avoid doubling
@@ -1015,145 +913,33 @@ export default function QuizShell({
                 <button
                   key={idx}
                   className="qs-option"
+                  data-result={isCorrect ? "correct" : isWrong ? "wrong" : undefined}
                   aria-pressed={isSelected}
                   onClick={() => !confirmed && !isQuestionLoading && onSelect(idx)}
                   disabled={confirmed || isQuestionLoading}
-                  style={{
-                    padding: "12px 14px",
-                    borderRadius: 12,
-                    border: `1.5px solid ${border}`,
-                    background: bg,
-                    color,
-                    fontSize: 15,
-                    fontWeight: isSelected || isCorrect ? 700 : 500,
-                    cursor: confirmed ? "default" : "pointer",
-                    textAlign: "left",
-                    fontFamily: "inherit",
-                    lineHeight: 1.45,
-                    transition: "border-color 0.1s, background 0.1s",
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: 8,
-                  }}
+                  style={{ borderColor: border, background: bg, color }}
                 >
                   <span className="qs-option-letter" aria-hidden="true">
                     {String.fromCharCode(65 + displayIndex)}
                   </span>
-                  <span style={{ flex: 1 }}>{opt}</span>
-                  {isCorrect && <span style={{ flexShrink: 0 }}>✓</span>}
-                  {isWrong   && <span style={{ flexShrink: 0 }}>✗</span>}
+                  <span className="practice-choice-text">{opt}</span>
+                  <span className="practice-choice-mark" aria-hidden="true">
+                    {isWrong ? <X size={15} /> : (isCorrect || isSelected) && <Check size={15} />}
+                  </span>
+                  {(isCorrect || isWrong) && <span className="sr-only">{t(isCorrect ? "quiz.correct" : "quiz.incorrect")}</span>}
                 </button>
               );
             })}
           </div>
 
-          {/* Confidence meter */}
-          {selected !== null && !confirmed && (
-            <details className="practice-confidence"><summary>{t("practice.confidencePrompt")}</summary>
-              <ConfidenceMeter value={confidence} onChange={onConfidenceChange} />
-            </details>
-          )}
-
-          {/* Action buttons */}
-          <div className="qs-action-row practice-primary-actions" style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
-            {/* Primary row: Back + Confirm/Next */}
-            <div className="practice-action-buttons" style={{ display: "flex", gap: 8, flexWrap: "nowrap" }}>
-              {canGoBack && (
-                <button
-                  onClick={onGoBack}
-                  style={{
-                    padding: "9px 14px",
-                    borderRadius: 10,
-                    border: "1.5px solid #E2E8F0",
-                    background: "#fff",
-                    color: "#64748B",
-                    fontWeight: 700,
-                    fontSize: 13,
-                    cursor: "pointer",
-                    fontFamily: "inherit",
-                    flexShrink: 0,
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {t("practice.backToPrevious")}
-                </button>
-              )}
-              {!confirmed ? (
-                <button
-                  onClick={onConfirm}
-                  disabled={isQuestionLoading || selected === null}
-                  style={{
-                    flex: 1,
-                    padding: "9px 18px",
-                    borderRadius: 10,
-                    background: selected !== null
-                      ? headerGradient
-                      : "#E2E8F0",
-                    color: selected !== null ? "#fff" : "#94A3B8",
-                    fontWeight: 800,
-                    fontSize: 14,
-                    border: "none",
-                    cursor: selected !== null ? "pointer" : "not-allowed",
-                    fontFamily: "inherit",
-                    minWidth: 0,
-                  }}
-                >
-                  {selected === null ? t("quiz.chooseAnswer") : t("quiz.confirmAnswer")}
-                </button>
-              ) : (
-                <button
-                  onClick={() => {
-                    document.querySelector(".practice-content")?.scrollTo({ top: 0, behavior: "instant" });
-                    onNext();
-                  }}
-                  style={{
-                    flex: 1,
-                    padding: "9px 18px",
-                    borderRadius: 10,
-                    background: headerGradient,
-                    color: "#fff",
-                    fontWeight: 800,
-                    fontSize: 14,
-                    border: "none",
-                    cursor: "pointer",
-                    fontFamily: "inherit",
-                    minWidth: 0,
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  {t("practice.nextQuestion")}
-                </button>
-              )}
+          {confirmed && (
+            <div className="practice-explanation" data-correct={selected === correctIdx} ref={feedbackRef} tabIndex={-1}
+            role="region" aria-labelledby="practice-result">
+            <div className="practice-result-label" id="practice-result" style={{ color: selected === correctIdx ? "#15803D" : "#C2410C" }}>
+              {selected === correctIdx ? <CircleCheck size={19} aria-hidden="true" /> : <GraduationCap size={20} aria-hidden="true" />}
+              {selected === correctIdx ? t("quiz.correct") : selected === null ? t("timer.timeUp") : t("quiz.incorrect")}
+              {selected !== correctIdx && <span>{t("practice.answerLetter", { letter: correctLetter })}</span>}
             </div>
-            {confirmed && current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>{showSteps ? t("practice.hideSteps") : t("practice.showSteps")}</button>}
-          </div>
-          </div>
-        </div>
-
-        <div inert={isQuestionLoading}>
-        {/* ── Explanation box ── */}
-        {confirmed && (
-          <div className="practice-explanation" style={{
-            background: selected === correctIdx ? "#F0FDF4" : "#FFF7ED",
-            border: `1px solid ${selected === correctIdx ? "#BBF7D0" : "#FED7AA"}`,
-            borderRadius: 12,
-            padding: "12px 16px",
-            marginBottom: 10,
-            animation: "fadeUp 0.2s ease",
-          }}>
-            <div className="practice-result-label" style={{
-              fontSize: 12,
-              fontWeight: 800,
-              color: selected === correctIdx ? "#15803D" : "#C2410C",
-              marginBottom: 8,
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-            }}>
-              {selected === correctIdx ? t("practice.feedbackCorrect") : t("practice.feedbackIncorrect")}
-            </div>
-
             {current.explanation ? (
               <div className="practice-explanation-content" style={{ fontSize: 15, color: "#374151", lineHeight: 1.7 }}>
                 {current.explanation.split("\n").map((line: string, i: number) => {
@@ -1172,32 +958,14 @@ export default function QuizShell({
                   );
                 })}
               </div>
-            ) : (
-              <p style={{ fontSize: 13, color: "#374151", margin: 0 }}>
-                The correct answer is option {class1DisplayLetter(examType, current.id, current.options.length, correctIdx)}.
-              </p>
-            )}
+            ) : <p>{current.options[correctIdx]}</p>}
 
-            {formulaLink && (
-              <a
-                href={formulaLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 5,
-                  marginTop: 10,
-                  fontSize: 12,
-                  color: "#0369A1",
-                  fontWeight: 600,
-                  textDecoration: "none",
-                }}
-              >
-                {t("practice.formulaSheet")}
-              </a>
-            )}
-
+            <div className="practice-study-tools">
+              {current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>
+                <Calculator size={16} />{showSteps ? t("practice.hideSteps") : t("practice.showSteps")}
+              </button>}
+              {renderAITutor && <button type="button" onClick={onTutorOpen}><Sparkles size={16} />{t("quiz.askTutor")}</button>}
+            </div>
             {current.steps && current.steps.length > 0 && (
               <div id="practice-worked-solution" hidden={!showSteps}>
                 {showSteps && <StepSolution steps={current.steps} tip={current.tip ?? ""} />}
@@ -1206,24 +974,37 @@ export default function QuizShell({
 
             <div className="practice-resource-actions">
               {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
-              <button type="button" onClick={onTutorOpen}>{t("quiz.askTutor")}</button>
+              {formulaLink && <a href={formulaLink} target="_blank" rel="noopener noreferrer">{t("practice.formulaSheet")}</a>}
               {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
               {relatedLesson && <a href={relatedLesson.href}>{t("guide.equipment")}</a>}
             </div>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 10 }}>
-              <button
-                onClick={() => setReportModalOpen(true)}
-                style={{
-                  background: "none",
-                  border: "none",
-                  fontSize: 11,
-                  color: "#94A3B8",
-                  cursor: "pointer",
-                  fontFamily: "inherit",
-                  padding: 0,
-                }}
-              >
-                {t("practice.reportError")}
+          </div>
+          )}
+          <div className="qs-action-row practice-primary-actions">
+            {selected !== null && !confirmed && (
+              <details className="practice-confidence"><summary>{t("practice.confidencePrompt")}</summary>
+                <ConfidenceMeter value={confidence} onChange={onConfidenceChange} />
+              </details>
+            )}
+            <div className="practice-action-buttons">
+              {canGoBack && <button type="button" onClick={onGoBack}>{t("practice.backToPrevious")}</button>}
+              {!confirmed ? (
+                <button type="button" onClick={onConfirm} disabled={isQuestionLoading || selected === null}
+                  style={{ background: selected !== null ? headerGradient : undefined }}>
+                  {selected === null ? t("quiz.chooseAnswer") : t("quiz.confirmAnswer")}
+                </button>
+              ) : (
+                <button type="button" onClick={onNext} style={{ background: headerGradient }}>{t("practice.nextQuestion")}</button>
+              )}
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div inert={isQuestionLoading}>
+          {confirmed && <div className="practice-utilities">
+              <button type="button" onClick={() => setReportModalOpen(true)}>
+                <Flag size={14} />{t("practice.reportError")}
               </button>
               {current?.id && (
                 <button
@@ -1233,21 +1014,7 @@ export default function QuizShell({
                     toggleBookmarkMutation.mutate({ bankKey: examType ?? "unknown", questionId: current.id, bookmarked: !bookmarked });
                   }}
                   disabled={bookmarkReadPending || bookmarkReadUnavailable || toggleBookmarkMutation.isPending}
-                  style={{
-                    background: bookmarked ? "#EFF6FF" : "none",
-                    border: bookmarked ? "1px solid #BFDBFE" : "1px solid #E2E8F0",
-                    borderRadius: 6,
-                    padding: "3px 10px",
-                    fontSize: 11,
-                    color: bookmarked ? "#2563EB" : "#94A3B8",
-                    cursor: "pointer",
-                    fontFamily: "inherit",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 4,
-                    fontWeight: bookmarked ? 700 : 400,
-                  }}
-                >
+                  data-bookmarked={bookmarked}>
                   {bookmarkReadUnavailable
                     ? t("bookmark.unavailable")
                     : bookmarkReadPending
@@ -1255,15 +1022,13 @@ export default function QuizShell({
                       : bookmarked ? t("bookmark.added") : t("bookmark.action")}
                 </button>
               )}
-            </div>
-          </div>
-        )}
-
-        {/* ── Extra content slot ── */}
-        {extraContent}
+          </div>}
+          {shortcuts}
+          {extraContent}
         </div>
         {/* Close the !gate fragment */}
         </>)}
+        <PracticeSaveStatus courseKey={examType} />
       </div>
 
       </div>

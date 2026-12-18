@@ -10,7 +10,7 @@
  *   - Timed mode auto-confirm on timer expiry
  *   - Calc-only filter, module filter
  *   - Session reset, mode change, settings apply
- *   - Go-back (undo last answer)
+ *   - Back/Next review of saved answers
  *
  * Every quiz page should call this hook and wire the returned values
  * directly into QuizShell props. No quiz logic should live in page files.
@@ -732,7 +732,7 @@ export function useQuizSession({
   // A delayed answer belongs to its original queue and mounted session only.
   useEffect(() => cancelTimedAdvance, [queue, cancelTimedAdvance]);
   const fetching = useRef<PracticeQueue<DBQuestion> | null>(null);
-  const requestNext = useCallback(async () => {
+  const requestNext = useCallback(async (request: "first" | "advance") => {
     if (!queue || fetching.current === queue || (qcScope && !qcScope.isCurrent())) return;
     fetching.current = queue;
     setQuestionStatus("loading");
@@ -745,8 +745,14 @@ export function useQuizSession({
       setCurrent(next);
       clearUI();
       if (next) clearForwardNavigation();
-      setQuestionStatus(next ? undefined : "empty");
-      if (!next && history.length) { observeAcknowledgedFinish(); trackQuizCompleted(history, "pool_exhausted"); }
+      // A module change keeps past answers. Only advancing past the final
+      // question should open results, even if the new filter has no matches.
+      const completed = !next && request === "advance" && history.length > 0;
+      setQuestionStatus(next || completed ? undefined : "empty");
+      if (completed) {
+        observeAcknowledgedFinish();
+        trackQuizCompleted(history, "pool_exhausted");
+      }
     } catch (error) {
       if (!shouldApplyPracticeQueueResult(queue, activeQueue.current) || (qcScope && !qcScope.isCurrent())) return;
       setQuestionError(error instanceof Error ? error.message : "Questions could not be loaded.");
@@ -768,10 +774,10 @@ export function useQuizSession({
       setActivityTracking(null);
       setCurrent(null);
       clearForwardNavigation();
-      void requestNextRef.current();
+      void requestNextRef.current("first");
     } else if (view.current.questionStatus === "loading") {
       if (view.current.hasQuestion) setQuestionStatus(undefined);
-      else void requestNextRef.current();
+      else void requestNextRef.current("first");
     }
     return () => {
       // Snapshot the actual queue (including any completed background fill).
@@ -918,7 +924,7 @@ export function useQuizSession({
       return;
     }
 
-    if (queue) { void requestNext(); return; }
+    if (queue) { void requestNext("advance"); return; }
 
     // Get next question adaptively
     let next = getAdaptiveNext(history, pool, trialUnlocked);
@@ -1204,7 +1210,10 @@ export function useQuizSession({
     trialDone,
     trialUnlocked,
     missedCount,
-    questionStatus, questionError, retryQuestions: guard(() => { void retryActivity(); void requestNext(); }),
+    questionStatus, questionError, retryQuestions: guard(() => {
+      void retryActivity();
+      void requestNext(current && confirmed ? "advance" : "first");
+    }),
     availableQuestionCount: freeCourse ? allQuestions.length : availableQuestionCount,
 
     // Derived

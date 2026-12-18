@@ -193,7 +193,8 @@ describe("authoritative missed-review session total", () => {
         await next(page);
       }
       const final = await state(page);
-      expect(final).toMatchObject({ id: null, total: 49, correct: 49, wrong: 0, done: false, status: "empty" });
+      // No current question and no delivery status opens the session results.
+      expect(final).toMatchObject({ id: null, total: 49, correct: 49, wrong: 0, done: false, status: null });
       expect(seen.sort((a, b) => a - b)).toEqual(Array.from({ length: 49 }, (_, i) => i + 1));
       expect(new Set(final.history).size).toBe(49);
       expect(final.requests).toHaveLength(4);
@@ -212,6 +213,50 @@ describe("authoritative missed-review session total", () => {
       }
     } finally { await page.context().close(); }
   }, 30_000);
+
+  it("keeps empty-filter recovery available after answering in another module", async () => {
+    const page = await setup({ missedTotal: 2 });
+    try {
+      await answer(page);
+      await action(page, "handleModuleChange", "Pumps");
+      await page.waitForFunction(() => (window as any).session.questionStatus !== "loading");
+      expect(await state(page)).toMatchObject({
+        id: null, status: "empty", correct: 1, total: 0, completed: [],
+      });
+      await action(page, "handleModuleChange", "Safety");
+      await ready(page);
+      await answer(page);
+      await next(page);
+      expect(await state(page)).toMatchObject({
+        id: null, status: null, correct: 2,
+        completed: [{ questionCount: 2, completionReason: "pool_exhausted" }],
+      });
+    } finally { await page.context().close(); }
+  });
+
+  it("opens results for a short standard module after reviewing earlier answers", async () => {
+    const page = await setup({ mode: "standard" });
+    try {
+      await action(page, "handleModuleChange", "Safety");
+      await ready(page);
+      await action(page, "handleSettingsApply", settings(15, "hard"));
+      await ready(page);
+      for (let i = 0; i < 4; ++i) {
+        await answer(page);
+        if (i < 3) await next(page);
+      }
+      const before = await state(page);
+      await action(page, "goBack");
+      expect((await state(page)).id).toBe(before.history[2]);
+      await next(page);
+      expect(await state(page)).toMatchObject({ id: before.id, confirmed: true, completed: [] });
+      await next(page);
+      expect(await state(page)).toMatchObject({
+        id: null, status: null, total: 15, history: before.history, attempts: before.attempts,
+        completed: [{ questionCount: 4, completionReason: "pool_exhausted" }],
+      });
+    } finally { await page.context().close(); }
+  });
 
   it("uses the actual eligible pool and each filter, never the badge or the 120-question bank", async () => {
     const page = await setup({ missedTotal: 23, badgeTotal: 49 });

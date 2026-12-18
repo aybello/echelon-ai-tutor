@@ -122,3 +122,38 @@ describe("shared desktop quiz layout", () => {
     expect(mobileTutor).toBe(true);
   });
 });
+
+describe("the practice feedback sequence", () => {
+  const current = { id: 9, question: "Test prompt", options: ["First", "Second"], correctIndex: 1, explanation: "Reason for the answer." };
+  const history = [{ questionId: 9, correct: false }, { questionId: 10, correct: true }];
+  it("displays feedback ahead of navigation, using the reviewed position and completed progress", () => {
+    const html = render({ current, history, confirmed: true, selected: 0 });
+    expect(html).toContain("Question 1 of 15");
+    expect(html).toContain('aria-valuenow="2"');
+    expect(html).toContain("Correct answer · B");
+    expect(html).toContain("Reason for the answer.");
+    expect(html.indexOf("Next Question")).toBeGreaterThan(html.indexOf("Reason for the answer."));
+    expect(render({ current, history, selected: 0 })).not.toContain("Reason for the answer.");
+    expect(render({ current, history, selected: 0, confirmed: true, gate: React.createElement("div") })).not.toContain("Reason for the answer.");
+  });
+
+  it("localizes a timed-out question and retains the timer as a separate status", () => {
+    const html = render({ current, history, examType: "qc-opa", confirmed: true, selected: null });
+    expect(html).toContain("Question 1 sur 15");
+    expect(html).toContain("Bonne réponse · B");
+    expect(html).not.toContain("Mauvaise réponse");
+  });
+
+  it("shows the actual short session and the missed answer in the report", () => {
+    const html = render({
+      current: null, correctCount: 1, wrongCount: 1, sessionSize: 15, examType: "class1-water",
+      history: [{ module: "Pumps", correct: false, questionObj: current }, { module: "Valves", correct: true }],
+    });
+    expect(html).toContain("1 of 2 correct");
+    expect(html).toContain("Review next");
+    expect(html).toContain("Pumps");
+    expect(html).toContain("Second");
+    expect(html).not.toContain("Valves");
+    expect(render({ current: null, history, questionStatus: "loading" })).not.toContain("Session Complete");
+  });
+});
