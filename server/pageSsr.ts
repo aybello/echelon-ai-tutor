@@ -479,17 +479,14 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       h1: "About Echelon Institute",
     }),
     bodyHtml: `
-      <h2>Our Mission</h2>
-      <p>Echelon Institute provides AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. Founded in Canada, the platform offers Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams. Water and wastewater operators remain our initial focus, with study tools built around the work that protects public health.</p>
+      <h2>From the study guide to the plant floor</h2>
+      <p>In 2025, Ay Bello saw that operators preparing for certification had few ways to see inside the equipment they use. He founded Echelon Institute to give them a way to explore those processes. Echelon launched in Ontario in 2026 with practice questions for operators-in-training.</p>
+      <p>Follow the flow through a circular clarifier in the <a href="${SITE_URL}/equipment-lab#clarifier">Equipment Lab</a> or try the <a href="${SITE_URL}/quiz">free Ontario Water OIT preview</a> with 15 practice questions and 10 AI Tutor messages.</p>
 
-      <h2>Course-Specific Preparation</h2>
-      <p>Ontario-specific operator courses and WPI-aligned preparation are organized by certification stream and class. Availability varies by course and jurisdiction; not every trade or exam is offered. Candidates should verify current requirements with OWWCO, EOCP, or their applicable certifying authority.</p>
-
-      <h2>AI-Powered Learning</h2>
-      <p>Echelon's AI tutor is available 24/7 to answer questions, explain concepts, and walk through calculation problems in plain language. The adaptive question engine tracks your performance by module and adjusts difficulty to focus your study time where it matters most.</p>
-
-      <h2>Certifications Covered</h2>
-      <p>Echelon covers Ontario OIT and Class 1–4 treatment, distribution, and collection streams, WPI-aligned Class I–IV preparation used by candidates in Western Canada and supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Course inclusions and question totals vary. Echelon is independent and is not endorsed by a certifying authority.</p>
+      <h2>What you can study</h2>
+      <p>Find water and wastewater exam preparation for <a href="${SITE_URL}/#find-course">Canada</a>, <a href="${SITE_URL}/quebec#qc-certificats">Québec in French</a> and <a href="${SITE_URL}/us/states">supported US states</a>. Explore the <a href="${SITE_URL}/career">operator career map</a> and <a href="${SITE_URL}/continuing-education">continuing education courses</a>.</p>
+      <p>Ontario trades learners can practise for free with <a href="${SITE_URL}/electrician-309a">Electrician 309A</a> and <a href="${SITE_URL}/machinist-429a">Machinist 429A</a> questions and mock exams.</p>
+      <p>Echelon is an independent exam preparation provider. Confirm current requirements with your certifying authority and check <a href="${SITE_URL}/pricing">current pricing and terms</a>.</p>
 
       <h2>Contact Us</h2>
       <p>Questions about Echelon? Reach us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>. For team and organizational inquiries, visit <a href="${SITE_URL}/teams">team training</a>.</p>
