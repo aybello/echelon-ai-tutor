@@ -429,3 +429,38 @@ it("never suggests drinking water study links for a wastewater-only selection", 
     expect(await page.locator(".usl-stage").getByRole("link").count()).toBe(0);
   });
 });
+
+for (const width of [320, 1280]) it(`completes a free NEWEA set and clears stale results at ${width}px`, async () => {
+  await fixture("/us/courses?state=MA&stream=wastewater-collection&grade=I", width, async page => {
+    const panel = page.locator("#newea-practice");
+    const radios = panel.getByRole("radio");
+    const check = panel.getByRole("button", { name: "Check answer" });
+    expect(await check.isDisabled()).toBe(true);
+    for (let i = 0; i < 5; i++) {
+      await radios.nth([0, 3, 0, 2, 1][i]).check();
+      await check.click();
+      expect(await radios.first().isDisabled()).toBe(true);
+      expect(await panel.getByRole("status").innerText()).toContain(i === 0 ? "The answer is" : "Correct.");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      await panel.getByRole("button", { name: i === 4 ? "See results" : "Next question" }).click();
+    }
+    await panel.getByText("4 of 5 correct").waitFor();
+    expect(await panel.locator("details").count()).toBe(1);
+    await panel.locator("summary").click();
+    await panel.getByText("You chose", { exact: false }).waitFor();
+    await panel.getByRole("button", { name: "Try Grade I again" }).click();
+    expect(await check.isDisabled()).toBe(true);
+    await radios.first().check();
+    await panel.getByRole("button", { name: "Grade III", exact: true }).click();
+    await panel.locator('[data-newea-grade="III"]').waitFor();
+    expect(await check.isDisabled()).toBe(true);
+    await page.getByRole("link", { name: "View Massachusetts exam details" }).click();
+    await page.getByRole("link", { name: "Return to Grade III NEWEA practice" }).first().click();
+    await panel.locator('[data-newea-grade="III"]').waitFor();
+    await page.getByRole("combobox", { name: "State", exact: true }).selectOption("RI");
+    await panel.locator('[data-newea-grade="I"]').waitFor();
+    expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+    await page.getByLabel("Certification stream").selectOption("wastewater-treatment");
+    expect(await panel.count()).toBe(0);
+  });
+}, 30000);
