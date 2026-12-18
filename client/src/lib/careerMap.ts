@@ -20,7 +20,10 @@ export function careerSelection(params: URLSearchParams, preference: string | nu
   const requested = params.get("view");
   const view: CareerView = requested === "chart" || requested === "timeline" || requested === "employers" ? requested : "ladder";
   const annual = view === "chart" && level.id !== "wqa" && params.get("pay") === "annual";
-  return { province, tracks, track, levels, operators, specialist, level, view, annual };
+  // A supported link is explicit; otherwise an unsupported site preference
+  // must survive the map's Ontario fallback, including reloads and remounts.
+  const keepPreference = !!preference && !findProvince(preference) && !findProvince(params.get("province"));
+  return { province, tracks, track, levels, operators, specialist, level, view, annual, keepPreference };
 }
 
 export type CareerSelection = ReturnType<typeof careerSelection>;
@@ -32,6 +35,28 @@ export function careerParams({ province, track, level, view, annual }: CareerSel
   if (view !== "ladder") params.set("view", view);
   if (annual) params.set("pay", "annual");
   return params;
+}
+
+export function careerLiveParams(map: CareerSelection) {
+  const params = careerParams(map);
+  // Copied links stay explicit. The live URL must not promote this implicit
+  // fallback to an explicit province on the next visit.
+  if (map.keepPreference) params.delete("province");
+  return params;
+}
+
+export function readCareerPreference(storageKey: string) {
+  try {
+    return localStorage.getItem(storageKey);
+  } catch {
+    return null;
+  }
+}
+
+export function saveCareerPreference(storageKey: string, map: CareerSelection) {
+  try {
+    if (!map.keepPreference) localStorage.setItem(storageKey, map.province.id);
+  } catch { /* The URL still works in browsers with storage disabled. */ }
 }
 
 // Collection has a different catalogue suffix in Ontario and WPI. Prices

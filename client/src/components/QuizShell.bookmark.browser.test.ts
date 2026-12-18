@@ -113,7 +113,7 @@ beforeAll(async () => {
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
   });
   script = result.outputFiles[0].text;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, ...(process.env.UI_TEST_CHROMIUM_PATH ? { executablePath: process.env.UI_TEST_CHROMIUM_PATH } : {}) });
 }, 30000);
 
 afterAll(async () => { await browser?.close(); });

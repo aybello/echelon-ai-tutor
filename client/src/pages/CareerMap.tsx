@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
   ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Building2,
@@ -12,7 +12,7 @@ import { PROVINCE_STORAGE_KEY } from "@/hooks/useProvince";
 import { useT, tr, useSiteLanguage } from "@/lib/siteLanguage";
 import { PROVINCES, type CertLevel, type ProvinceData } from "@/lib/careerDataProvinces";
 import {
-  careerParams, careerSelection, preparationOptions,
+  careerLiveParams, careerParams, careerSelection, preparationOptions, readCareerPreference, saveCareerPreference,
   type CareerSelection, type CareerView,
 } from "@/lib/careerMap";
 import { EmployerPay, LevelMetrics, provinceName, SalaryChart } from "@/components/CareerPay";
@@ -329,14 +329,6 @@ function Employers({ province }: { province: ProvinceData }) {
   );
 }
 
-function storedProvince() {
-  try {
-    return localStorage.getItem(PROVINCE_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
 function replaceMapParams(query: URLSearchParams) {
   // Keep any campaign parameters and fragments in the address bar, but out of shared links.
   const url = new URL(window.location.href);
@@ -357,28 +349,20 @@ export default function CareerMap() {
     noindex: true,
   });
   const search = useSearch();
-  const [preference] = useState(storedProvince);
+  const [preference] = useState(() => readCareerPreference(PROVINCE_STORAGE_KEY));
   const map = careerSelection(new URLSearchParams(search), preference);
   const { province, track, tracks, view } = map;
   const query = careerParams(map).toString();
+  const liveQuery = careerLiveParams(map).toString();
   const { language } = useSiteLanguage();
-  // Visiting the map without choosing a province must leave an unsupported
-  // site-wide preference (e.g. Nova Scotia) intact.
-  const keepPreference = useRef(
-    !!preference && !PROVINCES.some(p => p.id === preference.toLowerCase())
-      && !PROVINCES.some(p => p.id === new URLSearchParams(search).get("province")?.toLowerCase())
-  );
 
   useEffect(() => {
-    replaceMapParams(new URLSearchParams(query));
-  }, [query]);
+    replaceMapParams(new URLSearchParams(liveQuery));
+  }, [liveQuery]);
 
   useEffect(() => {
-    try {
-      if (keepPreference.current) return;
-      localStorage.setItem(PROVINCE_STORAGE_KEY, province.id);
-    } catch { /* The URL still works in browsers with storage disabled. */ }
-  }, [province.id]);
+    saveCareerPreference(PROVINCE_STORAGE_KEY, map);
+  }, [province.id, map.keepPreference]);
 
   const views = [
     { id: "ladder", title: t("Career ladder", "Parcours"), short: t("Ladder", "Voie"), Icon: Route },
@@ -388,14 +372,13 @@ export default function CareerMap() {
   ] as const;
 
   function update(changes: { province?: string; track?: string; view?: CareerView; level?: string; pay?: "hourly" | "annual" }) {
-    const params = careerParams(map);
+    const params = careerLiveParams(map);
     if (changes.province) {
-      keepPreference.current = false;
       params.delete("track");
       params.delete("level");
     }
     for (const [key, value] of Object.entries(changes)) params.set(key, value);
-    replaceMapParams(careerParams(careerSelection(params, null)));
+    replaceMapParams(careerLiveParams(careerSelection(params, preference)));
   }
 
   function select(level: CertLevel) {

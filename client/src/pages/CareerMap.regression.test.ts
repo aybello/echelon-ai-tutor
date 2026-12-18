@@ -1,13 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { PROVINCES } from "../lib/careerDataProvinces";
-import { careerParams, careerSelection, preparationOptions } from "../lib/careerMap";
+import { careerLiveParams, careerParams, careerSelection, preparationOptions, readCareerPreference, saveCareerPreference } from "../lib/careerMap";
 import { annualPay, ocwaRates, ontarioHolders, postings, wages } from "../lib/careerWages";
 import { formatProductPrice, getActiveIndividualProductByKey } from "@shared/products";
 
 const app = readFileSync(new URL("../App.tsx", import.meta.url), "utf8");
 const read = (search: string, stored: string | null = null) =>
   careerSelection(new URLSearchParams(search), stored);
+const provinceInputs = PROVINCES.flatMap(province => [province.id, province.id.toUpperCase(), province.name,
+  [...province.name].map((letter, index) => index % 2 ? letter.toLowerCase() : letter.toUpperCase()).join("")]
+  .map(value => ({ value, id: province.id })));
 
 describe("Career map selection", () => {
   it("prefers the link over storage and validates the track and level against the province", () => {
@@ -62,6 +65,113 @@ describe("Career map selection", () => {
       ]);
       expect(province.certificationUrl).toMatch(/^https:\/\//);
     }
+  });
+});
+
+describe("Career map saved province provenance", () => {
+  const key = "echelon_province";
+  afterEach(() => vi.unstubAllGlobals());
+
+  function storage(preference: string | null) {
+    const values = new Map<string, string>();
+    if (preference !== null) values.set(key, preference);
+    const store = {
+      getItem: vi.fn((name: string) => values.get(name) ?? null),
+      setItem: vi.fn((name: string, value: string) => { values.set(name, value); }),
+    };
+    vi.stubGlobal("localStorage", store);
+    return store;
+  }
+
+  it("keeps ns on bare /career through two reloads and an away/back remount", () => {
+    const store = storage("ns");
+    let query = new URLSearchParams();
+    for (const visit of ["initial", "reload 1", "reload 2", "away/back"]) {
+      const map = careerSelection(query, readCareerPreference(key));
+      expect(map.province.id, visit).toBe("on");
+      expect(map.keepPreference, visit).toBe(true);
+      query = careerLiveParams(map);
+      saveCareerPreference(key, map);
+      expect(query.has("province"), visit).toBe(false);
+      expect(store.getItem(key), visit).toBe("ns");
+      // A copied link may explicitly share Ontario without changing this visit.
+      expect(careerParams(map).get("province"), visit).toBe("on");
+    }
+    expect(store.setItem).not.toHaveBeenCalled();
+  });
+
+  it("keeps non-province choices implicit, then persists a deliberate supported selection", () => {
+    const store = storage("ns");
+    let map = read("view=chart&track=water&level=class2&pay=annual", "ns");
+    let query = careerLiveParams(map);
+    expect(Object.fromEntries(query)).toEqual({ track: "water", level: "class2", view: "chart", pay: "annual" });
+    saveCareerPreference(key, map);
+    expect(store.getItem(key)).toBe("ns");
+    query.set("province", "bc");
+    map = careerSelection(query, readCareerPreference(key));
+    expect(map.keepPreference).toBe(false);
+    query = careerLiveParams(map);
+    saveCareerPreference(key, map);
+    for (const visit of ["reload 1", "reload 2", "away/back"]) {
+      map = careerSelection(query, readCareerPreference(key));
+      query = careerLiveParams(map);
+      saveCareerPreference(key, map);
+      expect(query.get("province"), visit).toBe("bc");
+      expect(store.getItem(key), visit).toBe("bc");
+    }
+  });
+
+  it.each(provinceInputs)("saves valid explicit province $value using the selection resolver", ({ value, id }) => {
+    const store = storage("ns");
+    const map = read(new URLSearchParams({ province: value }).toString(), readCareerPreference(key));
+    expect(map.province.id).toBe(id);
+    expect(map.keepPreference).toBe(false);
+    expect(careerLiveParams(map).get("province")).toBe(id);
+    saveCareerPreference(key, map);
+    expect(store.getItem(key)).toBe(id);
+  });
+
+  it.each(["", "invalid", "ns", "Nova Scotia", "bc<script>"])("does not turn invalid explicit province %s into a stored fallback", value => {
+    const store = storage("ns");
+    const map = read(new URLSearchParams({ province: value }).toString(), readCareerPreference(key));
+    expect(map.province.id).toBe("on");
+    expect(map.keepPreference).toBe(true);
+    expect(careerLiveParams(map).has("province")).toBe(false);
+    saveCareerPreference(key, map);
+    expect(store.getItem(key)).toBe("ns");
+    expect(store.setItem).not.toHaveBeenCalled();
+  });
+
+  it.each(provinceInputs)("recognizes the supported saved preference $value", ({ value, id }) => {
+    const store = storage(value);
+    const map = read("province=invalid", readCareerPreference(key));
+    expect(map.province.id).toBe(id);
+    expect(map.keepPreference).toBe(false);
+    saveCareerPreference(key, map);
+    expect(store.getItem(key)).toBe(id);
+  });
+
+  it("keeps the URL usable when localStorage access itself is blocked", () => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+    Object.defineProperty(globalThis, "localStorage", { configurable: true, get() { throw new Error("Storage blocked"); } });
+    try {
+      expect(readCareerPreference(key)).toBeNull();
+      const map = read("province=BrItIsH%20CoLuMbIa&view=chart&level=level2&pay=annual", readCareerPreference(key));
+      expect(map.province.id).toBe("bc");
+      expect(careerLiveParams(map).get("pay")).toBe("annual");
+      expect(() => saveCareerPreference(key, map)).not.toThrow();
+    } finally {
+      if (original) Object.defineProperty(globalThis, "localStorage", original);
+      else Reflect.deleteProperty(globalThis, "localStorage");
+    }
+  });
+
+  it("catches individual localStorage read and write failures", () => {
+    const store = { getItem: vi.fn(() => { throw new Error("Read blocked"); }), setItem: vi.fn(() => { throw new Error("Write blocked"); }) };
+    vi.stubGlobal("localStorage", store);
+    expect(readCareerPreference(key)).toBeNull();
+    expect(() => saveCareerPreference(key, read("province=bc"))).not.toThrow();
+    expect(store.setItem).toHaveBeenCalledWith(key, "bc");
   });
 });
 

@@ -1,4 +1,135 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function seedUnsupportedPreference(page: Page) {
+  await page.addInitScript(() => {
+    // Do not re-seed on reload: an accidental overwrite must remain observable.
+    if (localStorage.getItem("echelon_province") === null) localStorage.setItem("echelon_province", "ns");
+    localStorage.setItem("echelon_province_dismissed", "true");
+  });
+}
+
+test.describe("career map province preference provenance", () => {
+  test.beforeEach(async ({ context, baseURL }) => {
+    await context.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== baseURL || route.request().method() !== "GET") return route.abort();
+      if (url.pathname.startsWith("/api/trpc/")) {
+        const names = decodeURIComponent(url.pathname).split(",");
+        return route.fulfill({ json: names.map(() => ({ result: { data: { json: null } } })) });
+      }
+      return route.continue();
+    });
+  });
+
+  test("preserves ns on bare /career across two reloads and away/back until a deliberate choice", async ({ page }) => {
+    await seedUnsupportedPreference(page);
+    const map = page.locator(".cm-map");
+    const province = map.getByRole("combobox", { name: "Province" });
+    async function implicitOntario() {
+      await expect(province).toHaveValue("on");
+      await expect(page).toHaveURL(url => url.pathname === "/career" && url.searchParams.has("level") && !url.searchParams.has("province"));
+      await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe("ns");
+    }
+    await page.goto("/career");
+    await implicitOntario();
+    for (let reload = 0; reload < 2; reload++) {
+      await page.reload();
+      await implicitOntario();
+    }
+    await page.goto("/privacy");
+    await expect(page).toHaveURL(/\/privacy/);
+    await page.goBack();
+    await implicitOntario();
+    await map.getByRole("button", { name: "Timeline", exact: true }).click();
+    await implicitOntario();
+    await province.selectOption("bc");
+    await expect(page).toHaveURL(/province=bc/);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe("bc");
+    await page.reload();
+    await expect(province).toHaveValue("bc");
+    await page.goto("/privacy");
+    await page.goBack();
+    await expect(province).toHaveValue("bc");
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe("bc");
+  });
+
+  test("preserves unrelated query, fragment and history while copied fallback links stay explicit", async ({ page }) => {
+    await seedUnsupportedPreference(page);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { throw new Error("Clipboard blocked"); } } });
+    });
+    await page.goto("/career?utm_source=repair&unrecognized=keep#saved");
+    const map = page.locator(".cm-map");
+    await expect(page).toHaveURL(url => url.searchParams.get("level") === "oit" && !url.searchParams.has("province"));
+    await page.evaluate(() => history.replaceState({ ...history.state, careerRepair: "sentinel" }, "", location.href));
+    await map.getByRole("button", { name: "Salary chart", exact: true }).click();
+    await map.getByRole("button", { name: "Annual", exact: true }).click();
+    await expect(page).toHaveURL(url => url.searchParams.get("utm_source") === "repair"
+      && url.searchParams.get("unrecognized") === "keep" && url.hash === "#saved"
+      && url.searchParams.get("pay") === "annual" && !url.searchParams.has("province"));
+    expect(await page.evaluate(() => history.state.careerRepair)).toBe("sentinel");
+    await map.getByRole("button", { name: "Copy link", exact: true }).click();
+    const shared = new URL(await map.getByRole("textbox", { name: "Copy this map link" }).inputValue());
+    expect(Object.fromEntries(shared.searchParams)).toEqual({ province: "on", level: "oit", view: "chart", pay: "annual" });
+    expect(shared.hash).toBe("");
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe("ns");
+    await page.reload();
+    await expect(page).toHaveURL(url => !url.searchParams.has("province") && url.searchParams.get("pay") === "annual");
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe("ns");
+  });
+
+  for (const [value, id] of [["bc", "bc"], ["BC", "bc"], ["bC", "bc"], ["British Columbia", "bc"],
+    ["bRiTiSh CoLuMbIa", "bc"], ["Ontario", "on"], ["oNtArIo", "on"]]) {
+    test(`persists valid explicit province ${value} despite saved ns`, async ({ page }) => {
+      await seedUnsupportedPreference(page);
+      await page.goto(`/career?province=${encodeURIComponent(value)}`);
+      const province = page.locator(".cm-map").getByRole("combobox", { name: "Province" });
+      await expect(province).toHaveValue(id);
+      await expect(page).toHaveURL(url => url.searchParams.get("province") === id);
+      await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe(id);
+      await page.reload();
+      await expect(province).toHaveValue(id);
+      await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe(id);
+    });
+  }
+
+  for (const value of ["", "invalid", "ns", "Nova Scotia", "bc<script>"]) {
+    test(`preserves saved ns rather than persisting invalid province ${value}`, async ({ page }) => {
+      await seedUnsupportedPreference(page);
+      await page.goto(`/career?province=${encodeURIComponent(value)}&utm_source=invalid#saved`);
+      await expect(page.locator(".cm-map").getByRole("combobox", { name: "Province" })).toHaveValue("on");
+      await expect(page).toHaveURL(url => !url.searchParams.has("province") && url.searchParams.get("utm_source") === "invalid" && url.hash === "#saved");
+      await page.reload();
+      await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_province"))).toBe("ns");
+      await expect(page).toHaveURL(url => !url.searchParams.has("province"));
+    });
+  }
+
+  test("supports map selections and checklist interaction with localStorage blocked", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.addInitScript(() => {
+      Object.defineProperty(window, "localStorage", { configurable: true, get() { throw new DOMException("Storage blocked", "SecurityError"); } });
+    });
+    await page.goto("/career?province=bRiTiSh%20CoLuMbIa&level=level2&view=timeline&utm_source=blocked#saved");
+    const map = page.locator(".cm-map");
+    const province = map.getByRole("combobox", { name: "Province" });
+    await expect(province).toHaveValue("bc");
+    const first = map.getByRole("checkbox").first();
+    await first.check();
+    await expect(first).toBeChecked();
+    await expect(map.locator(".cm-requirements")).toContainText("Storage unavailable");
+    await page.reload();
+    await expect(province).toHaveValue("bc");
+    await expect(first).not.toBeChecked();
+    await province.selectOption("ab");
+    await expect(page).toHaveURL(url => url.searchParams.get("province") === "ab"
+      && url.searchParams.get("utm_source") === "blocked" && url.hash === "#saved");
+    await page.reload();
+    await expect(province).toHaveValue("ab");
+    await expect.poll(() => errors).toEqual([]);
+  });
+});
 
 for (const width of [1365, 390, 320]) {
   test(`career map keeps track, checklist and wage sources consistent at ${width}px`, async ({ page, context, baseURL }) => {
