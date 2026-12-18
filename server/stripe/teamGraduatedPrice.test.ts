@@ -119,3 +119,143 @@ describe("six-month All Streams pricing", () => {
     await expect(getOrCreateTeamPrice("all-access", 32_900, "cad", undefined, 6)).rejects.toThrow(/six-month/);
   });
 });
+
+function savedSixMonthPrice(): any {
+  return {
+    id: "price_saved_six", currency: "cad", recurring: { interval: "month", interval_count: 6 },
+    billing_scheme: "tiered", tiers_mode: "graduated", tax_behavior: "exclusive", transform_quantity: null,
+    lookup_key: buildLookupKey("all-access", 32900, CATALOGUE_VERSION, "cad", undefined, 6),
+    metadata: { list_price_cents: "32900", catalogue_version: CATALOGUE_VERSION, stream_tier: "all-access", term_months: "6", discount_model: "graduated" },
+    tiers: buildGraduatedTiers(32900).map(tier => ({
+      up_to: tier.up_to === "inf" ? null : tier.up_to,
+      unit_amount: tier.unit_amount, unit_amount_decimal: String(tier.unit_amount), flat_amount: null, flat_amount_decimal: null,
+    })),
+  };
+}
+
+describe("saved six-month graduated price identity", () => {
+  beforeEach(() => {
+    resetTeamPriceCache();
+    pricesList.mockReset();
+    pricesCreate.mockReset();
+  });
+
+  it("requests expanded actual tiers and reuses the canonical saved price", async () => {
+    pricesList.mockResolvedValue({ data: [savedSixMonthPrice()] });
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).resolves.toBe("price_saved_six");
+    expect(pricesList).toHaveBeenCalledWith({
+      lookup_keys: [buildLookupKey("all-access", 32900, CATALOGUE_VERSION, "cad", undefined, 6)],
+      active: true, limit: 1, expand: ["data.tiers"],
+    });
+    expect(pricesCreate).not.toHaveBeenCalled();
+  });
+
+  it("permits absent decimals and zero flat amounts", async () => {
+    const price = savedSixMonthPrice();
+    price.tiers.forEach((tier: any) => {
+      tier.unit_amount_decimal = null;
+      tier.flat_amount = 0;
+      tier.flat_amount_decimal = "0.000";
+    });
+    pricesList.mockResolvedValue({ data: [price] });
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).resolves.toBe(price.id);
+  });
+
+  it.each([
+    ["one-cent tiers despite 32900 metadata", (p: any) => { p.tiers.forEach((t: any) => { t.unit_amount = 1; t.unit_amount_decimal = "1"; }); }],
+    ["wrong first boundary", (p: any) => { p.tiers[0].up_to = 8; }],
+    ["wrong intermediate boundary", (p: any) => { p.tiers[1].up_to = 25; }],
+    ["bounded final tier", (p: any) => { p.tiers[3].up_to = 500; }],
+    ["wrong discount unit amount", (p: any) => { p.tiers[1].unit_amount = 32899; }],
+    ["nonzero flat amount", (p: any) => { p.tiers[0].flat_amount = 1; }],
+    ["nonzero decimal flat amount", (p: any) => { p.tiers[0].flat_amount_decimal = "0.01"; }],
+    ["negative flat amount", (p: any) => { p.tiers[0].flat_amount = -1; }],
+    ["quantity transform", (p: any) => { p.transform_quantity = { divide_by: 5, round: "up" }; }],
+    ["missing expanded tiers", (p: any) => { delete p.tiers; }],
+    ["missing final tier", (p: any) => { p.tiers.pop(); }],
+    ["extra tier", (p: any) => { p.tiers.push(p.tiers[3]); }],
+    ["mismatched decimal unit amount", (p: any) => { p.tiers[0].unit_amount_decimal = "1"; }],
+    ["invalid decimal unit amount", (p: any) => { p.tiers[0].unit_amount_decimal = "32900bad"; }],
+    ["wrong cadence", (p: any) => { p.recurring.interval_count = 1; }],
+    ["wrong currency", (p: any) => { p.currency = "usd"; }],
+    ["inclusive tax", (p: any) => { p.tax_behavior = "inclusive"; }],
+    ["non-tiered scheme", (p: any) => { p.billing_scheme = "per_unit"; }],
+    ["volume tier mode", (p: any) => { p.tiers_mode = "volume"; }],
+    ["wrong metadata price", (p: any) => { p.metadata.list_price_cents = "1"; }],
+    ["missing metadata", (p: any) => { delete p.metadata; }],
+    ["stale catalogue", (p: any) => { p.metadata.catalogue_version = "old"; }],
+    ["wrong stream", (p: any) => { p.metadata.stream_tier = "stream-water"; }],
+    ["wrong metadata term", (p: any) => { p.metadata.term_months = "12"; }],
+    ["wrong discount model", (p: any) => { p.metadata.discount_model = "volume"; }],
+    ["wrong lookup key", (p: any) => { p.lookup_key = "wrong"; }],
+  ] as const)("rejects %s and never creates a replacement", async (_label, damage) => {
+    const price = savedSixMonthPrice();
+    damage(price);
+    pricesList.mockResolvedValue({ data: [price] });
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).rejects.toThrow(/six-month/);
+    expect(pricesCreate).not.toHaveBeenCalled();
+  });
+
+  it("does not cache rejected saved prices", async () => {
+    const bad = savedSixMonthPrice();
+    bad.tiers[0].unit_amount = 1;
+    pricesList.mockResolvedValueOnce({ data: [bad] }).mockResolvedValueOnce({ data: [savedSixMonthPrice()] });
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).rejects.toThrow(/six-month/);
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).resolves.toBe("price_saved_six");
+    expect(pricesList).toHaveBeenCalledTimes(2);
+  });
+
+  it("creates canonical six-month pricing without requiring expanded create output", async () => {
+    pricesList.mockResolvedValue({ data: [] });
+    pricesCreate.mockResolvedValue({ id: "price_created_six" });
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).resolves.toBe("price_created_six");
+    expect(pricesCreate).toHaveBeenCalledWith(expect.objectContaining({
+      currency: "cad", recurring: { interval: "month", interval_count: 6 },
+      tax_behavior: "exclusive", billing_scheme: "tiered", tiers_mode: "graduated", tiers: buildGraduatedTiers(32900),
+      lookup_key: buildLookupKey("all-access", 32900, CATALOGUE_VERSION, "cad", undefined, 6),
+      metadata: { catalogue_version: CATALOGUE_VERSION, stream_tier: "all-access", term_months: "6", list_price_cents: "32900", discount_model: "graduated" },
+    }));
+  });
+
+  it("validates expanded actual tiers when reading a concurrent creation winner", async () => {
+    pricesList.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: [savedSixMonthPrice()] });
+    pricesCreate.mockRejectedValue(new Error("lookup key already exists"));
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).resolves.toBe("price_saved_six");
+    expect(pricesList).toHaveBeenCalledTimes(2);
+    expect(pricesList.mock.calls[1][0].expand).toEqual(["data.tiers"]);
+  });
+
+  it("rejects a malformed concurrent creation winner", async () => {
+    const bad = savedSixMonthPrice();
+    bad.tiers[0].unit_amount = 1;
+    pricesList.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: [bad] });
+    pricesCreate.mockRejectedValue(new Error("lookup key already exists"));
+    await expect(getOrCreateTeamPrice("all-access", 32900, "cad", undefined, 6)).rejects.toThrow(/six-month/);
+  });
+
+  it.each([
+    ["stream-water", 32900, "cad", undefined],
+    ["all-access", 32900, "usd", undefined],
+    ["all-access", 1, "cad", undefined],
+    ["all-access", 32900, "cad", [{ min: 1, max: Infinity, rate: 0 }]],
+  ] as const)("refuses unsupported six-month offer %s/%s/%s", async (tier, cents, currency, bands) => {
+    await expect(getOrCreateTeamPrice(tier, cents, currency, bands, 6)).rejects.toThrow(/Six-month/);
+    expect(pricesList).not.toHaveBeenCalled();
+    expect(pricesCreate).not.toHaveBeenCalled();
+  });
+
+  it("preserves the historical annual list request exactly, including race retries", async () => {
+    pricesList.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: [{ id: "price_annual_winner" }] });
+    pricesCreate.mockRejectedValue(new Error("lookup key already exists"));
+    await expect(getOrCreateTeamAnnualPrice("all-access", 54900)).resolves.toBe("price_annual_winner");
+    const params = { lookup_keys: [buildLookupKey("all-access", 54900)], active: true, limit: 1 };
+    expect(pricesList.mock.calls.map(call => call[0])).toEqual([params, params]);
+    expect(pricesCreate.mock.calls[0][0]).toMatchObject({
+      currency: "cad", recurring: { interval: "year" }, tax_behavior: "exclusive",
+      billing_scheme: "tiered", tiers_mode: "graduated", tiers: buildGraduatedTiers(54900),
+      lookup_key: buildLookupKey("all-access", 54900),
+      product_data: { name: "Echelon for Teams — All Streams (annual, per operator)" },
+      metadata: { catalogue_version: CATALOGUE_VERSION, stream_tier: "all-access", term_months: "12", list_price_cents: "54900", discount_model: "graduated" },
+    });
+  });
+});

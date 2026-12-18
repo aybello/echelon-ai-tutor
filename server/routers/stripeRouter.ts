@@ -764,9 +764,15 @@ export const stripeRouter = router({
 
       // Prevent seat downsizing below current-term licence usage (not just active count).
       // An org that used 20 licences but only has 5 active cannot downsize to 5.
-      const { organizationTermUsage } = await import("../../drizzle/schema");
-      const termStart = org.termStart ?? new Date(org.termEnd.getTime() - 365 * 24 * 60 * 60 * 1000);
-      const licencesUsedThisTerm = await db
+      const { organizationTermUsage, organizations } = await import("../../drizzle/schema");
+      return db.transaction(async tx => {
+      const [locked] = await tx.select().from(organizations).where(eq(organizations.id, org.id)).limit(1).for("update");
+      if (!locked || locked.stripeSubscriptionId !== org.stripeSubscriptionId ||
+          !["active", "past_due"].includes(locked.status) || !locked.termEnd || locked.termEnd <= new Date()) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "The team contract has ended or is inactive. Renew before changing seats." });
+      }
+      const termStart = locked.termStart ?? new Date(locked.termEnd.getTime() - 365 * 24 * 60 * 60 * 1000);
+      const licencesUsedThisTerm = await tx
         .select({ cnt: count() })
         .from(organizationTermUsage)
         .where(
@@ -784,21 +790,17 @@ export const stripeRouter = router({
         });
       }
 
-      // Per spec: reject ANY current-term seat reduction (reductions take effect at renewal)
-      if (input.seats < org.seatsTotal) {
-        throw new TRPCError({
-          code: "BAD_REQUEST",
-          message: "Seat reductions take effect at renewal. Contact support if the renewal quantity needs to change.",
-        });
+      const live = await stripe.subscriptions.retrieve(org.stripeSubscriptionId!);
+      const item = live.items.data[0];
+      if (live.items.data.length !== 1 || !item?.id) throw new TRPCError({ code: "BAD_REQUEST", message: "Could not confirm the current team item." });
+      const { resolveTeamSeatChange } = await import("../stripe/teamSeatChange");
+      if (resolveTeamSeatChange(input.seats, locked.seatsTotal, item.quantity ?? 0, licencesUsedThisTerm) === "unchanged") {
+        return { success: true, seats: input.seats, unchanged: true };
       }
-      if (input.seats === org.seatsTotal) {
-        return { success: true, seats: org.seatsTotal, unchanged: true };
-      }
-      // Only increases reach Stripe
-      await stripe.subscriptions.update(org.stripeSubscriptionId, {
+      await stripe.subscriptions.update(org.stripeSubscriptionId!, {
         items: [
           {
-            id: (await stripe.subscriptions.retrieve(org.stripeSubscriptionId)).items.data[0].id,
+            id: item.id,
             quantity: input.seats,
           },
         ],
@@ -806,5 +808,6 @@ export const stripeRouter = router({
       });
 
       return { success: true, seats: input.seats };
+      });
     }),
 });
