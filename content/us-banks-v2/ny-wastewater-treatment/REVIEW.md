@@ -1,6 +1,6 @@
 # New York Wastewater Treatment Plant Operator (NYSDEC Part 650, ABC exam): 500-question review
 
-500 original practice questions (350 conceptual, 150 calculations) for the New York wastewater treatment plant operator certification, in US customary units. Technical practice spans New York Grades 1/1A through 4/4A. A separate module covers Part 650 classification and licensing rules (NYWEA manual read 2026-12-13). Verify the exam resources for your specific grade with NYWEA. Pre-review staging; every item reviewStatus unreviewed.
+500 original practice questions with 350 conceptual items and 150 calculations in US customary units. This mixed bank spans Grades 1/1A through 4/4A. The 84 regulatory items cover classification, applications and renewals. See BUILD-NOTES.md for sources, the December 2026 editorial review and remaining checks. Every question remains unreviewed for release.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -28,85 +28,85 @@ In a New York operator grade such as 2A or 4A, what does the letter "A" designat
 
 **Answer: B. Authority for responsible charge of an activated sludge plant**
 
-The "A" designation marks certification to be in responsible charge of an activated sludge wastewater treatment plant.
+The A designation permits responsible charge at an activated sludge plant within the certificate's grade limit. It also covers other treatment processes at that level.
 
 ### 3: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York operator holds a Grade 3A certificate. Which plants may this operator be in responsible charge of?
+Two New York plants each require a Grade 3 chief operator by score. One uses activated sludge and the other uses trickling filters. Which can a Grade 3A operator supervise as chief?
 
-- **A.** Drinking water plants sharing the same point score
-- **B.** Other-treatment-process plants but not activated sludge plants
-- **C.** Activated sludge plants of any grade regardless of score
-- **D.** Either activated sludge or other-treatment-process plants at the grade
+- **A.** Neither plant without a Grade 4 certificate
+- **B.** The trickling filter plant exclusively
+- **C.** The activated sludge plant exclusively
+- **D.** Both plants at that grade level
 
-**Answer: D. Either activated sludge or other-treatment-process plants at the grade**
+**Answer: D. Both plants at that grade level**
 
-An "A" certificate holder can be in responsible charge of either an activated sludge plant or an other-treatment-process plant at that grade.
+The A designation covers both activated sludge and other treatment processes. A Grade 3A operator meets the minimum for both plants.
 
 ### 4: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York operator holds a Grade 3 certificate without the "A" designation. For which plant type may this operator serve as chief operator at that grade?
+For which New York plant could an operator with a Grade 3 certificate and no A designation meet the standard chief operator requirement?
 
-- **A.** Other treatment process plants rather than activated sludge plants
-- **B.** Any plant type as long as the plant score is below 56 points
-- **C.** Activated sludge plants with a Grade 3A assistant on the operating staff
-- **D.** Industrial pretreatment plants regardless of point score
+- **A.** A 60-point trickling filter plant
+- **B.** A 60-point activated sludge plant
+- **C.** A 45-point activated sludge plant
+- **D.** An 80-point trickling filter plant
 
-**Answer: A. Other treatment process plants rather than activated sludge plants**
+**Answer: A. A 60-point trickling filter plant**
 
-A non-"A" certificate authorizes responsible charge of other-treatment-process plants; activated-sludge responsible charge requires the "A" designation.
+Grade 3 covers other treatment processes through 75 points. Both activated sludge plants require an A designation, and the 80-point plant requires Grade 4.
 
 ### 5: NYSDEC Part 650 regulatory overlay (easy)
 
-Under New York's scoring system, what minimum chief operator grade is required for a wastewater treatment plant with a total score of 30 or less?
+A New York municipal plant uses trickling filters and no activated sludge. Its classification score is 30. What is the minimum chief operator grade under the standard scoring table?
 
-- **A.** Grade 1 or 1A
-- **B.** Grade 3 or 3A
-- **C.** Grade 2 or 2A
-- **D.** Grade 4 or 4A
+- **A.** Grade 1
+- **B.** Grade 3
+- **C.** Grade 2
+- **D.** Grade 4
 
-**Answer: A. Grade 1 or 1A**
+**Answer: A. Grade 1**
 
-A plant scoring 30 points or less requires a chief operator certified at Grade 1 or 1A.
+A score of 30 is at the top of the first band. Grade 1 is sufficient for this process. An activated sludge plant in the same band would require Grade 1A.
 
 ### 6: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York plant has a total classification score of 48 points. What minimum grade of chief operator does Part 650 require?
+A New York activated sludge plant scores 48 points. What is the minimum chief operator grade under the standard scoring table?
 
-- **A.** Grade 4 or 4A
-- **B.** Grade 1 or 1A
-- **C.** Grade 3 or 3A
-- **D.** Grade 2 or 2A
+- **A.** Grade 3A
+- **B.** Grade 1A
+- **C.** Grade 2
+- **D.** Grade 2A
 
-**Answer: D. Grade 2 or 2A**
+**Answer: D. Grade 2A**
 
-Scores from 31 through 55 fall in the Grade 2/2A band for the required chief operator.
+A score of 31 through 55 calls for Grade 2. Activated sludge requires the A designation, so the minimum here is Grade 2A.
 
 ### 7: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York plant is scored at 70 points. What is the minimum chief operator grade required for the facility?
+Which plant score first places a New York facility in the Grade 3 or 3A band for its chief operator?
 
-- **A.** Grade 2 or 2A
-- **B.** Grade 1 or 1A
-- **C.** Grade 3 or 3A
-- **D.** Grade 4 or 4A
+- **A.** 55 points
+- **B.** 76 points
+- **C.** 56 points
+- **D.** 75 points
 
-**Answer: C. Grade 3 or 3A**
+**Answer: C. 56 points**
 
-A total plant score of 56 through 75 requires a chief operator certified at Grade 3 or 3A.
+The third band includes scores from 56 through 75. Grade 3A is required for activated sludge, while Grade 3 is sufficient for other treatment processes.
 
 ### 8: NYSDEC Part 650 regulatory overlay (medium)
 
-A large New York facility receives a classification score of 82 points. What minimum grade must its chief operator hold?
+A New York municipal plant uses only fixed-film biological treatment and scores 82 points. What is the minimum chief operator grade under the standard table?
 
-- **A.** Grade 1 or 1A
-- **B.** Grade 4 or 4A
-- **C.** Grade 3 or 3A
-- **D.** Grade 2 or 2A
+- **A.** Grade 1
+- **B.** Grade 4
+- **C.** Grade 3
+- **D.** Grade 2
 
-**Answer: B. Grade 4 or 4A**
+**Answer: B. Grade 4**
 
-Plants scoring 76 points or greater require a Grade 4 or 4A chief operator.
+A score of 76 or more falls in the highest band. Grade 4 is sufficient for a fixed-film plant without activated sludge. A Grade 4A operator also qualifies.
 
 ### 9: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -132,7 +132,7 @@ Which three factors form the basis of New York's wastewater treatment plant scor
 
 **Answer: B. Design flow, type of treatment, and operational complexity**
 
-The scoring system weighs design flow, the type of treatment, and operational complexity, much like the ABC approach.
+The classification score reflects design flow, treatment processes and operational complexity. A change in treatment can affect the score even if the design flow stays the same.
 
 ### 11: NYSDEC Part 650 regulatory overlay (hard)
 
@@ -149,29 +149,29 @@ Design flow is scored at 3 points per MGD or part of a MGD, bounded by a 1-point
 
 ### 12: NYSDEC Part 650 regulatory overlay (medium)
 
-Who makes the final determination of a New York wastewater treatment plant's classification score?
+A New York operator estimates the plant score using the facility worksheet. Which agency reviews the worksheet and determines the final score?
 
-- **A.** The NYSDEC Bureau of Water Compliance
-- **B.** The plant's consulting design engineer
-- **C.** The operator's chosen training provider
-- **D.** The NYWEA examination contractor
+- **A.** NYS Department of Environmental Conservation
+- **B.** NYS Department of Health
+- **C.** U.S. Environmental Protection Agency
+- **D.** New York Water Environment Association
 
-**Answer: A. The NYSDEC Bureau of Water Compliance**
+**Answer: A. NYS Department of Environmental Conservation**
 
-Although operators may estimate a score on the scoring sheet, NYSDEC makes the final determination of the plant score.
+The worksheet gives an estimate. NYSDEC reviews and approves the facility score used to determine the operator grades required at the plant.
 
 ### 13: NYSDEC Part 650 regulatory overlay (easy)
 
 Which examination does New York use to certify wastewater treatment plant operators?
 
-- **A.** The Association of Boards of Certification exam
+- **A.** The ABC wastewater treatment operator exam
 - **B.** The state drinking water operator exam
 - **C.** The New York State civil service examination
 - **D.** The Water Environment Federation exam
 
-**Answer: A. The Association of Boards of Certification exam**
+**Answer: A. The ABC wastewater treatment operator exam**
 
-New York uses an Association of Boards of Certification (ABC) exam. Candidates choose the exam for their specific grade, including the "A" designation where applicable.
+New York uses the ABC wastewater treatment exam for the approved grade. The Association of Boards of Certification became Water Professionals International (WPI), and the exams retain the ABC name.
 
 ### 14: NYSDEC Part 650 regulatory overlay (easy)
 
@@ -188,29 +188,29 @@ The ABC exam is administered by PSI at proctored testing sites in New York and e
 
 ### 15: NYSDEC Part 650 regulatory overlay (medium)
 
-How many scored multiple-choice questions does the ABC exam contain for New York Grades 1, 2, 3, 4, and 4A?
+What range does NYSDEC give for the total number of multiple-choice questions on the computer-based ABC wastewater operator exam?
 
-- **A.** 90 scored questions
-- **B.** 120 scored questions
-- **C.** 110 scored questions
-- **D.** 100 scored questions
+- **A.** 80 to 90 questions
+- **B.** 140 to 150 questions
+- **C.** 120 to 130 questions
+- **D.** 100 to 110 questions
 
-**Answer: D. 100 scored questions**
+**Answer: D. 100 to 110 questions**
 
-For Grades 1, 2, 3, 4, and 4A the exam has 100 multiple-choice questions, all of which count toward the score.
+NYSDEC lists 100 to 110 questions. ABC exam outlines describe 100 scored items and up to 10 additional unscored pretest items.
 
 ### 16: NYSDEC Part 650 regulatory overlay (hard)
 
-The ABC exam for New York Grades 1A, 2A, and 3A contains 110 questions. How many of those questions count toward the candidate's score?
+A New York candidate sees 110 questions on an ABC exam whose outline lists 100 scored questions. How are the additional ten handled?
 
-- **A.** 90 questions, with 20 unscored items
-- **B.** 105 questions, with 5 unscored items
-- **C.** 100 questions, with 10 unscored pretest items
-- **D.** 110 questions, with no unscored items
+- **A.** They are labeled as practice and shown at the end
+- **B.** They replace the ten lowest scores in the exam
+- **C.** They are unmarked pretest items mixed into the exam
+- **D.** They count as bonus points if answered correctly
 
-**Answer: C. 100 questions, with 10 unscored pretest items**
+**Answer: C. They are unmarked pretest items mixed into the exam**
 
-For the 1A, 2A, and 3A exams, 10 of the 110 questions are unscored pretest items and 100 count toward the score.
+ABC uses unscored pretest questions to evaluate potential future items. Candidates cannot identify them, so they should answer every question.
 
 ### 17: NYSDEC Part 650 regulatory overlay (easy)
 
@@ -227,7 +227,7 @@ A passing grade on the ABC exam is 70 percent.
 
 ### 18: NYSDEC Part 650 regulatory overlay (easy)
 
-How long does a New York candidate have to complete the ABC wastewater operator exam?
+What exam duration does the December 2024 New York wastewater operator certification manual give for the ABC exam?
 
 - **A.** Four hours
 - **B.** Two hours
@@ -236,46 +236,46 @@ How long does a New York candidate have to complete the ABC wastewater operator 
 
 **Answer: C. Three hours**
 
-Candidates are allowed three hours to complete the computer-based ABC exam.
+The manual gives a three-hour testing period. Check the current appointment instructions for timing and arrival requirements.
 
 ### 19: NYSDEC Part 650 regulatory overlay (medium)
 
-What type of calculator must a New York candidate bring to the ABC exam?
+Which calculator meets the rules for the New York wastewater operator exam at a PSI testing center?
 
-- **A.** A programmable scientific calculator
-- **B.** A graphing calculator
-- **C.** A phone calculator application
-- **D.** A non-programmable calculator
+- **A.** A calculator with a built-in receipt printer
+- **B.** A programmable calculator in silent mode
+- **C.** A phone calculator with wireless service disabled
+- **D.** A silent, nonprogrammable basic calculator
 
-**Answer: D. A non-programmable calculator**
+**Answer: D. A silent, nonprogrammable basic calculator**
 
-Candidates must bring a non-programmable calculator; the ABC formula sheet is provided at the exam.
+Bring a silent, nonprogrammable calculator without an alphabetic keypad or printing capability. PSI also excludes phone calculators.
 
 ### 20: NYSDEC Part 650 regulatory overlay (medium)
 
-If a New York candidate fails the ABC exam, how soon may the same-grade exam be retaken?
+A candidate failed a New York ABC wastewater exam today. Which plan allows the earliest permitted retake if PSI has appointments available?
 
-- **A.** After 7 days
-- **B.** After 90 days
-- **C.** After 180 days
-- **D.** After 30 days
+- **A.** Wait 60 days to book and test on day 75
+- **B.** Book during the wait and test on day 90
+- **C.** Wait 30 days to book and test on day 60
+- **D.** Book during the wait and test on day 45
 
-**Answer: B. After 90 days**
+**Answer: B. Book during the wait and test on day 90**
 
-A candidate who does not pass may retake the same grade exam after ninety days.
+At least 90 days must separate examination dates. Candidates may book with PSI during the waiting period.
 
 ### 21: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York operator passes the ABC exam at the testing center. When does certification take effect?
+A New York candidate is approved for Grade 2A. The Grade 2 exam has an earlier opening at PSI. Which exam can the candidate schedule with the existing approval?
 
-- **A.** Immediately upon passing
-- **B.** After a 30-day waiting period
-- **C.** Only after the wall certificate arrives
-- **D.** After a regional interview
+- **A.** Grade 2A only
+- **B.** Grade 2 only
+- **C.** Either 2 or 2A
+- **D.** Either 1A or 2A
 
-**Answer: A. Immediately upon passing**
+**Answer: A. Grade 2A only**
 
-When a candidate passes, certification is effective immediately; the framed certificate follows in several weeks.
+The NYWEA approval letter identifies the specific exam the candidate can take. Grade 2 and Grade 2A are separate registrations even though they share a number.
 
 ### 22: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -292,20 +292,20 @@ A candidate cannot schedule the exam until NYWEA approves the application and is
 
 ### 23: NYSDEC Part 650 regulatory overlay (medium)
 
-Which organization is the official administrator of New York's operator certification program?
+Which organization processes New York wastewater treatment operator certification and renewal applications?
 
-- **A.** The Water Environment Federation
-- **B.** The US EPA Region 2 office
-- **C.** NYWEA
-- **D.** PSI Services
+- **A.** Water Professionals International
+- **B.** NYS Department of Environmental Conservation
+- **C.** New York Water Environment Association
+- **D.** NYS Department of Health
 
-**Answer: C. NYWEA**
+**Answer: C. New York Water Environment Association**
 
-Under a cooperative agreement effective September 1, 2011, NYWEA administers the New York operator certification program.
+NYWEA administers the wastewater certification and renewal program. NYSDEC regulates it and approves training. New York's Department of Health regulates drinking water operators.
 
 ### 24: NYSDEC Part 650 regulatory overlay (hard)
 
-Which two reference documents does the NYWEA certification manual cite as its regulatory basis?
+Which New York regulation and guidance document does the wastewater operator certification manual cite?
 
 - **A.** 40 CFR Part 133 and Subpart 5-4
 - **B.** 6 NYCRR Part 750 and TOGS 1.3.1
@@ -314,7 +314,7 @@ Which two reference documents does the NYWEA certification manual cite as its re
 
 **Answer: D. 6 NYCRR Part 650 and TOGS 5.1.6**
 
-The manual is based on Title 6 NYCRR Part 650 and the Technical Guidance Series TOGS 5.1.6.
+6 NYCRR Part 650 sets operator qualifications. NYSDEC explains how it applies them in its guidance document TOGS 5.1.6.
 
 ### 25: NYSDEC Part 650 regulatory overlay (easy)
 
@@ -349,24 +349,24 @@ How does New York define the activated sludge process for certification purposes
 - **A.** Chemical precipitation of phosphorus using added metal salt coagulants
 - **B.** Physical screening of coarse solids ahead of grit removal and settling
 - **C.** Filtration of secondary effluent through a bed of granular media
-- **D.** Biological treatment aerating a mix of wastewater and return activated sludge
+- **D.** Mixing and aerating wastewater with activated sludge
 
-**Answer: D. Biological treatment aerating a mix of wastewater and return activated sludge**
+**Answer: D. Mixing and aerating wastewater with activated sludge**
 
-The activated sludge process is a biological process that aerates a mixture of wastewater and return activated sludge, then separates the sludge by sedimentation.
+The activated sludge process is a biological process that aerates a mixture of wastewater and activated sludge, then separates the sludge by sedimentation.
 
 ### 28: NYSDEC Part 650 regulatory overlay (medium)
 
-Under Part 650, which processes fall under the definition of "other treatment processes"?
+Which pair consists entirely of processes classified as "other treatment processes" under New York's wastewater operator rules?
 
-- **A.** Chemical phosphorus removal and metal-salt precipitation systems
-- **B.** Trickling filters, RBCs, sand filters, and stabilization ponds
-- **C.** Disinfection contact basins and dechlorination facilities
-- **D.** Activated sludge basins and their common aeration variations
+- **A.** Trickling filters and extended aeration
+- **B.** Trickling filters and stabilization ponds
+- **C.** Contact stabilization and rotating biological contactors
+- **D.** Activated sludge basins and sand filters
 
-**Answer: B. Trickling filters, RBCs, sand filters, and stabilization ponds**
+**Answer: B. Trickling filters and stabilization ponds**
 
-"Other treatment processes" covers biological, physical, and chemical processes other than activated sludge, such as trickling filters, RBCs, sand filters, and ponds.
+The category includes biological, physical and chemical treatment other than activated sludge. Trickling filters and stabilization ponds both qualify. Extended aeration and contact stabilization are forms of activated sludge.
 
 ### 29: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -409,29 +409,29 @@ An assistant/shift operator is in responsible supervision of the plant during a 
 
 ### 32: NYSDEC Part 650 regulatory overlay (hard)
 
-A New York plant scores 48 points. What minimum grade must its assistant/shift operator hold?
+A New York activated sludge plant scores 48 points. What is the minimum assistant or shift operator grade under the standard scoring table?
 
-- **A.** Grade 1 or 1A
-- **B.** Grade 2 or 2A
-- **C.** Grade 3 or 3A
-- **D.** Grade 4 or 4A
+- **A.** Grade 1A
+- **B.** Grade 1
+- **C.** Grade 2
+- **D.** Grade 2A
 
-**Answer: A. Grade 1 or 1A**
+**Answer: A. Grade 1A**
 
-For plants scoring 31 to 55, the assistant/shift operator must hold at least Grade 1 or 1A, while the chief must hold Grade 2 or 2A.
+In the 31-to-55 band, the minimum grades are 2A for the chief and 1A for the assistant or shift operator at an activated sludge plant.
 
 ### 33: NYSDEC Part 650 regulatory overlay (hard)
 
-A New York plant scores 82 points. What minimum grade must its assistant/shift operator hold?
+A New York activated sludge plant scores 82 points. Which pair gives the minimum grades for the chief and shift operator, respectively?
 
-- **A.** Grade 4 or 4A
-- **B.** Grade 2 or 2A
-- **C.** Grade 1 or 1A
-- **D.** Grade 3 or 3A
+- **A.** Grade 4A and Grade 2A
+- **B.** Grade 4 and Grade 3
+- **C.** Grade 3A and Grade 2A
+- **D.** Grade 4A and Grade 3A
 
-**Answer: D. Grade 3 or 3A**
+**Answer: D. Grade 4A and Grade 3A**
 
-For plants scoring 76 or greater, the chief operator must hold Grade 4/4A and the assistant/shift operator at least Grade 3/3A.
+At 76 points or above, the chief must hold at least Grade 4 and the shift operator at least Grade 3. Both need the A designation for activated sludge.
 
 ### 34: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -448,16 +448,16 @@ A contact hour is one hour of acceptable instruction or training in a course or 
 
 ### 35: NYSDEC Part 650 regulatory overlay (medium)
 
-Which statement best describes New York's position on reciprocity with other states?
+An operator currently certified in a state participating in the WPI/ABC Exam Reciprocity Register has proof of passing the corresponding ABC exam. How does this affect a New York wastewater operator application?
 
-- **A.** New York has no formal reciprocity agreement but accepts ABC exam results
-- **B.** New York recognizes any out-of-state license without review
-- **C.** New York grants automatic reciprocity to all neighboring states
-- **D.** New York refuses to consider any out-of-state exam result
+- **A.** The result may satisfy the exam requirement after review
+- **B.** The exam replaces the approved plant experience requirement
+- **C.** The license transfers once the exam result is submitted
+- **D.** The applicant must retake the exam regardless of proof
 
-**Answer: A. New York has no formal reciprocity agreement but accepts ABC exam results**
+**Answer: A. The result may satisfy the exam requirement after review**
 
-New York holds no formal reciprocity agreement, yet as an ABC member it accepts ABC or equivalent exam results.
+New York reviews proof of the corresponding WPI/ABC exam. The operator must still meet New York's education, experience and training requirements. An out-of-state license does not transfer automatically.
 
 ### 36: NYSDEC Part 650 regulatory overlay (hard)
 
@@ -470,37 +470,37 @@ An out-of-state operator applies for New York certification. What must the appli
 
 **Answer: C. Score the facility and attach the scoring sheet to the application**
 
-Out-of-state applicants must score their facility using the scoring sheet and attach it, along with a schematic and NPDES number.
+Score each plant where experience is claimed and include the scoring sheet, flow diagram, NPDES number and verification contacts. New York verifies the facility information.
 
 ### 37: NYSDEC Part 650 regulatory overlay (medium)
 
-Which document establishes the pollutant parameters that define successful treatment at a New York WWTP?
+A New York operator is checking a seminar for renewal credit. It is missing from the NYSDEC pre-approved course list. Which information should the operator request from the provider?
 
-- **A.** The ABC Need-to-Know Criteria
-- **B.** The NYWEA renewal application
-- **C.** The facility's operating budget
-- **D.** The facility's SPDES permit
+- **A.** The instructor's wastewater certificate number
+- **B.** The host facility's SPDES permit number
+- **C.** The provider's professional license number
+- **D.** The NYSDEC renewal training course number
 
-**Answer: D. The facility's SPDES permit**
+**Answer: D. The NYSDEC renewal training course number**
 
-A WWTP's purpose is to meet the pollutant requirements of its SPDES permit, which sets the parameters that protect the receiving stream.
+An NYSDEC renewal training course (RTC) number identifies an approved course. Courses on the pre-approved list do not need an RTC number. For other courses, verify approval with NYSDEC if the provider has no number.
 
 ### 38: NYSDEC Part 650 regulatory overlay (medium)
 
-Which wastewater facilities are exempt from New York's requirement for a certified chief operator?
+A New York facility treats industrial wastes exclusively. It will begin accepting municipal sewage for biological treatment. What happens to the industrial-only exemption from operator certification?
 
-- **A.** Municipal activated sludge plants under 1 MGD
-- **B.** Any plant built before 1972
-- **C.** Plants treating industrial wastes exclusively
-- **D.** Any plant discharging to groundwater
+- **A.** It continues if industrial flow exceeds municipal flow
+- **B.** It continues while the plant has an industrial owner
+- **C.** It ends when the plant starts treating municipal sewage
+- **D.** It remains in force until the SPDES permit is renewed
 
-**Answer: C. Plants treating industrial wastes exclusively**
+**Answer: C. It ends when the plant starts treating municipal sewage**
 
-Plants treating industrial wastes exclusively, along with certain small septic/leaching and septic/sand-filter systems, are exempt from the certified-operator requirement.
+The exemption depends on treating industrial wastes exclusively. Once the plant treats municipal sewage as well, it can no longer rely on this exemption.
 
 ### 39: NYSDEC Part 650 regulatory overlay (hard)
 
-A New York septic tank system is followed by subsurface leaching with discharge to groundwater. How does Part 650 treat the certified-operator requirement?
+A New York system consists solely of septic tanks followed by subsurface leaching with eventual discharge to groundwater. How does Part 650 treat the certified-operator requirement?
 
 - **A.** It is exempt regardless of design capacity
 - **B.** It is exempt only below 5,000 gpd
@@ -513,16 +513,16 @@ Septic systems followed by subsurface leaching with eventual groundwater dischar
 
 ### 40: NYSDEC Part 650 regulatory overlay (hard)
 
-A New York septic-tank system is followed by intermittent sand filters. Below what design capacity is it exempt from the certified-operator requirement?
+A New York system consists solely of septic tanks followed by open intermittent sand filters. Which design capacity qualifies for the Part 650 certified-operator exemption?
 
-- **A.** Less than 100,000 gallons per day
-- **B.** Less than 50,000 gallons per day
-- **C.** Less than 25,000 gallons per day
-- **D.** Less than 10,000 gallons per day
+- **A.** 55,000 gallons per day
+- **B.** 49,000 gallons per day
+- **C.** 60,000 gallons per day
+- **D.** 50,000 gallons per day
 
-**Answer: B. Less than 50,000 gallons per day**
+**Answer: B. 49,000 gallons per day**
 
-Septic tanks followed by open or buried intermittent sand filters are exempt when design capacity is less than 50,000 gallons per day.
+The design capacity must be less than 50,000 gallons per day. A system rated at exactly 50,000 gallons per day falls outside this exemption.
 
 ### 41: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -539,16 +539,16 @@ Industrial plants treating industrial wastes exclusively do not require a certif
 
 ### 42: NYSDEC Part 650 regulatory overlay (medium)
 
-Does operating experience gained at a wastewater pretreatment facility count toward New York certification?
+A New York industrial user pretreats its wastewater and sends it to a municipal sewer. Does experience at that pretreatment facility qualify for wastewater operator certification?
 
-- **A.** Yes, it fully counts as approved experience
-- **B.** Yes, if the facility has a SPDES permit
-- **C.** No, pretreatment-facility experience does not qualify
-- **D.** Yes, but only toward Grade 1
+- **A.** Yes, if the user discharges under a sewer-use permit
+- **B.** No, unless the sewer user operates around the clock
+- **C.** No, a sewer user's pretreatment facility is excluded
+- **D.** Yes, if the receiving municipal plant has a SPDES permit
 
-**Answer: C. No, pretreatment-facility experience does not qualify**
+**Answer: C. No, a sewer user's pretreatment facility is excluded**
 
-Pretreatment facilities are sewer users excluded from Part 650, and experience there does not qualify toward certification.
+Part 650 excludes experience at a sewer user's pretreatment facility. The municipal plant's SPDES permit does not extend qualifying experience to the upstream sewer user.
 
 ### 43: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -565,16 +565,16 @@ NYWEA collects the application fee. Once NYWEA approves the application, the can
 
 ### 44: NYSDEC Part 650 regulatory overlay (medium)
 
-Why does New York emphasize operator certification for its wastewater plants?
+What public purpose does New York's wastewater operator certification program serve?
 
-- **A.** Certification reduces the plant's design flow
-- **B.** Competent operators protect public health and water quality
-- **C.** Certification lowers the facility's SPDES limits
-- **D.** Certification replaces the need for a SPDES permit
+- **A.** Set effluent limits for each receiving stream and discharge point
+- **B.** Protect public health and water quality through competent operation
+- **C.** Approve treatment designs before municipal construction starts
+- **D.** Authorize wastewater discharges under a statewide operator license
 
-**Answer: B. Competent operators protect public health and water quality**
+**Answer: B. Protect public health and water quality through competent operation**
 
-New York certifies operators because competent, trained operators are the first line of defense for public health and water quality.
+Trained operators can recognize and correct treatment problems that threaten public health and water quality. The facility still needs its own discharge authorization.
 
 ### 45: NYSDEC Part 650 regulatory overlay (easy)
 
@@ -591,7 +591,7 @@ Grade 1 and 1A each require at least six months of approved hands-on operating e
 
 ### 46: NYSDEC Part 650 regulatory overlay (medium)
 
-At what kind of facility must a candidate gain experience to qualify for a New York Grade 1A certificate?
+At which New York facility can a candidate gain the approved operating experience required for Grade 1A certification?
 
 - **A.** A drinking water treatment plant
 - **B.** An industrial pretreatment facility
@@ -617,16 +617,16 @@ Grade 2 and 2A each require at least one year of approved hands-on operating exp
 
 ### 48: NYSDEC Part 650 regulatory overlay (medium)
 
-A candidate seeks a New York Grade 2 certificate. At what facility score must the qualifying experience be gained?
+A candidate seeks Grade 2 certification using experience at a New York WWTP with a SPDES permit. What is the minimum facility score for the approved experience?
 
-- **A.** A plant with a point score of 31 or higher
-- **B.** A plant with any point score
-- **C.** A plant with a point score of 56 or higher
-- **D.** A plant with a point score of 76 or higher
+- **A.** 31 points
+- **B.** 56 points
+- **C.** 30 points
+- **D.** 76 points
 
-**Answer: A. A plant with a point score of 31 or higher**
+**Answer: A. 31 points**
 
-Grade 2 approved experience must be at a Grade 2 or higher WWTP with a SPDES permit and a point score of 31 or higher.
+The Grade 2 band starts at 31 points. Experience at higher-scoring plants can qualify, but a 30-point plant falls below the threshold.
 
 ### 49: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -639,11 +639,11 @@ How much approved hands-on operating experience is the baseline for a New York G
 
 **Answer: C. A minimum of one and one-half years**
 
-Grade 3 and 3A require at least 1.5 years of approved hands-on experience at a plant scoring 56 or higher, with more time depending on education.
+The minimum is 1.5 years at a plant scoring at least 56 points. Grade 3A requires an activated sludge plant. Additional operating experience depends on education.
 
 ### 50: NYSDEC Part 650 regulatory overlay (hard)
 
-A high school graduate seeks a New York Grade 3 certificate. Including the 1.5 years of approved experience, what total operating experience is required?
+A New York Grade 3 applicant has a high school diploma and no qualifying college degree. Including the 1.5 years of approved experience, what total operating experience is required?
 
 - **A.** Three and one-half years total
 - **B.** Six years total
@@ -656,7 +656,7 @@ A high school graduate needs an additional 3.0 years beyond the 1.5 approved yea
 
 ### 51: NYSDEC Part 650 regulatory overlay (hard)
 
-An applicant with an approved AAS or a qualifying bachelor's degree seeks a New York Grade 3 certificate. What total operating experience is required?
+A New York Grade 3 applicant has an NYSDEC-approved Associate in Applied Science (AAS) degree. What is the minimum total operating experience?
 
 - **A.** Six years total
 - **B.** One and one-half years total
@@ -665,7 +665,7 @@ An applicant with an approved AAS or a qualifying bachelor's degree seeks a New 
 
 **Answer: B. One and one-half years total**
 
-An approved AAS or qualifying bachelor's graduate needs no additional time beyond the 1.5 approved years, for 1.5 years total.
+An AAS from a specifically approved curriculum satisfies the additional education option. The applicant still needs 1.5 years of approved experience. A general AAS follows a different pathway.
 
 ### 52: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -678,11 +678,11 @@ How much approved hands-on operating experience is the baseline for a New York G
 
 **Answer: A. Two years**
 
-Grade 4 and 4A require at least 2.0 years of approved experience at a plant scoring 76 or higher, with more depending on education.
+The minimum is 2 years at a plant scoring at least 76 points. Grade 4A requires an activated sludge plant. Additional operating experience depends on education.
 
 ### 53: NYSDEC Part 650 regulatory overlay (hard)
 
-A high school graduate seeks a New York Grade 4 certificate. What total operating experience does Part 650 require?
+A New York Grade 4 applicant has a high school diploma and no qualifying college degree. What minimum total operating experience does Part 650 require?
 
 - **A.** Five years total
 - **B.** Two years total
@@ -721,20 +721,20 @@ Approved experience for an "A" certificate must be at an activated sludge WWTP o
 
 ### 56: NYSDEC Part 650 regulatory overlay (medium)
 
-How does Part 650 distinguish general operating experience from approved operating experience?
+A New York operator documents qualifying hands-on work at a 43-point SPDES-permitted plant. How can that time count toward Grade 3?
 
-- **A.** General experience applies only to drinking water plants
-- **B.** General experience is at any SPDES plant; approved is at the required score
-- **C.** General experience needs the required score; approved is at any plant
-- **D.** They are identical requirements with different names
+- **A.** As approved experience if the chief holds Grade 3
+- **B.** As general experience toward the total, where needed
+- **C.** As approved experience at the Grade 3 level
+- **D.** As a substitute for the Grade 3 supervision course
 
-**Answer: B. General experience is at any SPDES plant; approved is at the required score**
+**Answer: B. As general experience toward the total, where needed**
 
-General operating experience may be gained at any SPDES-permitted WWTP, while approved experience requires a plant of the required point score.
+General operating experience can come from a SPDES-permitted WWTP regardless of score. Grade 3 approved experience requires a plant scoring at least 56 points, regardless of the chief's grade.
 
 ### 57: NYSDEC Part 650 regulatory overlay (medium)
 
-What fraction of an operator's work experience must be hands-on operation of all unit processes to count in New York?
+For a full-time operator at a New York WWTP, what minimum share of qualifying work experience must involve hands-on operation across all unit processes?
 
 - **A.** At least 90 percent
 - **B.** At least 50 percent
@@ -760,20 +760,20 @@ Grades 1, 1A, 2, and 2A require a high school diploma or a General Equivalency D
 
 ### 59: NYSDEC Part 650 regulatory overlay (medium)
 
-For New York Grade 3, 3A, 4, and 4A, how may an approved advanced degree be used?
+A New York Grade 4 applicant has a qualifying bachelor's degree. Which requirement can that degree reduce?
 
-- **A.** To raise the plant's classification score
-- **B.** To waive the ABC examination
-- **C.** To reduce the minimum point score of the qualifying plant
-- **D.** To substitute for part of the operating experience
+- **A.** The required plant classification score
+- **B.** Approved time at a Grade 4 plant
+- **C.** The number of required management courses
+- **D.** Additional general operating experience
 
-**Answer: D. To substitute for part of the operating experience**
+**Answer: D. Additional general operating experience**
 
-For Grades 3/3A/4/4A an approved advanced degree may substitute for part of the operating experience requirement.
+A qualifying degree can reduce additional general experience for Grades 3 and 4, including A grades. Grade 4 still requires two years of approved experience at a qualifying plant.
 
 ### 60: NYSDEC Part 650 regulatory overlay (medium)
 
-For higher New York grades, a bachelor's degree qualifies if it includes how many credit hours of math and science?
+For a New York Grade 3 or 4 applicant using a BA or BS degree, what is the minimum number of credit hours in mathematics, science or a combination of the two?
 
 - **A.** Thirty credit hours
 - **B.** Sixty credit hours
@@ -786,16 +786,16 @@ A bachelor's degree qualifies for the higher-grade education option when it incl
 
 ### 61: NYSDEC Part 650 regulatory overlay (medium)
 
-How is New York's operator training requirement structured across the grades?
+A New York Grade 4 applicant has completed the Management course. How do the Grade 2 and 3 training requirements apply?
 
-- **A.** Independently, with each grade having unrelated courses
-- **B.** Only through the ABC exam, with no courses required
-- **C.** Progressively, with higher grades completing lower-grade training
-- **D.** Through a single course covering all grades at once
+- **A.** Management training replaces both lower levels' requirements
+- **B.** The applicant needs Grade 3 training but can skip Grade 2
+- **C.** The applicant must also meet both lower levels' requirements
+- **D.** The applicant can replace lower-level training with an exam
 
-**Answer: C. Progressively, with higher grades completing lower-grade training**
+**Answer: C. The applicant must also meet both lower levels' requirements**
 
-Training is progressive: a Grade 4 applicant must complete the training required at Grades 2, 3, and 4.
+Training is cumulative. Grade 4 applicants must meet the Grade 2 and 3 training requirements as well as completing the Grade 4 Management course.
 
 ### 62: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -812,53 +812,53 @@ All candidates for an activated sludge "A" certificate must complete a NYSDEC-ap
 
 ### 63: NYSDEC Part 650 regulatory overlay (medium)
 
-At which New York grades does the laboratory proficiency requirement first apply?
+At which New York certification level does the laboratory proficiency requirement first apply?
 
-- **A.** Grade 2 and 2A and all higher grades
-- **B.** Grade 1 as well as all higher grades
-- **C.** Grade 4 as well as all higher grades
-- **D.** Grade 3 as well as all higher grades
+- **A.** Grade 2 and 2A
+- **B.** Grade 1 and 1A
+- **C.** Grade 4 and 4A
+- **D.** Grade 3 and 3A
 
-**Answer: A. Grade 2 and 2A and all higher grades**
+**Answer: A. Grade 2 and 2A**
 
-Laboratory proficiency is required at Grade 2/2A and above; it is not required for Grades 1 and 1A.
+Laboratory proficiency begins at Grade 2 and 2A and applies through Grade 4 and 4A. Grade 1 and 1A candidates are exempt.
 
 ### 64: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York operator seeks a Grade 1A certificate. Does the laboratory proficiency requirement apply?
+A New York Grade 1A applicant has completed an approved introductory home-study option. Which additional training is required for this grade?
 
-- **A.** No, because no activated sludge plant uses a laboratory
-- **B.** Yes, because the certificate carries the "A" designation
-- **C.** Yes, it applies at every grade
-- **D.** No, lab proficiency is not required at Grade 1A
+- **A.** Wastewater plant management
+- **B.** Supervision and Technical Operations
+- **C.** Basic Laboratory proficiency
+- **D.** Activated Sludge Operations
 
-**Answer: D. No, lab proficiency is not required at Grade 1A**
+**Answer: D. Activated Sludge Operations**
 
-Laboratory proficiency is required at Grade 2 and above; Grades 1 and 1A are exempt regardless of the "A" designation.
+Grade 1A requires approved activated sludge training in addition to the introductory course. The laboratory proficiency requirement starts at Grade 2 and 2A.
 
 ### 65: NYSDEC Part 650 regulatory overlay (medium)
 
-How may a New York candidate satisfy the laboratory proficiency requirement?
+Which pair identifies two accepted ways to meet New York's laboratory proficiency requirement?
 
-- **A.** Pass the NYWEA lab exam or complete an approved lab course
-- **B.** Pass the laboratory section of the general ABC operator exam
-- **C.** Submit a high school or college chemistry transcript
-- **D.** Pay an additional laboratory proficiency fee to NYWEA
+- **A.** Pass the laboratory proficiency exam or complete an approved lab course
+- **B.** Complete the supervision course or submit a routine lab report
+- **C.** Pass the ABC operator exam or complete a general chemistry course
+- **D.** Submit a high school transcript or attend the Basic Operations course
 
-**Answer: A. Pass the NYWEA lab exam or complete an approved lab course**
+**Answer: A. Pass the laboratory proficiency exam or complete an approved lab course**
 
-Candidates meet lab proficiency by passing the NYWEA laboratory exam or completing a NYSDEC-approved laboratory course.
+The state laboratory proficiency exam and an NYSDEC-approved laboratory course are recognized routes. Certain approved degrees or documented professional lab experience may also qualify.
 
 ### 66: NYSDEC Part 650 regulatory overlay (medium)
 
-A candidate has years of professional laboratory experience as a chemist. How may this affect the New York lab proficiency requirement?
+A chemist applying for New York Grade 2 certification has extensive laboratory experience. How can that experience affect the laboratory proficiency requirement?
 
-- **A.** It has no bearing on any part of the certification process
-- **B.** It may qualify the candidate for an exemption with documentation
-- **C.** It raises the candidate's certification grade by one level
-- **D.** It removes the requirement to pass the ABC operator exam
+- **A.** The applicant may count all lab time as approved plant operation
+- **B.** Documented duties may support a request for an exemption
+- **C.** A chemist's job title meets the proficiency requirement
+- **D.** The experience can replace the general ABC operator exam
 
-**Answer: B. It may qualify the candidate for an exemption with documentation**
+**Answer: B. Documented duties may support a request for an exemption**
 
 Applicants with documented professional lab experience may be considered for an exemption from the lab proficiency requirement.
 
@@ -890,29 +890,29 @@ Candidates for Grades 3, 3A, 4 and 4A can take the approved Supervision and Tech
 
 ### 69: NYSDEC Part 650 regulatory overlay (medium)
 
-A Grade 1 New York candidate wishes to meet the basic training requirement by home study. Does Part 650 permit this?
+For which New York grades may an approved introductory home-study course replace the Basic Operations course?
 
-- **A.** No, home study is not accepted at any grade
-- **B.** Yes, home study is accepted at each grade level
-- **C.** No, home study applies to Grade 4 applicants
-- **D.** Yes, an approved home study course is accepted at Grade 1
+- **A.** Grades 1 through 4 without A
+- **B.** Grades 1A through 4A
+- **C.** Grades 2 and 2A
+- **D.** Grades 1 and 1A
 
-**Answer: D. Yes, an approved home study course is accepted at Grade 1**
+**Answer: D. Grades 1 and 1A**
 
-Grade 1 candidates may complete an approved home study course in place of the Basic Operations course; this option is limited to Grades 1 and 1A.
+This introductory home-study option is limited to Grades 1 and 1A. Grade 1A also requires approved activated sludge training.
 
 ### 70: NYSDEC Part 650 regulatory overlay (hard)
 
-A Grade 1 operator completed an approved home study course. May it satisfy the Basic Operations requirement for a later Grade 2 application?
+A New York Grade 1 operator used the approved introductory home-study option. What is needed to meet the Basic Operations requirement for Grade 2?
 
-- **A.** No, home study applies to drinking water grades
-- **B.** No, the home study course does not satisfy the Grade 2 requirement
-- **C.** Yes, it satisfies the Grade 3 training requirement
-- **D.** Yes, home study satisfies the higher grade requirements
+- **A.** Substitute the Grade 3 Technical Operations Module
+- **B.** Complete the approved Basic Operations course
+- **C.** Use the Grade 1 certificate in place of the course
+- **D.** Repeat the Grade 1 introductory home-study course
 
-**Answer: B. No, the home study course does not satisfy the Grade 2 requirement**
+**Answer: B. Complete the approved Basic Operations course**
 
-Grade 1/1A home study courses do not satisfy the Basic Operations training requirement for Grades 2/2A and higher.
+The Grade 1 home-study option does not carry over to Grade 2. Grade 2 and higher require the approved Basic Operations course.
 
 ### 71: NYSDEC Part 650 regulatory overlay (hard)
 
@@ -951,20 +951,20 @@ How many renewal contact hours must a New York Grade 1 or 1A operator complete o
 
 **Answer: D. Twenty hours**
 
-Grades 1 and 1A require 20 contact hours of approved training per five-year renewal period.
+Grades 1 and 1A require 20 approved contact hours. For certificates expiring on or after January 1, 2027, at least 2 of those hours must cover approved cybersecurity topics.
 
 ### 74: NYSDEC Part 650 regulatory overlay (medium)
 
-How many renewal contact hours must a New York Grade 2 or 2A operator complete over five years?
+A New York Grade 2A certificate expires on January 1, 2027. Which five-year training record meets both renewal minimums if all hours are NYSDEC-approved?
 
-- **A.** Sixty hours
-- **B.** Forty hours
-- **C.** Eighty hours
-- **D.** Twenty hours
+- **A.** 38 total hours including 2 in cybersecurity
+- **B.** 40 total hours including 2 in cybersecurity
+- **C.** 42 total hours with zero cybersecurity hours
+- **D.** 40 total hours including 1 in cybersecurity
 
-**Answer: B. Forty hours**
+**Answer: B. 40 total hours including 2 in cybersecurity**
 
-Grades 2 and 2A require 40 contact hours of approved training per five-year period.
+For expirations on or after January 1, 2027, Grade 2 and 2A require 40 total contact hours, including at least 2 in cybersecurity. Those 2 hours count toward the 40.
 
 ### 75: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -977,46 +977,46 @@ How many renewal contact hours must a New York Grade 3 or 3A operator complete o
 
 **Answer: A. Sixty hours**
 
-Grades 3 and 3A require 60 contact hours of approved training per five-year period.
+Grades 3 and 3A require 60 approved contact hours. For certificates expiring on or after January 1, 2027, at least 4 of those hours must cover approved cybersecurity topics.
 
 ### 76: NYSDEC Part 650 regulatory overlay (medium)
 
-How many renewal contact hours must a New York Grade 4 or 4A operator complete over five years?
+A New York Grade 4 certificate expires in 2027. What is the minimum amount of approved cybersecurity training, and how does it count toward the renewal total?
 
-- **A.** Forty hours
-- **B.** Sixty hours
-- **C.** Eighty hours
-- **D.** One hundred hours
+- **A.** 2 hours included in the 80-hour total
+- **B.** 4 hours in addition to the 80-hour total
+- **C.** 4 hours included in the 80-hour total
+- **D.** 2 hours in addition to the 80-hour total
 
-**Answer: C. Eighty hours**
+**Answer: C. 4 hours included in the 80-hour total**
 
-Grades 4 and 4A require 80 contact hours of approved training per five-year period.
+For expirations on or after January 1, 2027, Grades 4 and 4A require 80 total contact hours including at least 4 in cybersecurity. These hours count toward the total even if the operator submits the renewal early.
 
 ### 77: NYSDEC Part 650 regulatory overlay (medium)
 
-When should a New York operator submit the renewal application relative to the certificate expiration date?
+How far in advance of a New York wastewater operator certificate's expiration does NYWEA recommend submitting the renewal application?
 
-- **A.** One full year after expiration
+- **A.** About sixty days before expiration
 - **B.** About ninety days before expiration
-- **C.** On the exact day of expiration
-- **D.** Thirty days after the expiration date
+- **C.** About thirty days before expiration
+- **D.** About ten days before expiration
 
 **Answer: B. About ninety days before expiration**
 
-The renewal application should reach NYWEA about ninety days before the certificate expires, allowing time to resolve any course-approval issues.
+NYWEA recommends submitting about 90 days before expiration so there is time to address missing documentation or training approvals. An operator may apply earlier after meeting the requirements.
 
 ### 78: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York operator lets a certificate lapse. What is required to reinstate it within the first year after expiration?
+A New York operator completed all required training before the certificate expired three months ago. Which step is required to reinstate it during the first year after expiration?
 
-- **A.** Only a written request to NYSDEC
-- **B.** A new six-month experience period
-- **C.** Required training plus a late fee and the renewal fee
-- **D.** Retaking the ABC exam at the next higher grade
+- **A.** Submit the renewal fee and defer the training until next year
+- **B.** Send proof of current employment in place of approved training
+- **C.** Submit the renewal with training proof, renewal fee and late fee
+- **D.** Retake the ABC exam before submitting any renewal paperwork
 
-**Answer: C. Required training plus a late fee and the renewal fee**
+**Answer: C. Submit the renewal with training proof, renewal fee and late fee**
 
-Within one year, reinstatement requires the needed training hours, a $50 late fee, and the $205 renewal fee.
+Submit proof of eligible training with the renewal and both fees. The certificate stays invalid until NYWEA approves the renewal.
 
 ### 79: NYSDEC Part 650 regulatory overlay (hard)
 
@@ -1033,20 +1033,20 @@ If a certificate has been expired more than one year, the operator must also ret
 
 ### 80: NYSDEC Part 650 regulatory overlay (medium)
 
-For a New York operator reinstating an expired certificate, how much of the training history is credited?
+NYWEA receives a renewal application eight months after a New York certificate expired. Which period determines whether the training is recent enough?
 
-- **A.** Only training from the past year
-- **B.** Only training from the last full certification cycle before expiry
-- **C.** All training ever completed
-- **D.** Only the most recent five years of training
+- **A.** The entire time since the last renewal was approved
+- **B.** The year immediately before the certificate expired
+- **C.** The five years before the old certificate expired
+- **D.** The five years before NYWEA received the application
 
-**Answer: D. Only the most recent five years of training**
+**Answer: D. The five years before NYWEA received the application**
 
-For expired operators, only the most recent five years of training from the submittal date are credited toward renewal.
+For a lapsed certificate, NYWEA looks back five years from receipt of the renewal application. Early training from the old cycle may fall outside this window.
 
 ### 81: NYSDEC Part 650 regulatory overlay (medium)
 
-What must a course completion certificate show to support a New York wastewater operator's renewal application?
+A New York operator's course completion certificate lists the participant and course names. Which other details document the training for renewal?
 
 - **A.** Course title, registration date and the operator's grade
 - **B.** Training dates, course fee and the operator's signature
@@ -1055,20 +1055,20 @@ What must a course completion certificate show to support a New York wastewater 
 
 **Answer: D. Training dates, contact hours and the instructor's signature**
 
-The certificate must show when the training took place, how many contact hours the operator earned and the instructor's signature. Include it with the renewal application.
+The certificate must show the dates and contact hours and carry the instructor's signature. NYSDEC must approve the training for it to count toward renewal.
 
 ### 82: NYSDEC Part 650 regulatory overlay (hard)
 
-A New York plant adds advanced treatment and its classification score rises from 52 to 68. How should the chief operator respond to the staffing requirement?
+After a New York activated sludge plant is upgraded, NYSDEC confirms its score has risen from 52 to 68. Which minimum chief operator grade now applies under the standard table?
 
-- **A.** Require a Grade 4 or 4A chief for any plant using advanced treatment
-- **B.** Ensure the chief operator holds at least Grade 3 or 3A
-- **C.** Keep the existing Grade 2 staffing unchanged
-- **D.** Apply for an exemption from certification
+- **A.** Grade 3
+- **B.** Grade 3A
+- **C.** Grade 2A
+- **D.** Grade 4A
 
-**Answer: B. Ensure the chief operator holds at least Grade 3 or 3A**
+**Answer: B. Grade 3A**
 
-A score of 68 falls in the 56-to-75 band, so the plant now requires a chief operator at Grade 3 or 3A.
+The score moved from the 31-to-55 band into the 56-to-75 band. The minimum rises from Grade 2A to Grade 3A because the plant uses activated sludge.
 
 ### 83: NYSDEC Part 650 regulatory overlay (hard)
 
@@ -1085,16 +1085,16 @@ A score of 76 or greater requires Grade 4, and activated sludge responsible char
 
 ### 84: NYSDEC Part 650 regulatory overlay (hard)
 
-A candidate gained all experience at an industrial WWTP that holds a SPDES permit. How does New York treat this experience?
+An operator has worked at a New York plant that treats only industrial wastewater and holds a SPDES permit. How can this work count toward certification?
 
-- **A.** It counts only if the plant is municipal
-- **B.** It counts only toward Grade 1
-- **C.** It may satisfy the operating experience requirement
-- **D.** It counts toward classroom training hours instead of operating experience
+- **A.** It counts toward Grade 1 regardless of hands-on duties
+- **B.** It qualifies only if the facility treats municipal sewage too
+- **C.** It can qualify if the operating duties meet experience rules
+- **D.** It counts as classroom training in place of a technical course
 
-**Answer: C. It may satisfy the operating experience requirement**
+**Answer: C. It can qualify if the operating duties meet experience rules**
 
-Experience at an industrial WWTP with a SPDES permit may satisfy the operating experience requirement even though such plants need no certified operator.
+The exemption from mandatory certified staffing does not disqualify operating experience at a SPDES-permitted industrial plant. Hands-on duties, facility score and process type still matter for the grade sought.
 
 ### 85: Preliminary and primary treatment (easy)
 
@@ -1126,14 +1126,14 @@ Grit chambers remove dense inorganic solids such as sand, gravel, and eggshells 
 
 What is the main function of a primary clarifier?
 
-- **A.** Filter dissolved solids through media
-- **B.** Aerate the wastewater for oxygen transfer
-- **C.** Chlorinate the final effluent
-- **D.** Settle organic solids by gravity
+- **A.** Capture fine solids by filtration
+- **B.** Supply oxygen for biological treatment
+- **C.** Break coarse debris into small pieces
+- **D.** Remove settleable solids by gravity
 
-**Answer: D. Settle organic solids by gravity**
+**Answer: D. Remove settleable solids by gravity**
 
-Primary clarifiers provide quiet conditions so settleable organic solids drop to the floor for removal as primary sludge.
+Flow slows in the tank so settleable particles can collect on the floor as primary sludge. Skimming also removes floating material.
 
 ### 88: Preliminary and primary treatment (easy)
 
@@ -1163,14 +1163,14 @@ A comminutor grinds or shreds coarse solids into smaller pieces that stay in the
 
 ### 90: Preliminary and primary treatment (easy)
 
-Why is a flow equalization basin used ahead of treatment?
+What is the main hydraulic benefit of temporary storage in a flow equalization basin?
 
-- **A.** To settle out grit ahead of the aeration basin
-- **B.** To add dissolved oxygen to the raw wastewater
-- **C.** To dampen peaks and deliver a steadier flow downstream
-- **D.** To disinfect the influent flow before screening
+- **A.** Increased pump head at the outfall
+- **B.** Greater velocity in inlet sewers
+- **C.** Reduced peak flow to downstream units
+- **D.** More daily flow capacity under the permit
 
-**Answer: C. To dampen peaks and deliver a steadier flow downstream**
+**Answer: C. Reduced peak flow to downstream units**
 
 Flow equalization stores peak inflow and releases it at a steadier rate, reducing shock loads on downstream units.
 
@@ -1179,9 +1179,9 @@ Flow equalization stores peak inflow and releases it at a steadier rate, reducin
 An aerated grit chamber uses a rolling air pattern. What is the purpose of that roll?
 
 - **A.** To let dense grit settle while lighter organics stay suspended
-- **B.** To float the grit to the surface for mechanical skimming
-- **C.** To dissolve captured grit back into the wastewater
-- **D.** To disinfect recovered grit before its final disposal
+- **B.** To settle light organics and dense grit in a single thick layer
+- **C.** To keep dense particles suspended for removal with primary sludge
+- **D.** To wash settled organic solids into the grit collection hopper
 
 **Answer: A. To let dense grit settle while lighter organics stay suspended**
 
@@ -1202,12 +1202,12 @@ A rising differential across the screen at steady flow indicates the screen open
 
 ### 93: Preliminary and primary treatment (medium)
 
-Primary effluent suspended solids rise sharply when influent flow increases, with settleability unchanged. What explains the carryover?
+Flow through a primary clarifier increases while the sludge blanket and influent settleability stay steady. Why might effluent suspended solids rise?
 
-- **A.** Faster inlet flow reduces weir loading and slows the settling of particles
-- **B.** Reduced inlet velocity creates excessive basin turbulence
+- **A.** The same weir now carries less flow per foot of crest
+- **B.** The basin provides more detention for slow-settling particles
 - **C.** A higher surface overflow rate lets particles escape capture
-- **D.** A thicker sludge blanket slows the particle settling
+- **D.** The settled solids occupy a larger share of the tank
 
 **Answer: C. A higher surface overflow rate lets particles escape capture**
 
@@ -1228,20 +1228,20 @@ Early tracer breakthrough indicates short-circuiting, where flow reaches the out
 
 ### 95: Preliminary and primary treatment (medium)
 
-A primary clarifier's sludge blanket rises after the operator shortens the sludge pump run time, with loading steady. What is the likely cause?
+An operator shortens each primary sludge pump cycle without changing its frequency. Loading, pump rate and pumped solids concentration stay steady. Why does the blanket rise?
 
-- **A.** The scraper stopped moving solids to the hopper
-- **B.** Less sludge is withdrawn than settles, so the blanket grows
-- **C.** Influent solids began settling faster
-- **D.** The overflow rate increased and lifted the blanket
+- **A.** The pump draws more solids per cycle
+- **B.** Solids removal falls below the settling rate
+- **C.** The scraper delivers less sludge to the hopper
+- **D.** The surface overflow rate drops sharply
 
-**Answer: B. Less sludge is withdrawn than settles, so the blanket grows**
+**Answer: B. Solids removal falls below the settling rate**
 
 Shortening the pump run at a fixed rate withdraws less sludge, so solids accumulate and the blanket rises.
 
 ### 96: Preliminary and primary treatment (medium)
 
-Settled primary sludge begins floating in dark clumps with a rotten-egg odor after infrequent withdrawal. What explains this?
+After a long delay in primary sludge withdrawal, dark clumps rise from the hopper with bubbles attached. What is the likely mechanism?
 
 - **A.** High inlet velocity is carrying solids across the tank
 - **B.** The skimmer is pulling solids to the surface
@@ -1250,11 +1250,11 @@ Settled primary sludge begins floating in dark clumps with a rotten-egg odor aft
 
 **Answer: D. Septic sludge is generating gas that lifts the solids**
 
-Sludge held too long turns septic and produces gas bubbles that attach to solids and float them to the surface.
+Gas from decomposition in stored sludge can attach to solids and carry them upward. Odor is an unreliable warning of hazardous gas concentrations.
 
 ### 97: Preliminary and primary treatment (medium)
 
-A primary clarifier shows grease passing a gap near the effluent weir while the skimmer still works. Which defect fits?
+A narrow stream of floating grease reaches one section of a primary clarifier's effluent weir despite normal skimmer operation. Which defect best explains the local escape?
 
 - **A.** A leaking sludge line at the hopper
 - **B.** A worn scraper blade on the clarifier floor
@@ -1263,20 +1263,20 @@ A primary clarifier shows grease passing a gap near the effluent weir while the 
 
 **Answer: D. A gap in the scum baffle ahead of the weir**
 
-The scum baffle holds floating material back from the weir; a gap in it provides a path for grease into the effluent.
+The scum baffle extends below the water surface to retain floatables. A break lets grease pass directly to the weir at that location.
 
 ### 98: Preliminary and primary treatment (hard)
 
-One of two identical parallel primary clarifiers shows higher effluent solids and higher measured flow. What should the operator check first?
+Two parallel primary clarifiers receive equal flows of the same wastewater. Tank A has less surface area but the same volume as tank B. Which difference could explain higher effluent solids in A?
 
-- **A.** An unequal flow split raising the overflow rate on that unit
-- **B.** A common weir defect on both clarifiers
-- **C.** An identical settleability change affecting both units
-- **D.** A shared influent strength increase overloading both
+- **A.** A has a higher surface overflow rate
+- **B.** A receives a lower hydraulic load per square foot
+- **C.** A has a shorter nominal detention time
+- **D.** A receives a higher solids mass per day
 
-**Answer: A. An unequal flow split raising the overflow rate on that unit**
+**Answer: A. A has a higher surface overflow rate**
 
-With equal surface areas, the unit receiving more flow has the higher overflow rate, a stronger explanation than a change affecting both units.
+Equal flows and volumes give the same nominal detention time. Dividing that flow by a smaller surface area gives A a higher overflow rate and poorer capture of slow-settling particles.
 
 ### 99: Preliminary and primary treatment (medium)
 
@@ -1308,10 +1308,10 @@ Bypassing primary clarification sends settleable organics that would normally be
 
 A plant increases primary coagulant feed and particulate BOD drops, but downstream denitrification worsens. What should be investigated?
 
-- **A.** Whether enhanced settling stripped dissolved nitrate from the primary effluent
-- **B.** Whether lower turbidity increased nitrate in the recycle
+- **A.** Whether coagulant removed dissolved nitrate ahead of aeration
+- **B.** Whether lower primary effluent turbidity raised the recycle flow rate
 - **C.** Whether enhanced settling removed carbon needed for denitrification
-- **D.** Whether sludge production raised anoxic detention time
+- **D.** Whether more primary sludge increased anoxic detention time
 
 **Answer: C. Whether enhanced settling removed carbon needed for denitrification**
 
@@ -1328,31 +1328,31 @@ What does the surface overflow rate of a clarifier represent?
 
 **Answer: B. Flow divided by the clarifier surface area**
 
-Surface overflow rate is the flow applied per unit of clarifier surface area and sets the settling velocity particles must exceed.
+Flow divided by plan area gives a velocity. In ideal discrete settling, particles settling at or above that rate are fully captured. Some slower particles can also settle out.
 
 ### 103: Preliminary and primary treatment (medium)
 
 What does weir loading rate describe for a clarifier?
 
 - **A.** Flow per unit of clarifier surface area
-- **B.** Solids mass per unit surface area
-- **C.** Detention time per unit flow
+- **B.** Solids mass per unit area per day
+- **C.** Volume divided by incoming flow
 - **D.** Flow per unit length of effluent weir
 
 **Answer: D. Flow per unit length of effluent weir**
 
-Weir loading rate is the flow divided by the total length of the effluent weir and indicates how heavily the weir is loaded.
+Divide flow in gallons per day by active weir length in feet to obtain gallons per day per foot. At the same flow, a shorter active weir carries more water per foot.
 
 ### 104: Preliminary and primary treatment (medium)
 
 Why can a low spot in an otherwise clean clarifier weir cause uneven flow?
 
-- **A.** Water flows more readily over the deeper crest section
-- **B.** Grit accumulates evenly across the full weir crest
-- **C.** The scum baffle diverts the flow toward that spot
-- **D.** The sludge scraper moves faster near the crest section
+- **A.** The water is deeper over the lower crest
+- **B.** The water surface dips below the low crest
+- **C.** The low section presents more resistance
+- **D.** The low section reduces the local weir length
 
-**Answer: A. Water flows more readily over the deeper crest section**
+**Answer: A. The water is deeper over the lower crest**
 
 A low weir section has greater depth of water over the crest, so more flow spills there, causing uneven distribution.
 
@@ -1399,23 +1399,23 @@ A grit washer removes lighter organics from captured grit; poor washing leaves m
 
 What is the main benefit of mechanically cleaned bar screens over manually cleaned screens at higher-flow plants?
 
-- **A.** Settling of grit within the screen channel
+- **A.** Greater grit settling in the screen channel
 - **B.** Finer screening at the same bar spacing and flow
 - **C.** More consistent debris removal with less labor
-- **D.** Disinfection of the screened wastewater
+- **D.** Less need to inspect the screen drive
 
 **Answer: C. More consistent debris removal with less labor**
 
-Mechanically cleaned screens remove accumulated debris continuously, maintaining flow and reducing manual labor at larger plants.
+A mechanical rake removes accumulated debris on a schedule, on demand or continuously. This reduces manual raking and helps control head loss at high flows.
 
 ### 109: Preliminary and primary treatment (medium)
 
-Why is screenings washing and compaction commonly used before disposal?
+Why do many plants wash and compact screenings before disposal?
 
 - **A.** To reduce odor and volume of the screenings
-- **B.** To disinfect the effluent stream
-- **C.** To recover grit for reuse in the plant
-- **D.** To return organic solids to the aeration basin
+- **B.** To remove dissolved salts from the influent
+- **C.** To recover mineral grit for reuse at the plant
+- **D.** To increase the moisture left in the solids
 
 **Answer: A. To reduce odor and volume of the screenings**
 
@@ -1423,42 +1423,42 @@ Washing removes organics and compaction reduces volume and moisture, lowering od
 
 ### 110: Preliminary and primary treatment (medium)
 
-During wet weather a horizontal grit chamber passes more grit downstream, with influent grit size unchanged. What is the likely cause?
+During a storm, the measured velocity through a horizontal-flow grit chamber rises above its design range. Why does more grit escape even though particle size is unchanged?
 
-- **A.** Colder water temperature made the grit more buoyant
-- **B.** Lower channel velocity kept the dense grit particles in suspension
-- **C.** Higher water depth floated the settled grit upward
-- **D.** Higher channel velocity carried grit past the settling zone
+- **A.** The flow takes longer to cross the chamber
+- **B.** The horizontal distance to the outlet increases
+- **C.** Mineral grains lose density at the higher velocity
+- **D.** Grit has less time to reach the floor
 
-**Answer: D. Higher channel velocity carried grit past the settling zone**
+**Answer: D. Grit has less time to reach the floor**
 
 Excessive velocity in the channel carries grit out before it can settle into the collection zone.
 
 ### 111: Preliminary and primary treatment (medium)
 
-What is the purpose of pre-aeration ahead of primary treatment at some plants?
+What is one reason to pre-aerate septic wastewater ahead of primary settling?
 
-- **A.** To thicken the primary sludge before digestion
-- **B.** To freshen wastewater and improve grit separation
-- **C.** To nitrify ammonia nitrogen before settling
-- **D.** To disinfect the raw wastewater by bubbling air through it
+- **A.** To convert incoming nitrate to ammonia
+- **B.** To improve odor control and float grease
+- **C.** To separate dissolved salts by settling
+- **D.** To concentrate sludge in the feed channel
 
-**Answer: B. To freshen wastewater and improve grit separation**
+**Answer: B. To improve odor control and float grease**
 
-Pre-aeration can freshen septic wastewater, release gases, and improve grease and grit separation ahead of primary settling.
+Pre-aeration supplies oxygen to help limit septic conditions. Rising bubbles can also carry grease to the surface for skimming.
 
 ### 112: Preliminary and primary treatment (hard)
 
-A primary clarifier produces thin sludge that is hard to thicken downstream. Which operating change most directly raises the concentration?
+Primary sludge is concentrated at the start of each pump cycle but becomes very dilute near the end. The blanket stays below its target range. Which trial best addresses the dilution under the plant's operating plan?
 
-- **A.** Increasing the clarifier surface overflow rate sharply
-- **B.** Raising the effluent weir elevation at the outlet
-- **C.** Reducing sludge pumping so solids accumulate before withdrawal
-- **D.** Shortening the clarifier hydraulic detention time
+- **A.** Increase the pump speed for the full cycle
+- **B.** Increase cycle frequency at the same run time
+- **C.** Shorten each run and monitor the blanket
+- **D.** Lengthen the runs at the same pump rate
 
-**Answer: C. Reducing sludge pumping so solids accumulate before withdrawal**
+**Answer: C. Shorten each run and monitor the blanket**
 
-Allowing settled solids to accumulate briefly before withdrawal produces a thicker, more concentrated primary sludge.
+The dilute tail suggests the pump keeps running after most hopper solids are removed. A shorter run can reduce water withdrawal. Monitor blanket depth and sludge age to avoid excessive storage and septicity.
 
 ### 113: Preliminary and primary treatment (hard)
 
@@ -1475,25 +1475,25 @@ With flow verified equal, an unequal sludge withdrawal rate between the two unit
 
 ### 114: Preliminary and primary treatment (medium)
 
-Why does short detention in a primary clarifier reduce BOD and solids removal?
+At higher flow through the same primary clarifier, why can removal of particulate BOD decline?
 
-- **A.** Shorter settling periods convert particulate BOD into dissolved BOD
-- **B.** The weir loading rate falls well below the design
-- **C.** The settled sludge blanket thickens excessively
+- **A.** The incoming flow increases hydraulic detention time
+- **B.** The effluent weir receives fewer gallons per foot per day
+- **C.** The surface area available for settling increases
 - **D.** Settleable particles have less time to reach the floor
 
 **Answer: D. Settleable particles have less time to reach the floor**
 
-Shorter detention gives settleable particles less time to settle, so more of them leave over the weir, lowering removal.
+More flow through a fixed volume shortens detention and raises surface loading. Some organic particles leave over the weir before they can settle.
 
 ### 115: Preliminary and primary treatment (medium)
 
-A plant notices rising grease carryover only during the coldest months. What is the most likely contributing factor?
+Flow and grease loading are steady, but in winter stiff mats collect in the scum trough and grease escapes the clarifier. What best explains the change?
 
-- **A.** Warmer water increases grease solubility
+- **A.** Shorter detention time carries grease past the skimmer
 - **B.** Colder water thickens grease and challenges skimming
-- **C.** Higher flow dilutes the grease load
-- **D.** Lower influent BOD reduces grease formation
+- **C.** Higher water temperature softens the grease
+- **D.** More soluble BOD collects in the scum trough
 
 **Answer: B. Colder water thickens grease and challenges skimming**
 
@@ -1566,16 +1566,16 @@ The secondary clarifier lets biological floc settle so clarified water can leave
 
 ### 121: Activated sludge (easy)
 
-What does mixed liquor suspended solids measure in an aeration basin?
+Which materials are included in an aeration basin's MLSS result?
 
-- **A.** The dissolved oxygen concentration in the mixed liquor
-- **B.** The concentration of suspended solids in the mixed liquor
-- **C.** The settled sludge volume measured after 30 minutes
-- **D.** The concentration of volatile solids in the return sludge line
+- **A.** Dissolved salts and soluble organic matter
+- **B.** Organic and inorganic suspended solids
+- **C.** Volatile solids in the return sludge line
+- **D.** Dissolved and suspended solids together
 
-**Answer: B. The concentration of suspended solids in the mixed liquor**
+**Answer: B. Organic and inorganic suspended solids**
 
-MLSS is the concentration of suspended solids, including biomass, in the aeration basin mixed liquor.
+Mixed liquor suspended solids include biomass, other organic particles and mineral matter retained on the test filter. Dissolved material passes through.
 
 ### 122: Activated sludge (easy)
 
@@ -1592,16 +1592,16 @@ Diffusers release compressed air below the surface, forming bubbles that transfe
 
 ### 123: Activated sludge (medium)
 
-What does the food-to-microorganism ratio relate in an activated sludge process?
+When the food-to-microorganism ratio is calculated on a BOD and MLVSS basis, which quantities are compared?
 
-- **A.** Return sludge flow relative to the wasting rate
-- **B.** Oxygen supplied relative to the sludge age
-- **C.** Applied BOD load to the mass of biomass under aeration
-- **D.** Effluent solids relative to the influent solids
+- **A.** Influent BOD concentration and daily sludge wasting rate
+- **B.** Daily effluent BOD and solids mass in the return line
+- **C.** Daily BOD applied and volatile solids mass under aeration
+- **D.** Daily BOD removed and total solids leaving the clarifier
 
-**Answer: C. Applied BOD load to the mass of biomass under aeration**
+**Answer: C. Daily BOD applied and volatile solids mass under aeration**
 
-The F/M ratio compares the applied BOD load to the mass of MLVSS under aeration, guiding process loading decisions.
+The numerator is the BOD load entering aeration each day. The denominator is the mass of mixed liquor volatile suspended solids under aeration, an estimate of biomass.
 
 ### 124: Activated sludge (medium)
 
@@ -1644,7 +1644,7 @@ Fine particles above a compact layer are characteristic of pin floc, where small
 
 ### 127: Activated sludge (medium)
 
-Mixed liquor settles well, then clumps rise with small bubbles after nitrate is present and DO is depleted. What is the cause?
+Mixed liquor settles well at first. In the settled layer, dissolved oxygen is depleted and nitrate drops. Clumps then rise with fine bubbles attached. Which process best explains this?
 
 - **A.** Filaments trapping aeration bubbles in the floc
 - **B.** Nitrification producing gas in the sludge
@@ -1653,7 +1653,7 @@ Mixed liquor settles well, then clumps rise with small bubbles after nitrate is 
 
 **Answer: D. Denitrification releasing nitrogen gas in the sludge**
 
-When oxygen is depleted and nitrate is present, denitrifiers release nitrogen gas that floats settled sludge to the surface.
+Denitrification converts nitrate to nitrogen gas in anoxic sludge. Gas bubbles can lift settled floc, unlike bulking, where the solids settle poorly from the start.
 
 ### 128: Activated sludge (medium)
 
@@ -1683,16 +1683,16 @@ Lower temperatures slow nitrifier growth, making it harder to retain enough nitr
 
 ### 130: Activated sludge (medium)
 
-Why does nitrification tend to lower the alkalinity and pH of an aeration basin?
+During conventional biological nutrient removal, which reaction reduces alkalinity in the aerobic zone?
 
-- **A.** Nitrate production generates acidity directly
-- **B.** Ammonia oxidation consumes alkalinity
-- **C.** Nitrate reduction consumes alkalinity
-- **D.** Higher aeration adds carbon dioxide
+- **A.** Nitrite oxidation strips carbon dioxide from the water
+- **B.** Ammonium oxidation releases hydrogen ions
+- **C.** Heterotrophic nitrate reduction consumes alkalinity
+- **D.** Oxygen transfer adds bicarbonate to the basin
 
-**Answer: B. Ammonia oxidation consumes alkalinity**
+**Answer: B. Ammonium oxidation releases hydrogen ions**
 
-Nitrification consumes alkalinity as it oxidizes ammonia, reducing the basin's buffering capacity and lowering pH.
+Nitrification produces acidity that consumes alkalinity as it is neutralized. With less buffering available, pH can fall. Denitrification recovers some alkalinity.
 
 ### 131: Activated sludge (medium)
 
@@ -1722,7 +1722,7 @@ At the same airflow and submergence, higher required pressure points to fouled d
 
 ### 133: Activated sludge (medium)
 
-Basin DO rises at unchanged airflow after an industrial discharge, and a bench test shows lower oxygen uptake than a control. What is best supported?
+After an industrial discharge, basin DO rises at constant airflow. Compared with a matched control, oxygen uptake drops even at equal biomass and biodegradable loading. Which explanation fits both observations?
 
 - **A.** The air system increased oxygen delivery
 - **B.** The clarifier increased return solids
@@ -1731,7 +1731,7 @@ Basin DO rises at unchanged airflow after an industrial discharge, and a bench t
 
 **Answer: C. The discharge has inhibited biological oxygen uptake**
 
-Lower uptake versus a control and rising DO at constant airflow both indicate the discharge has inhibited the organisms.
+With comparable biomass and food available, reduced uptake supports inhibition. Less oxygen is being used, so the basin DO can rise even when air delivery stays steady.
 
 ### 134: Activated sludge (medium)
 
@@ -1816,26 +1816,26 @@ Effluent solids are an additional loss; ignoring them understates total solids l
 Increasing internal recycle in a pre-anoxic system raises nitrate delivery, but nitrate removal falls and anoxic DO rises. What explains this?
 
 - **A.** Recycled nitrate replaces oxygen for nitrification
-- **B.** Higher recycle lowers the biomass age
-- **C.** The additional oxygen makes bacteria use more nitrate for respiration
-- **D.** Recycled oxygen consumes carbon needed for denitrification
+- **B.** The recycle removes more solids from the plant
+- **C.** Higher oxygen levels favor nitrate use over aerobic respiration
+- **D.** Organisms use more carbon for aerobic respiration
 
-**Answer: D. Recycled oxygen consumes carbon needed for denitrification**
+**Answer: D. Organisms use more carbon for aerobic respiration**
 
 Recycled dissolved oxygen lets organisms consume readily available carbon aerobically, leaving less for denitrification despite more nitrate.
 
 ### 141: Activated sludge (medium)
 
-What is the general effect of operating at a very low F/M ratio with long sludge age?
+With adequate oxygen and alkalinity, what do a low F/M ratio and long sludge age suggest about an activated sludge process?
 
-- **A.** Rapid growth of young and dispersed biomass
-- **B.** Extended aeration conditions that can support nitrification
-- **C.** Washout of slow-growing nitrifiers due to short solids retention
-- **D.** Removal of the need for routine sludge wasting
+- **A.** Fresh food is abundant per unit of biomass
+- **B.** Conditions can support slow-growing nitrifiers
+- **C.** Rapid solids turnover favors young dispersed floc
+- **D.** Nitrifiers leave the process faster than they grow
 
-**Answer: B. Extended aeration conditions that can support nitrification**
+**Answer: B. Conditions can support slow-growing nitrifiers**
 
-A low F/M and long sludge age characterize extended aeration, which supports slow-growing nitrifiers and a stable, well-oxidized sludge.
+A low food load per unit of biomass and long solids retention are typical of extended aeration. Long retention allows slow-growing nitrifiers to remain in the system.
 
 ### 142: Activated sludge (medium)
 
@@ -1865,55 +1865,55 @@ Reducing wasting keeps more biomass in the system, lengthening sludge age and fa
 
 ### 144: Activated sludge (medium)
 
-A conventional plant shows good BOD removal but no nitrification in winter. Which operating change best promotes nitrification?
+A plant has good BOD removal in winter, but effluent ammonia rises while nitrate production falls. DO and pH remain within target. Which paired trend identifies a potential loss of slow-growing organisms?
 
-- **A.** Increasing sludge age by wasting less
-- **B.** Reducing the aeration basin DO
-- **C.** Increasing the influent BOD load
-- **D.** Shortening the aeration detention time
+- **A.** Lower solids retention and higher solids losses
+- **B.** Steadier return flow and denser return sludge
+- **C.** Longer sludge age and less effluent solids loss
+- **D.** Lower influent BOD and a smaller load per unit of biomass
 
-**Answer: A. Increasing sludge age by wasting less**
+**Answer: A. Lower solids retention and higher solids losses**
 
-A longer sludge age helps retain slow-growing nitrifiers despite cold-weather slowing of their growth.
+Good BOD removal can persist after nitrification declines. Increased solids losses shorten sludge age, making it harder to retain slow-growing nitrifiers in cold weather.
 
 ### 145: Activated sludge (medium)
 
-What does a sudden drop in return activated sludge concentration suggest when flow is unchanged?
+Return sludge concentration and clarifier blanket depth both fall as effluent suspended solids rise. Return flow and wasting are unchanged. What do these observations suggest?
 
-- **A.** The influent BOD load has recently fallen off
-- **B.** The sludge blanket is compacting into a denser underflow
-- **C.** Solids are being lost or the clarifier blanket is thin
-- **D.** The sludge wasting rate has been reduced recently
+- **A.** The underflow is becoming more concentrated
+- **B.** More solids are stored in the clarifier
+- **C.** Solids are escaping over the effluent weirs
+- **D.** The return line is carrying more pounds per day
 
-**Answer: C. Solids are being lost or the clarifier blanket is thin**
+**Answer: C. Solids are escaping over the effluent weirs**
 
-A lower return concentration at steady return flow suggests solids losses or a thin clarifier blanket, reducing the solids recirculated.
+A falling blanket together with rising effluent solids points to loss over the weirs. At steady return flow the more dilute underflow also returns fewer pounds of solids per day.
 
 ### 146: Activated sludge (medium)
 
-Why can excessive return activated sludge flow reduce clarifier performance?
+Why can a very high return sludge flow produce a more dilute underflow?
 
-- **A.** It does away with the need for routine sludge wasting
-- **B.** It can pull the sludge blanket too low and shorten thickening time
-- **C.** It raises the mixed liquor dissolved oxygen excessively
-- **D.** It lowers the aeration basin MLSS toward zero quickly
+- **A.** The return line carries less water per day
+- **B.** The sludge has less time to thicken
+- **C.** The sludge stays longer in the hopper
+- **D.** More solids settle per gallon withdrawn
 
-**Answer: B. It can pull the sludge blanket too low and shorten thickening time**
+**Answer: B. The sludge has less time to thicken**
 
-Very high return flow can thin the blanket and reduce thickening, lowering the return concentration and disturbing the solids balance.
+Rapid withdrawal can lower the blanket and leave less time for compaction before sludge enters the return line. The concentration can drop even as the flow rises.
 
 ### 147: Activated sludge (medium)
 
-An operator sees rising MLSS and a thickening clarifier blanket with unchanged loading. Which action restores the solids balance?
+MLSS and clarifier blanket depth have risen for a week. Records confirm solids inventory and sludge age are above plant targets, with normal settling. Which change directly removes the excess inventory?
 
-- **A.** Reduce the basin aeration airflow sharply
-- **B.** Stop returning the settled sludge to the basin
-- **C.** Decrease wasting to retain even more solids
-- **D.** Increase wasting to remove the accumulating biomass
+- **A.** Increase return flow to move solids into aeration
+- **B.** Decrease return flow to store more sludge in the clarifier
+- **C.** Decrease the pounds of solids wasted per day
+- **D.** Increase wasting within the operating plan
 
-**Answer: D. Increase wasting to remove the accumulating biomass**
+**Answer: D. Increase wasting within the operating plan**
 
-Rising MLSS and a growing blanket indicate too little wasting; increasing the wasting rate removes the excess and rebalances solids.
+Wasting removes solids from the system. Changing return flow mainly shifts solids between the clarifier and aeration basin. Track the total inventory and sludge age against plant targets.
 
 ### 148: Activated sludge (medium)
 
@@ -1943,16 +1943,16 @@ Microorganisms need nitrogen and phosphorus to build healthy floc; a deficiency 
 
 ### 150: Activated sludge (medium)
 
-An operator must decide where to sample mixed liquor to represent what the clarifier must separate. Where is best?
+For a settling test, which sample best represents the floc entering secondary clarification at a conventional activated sludge plant?
 
-- **A.** From the settled return sludge line
-- **B.** From the mixed liquor feeding the clarifier
-- **C.** From the clarified effluent weir
-- **D.** From the primary effluent channel
+- **A.** Settled sludge in the common return line
+- **B.** Well-mixed liquor at the aeration outlet
+- **C.** Clarified water at the secondary weir
+- **D.** Primary effluent upstream of the return line
 
-**Answer: B. From the mixed liquor feeding the clarifier**
+**Answer: B. Well-mixed liquor at the aeration outlet**
 
-Mixed liquor feeding the clarifier represents the suspension the clarifier must separate; return sludge has already thickened.
+Sample the mixed suspension before separation. Return sludge has already been concentrated and the clarified effluent has lost most of its settleable solids.
 
 ### 151: Activated sludge (medium)
 
@@ -1965,59 +1965,59 @@ A microscope check shows a shift from stalked ciliates to many flagellates after
 
 **Answer: A. More available food favoring organisms of younger sludge**
 
-Flagellates tend to increase with more available food, while stalked ciliates are associated with more mature, stable sludge.
+Many flagellates can indicate more available food, while stalked ciliates are common in mature sludge. Confirm the trend with loading and solids records before drawing conclusions about sludge age.
 
 ### 152: Activated sludge (medium)
 
-Why should an operator monitor aeration basin dissolved oxygen continuously?
+What is the main operational benefit of continuous dissolved oxygen readings in an aeration basin?
 
-- **A.** To determine the plant's SPDES permit flow limit
-- **B.** To measure the final effluent chlorine residual
-- **C.** To set the primary sludge pumping rate for the day
-- **D.** To ensure enough oxygen for treatment without wasting energy
+- **A.** Calculate solids age from the daily oxygen trend
+- **B.** Measure the pounds of BOD entering each day
+- **C.** Measure the clarifier's sludge blanket depth
+- **D.** Detect oxygen shortfalls and excess aeration
 
-**Answer: D. To ensure enough oxygen for treatment without wasting energy**
+**Answer: D. Detect oxygen shortfalls and excess aeration**
 
-Adequate DO supports aerobic treatment and nitrification; monitoring it avoids both oxygen shortfalls and wasteful over-aeration.
+DO trends reveal shortfalls during load peaks and periods when aeration may be wasting energy. DO by itself does not measure organic loading or solids inventory.
 
 ### 153: Activated sludge (hard)
 
-A plant's effluent turbidity rises with pin floc carryover and a very old sludge. Which adjustment is most appropriate?
+A plant traces rising effluent turbidity to pin floc. Sludge age is above the plant's target range and hydraulic loading is normal. Which adjustment would move sludge age back toward target?
 
-- **A.** Increase wasting to lower the sludge age
-- **B.** Increase aeration detention time
-- **C.** Stop the return activated sludge flow
-- **D.** Decrease wasting to raise the sludge age
+- **A.** Increase the daily solids mass wasted
+- **B.** Return more settled solids without changing wasting
+- **C.** Increase aeration without changing solids losses
+- **D.** Decrease the daily solids mass wasted
 
-**Answer: A. Increase wasting to lower the sludge age**
+**Answer: A. Increase the daily solids mass wasted**
 
-Pin floc with very old sludge often improves when the sludge age is reduced by increasing the wasting rate.
+Sludge age relates inventory to daily losses. More solids removed through controlled wasting can bring excess sludge age down. Pin floc alone does not establish the cause.
 
 ### 154: Activated sludge (hard)
 
-After a toxic slug passes, MLSS appears normal but treatment efficiency drops and respiration is low. What is the best first response?
+After a suspected toxic discharge, MLSS is still on target, but oxygen uptake and BOD removal have fallen at the same loading. Why does the MLSS result fail to rule out inhibition?
 
-- **A.** Stop the aeration supply to the basin
-- **B.** Divert the full return sludge stream to wasting
-- **C.** Reduce loading and allow the biomass to recover
-- **D.** Immediately double the sludge wasting rate
+- **A.** The MLSS test measures soluble organic demand
+- **B.** MLSS tracks oxygen use per pound of active solids
+- **C.** Inactive material still contributes to MLSS
+- **D.** MLSS excludes the biological part of the floc
 
-**Answer: C. Reduce loading and allow the biomass to recover**
+**Answer: C. Inactive material still contributes to MLSS**
 
-Reducing load gives inhibited organisms time to recover; aggressive wasting or stopping aeration would further harm the biomass.
+MLSS measures suspended mass, including inactive biomass and inert solids. A toxic discharge can reduce activity before the measured solids concentration changes. Follow the plant's incident response plan.
 
 ### 155: Activated sludge (hard)
 
-Why can an aeration basin with very high DO still show poor nitrification after a cold snap?
+A plant has adequate DO and stable temperature and sludge age. During a period of higher ammonia loading, residual alkalinity drops, pH falls and ammonia breaks through. Which interpretation best fits?
 
-- **A.** High DO has stripped the ammonia out of the basin liquor
-- **B.** Low temperature has slowed nitrifier growth despite ample oxygen
-- **C.** Excess oxygen has poisoned the nitrifying organisms
-- **D.** High DO raised the basin alkalinity far too high
+- **A.** Reduced denitrification produced excess alkalinity
+- **B.** Acid production depleted the available buffer
+- **C.** Extra oxygen displaced nitrate from the water
+- **D.** More ammonia oxidation increased the buffering capacity
 
-**Answer: B. Low temperature has slowed nitrifier growth despite ample oxygen**
+**Answer: B. Acid production depleted the available buffer**
 
-Nitrification depends strongly on temperature; cold slows nitrifier growth and retention even when dissolved oxygen is plentiful.
+Ammonia oxidation consumes alkalinity. As buffering is depleted, pH can drop enough to impair further nitrification even with adequate dissolved oxygen.
 
 ### 156: Fixed-film: trickling filters and RBCs (easy)
 
@@ -2076,9 +2076,9 @@ Natural draft ventilation is driven by temperature differences between ambient a
 In a rotating biological contactor, what are the disks designed to support?
 
 - **A.** A layer of settled sludge for thickening before digestion
-- **B.** A chlorine solution for disinfection
+- **B.** A filter cake for separating fine suspended particles
 - **C.** Attached biological growth that treats the wastewater
-- **D.** A granular media bed for filtration
+- **D.** A removable screen for catching fibers from raw wastewater
 
 **Answer: C. Attached biological growth that treats the wastewater**
 
@@ -2086,38 +2086,38 @@ RBC disks provide surface area for a fixed biological film that treats the waste
 
 ### 161: Fixed-film: trickling filters and RBCs (medium)
 
-As an RBC rotates, how do the organisms on the disks obtain oxygen?
+How does rotation supply oxygen to the film on a conventional, partially submerged RBC without supplemental aeration?
 
-- **A.** By recirculated effluent carrying oxygen
-- **B.** By contact with air as the disks turn out of the wastewater
-- **C.** By air passing from the center shaft through the solid disk material
-- **D.** By chemical oxygen added to the basin
+- **A.** It compresses air beneath the submerged disks
+- **B.** It exposes the wet film to air on each turn
+- **C.** It forces air through pores in the solid disks
+- **D.** It carries air from the final clarifier to the shaft
 
-**Answer: B. By contact with air as the disks turn out of the wastewater**
+**Answer: B. It exposes the wet film to air on each turn**
 
-As the disks rotate out of the wastewater, the attached film contacts air and absorbs oxygen before submerging again.
+As each disk emerges, oxygen moves into the wet film from the air. The next part of the turn brings the film back into contact with wastewater.
 
 ### 162: Fixed-film: trickling filters and RBCs (medium)
 
-What is the purpose of recirculation around a trickling filter?
+Why recycle some clarified effluent to a trickling filter during periods of low, strong influent flow?
 
-- **A.** To concentrate the settled humus sludge before digestion
-- **B.** To disinfect the filter effluent
-- **C.** To remove grit from the influent
-- **D.** To maintain wetting and dilute strong influent
+- **A.** To reduce the total flow through the bed
+- **B.** To reduce the fresh BOD mass arriving from the sewer
+- **C.** To thicken sludge in the humus tank
+- **D.** To maintain wetting and dilute the feed
 
-**Answer: D. To maintain wetting and dilute strong influent**
+**Answer: D. To maintain wetting and dilute the feed**
 
-Recirculation keeps the media wetted, helps even out loading, and dilutes strong influent to moderate the organic load.
+Recycle adds relatively clean water, which improves wetting and lowers the concentration applied to the bed. The fresh BOD mass arriving from the sewer stays the same.
 
 ### 163: Fixed-film: trickling filters and RBCs (medium)
 
-Why does a trickling filter include a following secondary clarifier?
+What is the main purpose of the secondary clarifier downstream of a trickling filter?
 
-- **A.** To store recirculated wastewater
-- **B.** To remove grit before the filter
+- **A.** To equalize the organic load entering the filter
+- **B.** To return attached growth to the distributor arms
 - **C.** To settle sloughed biological solids from the effluent
-- **D.** To replenish oxygen consumed by the organisms on the media
+- **D.** To replenish oxygen used by organisms on the media
 
 **Answer: C. To settle sloughed biological solids from the effluent**
 
@@ -2125,14 +2125,14 @@ The clarifier after a trickling filter settles out the sloughed biofilm (humus) 
 
 ### 164: Fixed-film: trickling filters and RBCs (medium)
 
-A trickling filter develops standing water on top of the media. What is the most likely cause?
+Water ponds on one area of a trickling filter. Distributor coverage is uniform, total applied flow is unchanged and the underdrains are clear. What is the likely cause?
 
-- **A.** The media voids are clogged with excess biological growth
-- **B.** The distributor arms are spinning too quickly
-- **C.** The underdrain ventilation has increased sharply
-- **D.** The recirculation pump has increased the flow rate
+- **A.** Excess growth is blocking local media voids
+- **B.** All distributor arms have sped up equally
+- **C.** More air is moving through the underdrains
+- **D.** The recirculation pump has raised the flow rate
 
-**Answer: A. The media voids are clogged with excess biological growth**
+**Answer: A. Excess growth is blocking local media voids**
 
 Ponding on the media surface usually indicates the void spaces are clogged with heavy biological growth or debris.
 
@@ -2151,40 +2151,40 @@ Excessive growth can block air passages, creating oxygen-poor zones where odor-p
 
 ### 166: Fixed-film: trickling filters and RBCs (hard)
 
-The biofilm on an RBC first stage appears thick and white in a shaggy pattern. What condition does this most likely indicate?
+The first RBC stage develops heavy, whitish growth. DO in that stage has fallen, flow is steady and the incoming BOD concentration has risen. What is the most likely interpretation?
 
-- **A.** An overdose of disinfectant on the disks
-- **B.** A high organic load favoring nuisance organisms
-- **C.** A loss of flow to the first-stage disks
-- **D.** A nutrient deficiency stopping all growth
+- **A.** The first stage has a shorter hydraulic detention time
+- **B.** The first stage is organically overloaded
+- **C.** The disks have more oxygen than the load requires
+- **D.** The first stage is receiving less BOD per day
 
-**Answer: B. A high organic load favoring nuisance organisms**
+**Answer: B. The first stage is organically overloaded**
 
-A heavy first-stage organic load can promote whitish nuisance growth such as sulfur organisms under those conditions.
+At steady flow, higher BOD means more organic load and greater oxygen demand. Low DO and thick nuisance growth support overload. Appearance alone does not identify a particular organism.
 
 ### 167: Fixed-film: trickling filters and RBCs (medium)
 
-A trickling filter distributor slows and applies flow unevenly. Which maintenance issue best fits?
+At normal feed flow a water-driven trickling filter distributor turns slowly. Several jets on one arm are weak or missing. Which fault best explains both findings?
 
-- **A.** Orifices or bearings are partly fouled or worn
-- **B.** The clarifier weir is set below the design level
-- **C.** The underdrains are collecting too much air
-- **D.** The recirculation ratio has dropped to zero
+- **A.** Some distributor openings are plugged
+- **B.** The recirculation pump has lost capacity
+- **C.** The center bearing has increased friction
+- **D.** The media voids below one arm are plugged
 
-**Answer: A. Orifices or bearings are partly fouled or worn**
+**Answer: A. Some distributor openings are plugged**
 
-Fouled distributor orifices or worn bearings can slow the arms and produce uneven application across the media.
+Blocked openings distort the spray pattern and can reduce the jet thrust that turns the arms. Bearing drag alone would not account for missing jets at particular locations.
 
 ### 168: Fixed-film: trickling filters and RBCs (medium)
 
-What is the general effect of increasing the recirculation ratio on a trickling filter?
+With forward flow unchanged, what happens when a trickling filter receives more recirculated effluent?
 
-- **A.** It removes the need for a following clarifier
-- **B.** It increases the fresh organic load entering the plant from the sewer
-- **C.** It lowers the hydraulic loading on the media
-- **D.** It raises the hydraulic loading and helps slough excess growth
+- **A.** Flow through the media stays at the forward flow rate
+- **B.** Fresh organic loading from the sewer increases
+- **C.** Hydraulic loading falls as the feed becomes more dilute
+- **D.** Hydraulic loading rises and flushing increases
 
-**Answer: D. It raises the hydraulic loading and helps slough excess growth**
+**Answer: D. Hydraulic loading rises and flushing increases**
 
 Higher recirculation increases hydraulic loading, which helps wet the media evenly and slough excess biofilm.
 
@@ -2192,10 +2192,10 @@ Higher recirculation increases hydraulic loading, which helps wet the media even
 
 Which flow pattern describes a two-stage trickling filter system?
 
-- **A.** Wastewater splits between two filters operating in parallel
-- **B.** Wastewater recycles only within a single filter
+- **A.** Wastewater alternates between two filters on successive days
+- **B.** Effluent recirculates through the same filter twice
 - **C.** Wastewater passes through one filter and then a second
-- **D.** Wastewater splits equally and skips both filters
+- **D.** Each of two filters receives half the incoming flow
 
 **Answer: C. Wastewater passes through one filter and then a second**
 
@@ -2203,12 +2203,12 @@ In a two-stage system, flow passes through the first filter and then through a s
 
 ### 170: Fixed-film: trickling filters and RBCs (medium)
 
-Why can cold weather reduce trickling filter performance?
+In winter, a trickling filter stays ice-free and the distributor turns normally. Why might BOD removal still decline as wastewater cools?
 
-- **A.** Cold water raises the dissolved oxygen demand
+- **A.** Cooling increases the applied BOD mass at fixed flow and BOD
 - **B.** Lower temperatures slow the biological reaction rate
-- **C.** Lower temperatures increase the reaction rate
-- **D.** Cold air stops the distributor from turning
+- **C.** Lower temperatures accelerate organic matter breakdown
+- **D.** Colder water holds less oxygen at saturation
 
 **Answer: B. Lower temperatures slow the biological reaction rate**
 
@@ -2216,51 +2216,51 @@ Biological reaction rates fall with temperature, so cold weather can reduce the 
 
 ### 171: Fixed-film: trickling filters and RBCs (medium)
 
-A filter fly population grows around a trickling filter in warm weather. Which control approach is most appropriate?
+Filter flies are concentrated near dry patches on a trickling filter. Which condition should be investigated first?
 
-- **A.** Increase sludge withdrawal from the downstream humus tank
-- **B.** Reduce the recirculation flow to zero
-- **C.** Stop the following clarifier scraper
-- **D.** Periodically flood or increase dosing to disrupt breeding
+- **A.** Sludge withdrawal from the humus tank
+- **B.** Grit accumulation in the influent wet well
+- **C.** Effluent weir alignment on the final clarifier
+- **D.** Uneven wetting from the distributor
 
-**Answer: D. Periodically flood or increase dosing to disrupt breeding**
+**Answer: D. Uneven wetting from the distributor**
 
-Flooding the media or increasing the dosing rate periodically disrupts filter fly breeding on the media surface.
+Poorly wetted areas can harbor fly larvae. Check distribution and media coverage. Flooding is appropriate only where the design and site procedure allow it.
 
 ### 172: Fixed-film: trickling filters and RBCs (hard)
 
-An RBC shaft shows uneven media loading and bearing stress at the first stage. Which operating change helps distribute the load?
+A staged RBC is equipped with approved feed points at several stages. Heavy first-stage loading persists even though later stages have spare treatment capacity. Which arrangement shares incoming BOD across stages?
 
-- **A.** Step-feeding part of the flow to later stages
-- **B.** Removing the following clarifier from service
-- **C.** Increasing the influent organic strength
-- **D.** Stopping rotation of the first-stage disks
+- **A.** Step-feed part of the influent to later stages
+- **B.** Increase sludge withdrawal from the final clarifier
+- **C.** Return final effluent to dilute the first stage
+- **D.** Route the full influent to the first stage
 
-**Answer: A. Step-feeding part of the flow to later stages**
+**Answer: A. Step-feed part of the influent to later stages**
 
-Step-feeding distributes organic load across stages, relieving the heavy first-stage loading that can stress shafts and bearings.
+Step feeding divides the incoming organic mass among stages. Diluting the first stage with treated effluent still sends the full fresh BOD mass to that stage.
 
 ### 173: Fixed-film: trickling filters and RBCs (medium)
 
-What does an increase in humus solids leaving a trickling filter clarifier usually indicate?
+A sudden surge of film fragments appears at a trickling filter's underdrain outlet, just before the humus clarifier. What is the source?
 
-- **A.** An increase in the media ventilation rate
-- **B.** A period of heavy biofilm sloughing from the media
-- **C.** A reduction in the organic load to the filter
-- **D.** A drop in the recirculation flow to zero
+- **A.** Settled sludge rising in the humus clarifier
+- **B.** Biofilm sloughing from the filter media
+- **C.** Scum escaping the humus clarifier baffle
+- **D.** Solids moving over an uneven final weir
 
-**Answer: B. A period of heavy biofilm sloughing from the media**
+**Answer: B. Biofilm sloughing from the filter media**
 
-A surge of humus solids reaching the clarifier typically reflects a period of heavy sloughing of biofilm from the media.
+Pieces of attached growth detach and wash out through the underdrains. The humus clarifier settles these fragments. Solids in its outlet would also raise questions about clarifier performance.
 
 ### 174: Fixed-film: trickling filters and RBCs (easy)
 
 Why is a trickling filter often described as a fixed-film process?
 
-- **A.** The flow is held static during treatment
-- **B.** The media is replaced after every treatment cycle
+- **A.** The bed traps suspended particles by straining
+- **B.** Flow through the distributor remains constant
 - **C.** The treatment organisms grow attached to the media
-- **D.** The treatment organisms stay suspended in a basin of constant volume
+- **D.** The organisms stay suspended in a tank of fixed volume
 
 **Answer: C. The treatment organisms grow attached to the media**
 
@@ -2268,29 +2268,29 @@ In a fixed-film process the microorganisms grow as a film attached to media rath
 
 ### 175: Fixed-film: trickling filters and RBCs (medium)
 
-A plant compares plastic media with rock media for a trickling filter. What is a general advantage of plastic media?
+Compared with a typical rock bed, what advantage can open, structured plastic media offer a trickling filter?
 
-- **A.** It offers more surface area and void space per volume
-- **B.** It removes the need for a following clarifier
-- **C.** It eliminates the need for any ventilation
-- **D.** It stops all biofilm from sloughing off
+- **A.** More open space for water and air passage
+- **B.** Smaller passages for straining fine solids
+- **C.** Greater media weight per cubic foot of bed
+- **D.** Greater resistance to air movement through the bed
 
-**Answer: A. It offers more surface area and void space per volume**
+**Answer: A. More open space for water and air passage**
 
-Plastic media typically provides greater surface area and void space per unit volume, supporting higher loading with good airflow.
+Structured plastic media can provide ample surface for attached growth while leaving large voids for drainage and ventilation. The available surface area depends on the media design.
 
 ### 176: Fixed-film: trickling filters and RBCs (medium)
 
 An RBC cover is installed over the disks. What is a common purpose of the cover?
 
-- **A.** To concentrate sunlight on the disks for algal photosynthesis
-- **B.** To replace the following clarifier
-- **C.** To increase the hydraulic loading rate
-- **D.** To protect the biofilm and control heat and odor loss
+- **A.** To direct sunlight onto the growing film
+- **B.** To raise the organic load per square foot
+- **C.** To increase the submerged portion of the disks
+- **D.** To limit heat loss and shield the biofilm
 
-**Answer: D. To protect the biofilm and control heat and odor loss**
+**Answer: D. To limit heat loss and shield the biofilm**
 
-Covers protect the biological film from weather and sunlight and help manage heat retention and odor release.
+A cover shields the disks from weather and direct sunlight and reduces heat loss during cold weather. It must still allow adequate ventilation.
 
 ### 177: Fixed-film: trickling filters and RBCs (hard)
 
@@ -2303,15 +2303,15 @@ A trickling filter receives the same flow through the same number of distributor
 
 **Answer: B. It falls to half the original volume**
 
-Twice as many passes share the same hourly flow. For example, 600 gallons per hour divided among 12 passes gives 50 gallons per pass. At 24 passes, each applies 25 gallons. The hourly hydraulic loading stays the same.
+Twice as many passes share the same hourly flow. If a section of bed receives 600 gallons per hour over 12 passes, that is 50 gallons per pass. At 24 passes it receives 25 gallons per pass.
 
 ### 178: Fixed-film: trickling filters and RBCs (medium)
 
 Which parameter describes the organic load applied to trickling filter media?
 
-- **A.** Gallons of flow per unit length of weir
-- **B.** Minutes of detention per unit of flow
-- **C.** Pounds of solids per unit of surface area
+- **A.** Gallons per square foot of bed per day
+- **B.** Gallons per cubic foot of media per day
+- **C.** Pounds of sludge per square foot per day
 - **D.** Pounds of BOD per unit volume of media per day
 
 **Answer: D. Pounds of BOD per unit volume of media per day**
@@ -2335,12 +2335,12 @@ Add the forward flow and recirculated flow, then divide by the horizontal area o
 
 After an RBC loses rotation on one shaft, effluent quality from that train drops. What is the most direct reason?
 
-- **A.** The stalled disks lose air contact and treatment slows
-- **B.** The stalled disks raise the hydraulic loading
-- **C.** The stalled disks increase oxygen transfer
-- **D.** The stalled disks improve solids settling
+- **A.** The film loses alternating air and water exposure
+- **B.** The forward flow rate through the train increases
+- **C.** The disks deliver more oxygen to the wastewater
+- **D.** The submerged area of the disks increases sharply
 
-**Answer: A. The stalled disks lose air contact and treatment slows**
+**Answer: A. The film loses alternating air and water exposure**
 
 When rotation stops, the biofilm no longer alternates between wastewater and air, so oxygen transfer and treatment decline.
 
@@ -2359,7 +2359,7 @@ Nitrifiers compete better where the carbonaceous organic load is lower, so later
 
 ### 182: Lagoons and ponds (easy)
 
-What characterizes a facultative lagoon's layered conditions?
+Which oxygen profile is typical of a facultative lagoon under normal daytime conditions?
 
 - **A.** An aerobic upper zone over an anaerobic bottom zone
 - **B.** A uniformly aerobic depth throughout
@@ -2368,16 +2368,16 @@ What characterizes a facultative lagoon's layered conditions?
 
 **Answer: A. An aerobic upper zone over an anaerobic bottom zone**
 
-A facultative lagoon maintains an aerobic surface zone, often supported by algae, over an anaerobic bottom zone.
+Algae and surface reaeration can maintain oxygen near the top. Oxygen demand and limited mixing leave the bottom sludge anaerobic. The depth of the oxygenated zone varies over time.
 
 ### 183: Lagoons and ponds (medium)
 
-What is the main source of oxygen in the upper layer of a facultative lagoon?
+Which processes supply most of the oxygen to a conventional, unaerated facultative lagoon on a sunny day?
 
-- **A.** Mechanical diffusers along the bottom
+- **A.** Bottom sludge decay and inlet turbulence
 - **B.** Photosynthesis by algae and surface reaeration
-- **C.** Chemical oxygen added at the inlet
-- **D.** Recirculated effluent carrying oxygen
+- **C.** Gas release from sludge and nighttime respiration
+- **D.** Respiration and carbon dioxide production
 
 **Answer: B. Photosynthesis by algae and surface reaeration**
 
@@ -2385,77 +2385,77 @@ The aerobic surface layer gets oxygen mainly from algal photosynthesis and trans
 
 ### 184: Lagoons and ponds (easy)
 
-How does an aerated lagoon differ from a facultative lagoon?
+How does an aerated lagoon supplement the natural oxygen supply?
 
-- **A.** It removes grit before the aeration step
-- **B.** It operates without any detention time
-- **C.** It uses mechanical aeration to supply oxygen
-- **D.** It relies on algal photosynthesis instead of powered aeration
+- **A.** With a larger area for algae to grow
+- **B.** With a deeper layer of settled bottom sludge
+- **C.** With surface aerators or diffused air
+- **D.** With longer detention in an unmixed cell
 
-**Answer: C. It uses mechanical aeration to supply oxygen**
+**Answer: C. With surface aerators or diffused air**
 
-An aerated lagoon adds mechanical or diffused aeration to supply oxygen rather than depending mainly on algae and surface transfer.
+An aerated lagoon uses powered equipment to transfer oxygen to the water. A partially mixed aerated lagoon can still have an anaerobic bottom layer.
 
 ### 185: Lagoons and ponds (medium)
 
-Why do lagoon systems generally require long detention times?
+Why does a naturally aerated facultative lagoon generally need more detention time than a conventional activated sludge basin?
 
-- **A.** The flow moves too fast through the cells
-- **B.** Mineral grit takes longer to settle than the time needed for BOD removal
-- **C.** The biological reactions proceed slowly at low concentrations
-- **D.** The algae consume the wastewater instantly
+- **A.** Mineral grit must settle before organics can break down
+- **B.** More sludge is returned from a secondary clarifier
+- **C.** Less active biomass is present per gallon
+- **D.** Oxygen transfer is greatest in the bottom sludge
 
-**Answer: C. The biological reactions proceed slowly at low concentrations**
+**Answer: C. Less active biomass is present per gallon**
 
-Lagoons treat slowly at dilute biomass concentrations, so they rely on long detention times measured in days to achieve treatment.
+A conventional activated sludge plant recycles concentrated solids. A natural lagoon generally has less suspended biomass per gallon and relies on longer detention for treatment.
 
 ### 186: Lagoons and ponds (medium)
 
-A facultative lagoon shows high effluent suspended solids on a sunny afternoon. What is the most likely cause?
+Effluent suspended solids rise in a lagoon with a surface draw. The discharge turns green, afternoon pH climbs and bottom sludge remains undisturbed. What is the likely source of the added solids?
 
-- **A.** A sudden drop in the water temperature
-- **B.** An algae bloom in the surface layer
-- **C.** A loss of all algae in the lagoon
-- **D.** An increase in the inlet grit load
+- **A.** Mineral grit passing through the inlet
+- **B.** Algae carried out with surface water
+- **C.** Sludge scoured from the lagoon bottom
+- **D.** Erosion of the berm near the outlet
 
-**Answer: B. An algae bloom in the surface layer**
+**Answer: B. Algae carried out with surface water**
 
-High algal productivity on sunny days can raise effluent suspended solids as algae are carried over with the discharge.
+Algal cells are particles that contribute to the suspended solids measurement. A surface outlet can draw algae from a bloom even when bottom sludge stays in place.
 
 ### 187: Lagoons and ponds (medium)
 
-A lagoon turns gray and gives off a sulfide odor in early spring. What does this most likely indicate?
+After ice-out, lagoon water turns gray and surface DO stays near zero into the afternoon. Which interpretation is best supported?
 
-- **A.** The lagoon is overloaded and turning anaerobic
-- **B.** The algae are producing excess oxygen
-- **C.** The inlet flow has dropped to zero
-- **D.** The lagoon has too much dissolved oxygen
+- **A.** Oxygen supply is inadequate for demand
+- **B.** The cell is aerobic throughout its depth
+- **C.** Influent BOD has fallen below the usual load
+- **D.** Photosynthesis is supplying excess oxygen
 
-**Answer: A. The lagoon is overloaded and turning anaerobic**
+**Answer: A. Oxygen supply is inadequate for demand**
 
-A gray color and sulfide odor suggest organic overloading and anaerobic conditions, common when cold limits algal activity.
+Spring mixing can bring oxygen-poor bottom water and organic material toward the surface. Low DO signals an oxygen imbalance. It does not establish an increase in incoming load.
 
 ### 188: Lagoons and ponds (medium)
 
-Why is lagoon dissolved oxygen typically highest in the afternoon?
+Why can dissolved oxygen in an algae-rich lagoon peak late in the afternoon, after the strongest sunlight has passed?
 
-- **A.** Nighttime respiration peaks in the afternoon
-- **B.** Cold afternoon water holds the most oxygen
-- **C.** Inlet loading tends to be lowest at midday
-- **D.** Algal photosynthesis peaks with the strongest sunlight
+- **A.** Algae start producing oxygen as daylight fades
+- **B.** Warmer water holds more oxygen at saturation
+- **C.** Respiration begins only when the sun goes down
+- **D.** Oxygen accumulates while production exceeds use
 
-**Answer: D. Algal photosynthesis peaks with the strongest sunlight**
+**Answer: D. Oxygen accumulates while production exceeds use**
 
-Dissolved oxygen in a photosynthetic lagoon generally peaks in the afternoon when sunlight drives the most algal oxygen production.
+Oxygen concentration reflects the balance over time. It can keep rising after noon while photosynthesis supplies more oxygen than is lost to respiration and transfer to the air.
 
 ### 189: Lagoons and ponds (medium)
 
-What operating change can help control odors in an overloaded facultative lagoon?
+A facultative lagoon has a permitted recirculation system and low DO near the inlet. Which use of the system could help limit odors there?
 
-- **A.** Stopping all flow to the lagoon
+- **A.** Returning oxygen-poor bottom water to the inlet
 - **B.** Recirculating aerobic water to the inlet area
-- **C.** Returning oxygen-poor bottom water to the inlet area
-- **D.** Removing the lagoon from the flow path
+- **C.** Moving aerobic water away from the inlet area
+- **D.** Routing inlet water directly to the final outlet
 
 **Answer: B. Recirculating aerobic water to the inlet area**
 
@@ -2463,42 +2463,42 @@ Recirculating oxygen-rich surface water to the inlet can help maintain aerobic c
 
 ### 190: Lagoons and ponds (medium)
 
-Why are lagoons often operated in series rather than a single large cell?
+Why route lagoon flow through several cells in series?
 
-- **A.** Series operation improves treatment and reduces short-circuiting
-- **B.** A single cell holds far too little wastewater
-- **C.** Series operation eliminates all detention time
-- **D.** Series operation removes the need for a discharge permit
+- **A.** To reduce short-circuiting and treat water in stages
+- **B.** To give each cell a fraction of the total forward flow
+- **C.** To increase nominal detention at the same total volume and flow
+- **D.** To apply the full incoming organic load to each cell
 
-**Answer: A. Series operation improves treatment and reduces short-circuiting**
+**Answer: A. To reduce short-circuiting and treat water in stages**
 
-Operating cells in series improves overall treatment and reduces short-circuiting compared with one large, well-mixed cell.
+A short path through one cell still leads to the next treatment stage. Series operation can improve use of the available volume without changing the total nominal detention time.
 
 ### 191: Lagoons and ponds (medium)
 
-What is a common reason to control the discharge timing from a lagoon system?
+During a discharge window allowed by the SPDES permit, what is one reason to wait for an algal bloom to subside if storage permits?
 
-- **A.** To bypass the disinfection requirement
-- **B.** To stop all treatment in the final cell
-- **C.** To increase the algae carried into the stream
-- **D.** To avoid releasing high algae solids during peak growth
+- **A.** To raise the pH of the receiving stream
+- **B.** To concentrate algae at the surface outlet
+- **C.** To increase the oxygen demand of the discharge
+- **D.** To reduce the suspended solids released
 
-**Answer: D. To avoid releasing high algae solids during peak growth**
+**Answer: D. To reduce the suspended solids released**
 
-Operators often time discharges to avoid releasing water with high algal solids, improving effluent quality to the receiving water.
+Algal cells contribute to effluent suspended solids. Discharge timing must also respect permit limits, monitoring requirements and available storage.
 
 ### 192: Lagoons and ponds (medium)
 
-A lagoon's water level drops faster than the measured discharge explains. What should the operator investigate first?
+After accounting for verified inflow, discharge and rainfall, a lagoon level is falling faster than expected. Which additional water losses should be checked?
 
-- **A.** A sudden increase in inlet flow
-- **B.** A discharge meter that reads higher than the actual outflow
+- **A.** Increased runoff entering the lagoon
+- **B.** Reduced discharge from a partly blocked outlet
 - **C.** Possible seepage or high evaporation losses
-- **D.** A blockage holding water in the cell
+- **D.** Groundwater entering through the liner
 
 **Answer: C. Possible seepage or high evaporation losses**
 
-An unexplained level drop points to water losses such as seepage through the liner or berm, or high evaporation.
+Evaporation and outward seepage both remove water from the balance. Compare weather and level records and investigate unexplained losses under the plant's inspection procedures.
 
 ### 193: Lagoons and ponds (medium)
 
@@ -2517,27 +2517,27 @@ Separating the inlet and outlet, with baffling, lengthens the flow path and redu
 
 What is the purpose of a lagoon's freeboard?
 
-- **A.** To serve as the primary discharge point
-- **B.** To store settled sludge below the water
-- **C.** To provide an extra layer of water for biological treatment
-- **D.** To allow for wave action and storm storage above the water
+- **A.** To mark the elevation of the outlet invert
+- **B.** To hold settled sludge beneath the water
+- **C.** To measure the depth available for treatment
+- **D.** To provide a margin against overtopping
 
-**Answer: D. To allow for wave action and storm storage above the water**
+**Answer: D. To provide a margin against overtopping**
 
-Freeboard is the height of berm above the water surface that accommodates wave action and extra storm storage.
+Freeboard is the vertical distance between the water surface and the berm crest. It helps protect against waves and rising water levels. Required freeboard must be maintained.
 
 ### 195: Lagoons and ponds (medium)
 
 Why does lagoon performance often decline during winter in cold climates?
 
 - **A.** Low temperature and ice cover slow biological activity
-- **B.** Ice cover adds oxygen to the lower layers
-- **C.** Winter inflows tend to drop toward zero
+- **B.** Ice cover improves gas exchange at the water surface
+- **C.** Shorter days increase oxygen production by algae
 - **D.** Cold water holds less dissolved oxygen than warm water
 
 **Answer: A. Low temperature and ice cover slow biological activity**
 
-Cold temperatures and ice cover slow biological reactions and limit algal oxygen production, reducing winter treatment.
+Cold slows biological reactions. Ice can restrict atmospheric oxygen transfer, and snow-covered ice limits light for algal photosynthesis.
 
 ### 196: Lagoons and ponds (medium)
 
@@ -2554,51 +2554,51 @@ Gas produced by anaerobic bottom sludge can lift sludge mats to the surface, esp
 
 ### 197: Lagoons and ponds (easy)
 
-What is a key advantage of lagoon systems for small communities?
+What can make a naturally aerated lagoon attractive to a small community with ample land?
 
-- **A.** High energy use with complex controls
+- **A.** Less land area per gallon treated
 - **B.** Low operating complexity and energy demand
-- **C.** A need for continuous chemical dosing
-- **D.** A small land footprint per unit of flow treated
+- **C.** Shorter detention than mechanical treatment
+- **D.** Precise control of oxygen transfer
 
 **Answer: B. Low operating complexity and energy demand**
 
-Lagoons appeal to small systems because they are simple to operate and use little energy compared with mechanical plants.
+Natural aeration and long detention reduce reliance on powered equipment. The tradeoff is a large land requirement and sensitivity to seasonal conditions.
 
 ### 198: Lagoons and ponds (medium)
 
-A controlled-discharge lagoon holds its effluent for part of the year. What is the main benefit of this approach?
+A lagoon's SPDES permit restricts releases to certain periods of the year. What design feature allows treatment to continue between discharge windows?
 
-- **A.** Treatment can be skipped in the final cell
-- **B.** Discharge can be increased during algae blooms
-- **C.** Discharge can be timed to protect the receiving water
-- **D.** Monitoring can be omitted during holding
+- **A.** A baffle separating inlet and outlet flows
+- **B.** A high-capacity pump for the discharge period
+- **C.** Storage for inflow during the holding period
+- **D.** A deeper sump for collecting settled sludge
 
-**Answer: C. Discharge can be timed to protect the receiving water**
+**Answer: C. Storage for inflow during the holding period**
 
-Controlled discharge lets the operator hold effluent and release it when conditions best protect the receiving water.
+Usable storage accommodates incoming wastewater while the outlet is closed. Capacity must account for seasonal water gains and losses while preserving required freeboard.
 
 ### 199: Lagoons and ponds (hard)
 
-Why can high pH develop in a lagoon during intense algal activity?
+In a lagoon with steady influent pH, both DO and pH rise from dawn to late afternoon and then fall overnight. Which process explains the daytime pH rise?
 
-- **A.** Algae release acid that lowers the pH
-- **B.** Inlet wastewater is strongly alkaline
-- **C.** Bottom sludge adds alkalinity directly
-- **D.** Algae consume carbon dioxide and raise the pH
+- **A.** Respiration adds dissolved carbon dioxide
+- **B.** Bottom sludge releases additional carbon dioxide
+- **C.** Nitrification consumes the water's alkalinity
+- **D.** Photosynthesis removes dissolved carbon dioxide
 
-**Answer: D. Algae consume carbon dioxide and raise the pH**
+**Answer: D. Photosynthesis removes dissolved carbon dioxide**
 
-Vigorous algal photosynthesis consumes dissolved carbon dioxide, which can drive the lagoon pH upward during the day.
+Algae release oxygen and take up carbon dioxide in daylight. Less dissolved carbon dioxide reduces carbonic acidity, raising pH. Respiration continues after dark and reverses the trend.
 
 ### 200: Lagoons and ponds (medium)
 
-An aerated lagoon's mechanical aerator fails during warm weather. What is the most likely short-term consequence?
+An aerated lagoon's main aerator fails during warm weather. Flow and water level stay steady. Which change is most likely in the short term?
 
 - **A.** Dissolved oxygen falls and odors can develop
-- **B.** The algae immediately disappear
-- **C.** The detention time drops to near zero
-- **D.** Oxygen demand falls as soon as mechanical mixing stops
+- **B.** Oxygen transfer increases in the unmixed water
+- **C.** Hydraulic detention time drops sharply
+- **D.** Oxygen demand falls as soon as mixing stops
 
 **Answer: A. Dissolved oxygen falls and odors can develop**
 
@@ -2608,9 +2608,9 @@ Loss of mechanical aeration reduces oxygen input, so dissolved oxygen can fall a
 
 How does a complete-mix aerated lagoon generally differ from a partial-mix lagoon?
 
-- **A.** It relies only on algae for mixing
-- **B.** It operates without any inlet flow
-- **C.** It uses less mixing energy to let solids settle across the bottom
+- **A.** It depends on settling within the treatment cell
+- **B.** It provides oxygen mainly by algal photosynthesis
+- **C.** It uses less mixing energy to allow bottom deposition
 - **D.** It keeps solids suspended with more aeration energy
 
 **Answer: D. It keeps solids suspended with more aeration energy**
@@ -2623,8 +2623,8 @@ Why is sludge accumulation monitored in lagoon cells over the years?
 
 - **A.** Accumulated sludge increases the detention time
 - **B.** Accumulated sludge reduces volume and detention time
-- **C.** Sludge accumulation raises the freeboard
-- **D.** Sludge accumulation adds oxygen to the cell
+- **C.** Sludge deposits raise the lagoon's overflow elevation
+- **D.** Sludge deposits increase the usable water depth
 
 **Answer: B. Accumulated sludge reduces volume and detention time**
 
@@ -2645,42 +2645,42 @@ Disinfection inactivates pathogens so the discharged effluent poses less risk to
 
 ### 204: Disinfection and dechlorination (medium)
 
-What does chlorine demand represent in a wastewater disinfection process?
+How is chlorine demand determined after a specified contact period?
 
-- **A.** The chlorine residual left after contact
-- **B.** The chlorine lost to the atmosphere only
-- **C.** The chlorine consumed before a residual remains
-- **D.** The total chlorine added to the water
+- **A.** Applied dose minus free residual
+- **B.** Applied dose plus combined residual
+- **C.** Applied dose minus total residual
+- **D.** Total residual minus free residual
 
-**Answer: C. The chlorine consumed before a residual remains**
+**Answer: C. Applied dose minus total residual**
 
-Chlorine demand is the amount of chlorine consumed by reacting substances before a measurable residual is established.
+On the same concentration basis, subtract total residual at the specified time from the dose. Combined chlorine still counts as residual, so using free residual alone can overstate demand.
 
 ### 205: Disinfection and dechlorination (medium)
 
-Why is contact time important in chlorine disinfection?
+Why can two basins with similar chlorine residuals give different disinfection results at the same temperature and pH?
 
-- **A.** The residual must evaporate before discharge
-- **B.** Organisms need time in contact with the chlorine residual
-- **C.** The contact tank must fill to the brim before dosing
-- **D.** The chlorine must settle out of the water first
+- **A.** Tank volume determines the residual concentration
+- **B.** The time organisms spend exposed can differ
+- **C.** Chlorine settles more rapidly in the deeper tank
+- **D.** Water depth changes how residual is measured
 
-**Answer: B. Organisms need time in contact with the chlorine residual**
+**Answer: B. The time organisms spend exposed can differ**
 
-Effective disinfection depends on maintaining a chlorine residual in contact with organisms for an adequate time.
+A residual reading describes concentration at a sampling point. Disinfection also depends on the time organisms spend in contact with the disinfectant.
 
 ### 206: Disinfection and dechlorination (medium)
 
 What is the purpose of a chlorine contact basin's baffling?
 
-- **A.** To distribute the flow along the shortest path to the outlet
-- **B.** To settle solids out of the effluent
-- **C.** To increase contact time and reduce short-circuiting
-- **D.** To add chlorine gas to the flow
+- **A.** To concentrate flow along one side of the tank
+- **B.** To increase the tank's nominal storage capacity
+- **C.** To limit short paths from inlet to outlet
+- **D.** To separate free chlorine from combined chlorine
 
-**Answer: C. To increase contact time and reduce short-circuiting**
+**Answer: C. To limit short paths from inlet to outlet**
 
-Baffles lengthen the flow path through the contact basin, increasing effective contact time and limiting short-circuiting.
+Baffles guide flow through more of the basin, improving effective contact time. Nominal detention time is still the available volume divided by flow.
 
 ### 207: Disinfection and dechlorination (medium)
 
@@ -2710,55 +2710,55 @@ Sulfur compounds such as sodium bisulfite react with and neutralize chlorine res
 
 ### 209: Disinfection and dechlorination (medium)
 
-What does a combined chlorine residual indicate in wastewater?
+Which calculation gives combined chlorine residual when free and total chlorine are measured on the same sample?
 
-- **A.** Free chlorine is present as both hypochlorous acid and hypochlorite
-- **B.** Chlorine has largely left the water
-- **C.** Chlorine has reacted with ammonia to form chloramines
-- **D.** Chlorine has converted over into sulfate
+- **A.** Applied dose minus total chlorine
+- **B.** Applied dose minus free chlorine
+- **C.** Total chlorine minus free chlorine
+- **D.** Free chlorine plus total chlorine
 
-**Answer: C. Chlorine has reacted with ammonia to form chloramines**
+**Answer: C. Total chlorine minus free chlorine**
 
-A combined residual reflects chlorine that has reacted with ammonia to form chloramines, which disinfect more slowly than free chlorine.
+Total residual includes both free and combined forms. Combined chlorine includes chloramines formed when chlorine reacts with ammonia.
 
 ### 210: Disinfection and dechlorination (medium)
 
-An operator measures a high chlorine dose but a very low residual after contact. What is the most likely explanation?
+The verified chlorine dose is unchanged, but total residual before dechlorination drops sharply at the same contact time. Which change does this indicate?
 
-- **A.** A high chlorine demand is consuming the dose
-- **B.** The dechlorination step was skipped
-- **C.** The contact time has become far too long
-- **D.** A drop in ammonia has reduced the demand for chlorine
+- **A.** Chlorine demand has increased
+- **B.** Total residual has shifted from combined to free
+- **C.** Chlorine demand has decreased
+- **D.** Contact time has increased
 
-**Answer: A. A high chlorine demand is consuming the dose**
+**Answer: A. Chlorine demand has increased**
 
-A low residual despite a high dose indicates a high chlorine demand from reacting material consuming most of the chlorine.
+At a fixed dose and contact time, a lower total residual means more chlorine has been consumed. Sampling before dechlorination rules out removal in the downstream step.
 
 ### 211: Disinfection and dechlorination (hard)
 
-A plant's effluent coliform counts rise even though the chlorine residual meets target. What should the operator check first?
+Effluent coliform counts rise despite a target chlorine residual. At the same flow and basin level, a tracer reaches the outlet much earlier than in the last survey. Which problem fits both observations?
 
-- **A.** A reduced influent flow to the plant
-- **B.** An increase in effective basin volume at the same flow rate
-- **C.** An overdose of dechlorination chemical
-- **D.** Short-circuiting or inadequate contact time in the basin
+- **A.** A larger active volume has increased detention time
+- **B.** Improved baffling has made flow more uniform
+- **C.** Chemical demand has reduced the measured residual
+- **D.** Short-circuiting reduces effective contact time
 
-**Answer: D. Short-circuiting or inadequate contact time in the basin**
+**Answer: D. Short-circuiting reduces effective contact time**
 
-If residual is adequate but disinfection is poor, short-circuiting or insufficient contact time in the basin is a likely cause.
+Early tracer arrival shows that some water passes through quickly. A satisfactory residual at the outlet can mask inadequate exposure on these shorter paths.
 
 ### 212: Disinfection and dechlorination (medium)
 
-Why is safety a special concern with gaseous chlorine systems?
+Why are low areas a particular concern during a chlorine gas release?
 
-- **A.** Chlorine gas adds solids to the effluent
-- **B.** Chlorine gas is hazardous and requires leak controls
-- **C.** Chlorine gas raises the effluent pH sharply
-- **D.** Chlorine gas is heavier than water
+- **A.** Chlorine has the same density as fresh air
+- **B.** Dense, toxic gas can collect near the floor
+- **C.** Chlorine is flammable near floor-mounted motors
+- **D.** Chlorine displaces water from nearby floor drains
 
-**Answer: B. Chlorine gas is hazardous and requires leak controls**
+**Answer: B. Dense, toxic gas can collect near the floor**
 
-Gaseous chlorine is a hazardous, toxic gas, so these systems require leak detection, containment, and strict safety procedures.
+Chlorine gas is toxic and denser than air. It can accumulate in low areas, though air currents can spread it elsewhere. Follow the site's emergency response plan and stay clear of the release.
 
 ### 213: Disinfection and dechlorination (medium)
 
@@ -2777,10 +2777,10 @@ UV disinfection uses ultraviolet light to damage the nucleic acids of microorgan
 
 Why does UV disinfection leave no lasting residual in the effluent?
 
-- **A.** It consumes all the dissolved oxygen first
+- **A.** It converts residual chlorine into ozone
 - **B.** It works by light exposure rather than a chemical
-- **C.** It relies on a fast-decaying metal residual
-- **D.** It adds a residual that settles out quickly
+- **C.** It depends on a short-lived chlorine compound
+- **D.** It produces a residual removed by settling
 
 **Answer: B. It works by light exposure rather than a chemical**
 
@@ -2814,68 +2814,68 @@ Scaling or fouling on the quartz sleeves absorbs or blocks UV light, reducing th
 
 ### 217: Disinfection and dechlorination (hard)
 
-A chlorine disinfection plant must disinfect effluent containing ammonia. What is the general effect of the ammonia?
+At the outlet of a chlorine contact tank, total residual is near target but free residual has fallen sharply. Ammonia in the secondary effluent has increased. Which change best explains the readings?
 
-- **A.** It removes the need for any chlorine dose
-- **B.** It forms slower-acting chloramines with the chlorine
-- **C.** It removes much of the chlorine demand
-- **D.** It converts chlorine into dissolved oxygen
+- **A.** More chlorine has converted to chloride
+- **B.** More chlorine is present as chloramines
+- **C.** More of the residual is hypochlorous acid
+- **D.** Less chlorine has reacted with ammonia
 
-**Answer: B. It forms slower-acting chloramines with the chlorine**
+**Answer: B. More chlorine is present as chloramines**
 
-Ammonia reacts with chlorine to form chloramines, which are slower-acting disinfectants than free chlorine and raise the dose needed.
+Total residual includes both free and combined chlorine. Ammonia can react with free chlorine to form chloramines, so a stable total may hide a shift to combined residual.
 
 ### 218: Disinfection and dechlorination (hard)
 
-What is breakpoint chlorination?
+A residual curve for an ammonia-bearing effluent rises, falls, then rises again as chlorine dose increases at a fixed contact time. What marks the breakpoint?
 
-- **A.** Dosing past the point where chloramines are destroyed
-- **B.** Stopping chlorine at the first measurable demand
-- **C.** Dosing just enough to form chloramines
-- **D.** Adding chlorine after the contact basin outlet
+- **A.** The minimum before free residual rises
+- **B.** The first detectable combined residual
+- **C.** The peak of the combined residual curve
+- **D.** The dose where free and combined residuals match
 
-**Answer: A. Dosing past the point where chloramines are destroyed**
+**Answer: A. The minimum before free residual rises**
 
-Breakpoint chlorination adds chlorine beyond the demand so chloramines are oxidized and a free chlorine residual appears.
+After the combined residual peaks, further reactions destroy much of the chloramine. Near the resulting trough, additional chlorine begins to appear mainly as free residual.
 
 ### 219: Disinfection and dechlorination (medium)
 
-Why might an operator increase the chlorine dose during a wet-weather flow surge?
+Storm flow doubles through a chlorine contact basin. If the effective volume, flow pattern and disinfectant residual stay the same, what happens to the concentration-time product (CT)?
 
-- **A.** Higher flow tends to lower the chlorine demand
-- **B.** Higher flow removes the need for contact time
-- **C.** Higher flow increases the residual on its own
-- **D.** Higher flow shortens contact time and can raise demand
+- **A.** It stays near its previous value
+- **B.** It falls to about one-quarter of its previous value
+- **C.** It rises to about twice its previous value
+- **D.** It falls to about half its previous value
 
-**Answer: D. Higher flow shortens contact time and can raise demand**
+**Answer: D. It falls to about half its previous value**
 
-Peak flows reduce contact time and can bring added demand, so a higher dose may be needed to maintain disinfection.
+At fixed effective volume and unchanged flow pattern, doubling flow halves contact time. With the same residual concentration, CT also drops by half.
 
 ### 220: Disinfection and dechlorination (medium)
 
-An operator notes a chlorine residual well above target with stable flow. Which adjustment is most appropriate?
+An online chlorine analyzer suddenly reads well above target while flow and feed rate are steady. Which check most directly tests whether the reading reflects the actual residual?
 
-- **A.** Increase the chlorine feed rate further
-- **B.** Shorten the contact basin length
-- **C.** Reduce the chlorine feed rate toward the target
-- **D.** Stop the dechlorination step for now
+- **A.** Compare the feed pump setting with its design rate
+- **B.** Measure influent ammonia at the headworks
+- **C.** Test a fresh grab at the same sampling point
+- **D.** Check the flow total against the daily average
 
-**Answer: C. Reduce the chlorine feed rate toward the target**
+**Answer: C. Test a fresh grab at the same sampling point**
 
-A residual well above target at stable flow indicates overdosing, so trimming the chlorine feed toward target is appropriate.
+An immediate, independent test for the same form of chlorine at the same location checks the online result. Steady feed and flow do not rule out a change in chlorine demand.
 
 ### 221: Disinfection and dechlorination (medium)
 
-Why is maintaining a dechlorination dose matched to the chlorine residual important?
+A plant uses a sulfite-based dechlorinating agent. What can happen if the feed exceeds the amount needed to remove the chlorine residual?
 
-- **A.** Underdosing removes too much chlorine residual
-- **B.** Underdosing leaves toxic chlorine and overdosing wastes chemical
-- **C.** Overdosing increases the chlorine residual
-- **D.** Matching the dose keeps a protective chlorine residual in the stream
+- **A.** Excess sulfite can raise free chlorine levels
+- **B.** Excess sulfite can lower dissolved oxygen
+- **C.** Combined chlorine can convert to ammonia gas
+- **D.** Sulfite can release oxygen as it oxidizes
 
-**Answer: B. Underdosing leaves toxic chlorine and overdosing wastes chemical**
+**Answer: B. Excess sulfite can lower dissolved oxygen**
 
-The dechlorination dose should track the chlorine residual so residual chlorine is neutralized without wasting reagent.
+Sulfite remaining after dechlorination can react with dissolved oxygen. Too little sulfite, in contrast, can leave a chlorine residual in the discharge.
 
 ### 222: Disinfection and dechlorination (medium)
 
@@ -2905,29 +2905,29 @@ Rapid mixing at the application point spreads chlorine evenly so disinfection is
 
 ### 224: Disinfection and dechlorination (hard)
 
-After switching to chloramination, an operator finds disinfection slower than with free chlorine. What explains this?
+At the same measured residual concentration, temperature and pH, a plant needs longer contact with monochloramine to reach the same indicator reduction it obtained with free chlorine. Why?
 
-- **A.** Chloramines break down more quickly than free chlorine
-- **B.** Chloramines act faster than free chlorine
-- **C.** Chloramines are weaker, slower-acting disinfectants
-- **D.** Chloramines remove the need for contact time
+- **A.** Monochloramine raises the fraction of free chlorine
+- **B.** Monochloramine generally decays faster than free chlorine
+- **C.** Monochloramine generally inactivates microbes more slowly
+- **D.** Monochloramine shortens the hydraulic detention time
 
-**Answer: C. Chloramines are weaker, slower-acting disinfectants**
+**Answer: C. Monochloramine generally inactivates microbes more slowly**
 
-Chloramines disinfect more slowly than free chlorine, so longer contact time or higher CT is needed for the same effect.
+Monochloramine can persist longer in water while acting more slowly against many organisms. Residuals of different disinfectants are not interchangeable measures of inactivation.
 
 ### 225: Disinfection and dechlorination (medium)
 
-What does the CT concept combine in disinfection practice?
+What does CT represent when evaluating chlorine disinfection in a contact basin?
 
-- **A.** The chlorine dose and the influent flow
-- **B.** The basin volume and the weir length
-- **C.** The effluent turbidity and the temperature
-- **D.** The residual concentration and the contact time
+- **A.** Applied chlorine dose times nominal detention time
+- **B.** Residual concentration divided by the basin flow rate
+- **C.** Chlorine demand divided by effective contact time
+- **D.** Residual concentration times effective contact time
 
-**Answer: D. The residual concentration and the contact time**
+**Answer: D. Residual concentration times effective contact time**
 
-CT is the product of disinfectant residual concentration and contact time, a common measure of disinfection effectiveness.
+CT describes disinfectant exposure, often in mg·min/L. Chlorine demand can reduce the applied dose, and short-circuiting can reduce effective contact time.
 
 ### 226: Disinfection and dechlorination (medium)
 
@@ -2944,29 +2944,29 @@ Solids accumulation reduces the basin's effective volume and contact time and ca
 
 ### 227: Disinfection and dechlorination (easy)
 
-Why is residual monitoring important at a chlorination plant?
+What does a chlorine residual test at the end of a contact basin directly measure?
 
-- **A.** It determines the plant's flow limit
-- **B.** It measures the influent organic load
-- **C.** It confirms enough disinfectant is present for treatment
-- **D.** It gives a direct count of viable bacteria in the effluent
+- **A.** The fraction of indicator bacteria inactivated
+- **B.** The chlorine dose added at the inlet
+- **C.** Chlorine remaining at the sampling point
+- **D.** The time water spent inside the basin
 
-**Answer: C. It confirms enough disinfectant is present for treatment**
+**Answer: C. Chlorine remaining at the sampling point**
 
-Monitoring the chlorine residual confirms that adequate disinfectant is present to achieve the required inactivation.
+Residual is the chlorine still measurable after reactions in the basin. It helps operators assess disinfection but does not measure contact time or bacterial inactivation.
 
 ### 228: Disinfection and dechlorination (medium)
 
-An operator must disinfect effluent with very low chlorine demand. What is the general effect on dosing?
+Two effluents receive the same chlorine dose and have the same contact time. Effluent A has lower chlorine demand. How should its total residual compare with effluent B?
 
-- **A.** A lower dose can achieve the target residual
-- **B.** A higher dose is generally required
-- **C.** Contact time no longer matters at all
-- **D.** The residual drops to zero regardless of dose
+- **A.** A should have a higher residual than B
+- **B.** A should have a lower residual than B
+- **C.** Both should have a residual equal to the dose
+- **D.** Both should have the same residual at equal dose
 
-**Answer: A. A lower dose can achieve the target residual**
+**Answer: A. A should have a higher residual than B**
 
-With low chlorine demand, less chlorine is consumed, so a lower dose can establish and maintain the target residual.
+Chlorine demand is the difference between the applied dose and the residual after a stated time. Less demand leaves more measurable chlorine from the same dose.
 
 ### 229: Nutrient removal (easy)
 
@@ -2996,16 +2996,16 @@ Denitrification is the biological reduction of nitrate to nitrogen gas, typicall
 
 ### 231: Nutrient removal (medium)
 
-Which condition does denitrification require to proceed?
+Which conditions favor conventional heterotrophic denitrification in a mixed anoxic basin with available organic carbon?
 
-- **A.** A fully aerobic environment with high oxygen
-- **B.** A strongly acidic environment at low pH
-- **C.** A disinfected environment free of organisms
-- **D.** An anoxic environment with little dissolved oxygen
+- **A.** High dissolved oxygen and available ammonia
+- **B.** Low dissolved oxygen with neither nitrate nor nitrite
+- **C.** High dissolved oxygen and available nitrate
+- **D.** Low dissolved oxygen and available nitrate
 
-**Answer: D. An anoxic environment with little dissolved oxygen**
+**Answer: D. Low dissolved oxygen and available nitrate**
 
-Denitrifiers use nitrate instead of oxygen for respiration, so denitrification proceeds in anoxic conditions with low dissolved oxygen.
+When little free oxygen is present, denitrifiers can use nitrate or nitrite as an electron acceptor. In an aerobic basin they preferentially use oxygen.
 
 ### 232: Nutrient removal (medium)
 
@@ -3061,16 +3061,16 @@ Denitrification returns a portion of the alkalinity that nitrification consumed,
 
 ### 236: Nutrient removal (medium)
 
-A plant with good BOD removal shows high effluent ammonia. Which process is most likely incomplete?
+A plant removes most of the incoming carbonaceous BOD, yet effluent ammonia remains close to the influent concentration. Which biological process is underperforming?
 
-- **A.** Primary settling of solids
-- **B.** Chemical phosphorus precipitation
-- **C.** Nitrification of the ammonia nitrogen
-- **D.** Denitrification of the nitrate nitrogen
+- **A.** Phosphorus uptake
+- **B.** Carbon oxidation
+- **C.** Nitrification
+- **D.** Denitrification
 
-**Answer: C. Nitrification of the ammonia nitrogen**
+**Answer: C. Nitrification**
 
-High effluent ammonia with good BOD removal points to incomplete nitrification of the ammonia nitrogen.
+Carbon removal can be effective while ammonia oxidation lags. Nitrifiers convert ammonia to nitrite and then nitrate, whereas denitrifiers act on oxidized nitrogen.
 
 ### 237: Nutrient removal (medium)
 
@@ -3165,16 +3165,16 @@ Internal recycle delivers nitrate formed in the aerobic zone back to the upstrea
 
 ### 244: Nutrient removal (hard)
 
-A pre-anoxic zone shows poor nitrate removal and measurable dissolved oxygen. What is the most likely cause?
+After the internal recycle rate increases, dissolved oxygen rises at the inlet of a pre-anoxic basin. The recycle comes from a well-aerated zone. Influent carbon is unchanged. How can this change hinder denitrification?
 
-- **A.** Recycled dissolved oxygen is suppressing denitrification
-- **B.** The carbon source is far too abundant
-- **C.** The zone temperature is far too high
-- **D.** The recycle is supplying too little oxygen for nitrate reduction
+- **A.** Microbes use more carbon to consume incoming oxygen
+- **B.** Oxygen makes the incoming nitrate settle with the floc
+- **C.** Microbes convert more ammonia to nitrogen gas aerobically
+- **D.** Oxygen converts nitrate directly to nitrogen gas
 
-**Answer: A. Recycled dissolved oxygen is suppressing denitrification**
+**Answer: A. Microbes use more carbon to consume incoming oxygen**
 
-Dissolved oxygen carried in with the recycle lets organisms use oxygen instead of nitrate, suppressing denitrification.
+Recycle can carry both nitrate and oxygen. Heterotrophs use oxygen preferentially, leaving less of the available carbon and contact time for nitrate reduction.
 
 ### 245: Nutrient removal (medium)
 
@@ -3204,16 +3204,16 @@ Nitrifier growth and activity slow in cold water, making it harder to maintain n
 
 ### 247: Nutrient removal (hard)
 
-A plant adds a post-anoxic zone but nitrate removal stays low without a carbon feed. What explains this?
+A post-anoxic basin receives nitrified water with very little readily biodegradable organic matter. Dissolved oxygen is near zero and mixing is good, but nitrate removal is poor. Which limitation best fits the evidence?
 
-- **A.** Little biodegradable carbon remains after the aerobic zone
-- **B.** The ammonia load has dropped to zero
-- **C.** Denitrifiers need ammonia as their main source of organic carbon
-- **D.** Too much carbon remains after aeration
+- **A.** Too little usable carbon for denitrifiers
+- **B.** Too little phosphorus precipitation upstream
+- **C.** Too little ammonia to sustain nitrate reduction
+- **D.** Too little dissolved oxygen for denitrifiers
 
-**Answer: A. Little biodegradable carbon remains after the aerobic zone**
+**Answer: A. Too little usable carbon for denitrifiers**
 
-After the aerobic zone, readily biodegradable carbon is largely consumed, so a post-anoxic zone needs supplemental carbon for denitrification.
+Upstream aeration may consume most of the readily available organic matter. Denitrifiers can use internal carbon reserves, but the resulting rate may be too low for the available contact time.
 
 ### 248: Nutrient removal (medium)
 
@@ -3243,16 +3243,16 @@ Phosphorus is often a limiting nutrient, and excess discharge can promote algae 
 
 ### 250: Nutrient removal (medium)
 
-An operator must raise alkalinity to support nitrification. Which addition is appropriate?
+Which chemical can raise alkalinity to help buffer the pH drop caused by nitrification?
 
-- **A.** A chemical such as ferric chloride
-- **B.** A clarifying agent such as aluminum sulfate
-- **C.** A disinfectant such as hypochlorite
-- **D.** A chemical such as sodium bicarbonate
+- **A.** Sodium chloride
+- **B.** Aluminum sulfate
+- **C.** Calcium chloride
+- **D.** Sodium bicarbonate
 
-**Answer: D. A chemical such as sodium bicarbonate**
+**Answer: D. Sodium bicarbonate**
 
-Adding a buffering chemical such as sodium bicarbonate restores alkalinity consumed by nitrification and stabilizes pH.
+Nitrification consumes alkalinity. Bicarbonate helps neutralize the acid produced, whereas chloride salts do not supply bicarbonate and alum can consume alkalinity.
 
 ### 251: Solids thickening, digestion and dewatering (easy)
 
@@ -3347,16 +3347,16 @@ Aerobic digestion uses supplied oxygen to stabilize solids, unlike the oxygen-fr
 
 ### 258: Solids thickening, digestion and dewatering (medium)
 
-What does volatile solids reduction measure in digestion?
+For a digester at steady state, which comparison best indicates the fraction of incoming volatile solids destroyed?
 
-- **A.** The percentage of water removed during thickening of the sludge
-- **B.** The mass of water added to the digester
-- **C.** The fraction of organic solids converted during digestion
-- **D.** The chlorine demand of the digested sludge
+- **A.** The change in sludge volume relative to the volume fed
+- **B.** The drop in volatile solids concentration relative to feed concentration
+- **C.** The drop in daily volatile solids mass relative to the mass fed
+- **D.** The change in cake moisture relative to feed moisture
 
-**Answer: C. The fraction of organic solids converted during digestion**
+**Answer: C. The drop in daily volatile solids mass relative to the mass fed**
 
-Volatile solids reduction gauges how much of the organic (volatile) solids are broken down during digestion, indicating stabilization.
+Compare incoming and outgoing volatile solids mass over the same period, accounting for all streams. Water gain or loss can change concentrations without changing the mass of volatile solids.
 
 ### 259: Solids thickening, digestion and dewatering (hard)
 
@@ -3373,16 +3373,16 @@ A falling pH with reduced gas often signals a sour digester, where acid formers 
 
 ### 260: Solids thickening, digestion and dewatering (hard)
 
-What is the usual first response to a digester with accumulating volatile acids and low pH?
+A digester shows rising volatile acids and falling alkalinity while pH is still near its usual value. What does the trend suggest?
 
-- **A.** Add acid to lower the pH further
-- **B.** Reduce feeding and consider adding alkalinity
-- **C.** Use the gas production rate as a direct measure of alkalinity
-- **D.** Sharply increase the feed rate
+- **A.** Methane formation is consuming acids faster than they form
+- **B.** Buffer reserves are being depleted as acids accumulate
+- **C.** More buffering capacity is developing as the acid level rises
+- **D.** Stable pH shows that acid production and use are balanced
 
-**Answer: B. Reduce feeding and consider adding alkalinity**
+**Answer: B. Buffer reserves are being depleted as acids accumulate**
 
-Reducing the organic feed and restoring alkalinity helps methane formers catch up and recover a stressed, souring digester.
+Alkalinity can initially mask the effect of accumulating acids on pH. A rising volatile acid-to-alkalinity ratio can warn of instability before a pronounced pH drop.
 
 ### 261: Solids thickening, digestion and dewatering (medium)
 
@@ -3464,16 +3464,16 @@ Centrate (from centrifuges) or filtrate (from presses) is the separated liquid, 
 
 ### 267: Solids thickening, digestion and dewatering (medium)
 
-Why can returning dewatering centrate increase the plant's ammonia load?
+Why can returning centrate from dewatering anaerobically digested sludge increase the ammonia load on the aeration basins?
 
-- **A.** Centrate removes ammonia from the plant
-- **B.** Centrate from digested sludge is high in ammonia
-- **C.** Centrate dilutes the influent ammonia
-- **D.** Centrate contains no dissolved nitrogen
+- **A.** Digestion traps dissolved ammonia inside the dry cake
+- **B.** Digestion releases ammonia into the liquid fraction
+- **C.** Dewatering polymer converts nitrogen gas to ammonia
+- **D.** Centrifugation converts dissolved nitrate to ammonia
 
-**Answer: B. Centrate from digested sludge is high in ammonia**
+**Answer: B. Digestion releases ammonia into the liquid fraction**
 
-Centrate from digested biosolids can be rich in ammonia, adding an internal nitrogen load when returned to the plant.
+Breakdown of organic nitrogen during digestion releases ammonium into the liquid. Even a small return flow with a high concentration can add appreciable nitrogen load to the liquid treatment process.
 
 ### 268: Solids thickening, digestion and dewatering (medium)
 
@@ -3490,42 +3490,42 @@ Loss of polymer conditioning leaves fine solids poorly flocculated, so they hold
 
 ### 269: Solids thickening, digestion and dewatering (medium)
 
-What are Class A and Class B biosolids distinctions generally based on?
+Under 40 CFR 503.32, what distinguishes Class A from Class B sewage sludge?
 
-- **A.** The color of the biosolids produced
-- **B.** The grit content of the biosolids
-- **C.** The percentage of volatile solids destroyed
-- **D.** The level of pathogen reduction achieved
+- **A.** The amount of water removed in dewatering
+- **B.** The maximum concentration of regulated metals
+- **C.** The type of vector attraction control used
+- **D.** The pathogen reduction requirements met
 
-**Answer: D. The level of pathogen reduction achieved**
+**Answer: D. The pathogen reduction requirements met**
 
-Biosolids classes reflect the degree of pathogen reduction, which governs how the material may be used or land applied.
+Class A and Class B are pathogen classifications. Class B land application carries site restrictions, and separate pollutant and vector attraction requirements may also apply.
 
 ### 270: Solids thickening, digestion and dewatering (medium)
 
-Why is digester gas handled with care for safety?
+A plant reviews corrosion and worker exposure hazards associated with raw digester gas. Which gas is toxic at low concentrations and can contribute to sulfur-related corrosion in moist equipment?
 
-- **A.** Methane is flammable and can form explosive mixtures
-- **B.** Methane is heavier than water
-- **C.** Methane adds oxygen to the digester
-- **D.** Methane forms a corrosive acid on contact with moisture
+- **A.** Hydrogen sulfide
+- **B.** Carbon dioxide
+- **C.** Water vapor
+- **D.** Methane
 
-**Answer: A. Methane is flammable and can form explosive mixtures**
+**Answer: A. Hydrogen sulfide**
 
-Digester gas is largely methane, which is flammable and can form explosive mixtures with air, so it demands careful handling.
+Hydrogen sulfide is toxic and can contribute to corrosion through reactions involving moisture and oxygen. A combustible-gas reading alone does not measure this toxic exposure.
 
 ### 271: Solids thickening, digestion and dewatering (hard)
 
-A gravity thickener shows rising solids in the overflow. What operating change most directly helps?
+A gravity thickener receives a steady solids load. Its sludge blanket rises and overflow solids begin to increase. The underflow pump now removes less dry solids mass per day than before. What best explains the initial rise in the blanket?
 
-- **A.** Decrease the thickened sludge withdrawal rate
-- **B.** Increase the thickened sludge withdrawal rate
-- **C.** Stop all feed to the thickener
-- **D.** Raise the thickener overflow weir
+- **A.** More dry solids left in the underflow than entered
+- **B.** Solids accumulated faster than they were withdrawn
+- **C.** A lower feed solids load increased the solids inventory
+- **D.** An increase in withdrawal lowered the time for settling
 
-**Answer: B. Increase the thickened sludge withdrawal rate**
+**Answer: B. Solids accumulated faster than they were withdrawn**
 
-Withdrawing thickened sludge faster lowers the blanket so solids stop carrying over into the overflow.
+When captured solids enter faster than the underflow removes them, the blanket builds. As the clear zone shrinks, more solids can escape over the weir.
 
 ### 272: Solids thickening, digestion and dewatering (medium)
 
@@ -3542,29 +3542,29 @@ Digestion needs adequate solids retention so the slow anaerobic organisms can br
 
 ### 273: Solids thickening, digestion and dewatering (medium)
 
-A thickener produces thinner sludge after the feed solids concentration drops. What explains the thinner product?
+A thickener receives more dilute sludge at the same feed flow. The rate of underflow withdrawal and the percentage of feed solids captured stay constant. At the new steady state, how does the underflow change?
 
-- **A.** The withdrawal rate must have stopped
-- **B.** Dilution raised the dry solids mass in each gallon of feed
-- **C.** Dilute feed yields a lower thickened concentration
-- **D.** The overflow solids must have increased
+- **A.** Its dry solids mass per day increases
+- **B.** Its solids concentration increases
+- **C.** Its solids concentration decreases
+- **D.** Its solids concentration stays the same
 
-**Answer: C. Dilute feed yields a lower thickened concentration**
+**Answer: C. Its solids concentration decreases**
 
-A more dilute feed gives the thickener less solids to concentrate, so the withdrawn sludge tends to be thinner.
+At the same feed flow, a lower feed concentration means fewer pounds of dry solids per day. The same capture percentage puts less mass into the same underflow volume.
 
 ### 274: Solids thickening, digestion and dewatering (medium)
 
-Why are odor controls important around sludge handling areas?
+A sludge handling building has far fewer odor complaints after a scrubber upgrade. Why does the plant still need its required gas monitoring program?
 
-- **A.** Sludge processes can release nuisance and hazardous gases
-- **B.** Odor scrubbers remove the need to monitor gas levels near tanks
-- **C.** Odor is unrelated to sludge processing
-- **D.** Sludge handling adds oxygen to the air
+- **A.** Odor reduction does not establish safe breathing conditions
+- **B.** The odor complaint rate measures the air’s oxygen content
+- **C.** Scrubbers control gas levels equally throughout a building
+- **D.** The scrubber measures worker exposure at each work station
 
-**Answer: A. Sludge processes can release nuisance and hazardous gases**
+**Answer: A. Odor reduction does not establish safe breathing conditions**
 
-Thickening, digestion, and dewatering can release odorous and sometimes hazardous gases, so odor control protects staff and neighbors.
+Scrubbers treat collected air, and some hazardous atmospheres have little warning odor. Required monitoring checks conditions where workers may be exposed.
 
 ### 275: Solids thickening, digestion and dewatering (medium)
 
@@ -3581,16 +3581,16 @@ Thickening removes water. The same dry solids mass occupies less sludge volume, 
 
 ### 276: Solids thickening, digestion and dewatering (hard)
 
-An operator sees foaming and gas-production swings in an anaerobic digester. Which factor should be checked first?
+A digester develops intermittent foaming and variable gas production after a change in the feed schedule. Daily feed volume is unchanged. Which records best test whether organic loading now arrives in surges?
 
-- **A.** The effluent weir loading rate
-- **B.** Feed consistency and possible overloading
-- **C.** The grit chamber air supply
-- **D.** The polymer dose at the downstream dewatering press
+- **A.** Monthly gas production, digester diameter and cover height
+- **B.** Feed timing, volume per batch and volatile solids concentration
+- **C.** Weekly cake moisture, polymer usage and sludge disposal weight
+- **D.** Daily feed volume, sludge color and total digester capacity
 
-**Answer: B. Feed consistency and possible overloading**
+**Answer: B. Feed timing, volume per batch and volatile solids concentration**
 
-Variable or excessive feeding can upset digester balance, causing foaming and unstable gas production, so feed control is checked first.
+The volatile solids mass in each batch depends on volume and concentration. Comparing batch timing and mass with gas and foam trends can reveal loading peaks hidden by daily totals.
 
 ### 277: Solids thickening, digestion and dewatering (easy)
 
@@ -3711,16 +3711,16 @@ Preserving samples and observing holding times keeps the measured values represe
 
 ### 286: Monitoring, process control and SPDES (medium)
 
-An operator finds a composite sampler drew no aliquots overnight. How should the result be treated?
+A required composite sampler collected no aliquots during the monitoring period. What record accurately describes that period?
 
-- **A.** As a reason to lower the permit limit
-- **B.** As potentially invalid, with the cause investigated
-- **C.** As evidence of zero pollutant loading during the missed interval
-- **D.** As a confirmed compliance value
+- **A.** A zero concentration because the sample bottle was empty
+- **B.** A missed sample with the failure documented
+- **C.** A result below the laboratory reporting limit
+- **D.** An estimated value from the last valid composite
 
-**Answer: B. As potentially invalid, with the cause investigated**
+**Answer: B. A missed sample with the failure documented**
 
-A sampler that failed to collect aliquots yields a questionable result, so the operator should investigate and document the problem.
+No sample means no analytical result. Record the failure, notify the responsible staff promptly, and follow the permit and approved procedures for missed monitoring, reporting and any resampling.
 
 ### 287: Monitoring, process control and SPDES (medium)
 
@@ -3750,16 +3750,16 @@ Tracking trends over time lets an operator see gradual shifts and respond before
 
 ### 289: Monitoring, process control and SPDES (hard)
 
-A plant's effluent pH drifts toward the low end of its permit range over weeks. What process factor is worth checking first?
+Effluent pH is drifting downward. Influent pH and alkalinity are stable, but more ammonia is being oxidized to nitrate and less alkalinity remains after aeration. Which mechanism best explains these trends?
 
-- **A.** Loss of alkalinity from nitrification
-- **B.** A rise in the influent temperature
-- **C.** A decrease in the chlorine residual
-- **D.** An increase in the effluent flow rate
+- **A.** Increased nitrification is consuming more alkalinity
+- **B.** Nitrate reduction is releasing acid into the aeration basin
+- **C.** Ammonia oxidation is increasing the buffering capacity
+- **D.** Increased denitrification is consuming more alkalinity
 
-**Answer: A. Loss of alkalinity from nitrification**
+**Answer: A. Increased nitrification is consuming more alkalinity**
 
-Nitrification consumes alkalinity, which can gradually lower pH, so declining alkalinity is a logical first check for a downward pH drift.
+Ammonia oxidation produces acidity that consumes alkalinity. Once buffering falls, pH may decline. Denitrification generally restores part of the alkalinity consumed.
 
 ### 290: Monitoring, process control and SPDES (medium)
 
@@ -3802,68 +3802,68 @@ Permits require reporting violations and taking corrective action; proper notifi
 
 ### 293: Monitoring, process control and SPDES (medium)
 
-Why do operators monitor influent characteristics, not just effluent?
+What process-control advantage comes from monitoring influent flow and strength together?
 
-- **A.** Influent changes signal loads that affect downstream processes
-- **B.** Influent data are required on the monitoring report
-- **C.** Influent monitoring sets the chlorine dose directly
-- **D.** Influent has no effect on process control
+- **A.** Operators can detect changes in incoming mass load
+- **B.** Operators can determine final effluent quality directly
+- **C.** Operators can measure sludge age from influent data
+- **D.** Operators can calculate the current effluent pH
 
-**Answer: A. Influent changes signal loads that affect downstream processes**
+**Answer: A. Operators can detect changes in incoming mass load**
 
-Watching influent flow and strength warns operators of load changes so they can adjust processes before effluent quality suffers.
+Flow and concentration together show how many pounds of a constituent enter each day. That load can change before the effect becomes visible in the effluent.
 
 ### 294: Monitoring, process control and SPDES (medium)
 
-What does the term loading rate describe in process control?
+Which measurement describes the daily BOD mass load applied to an aeration basin?
 
-- **A.** The volume of a basin divided by its area
-- **B.** The quantity of a constituent applied to a unit per time
-- **C.** The concentration measured in the effluent only
-- **D.** The detention time of a single pass
+- **A.** Million gallons of influent per day
+- **B.** Pounds of BOD entering per day
+- **C.** Milligrams of BOD per liter of influent
+- **D.** Pounds of solids in the basin
 
-**Answer: B. The quantity of a constituent applied to a unit per time**
+**Answer: B. Pounds of BOD entering per day**
 
-A loading rate expresses how much of a constituent, such as BOD or solids, is applied to a process unit over a given time.
+Mass load combines flow and concentration. For US customary units, flow in MGD times BOD in mg/L times 8.34 gives approximately lb BOD/day.
 
 ### 295: Monitoring, process control and SPDES (medium)
 
-A plant uses online dissolved oxygen probes for aeration control. Why is periodic verification with a portable meter useful?
+A calibrated portable dissolved oxygen meter and an online probe are compared at the same point and time in an aeration basin. What can a persistent difference reveal?
 
-- **A.** It increases the basin dissolved oxygen
-- **B.** It sets the plant's effluent flow limit
-- **C.** It confirms the fixed probe is reading accurately
-- **D.** It replaces the need for the fixed probe
+- **A.** A direct measurement of the blower transfer efficiency
+- **B.** A measurement of the current solids retention time
+- **C.** A need to check for sensor fouling or drift
+- **D.** A change in oxygen demand across the basin
 
-**Answer: C. It confirms the fixed probe is reading accurately**
+**Answer: C. A need to check for sensor fouling or drift**
 
-Comparing a fixed probe against a checked portable meter verifies accuracy and catches drift or fouling in the online reading.
+Matching the time and place reduces the effect of real variations in basin oxygen. A persistent discrepancy warrants checking both instruments, their calibration and sensor condition.
 
 ### 296: Monitoring, process control and SPDES (medium)
 
-Why is split sampling with an outside laboratory sometimes performed?
+A well-mixed wastewater sample is divided between the plant laboratory and an outside laboratory for the same analysis. What is the main purpose of comparing the results?
 
-- **A.** To replace the discharge monitoring report
-- **B.** To double the plant's reported concentrations
-- **C.** To avoid calibrating plant instruments
-- **D.** To check the plant laboratory's accuracy against another
+- **A.** To determine how well the sampler captured peak flows
+- **B.** To determine the true value by averaging both results
+- **C.** To measure variation in the discharge over the day
+- **D.** To check agreement between the laboratories
 
-**Answer: D. To check the plant laboratory's accuracy against another**
+**Answer: D. To check agreement between the laboratories**
 
-Split samples analyzed by two labs provide a quality check, confirming the plant laboratory's results are accurate and defensible.
+Splitting one sample reduces variation from collection. Agreement supports consistency, although both laboratories could share a bias. A reference of known value is needed to assess recovery.
 
 ### 297: Monitoring, process control and SPDES (medium)
 
-A plant's effluent total suspended solids rises steadily while influent is stable. Which process area is the most logical first focus?
+At a plant with no tertiary filters, final effluent TSS is rising. Operators see floc crossing the secondary clarifier weirs. Which observations are most useful for diagnosing the carryover?
 
-- **A.** The influent flow meter calibration
-- **B.** The secondary clarifier solids separation
-- **C.** The headworks bar screen only
-- **D.** The chlorine contact basin baffling
+- **A.** Digester gas production and dewatered cake moisture
+- **B.** Sludge blanket depth and mixed liquor settleability
+- **C.** Influent screen head loss and grit classifier speed
+- **D.** Chlorine contact time and final disinfectant residual
 
-**Answer: B. The secondary clarifier solids separation**
+**Answer: B. Sludge blanket depth and mixed liquor settleability**
 
-Rising effluent solids with steady influent points first to the final clarifier, where solids separation determines effluent quality.
+A high blanket leaves less clear water below the weirs. A settling test helps distinguish poor floc settling from other causes such as excessive solids inventory or hydraulic loading.
 
 ### 298: Monitoring, process control and SPDES (medium)
 
@@ -3919,42 +3919,42 @@ Analyzing duplicates checks the repeatability, or precision, of the laboratory m
 
 ### 302: Monitoring, process control and SPDES (hard)
 
-A plant's monthly average effluent ammonia trends upward over several months. Which operating factor should the operator evaluate?
+As winter approaches, effluent ammonia rises and nitrate production falls. Influent nitrogen load, aeration basin pH and dissolved oxygen remain stable. Which comparison most directly tests whether nitrifiers are being lost?
 
-- **A.** Whether the chlorine dose is too high
-- **B.** Whether the weir loading rate is too low
-- **C.** Whether sludge age is adequate for nitrification
-- **D.** Whether the grit chamber air is too low
+- **A.** Current return sludge flow versus peak influent flow in summer
+- **B.** Actual grit removal versus the seasonal change in raw solids
+- **C.** Actual solids retention time versus that needed in colder water
+- **D.** Chlorine contact time versus the average daily discharge rate
 
-**Answer: C. Whether sludge age is adequate for nitrification**
+**Answer: C. Actual solids retention time versus that needed in colder water**
 
-A gradual rise in effluent ammonia suggests weakening nitrification, so the operator should evaluate whether sludge age supports nitrifiers.
+Nitrifiers grow more slowly in colder water. A solids retention time that kept them in the process in summer may be too short in winter, even when oxygen and pH remain adequate.
 
 ### 303: Monitoring, process control and SPDES (medium)
 
-What is the main reason SPDES monitoring frequencies vary by parameter?
+A SPDES permit lists daily monitoring for one parameter and weekly monitoring for another at the same outfall. What establishes the minimum sampling frequency for each parameter?
 
-- **A.** The numeric value of the limit sets the sampling interval
-- **B.** Risk and variability differ among parameters
-- **C.** Frequency depends only on the plant budget
-- **D.** All parameters change at the same rate
+- **A.** The number of sampling days in the last reporting period
+- **B.** The applicable monitoring requirements in the permit
+- **C.** The frequency used at another outfall of similar size
+- **D.** The frequency assigned to the parameter with the lowest limit
 
-**Answer: B. Risk and variability differ among parameters**
+**Answer: B. The applicable monitoring requirements in the permit**
 
-Permits set monitoring frequency based on how variable and how significant each parameter is for protecting the receiving water.
+Check each parameter, outfall and applicable permit condition. The reporting interval and the minimum number of samples to collect are separate requirements.
 
 ### 304: Laboratory (easy)
 
-What does the biochemical oxygen demand test measure?
+What does a standard five-day biochemical oxygen demand (BOD5) test measure?
 
-- **A.** The oxygen equivalent of material oxidized by a chemical reagent
-- **B.** The chlorine residual after contact
-- **C.** The pH of the wastewater sample
-- **D.** The oxygen used by organisms degrading organic matter
+- **A.** Dissolved oxygen remaining after five days
+- **B.** Oxygen needed for complete chemical oxidation
+- **C.** Total organic carbon present before incubation
+- **D.** Oxygen used by biological activity during the test
 
-**Answer: D. The oxygen used by organisms degrading organic matter**
+**Answer: D. Oxygen used by biological activity during the test**
 
-The BOD test measures oxygen consumed by microorganisms as they break down biodegradable organic matter over an incubation period.
+BOD5 measures oxygen consumption over five days under defined conditions. It can include oxygen used by nitrification. The CBOD5 test suppresses that contribution.
 
 ### 305: Laboratory (easy)
 
@@ -3971,29 +3971,29 @@ The TSS test measures the mass of suspended particles captured on a filter and d
 
 ### 306: Laboratory (medium)
 
-Why is the standard BOD test incubated for five days?
+Why can a valid five-day BOD result be lower than the ultimate biochemical oxygen demand of the same sample?
 
-- **A.** Five days removes all suspended solids
-- **B.** It is the defined period for the standard BOD measurement
-- **C.** Five days disinfects the sample fully
-- **D.** Five days allows complete oxidation of all biodegradable matter
+- **A.** The five-day test measures dissolved oxygen at the start
+- **B.** Some material breaks down beyond the five-day period
+- **C.** Ultimate demand excludes slowly degradable material
+- **D.** The five-day test measures chemical oxidation by a reagent
 
-**Answer: B. It is the defined period for the standard BOD measurement**
+**Answer: B. Some material breaks down beyond the five-day period**
 
-The standard BOD test uses a defined five-day incubation at a set temperature, giving a consistent, comparable measure.
+The standard interval makes results comparable. Slowly biodegradable material may still exert oxygen demand after day five, so BOD5 need not represent the full demand.
 
 ### 307: Laboratory (easy)
 
-What does dissolved oxygen in a sample indicate about aeration?
+What does a dissolved oxygen probe reading in an aeration basin directly indicate?
 
-- **A.** The chlorine residual in the effluent
-- **B.** The pH of the mixed liquor
-- **C.** Whether enough oxygen is present for aerobic treatment
-- **D.** The exact airflow rate delivered by the aeration blowers
+- **A.** Oxygen delivered by the blowers in one day
+- **B.** Oxygen that the wastewater will use in five days
+- **C.** Oxygen dissolved at that location and time
+- **D.** The average oxygen level throughout the basin
 
-**Answer: C. Whether enough oxygen is present for aerobic treatment**
+**Answer: C. Oxygen dissolved at that location and time**
 
-Dissolved oxygen shows how much oxygen is available to support aerobic organisms, guiding aeration control decisions.
+Dissolved oxygen is a local concentration, typically reported in mg/L. Mixing and oxygen demand vary, so a single reading may miss low-oxygen areas elsewhere.
 
 ### 308: Laboratory (medium)
 
@@ -4023,16 +4023,16 @@ A settleometer test observes how mixed liquor settles over time, helping evaluat
 
 ### 310: Laboratory (medium)
 
-What does the sludge volume index relate?
+What does a conventional 30-minute sludge volume index (SVI) of 120 mL/g mean?
 
-- **A.** Chlorine dose to the contact time
-- **B.** Grit mass to the surface area
-- **C.** Settled sludge volume to the suspended solids mass
-- **D.** Settled sludge volume to the total volume of the sample
+- **A.** Each liter of mixed liquor contains 120 mg of suspended solids before settling
+- **B.** Each gram of settled sludge contains 120 mg of volatile solids
+- **C.** Each gram of mixed liquor suspended solids occupies 120 mL after settling
+- **D.** Each liter of mixed liquor releases 120 mL of clear water during settling
 
-**Answer: C. Settled sludge volume to the suspended solids mass**
+**Answer: C. Each gram of mixed liquor suspended solids occupies 120 mL after settling**
 
-The sludge volume index relates the 30-minute settled volume to the MLSS concentration, indicating settleability.
+Divide the 30-minute settled volume in mL/L by the mixed liquor suspended solids concentration in g/L. The result normalizes settled volume to the mass of solids tested.
 
 ### 311: Laboratory (easy)
 
@@ -4075,16 +4075,16 @@ A quality control program with checks, duplicates, and standards keeps results a
 
 ### 314: Laboratory (hard)
 
-A BOD result comes back unexpectedly low for a strong wastewater. Which error could cause this?
+A strong wastewater that requires seeding gives unexpectedly low BOD5. The dilution-water blank passes and the incubation temperature is correct. Seed controls containing no wastewater also show unusually little oxygen uptake. What should be investigated first?
 
-- **A.** An overdose of chlorine in the effluent
-- **B.** Insufficient seed organisms in the test
-- **C.** A sample that was too fresh
-- **D.** Too much dilution water oxygen
+- **A.** Loss of settleable solids from the wastewater during collection
+- **B.** Low biological activity in the seed used for the batch
+- **C.** An unusually low organic load in the wastewater sample
+- **D.** A toxic constituent confined to the wastewater sample
 
-**Answer: B. Insufficient seed organisms in the test**
+**Answer: B. Low biological activity in the seed used for the batch**
 
-If the test lacks enough viable seed organisms, little oxygen is consumed and the BOD reads low for a strong sample.
+Poor uptake in controls that contain seed but no wastewater points to a shared seed problem. A sample-specific inhibitor would not explain those controls. Resolve the quality-control failure before accepting results.
 
 ### 315: Laboratory (easy)
 
@@ -4114,81 +4114,81 @@ Total solids include all residue remaining after evaporation, combining both sus
 
 ### 317: Laboratory (medium)
 
-What does the volatile suspended solids test estimate in mixed liquor?
+Why is mixed liquor volatile suspended solids (MLVSS) an estimate rather than an exact measure of living biomass?
 
-- **A.** The chlorine demand of the sample
-- **B.** The dissolved oxygen in the sample
-- **C.** The organic, largely biological fraction of the solids
-- **D.** The inorganic solids left in the crucible after ignition
+- **A.** The test excludes organic material held in the floc
+- **B.** The residue after ignition consists of living organisms
+- **C.** Nonliving organic solids also lose mass on ignition
+- **D.** Dissolved oxygen adds weight to the suspended residue
 
-**Answer: C. The organic, largely biological fraction of the solids**
+**Answer: C. Nonliving organic solids also lose mass on ignition**
 
-Volatile suspended solids approximate the organic fraction of the solids, often used as an index of active biomass.
+MLVSS measures the mass lost when dried suspended solids are ignited under specified conditions. That loss includes nonliving material as well as microorganisms.
 
 ### 318: Laboratory (medium)
 
-A laboratory's duplicate BOD results differ widely from each other. What does this most likely indicate?
+Two portions of the same well-mixed sample give widely different BOD5 results in the same laboratory. What quality concern does this raise most directly?
 
-- **A.** A need to raise the reported value
-- **B.** A perfectly accurate measurement
-- **C.** A reason to skip calibration
-- **D.** A precision problem in the test procedure
+- **A.** A change in influent strength during the day
+- **B.** A consistent positive bias in both results
+- **C.** An improvement in sample preservation
+- **D.** Poor precision between replicate tests
 
-**Answer: D. A precision problem in the test procedure**
+**Answer: D. Poor precision between replicate tests**
 
-Widely differing duplicates point to poor precision, prompting review of technique, seed, dilutions, and equipment.
+Duplicate results test repeatability. Poor agreement calls for a review of mixing, aliquots, dilutions and measurements. The difference alone does not show which result is closer to the true value.
 
 ### 319: Laboratory (medium)
 
-Why is temperature control important in the BOD incubation?
+A laboratory discovers its BOD5 incubator ran several degrees below the specified temperature throughout a batch. How could this affect the result?
 
-- **A.** The test is defined at a standard incubation temperature
-- **B.** Cooler incubation disinfects the sample
-- **C.** Temperature has no effect on the organisms
-- **D.** The temperature sets the sample dilution needed for the test
+- **A.** Slower biological activity could reduce oxygen uptake
+- **B.** The higher oxygen solubility could replace the need for a final reading
+- **C.** Lower temperature could increase the oxygen demand of each compound
+- **D.** Colder water could make the test measure chemical oxygen demand
 
-**Answer: A. The test is defined at a standard incubation temperature**
+**Answer: A. Slower biological activity could reduce oxygen uptake**
 
-The BOD test specifies a standard incubation temperature, because microbial activity and thus oxygen demand depend on temperature.
+The standard five-day test uses controlled incubation at 20 °C. Colder conditions can slow biological activity. A temperature deviation requires quality-control review before results are used.
 
 ### 320: Laboratory (medium)
 
-What is the purpose of running a blank in a laboratory analysis?
+A laboratory carries reagent water through the full procedure as a method blank. What does a positive result above the acceptance limit most directly suggest?
 
-- **A.** To check recovery of a known quantity of added analyte
-- **B.** To detect contamination or interference in the method
-- **C.** To raise the sample concentration
-- **D.** To measure the plant's flow
+- **A.** Variation in the wastewater during the sampling period
+- **B.** Contamination introduced during preparation or analysis
+- **C.** Interference from solids present in the wastewater matrix
+- **D.** Loss of the target analyte from the wastewater sample
 
-**Answer: B. To detect contamination or interference in the method**
+**Answer: B. Contamination introduced during preparation or analysis**
 
-A blank reveals contamination or background interference, so the analyst can confirm results reflect the sample itself.
+The blank goes through the reagents, equipment and preparation steps without wastewater. A high result points to background contamination that could bias sample results.
 
 ### 321: Laboratory (medium)
 
-Why is the dilution technique used in the BOD test for strong samples?
+Why are several dilutions often tested when measuring BOD5 in a strong wastewater of uncertain strength?
 
-- **A.** Strong samples need no oxygen to test
-- **B.** Strong samples would deplete all the oxygen undiluted
-- **C.** Dilution increases the oxygen demand measured
-- **D.** Dilution removes the need for seed
+- **A.** To eliminate the need for seed corrections in seeded bottles
+- **B.** To obtain measurable oxygen uptake with oxygen still remaining
+- **C.** To find the bottle that exhausts oxygen earliest in the test
+- **D.** To select the bottle with the highest final dissolved oxygen
 
-**Answer: B. Strong samples would deplete all the oxygen undiluted**
+**Answer: B. To obtain measurable oxygen uptake with oxygen still remaining**
 
-Strong wastewater can consume all available oxygen, so dilutions keep some oxygen remaining for a valid BOD measurement.
+A bottle that runs out of oxygen cannot show how much additional demand remains. Excessive dilution can leave too little depletion to measure reliably. Suitable dilutions help meet both validity criteria.
 
 ### 322: Laboratory (medium)
 
-An operator reports a chlorine residual measured an hour after sampling. Why could this be inaccurate?
+A total residual chlorine sample subject to 40 CFR 136.3, Table II, was analyzed 60 minutes after collection. Why is that delay a problem?
 
-- **A.** The test would include chlorine already consumed by reactions
-- **B.** Residual holds steady once sampled
-- **C.** Delay raises the measured residual
-- **D.** Chlorine residual can change quickly after collection
+- **A.** The holding time is 30 minutes for samples kept in the dark
+- **B.** A one-hour delay changes the required test from total to free chlorine
+- **C.** Chilling extends the holding time to 45 minutes for this test
+- **D.** The 15-minute limit was exceeded and the residual can change
 
-**Answer: D. Chlorine residual can change quickly after collection**
+**Answer: D. The 15-minute limit was exceeded and the residual can change**
 
-Chlorine residual is unstable and can dissipate quickly, so it should be measured immediately rather than after a delay.
+Table II requires analysis of total residual chlorine within 15 minutes. Residual can change quickly after collection, so an hour-old measurement may not represent the discharge.
 
 ### 323: Laboratory (easy)
 
@@ -4218,16 +4218,16 @@ Calibration standards of known value let the analyst adjust and verify the instr
 
 ### 325: Laboratory (hard)
 
-A plant laboratory's results consistently read higher than a certified outside laboratory. What is the best first step?
+Across several split samples the plant laboratory reports higher TSS than an outside laboratory. Which check would best help identify a systematic difference?
 
-- **A.** Review calibration and technique for a bias
-- **B.** Raise the plant's permit limits
-- **C.** Lower all reported values to match
-- **D.** Compare the results with last year's seasonal average
+- **A.** Review mixing, sample splitting and both laboratories’ methods and controls
+- **B.** Use each laboratory’s monthly average to determine which samples settled
+- **C.** Use the midpoint of each pair to establish the true TSS for each sample
+- **D.** Compare the highest plant value with the lowest outside laboratory value
 
-**Answer: A. Review calibration and technique for a bias**
+**Answer: A. Review mixing, sample splitting and both laboratories’ methods and controls**
 
-A consistent high bias versus a certified lab suggests a calibration or procedural issue to review before trusting the plant results.
+Solids can settle during splitting, and methods or equipment can introduce bias. Check comparable portions, handling and quality controls before attributing the difference to either laboratory.
 
 ### 326: Safety (easy)
 
@@ -4244,16 +4244,16 @@ Confined spaces can accumulate toxic or oxygen-deficient atmospheres, making ent
 
 ### 327: Safety (medium)
 
-What should be done before entering a permit-required confined space?
+Under a permit-required confined-space entry program, what must the entry supervisor verify before authorizing a wet-well entry?
 
-- **A.** Seal the space and wait one hour
-- **B.** Test the atmosphere and follow entry procedures
-- **C.** Remove the ventilation equipment first
-- **D.** Enter quickly before any gas builds up
+- **A.** The most recent maintenance log shows normal pump operation
+- **B.** Required tests are complete and entry controls are in place
+- **C.** The station has a current inspection record for electrical equipment
+- **D.** The crew has completed a similar entry at this station before
 
-**Answer: B. Test the atmosphere and follow entry procedures**
+**Answer: B. Required tests are complete and entry controls are in place**
 
-Atmospheric testing and an entry permit with controls protect workers from hazardous confined-space conditions before entry.
+Before signing the permit, the supervisor verifies that required tests were performed and specified procedures and equipment are in place. Rescue services must also be available and the means to summon them operable.
 
 ### 328: Safety (medium)
 
@@ -4270,29 +4270,29 @@ Hydrogen sulfide is toxic and at higher concentrations can quickly fatigue the s
 
 ### 329: Safety (medium)
 
-Why is methane a hazard in digesters and wet wells?
+Which reading on a properly selected and calibrated gas monitor is intended to warn of a combustible methane atmosphere?
 
-- **A.** It is heavier than water
-- **B.** It is a strong disinfectant
-- **C.** It is flammable and can form explosive mixtures
-- **D.** It reacts with water to produce hydrogen sulfide
+- **A.** Hydrogen sulfide in parts per million
+- **B.** Percent oxygen by volume
+- **C.** Percent of the lower explosive limit
+- **D.** Carbon monoxide in parts per million
 
-**Answer: C. It is flammable and can form explosive mixtures**
+**Answer: C. Percent of the lower explosive limit**
 
-Methane is flammable and can create explosive mixtures with air, so ignition sources and gas buildup must be controlled.
+A combustible-gas channel suitable for methane reports how close the atmosphere is to the lower explosive limit. Oxygen and toxic-gas readings address different hazards.
 
 ### 330: Safety (medium)
 
-What is the purpose of lockout-tagout procedures?
+What hazard is an equipment lockout/tagout program designed to control during maintenance?
 
-- **A.** To record how long each machine is out of service for repairs
-- **B.** To prevent equipment from energizing during maintenance
-- **C.** To replace confined-space testing
-- **D.** To increase the plant's flow capacity
+- **A.** Excessive equipment vibration during normal operation
+- **B.** Unexpected startup or release of hazardous energy
+- **C.** A loss of instrument accuracy during routine calibration
+- **D.** A decline in pump discharge pressure during peak flow
 
-**Answer: B. To prevent equipment from energizing during maintenance**
+**Answer: B. Unexpected startup or release of hazardous energy**
 
-Lockout-tagout isolates and secures energy sources so equipment cannot start unexpectedly while workers service it.
+A stopped machine may still have electrical, hydraulic, pneumatic or mechanical energy. The energy-control procedure addresses isolation, stored energy and verification before work begins.
 
 ### 331: Safety (medium)
 
@@ -4322,16 +4322,16 @@ Ventilation helps remove hazardous gases and restore safe oxygen levels, support
 
 ### 333: Safety (medium)
 
-What does an oxygen-deficient atmosphere mean for a worker?
+Under the federal OSHA permit-space standard, an atmosphere is oxygen deficient when oxygen by volume is below which value?
 
-- **A.** There is excess oxygen that is harmless
-- **B.** There is too little oxygen to breathe safely
-- **C.** The air has normal oxygen content
-- **D.** The space is free of all hazards
+- **A.** 20.9 percent
+- **B.** 19.5 percent
+- **C.** 18.0 percent
+- **D.** 23.5 percent
 
-**Answer: B. There is too little oxygen to breathe safely**
+**Answer: B. 19.5 percent**
 
-An oxygen-deficient atmosphere lacks the oxygen needed to breathe safely and can cause rapid incapacitation.
+The threshold is below 19.5 percent oxygen by volume. A normal oxygen reading does not rule out combustible or toxic gases or other permit-space hazards.
 
 ### 334: Safety (easy)
 
@@ -4348,16 +4348,16 @@ Safety data sheets describe chemical hazards, handling, and emergency measures s
 
 ### 335: Safety (medium)
 
-A chlorine leak is suspected in an enclosed feed room. What is the appropriate first response?
+A chlorine gas alarm sounds in an enclosed feed room. An operator outside the room is not assigned to leak response. Which action is the immediate priority?
 
-- **A.** Keep clear, warn others, and follow the emergency plan
-- **B.** Ignore it if the odor seems faint
-- **C.** Check the previous shift's chlorine usage records for discrepancies
-- **D.** Increase ventilation and remain inside
+- **A.** Stay clear, warn others and activate the emergency plan
+- **B.** Check when the fixed gas detector was last calibrated
+- **C.** Review recent chemical deliveries and feed-rate trends
+- **D.** Reconcile the chlorine inventory against the usage log
 
-**Answer: A. Keep clear, warn others, and follow the emergency plan**
+**Answer: A. Stay clear, warn others and activate the emergency plan**
 
-The safe response is to stay clear, alert others, and follow the facility's chlorine emergency plan rather than entering unprotected.
+A chlorine alarm calls for protective action and prompt notification from a safe location under the site emergency plan. Investigation belongs to designated, trained and equipped responders.
 
 ### 336: Safety (easy)
 
@@ -4387,29 +4387,29 @@ Machine guards keep hands and clothing away from rotating or moving parts, preve
 
 ### 338: Safety (medium)
 
-Why are gas detection instruments used for confined-space work?
+Why may atmospheric monitoring be needed during a wet-well entry even after acceptable pre-entry readings?
 
-- **A.** To measure the wastewater flow rate
-- **B.** To measure oxygen and hazardous gases before and during entry
-- **C.** To predict the time until the air supply in a respirator runs out
-- **D.** To increase the ventilation airflow
+- **A.** The pre-entry test measures the previous day’s gas exposure
+- **B.** Incoming flow can introduce new atmospheric hazards
+- **C.** The monitor determines whether the entry permit is signed
+- **D.** The same device measures the liquid level in the wet well
 
-**Answer: B. To measure oxygen and hazardous gases before and during entry**
+**Answer: B. Incoming flow can introduce new atmospheric hazards**
 
-Gas detectors confirm oxygen levels and the absence of toxic or flammable gases before and during confined-space entry.
+Flow and ventilation can change while people are inside. Testing or monitoring as required by the entry program verifies conditions for the hazards measured by the instruments.
 
 ### 339: Safety (medium)
 
-Why should an operator avoid working alone in a hazardous area?
+During a permit-required wet-well entry, why must the attendant maintain communication with entrants?
 
-- **A.** An attendant can summon help if something goes wrong
-- **B.** Working alone speeds up the task
-- **C.** A second worker reduces the required level of protection
-- **D.** Help is unnecessary in hazardous areas
+- **A.** To assess their condition and alert them to evacuate
+- **B.** To track the number of tools used during maintenance
+- **C.** To determine how much wastewater enters the station
+- **D.** To record the duration of each pump operating cycle
 
-**Answer: A. An attendant can summon help if something goes wrong**
+**Answer: A. To assess their condition and alert them to evacuate**
 
-A standby attendant can call for or provide help in an emergency, a key protection for hazardous or confined-space work.
+The attendant stays outside, monitors conditions and communicates with entrants. If conditions become unsafe, the attendant orders evacuation and summons rescue services as required.
 
 ### 340: Safety (medium)
 
@@ -4426,29 +4426,29 @@ Wet conditions increase the risk and severity of electric shock, so electrical s
 
 ### 341: Safety (medium)
 
-Why is immunization and good hygiene emphasized for wastewater workers?
+Why do wastewater worker health programs emphasize hand hygiene and recommended immunizations?
 
-- **A.** Hygiene affects only the effluent quality
-- **B.** Wastewater can carry disease-causing organisms
-- **C.** Immunization raises the plant capacity
-- **D.** Wastewater is free of any pathogens
+- **A.** They increase a worker’s tolerance to low oxygen levels
+- **B.** They address exposure to infectious agents in wastewater
+- **C.** They reduce the risk of skin burns from corrosive chemicals
+- **D.** They reduce the concentration of airborne toxic gases
 
-**Answer: B. Wastewater can carry disease-causing organisms**
+**Answer: B. They address exposure to infectious agents in wastewater**
 
-Wastewater contains pathogens, so hygiene practices and appropriate immunizations help protect workers from infection.
+Hand hygiene reduces transfer of contaminants to the mouth or face. Occupational health advice on immunization addresses specific infections. These measures complement protective equipment and exposure controls.
 
 ### 342: Safety (hard)
 
-A worker is overcome inside a wet well. What should a trained attendant do first?
+An entrant collapses inside a permit-required wet well. The attendant is outside and no relief attendant is present. What is the immediate priority?
 
-- **A.** Ventilate the space and then forget it
-- **B.** Review the entry log to establish how long the worker has been inside
-- **C.** Call for help and use rescue procedures without entering unprotected
-- **D.** Wait quietly for the worker to recover
+- **A.** Review the original permit readings against current conditions
+- **B.** Determine the exact cause of collapse from the monitor log
+- **C.** Summon rescue services from outside under the rescue plan
+- **D.** Confirm the entrant’s medical history with a supervisor
 
-**Answer: C. Call for help and use rescue procedures without entering unprotected**
+**Answer: C. Summon rescue services from outside under the rescue plan**
 
-Would-be rescuers who enter unprotected often become victims too, so the attendant should summon trained rescue and follow procedures.
+The attendant must summon rescue as soon as an entrant may need help. Stay outside and perform non-entry rescue as specified by the employer’s procedure. Do not delay the alarm for a diagnosis or attempt an unauthorized entry.
 
 ### 343: Safety (medium)
 
@@ -4478,29 +4478,29 @@ Eyewash and shower stations let a worker quickly flush chemicals from the eyes o
 
 ### 345: Safety (medium)
 
-Why should ignition sources be controlled around digesters?
+Why can a maintenance spark near a digester gas leak cause an explosion even if the digester normally operates without oxygen?
 
-- **A.** Digester gas is flammable and can ignite
-- **B.** Digester gas prevents any combustion
-- **C.** Sparks release chlorine from digester sludge
-- **D.** Digester gas is an inert, safe gas
+- **A.** Escaping methane can mix with air in the flammable range
+- **B.** Methane becomes flammable by displacing the surrounding oxygen
+- **C.** Moisture in the escaping gas supplies fuel for combustion
+- **D.** Carbon dioxide becomes combustible when it mixes with air
 
-**Answer: A. Digester gas is flammable and can ignite**
+**Answer: A. Escaping methane can mix with air in the flammable range**
 
-Because digester gas is largely flammable methane, controlling ignition sources prevents fires and explosions.
+The hazard can develop outside the digester where escaping methane mixes with air. The absence of oxygen inside the vessel does not remove the need for ignition controls around gas equipment.
 
 ### 346: Safety (medium)
 
-A pump must be serviced on a live electrical circuit area. What is the correct safety step first?
+An authorized worker has shut down a pump, locked out its electrical and hydraulic energy sources and controlled stored energy under the plant procedure. What must happen before servicing starts?
 
-- **A.** Remove the machine guard for access
-- **B.** Service it quickly while energized
-- **C.** Record the pump's running hours in the service log
-- **D.** Apply lockout-tagout to isolate the energy
+- **A.** Confirm that the spare pump has the same rated capacity
+- **B.** Record the operating hours since the last overhaul
+- **C.** Compare the shutdown time with the maintenance estimate
+- **D.** Verify that isolation and de-energization are effective
 
-**Answer: D. Apply lockout-tagout to isolate the energy**
+**Answer: D. Verify that isolation and de-energization are effective**
 
-Isolating the energy source with lockout-tagout before service prevents unexpected startup and electrical injury.
+Applying a lock does not itself prove that equipment is isolated. The authorized employee verifies isolation and de-energization before work and addresses any potential for stored energy to reaccumulate.
 
 ### 347: Safety (medium)
 
@@ -4530,42 +4530,42 @@ Clear labeling tells workers what a container holds and its hazards, supporting 
 
 ### 349: Safety (medium)
 
-Why is a traffic or barricade plan used for work near open tanks or roadways?
+A maintenance crew must work beside an access road used by sludge trucks. Which hazard is a temporary traffic control plan designed to reduce most directly?
 
-- **A.** It raises the effluent quality
-- **B.** It increases the plant's treatment capacity
-- **C.** It replaces the confined-space permit
-- **D.** It protects workers from falls and vehicle hazards
+- **A.** Exposure to gases from a nearby wet well
+- **B.** A worker falling from a platform beside a process tank
+- **C.** Unexpected startup of a pump in the maintenance area
+- **D.** Workers being struck by vehicles entering the work zone
 
-**Answer: D. It protects workers from falls and vehicle hazards**
+**Answer: D. Workers being struck by vehicles entering the work zone**
 
-Barricades and traffic controls keep workers and the public away from open tanks and moving vehicles, preventing serious injury.
+Signs, barriers and controlled vehicle routes help separate workers from moving trucks. Fall protection, energy controls and atmospheric precautions address different hazards.
 
 ### 350: Safety (medium)
 
-A worker notices frayed insulation on a portable plant tool. What is the appropriate action?
+A corded portable tool has damaged insulation that could expose a worker to shock. The tool is removed from service. What must happen before it can be used again?
 
-- **A.** Keep using it carefully until the shift ends
-- **B.** Ignore it if the tool still runs
-- **C.** Remove the tool from service and report it
-- **D.** Wrap it loosely and continue working
+- **A.** The damage must be entered in the tool inventory record
+- **B.** The operator must review the equipment instruction manual
+- **C.** Necessary repairs and safety tests must be completed
+- **D.** The next scheduled inspection date must be confirmed
 
-**Answer: C. Remove the tool from service and report it**
+**Answer: C. Necessary repairs and safety tests must be completed**
 
-Damaged electrical insulation is a shock and fire hazard, so the tool should be taken out of service and reported for repair.
+A damaged electrical tool stays out of service until the required repairs and tests have made it safe. A maintenance record helps track the defect but does not establish electrical safety.
 
 ### 351: Preliminary and primary treatment calculations (medium)
 
 A bar screen sits in a channel 3.0 ft wide with a submerged depth of 2.5 ft. The open area is 60% of the submerged cross-section. At a flow of 8.0 cu ft/sec, what is the velocity through the openings?
 
-- **A.** 1.33 ft/sec
+- **A.** 1.07 ft/sec
 - **B.** 1.78 ft/sec
-- **C.** 0.89 ft/sec
-- **D.** 2.96 ft/sec
+- **C.** 0.64 ft/sec
+- **D.** 2.67 ft/sec
 
 **Answer: B. 1.78 ft/sec**
 
-Divide flow by the submerged cross-sectional area times the open fraction. Substitute the stated values: 8.0 ÷ (3.0 × 2.5 × 0.60) = 1.78 ft/sec. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Multiply channel width by water depth and the open fraction to find the open area, then divide flow by that area. Substitute the stated values: 8.0 ÷ (3.0 × 2.5 × 0.60) = 1.78 ft/sec. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 352: Preliminary and primary treatment calculations (medium)
 
@@ -4623,36 +4623,36 @@ Multiply flow by the difference in TSS concentrations and by the conversion fact
 
 A circular primary clarifier receives 2.0 MGD and has a perimeter overflow weir on a 70 ft diameter circle. What is the weir loading rate? Use 3.14 for pi and 1,000,000 gal per MG.
 
-- **A.** 5,000 gpd/ft
+- **A.** 4,549 gpd/ft
 - **B.** 14,286 gpd/ft
 - **C.** 9,099 gpd/ft
-- **D.** 31,400 gpd/ft
+- **D.** 18,198 gpd/ft
 
 **Answer: C. 9,099 gpd/ft**
 
-Convert flow to gallons per day and divide by pi times the weir diameter. Substitute the stated values: 2.0 × 1000000 ÷ (3.14 × 70) = 9,099 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Find the weir length by multiplying pi by the diameter, then divide the daily flow in gallons by that length. Substitute the stated values: 2.0 × 1000000 ÷ (3.14 × 70) = 9,099 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 357: Preliminary and primary treatment calculations (hard)
 
-A pump moves screened wastewater at 500 gpm against 50 ft of total dynamic head at 70% pump efficiency. What brake horsepower is needed at the shaft? Use 3,960 as the water horsepower constant.
+A pump moves screened wastewater at 500 gpm against 50 ft of total dynamic head at 70% pump efficiency. What brake horsepower is needed at the shaft? Assume a specific gravity of 1.00 and use 3,960 as the water horsepower constant.
 
 - **A.** 6.31 hp
-- **B.** 7.14 hp
+- **B.** 4.42 hp
 - **C.** 9.02 hp
 - **D.** 12.63 hp
 
 **Answer: C. 9.02 hp**
 
-Multiply flow by head and divide by the horsepower constant times the decimal efficiency. Substitute the stated values: 500 × 50 ÷ (3960 × 0.70) = 9.02 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Multiply flow by head and specific gravity, then divide by the product of the horsepower constant and pump efficiency as a decimal. Substitute the stated values: 500 × 50 × 1.00 ÷ (3960 × 0.70) = 9.02 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 358: Preliminary and primary treatment calculations (hard)
 
-A primary clarifier produces 3,200 lb of dry solids per day. The withdrawn sludge is 3.5% dry solids and weighs 8.60 lb/gal. What wet sludge volume is withdrawn per day?
+A primary clarifier produces 3,200 lb of dry solids per day. The withdrawn sludge is 3.5% dry solids by weight and weighs 8.60 lb/gal. What wet sludge volume is withdrawn per day?
 
 - **A.** 10,631 gal/day
-- **B.** 375 gal/day
-- **C.** 360 gal/day
-- **D.** 12,000 gal/day
+- **B.** 106 gal/day
+- **C.** 372 gal/day
+- **D.** 91,429 gal/day
 
 **Answer: A. 10,631 gal/day**
 
@@ -4673,16 +4673,16 @@ Compute the clarifier volume in million gallons, divide by flow in MGD, and mult
 
 ### 360: Preliminary and primary treatment calculations (medium)
 
-Paired samples show a primary clarifier reducing TSS from 210 mg/L to 18 mg/L. What percentage reduction in TSS concentration does this represent?
+A primary clarifier receives wastewater at 210 mg/L TSS and discharges clarified water at 90 mg/L TSS. What percentage reduction in TSS concentration does this represent?
 
-- **A.** 85.7 percent
-- **B.** 8.6 percent
-- **C.** 114.3 percent
-- **D.** 91.4 percent
+- **A.** 28.6 percent
+- **B.** 42.9 percent
+- **C.** 70.0 percent
+- **D.** 57.1 percent
 
-**Answer: D. 91.4 percent**
+**Answer: D. 57.1 percent**
 
-Divide the decrease in TSS by the influent TSS and multiply by one hundred. Substitute the stated values: (210-18) ÷ 210 × 100 = 91.4 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Divide the decrease in TSS by the influent TSS and multiply by one hundred. Substitute the stated values: (210-90) ÷ 210 × 100 = 57.1 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 361: Preliminary and primary treatment calculations (medium)
 
@@ -4764,16 +4764,16 @@ Convert flow to gallons per day and divide by the weir length. Substitute the st
 
 ### 367: Preliminary and primary treatment calculations (medium)
 
-A grit chamber 50 ft long, 3 ft wide, holds 2 ft of water and carries 6 cu ft/sec. What is the theoretical detention time?
+A rectangular grit chamber is 50 ft long and 3 ft wide with 2 ft of water depth. What flow gives a theoretical detention time of 50 seconds?
 
-- **A.** 100.0 sec
-- **B.** 50.0 sec
-- **C.** 25.0 sec
-- **D.** 33.3 sec
+- **A.** 3.0 cu ft/sec
+- **B.** 6.0 cu ft/sec
+- **C.** 2.0 cu ft/sec
+- **D.** 12.0 cu ft/sec
 
-**Answer: B. 50.0 sec**
+**Answer: B. 6.0 cu ft/sec**
 
-Divide the chamber water volume by the flow rate. Substitute the stated values: 50 × 3 × 2 ÷ 6 = 50.0 sec. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Divide the chamber water volume by the detention time in seconds. Substitute the stated values: 50 × 3 × 2 ÷ 50 = 6.0 cu ft/sec. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 368: Preliminary and primary treatment calculations (medium)
 
@@ -4803,16 +4803,16 @@ Multiply the sludge volume by the weight per gallon and the solids fraction. Sub
 
 ### 370: Preliminary and primary treatment calculations (medium)
 
-A primary clarifier reduces BOD from 320 mg/L to 192 mg/L at equal flow. What percentage of the BOD is removed?
+A primary clarifier removes 40% of the incoming BOD at equal influent and effluent flows. If influent BOD is 320 mg/L, what is the effluent BOD?
 
-- **A.** 37.5 percent
-- **B.** 40.0 percent
-- **C.** 20.0 percent
-- **D.** 60.0 percent
+- **A.** 224 mg/L
+- **B.** 192 mg/L
+- **C.** 280 mg/L
+- **D.** 128 mg/L
 
-**Answer: B. 40.0 percent**
+**Answer: B. 192 mg/L**
 
-Subtract the effluent value from the influent value, divide by the influent value, and multiply by one hundred. Substitute the stated values: (320-192) ÷ 320 × 100 = 40.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the influent concentration by the fraction remaining after removal. Substitute the stated values: 320 × (1-0.40) = 192 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 371: Activated sludge calculations (medium)
 
@@ -4832,8 +4832,8 @@ Multiply flow by BOD concentration and the conversion factor. Substitute the sta
 An aeration basin holds 0.90 MG at 3,000 mg/L MLSS, with MLVSS at 72% of MLSS. How many pounds of MLVSS are under aeration? Use 8.34 as the conversion factor.
 
 - **A.** 22,518 lb
-- **B.** 31,200 lb
-- **C.** 16,200 lb
+- **B.** 1,944 lb
+- **C.** 6,305 lb
 - **D.** 16,213 lb
 
 **Answer: D. 16,213 lb**
@@ -4844,7 +4844,7 @@ Multiply basin volume by MLSS, the volatile fraction, and the conversion factor.
 
 A 1.0 MG aeration basin receives 3.0 MGD at 160 mg/L BOD. MLSS is 3,000 mg/L and MLVSS is 2,250 mg/L. What is the F/M ratio? Use 8.34 for both conversions.
 
-- **A.** 0.150 lb BOD per day per lb MLVSS
+- **A.** 0.160 lb BOD per day per lb MLVSS
 - **B.** 0.320 lb BOD per day per lb MLVSS
 - **C.** 0.213 lb BOD per day per lb MLVSS
 - **D.** 0.071 lb BOD per day per lb MLVSS
@@ -4864,7 +4864,7 @@ A mixed liquor sample settles to 280 mL/L in 30 minutes at an MLSS of 2,800 mg/L
 
 **Answer: A. 100 mL/g**
 
-Multiply the settled volume by one thousand and divide by the MLSS concentration. Substitute the stated values: 280 × 1000 ÷ 2800 = 100 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Convert MLSS to grams per liter and divide the 30-minute settled volume in mL/L by that concentration. Substitute the stated values: 280 ÷ (2800 ÷ 1000) = 100 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 375: Activated sludge calculations (medium)
 
@@ -4894,7 +4894,7 @@ Subtract the effluent value from the influent value, divide by the influent valu
 
 ### 377: Activated sludge calculations (hard)
 
-Mixed liquor at 3,000 mg/L MLSS enters a clarifier with return sludge at 9,000 mg/L. Forward flow is 4.0 MGD. At steady state, assume negligible wasting and effluent solids. What return sludge flow balances the clarifier solids?
+A secondary clarifier receives mixed liquor at 3,000 mg/L MLSS and returns sludge at 9,000 mg/L TSS. Forward flow is 4.0 MGD. At steady state, assume negligible wasting and effluent solids. What return sludge flow balances the clarifier solids?
 
 - **A.** 1.33 MGD
 - **B.** 2.00 MGD
@@ -4903,16 +4903,16 @@ Mixed liquor at 3,000 mg/L MLSS enters a clarifier with return sludge at 9,000 m
 
 **Answer: B. 2.00 MGD**
 
-Multiply forward flow by MLSS and divide by the difference between return and mixed liquor concentration. Substitute the stated values: 4.0 × 3000 ÷ (9000-3000) = 2.00 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+The feed includes the return flow. Multiply forward flow by MLSS and divide by the difference between return sludge and mixed liquor concentrations. Substitute the stated values: 4.0 × 3000 ÷ (9000-3000) = 2.00 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 378: Activated sludge calculations (hard)
 
-The SRT solids inventory is 24,000 lb with a target SRT of 10 days. Effluent is 2.0 MGD at 12 mg/L TSS and waste sludge is 8,000 mg/L. What average waste flow is needed? Use 8.34 and 1,000,000 gal per MG.
+An activated sludge system holds 24,000 lb of suspended solids. The target solids retention time is 10 days. Effluent is 2.0 MGD at 12 mg/L TSS, and waste sludge contains 8,000 mg/L TSS. Assuming these are the only solids losses, what daily waste flow is needed? Use 8.34 and 1,000,000 gal per MG.
 
 - **A.** 32,971 gpd
-- **B.** 37,500 gpd
-- **C.** 40,500 gpd
-- **D.** 30,000 gpd
+- **B.** 35,971 gpd
+- **C.** 38,971 gpd
+- **D.** 3,000 gpd
 
 **Answer: A. 32,971 gpd**
 
@@ -4922,10 +4922,10 @@ Divide inventory by target SRT, subtract the daily effluent solids loss, and con
 
 A secondary clarifier has 7,000 sq ft of surface area. Forward flow is 3.0 MGD, return sludge is 1.5 MGD, and the feed is 3,000 mg/L MLSS. What is the solids loading rate? Use 8.34 as the conversion factor.
 
-- **A.** 1.80 lb/sq ft/day
-- **B.** 10.73 lb/sq ft/day
+- **A.** 1.93 lb/sq ft/day
+- **B.** 10.72 lb/sq ft/day
 - **C.** 16.08 lb/sq ft/day
-- **D.** 5.00 lb/sq ft/day
+- **D.** 5.36 lb/sq ft/day
 
 **Answer: C. 16.08 lb/sq ft/day**
 
@@ -4933,7 +4933,7 @@ Multiply combined feed flow by MLSS and the conversion factor, then divide by th
 
 ### 380: Activated sludge calculations (medium)
 
-A return activated sludge pump delivers 800 gpm against 30 ft of total dynamic head at 70% efficiency. What shaft horsepower is required? Use 3,960 as the constant.
+A return activated sludge pump delivers 800 gpm against 30 ft of total dynamic head at 70% pump efficiency. What shaft horsepower is required? Assume a specific gravity of 1.00 and use 3,960 as the water horsepower constant.
 
 - **A.** 4.24 hp
 - **B.** 5.77 hp
@@ -4942,7 +4942,7 @@ A return activated sludge pump delivers 800 gpm against 30 ft of total dynamic h
 
 **Answer: D. 8.66 hp**
 
-Multiply flow by head and divide by the constant times the decimal efficiency. Substitute the stated values: 800 × 30 ÷ (3960 × 0.70) = 8.66 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Multiply flow by head and specific gravity, then divide by the product of the horsepower constant and pump efficiency as a decimal. Substitute the stated values: 800 × 30 × 1.00 ÷ (3960 × 0.70) = 8.66 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 381: Activated sludge calculations (medium)
 
@@ -4985,7 +4985,7 @@ Convert daily pumped volume to million gallons, then multiply by concentration a
 
 ### 384: Activated sludge calculations (hard)
 
-At 3.5 MGD, a process removes 140 mg/L of BOD and oxidizes ammonia-N from 28 to 3 mg/L. Estimate the oxygen demand using 1.10 lb O2 per lb BOD, 4.57 lb O2 per lb N, and 8.34.
+At 3.5 MGD, a process removes 140 mg/L of carbonaceous BOD and oxidizes ammonia nitrogen from 28 to 3 mg/L as N. Estimate the combined oxygen demand using 1.10 lb O2 per lb of carbonaceous BOD removed, 4.57 lb O2 per lb of N oxidized, and 8.34.
 
 - **A.** 7,830 lb O2/day
 - **B.** 3,335 lb O2/day
@@ -4994,16 +4994,16 @@ At 3.5 MGD, a process removes 140 mg/L of BOD and oxidizes ammonia-N from 28 to 
 
 **Answer: A. 7,830 lb O2/day**
 
-Multiply flow by the conversion factor and the sum of the oxygen equivalents for BOD and ammonia nitrogen. Substitute the stated values: 3.5 × 8.34 × (140 × 1.10+(28-3) × 4.57) = 7,830 lb O2/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Add the oxygen needed for carbonaceous BOD removal and ammonia oxidation, using the concentration change for each load. Substitute the stated values: 3.5 × 8.34 × (140 × 1.10+(28-3) × 4.57) = 7,830 lb O2/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 385: Activated sludge calculations (medium)
 
-An aeration basin receives 3.2 MGD at 150 mg/L BOD with 2,500 lb of MLVSS. What is the F/M ratio? Use 8.34 as the conversion factor.
+A high-rate aeration basin receives 3.2 MGD at 150 mg/L BOD with 2,500 lb of MLVSS. What is the F/M ratio? Use 8.34 as the conversion factor.
 
 - **A.** 0.400 lb BOD per day per lb MLVSS
 - **B.** 1.601 lb BOD per day per lb MLVSS
 - **C.** 0.801 lb BOD per day per lb MLVSS
-- **D.** 1.602 lb BOD per day per lb MLVSS
+- **D.** 0.625 lb BOD per day per lb MLVSS
 
 **Answer: B. 1.601 lb BOD per day per lb MLVSS**
 
@@ -5011,16 +5011,16 @@ Divide the applied BOD load by the MLVSS mass under aeration. Substitute the sta
 
 ### 386: Activated sludge calculations (medium)
 
-A mixed liquor sample settles to 220 mL/L in 30 minutes with MLSS of 2,500 mg/L. What is the sludge volume index?
+In a 1 L settling test, mixed liquor with 2.5 g/L MLSS occupies 220 mL after 30 minutes. What is the sludge volume index?
 
 - **A.** 110 mL/g
 - **B.** 9 mL/g
 - **C.** 88 mL/g
-- **D.** 55 mL/g
+- **D.** 550 mL/g
 
 **Answer: C. 88 mL/g**
 
-Multiply the settled volume by one thousand and divide by the MLSS concentration. Substitute the stated values: 220 × 1000 ÷ 2500 = 88 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide the settled sludge volume by the grams of suspended solids in the sample. Substitute the stated values: 220 ÷ (2.5 × 1) = 88 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 387: Activated sludge calculations (easy)
 
@@ -5037,9 +5037,9 @@ Divide the daily oxygen demand by the basin volume in million gallons. Substitut
 
 ### 388: Activated sludge calculations (hard)
 
-A plant wastes 0.050 MGD of sludge at 7,500 mg/L and loses 2.0 MGD of effluent at 15 mg/L. With a 22,000 lb inventory, what is the SRT? Use 8.34.
+An activated sludge system holds 22,000 lb of suspended solids. Its only solids losses are 0.050 MGD of waste sludge at 7,500 mg/L TSS and 2.0 MGD of effluent at 15 mg/L TSS. What is the solids retention time? Use 8.34.
 
-- **A.** 9.5 days
+- **A.** 7.0 days
 - **B.** 14.0 days
 - **C.** 5.0 days
 - **D.** 6.5 days
@@ -5050,11 +5050,11 @@ Divide the solids inventory by the sum of the daily waste and effluent solids lo
 
 ### 389: Activated sludge calculations (medium)
 
-A clarifier receives 3.6 MGD forward flow and 1.8 MGD return at 2,800 mg/L MLSS over 6,500 sq ft. What is the solids loading rate? Use 8.34.
+A secondary clarifier with 6,500 sq ft of surface area receives the combined flow of 3.6 MGD forward flow and 1.8 MGD return sludge. The mixed liquor entering the clarifier contains 2,800 mg/L MLSS. What is the solids loading rate? Use 8.34.
 
-- **A.** 3.63 lb/sq ft/day
-- **B.** 19.41 lb/sq ft/day
-- **C.** 9.70 lb/sq ft/day
+- **A.** 2.33 lb/sq ft/day
+- **B.** 12.93 lb/sq ft/day
+- **C.** 6.47 lb/sq ft/day
 - **D.** 19.40 lb/sq ft/day
 
 **Answer: D. 19.40 lb/sq ft/day**
@@ -5063,16 +5063,16 @@ Multiply combined feed flow by MLSS and the conversion factor, then divide by su
 
 ### 390: Activated sludge calculations (medium)
 
-An aeration basin receives 4.0 MGD at 170 mg/L BOD. What BOD load is applied? Use 8.34 as the conversion factor.
+A plant receives 4.0 MGD at 200 mg/L BOD. Primary treatment removes 15% of the incoming BOD. What daily BOD load reaches the aeration basin if there are no other inputs? Use 8.34.
 
-- **A.** 1,418 lb/day
-- **B.** 2,836 lb/day
+- **A.** 1,001 lb/day
+- **B.** 6,672 lb/day
 - **C.** 5,671 lb/day
-- **D.** 11,342 lb/day
+- **D.** 680 lb/day
 
 **Answer: C. 5,671 lb/day**
 
-Multiply flow by BOD concentration and the conversion factor. Substitute the stated values: 4.0 × 170 × 8.34 = 5,671 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the incoming BOD load by the fraction remaining after primary treatment. Substitute the stated values: 4.0 × 200 × 8.34 × (1-0.15) = 5,671 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 391: Activated sludge calculations (medium)
 
@@ -5091,10 +5091,10 @@ Multiply return flow by return concentration and the conversion factor. Substitu
 
 A 1.1 MG basin at 3,200 mg/L MLSS holds how many pounds of suspended solids? Use 8.34 as the conversion factor.
 
-- **A.** 36,700 lb
+- **A.** 3,520 lb
 - **B.** 29,357 lb
-- **C.** 14,681 lb
-- **D.** 29,362 lb
+- **C.** 14,678 lb
+- **D.** 26,688 lb
 
 **Answer: B. 29,357 lb**
 
@@ -5104,7 +5104,7 @@ Multiply basin volume by MLSS concentration and the conversion factor. Substitut
 
 An activated sludge process reduces BOD from 200 mg/L to 24 mg/L at equal flow. What percentage of the BOD is removed?
 
-- **A.** 100 percent
+- **A.** 76 percent
 - **B.** 88 percent
 - **C.** 12 percent
 - **D.** 44 percent
@@ -5128,16 +5128,16 @@ Divide the basin volume by the forward flow and multiply by hours per day. Subst
 
 ### 395: Activated sludge calculations (medium)
 
-A secondary clarifier 65 ft in diameter receives 2.2 MGD. What is the surface overflow rate? Use 3.14 for pi and 1,000,000 gal per MG.
+A secondary clarifier is 65 ft in diameter. Forward flow is 2.2 MGD and return sludge flow is 1.1 MGD. What is the surface overflow rate based on forward flow? Use 3.14 for pi and 1,000,000 gal per MG.
 
-- **A.** 442 gpd/sq ft
-- **B.** 331 gpd/sq ft
+- **A.** 995 gpd/sq ft
+- **B.** 332 gpd/sq ft
 - **C.** 663 gpd/sq ft
-- **D.** 1,326 gpd/sq ft
+- **D.** 166 gpd/sq ft
 
 **Answer: C. 663 gpd/sq ft**
 
-Convert flow to gallons per day and divide by the circular surface area. Substitute the stated values: 2.2 × 1000000 ÷ (3.14 ÷ 4 × 65 × 65) = 663 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Convert forward flow to gallons per day and divide by the circular surface area. Exclude the return sludge flow from this overflow calculation. Substitute the stated values: 2.2 × 1000000 ÷ (3.14 ÷ 4 × 65 × 65) = 663 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 396: Activated sludge calculations (easy)
 
@@ -5193,7 +5193,7 @@ Divide the applied BOD load by the MLVSS mass under aeration. Substitute the sta
 
 ### 400: Activated sludge calculations (medium)
 
-A clarifier feed of 6.0 MGD at 2,600 mg/L MLSS passes over 8,000 sq ft. What is the solids loading rate? Use 8.34 as the conversion factor.
+A secondary clarifier has a surface area of 8,000 sq ft. Its total feed, including recirculation, is 6.0 MGD at 2,600 mg/L MLSS. What is the solids loading rate? Use 8.34 as the conversion factor.
 
 - **A.** 8.13 lb/sq ft/day
 - **B.** 32.53 lb/sq ft/day
@@ -5219,7 +5219,7 @@ Multiply basin volume by MLSS concentration and the conversion factor. Substitut
 
 ### 402: Activated sludge calculations (medium)
 
-A step-feed basin of 1.6 MG receives 4.0 MGD. What is the detention time on forward flow? Use 24 hours per day.
+A step-feed basin of 1.6 MG receives 4.0 MGD. What is the nominal detention time based on the full basin volume and total forward flow? Use 24 hours per day.
 
 - **A.** 19.2 hr
 - **B.** 9.6 hr
@@ -5271,12 +5271,12 @@ Multiply flow by BOD and the conversion factor, then divide by the media volume 
 
 ### 406: Fixed-film: trickling filters and RBCs calculations (medium)
 
-An RBC first stage of 130,000 sq ft receives 0.80 MGD at 85 mg/L soluble BOD. What is the soluble BOD loading per 1,000 sq ft? Use 8.34.
+The first stage of a rotating biological contactor (RBC) has 130,000 sq ft of media surface area. It receives 0.80 MGD at 85 mg/L soluble BOD. What is the soluble BOD loading per 1,000 sq ft of media? Use 8.34.
 
 - **A.** 4.36 lb soluble BOD/day per 1,000 sq ft
 - **B.** 0.44 lb soluble BOD/day per 1,000 sq ft
 - **C.** 8.72 lb soluble BOD/day per 1,000 sq ft
-- **D.** 0.40 lb soluble BOD/day per 1,000 sq ft
+- **D.** 0.52 lb soluble BOD/day per 1,000 sq ft
 
 **Answer: A. 4.36 lb soluble BOD/day per 1,000 sq ft**
 
@@ -5336,12 +5336,12 @@ Divide the recirculated flow by the forward flow. Substitute the stated values: 
 
 ### 411: Fixed-film: trickling filters and RBCs calculations (medium)
 
-A rock-media trickling filter of 4,000 sq ft receives 1.0 MGD forward flow and 0.5 MGD recirculation. What is the hydraulic loading? Use 1,000,000 gal/MG.
+A rock-media trickling filter has a plan area of 4,000 sq ft. It receives 1.0 MGD forward flow and 0.5 MGD recirculation. What is the hydraulic loading based on total applied flow? Use 1,000,000 gal/MG.
 
 - **A.** 375 gpd/sq ft
-- **B.** 187 gpd/sq ft
+- **B.** 750 gpd/sq ft
 - **C.** 250 gpd/sq ft
-- **D.** 750 gpd/sq ft
+- **D.** 125 gpd/sq ft
 
 **Answer: A. 375 gpd/sq ft**
 
@@ -5349,12 +5349,12 @@ Add the two flows, convert to gallons per day, and divide by the plan area. Subs
 
 ### 412: Fixed-film: trickling filters and RBCs calculations (medium)
 
-A trickling filter with 75,000 cu ft of media receives 0.9 MGD at 160 mg/L BOD. What is the organic loading per 1,000 cu ft? Use 8.34.
+A trickling filter with 75,000 cu ft of media receives 0.9 MGD at 160 mg/L BOD with no recirculation. What is the organic loading per 1,000 cu ft? Use 8.34.
 
-- **A.** 2.00 lb BOD/day per 1,000 cu ft
+- **A.** 1.92 lb BOD/day per 1,000 cu ft
 - **B.** 16.01 lb BOD/day per 1,000 cu ft
-- **C.** 8.00 lb BOD/day per 1,000 cu ft
-- **D.** 32.00 lb BOD/day per 1,000 cu ft
+- **C.** 8.01 lb BOD/day per 1,000 cu ft
+- **D.** 32.03 lb BOD/day per 1,000 cu ft
 
 **Answer: B. 16.01 lb BOD/day per 1,000 cu ft**
 
@@ -5401,7 +5401,7 @@ Add the forward flow and the recirculated flow, convert to gallons per day, and 
 
 ### 416: Fixed-film: trickling filters and RBCs calculations (medium)
 
-A trickling filter receives 1.5 MGD at 150 mg/L BOD. What total BOD load is applied per day? Use 8.34 as the conversion factor.
+A trickling filter receives 1.5 MGD at 150 mg/L BOD with no recirculation. What total BOD load is applied per day? Use 8.34 as the conversion factor.
 
 - **A.** 469.1 lb BOD/day
 - **B.** 3,753.0 lb BOD/day
@@ -5440,7 +5440,7 @@ Multiply flow by BOD and the conversion factor, then divide by the surface area.
 
 ### 419: Lagoons and ponds calculations (medium)
 
-A lagoon cell has 150,000 sq ft of surface, 4.0 ft of water depth, and a flow of 300,000 gal/day. What is the detention time? Use 7.48 gal/cu ft.
+A lagoon cell has a surface area of 150,000 sq ft, an average liquid depth of 4.0 ft and a flow of 300,000 gal/day. What is the theoretical detention time? Use 7.48 gal/cu ft.
 
 - **A.** 60.0 days
 - **B.** 2.0 days
@@ -5456,9 +5456,9 @@ Multiply area by depth and gallons per cubic foot, then divide by the daily flow
 A lagoon reduces BOD from 160 mg/L to 28 mg/L. What is the percent reduction in BOD concentration?
 
 - **A.** 17.5 percent
-- **B.** 132.0 percent
+- **B.** 65.0 percent
 - **C.** 82.5 percent
-- **D.** 471.4 percent
+- **D.** 70.2 percent
 
 **Answer: C. 82.5 percent**
 
@@ -5466,9 +5466,9 @@ Divide the decrease in BOD by the influent BOD and multiply by one hundred. Subs
 
 ### 421: Lagoons and ponds calculations (medium)
 
-Two lagoon cells discharge to a common channel: 0.24 MGD at 30 mg/L TSS and 0.16 MGD at 55 mg/L TSS. What is the blended TSS concentration?
+Two lagoon cells discharge to a common channel. One contributes 0.24 MGD at 30 mg/L TSS and the other contributes 0.16 MGD at 55 mg/L TSS. What is the blended TSS concentration?
 
-- **A.** 16.0 mg/L
+- **A.** 37.5 mg/L
 - **B.** 42.5 mg/L
 - **C.** 40.0 mg/L
 - **D.** 45.0 mg/L
@@ -5479,7 +5479,7 @@ Multiply each flow by its concentration, sum, and divide by the combined flow. S
 
 ### 422: Lagoons and ponds calculations (medium)
 
-A lagoon with 180,000 sq ft of area and 5.5 ft of depth has 1.25 ft of settled sludge over that area. What liquid volume remains above the sludge? Use 7.48 gal/cu ft and 1,000,000 gal/MG.
+A lagoon covers 180,000 sq ft. The average depth from the water surface to the original bottom is 5.5 ft. Settled sludge averages 1.25 ft thick across the lagoon. What liquid volume remains above the sludge? Use 7.48 gal/cu ft and 1,000,000 gal/MG.
 
 - **A.** 5.72 MG
 - **B.** 7.41 MG
@@ -5492,7 +5492,7 @@ Subtract the sludge depth from the total depth, multiply by area and gallons per
 
 ### 423: Lagoons and ponds calculations (hard)
 
-A lagoon has 285,000 gal of inflow and 260,000 gal of discharge in a day. Area is 240,000 sq ft, rainfall is 0.10 in, and evaporation is 0.22 in. Assume a constant water level and no other gains or losses. What is the estimated seepage? Use 12 in/ft and 7.48 gal/cu ft.
+A lagoon receives 285,000 gal and discharges 260,000 gal in a day. Surface area is 240,000 sq ft, rainfall is 0.10 in, and evaporation is 0.22 in. The water level stays constant. If seepage is the only unmeasured flow, how much water seeps out per day? Use 12 in/ft and 7.48 gal/cu ft.
 
 - **A.** 42,952 gal/day
 - **B.** 25,000 gal/day
@@ -5501,7 +5501,7 @@ A lagoon has 285,000 gal of inflow and 260,000 gal of discharge in a day. Area i
 
 **Answer: D. 7,048 gal/day**
 
-Add net precipitation volume to inflow and subtract discharge. Substitute the stated values: 285000-260000+(0.10-0.22) ÷ 12 × 240000 × 7.48 = 7,048 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Convert rainfall and evaporation depths to volumes. At constant storage, seepage equals inflow plus rainfall minus discharge and evaporation. Substitute the stated values: 285000-260000+(0.10-0.22) ÷ 12 × 240000 × 7.48 = 7,048 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 424: Lagoons and ponds calculations (medium)
 
@@ -5518,29 +5518,29 @@ Multiply flow by BOD and the conversion factor, then divide by the surface area.
 
 ### 425: Lagoons and ponds calculations (medium)
 
-A lagoon cell has 200,000 sq ft of area and 4.5 ft of depth at a flow of 500,000 gal/day. What is the detention time? Use 7.48 gal/cu ft.
+A lagoon cell covers 200,000 sq ft with a total depth of 5.0 ft from the water surface to the original bottom. Sludge occupies the bottom 0.5 ft. At 500,000 gal/day, what is the theoretical detention time in the liquid above the sludge? Assume uniform depths and use 7.48 gal/cu ft.
 
-- **A.** 4.0 days
+- **A.** 1.5 days
 - **B.** 13.5 days
-- **C.** 2.0 days
-- **D.** 54.0 days
+- **C.** 15.0 days
+- **D.** 1.8 days
 
 **Answer: B. 13.5 days**
 
-Multiply area by depth and gallons per cubic foot, then divide by daily flow. Substitute the stated values: 200000 × 4.5 × 7.48 ÷ 500000 = 13.5 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Subtract sludge thickness from total depth, convert the remaining liquid volume to gallons, and divide by the daily flow. Substitute the stated values: 200000 × (5.0-0.5) × 7.48 ÷ 500000 = 13.5 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 426: Lagoons and ponds calculations (medium)
 
-A lagoon reduces BOD from 180 mg/L to 27 mg/L. What is the percent reduction in BOD concentration?
+Influent BOD at a lagoon is 180 mg/L. The operator is tracking a target reduction in BOD concentration of at least 85%. What is the highest effluent BOD that meets the target?
 
-- **A.** 566.7 percent
-- **B.** 15.0 percent
-- **C.** 115.0 percent
-- **D.** 85.0 percent
+- **A.** 95 mg/L
+- **B.** 153 mg/L
+- **C.** 18 mg/L
+- **D.** 27 mg/L
 
-**Answer: D. 85.0 percent**
+**Answer: D. 27 mg/L**
 
-Divide the decrease in BOD by the influent BOD and multiply by one hundred. Substitute the stated values: (180-27) ÷ 180 × 100 = 85.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply influent BOD by the fraction that can remain after the target reduction. Substitute the stated values: 180 × (1-0.85) = 27 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 427: Lagoons and ponds calculations (medium)
 
@@ -5548,8 +5548,8 @@ Two lagoon cells blend flows of 0.30 MGD at 25 mg/L TSS and 0.20 MGD at 60 mg/L 
 
 - **A.** 39.0 mg/L
 - **B.** 42.5 mg/L
-- **C.** 17.0 mg/L
-- **D.** 43.0 mg/L
+- **C.** 35.0 mg/L
+- **D.** 46.0 mg/L
 
 **Answer: A. 39.0 mg/L**
 
@@ -5583,7 +5583,7 @@ Divide the daily flow by the surface area in acres. Substitute the stated values
 
 ### 430: Lagoons and ponds calculations (medium)
 
-A lagoon receives 0.48 MGD and reduces BOD from 180 mg/L to 28 mg/L. How many pounds of BOD are removed per day? Use 8.34.
+A lagoon has equal inflow and outflow of 0.48 MGD. It reduces BOD from 180 mg/L to 28 mg/L. How many pounds of BOD are removed per day? Use 8.34.
 
 - **A.** 152.1 lb BOD/day
 - **B.** 1,216.8 lb BOD/day
@@ -5648,7 +5648,7 @@ Divide the basin volume by the daily flow and multiply by minutes per day. Subst
 
 ### 435: Disinfection and dechlorination calculations (hard)
 
-A contact basin of 112,500 gal carries 4,500,000 gal/day with a baffling factor of 0.65 and a residual of 1.2 mg/L. What is the effective CT? Use 1,440 min/day.
+A chlorine contact basin holds 112,500 gal and treats 4,500,000 gal/day. Its baffling factor is 0.65 and its outlet chlorine residual is 1.2 mg/L. What is the estimated CT using the effective contact time? Use 1,440 min/day.
 
 - **A.** 23.4 mg-min/L
 - **B.** 28.1 mg-min/L
@@ -5657,11 +5657,11 @@ A contact basin of 112,500 gal carries 4,500,000 gal/day with a baffling factor 
 
 **Answer: B. 28.1 mg-min/L**
 
-Multiply detention time by the baffling factor and the residual. Substitute the stated values: 112500 ÷ 4500000 × 1440 × 0.65 × 1.2 = 28.1 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the theoretical detention time by the baffling factor to estimate effective contact time, then multiply by the outlet chlorine residual. Substitute the stated values: 112500 ÷ 4500000 × 1440 × 0.65 × 1.2 = 28.1 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 436: Disinfection and dechlorination calculations (hard)
 
-A plant treats 1.8 MGD at a 5.0 mg/L dose using 12.5% hypochlorite weighing 10.0 lb/gal. How many gallons of solution are needed per day? Use 8.34.
+At 1.8 MGD, the applied chlorine dose is 5.0 mg/L as Cl2. A sodium hypochlorite solution weighs 10.0 lb/gal and contains 12.5% available chlorine by weight. How many gallons of solution are needed per day? Use 8.34.
 
 - **A.** 75.1 gal/day
 - **B.** 600.5 gal/day
@@ -5670,28 +5670,28 @@ A plant treats 1.8 MGD at a 5.0 mg/L dose using 12.5% hypochlorite weighing 10.0
 
 **Answer: C. 60.0 gal/day**
 
-Multiply flow by dose and the conversion factor, then divide by the product of the available fraction and density. Substitute the stated values: 1.8 × 5.0 × 8.34 ÷ (0.125 × 10.0) = 60.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Calculate the daily chlorine mass and divide by the pounds of available chlorine per gallon of solution, found from density times the available chlorine fraction by weight. Substitute the stated values: 1.8 × 5.0 × 8.34 ÷ (0.125 × 10.0) = 60.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 437: Disinfection and dechlorination calculations (medium)
 
-A dechlorination step must lower residual from 2.2 mg/L to 0.2 mg/L at 1.45 mg bisulfite per mg chlorine. What bisulfite dose is needed?
+For this calculation, a plant uses 1.50 mg of sodium bisulfite per mg of chlorine removed. What sodium bisulfite dose corresponds to reducing total chlorine residual from 2.2 to 0.2 mg/L as Cl2?
 
 - **A.** 2.00 mg/L
-- **B.** 2.90 mg/L
-- **C.** 3.19 mg/L
-- **D.** 1.38 mg/L
+- **B.** 3.00 mg/L
+- **C.** 3.30 mg/L
+- **D.** 1.33 mg/L
 
-**Answer: B. 2.90 mg/L**
+**Answer: B. 3.00 mg/L**
 
-Multiply the chlorine removed by the bisulfite dose factor. Substitute the stated values: (2.2-0.2) × 1.45 = 2.90 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the decrease in chlorine residual by the stated sodium bisulfite dose factor. Substitute the stated values: (2.2-0.2) × 1.50 = 3.00 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 438: Disinfection and dechlorination calculations (medium)
 
 Total chlorine residual falls from 2.5 mg/L to 0.20 mg/L across dechlorination. What percentage of the residual is removed?
 
 - **A.** 8.0 percent
-- **B.** 108.7 percent
-- **C.** 2.3 percent
+- **B.** 84.0 percent
+- **C.** 85.2 percent
 - **D.** 92.0 percent
 
 **Answer: D. 92.0 percent**
@@ -5726,16 +5726,16 @@ Multiply flow by chlorine dose and the conversion factor. Substitute the stated 
 
 ### 441: Disinfection and dechlorination calculations (medium)
 
-A chlorine dose of 8.0 mg/L leaves a residual of 0.8 mg/L after contact. What is the chlorine demand?
+Chlorine demand over the contact period is 7.2 mg/L. What applied dose would leave a chlorine residual of 0.8 mg/L at the end of that period?
 
-- **A.** 8.8 mg/L
-- **B.** 7.2 mg/L
-- **C.** 0.8 mg/L
-- **D.** 8.0 mg/L
+- **A.** 6.4 mg/L
+- **B.** 8.0 mg/L
+- **C.** 7.2 mg/L
+- **D.** 8.8 mg/L
 
-**Answer: B. 7.2 mg/L**
+**Answer: B. 8.0 mg/L**
 
-Subtract the residual from the applied dose. Substitute the stated values: 8.0-0.8 = 7.2 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Add the target residual to the chlorine demand. Substitute the stated values: 7.2+0.8 = 8.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 442: Disinfection and dechlorination calculations (medium)
 
@@ -5752,64 +5752,64 @@ Divide the basin volume by the daily flow and multiply by minutes per day. Subst
 
 ### 443: Disinfection and dechlorination calculations (hard)
 
-A plant treats 2.5 MGD at 4.0 mg/L using 15% hypochlorite weighing 10.0 lb/gal. How many gallons of solution are needed per day? Use 8.34.
+A plant feeds 55.6 gal/day of sodium hypochlorite solution into a flow of 2.5 MGD. The solution weighs 10.0 lb/gal and contains 15% available chlorine by weight. What is the applied chlorine dose as Cl2? Use 8.34.
 
-- **A.** 556.0 gal/day
-- **B.** 6.9 gal/day
-- **C.** 55.6 gal/day
-- **D.** 69.5 gal/day
+- **A.** 0.4 mg/L
+- **B.** 3.3 mg/L
+- **C.** 4.0 mg/L
+- **D.** 26.7 mg/L
 
-**Answer: C. 55.6 gal/day**
+**Answer: C. 4.0 mg/L**
 
-Multiply flow by dose and the conversion factor, then divide by the product of the available fraction and density. Substitute the stated values: 2.5 × 4.0 × 8.34 ÷ (0.15 × 10.0) = 55.6 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply solution volume by density and available chlorine fraction, then divide the resulting chlorine mass by the product of flow and the conversion factor. Substitute the stated values: 55.6 × 10.0 × 0.15 ÷ (2.5 × 8.34) = 4.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 444: Disinfection and dechlorination calculations (medium)
 
-A dechlorination step lowers residual from 3.0 mg/L to 0.1 mg/L at 1.5 mg bisulfite per mg chlorine. What bisulfite dose is needed?
+An effluent stream of 2.0 MGD undergoes dechlorination. Total chlorine residual decreases from 3.0 to 0.1 mg/L as Cl2. Using a plant-specific factor of 1.5 mg sodium bisulfite per mg chlorine removed, what daily mass of active sodium bisulfite does this represent? Use 8.34.
 
-- **A.** 4.35 mg/L
-- **B.** 1.50 mg/L
-- **C.** 2.90 mg/L
-- **D.** 4.50 mg/L
+- **A.** 72.6 lb/day
+- **B.** 4.4 lb/day
+- **C.** 48.4 lb/day
+- **D.** 75.1 lb/day
 
-**Answer: A. 4.35 mg/L**
+**Answer: A. 72.6 lb/day**
 
-Multiply the chlorine removed by the bisulfite dose factor. Substitute the stated values: (3.0-0.1) × 1.5 = 4.35 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Convert the drop in chlorine residual to a daily chlorine mass and multiply by the plant's sodium bisulfite factor. Substitute the stated values: 2.0 × (3.0-0.1) × 8.34 × 1.5 = 72.6 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 445: Disinfection and dechlorination calculations (medium)
 
-A UV unit delivers a constant irradiance of 1.2 mW/sq cm for 25 seconds. What UV dose is delivered? Use 1 mW equal to 1 mJ per second.
+A UV unit delivers a constant irradiance of 1.2 mW/sq cm. What exposure time corresponds to a UV dose of 30 mJ/sq cm? Use 1 mW equal to 1 mJ per second.
 
-- **A.** 25.0 mJ/sq cm
-- **B.** 48.0 mJ/sq cm
-- **C.** 0.5 mJ/sq cm
-- **D.** 30.0 mJ/sq cm
+- **A.** 30.0 sec
+- **B.** 36.0 sec
+- **C.** 12.0 sec
+- **D.** 25.0 sec
 
-**Answer: D. 30.0 mJ/sq cm**
+**Answer: D. 25.0 sec**
 
-Multiply the UV irradiance by the exposure time. Substitute the stated values: 1.2 × 25 = 30.0 mJ/sq cm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Divide UV dose by irradiance to find the exposure time. Substitute the stated values: 30 ÷ 1.2 = 25.0 sec. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 446: Disinfection and dechlorination calculations (medium)
 
-A plant treats 5.0 MGD at a chlorine dose of 3.5 mg/L. How many pounds of chlorine are applied per day? Use 8.34 as the conversion factor.
+A plant maintains a steady flow of 5.0 MGD and a chlorine dose of 3.5 mg/L for an 8-hour shift. How many pounds of chlorine are applied during the shift? Use 8.34 and 24 hours/day.
 
-- **A.** 146.0 lb/day
-- **B.** 17.5 lb/day
-- **C.** 48.7 lb/day
-- **D.** 292.0 lb/day
+- **A.** 48.7 lb
+- **B.** 17.5 lb
+- **C.** 146.0 lb
+- **D.** 97.3 lb
 
-**Answer: A. 146.0 lb/day**
+**Answer: A. 48.7 lb**
 
-Multiply flow by chlorine dose and the conversion factor. Substitute the stated values: 5.0 × 3.5 × 8.34 = 146.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the daily chlorine feed rate by the fraction of a day covered by the shift. Substitute the stated values: 5.0 × 3.5 × 8.34 × 8 ÷ 24 = 48.7 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 447: Disinfection and dechlorination calculations (medium)
 
 Total chlorine residual falls from 3.2 mg/L to 0.3 mg/L across dechlorination. What percentage of the residual is removed?
 
-- **A.** 3.5 percent
+- **A.** 82.9 percent
 - **B.** 90.6 percent
 - **C.** 9.4 percent
-- **D.** 109.4 percent
+- **D.** 81.3 percent
 
 **Answer: B. 90.6 percent**
 
@@ -5817,7 +5817,7 @@ Divide the residual removed by the inlet residual and multiply by one hundred. S
 
 ### 448: Disinfection and dechlorination calculations (hard)
 
-A contact basin of 100,000 gal carries 4,000,000 gal/day with a baffling factor of 0.70 and a residual of 1.0 mg/L. What is the effective CT? Use 1,440 min/day.
+A chlorine contact basin holds 100,000 gal and treats 4,000,000 gal/day. Its baffling factor is 0.70 and the outlet chlorine residual is 1.0 mg/L. What is the estimated CT using the effective contact time? Use 1,440 min/day.
 
 - **A.** 16.8 mg-min/L
 - **B.** 36.0 mg-min/L
@@ -5826,7 +5826,7 @@ A contact basin of 100,000 gal carries 4,000,000 gal/day with a baffling factor 
 
 **Answer: C. 25.2 mg-min/L**
 
-Multiply detention time by the baffling factor and the residual. Substitute the stated values: 100000 ÷ 4000000 × 1440 × 0.70 × 1.0 = 25.2 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the theoretical detention time by the baffling factor to estimate effective contact time, then multiply by the outlet chlorine residual. Substitute the stated values: 100000 ÷ 4000000 × 1440 × 0.70 × 1.0 = 25.2 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 449: Disinfection and dechlorination calculations (medium)
 
@@ -5843,7 +5843,7 @@ Divide the chlorine mass by the product of flow and the conversion factor. Subst
 
 ### 450: Nutrient removal calculations (medium)
 
-A nitrification basin treats 2.5 MGD and lowers ammonia nitrogen from 24 mg/L to 3 mg/L as N. How many pounds of ammonia nitrogen are removed per day? Use 8.34.
+A nitrification basin treats 2.5 MGD and lowers ammonia nitrogen from 24 mg/L to 3 mg/L as N. What is the daily decrease in ammonia nitrogen load? Use 8.34.
 
 - **A.** 63 lb N/day
 - **B.** 44 lb N/day
@@ -5859,7 +5859,7 @@ Multiply flow by the decrease in ammonia nitrogen and the conversion factor. Sub
 Influent total phosphorus is 7.5 mg/L and effluent is 1.2 mg/L at equal flow. What percentage of total phosphorus is removed?
 
 - **A.** 84 percent
-- **B.** 525 percent
+- **B.** 72 percent
 - **C.** 16 percent
 - **D.** 19 percent
 
@@ -5882,20 +5882,20 @@ Divide the zone volume by the sum of the three inflows and multiply by hours per
 
 ### 453: Nutrient removal calculations (hard)
 
-Influent alkalinity is 180 mg/L. Nitrification oxidizes ammonia from 28 to 2 mg/L N at 7.14 mg alkalinity per mg N, and denitrification removes nitrate from 20 to 5 mg/L N at 3.57 mg per mg N. What residual alkalinity remains?
+Influent alkalinity is 180 mg/L as CaCO3. For each liter treated, nitrification oxidizes 26 mg of ammonia N and denitrification removes 15 mg of nitrate N. Use an alkalinity demand of 7.14 mg as CaCO3 per mg of N oxidized and recovery of 3.57 mg as CaCO3 per mg of N denitrified. What alkalinity remains if there are no other changes?
 
-- **A.** 137.2 mg/L as CaCO3
-- **B.** 0.3 mg/L as CaCO3
-- **C.** 100.0 mg/L as CaCO3
+- **A.** 126.5 mg/L as CaCO3
+- **B.** 53.6 mg/L as CaCO3
+- **C.** 87.2 mg/L as CaCO3
 - **D.** 47.9 mg/L as CaCO3
 
 **Answer: D. 47.9 mg/L as CaCO3**
 
-Subtract the nitrification alkalinity demand from influent alkalinity and add the denitrification recovery. Substitute the stated values: 180-(28-2) × 7.14+(20-5) × 3.57 = 47.9 mg/L as CaCO3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Subtract the nitrification alkalinity demand from influent alkalinity and add the denitrification recovery. Substitute the stated values: 180-26 × 7.14+15 × 3.57 = 47.9 mg/L as CaCO3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 454: Nutrient removal calculations (medium)
 
-A nitrification basin treats 3.0 MGD at an ammonia load of 25 mg/L as N. What ammonia nitrogen load enters the basin per day? Use 8.34.
+A nitrification basin treats 3.0 MGD at an ammonia concentration of 25 mg/L as N. What ammonia nitrogen load enters the basin per day? Use 8.34.
 
 - **A.** 156.4 lb N/day
 - **B.** 625.5 lb N/day
@@ -5924,9 +5924,9 @@ Multiply flow by the decrease in nitrate nitrogen and the conversion factor. Sub
 A process lowers total nitrogen from 30 mg/L to 6 mg/L at equal flow. What percentage of the total nitrogen is removed?
 
 - **A.** 20 percent
-- **B.** 100 percent
+- **B.** 24 percent
 - **C.** 80 percent
-- **D.** 120 percent
+- **D.** 67 percent
 
 **Answer: C. 80 percent**
 
@@ -5934,12 +5934,12 @@ Divide the decrease in nitrogen by the influent concentration and multiply by on
 
 ### 457: Nutrient removal calculations (medium)
 
-Nitrification oxidizes ammonia nitrogen from 25 mg/L to 2 mg/L as N at 7.14 mg alkalinity per mg N. What alkalinity does this consume?
+Nitrification lowers ammonia nitrogen from 25 to 2 mg/L as N. Using 7.14 mg of alkalinity as CaCO3 per mg of N oxidized, what alkalinity is consumed?
 
-- **A.** 82.1 mg/L as CaCO3
+- **A.** 178.5 mg/L as CaCO3
 - **B.** 164.2 mg/L as CaCO3
-- **C.** 100.0 mg/L as CaCO3
-- **D.** 328.4 mg/L as CaCO3
+- **C.** 82.1 mg/L as CaCO3
+- **D.** 14.3 mg/L as CaCO3
 
 **Answer: B. 164.2 mg/L as CaCO3**
 
@@ -5962,14 +5962,14 @@ Divide the recycle flow by the forward flow and multiply by one hundred. Substit
 
 A plant lowers total phosphorus from 6.0 mg/L to 0.8 mg/L at 2.5 MGD. How many pounds of phosphorus are removed per day? Use 8.34.
 
-- **A.** 108.4 lb/day
-- **B.** 216.8 lb/day
-- **C.** 100.0 lb/day
-- **D.** 54.2 lb/day
+- **A.** 108.4 lb P/day
+- **B.** 216.8 lb P/day
+- **C.** 100.0 lb P/day
+- **D.** 54.2 lb P/day
 
-**Answer: A. 108.4 lb/day**
+**Answer: A. 108.4 lb P/day**
 
-Multiply flow by the decrease in phosphorus and the conversion factor. Substitute the stated values: 2.5 × (6.0-0.8) × 8.34 = 108.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply flow by the decrease in phosphorus and the conversion factor. Substitute the stated values: 2.5 × (6.0-0.8) × 8.34 = 108.4 lb P/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 460: Solids thickening, digestion and dewatering calculations (medium)
 
@@ -6002,7 +6002,7 @@ Divide the daily dry solids load by pi times the square of half the diameter. Su
 A digester with 420,000 gal of working volume receives 18,000 gal/day of primary sludge and 10,000 gal/day of thickened waste sludge. What is the detention time?
 
 - **A.** 23.3 days
-- **B.** 360.0 days
+- **B.** 30.0 days
 - **C.** 15.0 days
 - **D.** 42.0 days
 
@@ -6012,16 +6012,16 @@ Divide the working volume by the sum of the daily feed flows. Substitute the sta
 
 ### 463: Solids thickening, digestion and dewatering calculations (hard)
 
-A digester receives 10,000 lb/day of dry solids at 70% volatile and discharges 7,500 lb/day at 56% volatile. What percentage of the volatile solids is destroyed?
+At steady state, a digester receives 10,000 lb/day of dry solids that are 70% volatile. It discharges 7,500 lb/day of dry solids that are 60% volatile. With no other solids streams, what percentage of incoming volatile solids is destroyed?
 
-- **A.** 60.0 percent
-- **B.** 40.0 percent
-- **C.** 20.0 percent
+- **A.** 64.3 percent
+- **B.** 35.7 percent
+- **C.** 14.3 percent
 - **D.** 25.0 percent
 
-**Answer: B. 40.0 percent**
+**Answer: B. 35.7 percent**
 
-Subtract the outgoing volatile mass from the incoming volatile mass, divide by the incoming mass, and multiply by one hundred. Substitute the stated values: (10000 × 0.70-7500 × 0.56) ÷ (10000 × 0.70) × 100 = 40.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Find the incoming and outgoing daily masses of volatile solids. Divide the difference by the incoming volatile solids mass and multiply by 100. Substitute the stated values: (10000 × 0.70-7500 × 0.60) ÷ (10000 × 0.70) × 100 = 35.7 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 464: Solids thickening, digestion and dewatering calculations (hard)
 
@@ -6038,7 +6038,7 @@ Multiply the dry solids by the capture fraction and divide by the cake solids fr
 
 ### 465: Solids thickening, digestion and dewatering calculations (medium)
 
-A belt press treats 2,400 lb of dry solids using 600 lb of 0.5% active polymer solution. What active polymer dose is applied per dry ton? Use 2,000 lb/ton.
+A belt press treats 2,400 lb of dry solids using 600 lb of solution containing 0.5% active polymer by weight. What active polymer dose is applied per dry ton? Use 2,000 lb/ton.
 
 - **A.** 500.00 lb/dry ton
 - **B.** 2.50 lb/dry ton
@@ -6077,7 +6077,7 @@ Multiply the dry solids by the volatile fraction and divide by the volume in tho
 
 ### 468: Solids thickening, digestion and dewatering calculations (medium)
 
-A gravity thickener receives 0.30 MGD of sludge at 9,000 mg/L total solids. What dry solids load enters per day? Use 8.34 as the conversion factor.
+A gravity thickener receives 300,000 gal/day of sludge at 9,000 mg/L total solids. What dry solids load enters per day? Use 1,000,000 gal/MG and 8.34.
 
 - **A.** 2,252 lb/day
 - **B.** 2,700 lb/day
@@ -6086,72 +6086,72 @@ A gravity thickener receives 0.30 MGD of sludge at 9,000 mg/L total solids. What
 
 **Answer: C. 22,518 lb/day**
 
-Multiply flow by the solids concentration and the conversion factor. Substitute the stated values: 0.30 × 9000 × 8.34 = 22,518 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Convert the feed to MGD and multiply by the solids concentration and the conversion factor. Substitute the stated values: 300000 ÷ 1000000 × 9000 × 8.34 = 22,518 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 469: Solids thickening, digestion and dewatering calculations (medium)
 
-A digester with 500,000 gal of working volume receives 20,000 gal/day of primary sludge and 12,000 gal/day of thickened sludge. What is the detention time?
+A digester receives 20,000 gal/day of primary sludge and 12,000 gal/day of thickened sludge. What working volume is required for a 16-day theoretical detention time?
 
-- **A.** 15.6 days
-- **B.** 250.0 days
-- **C.** 25.0 days
-- **D.** 43.8 days
+- **A.** 512,000 gal
+- **B.** 128,000 gal
+- **C.** 320,000 gal
+- **D.** 192,000 gal
 
-**Answer: A. 15.6 days**
+**Answer: A. 512,000 gal**
 
-Divide the working volume by the sum of the daily feed flows. Substitute the stated values: 500000 ÷ (20000+12000) = 15.6 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Add the daily feed volumes and multiply by the target detention time. Substitute the stated values: (20000+12000) × 16 = 512,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 470: Solids thickening, digestion and dewatering calculations (hard)
 
-A digester receives 12,000 lb/day of dry solids at 72% volatile and discharges 9,000 lb/day at 58% volatile. What percentage of the volatile solids is destroyed?
+A digester receives 12,000 lb/day of dry solids that are 72% volatile. The only outgoing solids stream is 58% volatile on a dry basis. Assume steady state and conservation of fixed solids. How many pounds of dry solids leave per day?
 
-- **A.** 25.0 percent
-- **B.** 20.0 percent
-- **C.** 39.6 percent
-- **D.** 58.0 percent
+- **A.** 8,640 lb/day
+- **B.** 3,360 lb/day
+- **C.** 8,000 lb/day
+- **D.** 9,667 lb/day
 
-**Answer: C. 39.6 percent**
+**Answer: C. 8,000 lb/day**
 
-Subtract the outgoing volatile mass from the incoming volatile mass, divide by the incoming mass, and multiply by one hundred. Substitute the stated values: (12000 × 0.72-9000 × 0.58) ÷ (12000 × 0.72) × 100 = 39.6 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply incoming dry solids by their fixed fraction. The same fixed mass must leave, so divide by the outgoing fixed fraction to find total dry solids out. Substitute the stated values: 12000 × (1-0.72) ÷ (1-0.58) = 8,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 471: Solids thickening, digestion and dewatering calculations (hard)
 
-A centrifuge receives 15,000 lb/day of dry solids and captures 92% in a cake of 22% dry solids. How many pounds of wet cake are produced per day?
+A centrifuge receives 15,000 lb/day of dry solids and produces 60,000 lb/day of wet cake at 22% dry solids by weight. What percentage of the incoming dry solids is captured in the cake?
 
-- **A.** 65,000 lb/day
-- **B.** 16,000 lb/day
-- **C.** 13,800 lb/day
-- **D.** 62,727 lb/day
+- **A.** 12.0 percent
+- **B.** 78.0 percent
+- **C.** 25.0 percent
+- **D.** 88.0 percent
 
-**Answer: D. 62,727 lb/day**
+**Answer: D. 88.0 percent**
 
-Multiply the dry solids by the capture fraction and divide by the cake solids fraction. Substitute the stated values: 15000 × 0.92 ÷ 0.22 = 62,727 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Multiply wet cake mass by its dry fraction, divide by incoming dry solids and multiply by 100. Substitute the stated values: 60000 × 0.22 ÷ 15000 × 100 = 88.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 472: Solids thickening, digestion and dewatering calculations (medium)
 
 A circular gravity thickener 50 ft in diameter receives 9,000 lb of dry solids per day. What is the solids loading rate? Use 3.14 for pi.
 
-- **A.** 1.00 lb/day/sq ft
+- **A.** 1.15 lb/day/sq ft
 - **B.** 4.59 lb/day/sq ft
-- **C.** 8.00 lb/day/sq ft
+- **C.** 18.34 lb/day/sq ft
 - **D.** 9.17 lb/day/sq ft
 
 **Answer: B. 4.59 lb/day/sq ft**
 
-Divide the daily dry solids load by pi times the square of half the diameter. Substitute the stated values: 9000 ÷ (3.14 × 25 × 25) = 4.59 lb/day/sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Find the surface area from pi times the squared radius, then divide the daily dry solids load by that area. Substitute the stated values: 9000 ÷ (3.14 × 25 × 25) = 4.59 lb/day/sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 473: Solids thickening, digestion and dewatering calculations (medium)
 
-A thickened-sludge pump delivers 150 gpm against 50 ft of total dynamic head at 60% efficiency. What brake horsepower is required? Use 3,960.
+A pump delivers thickened sludge with a specific gravity of 1.05 at 150 gpm against 50 ft of total dynamic head. Pump efficiency is 60%. What brake horsepower is required? Use 3,960 as the water horsepower constant.
 
-- **A.** 3.16 hp
-- **B.** 1.26 hp
-- **C.** 5.26 hp
-- **D.** 2.10 hp
+- **A.** 3.31 hp
+- **B.** 1.99 hp
+- **C.** 1.19 hp
+- **D.** 3.16 hp
 
-**Answer: A. 3.16 hp**
+**Answer: A. 3.31 hp**
 
-Multiply flow by head and divide by the constant times the decimal efficiency. Substitute the stated values: 150 × 50 ÷ (3960 × 0.60) = 3.16 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Multiply flow by head and specific gravity, then divide by the product of the horsepower constant and pump efficiency as a decimal. Substitute the stated values: 150 × 50 × 1.05 ÷ (3960 × 0.60) = 3.31 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 474: Solids thickening, digestion and dewatering calculations (medium)
 
@@ -6168,29 +6168,29 @@ Multiply the dry solids by the volatile fraction and divide by the volume in tho
 
 ### 475: Solids thickening, digestion and dewatering calculations (medium)
 
-A gravity thickener receives 0.50 MGD of sludge at 7,000 mg/L total solids. What dry solids load enters per day? Use 8.34 as the conversion factor.
+A gravity thickener receives 29,190 lb/day of dry solids in a sludge flow of 0.50 MGD. What is the total solids concentration of the feed? Use 8.34.
 
-- **A.** 70,000 lb/day
-- **B.** 29,190 lb/day
-- **C.** 2,919 lb/day
-- **D.** 3,500 lb/day
+- **A.** 58,380 mg/L
+- **B.** 7,000 mg/L
+- **C.** 1,750 mg/L
+- **D.** 3,500 mg/L
 
-**Answer: B. 29,190 lb/day**
+**Answer: B. 7,000 mg/L**
 
-Multiply flow by the solids concentration and the conversion factor. Substitute the stated values: 0.50 × 7000 × 8.34 = 29,190 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide daily dry solids mass by the product of feed flow and the conversion factor. Substitute the stated values: 29190 ÷ (0.50 × 8.34) = 7,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 476: Solids thickening, digestion and dewatering calculations (medium)
 
-A digester with 650,000 gal of working volume receives 25,000 gal/day of primary sludge and 15,000 gal/day of thickened sludge. What is the detention time?
+An operator checks two digesters in series. Each has a working volume of 325,000 gal. The first receives 25,000 gal/day of primary sludge plus 15,000 gal/day of thickened sludge. All of its discharge feeds the second. With no other flows, what is the total theoretical detention time?
 
-- **A.** 260.0 days
-- **B.** 45.0 days
-- **C.** 26.0 days
+- **A.** 43.3 days
+- **B.** 26.0 days
+- **C.** 8.1 days
 - **D.** 16.3 days
 
 **Answer: D. 16.3 days**
 
-Divide the working volume by the sum of the daily feed flows. Substitute the stated values: 650000 ÷ (25000+15000) = 16.3 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Divide the sum of the working volumes by the daily flow through the two digesters. Substitute the stated values: (325000+325000) ÷ (25000+15000) = 16.3 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 477: Solids thickening, digestion and dewatering calculations (medium)
 
@@ -6207,16 +6207,16 @@ Divide the dry solids mass by the wet cake mass and multiply by one hundred. Sub
 
 ### 478: Solids thickening, digestion and dewatering calculations (medium)
 
-A primary clarifier produces 3,060 lb/day of dry solids withdrawn at 4.0% solids weighing 8.50 lb/gal. What wet sludge volume is withdrawn per day?
+A primary clarifier produces 3,060 lb/day of dry solids. Sludge is withdrawn for 6 hours per day at 4.0% dry solids by weight and a density of 8.50 lb/gal. What average pumping rate is needed during withdrawal? Use 60 min/hr.
 
-- **A.** 375 gal/day
-- **B.** 360 gal/day
-- **C.** 9,000 gal/day
-- **D.** 11,640 gal/day
+- **A.** 1.0 gpm
+- **B.** 6.3 gpm
+- **C.** 25.0 gpm
+- **D.** 1,500.0 gpm
 
-**Answer: C. 9,000 gal/day**
+**Answer: C. 25.0 gpm**
 
-Divide the dry solids mass by the solids fraction and the sludge weight per gallon. Substitute the stated values: 3060 ÷ (0.04 × 8.50) = 9,000 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide daily dry solids by the dry solids mass per gallon, then divide the daily volume by pumping minutes per day. Substitute the stated values: 3060 ÷ (0.04 × 8.50) ÷ (6 × 60) = 25.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 479: Monitoring, process control and SPDES calculations (medium)
 
@@ -6233,7 +6233,7 @@ Multiply effluent flow by TSS concentration and the conversion factor. Substitut
 
 ### 480: Monitoring, process control and SPDES calculations (medium)
 
-Paired composite samples contain 240 mg/L influent BOD and 36 mg/L effluent BOD at equal flow. What is the BOD removal?
+Paired composite samples contain 240 mg/L influent BOD and 36 mg/L effluent BOD at equal flow. What percentage of the influent BOD is removed?
 
 - **A.** 15.0 percent
 - **B.** 73.9 percent
@@ -6272,20 +6272,20 @@ Multiply each concentration by its flow and duration, sum, and divide by the sum
 
 ### 483: Monitoring, process control and SPDES calculations (medium)
 
-An operator records 3.0 MGD of effluent at a composite BOD of 200 mg/L. What BOD load was discharged? Use 8.34 as the conversion factor.
+A plant treats 3.0 MGD at an influent BOD of 200 mg/L and effluent BOD of 20 mg/L. At equal influent and effluent flows, what daily BOD load was removed? Use 8.34.
 
-- **A.** 5,004 lb/day
-- **B.** 600 lb/day
-- **C.** 10,008 lb/day
-- **D.** 1,668 lb/day
+- **A.** 4,504 lb/day
+- **B.** 5,004 lb/day
+- **C.** 540 lb/day
+- **D.** 500 lb/day
 
-**Answer: A. 5,004 lb/day**
+**Answer: A. 4,504 lb/day**
 
-Multiply effluent flow by BOD concentration and the conversion factor. Substitute the stated values: 3.0 × 200 × 8.34 = 5,004 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the difference between influent and effluent BOD by flow and the conversion factor. Substitute the stated values: 3.0 × (200-20) × 8.34 = 4,504 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 484: Monitoring, process control and SPDES calculations (medium)
 
-Paired composite samples contain 220 mg/L influent TSS and 22 mg/L effluent TSS at equal flow. What is the TSS removal?
+Paired composite samples contain 220 mg/L influent TSS and 22 mg/L effluent TSS at equal flow. What percentage of the influent TSS is removed?
 
 - **A.** 10.0 percent
 - **B.** 90.0 percent
@@ -6298,42 +6298,42 @@ Subtract the effluent value from the influent value, divide by the influent valu
 
 ### 485: Monitoring, process control and SPDES calculations (medium)
 
-An effluent totalizer reads 5,000,000 gal at the start of an 8-hour interval and 5,600,000 gal at the end. What is the average flow in MGD?
+An effluent totalizer reads 5,000,000 gal at the start of an 8-hour interval. The average flow over the interval is 1.80 MGD. What should the totalizer read at the end of the interval? Assume no rollover and use 24 hours/day and 1,000,000 gal/MG.
 
-- **A.** 1.20 MGD
-- **B.** 1.80 MGD
-- **C.** 0.08 MGD
-- **D.** 0.60 MGD
+- **A.** 5,225,000 gal
+- **B.** 5,600,000 gal
+- **C.** 6,800,000 gal
+- **D.** 600,000 gal
 
-**Answer: B. 1.80 MGD**
+**Answer: B. 5,600,000 gal**
 
-Subtract the starting total from the ending total, divide by elapsed hours, multiply by hours per day, and convert to million gallons. Substitute the stated values: (5600000-5000000) ÷ 8 × 24 ÷ 1000000 = 1.80 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Convert the daily flow to gallons, multiply by the fraction of a day elapsed, then add the starting reading. Substitute the stated values: 5000000+1.80 × 1000000 × 8 ÷ 24 = 5,600,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 486: Monitoring, process control and SPDES calculations (medium)
 
-An operator records 2.0 MGD of effluent at an ammonia concentration of 15 mg/L. What ammonia load was discharged? Use 8.34 as the conversion factor.
+An operator records an effluent flow of 2.0 MGD and an ammonia concentration of 15 mg/L as N. What daily ammonia nitrogen load was discharged? Use 8.34.
 
-- **A.** 62.6 lb/day
-- **B.** 125.0 lb/day
-- **C.** 500.4 lb/day
-- **D.** 250.2 lb/day
+- **A.** 62.6 lb N/day
+- **B.** 125.0 lb N/day
+- **C.** 500.4 lb N/day
+- **D.** 250.2 lb N/day
 
-**Answer: D. 250.2 lb/day**
+**Answer: D. 250.2 lb N/day**
 
-Multiply flow by ammonia concentration and the conversion factor. Substitute the stated values: 2.0 × 15 × 8.34 = 250.2 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply flow by the ammonia concentration expressed as nitrogen and the conversion factor. Substitute the stated values: 2.0 × 15 × 8.34 = 250.2 lb N/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 487: Monitoring, process control and SPDES calculations (medium)
 
-Paired composite samples contain 190 mg/L influent BOD and 38 mg/L effluent BOD at equal flow. What is the BOD removal?
+A plant's paired composite samples show 190 mg/L influent BOD and 38 mg/L effluent BOD at equal flow. The plant has an internal removal goal of 85%. By how many percentage points does the measured removal fall short?
 
-- **A.** 20.0 percent
-- **B.** 25.0 percent
-- **C.** 80.0 percent
-- **D.** 66.7 percent
+- **A.** 15.0 percentage points
+- **B.** 20.0 percentage points
+- **C.** 5.0 percentage points
+- **D.** 5.9 percentage points
 
-**Answer: C. 80.0 percent**
+**Answer: C. 5.0 percentage points**
 
-Subtract the effluent value from the influent value, divide by the influent value, and multiply by one hundred. Substitute the stated values: (190-38) ÷ 190 × 100 = 80.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Calculate percent removal from the two concentrations, then subtract that percentage from the internal goal. Substitute the stated values: 85-(190-38) ÷ 190 × 100 = 5.0 percentage points. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 488: Monitoring, process control and SPDES calculations (hard)
 
@@ -6363,33 +6363,33 @@ Subtract the dry filter mass from the filter-plus-solids mass, multiply by milli
 
 ### 490: Laboratory calculations (medium)
 
-Paired samples contain 250 mg/L influent BOD and 50 mg/L effluent BOD. What is the percent BOD removal?
+A lab reports influent BOD of 250 mg/L. The measured effluent BOD is 50 mg/L lower than the influent BOD. What percentage reduction in BOD concentration does that difference represent?
 
-- **A.** 20.0 percent
-- **B.** 66.7 percent
+- **A.** 80.0 percent
+- **B.** 50.0 percent
 - **C.** 25.0 percent
-- **D.** 80.0 percent
+- **D.** 20.0 percent
 
-**Answer: D. 80.0 percent**
+**Answer: D. 20.0 percent**
 
-Subtract the effluent value from the influent value, divide by the influent value, and multiply by one hundred. Substitute the stated values: (250-50) ÷ 250 × 100 = 80.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Divide the measured decrease by the original concentration and multiply by 100. Substitute the stated values: 50 ÷ 250 × 100 = 20.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 491: Laboratory calculations (medium)
 
-A 30-minute settled sludge volume is 250 mL/L at an MLSS of 2,500 mg/L. What is the sludge volume index?
+A 500 mL sample of mixed liquor contains 2,500 mg/L MLSS. After 30 minutes it occupies 125 mL as settled sludge. What is the sludge volume index? Use 1,000 mL/L and 1,000 mg/g.
 
-- **A.** 120 mL/g
+- **A.** 200 mL/g
 - **B.** 100 mL/g
 - **C.** 10 mL/g
-- **D.** 40 mL/g
+- **D.** 50 mL/g
 
 **Answer: B. 100 mL/g**
 
-Multiply the settled volume by one thousand and divide by the MLSS concentration. Substitute the stated values: 250 × 1000 ÷ 2500 = 100 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Convert the sample volume to liters and MLSS to grams per liter. Divide the settled sludge volume by the grams of solids in the sample. Substitute the stated values: 125 ÷ ((500 ÷ 1000) × (2500 ÷ 1000)) = 100 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 492: Laboratory calculations (medium)
 
-In a BOD test the initial dissolved oxygen is 8.0 mg/L and the final is 2.0 mg/L, with a dilution factor of 30. What is the BOD of the sample?
+In an unseeded five-day BOD test, dissolved oxygen falls from 8.0 to 2.0 mg/L. The dilution factor is 30. With no correction needed, what is the BOD of the original sample?
 
 - **A.** 180 mg/L
 - **B.** 6 mg/L
@@ -6417,10 +6417,10 @@ Subtract the dry filter mass from the filter-plus-solids mass, multiply by milli
 
 A total solids sample contains 5.0 g of total solids and 3.6 g of volatile solids. What percentage of the total solids is volatile?
 
-- **A.** 139.0 percent
+- **A.** 36.0 percent
 - **B.** 72.0 percent
 - **C.** 80.0 percent
-- **D.** 36.0 percent
+- **D.** 28.0 percent
 
 **Answer: B. 72.0 percent**
 
@@ -6428,42 +6428,42 @@ Divide the volatile solids by the total solids and multiply by one hundred. Subs
 
 ### 495: Laboratory calculations (medium)
 
-A 30-minute settled sludge volume is 180 mL/L at an MLSS of 3,000 mg/L. What is the sludge volume index?
+A 30-minute settleability test gives 180 mL/L of settled sludge. The sludge volume index is 60 mL/g. What is the MLSS concentration? Use 1,000 mg/g.
 
-- **A.** 60 mL/g
-- **B.** 10 mL/g
-- **C.** 72 mL/g
-- **D.** 30 mL/g
+- **A.** 3,000 mg/L
+- **B.** 3 mg/L
+- **C.** 10,800 mg/L
+- **D.** 333 mg/L
 
-**Answer: A. 60 mL/g**
+**Answer: A. 3,000 mg/L**
 
-Multiply the settled volume by one thousand and divide by the MLSS concentration. Substitute the stated values: 180 × 1000 ÷ 3000 = 60 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide settled volume per liter by the sludge volume index to get grams per liter, then convert to milligrams per liter. Substitute the stated values: 180 ÷ 60 × 1000 = 3,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 496: Laboratory calculations (medium)
 
-In a BOD test the initial dissolved oxygen is 7.5 mg/L and the final is 1.5 mg/L, with a dilution factor of 50. What is the BOD of the sample?
+In a five-day BOD test, dissolved oxygen falls from 7.5 to 1.5 mg/L. The seed correction for this bottle is 0.4 mg/L of oxygen. With a dilution factor of 50, what is the BOD of the original sample?
 
-- **A.** 600 mg/L
+- **A.** 320 mg/L
 - **B.** 6 mg/L
-- **C.** 100 mg/L
-- **D.** 300 mg/L
+- **C.** 300 mg/L
+- **D.** 280 mg/L
 
-**Answer: D. 300 mg/L**
+**Answer: D. 280 mg/L**
 
-Multiply the dissolved oxygen depletion by the dilution factor. Substitute the stated values: (7.5-1.5) × 50 = 300 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Subtract the bottle's seed correction from the measured oxygen depletion before multiplying by the dilution factor. Substitute the stated values: (7.5-1.5-0.4) × 50 = 280 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 497: Laboratory calculations (medium)
 
-A dewatered cake sample contains 2,400 lb of dry solids in 10,000 lb of wet cake. What is the percent moisture of the cake?
+An empty dish weighs 40.0 g. The dish plus wet sludge cake weighs 50.0 g. After drying, the dish plus dry solids weighs 42.4 g. What is the percent moisture of the original cake by wet weight?
 
-- **A.** 38.0 percent
+- **A.** 15.2 percent
 - **B.** 24.0 percent
-- **C.** 152.0 percent
+- **C.** 84.8 percent
 - **D.** 76.0 percent
 
 **Answer: D. 76.0 percent**
 
-Subtract the dry solids from the wet cake, divide by the wet cake, and multiply by one hundred. Substitute the stated values: (10000-2400) ÷ 10000 × 100 = 76.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Divide the mass lost on drying by the wet sample mass after subtracting the dish weight, then multiply by 100. Substitute the stated values: (50.0-42.4) ÷ (50.0-40.0) × 100 = 76.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 498: Laboratory calculations (medium)
 
@@ -6480,20 +6480,20 @@ Multiply the measured concentration by the dilution factor. Substitute the state
 
 ### 499: Laboratory calculations (medium)
 
-A TSS filter weighs 1,400.0 mg dry and 1,412.0 mg after a 150 mL sample is filtered and dried. What is the TSS concentration? Use 1,000 mL/L.
+A TSS filter weighs 1,400.0 mg dry and 1,412.0 mg after filtration and drying. The reported TSS concentration is 80 mg/L. What sample volume corresponds to that result? Use 1,000 mL/L.
 
-- **A.** 8 mg/L
-- **B.** 1,800 mg/L
-- **C.** 80 mg/L
-- **D.** 160 mg/L
+- **A.** 15 mL
+- **B.** 960 mL
+- **C.** 150 mL
+- **D.** 120 mL
 
-**Answer: C. 80 mg/L**
+**Answer: C. 150 mL**
 
-Subtract the dry filter mass from the filter-plus-solids mass, multiply by milliliters per liter, and divide by the sample volume. Substitute the stated values: (1412.0-1400.0) × 1000 ÷ 150 = 80 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide the mass of retained dry solids by the reported concentration to find liters filtered, then convert to milliliters. Substitute the stated values: (1412.0-1400.0) ÷ 80 × 1000 = 150 mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 500: Laboratory calculations (medium)
 
-Paired samples contain 180 mg/L influent BOD and 27 mg/L effluent BOD. What is the percent BOD removal?
+Paired samples show influent BOD of 180 mg/L and effluent BOD of 27 mg/L. What is the percent reduction in BOD concentration?
 
 - **A.** 15.0 percent
 - **B.** 85.0 percent

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-13-v2",
+  "version": "2026-12-18-v2",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "ny-wastewater-treatment",
   "state": "NY",
@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "c8e6133cfa6fd050fa6a253068152346047149f964c44be460395af7df559573",
+  "sha256": "4134974f7aae293cb9805ee1010636b697074023d6af2dd30484ac5311baf45b",
   "modules": {
     "NYSDEC Part 650 regulatory overlay": 84,
     "Preliminary and primary treatment": 52,
@@ -68,8 +68,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.3,
-      "shortestRate": 0.03142857142857143,
+      "longestRate": 0.18857142857142858,
+      "shortestRate": 0.11714285714285715,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []
