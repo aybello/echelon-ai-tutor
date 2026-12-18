@@ -4,9 +4,9 @@
  * It reports missing paid sessions but never grants learner access.
  */
 import Stripe from "stripe";
-import { eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { getDb } from "../db";
-import { purchases, subscriptions, organizations } from "../../drizzle/schema";
+import { purchases, subscriptions, organizations, organizationMembers, teamFlexOrders, teamFlexOrderItems, teamFlexLicences } from "../../drizzle/schema";
 import { normalizeEmail } from "../_core/access";
 import { getSubscriptionPeriod } from "../stripe/subscriptionPeriod";
 import { isSubscriptionProvince, isSubscriptionTier, subscriptionProvinceForOrg, type SubscriptionTier as ST, type SubscriptionProvince as SP } from "../stripe/subscriptionProducts";
@@ -16,6 +16,7 @@ import {
 } from "../stripe/individualExamPass";
 import { readPaymentState } from "../stripe/paymentState";
 import { normalizePaymentIntentId, PaymentAccessBlockedError, paymentTimestampFromSuccessfulPaymentIntent } from "../stripe/paymentTimestamp";
+import { reportFlexPaymentFailure } from "../teams/flexPaymentAlerts";
 
 function getStripe(): Stripe {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -56,6 +57,40 @@ export async function runReconciliation(hoursBack: number = 48, assertOwned: () 
     for (const session of page.data) {
       await assertOwned();
       try {
+        if (session.metadata?.type === "team_flex") {
+          skipped.push(session.id);
+          if (session.payment_status !== "paid") continue;
+          const rawId = session.metadata.teamFlexOrderId ?? "";
+          const orderId = /^\d+$/.test(rawId) ? Number(rawId) : 0;
+          const [order] = await db.select().from(teamFlexOrders).where(eq(teamFlexOrders.id, orderId)).limit(1);
+          let reason: string | null = null;
+          if (!order) reason = "paid checkout has no matching Flex order";
+          else if (["refunded", "disputed", "partially_refunded"].includes(order.status)) continue;
+          else if (order.stripeCheckoutSessionId !== session.id) reason = "checkout session does not match the stored order";
+          else if (order.status !== "paid" || !order.paidAt) reason = `paid checkout has order state ${order.status}`;
+          else {
+            const [inventory] = await db.select({ quantity: sql<number>`COUNT(*)` }).from(teamFlexLicences)
+              .innerJoin(teamFlexOrderItems, eq(teamFlexOrderItems.id, teamFlexLicences.orderItemId))
+              .where(eq(teamFlexOrderItems.orderId, orderId));
+            if (Number(inventory?.quantity ?? 0) !== order.totalLicences) reason = "paid order licence inventory is incomplete";
+            else {
+              const [org] = await db.select().from(organizations).where(eq(organizations.id, order.organizationId)).limit(1);
+              const [manager] = await db.select({ id: organizationMembers.id }).from(organizationMembers)
+                .where(and(eq(organizationMembers.orgId, order.organizationId),
+                  sql`LOWER(TRIM(${organizationMembers.email})) = ${normalizeEmail(order.managerEmail)}`,
+                  eq(organizationMembers.role, "manager"), eq(organizationMembers.status, "assigned"))).limit(1);
+              if (!org || org.status !== "active") reason = "paid order organization is not active";
+              else if (!manager) reason = "paid order manager setup is incomplete";
+              else if (org.billingType === "course-pass" && !org.onboardingEmailSentAt) reason = "paid order manager onboarding has no delivery receipt";
+            }
+          }
+          if (reason) {
+            errors.push(`${session.id}: ${reason}; owner review required`);
+            await assertOwned();
+            await reportFlexPaymentFailure(db, orderId, session.id, reason);
+          }
+          continue;
+        }
         const productKey = session.metadata?.product_key;
         if (session.metadata?.type === "team_hiring_addon" || session.metadata?.hiring_type === "team_hiring_addon") {
           skipped.push(`${session.id}: Hiring checkout handled by dedicated reconciler`);

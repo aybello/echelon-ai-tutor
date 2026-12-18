@@ -3,7 +3,9 @@ import {
   INDIVIDUAL_PRICES_CAD,
   TEAMS_ALL_ACCESS_PRICE_CENTS,
 } from "../shared/pricingCatalogue";
-import { STATIC_PAGE_META } from "./pageSsr";
+import { inventoryDate, mathCourseCount, mathQuestionCount, operatorCountAnswer, operatorInventory } from "../shared/operatorInventory";
+import { faqSchema } from "../client/src/lib/structuredData";
+import { buildLlmsTxt, STATIC_PAGE_META } from "./pageSsr";
 
 function bodyFor(path: string): string {
   const page = STATIC_PAGE_META.find(candidate => candidate.path === path);
@@ -87,12 +89,54 @@ describe("Ontario OIT hub SSR", () => {
 });
 
 describe("public inventory claims", () => {
-  it("does not overstate the homepage or FAQ question count", () => {
-    const homepage = bodyFor("/");
-    expect(homepage).not.toMatch(/over 500|500\+/i);
-    expect(homepage).toContain("Inclusions and question totals vary by course");
+  const inventory = operatorInventory();
+  const date = inventoryDate("en");
 
+  it("uses the same dated catalogue count in page copy, discovery text and FAQ structured data", () => {
+    const answer = operatorCountAnswer(inventory, "en");
+    expect(answer).toContain(date);
+    expect(bodyFor("/")).toContain("Inclusions and question totals vary by course");
+    for (const copy of [bodyFor("/"), bodyFor("/faq"), buildLlmsTxt()]) {
+      expect(copy).toContain(answer);
+      expect(copy).not.toMatch(/over 500|500\+/i);
+    }
     const faq = STATIC_PAGE_META.find(page => page.path === "/faq");
     expect(faq?.jsonLd).not.toMatch(/over 500|500\+/i);
+    for (const schema of [faqSchema, JSON.parse(faq!.jsonLd!)]) {
+      expect(schema.mainEntity).toContainEqual(expect.objectContaining({
+        name: "How many practice questions are available?",
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      }));
+    }
+  });
+
+  it("scopes practice counts to a region or course without changing free previews or mock lengths", () => {
+    const counts = [
+      ["/wpi", inventory.western],
+      ["/us", inventory.us],
+      ["/us/courses", inventory.us],
+      ["/oit", inventory.countFor("oit")!],
+      ["/oit", inventory.countFor("oit-ww")!],
+      ["/courses/oit", inventory.countFor("oit")!],
+      ["/courses/us-class1-water-dist", inventory.countFor("us-class1-water-dist")!],
+    ] as const;
+    for (const [path, count] of counts) {
+      const html = bodyFor(path);
+      expect(html, path).toContain(date);
+      expect(html, path).toContain(`${count.toLocaleString("en-CA")} practice questions`);
+      expect(html, path).not.toContain(inventory.questions.toLocaleString("en-CA"));
+    }
+    expect(bodyFor("/oit")).toContain("Try 15 Water OIT questions");
+    expect(bodyFor("/oit")).toContain("timed 100-question mock exam");
+  });
+
+  it("limits the math total to the calculation questions in the listed courses", () => {
+    const page = STATIC_PAGE_META.find(page => page.path === "/math-practice")!;
+    const count = mathQuestionCount().toLocaleString("en-CA");
+    for (const text of [page.description, page.bodyHtml, JSON.parse(page.jsonLd!).description]) {
+      expect(text).toContain(date);
+      expect(text).toContain(`${count} calculation questions across ${mathCourseCount()} water and wastewater courses`);
+      expect(text).not.toMatch(/800\+|18 courses/);
+    }
   });
 });

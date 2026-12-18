@@ -2,6 +2,7 @@ import MockExamShell from "@/components/MockExamShell";
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 
 
@@ -44,7 +45,7 @@ export default function Class1WastewaterMockExam() {
       practiceLabel="Class 1 Wastewater Practice"
       showProvinceSelector={true}
       currentPath="/class1-ww-mock"
-      infoLine={`${totalQuestions} questions · Ontario Class 1 Wastewater Treatment`}
+      infoLine={`${formatQuestionBankCount(totalQuestions)} · Ontario Class 1 Wastewater Treatment`}
       stream="wastewater"
     />
   );

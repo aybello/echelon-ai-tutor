@@ -3,28 +3,11 @@
 // Design: Teal/green brand, mirrors Formulas.tsx structure
 
 import { useState } from "react";
+import { useWastewaterFormulaSheet, type FormulaCategory, type Formula } from "@/hooks/useWastewaterFormulaSheet";
 import { Link } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
-
-// ── TYPES ────────────────────────────────────────────────────────────────────
-interface Formula {
-  name: string;
-  formula: string;
-  units?: string;
-  variables?: { sym: string; desc: string }[];
-  example?: { problem: string; solution: string; answer: string };
-  tip?: string;
-}
-
-interface FormulaCategory {
-  id: string;
-  label: string;
-  icon: string;
-  color: string;
-  bg: string;
-  formulas: Formula[];
-}
+import WastewaterSafetyReferences, { CHLORINE_IDLH, H2S_IDLH } from "@/components/WastewaterSafetyReferences";
 
 // ── FORMULA DATA ─────────────────────────────────────────────────────────────
 const CATEGORIES: FormulaCategory[] = [
@@ -107,21 +90,21 @@ const CATEGORIES: FormulaCategory[] = [
         tip: "MLSS = MLVSS ÷ VSS fraction (typically 0.75–0.85). Target MLSS for conventional AS: 2,000–4,000 mg/L.",
       },
       {
-        name: "Volumetric Oxygen Demand",
+        name: "Daily Carbonaceous Oxygen Demand",
         formula: "O₂ demand = Q × (BOD_in − BOD_out) × 1.5 ÷ 1000",
         units: "kg O₂/d",
         variables: [
           { sym: "Q", desc: "Flow rate (m³/d)" },
           { sym: "BOD_in", desc: "Influent BOD (mg/L)" },
           { sym: "BOD_out", desc: "Effluent BOD (mg/L)" },
-          { sym: "1.5", desc: "Oxygen-to-BOD ratio factor (includes nitrification demand)" },
+          { sym: "1.5", desc: "Assumed kg O₂ per kg of carbonaceous BOD removed. Nitrification is separate." },
         ],
         example: {
-          problem: "Q = 10,000 m³/d, BOD_in = 200 mg/L, BOD_out = 10 mg/L. What is the O₂ demand?",
+          problem: "Q = 10,000 m³/d, BOD_in = 200 mg/L, BOD_out = 10 mg/L. Estimate the carbonaceous oxygen demand using 1.5 kg O₂/kg BOD removed.",
           solution: "O₂ demand = 10,000 × (200 − 10) × 1.5 ÷ 1000\n= 10,000 × 190 × 1.5 ÷ 1000 = 2,850 kg O₂/d",
           answer: "2,850 kg O₂/d",
         },
-        tip: "Actual O₂ transfer rate (AOTR) must exceed demand. Add nitrification demand: 4.57 kg O₂/kg NH₄-N oxidized.",
+        tip: "This estimate covers carbonaceous oxidation only. If the problem also specifies nitrification, add 4.57 kg O₂ per kg of NH₄-N oxidized.",
       },
       {
         name: "Return Activated Sludge (RAS) Rate",
@@ -158,19 +141,19 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "DO", desc: "Dissolved oxygen concentration (mg/L)" },
         ],
         example: {
-          problem: "Why must DO be maintained ≥ 2 mg/L in the aerobic zone for nitrification?",
-          solution: "At DO = 2 mg/L and Ko = 0.5: DO/(Ko+DO) = 2/2.5 = 0.80\nAt DO = 0.5 mg/L: DO/(Ko+DO) = 0.5/1.0 = 0.50\nLow DO cuts nitrifier growth rate by 50%, causing incomplete nitrification.",
-          answer: "DO < 0.5 mg/L inhibits nitrification by >50%",
+          problem: "With Ko = 0.5 mg/L, how does the oxygen factor in the growth equation change as DO falls from 2 to 0.5 mg/L?",
+          solution: "At 2 mg/L, the factor is 2 ÷ 2.5 = 0.80. At 0.5 mg/L it is 0.5 ÷ 1.0 = 0.50. The relative decline is (0.80 − 0.50) ÷ 0.80 × 100 = 37.5%.",
+          answer: "The oxygen factor falls by 37.5% relative to its starting value.",
         },
         tip: "Nitrification is temperature-sensitive: rate halves for every 10°C drop. Minimum SRT for nitrification at 10°C ≈ 20 days; at 20°C ≈ 10 days.",
       },
       {
         name: "Oxygen Demand for Nitrification",
-        formula: "O₂ (nitrification) = 4.57 × ΔNH₄",
-        units: "kg O₂/kg NH₄-N oxidized",
+        formula: "O₂ demand = 4.57 × NH₄-N oxidized (kg/d)",
+        units: "kg O₂/d",
         variables: [
           { sym: "4.57", desc: "Stoichiometric O₂ demand (kg O₂/kg NH₄-N)" },
-          { sym: "ΔNH₄", desc: "Ammonia removed (mg/L or kg/d)" },
+          { sym: "NH₄-N", desc: "Mass oxidized (kg/d). Multiply the concentration change in mg/L by flow in m³/d and divide by 1,000." },
         ],
         example: {
           problem: "A plant removes 30 mg/L of NH₄-N at a flow of 10,000 m³/d. What is the nitrification O₂ demand?",
@@ -198,7 +181,7 @@ const CATEGORIES: FormulaCategory[] = [
       {
         name: "Phosphorus Removal — Chemical Precipitation",
         formula: "Alum dose = 9.6 × TP_removed",
-        units: "mg alum / mg P removed",
+        units: "mg alum/L",
         variables: [
           { sym: "9.6", desc: "Stoichiometric mass ratio: dry alum (Al₂(SO₄)₃·14H₂O) to P" },
           { sym: "TP_removed", desc: "Total phosphorus to be removed (mg/L)" },
@@ -302,7 +285,7 @@ const CATEGORIES: FormulaCategory[] = [
       {
         name: "Biogas Production (Anaerobic Digestion)",
         formula: "Biogas = 0.75 × VS_destroyed",
-        units: "m³ biogas / kg VS destroyed",
+        units: "m³ biogas/d",
         variables: [
           { sym: "0.75", desc: "Approximate biogas yield (m³/kg VS destroyed)" },
           { sym: "VS_destroyed", desc: "Volatile solids destroyed (kg/d)" },
@@ -425,11 +408,11 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "Class 4", desc: "Use the facility’s approved effluent limits" },
         ],
         example: {
-          problem: "A facility has an approved effluent BOD limit of 25 mg/L and reports 28 mg/L. Is this a compliance issue?",
+          problem: "A facility has an approved maximum BOD of 25 mg/L for a single sample. A sample measures 28 mg/L. Is this a compliance issue?",
           solution: "Yes. The approved BOD limit is 25 mg/L.\n28 mg/L exceeds the approved limit by 3 mg/L.\nOperator must follow the facility’s corrective-action and reporting procedure.",
           answer: "Non-compliant — exceeds the approved BOD limit",
         },
-        tip: "Limits vary by ECA/WSER (monthly average, grab, geometric mean). Spills and non-compliant discharges must be reported forthwith (immediately) to the Spills Action Centre.",
+        tip: "Check how the approval defines the parameter, sample type and averaging period. Follow the applicable reporting obligations and facility procedures immediately.",
       },
     ],
   },
@@ -522,10 +505,10 @@ const CATEGORIES: FormulaCategory[] = [
         ],
         example: {
           problem: "A 300 mm PVC pipe (n = 0.010) flows full at slope S = 0.005. What is Q?",
-          solution: "A = π × (0.15)² = 0.0707 m²\nP = π × 0.30 = 0.942 m\nR = 0.0707 ÷ 0.942 = 0.075 m\nQ = (1/0.010) × 0.0707 × (0.075)^(2/3) × (0.005)^(1/2)\n= 100 × 0.0707 × 0.179 × 0.0707 = 0.0895 m³/s = 89.5 L/s",
-          answer: "89.5 L/s",
+          solution: "A = π × (0.15)² ≈ 0.070686 m²\nR = D ÷ 4 = 0.300 ÷ 4 = 0.075 m\nQ = (1 ÷ 0.010) × π × 0.15² × 0.075^(2/3) × √0.005 ≈ 0.08889 m³/s\n0.08889 m³/s × 1,000 L/m³ ≈ 88.9 L/s",
+          answer: "88.9 L/s",
         },
-        tip: "Minimum self-cleaning velocity: 0.6 m/s (2 ft/s). Maximum velocity to prevent scour: 3.0 m/s. Design pipes to flow at 50–75% full.",
+        tip: "For a full circular pipe, hydraulic radius is diameter divided by four. Keep the full precision of area and slope until the last step.",
       },
       {
         name: "Hazen-Williams (Pressure Main)",
@@ -700,67 +683,48 @@ const CATEGORIES: FormulaCategory[] = [
     bg: "#FEF2F2",
     formulas: [
       {
-        name: "Hydrogen Sulfide (H₂S) — Key Thresholds",
-        formula: "H₂S: TLV-TWA = 1 ppm | STEL = 5 ppm | IDLH = 100 ppm",
-        units: "ppm (parts per million by volume)",
-        variables: [
-          { sym: "TLV-TWA", desc: "Threshold Limit Value — Time-Weighted Average (8-hour workday)" },
-          { sym: "STEL", desc: "Short-Term Exposure Limit (15-minute maximum)" },
-          { sym: "IDLH", desc: "Immediately Dangerous to Life or Health" },
-        ],
+        name: "Hydrogen Sulphide (H₂S) — Emergency Reference",
+        formula: H2S_IDLH,
         example: {
-          problem: "An operator detects 10 ppm H₂S in a manhole. What action is required?",
-          solution: "10 ppm exceeds the STEL (5 ppm) and approaches dangerous levels.\nImmediate action: do not enter, ventilate, re-test, use SCBA if entry required.\nAt 100 ppm (IDLH): immediately evacuate, no entry without full SCBA.",
-          answer: "Do not enter; ventilate and re-test before entry",
+          problem: "A monitor detects 10 ppm H₂S in a manhole. Does a reading below IDLH authorize entry?",
+          solution: "The IDLH value describes an emergency hazard. A lower reading does not rule out harmful exposure or other hazards.",
+          answer: "Stay out. Report the reading and follow the written confined space plan.",
         },
-        tip: "H₂S is heavier than air (sinks to low points). Olfactory fatigue at ~100 ppm — you lose the ability to smell it. Always use gas detector, never rely on smell.",
+        tip: "Hydrogen sulphide can collect in low areas and impair the sense of smell. Rely on appropriate testing and monitoring.",
       },
       {
-        name: "Chlorine Gas — Key Thresholds",
-        formula: "Cl₂: TLV-C = 0.5 ppm | IDLH = 10 ppm",
-        units: "ppm",
-        variables: [
-          { sym: "TLV-C", desc: "Ceiling value — must not be exceeded at any time" },
-          { sym: "IDLH", desc: "Immediately Dangerous to Life or Health" },
-        ],
+        name: "Chlorine Gas (Cl₂) — Emergency Reference",
+        formula: CHLORINE_IDLH,
         example: {
-          problem: "A chlorine leak is detected at 2 ppm in the chlorine room. What is the appropriate response?",
-          solution: "2 ppm exceeds the TLV-C (0.5 ppm ceiling).\nImmediate evacuation required. Do not re-enter without SCBA.\nActivate emergency response plan, notify supervisor, call emergency services if needed.",
-          answer: "Evacuate immediately; use SCBA for re-entry",
+          problem: "A chlorine leak is detected at 2 ppm. Can the operator stay because the reading is below IDLH?",
+          solution: "No. A chlorine release can harm people below the IDLH concentration. Leave the affected area, warn others and activate the emergency response plan from safety.",
+          answer: "Evacuate and alert the designated response team.",
         },
-        tip: "Chlorine is heavier than air. Emergency kit (chlorine B-kit for 68 kg cylinders, C-kit for 907 kg ton containers) must be available. Annual emergency drills required.",
+        tip: "Respiratory equipment alone does not authorize re-entry. Only trained, authorized responders may investigate under the emergency plan.",
       },
       {
-        name: "Confined Space Atmospheric Testing Order",
-        formula: "Test sequence: O₂ → Flammable gases → Toxic gases (H₂S, CO)",
-        units: "N/A — procedural",
+        name: "Confined Space Atmospheric Testing",
+        formula: "Assess oxygen, flammable hazards and toxic contaminants under the entry plan.",
         variables: [
-          { sym: "O₂ safe range", desc: "19.5% – 23.0% by volume" },
-          { sym: "LEL threshold", desc: "< 10% LEL for cold work (< 5% for hot work)" },
-          { sym: "H₂S action level", desc: "Site-specific entry limits and respiratory protection under the written entry plan" },
+          { sym: "O₂", desc: "Check for oxygen deficiency or enrichment." },
+          { sym: "% LEL", desc: "Percentage of the lower explosive limit. The work and hazards determine which rules apply." },
         ],
         example: {
-          problem: "O₂ reading = 18.0% in a manhole. What does this indicate and what action is required?",
-          solution: "18.0% O₂ is below the safe minimum of 19.5% — oxygen-deficient atmosphere.\nDo not enter. Ventilate with forced-air blower until O₂ ≥ 19.5%.\nRe-test before entry. Entry also requires the written plan, permit, attendant, rescue arrangements and continuous monitoring.",
-          answer: "Oxygen-deficient — do not enter; ventilate and re-test",
+          problem: "An oxygen reading in a manhole is 18.0% by volume. What does this indicate?",
+          solution: "Oxygen is deficient. A later oxygen reading alone cannot rule out flammable gases, toxic contaminants or other hazards.",
+          answer: "Stay out and notify the person responsible for entry.",
         },
-        tip: "These readings alone never authorize entry. O₂ > 23.0% is oxygen-enriched (fire hazard). Always test in the order O₂ → flammable → toxic. Test at top, middle, and bottom of space.",
+        tip: "Testing, isolation, ventilation, monitoring, the attendant, rescue arrangements and the permit must be addressed under the written plan.",
       },
       {
-        name: "LOTO — Lockout/Tagout Energy Verification",
-        formula: "Zero-energy state: V = 0, P = 0, T = ambient, springs released",
-        units: "N/A — procedural",
-        variables: [
-          { sym: "V", desc: "Voltage (electrical energy = 0)" },
-          { sym: "P", desc: "Pressure (pneumatic/hydraulic = 0)" },
-          { sym: "T", desc: "Temperature (thermal energy = ambient)" },
-        ],
+        name: "Lockout and Tagout — Energy Verification",
+        formula: "Identify hazardous energy, isolate it and verify that the isolation is effective.",
         example: {
-          problem: "Before entering a pump wet well for maintenance, what LOTO steps are required?",
-          solution: "1. Notify affected workers\n2. Identify all energy sources (electrical, mechanical, hydraulic)\n3. Shut down equipment using normal stop procedure\n4. Isolate all energy sources (open disconnect, close valves)\n5. Apply personal lock(s) to each isolation point\n6. Release/restrain stored energy (bleed pressure, block gravity)\n7. Verify zero energy state (try to start, test voltage)",
-          answer: "7-step LOTO procedure; verify zero energy before entry",
+          problem: "Does stopping a pump at the control panel isolate it for wet-well maintenance?",
+          solution: "A stop command leaves possible electrical, mechanical, pressure and gravity hazards. Automatic controls may restart the pump. Authorized workers must follow the equipment-specific isolation, lockout and verification procedure.",
+          answer: "No. A stop command cannot replace verified isolation.",
         },
-        tip: "Each worker must apply their own personal lock. Group lockout box used when multiple workers are involved. Never remove another worker's lock.",
+        tip: "The confined space entry requirements still apply after isolation.",
       },
     ],
   },
@@ -780,9 +744,12 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
       boxShadow: expanded ? "0 4px 20px rgba(0,0,0,0.08)" : "0 1px 4px rgba(0,0,0,0.04)",
     }}>
       {/* Header */}
-      <div
+      <button
+        type="button"
+        aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
         style={{
+          width: "100%", textAlign: "left", border: 0, font: "inherit",
           padding: "16px 20px",
           cursor: "pointer",
           display: "flex",
@@ -792,11 +759,11 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
           transition: "background 0.2s",
         }}
       >
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 12, fontWeight: 800, color: "#0F172A", marginBottom: 6 }}>
+        <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
+          <span style={{ display: "block", fontSize: 12, fontWeight: 800, color: "#0F172A", marginBottom: 6 }}>
             {formula.name}
-          </div>
-          <div style={{
+          </span>
+          <span style={{
             fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
             fontSize: 13,
             fontWeight: 700,
@@ -808,24 +775,24 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
             letterSpacing: "0.02em",
           }}>
             {formula.formula}
-          </div>
+          </span>
           {formula.units && (
-            <div style={{ fontSize: 10, color: "#94A3B8", marginTop: 4, fontWeight: 600 }}>
+            <span style={{ display: "block", fontSize: 12, color: "#475569", marginTop: 4, fontWeight: 600 }}>
               Units: {formula.units}
-            </div>
+            </span>
           )}
-        </div>
-        <div style={{
+        </span>
+        <span style={{
           fontSize: 11,
-          color: expanded ? color : "#94A3B8",
+          color: expanded ? color : "#475569",
           fontWeight: 700,
           flexShrink: 0,
           marginTop: 2,
           transition: "color 0.15s",
         }}>
           {expanded ? "▲ Less" : "▼ More"}
-        </div>
-      </div>
+        </span>
+      </button>
 
       {/* Expanded content */}
       {expanded && (
@@ -833,7 +800,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
           {/* Variables */}
           {formula.variables && formula.variables.length > 0 && (
             <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 9, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 8 }}>
+              <div style={{ fontSize: 9, fontWeight: 700, color: "#526580", letterSpacing: "0.1em", marginBottom: 8 }}>
                 VARIABLES
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -844,7 +811,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
                       fontSize: 12,
                       fontWeight: 800,
                       color: color,
-                      minWidth: 80,
+                      minWidth: 80, maxWidth: "42%", overflowWrap: "anywhere",
                       flexShrink: 0,
                     }}>{v.sym}</span>
                     <span style={{ fontSize: 11, color: "#374151" }}>{v.desc}</span>
@@ -863,7 +830,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
               marginBottom: 12,
               border: "1px solid #E5E7EB",
             }}>
-              <div style={{ fontSize: 9, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 8 }}>
+              <div style={{ fontSize: 9, fontWeight: 700, color: "#526580", letterSpacing: "0.1em", marginBottom: 8 }}>
                 WORKED EXAMPLE
               </div>
               <div style={{ fontSize: 11, fontWeight: 600, color: "#0F172A", marginBottom: 10, lineHeight: 1.5 }}>
@@ -924,32 +891,12 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
 export default function FormulasWW2() {
   usePageMeta({
     title: "Class 2 Wastewater Formula Sheet",
-    description: "Complete Class 2 Wastewater Treatment formula sheet: activated sludge, SRT, SVI, F:M ratio, BNR, biosolids, collection systems, and safety thresholds for Ontario operator exams.",
+    description: "Complete Class 2 Wastewater Treatment formula sheet: activated sludge, SRT, SVI, F:M ratio, BNR, biosolids, collection systems, and safety references for Ontario operator exams.",
     path: "/formulas-ww2",
     keywords: "Class 2 wastewater formulas, SRT, SVI, F:M ratio, MLSS, BNR, biosolids, Manning's equation, Ontario operator exam",
     noindex: true
   });
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const filteredCategories = CATEGORIES.map(cat => ({
-    ...cat,
-    formulas: cat.formulas.filter(f => {
-      if (!searchQuery) return true;
-      const q = searchQuery.toLowerCase();
-      return (
-        f.name.toLowerCase().includes(q) ||
-        f.formula.toLowerCase().includes(q) ||
-        (f.tip?.toLowerCase().includes(q) ?? false) ||
-        (f.example?.problem.toLowerCase().includes(q) ?? false)
-      );
-    }),
-  })).filter(cat => {
-    if (activeCategory && cat.id !== activeCategory) return false;
-    return cat.formulas.length > 0;
-  });
-
-  const totalFormulas = CATEGORIES.reduce((sum, c) => sum + c.formulas.length, 0);
+  const { activeCategory, setActiveCategory, search, setSearch, filtered, totalFormulas } = useWastewaterFormulaSheet(CATEGORIES);
 
   const BRAND = "#0F766E";
 
@@ -981,7 +928,7 @@ export default function FormulasWW2() {
             Formula Sheet
           </h1>
           <p style={{ fontSize: 15, color: "rgba(255,255,255,0.85)", margin: "0 0 24px", lineHeight: 1.6 }}>
-            {totalFormulas} formulas across 6 modules — activated sludge, BNR, biosolids, collection systems, lab analysis, and safety. Each with worked examples and exam tips.
+            {totalFormulas} entries across {CATEGORIES.length} categories. Open a formula for units, worked examples and study tips.
           </p>
           <div className="formulas-hero-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/class2-ww">
@@ -1001,7 +948,7 @@ export default function FormulasWW2() {
       {/* QUICK REFERENCE STRIP */}
       <div style={{ background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "16px 24px", overflowX: "auto" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 10 }}>
+          <div style={{ fontSize: 10, fontWeight: 700, color: "#526580", letterSpacing: "0.1em", marginBottom: 10 }}>
             QUICK REFERENCE
           </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -1009,13 +956,13 @@ export default function FormulasWW2() {
               { label: "SVI", f: "SV₃₀ × 1000 ÷ MLSS", unit: "mL/g", color: BRAND },
               { label: "SRT", f: "V × MLSS ÷ (Qw × WAS + Qe × TSS_e)", unit: "days", color: BRAND },
               { label: "F:M", f: "BOD × Q ÷ (V × MLVSS)", unit: "kg/kg·d", color: "#15803D" },
-              { label: "RAS ratio", f: "SV₃₀ ÷ (1000 − SV₃₀)", unit: "%", color: BRAND },
-              { label: "O₂ (nitrif.)", f: "4.57 × ΔNH₄", unit: "kg/kg N", color: "#15803D" },
+              { label: "RAS as % of influent", f: "[SV₃₀ ÷ (1000 − SV₃₀)] × 100", unit: "%", color: BRAND },
+              { label: "Nitrification O₂", f: "4.57 × NH₄-N oxidized (kg/d)", unit: "kg O₂/d", color: "#15803D" },
               { label: "VSR", f: "(VS_in − VS_out) ÷ VS_in × 100", unit: "%", color: "#92400E" },
               { label: "Manning's Q", f: "(1/n) × A × R^(2/3) × S^(1/2)", unit: "m³/s", color: "#1E3A5F" },
               { label: "BOD₅", f: "(DO_i − DO_f) × dilution", unit: "mg/L", color: "#7C3AED" },
-              { label: "H₂S IDLH", f: "50 ppm", unit: "", color: "#B91C1C" },
-              { label: "Cl₂ TLV-C", f: "0.5 ppm", unit: "", color: "#B91C1C" },
+              { label: "Chlorine feed", f: "Q (m³/d) × dose (mg/L) ÷ 1000", unit: "kg/d", color: "#0369A1" },
+              { label: "UV dose", f: "Intensity (mW/cm²) × time (s)", unit: "mJ/cm²", color: "#0369A1" },
             ].map((item, i) => (
               <div key={i} style={{
                 background: "#F8FAFC",
@@ -1026,7 +973,7 @@ export default function FormulasWW2() {
               }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: item.color, marginBottom: 3 }}>{item.label}</div>
                 <div style={{ fontFamily: "monospace", fontSize: 11, color: "#334155", lineHeight: 1.4 }}>{item.f}</div>
-                {item.unit && <div style={{ fontSize: 9, color: "#94A3B8", marginTop: 2 }}>{item.unit}</div>}
+                {item.unit && <div style={{ fontSize: 9, color: "#526580", marginTop: 2 }}>{item.unit}</div>}
               </div>
             ))}
           </div>
@@ -1041,8 +988,9 @@ export default function FormulasWW2() {
             className="search-input"
             type="text"
             placeholder="Search formulas..."
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
+            aria-label="Search formulas"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
             style={{
               flex: 1, minWidth: 200, padding: "10px 14px", borderRadius: 8,
               border: "1.5px solid #E2E8F0", fontSize: 13, fontFamily: "inherit",
@@ -1050,7 +998,7 @@ export default function FormulasWW2() {
             }}
           />
           <button
-            onClick={() => { setSearchQuery(""); setActiveCategory(null); }}
+            onClick={() => { setSearch(""); setActiveCategory(null); }}
             style={{
               padding: "10px 16px", borderRadius: 8, border: "1.5px solid #E2E8F0",
               background: "#fff", color: "#64748B", fontSize: 12, fontWeight: 700,
@@ -1065,6 +1013,7 @@ export default function FormulasWW2() {
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 24 }}>
           <button
             className="cat-chip"
+            aria-pressed={activeCategory === null}
             onClick={() => setActiveCategory(null)}
             style={{
               padding: "7px 14px", borderRadius: 20, border: "1.5px solid",
@@ -1081,6 +1030,7 @@ export default function FormulasWW2() {
             <button
               key={cat.id}
               className="cat-chip"
+              aria-pressed={activeCategory === cat.id}
               onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}
               style={{
                 padding: "7px 14px", borderRadius: 20, border: "1.5px solid",
@@ -1097,7 +1047,7 @@ export default function FormulasWW2() {
         </div>
 
         {/* Formula sections */}
-        {filteredCategories.map(cat => (
+        {filtered.map(cat => (
           <div key={cat.id} id={cat.id} style={{ marginBottom: 36, scrollMarginTop: 80, animation: "fadeUp 0.3s ease both" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
               <div style={{
@@ -1109,22 +1059,23 @@ export default function FormulasWW2() {
               </div>
               <div>
                 <h2 style={{ fontSize: 16, fontWeight: 800, color: "#0F172A", margin: 0 }}>{cat.label}</h2>
-                <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 600 }}>{cat.formulas.length} formulas</div>
+                <div style={{ fontSize: 11, color: "#526580", fontWeight: 600 }}>{cat.formulas.length} formulas</div>
               </div>
             </div>
+            {cat.id === "safety" && <WastewaterSafetyReferences />}
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {cat.formulas.map((formula, i) => (
-                <FormulaCard key={i} formula={formula} color={cat.color} bg={cat.bg} />
+              {cat.formulas.map((formula) => (
+                <FormulaCard key={formula.name} formula={formula} color={cat.color} bg={cat.bg} />
               ))}
             </div>
           </div>
         ))}
 
-        {filteredCategories.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#94A3B8" }}>
+        {filtered.length === 0 && (
+          <div style={{ textAlign: "center", padding: "60px 20px", color: "#526580" }}>
             <div style={{ fontSize: 32, marginBottom: 12 }}>🔍</div>
-            <div style={{ fontSize: 15, fontWeight: 700 }}>No formulas match "{searchQuery}"</div>
-            <button onClick={() => setSearchQuery("")} style={{ marginTop: 12, padding: "8px 16px", borderRadius: 8, border: "1px solid #E2E8F0", background: "#fff", cursor: "pointer", fontSize: 13, fontFamily: "inherit" }}>
+            <div style={{ fontSize: 15, fontWeight: 700 }}>No formulas match "{search}"</div>
+            <button onClick={() => setSearch("")} style={{ marginTop: 12, padding: "8px 16px", borderRadius: 8, border: "1px solid #E2E8F0", background: "#fff", cursor: "pointer", fontSize: 13, fontFamily: "inherit" }}>
               Clear search
             </button>
           </div>

@@ -4,6 +4,8 @@
 > All rights reserved. No license is granted to copy, modify, redistribute, or
 > train models on this code or its exam content.
 
+**Working on Echelon Institute?** Start with the [shared project guide](docs/project/README.md) and [repository instructions](AGENTS.md). They cover the platform, current work, design standards and decisions. The following overview focuses on Echelon Command.
+
 Echelon Command is an adaptive incident simulator for the people responsible for drinking-water safety. It places an operator inside a live control-room scenario, changes plant conditions in response to their decisions, uses GPT-5.6 to interpret free-text operational judgment, and verifies its decision-specific after-action review against the canonical incident record.
 
 This Build Week project is part of Echelon Institute, a preparation and professional-development platform for regulated water and wastewater operators.
@@ -46,8 +48,8 @@ Codex was used to inspect the existing Echelon architecture, design the scenario
 
 Requirements:
 
-- Node.js 20+
-- pnpm
+- Node.js 22.13.0 or later
+- pnpm 10.15.1 as pinned in [package.json](package.json)
 - MySQL-compatible `DATABASE_URL` for the complete Echelon platform
 - `JWT_SECRET`
 - `OPENAI_API_KEY` for personalized GPT-5.6 debriefs

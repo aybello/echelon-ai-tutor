@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
-import { checkoutOrigin, siteForHostname } from "../../shared/sitePolicy";
+import { checkoutOrigin, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
 import { z } from "zod";
@@ -41,7 +41,7 @@ import { savePurchaseExamDate } from "../purchaseExamDate";
 import { buildTeamSubscriptionBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
 import { funnelProvince } from "../../shared/funnelNavigation";
-import { isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
+import { hasNovaScotiaProvince, isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
 import { createHiringCheckout } from "../hiring/service";
 import {
   getCommercialAvailability,
@@ -80,7 +80,7 @@ export const stripeRouter = router({
    * the public CAD offer set and are surfaced only once released.
    */
   getProducts: publicProcedure.query(() => {
-    return INDIVIDUAL_PRODUCTS.map(p => ({
+    return INDIVIDUAL_PRODUCTS.filter(p => productCurrency(p) === "cad").map(p => ({
       key: p.key,
       name: p.name,
       description: p.description,
@@ -108,8 +108,7 @@ export const stripeRouter = router({
       utmSource: z.string().max(128).optional(),
       utmMedium: z.string().max(128).optional(),
       utmCampaign: z.string().max(128).optional(),
-      // Individual Exam Passes are priced in CAD. Keeping this input optional
-      // preserves older clients while preventing geographic currency selection.
+      // Legacy clients may send CAD. Only the canonical product sets currency.
       currency: z.literal("cad").optional().default("cad"),
       province: z.enum(["ON", "BC", "AB", "SK", "MB", "NS"]).optional(),
       // The visitor's site language. It only changes the language of Stripe's
@@ -128,15 +127,20 @@ export const stripeRouter = router({
       if (!product) throw new Error("Product not found");
       const appBaseUrl = requestCheckoutOrigin(ctx.req);
       let referrerProvince: string | undefined;
+      let usCheckout = productCurrency(product) === "usd" || siteForHostname(new URL(appBaseUrl).hostname)?.region === "US";
       try {
-        const referrer = ctx.req.headers.referer;
-        const appOrigin = appBaseUrl;
-        if (referrer && new URL(referrer).origin === appOrigin) {
-          referrerProvince = funnelProvince(new URL(referrer).searchParams.get("province"));
+        const referrer = ctx.req.headers.referer && new URL(ctx.req.headers.referer);
+        if (referrer && referrer.origin === appBaseUrl) {
+          const params = referrer.searchParams;
+          referrerProvince = hasNovaScotiaProvince(params) ? "NS" : funnelProvince(params.get("province"));
+          usCheckout ||= marketingRegion(referrer.hostname, referrer.pathname) === "US" || params.has("country", "US");
         }
       } catch { /* Untrusted or malformed referrers cannot influence eligibility. */ }
       const signedInProvince = ctx.user?.province?.toUpperCase();
-      const requestedProvince = referrerProvince ?? input.province ?? signedInProvince;
+      // A US page or a province in its URL cannot lift a signed-in NS
+      // restriction. Canadian checkouts retain their province picker.
+      const requestedProvince = input.province === "NS" || (usCheckout && signedInProvince === "NS")
+        ? "NS" : referrerProvince ?? input.province ?? signedInProvince;
       if (!isNovaScotiaCheckoutAllowed(product.key, requestedProvince)) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
@@ -176,6 +180,7 @@ export const stripeRouter = router({
             price_data: {
               currency,
               unit_amount: unitAmount,
+              tax_behavior: "exclusive",
               product_data: {
                 name: product.name,
                 description: product.description,
@@ -184,6 +189,8 @@ export const stripeRouter = router({
             quantity: 1,
           },
         ],
+        // Stripe collects the address needed to calculate applicable tax.
+        automatic_tax: { enabled: true },
         customer_email: userEmail,
         client_reference_id: ctx.user?.id?.toString() ?? undefined,
         ...(input.locale === "fr" ? { locale: "fr-CA" as const } : {}),
@@ -204,6 +211,9 @@ export const stripeRouter = router({
           analytics_surface: input.analyticsContext?.surface ?? "unknown",
           checkout_province: requestedProvince ?? "",
           site_locale: input.locale ?? "en",
+          // Only the validated site can select the receipt region. A shared
+          // WPI product has the same key and native price on both sites.
+          ...(siteForHostname(new URL(appBaseUrl).hostname)?.region === "US" ? { checkout_site: "US" } : {}),
           ...individualExamPassCheckoutMetadata(),
         },
         allow_promotion_codes: true,
@@ -254,9 +264,8 @@ export const stripeRouter = router({
     }))
     .mutation(async ({ input, ctx }) => {
       try {
-        const session = await stripe.checkout.sessions.retrieve(input.sessionId, {
-          expand: ["customer_details"],
-        });
+        // customer_details is already on the Session, not an expandable ID.
+        const session = await stripe.checkout.sessions.retrieve(input.sessionId);
         // Use canonical validator — never trust client-supplied productKey
         const checkout = validateOneTimeCheckout(session);
         const { email, productKey } = checkout;

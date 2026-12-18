@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { INDIVIDUAL_PRODUCTS } from "../../../shared/products";
+import { operatorInventory } from "../../../shared/operatorInventory";
+import { BUNDLES, INDIVIDUAL_PRODUCTS } from "../../../shared/products";
 import { quebecBank } from "../../../shared/quebecBanks";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
@@ -18,18 +19,21 @@ function pricingBlock(key: string) {
 }
 
 describe("released standard-course question copy", () => {
-  it("advertises the verified lower bound on all 35 standard catalogue and pricing entries", () => {
+  it("uses the catalogue inventory for the standard courses and avoids stale totals on checkout", () => {
     expect(standard).toHaveLength(35);
+    const inventory = operatorInventory();
     for (const product of standard) {
-      expect(product.description, product.key).toContain("1,000+");
-      expect(pricingBlock(product.key), product.key).toContain('features: ["1,000+ practice questions"');
+      expect(inventory.countFor(product.key), product.key).toBeGreaterThanOrEqual(1000);
+      expect(pricingBlock(product.key), product.key).not.toMatch(/\d[\d,]+\+? (?:original )?practice questions/);
+    }
+    for (const product of [...INDIVIDUAL_PRODUCTS, ...BUNDLES]) {
+      expect(product.description, product.key).not.toMatch(/\d[\d,]+\+? (?:original )?(?:practice )?questions/);
     }
   });
 
-  it("advertises Limited System Surface Water with its 500-question bank", () => {
-    const product = INDIVIDUAL_PRODUCTS.find(item => item.key === "limited-surface-water");
-    expect(product?.description).toContain("500 original practice questions");
-    expect(pricingBlock("limited-surface-water")).toContain('tr("500 practice questions"');
+  it("keeps the separate Limited System Surface Water inventory", () => {
+    expect(operatorInventory().countFor("limited-surface-water")).toBe(500);
+    expect(pricingBlock("limited-surface-water")).not.toContain("500 practice questions");
   });
 
   it.each(qcKeys)("keeps the separate French %s offer scoped to its 250-question bank", key => {
@@ -41,14 +45,15 @@ describe("released standard-course question copy", () => {
     expect(quebecBank(key)?.count, key).toBe(250);
     // /quebec is the homepage in French; its course finder states each Quebec course's offer.
     const offer = read("client/src/components/CourseFinder.tsx");
-    expect(offer).toContain("{bank.count} questions de pratique");
+    expect(offer).toContain("{countLabel} questions de pratique");
+    expect(offer).toContain("questionCount === bank.count");
     expect(offer).toContain("Aperçu gratuit de 15 questions.");
   });
 
   it("leaves the separate dedicated US inventories unchanged", () => {
     for (const [key, count] of [["us-class1-water", 200], ["us-class1-water-dist", 198], ["us-texas-class-d-water", 120]] as const) {
-      expect(INDIVIDUAL_PRODUCTS.find(product => product.key === key)?.description).toContain(`${count} original questions`);
-      expect(pricingBlock(key)).toContain(`${count} original practice questions`);
+      expect(operatorInventory().countFor(key)).toBe(count);
+      expect(pricingBlock(key)).not.toContain(`${count} original practice questions`);
       expect(pricingBlock(key)).not.toContain("1,000+");
     }
   });
@@ -59,29 +64,32 @@ describe("released standard-course question copy", () => {
     for (const file of files) {
       expect(read(`client/src/pages/${file}`), file).not.toMatch(/\b(?:400\+|[2-9]\d\d) (?:questions|Questions|[^"`\n]{0,55}questions — unlimited attempts)/);
     }
-    expect(read("client/src/lib/provinceConfig.ts")).not.toMatch(/\b(?:400\+|500) questions/);
+    expect(read("client/src/lib/provinceConfig.ts")).not.toMatch(/\b[\d,]+\+ (?:practice )?questions/);
   });
 
-  it("labels all 16 WPI cards with a lower bound and keeps flashcard counts separate", () => {
+  it("resolves all 16 WPI card routes to their own bank and keeps flashcard counts separate", () => {
     const wpi = read("client/src/pages/WpiLanding.tsx");
-    expect(wpi.match(/questions: 1000/g)).toHaveLength(16);
-    expect(wpi).toContain('{cls.questions.toLocaleString("en-CA")}+ questions');
-    expect(wpi).toContain('"16,000+", "Practice questions across 16 banks"');
-    expect(wpi).toContain("1,000+ adaptive practice questions");
+    const courses = [...wpi.matchAll(/quizHref: "\/(wpi-[^"]+)"/g)].map(match => match[1]);
+    expect(new Set(courses).size).toBe(16);
+    const inventory = operatorInventory();
+    expect(courses.reduce((sum, key) => sum + inventory.countFor(key)!, 0)).toBe(inventory.western);
+    expect(wpi).not.toMatch(/1,000\+ adaptive practice questions|16,000\+/);
     expect(wpi).toContain("400+ flashcards");
   });
 
   it("scopes the homepage claim rather than promising 1,000 for every course", () => {
     const discovery = read("client/src/components/HomepageCourseDiscovery.tsx");
-    expect(discovery).toContain("35 standard Ontario and WPI course banks each include 1,000+ practice questions");
-    expect(discovery).toContain("Other course totals vary.");
+    for (const region of ["questions", "canada", "us"]) {
+      expect(discovery).toContain(`format(inventory.${region})`);
+    }
+    expect(discovery).not.toContain("1,000+ practice questions");
     expect(discovery).toContain('href="/electrician-309a"');
   });
 
   it("preserves separate 309A inventory and mock length and OIT flashcard and mock counts", () => {
     const ssr = read("server/pageSsr.ts");
     expect(ssr).toContain("500 original practice questions");
-    expect(ssr).toContain("1,000+ practice questions, 400+ flashcards");
+    expect(ssr).toContain("400+ flashcards");
     expect(ssr).toContain("a timed 100-question mock exam");
     expect(read("client/src/pages/OitHub.tsx")).toContain("400+ concept flashcards");
   });

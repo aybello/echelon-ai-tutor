@@ -3,7 +3,8 @@
 // bank's stream from shared/usFormulaSheets. US customary units. Mirrors the
 // Ontario formula-sheet UI for visual consistency.
 import { useState } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useParams, useSearch } from "wouter";
+import { getFormulaStudyLinks } from "@/lib/courseNavigation";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
 import { getCourseByKey } from "@shared/courseRegistry";
@@ -12,6 +13,7 @@ import { getUsFormulaCategories } from "@shared/usFormulaSheets";
 
 export default function UsFormulaSheet() {
   const { courseKey = "" } = useParams<{ courseKey: string }>();
+  const study = getFormulaStudyLinks(`/us/formula/${courseKey}`, useSearch());
   const bank = statePracticeBank(courseKey);
   const course = getCourseByKey(courseKey);
 
@@ -72,10 +74,10 @@ export default function UsFormulaSheet() {
       <div style={{ background: "linear-gradient(135deg, #1D4ED8 0%, #0369A1 60%, #1757B8 100%)", padding: "48px 24px 40px", color: "#fff" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
-            <Link href={course.quizPath}>
+            <Link href={study.practiceHref}>
               <span style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 20, padding: "4px 14px", fontSize: 13, cursor: "pointer", color: "#fff" }}>← Practice</span>
             </Link>
-            <Link href={course.mockExamPath}>
+            <Link href={study.mockHref}>
               <span style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 20, padding: "4px 14px", fontSize: 13, cursor: "pointer", color: "#fff" }}>📋 Mock Exam →</span>
             </Link>
           </div>

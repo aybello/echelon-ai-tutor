@@ -110,7 +110,7 @@ export default function PurchaseSuccess() {
   );
   const showCurrent = !requiresSignIn && purchaseCurrent === true;
   const purchasedCourse = verified && (requiresSignIn || showCurrent)
-    ? purchasedCourseNavigation(purchasedProductKey) : null;
+    ? purchasedCourseNavigation(purchasedProductKey, window.location.host) : null;
   const courseLinks = purchasedCourse?.links ?? [{ label: tr("View current access in My Account", "Voir vos accès actuels dans Mon compte"), path: "/account" }];
 
   return (

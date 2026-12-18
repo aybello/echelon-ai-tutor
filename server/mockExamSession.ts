@@ -37,6 +37,12 @@ const issuedMockQuestionSchema = z.object({
   isCalc: z.boolean(),
 });
 export type IssuedMockQuestion = z.infer<typeof issuedMockQuestionSchema>;
+
+/** A parsed legacy solution can still be missing a required step field. */
+export function canSnapshotMockSteps(steps: unknown): boolean {
+  return steps == null || issuedMockQuestionSchema.shape.steps.safeParse(steps).success;
+}
+
 const issuedMockSnapshotSchema = z.object({
   version: z.literal(1),
   questions: z.array(issuedMockQuestionSchema).min(1).max(110),

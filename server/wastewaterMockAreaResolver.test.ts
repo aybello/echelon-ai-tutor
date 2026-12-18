@@ -91,6 +91,6 @@ describe("hash-bound AI-assisted wastewater task-area metadata", () => {
       for (const entry of Object.values(bank.entries)) expect(Object.keys(entry).sort()).toEqual(["area", "sha256"]);
     }
     const routerSource = readFileSync(new URL("./routers.ts", import.meta.url), "utf8");
-    expect(routerSource.match(/resolveWastewaterMockArea\(spec\.bankKey, question\)/g)).toHaveLength(1);
+    expect(routerSource.match(/selectWastewaterMockQuestions\(spec\.bankKey, pool, wastewaterProfile\.targets, count\)/g)).toHaveLength(1);
   });
 });

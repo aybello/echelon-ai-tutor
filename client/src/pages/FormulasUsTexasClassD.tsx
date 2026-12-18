@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
+import { getFormulaStudyLinks } from "@/lib/courseNavigation";
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -110,6 +111,7 @@ const categories: Category[] = [
 
 /** Not registered publicly until Texas content and commerce are governed live. */
 export default function FormulasUsTexasClassD() {
+  const study = getFormulaStudyLinks("/formulas-us-texas-class-d-water", useSearch());
   const [categoryId, setCategoryId] = useState(categories[0].id);
   const [openFormula, setOpenFormula] = useState<string | null>(null);
   const active = categories.find((category) => category.id === categoryId) ?? categories[0];
@@ -128,8 +130,8 @@ export default function FormulasUsTexasClassD() {
         <h1 style={{ color: "white", fontSize: "clamp(28px, 5vw, 44px)", margin: "0 0 12px", letterSpacing: "-0.04em" }}>Formula Sheet</h1>
         <p style={{ color: "#FED7AA", maxWidth: 650, margin: "0 auto 22px", lineHeight: 1.65, fontSize: 15 }}>The calculation families used in Echelon’s Texas Class D Water question bank, with US customary units and worked examples.</p>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-          <Link href="/us-texas-class-d-water" style={{ background: "white", color: "#9A3412", borderRadius: 9, padding: "10px 16px", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>Practice questions</Link>
-          <Link href="/us-texas-class-d-water-mock" style={{ background: "rgba(255,255,255,0.12)", color: "white", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 9, padding: "10px 16px", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>Mock exam</Link>
+          <Link href={study.practiceHref} style={{ background: "white", color: "#9A3412", borderRadius: 9, padding: "10px 16px", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>Practice questions</Link>
+          <Link href={study.mockHref} style={{ background: "rgba(255,255,255,0.12)", color: "white", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 9, padding: "10px 16px", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>Mock exam</Link>
         </div>
       </section>
       <main style={{ maxWidth: 960, margin: "0 auto", padding: "28px 20px 60px" }}>

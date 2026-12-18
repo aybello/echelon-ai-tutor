@@ -1,6 +1,6 @@
 # US State Operator Bank — Stream Coverage Matrix
 
-Living tracker for the "all 50 states" practice-bank build. Updated as banks land.
+This tracker records historical practice-bank plans. For current wastewater listings and a repeatable check, see [US wastewater catalogue routes](./WASTEWATER-ROUTES.md). A `shared:ABC` entry here records an authoring assumption. Verify each program and grade in the [routing code](../../shared/usExamRouting.ts) before recommending a course.
 **Rationale & decision log:** see [`STATE-BANK-RATIONALE.md`](./STATE-BANK-RATIONALE.md) for *why* each choice was made.
 
 ## What this tracks
@@ -15,6 +15,9 @@ Every US state operator-certification program, covered across up to four **strea
 | **WWC** | Wastewater collection | wastewater collection system operator |
 
 **Status values**
+- `listed` — the catalogue includes independent practice for this stream.
+- `staged` — local content remains outside the catalogue pending review and import.
+- `unmapped` — a program exists and its course mapping remains open.
 - `built` — practice bank authored, reviewed, and wired **inactive** in the registry (not priced, not activated, not published).
 - `in-review` — generated and building clean; planted-error review in progress.
 - `planned` — source/blueprint in hand, not yet generated.
@@ -57,7 +60,7 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Georgia (GA) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Ga. Board of Examiners (Ga. Comp. R. 750); exams via PSI on ABC/WPI Need-to-Know (water, distribution, wastewater, collection). Shared `abc-*`. |
 | Missouri (MO) | local bank | local bank | local bank | local bank | 2026-12-17: `mo-water-treatment` (D-A), `mo-water-distribution` (System 1-3), `mo-wastewater-treatment` (D-A), `mo-wastewater-collection` (MWEA voluntary A-D) built. WPI exams start 2027-01-01 (DW D = WPI WT I; Distribution 1 = WPI WD II). owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
 | Maryland (MD) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MDE Board of Waterworks & Waste Systems Operators; computer exams coordinated through ABC. Shared `abc-*`. |
-| New York (NY) | built | built | shared:ABC | shared:ABC | **Complete.** DW treatment + distribution built (NYSDOH 10 NYCRR Subpart 5-4); wastewater treatment + collection = ABC national exam (NYSDEC/NYWEA) → shared `abc-*`. |
+| New York (NY) | listed | listed | staged | unmapped | The [wastewater treatment draft](../../content/us-banks-v2/ny-wastewater-treatment/BUILD-NOTES.md) spans eight grades. NYWEA offers separate voluntary collection grades 1–4. Neither wastewater stream has a listed course. |
 | Minnesota (MN) | built | built | built | built | **4/4.** `mn-water-supply` is a combined MDH Class A–E cert (covers WT+WD); MPCA wastewater facility Class A–D + Type S collection (Minn. R. 9400). |
 | Michigan (MI) | built | built | built | not-offered | **Effectively complete.** DW treatment (1976 PA 399) + distribution; municipal wastewater Class A–D (Part 41 NREPA; Class A/B are essay-format — MC bank best for C/D). No separate collection license. |
 | Illinois (IL) | built | built | built | built | **Effectively 4/4.** `il-water-supply` is a combined treatment+distribution cert (Part 681 — IL issues no distribution-only cert), so it covers WT and WD; `il-wastewater-treatment` (Class 1–4) + `il-wastewater-collection` (Part 380). |
@@ -70,7 +73,7 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | Maine (ME) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | MEDEP / NEIWPCC; customized exams in conjunction with WPI, via PSI. Shared `abc-*`. |
 | Mississippi (MS) | local bank | local bank | local bank | local bank | 2026-12-17: `ms-water-treatment` (MSDH D-A, Bureau-written exams), `ms-water-distribution` (Class E), `ms-wastewater-treatment` (MDEQ I-IV, WPI from 2026, no crosswalk), `ms-wastewater-collection` (voluntary I-C/II-C) built. owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
 
-| Nevada (NV) | shared:ABC | shared:ABC | shared:ABC | not-offered | NDEP/NWEA standardized exams Grades I–IV (ABC, with state-specific module); DW split treatment/distribution. No separate NV collection exam. Shared `abc-*`. |
+| Nevada (NV) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | Drinking water Grade 1 only in each stream. [NWEA](https://www.nvwea.org/needtoknow) supports treatment Grades II–IV and voluntary collection Grades 1–4. Check current edition. |
 | Idaho (ID) | shared:ABC | shared:ABC | shared:ABC | shared:ABC | IDOPL Board of DW & WW Professionals (IDAPA 24.05.01); applications require ABC Testing scores (Class III+). Shared `abc-*`. |
 
 | Vermont (VT) | local bank | local bank | local bank | local bank | 2026-12-17: `vt-water-treatment` (Classes 2-4; 1A/1B are registration-only), `vt-water-distribution` (Class D, customized WPI), `vt-wastewater-treatment` (OPR Domestic I-V), `vt-wastewater-collection` (NEWEA voluntary) built. owner-authorized for sale 2026-12-17 (wired, USD priced; production import still needed); reviewed by Claude Fable 5.2 (2026-12-17), no human review yet. |
@@ -88,7 +91,6 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 ## Shared-provider strategy (ABC / WPI) — efficiency lever for the long tail
 
 A large bloc of states do **not** write their own operator exam; they administer the **Association of Boards of Certification (ABC) / Water Professionals International (WPI)** standardized exams, built on ABC/WPI **Need-to-Know Criteria**. The exam content is essentially the same nationwide; only the state licensing rules, class names and point-score classifications differ. Verified so far:
-- **New York** — wastewater = ABC national exam (NYSDEC/NYWEA administer); drinking water is a separate NY program.
 - **Georgia** — own board/classes (Ga. Comp. R. 750-3/750-4) but study content is ABC/WPI Need-to-Know.
 - **Ohio, Utah** — ABC/WPI exams via WPI, with state rules (OAC 3745-7 / R317-10). *(Built as state-labeled banks already; the content base is ABC.)*
 
@@ -97,20 +99,19 @@ A large bloc of states do **not** write their own operator exam; they administer
 **Shared ABC/WPI bank family — BUILT (registered inactive, 250 items each):**
 - `abc-water-treatment`, `abc-water-distribution`, `abc-wastewater-treatment`, `abc-wastewater-collection` — multi-state reference banks (stateCode `US`), WPI/ABC Need-to-Know task domains, no state rules. Adopting states add their own licensing-rules supplement + the WPI Program-Specific Module (10–20 local questions).
 
-**Verified WPI/ABC-exam states** (use the shared banks for the relevant streams; a thin state-rules module is a later pass): **AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA** (all four core streams), plus **OH** (built state-labeled), **NY** (wastewater only; drinking water is NY-specific). WPI reports 40+ state certifying authorities use these exams — the rest of the long tail resolves to `shared:ABC/WPI` as each is confirmed from its official page.
+**Historical shared bank candidates** include AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA and OH. The [New York evidence](../../content/us-banks-v2/_ny-ladder-sources/NY-LADDER-BRIEF.md) identifies ABC exams but leaves the WPI class mappings open for both wastewater streams.
 
 **Confirmed state-specific (own exam/NTK — all built):** TX, CA, NC, IL, MI, IN, MN, NY (drinking water), OK, ND, LA, KS, WV, RI (wastewater), AR (wastewater). Plus the originally-built set (PA, NM, WI, KY, UT, DE, FL, NE).
 
 *(Product mapping of a shared bank to specific US state pages touches US_STATE_CONFIGS/`sharedUSCourses`; that wiring is a later design pass. The authored content is reusable regardless of mapping. Everything stays inactive.)*
 
-## Status summary — ALL 50 states fully resolved (no open cells)
-- **Built — full 4/4 (14):** TX, CA, PA, NM, WI, KY, UT, OH, NC, MN, NY, OK, ND, LA.
+## Historical authoring summary
+- **New York (1)** has open treatment and collection work. Verify grades 1–4 and 1A–4A separately for treatment.
+- **Built — full 4/4 (13):** TX, CA, PA, NM, WI, KY, UT, OH, NC, MN, OK, ND, LA.
 - **Built — complete for every license the state issues (11):** DE, FL, NE, IL, MI, IN, KS, HI, WV, RI, AR *(the "missing" 4th stream is not a separate state license, documented per state)*.
 - **Resolved `shared:ABC`** via the 4 shared WPI/ABC banks **(25):** AK, SC, AZ, MT, WA, NJ, VA, MA, CO, TN, MO, MD, GA, AL, OR, CT, IA, NH, ME, MS, NV, ID, VT, SD, WY *(+ RI/AR drinking water)*.
 
-**Every one of the 50 states' four stream cells is now a bank, a shared:ABC mapping, or a documented not-offered reason — no cell is left open.** 96 US banks in the registry (93 inactive).
-
-Optional deeper passes (not required for coverage; left for later): per-state licensing-rules supplement modules on the shared `abc-*` banks, and deeper class/grade splits where a state's catalog warrants more than one bank per stream (as Texas already has).
+These authoring groups leave questions about local licensing rules, grade coverage and sales readiness. Check [actual wastewater listings](./WASTEWATER-ROUTES.md) before planning the next release.
 
 ## Known source blocks / quirks
 - **Louisiana** LDH NTK PDFs → HTTP 403; need a public mirror or alternate outline.
@@ -121,7 +122,7 @@ Optional deeper passes (not required for coverage; left for later): per-state li
 
 ## Next up (pipeline)
 1. Close partial started states: ND + LA treatment and wastewater (resolve source blocks — LA NTK 403, ND SG-WT 503).
-2. Open new states — target by population: NY, OH, GA, NC, MI, NJ, VA, WA, AZ, MA, IN, TN, MO, MD, CO, MN, SC, AL, OR, OK, CT, … through all 50.
+2. Review the staged New York wastewater treatment bank and assess voluntary collection separately. The original queue continues with OH, GA, NC, MI, NJ, VA, WA, AZ, MA, IN, TN, MO, MD, CO, MN, SC, AL, OR, OK and CT.
 3. For each new state, verify the real stream catalog first (how many licenses, treatment vs distribution vs collection split) before generating.
 
 *The daily scheduled task continues this build until every state's real exam catalog is either a bank or a documented reason.*

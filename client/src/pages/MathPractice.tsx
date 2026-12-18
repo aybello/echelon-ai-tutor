@@ -1,3 +1,4 @@
+import { inventoryDate, mathCounts, mathQuestionCount, mathCourseCount, mathInventory } from "@shared/operatorInventory";
 // Math Practice Hub — entry point for all calc-only (Math Practice) sessions
 // Lists all courses that have step-by-step calculation questions
 import { Link } from "wouter";
@@ -10,31 +11,31 @@ const COURSES = [
   {
     group: "Ontario (OIT / ABC)",
     items: [
-      { label: "OIT Water", sub: "Class 1–4 Water Treatment", href: "/quiz?calcOnly=true", color: "#0369A1", bg: "#F0F9FF", border: "#BAE6FD", count: "~80" },
-      { label: "OIT Wastewater", sub: "Class 1–4 Wastewater Treatment", href: "/oit-ww?calcOnly=true", color: "#0F766E", bg: "#F0FDFA", border: "#99F6E4", count: "~75" },
-      { label: "Class 1 Water", sub: "ABC Class 1 Water Treatment", href: "/class1-water?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", count: "~90" },
-      { label: "Class 1 Wastewater", sub: "ABC Class 1 Wastewater Treatment", href: "/class1-ww?calcOnly=true", color: "#7C3AED", bg: "#F5F3FF", border: "#DDD6FE", count: "~85" },
-      { label: "Class 2 Water", sub: "ABC Class 2 Water Treatment", href: "/class2-water?calcOnly=true", color: "#0E7490", bg: "#ECFEFF", border: "#A5F3FC", count: "~95" },
-      { label: "Class 2 Wastewater", sub: "ABC Class 2 Wastewater Treatment", href: "/class2-ww?calcOnly=true", color: "#B45309", bg: "#FFFBEB", border: "#FDE68A", count: "~90" },
-      { label: "Class 3 Water", sub: "ABC Class 3 Water Treatment", href: "/class3-water?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", count: "~234" },
-      { label: "Class 3 Wastewater", sub: "ABC Class 3 Wastewater Treatment", href: "/class3-ww?calcOnly=true", color: "#059669", bg: "#F0FDF4", border: "#BBF7D0", count: "~110" },
-      { label: "Class 4 Water", sub: "ABC Class 4 Water Treatment", href: "/class4-water?calcOnly=true", color: "#7C3AED", bg: "#F5F3FF", border: "#DDD6FE", count: "~212" },
-      { label: "Class 4 Wastewater", sub: "ABC Class 4 Wastewater Treatment", href: "/class4-ww?calcOnly=true", color: "#DC2626", bg: "#FEF2F2", border: "#FECACA", count: "~105" },
-      { label: "WQA", sub: "Water Quality Analyst Exam", href: "/wqa?calcOnly=true", color: "#0E7490", bg: "#ECFEFF", border: "#A5F3FC", count: "115" },
+      { label: "OIT Water", sub: "Class 1–4 Water Treatment", href: "/quiz?calcOnly=true", color: "#0369A1", bg: "#F0F9FF", border: "#BAE6FD", key: "oit" },
+      { label: "OIT Wastewater", sub: "Class 1–4 Wastewater Treatment", href: "/oit-ww?calcOnly=true", color: "#0F766E", bg: "#F0FDFA", border: "#99F6E4", key: "oit-ww" },
+      { label: "Class 1 Water", sub: "ABC Class 1 Water Treatment", href: "/class1-water?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", key: "class1-water" },
+      { label: "Class 1 Wastewater", sub: "ABC Class 1 Wastewater Treatment", href: "/class1-ww?calcOnly=true", color: "#7C3AED", bg: "#F5F3FF", border: "#DDD6FE", key: "class1-ww" },
+      { label: "Class 2 Water", sub: "ABC Class 2 Water Treatment", href: "/class2-water?calcOnly=true", color: "#0E7490", bg: "#ECFEFF", border: "#A5F3FC", key: "class2-water" },
+      { label: "Class 2 Wastewater", sub: "ABC Class 2 Wastewater Treatment", href: "/class2-ww?calcOnly=true", color: "#B45309", bg: "#FFFBEB", border: "#FDE68A", key: "class2-ww" },
+      { label: "Class 3 Water", sub: "ABC Class 3 Water Treatment", href: "/class3-water?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", key: "class3-water" },
+      { label: "Class 3 Wastewater", sub: "ABC Class 3 Wastewater Treatment", href: "/class3-ww?calcOnly=true", color: "#059669", bg: "#F0FDF4", border: "#BBF7D0", key: "class3-ww" },
+      { label: "Class 4 Water", sub: "ABC Class 4 Water Treatment", href: "/class4-water?calcOnly=true", color: "#7C3AED", bg: "#F5F3FF", border: "#DDD6FE", key: "class4-water" },
+      { label: "Class 4 Wastewater", sub: "ABC Class 4 Wastewater Treatment", href: "/class4-ww?calcOnly=true", color: "#DC2626", bg: "#FEF2F2", border: "#FECACA", key: "class4-ww" },
+      { label: "WQA", sub: "Water Quality Analyst Exam", href: "/wqa?calcOnly=true", color: "#0E7490", bg: "#ECFEFF", border: "#A5F3FC", key: "wqa" },
     ],
   },
   // WPI (BC/AB/SK/MB)
   {
     group: "WPI — BC / Alberta / Saskatchewan / Manitoba",
     items: [
-      { label: "WPI Class I Water", sub: "BC EOCP / AWWOA Class I Water", href: "/wpi-class1-water?calcOnly=true", color: "#0E7490", bg: "#F0FDFF", border: "#A5F3FC", count: "~60" },
-      { label: "WPI Class II Water", sub: "BC EOCP / AWWOA Class II Water", href: "/wpi-class2-water?calcOnly=true", color: "#0F766E", bg: "#F0FDFA", border: "#99F6E4", count: "~65" },
-      { label: "WPI Class III Water", sub: "BC EOCP / AWWOA Class III Water", href: "/wpi-class3-water?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", count: "~70" },
-      { label: "WPI Class IV Water", sub: "BC EOCP / AWWOA Class IV Water", href: "/wpi-class4-water?calcOnly=true", color: "#7C3AED", bg: "#F5F3FF", border: "#DDD6FE", count: "~75" },
-      { label: "WPI Class I Wastewater", sub: "BC EOCP / AWWOA Class I Wastewater", href: "/wpi-class1-wastewater?calcOnly=true", color: "#B45309", bg: "#FFFBEB", border: "#FDE68A", count: "~55" },
-      { label: "WPI Class II Wastewater", sub: "BC EOCP / AWWOA Class II Wastewater", href: "/wpi-class2-wastewater?calcOnly=true", color: "#0F766E", bg: "#F0FDFA", border: "#99F6E4", count: "~60" },
-      { label: "WPI Class III Wastewater", sub: "BC EOCP / AWWOA Class III Wastewater", href: "/wpi-class3-wastewater?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", count: "~65" },
-      { label: "WPI Class IV Wastewater", sub: "BC EOCP / AWWOA Class IV Wastewater", href: "/wpi-class4-wastewater?calcOnly=true", color: "#6D28D9", bg: "#F5F3FF", border: "#C4B5FD", count: "~70" },
+      { label: "WPI Class I Water", sub: "BC EOCP / AWWOA Class I Water", href: "/wpi-class1-water?calcOnly=true", color: "#0E7490", bg: "#F0FDFF", border: "#A5F3FC", key: "wpi-class1-water" },
+      { label: "WPI Class II Water", sub: "BC EOCP / AWWOA Class II Water", href: "/wpi-class2-water?calcOnly=true", color: "#0F766E", bg: "#F0FDFA", border: "#99F6E4", key: "wpi-class2-water" },
+      { label: "WPI Class III Water", sub: "BC EOCP / AWWOA Class III Water", href: "/wpi-class3-water?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", key: "wpi-class3-water" },
+      { label: "WPI Class IV Water", sub: "BC EOCP / AWWOA Class IV Water", href: "/wpi-class4-water?calcOnly=true", color: "#7C3AED", bg: "#F5F3FF", border: "#DDD6FE", key: "wpi-class4-water" },
+      { label: "WPI Class I Wastewater", sub: "BC EOCP / AWWOA Class I Wastewater", href: "/wpi-class1-wastewater?calcOnly=true", color: "#B45309", bg: "#FFFBEB", border: "#FDE68A", key: "wpi-class1-wastewater" },
+      { label: "WPI Class II Wastewater", sub: "BC EOCP / AWWOA Class II Wastewater", href: "/wpi-class2-wastewater?calcOnly=true", color: "#0F766E", bg: "#F0FDFA", border: "#99F6E4", key: "wpi-class2-wastewater" },
+      { label: "WPI Class III Wastewater", sub: "BC EOCP / AWWOA Class III Wastewater", href: "/wpi-class3-wastewater?calcOnly=true", color: "#1D4ED8", bg: "#EFF6FF", border: "#BFDBFE", key: "wpi-class3-wastewater" },
+      { label: "WPI Class IV Wastewater", sub: "BC EOCP / AWWOA Class IV Wastewater", href: "/wpi-class4-wastewater?calcOnly=true", color: "#6D28D9", bg: "#F5F3FF", border: "#C4B5FD", key: "wpi-class4-wastewater" },
     ],
   },
 ];
@@ -49,7 +50,7 @@ const TIPS = [
 export default function MathPractice() {
   usePageMeta({
     title: "Math Practice Hub — Water & Wastewater Operator Exam Calculations | Echelon Institute",
-    description: "Practice calculation-only questions for water and wastewater operator exams. Step-by-step solutions for OIT, ABC Class 1–4, WQA, and WPI exams.",
+    description: mathInventory,
     path: "/math-practice",
     keywords: "water operator math practice, wastewater calculation questions, OIT exam calculations, ABC water exam math, WPI calculation practice, operator exam formulas",
     noindex: true
@@ -73,13 +74,12 @@ export default function MathPractice() {
           <span style={{ color: "#A78BFA" }}>Pass the Exam.</span>
         </h1>
         <p style={{ fontSize: 16, color: "#C4B5FD", maxWidth: 560, margin: "0 auto 32px", lineHeight: 1.7 }}>
-          Every course filtered to calculation questions only — with step-by-step solutions, exam tips, and instant feedback.
+          Practise calculations with worked solutions and instant feedback. Counts verified on {inventoryDate("en")}.
         </p>
         <div className="math-stats" style={{ display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>
           {[
-            { value: "800+", label: "Calc Questions" },
-            { value: "100%", label: "Step-by-Step" },
-            { value: "18", label: "Courses" },
+            { value: mathQuestionCount().toLocaleString("en-CA"), label: "Calculation questions" },
+            { value: mathCourseCount(), label: "Courses" },
           ].map(stat => (
             <div key={stat.label} style={{ textAlign: "center" }}>
               <div style={{ fontSize: 28, fontWeight: 800, color: "#FFFFFF" }}>{stat.value}</div>
@@ -134,7 +134,7 @@ export default function MathPractice() {
                     </div>
                     <div style={{ textAlign: "right" as const, flexShrink: 0 }}>
                       <div className="math-count" style={{ fontSize: 11, fontWeight: 700, color: "#7C3AED", background: "#F5F3FF", padding: "3px 8px", borderRadius: 6, marginBottom: 4 }}>
-                        🧮 {item.count} calc
+                        {mathCounts[item.key].toLocaleString("en-CA")} calculations
                       </div>
                       <div style={{ fontSize: 11, color: item.color, fontWeight: 600 }}>Start →</div>
                     </div>

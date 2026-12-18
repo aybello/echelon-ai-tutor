@@ -42,10 +42,12 @@ describe("Texas published course identity", () => {
     expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
     expect(html).toContain("Texas-specific preparation");
     expect(html).toContain("Covers Texas water treatment and water distribution");
-    expect(html).toContain("120 original questions based on the public TCEQ Class D topic scope");
+    expect(html).toContain("original questions based on the public TCEQ Class D topic scope");
+    expect(html).toContain("practice questions</strong>");
+    expect(html).toContain("<small> (as of ");
     expect(html).toContain("is not endorsed by TCEQ");
     for (const path of ["/us-texas-class-d-water", "/us-texas-class-d-water-mock", "/us-texas-class-d-water-flashcards"]) {
-      expect(html).toContain(`href="${path}"`);
+      expect(html).toContain(`href="${path}?country=US&amp;state=TX"`);
     }
     expect(html).toContain("State-specific / no shared course.");
     expect(html).toContain("Unlisted credentials and missing local exam mappings remain research needs.");

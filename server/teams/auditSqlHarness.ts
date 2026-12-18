@@ -7,16 +7,24 @@ import { is, Table } from "drizzle-orm";
 import * as schema from "../../drizzle/schema";
 import { assertAuditIntegrationDatabaseTarget } from "../auditIntegrationGuard";
 
+export function isAssignedAuditHarnessTarget(target: URL): boolean {
+  if (target.hostname === "127.0.0.1" && target.port === "3311"
+    && ["/echelon_audit_teams", "/echelon_audit_full"].includes(target.pathname)
+    && target.username === "root" && !target.password) return true;
+  const nonce = /^\/exam_dates_test_([0-9a-f]{32})$/.exec(target.pathname)?.[1];
+  return Boolean(nonce && target.hostname === "127.0.0.1" && target.port === "3306"
+    && target.username === `echelon_test_${nonce.slice(0, 12)}` && target.password
+    && process.env.CI === "1"
+    && process.env.ECHELON_TEST_DATABASE === "I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE");
+}
+
 /** Real-router coverage uses MySQL only when the safe runner explicitly selects
  * this worker's disposable database. Never accept inherited production selectors. */
 export async function createIsolatedAuditDatabase() {
   if (!process.env.DATABASE_URL && process.env.AUDIT_INTEGRATION_TEST_DB !== "1") {
     return createAuditSqlDatabase();
   }
-  const url = assertAuditIntegrationDatabaseTarget(process.env.DATABASE_URL,
-    target => target.hostname === "127.0.0.1" && target.port === "3311"
-      && ["/echelon_audit_teams", "/echelon_audit_full"].includes(target.pathname)
-      && target.username === "root" && !target.password);
+  const url = assertAuditIntegrationDatabaseTarget(process.env.DATABASE_URL, isAssignedAuditHarnessTarget);
   const pool = createPool({ uri: url.toString(), timezone: "Z" });
   const db = mysqlDrizzle(pool, { schema, mode: "default" });
   console.info("[Teams audit] MySQL mode: assigned synthetic database only");

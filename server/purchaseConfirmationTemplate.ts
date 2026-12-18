@@ -1,4 +1,4 @@
-import { courseEmailOrigin } from "../shared/sitePolicy";
+import { courseEmailOrigin, SITE_ORIGINS } from "../shared/sitePolicy";
 import { renderEchelonEmail } from "./emailDesign";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isInteractiveCourseEligible } from "../shared/interactiveEligibility";
@@ -50,13 +50,18 @@ export function renderPurchaseConfirmationEmail(
   const resolved = resolveCourseKey(payload.productKey)
     ?? getAllCourses().find(course => course.productKey === payload.productKey);
   const course = resolved?.isActive ? resolved : undefined;
-  const origin = courseEmailOrigin(resolved?.examFamily);
+  const sharedUS = resolved?.examFamily === "western" && payload.checkoutSite === "US";
+  const origin = sharedUS ? SITE_ORIGINS.US : courseEmailOrigin(resolved?.examFamily);
+  const studyUrl = (path: string) => {
+    const url = internalUrl(path, origin);
+    return url && sharedUS ? `${url}?country=US` : url;
+  };
   const ACCOUNT_URL = `${origin}/account`;
   const links: StudyLink[] = [];
   const features: string[] = [];
   let games: StudyLink | undefined;
   const addLink = (label: string, path: string | null) => {
-    const url = path ? internalUrl(path, origin) : undefined;
+    const url = path ? studyUrl(path) : undefined;
     if (url) links.push({ label, url });
   };
 
@@ -66,8 +71,8 @@ export function renderPurchaseConfirmationEmail(
     addLink(L("Timed mock exam", "Examen blanc chronométré"), course.mockExamPath);
     addLink(L("Course flashcards", "Cartes mémoire du cours"), course.flashcardPath);
     // Same notes deep link as client/src/lib/courseNavigation.ts course tools.
-    const quizUrl = internalUrl(course.quizPath, origin);
-    if (quizUrl) links.push({ label: L("Course study notes", "Notes d'étude du cours"), url: `${quizUrl}?panel=notes` });
+    const quizUrl = studyUrl(course.quizPath);
+    if (quizUrl) links.push({ label: L("Course study notes", "Notes d'étude du cours"), url: `${quizUrl}${sharedUS ? "&" : "?"}panel=notes` });
     addLink(L("Formula sheet", "Aide-mémoire de formules"), course.formulaPath);
     features.push(
       L("Question practice with AI Tutor explanations.", "Questions de pratique avec explications du Tuteur IA."),
@@ -77,7 +82,7 @@ export function renderPurchaseConfirmationEmail(
     if (course.flashcardPath) features.push(L("Course flashcards for review.", "Cartes mémoire pour réviser."));
     if (course.formulaPath) features.push(L("A course formula sheet.", "Un aide-mémoire de formules pour votre cours."));
     if (isInteractiveCourseEligible(course.courseKey)) {
-      const url = internalUrl(`/courses/${course.courseKey}/interactive`, origin);
+      const url = studyUrl(`/courses/${course.courseKey}/interactive`);
       if (url) games = { label: L("Also available: free interactive practice games", "Aussi offert : jeux de pratique interactifs gratuits"), url };
     }
   } else {

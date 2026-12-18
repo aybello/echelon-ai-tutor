@@ -138,7 +138,7 @@ export default function UsClass1WaterQuiz() {
           productName="US Class I Water Treatment Practice Pass"
           priceLabel="CA$149"
           paidFeatures={[
-            "200 original US Class I Water Treatment questions with cited sources",
+            "Original US Class I Water Treatment questions with cited sources",
             "Timed mock exam (100 questions, 2 hrs)",
             "Worked step-by-step solutions on every calculation",
             "AI Tutor explanations and module performance tracking",

@@ -65,8 +65,7 @@ export async function sendAbandonedTeamOrderEmail(
   const { managerEmail, organizationName, totalLicences, subtotalCents, courseNames } = payload;
 
   if (!ENV.smtpHost || !ENV.smtpUser || !ENV.smtpPass) {
-    console.error("[team-recovery] SMTP not configured; skipping recovery email.");
-    return;
+    throw new Error("SMTP not configured; recovery email was not sent.");
   }
 
   const summary = buildOrderSummary({ totalLicences, courseNames });

@@ -16,6 +16,7 @@
  */
 
 import { getAllCourses, type CourseEntry } from "../shared/courseRegistry";
+import { mathInventory } from "../shared/operatorInventory";
 import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { quebecBank } from "../shared/quebecBanks";
@@ -215,23 +216,21 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/math-practice",
     title:
       "Math Practice Hub — Water & Wastewater Operator Exam Calculations | Echelon Institute",
-    description:
-      "Every course filtered to calculation questions only — with step-by-step solutions, exam tips, and instant feedback. 800+ calc questions across 18 courses.",
+    description: mathInventory,
     h1: "Master the Calculations. Pass the Exam.",
     changefreq: "weekly",
     priority: "0.8",
     jsonLd: buildLearningResourceJsonLd({
       path: "/math-practice",
       title: "Math Practice Hub for Water and Wastewater Operators",
-      description:
-        "Calculation-only practice across every water and wastewater operator course, with step-by-step solutions and exam tips.",
+      description: mathInventory,
       learningResourceType: "Practice Problems",
     }),
     bodyHtml: `
       <h2>Calculation-Only Practice, Course by Course</h2>
-      <p>Math Practice mode filters every Echelon course to calculation questions only. Every problem has a step-by-step worked solution, exam tips on setup, and instant feedback on unit handling.</p>
-      <h2>Covers 800+ Calculation Questions Across 18 Courses</h2>
-      <p>Ontario OIT, Class 1–4 Water Treatment, Class 1–4 Wastewater Treatment, distribution, collection, and every WPI-aligned Western Canadian course. Filter by module — for example "Hydraulics" or "Chemical Dosing" — then switch on Math Practice mode for targeted drills.</p>
+      <p>${mathInventory} Choose a course to practise with worked solutions, exam tips and feedback on units.</p>
+      <h2>Choose a Calculation Topic</h2>
+      <p>In an Ontario or WPI-aligned course, filter by a module such as Hydraulics or Chemical Dosing and switch on Math Practice mode for targeted drills.</p>
       <p><a href="${SITE_URL}/formulas">Review the master formula sheet</a> or <a href="${SITE_URL}/chem-calc">try the interactive chemical dosing calculator</a>.</p>
     `,
   },
@@ -401,16 +400,19 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
   },
   {
     path: "/partnerships",
-    title: "Partnerships & Reseller Program | Echelon Institute",
+    title: "Operator Training Partnerships | Echelon Institute",
     description:
-      "Partner with Echelon Institute — training providers, utility associations, and municipal training coordinators can offer Canadian operator exam prep to their teams.",
-    h1: "Partnerships and Reseller Program",
+      "Plan group exam preparation or a custom 3D training walkthrough for water and wastewater operators. Explore examples, team pricing and partnership options.",
+    h1: "Bring your plant into the classroom.",
     changefreq: "monthly",
     priority: "0.5",
     bodyHtml: `
-      <h2>Bring Echelon to Your Members</h2>
-      <p>Echelon partners with training providers, utility associations, municipal training coordinators, and Indigenous water services organizations to deliver Canadian-built operator exam preparation. Bulk seats, custom branding, and reporting are available.</p>
-      <p>Contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> to discuss a partnership, or <a href="${SITE_URL}/teams">view Echelon Teams</a> for utility and municipal plans.</p>
+      <h2>Operator training partnerships</h2>
+      <p>Utilities, training providers, colleges and industry associations can plan group exam preparation for water and wastewater operators. Assign licences, invite operators and follow study progress. <a href="${SITE_URL}/teams">View team pricing</a> or explore <a href="${SITE_URL}/municipal-solutions">municipal solutions</a>.</p>
+      <h2>3D plant and equipment walkthroughs</h2>
+      <p>Use a narrated plant tour, equipment cutaway or animated assembly to teach a process. Our independent examples include drinking water treatment, wastewater treatment and a dewatering centrifuge.</p>
+      <h2>Discuss a project</h2>
+      <p>Email <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> with your training goal, group size and timing.</p>
     `,
   },
 ];

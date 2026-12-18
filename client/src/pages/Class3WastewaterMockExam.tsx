@@ -2,6 +2,7 @@ import MockExamShell from "@/components/MockExamShell";
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 
 
@@ -44,7 +45,7 @@ export default function Class3WastewaterMockExam() {
       practiceLabel="Class 3 Wastewater Practice"
       showProvinceSelector={true}
       currentPath="/class3-ww-mock"
-      infoLine={`${totalQuestions} questions · Ontario Class 3 Wastewater Treatment`}
+      infoLine={`${formatQuestionBankCount(totalQuestions)} · Ontario Class 3 Wastewater Treatment`}
       stream="wastewater"
     />
   );

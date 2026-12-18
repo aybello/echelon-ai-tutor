@@ -8,6 +8,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 export default function Class4WastewaterQuiz() {
   usePageMeta({
@@ -16,7 +17,7 @@ export default function Class4WastewaterQuiz() {
     noindex: true
   });
 
-  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank("class4-wastewater", "lazy");
+  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("class4-wastewater", "lazy");
   const allQuestions = dbQuestions;
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
@@ -42,7 +43,7 @@ export default function Class4WastewaterQuiz() {
       currentPath="/class4-ww"
       courseLabel="Ontario Class 4 · Wastewater Treatment"
       courseTitle="Class 4 Wastewater Practice Quiz"
-      courseSubtitle="1,000+ questions · Ontario Class 4 Wastewater Treatment"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Ontario Class 4 Wastewater Treatment`}
       headerGradient="linear-gradient(135deg, #0F766E 0%, #065F46 100%)"
       headerIcon="♻️"
       headerActions={[
@@ -124,7 +125,6 @@ export default function Class4WastewaterQuiz() {
           productName="Class 4 Wastewater Treatment Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "1,000+ Class 4 Wastewater questions — unlimited attempts",
             "Timed mock exam (100 questions, 2 hrs)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",

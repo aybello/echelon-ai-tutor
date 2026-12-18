@@ -4,6 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getCourseByKey } from "@shared/courseRegistry";
 
+import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, matchedUSCourses } from "@shared/usExamRouting";
+import { usCatalogueProduct } from "@/lib/usCoursePass";
+
 let search = "state=AK&stream=water-treatment";
 
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
@@ -14,6 +17,11 @@ vi.mock("wouter", () => ({
   useSearch: () => search,
 }));
 
+vi.mock("@/lib/trpc", () => ({
+  trpc: { stripe: { getCommercialAvailability: { useQuery: () => ({
+    data: { products: [{ key: "us-texas-class-d-water", questionCount: 135 }] },
+  }) } } },
+}));
 vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { courseKey: string }) => createElement("div", { "data-us-purchase": courseKey }, "USD course pass") }));
 
 import USCourses from "./USCourses";
@@ -31,13 +39,17 @@ function renderCourses(query: string) {
 
 describe("U.S. catalogue source-backed coverage notes", () => {
   it("keeps price-section copy accurate for free cards and empty results", () => {
-    for (const query of ["state=TX&stream=water-distribution", "state=invalid"]) {
+    for (const query of ["state=MI&stream=wastewater-collection", "state=invalid"]) {
       const html = renderCourses(query);
       expect(html).toContain('id="course-prices"');
       expect(html).toContain("Cards offering a course pass show its price and currency.");
       expect(html).toContain("If no courses are listed, change your state or stream filters.");
       expect(html).not.toContain("each course card below");
     }
+    const texas = renderCourses("state=TX&stream=water-distribution");
+    expect(texas).toContain("US dollars (US$) or Canadian dollars (CA$)");
+    expect(texas).toContain("Try 15 questions free");
+    expect(texas).not.toContain("If no courses are listed");
   });
 
   it("renders the selected mixed-route note rather than only an aggregate count", () => {
@@ -62,6 +74,7 @@ describe("U.S. catalogue source-backed coverage notes", () => {
     const html = renderCourses("state=TX&stream=water-distribution");
     expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
     expect(html).toContain("Covers Texas water treatment and water distribution");
+    expect(html).toContain("135 practice questions");
     expect(html).not.toContain("<h2>Water Treatment</h2>");
   });
 });
@@ -91,4 +104,78 @@ it("describes Florida's dedicated distribution preview without Pennsylvania copy
   expect(html).toContain("Try the free preview, or buy 12 months of access to this course.");
   expect(html).not.toContain("Pennsylvania-specific");
   expect(html).not.toContain("Full Pennsylvania");
+});
+
+
+describe("Course availability by state and stream", () => {
+  it("provides a paid route in all 50 states, with only listed courses in each stream", () => {
+    const states = Object.values(US_STATE_CONFIGS);
+    expect(states).toHaveLength(50);
+    for (const state of states) {
+      const all = usCatalogueCourses(state);
+      expect(all.length, state.name).toBeGreaterThan(0);
+      for (const course of all) {
+        expect(usCatalogueProduct(course)?.key, `${state.name}: ${course.courseKey}`).toBe(course.courseKey);
+      }
+      const available = US_STREAMS.filter(item => usCatalogueCourses(state, item.key).length);
+      for (const stream of US_STREAMS) {
+        const query = `state=${state.code}&stream=${stream.key}`;
+        const html = renderCourses(query);
+        const keys = usCatalogueCourses(state, stream.key).map(course => course.courseKey).sort();
+        const offered = Array.from(html.matchAll(/data-us-purchase="([^"]+)"/g), match => match[1]).sort();
+        expect(offered, query).toEqual(keys);
+        const matches = matchedUSCourses(state, stream.key);
+        expect(html.match(/data-independent="true"/g) ?? [], query).toHaveLength(keys.length - matches.length);
+        if (state.code === "NY" && stream.key.startsWith("wastewater-")) {
+          expect(keys).toHaveLength(0);
+          expect(html).toContain(`data-ny-guide="${stream.key}"`);
+          expect(html).not.toContain("Course prices and access");
+          expect(html).not.toContain("Other streams available");
+        } else if (!keys.length) {
+          expect(html, query).toContain(`Other streams available in ${state.name}`);
+          for (const other of available) expect(html).toContain(`/us/courses?state=${state.code}&amp;stream=${other.key}#course-prices`);
+        }
+      }
+    }
+  }, 20000);
+
+  it("keeps a selected bank independent and never substitutes an unrelated requested course", () => {
+    const selected = renderCourses("state=CA&stream=water-treatment&usProduct=ca-water-treatment-t1");
+    expect(selected).toContain('data-selected-course="ca-water-treatment-t1"');
+    expect(selected).toContain("Independent practice · free preview");
+    expect(selected.match(/data-course-key="ca-water-treatment-t1"/g)).toHaveLength(1);
+    const wrongState = renderCourses("state=CA&stream=water-treatment&usProduct=us-texas-class-d-water");
+    expect(wrongState).not.toContain("data-selected-course");
+    expect(wrongState).toContain("Your requested course is not listed for this selection.");
+    expect(wrongState).not.toContain("us-texas-class-d-water");
+    const badStream = renderCourses("state=TX&stream=invalid&usProduct=us-texas-class-d-water");
+    expect(badStream).toContain("That certification stream is not recognized.");
+    expect(badStream).not.toContain("data-us-purchase");
+  });
+
+  it("opens one pass at a time without checking every bank in the national catalogue", () => {
+    const first = renderCourses("");
+    expect(first).not.toContain("data-us-purchase");
+    expect(first).toContain("state=TX&amp;stream=water-treatment&amp;usProduct=us-texas-class-d-water#course-prices");
+    expect(renderCourses("stream=water-distribution")).toContain("state=TX&amp;stream=water-distribution&amp;usProduct=us-texas-class-d-water#course-prices");
+    expect(renderCourses("stream=wastewater-treatment")).not.toContain("us-texas-class-d-water");
+    expect(first).toContain("View course pass · CA$199");
+    expect(first).toContain("View course pass · US$129");
+    const requested = renderCourses("country=US&stream=water-treatment&usProduct=us-class1-water");
+    expect(requested.match(/data-us-purchase=/g)).toHaveLength(1);
+    expect(requested).toContain('data-us-purchase="us-class1-water"');
+  });
+});
+
+it("shows the Nevada edition caveat and rejects unverified treatment Grade I", () => {
+  const treatment = renderCourses("state=NV&stream=wastewater-treatment&usProduct=wpi-class1-wastewater");
+  expect(treatment).toContain("Grades II–IV");
+  expect(treatment).toContain("Confirm your exam edition");
+  expect(treatment).toContain("https://www.nvwea.org/needtoknow");
+  expect(treatment).not.toContain('data-selected-course=');
+  expect(treatment).not.toContain('data-us-purchase="wpi-class1-wastewater"');
+  const collection = renderCourses("state=NV&stream=wastewater-collection&usProduct=wpi-class1-water-coll");
+  expect(collection).toContain("collection certification is voluntary");
+  expect(collection).toContain('data-selected-course="wpi-class1-water-coll"');
+  expect(renderCourses("state=NV&stream=water-treatment")).not.toContain("nvwea.org");
 });

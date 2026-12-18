@@ -5,9 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import * as courseRegistry from "@shared/courseRegistry";
 import { courseProvinceHref } from "@shared/funnelNavigation";
+import { US_STATE_CONFIGS, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
 import { getCourseForPath, getCourseWorkspaceTabs, getFormulaStudyLinks } from "./courseNavigation";
 
-const state = vi.hoisted(() => ({ search: "", menuOpen: false, signedIn: false }));
+const state = vi.hoisted(() => ({ search: "", menuOpen: false, signedIn: false, courseKey: "" }));
 vi.mock("react", async (importOriginal) => {
   const actual = await importOriginal<typeof import("react")>();
   return {
@@ -22,10 +23,14 @@ vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ isAuthenticated: sta
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
   useSearch: () => state.search,
+  useParams: () => ({ courseKey: state.courseKey }),
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
 }));
 
 import SiteNav from "../components/SiteNav";
+import FormulasUsClass1 from "../pages/FormulasUsClass1";
+import FormulasUsTexasClassD from "../pages/FormulasUsTexasClassD";
+import UsFormulaSheet from "../pages/UsFormulaSheet";
 import FormulasWpiClass1 from "../pages/FormulasWpiClass1";
 import FormulasWpiClass1Ww from "../pages/FormulasWpiClass1Ww";
 import FormulasWpiClass2 from "../pages/FormulasWpiClass2";
@@ -37,6 +42,7 @@ import FormulasWpiClass4Ww from "../pages/FormulasWpiClass4Ww";
 
 beforeEach(() => {
   state.search = "";
+  state.courseKey = "";
   state.menuOpen = false;
   state.signedIn = false;
   vi.stubGlobal("React", React);
@@ -170,6 +176,54 @@ describe("validated shared formula context", () => {
 });
 
 describe("shared formula pages' own course-return buttons", () => {
+  it("round-trips every listed US state and course through its formula sheet", () => {
+    for (const region of Object.values(US_STATE_CONFIGS)) {
+      for (const course of usCatalogueCourses(region)) {
+        if (!course.formulaPath) continue;
+        const url = new URL(usCourseHref(course, "formula", region.code)!, "https://echelon.invalid");
+        const links = getFormulaStudyLinks(url.pathname, url.search);
+        expect(links.course?.courseKey, url.href).toBe(course.courseKey);
+        expect(links.practiceHref).toBe(usCourseHref(course, "practice", region.code));
+        expect(links.mockHref).toBe(usCourseHref(course, "mock", region.code));
+      }
+    }
+  });
+
+  it.each([
+    [FormulasWpiClass2, "wpi-class2-water-dist", "AK"],
+    [FormulasWpiClass1Ww, "wpi-class1-water-coll", "AK"],
+    [FormulasUsClass1, "us-class1-water-dist", "AK"],
+    [FormulasUsClass1, "us-class1-water", "AK"],
+    [FormulasUsTexasClassD, "us-texas-class-d-water", "TX"],
+    [UsFormulaSheet, "tx-wastewater-d", "TX"],
+  ] as const)("keeps US practice and mock buttons on the selected course and state %#", (Component, key, code) => {
+    const course = resolveCourseKey(key)!;
+    state.search = usCourseHref(course, "formula", code)!.split("?")[1];
+    state.courseKey = key;
+    const body = renderToStaticMarkup(createElement(Component)).split("</header>")[1];
+    expect(body).toContain(`href="${course.quizPath}?country=US&amp;state=${code}"`);
+    expect(body).toContain(`href="${course.mockExamPath}?country=US&amp;state=${code}"`);
+  });
+
+  it("keeps generic US formula sheets unassigned when course context is missing or invalid", () => {
+    state.search = "country=US&state=AK&course=class1-water";
+    const body = renderToStaticMarkup(createElement(FormulasUsClass1)).split("</header>")[1];
+    expect(body).toContain("Treatment Practice");
+    expect(body).toContain("Distribution Practice");
+    expect(body).toContain('href="/us-class1-water?country=US&amp;state=AK"');
+    expect(body).toContain('href="/us-class1-water-dist?country=US&amp;state=AK"');
+    expect(body).not.toContain('href="/class1-water');
+    expect(getFormulaStudyLinks("/formulas-wpi-class2", state.search).practiceHref).toBe("/us/courses?state=AK");
+  });
+
+  it("never carries a conflicting state, course or province into a state bank", () => {
+    const path = "/us/formula/tx-wastewater-d";
+    const study = getFormulaStudyLinks(path, "country=US&state=CA&course=ca-wastewater-treatment");
+    expect(study.practiceHref).toBe("/us/practice/tx-wastewater-d?country=US");
+    expect(study.mockHref).toBe("/us/mock/tx-wastewater-d?country=US");
+    expect(getFormulaStudyLinks(path, "country=US&state=TX&province=NS").practiceHref).toBe("/pricing?province=NS");
+  });
+
   it.each([
     [FormulasWpiClass1, "wpi-class1-water-dist"],
     [FormulasWpiClass1Ww, "wpi-class1-water-coll"],

@@ -1,0 +1,148 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { chromium, type Browser, type Page } from "@playwright/test";
+import { build } from "esbuild";
+import { existsSync } from "node:fs";
+
+let browser: Browser;
+let script: string;
+
+// Exercise the real routing, pricing picker and checkout button. No remote
+// resources, live Stripe session, or real access checks enter this fixture.
+beforeAll(async () => {
+  const fixture: Record<string, string> = {
+    "@/components/LandingNav": "export default () => null",
+    "@/components/SiteFooter": "export default () => null",
+    "@/components/CheckoutContactModal": "export default () => null",
+    "@/components/NotifyModal": "export default () => null",
+    "@/_core/hooks/useAuth": "export const useAuth=()=>({isAuthenticated:false})",
+    "@/hooks/usePageMeta": "export const usePageMeta=()=>{}",
+    "@/lib/marketingAnalytics": "export const getMarketingAttribution=()=>({source:'direct',device:'mobile'})",
+    "@/lib/anonymousAnalytics": "export const getAnonymousAnalyticsId=()=>undefined",
+    "@/lib/trpc": `
+      import {useState} from "react";
+      const empty={useQuery:()=>({})};
+      const mutateNothing={useMutation:()=>({mutate(){}})};
+      export const trpc={funnelAnalytics:{track:mutateNothing},stripe:{
+        getMySubscriptions:empty,getMySubscriptionsForEmailSession:empty,
+        createSubscriptionCheckout:mutateNothing,
+        getCommercialAvailability:{useQuery:()=>({
+          data:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
+          isError:window.statusFlag==="inventory-error"
+        })},
+        checkAccess:{useQuery:({examType})=>{
+          const [failed,retry]=useState(window.statusFlag==="access-error");
+          return {isError:failed, refetch:()=>retry(false),data:{hasAccess:examType===window.owned}};
+        }},
+        createCheckoutSession:{useMutation:opts=>({mutate:input=>{
+          window.calls.push(input);
+          window.fail=()=>opts.onError(new Error("fixture"));
+        }})}
+      }};`,
+  };
+  const result = await build({
+    bundle: true, write: false, format: "iife", jsx: "automatic", loader: {".css": "empty"},
+    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import {createRoot} from "react-dom/client";
+      import Pricing from "./client/src/pages/Pricing";
+      createRoot(document.getElementById("root")).render(<Pricing />);` },
+    alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
+    plugins: [{ name: "offline-pricing", setup(builder) {
+      builder.onResolve({filter: /^@\//}, args => args.path in fixture ? {path: args.path, namespace: "fixture"} : undefined);
+      builder.onLoad({filter: /.*/, namespace: "fixture"}, args => ({loader: "js", contents: fixture[args.path], resolveDir: process.cwd()}));
+    }}],
+  });
+  script = result.outputFiles[0].text;
+  browser = await chromium.launch({headless: true, executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined});
+}, 30_000);
+afterAll(async () => { await browser?.close(); });
+
+async function mount(page: Page, url: string, statusFlag = "", owned = "") {
+  page.setDefaultTimeout(4000);
+  await page.route("**/*", route => route.request().isNavigationRequest()
+    ? route.fulfill({contentType: "text/html", body: '<!doctype html><style>*{box-sizing:border-box}</style><div id="root"></div>'})
+    : route.abort());
+  await page.goto(url);
+  await page.evaluate(({ statusFlag, owned }) => {
+    localStorage.setItem("echelon_province", "ns");
+    Object.assign(window, { statusFlag, owned, calls: [] });
+  }, { statusFlag, owned });
+  await page.addScriptTag({content: script});
+  await page.locator("#individual-course-picker").waitFor();
+}
+
+const calls = (page: Page) => page.evaluate(() => (window as any).calls);
+
+describe("US individual pricing checkout", {timeout: 20_000}, () => {
+  it("takes a bookmarked Canadian pass to the same product on the Canadian site only after a click", async () => {
+    const page = await browser.newPage();
+    try {
+      await mount(page, "https://echelonpass.com/pricing?product=wpi-class1-water-dist&state=WA");
+      const picker = page.locator("#individual-course-picker");
+      expect(await picker.inputValue()).toBe("");
+      expect(await picker.locator('option[value="wpi-class1-water-dist"]').count()).toBe(0);
+      expect(await picker.locator('option[value="us-class1-water-dist"]').count()).toBe(1);
+      expect(await calls(page)).toEqual([]);
+      const recovery = page.getByRole("link", {name: "View this WPI pass on our Canadian site"});
+      await recovery.click();
+      await page.waitForURL("https://echeloninstitute.ca/pricing?product=wpi-class1-water-dist&province=BC");
+      // Navigation is served by mount's offline route. Start the same fixture on the new origin.
+      await page.evaluate(() => { Object.assign(window, {calls: []}); });
+      await page.addScriptTag({content: script});
+      expect(await picker.inputValue()).toBe("wpi-class1-water-dist");
+      expect(await picker.locator("option:checked").innerText()).toContain("CA$149");
+      expect(await recovery.count()).toBe(0);
+      expect(await calls(page)).toEqual([]);
+    } finally { await page.close(); }
+  });
+
+  it.each([
+    ["https://echelonpass.com/pricing?state=TX", "us-texas-class-d-water", "US$129", "TX"],
+    ["https://echeloninstitute.ca/pricing?country=US&state=WA", "wpi-class3-water", "CA$249", "WA"],
+  ])("opens checkout only for the chosen course at %s", async (url, productKey, price, state) => {
+    const page = await browser.newPage({viewport: {width: 390, height: 844}});
+    try {
+      await mount(page, url);
+      const picker = page.locator("#individual-course-picker");
+      await picker.selectOption(productKey);
+      const buy = page.getByRole("button", {name: "Buy course pass · " + price});
+      await buy.waitFor();
+      expect(new URL(page.url()).searchParams.get("state")).toBe(state);
+      expect(await calls(page)).toEqual([]);
+      await buy.evaluate(button => { (button as HTMLButtonElement).click(); (button as HTMLButtonElement).click(); });
+      const first = await calls(page);
+      expect(first).toHaveLength(1);
+      expect(first[0]).toMatchObject({productKey, analyticsContext: {province: "unknown"}});
+      expect(first[0]).not.toHaveProperty("currency");
+      expect(first[0].province).toBeUndefined();
+      await page.evaluate(() => (window as any).fail());
+      await page.getByRole("alert").waitFor();
+      await buy.click();
+      expect(await calls(page)).toHaveLength(2);
+      await page.evaluate(() => (window as any).fail());
+      await picker.selectOption("");
+      await expect.poll(() => buy.count()).toBe(0);
+      const query = new URL(page.url()).searchParams;
+      expect(query.get("country")).toBe("US");
+      expect(query.get("state")).toBe(state);
+      expect(query.has("product")).toBe(false);
+    } finally { await page.close(); }
+  });
+
+  it.each(["owned", "access-error", "inventory-error"])("blocks duplicate or unverified US checkout on %s", async flag => {
+    const page = await browser.newPage();
+    try {
+      await mount(page, "https://echelonpass.com/pricing?product=us-class1-water&state=WA", flag, flag === "owned" ? "us-class1-water" : "");
+      const buy = page.getByRole("button", {name: /Buy course pass/});
+      expect(await buy.count()).toBe(0);
+      if (flag === "owned") {
+        expect(await page.getByRole("link", {name: /Open course/}).getAttribute("href")).toBe("/us-class1-water?country=US&state=WA");
+      } else if (flag === "access-error") {
+        await page.getByRole("button", {name: "Check access again"}).click();
+        await buy.waitFor();
+      } else {
+        await page.getByText(/We could not check course availability/).waitFor();
+      }
+      expect(await calls(page)).toEqual([]);
+    } finally { await page.close(); }
+  });
+});

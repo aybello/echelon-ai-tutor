@@ -268,7 +268,12 @@ for (const width of [390, 1440]) it(`shows California practice before scope deta
       return !!(element.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING);
     })).toBe(true);
     await details.locator('summary').click();
-    expect(await details.locator('[data-program-coverage="state-specific"]').isVisible()).toBe(true);
+    // California publishes wastewater grade requirements. The evidence does
+    // not establish a standardized class match or who supplies the exam bank.
+    const scope = details.locator('[data-program-coverage="scope-unconfirmed"]');
+    expect(await scope.isVisible()).toBe(true);
+    expect(await scope.innerText()).toContain("Exam scope unconfirmed");
+    expect(await details.locator('[data-program-coverage="state-specific"]').count()).toBe(0);
   });
   await fixture('/us/states/california', width, async page => {
     const program = page.locator('[data-program="wastewater-treatment"]');
@@ -287,5 +292,140 @@ it('keeps matched courses visible and invalid filters honestly empty', async () 
   await fixture('/us/courses?state=invalid', 390, async page => {
     expect(await page.locator('[data-course-key]').count()).toBe(0);
     expect(await page.locator('.us-empty').textContent()).toContain('That state is not recognized');
+  });
+});
+
+
+it.each([
+  ["TX", "water-distribution", "us-texas-class-d-water", "US$129"],
+  ["AK", "water-treatment", "wpi-class2-water", "CA$199"],
+  ["AK", "water-treatment", "us-class1-water", "US$129"],
+])("keeps %s / %s / %s selected from finder to pass", async (state, stream, key, price) => {
+  await fixture(`/us?state=${state}&stream=${stream}&usProduct=${key}`, 320, async page => {
+    const access = page.getByRole("link", { name: "View access plans", exact: true });
+    expect(await access.getAttribute("href")).toBe(`/us/courses?country=US&state=${state}&stream=${stream}&usProduct=${key}#course-prices`);
+    await access.click();
+    const chosen = page.locator(`[data-selected-course="${key}"]`);
+    await chosen.waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === "us-selected-course");
+    expect(await chosen.getByRole("button", { name: `Buy course pass · ${price}`, exact: true }).isDisabled()).toBe(true);
+    expect(await page.locator(`[data-us-purchase="${key}"]`).count()).toBe(1);
+    expect(await chosen.getByRole("link", { name: "Practice Quiz", exact: true }).getAttribute("href")).toContain(`?country=US&state=${state}`);
+  });
+}, 10000);
+
+for (const width of [320, 390, 1280]) it(`keeps New York grade study separate from paid courses at ${width}px`, async () => {
+  await fixture("/us?state=NY&stream=wastewater-treatment", width, async page => {
+    const tile = page.locator('.us-stream-tile[href*="stream=wastewater-treatment"]');
+    expect(await tile.textContent()).toContain("No courses listed");
+    expect(await page.locator(".usl-course-grid").count()).toBe(0);
+    await page.getByRole("link", { name: "Open the free grade guide" }).click();
+    const guide = page.locator("[data-ny-guide]");
+    await guide.waitFor();
+    expect(await page.locator("[data-us-purchase], [data-ny-grade], .us-course-grid").count()).toBe(0);
+    expect(await guide.getByRole("button").count()).toBe(8);
+    await guide.getByRole("button", { name: "Grade 2", exact: true }).click();
+    expect(await guide.getByRole("link", { name: /outline/ }).getAttribute("href")).toContain("OperatorClassII_");
+    await guide.getByRole("button", { name: "Grade 2A", exact: true }).click();
+    expect(new URL(page.url()).searchParams.get("grade")).toBe("2A");
+    expect(await guide.getByRole("link", { name: /outline/ }).getAttribute("href")).toContain("WastewaterTreatment-%E2%80%93-Class-2.pdf");
+    const answer = guide.getByLabel("Your answer");
+    await answer.fill("1,20");
+    await answer.press("Enter");
+    const status = guide.locator("form [role=status]");
+    expect(await status.innerText()).toContain("Enter a number");
+    await answer.fill("12");
+    await answer.press("Enter");
+    expect(await status.innerText()).toContain("Try again");
+    await answer.fill("120");
+    await guide.getByRole("button", { name: "Check answer" }).click();
+    expect(await status.innerText()).toContain("Correct.");
+    await guide.getByText("Show worked solution").click();
+    expect(await guide.locator("details p").isVisible()).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.goBack({ waitUntil: "commit" });
+    await guide.locator('[data-ny-grade="2"]').waitFor();
+    expect(await answer.inputValue()).toBe("");
+    expect(await guide.locator("details[open]").count()).toBe(0);
+    await page.goForward({ waitUntil: "commit" });
+    await guide.locator('[data-ny-grade="2A"]').waitFor();
+    await page.getByRole("link", { name: "View New York exam details" }).click();
+    const back = page.getByRole("link", { name: "Return to Grade 2A study guide" });
+    expect(await back.getAttribute("href")).toBe("/us/courses?state=NY&stream=wastewater-treatment&grade=2A");
+    await back.click();
+    await guide.locator('[data-ny-grade="2A"]').waitFor();
+    await page.getByLabel("Certification stream").selectOption("wastewater-collection");
+    await page.locator('[data-ny-guide="wastewater-collection"]').waitFor();
+    expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+    expect(await guide.getByRole("button").count()).toBe(4);
+    await guide.getByRole("button", { name: "Grade 2" }).click();
+    expect(await guide.getByRole("link", { name: /outline/ }).getAttribute("href")).toContain("Collection-%E2%80%93-Class-2.pdf");
+    expect(await page.locator("[data-us-purchase]").count()).toBe(0);
+    await page.getByRole("combobox", { name: "State", exact: true }).selectOption("TX");
+    expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+    expect(await guide.count()).toBe(0);
+  });
+}, 20000);
+
+it("rejects an activated sludge grade on a collection link and clears stale products", async () => {
+  await fixture("/us/courses?state=NY&stream=wastewater-collection&grade=2A&usProduct=ny-water-treatment", 390, async page => {
+    expect(await page.getByRole("alert").innerText()).toContain("couldn’t match that grade");
+    expect(await page.locator("[data-ny-grade], [data-us-purchase]").count()).toBe(0);
+    await page.getByRole("button", { name: "Grade 1", exact: true }).click();
+    expect(new URL(page.url()).searchParams.has("usProduct")).toBe(false);
+    await page.reload();
+    await page.locator('[data-ny-grade="1"]').waitFor();
+    expect(await page.locator("[data-us-purchase]").count()).toBe(0);
+  });
+});
+
+it("retains the stream through state discovery and offers only available classes", async () => {
+  await fixture("/us/courses?state=AK&stream=water-treatment", 390, async page => {
+    await page.locator(".us-subnav a").nth(1).click();
+    const guide = page.locator('.us-state-card[href="/us/states/alaska?stream=water-treatment"]');
+    expect(await guide.textContent()).toContain("4 confirmed program matches");
+    await guide.click();
+    expect(await page.locator("[data-program]").first().getAttribute("data-program")).toBe("water-treatment");
+    expect(await page.getByRole("link", { name: "View Water Treatment courses", exact: true }).getAttribute("href"))
+      .toBe("/us/courses?state=AK&stream=water-treatment");
+  });
+}, 10000);
+
+it("follows the Virginia exam notice through the finder, catalogue and formula sheet", async () => {
+  await fixture("/us?state=VA&stream=wastewater-treatment", 390, async page => {
+    await page.getByLabel("3. Level").selectOption({ label: "Class 1 · WPI Class IV" });
+    await page.getByRole("link", { name: "View access plans", exact: true }).click();
+    const chosen = page.locator('[data-selected-course="wpi-class4-wastewater"]');
+    await chosen.waitFor();
+    expect(await chosen.locator(".us-local-grade").textContent()).toBe("Virginia · Class 1");
+    expect(await chosen.locator("h3").textContent()).toBe("WPI Class IV Wastewater Treatment");
+    const formula = new URL((await chosen.getByRole("link", { name: "Formulas", exact: true }).getAttribute("href"))!, page.url());
+    expect(formula.searchParams.get("course")).toBe("wpi-class4-wastewater");
+    expect(formula.searchParams.get("state")).toBe("VA");
+    await page.getByLabel("Exam or level").selectOption({ label: "Class 4 · WPI Class I" });
+    await page.locator('[data-selected-course="wpi-class1-wastewater"]').waitFor();
+    expect(await page.locator("[data-selected-course] .us-local-grade").textContent()).toBe("Virginia · Class 4");
+    await page.getByRole("combobox", { name: "State", exact: true }).selectOption("NY");
+    expect(await page.locator("[data-selected-course]").count()).toBe(0);
+    expect(await page.getByLabel("Exam or level").count()).toBe(0);
+  });
+}, 15000);
+
+it("preserves distribution when opening a combined water supply pass", async () => {
+  await fixture("/us?state=KS&stream=water-distribution", 320, async page => {
+    await page.getByRole("link", { name: "View access plans", exact: true }).click();
+    const card = page.locator('[data-selected-course="ks-water-supply"]');
+    await card.waitFor();
+    expect(await page.getByLabel("Certification stream").inputValue()).toBe("water-distribution");
+    expect(await card.textContent()).toContain("The voluntary KWEA Distribution Systems exam is separate");
+    expect(await card.locator(".us-local-grade").count()).toBe(0);
+  });
+});
+
+it("never suggests drinking water study links for a wastewater-only selection", async () => {
+  await fixture("/us?stream=wastewater-treatment", 390, async page => {
+    expect(await page.locator(".usl-course-grid").count()).toBe(0);
+    expect(await page.getByRole("link", { name: "Try a practice question" }).count()).toBe(0);
+    expect(await page.locator(".usl-stage").getByRole("link").count()).toBe(0);
   });
 });

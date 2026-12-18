@@ -1,107 +1,238 @@
-// Echelon Institute — About Page (accurate content only)
-
+import { useState } from "react";
 import { Link } from "wouter";
-import { Brain, Target, TrendingUp } from "lucide-react";
-import SiteFooter from "@/components/SiteFooter";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight,
+  Droplets, GraduationCap, Mail, Users, Wrench,
+} from "lucide-react";
 import LandingNav from "@/components/LandingNav";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import SiteFooter from "@/components/SiteFooter";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { useT } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
 import { formatChangelogTimestamp, latestChangelogTimestamp } from "@shared/changelog";
 import type { ChangelogEntry } from "../../../drizzle/schema";
-import { tr, useT } from "@/lib/siteLanguage";
+import "@/styles/About.css";
 
-// Built while rendering so the wording follows the site language.
-const timeline = () => [
-  {
-    year: "2025",
-    title: tr("The Gap Identified", "Un manque constaté"),
-    body: tr("Ay Bello, an Environmental Engineer (EIT) and Master of Digital Transformation and Innovation graduate from the University of Ottawa, identified a clear gap in Canada's water sector — operators were studying for some of the most technically demanding exams in the trades with resources that hadn't evolved in decades.", "Ay Bello, ingénieur en environnement (EIT) et diplômé de la maîtrise en transformation numérique et innovation de l'Université d'Ottawa, a constaté un manque évident dans le secteur de l'eau au Canada : les opérateurs préparaient certains des examens les plus techniques des métiers avec des ressources qui n'avaient pas évolué depuis des décennies."),
-  },
-  {
-    year: tr("Early 2026", "Début 2026"),
-    title: tr("Built from Scratch", "Conçu de A à Z"),
-    body: tr("Using AI-assisted development, Echelon Institute was designed and built from the ground up — interactive SVG process diagrams, an adaptive practice engine, an AI tutor with confidence scoring and pattern detection, and a full career path and salary map based on real 2025 OCWA data.", "Avec un développement assisté par l'IA, Echelon Institute a été conçu et bâti de A à Z : schémas de procédés interactifs, moteur de pratique adaptatif, tuteur IA qui mesure la confiance et repère les tendances, et carte complète des carrières et des salaires fondée sur des données réelles de l'OCWA de 2025."),
-  },
-  {
-    year: "2026",
-    title: tr("Platform Launched", "Lancement de la plateforme"),
-    body: tr("Echelon Institute launched publicly in Ontario with 400+ OIT practice questions, 10 study modules, interactive process diagrams for drinking water and wastewater treatment, pumping and laboratory modules, and a formula reference. It later expanded with WPI-aligned preparation for operators in British Columbia, Alberta, Saskatchewan, and Manitoba.", "Echelon Institute a été lancé en Ontario avec plus de 400 questions de pratique OIT, 10 modules d'étude, des schémas interactifs du traitement de l'eau potable et des eaux usées, des modules sur le pompage et le laboratoire, et un aide-mémoire de formules. La plateforme s'est ensuite étendue à la préparation alignée sur le WPI pour les opérateurs de la Colombie-Britannique, de l'Alberta, de la Saskatchewan et du Manitoba, puis aux cours en français pour le Québec."),
-  },
-];
+function ClarifierExample() {
+  const t = useT();
+  const [selected, setSelected] = useState(0);
+  const parts = [
+    {
+      name: t("Centre feedwell", "Puits d’alimentation central"),
+      text: t("Water enters at the centre. The feedwell slows the flow and spreads it evenly so particles can settle.",
+        "L’eau entre au centre. Le puits ralentit et répartit le débit pour limiter les turbulences qui gênent la décantation."),
+      left: "49%", top: "40%",
+    },
+    {
+      name: t("Settling zone", "Zone de décantation"),
+      text: t("As water moves slowly outwards, heavier particles sink to the bottom under gravity.",
+        "À mesure que l’eau se déplace vers le bord, les particules plus lourdes tombent au fond sous l’effet de la gravité."),
+      left: "26%", top: "62%",
+    },
+    {
+      name: t("Sludge scrapers", "Racleurs de boues"),
+      text: t("Rotating arms move settled solids towards the centre of the tank floor, where operators can remove the sludge.",
+        "Les bras rotatifs ramènent les matières décantées vers le centre du fond du bassin, où les boues sont évacuées."),
+      left: "64%", top: "78%",
+    },
+    {
+      name: t("Overflow weir", "Déversoir périphérique"),
+      text: t("Clarified water flows over the toothed edge into a channel that carries it to the next treatment stage.",
+        "L’eau clarifiée passe par-dessus le rebord dentelé et rejoint une goulotte qui l’achemine vers la prochaine étape du traitement."),
+      left: "85%", top: "24%",
+    },
+  ];
+  const part = parts[selected];
 
-const values = () => [
-  {
-    icon: Target,
-    title: tr("Operator-First", "L'opérateur d'abord"),
-    body: tr("Courses are organized around Ontario-specific or WPI-aligned operator topics. Echelon is an independent preparation provider, and candidates should always confirm current requirements with OWWCO, EOCP, or their applicable certifying authority.", "Les cours sont organisés selon les sujets propres à chaque autorité : Ontario, WPI ou Québec. Echelon est un fournisseur de préparation indépendant, et les candidats doivent toujours confirmer les exigences en vigueur auprès de l'organisme de certification applicable, comme l'OWWCO, l'EOCP ou le ministère de l'Emploi et de la Solidarité sociale au Québec."),
-  },
-  {
-    icon: Brain,
-    title: tr("Understand, Don't Memorize", "Comprendre plutôt que mémoriser"),
-    body: tr("The AI Tutor doesn't just tell you the answer — it explains why a CT value matters, how to calculate a chlorine dose for a specific flow rate, and what O. Reg. 170/03 requires for turbidity monitoring. Understanding beats memorization every time.", "Le tuteur IA ne se contente pas de donner la réponse : il explique pourquoi la valeur CT compte, comment calculer une dose de chlore pour un débit donné et ce que la réglementation exige pour le suivi de la turbidité. Comprendre vaut toujours mieux que mémoriser."),
-  },
-  {
-    icon: TrendingUp,
-    title: tr("Career-Long Learning", "Apprendre tout au long de sa carrière"),
-    body: tr("Certification is not a destination — it's a career ladder. Echelon Institute is designed to support operators from their first OIT exam through Class 4, with content that grows with your career.", "La certification n'est pas une fin en soi : c'est une échelle de carrière. Echelon Institute accompagne les opérateurs de leur premier examen jusqu'aux classes supérieures, avec un contenu qui évolue avec leur carrière."),
-  },
-];
+  return (
+    <figure className="about-example" aria-labelledby="clarifier-label">
+      <div className="about-figure-header">
+        <h3 id="clarifier-label">{t("Inside a clarifier", "Dans un décanteur")}</h3>
+        <span>{t("Select a number", "Choisissez un numéro")}</span>
+      </div>
+      <div className="about-figure-image" role="group" aria-labelledby="clarifier-label">
+        <img src="/images/about-clarifier.webp" width="1672" height="941"
+          alt={t("Cutaway of a circular clarifier showing a central inlet, settled solids below the water and an outlet at the rim.",
+            "Coupe d’un décanteur circulaire avec une entrée centrale, des boues au fond et une sortie en périphérie.")} />
+        {parts.map(({ left, top, name }, index) => (
+          <button key={index} style={{ left, top }} type="button" aria-pressed={index === selected}
+            aria-label={`${index + 1}. ${name}`} onClick={() => setSelected(index)}>
+            <span>{index + 1}</span>
+          </button>
+        ))}
+      </div>
+      <figcaption>
+        <div aria-live="polite" aria-atomic="true">
+          <strong>{selected + 1}. {part.name}</strong>
+          <p>{part.text}</p>
+        </div>
+        <div className="about-arrows">
+          <button type="button" aria-label={t("Previous part", "Élément précédent")}
+            onClick={() => setSelected((selected + parts.length - 1) % parts.length)}>
+            <ChevronLeft aria-hidden="true" />
+          </button>
+          <button type="button" aria-label={t("Next part", "Élément suivant")}
+            onClick={() => setSelected((selected + 1) % parts.length)}>
+            <ChevronRight aria-hidden="true" />
+          </button>
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
 
-function ChangelogList({ entries, isLoading, error }: {
+function LearningPaths() {
+  const t = useT();
+  const paths = [
+    {
+      icon: Droplets,
+      title: t("Water and wastewater", "Eau potable et eaux usées"),
+      description: t("Choose your province or US state to see which courses cover your exam and certification level.",
+        "Choisissez votre province ou votre État américain pour trouver les cours qui correspondent à votre examen et à votre niveau."),
+      links: [
+        ["/#find-course", t("Canada", "Canada")],
+        ["/quebec#qc-certificats", t("Québec in French", "Québec en français")],
+        ["/us/states", t("United States", "États-Unis")],
+        ["/career", t("Career map", "Parcours de carrière")],
+      ],
+    },
+    {
+      icon: Wrench,
+      title: t("Ontario skilled trades", "Métiers spécialisés en Ontario"),
+      description: t("Try free practice questions and mock exams for Ontario’s construction electrician and machinist qualifications.",
+        "Accédez gratuitement aux exercices et aux examens blancs en anglais pour les métiers d’électricien et de machiniste en Ontario."),
+      links: [
+        ["/electrician-309a", t("Electrician 309A", "Électricien 309A")],
+        ["/machinist-429a", t("Machinist 429A", "Machiniste 429A")],
+      ],
+    },
+    {
+      icon: GraduationCap,
+      title: t("Continuing education", "Formation continue"),
+      description: t("Refresh your skills with short courses on treatment, equipment and safety. Check each course for credit and approval details.",
+        "Actualisez vos connaissances en traitement, en équipement et en sécurité. Consultez chaque cours pour vérifier les crédits et les agréments."),
+      links: [
+        ["/continuing-education", t("Browse courses", "Voir les cours")],
+        ["/formulas", t("Formula library", "Formules")],
+      ],
+    },
+    {
+      icon: Users,
+      title: t("Teams and municipalities", "Équipes et municipalités"),
+      description: t("Give operators access to the courses they need and follow their progress from a shared training dashboard.",
+        "Donnez aux opérateurs accès aux cours dont ils ont besoin et suivez leurs progrès dans un tableau de bord commun."),
+      links: [
+        ["/teams", t("Team training", "Former son équipe")],
+        ["/municipal-solutions", t("Municipal solutions", "Solutions municipales")],
+      ],
+    },
+  ];
+  return (
+    <section className="about-paths" aria-labelledby="about-paths-title">
+      <div className="about-wrap">
+        <div className="about-paths-heading">
+          <div>
+            <p className="about-label">{t("Who we serve", "À qui s’adressent nos cours")}</p>
+            <h2 id="about-paths-title">{t("What you can study", "Nos formations")}</h2>
+          </div>
+          <p>{t("Echelon is an independent study provider. Check with your certifying authority for current exam and licensing requirements.",
+            "Echelon offre une préparation indépendante aux examens. Vérifiez les exigences en vigueur auprès de votre organisme de certification.")}</p>
+        </div>
+        <div className="about-audiences">
+          {paths.map(({ icon: Icon, title, description, links }) => (
+            <article key={title}>
+              <Icon aria-hidden="true" />
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <div className="about-links">
+                  {links.map(([href, label]) => (
+                    <Link key={href} href={href}>{label}<ArrowUpRight aria-hidden="true" /></Link>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ChangelogList({ entries, isLoading, error, onRetry }: {
   entries: ChangelogEntry[] | undefined;
   isLoading: boolean;
   error: { message: string } | null;
+  onRetry: () => void;
 }) {
-  if (isLoading) return <div style={{ textAlign: "center", padding: 40, color: "#94A3B8" }}>{tr("Loading changelog...", "Chargement de l'historique...")}</div>;
-  if (error) return <div style={{ textAlign: "center", padding: 40, color: "#64748B" }}>{tr("The latest platform updates are temporarily unavailable.", "Les dernières mises à jour de la plateforme sont temporairement indisponibles.")}</div>;
-  if (!entries || entries.length === 0) return <div style={{ textAlign: "center", padding: 40, color: "#64748B" }}>{tr("No platform updates have been published yet.", "Aucune mise à jour n'a encore été publiée.")}</div>;
+  const t = useT();
+  const [expanded, setExpanded] = useState(false);
+  const initialCount = 3;
+  if (isLoading) return <p role="status">{t("Loading updates…", "Chargement des nouveautés…")}</p>;
+  if (error && !entries?.length) return (
+    <p role="status">
+      {t("We couldn’t load the latest updates.", "Impossible de charger les nouveautés.")}{" "}
+      <button type="button" className="about-link" onClick={onRetry}>{t("Try again", "Réessayer")}</button>
+    </p>
+  );
+  if (!entries?.length) return <p>{t("No updates have been published yet.", "Aucune nouveauté publiée pour le moment.")}</p>;
+  const renderEntry = (item: ChangelogEntry) => (
+    <details key={item.id} lang="en">
+      <summary>
+        <span className="about-date">{item.date}</span>
+        <strong>{item.title}</strong>
+        {item.badge && <span className="about-badge">{item.badge}</span>}
+        <ChevronDown aria-hidden="true" />
+      </summary>
+      <p>{item.body}</p>
+    </details>
+  );
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      {entries.map((item) => (
-        <div key={item.id} className="about-changelog-row" style={{
-          display: "flex",
-          gap: 16,
-          padding: "18px 22px",
-          background: "#fff",
-          borderRadius: 14,
-          border: "1px solid #E2E8F0",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-          alignItems: "flex-start",
-        }}>
-          <div style={{ flexShrink: 0, paddingTop: 2 }}>
-            <div style={{
-              width: 10,
-              height: 10,
-              borderRadius: "50%",
-              background: item.badgeColor,
-              marginTop: 4,
-            }} />
+    <>
+      {error && <p role="status">{t("Showing saved updates. Refresh failed.", "Échec de l’actualisation. Les nouveautés enregistrées restent visibles.")}</p>}
+      <div>{entries.slice(0, initialCount).map(renderEntry)}</div>
+      {entries.length > initialCount && (
+        <>
+          <button type="button" className="about-link about-expand" aria-expanded={expanded}
+            aria-controls="about-releases" onClick={() => setExpanded(!expanded)}>
+            {expanded ? t("Show fewer updates", "Réduire la liste") : t(`View all ${entries.length} updates`, `Voir les ${entries.length} nouveautés`)}
+            <ChevronDown aria-hidden="true" />
+          </button>
+          <div id="about-releases" hidden={!expanded}>
+            {expanded && entries.slice(initialCount).map(renderEntry)}
           </div>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 4 }}>
-              <span style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.07em" }}>
-                {item.date}
-              </span>
-              {item.badge && (
-                <span style={{
-                  background: item.badgeColor,
-                  color: "#fff",
-                  fontSize: 10,
-                  fontWeight: 800,
-                  padding: "2px 8px",
-                  borderRadius: 20,
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                }}>{item.badge}</span>
-              )}
-            </div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "#0F172A", marginBottom: 4 }}>{item.title}</div>
-            <p style={{ fontSize: 13, color: "#475569", lineHeight: 1.7, margin: 0 }}>{item.body}</p>
-          </div>
-        </div>
-      ))}
-    </div>
+        </>
+      )}
+    </>
+  );
+}
+
+function PlatformUpdates() {
+  const t = useT();
+  const changelogQuery = trpc.changelog.list.useQuery(undefined, {
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
+  });
+  const lastUpdate = latestChangelogTimestamp(changelogQuery.data ?? []);
+  const changelogUpdatedAt = lastUpdate && t(
+    formatChangelogTimestamp(lastUpdate),
+    lastUpdate.toLocaleDateString("fr-CA", { dateStyle: "medium" }),
+  );
+  return (
+    <section className="about-wrap about-updates" aria-labelledby="about-updates-title">
+      <div className="about-update-heading">
+        <h2 id="about-updates-title">{t("Platform updates", "Nouveautés de la plateforme")}</h2>
+        {changelogUpdatedAt && <span>{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}</span>}
+      </div>
+      <p>
+        {t("Older entries may describe retired products or prices.", "Les annonces sont en anglais. Certains produits ou tarifs ont pu changer.")}{" "}
+        <Link href="/pricing">{t("See current pricing and terms", "Voir les tarifs et conditions en vigueur")}</Link>
+      </p>
+      <ChangelogList entries={changelogQuery.data} isLoading={changelogQuery.isLoading}
+        error={changelogQuery.error} onRetry={() => void changelogQuery.refetch()} />
+    </section>
   );
 }
 
@@ -109,292 +240,72 @@ export default function About() {
   const t = useT();
   usePageMeta({
     title: t("About — Echelon Institute", "À propos — Echelon Institute"),
-    description: t("Echelon Institute provides AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses, supported US preparation and free Ontario 309A practice and mock exams.", "Echelon Institute offre une préparation aux examens appuyée par l'IA pour les métiers spécialisés, en commençant par l'eau potable et les eaux usées. Cours canadiens, dont des cours en français pour le Québec, et préparation pour les États-Unis."),
+    description: t("Echelon Institute provides AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses, supported US preparation and free Ontario 309A practice and mock exams.",
+      "Découvrez Echelon Institute, un fournisseur canadien indépendant de préparation aux examens en eau potable, en eaux usées et dans les métiers spécialisés."),
+    path: "/about",
   });
-  const TIMELINE = timeline();
-  const VALUES = values();
-
   const { isAuthenticated } = useAuth({ lazy: true });
-  const changelogQuery = trpc.changelog.list.useQuery(undefined, {
-    staleTime: 0,
-    refetchOnMount: "always",
-    refetchOnWindowFocus: true,
-  });
-  const changelogUpdatedAt = formatChangelogTimestamp(
-    latestChangelogTimestamp(changelogQuery.data ?? []),
-  );
 
   return (
-    <div className="public-redesign public-redesign-about" style={{ background: "#F8FAFC", minHeight: "100vh", fontFamily: "'Sora', sans-serif" }}>
-      <style>{`
-        @media (max-width: 640px) {
-          .about-hero { padding: 48px 16px 40px !important; }
-          .about-section { padding: 48px 16px !important; }
-          .about-timeline { padding-left: 24px !important; }
-          .about-cta-btns { flex-direction: column !important; align-items: stretch !important; }
-          .about-cta-btns a, .about-cta-btns button { width: 100% !important; box-sizing: border-box; }
-          .about-changelog-row { flex-direction: column !important; gap: 8px !important; }
-        }
-      `}</style>
-
+    <>
       <LandingNav isAuthenticated={isAuthenticated} currentPath="/about" />
-
-      {/* ── HERO ── */}
-      <section className="about-hero" style={{
-        background: "linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%)",
-        padding: "80px 24px 72px",
-        textAlign: "center",
-      }}>
-        <div style={{ maxWidth: 720, margin: "0 auto" }}>
-          <div style={{
-            display: "inline-block",
-            background: "rgba(96,165,250,0.12)",
-            border: "1px solid rgba(96,165,250,0.25)",
-            borderRadius: 20,
-            padding: "6px 16px",
-            fontSize: 12,
-            fontWeight: 700,
-            color: "#60A5FA",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            marginBottom: 24,
-          }}>
-            {t("About Echelon Institute", "À propos d'Echelon Institute")}
-          </div>
-          <h1 style={{
-            fontSize: "clamp(28px, 5vw, 44px)",
-            fontWeight: 900,
-            color: "#FFFFFF",
-            margin: "0 0 20px",
-            lineHeight: 1.15,
-            letterSpacing: "-0.02em",
-          }}>
-            {t("Built by an Engineer", "Conçu par un ingénieur")}<br />{t("Who Knows What's Missing", "qui sait ce qui manque")}
-          </h1>
-          <p style={{
-            fontSize: 17,
-            color: "rgba(255,255,255,0.72)",
-            lineHeight: 1.75,
-            margin: "0 auto",
-            maxWidth: 580,
-          }}>
-            {t("AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.", "Une préparation aux examens appuyée par l'IA pour les métiers spécialisés, en commençant par l'eau potable et les eaux usées. Des cours canadiens, dont des cours en français pour les certificats du Québec, et une préparation pour les États-Unis.")}
-          </p>
-        </div>
-      </section>
-
-      {/* ── WHY ECHELON EXISTS ── */}
-      <section className="about-section" style={{ padding: "72px 24px", maxWidth: 800, margin: "0 auto" }}>
-        <h2 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: "0 0 28px", letterSpacing: "-0.01em" }}>
-          {t("Why Echelon Exists", "Pourquoi Echelon existe")}
-        </h2>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          {[
-            t("Water and wastewater operators work in one of the most regulated and technically demanding fields in the trades. Whether you are sitting the Ontario OIT or a WPI Class II Water Treatment exam in Iowa, the path to certification requires mastering process chemistry, hydraulics, complex dosing calculations, and a dense body of regulatory knowledge specific to your jurisdiction.", "Les opérateurs en eau potable et en eaux usées travaillent dans l'un des domaines les plus réglementés et les plus techniques des métiers. Que vous passiez l'examen OIT en Ontario, un certificat de qualification au Québec ou un examen WPI aux États-Unis, la certification exige de maîtriser la chimie des procédés, l'hydraulique, des calculs de dosage complexes et une réglementation dense propre à votre territoire."),
-            t("Yet the only study resources available were dense government study manuals, expensive in-person courses built on decade-old PowerPoint slides, and generic prep apps that referenced the wrong regulations entirely. There was nothing interactive. Nothing visual. Nothing that actually showed operators how a clarifier works before asking them to answer questions about it.", "Pourtant, les seules ressources offertes étaient des manuels gouvernementaux arides, des cours en classe coûteux fondés sur de vieilles présentations, et des applications génériques qui citaient la mauvaise réglementation. Rien d'interactif. Rien de visuel. Rien qui montrait aux opérateurs comment fonctionne un décanteur avant de les interroger à ce sujet."),
-            t("Echelon Institute was built to fix that. Every question is mapped to the actual exam framework — provincial for Canadian operators, WPI/ABC for US operators. Every visual module lets you see and interact with real treatment processes. The AI Tutor can explain why a CT value matters, how to calculate a chlorine dose for a specific flow rate, or what regulations require for turbidity monitoring — in plain language, with worked examples.", "Echelon Institute a été créé pour changer cela. Chaque question est rattachée au cadre réel de l'examen : provincial pour les opérateurs canadiens, WPI/ABC pour les opérateurs américains. Les modules visuels permettent de voir et de manipuler de vrais procédés de traitement. Le tuteur IA explique pourquoi la valeur CT compte, comment calculer une dose de chlore pour un débit donné ou ce que la réglementation exige pour la turbidité, en langage simple et avec des exemples résolus."),
-          ].map((para, i) => (
-            <p key={i} style={{
-              fontSize: 16,
-              color: "#334155",
-              lineHeight: 1.8,
-              margin: 0,
-              padding: "20px 24px",
-              background: "#fff",
-              borderRadius: 14,
-              border: "1px solid #E2E8F0",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-            }}>
-              {para}
-            </p>
-          ))}
-        </div>
-      </section>
-
-      {/* ── TIMELINE ── */}
-      <section className="about-section" style={{ padding: "0 24px 72px", maxWidth: 800, margin: "0 auto" }}>
-        <h2 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: "0 0 36px", letterSpacing: "-0.01em" }}>
-          {t("How We Got Here", "Notre parcours")}
-        </h2>
-
-        <div className="about-timeline" style={{ position: "relative", paddingLeft: 32 }}>
-          {/* Vertical line */}
-          <div style={{
-            position: "absolute",
-            left: 11,
-            top: 8,
-            bottom: 8,
-            width: 2,
-            background: "linear-gradient(180deg, #1D4ED8, #1757B8)",
-            borderRadius: 2,
-          }} />
-
-          {TIMELINE.map((item, i) => (
-            <div key={i} style={{ position: "relative", marginBottom: i < TIMELINE.length - 1 ? 36 : 0 }}>
-              {/* Dot */}
-              <div style={{
-                position: "absolute",
-                left: -32,
-                top: 6,
-                width: 22,
-                height: 22,
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #1D4ED8, #1757B8)",
-                border: "3px solid #F8FAFC",
-                boxShadow: "0 0 0 2px #1D4ED8",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }} />
-
-              <div style={{
-                background: "#fff",
-                borderRadius: 14,
-                padding: "20px 24px",
-                border: "1px solid #E2E8F0",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-              }}>
-                <div style={{
-                  fontSize: 11,
-                  fontWeight: 800,
-                  color: "#1D4ED8",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  marginBottom: 6,
-                }}>
-                  {item.year}
-                </div>
-                <div style={{ fontSize: 16, fontWeight: 700, color: "#0F172A", marginBottom: 8 }}>
-                  {item.title}
-                </div>
-                <p style={{ fontSize: 14, color: "#475569", lineHeight: 1.75, margin: 0 }}>
-                  {item.body}
-                </p>
-              </div>
+      <main className="about-page">
+        <header className="about-banner">
+          <img src="/images/about-operator.webp" fetchPriority="high" alt="" width="1942" height="809" />
+          <div className="about-wrap">
+            <p className="about-label">{t("About Echelon Institute", "À propos d’Echelon Institute")}</p>
+            <h1>{t("Built for the people", "Pour les gens")}{" "}<br />{t("behind clean water.", "qui veillent sur l’eau.")}</h1>
+            <p>{t("We help water and wastewater operators in Canada and the United States prepare for certification and practise the skills they use on shift.",
+              "Nous aidons les opérateurs en eau potable et en eaux usées du Canada et des États-Unis à préparer leurs examens et à exercer les compétences du métier.")}</p>
+            <div className="about-actions">
+              <Link className="about-primary" href={t("/#find-course", "/quebec#qc-certificats")}>
+                {t("Find your course", "Trouver mon cours")}<ArrowRight aria-hidden="true" />
+              </Link>
+              <a href="#our-story">{t("Our story", "Notre histoire")}<ArrowDown aria-hidden="true" /></a>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── WHAT WE STAND FOR ── */}
-      <section style={{
-        background: "#0F172A",
-        padding: "72px 24px",
-      }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: "#fff", margin: "0 0 12px", letterSpacing: "-0.01em" }}>
-            {t("What We Stand For", "Nos valeurs")}
-          </h2>
-          <p style={{ fontSize: 15, color: "rgba(255,255,255,0.55)", margin: "0 0 40px", lineHeight: 1.7 }}>
-            {t("The curriculum was developed by an environmental engineer with deep knowledge of Canadian provincial regulatory frameworks — including Ontario (O. Reg. 170/03, 128/04, 129/04, OWWCO/MECP), BC (EOCP), and Alberta (EPA). Content reflects what actually appears on provincial exams and what matters in real plant operations.", "Le contenu a été élaboré par un ingénieur en environnement qui connaît bien les cadres réglementaires provinciaux, dont ceux de l'Ontario (Règl. de l'Ont. 170/03, 128/04, 129/04, OWWCO/MEPP), de la Colombie-Britannique (EOCP), de l'Alberta et du Québec (Règlement sur la qualité de l'eau potable). Il reflète ce qui est évalué aux examens et ce qui compte vraiment en exploitation.")}
-          </p>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
-            {VALUES.map((v) => (
-              <div key={v.title} style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                borderRadius: 16,
-                padding: "28px 24px",
-              }}>
-                <div style={{ fontSize: 32, marginBottom: 14 }}><v.icon size={28} color="#8DB8F2" aria-hidden="true" /></div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 10 }}>{v.title}</div>
-                <p style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", lineHeight: 1.75, margin: 0 }}>{v.body}</p>
-              </div>
-            ))}
           </div>
-        </div>
-      </section>
+        </header>
 
-      {/* ── PLATFORM CHANGELOG ── */}
-      <section style={{ padding: "72px 24px", maxWidth: 860, margin: "0 auto" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: "#0F172A", margin: 0, letterSpacing: "-0.01em" }}>
-            {t("Platform Changelog", "Historique de la plateforme")}
-          </h2>
-          <span style={{
-            background: "linear-gradient(135deg, #0F766E, #0E7490)",
-            color: "#fff",
-            fontSize: 11,
-            fontWeight: 800,
-            padding: "3px 10px",
-            borderRadius: 20,
-            letterSpacing: "0.06em",
-            textTransform: "uppercase",
-          }}>{t("Platform release history", "Versions de la plateforme")}</span>
-          <span className="about-changelog-updated" style={{ fontSize: 12, color: "#94A3B8", marginLeft: 8 }}>{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}</span>
-        </div>
-        <p style={{ fontSize: 15, color: "#64748B", margin: "0 0 36px", lineHeight: 1.7 }}>
-          {t("A running record of course and feature updates. Older entries may describe retired products or prices;", "Un registre des mises à jour des cours et des fonctions, rédigé en anglais. Les anciennes entrées peuvent décrire des produits ou des prix retirés;")} <Link href="/pricing">{t("see current pricing and terms", "consultez les prix et conditions en vigueur")}</Link> {t("before purchasing.", "avant d'acheter.")}
-        </p>
+        <section id="our-story" className="about-wrap about-story about-split" aria-labelledby="about-story-title">
+          <div>
+            <p className="about-label">{t("Our story", "Notre histoire")}</p>
+            <h2 id="about-story-title">{t("From the study guide to the plant floor", "Du guide d’étude à l’usine")}</h2>
+            <p>{t("In 2025, ", "En 2025, ")}<strong>Ay Bello</strong>{t(" identified a clear gap in Canada's water sector. Operators studying for their exams had few ways to see what happens inside the equipment they work with.",
+              " a constaté une lacune dans la formation des opérateurs au Canada. En préparant leurs examens, ils avaient peu d’occasions de voir ce qui se passe à l’intérieur des équipements qu’ils utilisent.")}</p>
+            <p>{t("Ay founded Echelon Institute to help operators learn by exploring that equipment. An environmental engineer-in-training (EIT), he holds a Master of Engineering in Engineering Management from the University of Ottawa.",
+              "Ay a fondé Echelon Institute pour permettre aux opérateurs d’explorer ces équipements. Ingénieur stagiaire en environnement (EIT), il est titulaire d’une maîtrise en génie (gestion de l’ingénierie) de l’Université d’Ottawa.")}</p>
+            <p>{t("We launched in Ontario in 2026 with practice questions for operators-in-training. Today, you can trace the flow through a clarifier, try an exam question and ask the AI tutor to walk you through a calculation.",
+              "En 2026, nous avons lancé nos premiers exercices pour les opérateurs en formation de l’Ontario. Aujourd’hui, vous pouvez suivre le trajet de l’eau dans un décanteur, répondre à une question d’examen et demander au tuteur IA de détailler un calcul.")}</p>
+            <Link href="/equipment-lab#clarifier" className="about-link">
+              {t("Explore the Equipment Lab", "Explorer le labo en anglais")}<ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          <ClarifierExample />
+        </section>
 
-        <ChangelogList
-          entries={changelogQuery.data}
-          isLoading={changelogQuery.isLoading}
-          error={changelogQuery.error}
-        />
-      </section>
+        <LearningPaths />
+        <PlatformUpdates />
 
-      {/* ── CTA ── */}
-      <section style={{
-        background: "linear-gradient(135deg, #0F172A 0%, #1E3A5F 50%, #0E7490 100%)",
-        padding: "80px 24px",
-        textAlign: "center",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        <div style={{
-          position: "absolute", inset: 0, pointerEvents: "none",
-          backgroundImage: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }} />
-        <div style={{ maxWidth: 560, margin: "0 auto", position: "relative" }}>
-          <h2 style={{ fontSize: 30, fontWeight: 900, color: "#fff", margin: "0 0 14px", letterSpacing: "-0.02em" }}>
-            {t("Ready to Start Studying?", "Prêt à commencer?")}
-          </h2>
-          <p style={{ fontSize: 16, color: "rgba(255,255,255,0.7)", marginBottom: 36, lineHeight: 1.7 }}>
-            {t("Try Echelon free: every course's preview includes 15 practice questions and 10 AI Tutor messages, and the OIT preview adds 50 flashcards and 30 mock-exam questions. No account or credit card required.", "Essayez Echelon gratuitement : l'aperçu de chaque cours comprend 15 questions de pratique et 10 messages au tuteur IA. Aucun compte ni carte de crédit requis.")}
-          </p>
-          {/* Google Review CTA */}
-          <a
-            href="https://g.page/r/CWsjBbkUlS8rEBM/review"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "10px 20px",
-              borderRadius: 10,
-              background: "#FEF9C3",
-              border: "1.5px solid #FDE047",
-              color: "#713F12",
-              fontSize: 14,
-              fontWeight: 700,
-              textDecoration: "none",
-              marginBottom: 20,
-              cursor: "pointer",
-              fontFamily: "inherit",
-            }}
-          >
-            <span style={{ fontSize: 16 }}>⭐</span>
-            {t("Enjoying Echelon? Leave us a Google Review", "Vous aimez Echelon? Laissez-nous un avis Google")}
+        <section className="about-invite" aria-labelledby="about-invite-title">
+          <div className="about-wrap">
+            <div>
+              <h2 id="about-invite-title">{t("Try a practice session", "Essayez un exercice")}</h2>
+              <p>{t("The free Ontario Water OIT preview includes 15 practice questions and 10 AI Tutor messages. You can start without an account.",
+                "L’aperçu gratuit du cours d’eau potable OIT de l’Ontario comprend 15 questions et 10 messages au tuteur IA. Vous pouvez commencer sans compte.")}</p>
+            </div>
+            <Link className="about-primary" href="/quiz">
+              {t("Try Water OIT free", "Essayer le cours OIT en anglais")}<ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+        <div className="about-wrap about-contact">
+          <a href="mailto:abello@echeloninstitute.ca"><Mail aria-hidden="true" />abello@echeloninstitute.ca</a>
+          <a href="https://g.page/r/CWsjBbkUlS8rEBM/review" target="_blank" rel="noopener noreferrer">
+            {t("Leave a Google review", "Laisser un avis sur Google")}<ArrowUpRight aria-hidden="true" />
           </a>
-          <div className="about-cta-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href={t("/quiz", "/quebec")} style={{ padding: "14px 28px", borderRadius: 10, background: "linear-gradient(135deg, #1D4ED8, #1757B8)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", boxShadow: "0 4px 16px rgba(29,78,216,0.3)", textDecoration: "none", textAlign: "center" }}>
-              {t("Start Free OIT Practice →", "Voir les cours du Québec →")}
-            </Link>
-            <Link href="/formulas" style={{ padding: "14px 28px", borderRadius: 10, border: "1.5px solid rgba(255,255,255,0.3)", background: "rgba(255,255,255,0.1)", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center" }}>
-              {t("View Formula Sheet", "Voir les formules")}
-            </Link>
-          </div>
         </div>
-      </section>
-
-      {/* ── FOOTER ── */}
+      </main>
       <SiteFooter />
-
-    </div>
+    </>
   );
 }

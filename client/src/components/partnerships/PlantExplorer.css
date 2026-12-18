@@ -1,0 +1,275 @@
+.plant-area {
+  min-width: 0;
+}
+.plant-explorer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #173750;
+  width: 100%;
+  min-width: 0;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+}
+.plant-explorer[data-expanded="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100dvh;
+  justify-content: center;
+  padding: 14px 4vw max(18px, env(safe-area-inset-bottom));
+  background: white;
+}
+.plant-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.62;
+}
+.plant-explorer[data-expanded="true"] .plant-stage {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.partners-hero .plant-stage img,
+.plant-stage canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+.plant-stage canvas {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.plant-explorer[data-expanded="true"] canvas {
+  touch-action: none;
+}
+.plant-stage canvas:active {
+  cursor: grabbing;
+}
+.plant-explorer[data-ready="false"] {
+  padding-bottom: 91px;
+}
+.plant-explorer[data-ready="false"] canvas {
+  visibility: hidden;
+}
+.plant-explorer button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+.plant-explorer button:focus-visible {
+  z-index: 3;
+  outline-offset: 2px;
+}
+.plant-explorer .plant-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  padding: 0;
+}
+.plant-explorer .plant-marker[hidden] {
+  display: none;
+}
+.plant-explorer .plant-marker svg {
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 2px 7px #0a2b5661,
+    0 0 0 5px #ffffff48;
+  color: white;
+  background: #115acd;
+  stroke-width: 2.7;
+}
+.plant-marker span {
+  position: absolute;
+  bottom: 100%;
+  color: white;
+  background: #102b47;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 4px 10px;
+  pointer-events: none;
+  opacity: 0;
+}
+.plant-marker:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.plant-marker:is(:hover, :focus-visible) svg {
+  background: #092d5b;
+}
+.plant-controls,
+.plant-views,
+.plant-tools,
+.plant-controls button,
+.plant-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plant-controls {
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+.plant-views {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 13px;
+  background: #eef4fb;
+  border: 1px solid #dfeaf6;
+}
+.plant-controls button {
+  min-height: 34px;
+  padding: 0 13px;
+  gap: 6px;
+  border-radius: 9px;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+.plant-controls button:hover {
+  background: #dfeaf8;
+}
+.plant-views button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 1px 4px #15386229;
+}
+.plant-controls svg {
+  width: 16px;
+  height: 16px;
+}
+.plant-tools {
+  gap: 5px;
+}
+.plant-tools button {
+  min-height: 39px;
+  width: 39px;
+  padding: 0;
+  border: 1px solid #ccdae9;
+}
+.plant-tools button:first-child svg {
+  fill: currentColor;
+}
+.plant-caption {
+  gap: 6px;
+  margin-top: 9px;
+  font-size: 14px;
+  line-height: 1.26;
+  min-height: 2.52em;
+  max-width: 490px;
+  text-align: center;
+  color: #47637f;
+}
+.plant-caption svg {
+  width: 14px;
+  height: 14px;
+}
+@media (min-width: 781px) {
+  .partners-hero:has(.plant-area) {
+    padding-block: clamp(20px, 2.6vw, 40px) 24px;
+  }
+  .plant-explorer[data-expanded="false"] {
+    width: 106%;
+    margin-left: -3%;
+  }
+}
+@media (max-width: 1000px) {
+  .plant-controls {
+    gap: 6px;
+  }
+  .plant-controls button {
+    font-size: 14px;
+  }
+  .plant-views button {
+    padding-inline: 9px;
+  }
+  .plant-tools {
+    gap: 4px;
+  }
+  .plant-tools button {
+    width: 34px;
+    min-height: 37px;
+  }
+}
+@media (max-width: 470px), (min-width: 781px) and (max-width: 880px) {
+  .plant-controls {
+    gap: 5px;
+  }
+  .plant-views {
+    flex: 1;
+    gap: 0;
+    border-radius: 10px;
+  }
+  .plant-views button {
+    padding-inline: 4px;
+    font-size: 14px;
+    flex: 1;
+  }
+  .plant-views svg {
+    display: none;
+  }
+  .plant-tools button {
+    width: 32px;
+  }
+  .plant-explorer .plant-marker svg {
+    width: 21px;
+    height: 21px;
+    padding: 2px;
+  }
+  .plant-caption {
+    font-size: 13px;
+    min-height: 3.78em;
+    margin-top: 3px;
+  }
+}
+@media (max-width: 355px) {
+  .plant-views button {
+    font-size: 13px;
+    padding-inline: 3px;
+  }
+  .plant-controls {
+    gap: 3px;
+  }
+}
+
+/* The page entrance transform would otherwise anchor the expanded view
+   to the scrolling page instead of the viewport. */
+.page-enter:has(.plant-explorer[data-expanded="true"]) {
+  animation: none;
+  transform: none;
+}
+.plant-explorer[data-detail="true"] canvas {
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f0f6fd, #fff 72%);
+}
+.plant-explorer[data-expanded="true"] .plant-caption {
+  font-size: 16px;
+}
+.plant-explorer[data-expanded="true"] .plant-stage {
+  max-height: 90vw;
+}
+@media (max-height: 520px) {
+  .plant-explorer[data-expanded="true"] {
+    padding-block: 5px;
+  }
+  .plant-explorer[data-expanded="true"] .plant-controls {
+    margin-top: 6px;
+  }
+  .plant-explorer[data-expanded="true"] .plant-caption {
+    margin-top: 3px;
+    font-size: 13px;
+  }
+}

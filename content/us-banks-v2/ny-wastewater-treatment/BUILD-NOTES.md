@@ -1,65 +1,35 @@
-# ny-wastewater-treatment — build notes (pre-review staging)
+# New York wastewater treatment review
 
-**Status:** validated-local-candidate-not-imported. Every item `reviewStatus: unreviewed`.
-Built with the normal pipeline (`scripts/us-bank.mjs lint|build|check`); lint, build, and
-check all pass. 500 items (350 conceptual + 150 calculations), answer positions balanced
-125/125/125/125, cue guards clean (longestRate 0.30, shortestRate 0.03).
+**18 December 2026 · Staged only.** The bank contains 350 conceptual questions and 150 calculations. All 500 items retain `reviewStatus: unreviewed` pending qualified subject-matter signoff. The bank has no import, entitlement, paid offer or production activation. See the [state brief](../_ny-ladder-sources/NY-LADDER-BRIEF.md) and [US wastewater catalogue](../../../docs/us-launch/WASTEWATER-ROUTES.md).
 
-## Strategy
+## Scope
 
-New York wastewater operator certification uses the **ABC/WPI standardized exam** (PSI-delivered),
-so the technical content mirrors the `abc-wastewater-treatment` baseline (treatment processes,
-activated sludge, fixed-film, lagoons, disinfection, nutrient removal, solids handling, lab, process
-control, safety, and the matching calculation domains). Difficulty spans the NY Grade 1/1A → 4/4A
-range (easy fundamentals through hard, management/responsible-charge application items).
+This is one independent practice bank across eight treatment grades. The 84 New York regulatory questions cover Part 650, certification, plant scores, experience, training, exams and renewal. The other 416 questions cover general operator practice. The [manifest](manifest.json) records module totals and the question file hash. The [review copy](REVIEW.md) includes keys and explanations.
 
-The New-York-specific value is a dedicated **"NYSDEC Part 650 regulatory overlay"** module
-(84 items, **16.8% of the bank**) grounded in 6 NYCRR Part 650 and the NYWEA *Wastewater Treatment
-Plant Operator Certification Manual* (revised December 17, 2024), staged at
-`_ny-ladder-sources/nysdec-wastewater-cert-manual-2024.txt`. It covers:
-- the grade structure 1 / 1A / 2 / 2A / 3 / 3A / 4 / 4A and the "A" = activated-sludge-
-  responsible-charge rule (an "A" holder may be in responsible charge of either plant type;
-  a non-"A" holder is limited to "other treatment process" plants);
-- plant-score → required chief-operator grade tiers (≤30 → 1/1A; 31–55 → 2/2A; 56–75 → 3/3A;
-  ≥76 → 4/4A) and the assistant/shift-operator tiers;
-- the scoring system (design flow 3 pts/MGD or part, 1-pt min / 50-pt max; NYSDEC sets the final score);
-- SPDES permits; experience, education, and progressive training requirements by grade;
-- the NY **laboratory-proficiency** requirement (all grades **except 1 and 1A**);
-- the ABC exam logistics (PSI, 100 scored questions / 110 with 10 pretest for 1A/2A/3A,
-  3 hours, 70% passing, 90-day retake), reciprocity, exemptions, definitions, and 5-year
-  renewal contact-hour rules (20/40/60/80 for grades 1/2/3/4 bands).
+[NYWEA](https://nywea.org/operator-certification/certification/) directs Grades 1–4 to 2022 WPI treatment outlines and Grades 1A–4A to different outlines effective September 1, 2025. ABC exam branding and links to study resources do not establish a shared course match or a complete blueprint for an individual grade. The [voluntary collection program](https://nywea.org/operator-certification/voluntary-collections/) has four grades of its own. The free [grade guide](../../../client/src/lib/nyWastewaterGuide.ts) uses original examples separate from this bank.
 
-One bank with ABC technical breadth across the grade tiers + the Part 650 overlay — not eight
-separate grade banks, per the NY ladder brief.
+## Editorial review
 
-## Module distribution (conceptual + calc)
+All 500 source rows were checked in this pass. Compared with the draft at `f496b0e29`, 197 conceptual rows and 83 calculation rows changed. The review included targeted source checks and an independent recalculation of every math answer. It did not include licensed operator signoff, field testing or psychometric validation.
 
-NYSDEC Part 650 regulatory overlay 84; Activated sludge 72; Preliminary and primary treatment 52;
-Solids thickening, digestion and dewatering 46; Disinfection and dechlorination 44; Fixed-film
-(trickling filters and RBCs) 40; Monitoring, process control and SPDES 36; Lagoons and ponds 35;
-Laboratory 34; Nutrient removal 32; Safety 25.
+| Items | Review findings |
+| --- | --- |
+| 1–84 | Clarified minimum chief operator grades, the A designation, eligibility for experience credit, lab proficiency, exam scheduling, out-of-state results, training proof and renewal. The exam manual is dated explicitly in item 18. |
+| 85–215 | Distinguished ideal settling from partial removal in 102, removed a competing answer on alkalinity in 130 and corrected where sloughed solids are observed in 173. Revised questions on lag time, solids measurement and disinfection. |
+| 216–350 | Corrected disinfection, solids and laboratory assumptions. Repaired an ambiguous key in 314. Clarified energy isolation, verification, entry responsibilities and damaged electrical equipment. |
+| 351–500 | Specified units, flows and reporting bases. Conserved fixed solids in digester balances. Varied repeated numerical cases, changing 24 results. Removed four near-equal distractor sets and nine impossible percentage choices. |
 
-## Editorial / safe choices made during authoring (for the reviewer)
+Every generated key, option set, unit, rounded result and worked answer matched an independent calculation using the inputs in the questions. There are no duplicate sets of four numeric options. Each answer position occurs 125 times. Among conceptual items the correct choice is uniquely longest about 19% of the time and shortest about 12%.
 
-- **Source `NYSDEC` code** added to `config.json` sources for the Part 650 overlay module
-  (alongside the baseline `ABCNTK` and `EPACWA` codes), pointing to 6 NYCRR Part 650 / the NYWEA
-  2024 manual. The "Monitoring, process control and NPDES" module name was localized to
-  **"…and SPDES"** to match NY permit terminology.
-- **Distractor length balancing.** To satisfy the repository answer-cue guards (correct option
-  must not be the single longest in >35% of conceptual items, and no per-item long/short tell),
-  the longest distractor on 152 conceptual rows was extended with a short, neutral, domain-plausible
-  clause (e.g. "during routine plant operation", "under typical loading conditions"). These clauses
-  do not change which option is correct. 105 rows retain the correct answer as the naturally longest
-  option (30%, under the 0.35 cap). A human editorial pass may wish to replace the padded clauses
-  with more varied, item-specific distractor wording; flagged here as a deliberate, rules-driven
-  mechanical step rather than a content judgment.
-- **Calculations** use US customary units and the standard 8.34 lb/(MG·mg/L) factor, 7.48 gal/cu ft,
-  3,960 water-horsepower constant, etc.; every answer is recomputed deterministically by the builder.
-- No item was abandoned; no per-item content blocker was hit. State licensing specifics should be
-  re-verified against the current NYSDEC/NYWEA sources at review time.
+## Licensing evidence
 
-## Provenance / guardrails
+- [DEC certification and qualification rules](https://dec.ny.gov/environmental-protection/water/water-quality/wastewater-treatment-resources/plant-operation/operator-certification) and the [December 2024 manual](../_ny-ladder-sources/nysdec-wastewater-cert-manual-2024.txt) distinguish a plant's chief operator requirements from other roles. The usual chief operator bands are up to 30, 31–55, 56–75 and 76 or more points. Activated sludge requires the A designation for responsible charge. Grades 1 and 1A are exempt from lab proficiency.
+- DEC reports 100–110 multiple-choice questions. The eight linked WPI outlines each list 100 with up to ten additional unscored items. The [March 2026 scheduling instructions](https://nywea.org/wp-content/uploads/2026/08/NYS-Wastewater-Computerized-Exam-Information-3.10.2026.pdf) permit scheduling during the 90-day interval between exam dates. Check current timing before release. The older manual states three hours.
+- [DEC's adopted Part 650 amendments](https://dec.ny.gov/sites/default/files/2026-03/6nycrr_part650_et.pdf) and [NYWEA renewals](https://nywea.org/operator-certification/renewal/) specify five-year totals of 20, 40, 60 and 80 hours by grade band. For certificates expiring on or after January 1, 2027, these totals include at least two hours of approved cybersecurity training for Grades 1/1A and 2/2A, or four for Grades 3/3A and 4/4A.
+- Confirm current filing channels, eligibility for out-of-state exam credit and any newer rules before approval. NYWEA now lists electronic applications. A credential from another state does not transfer automatically.
 
-Built in a throwaway working copy under `content/us-banks/ny-wastewater-treatment/` (the builder's
-hard-coded root), then copied here and the throwaway directory removed, so nothing under the live
-`content/us-banks/` tree is modified. Not imported, not activated, not part of any Dec-10 snapshot.
+## Technical references and verification
+
+Targeted checks used EPA guidance on [nutrient control](https://www.epa.gov/sites/default/files/2019-02/documents/nutrient-control-design-manual.pdf), [trickling filters](https://www.epa.gov/system/files/documents/2022-10/trickling-filters-factsheet.pdf) and [UV disinfection](https://www.epa.gov/sites/default/files/2015-06/documents/uv.pdf), federal [analytical methods](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-136/section-136.3) and OSHA guidance on [confined spaces](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146) and [hazardous energy](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147).
+
+Run `node scripts/us-bank.mjs check ny-wastewater-treatment --staged` at the repository root. This verifies sources, generated questions, the manifest and review copy. See the [staging workflow](../README.md) for rebuild instructions. Before offering a course, resolve its intended grade scope, obtain content approval, confirm learner-visible inventory and exercise checkout, access and study return in a test environment.

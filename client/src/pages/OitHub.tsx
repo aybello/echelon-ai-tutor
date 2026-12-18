@@ -1,9 +1,12 @@
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Link } from "wouter";
+import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { inventoryDate } from "@shared/operatorInventory";
 
 const streams = [
   {
+    key: "oit",
     name: "Water OIT",
     description: "Water Treatment and Distribution fundamentals",
     practiceHref: "/quiz",
@@ -13,6 +16,7 @@ const streams = [
     gamesHref: "/courses/oit/interactive",
   },
   {
+    key: "oit-ww",
     name: "Wastewater OIT",
     description: "Wastewater Treatment and Collection fundamentals",
     practiceHref: "/oit-ww",
@@ -24,6 +28,13 @@ const streams = [
 ] as const;
 
 export default function OitHub() {
+  const inventory = useOperatorInventory();
+  function practiceLabel(key: string) {
+    const count = inventory.countFor(key);
+    if (!count) return "Full course practice bank";
+    const date = inventory.live ? "" : ` (as of ${inventoryDate("en")})`;
+    return `${count.toLocaleString("en-CA")} practice questions in the full course${date}`;
+  }
   usePageMeta({
     title: "Ontario OIT Exam Prep — Free Practice | Echelon Institute",
     description:
@@ -63,6 +74,9 @@ export default function OitHub() {
               {stream.description}
             </p>
             <p className="mt-2 text-sm font-semibold text-slate-700">
+              {practiceLabel(stream.key)}
+            </p>
+            <p className="text-sm text-slate-700">
               {stream.mockDescription}
             </p>
             <Link
@@ -101,7 +115,7 @@ export default function OitHub() {
             Included with a paid OIT Exam Pass
           </h2>
           <ul className="mt-5 grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-2 sm:text-base">
-            <li>1,000+ practice questions organized by exam topic</li>
+            <li>The selected course’s practice bank organized by exam topic</li>
             <li>400+ concept flashcards with progress tracking</li>
             <li>Course-specific timed mock exam with module results</li>
             <li>AI Tutor explanations for concepts and calculations</li>

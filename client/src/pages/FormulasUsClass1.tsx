@@ -5,7 +5,9 @@
 // Aligned with the WPI Class 1 Need-to-Know Criteria. Echelon is an independent
 // preparation provider and is not endorsed by WPI or any state agency.
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
+import { getFormulaStudyLinks } from "@/lib/courseNavigation";
+import { withUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
 
@@ -390,6 +392,12 @@ const CATEGORIES: FormulaCategory[] = [
 ];
 
 export default function FormulasUsClass1() {
+  const search = useSearch();
+  const study = getFormulaStudyLinks("/formulas-us-class1", search);
+  const stream = study.course?.track === "water-distribution" ? "Distribution" : "Treatment";
+  // A direct visit to this shared sheet still offers both courses.
+  const primaryHref = study.course ? study.practiceHref : withUSStudyContext("/us-class1-water", "us-class1-water", search);
+  const secondaryHref = study.course ? study.mockHref : withUSStudyContext("/us-class1-water-dist", "us-class1-water-dist", search);
   usePageMeta({
     title: "US Class I Water Formulas — Echelon Institute",
     description:
@@ -406,7 +414,7 @@ export default function FormulasUsClass1() {
           .formulas-content { padding: 16px 14px 60px !important; }
           .formulas-hero { padding: 32px 16px 28px !important; }
           .formulas-hero-btns { flex-direction: column !important; align-items: stretch !important; }
-          .formulas-hero-btns a, .formulas-hero-btns button { width: 100% !important; box-sizing: border-box; }
+          .formulas-hero-btns a { width: 100% !important; box-sizing: border-box; }
           .formulas-nav-btns { flex-wrap: wrap !important; }
           .formulas-quick-ref { grid-template-columns: 1fr 1fr !important; }
         }
@@ -441,22 +449,16 @@ export default function FormulasUsClass1() {
           question banks, in US customary units, with the same constants the worked solutions use.
         </p>
         <div className="formulas-hero-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <Link href="/us-class1-water">
-            <button style={{
-              padding: "10px 22px", borderRadius: 9,
-              background: "linear-gradient(135deg, #0E7490, #1D4ED8)",
-              color: "#fff", border: "none", fontSize: 13, fontWeight: 700,
-              cursor: "pointer", fontFamily: "inherit",
-            }}>Treatment Practice →</button>
-          </Link>
-          <Link href="/us-class1-water-dist">
-            <button style={{
-              padding: "10px 22px", borderRadius: 9,
-              background: "rgba(255,255,255,0.1)",
-              color: "#fff", border: "1px solid rgba(255,255,255,0.2)", fontSize: 13, fontWeight: 700,
-              cursor: "pointer", fontFamily: "inherit",
-            }}>Distribution Practice →</button>
-          </Link>
+          <Link href={primaryHref} style={{
+            padding: "10px 22px", borderRadius: 9, textDecoration: "none",
+            background: "linear-gradient(135deg, #0E7490, #1D4ED8)",
+            color: "#fff", fontSize: 13, fontWeight: 700,
+          }}>{stream} Practice →</Link>
+          <Link href={secondaryHref} style={{
+            padding: "10px 22px", borderRadius: 9, textDecoration: "none",
+            background: "rgba(255,255,255,0.1)",
+            color: "#fff", border: "1px solid rgba(255,255,255,0.2)", fontSize: 13, fontWeight: 700,
+          }}>{study.course ? `${stream} Mock Exam` : "Distribution Practice"} →</Link>
         </div>
       </div>
 

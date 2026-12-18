@@ -1,5 +1,6 @@
 // OIT Wastewater Practice Quiz — Unified via useQuizSession hook
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankTitle, formatQuestionBankDescription } from "@/lib/questionBankInventory";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
 import AITutor from "@/components/AITutor";
 import QuizModeBar from "@/components/QuizModeBar";
@@ -10,14 +11,15 @@ import QuizSkeleton from "@/components/QuizSkeleton";
 import QuizGate from "@/components/QuizGate";
 
 export default function OITWastewaterQuiz() {
+  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("oit-ww", "lazy", "practice");
+  const courseTitle = formatQuestionBankTitle("OIT Wastewater", totalQuestions);
   usePageMeta({
-    title: "OIT Wastewater Practice Quiz — 1,000+ Questions",
-    description: "Practice for the Ontario OIT Wastewater exam with 1,000+ questions. AI Tutor, step-by-step solutions, and confidence tracking.",
+    title: courseTitle,
+    description: formatQuestionBankDescription("Ontario OIT Wastewater", totalQuestions, "wastewater treatment and collection fundamentals"),
     keywords: "OIT wastewater exam, Ontario wastewater certification, operator practice questions",
     noindex: true
   });
 
-  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank("oit-ww", "lazy", "practice");
   const allQuestions = dbQuestions;
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
@@ -42,7 +44,7 @@ export default function OITWastewaterQuiz() {
       examType="oit-ww"
       currentPath="/oit-ww"
       courseLabel="Ontario OIT · Wastewater Treatment"
-      courseTitle="OIT Wastewater Practice Quiz"
+      courseTitle={courseTitle}
       courseSubtitle="Ontario OIT Wastewater Exam Prep"
       headerGradient="linear-gradient(135deg, #1757B8 0%, #0369A1 100%)"
       headerIcon="🌊"
@@ -95,7 +97,6 @@ export default function OITWastewaterQuiz() {
           productName="OIT Wastewater Treatment Exam Pass"
           priceLabel="CA$49"
           paidFeatures={[
-            "1,000+ OIT Wastewater questions — unlimited attempts",
             "Complete 50-question timed mock exams",
             "Full flashcard deck and saved progress",
             "Module-by-module performance tracking",

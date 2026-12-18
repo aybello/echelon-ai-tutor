@@ -1,0 +1,276 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Express, Request, Response } from "express";
+import Stripe from "stripe";
+import type { SQL } from "drizzle-orm";
+import { MySqlDialect } from "drizzle-orm/mysql-core";
+import { purchaseEmailOutbox, purchases, questions, stripeEventLog, type InsertPurchase } from "../drizzle/schema";
+import { getCourseByKey } from "../shared/courseRegistry";
+import { buildPricingHref, readPricingSelection } from "../shared/funnelNavigation";
+import { ALL_PRODUCTS, productCurrency, productUnitAmountCents } from "../shared/products";
+import { SITE_ORIGINS } from "../shared/sitePolicy";
+import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
+import { bankKeyToExamType, resolveEntitlementsByEmail } from "./_core/access";
+import type { TrpcContext } from "./_core/context";
+import type { PurchaseConfirmationPayload } from "./email";
+import { renderPurchaseConfirmationEmail } from "./purchaseConfirmationTemplate";
+import { stripeRouter } from "./routers/stripeRouter";
+import { registerStripeWebhook } from "./stripe/webhook";
+
+const mocks = vi.hoisted(() => ({
+  create: vi.fn(), retrieve: vi.fn(), intent: vi.fn(), getDb: vi.fn(),
+}));
+vi.mock("./stripe/stripe", async () => {
+  // Real, local Stripe signature generation and verification. No API client.
+  const { default: Stripe } = await import("stripe");
+  return { stripe: {
+    webhooks: Stripe.webhooks,
+    checkout: { sessions: { create: mocks.create, retrieve: mocks.retrieve } },
+    paymentIntents: { retrieve: mocks.intent },
+  } };
+});
+vi.mock("./db", () => ({ getDb: mocks.getDb }));
+vi.mock("./analytics", () => ({ trackEvent: vi.fn(async () => {}), hashAnalyticsAnonymousId: vi.fn() }));
+vi.mock("./_core/notification", () => ({ notifyOwner: vi.fn(async () => true) }));
+vi.mock("./abandonedCheckout", () => ({ markAbandonedCheckoutRecovered: vi.fn(async () => {}) }));
+
+const buyer = "learner@example.test";
+const secret = "whsec_local_fixture";
+const origin = SITE_ORIGINS.US;
+const dialect = new MySqlDialect();
+const dedicated = ["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"];
+const released = new Set<string>([...US_COMMERCIAL_RELEASE_KEYS, ...dedicated]);
+const courses = ALL_PRODUCTS.filter(p => released.has(p.key) || p.key.startsWith("wpi-"));
+const banks = courses.map(p => getCourseByKey(p.key)!.questionBankKey);
+
+// Model just the Drizzle boundaries used by this route. Leave release checks,
+// payment guards, transaction writers, email rendering and access logic intact.
+function fixture() {
+  const orders: InsertPurchase[] = [];
+  const receipts: PurchaseConfirmationPayload[] = [];
+  const guards = new Map<string, Record<string, string>>();
+  const inventory = banks.map(bankKey => ({ bankKey, questionCount: 100 }));
+  const db = {
+    execute: vi.fn(async () => []),
+    transaction: (work: (tx: unknown) => Promise<unknown>): Promise<unknown> => work(db),
+    insert: (table: unknown) => ({
+      values(row: Record<string, string>) {
+        if (table === stripeEventLog) return { onDuplicateKeyUpdate: () => {
+          if (!guards.has(row.stripeEventId)) guards.set(row.stripeEventId, row);
+        } };
+        if (table === purchases) orders.push({ status: "active", ...row } as InsertPurchase);
+        else if (table === purchaseEmailOutbox) receipts.push(JSON.parse(row.payload));
+        else throw new Error("Unexpected write in individual flow");
+      },
+    }),
+    select: () => ({
+      from(table: unknown) {
+        return {
+          innerJoin() { return this; },
+          where(condition: SQL) {
+            if (table === questions) return { groupBy: () => inventory };
+            const { sql, params } = dialect.sqlToQuery(condition);
+            const result = table === stripeEventLog ? [...guards.values()].filter(r => r.stripeEventId === params[0])
+              : table === purchases ? orders.filter(row =>
+                (sql.includes("stripeSessionId") ? row.stripeSessionId : row.email) === params[0]) : [];
+            return Object.assign(result, {
+              limit: (n: number) => Object.assign(result.slice(0, n), { for: () => result.slice(0, n) }),
+            });
+          },
+        };
+      },
+    }),
+  };
+  mocks.getDb.mockResolvedValue(db);
+  return { orders, receipts, inventory, db };
+}
+
+function caller(studentEmail: string | null = null, site: string = origin, referer?: string) {
+  return stripeRouter.createCaller({
+    studentEmail, user: null, res: {},
+    req: { headers: { host: new URL(site).host, origin: site, referer }, protocol: "https" },
+  } as TrpcContext);
+}
+
+async function checkout(productKey: string, site: string = origin, referer?: string) {
+  await caller(null, site, referer).createCheckoutSession({ productKey });
+  const params = mocks.create.mock.lastCall![0];
+  const { currency, unit_amount } = params.line_items[0].price_data;
+  const session = {
+    id: "cs_test_us_learner", object: "checkout.session", mode: params.mode,
+    metadata: params.metadata, payment_status: "paid", payment_intent: "pi_test_learner",
+    amount_subtotal: unit_amount, amount_total: unit_amount, currency, customer_details: { email: buyer.toUpperCase() },
+  };
+  mocks.retrieve.mockResolvedValue(session);
+  return { session, params };
+}
+
+async function deliver(session: object, signingSecret = secret) {
+  const post = vi.fn();
+  registerStripeWebhook({ post } as unknown as Express);
+  const handler = post.mock.calls[0][2] as (req: Request, res: Response) => Promise<unknown>;
+  const payload = JSON.stringify({ id: "evt_us_fixture", type: "checkout.session.completed", data: { object: session } });
+  const signature = Stripe.webhooks.generateTestHeaderString({ payload, secret: signingSecret });
+  const res = { statusCode: 200, status(code: number) { this.statusCode = code; return this; }, json: vi.fn(), send: vi.fn() };
+  await handler({ headers: { "stripe-signature": signature }, body: Buffer.from(payload) } as unknown as Request, res as unknown as Response);
+  return res.statusCode;
+}
+
+beforeEach(() => {
+  vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret);
+  mocks.create.mockResolvedValue({ url: "https://checkout.example.test/session" });
+  mocks.intent.mockResolvedValue({ status: "succeeded", latest_charge: { paid: true, created: 1_777_852_800 } });
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  vi.clearAllMocks();
+});
+
+describe("Individual passes on echelonpass.com", () => {
+  it("creates every released US and shared WPI cart in its native currency with course-specific returns", async () => {
+    fixture();
+    const live = await caller().getCommercialAvailability();
+    expect(live.products.map(p => p.key).sort()).toEqual(courses.map(p => p.key).sort());
+    const cad = await caller().getProducts();
+    expect(cad.some(p => released.has(p.key))).toBe(false);
+    expect(courses.filter(p => productCurrency(p) === "usd")).toHaveLength(released.size);
+    for (const product of courses) {
+      const { params } = await checkout(product.key);
+      expect(product.examTypes).toEqual([bankKeyToExamType(getCourseByKey(product.key)!.questionBankKey)]);
+      expect(params.line_items[0]).toMatchObject({
+        quantity: 1, price_data: { currency: productCurrency(product), unit_amount: productUnitAmountCents(product), tax_behavior: "exclusive" },
+      });
+      expect(params.automatic_tax).toEqual({ enabled: true });
+      expect(params.metadata).toMatchObject({ product_key: product.key, checkout_site: "US" });
+      expect(params.success_url).toBe(origin + "/purchase-success?session_id={CHECKOUT_SESSION_ID}");
+      const cancel = new URL(params.cancel_url);
+      expect(cancel.origin).toBe(origin);
+      expect(cancel.searchParams.get("country")).toBe("US");
+      expect(cancel.searchParams.has("province")).toBe(false);
+      if (cancel.pathname === "/us/courses") expect(cancel.searchParams.get("usProduct")).toBe(product.key);
+      else expect(readPricingSelection(cancel.search).requestedProductKey).toBe(product.key);
+    }
+  });
+
+  it.each(dedicated)("keeps direct %s visits selected without a referrer", key => {
+    const url = new URL(buildPricingHref(key), origin);
+    expect(readPricingSelection(url.search).requestedProductKey).toBe(key);
+    expect(url.searchParams.get("country")).toBe("US");
+  });
+
+  it("preserves only trusted state context in shared WPI cancellations and keeps Canadian buyers in Canada", async () => {
+    const { receipts } = fixture();
+    const key = "wpi-class1-water";
+    const www = "https://www.echelonpass.com";
+    const target = www + "/pricing?product=" + key + "&country=US";
+    const query = "/pricing?country=US&state=NY&token=secret";
+    expect((await checkout(key, www, www + query)).params.cancel_url).toBe(target + "&state=NY");
+    expect((await checkout(key, www, SITE_ORIGINS.CA + query)).params.cancel_url).toBe(target);
+    const { session, params } = await checkout(key, SITE_ORIGINS.CA);
+    expect(params.cancel_url).toBe(SITE_ORIGINS.CA + "/pricing?product=" + key + "&province=BC");
+    expect(session.metadata.checkout_site).toBeUndefined();
+    expect(await deliver(session)).toBe(200);
+    const receipt = renderPurchaseConfirmationEmail(receipts[0], { amountFormatted: "CA$149", accessLabel: "12 months" });
+    expect(receipt.text).toContain(SITE_ORIGINS.CA + "/wpi-class1-water");
+    expect(receipt.text).not.toContain(origin);
+  });
+
+  it.each([
+    ["tx-water-a", "usd", 22900],
+    ["us-class1-water", "usd", 12900],
+    ["us-texas-class-d-water", "usd", 12900],
+    ["wpi-class1-water-coll", "cad", 14900],
+  ] as const)("grants %s only on signed fulfilment and returns the verified learner to the US course", async (key, currency, cents) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-07-01T00:00:00Z"));
+    const { orders, receipts } = fixture();
+    const { session } = await checkout(key);
+    expect(session).toMatchObject({ amount_subtotal: cents, currency });
+    // A receipt URL alone cannot issue access, even to the right email.
+    const lookup = { sessionId: session.id };
+    expect(await caller(buyer).verifySession(lookup)).toMatchObject({ paid: true, fulfillmentPending: true, unlockedExamTypes: [] });
+    expect(orders).toHaveLength(0);
+    expect(await deliver(session)).toBe(200);
+    expect(await deliver(session)).toBe(200);
+    expect(orders).toHaveLength(1);
+    expect(receipts).toHaveLength(1);
+    const expiry = new Date(1_777_852_800_000);
+    expiry.setUTCFullYear(expiry.getUTCFullYear() + 1);
+    expect(orders[0]).toMatchObject({ email: buyer, productKey: key, amountCAD: cents, accessExpiresAt: expiry });
+    expect(orders[0]).not.toHaveProperty("checkoutSite");
+    expect(receipts[0]).toMatchObject({ email: buyer, paymentCurrency: currency, amountCAD: cents, checkoutSite: "US" });
+    expect(await caller().verifySession(lookup)).toMatchObject({ requiresSignIn: true, email: "", unlockedExamTypes: [] });
+    expect(await caller("other@example.test").verifySession(lookup)).toMatchObject({ requiresSignIn: true, email: "", unlockedExamTypes: [] });
+    expect(await caller(buyer).verifySession(lookup)).toMatchObject({
+      purchaseCurrent: true, fulfillmentPending: false, unlockedExamTypes: [key], accessExpiresAt: expiry,
+    });
+    const course = getCourseByKey(key)!;
+    expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([bankKeyToExamType(course.questionBankKey)]);
+    expect((await resolveEntitlementsByEmail("other@example.test")).unlockedExamTypes).toEqual([]);
+    const receipt = renderPurchaseConfirmationEmail(receipts[0], { amountFormatted: String(cents), accessLabel: expiry.toISOString() });
+    for (const message of [receipt.text, receipt.html]) {
+      expect(message).toContain(origin + "/account");
+      expect(message).toContain(origin + course.quizPath + (currency === "cad" ? "?country=US" : ""));
+      expect(message).toContain(origin + course.mockExamPath);
+      expect(message).not.toContain(SITE_ORIGINS.CA + "/account");
+    }
+    // Ignore the common logo asset. Every clickable return link is US-local.
+    for (const [, href] of receipt.html.matchAll(/href="([^"]+)"/g)) {
+      expect(new URL(href).origin).toBe(origin);
+    }
+    vi.setSystemTime(expiry);
+    expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([]);
+    expect(await caller(buyer).verifySession(lookup)).toMatchObject({ purchaseCurrent: false, unlockedExamTypes: [] });
+  });
+
+  it.each([
+    { site: SITE_ORIGINS.CA, key: "wpi-class1-water", subtotal: 14900, discount: 0, tax: 1937, total: 16837 },
+    { site: SITE_ORIGINS.CA, key: "wpi-class1-water", subtotal: 14900, discount: 1490, tax: 1743, total: 15153 },
+    { site: SITE_ORIGINS.US, key: "us-class1-water", subtotal: 12900, discount: 0, tax: 1677, total: 14577 },
+    { site: SITE_ORIGINS.US, key: "us-class1-water", subtotal: 12900, discount: 12900, tax: 0, total: 0 },
+  ])("records the actual tax-added or discounted total for $key on $site ($total cents)", async ({ site, key, subtotal, discount, tax, total }) => {
+    const { orders, receipts } = fixture();
+    const { session, params } = await checkout(key, site);
+    expect(params.automatic_tax).toEqual({ enabled: true });
+    const paid = { ...session, amount_subtotal: subtotal, amount_total: total,
+      automatic_tax: { enabled: true, status: "complete" },
+      total_details: { amount_discount: discount, amount_tax: tax, amount_shipping: 0 } };
+    expect(await deliver(paid)).toBe(200);
+    expect(await deliver(paid)).toBe(200);
+    expect(orders).toHaveLength(1);
+    expect(receipts).toHaveLength(1);
+    expect(orders[0]).toMatchObject({ productKey: key, amountCAD: total, status: "active" });
+    expect(receipts[0]).toMatchObject({ productKey: key, amountCAD: total, paymentCurrency: session.currency });
+    mocks.retrieve.mockResolvedValue(paid);
+    expect(await caller(buyer, site).verifySession({ sessionId: session.id })).toMatchObject({ purchaseCurrent: true, fulfillmentPending: false });
+  });
+
+  it("rejects orders below the live inventory threshold and orders with unavailable payment storage before Stripe", async () => {
+    const { inventory, db } = fixture();
+    const productKey = "tx-water-a";
+    inventory.find(row => row.bankKey === productKey)!.questionCount = 99;
+    await expect(caller().createCheckoutSession({ productKey })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    const unavailable = fixture();
+    unavailable.db.execute.mockRejectedValueOnce(new Error("missing table"));
+    await expect(caller().createCheckoutSession({ productKey })).rejects.toMatchObject({ code: "SERVICE_UNAVAILABLE" });
+    expect(db.execute).toHaveBeenCalledTimes(3);
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("does not grant on an unsigned, pending, underpriced, or legacy-priced new US order", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { orders, receipts } = fixture();
+    const { session } = await checkout("wpi-class1-water");
+    expect(await deliver(session, "whsec_wrong")).toBe(400);
+    expect(await deliver({ ...session, payment_status: "unpaid" })).toBe(200);
+    expect(await deliver({ ...session, amount_subtotal: 1 })).toBe(503);
+    expect(await deliver({ ...session, currency: "usd", amount_subtotal: 10900, amount_total: 10900 })).toBe(503);
+    const dedicated = await checkout("us-class1-water");
+    expect(await deliver({ ...dedicated.session, currency: "cad", amount_subtotal: 14900, amount_total: 14900 })).toBe(503);
+    expect(orders).toHaveLength(0);
+    expect(receipts).toHaveLength(0);
+    expect(mocks.intent).not.toHaveBeenCalled();
+  });
+});

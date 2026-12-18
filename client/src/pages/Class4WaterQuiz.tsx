@@ -8,6 +8,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 const MODULE_CONFIG: ModuleConfig[] = [
   { name: "Expert Treatment Processes", icon: "🧪", bg: "#DBEAFE", color: "#1D4ED8" },
@@ -26,7 +27,7 @@ export default function Class4WaterQuiz() {
     noindex: true
   });
 
-  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank("class4-water", "lazy");
+  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("class4-water", "lazy");
   const allQuestions = dbQuestions;
 
   // Bank categories determine filters; the local catalogue supplies styling only.
@@ -50,7 +51,7 @@ export default function Class4WaterQuiz() {
       currentPath="/class4-water"
       courseLabel="Ontario Class 4 · Water Treatment"
       courseTitle="Class 4 Water Practice Quiz"
-      courseSubtitle="1,000+ questions · Ontario Class 4 Water Treatment"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Ontario Class 4 Water Treatment`}
       headerGradient="linear-gradient(135deg, #0369A1 0%, #0E7490 100%)"
       headerIcon="💧"
       headerActions={[
@@ -132,7 +133,6 @@ export default function Class4WaterQuiz() {
           productName="Class 4 Water Treatment Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "1,000+ Class 4 Water questions — unlimited attempts",
             "Timed mock exam (100 questions, 2 hrs)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
