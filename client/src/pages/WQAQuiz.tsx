@@ -8,6 +8,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 export default function WQAQuiz() {
   usePageMeta({
@@ -16,7 +17,7 @@ export default function WQAQuiz() {
     noindex: true
   });
 
-  const { questions: dbQuestions, modules: dbModules, formulaLinks, overviews: dbOverviews, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wqa", "lazy");
+  const { questions: dbQuestions, modules: dbModules, formulaLinks, overviews: dbOverviews, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wqa", "lazy");
   const allQuestions = dbQuestions;
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
@@ -42,7 +43,7 @@ export default function WQAQuiz() {
       currentPath="/wqa"
       courseLabel="Water Quality Analyst"
       courseTitle="WQA Practice Quiz"
-      courseSubtitle="1,000+ questions · Ontario Water Quality Analyst"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Ontario Water Quality Analyst`}
       headerGradient="linear-gradient(135deg, #6D28D9 0%, #4F46E5 100%)"
       headerIcon="🔬"
       headerActions={[
@@ -124,7 +125,6 @@ export default function WQAQuiz() {
           productName="WQA Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "1,000+ WQA questions — unlimited attempts",
             "Timed mock exam (100 questions, 2 hrs)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",

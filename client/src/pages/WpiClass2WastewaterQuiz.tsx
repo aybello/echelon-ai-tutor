@@ -8,6 +8,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Advanced Treatment": { bg: "#DBEAFE", color: "#1D4ED8" },
@@ -27,11 +28,11 @@ const MODULE_ICONS: Record<string, string> = {
 export default function WpiClass2WastewaterQuiz() {
   usePageMeta({
     title: "WPI Class 2 Wastewater Treatment Practice Questions",
-    description: "Practice Questions for WPI Class 2 Wastewater Treatment operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    description: "Practice Questions for WPI Class 2 Wastewater Treatment operator certification exam. Practise with questions aligned to Canadian provincial standards.",
     noindex: true
   });
 
-  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wpi-class2-wastewater", "lazy");
+  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wpi-class2-wastewater", "lazy");
   const allQuestions = dbQuestions;
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
@@ -57,7 +58,7 @@ export default function WpiClass2WastewaterQuiz() {
       currentPath="/wpi-class2-wastewater"
       courseLabel="WPI Class 2 · Wastewater Treatment"
       courseTitle="WPI Class 2 Wastewater Practice Quiz"
-      courseSubtitle="Canada & US · ABC/WPI Standard · Class II"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class II`}
       headerGradient="linear-gradient(135deg, #1D4ED8 0%, #0E7490 100%)"
       headerIcon="🔬"
       headerActions={[
@@ -139,7 +140,6 @@ export default function WpiClass2WastewaterQuiz() {
           productName="WPI Class 2 Wastewater Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "1,000+ WPI Class 2 Wastewater questions — unlimited attempts",
             "Timed mock exam (100 questions, 2 hrs)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",

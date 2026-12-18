@@ -12,22 +12,21 @@ import TrainingShowcase from "@/components/TrainingShowcase";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
-import { partnershipInventory } from "@/lib/partnershipInventory";
+import { type OperatorInventory, inventoryDate } from "@shared/operatorInventory";
+import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { TRAINING_EXAMPLES } from "@/lib/trainingExamples";
 import "@/styles/Partnerships.css";
 
 type PartnerType = PartnershipInquiryInput["partnershipType"];
 
-type Inventory = ReturnType<typeof partnershipInventory>;
-
-function Introduction({ inventory }: { inventory: Inventory }) {
+function Introduction({ inventory }: { inventory: OperatorInventory }) {
   const t = useT();
   const facts = [
     {
       stat: inventory.questions.toLocaleString(t("en-CA", "fr-CA")),
       label: inventory.live
         ? t("Operator practice questions across Canada and the US", "Questions d’exercice au Canada et aux États-Unis")
-        : t("Operator practice questions in December 2026", "Questions d’exercice en décembre 2026"),
+        : t(`Operator practice questions as of ${inventoryDate("en")}`, `Questions d’exercice au ${inventoryDate("fr")}`),
     },
     { stat: "5–500", label: t("Operator licences per team order", "Licences par commande d’équipe") },
     { stat: String(TRAINING_EXAMPLES.length), label: t("Narrated 3D training examples", "Exemples de formation 3D commentés") },
@@ -175,7 +174,7 @@ function PartnerOptions({ onChoose }: { onChoose: (type: PartnerType) => void })
   );
 }
 
-function InquiryGuide({ inventory }: { inventory: Inventory }) {
+function InquiryGuide({ inventory }: { inventory: OperatorInventory }) {
   const t = useT();
   const count = (value: number) => value.toLocaleString(t("en-CA", "fr-CA"));
   return (
@@ -200,7 +199,7 @@ function InquiryGuide({ inventory }: { inventory: Inventory }) {
         <details>
           <summary>{t("What does the question count include?", "Que comprend le total des questions ?")}<ChevronDown aria-hidden="true" /></summary>
           <p>
-            {!inventory.live && t("Snapshot from December 18, 2026. ", "Données du 18 décembre 2026. ")}
+            {!inventory.live && t(`Snapshot from ${inventoryDate("en")}. `, `Données du ${inventoryDate("fr")}. `)}
             {t(`The ${count(inventory.banks)} operator exam banks include ${count(inventory.canada)} questions for Canada and ${count(inventory.us)} for the US. Each bank counts once. Your team’s access depends on the courses you choose.`,
               `Les ${count(inventory.banks)} banques de préparation aux examens d’opérateur regroupent ${count(inventory.canada)} questions pour le Canada et ${count(inventory.us)} pour les États-Unis. Chaque banque compte une seule fois. Les cours choisis déterminent l’accès de votre équipe.`)}
           </p>
@@ -234,8 +233,7 @@ export default function Partnerships() {
     path: "/partnerships",
   });
 
-  const catalogue = trpc.stripe.getCommercialAvailability.useQuery(undefined, { staleTime: 60_000 });
-  const inventory = partnershipInventory(catalogue.data?.products);
+  const inventory = useOperatorInventory();
   const [form, setForm] = useState(emptyForm);
   const [type, setType] = useState<PartnerType>("");
   const [website, setWebsite] = useState("");

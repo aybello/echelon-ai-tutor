@@ -1,5 +1,6 @@
+import { FinderInventory } from "@/hooks/useOperatorInventory";
 import { NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
-import { useId } from "react";
+import { useContext, useId } from "react";
 import { useLocation, useSearch } from "wouter";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
 import { FINDER_FR, FINDER_PROVINCES, FINDER_TRACKS, getFinderCourses, getFinderLevelLabel, getFinderTrackLabel, getUSFinderCourses, resolveUSFinder, usStateHasNoCourses } from "@/lib/courseFinder";
@@ -59,6 +60,8 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const course = usResult ? usResult.course : courses.find(item => item.courseKey === requestedCourseKey);
   const trackLabel = tracks.find(item => item.id === track)?.label ?? "";
   const courseKey = course?.courseKey ?? "";
+  const questionCount = useContext(FinderInventory).countFor(courseKey);
+  const countLabel = questionCount?.toLocaleString(fr ? "fr-CA" : "en-CA");
   const choose = (nextRegion: string, nextTrack = "", nextCourse = "") => {
     const next = new URLSearchParams();
     // Each country owns its own keys. Changing one never erases the other path.
@@ -114,7 +117,19 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
     </div>
     {!isUS && province === "ns" && <p role="note">{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>{t("Official exam guidance", "Information officielle sur l'examen")}</a></p>}
     <div className="course-finder-result" aria-live="polite">
-      {course && quizHref ? <><div><strong><BookOpen size={17} /> {course.displayName}</strong><p>{isUS ? course.examFamily === "us-state" ? t("State-specific practice", "Pratique propre à l'État") : t("WPI exam preparation", "Préparation à l'examen WPI") : isQuebecCourse ? t("Quebec exam preparation, in French", "Préparation à l'examen du Québec, en français") : province === "on" ? t("Ontario exam preparation", "Préparation à l'examen de l'Ontario") : t("WPI exam preparation", "Préparation à l'examen WPI")} · {t("Practice, mock exams and study tools", "Pratique, examens blancs et outils d'étude")}{fr && !isQuebecCourse ? " · Questions en anglais" : ""}</p></div>
+      {course && quizHref ? <>
+        <div>
+          <strong><BookOpen size={17} /> {course.displayName}</strong>
+          <p>
+            {isUS && course.examFamily === "us-state" ? t("State-specific practice", "Pratique propre à l'État")
+              : isQuebecCourse ? t("Quebec exam preparation, in French", "Préparation à l'examen du Québec, en français")
+              : !isUS && province === "on" ? t("Ontario exam preparation", "Préparation à l'examen de l'Ontario")
+              : t("WPI exam preparation", "Préparation à l'examen WPI")}
+            {countLabel && !isQuebecCourse && <> · <b>{countLabel} {t("practice questions", "questions de pratique")}</b></>}
+            {" · "}{t("Mock exams and study tools", "Examens blancs et outils d’étude")}
+            {fr && !isQuebecCourse ? " · Questions en anglais" : ""}
+          </p>
+        </div>
         <a className="workspace-primary" href={quizHref}>{t("Try this course", "Essayer ce cours")} <ArrowRight size={17} /></a>{!isQuebecCourse && <a className="workspace-text-link" href={accessHref!}>{t("View access plans", "Voir les forfaits")}</a>}</>
         : isUS && stateIsEmpty && state ? <p data-finder-none>{t(`We do not have a course for ${state.name} yet.`, `Nous n'avons pas encore de cours pour l'État : ${state.name}.`)} <a href={`/us/states/${state.slug}`}>{t(`See the ${state.name} exam guide`, `Voir le guide d'examen : ${state.name}`)}</a> {t("for what the state requires.", "pour connaître les exigences de l'État.")}</p>
         : isUS && usResult?.kind === "none" && state ? <p data-finder-none>{t(`We do not have a ${trackLabel.toLowerCase()} course for ${state.name} yet.`, `Nous n'avons pas encore de cours dans ce domaine pour l'État : ${state.name}.`)} <a href={stateGuideHref!}>{t(`See the ${state.name} exam guide`, `Voir le guide d'examen : ${state.name}`)}</a> {t("for what the state requires.", "pour connaître les exigences de l'État.")}</p>
@@ -125,7 +140,10 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
     {isQuebecCourse && course && (() => {
       const bank = quebecBank(course.courseKey);
       return <div id={`achat-${course.courseKey}`}>
-        {bank && <p className="course-finder-scope" lang="fr">{bank.count} questions de pratique en français, dont {bank.count - bank.conceptualCount} calculs. Aperçu gratuit de 15 questions.</p>}
+        <p className="course-finder-scope" lang="fr">
+          {countLabel && <>{countLabel} questions de pratique en français{bank && questionCount === bank.count && `, dont ${bank.count - bank.conceptualCount} calculs`}. </>}
+          Aperçu gratuit de 15 questions.
+        </p>
         <QcCoursePurchase courseKey={course.courseKey} source="course-finder" />
       </div>;
     })()}

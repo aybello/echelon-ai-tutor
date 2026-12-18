@@ -1,3 +1,6 @@
+import { CoursePracticeCount } from "@/components/CoursePracticeCount";
+import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import type { OperatorInventory } from "@shared/operatorInventory";
 import { Link, Redirect, useRoute, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -58,7 +61,7 @@ function Breadcrumbs({
   );
 }
 
-function CourseCard({ course }: { course: CourseSeoPage }) {
+function CourseCard({ course, inventory }: { course: CourseSeoPage; inventory: OperatorInventory }) {
   return (
     <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-4">
@@ -74,7 +77,10 @@ function CourseCard({ course }: { course: CourseSeoPage }) {
           {course.levelLabel}
         </span>
       </div>
-      <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">
+      <div className="mt-3 text-sm text-blue-800">
+        <CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />
+      </div>
+      <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
         Practice, mock exam, explanations, progress tracking, and a free
         15-question preview.
       </p>
@@ -95,6 +101,7 @@ function CourseCard({ course }: { course: CourseSeoPage }) {
 
 function RegionPage({ page }: { page: RegionSeoPage }) {
   const courses = getCoursesForRegion(page);
+  const inventory = useOperatorInventory();
   usePageMeta({
     title: page.title,
     description: page.description,
@@ -231,7 +238,7 @@ function RegionPage({ page }: { page: RegionSeoPage }) {
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {courses.map(course => (
-            <CourseCard key={course.courseKey} course={course} />
+            <CourseCard key={course.courseKey} course={course} inventory={inventory} />
           ))}
         </div>
       </section>
@@ -240,6 +247,7 @@ function RegionPage({ page }: { page: RegionSeoPage }) {
 }
 
 function CoursePage({ course }: { course: CourseSeoPage }) {
+  const inventory = useOperatorInventory();
   const pricingContext = new URLSearchParams(useSearch());
   const family = resolveCourseKey(course.courseKey)?.examFamily;
   if (family === "us-wpi" || family === "us-state") pricingContext.set("country", "US");
@@ -350,6 +358,9 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
               <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
                 {course.description}
               </p>
+              <div className="mt-3 text-blue-800">
+                <CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />
+              </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={course.quizPath}

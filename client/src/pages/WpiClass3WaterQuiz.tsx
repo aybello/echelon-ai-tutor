@@ -1,5 +1,6 @@
 // WPI Class 3 Water Practice Quiz — Unified via useQuizSession hook
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
 import AITutor from "@/components/AITutor";
 import QuizGate from "@/components/QuizGate";
@@ -27,13 +28,13 @@ const MODULE_ICONS: Record<string, string> = {
 export default function WpiClass3WaterQuiz() {
   usePageMeta({
     title: "WPI Class 3 Water Treatment Practice Quiz",
-    description: "Practice for the WPI Class 3 Water Treatment operator exam with 1,000+ questions.",
+    description: "Practice for the WPI Class 3 Water Treatment operator exam with explanations and calculation practice.",
     path: "/wpi-class3-water",
     keywords: "WPI Class 3 water treatment, operator exam prep",
     noindex: true
   });
 
-  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wpi-class3-water", "lazy");
+  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wpi-class3-water", "lazy");
   const allQuestions = dbQuestions;
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
@@ -59,7 +60,7 @@ export default function WpiClass3WaterQuiz() {
       currentPath="/wpi-class3-water"
       courseLabel="WPI Class 3 · Water Treatment"
       courseTitle="WPI Class 3 Water Practice Quiz"
-      courseSubtitle="Canada & US · ABC/WPI Standard · Class III"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class III`}
       headerGradient="linear-gradient(135deg, #1D4ED8 0%, #0E7490 100%)"
       headerIcon="🏭"
       headerActions={[
@@ -141,7 +142,6 @@ export default function WpiClass3WaterQuiz() {
           productName="WPI Class 3 Water Treatment Practice Pass"
           priceLabel="CA$199"
           paidFeatures={[
-            "1,000+ WPI Class 3 questions — unlimited attempts",
             "Timed mock exam (100 questions, 2 hrs)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",

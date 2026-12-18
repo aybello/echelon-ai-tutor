@@ -1,3 +1,6 @@
+import { CoursePracticeCount } from "@/components/CoursePracticeCount";
+import { operatorCountAnswer } from "@shared/operatorInventory";
+import { FinderInventory, useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { US_DOCUMENTS } from "@shared/sitePolicy";
 import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Droplets, MessageSquareText, Network, PencilLine, Recycle, Star, Waves } from "lucide-react";
 import type { ReactNode } from "react";
@@ -20,6 +23,7 @@ const STREAM_DETAILS: Record<string, { icon: ReactNode; description: string }> =
 };
 
 export default function USLanding() {
+  const inventory = useOperatorInventory();
   usePageMeta({
     ...US_DOCUMENTS.home,
   });
@@ -66,7 +70,9 @@ export default function USLanding() {
         </section>
 
         <section className="us-main" id="find-course" aria-label="Find your certification course">
-          <HomepageCourseDiscovery defaultCountry="us" />
+          <FinderInventory.Provider value={inventory}>
+            <HomepageCourseDiscovery defaultCountry="us" />
+          </FinderInventory.Provider>
           <p className="usl-note">Exam providers and local grades differ by state. Independent practice banks are listed separately from confirmed exam matches. <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link></p>
         </section>
 
@@ -83,6 +89,7 @@ export default function USLanding() {
                   <article className="us-card usl-course" key={course.courseKey} data-course-key={course.courseKey}>
                     <span className="us-badge">Dedicated US Class I course</span>
                     <h3>{course.displayName}</h3>
+                    <CoursePracticeCount inventory={inventory} courseKey={course.courseKey} />
                     <p>15 free practice questions, then 12 months of access with a course pass.</p>
                     <div className="us-actions">
                       <Link href={usCourseHref(course, "practice")!} className="us-action">Practice <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -182,6 +189,7 @@ export default function USLanding() {
               <span className="us-kicker">Before you start</span>
               <h2 id="us-faq-title">A few useful answers.</h2>
             </div>
+            <details><summary>How many practice questions are available?</summary><p>{operatorCountAnswer(inventory, "en")}</p></details>
             <details><summary>Can I try a course before I buy?</summary><p>Yes. Each paid operator course includes 15 free practice questions, with no account or credit card.</p></details>
             <details><summary>Does a course cover my state’s exam?</summary><p>Courses use US customary units. Coverage of state-specific rules varies by course. Use the course finder or your state’s page to see confirmed routes, and confirm the exam and class with your state authority.</p></details>
             <details><summary>How does course access work?</summary><p>An Individual Exam Pass gives 12 months of access to one selected course from successful payment. Employers can assign access through a team licence.</p></details>

@@ -83,6 +83,31 @@ describe("rendered funnel navigation", () => {
     expect(render(Pricing).includes("12 months of access from successful payment")).toBe(true);
   });
 
+  it("keeps the selected course count distinct from the currently offered catalogue", () => {
+    state.search = "product=oit&province=ON";
+    state.products = [
+      { key: "oit", questionCount: 1234 },
+      { key: "class2-water", questionCount: 1087 },
+      { key: "wpi-class4-water", questionCount: 2999 },
+    ];
+    const html = selectedPricingArea();
+    expect(html).toContain("2,321 verified questions across 2 currently available courses");
+    expect(html).toContain("1,234 verified practice questions");
+    const included = render(Pricing).split('<div class="trust-grid">')[1];
+    expect(included).toContain("1,234 practice questions");
+    expect(included).not.toContain("2,321 practice questions");
+    expect(html).not.toMatch(/2,999|1,000\+ practice questions/);
+  });
+
+  it("keeps US question totals separate from mock exam lengths and omits stale feature counts", () => {
+    state.search = "product=us-class1-water&province=BC&country=US";
+    state.products = [{ key: "us-class1-water", questionCount: 487 }];
+    const html = selectedPricingArea();
+    expect(html).toContain("487 verified practice questions");
+    expect(html).toContain("100-question timed mock");
+    expect(html).not.toContain("200 original practice questions");
+  });
+
   it.each(["qc-opa", "qc-ord"])("does not misrepresent %s as an Ontario pricing selection", key => {
     state.search = `product=${key}&province=ON`;
     (window.location as any).search = `?${state.search}`;

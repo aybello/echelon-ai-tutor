@@ -2,6 +2,7 @@ import MockExamShell from "@/components/MockExamShell";
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 
 
@@ -49,7 +50,7 @@ export default function Class3WaterMockExam() {
       accentColor2="#0E7490"
       showProvinceSelector={true}
       currentPath="/class3-water-mock"
-      infoLine="1,000+ questions · Ontario (MECP) · BC (EOCP Level III) · Alberta (AWWOA Class III)"
+      infoLine={`${formatQuestionBankCount(totalQuestions)} · Ontario (MECP) · BC (EOCP Level III) · Alberta (AWWOA Class III)`}
       stream="water"
     />
   );

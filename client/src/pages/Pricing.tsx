@@ -18,6 +18,7 @@ import CheckoutContactModal from "@/components/CheckoutContactModal";
 import NotifyModal from "@/components/NotifyModal";
 import LandingNav from "@/components/LandingNav";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
+import { operatorInventory } from "@shared/operatorInventory";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice } from "@shared/products";
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
@@ -155,7 +156,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-water",
@@ -170,7 +171,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0F9FF",
     border: "#BAE6FD",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water1 formula sheet", "Feuille de formules Water1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water1 formula sheet", "Feuille de formules Water1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-water",
@@ -185,7 +186,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water2 formula sheet", "Feuille de formules Water2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water2 formula sheet", "Feuille de formules Water2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-water",
@@ -200,7 +201,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water3 formula sheet", "Feuille de formules Water3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water3 formula sheet", "Feuille de formules Water3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-water",
@@ -215,7 +216,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Water4 formula sheet", "Feuille de formules Water4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water4 formula sheet", "Feuille de formules Water4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "oit-ww",
@@ -230,7 +231,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-ww",
@@ -245,7 +246,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW1 formula sheet", "Feuille de formules WW1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW1 formula sheet", "Feuille de formules WW1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-ww",
@@ -260,7 +261,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW2 formula sheet", "Feuille de formules WW2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW2 formula sheet", "Feuille de formules WW2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-ww",
@@ -275,7 +276,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW3 formula sheet", "Feuille de formules WW3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW3 formula sheet", "Feuille de formules WW3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-ww",
@@ -290,7 +291,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WW4 formula sheet", "Feuille de formules WW4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW4 formula sheet", "Feuille de formules WW4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-water-dist",
@@ -305,7 +306,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0F9FF",
     border: "#BAE6FD",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "limited-surface-water",
@@ -320,7 +321,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0F9FF",
     border: "#BAE6FD",
     available: true,
-    features: [tr("500 practice questions", "500 questions de pratique"), tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-water-dist",
@@ -335,7 +336,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class3-water-dist",
@@ -350,7 +351,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class4-water-dist",
@@ -365,7 +366,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F5F3FF",
     border: "#C4B5FD",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class1-wastewater-coll",
@@ -380,7 +381,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class2-wastewater-coll",
@@ -395,7 +396,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class3-wastewater-coll",
@@ -410,7 +411,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "class4-wastewater-coll",
@@ -425,7 +426,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F5F3FF",
     border: "#C4B5FD",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "flashcards", "Ontario OWWCO"],
   },
   {
     key: "wqa",
@@ -440,7 +441,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#FFFBEB",
     border: "#FDE68A",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "wpi-class1-water",
@@ -455,7 +456,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("WPI formula sheet", "Feuille de formules WPI"), tr("AI Tutor", "Tuteur IA"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WPI formula sheet", "Feuille de formules WPI"), tr("AI Tutor", "Tuteur IA"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-water",
@@ -470,7 +471,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-water",
@@ -485,7 +486,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-water",
@@ -500,7 +501,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class1-wastewater",
@@ -515,7 +516,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-wastewater",
@@ -530,7 +531,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-wastewater",
@@ -545,7 +546,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-wastewater",
@@ -560,7 +561,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F5F3FF",
     border: "#C4B5FD",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class1-water-dist",
@@ -575,7 +576,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#E0F2FE",
     border: "#BAE6FD",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-water-dist",
@@ -590,7 +591,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-water-dist",
@@ -605,7 +606,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-water-dist",
@@ -620,7 +621,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F5F3FF",
     border: "#DDD6FE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class1-water-coll",
@@ -635,7 +636,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#A7F3D0",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class2-water-coll",
@@ -650,7 +651,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class3-water-coll",
@@ -665,13 +666,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F5F3FF",
     border: "#DDD6FE",
     available: true,
-    features: ["1,000+ practice questions", tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "BC / AB / SK / MB", "flashcards"],
   },
   {
     key: "wpi-class4-water-coll",
     name: tr("WPI Class IV Wastewater Collection Practice Pass", "Accès aux exercices WPI de classe IV en collecte des eaux usées"),
     shortName: tr("WPI Class IV Collection", "Collecte WPI de classe IV"),
-    description: "1,000+ original practice questions across five reviewed Collection areas. Designed around the published WPI Class IV Collection outline. Check your current exam edition and local requirements with your certifying authority.",
+    description: "Original practice questions across five reviewed Collection areas. Designed around the published WPI Class IV Collection outline. Check your current exam edition and local requirements with your certifying authority.",
     priceCAD: sharedPrice("wpi-class4-water-coll"),
     examTypes: ["wpi-class4-water-coll"],
     badge: "WPI",
@@ -680,13 +681,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#FEF2F2",
     border: "#FECACA",
     available: true,
-    features: ["1,000+ practice questions", "100-question timed mock", tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards", tr("Edition-aware study guidance", "Conseils d’étude adaptés à l’édition")],
+    features: ["100-question timed mock", tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards", tr("Edition-aware study guidance", "Conseils d’étude adaptés à l’édition")],
   },
   {
     key: "us-class1-water",
     name: tr("US Class I Water Treatment Practice Pass", "Accès aux exercices de classe I en traitement de l’eau aux États-Unis"),
     shortName: tr("US Class I Water", "Eau de classe I aux États-Unis"),
-    description: "200 original practice questions across five reviewed treatment areas, written in US customary units against the WPI Class 1 Water Treatment Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
+    description: "Original practice questions across five reviewed treatment areas, written in US customary units against the WPI Class 1 Water Treatment Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
     priceCAD: sharedPrice("us-class1-water"),
     examTypes: ["us-class1-water"],
     badge: tr("United States", "États-Unis"),
@@ -695,13 +696,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["200 treatment practice questions", "100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
+    features: ["100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
   {
     key: "us-texas-class-d-water",
     name: tr("Texas Class D Water Practice Pass", "Accès aux exercices de classe D sur l’eau au Texas"),
     shortName: tr("Texas Class D Water", "Eau de classe D au Texas"),
-    description: "120 original practice questions based on the public TCEQ Class D topic scope, with worked calculation steps and state-specific study context. Confirm your current requirements with TCEQ.",
+    description: "Original practice questions based on the public TCEQ Class D topic scope, with worked calculation steps and state-specific study context. Confirm your current requirements with TCEQ.",
     priceCAD: sharedPrice("us-texas-class-d-water"),
     examTypes: ["us-texas-class-d-water"],
     badge: "Texas",
@@ -710,13 +711,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F5F3FF",
     border: "#DDD6FE",
     available: true,
-    features: ["120 Texas Class D practice questions", tr("Governed timed mock", "Examen blanc chronométré et encadré"), tr("Texas-focused formula sheet", "Feuille de formules adaptée au Texas"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
+    features: [tr("Governed timed mock", "Examen blanc chronométré et encadré"), tr("Texas-focused formula sheet", "Feuille de formules adaptée au Texas"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
   {
     key: "us-class1-water-dist",
     name: tr("US Class I Water Distribution Practice Pass", "Accès aux exercices de classe I en distribution d’eau aux États-Unis"),
     shortName: tr("US Class I Distribution", "Distribution de classe I aux États-Unis"),
-    description: "198 original practice questions across four reviewed distribution areas, written in US customary units against the WPI Class 1 Water Distribution Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
+    description: "Original practice questions across four reviewed distribution areas, written in US customary units against the WPI Class 1 Water Distribution Need-to-Know Criteria with cited public sources. Confirm your current requirements with your state certifying authority.",
     priceCAD: sharedPrice("us-class1-water-dist"),
     examTypes: ["us-class1-water-dist"],
     badge: tr("United States", "États-Unis"),
@@ -725,7 +726,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["198 distribution practice questions", "100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
+    features: ["100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
 ];
 
@@ -1302,11 +1303,12 @@ export default function Pricing() {
   const commercialAvailability = trpc.stripe.getCommercialAvailability.useQuery(undefined, {
     staleTime: 60_000,
   });
-  const liveQuestionCounts = useMemo(
-    () => new Map((commercialAvailability.data?.products ?? []).map((product) => [product.key, product.questionCount])),
+  // Only the released products in the response can authorize checkout. A
+  // dated inventory fallback must never add a product to the course picker.
+  const liveProductKeys = useMemo(
+    () => new Set((commercialAvailability.data?.products ?? []).map(product => product.key)),
     [commercialAvailability.data?.products],
   );
-  const liveProductKeys = useMemo(() => new Set(liveQuestionCounts.keys()), [liveQuestionCounts]);
   // Three contexts, not two. A dedicated US course is only ever offered under
   // an explicit US context, and never appears in an Ontario or Canadian WPI
   // list. The US context keeps the shared WPI courses it already offered and
@@ -1322,20 +1324,24 @@ export default function Pricing() {
   const relevantIndividualProducts = INDIVIDUAL(tr).filter(product =>
     liveProductKeys.has(product.key) && offeredInContext(product.key)
   );
-  const liveQuestionTotal = relevantIndividualProducts.reduce(
-    (total, product) => total + (liveQuestionCounts.get(product.key) ?? 0),
-    0,
-  );
+  const visibleKeys = new Set(relevantIndividualProducts.map(product => product.key));
+  const inventory = operatorInventory(commercialAvailability.data?.products.filter(product => visibleKeys.has(product.key)));
+  const liveQuestionTotal = inventory.live ? inventory.questions : 0;
   const liveCourseLabel = commercialAvailability.isLoading
     ? tr("Checking live course availability…", "Vérification en temps réel de la disponibilité des cours…")
     : liveQuestionTotal > 0
       ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} verified questions across ${relevantIndividualProducts.length} currently available course${relevantIndividualProducts.length === 1 ? "" : "s"}`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées dans ${relevantIndividualProducts.length} cours actuellement offert${relevantIndividualProducts.length === 1 ? "" : "s"}`)
-      : tr("No course is currently open for purchase.", "Aucun cours n’est actuellement offert à l’achat.");
+      : relevantIndividualProducts.length
+        ? tr("Question counts are temporarily unavailable", "Le nombre de questions est temporairement indisponible")
+        : tr("No course is currently open for purchase", "Aucun cours n’est actuellement offert à l’achat");
 
   const { selectedProductKey: selectedIndividualKey } = availablePricingSelection(
     searchString, commercialAvailability.data ? liveProductKeys : undefined,
   );
   const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedIndividualKey);
+  const selectedQuestionCount = inventory.live && selectedIndividualProduct
+    ? inventory.countFor(selectedIndividualProduct.key)
+    : undefined;
   const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
 
@@ -1682,7 +1688,7 @@ export default function Pricing() {
                 <div className="product-grid-1" style={{ marginBottom: 24 }}>
                   <ProductCard
                     product={selectedIndividualProduct}
-                    verifiedQuestionCount={liveQuestionCounts.get(selectedIndividualProduct.key)}
+                    verifiedQuestionCount={selectedQuestionCount}
                     isWpi={isWpi}
                     wpiLabel={isWpi ? WPI_WATER_LABELS(tr)[selectedIndividualProduct.key] : undefined}
                     isUS={isUS}
@@ -1819,7 +1825,6 @@ export default function Pricing() {
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 10px", flexWrap: "wrap" }}>
                 <p style={{ fontSize: 12, fontWeight: 700, color: "#0E7490", textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>{tr("Water Treatment", "Traitement de l’eau potable")}</p>
-                <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>{tr("· 2,000+ questions across Class I–IV", "· 2,000+ questions pour les classes I–IV")}</span>
               </div>
               <div className="product-grid-4">
                 {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-water")).map(product => (
@@ -1831,7 +1836,6 @@ export default function Pricing() {
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "0 0 10px", flexWrap: "wrap" }}>
                 <p style={{ fontSize: 12, fontWeight: 700, color: "#0F766E", textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>{tr("Wastewater Treatment", "Traitement des eaux usées")}</p>
-                <span style={{ fontSize: 11, color: "#64748B", fontWeight: 500 }}>{tr("· 2,000+ questions across Class I–IV", "· 2,000+ questions pour les classes I–IV")}</span>
               </div>
               <div className="product-grid-4">
                 {INDIVIDUAL(tr).filter(p => p.key.startsWith("wpi-") && p.key.includes("-wastewater")).map(product => (
@@ -1872,7 +1876,7 @@ export default function Pricing() {
           </p>
           <div className="trust-grid">
             {[
-              { icon: <LibraryBig size={28} color="#1757B8" aria-hidden="true" />, label: liveQuestionTotal > 0 ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} Verified Questions`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées`) : tr("Verified Question Banks", "Banques de questions validées") },
+              { icon: <LibraryBig size={28} color="#1757B8" aria-hidden="true" />, label: selectedQuestionCount ? tr(`${selectedQuestionCount.toLocaleString("en-CA")} practice questions`, `${selectedQuestionCount.toLocaleString("fr-CA")} questions de pratique`) : tr("Course-specific question bank", "Banque de questions du cours") },
               { icon: <TutorGuideMark size={24} color="#087F78" />, label: tr("AI Tutor Chat", "Clavardage avec le Tuteur IA") },
               { icon: <PencilLine size={28} color="#1757B8" aria-hidden="true" />, label: tr("Mock Practice", "Pratique avec des examens blancs") },
               { icon: "🃏", label: tr("Course Flashcards", "Cartes mémoire du cours") },
@@ -2032,14 +2036,13 @@ function ProductCard({
   const displayBadge = isWpi && wpiLabel?.badge ? wpiLabel.badge : product.badge;
   const displayBadgeColor = isWpi && wpiLabel?.badge ? "#0E7490" : product.badgeColor === "#16A34A" ? "#166534" : (product.badgeColor ?? "#1D4ED8");
 
-  // Extract question count from first feature bullet (e.g. "400+ practice questions" → "500 Q")
-  const qMatch = product.features?.[0]?.match(/(\d[\d,]+)/);
-  const questionCount = verifiedQuestionCount?.toLocaleString("en-CA") ?? (qMatch ? qMatch[1] : null);
-  const displayFeatures = product.features?.map((feature, index) =>
-    index === 0 && verifiedQuestionCount
-      ? `${verifiedQuestionCount.toLocaleString("en-CA")} verified practice questions`
-      : isUSPreparation && feature === "BC / AB / SK / MB" ? tr("WPI standardized content", "Contenu normalisé de WPI") : feature,
+  const questionCount = verifiedQuestionCount?.toLocaleString(tr("en-CA", "fr-CA"));
+  const displayFeatures = (product.features ?? []).map(feature =>
+    isUSPreparation && feature === "BC / AB / SK / MB" ? tr("WPI standardized content", "Contenu normalisé de WPI") : feature,
   );
+  if (questionCount) {
+    displayFeatures.unshift(tr(`${questionCount} verified practice questions`, `${questionCount} questions de pratique validées`));
+  }
 
   return (
     <div
@@ -2106,7 +2109,7 @@ function ProductCard({
         </p>
 
         {/* Feature pills */}
-        {displayFeatures && displayFeatures.length > 0 && (
+        {displayFeatures.length > 0 && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 10 }}>
             {displayFeatures.map(f => (
               <span key={f} style={{

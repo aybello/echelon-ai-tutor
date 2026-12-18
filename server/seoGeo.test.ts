@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "../shared/courseRegistry";
+import { inventoryDate, operatorInventory } from "../shared/operatorInventory";
 import { INDIVIDUAL_PRODUCTS } from "../shared/products";
 import { COURSE_SEO_PAGES, REGION_SEO_PAGES } from "../shared/seoCatalog";
 import { canonicalPage } from "../shared/sitePolicy";
@@ -19,6 +20,10 @@ describe("SEO and geographic landing-page contract", () => {
       expect(html).toContain('"inLanguage":"fr-CA"');
       expect(html).not.toContain("En préparation.");
       expect(html).toContain("15 questions");
+      for (const key of ["qc-opa", "qc-ord"]) {
+        const count = operatorInventory().countFor(key)!.toLocaleString("fr-CA");
+        expect(html).toContain(`${count} questions de pratique au ${inventoryDate("fr")}`);
+      }
       expect(html).toContain("12 mois");
       expect(html).toContain('href="https://echeloninstitute.ca/quebec"');
     }

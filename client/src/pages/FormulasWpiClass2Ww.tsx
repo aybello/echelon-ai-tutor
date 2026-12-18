@@ -511,7 +511,7 @@ export default function FormulasWpiClass2Ww() {
             Ready to test your knowledge?
           </h3>
           <p style={{ color: "#94a3b8", margin: "0 0 20px" }}>
-            Practice with 501 WPI Class II Wastewater questions
+            Apply these formulas to practice questions in your selected course.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href={study.practiceHref} style={{

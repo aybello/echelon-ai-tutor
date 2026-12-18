@@ -226,3 +226,17 @@
 .homepage-course-discovery .workspace-primary { border-radius: var(--echelon-radius-control, 10px); }
 .homepage-course-discovery .course-finder-scope { margin: 12px 0 0; font-size: 13px; }
 .homepage-course-discovery .course-finder select { min-width: 0; }
+
+.homepage-course-discovery .homepage-course-discovery__inventory {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: baseline;
+  margin: 12px 0 0;
+  color: #38526b;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.homepage-course-discovery__inventory strong { color: #1757b8; }
+.homepage-course-discovery__inventory small { font-size: 14px; }

@@ -14,6 +14,11 @@ vi.mock("wouter", () => ({
   useSearch: () => search,
 }));
 
+vi.mock("@/lib/trpc", () => ({
+  trpc: { stripe: { getCommercialAvailability: { useQuery: () => ({
+    data: { products: [{ key: "us-texas-class-d-water", questionCount: 135 }] },
+  }) } } },
+}));
 vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { courseKey: string }) => createElement("div", { "data-us-purchase": courseKey }, "USD course pass") }));
 
 import USCourses from "./USCourses";
@@ -62,6 +67,7 @@ describe("U.S. catalogue source-backed coverage notes", () => {
     const html = renderCourses("state=TX&stream=water-distribution");
     expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
     expect(html).toContain("Covers Texas water treatment and water distribution");
+    expect(html).toContain("135 original questions");
     expect(html).not.toContain("<h2>Water Treatment</h2>");
   });
 });

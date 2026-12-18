@@ -1,5 +1,6 @@
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
+import { inventoryDate, operatorCountAnswer, operatorInventory } from "../shared/operatorInventory";
 import { formatProductPrice, PRODUCT_STUDY_PATHS } from "../shared/products";
 import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS, US_TEAM_ALIASES } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
@@ -118,6 +119,19 @@ function buildWebPageJsonLd(meta: PageMeta): string {
   });
 }
 
+// These pages are statically rendered. Keep the source date visible even after the live catalogue changes.
+const inventory = operatorInventory();
+const inventoryAnswer = operatorCountAnswer(inventory, "en");
+const usInventory = `As of ${inventoryDate("en")}, US operator banks contained ${inventory.us.toLocaleString("en-US")} practice questions. The shared WPI banks are counted separately.`;
+
+function bankSize(key: string, language: "en" | "fr" = "en"): string {
+  const count = inventory.countFor(key);
+  if (!count) return "";
+  return language === "fr"
+    ? ` · ${count.toLocaleString("fr-CA")} questions de pratique au ${inventoryDate("fr")}`
+    : ` · ${count.toLocaleString("en-CA")} practice questions in the full bank as of ${inventoryDate("en")}`;
+}
+
 function buildFaqJsonLd(): string {
   return JSON.stringify({
     "@context": "https://schema.org",
@@ -165,10 +179,10 @@ function buildFaqJsonLd(): string {
       },
       {
         "@type": "Question",
-        name: "How many practice questions does Echelon have?",
+        name: "How many practice questions are available?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Course inclusions and question totals vary by course. Check the matching course page for its current practice questions and study tools, and the pricing page for paid course access terms.",
+          text: inventoryAnswer,
         },
       },
       {
@@ -267,6 +281,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon Institute is an independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. Explore Canadian operator courses, preparation for supported US jurisdictions, and free Ontario 309A Construction Electrician practice and mock exams. Availability varies by course and jurisdiction.</p>
 
       <h2>What's Included</h2>
+      <p>${escapeHtml(inventoryAnswer)}</p>
       <p>Course-specific practice questions, flashcards, study notes and mock exams help structure your preparation. Inclusions and question totals vary by course. Check the matching course page for its study tools and the pricing page for paid access terms.</p>
 
       <h2>Courses Available</h2>
@@ -448,12 +463,12 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Start Free — No Account or Credit Card</h2>
       <ul>
-        <li><a href="${SITE_URL}/quiz">Try 15 Water OIT questions</a>.</li>
-        <li><a href="${SITE_URL}/oit-ww">Try 15 Wastewater OIT questions</a>.</li>
+        <li><a href="${SITE_URL}/quiz">Try 15 Water OIT questions</a>${bankSize("oit")}.</li>
+        <li><a href="${SITE_URL}/oit-ww">Try 15 Wastewater OIT questions</a>${bankSize("oit-ww")}.</li>
       </ul>
 
       <h2>One Selected OIT Course for ${formatCad(INDIVIDUAL_PRICES_CAD.oit)}</h2>
-      <p>A paid Exam Pass provides 12 months of access from successful payment for one named learner and includes 1,000+ practice questions, 400+ flashcards with progress tracking, a timed 100-question mock exam, AI Tutor explanations, process guides, formula sheets, and math practice.</p>
+      <p>A paid Exam Pass provides 12 months of access from successful payment for one named learner and includes the selected question bank, 400+ flashcards with progress tracking, a timed 100-question mock exam, AI Tutor explanations, process guides, formula sheets, and math practice.</p>
       <ul>
         <li><a href="${SITE_URL}/oit-water-flashcards">Water OIT flashcards</a> and <a href="${SITE_URL}/oit-ww-flashcards">Wastewater OIT flashcards</a></li>
         <li><a href="${SITE_URL}/oit-mock">Water OIT mock exam</a> and <a href="${SITE_URL}/oit-ww-mock">Wastewater OIT mock exam</a></li>
@@ -601,6 +616,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Confirm Your Jurisdiction and Exam Version</h2><p>${escapeHtml(WPI_PAGE_COPY.version)}</p>
       <p><a href="${WPI_OFFICIAL_SOURCES.wpi}">WPI ABC Testing</a> · <a href="${WPI_OFFICIAL_SOURCES.ontario}">OWWCO exam preparation</a> · <a href="${WPI_OFFICIAL_SOURCES.criteria}">WPI exam criteria</a> · <a href="${WPI_OFFICIAL_SOURCES.eocp}">EOCP exam update</a></p>
       <h2>Choose an Echelon Preparation Course</h2>
+      <p>As of ${inventoryDate("en")}, Echelon’s WPI-aligned banks included ${inventory.western.toLocaleString("en-CA")} practice questions across all four streams.</p>
       <p>Browse Water Treatment, Wastewater Treatment, Water Distribution and Wastewater Collection at Class I to IV. Every course offers 15 free practice questions. A selected Individual Exam Pass provides 12 months from successful payment.</p>
       <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/wpi").map(course => `<li><a href="${course.quizPath}">${escapeHtml(course.displayName)}</a></li>`).join("")}</ul>
       <p><a href="/canada/ontario">Ontario course catalogue</a> · <a href="/pricing">Individual Exam Passes</a></p>
@@ -624,8 +640,8 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Is There a Free Trial?</h2>
       <p>Paid operator courses include 15 free practice questions and 10 AI Tutor messages. The OIT preview also includes 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free. <a href="${SITE_URL}/">Start practising now</a>.</p>
 
-      <h2>How Many Practice Questions Are There?</h2>
-      <p>Course inclusions and question totals vary by course. Check the matching course page for its current practice questions and study tools, and the pricing page for paid course access terms.</p>
+      <h2>How many practice questions are available?</h2>
+      <p>${escapeHtml(inventoryAnswer)}</p>
 
       <h2>What Is the AI Tutor?</h2>
       <p>The Echelon AI tutor is a 24/7 study assistant trained on water and wastewater operator content. It explains concepts, walks through calculation steps, clarifies regulations, and answers questions about any topic in your course — all in plain language.</p>
@@ -727,6 +743,8 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Start With Your State's Requirements</h2>
       <p><a href="${SITE_URL}/us/states">Find your state</a> before choosing preparation. Exam providers, classifications, and requirements can differ by stream and level. Your certifying authority controls eligibility, exam content, permitted references, and certification.</p>
 
+      <p>${usInventory}</p>
+
       <h2>Dedicated US Class I Courses</h2>
       <p>Echelon offers dedicated US Class I courses in Water Treatment and Water Distribution, written to the WPI Class 1 Need-to-Know Criteria in US customary units with cited public sources and worked calculation steps. Our shared WPI catalogue covers Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection at Class I to IV. Shared WPI courses teach standardized exam content; dedicated state practice follows the scope and limitations on its state page. <a href="${SITE_URL}/us/courses">Browse the course catalogue</a>.</p>
 
@@ -756,6 +774,8 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     bodyHtml: `
       <h2>Check Your State and Exam First</h2>
       <p><a href="${SITE_URL}/us/states">Find your state</a> and confirm your certification stream, class, exam provider, and exam version with the certifying authority. Every course below teaches standardized exam content. No course replaces state-specific regulations or authority study material.</p>
+
+      <p>${usInventory}</p>
 
       <h2>Dedicated US Class I Courses</h2>
       <p>Our US Class I Water Treatment and US Class I Water Distribution courses are written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps.</p>
@@ -864,6 +884,10 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
 }
 
 function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
+  const count = inventory.countFor(course.courseKey);
+  const fullBank = count
+    ? `As of ${inventoryDate("en")}, the full bank included ${count.toLocaleString("en-CA")} practice questions. `
+    : "";
   return {
     path: course.path,
     title: `${course.title} | Echelon Institute`,
@@ -895,7 +919,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
     bodyHtml: `
       <p>${escapeHtml(course.description)}</p>
       <h2>What Is Included</h2>
-      <p>Start with a free 15-question preview. Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
+      <p>Start with a free 15-question preview. ${fullBank}Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
       <p>${formatCoursePrice(course)} ${courseCurrencyCode(course)} for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
@@ -1235,7 +1259,7 @@ export function injectQuebecPreparationIntoTemplate(template: string, hostname?:
     description: "Questions de pratique en français pour les certificats de qualification des opérateurs en eau potable du Québec : préposé à l'aqueduc (OPA) et réseau de distribution (ORD).",
     h1: "Préparez l'examen de qualification des opérateurs en eau potable",
     bodyHtml: (active
-      ? `<h2 id="qc-certificats">Choisissez votre certificat</h2><ul><li><a href="${PRODUCT_STUDY_PATHS["qc-opa"].quizPath}">Préposé à l’aqueduc (OPA)</a> — ${INDIVIDUAL_PRICES_CAD["qc-opa"] / 100} $ CA</li><li><a href="${PRODUCT_STUDY_PATHS["qc-ord"].quizPath}">Réseau de distribution d’eau potable (ORD)</a> — ${INDIVIDUAL_PRICES_CAD["qc-ord"] / 100} $ CA</li></ul><p>Essayez gratuitement 15 questions de pratique par cours. Un paiement unique donne accès au seul cours choisi pendant 12 mois, pour une personne. Chaque cours propose des questions de pratique et un examen blanc en français.</p>`
+      ? `<h2 id="qc-certificats">Choisissez votre certificat</h2><ul><li><a href="${PRODUCT_STUDY_PATHS["qc-opa"].quizPath}">Préposé à l’aqueduc (OPA)</a> — ${INDIVIDUAL_PRICES_CAD["qc-opa"] / 100} $ CA${bankSize("qc-opa", "fr")}</li><li><a href="${PRODUCT_STUDY_PATHS["qc-ord"].quizPath}">Réseau de distribution d’eau potable (ORD)</a> — ${INDIVIDUAL_PRICES_CAD["qc-ord"] / 100} $ CA${bankSize("qc-ord", "fr")}</li></ul><p>Essayez gratuitement 15 questions de pratique par cours. Un paiement unique donne accès au seul cours choisi pendant 12 mois, pour une personne. Chaque cours propose des questions de pratique et un examen blanc en français.</p>`
       : "<p>En préparation. La mise en ligne des deux parcours de pratique OPA et ORD n’est pas terminée.</p>")
       + "<p>Préparation indépendante. Échelon Institute n’est pas affilié au Ministère.</p>",
   })
@@ -1250,7 +1274,9 @@ export function buildLlmsTxt(): string {
   return `# Echelon Institute
 > Independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater, with Canadian courses and supported US preparation.
 
-Echelon Institute provides course-specific study tools; inclusions and question totals vary by course. Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock-exam questions without an account or credit card. For paid operator courses, an Individual Exam Pass is a one-time payment for one selected course and 12 months of access from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.
+${inventoryAnswer}
+
+Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock-exam questions without an account or credit card. For paid operator courses, an Individual Exam Pass is a one-time payment for one selected course and 12 months of access from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.
 
 Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or a provincial or US state certifying authority. Official authority documents control eligibility, exam content, permitted references, and certification decisions.
 

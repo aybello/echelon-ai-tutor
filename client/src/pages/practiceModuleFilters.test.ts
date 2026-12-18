@@ -18,6 +18,8 @@ import Class2WaterQuiz from "./Class2WaterQuiz";
 import Class3WaterQuiz from "./Class3WaterQuiz";
 import Class4WaterQuiz from "./Class4WaterQuiz";
 import Home from "./Home";
+import OITWastewaterQuiz from "./OITWastewaterQuiz";
+import WpiClass4WastewaterQuiz from "./WpiClass4WastewaterQuiz";
 
 // Vitest's Node transform uses classic JSX; production Vite uses automatic JSX.
 vi.stubGlobal("React", React);
@@ -47,5 +49,17 @@ describe.each([
     mocks.bank.mockReturnValue({ questions: [], modules: [], totalQuestions: 0,
       isLoading: false, dbUnavailable: true });
     expect(Page().props.dbUnavailable).toBe(true);
+  });
+});
+
+describe.each([
+  ["Ontario Class 3 Water", Class3WaterQuiz],
+  ["Ontario Class 4 Water", Class4WaterQuiz],
+  ["WPI Class 4 Wastewater", WpiClass4WastewaterQuiz],
+  ["OIT Wastewater", OITWastewaterQuiz],
+] as const)("%s question inventory", (_label, Page) => {
+  it("uses the bank metadata, independent of the preview size and loaded question rows", () => {
+    const { courseSubtitle, courseTitle } = Page().props;
+    expect(`${courseTitle} ${courseSubtitle}`).toMatch(/805 questions/i);
   });
 });
