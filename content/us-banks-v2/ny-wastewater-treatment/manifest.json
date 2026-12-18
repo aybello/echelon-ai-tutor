@@ -10,11 +10,11 @@
     "end": 500,
     "status": "proposed-not-reserved-in-production"
   },
-  "purpose": "Practice questions for the New York State wastewater treatment plant operator certification, which uses the Association of Boards of Certification (ABC/WPI) standardized exam delivered by PSI. Technical content follows the WPI/ABC Need-to-Know task domains and general operator practice across the NY Grade 1/1A through 4/4A tiers; a dedicated module covers the New York 6 NYCRR Part 650 classification and regulatory overlay (plant-score grade tiers, the activated-sludge 'A' rule, SPDES permits, laboratory proficiency and renewal). Not an official ABC/WPI exam or answer key and not issued by NYSDEC or NYWEA.",
+  "purpose": "Practice questions for the New York State wastewater treatment plant operator certification, which uses grade-specific ABC exams delivered by PSI. Technical content follows the WPI/ABC Need-to-Know task domains and general operator practice across the NY Grade 1/1A through 4/4A tiers; a dedicated module covers the New York 6 NYCRR Part 650 classification and regulatory overlay (plant-score grade tiers, the activated-sludge 'A' rule, SPDES permits, laboratory proficiency and renewal). Not an official ABC/WPI exam or answer key and not issued by NYSDEC or NYWEA.",
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "cb06cc50a0c442ef695fa8681a2d2f22fd5cd6e10fe72036e311d68733036514",
+  "sha256": "c8e6133cfa6fd050fa6a253068152346047149f964c44be460395af7df559573",
   "modules": {
     "NYSDEC Part 650 regulatory overlay": 84,
     "Preliminary and primary treatment": 52,
@@ -69,7 +69,7 @@
     "answerCues": {
       "conceptualCount": 350,
       "longestRate": 0.3,
-      "shortestRate": 0.02857142857142857,
+      "shortestRate": 0.03142857142857143,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

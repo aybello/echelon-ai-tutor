@@ -1,6 +1,6 @@
 # New York Wastewater Treatment Plant Operator (NYSDEC Part 650, ABC exam): 500-question review
 
-500 original practice questions (350 conceptual, 150 calculations) for the New York wastewater treatment plant operator certification, in US customary units. The exam is the WPI/ABC standardized exam (PSI-delivered); technical items span the NY Grade 1/1A-4/4A difficulty range and a dedicated NYSDEC Part 650 regulatory overlay module covers New York's classification and licensing rules (NYWEA manual read 2026-12-13). Pre-review staging; every item reviewStatus unreviewed.
+500 original practice questions (350 conceptual, 150 calculations) for the New York wastewater treatment plant operator certification, in US customary units. Technical practice spans New York Grades 1/1A through 4/4A. A separate module covers Part 650 classification and licensing rules (NYWEA manual read 2026-12-13). Verify the exam resources for your specific grade with NYWEA. Pre-review staging; every item reviewStatus unreviewed.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -49,7 +49,7 @@ A New York operator holds a Grade 3 certificate without the "A" designation. For
 
 - **A.** Other treatment process plants rather than activated sludge plants
 - **B.** Any plant type as long as the plant score is below 56 points
-- **C.** Activated sludge plants rather than fixed-film trickling filters at the treatment facility
+- **C.** Activated sludge plants with a Grade 3A assistant on the operating staff
 - **D.** Industrial pretreatment plants regardless of point score
 
 **Answer: A. Other treatment process plants rather than activated sludge plants**
@@ -110,7 +110,7 @@ Plants scoring 76 points or greater require a Grade 4 or 4A chief operator.
 
 ### 9: NYSDEC Part 650 regulatory overlay (medium)
 
-A New York plant scores 62 points and is an activated sludge facility. Which chief operator grade satisfies the requirement for that plant type?
+A New York activated sludge plant scores 62 points. What is the minimum certification grade for its chief operator?
 
 - **A.** Grade 1A
 - **B.** Grade 4A
@@ -119,7 +119,7 @@ A New York plant scores 62 points and is an activated sludge facility. Which chi
 
 **Answer: D. Grade 3A**
 
-A 56-to-75 score requires Grade 3, and activated sludge responsible charge requires the "A", so Grade 3A applies.
+A score of 56 to 75 requires at least Grade 3. The activated sludge process also requires the "A" designation. Grade 3A meets both requirements and Grade 4A exceeds the minimum.
 
 ### 10: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -128,7 +128,7 @@ Which three factors form the basis of New York's wastewater treatment plant scor
 - **A.** Receiving-water class, outfall length, and plant age
 - **B.** Design flow, type of treatment, and operational complexity
 - **C.** Staff count, annual budget, and service population
-- **D.** Permit limits, sampling frequency, and laboratory size in most treatment systems
+- **D.** Average daily flow, number of outfalls, and discharge permit limits
 
 **Answer: B. Design flow, type of treatment, and operational complexity**
 
@@ -162,22 +162,22 @@ Although operators may estimate a score on the scoring sheet, NYSDEC makes the f
 
 ### 13: NYSDEC Part 650 regulatory overlay (easy)
 
-Which standardized examination do New York wastewater treatment operators take for certification?
+Which examination does New York use to certify wastewater treatment plant operators?
 
 - **A.** The Association of Boards of Certification exam
-- **B.** A NYSDEC-written state exam
-- **C.** A New York State civil service examination over the course of a shift
-- **D.** A Water Environment Federation exam
+- **B.** The state drinking water operator exam
+- **C.** The New York State civil service examination
+- **D.** The Water Environment Federation exam
 
 **Answer: A. The Association of Boards of Certification exam**
 
-New York uses the Association of Boards of Certification (ABC) standardized exam for all wastewater operator grades.
+New York uses an Association of Boards of Certification (ABC) exam. Candidates choose the exam for their specific grade, including the "A" designation where applicable.
 
 ### 14: NYSDEC Part 650 regulatory overlay (easy)
 
 Who delivers the ABC certification exam to New York wastewater operator candidates?
 
-- **A.** NYWEA at its Syracuse office in the operator's experience
+- **A.** NYWEA at regional certification workshops
 - **B.** PSI at proctored testing centers
 - **C.** The candidate's home utility
 - **D.** NYSDEC regional offices
@@ -374,7 +374,7 @@ How does Part 650 define a chief operator?
 
 - **A.** The consulting engineer who designed and built the treatment plant
 - **B.** Any employee whose name appears on the municipal plant payroll roster
-- **C.** The municipal official who signs the facility's SPDES discharge permit during routine plant operation
+- **C.** The operator holding the highest certificate grade on the facility's personnel roster
 - **D.** The person in responsible supervision of complete, actual plant operation
 
 **Answer: D. The person in responsible supervision of complete, actual plant operation**
@@ -401,7 +401,7 @@ How does Part 650 define an assistant or shift operator?
 - **A.** One who performs the plant's daily laboratory analyses and reporting
 - **B.** One in responsible supervision during a shift under the chief operator's direction
 - **C.** One who designs and approves plant process modifications and upgrades
-- **D.** One who signs the SPDES discharge permit on behalf of the municipality according to standard practice
+- **D.** One who assists the chief operator with process checks but has no supervisory duties
 
 **Answer: B. One in responsible supervision during a shift under the chief operator's direction**
 
@@ -552,16 +552,16 @@ Pretreatment facilities are sewer users excluded from Part 650, and experience t
 
 ### 43: NYSDEC Part 650 regulatory overlay (medium)
 
-NYWEA has designated a candidate's exam results. Who pays the exam fee, and to whom?
+NYWEA has approved a candidate's application. Where should the candidate send the exam fee when scheduling the test?
 
-- **A.** The candidate pays PSI the exam fee
-- **B.** The candidate pays NYSDEC the exam fee
-- **C.** The employer pays NYWEA the exam fee
-- **D.** The state pays PSI the exam fee
+- **A.** To PSI, the exam provider
+- **B.** To NYSDEC, the regulator
+- **C.** To NYWEA with the application fee
+- **D.** To the local testing center
 
-**Answer: A. The candidate pays PSI the exam fee**
+**Answer: A. To PSI, the exam provider**
 
-After NYWEA approval, the candidate schedules the exam and pays the exam fee directly to PSI.
+NYWEA collects the application fee. Once NYWEA approves the application, the candidate schedules the exam and pays the separate exam fee directly to PSI.
 
 ### 44: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -643,9 +643,9 @@ Grade 3 and 3A require at least 1.5 years of approved hands-on experience at a p
 
 ### 50: NYSDEC Part 650 regulatory overlay (hard)
 
-A high school graduate seeks a New York Grade 3 certificate. Besides the 1.5 years of approved experience, what total operating experience is required?
+A high school graduate seeks a New York Grade 3 certificate. Including the 1.5 years of approved experience, what total operating experience is required?
 
-- **A.** One and one-half years total in the plant's daily operation
+- **A.** Three and one-half years total
 - **B.** Six years total
 - **C.** Three years total
 - **D.** Four and one-half years total
@@ -764,7 +764,7 @@ For New York Grade 3, 3A, 4, and 4A, how may an approved advanced degree be used
 
 - **A.** To raise the plant's classification score
 - **B.** To waive the ABC examination
-- **C.** To replace the laboratory proficiency requirement under typical loading conditions
+- **C.** To reduce the minimum point score of the qualifying plant
 - **D.** To substitute for part of the operating experience
 
 **Answer: D. To substitute for part of the operating experience**
@@ -841,7 +841,7 @@ Laboratory proficiency is required at Grade 2 and above; Grades 1 and 1A are exe
 How may a New York candidate satisfy the laboratory proficiency requirement?
 
 - **A.** Pass the NYWEA lab exam or complete an approved lab course
-- **B.** Pass the ABC certification exam at the next higher grade as part of the treatment process
+- **B.** Pass the laboratory section of the general ABC operator exam
 - **C.** Submit a high school or college chemistry transcript
 - **D.** Pay an additional laboratory proficiency fee to NYWEA
 
@@ -877,16 +877,16 @@ A management course is required at Grades 4 and 4A, in addition to the lower-gra
 
 ### 68: NYSDEC Part 650 regulatory overlay (medium)
 
-At which New York grades is the Supervision and Technical Operations course required?
+Which New York certification grades require training in supervision and technical operations?
 
-- **A.** Grades 2 and 2A exclusively
-- **B.** Grades 1A, 2A, 3A, and 4A
-- **C.** Grades 3 and 3A through 4 and 4A
-- **D.** Grades 1 and 1A exclusively for this kind of facility
+- **A.** Grades 2, 2A, 3 and 3A
+- **B.** Grades 1A, 2A, 3A and 4A
+- **C.** Grades 3, 3A, 4 and 4A
+- **D.** Grades 1, 1A, 2 and 2A
 
-**Answer: C. Grades 3 and 3A through 4 and 4A**
+**Answer: C. Grades 3, 3A, 4 and 4A**
 
-The Supervision and Technical Operations course is required at Grades 3, 3A, 4, and 4A.
+Candidates for Grades 3, 3A, 4 and 4A can take the approved Supervision and Technical Operations course or complete approved supervision home study plus the 7.5-hour Technical Operations Module.
 
 ### 69: NYSDEC Part 650 regulatory overlay (medium)
 
@@ -1036,7 +1036,7 @@ If a certificate has been expired more than one year, the operator must also ret
 For a New York operator reinstating an expired certificate, how much of the training history is credited?
 
 - **A.** Only training from the past year
-- **B.** Only training completed before expiration at the treatment facility
+- **B.** Only training from the last full certification cycle before expiry
 - **C.** All training ever completed
 - **D.** Only the most recent five years of training
 
@@ -1046,22 +1046,22 @@ For expired operators, only the most recent five years of training from the subm
 
 ### 81: NYSDEC Part 650 regulatory overlay (medium)
 
-What documentation must support each course claimed for New York renewal?
+What must a course completion certificate show to support a New York wastewater operator's renewal application?
 
-- **A.** A copy of the training course's printed advertising flyer
-- **B.** A dated photograph of the candidate attending the course
-- **C.** A letter from the candidate's direct plant supervisor
-- **D.** A completion certificate stating hours and signed by the instructor
+- **A.** Course title, registration date and the operator's grade
+- **B.** Training dates, course fee and the operator's signature
+- **C.** Contact hours, course location and the supervisor's signature
+- **D.** Training dates, contact hours and the instructor's signature
 
-**Answer: D. A completion certificate stating hours and signed by the instructor**
+**Answer: D. Training dates, contact hours and the instructor's signature**
 
-Each renewal course must be verified by a completion certificate that documents the contact hours and is signed by the instructor.
+The certificate must show when the training took place, how many contact hours the operator earned and the instructor's signature. Include it with the renewal application.
 
 ### 82: NYSDEC Part 650 regulatory overlay (hard)
 
 A New York plant adds advanced treatment and its classification score rises from 52 to 68. How should the chief operator respond to the staffing requirement?
 
-- **A.** Reduce the operator grade to match the new process in most treatment systems
+- **A.** Require a Grade 4 or 4A chief for any plant using advanced treatment
 - **B.** Ensure the chief operator holds at least Grade 3 or 3A
 - **C.** Keep the existing Grade 2 staffing unchanged
 - **D.** Apply for an exemption from certification
@@ -1090,7 +1090,7 @@ A candidate gained all experience at an industrial WWTP that holds a SPDES permi
 - **A.** It counts only if the plant is municipal
 - **B.** It counts only toward Grade 1
 - **C.** It may satisfy the operating experience requirement
-- **D.** It is disqualified because the plant is industrial over the course of a shift
+- **D.** It counts toward classroom training hours instead of operating experience
 
 **Answer: C. It may satisfy the operating experience requirement**
 
@@ -1101,7 +1101,7 @@ Experience at an industrial WWTP with a SPDES permit may satisfy the operating e
 What is the primary purpose of a bar screen at the headworks of a wastewater plant?
 
 - **A.** Remove large debris that could damage downstream equipment
-- **B.** Settle dense grit particles ahead of biological treatment in the operator's experience
+- **B.** Separate heavy mineral particles by slowing the incoming flow
 - **C.** Disinfect the incoming raw wastewater at the headworks
 - **D.** Remove dissolved organic matter carried in the flow
 
@@ -1116,7 +1116,7 @@ Which material is a grit chamber designed to remove from wastewater?
 - **A.** Floating grease and surface scum material
 - **B.** Dense inorganic particles such as sand and gravel
 - **C.** Fine biological floc and colloidal particles
-- **D.** Dissolved nutrients such as ammonia nitrogen during routine plant operation
+- **D.** Buoyant organic solids such as wood chips and seeds
 
 **Answer: B. Dense inorganic particles such as sand and gravel**
 
@@ -1142,7 +1142,7 @@ In a primary clarifier, what does the surface skimmer remove?
 - **A.** Dissolved ammonia
 - **B.** Suspended grit
 - **C.** Floating grease and scum
-- **D.** Settled primary sludge according to standard practice
+- **D.** Sludge on the tank floor
 
 **Answer: C. Floating grease and scum**
 
@@ -1191,7 +1191,7 @@ The spiral roll keeps lighter organic particles suspended while allowing denser 
 
 The water level upstream of a bar screen rises while flow and the downstream level stay steady. What is the most likely cause?
 
-- **A.** A downstream pump has increased the channel flow in the plant's daily operation
+- **A.** Cleaning has increased the open area between the bars
 - **B.** The downstream effluent weir is set too high
 - **C.** Grit has settled heavily in the upstream channel
 - **D.** Debris is blinding the screen and restricting flow
@@ -1204,7 +1204,7 @@ A rising differential across the screen at steady flow indicates the screen open
 
 Primary effluent suspended solids rise sharply when influent flow increases, with settleability unchanged. What explains the carryover?
 
-- **A.** A lower weir loading rate concentrates the settled solids under typical loading conditions
+- **A.** Faster inlet flow reduces weir loading and slows the settling of particles
 - **B.** Reduced inlet velocity creates excessive basin turbulence
 - **C.** A higher surface overflow rate lets particles escape capture
 - **D.** A thicker sludge blanket slows the particle settling
@@ -1257,7 +1257,7 @@ Sludge held too long turns septic and produces gas bubbles that attach to solids
 A primary clarifier shows grease passing a gap near the effluent weir while the skimmer still works. Which defect fits?
 
 - **A.** A leaking sludge line at the hopper
-- **B.** A worn scraper blade at the tank floor as part of the treatment process
+- **B.** A worn scraper blade on the clarifier floor
 - **C.** A cracked inlet flow gate
 - **D.** A gap in the scum baffle ahead of the weir
 
@@ -1296,7 +1296,7 @@ Primary removal of settleable organics lowers the BOD load carried to the biolog
 When a primary clarifier is removed from service and flow bypasses it into aeration, what is most likely to change?
 
 - **A.** More ammonia is removed in the flow before aeration
-- **B.** Less overall organic load reaches the aeration basin for this kind of facility
+- **B.** Less particulate BOD reaches aeration because the sludge hopper is bypassed
 - **C.** More settleable solids and particulate BOD reach aeration
 - **D.** Less grit reaches the downstream biological process
 
@@ -1308,7 +1308,7 @@ Bypassing primary clarification sends settleable organics that would normally be
 
 A plant increases primary coagulant feed and particulate BOD drops, but downstream denitrification worsens. What should be investigated?
 
-- **A.** Whether enhanced settling increased ammonia to the anoxic zone at the treatment facility
+- **A.** Whether enhanced settling stripped dissolved nitrate from the primary effluent
 - **B.** Whether lower turbidity increased nitrate in the recycle
 - **C.** Whether enhanced settling removed carbon needed for denitrification
 - **D.** Whether sludge production raised anoxic detention time
@@ -1400,7 +1400,7 @@ A grit washer removes lighter organics from captured grit; poor washing leaves m
 What is the main benefit of mechanically cleaned bar screens over manually cleaned screens at higher-flow plants?
 
 - **A.** Settling of grit within the screen channel
-- **B.** Removal of dissolved organics from the flow in most treatment systems
+- **B.** Finer screening at the same bar spacing and flow
 - **C.** More consistent debris removal with less labor
 - **D.** Disinfection of the screened wastewater
 
@@ -1426,7 +1426,7 @@ Washing removes organics and compaction reduces volume and moisture, lowering od
 During wet weather a horizontal grit chamber passes more grit downstream, with influent grit size unchanged. What is the likely cause?
 
 - **A.** Colder water temperature made the grit more buoyant
-- **B.** Lower channel velocity increased the grit transport rate over the course of a shift
+- **B.** Lower channel velocity kept the dense grit particles in suspension
 - **C.** Higher water depth floated the settled grit upward
 - **D.** Higher channel velocity carried grit past the settling zone
 
@@ -1441,7 +1441,7 @@ What is the purpose of pre-aeration ahead of primary treatment at some plants?
 - **A.** To thicken the primary sludge before digestion
 - **B.** To freshen wastewater and improve grit separation
 - **C.** To nitrify ammonia nitrogen before settling
-- **D.** To disinfect the influent flow at the headworks in the operator's experience
+- **D.** To disinfect the raw wastewater by bubbling air through it
 
 **Answer: B. To freshen wastewater and improve grit separation**
 
@@ -1467,7 +1467,7 @@ Two primary clarifiers share a common influent channel, yet one consistently sho
 - **A.** Whether the common channel is restricting flow
 - **B.** Whether influent strength increased for both
 - **C.** Whether that unit's sludge withdrawal rate is lower
-- **D.** Whether both units share a settleability change during routine plant operation
+- **D.** Whether a change in influent temperature affected both tanks equally
 
 **Answer: C. Whether that unit's sludge withdrawal rate is lower**
 
@@ -1477,7 +1477,7 @@ With flow verified equal, an unequal sludge withdrawal rate between the two unit
 
 Why does short detention in a primary clarifier reduce BOD and solids removal?
 
-- **A.** Dissolved oxygen in the clarifier basin increases according to standard practice
+- **A.** Shorter settling periods convert particulate BOD into dissolved BOD
 - **B.** The weir loading rate falls well below the design
 - **C.** The settled sludge blanket thickens excessively
 - **D.** Settleable particles have less time to reach the floor
@@ -1530,7 +1530,7 @@ Return activated sludge brings settled microorganisms back to the basin so they 
 What is the purpose of wasting activated sludge from the process?
 
 - **A.** To return settled biomass to the aeration basin
-- **B.** To reduce the raw wastewater influent flow rate sharply in the plant's daily operation
+- **B.** To lower the hydraulic load by diverting raw wastewater around aeration
 - **C.** To control the solids inventory by removing excess biomass
 - **D.** To increase solids storage within the clarifier
 
@@ -1545,7 +1545,7 @@ Why is air supplied to a conventional activated sludge aeration basin?
 - **A.** To provide oxygen and keep the floc in suspension
 - **B.** To settle biological solids within the basin
 - **C.** To disinfect the mixed liquor before settling
-- **D.** To thicken the return activated sludge stream under typical loading conditions
+- **D.** To concentrate the return sludge by floating the floc
 
 **Answer: A. To provide oxygen and keep the floc in suspension**
 
@@ -1556,7 +1556,7 @@ Aeration supplies oxygen for aerobic organisms and mixing to keep biological flo
 What is the role of the secondary clarifier following an aeration basin?
 
 - **A.** To add dissolved oxygen to the mixed liquor
-- **B.** To remove grit from the raw influent wastewater as part of the treatment process
+- **B.** To separate mineral grit from the incoming raw wastewater
 - **C.** To disinfect the final plant effluent stream
 - **D.** To separate biological floc from the treated water
 
@@ -1571,7 +1571,7 @@ What does mixed liquor suspended solids measure in an aeration basin?
 - **A.** The dissolved oxygen concentration in the mixed liquor
 - **B.** The concentration of suspended solids in the mixed liquor
 - **C.** The settled sludge volume measured after 30 minutes
-- **D.** The suspended solids concentration in the final effluent for this kind of facility
+- **D.** The concentration of volatile solids in the return sludge line
 
 **Answer: B. The concentration of suspended solids in the mixed liquor**
 
@@ -1582,7 +1582,7 @@ MLSS is the concentration of suspended solids, including biomass, in the aeratio
 What does a diffuser do in a diffused-air aeration system?
 
 - **A.** Draw settled sludge into the return sludge line
-- **B.** Move mixed liquor along to the secondary clarifier at the treatment facility
+- **B.** Compress incoming air to overcome the water depth in the basin
 - **C.** Measure the dissolved oxygen level in the basin
 - **D.** Release blower air as bubbles into the mixed liquor
 
@@ -1662,7 +1662,7 @@ During a storm, clarifier flow rises and effluent solids spike, but a settleomet
 - **A.** Filament growth slowed settling in the cylinder
 - **B.** A higher overflow rate carries solids toward the weirs
 - **C.** Poor floc compaction increased the settled volume
-- **D.** A lower return concentration reduced recirculation in most treatment systems
+- **D.** The higher flow lowered the hydraulic loading on the clarifier
 
 **Answer: B. A higher overflow rate carries solids toward the weirs**
 
@@ -1673,7 +1673,7 @@ Even normally settling sludge can carry over when peak flow raises the clarifier
 As wastewater cools, effluent ammonia rises while BOD removal stays good, with adequate DO and pH. What explains the trend?
 
 - **A.** Nitrifiers grow more slowly at lower temperatures
-- **B.** Carbon removal stops before nitrification slows over the course of a shift
+- **B.** Nitrifiers need less time to reproduce in colder water
 - **C.** Cold water volatilizes more ammonia
 - **D.** Denitrifiers convert nitrate back to ammonia
 
@@ -1766,7 +1766,7 @@ A return activated sludge pump delivers the same verified flow, but return solid
 - **A.** The volume returned per day increased
 - **B.** Fewer pounds of solids are returned each day
 - **C.** The volume returned per day decreased
-- **D.** More pounds of solids are returned each day in the operator's experience
+- **D.** The same mass of solids is returned each day
 
 **Answer: B. Fewer pounds of solids are returned each day**
 
@@ -1790,7 +1790,7 @@ Disagreement between two meters at the same location points first to an instrume
 On dewatering days, ammonia loading to aeration rises from returned centrate even though influent is steady. Which change best reduces the peak load?
 
 - **A.** Shift the return to peak influent loading
-- **B.** Increase return sludge flow during the release during routine plant operation
+- **B.** Increase the return sludge flow during each centrate discharge
 - **C.** Equalize the centrate return over a longer period
 - **D.** Combine the return into a shorter discharge
 
@@ -1817,7 +1817,7 @@ Increasing internal recycle in a pre-anoxic system raises nitrate delivery, but 
 
 - **A.** Recycled nitrate replaces oxygen for nitrification
 - **B.** Higher recycle lowers the biomass age
-- **C.** Higher recycle strips nitrogen gas and reverses removal according to standard practice
+- **C.** The additional oxygen makes bacteria use more nitrate for respiration
 - **D.** Recycled oxygen consumes carbon needed for denitrification
 
 **Answer: D. Recycled oxygen consumes carbon needed for denitrification**
@@ -1830,7 +1830,7 @@ What is the general effect of operating at a very low F/M ratio with long sludge
 
 - **A.** Rapid growth of young and dispersed biomass
 - **B.** Extended aeration conditions that can support nitrification
-- **C.** Loss of the nitrifying organisms from the basin in the plant's daily operation
+- **C.** Washout of slow-growing nitrifiers due to short solids retention
 - **D.** Removal of the need for routine sludge wasting
 
 **Answer: B. Extended aeration conditions that can support nitrification**
@@ -1841,7 +1841,7 @@ A low F/M and long sludge age characterize extended aeration, which supports slo
 
 Which control action most directly reduces the MLSS concentration in an activated sludge basin?
 
-- **A.** Increasing the return sludge rate under typical loading conditions
+- **A.** Increasing the return sludge pump rate
 - **B.** Decreasing the influent flow
 - **C.** Increasing the sludge wasting rate
 - **D.** Decreasing the aeration airflow
@@ -1881,7 +1881,7 @@ A longer sludge age helps retain slow-growing nitrifiers despite cold-weather sl
 What does a sudden drop in return activated sludge concentration suggest when flow is unchanged?
 
 - **A.** The influent BOD load has recently fallen off
-- **B.** The aeration basin MLSS level has increased sharply as part of the treatment process
+- **B.** The sludge blanket is compacting into a denser underflow
 - **C.** Solids are being lost or the clarifier blanket is thin
 - **D.** The sludge wasting rate has been reduced recently
 
@@ -1961,7 +1961,7 @@ A microscope check shows a shift from stalked ciliates to many flagellates after
 - **A.** More available food favoring organisms of younger sludge
 - **B.** Stronger compaction in the return sludge
 - **C.** Improved nitrification in mature sludge
-- **D.** Less available food favoring organisms of older sludge for this kind of facility
+- **D.** Less food per organism and a shift toward older, more stable sludge
 
 **Answer: A. More available food favoring organisms of younger sludge**
 
@@ -2025,7 +2025,7 @@ What does the biological slime layer on trickling filter media do during treatme
 
 - **A.** It strips dissolved gases from the applied wastewater
 - **B.** It screens coarse debris from the applied wastewater
-- **C.** It settles mineral grit out of the applied wastewater at the treatment facility
+- **C.** It filters out fine suspended solids by size exclusion alone
 - **D.** It uses biodegradable organic matter from the wastewater
 
 **Answer: D. It uses biodegradable organic matter from the wastewater**
@@ -2038,7 +2038,7 @@ What is the primary function of the rotary distributor on a trickling filter?
 
 - **A.** It pulls fresh air through the underdrains
 - **B.** It removes settled solids from the filter sump
-- **C.** It collects treated effluent beneath the media in most treatment systems
+- **C.** It collects treated water beneath the filter and conveys it to the sump
 - **D.** It spreads the applied wastewater across the media
 
 **Answer: D. It spreads the applied wastewater across the media**
@@ -2065,7 +2065,7 @@ What drives natural ventilation through a trickling filter?
 - **A.** A blower forcing air into the underdrains
 - **B.** A temperature difference between the air and the wastewater
 - **C.** The recirculation pump drawing in air
-- **D.** The rotary distributor pulling air downward over the course of a shift
+- **D.** The turning distributor arms acting as a fan above the media bed
 
 **Answer: B. A temperature difference between the air and the wastewater**
 
@@ -2075,7 +2075,7 @@ Natural draft ventilation is driven by temperature differences between ambient a
 
 In a rotating biological contactor, what are the disks designed to support?
 
-- **A.** Suspended floc settling within the basin in the operator's experience
+- **A.** A layer of settled sludge for thickening before digestion
 - **B.** A chlorine solution for disinfection
 - **C.** Attached biological growth that treats the wastewater
 - **D.** A granular media bed for filtration
@@ -2090,7 +2090,7 @@ As an RBC rotates, how do the organisms on the disks obtain oxygen?
 
 - **A.** By recirculated effluent carrying oxygen
 - **B.** By contact with air as the disks turn out of the wastewater
-- **C.** By diffusers releasing air below the disks during routine plant operation
+- **C.** By air passing from the center shaft through the solid disk material
 - **D.** By chemical oxygen added to the basin
 
 **Answer: B. By contact with air as the disks turn out of the wastewater**
@@ -2101,7 +2101,7 @@ As the disks rotate out of the wastewater, the attached film contacts air and ab
 
 What is the purpose of recirculation around a trickling filter?
 
-- **A.** To thicken the settled humus sludge according to standard practice
+- **A.** To concentrate the settled humus sludge before digestion
 - **B.** To disinfect the filter effluent
 - **C.** To remove grit from the influent
 - **D.** To maintain wetting and dilute strong influent
@@ -2117,7 +2117,7 @@ Why does a trickling filter include a following secondary clarifier?
 - **A.** To store recirculated wastewater
 - **B.** To remove grit before the filter
 - **C.** To settle sloughed biological solids from the effluent
-- **D.** To add oxygen to the filter effluent in the plant's daily operation
+- **D.** To replenish oxygen consumed by the organisms on the media
 
 **Answer: C. To settle sloughed biological solids from the effluent**
 
@@ -2180,7 +2180,7 @@ Fouled distributor orifices or worn bearings can slow the arms and produce uneve
 What is the general effect of increasing the recirculation ratio on a trickling filter?
 
 - **A.** It removes the need for a following clarifier
-- **B.** It stops all ventilation through the underdrains under typical loading conditions
+- **B.** It increases the fresh organic load entering the plant from the sewer
 - **C.** It lowers the hydraulic loading on the media
 - **D.** It raises the hydraulic loading and helps slough excess growth
 
@@ -2192,7 +2192,7 @@ Higher recirculation increases hydraulic loading, which helps wet the media even
 
 Which flow pattern describes a two-stage trickling filter system?
 
-- **A.** Wastewater bypasses the first and enters the second as part of the treatment process
+- **A.** Wastewater splits between two filters operating in parallel
 - **B.** Wastewater recycles only within a single filter
 - **C.** Wastewater passes through one filter and then a second
 - **D.** Wastewater splits equally and skips both filters
@@ -2218,7 +2218,7 @@ Biological reaction rates fall with temperature, so cold weather can reduce the 
 
 A filter fly population grows around a trickling filter in warm weather. Which control approach is most appropriate?
 
-- **A.** Shut off all ventilation to the media for this kind of facility
+- **A.** Increase sludge withdrawal from the downstream humus tank
 - **B.** Reduce the recirculation flow to zero
 - **C.** Stop the following clarifier scraper
 - **D.** Periodically flood or increase dosing to disrupt breeding
@@ -2260,7 +2260,7 @@ Why is a trickling filter often described as a fixed-film process?
 - **A.** The flow is held static during treatment
 - **B.** The media is replaced after every treatment cycle
 - **C.** The treatment organisms grow attached to the media
-- **D.** The treatment organisms float freely in the basin at the treatment facility
+- **D.** The treatment organisms stay suspended in a basin of constant volume
 
 **Answer: C. The treatment organisms grow attached to the media**
 
@@ -2283,7 +2283,7 @@ Plastic media typically provides greater surface area and void space per unit vo
 
 An RBC cover is installed over the disks. What is a common purpose of the cover?
 
-- **A.** To add chemical disinfectant to the disks in most treatment systems
+- **A.** To concentrate sunlight on the disks for algal photosynthesis
 - **B.** To replace the following clarifier
 - **C.** To increase the hydraulic loading rate
 - **D.** To protect the biofilm and control heat and odor loss
@@ -2294,16 +2294,16 @@ Covers protect the biological film from weather and sunlight and help manage hea
 
 ### 177: Fixed-film: trickling filters and RBCs (hard)
 
-A trickling filter's effluent BOD rises after the distributor arms were set to spin much faster. What is the likely effect on treatment?
+A trickling filter receives the same flow through the same number of distributor arms. If rotation speed doubles, how does the volume applied to a given area per pass change?
 
-- **A.** The clarifier stops receiving any flow
-- **B.** Shorter contact time may reduce organic removal
-- **C.** The media immediately clogs with growth
-- **D.** Longer contact time increases organic removal over the course of a shift
+- **A.** It falls to one-quarter of the original volume
+- **B.** It falls to half the original volume
+- **C.** It stays at the original volume
+- **D.** It rises to twice the original volume
 
-**Answer: B. Shorter contact time may reduce organic removal**
+**Answer: B. It falls to half the original volume**
 
-If the distributor spins too fast, wastewater contact time with the biofilm shortens, which can reduce organic removal.
+Twice as many passes share the same hourly flow. For example, 600 gallons per hour divided among 12 passes gives 50 gallons per pass. At 24 passes, each applies 25 gallons. The hourly hydraulic loading stays the same.
 
 ### 178: Fixed-film: trickling filters and RBCs (medium)
 
@@ -2320,16 +2320,16 @@ Organic loading for a trickling filter is expressed as mass of BOD applied per u
 
 ### 179: Fixed-film: trickling filters and RBCs (medium)
 
-Which parameter describes the hydraulic load applied to trickling filter media?
+Which measure describes the total hydraulic loading rate on a trickling filter?
 
-- **A.** Mass of solids per unit of weir length
-- **B.** Detention time per unit of recirculated flow
-- **C.** Flow applied per unit of media surface area per day
-- **D.** Mass of BOD applied per unit media volume
+- **A.** Daily flow divided by total biofilm surface area
+- **B.** Daily BOD load per unit of bed plan area
+- **C.** Daily flow applied per unit of bed plan area
+- **D.** Daily flow divided by the volume of media
 
-**Answer: C. Flow applied per unit of media surface area per day**
+**Answer: C. Daily flow applied per unit of bed plan area**
 
-Hydraulic loading for a trickling filter is the flow applied per unit of media surface area over time.
+Add the forward flow and recirculated flow, then divide by the horizontal area of the filter bed as seen from above. The surface area of the individual media pieces serves a different purpose.
 
 ### 180: Fixed-film: trickling filters and RBCs (medium)
 
@@ -2348,7 +2348,7 @@ When rotation stops, the biofilm no longer alternates between wastewater and air
 
 A fixed-film plant must improve nitrification in a later stage. Which condition most supports nitrifying growth there?
 
-- **A.** A higher organic load favoring heterotrophs in the operator's experience
+- **A.** A higher organic load to feed the ammonia oxidizers
 - **B.** A loss of dissolved oxygen in that stage
 - **C.** A shorter contact time on the media
 - **D.** A lower organic load so nitrifiers can compete
@@ -2390,7 +2390,7 @@ How does an aerated lagoon differ from a facultative lagoon?
 - **A.** It removes grit before the aeration step
 - **B.** It operates without any detention time
 - **C.** It uses mechanical aeration to supply oxygen
-- **D.** It relies only on algae for all its oxygen during routine plant operation
+- **D.** It relies on algal photosynthesis instead of powered aeration
 
 **Answer: C. It uses mechanical aeration to supply oxygen**
 
@@ -2401,7 +2401,7 @@ An aerated lagoon adds mechanical or diffused aeration to supply oxygen rather t
 Why do lagoon systems generally require long detention times?
 
 - **A.** The flow moves too fast through the cells
-- **B.** The inlet structures restrict all throughput according to standard practice
+- **B.** Mineral grit takes longer to settle than the time needed for BOD removal
 - **C.** The biological reactions proceed slowly at low concentrations
 - **D.** The algae consume the wastewater instantly
 
@@ -2454,7 +2454,7 @@ What operating change can help control odors in an overloaded facultative lagoon
 
 - **A.** Stopping all flow to the lagoon
 - **B.** Recirculating aerobic water to the inlet area
-- **C.** Lowering the water level to expose sludge in the plant's daily operation
+- **C.** Returning oxygen-poor bottom water to the inlet area
 - **D.** Removing the lagoon from the flow path
 
 **Answer: B. Recirculating aerobic water to the inlet area**
@@ -2492,7 +2492,7 @@ Operators often time discharges to avoid releasing water with high algal solids,
 A lagoon's water level drops faster than the measured discharge explains. What should the operator investigate first?
 
 - **A.** A sudden increase in inlet flow
-- **B.** An overactive surface aerator adding water under typical loading conditions
+- **B.** A discharge meter that reads higher than the actual outflow
 - **C.** Possible seepage or high evaporation losses
 - **D.** A blockage holding water in the cell
 
@@ -2519,7 +2519,7 @@ What is the purpose of a lagoon's freeboard?
 
 - **A.** To serve as the primary discharge point
 - **B.** To store settled sludge below the water
-- **C.** To increase the algae growth at the surface as part of the treatment process
+- **C.** To provide an extra layer of water for biological treatment
 - **D.** To allow for wave action and storm storage above the water
 
 **Answer: D. To allow for wave action and storm storage above the water**
@@ -2533,7 +2533,7 @@ Why does lagoon performance often decline during winter in cold climates?
 - **A.** Low temperature and ice cover slow biological activity
 - **B.** Ice cover adds oxygen to the lower layers
 - **C.** Winter inflows tend to drop toward zero
-- **D.** High temperature overstimulates the algae for this kind of facility
+- **D.** Cold water holds less dissolved oxygen than warm water
 
 **Answer: A. Low temperature and ice cover slow biological activity**
 
@@ -2546,7 +2546,7 @@ An operator sees large floating sludge mats rising in a lagoon. What is the most
 - **A.** Clear water rising above the sludge
 - **B.** Algae settling to the lagoon bottom
 - **C.** Bottom sludge gassing and floating to the surface
-- **D.** Grit floating up from the inlet zone at the treatment facility
+- **D.** A drop in gas production making settled sludge more buoyant
 
 **Answer: C. Bottom sludge gassing and floating to the surface**
 
@@ -2559,7 +2559,7 @@ What is a key advantage of lagoon systems for small communities?
 - **A.** High energy use with complex controls
 - **B.** Low operating complexity and energy demand
 - **C.** A need for continuous chemical dosing
-- **D.** A requirement for large operating staffs in most treatment systems
+- **D.** A small land footprint per unit of flow treated
 
 **Answer: B. Low operating complexity and energy demand**
 
@@ -2598,7 +2598,7 @@ An aerated lagoon's mechanical aerator fails during warm weather. What is the mo
 - **A.** Dissolved oxygen falls and odors can develop
 - **B.** The algae immediately disappear
 - **C.** The detention time drops to near zero
-- **D.** Dissolved oxygen rises from added mixing over the course of a shift
+- **D.** Oxygen demand falls as soon as mechanical mixing stops
 
 **Answer: A. Dissolved oxygen falls and odors can develop**
 
@@ -2610,7 +2610,7 @@ How does a complete-mix aerated lagoon generally differ from a partial-mix lagoo
 
 - **A.** It relies only on algae for mixing
 - **B.** It operates without any inlet flow
-- **C.** It removes the need for any detention in the operator's experience
+- **C.** It uses less mixing energy to let solids settle across the bottom
 - **D.** It keeps solids suspended with more aeration energy
 
 **Answer: D. It keeps solids suspended with more aeration energy**
@@ -2673,7 +2673,7 @@ Effective disinfection depends on maintaining a chlorine residual in contact wit
 
 What is the purpose of a chlorine contact basin's baffling?
 
-- **A.** To cool the effluent before discharge during routine plant operation
+- **A.** To distribute the flow along the shortest path to the outlet
 - **B.** To settle solids out of the effluent
 - **C.** To increase contact time and reduce short-circuiting
 - **D.** To add chlorine gas to the flow
@@ -2689,7 +2689,7 @@ Why do many plants dechlorinate effluent before discharge?
 - **A.** Chlorine residual can be toxic to aquatic life
 - **B.** Chlorine residual raises the effluent BOD
 - **C.** Chlorine residual adds suspended solids
-- **D.** Chlorine residual increases the effluent pH according to standard practice
+- **D.** Chlorine residual promotes regrowth of fecal bacteria
 
 **Answer: A. Chlorine residual can be toxic to aquatic life**
 
@@ -2712,7 +2712,7 @@ Sulfur compounds such as sodium bisulfite react with and neutralize chlorine res
 
 What does a combined chlorine residual indicate in wastewater?
 
-- **A.** Chlorine remains fully as free available chlorine in the plant's daily operation
+- **A.** Free chlorine is present as both hypochlorous acid and hypochlorite
 - **B.** Chlorine has largely left the water
 - **C.** Chlorine has reacted with ammonia to form chloramines
 - **D.** Chlorine has converted over into sulfate
@@ -2728,7 +2728,7 @@ An operator measures a high chlorine dose but a very low residual after contact.
 - **A.** A high chlorine demand is consuming the dose
 - **B.** The dechlorination step was skipped
 - **C.** The contact time has become far too long
-- **D.** The effluent has no organisms to disinfect under typical loading conditions
+- **D.** A drop in ammonia has reduced the demand for chlorine
 
 **Answer: A. A high chlorine demand is consuming the dose**
 
@@ -2739,7 +2739,7 @@ A low residual despite a high dose indicates a high chlorine demand from reactin
 A plant's effluent coliform counts rise even though the chlorine residual meets target. What should the operator check first?
 
 - **A.** A reduced influent flow to the plant
-- **B.** An increase in the effluent temperature as part of the treatment process
+- **B.** An increase in effective basin volume at the same flow rate
 - **C.** An overdose of dechlorination chemical
 - **D.** Short-circuiting or inadequate contact time in the basin
 
@@ -2806,7 +2806,7 @@ Why must UV lamp sleeves be kept clean?
 - **A.** Clean sleeves lower the UV transmission
 - **B.** Clean sleeves add a chemical residual
 - **C.** Fouling blocks UV light and lowers the delivered dose
-- **D.** Fouling increases the UV intensity reaching water for this kind of facility
+- **D.** Deposits concentrate the UV light and overdose nearby water
 
 **Answer: C. Fouling blocks UV light and lowers the delivered dose**
 
@@ -2871,7 +2871,7 @@ Why is maintaining a dechlorination dose matched to the chlorine residual import
 - **A.** Underdosing removes too much chlorine residual
 - **B.** Underdosing leaves toxic chlorine and overdosing wastes chemical
 - **C.** Overdosing increases the chlorine residual
-- **D.** Matching the dose raises the effluent BOD sharply at the treatment facility
+- **D.** Matching the dose keeps a protective chlorine residual in the stream
 
 **Answer: B. Underdosing leaves toxic chlorine and overdosing wastes chemical**
 
@@ -2907,7 +2907,7 @@ Rapid mixing at the application point spreads chlorine evenly so disinfection is
 
 After switching to chloramination, an operator finds disinfection slower than with free chlorine. What explains this?
 
-- **A.** Chloramines raise the effluent dissolved oxygen in most treatment systems
+- **A.** Chloramines break down more quickly than free chlorine
 - **B.** Chloramines act faster than free chlorine
 - **C.** Chloramines are weaker, slower-acting disinfectants
 - **D.** Chloramines remove the need for contact time
@@ -2933,7 +2933,7 @@ CT is the product of disinfectant residual concentration and contact time, a com
 
 A plant's contact basin has heavy solids accumulation on the floor. How can this affect disinfection?
 
-- **A.** It raises the chlorine residual on its own over the course of a shift
+- **A.** It lowers chlorine demand by storing solids in the basin
 - **B.** It reduces effective volume and contact time
 - **C.** It increases the contact time available
 - **D.** It removes the need for baffling
@@ -2949,7 +2949,7 @@ Why is residual monitoring important at a chlorination plant?
 - **A.** It determines the plant's flow limit
 - **B.** It measures the influent organic load
 - **C.** It confirms enough disinfectant is present for treatment
-- **D.** It sets the primary sludge pumping rate in the operator's experience
+- **D.** It gives a direct count of viable bacteria in the effluent
 
 **Answer: C. It confirms enough disinfectant is present for treatment**
 
@@ -3022,16 +3022,16 @@ Nitrifiers are aerobic organisms that oxidize ammonia using dissolved oxygen, so
 
 ### 233: Nutrient removal (medium)
 
-What carbon source does denitrification generally require?
+What carbon source do heterotrophic denitrifiers use in a conventional anoxic zone?
 
 - **A.** A biodegradable organic carbon source for the organisms
-- **B.** A supply of dissolved chlorine residual during routine plant operation
+- **B.** An inorganic carbon source such as dissolved bicarbonate
 - **C.** A source of added metal salt coagulant
 - **D.** A high concentration of mineral grit
 
 **Answer: A. A biodegradable organic carbon source for the organisms**
 
-Denitrifiers need a biodegradable carbon source, which may come from influent wastewater or a supplemental feed such as methanol.
+Heterotrophic denitrifiers need a biodegradable carbon source, which may come from influent wastewater or a supplemental feed such as methanol.
 
 ### 234: Nutrient removal (medium)
 
@@ -3039,7 +3039,7 @@ How does nitrification affect the alkalinity of mixed liquor?
 
 - **A.** It generates alkalinity and raises the pH
 - **B.** It has no effect on alkalinity or pH
-- **C.** It converts alkalinity directly to nitrate according to standard practice
+- **C.** It converts bicarbonate into nitrate as ammonia is oxidized
 - **D.** It consumes alkalinity and can lower the pH
 
 **Answer: D. It consumes alkalinity and can lower the pH**
@@ -3053,7 +3053,7 @@ How does denitrification affect alkalinity in the process?
 - **A.** It has no effect on alkalinity at all
 - **B.** It recovers part of the alkalinity consumed by nitrification
 - **C.** It converts alkalinity into ammonia nitrogen
-- **D.** It consumes more alkalinity than nitrification in the plant's daily operation
+- **D.** It consumes the same amount of alkalinity as the nitrification step
 
 **Answer: B. It recovers part of the alkalinity consumed by nitrification**
 
@@ -3079,7 +3079,7 @@ A plant meets ammonia limits but has high effluent nitrate. Which added step wou
 - **A.** A larger primary clarifier
 - **B.** An anoxic denitrification zone
 - **C.** A higher chlorine dose
-- **D.** An additional aeration basin under typical loading conditions
+- **D.** A second aerobic nitrification stage
 
 **Answer: B. An anoxic denitrification zone**
 
@@ -3105,7 +3105,7 @@ What is the goal of enhanced biological phosphorus removal?
 - **A.** To strip phosphorus as a gas from the basin
 - **B.** To precipitate phosphorus with metal salts
 - **C.** To have organisms take up phosphorus beyond their basic needs
-- **D.** To settle phosphorus-rich grit at the headworks as part of the treatment process
+- **D.** To convert dissolved phosphate into nitrate for biological removal
 
 **Answer: C. To have organisms take up phosphorus beyond their basic needs**
 
@@ -3113,16 +3113,16 @@ Enhanced biological phosphorus removal uses organisms that store phosphorus beyo
 
 ### 240: Nutrient removal (hard)
 
-What anaerobic-then-aerobic sequence supports enhanced biological phosphorus removal?
+Which sequence of zones supports conventional enhanced biological phosphorus removal?
 
-- **A.** A chlorination zone followed by aeration
-- **B.** An aerobic zone followed by an anoxic zone for this kind of facility
-- **C.** A disinfection zone followed by settling
+- **A.** An aerobic zone followed by disinfection
+- **B.** An aerobic zone followed by an anoxic zone
+- **C.** An anoxic zone followed by an anaerobic zone
 - **D.** An anaerobic zone followed by an aerobic zone
 
 **Answer: D. An anaerobic zone followed by an aerobic zone**
 
-Phosphorus-accumulating organisms are favored by an anaerobic contact zone followed by an aerobic zone, driving net phosphorus uptake.
+In the anaerobic zone, phosphorus-accumulating organisms store carbon and release phosphate. In the aerobic zone, they take up more phosphate than they released. Wasting the phosphorus-rich sludge removes phosphorus from the system.
 
 ### 241: Nutrient removal (medium)
 
@@ -3131,7 +3131,7 @@ Which chemical is commonly used for chemical phosphorus removal?
 - **A.** A disinfectant such as sodium hypochlorite
 - **B.** A metal salt such as ferric chloride or alum
 - **C.** A carbon source such as methanol
-- **D.** A sulfur compound such as sodium bisulfite at the treatment facility
+- **D.** A reducing agent such as sodium metabisulfite
 
 **Answer: B. A metal salt such as ferric chloride or alum**
 
@@ -3141,7 +3141,7 @@ Metal salts such as ferric chloride or aluminum sulfate (alum) precipitate phosp
 
 A plant doses alum for phosphorus removal and sees rising sludge production. What explains this?
 
-- **A.** The chemical lowers the solids handling load in most treatment systems
+- **A.** The alum supplies organic food for rapid biomass growth
 - **B.** The chemical dissolves existing solids
 - **C.** The chemical forms additional precipitate solids
 - **D.** The chemical adds dissolved oxygen
@@ -3170,7 +3170,7 @@ A pre-anoxic zone shows poor nitrate removal and measurable dissolved oxygen. Wh
 - **A.** Recycled dissolved oxygen is suppressing denitrification
 - **B.** The carbon source is far too abundant
 - **C.** The zone temperature is far too high
-- **D.** Too little nitrate is reaching the zone over the course of a shift
+- **D.** The recycle is supplying too little oxygen for nitrate reduction
 
 **Answer: A. Recycled dissolved oxygen is suppressing denitrification**
 
@@ -3182,7 +3182,7 @@ What is the role of a supplemental carbon feed such as methanol in denitrificati
 
 - **A.** To precipitate phosphorus from the flow
 - **B.** To disinfect the denitrified effluent
-- **C.** To add dissolved oxygen to the anoxic zone in the operator's experience
+- **C.** To supply oxygen for the conversion of nitrate to nitrogen gas
 - **D.** To provide carbon when influent carbon is insufficient
 
 **Answer: D. To provide carbon when influent carbon is insufficient**
@@ -3208,7 +3208,7 @@ A plant adds a post-anoxic zone but nitrate removal stays low without a carbon f
 
 - **A.** Little biodegradable carbon remains after the aerobic zone
 - **B.** The ammonia load has dropped to zero
-- **C.** The zone has excess dissolved oxygen added during routine plant operation
+- **C.** Denitrifiers need ammonia as their main source of organic carbon
 - **D.** Too much carbon remains after aeration
 
 **Answer: A. Little biodegradable carbon remains after the aerobic zone**
@@ -3222,7 +3222,7 @@ How does the sludge age requirement for nitrification compare with that for BOD 
 - **A.** Both need the same very short sludge age
 - **B.** Nitrification needs no biomass retention
 - **C.** Nitrification generally needs a longer sludge age
-- **D.** Nitrification needs a much shorter sludge age according to standard practice
+- **D.** Nitrification needs less time because nitrifiers grow faster
 
 **Answer: C. Nitrification generally needs a longer sludge age**
 
@@ -3246,7 +3246,7 @@ Phosphorus is often a limiting nutrient, and excess discharge can promote algae 
 An operator must raise alkalinity to support nitrification. Which addition is appropriate?
 
 - **A.** A chemical such as ferric chloride
-- **B.** A sulfur compound such as bisulfite in the plant's daily operation
+- **B.** A clarifying agent such as aluminum sulfate
 - **C.** A disinfectant such as hypochlorite
 - **D.** A chemical such as sodium bicarbonate
 
@@ -3259,7 +3259,7 @@ Adding a buffering chemical such as sodium bicarbonate restores alkalinity consu
 What is the purpose of sludge thickening?
 
 - **A.** To screen grit from the sludge stream
-- **B.** To disinfect the sludge before disposal under typical loading conditions
+- **B.** To stabilize organic solids by converting them into biogas
 - **C.** To increase solids concentration before further processing
 - **D.** To add water to dilute the sludge
 
@@ -3273,7 +3273,7 @@ How does a gravity thickener concentrate sludge?
 
 - **A.** By allowing solids to settle and compact under gravity
 - **B.** By spinning the sludge at high speed
-- **C.** By floating the solids to the surface as part of the treatment process
+- **C.** By lifting sludge flocs with fine bubbles of released air
 - **D.** By pressing the sludge between belts
 
 **Answer: A. By allowing solids to settle and compact under gravity**
@@ -3285,7 +3285,7 @@ A gravity thickener lets solids settle and compact at the bottom, drawing off cl
 How does dissolved air flotation thicken sludge?
 
 - **A.** By attaching fine air bubbles that float solids upward
-- **B.** By heating the sludge to drive off water for this kind of facility
+- **B.** By stripping water vapor from sludge with a stream of dry air
 - **C.** By filtering solids through fine media
 - **D.** By settling solids to the tank bottom
 
@@ -3299,7 +3299,7 @@ What is the main goal of anaerobic digestion?
 
 - **A.** To add oxygen to the sludge
 - **B.** To disinfect the plant effluent
-- **C.** To dilute the sludge with water at the treatment facility
+- **C.** To concentrate the solids by evaporating the water
 - **D.** To stabilize solids and reduce volatile content
 
 **Answer: D. To stabilize solids and reduce volatile content**
@@ -3324,7 +3324,7 @@ Anaerobic digestion produces biogas that is largely methane, which can be captur
 Why is temperature control important in anaerobic digestion?
 
 - **A.** Temperature has no effect on digestion
-- **B.** High temperature stops all biogas formation in most treatment systems
+- **B.** Steady heating prevents acid-forming bacteria from growing in the sludge
 - **C.** The methane-forming organisms are sensitive to temperature
 - **D.** Cold temperatures speed up digestion
 
@@ -3349,7 +3349,7 @@ Aerobic digestion uses supplied oxygen to stabilize solids, unlike the oxygen-fr
 
 What does volatile solids reduction measure in digestion?
 
-- **A.** The amount of grit removed from the sludge over the course of a shift
+- **A.** The percentage of water removed during thickening of the sludge
 - **B.** The mass of water added to the digester
 - **C.** The fraction of organic solids converted during digestion
 - **D.** The chlorine demand of the digested sludge
@@ -3365,7 +3365,7 @@ A digester's pH drops and gas production falls off. What condition does this com
 - **A.** An imbalance where acids accumulate faster than they convert
 - **B.** An excess of methane-forming activity
 - **C.** A shortage of organic feed solids
-- **D.** A surplus of alkalinity in the digester in the operator's experience
+- **D.** A buildup of bicarbonate that increases the buffering capacity
 
 **Answer: A. An imbalance where acids accumulate faster than they convert**
 
@@ -3377,7 +3377,7 @@ What is the usual first response to a digester with accumulating volatile acids 
 
 - **A.** Add acid to lower the pH further
 - **B.** Reduce feeding and consider adding alkalinity
-- **C.** Stop mixing and heating the digester during routine plant operation
+- **C.** Use the gas production rate as a direct measure of alkalinity
 - **D.** Sharply increase the feed rate
 
 **Answer: B. Reduce feeding and consider adding alkalinity**
@@ -3389,7 +3389,7 @@ Reducing the organic feed and restoring alkalinity helps methane formers catch u
 Why is digester mixing important?
 
 - **A.** It cools the digester contents rapidly
-- **B.** It adds oxygen to the anaerobic process according to standard practice
+- **B.** It supplies the dissolved oxygen needed by methane producers
 - **C.** It distributes feed and organisms for uniform digestion
 - **D.** It settles grit to the digester bottom
 
@@ -3401,7 +3401,7 @@ Mixing keeps feed, organisms, and heat uniformly distributed, preventing dead zo
 
 What is the purpose of sludge dewatering?
 
-- **A.** To thicken sludge by settling only in the plant's daily operation
+- **A.** To convert volatile matter into a stable mineral residue
 - **B.** To remove water and produce a handleable cake
 - **C.** To add water before disposal
 - **D.** To disinfect the biosolids fully
@@ -3415,7 +3415,7 @@ Dewatering removes much of the remaining water to produce a drier, more easily h
 How does a belt filter press dewater sludge?
 
 - **A.** By pressing sludge between moving belts to squeeze out water
-- **B.** By spinning sludge at high centrifugal force under typical loading conditions
+- **B.** By drawing water through a rotating filter drum under vacuum
 - **C.** By heating sludge to evaporate water
 - **D.** By settling sludge under gravity alone
 
@@ -3428,7 +3428,7 @@ A belt filter press squeezes conditioned sludge between two tensioned belts thro
 How does a centrifuge dewater sludge?
 
 - **A.** By filtering sludge through sand
-- **B.** By floating solids with air bubbles as part of the treatment process
+- **B.** By attaching air bubbles to float the solids to the surface
 - **C.** By pressing sludge between belts
 - **D.** By spinning sludge so solids separate from water
 
@@ -3441,7 +3441,7 @@ A centrifuge uses high-speed rotation so denser solids separate from the water a
 Why is polymer often added before mechanical dewatering?
 
 - **A.** It conditions the sludge so solids release water more readily
-- **B.** It disinfects the sludge during dewatering for this kind of facility
+- **B.** It breaks large flocs into fine particles that drain more easily
 - **C.** It dilutes the sludge before pressing
 - **D.** It adds grit to the sludge for structure
 
@@ -3453,7 +3453,7 @@ Polymer conditioning flocculates fine solids so they release water and dewater m
 
 What is the centrate or filtrate produced during dewatering?
 
-- **A.** The dried solids cake leaving the press at the treatment facility
+- **A.** The concentrated solids discharged for storage or further treatment
 - **B.** The grit removed at the headworks
 - **C.** The liquid removed from the sludge, often returned to the plant
 - **D.** The biogas captured from digestion
@@ -3480,7 +3480,7 @@ Centrate from digested biosolids can be rich in ammonia, adding an internal nitr
 A plant's dewatered cake becomes wetter after the polymer feed is interrupted. What is the most likely cause?
 
 - **A.** The centrate ammonia level dropped
-- **B.** The press belts moved far too slowly in most treatment systems
+- **B.** The loss of polymer caused larger flocs that trapped more water
 - **C.** The sludge became easier to dewater
 - **D.** Without conditioning, the solids release less water
 
@@ -3494,7 +3494,7 @@ What are Class A and Class B biosolids distinctions generally based on?
 
 - **A.** The color of the biosolids produced
 - **B.** The grit content of the biosolids
-- **C.** The temperature of the receiving water over the course of a shift
+- **C.** The percentage of volatile solids destroyed
 - **D.** The level of pathogen reduction achieved
 
 **Answer: D. The level of pathogen reduction achieved**
@@ -3508,7 +3508,7 @@ Why is digester gas handled with care for safety?
 - **A.** Methane is flammable and can form explosive mixtures
 - **B.** Methane is heavier than water
 - **C.** Methane adds oxygen to the digester
-- **D.** Methane raises the sludge pH sharply in the operator's experience
+- **D.** Methane forms a corrosive acid on contact with moisture
 
 **Answer: A. Methane is flammable and can form explosive mixtures**
 
@@ -3531,7 +3531,7 @@ Withdrawing thickened sludge faster lowers the blanket so solids stop carrying o
 
 Why is sludge age or detention time important in a digester?
 
-- **A.** Shorter times tend to improve stabilization during routine plant operation
+- **A.** Shorter retention favors the slowest growing methane producers
 - **B.** Longer times stop all biogas production
 - **C.** Solids need enough time for organisms to stabilize them
 - **D.** Detention time has no effect on digestion
@@ -3545,7 +3545,7 @@ Digestion needs adequate solids retention so the slow anaerobic organisms can br
 A thickener produces thinner sludge after the feed solids concentration drops. What explains the thinner product?
 
 - **A.** The withdrawal rate must have stopped
-- **B.** Dilute feed thickens to a higher concentration according to standard practice
+- **B.** Dilution raised the dry solids mass in each gallon of feed
 - **C.** Dilute feed yields a lower thickened concentration
 - **D.** The overflow solids must have increased
 
@@ -3558,7 +3558,7 @@ A more dilute feed gives the thickener less solids to concentrate, so the withdr
 Why are odor controls important around sludge handling areas?
 
 - **A.** Sludge processes can release nuisance and hazardous gases
-- **B.** Odor control raises the sludge solids content in the plant's daily operation
+- **B.** Odor scrubbers remove the need to monitor gas levels near tanks
 - **C.** Odor is unrelated to sludge processing
 - **D.** Sludge handling adds oxygen to the air
 
@@ -3568,16 +3568,16 @@ Thickening, digestion, and dewatering can release odorous and sometimes hazardou
 
 ### 275: Solids thickening, digestion and dewatering (medium)
 
-How does thickening sludge before digestion benefit the digester?
+A plant thickens sludge before digestion. If the daily dry solids mass stays the same, how does thickening affect the feed?
 
-- **A.** It removes all volatile solids first under typical loading conditions
-- **B.** It dilutes the digester contents
-- **C.** It adds oxygen to the digester
-- **D.** It reduces the volume and raises the solids fed
+- **A.** The same volume at a higher solids concentration
+- **B.** More volume at a higher solids concentration
+- **C.** Less volume at a lower solids concentration
+- **D.** Less volume at a higher solids concentration
 
-**Answer: D. It reduces the volume and raises the solids fed**
+**Answer: D. Less volume at a higher solids concentration**
 
-Thickening concentrates the feed, reducing the volume that must be heated and increasing effective digester capacity.
+Thickening removes water. The same dry solids mass occupies less sludge volume, so solids concentration rises and the digester has less water to heat.
 
 ### 276: Solids thickening, digestion and dewatering (hard)
 
@@ -3586,7 +3586,7 @@ An operator sees foaming and gas-production swings in an anaerobic digester. Whi
 - **A.** The effluent weir loading rate
 - **B.** Feed consistency and possible overloading
 - **C.** The grit chamber air supply
-- **D.** The chlorine residual in the digester as part of the treatment process
+- **D.** The polymer dose at the downstream dewatering press
 
 **Answer: B. Feed consistency and possible overloading**
 
@@ -3622,7 +3622,7 @@ A SPDES permit sets the effluent limits and monitoring a plant must meet to prot
 
 What does a discharge monitoring report summarize?
 
-- **A.** The plant's energy consumption for the month for this kind of facility
+- **A.** The plant's projected effluent quality at its design capacity
 - **B.** The plant's staffing and training records
 - **C.** The plant's capital project schedule
 - **D.** The plant's measured effluent results against permit limits
@@ -3633,22 +3633,22 @@ A discharge monitoring report compiles the sampling results that show whether ef
 
 ### 280: Monitoring, process control and SPDES (medium)
 
-What does a composite sample represent compared with a grab sample?
+An operator combines equal volumes of effluent collected at regular time intervals. What does the TSS concentration in this composite sample estimate?
 
-- **A.** An average of the flow over a period rather than one instant
-- **B.** A reading taken only during dry weather
-- **C.** A single instant rather than an average period at the treatment facility
-- **D.** A measurement of only the peak flow value
+- **A.** The time-weighted average TSS concentration
+- **B.** The TSS concentration at the final sampling time
+- **C.** The average effluent flow rate over the period
+- **D.** The highest TSS concentration during the period
 
-**Answer: A. An average of the flow over a period rather than one instant**
+**Answer: A. The time-weighted average TSS concentration**
 
-A composite sample blends portions collected over time to represent average conditions, unlike a grab sample taken at one instant.
+Each equal-volume sample represents an equal time interval. The blend estimates the average concentration over time. A grab sample represents conditions at one moment, and a flow meter measures the flow rate.
 
 ### 281: Monitoring, process control and SPDES (medium)
 
 When is a grab sample generally the appropriate choice?
 
-- **A.** For parameters that need a 24-hour average in most treatment systems
+- **A.** For a flow-weighted daily concentration during variable loading
 - **B.** For long-term trend reporting only
 - **C.** For parameters that change quickly or must be measured at once
 - **D.** For flow totals accumulated over a day
@@ -3687,7 +3687,7 @@ Mass load depends on flow and concentration, so a higher flow can push the load 
 
 Why do many permits require both daily maximum and monthly average limits?
 
-- **A.** To duplicate a single limit for redundancy over the course of a shift
+- **A.** To let the monthly average offset days above the daily maximum
 - **B.** To control short spikes and sustained performance together
 - **C.** To replace the need for flow monitoring
 - **D.** To measure only the plant's peak flow
@@ -3715,7 +3715,7 @@ An operator finds a composite sampler drew no aliquots overnight. How should the
 
 - **A.** As a reason to lower the permit limit
 - **B.** As potentially invalid, with the cause investigated
-- **C.** As the most accurate result of the week in the operator's experience
+- **C.** As evidence of zero pollutant loading during the missed interval
 - **D.** As a confirmed compliance value
 
 **Answer: B. As potentially invalid, with the cause investigated**
@@ -3726,7 +3726,7 @@ A sampler that failed to collect aliquots yields a questionable result, so the o
 
 Why is instrument calibration part of good process control?
 
-- **A.** Calibration raises the true process values during routine plant operation
+- **A.** Calibration compensates for a poorly placed sampling point
 - **B.** Calibration lowers the permit limits
 - **C.** Uncalibrated instruments can give misleading readings
 - **D.** Calibration replaces the need for sampling
@@ -3741,7 +3741,7 @@ What does trend analysis of process data help an operator do?
 
 - **A.** Eliminate routine laboratory testing
 - **B.** Set the plant's annual budget
-- **C.** Replace the need for any permit limits according to standard practice
+- **C.** Determine the exact cause of an upset from a single trend
 - **D.** Spot gradual changes before they become violations
 
 **Answer: D. Spot gradual changes before they become violations**
@@ -3765,7 +3765,7 @@ Nitrification consumes alkalinity, which can gradually lower pH, so declining al
 
 Why is representative sampling location important?
 
-- **A.** Location has no effect on the measured result in the plant's daily operation
+- **A.** The highest reading at any location best represents the daily mean
 - **B.** A poor location can bias results away from true conditions
 - **C.** Any location gives the same concentration
 - **D.** Location only matters for flow readings
@@ -3778,7 +3778,7 @@ Sampling where the stream is well mixed and representative avoids biased results
 
 What is the purpose of a plant's operations logbook or records?
 
-- **A.** To replace the discharge monitoring report under typical loading conditions
+- **A.** To serve as the formal discharge report submitted to the state
 - **B.** To set the SPDES effluent limits
 - **C.** To document operation, sampling, and maintenance over time
 - **D.** To certify operators for their grades
@@ -3793,7 +3793,7 @@ An effluent violation occurs after a process upset. What is generally expected o
 
 - **A.** To stop all monitoring until it clears
 - **B.** To lower the plant's permit limits
-- **C.** To ignore it if the next sample passes as part of the treatment process
+- **C.** To have the incident reclassified as a routine maintenance event
 - **D.** To report it as the permit requires and correct the cause
 
 **Answer: D. To report it as the permit requires and correct the cause**
@@ -3870,7 +3870,7 @@ Rising effluent solids with steady influent points first to the final clarifier,
 What is the value of mass balance calculations in process control?
 
 - **A.** They track where solids and loads go through the plant
-- **B.** They replace the need for flow measurement for this kind of facility
+- **B.** They determine sludge settleability from the influent mass load
 - **C.** They set the SPDES permit limits directly
 - **D.** They certify the plant's operators
 
@@ -3883,7 +3883,7 @@ Mass balances account for solids and loads entering, leaving, and accumulating, 
 Why should an operator understand the plant's permit limits in detail?
 
 - **A.** The limits determine the influent flow
-- **B.** The limits set the plant's staffing levels at the treatment facility
+- **B.** The limits prescribe specific equipment settings for each shift
 - **C.** Operating decisions must keep effluent within those limits
 - **D.** The limits replace the operations logbook
 
@@ -3897,7 +3897,7 @@ A composite sampler's intake line partially clogs and draws less volume on high-
 
 - **A.** It has no effect on the composite result
 - **B.** It only affects the recorded flow total
-- **C.** It tends to raise the reported concentration in most treatment systems
+- **C.** It can give the high-solids periods more weight in the composite
 - **D.** It can underrepresent high-solids periods in the composite
 
 **Answer: D. It can underrepresent high-solids periods in the composite**
@@ -3934,7 +3934,7 @@ A gradual rise in effluent ammonia suggests weakening nitrification, so the oper
 
 What is the main reason SPDES monitoring frequencies vary by parameter?
 
-- **A.** Monitoring frequency sets the permit limit over the course of a shift
+- **A.** The numeric value of the limit sets the sampling interval
 - **B.** Risk and variability differ among parameters
 - **C.** Frequency depends only on the plant budget
 - **D.** All parameters change at the same rate
@@ -3947,7 +3947,7 @@ Permits set monitoring frequency based on how variable and how significant each 
 
 What does the biochemical oxygen demand test measure?
 
-- **A.** The total dissolved solids in a sample in the operator's experience
+- **A.** The oxygen equivalent of material oxidized by a chemical reagent
 - **B.** The chlorine residual after contact
 - **C.** The pH of the wastewater sample
 - **D.** The oxygen used by organisms degrading organic matter
@@ -3962,7 +3962,7 @@ What does the total suspended solids test determine?
 
 - **A.** The mass of particles retained on a filter
 - **B.** The oxygen demand of the sample
-- **C.** The mass of dissolved salts in solution during routine plant operation
+- **C.** The mass of residue left by drying the filtrate
 - **D.** The chlorine demand of the effluent
 
 **Answer: A. The mass of particles retained on a filter**
@@ -3976,7 +3976,7 @@ Why is the standard BOD test incubated for five days?
 - **A.** Five days removes all suspended solids
 - **B.** It is the defined period for the standard BOD measurement
 - **C.** Five days disinfects the sample fully
-- **D.** Five days measures only dissolved oxygen according to standard practice
+- **D.** Five days allows complete oxidation of all biodegradable matter
 
 **Answer: B. It is the defined period for the standard BOD measurement**
 
@@ -3989,7 +3989,7 @@ What does dissolved oxygen in a sample indicate about aeration?
 - **A.** The chlorine residual in the effluent
 - **B.** The pH of the mixed liquor
 - **C.** Whether enough oxygen is present for aerobic treatment
-- **D.** The total suspended solids concentration in the plant's daily operation
+- **D.** The exact airflow rate delivered by the aeration blowers
 
 **Answer: C. Whether enough oxygen is present for aerobic treatment**
 
@@ -3999,8 +3999,8 @@ Dissolved oxygen shows how much oxygen is available to support aerobic organisms
 
 Why is proper sample handling important before a BOD test?
 
-- **A.** Handling has no effect on the BOD result under typical loading conditions
-- **B.** Warm storage lowers the BOD value
+- **A.** Storage time determines the dilution factor used in the test
+- **B.** Warm storage preserves the original BOD
 - **C.** Any container gives the same BOD result
 - **D.** Delays or poor storage can change the oxygen demand
 
@@ -4028,7 +4028,7 @@ What does the sludge volume index relate?
 - **A.** Chlorine dose to the contact time
 - **B.** Grit mass to the surface area
 - **C.** Settled sludge volume to the suspended solids mass
-- **D.** Influent flow to the effluent flow as part of the treatment process
+- **D.** Settled sludge volume to the total volume of the sample
 
 **Answer: C. Settled sludge volume to the suspended solids mass**
 
@@ -4039,7 +4039,7 @@ The sludge volume index relates the 30-minute settled volume to the MLSS concent
 Why must glassware be clean for laboratory analyses?
 
 - **A.** Glassware condition has no effect
-- **B.** Clean glassware removes the holding time for this kind of facility
+- **B.** Clean glassware corrects drift in the instrument zero
 - **C.** Dirty glassware raises the true value
 - **D.** Contamination can bias the measured results
 
@@ -4119,7 +4119,7 @@ What does the volatile suspended solids test estimate in mixed liquor?
 - **A.** The chlorine demand of the sample
 - **B.** The dissolved oxygen in the sample
 - **C.** The organic, largely biological fraction of the solids
-- **D.** The mineral grit fraction of the solids at the treatment facility
+- **D.** The inorganic solids left in the crucible after ignition
 
 **Answer: C. The organic, largely biological fraction of the solids**
 
@@ -4145,7 +4145,7 @@ Why is temperature control important in the BOD incubation?
 - **A.** The test is defined at a standard incubation temperature
 - **B.** Cooler incubation disinfects the sample
 - **C.** Temperature has no effect on the organisms
-- **D.** Warmer incubation tends to lower the result in most treatment systems
+- **D.** The temperature sets the sample dilution needed for the test
 
 **Answer: A. The test is defined at a standard incubation temperature**
 
@@ -4155,7 +4155,7 @@ The BOD test specifies a standard incubation temperature, because microbial acti
 
 What is the purpose of running a blank in a laboratory analysis?
 
-- **A.** To replace the calibration standards over the course of a shift
+- **A.** To check recovery of a known quantity of added analyte
 - **B.** To detect contamination or interference in the method
 - **C.** To raise the sample concentration
 - **D.** To measure the plant's flow
@@ -4181,7 +4181,7 @@ Strong wastewater can consume all available oxygen, so dilutions keep some oxyge
 
 An operator reports a chlorine residual measured an hour after sampling. Why could this be inaccurate?
 
-- **A.** Residual is stable for days after sampling in the operator's experience
+- **A.** The test would include chlorine already consumed by reactions
 - **B.** Residual holds steady once sampled
 - **C.** Delay raises the measured residual
 - **D.** Chlorine residual can change quickly after collection
@@ -4195,7 +4195,7 @@ Chlorine residual is unstable and can dissipate quickly, so it should be measure
 What does turbidity in a sample generally indicate?
 
 - **A.** The pH of the wastewater
-- **B.** The dissolved oxygen concentration during routine plant operation
+- **B.** The concentration of dissolved mineral salts in the water
 - **C.** The presence of suspended or colloidal particles
 - **D.** The chlorine demand of the water
 
@@ -4208,7 +4208,7 @@ Turbidity is a measure of cloudiness from suspended or colloidal particles that 
 Why are standards used when calibrating a laboratory instrument?
 
 - **A.** They provide known values to set the instrument's response
-- **B.** They raise the measured sample results according to standard practice
+- **B.** They adjust the chemical composition of the unknown sample
 - **C.** They replace the need for sampling
 - **D.** They set the plant's permit limits
 
@@ -4223,7 +4223,7 @@ A plant laboratory's results consistently read higher than a certified outside l
 - **A.** Review calibration and technique for a bias
 - **B.** Raise the plant's permit limits
 - **C.** Lower all reported values to match
-- **D.** Stop split sampling with the outside lab in the plant's daily operation
+- **D.** Compare the results with last year's seasonal average
 
 **Answer: A. Review calibration and technique for a bias**
 
@@ -4260,7 +4260,7 @@ Atmospheric testing and an entry permit with controls protect workers from hazar
 Which gas produced in sewers and wastewater is both toxic and can deaden the sense of smell?
 
 - **A.** Water vapor
-- **B.** Carbon dioxide under typical loading conditions
+- **B.** Nitrous oxide gas
 - **C.** Hydrogen sulfide
 - **D.** Nitrogen gas
 
@@ -4275,7 +4275,7 @@ Why is methane a hazard in digesters and wet wells?
 - **A.** It is heavier than water
 - **B.** It is a strong disinfectant
 - **C.** It is flammable and can form explosive mixtures
-- **D.** It raises the oxygen content as part of the treatment process
+- **D.** It reacts with water to produce hydrogen sulfide
 
 **Answer: C. It is flammable and can form explosive mixtures**
 
@@ -4285,7 +4285,7 @@ Methane is flammable and can create explosive mixtures with air, so ignition sou
 
 What is the purpose of lockout-tagout procedures?
 
-- **A.** To speed up equipment startup after repair for this kind of facility
+- **A.** To record how long each machine is out of service for repairs
 - **B.** To prevent equipment from energizing during maintenance
 - **C.** To replace confined-space testing
 - **D.** To increase the plant's flow capacity
@@ -4300,7 +4300,7 @@ Why should an operator use personal protective equipment when handling chlorine?
 
 - **A.** Chlorine exposure can injure the eyes and respiratory tract
 - **B.** Chlorine is harmless to skin and eyes
-- **C.** Protective equipment raises the chlorine dose at the treatment facility
+- **C.** Protective clothing prevents chlorine from losing its strength
 - **D.** Chlorine poses a hazard only in liquid form
 
 **Answer: A. Chlorine exposure can injure the eyes and respiratory tract**
@@ -4352,7 +4352,7 @@ A chlorine leak is suspected in an enclosed feed room. What is the appropriate f
 
 - **A.** Keep clear, warn others, and follow the emergency plan
 - **B.** Ignore it if the odor seems faint
-- **C.** Enter immediately to find the leak source in most treatment systems
+- **C.** Check the previous shift's chlorine usage records for discrepancies
 - **D.** Increase ventilation and remain inside
 
 **Answer: A. Keep clear, warn others, and follow the emergency plan**
@@ -4363,7 +4363,7 @@ The safe response is to stay clear, alert others, and follow the facility's chlo
 
 Why should slip, trip, and fall hazards receive attention at a plant?
 
-- **A.** They have no bearing on operator safety over the course of a shift
+- **A.** They mainly indicate a loss of hydraulic capacity in the tanks
 - **B.** They occur only during the night shift
 - **C.** Wet walkways and tanks create common injury risks
 - **D.** They affect only the laboratory area
@@ -4376,7 +4376,7 @@ Wet surfaces, open tanks, and changing elevations make slips, trips, and falls a
 
 What is the purpose of machine guards on pumps and belts?
 
-- **A.** To replace lockout-tagout procedures in the operator's experience
+- **A.** To maintain the correct tension on drive belts
 - **B.** To raise the pumping capacity
 - **C.** To increase the equipment's speed
 - **D.** To keep workers clear of moving parts
@@ -4391,7 +4391,7 @@ Why are gas detection instruments used for confined-space work?
 
 - **A.** To measure the wastewater flow rate
 - **B.** To measure oxygen and hazardous gases before and during entry
-- **C.** To replace the entry permit requirement during routine plant operation
+- **C.** To predict the time until the air supply in a respirator runs out
 - **D.** To increase the ventilation airflow
 
 **Answer: B. To measure oxygen and hazardous gases before and during entry**
@@ -4404,7 +4404,7 @@ Why should an operator avoid working alone in a hazardous area?
 
 - **A.** An attendant can summon help if something goes wrong
 - **B.** Working alone speeds up the task
-- **C.** One worker uses less protective equipment according to standard practice
+- **C.** A second worker reduces the required level of protection
 - **D.** Help is unnecessary in hazardous areas
 
 **Answer: A. An attendant can summon help if something goes wrong**
@@ -4442,7 +4442,7 @@ Wastewater contains pathogens, so hygiene practices and appropriate immunization
 A worker is overcome inside a wet well. What should a trained attendant do first?
 
 - **A.** Ventilate the space and then forget it
-- **B.** Enter immediately without any equipment in the plant's daily operation
+- **B.** Review the entry log to establish how long the worker has been inside
 - **C.** Call for help and use rescue procedures without entering unprotected
 - **D.** Wait quietly for the worker to recover
 
@@ -4468,7 +4468,7 @@ Chlorine cylinders are heavy and pressurized, so securing them prevents falls an
 What is the role of an emergency eyewash and shower station?
 
 - **A.** To flush chemicals from eyes and skin after exposure
-- **B.** To test the plant's effluent chlorine under typical loading conditions
+- **B.** To serve as a routine wash station for tools and sample bottles
 - **C.** To store chemical safety data sheets
 - **D.** To cool equipment after maintenance
 
@@ -4482,7 +4482,7 @@ Why should ignition sources be controlled around digesters?
 
 - **A.** Digester gas is flammable and can ignite
 - **B.** Digester gas prevents any combustion
-- **C.** Ignition sources lower the gas pressure as part of the treatment process
+- **C.** Sparks release chlorine from digester sludge
 - **D.** Digester gas is an inert, safe gas
 
 **Answer: A. Digester gas is flammable and can ignite**
@@ -4495,7 +4495,7 @@ A pump must be serviced on a live electrical circuit area. What is the correct s
 
 - **A.** Remove the machine guard for access
 - **B.** Service it quickly while energized
-- **C.** Increase the pump speed before service for this kind of facility
+- **C.** Record the pump's running hours in the service log
 - **D.** Apply lockout-tagout to isolate the energy
 
 **Answer: D. Apply lockout-tagout to isolate the energy**
@@ -4509,7 +4509,7 @@ Why is heat stress a concern for operators during summer maintenance?
 - **A.** Summer work needs no water breaks
 - **B.** Heavy work in hot conditions can cause heat illness
 - **C.** Heat stress affects only indoor tasks
-- **D.** Hot weather removes all plant hazards at the treatment facility
+- **D.** High humidity increases the cooling effect of sweat on the skin
 
 **Answer: B. Heavy work in hot conditions can cause heat illness**
 
@@ -4519,7 +4519,7 @@ Strenuous work in heat and protective gear can cause heat illness, so hydration,
 
 What does proper labeling of plant chemical containers accomplish?
 
-- **A.** It raises the chemical's concentration in most treatment systems
+- **A.** It certifies the chemical meets purity standards
 - **B.** It sets the chemical feed rate
 - **C.** It informs workers of contents and hazards
 - **D.** It replaces the safety data sheets
@@ -4894,7 +4894,7 @@ Subtract the effluent value from the influent value, divide by the influent valu
 
 ### 377: Activated sludge calculations (hard)
 
-Mixed liquor at 3,000 mg/L MLSS enters a clarifier with return sludge at 9,000 mg/L. Forward flow is 4.0 MGD. What return flow balances the clarifier solids at steady state?
+Mixed liquor at 3,000 mg/L MLSS enters a clarifier with return sludge at 9,000 mg/L. Forward flow is 4.0 MGD. At steady state, assume negligible wasting and effluent solids. What return sludge flow balances the clarifier solids?
 
 - **A.** 1.33 MGD
 - **B.** 2.00 MGD
@@ -5232,16 +5232,16 @@ Divide the basin volume by the forward flow and multiply by hours per day. Subst
 
 ### 403: Activated sludge calculations (hard)
 
-A return sludge concentration of 10,000 mg/L and MLSS of 2,500 mg/L give what required return ratio to balance solids at 4.0 MGD forward flow?
+At steady state, the return sludge concentration is 10,000 mg/L and MLSS is 2,500 mg/L. Assume negligible wasting and effluent solids. What return sludge flow is required as a percentage of forward flow?
 
-- **A.** 2.00 MGD
-- **B.** 0.67 MGD
-- **C.** 1.33 MGD
-- **D.** 1.00 MGD
+- **A.** 75.0 percent
+- **B.** 133.3 percent
+- **C.** 33.3 percent
+- **D.** 25.0 percent
 
-**Answer: C. 1.33 MGD**
+**Answer: C. 33.3 percent**
 
-Multiply forward flow by MLSS and divide by the difference between return and mixed liquor concentration. Substitute the stated values: 4.0 × 2500 ÷ (10000-2500) = 1.33 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Divide MLSS by the difference between the return sludge concentration and MLSS, then multiply by 100 to express the return ratio as a percentage. Substitute the stated values: 2500 ÷ (10000-2500) × 100 = 33.3 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 404: Fixed-film: trickling filters and RBCs calculations (medium)
 
@@ -5492,7 +5492,7 @@ Subtract the sludge depth from the total depth, multiply by area and gallons per
 
 ### 423: Lagoons and ponds calculations (hard)
 
-A lagoon has 285,000 gal of inflow and 260,000 gal of discharge in a day. Area is 240,000 sq ft, rainfall is 0.10 in, and evaporation is 0.22 in. What is the estimated seepage? Use 12 in/ft and 7.48 gal/cu ft.
+A lagoon has 285,000 gal of inflow and 260,000 gal of discharge in a day. Area is 240,000 sq ft, rainfall is 0.10 in, and evaporation is 0.22 in. Assume a constant water level and no other gains or losses. What is the estimated seepage? Use 12 in/ft and 7.48 gal/cu ft.
 
 - **A.** 42,952 gal/day
 - **B.** 25,000 gal/day

@@ -7,8 +7,10 @@ check all pass. 500 items (350 conceptual + 150 calculations), answer positions 
 
 ## Strategy
 
-New York wastewater operator certification uses the **ABC/WPI standardized exam** (PSI-delivered),
-so the technical content mirrors the `abc-wastewater-treatment` baseline (treatment processes,
+New York uses grade-specific ABC exams delivered by PSI. The NYWEA and NYSDEC evidence in
+`shared/usExamResearch.ts` leaves the exact exam format unconfirmed. NYWEA lists different
+exam resources for activated sludge grades 1A–4A and grades 1–4. This bank covers common
+technical topics from the `abc-wastewater-treatment` baseline (treatment processes,
 activated sludge, fixed-film, lagoons, disinfection, nutrient removal, solids handling, lab, process
 control, safety, and the matching calculation domains). Difficulty spans the NY Grade 1/1A → 4/4A
 range (easy fundamentals through hard, management/responsible-charge application items).
@@ -29,8 +31,7 @@ Plant Operator Certification Manual* (revised December 17, 2024), staged at
   3 hours, 70% passing, 90-day retake), reciprocity, exemptions, definitions, and 5-year
   renewal contact-hour rules (20/40/60/80 for grades 1/2/3/4 bands).
 
-One bank with ABC technical breadth across the grade tiers + the Part 650 overlay — not eight
-separate grade banks, per the NY ladder brief.
+This is one practice bank across the grade tiers. It does not establish a WPI class match for any grade.
 
 ## Module distribution (conceptual + calc)
 
@@ -45,18 +46,24 @@ Laboratory 34; Nutrient removal 32; Safety 25.
   (alongside the baseline `ABCNTK` and `EPACWA` codes), pointing to 6 NYCRR Part 650 / the NYWEA
   2024 manual. The "Monitoring, process control and NPDES" module name was localized to
   **"…and SPDES"** to match NY permit terminology.
-- **Distractor length balancing.** To satisfy the repository answer-cue guards (correct option
-  must not be the single longest in >35% of conceptual items, and no per-item long/short tell),
-  the longest distractor on 152 conceptual rows was extended with a short, neutral, domain-plausible
-  clause (e.g. "during routine plant operation", "under typical loading conditions"). These clauses
-  do not change which option is correct. 105 rows retain the correct answer as the naturally longest
-  option (30%, under the 0.35 cap). A human editorial pass may wish to replace the padded clauses
-  with more varied, item-specific distractor wording; flagged here as a deliberate, rules-driven
-  mechanical step rather than a content judgment.
+- **Distractor review.** The original build used recurring filler phrases on incorrect
+  choices. The targeted corrections and a second pass replaced these clues with
+  topic-specific alternatives. Each of the four answer positions occurs 125 times.
 - **Calculations** use US customary units and the standard 8.34 lb/(MG·mg/L) factor, 7.48 gal/cu ft,
   3,960 water-horsepower constant, etc.; every answer is recomputed deterministically by the builder.
-- No item was abandoned; no per-item content blocker was hit. State licensing specifics should be
-  re-verified against the current NYSDEC/NYWEA sources at review time.
+
+## Targeted corrections before review
+
+- Items 9, 13, 43, 68 and 81 clarify the minimum chief operator grade, exam identity,
+  exam payment, supervision training options and renewal documentation. See the certification
+  manual on pages 1, 6, 10 and 15 and the New York exam sources in `shared/usExamResearch.ts`.
+- Items 179, 240, 275 and 280 clarify filter bed area, phosphorus removal, sludge concentration
+  and composite sampling. The trickling filter rotation question now tests how volume
+  per pass changes at constant flow. Other edits clarify total experience, lab proficiency,
+  heterotrophic denitrification and BOD sample handling.
+- Item 377 asks for return flow in MGD. Item 403 asks for the return ratio as a percentage
+  of forward flow. Both specify negligible losses. Item 423 assumes constant lagoon storage.
+- Recheck licensing details with NYSDEC and NYWEA before release. All items remain unreviewed.
 
 ## Provenance / guardrails
 
