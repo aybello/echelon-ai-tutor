@@ -2222,6 +2222,9 @@ function ProductCard({
             borderRadius: 20, padding: "2px 10px",
           whiteSpace: "nowrap",
           }}>{tr("One-time payment · 12 months access", "Paiement unique · 12 mois d’accès")}</span>
+          <p style={{ margin: "6px 0 0", fontSize: 12, color: "#64748B" }}>
+            {tr("Plus applicable tax, calculated at checkout.", "Taxes applicables en sus, calculées au paiement.")}
+          </p>
         </div>
       </div>
 

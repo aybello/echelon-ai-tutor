@@ -180,6 +180,7 @@ export const stripeRouter = router({
             price_data: {
               currency,
               unit_amount: unitAmount,
+              tax_behavior: "exclusive",
               product_data: {
                 name: product.name,
                 description: product.description,
@@ -188,6 +189,8 @@ export const stripeRouter = router({
             quantity: 1,
           },
         ],
+        // Stripe collects the address needed to calculate applicable tax.
+        automatic_tax: { enabled: true },
         customer_email: userEmail,
         client_reference_id: ctx.user?.id?.toString() ?? undefined,
         ...(input.locale === "fr" ? { locale: "fr-CA" as const } : {}),

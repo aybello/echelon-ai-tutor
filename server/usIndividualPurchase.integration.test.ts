@@ -139,8 +139,9 @@ describe("Individual passes on echelonpass.com", () => {
       const { params } = await checkout(product.key);
       expect(product.examTypes).toEqual([bankKeyToExamType(getCourseByKey(product.key)!.questionBankKey)]);
       expect(params.line_items[0]).toMatchObject({
-        quantity: 1, price_data: { currency: productCurrency(product), unit_amount: productUnitAmountCents(product) },
+        quantity: 1, price_data: { currency: productCurrency(product), unit_amount: productUnitAmountCents(product), tax_behavior: "exclusive" },
       });
+      expect(params.automatic_tax).toEqual({ enabled: true });
       expect(params.metadata).toMatchObject({ product_key: product.key, checkout_site: "US" });
       expect(params.success_url).toBe(origin + "/purchase-success?session_id={CHECKOUT_SESSION_ID}");
       const cancel = new URL(params.cancel_url);
@@ -221,6 +222,28 @@ describe("Individual passes on echelonpass.com", () => {
     vi.setSystemTime(expiry);
     expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([]);
     expect(await caller(buyer).verifySession(lookup)).toMatchObject({ purchaseCurrent: false, unlockedExamTypes: [] });
+  });
+
+  it.each([
+    { site: SITE_ORIGINS.CA, key: "wpi-class1-water", subtotal: 14900, discount: 0, tax: 1937, total: 16837 },
+    { site: SITE_ORIGINS.CA, key: "wpi-class1-water", subtotal: 14900, discount: 1490, tax: 1743, total: 15153 },
+    { site: SITE_ORIGINS.US, key: "us-class1-water", subtotal: 12900, discount: 0, tax: 1677, total: 14577 },
+    { site: SITE_ORIGINS.US, key: "us-class1-water", subtotal: 12900, discount: 12900, tax: 0, total: 0 },
+  ])("records the actual tax-added or discounted total for $key on $site ($total cents)", async ({ site, key, subtotal, discount, tax, total }) => {
+    const { orders, receipts } = fixture();
+    const { session, params } = await checkout(key, site);
+    expect(params.automatic_tax).toEqual({ enabled: true });
+    const paid = { ...session, amount_subtotal: subtotal, amount_total: total,
+      automatic_tax: { enabled: true, status: "complete" },
+      total_details: { amount_discount: discount, amount_tax: tax, amount_shipping: 0 } };
+    expect(await deliver(paid)).toBe(200);
+    expect(await deliver(paid)).toBe(200);
+    expect(orders).toHaveLength(1);
+    expect(receipts).toHaveLength(1);
+    expect(orders[0]).toMatchObject({ productKey: key, amountCAD: total, status: "active" });
+    expect(receipts[0]).toMatchObject({ productKey: key, amountCAD: total, paymentCurrency: session.currency });
+    mocks.retrieve.mockResolvedValue(paid);
+    expect(await caller(buyer, site).verifySession({ sessionId: session.id })).toMatchObject({ purchaseCurrent: true, fulfillmentPending: false });
   });
 
   it("rejects orders below the live inventory threshold and orders with unavailable payment storage before Stripe", async () => {

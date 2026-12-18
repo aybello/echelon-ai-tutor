@@ -33,6 +33,7 @@ test("one new OIT question updates the course, Canada, catalogue, pricing and FA
   }
   await page.goto("/pricing?province=ON&product=oit");
   await expect(page.locator(".pricing-page")).toContainText("1,235 verified practice questions");
+  await expect(page.locator(".pricing-page")).toContainText("Plus applicable tax, calculated at checkout.");
   await page.goto("/faq");
   const main = page.locator(".public-redesign-faq");
   await expect(main).toContainText("66,899 practice questions");
@@ -48,6 +49,9 @@ test("mobile French totals count a changed US bank once", async ({ page, baseURL
   await expect(banner).toContainText("66 900 questions de pratique");
   await expect(banner).toContainText("36 956 pour le Canada · 29 944 pour les États-Unis");
   await expect(page.locator(".course-finder-result")).toContainText("1 234 questions de pratique");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto("/pricing?province=ON&product=oit");
+  await expect(page.locator(".pricing-page")).toContainText("Taxes applicables en sus, calculées au paiement.");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto("/faq");
   await expect(page.locator(".public-redesign-faq")).toContainText("66 900 questions de pratique");

@@ -34,6 +34,22 @@ beforeEach(() => {
 });
 
 describe("individual checkout funnel cancellation", () => {
+  it("adds automatic exclusive tax to every individual catalogue pass without changing its base price", async () => {
+    for (const product of ALL_PRODUCTS) {
+      await caller().createCheckoutSession({ productKey: product.key });
+      const params = mocks.create.mock.lastCall![0];
+      expect(params).toMatchObject({
+        automatic_tax: { enabled: true },
+        allow_promotion_codes: true,
+        line_items: [{ quantity: 1, price_data: {
+          currency: product.currency ?? "cad",
+          unit_amount: product.currency === "usd" ? product.priceUSD : product.priceCAD,
+          tax_behavior: "exclusive",
+        } }],
+      });
+    }
+  });
+
   it.each([
     { product: "class3-water", referrer: "https://echeloninstitute.ca/pricing?product=oit&province=ON", province: "ON" },
     { product: "wpi-class3-water", referrer: "https://echeloninstitute.ca/wpi-class3-water?province=AB", province: "AB" },
