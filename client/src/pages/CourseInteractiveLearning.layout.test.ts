@@ -28,7 +28,9 @@ beforeAll(async () => {
     plugins: [{ name: "isolated-layout", setup(builder) {
       builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", resolveDir: process.cwd(), contents: {
-        wouter: `import React from 'react'; export const useRoute=()=>[true,{courseKey:'oit'}]; export const useSearch=()=>''; export const Link=({children,...props})=>React.createElement('a',props,children);`,
+        wouter: `import React from 'react';
+          export const useLocation=()=>['/courses/oit/interactive',()=>{}];
+          export const useRoute=()=>[true,{courseKey:'oit'}]; export const useSearch=()=>''; export const Link=({children,...props})=>React.createElement('a',props,children);`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
         "@/lib/trpc": `import {useMutation,useQuery} from '@tanstack/react-query';
           import {getQueryKey} from '@trpc/react-query';

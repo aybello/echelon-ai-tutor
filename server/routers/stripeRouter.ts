@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { checkoutOrigin, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
@@ -10,23 +11,18 @@ import { stripe } from "../stripe/stripe";
 import { ALL_PRODUCTS, INDIVIDUAL_PRODUCTS, getAllUnlockedExamTypes, PRODUCT_STUDY_PATHS, productCurrency, productUnitAmountCents } from "../stripe/products";
 import {
   getAllSubscriptionExamTypes,
-  TEAM_BASE_PRICE,
-  TEAM_VOLUME_TIERS,
-  TEAM_STREAM_TIER_LABELS,
   type SubscriptionTier,
   type SubscriptionProvince,
-  type TeamStreamTier,
 } from "../stripe/subscriptionProducts";
 import {
-  getTeamVolumeTier,
   getTeamBasePriceCents,
   getTeamTotalPriceCents,
   teamRegionCurrency,
   teamBandsForRegion,
-  TEAM_STREAM_TIER_LABELS as SHARED_TIER_LABELS,
+  supportsTeamTerm,
 } from "../../shared/teamPricing";
 import { CATALOGUE_VERSION } from "../../shared/pricingCatalogue";
-import { getOrCreateTeamAnnualPrice } from "../stripe/teamGraduatedPrice";
+import { getOrCreateTeamPrice } from "../stripe/teamGraduatedPrice";
 import { getDb } from "../db";
 import { purchaseReadColumns, purchases, subscriptions } from "../../drizzle/schema";
 import { eq, and, gt, count, isNull } from "drizzle-orm";
@@ -624,7 +620,8 @@ export const stripeRouter = router({
    */
   createTeamCheckout: publicProcedure
     .input(z.object({
-      orgName: z.string().min(2).max(200),
+      orgName: z.string().trim().min(2).max(200),
+      termMonths: z.union([z.literal(6), z.literal(12)]).default(12),
       province: z.enum(["ontario", "western", "nova-scotia", "united-states"]),
       tier: z.enum(["stream-water", "stream-wastewater", "stream-water-dist", "stream-wastewater-coll", "all-access"]).default("all-access"),
       // Floor is 2 to allow US micro-teams; Canadian regions keep the 5-seat
@@ -658,69 +655,61 @@ export const stripeRouter = router({
       if (input.province !== "united-states" && input.seats < 5) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: "Annual Teams plans require 5 to 500 operator licences.",
+          message: "Teams subscriptions require 5 to 500 operator licences.",
         });
+      }
+      if (!supportsTeamTerm(input.province, input.tier, input.termMonths)) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Six-month subscriptions require All Streams in Canada." });
       }
       // Charge currency and volume bands follow the team region (USD + deeper
       // enterprise bands for US; CAD + national bands otherwise).
       const teamCurrency = teamRegionCurrency(input.province);
       // Graduated volume pricing: Stripe applies the band arithmetic itself
-      const priceId = await getOrCreateTeamAnnualPrice(
-        input.tier as TeamStreamTier,
-        getTeamBasePriceCents(input.province, input.tier as TeamStreamTier),
+      const priceId = await getOrCreateTeamPrice(
+        input.tier,
+        getTeamBasePriceCents(input.province, input.tier, input.termMonths),
         teamCurrency,
         teamBandsForRegion(input.province),
+        input.termMonths,
       );
 
       const expectedTotalCents = getTeamTotalPriceCents(
         input.province,
-        input.tier as TeamStreamTier,
+        input.tier,
         input.seats,
+        input.termMonths,
       );
 
+      const metadata = {
+        type: "org",
+        org_name: input.orgName,
+        manager_email: input.managerEmail,
+        subscription_tier: input.tier,
+        subscription_province: input.province,
+        term_months: String(input.termMonths),
+        seats: String(input.seats),
+        pricing_model: "graduated",
+        catalogue_version: CATALOGUE_VERSION,
+        analytics_identity_hash: input.analyticsContext ? hashAnalyticsAnonymousId(input.analyticsContext.visitorId) : "",
+        analytics_source: input.analyticsContext?.source ?? "unknown",
+        analytics_device: input.analyticsContext?.device ?? "unknown",
+        analytics_province: input.analyticsContext?.province ?? input.province,
+        analytics_surface: "teams",
+      };
+      const suffix = Array.from({ length: 8 }, () => String.fromCharCode(97 + randomInt(26))).join("");
       const session = await stripe.checkout.sessions.create({
-        payment_method_types: ["card"],
+        integration_identifier: `echelon_teams_${input.termMonths}m_${suffix}`,
         mode: "subscription",
         line_items: [{ price: priceId, quantity: input.seats }],
         customer_email: input.managerEmail,
         ...buildTeamSubscriptionBillingDocumentOptions(),
-        metadata: {
-          type: "org",
-          org_name: input.orgName,
-          manager_email: input.managerEmail,
-          subscription_tier: input.tier,
-          subscription_province: input.province,
-          seats: String(input.seats),
-          pricing_model: "graduated",
-          catalogue_version: CATALOGUE_VERSION,
-          expected_total_cents: String(expectedTotalCents),
-          analytics_identity_hash: input.analyticsContext ? hashAnalyticsAnonymousId(input.analyticsContext.visitorId) : "",
-          analytics_source: input.analyticsContext?.source ?? "unknown",
-          analytics_device: input.analyticsContext?.device ?? "unknown",
-          analytics_province: input.analyticsContext?.province ?? input.province,
-          analytics_surface: "teams",
-        },
-        subscription_data: {
-          metadata: {
-            type: "org",
-            org_name: input.orgName,
-            manager_email: input.managerEmail,
-            subscription_tier: input.tier,
-            subscription_province: input.province,
-            seats: String(input.seats),
-            pricing_model: "graduated",
-            catalogue_version: CATALOGUE_VERSION,
-            analytics_identity_hash: input.analyticsContext ? hashAnalyticsAnonymousId(input.analyticsContext.visitorId) : "",
-            analytics_source: input.analyticsContext?.source ?? "unknown",
-            analytics_device: input.analyticsContext?.device ?? "unknown",
-            analytics_province: input.analyticsContext?.province ?? input.province,
-            analytics_surface: "teams",
-          },
-        },
+        automatic_tax: { enabled: teamCurrency === "cad" },
+        metadata: { ...metadata, expected_total_cents: String(expectedTotalCents) },
+        subscription_data: { metadata },
         phone_number_collection: { enabled: true },
         allow_promotion_codes: true,
         success_url: `${appBaseUrl}/team?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${appBaseUrl}/teams`,
+        cancel_url: `${appBaseUrl}/teams?plan=${input.termMonths === 6 ? "six-month" : "annual"}&seats=${input.seats}&tier=${input.tier}&region=${input.province}`,
       });
 
       // The Stripe session is already created. Do not wait for telemetry before
@@ -729,7 +718,7 @@ export const stripeRouter = router({
       void trackEvent("checkout_started", {
         email: input.managerEmail,
         identityHash: input.analyticsContext ? hashAnalyticsAnonymousId(input.analyticsContext.visitorId) : null,
-        productKey: "teams-annual",
+        productKey: input.termMonths === 6 ? "teams-six-month" : "teams-annual",
         extra: {
           source: input.analyticsContext?.source ?? "unknown",
           device: input.analyticsContext?.device ?? "unknown",
@@ -737,6 +726,7 @@ export const stripeRouter = router({
           surface: "teams",
           seats: input.seats,
           tier: input.tier,
+          termMonths: input.termMonths,
         },
       });
 
@@ -762,17 +752,17 @@ export const stripeRouter = router({
 
       const org = await resolveManagedOrganization(ctx, { orgId: input.orgId, ownerOnly: true });
 
-      // Paid Flex reporting can admit a manager after the Annual term ends.
+      // Paid Flex reporting can admit a manager after the subscription term ends.
       // Match orgRouter's Annual write policy before any billing side effect.
       if (!org || !["active", "past_due"].includes(org.status) || !org.termEnd || org.termEnd <= new Date()) {
-        throw new TRPCError({ code: "FORBIDDEN", message: "The Annual contract term has ended or is inactive. Renew before changing Annual seats." });
+        throw new TRPCError({ code: "FORBIDDEN", message: "The team contract has ended or is inactive. Renew before changing seats." });
       }
 
       if (!org?.stripeSubscriptionId) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "This organization does not have a Stripe subscription. Please contact support." });
       }
 
-      // Prevent seat downsizing below annual licence usage (not just active count).
+      // Prevent seat downsizing below current-term licence usage (not just active count).
       // An org that used 20 licences but only has 5 active cannot downsize to 5.
       const { organizationTermUsage } = await import("../../drizzle/schema");
       const termStart = org.termStart ?? new Date(org.termEnd.getTime() - 365 * 24 * 60 * 60 * 1000);
@@ -790,7 +780,7 @@ export const stripeRouter = router({
       if (input.seats < licencesUsedThisTerm) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: `Cannot reduce seats to ${input.seats} — ${licencesUsedThisTerm} licence${licencesUsedThisTerm === 1 ? " has" : "s have"} already been used this term. Each licence is consumed for the full contract year.`,
+          message: `Cannot reduce seats to ${input.seats} — ${licencesUsedThisTerm} licence${licencesUsedThisTerm === 1 ? " has" : "s have"} already been used this term. Each licence is consumed for the full contract term.`,
         });
       }
 

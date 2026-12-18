@@ -41,6 +41,17 @@ beforeEach(() => {
 });
 
 describe("municipal public request through real router and persistence validation", () => {
+  it("keeps six-month and annual quote receipts distinct for the same crew", async () => {
+    const order = { ...input, seats: 10, termMonths: 6 as const };
+    const six = await caller.request(order);
+    expect(six).toMatchObject({ termMonths: 6, totalBeforeTaxCents: 325710, annualTotalBeforeTaxCents: null });
+    expect(await caller.request(order)).toEqual(six);
+    const annual = await caller.request({ ...order, termMonths: 12 });
+    expect(annual.receiptId).not.toBe(six.receiptId);
+    expect(annual.annualTotalBeforeTaxCents).toBe(543510);
+    await expect(caller.request({ ...order, tier: "stream-water" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    expect(rows.size).toBe(2);
+  });
   it("produces a persistence-compatible UUID and one durable receipt on retry", async () => {
     const first = await caller.request(input);
     expect(first.annualTotalBeforeTaxCents).toBe(274500);

@@ -1,15 +1,16 @@
-import new3 from "../../server/ceu/courses/ceu-supervisor-essentials.json" with { type: "json" };
-import new2 from "../../server/ceu/courses/ceu-water-distribution-overview.json" with { type: "json" };
-import new1 from "../../server/ceu/courses/ceu-basic-instrumentation.json" with { type: "json" };
-import new0 from "../../server/ceu/courses/ceu-chlorination-principles.json" with { type: "json" };
+import { ceuCourse } from "../../server/ceu/catalogue";
 import { CEU_COURSES } from "../../shared/ceuCourses";
 import { expect, test } from "./mediaFixture";
-import math from "../../server/ceu/courses/ceu-basic-math.json" with { type: "json" };
-import hydraulics from "../../server/ceu/courses/ceu-basic-hydraulics.json" with { type: "json" };
-import safety from "../../server/ceu/courses/ceu-basic-safety.json" with { type: "json" };
 import { ceuModuleSlides } from "../../shared/ceuSlides";
 
-for (const course of [math, hydraulics, safety, new0, new1, new2, new3]) {
+// The preview serves the current edition, including reviewed quick-check revisions.
+for (const key of [
+  "ceu-basic-math", "ceu-basic-hydraulics", "ceu-basic-safety",
+  "ceu-chlorination-principles", "ceu-basic-instrumentation",
+  "ceu-water-distribution-overview", "ceu-supervisor-essentials",
+]) {
+  const course = ceuCourse(key);
+  if (!course) throw new Error(`Missing preview course: ${key}`);
   test(`${course.key}: actual overview, every lesson slide, diagrams, images and sample quiz`, async ({ page }) => {
     test.setTimeout(120000);
     const errors: string[] = [];

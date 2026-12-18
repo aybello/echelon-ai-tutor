@@ -2002,8 +2002,8 @@ export default function Admin() {
                             <span style={{ color: "#94A3B8" }}> / {org.seatsTotal}</span>
                           </td>
                           <td style={{ padding: "12px 16px" }}>
-                            <span style={{ padding: "3px 8px", borderRadius: 100, background: org.billingType === "stripe" ? "rgba(99,102,241,0.12)" : "rgba(0,0,0,0.07)", color: org.billingType === "stripe" ? "#6366F1" : "#475569", fontSize: 10, fontWeight: 700 }}>
-                              {org.billingType === "stripe" ? "Stripe" : "Invoice"}
+                            <span style={{ padding: "3px 8px", borderRadius: 100, background: ["stripe", "stripe-6m"].includes(org.billingType) ? "rgba(99,102,241,0.12)" : "rgba(0,0,0,0.07)", color: org.billingType === "stripe" ? "#6366F1" : "#475569", fontSize: 10, fontWeight: 700 }}>
+                              {org.billingType === "stripe-6m" ? "Stripe · 6 months" : org.billingType === "stripe" ? "Stripe" : "Invoice"}
                             </span>
                           </td>
                           <td style={{ padding: "12px 16px", color: "#475569", fontSize: 12 }}>

@@ -16,6 +16,7 @@ import { getDb } from "./db";
 import {
   organizations,
   organizationMembers,
+  organizationTermUsage,
   subscriptions,
   stripeEventLog,
 } from "../drizzle/schema";
@@ -174,6 +175,7 @@ afterAll(async () => {
   if (!db) return;
   for (const orgId of createdOrgIds) {
     await db.delete(subscriptions).where(eq(subscriptions.orgId, orgId)).catch(() => {});
+    await db.delete(organizationTermUsage).where(eq(organizationTermUsage.orgId, orgId)).catch(() => {});
     await db.delete(organizationMembers).where(eq(organizationMembers.orgId, orgId)).catch(() => {});
     await db.delete(organizations).where(eq(organizations.id, orgId)).catch(() => {});
   }
@@ -185,6 +187,48 @@ afterAll(async () => {
 // ── Tests ─────────────────────────────────────────────────────────────────────
 
 describeWithDatabase("Stripe webhook integration", () => {
+
+  it("renews six-month All Streams once per operator using Stripe item dates", async () => {
+    const start = new Date("2027-01-01T00:00:00Z");
+    const renewal = new Date("2027-07-01T00:00:00Z");
+    const end = new Date("2028-01-01T00:00:00Z");
+    const first = makeInput("six", {
+      termMonths: 6, tier: "all-access", province: "ontario", seats: 10,
+      currentPeriodStart: start, currentPeriodEnd: renewal,
+    });
+    createdEventIds.push(first.stripeEventId);
+    const result = await provisionOrgFromWebhook(db!, first, makeDeps());
+    if (result.state !== "completed") throw new Error("Six-month provisioning failed");
+    const { orgId } = result;
+    createdOrgIds.push(orgId);
+    const readOrg = async () => (await db!.select().from(organizations).where(eq(organizations.id, orgId)))[0];
+    expect(await readOrg()).toMatchObject({ billingType: "stripe-6m", termStart: start, termEnd: renewal });
+    const email = runEmail("operator");
+    await db!.insert(organizationMembers).values({ orgId, email, role: "operator", status: "assigned", courseKey: "oit" });
+
+    const invoice = makeInvoiceInput(orgId, "six", {
+      termMonths: 6, amountPaid: 325710,
+      organization: { id: orgId, name: first.orgName, managerEmail: first.managerEmail, tier: first.tier, seatsTotal: 10, status: "active" },
+    });
+    createdEventIds.push(invoice.stripeEventId);
+    const invoiceDeps = makeInvoiceDeps({ retrieveSubscription: async () => ({
+      items: { data: [{ current_period_start: renewal.getTime() / 1000, current_period_end: end.getTime() / 1000 }] },
+    }) });
+    expect((await processOrgInvoice(db!, invoice, invoiceDeps)).state).toBe("completed");
+    expect(await readOrg()).toMatchObject({ termStart: renewal, termEnd: end });
+    expect(invoiceDeps.sendPaymentEmail).toHaveBeenCalledWith(expect.objectContaining({
+      periodEnd: end, tierLabel: expect.stringContaining("every 6 months"),
+    }));
+
+    for (const id of ["renewal", "update"]) {
+      const update = { ...first, stripeEventId: runEventId(id), eventType: "customer.subscription.updated" as const,
+        currentPeriodStart: renewal, currentPeriodEnd: end };
+      createdEventIds.push(update.stripeEventId);
+      expect((await provisionOrgFromWebhook(db!, update, makeDeps())).state).toBe("completed");
+    }
+    const usage = await db!.select().from(organizationTermUsage).where(eq(organizationTermUsage.orgId, orgId));
+    expect(usage).toEqual([expect.objectContaining({ memberEmail: email, termStart: renewal, termEnd: end })]);
+  });
 
   // 1. First org event creates one org and one manager
   it("1. First org event creates one org and one manager", async () => {

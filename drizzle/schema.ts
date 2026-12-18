@@ -1008,7 +1008,7 @@ export const organizations = mysqlTable("organizations", {
   stripeCustomerId: varchar("stripeCustomerId", { length: 128 }),
   termEnd: timestamp("termEnd").notNull(), // current period end from Stripe
   termStart: timestamp("termStart"), // current period start — null = backfill as termEnd minus 1 year
-  billingType: varchar("billingType", { length: 16 }).notNull().default("stripe"), // 'stripe' | 'invoice'
+  billingType: varchar("billingType", { length: 16 }).notNull().default("stripe"), // 'stripe' | 'stripe-6m' | 'invoice' | 'course-pass'
   status: varchar("status", { length: 32 }).notNull().default("active"), // 'active' | 'past_due' | 'cancelled'
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   /** Timestamp when the manager onboarding email was successfully delivered. Null = not yet sent. */

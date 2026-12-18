@@ -11,6 +11,7 @@ export interface OrganizationInvoiceConversionInput {
     tier: string;
     seatsTotal: number;
   };
+  termMonths?: 6 | 12;
   identityHash?: string | null;
   attribution: {
     source: string;
@@ -92,11 +93,12 @@ export async function recordOrganizationInvoiceConversion(
       orgId: input.org.id,
       emailHash: identities.emailHash,
       anonymousHash: identities.anonymousHash,
-      productKey: "teams-annual",
+      productKey: input.termMonths === 6 ? "teams-six-month" : "teams-annual",
       occurredAt,
     };
     const context = {
       subscriptionType: "organization",
+      ...(input.termMonths === 6 ? { termMonths: 6 } : {}),
       tier: input.org.tier,
       seats: input.org.seatsTotal,
       paymentStatus: "paid",
@@ -107,7 +109,7 @@ export async function recordOrganizationInvoiceConversion(
       {
         ...shared,
         eventName: "subscription_created",
-        productKey: "teams-all-access",
+        productKey: input.termMonths === 6 ? "teams-six-month" : "teams-all-access",
         metadata: JSON.stringify(context),
       },
       {

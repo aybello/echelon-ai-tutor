@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import { useLocation } from "wouter";
-import { Building2, CheckCircle2, Users, FileText, FlaskConical, CalendarClock, ArrowRight } from "lucide-react";
+import { CheckCircle2, Users, FileText, CalendarClock, ArrowRight, BookOpen, Check, LockKeyhole, ChevronDown, Layers3, RotateCw, ArrowDown } from "lucide-react";
 import {
   type TeamStreamTier,
   type CanadianTeamRegion,
@@ -33,9 +33,12 @@ import SiteNav from "@/components/SiteNav";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { FlexOrderBuilder } from "@/components/FlexOrderBuilder";
 import { MUNICIPAL_CALLBACK_NOTICE } from "@shared/municipalCallback";
+import TeamsWaterworks from "@/components/TeamsWaterworks";
 import TrustedOrganizations from "@/components/TrustedOrganizations";
 import { useT, tr, currentSiteLanguage } from "@/lib/siteLanguage";
 import { frLabel } from "@/lib/frenchLabels";
+
+type Plan = "annual" | "six-month" | "flex";
 
 const ANNUAL_TIERS: TeamStreamTier[] = [
   "stream-water",
@@ -56,7 +59,7 @@ function money(cents: number): string {
 const features = () => [
   tr("Released question banks, mock exams, flashcards, and AI Tutor access", "Banques de questions offertes, examens blancs, cartes mémoire et accès au tuteur IA"),
   tr("Manager dashboard for licence assignment and operator progress", "Tableau de bord du gestionnaire pour attribuer les licences et suivre les opérateurs"),
-  tr("Named-operator licensing with practical onboarding controls", "Licences nominatives et outils simples pour intégrer les opérateurs"),
+  tr("Invite operators by email and manage their access", "Invitez les opérateurs par courriel et gérez leur accès"),
   tr("Graduated volume pricing calculated before checkout", "Prix dégressifs selon le volume, calculés avant le paiement"),
 ];
 
@@ -68,6 +71,8 @@ const features = () => [
  */
 function readSavedTeamRegion(): CanadianTeamRegion {
   if (typeof window === "undefined") return "ontario";
+  const region = new URLSearchParams(window.location.search).get("region");
+  if (isCanadianTeamRegion(region)) return region;
   const jurisdiction = readCheckoutJurisdiction(window.location.search);
   if (jurisdiction === "NS") return "nova-scotia";
   if (jurisdiction && jurisdiction !== "ON") return "western";
@@ -78,11 +83,25 @@ export default function Teams() {
   const [location] = useLocation();
   const [flexCheckoutBusy, setFlexCheckoutBusy] = useState(false);
   const t = useT();
-  const [planType, setPlanType] = useState<"annual" | "flex">("annual");
+  const [initial] = useState<{ plan: Plan; seats: number; tier: TeamStreamTier }>(() => {
+    const query = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+    const plan = query.get("plan");
+    const count = Number(query.get("seats"));
+    const seats = Number.isInteger(count) && count >= 5 && count <= 500 ? count : 5;
+    const tier = ANNUAL_TIERS.find(option => option === query.get("tier")) ?? "all-access";
+    return { plan: plan === "six-month" || plan === "flex" ? plan : "annual", seats, tier };
+  });
+  const [planType, setPlanType] = useState<Plan>(initial.plan);
   const [region, setRegion] = useState<CanadianTeamRegion>(() => readSavedTeamRegion());
-  const [tier, setTier] = useState<TeamStreamTier>("all-access");
-  const [seats, setSeats] = useState(5);
-  const [seatInput, setSeatInput] = useState("5");
+  const [annualTier, setAnnualTier] = useState<TeamStreamTier>(initial.tier);
+  const sixMonth = planType === "six-month";
+  const termMonths = sixMonth ? 6 : 12;
+  const tier = sixMonth ? "all-access" : annualTier;
+  const [seatInput, setSeatInput] = useState(String(initial.seats));
+  const count = Number(seatInput);
+  const validSeats = Number.isInteger(count) && count >= 5 && count <= 500;
+  const seats = validSeats ? count : 5;
+  const workspace = useRef<HTMLDivElement>(null);
   const [organizationName, setOrganizationName] = useState("");
   const [managerEmail, setManagerEmail] = useState("");
   // /teams?request=pilot or ?request=quote (linked from the homepage) opens that request form directly.
@@ -100,7 +119,7 @@ export default function Teams() {
   const [requestReceipt, setRequestReceipt] = useState<number | null>(null);
   const [confirmedBeforeTaxCents, setConfirmedBeforeTaxCents] = useState<number | null>(null);
   const activeRequestKey = useRef<string | null>(inquiryOpen ? requestKey : null);
-  const [quoteSnapshot, setQuoteSnapshot] = useState<{ organization: string; region: CanadianTeamRegion; tier: TeamStreamTier; seats: number } | null>(null);
+  const [quoteSnapshot, setQuoteSnapshot] = useState<{ organization: string; region: CanadianTeamRegion; tier: TeamStreamTier; seats: number; termMonths: 6 | 12 } | null>(null);
   const openInquiry = (kind: "quote" | "pilot") => {
     const key = crypto.randomUUID();
     activeRequestKey.current = key;
@@ -122,10 +141,10 @@ export default function Teams() {
     onSuccess: (data, variables) => {
       if (variables.requestKey !== activeRequestKey.current) return;
       setQuoteSnapshot(variables.kind === "quote" ? {
-        organization: variables.organization, region: variables.region, tier: variables.tier, seats: variables.seats,
+        organization: variables.organization, region: variables.region, tier: variables.tier, seats: variables.seats, termMonths: variables.termMonths ?? 12,
       } : null);
       setRequestReceipt(data.receiptId);
-      setConfirmedBeforeTaxCents(data.annualTotalBeforeTaxCents);
+      setConfirmedBeforeTaxCents(data.totalBeforeTaxCents ?? (variables.kind === "quote" && variables.termMonths !== 6 ? data.annualTotalBeforeTaxCents : null));
       setInquirySaved(true);
       toast.success(tr("Request #" + data.receiptId + " received for staff review.", "Demande no " + data.receiptId + " reçue pour examen par notre équipe."));
     },
@@ -148,7 +167,8 @@ export default function Teams() {
       preferredCallbackTime: callbackRequested ? preferredCallbackTime.trim() : "",
     };
     if (inquiryOpen === "quote") {
-      sendInquiry.mutate({ ...common, kind: "quote", tier, seats });
+      if (!validSeats) return;
+      sendInquiry.mutate({ ...common, kind: "quote", tier, seats, termMonths });
     } else {
       sendInquiry.mutate({ ...common, kind: "pilot" });
     }
@@ -159,32 +179,39 @@ export default function Teams() {
     onError: (error) => toast.error(error.message),
   });
 
-  const planSwitchDisabled = flexCheckoutBusy;
+  const planSwitchDisabled = flexCheckoutBusy || createTeamCheckout.isPending;
   const volumeTier = useMemo(() => getTeamVolumeTier(seats), [seats]);
-  const basePrice = getTeamBasePriceCents(region, tier);
-  const annualTotal = getTeamTotalPriceCents(region, tier, seats);
-  const averageSeatPrice = getTeamEffectiveSeatPriceCents(region, tier, seats);
-  const effectiveDiscount = getTeamEffectiveDiscountPct(region, tier, seats);
-  const savings = getTeamSavingsCents(region, tier, seats);
-
-  const commitSeats = () => {
-    const nextSeats = Number.parseInt(seatInput, 10);
-    if (!Number.isInteger(nextSeats) || nextSeats < 5 || nextSeats > 500) {
-      setSeatInput(String(seats));
-      toast.error(tr("Annual Teams plans require 5 to 500 operator licences.", "Les forfaits annuels Équipes exigent de 5 à 500 licences d'opérateur."));
-      return;
-    }
-    setSeats(nextSeats);
-    setSeatInput(String(nextSeats));
+  const basePrice = getTeamBasePriceCents(region, tier, termMonths);
+  const total = getTeamTotalPriceCents(region, tier, seats, termMonths);
+  const averageSeatPrice = getTeamEffectiveSeatPriceCents(region, tier, seats, termMonths);
+  const effectiveDiscount = getTeamEffectiveDiscountPct(region, tier, seats, termMonths);
+  const savings = getTeamSavingsCents(region, tier, seats, termMonths);
+  const annualSaving = 2 * getTeamTotalPriceCents(region, "all-access", seats, 6)
+    - getTeamTotalPriceCents(region, "all-access", seats, 12);
+  const scope = frLabel(getTeamStreamLabel(region, tier));
+  const cadence = sixMonth ? t("6 months", "6 mois") : t("12 months", "12 mois");
+  const renewal = sixMonth
+    ? t("Renews every 6 months until cancelled.", "Renouvellement tous les 6 mois jusqu’à l’annulation.")
+    : t("Renews yearly until cancelled.", "Renouvellement annuel jusqu’à l’annulation.");
+  const cad = (cents: number) => t(`CA${money(cents)}`, `${money(cents)} CA`);
+  const showOrder = (plan: Plan) => {
+    if (planSwitchDisabled) return;
+    setPlanType(plan);
+    requestAnimationFrame(() => {
+      workspace.current?.focus({ preventScroll: true });
+      workspace.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    });
   };
 
-  const startAnnualCheckout = () => {
-    if (!organizationName.trim()) return toast.error(tr("Enter your organization name.", "Entrez le nom de votre organisation."));
-    if (!managerEmail.trim() || !managerEmail.includes("@")) return toast.error(tr("Enter a valid manager email.", "Entrez un courriel de gestionnaire valide."));
+  const startCheckout = () => {
+    if (!validSeats || planSwitchDisabled || planType === "flex") return;
+    if (organizationName.trim().length < 2) return toast.error(tr("Enter your organization name.", "Entrez le nom de votre organisation."));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(managerEmail.trim())) return toast.error(tr("Enter a valid manager email.", "Entrez un courriel de gestionnaire valide."));
     createTeamCheckout.mutate({
       orgName: organizationName.trim(),
       province: region,
       tier,
+      termMonths,
       seats,
       managerEmail: managerEmail.trim().toLowerCase(),
       analyticsContext: {
@@ -198,69 +225,153 @@ export default function Teams() {
   return (
     <div className="teams-redesign teams-redesign--public min-h-screen bg-slate-50 text-gray-900">
       <SiteNav currentPath={location} />
-      <section className="teams-redesign__hero px-6 text-center">
-        <div className="mx-auto max-w-4xl">
-          <div className="teams-hero-eyebrow"><Building2 aria-hidden="true" className="h-4 w-4" />{t("Teams for utilities & municipalities", "Équipes pour services publics et municipalités")}</div>
-          <h1>{t("Train your crew. Track every operator.", "Formez votre équipe. Suivez chaque opérateur.")}</h1>
-          <p className="teams-hero-intro">{t("Flexible exam preparation for utilities and employers.", "Préparation aux examens flexible pour les services publics et les employeurs.")}</p>
-          <p className="teams-hero-assurance">{t("Named operator licences · Stripe checkout and paid invoice", "Licences nominatives · Paiement Stripe et facture acquittée")}</p>
+      <section className="teams-redesign__hero">
+        <div className="teams-hero-inner">
+          <div className="teams-hero-copy">
+            <div className="teams-hero-eyebrow">{t("Echelon for Teams", "Echelon pour les équipes")}</div>
+            <h1>{t("Train your crew. Track every operator.", "Formez votre équipe. Suivez chaque opérateur.").replace(". ", ".\n")}</h1>
+            <p className="teams-hero-intro">{t("Prepare water and wastewater operators for their exams. Assign courses, track progress and sign off on training hours in one place.", "Préparez les opérateurs de l’eau potable et des eaux usées aux examens. Attribuez des cours, suivez les progrès et validez les heures de formation.")}</p>
+            <div className="teams-hero-actions">
+              <a href="#team-plans">{t("Compare plans", "Comparer les forfaits")} <ArrowDown size={17} aria-hidden="true" /></a>
+              <button type="button" disabled={planSwitchDisabled} onClick={() => openInquiry("pilot")}>{t("Request 3-operator pilot", "Essai pour 3 opérateurs")} <ArrowRight size={16} aria-hidden="true" /></button>
+            </div>
+          </div>
+          <TeamsWaterworks />
         </div>
       </section>
-
       <TrustedOrganizations />
-
-      <main className="teams-redesign__content mx-auto max-w-6xl px-6 py-12">
-        <section className="teams-product-switch mx-auto mb-10">
+      <main className="teams-redesign__content" id="team-plans">
+        <section aria-labelledby="team-plans-title">
           <div className="teams-product-intro">
-            <h2>{t("Choose the right team product", "Choisissez la bonne formule d'équipe")}</h2>
-            <p>{t("Annual plans support ongoing workforce development. Flex is for a defined exam-prep cohort.", "Les forfaits annuels soutiennent la formation continue du personnel. Flex convient à un groupe précis qui prépare un examen.")}</p>
+            <h2 id="team-plans-title">{t("Choose a plan for your crew", "Choisissez un forfait pour votre équipe")}</h2>
+            <p>{t("Prices in CAD per operator, before tax.", "Prix en dollars canadiens par opérateur, avant taxes.")}</p>
           </div>
-          <div className="teams-plan-grid mt-6 grid gap-5 md:grid-cols-2">
-            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "annual"} onClick={() => setPlanType("annual")} className={`teams-plan-card ${planType === "annual" ? "teams-plan-card--active" : ""} text-left transition`}>
-              <span className="teams-plan-icon" aria-hidden="true"><Users /></span>
-              <span className="teams-plan-copy">
-                <span className="teams-plan-title">{t("Teams Annual", "Équipes Annuel")}</span>
-                <span className="teams-plan-description">{t("Year-round access for a named operator across one stream or all streams. Best for workforce training programs.", "Accès toute l'année pour un opérateur nommé, dans un volet ou dans tous les volets. Idéal pour les programmes de formation du personnel.")}</span>
-                <span className="teams-plan-price">{t(`Single stream: CA${formatTeamPriceCAD(getTeamBasePriceCents(region, "stream-water"))} · All streams: CA${formatTeamPriceCAD(getTeamBasePriceCents(region, "all-access"))}. Both are per operator per year, with a 5-seat minimum.`, `Un volet : ${money(getTeamBasePriceCents(region, "stream-water"))} CA · Tous les volets : ${money(getTeamBasePriceCents(region, "all-access"))} CA. Par opérateur par année, avec un minimum de 5 licences.`)}</span>
-                <span className="teams-plan-action">{t("Explore annual", "Voir l'annuel")} <ArrowRight aria-hidden="true" /></span>
-              </span>
+          <div className="teams-plan-grid">
+            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "flex"} onClick={() => showOrder("flex")} className="teams-plan-card">
+              <span className="teams-plan-title"><BookOpen aria-hidden="true" />{t("Teams Flex", "Équipes Flex")}</span>
+              <span className="teams-plan-price">{t("From", "Dès")} <strong>{cad(TEAM_FLEX_FROM_CENTS)}</strong> {t("/ course", "/ cours")}</span>
+              <span className="teams-plan-description">{t("Each operator gets 6 months of access to one course. Combine courses in one order.", "Chaque opérateur a accès à un cours pendant 6 mois. Regroupez plusieurs cours dans une même commande.")}</span>
+              <span className="teams-plan-detail">{t("Ontario OIT · 1+ operators · Other prices vary", "OIT en Ontario · Dès 1 opérateur · Tarif variable")}</span>
+              <span className="teams-plan-renewal">{t("Pay once · 6 months from activation", "Paiement unique · 6 mois dès l’activation")}</span>
+              <span className="teams-plan-action">{t("Explore Flex", "Voir Flex")} <ArrowRight aria-hidden="true" /></span>
             </button>
-            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "flex"} onClick={() => setPlanType("flex")} className={`teams-plan-card ${planType === "flex" ? "teams-plan-card--active" : ""} text-left transition`}>
-              <span className="teams-plan-icon" aria-hidden="true"><CalendarClock /></span>
-              <span className="teams-plan-copy">
-                <span className="teams-plan-title">{t("Teams Flex", "Équipes Flex")}</span>
-                <span className="teams-plan-description">{t("Each operator gets 6 months of access to one course. Combine courses in one order.", "Chaque opérateur a accès à un cours pendant 6 mois. Regroupez plusieurs cours dans une même commande.")}</span>
-                <span className="teams-plan-price">{t(`Ontario OIT · CA${money(TEAM_FLEX_FROM_CENTS)} per operator for 6 months. Pay once. Prices vary by course and region.`, `OIT en Ontario · ${money(TEAM_FLEX_FROM_CENTS)} CA par opérateur pour 6 mois. Paiement unique. Les prix varient selon le cours et la région.`)}</span>
-                <span className="teams-plan-action">{t("Explore Flex", "Voir Flex")} <ArrowRight aria-hidden="true" /></span>
+            <button type="button" disabled={planSwitchDisabled} aria-pressed={sixMonth} onClick={() => showOrder("six-month")} className="teams-plan-card">
+              <span className="teams-plan-title"><CalendarClock aria-hidden="true" />{t("Teams 6-Month", "Équipes 6 mois")}</span>
+              <span className="teams-plan-price"><strong>{cad(getTeamBasePriceCents(region, "all-access", 6))}</strong> {t("/ 6 months", "/ 6 mois")}</span>
+              <span className="teams-plan-description">{t("Assign courses across all four streams to operators preparing for multiple exams.", "Donnez accès aux quatre volets. Attribuez plusieurs examens selon les objectifs de chaque opérateur.")}</span>
+              <span className="teams-plan-detail">{t("All Streams · 5+ operators", "Tous les volets · 5 opérateurs ou plus")}</span>
+              <span className="teams-plan-renewal">{t("Renews every 6 months until cancelled", "Renouvellement tous les 6 mois jusqu’à l’annulation")}</span>
+              <span className="teams-plan-action">{t("Explore 6 months", "Voir le forfait de 6 mois")} <ArrowRight aria-hidden="true" /></span>
+            </button>
+            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "annual"} onClick={() => showOrder("annual")} className="teams-plan-card">
+              <span className="teams-plan-title"><Layers3 aria-hidden="true" />{t("Teams Annual", "Équipes Annuel")}</span>
+              <span className="teams-plan-price teams-annual-prices">
+                <span>{t("Single stream", "Un volet")}<strong>{cad(getTeamBasePriceCents(region, "stream-water"))}</strong></span>
+                <span>{t("All Streams", "Tous les volets")}<strong>{cad(getTeamBasePriceCents(region, "all-access"))}</strong></span>
               </span>
+              <span className="teams-plan-description">{t("Choose one stream for the whole crew or cover all four for a full year.", "Choisissez un volet pour toute l’équipe ou les quatre pour l’année.")}</span>
+              <span className="teams-plan-detail">{t("12 months · 5+ operators", "12 mois · 5 opérateurs ou plus")}</span>
+              <span className="teams-plan-renewal">{t("Renews yearly until cancelled", "Renouvellement annuel jusqu’à l’annulation")}</span>
+              <span className="teams-plan-action">{t("Explore annual", "Voir l'annuel")} <ArrowRight aria-hidden="true" /></span>
             </button>
           </div>
         </section>
-
-        {planType === "flex" ? <section className="mx-auto max-w-2xl"><FlexOrderBuilder initialRegion={region} onCheckoutBusyChange={setFlexCheckoutBusy} /></section> : <section className="teams-annual-workspace grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="teams-config-panel rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/50">
-            <h2 className="text-xl font-bold text-slate-900">{t("Configure an annual plan", "Configurer un forfait annuel")}</h2>
-            <p className="mt-1 text-sm text-slate-600">{t("One annual licence is assigned to one named operator. Licences have a five-seat minimum and renew yearly until cancelled.", "Chaque licence annuelle est attribuée à un opérateur nommé. Le minimum est de cinq licences, renouvelées chaque année jusqu'à l'annulation.")}</p>
-            <div className="mt-6 space-y-5">
-              <div><Label htmlFor="annual-region">{t("Province or region", "Province ou région")}</Label><Select value={region} onValueChange={(value) => { if (isCanadianTeamRegion(value)) setRegion(value); }}><SelectTrigger id="annual-region" className="mt-2"><SelectValue /></SelectTrigger><SelectContent>{CANADIAN_TEAM_REGION_VALUES.map((teamRegion) => <SelectItem key={teamRegion} value={teamRegion}>{frLabel(TEAM_REGION_LABELS[teamRegion])}</SelectItem>)}</SelectContent></Select>{region === "nova-scotia" && <p className="mt-2 text-xs leading-relaxed text-slate-500">{t("Nova Scotia operators prepare with the shared WPI exam content. The province certifies Water Treatment and Wastewater Treatment Classes I to IV, and Water Distribution and Wastewater Collection Classes I to III.", "Les opérateurs de la Nouvelle-Écosse se préparent avec le contenu commun des examens WPI. La province certifie le traitement de l'eau potable et des eaux usées des classes I à IV, et la distribution de l'eau et la collecte des eaux usées des classes I à III.")}</p>}</div>
-              <div><span id="annual-access-scope-label" className="flex items-center gap-2 text-sm leading-none font-medium select-none">{t("Annual access scope", "Portée de l'accès annuel")}</span><div role="group" aria-labelledby="annual-access-scope-label" className="mt-2 grid gap-2 sm:grid-cols-2">{ANNUAL_TIERS.map((annualTier) => <button key={annualTier} type="button" aria-pressed={tier === annualTier} onClick={() => setTier(annualTier)} className={`teams-tier-option ${tier === annualTier ? "teams-tier-option--active" : ""} rounded-xl border p-3 text-left transition ${tier === annualTier ? "border-blue-700 bg-blue-50 ring-1 ring-blue-700" : "border-slate-200 hover:border-slate-300"}`}><div className="flex items-center justify-between gap-2"><span className="text-sm font-bold text-slate-900">{frLabel(getTeamStreamLabel(region, annualTier))}</span><span className="text-sm font-bold text-blue-700">{money(getTeamBasePriceCents(region, annualTier))}</span></div><p className="mt-1 text-xs leading-relaxed text-slate-500">{frLabel(getTeamStreamDescription(region, annualTier))}</p></button>)}</div></div>
-              <div><Label htmlFor="annual-operator-licences">{t("Annual operator licences", "Licences annuelles d'opérateur")}</Label><p id="annual-operator-licences-hint" className="mt-1 text-xs text-slate-500">{t("Graduated discounts apply only to licences in each volume band.", "Les rabais dégressifs s'appliquent seulement aux licences de chaque tranche de volume.")}</p><div className="mt-2 flex items-center gap-3"><Input id="annual-operator-licences" aria-describedby="annual-operator-licences-hint" type="number" min={5} max={500} value={seatInput} onChange={(event) => setSeatInput(event.target.value)} onBlur={commitSeats} onKeyDown={(event) => { if (event.key === "Enter") commitSeats(); }} className="w-28" /><span className="text-sm text-slate-500">{t("named operators", "opérateurs nommés")}</span></div><div role="group" aria-label={t("Preset licence quantities", "Quantités de licences suggérées")} className="mt-3 flex flex-wrap gap-2">{[5, 10, 25, 50, 100].map((count) => <button key={count} type="button" aria-pressed={seats === count} onClick={() => { setSeats(count); setSeatInput(String(count)); }} className={`teams-seat-chip ${seats === count ? "teams-seat-chip--active" : ""} rounded-full border px-3 py-1 text-xs font-semibold ${seats === count ? "border-blue-900 bg-blue-900 text-white" : "border-slate-200 text-slate-600 hover:border-blue-300"}`}>{count}</button>)}</div></div>
-              <div className="teams-price-summary rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-blue-50 p-5"><div className="flex justify-between gap-5"><span className="text-sm text-slate-600">{t("Average per operator / year", "Moyenne par opérateur par année")}</span><span className="text-xl font-bold text-blue-700">{money(averageSeatPrice)}</span></div><div className="mt-3 flex justify-between gap-5 border-t border-blue-100 pt-3"><span className="text-sm font-medium text-slate-700">{t(`Total before tax (${seats} licences)`, `Total avant taxes (${seats} licences)`)}</span><span className="text-xl font-bold text-slate-900">{money(annualTotal)}</span></div>{savings > 0 && <p className="mt-3 text-xs font-semibold text-blue-700">{t(`Blended discount: ${effectiveDiscount}% · you save ${money(savings)} against list price.`, `Rabais moyen : ${effectiveDiscount} % · vous économisez ${money(savings)} par rapport au prix courant.`)}</p>}</div>
-
-              <div className="flex flex-wrap gap-2">
-                <Button type="button" variant="outline" onClick={() => openInquiry("quote")}><FileText className="mr-2 h-4 w-4" /> Request official quote / PO</Button>
-                <Button type="button" variant="outline" onClick={() => openInquiry("pilot")}><FlaskConical className="mr-2 h-4 w-4" /> Request 3-operator pilot</Button>
+        <div className="teams-workspace" ref={workspace} tabIndex={-1} id="team-order">
+          {planType === "flex" ? <FlexOrderBuilder initialRegion={region} onCheckoutBusyChange={setFlexCheckoutBusy} /> : (
+            <section className="teams-config-panel">
+              <h2>{sixMonth ? t("Set up six-month access", "Configurer l’accès de six mois") : t("Configure an annual plan", "Configurer un forfait annuel")}</h2>
+              <p>{t("Each licence is for one named operator. Manager access is included.", "Chaque licence est attribuée à un opérateur nommé. L’accès du gestionnaire est inclus.")}</p>
+              <div className="teams-config-row">
+                <Label htmlFor="annual-region">{t("Province or region", "Province ou région")}</Label>
+                <Select value={region} disabled={planSwitchDisabled} onValueChange={value => { if (isCanadianTeamRegion(value)) setRegion(value); }}>
+                  <SelectTrigger id="annual-region"><SelectValue /></SelectTrigger>
+                  <SelectContent>{CANADIAN_TEAM_REGION_VALUES.map(r => <SelectItem key={r} value={r}>{frLabel(TEAM_REGION_LABELS[r])}</SelectItem>)}</SelectContent>
+                </Select>
+                {region === "nova-scotia" && <small>{t("Nova Scotia uses WPI exam content. Treatment covers Classes I to IV. Distribution and collection cover Classes I to III.", "La Nouvelle-Écosse utilise les examens WPI. Le traitement couvre les classes I à IV. La distribution et la collecte couvrent les classes I à III.")}</small>}
               </div>
-              <p className="text-xs text-slate-500">{t("Requests are manually reviewed. No automatic invoices or pilot entitlements are issued.", "Les demandes sont examinées par notre équipe. Aucune facture ni aucun accès d'essai n'est créé automatiquement.")}</p>
-              <div className="space-y-1"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t("Volume pricing", "Prix selon le volume")}</p>{TEAM_VOLUME_TIERS.map((band) => <div key={band.label} className={`flex justify-between rounded-lg px-3 py-2 text-sm ${band === volumeTier ? "bg-blue-50 font-semibold text-blue-950" : "text-slate-600"}`}><span>{frLabel(band.label)}{band.discountPct ? t(` · ${band.discountPct}% off those licences`, ` · ${band.discountPct} % de rabais sur ces licences`) : t(" · list price", " · prix courant")}</span><span>{money(Math.round(basePrice * (1 - band.discountPct / 100)))}{t("/yr", "/an")}</span></div>)}</div>
-              <div className="grid gap-4 sm:grid-cols-2"><div><Label htmlFor="annual-organization-name">{t("Organization name", "Nom de l'organisation")}</Label><Input id="annual-organization-name" value={organizationName} onChange={(event) => setOrganizationName(event.target.value)} placeholder={t("e.g. Utility name", "ex. nom du service public")} className="mt-2" /></div><div><Label htmlFor="annual-manager-email">{t("Manager email", "Courriel du gestionnaire")}</Label><Input id="annual-manager-email" type="email" value={managerEmail} onChange={(event) => setManagerEmail(event.target.value)} placeholder={t("e.g. operations manager email", "ex. courriel du gestionnaire des opérations")} className="mt-2" /></div></div>
-              <Button onClick={startAnnualCheckout} disabled={createTeamCheckout.isPending} className="teams-checkout-button h-12 w-full bg-gradient-to-r from-blue-900 to-blue-700 text-base font-bold text-white hover:opacity-95">{createTeamCheckout.isPending ? t("Opening secure checkout…", "Ouverture du paiement sécurisé…") : t(`Start ${seats}-seat ${getTeamStreamLabel(region, tier)} plan — ${money(annualTotal)}/year`, `Commencer le forfait ${frLabel(getTeamStreamLabel(region, tier))} pour ${seats} licences — ${money(annualTotal)}/an`)}</Button>
+              <div className="teams-config-row">
+                <span id="annual-access-scope-label">{t("Course access", "Accès aux cours")}</span>
+                {sixMonth ? <div className="teams-included">
+                  <strong><Check size={16} aria-hidden="true"/> {scope}</strong>
+                  <p>{ANNUAL_TIERS.slice(0,4).map(item => frLabel(getTeamStreamLabel(region,item))).join(" · ")}</p>
+                </div> : <>
+                  <div role="group" aria-labelledby="annual-access-scope-label" className="teams-scope">
+                    <button type="button" disabled={planSwitchDisabled} aria-pressed={tier === "all-access"} onClick={() => setAnnualTier("all-access")}>{t("All Streams","Tous les volets")} <strong>{money(getTeamBasePriceCents(region,"all-access"))}</strong></button>
+                    <button type="button" disabled={planSwitchDisabled} aria-pressed={tier !== "all-access"} onClick={() => { if (tier === "all-access") setAnnualTier("stream-water"); }}>{t("Single stream","Un volet")} <strong>{money(getTeamBasePriceCents(region,"stream-water"))}</strong></button>
+                  </div>
+                  {tier !== "all-access" && <Select disabled={planSwitchDisabled} value={tier} onValueChange={value => { const selected = ANNUAL_TIERS.find(tier => tier === value); if (selected) setAnnualTier(selected); }}>
+                    <SelectTrigger aria-label={t("Choose a stream", "Choisir un volet")}><SelectValue /></SelectTrigger>
+                    <SelectContent>{ANNUAL_TIERS.slice(0,4).map(option => <SelectItem key={option} value={option}>{frLabel(getTeamStreamLabel(region,option))}</SelectItem>)}</SelectContent>
+                  </Select>}
+                  <small>{frLabel(getTeamStreamDescription(region, tier))}</small>
+                </>}
+              </div>
+              <div className="teams-config-row">
+                <Label htmlFor="annual-operator-licences">{t("Number of operators", "Nombre d’opérateurs")}</Label>
+                <div className="teams-quantities">
+                  <Input id="annual-operator-licences" type="number" min={5} max={500} step={1} required disabled={planSwitchDisabled} aria-invalid={!validSeats} aria-describedby="licence-hint" value={seatInput} onChange={e=>setSeatInput(e.target.value)} />
+                  <div role="group" aria-label={t("Preset licence quantities", "Quantités de licences suggérées")}>
+                    {[5, 10, 25, 50, 100].map(n => <button key={n} type="button" disabled={planSwitchDisabled} aria-pressed={validSeats && seats === n} onClick={() => setSeatInput(String(n))}>{n}</button>)}
+                  </div>
+                </div>
+                <small role={validSeats ? undefined : "alert"} id="licence-hint">{t("Enter 5 to 500 operators. Volume discounts start with the 10th licence.", "Entrez de 5 à 500 opérateurs. Les rabais commencent à la 10ᵉ licence.")}</small>
+              </div>
+              <details className="teams-bands">
+                <summary>{t("Volume pricing", "Prix selon le volume")} <ChevronDown size={17} aria-hidden="true"/></summary>
+                <small>{t("Graduated discounts apply only to licences in each volume band.", "Les rabais dégressifs s’appliquent seulement aux licences de chaque tranche.")}</small>
+                {TEAM_VOLUME_TIERS.map(band => <div key={band.label} data-current={validSeats && band === volumeTier}>
+                  <span>{frLabel(band.label)} · {band.discountPct ? t(`${band.discountPct}% off`, `${band.discountPct} % de rabais`) : t("list price", "prix courant")}</span>
+                  <strong>{money(Math.round(basePrice * (1 - band.discountPct / 100)))}</strong>
+                </div>)}
+              </details>
+              <div className="teams-config-help">
+                <Button type="button" disabled={!validSeats || planSwitchDisabled} variant="outline" onClick={() => openInquiry("quote")}><FileText size={16} aria-hidden="true" />{t("Request official quote / PO", "Soumission officielle ou bon de commande")}</Button>
+                <p>{t("Our team reviews purchasing requests before issuing an invoice.", "Notre équipe examine chaque demande avant d’émettre une facture.")}</p>
+              </div>
+            </section>
+          )}
+          {planType !== "flex" ? <aside className="teams-invoice">
+            <h2>{t("Order summary", "Sommaire de la commande")}</h2>
+            <div className="teams-bill" aria-live="polite" aria-atomic="true">
+              <div><strong>{scope}</strong><span>{cadence}</span></div>
+              {validSeats ? <>
+                <div><span>{t(`${seats} operators × ${money(basePrice)}`, `${seats} opérateurs × ${money(basePrice)}`)}</span><span>{money(seats * basePrice)}</span></div>
+                {savings > 0 && <div className="teams-discount"><span>{t(`Blended discount: ${effectiveDiscount}%`, `Rabais moyen de ${effectiveDiscount} %`)}</span><span>−{money(savings)}</span></div>}
+                <div className="teams-bill-total"><span>{t("Total before tax", "Total avant taxes")}</span><strong>{cad(total)}</strong></div>
+                <small>{t(`${money(averageSeatPrice)} per operator on average`, `${money(averageSeatPrice)} par opérateur en moyenne`)}</small>
+              </> : <p>{t("Enter a valid operator count to see your total.", "Entrez un nombre valide pour voir le total.")}</p>}
             </div>
-          </div>
-          <aside className="space-y-5"><div className="teams-support-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 className="text-lg font-bold text-slate-900">{t("Annual plan includes", "Le forfait annuel comprend")}</h3><ul className="mt-4 space-y-3">{features().map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-600"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{feature}</li>)}</ul></div><div className="teams-support-card rounded-2xl border border-cyan-100 bg-cyan-50 p-6"><h3 className="text-base font-bold text-slate-900">{t("Need a specific exam only?", "Besoin d'un seul examen?")}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{t("With Teams Flex, each operator gets a 6-month pass for their chosen course. Retake Extensions are available once per activated Course Pass.", "Avec Équipes Flex, chaque opérateur reçoit un laissez-passer de 6 mois pour le cours de son choix. Une prolongation pour reprise est offerte une fois par laissez-passer activé.")}</p><Button variant="outline" disabled={planSwitchDisabled} onClick={() => setPlanType("flex")} className="mt-4 border-blue-600 text-blue-800 hover:bg-blue-100">{t("Build a Flex order", "Préparer une commande Flex")}</Button></div></aside>
-        </section>}
-        <div className="mt-10 text-center text-sm text-slate-600">{t("Training one operator? Flex Course Passes are available for a single operator with supervisor reporting. Annual plans have a five-seat minimum.", "Vous formez un seul opérateur? Les laissez-passer Flex sont offerts pour un seul opérateur, avec suivi par le superviseur. Les forfaits annuels exigent au moins cinq licences.")}</div>
-
+            <div className="teams-renewal"><RotateCw size={16} aria-hidden="true"/>{renewal}</div>
+            {validSeats && tier === "all-access" && <div className="teams-comparison">
+              {sixMonth ? <button type="button" disabled={planSwitchDisabled} onClick={() => {setAnnualTier("all-access"); setPlanType("annual");}}>
+                {t(`Switch to annual and save ${cad(annualSaving)} over 12 months`, `Passez au forfait annuel et économisez ${cad(annualSaving)} sur 12 mois`)} <ArrowRight size={16} aria-hidden="true"/>
+              </button> : t(`You save ${cad(annualSaving)} compared with two six-month terms.`, `Vous économisez ${cad(annualSaving)} par rapport à deux périodes de six mois.`)}
+            </div>}
+            <div className="teams-config-row">
+              <Label htmlFor="annual-organization-name">{t("Organization name", "Nom de l’organisation")}</Label>
+              <Input id="annual-organization-name" autoComplete="organization" maxLength={200} disabled={planSwitchDisabled} value={organizationName} onChange={event=>setOrganizationName(event.target.value)} placeholder={t("City or utility", "Ville ou service public")} />
+              <Label htmlFor="annual-manager-email">{t("Manager email", "Courriel du gestionnaire")}</Label>
+              <Input id="annual-manager-email" type="email" autoComplete="email" maxLength={320} disabled={planSwitchDisabled} value={managerEmail} onChange={event=>setManagerEmail(event.target.value)} placeholder={t("Work email", "Courriel professionnel")} />
+            </div>
+            <Button onClick={startCheckout} disabled={!validSeats || planSwitchDisabled} className="teams-checkout-button">
+              {createTeamCheckout.isPending ? t("Opening secure checkout…","Ouverture du paiement sécurisé…") : validSeats ? t(`Start ${seats}-seat ${sixMonth ? "6-month" : "annual"} plan`, `Commencer le forfait de ${cadence} pour ${seats} opérateurs`) : t("Continue to checkout", "Passer au paiement")} <ArrowRight size={18} aria-hidden="true"/>
+            </Button>
+            <small className="teams-secure"><LockKeyhole size={13} aria-hidden="true"/>{t("Stripe checkout and paid invoice", "Paiement Stripe et facture acquittée")}</small>
+          </aside> : <aside className="teams-invoice">
+            <h2>{t("How Flex works", "Comment fonctionne Flex")}</h2>
+            <ul className="teams-benefits">{[
+              t("Choose a course and quantity for each group of operators.", "Choisissez un cours et une quantité par groupe d’opérateurs."),
+              t("Combine different exams on one invoice. Each pass covers one operator and one course.", "Regroupez plusieurs examens sur une facture. Chaque accès couvre un opérateur et un cours."),
+              t("Invite operators from the manager dashboard. Their six months start at activation.", "Invitez les opérateurs depuis votre tableau de bord. Les six mois commencent à l’activation."),
+              t("Pay once. Flex passes do not renew automatically.", "Payez une seule fois. Les accès Flex ne se renouvellent pas automatiquement."),
+            ].map(item=><li key={item}><CheckCircle2 size={18} aria-hidden="true"/>{item}</li>)}</ul>
+          </aside>}
+        </div>
+        {planType !== "flex" && <div className="teams-cta"><Users aria-hidden="true" size={20}/>{t("Preparing for one exam per operator?", "Un seul examen par opérateur?")} <button disabled={planSwitchDisabled} onClick={()=>showOrder("flex")}>{t("Build a Flex order", "Préparer une commande Flex")}</button></div>}
+        <section className="teams-features">
+          <h2>{t("Included with every plan", "Inclus dans chaque forfait")}</h2>
+          <ul className="teams-benefits">{features().map(feature => <li key={feature}><CheckCircle2 size={19} aria-hidden="true"/>{feature}</li>)}</ul>
+        </section>
       </main>
       {inquiryOpen && <Dialog open onOpenChange={open => { if (!open) closeInquiry(); }}>
         <DialogContent className="teams-redesign-dialog w-[calc(100vw-2rem)] max-w-lg max-h-[90vh] overflow-y-auto bg-white">
@@ -285,8 +396,8 @@ export default function Teams() {
                     <p>{t("Organization:", "Organisation :")} {quoteSnapshot.organization}</p>
                     <p>{t("Region:", "Région :")} {frLabel(TEAM_REGION_LABELS[quoteSnapshot.region])}</p>
                     <p>{t("Requested product:", "Produit demandé :")} {frLabel(getTeamStreamLabel(quoteSnapshot.region, quoteSnapshot.tier))}</p>
-                    <p>{t("Named annual operator licences:", "Licences annuelles nominatives :")} {quoteSnapshot.seats}</p>
-                    <p className="pt-2 font-semibold">{t("Annual amount before applicable taxes:", "Montant annuel avant taxes applicables :")} {money(confirmedBeforeTaxCents)}</p>
+                    <p>{quoteSnapshot.termMonths === 6 ? t("Named six-month operator licences:", "Licences nominatives de six mois :") : t("Named annual operator licences:", "Licences annuelles nominatives :")} {quoteSnapshot.seats}</p>
+                    <p className="pt-2 font-semibold">{quoteSnapshot.termMonths === 6 ? t("Six-month amount before tax:", "Montant pour six mois avant taxes :") : t("Annual amount before applicable taxes:", "Montant annuel avant taxes applicables :")} {money(confirmedBeforeTaxCents)}</p>
                   </div>
                   <p className="mt-4 border-t pt-3 text-xs text-slate-600">
                     {t("For budgeting only. This is NOT a signed or binding quotation, purchase order, invoice, proof of payment, or promise of entitlement. Taxes, procurement terms, and payment method require confirmation from Echelon Institute.", "Pour la planification budgétaire seulement. Ce document N'EST PAS une soumission signée ou ferme, un bon de commande, une facture, une preuve de paiement ni une promesse d'accès. Les taxes, les conditions d'achat et le mode de paiement doivent être confirmés par Echelon Institute.")}
@@ -295,13 +406,13 @@ export default function Teams() {
                 </div>
               )}
             </div> :
-            <form className="mt-4 space-y-3" onSubmit={event => {event.preventDefault();requestInquiry();}}>
+            <form className="space-y-4" onSubmit={event => {event.preventDefault();requestInquiry();}}>
               <div><Label htmlFor="inquiry-organization">{t("Organization", "Organisation")}</Label><Input id="inquiry-organization" required maxLength={200} value={organizationName} onChange={e=>setOrganizationName(e.target.value)} /></div>
               <div>
                 <Label htmlFor="inquiry-region">{t("Province or region", "Province ou région")}</Label>
                 <Select value={region} disabled={sendInquiry.isPending} onValueChange={value => { if (isCanadianTeamRegion(value)) setRegion(value); }}>
-                  <SelectTrigger id="inquiry-region" className="mt-2"><SelectValue /></SelectTrigger>
-                  <SelectContent>{CANADIAN_TEAM_REGION_VALUES.map(teamRegion => <SelectItem key={teamRegion} value={teamRegion}>{frLabel(TEAM_REGION_LABELS[teamRegion])}</SelectItem>)}</SelectContent>
+                  <SelectTrigger id="inquiry-region" className="w-full"><SelectValue /></SelectTrigger>
+                  <SelectContent className="z-[203]">{CANADIAN_TEAM_REGION_VALUES.map(teamRegion => <SelectItem key={teamRegion} value={teamRegion}>{frLabel(TEAM_REGION_LABELS[teamRegion])}</SelectItem>)}</SelectContent>
                 </Select>
               </div>
               <div><Label htmlFor="inquiry-contact-name">{t("Contact name", "Personne-ressource")}</Label><Input id="inquiry-contact-name" required maxLength={100} value={contactName} onChange={e=>setContactName(e.target.value)} /></div>
@@ -309,7 +420,7 @@ export default function Teams() {
               <div>
                 <Label htmlFor="callback-phone">{t("Phone for a callback", "Téléphone pour un rappel")}</Label>
                 <Input id="callback-phone" type="tel" autoComplete="tel" disabled={!callbackRequested} required={callbackRequested} maxLength={32} value={callbackPhone} onChange={e=>setCallbackPhone(e.target.value)} />
-                {!callbackRequested && <p className="mt-1 text-xs text-slate-500">{t("If you would like a callback, check the box below to enter your number.", "Pour demander un rappel, cochez la case ci-dessous avant de saisir votre numéro.")}</p>}
+                {!callbackRequested && <p className="mt-2 text-xs text-slate-500">{t("If you would like a callback, check the box below to enter your number.", "Pour demander un rappel, cochez la case ci-dessous avant de saisir votre numéro.")}</p>}
               </div>
               <label className="flex items-start gap-2 text-sm text-slate-600"><input type="checkbox" checked={callbackRequested} onChange={e => {
                 const checked = e.target.checked;
@@ -320,7 +431,7 @@ export default function Teams() {
                 }
               }} className="mt-1" />{t(MUNICIPAL_CALLBACK_NOTICE, "Vous pouvez m'appeler au numéro ci-dessus au sujet de cette demande. Cela ne m'inscrit pas aux appels ni aux textos promotionnels.")}</label>
               {callbackRequested && <div><Label htmlFor="callback-time">{t("Preferred callback time and time zone (optional)", "Moment et fuseau horaire préférés pour le rappel (facultatif)")}</Label><Input id="callback-time" maxLength={120} value={preferredCallbackTime} onChange={e=>setPreferredCallbackTime(e.target.value)} placeholder={t("e.g. weekdays 9–11 a.m. Eastern", "ex. en semaine de 9 h à 11 h, heure de l'Est")} /></div>}
-              {inquiryOpen === "quote" && <p className="rounded-lg bg-slate-50 p-3 text-sm">{t(`${seats} annual ${getTeamStreamLabel(region,tier)} seats: ${formatTeamPriceCAD(annualTotal)} before tax (indicative, not a formal quote).`, `${seats} licences annuelles ${frLabel(getTeamStreamLabel(region,tier))} : ${money(annualTotal)} avant taxes (à titre indicatif, pas une soumission officielle).`)}</p>}
+              {inquiryOpen === "quote" && <p className="rounded-lg bg-slate-50 p-3 text-sm">{t(`${seats} ${scope} licences · ${cadence} · ${cad(total)} before tax. ${renewal} This is an estimate.`, `${seats} licences · ${scope} · ${cadence} · ${cad(total)} avant taxes. ${renewal} Estimation seulement.`)}</p>}
               <div><Label htmlFor="inquiry-requirements">{t("Requirements (optional)", "Besoins (facultatif)")}</Label><textarea id="inquiry-requirements" maxLength={500} rows={3} className="w-full rounded-lg border p-2" value={inquiryNotes} onChange={e=>setInquiryNotes(e.target.value)} /></div>
               <div className="hidden" aria-hidden="true"><label htmlFor="request-website">Website (leave blank)</label><input id="request-website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e=>setHoneypot(e.target.value)} /></div>
               <Button type="submit" disabled={sendInquiry.isPending}>{sendInquiry.isPending ? t("Submitting…", "Envoi…") : t("Submit request", "Envoyer la demande")}</Button>

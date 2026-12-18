@@ -538,17 +538,19 @@ export default function OrgDashboard() {
     && !!overview.termEnd
     && new Date(overview.termEnd).getTime() > Date.now();
 
-  // Annual licence semantics: licences used this term vs total, not concurrent active count
+  // Named licences used in the current billing term
   const licencesUsedThisTerm = overview.seatsUsedThisTerm ?? overview.seatsAssigned;
   const licencesAvailableThisTerm = Math.max(0, overview.seatsTotal - licencesUsedThisTerm);
   // Active seat availability is separate from full-term licence consumption.
   const seatsAvailable = overview.seatsTotal - overview.seatsAssigned;
   const termDays = daysUntil(overview.termEnd);
-  const hasStripe = hasAnnualContract && overview.billingType === "stripe" && !!overview.stripeSubscriptionId;
+  const sixMonthPlan = overview.billingType === "stripe-6m";
+  const termLabel = sixMonthPlan ? "Six-month" : "Annual";
+  const hasStripe = hasAnnualContract && (overview.billingType === "stripe" || sixMonthPlan) && !!overview.stripeSubscriptionId;
   const minimumSeatIncrease = Math.max(5, overview.seatsTotal + 1, licencesUsedThisTerm);
   const canIncreaseSeats = Number.isInteger(newSeatCount) && newSeatCount >= minimumSeatIncrease && newSeatCount <= 500;
 
-  // Progress bar: % of the 1-year term that has elapsed
+  // Progress through the current subscription term
   const termProgressPct = (() => {
     if (!overview.termStart || !overview.termEnd) return null;
     const start = new Date(overview.termStart).getTime();
@@ -671,7 +673,7 @@ export default function OrgDashboard() {
             <div className="flex items-center justify-between mb-1.5">
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 <CalendarDays className="w-3.5 h-3.5" />
-                <span>Annual access</span>
+                <span>{sixMonthPlan ? "All Streams · billed every 6 months" : "Annual access"}</span>
                 {overview.termStart && (
                   <span className="text-slate-400">
                     · Started {formatDate(overview.termStart)}
@@ -693,7 +695,7 @@ export default function OrgDashboard() {
                     : "Expired"}
                 </span>
                 <span className="text-slate-300">·</span>
-                <span className="text-slate-400">Renews {formatDate(overview.termEnd)}</span>
+                <span className="text-slate-400">{sixMonthPlan ? "Current term ends" : "Renews"} {formatDate(overview.termEnd)}</span>
               </div>
             </div>
             <Progress
@@ -734,7 +736,7 @@ export default function OrgDashboard() {
                   <>
                     <span>·</span>
                     <span className={termDays < 30 ? "text-amber-600 font-medium" : ""}>
-                      Renews in {termDays} day{termDays === 1 ? "" : "s"}
+                      {sixMonthPlan ? "Current term ends in" : "Renews in"} {termDays} day{termDays === 1 ? "" : "s"}
                     </span>
                   </>
                 )}
@@ -767,7 +769,7 @@ export default function OrgDashboard() {
                 disabled={minimumSeatIncrease > 500}
               >
                 <Settings className="w-4 h-4 mr-1.5" />
-                Add Annual Seats
+                {sixMonthPlan ? "Add six-month seats" : "Add Annual Seats"}
               </Button>
             )}
             {/* Bug fix: Manage Billing button calls createBillingPortalSession */}
@@ -873,9 +875,9 @@ export default function OrgDashboard() {
             <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-slate-800">Team access summary</summary>
             <div className="mt-3 space-y-4">
               <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
-                <span>Annual access</span>
+                <span>{sixMonthPlan ? "All Streams · billed every 6 months" : "Annual access"}</span>
                 {overview.termStart && <span>Started {formatDate(overview.termStart)}</span>}
-                {overview.termEnd && <span>Renews {formatDate(overview.termEnd)}</span>}
+                {overview.termEnd && <span>{sixMonthPlan ? "Current term ends" : "Renews"} {formatDate(overview.termEnd)}</span>}
                 {termRemainingPct !== null && <span>{termRemainingPct}% remaining</span>}
               </p>
               {annualMetricGrid}
@@ -1286,7 +1288,7 @@ export default function OrgDashboard() {
           <div className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">Echelon Institute</div>
           <h1 className="text-2xl font-bold text-slate-900 mt-1">{overview.orgName} — Learning Outcomes Report</h1>
           <div className="text-xs text-slate-500 mt-1">
-            Generated {formatDate(new Date())} · {hasAnnualContract ? `Annual licence term ${formatDate(overview.termStart)} to ${formatDate(overview.termEnd)}` : "Course Pass reporting · individual licence dates apply"}
+            Generated {formatDate(new Date())} · {hasAnnualContract ? `${termLabel} licence term ${formatDate(overview.termStart)} to ${formatDate(overview.termEnd)}` : "Course Pass reporting · individual licence dates apply"}
           </div>
           <p className="text-xs text-slate-600 mt-3 max-w-3xl">
             Aggregate activation, practice, and readiness indicators for municipal training review. Study estimates are coaching signals, not official exam scores or pass guarantees.
@@ -1789,7 +1791,7 @@ export default function OrgDashboard() {
             </span>
           </Link>
           <span>·</span>
-          <span>{hasAnnualContract ? `Annual term ends ${formatDate(overview.termEnd)}` : "Course Pass dates are shown per licence"}</span>
+          <span>{hasAnnualContract ? `${termLabel} term ends ${formatDate(overview.termEnd)}` : "Course Pass dates are shown per licence"}</span>
         </div>
       </main>
 
@@ -1894,7 +1896,7 @@ export default function OrgDashboard() {
               )}
             </div>
             <p className="text-xs text-slate-400">
-              {licencesAvailableThisTerm} annual licence{licencesAvailableThisTerm === 1 ? "" : "s"} remaining this term.
+              {licencesAvailableThisTerm} {termLabel.toLowerCase()} licence{licencesAvailableThisTerm === 1 ? "" : "s"} remaining this term.
               Previously revoked operators can be reactivated without using a new licence.
               Enrollment email delivery is not confirmed here. If the operator does not receive it, share their assigned course details and ask them to sign in.
             </p>
@@ -1918,9 +1920,9 @@ export default function OrgDashboard() {
       <Dialog open={manageSeatsOpen} onOpenChange={setManageSeatsOpen}>
         <DialogContent className="bg-white border-slate-200 max-w-sm">
           <DialogHeader>
-            <DialogTitle className="text-slate-900">Add Annual Seats</DialogTitle>
+            <DialogTitle className="text-slate-900">{sixMonthPlan ? "Add six-month seats" : "Add Annual Seats"}</DialogTitle>
             <DialogDescription className="text-slate-500 text-sm">
-              Increase your team's annual licence count now. For renewal reductions, contact team support; this form does not schedule reductions.
+              Increase your team's {termLabel.toLowerCase()} licence count now. For renewal reductions, contact team support; this form does not schedule reductions.
             </DialogDescription>
           </DialogHeader>
           <div className="py-2 space-y-4">
@@ -1935,9 +1937,9 @@ export default function OrgDashboard() {
                 className="border-slate-200 text-slate-900"
               />
               <p className="text-xs text-slate-400">
-                Current: {overview.seatsTotal} annual licences · {licencesUsedThisTerm} used this term.
+                Current: {overview.seatsTotal} {termLabel.toLowerCase()} licences · {licencesUsedThisTerm} used this term.
                 Minimum increase total is {minimumSeatIncrease}: at least five seats, above the current total and no fewer than licences used this term. Maximum is 500.
-                Each used licence is consumed for the full contract year.
+                {sixMonthPlan ? "Each licence is used for the full six-month term." : "Each used licence is consumed for the full contract year."}
               </p>
             </div>
             {canIncreaseSeats && (
@@ -1974,8 +1976,8 @@ export default function OrgDashboard() {
             </p>
             <p className="text-slate-400 text-xs">
               They will immediately lose access to all Echelon content.
-              You can reactivate them later without using a new annual licence (their slot is already counted this term).
-              Assigning a different operator to their slot will use a new annual licence.
+              You can reactivate them later without using a new licence (their slot is already counted this term).
+              Assigning a different operator to their slot will use a new licence.
             </p>
           </div>
           <DialogFooter>
