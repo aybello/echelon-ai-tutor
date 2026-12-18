@@ -225,6 +225,7 @@ export default function PracticeVisualGuide({
   visual: PracticeVisual;
 }) {
   const { model, title, equation, explanation, answer } = visual;
+  const supportsFlow = model.kind !== "pipe" || model.flow != null;
   const [open, setOpen] = useState(false);
   const [moving, setMoving] = useState(false);
   const id = useId();
@@ -262,10 +263,12 @@ export default function PracticeVisualGuide({
             {model.kind !== "removal" && (
               <div className="pv-caption">
                 <span>Schematic · not to scale</span>
-                <button type="button" onClick={() => setMoving(!moving)}>
-                  {moving ? <Pause size={14} /> : <Play size={14} />}
-                  {moving ? "Pause flow" : "Play flow"}
-                </button>
+                {supportsFlow && (
+                  <button type="button" onClick={() => setMoving(!moving)}>
+                    {moving ? <Pause size={14} /> : <Play size={14} />}
+                    {moving ? "Pause flow" : "Play flow"}
+                  </button>
+                )}
               </div>
             )}
             <div className="pv-interpret">

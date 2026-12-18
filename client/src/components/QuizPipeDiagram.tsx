@@ -119,10 +119,8 @@ export default function QuizPipeDiagram({
       </defs>
       {moving && flow != null && (
         <style>{`
-        @media (prefers-reduced-motion: no-preference) {
           .${travel} { animation: ${travel} 3.6s linear infinite; }
           @keyframes ${travel} { to { transform: translateX(60px); } }
-        }
       `}</style>
       )}
       <g transform="translate(71 134) rotate(-11)">
