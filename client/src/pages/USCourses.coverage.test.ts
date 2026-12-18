@@ -39,7 +39,7 @@ function renderCourses(query: string) {
 
 describe("U.S. catalogue source-backed coverage notes", () => {
   it("keeps price-section copy accurate for free cards and empty results", () => {
-    for (const query of ["state=MI&stream=wastewater-collection", "state=invalid"]) {
+    for (const query of ["state=invalid&stream=wastewater-collection", "state=invalid"]) {
       const html = renderCourses(query);
       expect(html).toContain('id="course-prices"');
       expect(html).toContain("Cards offering a course pass show its price and currency.");
@@ -134,6 +134,11 @@ describe("Course availability by state and stream", () => {
         } else if (["MA", "ME", "CT", "RI"].includes(state.code) && stream.key === "wastewater-collection") {
           expect(keys).toHaveLength(0);
           expect(html).toContain('data-newea-grade="I"');
+          expect(html).not.toContain("Course prices and access");
+          expect(html).not.toContain("Other streams available");
+        } else if (!keys.length && stream.key.startsWith("wastewater-")) {
+          expect(html, query).toContain(`data-study-guide="${state.code}"`);
+          expect(html).toContain("Question 1 of 3");
           expect(html).not.toContain("Course prices and access");
           expect(html).not.toContain("Other streams available");
         } else if (!keys.length) {

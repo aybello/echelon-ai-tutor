@@ -13,7 +13,7 @@
 .newea-steps span, .newea-bar { height: 5px; flex: 1; border-radius: 4px; background: #e3ecf7; }
 .newea-steps [data-step=current] { background: var(--us-blue); }
 .newea-steps [data-step=complete] { background: #087964; }
-#newea-practice .newea-session h3 { line-height: 1.48; font-size: clamp(1rem, 1.5vw, 1.18rem); letter-spacing: -.014em; scroll-margin-block: 112px 18px; }
+.us-page .newea-session h3 { line-height: 1.48; font-size: clamp(1rem, 1.5vw, 1.18rem); letter-spacing: -.014em; scroll-margin-block: 112px 18px; }
 .newea-session fieldset { min-width: 0; display: grid; gap: 10px; margin: 20px 0 0; border: none; padding: 0; }
 .newea-session label {
   display: flex; align-items: baseline; gap: 12px; padding: 12px 14px; border: 1px solid #b6c9df;

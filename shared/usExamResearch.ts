@@ -1105,7 +1105,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Separate Georgia water Class IV Very Small Water System and biological wastewater Class IV Small Wastewater System preparation; neither is equivalent to the generic WPI treatment Class IV course.",
       "If industrial wastewater is included, provide a distinct unnumbered Industrial Wastewater Treatment System Operator route tied to its physical/chemical industrial outline rather than the biological treatment ladder.",
       "Apply Georgia's actual class crosswalk and local certification requirements. Board-approved coursework requirements are water IV 6 hours, III 40 hours, IIIG 40 groundwater hours, II 48 advanced hours; biological wastewater IV 6 hours of waste-stabilization-pond instruction, III 40 hours, II 48 advanced hours; distribution, collection and industrial wastewater each 27 hours. Exam preparation is not automatically Board-approved prerequisite training.",
-      "Resolve biological wastewater Classes I and II before shared-course routing; no exact standardized class mapping for those branches was verified in this acquisition."
+      "Confirm the edition on your exam notice before using the biological Class I–III study outlines."
     ],
     "limits": [
       "As-of target: October 3, 2026. Live sources were accessed October 4, 2026; they are not archived snapshots proving their wording on the cutoff date.",
@@ -1187,7 +1187,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://sos.ga.gov/page/georgia-board-examiners-certification-water-wastewater-treatment-plant-operators-and",
         "examSystem": "mixed",
         "localLevels": "Biological Wastewater Treatment System Operator: Class I, II, III or IV; Industrial Wastewater Treatment System Operator (unnumbered).",
-        "note": "Georgia biological Class III → ABC/WPI standardized Wastewater Treatment Class I is verified through the Board's exact link and the opened outline. Georgia biological Class IV links to Standardized Small Wastewater System Operator, not treatment Class IV. The industrial certificate links to Standardized Physical Chemical Industrial Waste Treatment Operator, a separate specialty. Georgia biological Classes I and II have Board-linked outlines, but their standardized scope and WPI class correspondence were not verified within the source-open cap; do not infer them from the drinking-water crosswalk. Full-stream routing remains unverified.",
+        "note": "For biological treatment, Georgia’s Board links Class III to WPI I, Class II to WPI III and Class I to WPI IV. The Board links Class IV to the small systems exam. Industrial wastewater is a separate specialty. Check the exam edition with the Board because the linked treatment outlines were reprinted in 2023.",
         "sources": [
           {
             "evidence": "Rule 750-3-.03(c) lists Biological Wastewater Treatment System Operator Classes I–IV; .03(d) separately lists Industrial Wastewater Treatment System Operator. Certification is mandatory under .01.",
@@ -1195,7 +1195,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://rules.sos.ga.gov/gac/750-3"
           },
           {
-            "evidence": "Georgia Wastewater Class III links to /1147/; Class IV to /6293/; Industrial Operator to /6287/. Georgia Classes I and II link to /1156/ and /1153/, whose contents were not opened.",
+            "evidence": "The Board links local Classes I, II and III to WPI outlines 1156, 1153 and 1147, respectively. The small system and industrial outlines are separate.",
             "title": "Georgia Board FAQ  -  Examination Study Guides",
             "url": "https://sos.ga.gov/page/georgia-board-examiners-certification-water-wastewater-treatment-plant-operators-and"
           },
@@ -1208,12 +1208,28 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "Explicitly identifies /6293/ as Standardized Small Wastewater System Operator and /6287/ as Standardized Physical Chemical Industrial Waste Treatment Operator.",
             "title": "WPI Historical Need-to-Know Criteria",
             "url": "https://gowpi.org/services/abc-testing/need-to-know-criteria/"
+          },
+          {
+            "title": "Georgia biological Class I · WPI treatment Class IV",
+            "url": "https://www.gowpi.org/download/1156/?tmstv=1683650160",
+            "evidence": "The Board’s Class I link opens the ABC Standardized Wastewater Treatment Operator Class IV outline, reprinted April 2023. Checked December 18, 2026."
+          },
+          {
+            "title": "Georgia biological Class II · WPI treatment Class III",
+            "url": "https://www.gowpi.org/download/1153/?tmstv=1683650140",
+            "evidence": "The Board’s Class II link opens the ABC Standardized Wastewater Treatment Operator Class III outline, reprinted April 2023. Checked December 18, 2026."
           }
         ],
         "stream": "wastewater-treatment",
-        "localLabelsByWpiClass": {"1": "Biological Class III"},
+        "localLabelsByWpiClass": {
+          "1": "Biological Class III",
+          "3": "Biological Class II",
+          "4": "Biological Class I"
+        },
         "verifiedSharedLevels": [
-          1
+          1,
+          3,
+          4
         ]
       },
       {
@@ -2508,7 +2524,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "limits": [
       "Assessment target: October 3, 2026. Live official sources were retrieved October 4, 2026; this is not an archived October 3 snapshot. The collection implementation page explicitly carries an August 17, 2026 update.",
       "Eight official state pages/documents were opened; no search snippet was used as proof.",
-      "Wastewater-treatment findings verify the municipal program. Separate industrial wastewater credentials and voluntary collection credentials remain unverified, not classified as unsupported or absent.",
+      "Municipal wastewater treatment is documented. Separate industrial wastewater credentials remain unverified. In December 2026 MWEA listed voluntary Collection System Maintenance Grades 1–4 separately from the future EGLE certification.",
       "All verifiedSharedLevels arrays are empty: no opened source establishes both standardized WPI/ABC exam scope and an explicit Michigan-grade-to-WPI-class correspondence. State preparation is supported by explicit rule text, not inferred from membership, delivery vendor, reciprocity or generic ABC content."
     ],
     "name": "Michigan",
@@ -2591,7 +2607,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.michigan.gov/egle/about/organization/water-resources/wastewater/operator-certification/municipal/collection-system-rtb-certs",
         "examSystem": "not-offered",
         "localLevels": "New statutory collection-system classes: Class C1, Class C2, Class C3, Class C4, with C1 highest. These are not currently offered EGLE exam levels as of the requested date.",
-        "note": "Not offered refers specifically to EGLE's new state collection certification exams, not to a claim that no voluntary credential exists. Rules are effective, but communities need not comply immediately; EGLE must first classify systems. Exam development and implementation are pending, with earliest anticipated offerings mid- to late 2028. The rules prescribe state-prepared class-specific exams; no operating standardized WPI/ABC route or crosswalk is verified. Voluntary association credentials were not independently verified.",
+        "note": "EGLE anticipates initial classification and state collection exams no earlier than mid to late 2028. MWEA offers voluntary CWEA Collection System Maintenance certification separately. EGLE does not recognize it as state certification.",
         "sources": [
           {
             "evidence": "'While the rules are now in effect, communities are not required to comply immediately.' EGLE must first classify collection systems. 'The earliest anticipated timeline for initial system classifications and exam offerings is mid- to late 2028.' The page says supporting materials and exam development are still being developed; updated August 17, 2026.",
@@ -2602,6 +2618,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "R 299.2911 names collection classes 'C1, C2, C3, or C4, with class C1 being the highest'; R 299.2918 sets their operator qualification requirements. R 299.2922 requires department-prepared, separate class examinations.",
             "title": "Sewerage Systems  -  Michigan Administrative Rules, effective April 29, 2026",
             "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20299.2901%20to%20R%20299.2974.pdf"
+          },
+          {
+            "title": "Michigan Water Environment Association · Technical certifications",
+            "url": "https://www.mi-wea.org/technical_certifications.php",
+            "evidence": "MWEA lists voluntary Collection System Maintenance Grades 1–4 and distinguishes these from EGLE certification."
           }
         ],
         "stream": "wastewater-collection",
@@ -2784,12 +2805,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/",
         "examSystem": "wpi-standardized",
         "localLevels": "Class I, Class II, Class III, Class IV",
-        "note": "MDEQ moved to WPI standardized wastewater examinations in 2026. Its Wastewater Exams page (rechecked December 17, 2026) links WPI's Wastewater Treatment Operator Class I to IV Need-to-Know Criteria as the criteria for its exam levels, and Mississippi's local classes are Class I to IV. Following the same standard used for Wyoming and Oregon drinking water (a state exam page linking the WPI criteria for its entry level), Class I is the verified shared level. Higher classes are not mapped here because MDEQ does not state the pairing class by class.",
+        "note": "MDEQ adopted standardized WPI wastewater exams in 2026. Its exam page links each of the four treatment classes to the corresponding WPI treatment outline. These mappings apply to treatment only. Voluntary collection Classes I-C and II-C are separate.",
         "sources": [
           {
             "url": "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/wastewater-exams/",
-            "title": "MDEQ - Wastewater Exams (rechecked 2026-12-17)",
-            "evidence": "'In 2026, MDEQ's wastewater operator certification program transitioned to the standardized wastewater examinations developed by our testing partner, WPI.' Under 'Need-To-Know Criteria' ('These documents are developed by WPI and provide an explanation of exam content areas') it links 'Class I Need-To-Know Criteria' to 'Class IV Need-To-Know Criteria'. The Class I file is WPI's 'Need-to-Know Criteria, Wastewater Treatment Operator Class I' for the 'Wastewater Treatment Operator Class I Certification Exam'. The resources page says the criteria are 'for each exam level'."
+            "title": "MDEQ · Wastewater Exams (checked December 18, 2026)",
+            "evidence": "MDEQ confirms the 2026 transition to WPI standardized exams. Its four labeled exam-level links each open a state-hosted WPI treatment outline for that class."
           },
           {
             "evidence": "'In 2026, MDEQ’s wastewater operator certification program transitioned from our existing wastewater examinations to the standardized wastewater examinations developed by our testing partner, WPI.' It links the 2025 Need-to-Know Criteria and describes criteria 'for each exam level.'",
@@ -2802,14 +2823,39 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.mdeq.ms.gov/wp-content/uploads/2017/06/11-Miss.-Admin.-Code-Pt.-6.-Ch.-3.pdf"
           },
           {
-            "evidence": "Lists '2025 Standardized Wastewater Treatment Operator' Classes I, II, III and IV, but provides no Mississippi local-class crosswalk; instructs candidates to confirm appropriate materials with their certifying authority.",
-            "title": "WPI 2025 Need-to-Know Criteria  -  linked by MDEQ",
-            "url": "https://gowpi.org/services/2025-need-to-know-criteria/"
+            "title": "MDEQ · Treatment Class I criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-I-NTKC.pdf",
+            "evidence": "MDEQ’s Class I exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class I criteria. Checked December 18, 2026."
+          },
+          {
+            "title": "MDEQ · Treatment Class II criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-II-NTKC.pdf",
+            "evidence": "MDEQ’s Class II exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class II criteria. Checked December 18, 2026."
+          },
+          {
+            "title": "MDEQ · Treatment Class III criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-III-NTKC.pdf",
+            "evidence": "MDEQ’s Class III exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class III criteria. Checked December 18, 2026."
+          },
+          {
+            "title": "MDEQ · Treatment Class IV criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-IV-NTKC.pdf",
+            "evidence": "MDEQ’s Class IV exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class IV criteria. Checked December 18, 2026."
           }
         ],
         "stream": "wastewater-treatment",
-        "localLabelsByWpiClass": {"1": "Class I"},
-        "verifiedSharedLevels": [1]
+        "localLabelsByWpiClass": {
+          "1": "Class I",
+          "2": "Class II",
+          "3": "Class III",
+          "4": "Class IV"
+        },
+        "verifiedSharedLevels": [
+          1,
+          2,
+          3,
+          4
+        ]
       },
       {
         "authorityName": "Mississippi Department of Environmental Quality (MDEQ), Wastewater Operator Training and Certification Program",
@@ -3422,6 +3468,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "Lists Grades I–IV and their OIT statuses. Exam-format table specifies matching, math-word problems and Grade III–IV essays. Requires a Certification Committee interview for Grade II or higher, or Grade I operators in responsible charge, once during a career.",
             "title": "Wastewater Operator FAQ  -  NHDES",
             "url": "https://www.des.nh.gov/wastewater-operator-faq"
+          },
+          {
+            "title": "New Hampshire · Env-Wq 304",
+            "url": "https://gc.nh.gov/rules/state_agencies/env-wq300.html",
+            "evidence": "Sections 304.05, 304.07 and 304.13 cover the three-year operator-in-training period, exam eligibility and certification committee meeting. Check the exception for previously certified operators."
           }
         ],
         "stream": "wastewater-treatment",
@@ -4256,7 +4307,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "limits": [
       "Requested reference date is October 3, 2026. Sources were opened live on October 4, 2026; no archived October 3 snapshot comparison was obtained. DEQ's examination adoption notice has an explicit May 1, 2025 effective date.",
       "Eight source opens were used. OHA's Operator Exam FAQs and the Secretary of State's wastewater rules division returned no substantive rule/FAQ text. DEQ's PSI handbook contained delivery policies, not a grade-to-class crosswalk.",
-      "The complete local wastewater grade ladder and explicit per-stream local Grade-to-WPI Class correspondence were not independently established in the acquired text. Empty verifiedSharedLevels arrays deliberately prevent unsupported grade routing.",
+      "Oregon Grade I has a WPI Class I study route in treatment and collection. Confirm the exam for Grades II–IV with Oregon DEQ.",
       "ABC study criteria, formula sheets, PSI delivery, and reciprocity language were not treated as proof of standardized exams. Mandatory versus voluntary status of ancillary credentials was not fully verified.",
       "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate."
     ],

@@ -1,3 +1,4 @@
+import type { StudyQuestion } from "./wastewaterGuides/types";
 import type { NeweaGrade } from "./newea";
 
 // June 2026 NEWEA collection systems brochure, p. 11. Keep published
@@ -17,16 +18,9 @@ export const weights = {
   IV: [19, 21, 18, 16, 26],
 } as const satisfies Record<NeweaGrade, readonly number[]>;
 
-type Question = {
-  prompt: string;
-  choices: [string, string, string, string];
-  correct: 0 | 1 | 2 | 3;
-  explanation: string;
-};
-
 // Original practice in topic order. These are free examples, outside
 // the registered course banks and the paid quiz and assessment engines.
-export const practice: Record<NeweaGrade, Question[]> = {
+export const practice: Record<NeweaGrade, StudyQuestion[]> = {
   I: [
     {
       prompt: "Before a sewer camera survey, a crew zeros the footage counter and pays out 100 ft of cable along a measured test course. The display reads 91 ft on two trials. Which part of the camera system should the crew check first?",

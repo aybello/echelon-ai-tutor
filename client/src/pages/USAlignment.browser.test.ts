@@ -317,7 +317,7 @@ it.each([
 for (const width of [320, 390, 1280]) it(`keeps New York grade study separate from paid courses at ${width}px`, async () => {
   await fixture("/us?state=NY&stream=wastewater-treatment", width, async page => {
     const tile = page.locator('.us-stream-tile[href*="stream=wastewater-treatment"]');
-    expect(await tile.textContent()).toContain("No courses listed");
+    expect(await tile.textContent()).toContain("Free grade guide");
     expect(await page.locator(".usl-course-grid").count()).toBe(0);
     await page.getByRole("link", { name: "Open the free grade guide" }).click();
     const guide = page.locator("[data-ny-guide]");
@@ -464,3 +464,33 @@ for (const width of [320, 1280]) it(`completes a free NEWEA set and clears stale
     expect(await panel.count()).toBe(0);
   });
 }, 30000);
+
+for (const width of [320, 1280]) it(`keeps free study distinct from course access and resets answers on a state change at ${width}px`, async () => {
+  await fixture("/us?state=WA&stream=wastewater-collection", width, async page => {
+    await page.getByRole("link", { name: "Open guide and practice", exact: true }).click();
+    const section = page.locator('[data-study-guide="WA"]');
+    await section.waitFor();
+    expect(await section.innerText()).toContain("Voluntary certification");
+    expect(await page.locator("[data-us-purchase], #course-prices").count()).toBe(0);
+    const check = section.getByRole("button", { name: "Check answer" });
+    expect(await check.isDisabled()).toBe(true);
+    for (let i = 0; i < 3; i++) {
+      await section.getByRole("radio").first().check();
+      await check.click();
+      expect(await section.getByRole("status").innerText()).toMatch(/Correct\.|The answer is/);
+      await section.getByRole("button", { name: i === 2 ? "See results" : "Next question" }).click();
+    }
+    await section.getByRole("button", { name: "Try again" }).click();
+    await section.getByRole("radio").last().check();
+    await page.getByRole("combobox", { name: "State", exact: true }).selectOption("MI");
+    expect(await section.count()).toBe(0);
+    expect(await page.locator('[data-study-guide="MI"]').innerText()).toContain("State exams pending");
+    expect(await page.getByRole("button", { name: "Check answer" }).isDisabled()).toBe(true);
+    await page.getByRole("link", { name: "View Michigan exam details" }).click();
+    await page.getByRole("link", { name: "Open guide and practice" }).click();
+    await page.locator('[data-study-guide="MI"]').waitFor();
+    await page.getByLabel("Certification stream").selectOption("wastewater-treatment");
+    expect(await page.locator("[data-study-guide]").count()).toBe(0);
+    await page.locator("[data-us-purchase]").first().waitFor();
+  });
+}, 20000);

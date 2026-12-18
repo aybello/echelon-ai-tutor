@@ -1,3 +1,4 @@
+import { independentWastewaterScope } from "@/lib/usWastewaterScope";
 import { CoursePracticeCount } from "./CoursePracticeCount";
 import type { OperatorInventory } from "@shared/operatorInventory";
 import { useEffect, useRef } from "react";
@@ -22,7 +23,11 @@ type CourseCardProps = {
 function describeCourse({ course, state, independent }: CourseCardProps) {
   if (independent) return {
     label: "Independent practice · free preview",
-    description: combinedUSWaterPracticeScope(course.courseKey) ?? "Original practice questions. Not an official exam blueprint or a confirmed match for your exam.",
+    description: independentWastewaterScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Original practice questions. Not an official exam blueprint or a confirmed match for your exam.",
+  };
+  if (state?.code === "GA" && course.track === "wastewater-treatment") return {
+    label: "Shared WPI preparation",
+    description: "Georgia uses different biological class numbers. Check your exam edition against the Board’s study guides, reprinted in 2023. Small systems and industrial exams are separate.",
   };
   if (course.courseKey === "us-texas-class-d-water") return {
     label: "Texas-specific preparation",
