@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { auditTreatmentBanks, readActiveQuestions } from "./audit-ontario-wastewater.mjs";
+import { auditTreatmentBanks, readActiveQuestions, treatmentReport } from "./audit-ontario-wastewater.mjs";
 import { loadCorrections, planQuestionCorrections } from "./apply-question-corrections.mjs";
 
 const edits = loadCorrections("content/ontario-wastewater-review-2026-12/corrections.json");
@@ -8,6 +8,7 @@ const banks = ["class1-wastewater", "class2-wastewater", "class3-wastewater"];
 function visible(edit, after = false) {
   const row = after ? { ...edit.expected, ...edit.set } : edit.expected;
   return { bankKey: edit.bankKey, questionNum: edit.questionNum, module: "Practice only",
+    isCalc: (edit.set.steps ?? edit.expected.steps)?.length ? "yes" : "no",
     ...row, options: JSON.stringify(row.options), steps: JSON.stringify(row.steps ?? null), reviewStatus: "approved" };
 }
 
@@ -20,6 +21,7 @@ test("all Ontario corrections are exact, guarded and preserve the original answe
     assert.equal(change.after.options.length, 4);
     assert.equal(new Set(change.after.options.map(s => s.trim().toLowerCase())).size, 4);
     assert.ok(edits[index].reason.trim());
+    assert.ok(change.guardSteps);
     assert.notDeepEqual(change.after, edits[index].expected);
   }
   const after = edits.map(edit => visible(edit, true));
@@ -36,6 +38,50 @@ test("all Ontario corrections are exact, guarded and preserve the original answe
   assert.equal(broken.corrections.mismatch, 3);
   assert.equal(broken.unparseable, 1);
   assert.equal(broken.visible, 22);
+});
+
+test("projects all 73 edits together without mutating rows or reporting private question content", () => {
+  const rows = edits.map(edit => visible(edit));
+  rows[0].reviewStatus = "unreviewed";
+  const untouched = structuredClone(rows);
+  const report = treatmentReport(rows);
+  assert.deepEqual(rows, untouched);
+  const after = edits.map(edit => visible(edit, true));
+  after[0].reviewStatus = "unreviewed";
+  assert.deepEqual(report.projectedBanks, auditTreatmentBanks(after));
+  assert.deepEqual(report.banks.map(b => b.corrections.pending), [24, 29, 20]);
+  assert.deepEqual(report.projectedBanks.map(b => b.corrections.applied), [24, 29, 20]);
+  const output = JSON.stringify(report);
+  for (const row of [...rows, ...after]) {
+    assert.ok(!output.includes(row.question) && !output.includes(row.explanation));
+  }
+  assert.equal(treatmentReport(after).projectedBanks, null);
+});
+
+test("withholds the projection on duplicate, missing, mixed, malformed or retagged records", () => {
+  const rows = edits.map(edit => visible(edit));
+  const rest = rows.slice(1);
+  for (const first of [[], [rows[0], rows[0]], [visible(edits[0], true)],
+    [{ ...rows[0], reviewStatus: "rejected" }], [{ ...rows[0], question: "changed" }],
+    [{ ...rows[0], options: "invalid" }], [{ ...rows[0], steps: "[]" }]]) {
+    assert.equal(treatmentReport([...first, ...rest]).projectedBanks, null);
+  }
+  const retagged = treatmentReport([{ ...rows[0], isCalc: "yes" }, ...rest]);
+  assert.equal(retagged.banks[0].corrections.calculationFlagMismatch, 1);
+  assert.equal(retagged.projectedBanks, null);
+});
+
+test("the diagnostic and the correction planner agree on the original Class III #530 steps", () => {
+  const rows = edits.map(edit => visible(edit));
+  const q = rows.find(r => r.bankKey === banks[2] && r.questionNum === 530);
+  const original = JSON.parse(q.steps);
+  assert.equal(original.length, 3);
+  // The planner checks serialized step fields, including key order.
+  q.steps = JSON.stringify(original.map(({ l, c }) => ({ c, l })));
+  assert.throws(() => planQuestionCorrections(new Map(rows.map(r => [r.bankKey + "#" + r.questionNum, r])), edits),
+    /class3-wastewater#530: changed since review \(steps\)/);
+  assert.equal(treatmentReport(rows).banks[2].corrections.mismatch, 1);
+  assert.equal(treatmentReport(rows).projectedBanks, null);
 });
 
 test("the active check only reads the three treatment banks and rolls back on failure", async () => {
