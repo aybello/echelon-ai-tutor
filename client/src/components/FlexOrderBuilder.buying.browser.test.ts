@@ -11,7 +11,7 @@ beforeAll(async () => {
     define: { "import.meta.env": '{"VITE_OAUTH_PORTAL_URL":"https://unused.invalid","VITE_APP_ID":"fixture"}' },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "chrome-only", setup(b) {
-      for (const name of ["SiteNav", "SiteFooter", "TrustedOrganizations"]) {
+      for (const name of ["SiteNav", "SiteFooter", "TrustedOrganizations", "TeamsWaterworks"]) {
         b.onResolve({ filter: new RegExp(`^@/components/${name}$`) }, () => ({ path: name, namespace: "fixture" }));
       }
       b.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: "export default function Chrome(){return null}", loader: "jsx" }));
@@ -78,6 +78,29 @@ const ack = (page: Page) => page.getByRole("checkbox", { name: /I understand the
 const writes = (page: Page) => page.evaluate(() => (window as any).__writes);
 
 describe("Teams buying: real React and tRPC, synthetic transport, no production writes", { timeout: 15000 }, () => {
+  it("quotes and submits the same six-month plan and seat count on mobile", async () => {
+    await journey({ teams: true, noDialog: true }, 390, async p => {
+      await p.getByRole("button", { name: /^Teams 6-Month/ }).click();
+      const count = p.getByLabel("Number of operators", { exact: true });
+      await count.fill("4");
+      expect(await p.getByRole("button", { name: "Continue to checkout" }).isDisabled()).toBe(true);
+      await count.fill("10");
+      await p.getByText("CA$3,257.10", { exact: true }).waitFor();
+      await p.getByText("Renews every 6 months until cancelled.", { exact: true }).waitFor();
+      await p.getByRole("button", { name: /Switch to annual and save CA\$1,079.10/ }).click();
+      await p.getByText("CA$5,435.10", { exact: true }).waitFor();
+      await p.getByRole("button", { name: /^Teams 6-Month/ }).click();
+      await p.getByLabel("Organization name", { exact: true }).fill("Synthetic utility");
+      await p.getByLabel("Manager email", { exact: true }).fill("manager@echelon.test");
+      await p.getByRole("button", { name: /^Start 10-seat 6-month plan/ }).click();
+      await p.waitForFunction(() => (window as any).__writes.length > 0);
+      expect(await writes(p)).toEqual([{
+        path: "stripe.createTeamCheckout",
+        input: expect.objectContaining({ seats: 10, termMonths: 6, tier: "all-access" }),
+      }]);
+    });
+  });
+
   it("keeps French Flex controls, quantities and checkout display aligned without an order", async () => {
     for (const width of [390, 1440]) await journey({ language: "fr" }, width, async p => {
       await p.getByLabel("Nom de l'organisation", { exact: true }).fill("Synthetic utility");

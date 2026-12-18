@@ -27,6 +27,7 @@ import { readCheckoutJurisdiction } from "@/lib/checkoutJurisdiction";
 import { getSubscriptionExamTypes, EXAM_LABELS } from "@/lib/examMeta";
 import { useProvince } from "@/hooks/useProvince";
 import {
+  getTeamBasePriceCents,
   getTeamTotalPriceCents,
   getTeamEffectiveSeatPriceCents,
   getTeamEffectiveDiscountPct,
@@ -1108,44 +1109,55 @@ const PRICING_STYLES = `
 function TeamSeatCalculator() {
   const tr = useT();
   const [seats, setSeats] = useState(10);
+  const [term, setTerm] = useState<6 | 12>(12);
+  const period = term === 6 ? tr("/6 months", "/6 mois") : tr("/year", "/an");
 
   // Delegated to the shared catalogue so this page, the Teams page and the
   // Stripe checkout can never quote three different numbers again.
-  const totalCents = getTeamTotalPriceCents("ontario", "all-access", seats);
-  const perSeatAvg = getTeamEffectiveSeatPriceCents("ontario", "all-access", seats);
-  const effectiveDiscountPct = getTeamEffectiveDiscountPct("ontario", "all-access", seats);
-  const savings = getTeamSavingsCents("ontario", "all-access", seats);
-  const fmt = (c: number) => `CA$${(c / 100).toLocaleString("en-CA", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+  const totalCents = getTeamTotalPriceCents("ontario", "all-access", seats, term);
+  const perSeatAvg = getTeamEffectiveSeatPriceCents("ontario", "all-access", seats, term);
+  const effectiveDiscountPct = getTeamEffectiveDiscountPct("ontario", "all-access", seats, term);
+  const savings = getTeamSavingsCents("ontario", "all-access", seats, term);
+  const fmt = (c: number) => `CA$${(c / 100).toLocaleString("en-CA", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
   return (
     <section style={{ maxWidth: 860, margin: "0 auto 52px", padding: 28, borderRadius: 18, background: "linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%)", color: "#fff" }}>
       <div style={{ textAlign: "center" }}>
         <h2 style={{ fontSize: 25, margin: "0 0 6px", fontWeight: 900 }}>{tr("Choose Your Team Plan", "Choisissez votre forfait d’équipe")}</h2>
         <p style={{ maxWidth: 560, margin: "0 auto 20px", color: "#CBD5E1", fontSize: 14, lineHeight: 1.6 }}>
-          {tr("Choose targeted access for an upcoming exam or year-round access to the complete training library.", "Choisissez un accès ciblé pour un examen à venir ou un accès à toute la bibliothèque de formation à l’année.")}
+          {tr("Choose a course for each operator or subscribe to a stream plan for six or twelve months.", "Choisissez un cours par opérateur ou un abonnement de six ou douze mois.")}
         </p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, margin: "0 auto 26px", maxWidth: 700 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, margin: "0 auto 26px", maxWidth: 820 }}>
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(20,184,166,0.12)", border: "1px solid rgba(45,212,191,0.35)" }}>
           <div style={{ color: "#5EEAD4", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>Teams Flex</div>
           <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("One operator · one course", "Un opérateur · un cours")}</div>
           <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr(`Each pass gives one operator 6 months of access from activation. One-time payment, no five-seat minimum. From CA$${flexFrom} for Ontario OIT.`, `Chaque laissez-passer donne à un opérateur 6 mois d’accès dès l’activation. Paiement unique, sans minimum de cinq places. À partir de ${flexFrom} $ CA pour le cours OIT en Ontario.`)}</p>
           <div style={{ color: "#99F6E4", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("Best for a specific exam or mixed certification cohort.", "Idéal pour un examen précis ou un groupe visant différentes certifications.")}</div>
         </div>
+        <div style={{ padding: 18, borderRadius: 14, background: "rgba(56,189,248,0.12)", border: "1px solid rgba(125,211,252,0.4)" }}>
+          <div style={{ color: "#BAE6FD", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>{tr("Teams 6-Month", "Équipes 6 mois")}</div>
+          <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("All four streams", "Les quatre volets")}</div>
+          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr(`${fmt(getTeamBasePriceCents("ontario","all-access",6))} per operator for six months. Five-seat minimum. Renews every six months until cancelled.`, `${fmt(getTeamBasePriceCents("ontario","all-access",6))} par opérateur pour six mois. Cinq licences minimum. Renouvellement tous les six mois jusqu’à l’annulation.`)}</p>
+          <div style={{ color: "#BAE6FD", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("For operators preparing for multiple exams.", "Pour les opérateurs qui préparent plusieurs examens.")}</div>
+        </div>
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(59,130,246,0.14)", border: "1px solid rgba(96,165,250,0.4)" }}>
           <div style={{ color: "#93C5FD", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>Teams Annual</div>
           <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("One operator · one stream or all streams", "Un opérateur · une filière ou toutes les filières")}</div>
-          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr("Twelve months of stream-wide access from CA$449, or All Streams for CA$549 per operator per year. Five-seat minimum.", "Douze mois d’accès à toute une filière à partir de CA$449, ou à toutes les filières pour CA$549 par opérateur par année. Minimum de cinq places.")}</p>
+          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr("Twelve months of stream-wide access from CA$449, or All Streams for CA$549 per operator per year. Five-seat minimum. Renews annually until cancelled.", "Douze mois d’accès à toute une filière à partir de CA$449, ou à toutes les filières pour CA$549 par opérateur par année. Minimum de cinq places. Renouvellement annuel jusqu’à l’annulation.")}</p>
           <div style={{ color: "#BFDBFE", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("Best for ongoing workforce development.", "Idéal pour le perfectionnement continu du personnel.")}</div>
         </div>
       </div>
 
       <div style={{ textAlign: "center", borderTop: "1px solid rgba(148,163,184,0.25)", paddingTop: 22, marginBottom: 18 }}>
-        <h3 style={{ fontSize: 20, margin: "0 0 5px", fontWeight: 850 }}>{tr("Estimate a Teams Annual All Streams plan", "Estimez le coût d’un forfait Teams Annual toutes filières")}</h3>
+        <h3 style={{ fontSize: 20, margin: "0 0 5px", fontWeight: 850 }}>{tr("Estimate an All Streams plan", "Estimez le coût d’un forfait tous volets")}</h3>
         <p style={{ margin: 0, color: "#94A3B8", fontSize: 13 }}>{tr("Graduated discounts apply only to seats inside each volume band.", "Les rabais progressifs s’appliquent uniquement aux places comprises dans chaque tranche de volume.")}</p>
       </div>
 
+      <div role="group" aria-label={tr("Billing period", "Période de facturation")} className="mb-5 flex flex-wrap justify-center gap-2">
+        {([6, 12] as const).map(n => <button type="button" key={n} aria-pressed={term === n} onClick={() => setTerm(n)} className="min-h-11 cursor-pointer rounded-lg border border-blue-300/50 px-4 py-2 text-sm font-semibold aria-pressed:bg-white aria-pressed:text-blue-950">{tr(`${n} months`, `${n} mois`)}</button>)}
+      </div>
       {/* Seat slider */}
       <div style={{ maxWidth: 480, margin: "0 auto 24px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
@@ -1154,6 +1166,7 @@ function TeamSeatCalculator() {
         </div>
         <input
           type="range"
+          aria-label={tr("Operators", "Opérateurs")}
           min={5}
           max={100}
           value={seats}
@@ -1171,12 +1184,12 @@ function TeamSeatCalculator() {
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(perSeatAvg)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>{tr("/year", "/an")}</div>
+          <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
         </div>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>Total</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(totalCents)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>{tr("/year", "/an")}</div>
+          <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
         </div>
         {savings > 0 && (
           <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(34,197,94,0.12)", textAlign: "center" }}>
@@ -1205,7 +1218,7 @@ function TeamSeatCalculator() {
         <p style={{ margin: "0 0 16px", color: "#94A3B8", fontSize: 13 }}>
           {tr("Need targeted exam prep instead?", "Vous cherchez plutôt une préparation ciblée à un examen?")} <strong style={{ color: "#E2E8F0" }}>{tr("Teams Flex Course Passes", "Les accès aux cours Teams Flex")}</strong> {tr(`start at CA$${flexFrom} per operator for 6 months.`, `sont offerts à partir de ${flexFrom} $ CA par opérateur pour 6 mois.`)}
         </p>
-        <Link href="/teams" style={{ display: "inline-block", cursor: "pointer", fontFamily: "inherit", borderRadius: 10, padding: "13px 22px", background: "linear-gradient(135deg, #2563EB, #14B8A6)", color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>{tr("Build a Team Plan →", "Créez un forfait d’équipe →")}</Link>
+        <Link href={`/teams?plan=${term === 6 ? "six-month" : "annual"}&seats=${seats}`} style={{ display: "inline-block", cursor: "pointer", fontFamily: "inherit", borderRadius: 10, padding: "13px 22px", background: "linear-gradient(135deg, #2563EB, #14B8A6)", color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>{tr("Build a Team Plan →", "Créez un forfait d’équipe →")}</Link>
       </div>
     </section>
   );
@@ -1437,7 +1450,7 @@ export default function Pricing() {
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For my team", "Pour mon équipe")}</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose an annual stream plan or buy 6-month passes for individual courses.", "Choisissez un forfait annuel par filière ou achetez des laissez-passer de 6 mois par cours.")}</p>
+              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose a six-month or annual subscription, or buy individual course passes with Teams Flex.", "Choisissez un abonnement de six ou douze mois ou achetez des accès par cours avec Équipes Flex.")}</p>
               <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>{tr("Build a team plan →", "Créez un forfait d’équipe →")}</div>
             </button>
           </div>
@@ -1909,7 +1922,7 @@ export default function Pricing() {
           {tr("Planning team access?", "Vous prévoyez un accès pour votre équipe?")}
         </h3>
         <p style={{ color: "#94A3B8", fontSize: 14, margin: 0, maxWidth: 480, lineHeight: 1.6 }}>
-          {tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
+          {tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex, Teams 6-Month and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex, Équipes 6 mois et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
         </p>
         <a
           href="/teams"
@@ -1943,7 +1956,7 @@ export default function Pricing() {
             },
             {
               q: tr("What if I need access for several operators or courses?", "Que faire si j’ai besoin d’un accès pour plusieurs opérateurs ou plusieurs cours?"),
-              a: tr("Individual Exam Passes cover one course for one learner. Teams Flex supports course-specific licences for named operators, and Teams Annual supports year-round organizational access.", "Chaque accès individuel à un examen couvre un cours pour un apprenant. Teams Flex offre des licences par cours pour des opérateurs désignés, et Teams Annual offre un accès à l’année pour les organisations.")
+              a: tr("Individual Exam Passes cover one course for one learner. Teams Flex supports course-specific licences for named operators. Teams 6-Month covers all four streams. Teams Annual supports year-round organizational access.", "Chaque accès individuel à un examen couvre un cours pour un apprenant. Teams Flex offre des licences par cours pour des opérateurs désignés. Équipes 6 mois couvre les quatre volets. Teams Annual offre un accès à l’année pour les organisations.")
             },
             {
               q: tr("How do I access my passes after purchase?", "Comment retrouver mes accès après l’achat?"),
@@ -1959,7 +1972,7 @@ export default function Pricing() {
             },
             {
               q: tr("How do Teams / utility plans work?", "Comment fonctionnent les forfaits Teams / services publics?"),
-              a: tr("Teams Flex gives each named operator 6 months of access to one course. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan.", "Teams Flex donne à chaque opérateur désigné 6 mois d’accès à un cours. Teams Annual offre aux organisations un accès à l’année par volet. Visitez la page Teams pour créer un forfait.")
+              a: tr("Teams Flex gives each named operator 6 months of access to one course. Teams 6-Month covers all four streams and renews every six months. Teams Annual supports year-round organizational access by stream. Visit the Teams page to build a plan.", "Teams Flex donne à chaque opérateur désigné 6 mois d’accès à un cours. Équipes 6 mois couvre les quatre volets et se renouvelle tous les six mois. Teams Annual offre aux organisations un accès à l’année par volet. Visitez la page Teams pour créer un forfait.")
             },
             {
               q: isUSPreparation ? tr("Is Echelon affiliated with WPI or my state certifying authority?", "Echelon est-il affilié à WPI ou à l’organisme de certification de mon État?") : tr("Is Echelon affiliated with MOECP, OWWCO, EOCP, or WPI?", "Echelon est-il affilié à MOECP, à OWWCO, à EOCP ou à WPI?"),

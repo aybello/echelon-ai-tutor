@@ -792,6 +792,40 @@ describe("Stripe webhook handler — Course Pass refunds and disputes", () => {
 });
 
 describe("Stripe webhook handler — org provisioning delegation", () => {
+  it.each([
+    { status: "active", months: 6, http: 200, provision: true },
+    { status: "incomplete", months: 6, http: 200, provision: false },
+    { status: "active", months: 1, http: 503, provision: false },
+  ])("checks six-month metadata against a $status subscription billed every $months months", async ({ status, months, http, provision }) => {
+    const response = makeResponse();
+    mockConstructEvent.mockReturnValue({
+      id: "evt_half", type: "customer.subscription.updated", data: { object: { id: "sub_half" } },
+    });
+    mockRetrieveSubscription.mockResolvedValue({
+      id: "sub_half", customer: "cus_half", status,
+      items: { data: [{
+        quantity: 10, current_period_start: 1798761600, current_period_end: 1814400000,
+        price: { currency: "cad", recurring: { interval: "month", interval_count: months } },
+      }] },
+      metadata: {
+        type: "org", manager_email: "manager@example.test", org_name: "Synthetic Utility",
+        subscription_province: "ontario", subscription_tier: "all-access", term_months: "6",
+      },
+    });
+    mockGetDb.mockResolvedValue({});
+    mockProvisionOrg.mockResolvedValue({ state: "completed", orgId: 42 });
+    await captureWebhookHandler()(makeRequest(), response);
+    expect(response.statusCode).toBe(http);
+    if (provision) {
+      expect(mockProvisionOrg).toHaveBeenCalledWith({}, expect.objectContaining({
+        termMonths: 6, seats: 10, tier: "all-access",
+        currentPeriodStart: new Date(1798761600000), currentPeriodEnd: new Date(1814400000000),
+      }));
+    } else {
+      expect(mockProvisionOrg).not.toHaveBeenCalled();
+    }
+  });
+
   it("delegates a live org subscription to provisionOrgFromWebhook", async () => {
     const handler = captureWebhookHandler();
     const response = makeResponse();
@@ -848,7 +882,11 @@ describe("Stripe webhook handler — org provisioning delegation", () => {
 });
 
 describe("Stripe webhook handler — invoice-before-org", () => {
-  it("returns 503 when an org invoice arrives before provisioning", async () => {
+  it.each([
+    { subscription: "sub_team_early" },
+    { parent: { subscription_details: { subscription: "sub_team_early" } } },
+    { parent: { subscription_details: { subscription: { id: "sub_team_early" } } } },
+  ])("returns 503 when an org invoice arrives before provisioning (%#)", async reference => {
     const handler = captureWebhookHandler();
     const response = makeResponse();
 
@@ -858,7 +896,7 @@ describe("Stripe webhook handler — invoice-before-org", () => {
       data: {
         object: {
           id: "in_early",
-          subscription: "sub_team_early",
+          ...reference,
           amount_paid: 872500,
           billing_reason: "subscription_create",
         },

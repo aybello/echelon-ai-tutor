@@ -16,7 +16,7 @@ import { TIER_LABELS, PROVINCE_LABELS, type SubscriptionTier as ST, type Subscri
 import { PRODUCT_STUDY_PATHS } from "./products";
 import { eq, and } from "drizzle-orm";
 import { normalizeEmail } from "../_core/access";
-import { getSubscriptionPeriod } from "./subscriptionPeriod";
+import { getSubscriptionPeriod, invoiceSubscriptionId } from "./subscriptionPeriod";
 import { trackEvent } from "../analytics";
 import { ENV } from "../_core/env";
 import { provisionOrgFromWebhook } from "./provisionOrg";
@@ -312,6 +312,21 @@ export function registerStripeWebhook(app: Express) {
           const seats = liveSubscription.items.data[0]?.quantity ?? 0;
           const { currentPeriodStart, currentPeriodEnd } = getSubscriptionPeriod(liveSubscription);
 
+          const termMonths = liveSubscription.metadata.term_months === "6" ? 6 : 12;
+          if (termMonths === 6) {
+            const price = liveSubscription.items.data[0]?.price;
+            if (!currentPeriodStart || !currentPeriodEnd || currentPeriodEnd <= currentPeriodStart ||
+                tier !== "all-access" || province === "united-states" || seats < 5 || seats > 500 ||
+                price?.currency !== "cad" || price.recurring?.interval !== "month" ||
+                price.recurring.interval_count !== 6) {
+              return res.status(503).json({ error: "Invalid six-month Teams subscription" });
+            }
+            // First payment can take time. Do not onboard an unpaid manager.
+            if (["incomplete", "incomplete_expired"].includes(liveSubscription.status)) {
+              return res.json({ received: true });
+            }
+          }
+
           if (!managerEmail || !orgName || !province || !tier || seats < 1 || !currentPeriodEnd) {
             await notifyOwner({
               title: "Team provisioning metadata is incomplete",
@@ -333,6 +348,7 @@ export function registerStripeWebhook(app: Express) {
             province,
             tier,
             seats,
+            termMonths,
             currentPeriodStart,
             currentPeriodEnd,
             status: liveSubscription.status === "active" ? "active" : liveSubscription.status === "past_due" ? "past_due" : "cancelled",
@@ -434,7 +450,7 @@ export function registerStripeWebhook(app: Express) {
 
       if (event.type === "invoice.payment_succeeded") {
         const invoice = event.data.object as any;
-        const stripeSubscriptionId = invoice.subscription;
+        const stripeSubscriptionId = invoiceSubscriptionId(invoice);
         if (stripeSubscriptionId) {
           try {
             const db = await getDb();
@@ -464,9 +480,13 @@ export function registerStripeWebhook(app: Express) {
 
             if (invoiceRoute === "organization") {
               const org = orgRow[0];
+              const termMonths = liveSub.metadata?.term_months === "6" ? 6 : 12;
+              // A delayed invoice must not reinstate a cancelled contract.
+              if (termMonths === 6 && liveSub.status !== "active") return res.json({ received: true });
               const result = await processOrgInvoice(db, {
                 stripeEventId: event.id,
                 stripeInvoiceId: invoice.id ?? "",
+                termMonths,
                 stripeSubscriptionId,
                 amountPaid: invoice.amount_paid ?? 0,
                 billingReason: invoice.billing_reason ?? null,
@@ -490,14 +510,15 @@ export function registerStripeWebhook(app: Express) {
                     stripeEventId: event.id,
                     org,
                     identityHash: analyticsIdentityHash,
+                    termMonths,
                     attribution: analyticsContext,
                   });
                 }
                 if (result.state === "completed" && invoice.billing_reason === "subscription_cycle") {
                   await trackEvent("subscription_renewed", {
                     orgId: org.id,
-                    productKey: "teams-all-access",
-                    extra: { subscriptionType: "organization" },
+                    productKey: termMonths === 6 ? "teams-six-month" : "teams-all-access",
+                    extra: { subscriptionType: "organization", termMonths },
                   });
                 }
                 return res.json({ received: true });
@@ -558,10 +579,7 @@ export function registerStripeWebhook(app: Express) {
 
       if (event.type === "invoice.payment_failed") {
         const invoice = event.data.object as any;
-        const stripeSubscriptionId =
-          typeof invoice.subscription === "string"
-            ? invoice.subscription
-            : invoice.subscription?.id;
+        const stripeSubscriptionId = invoiceSubscriptionId(invoice);
 
         if (stripeSubscriptionId) {
           try {

@@ -33,6 +33,7 @@ export interface ProcessOrgInvoiceInput {
   stripeEventId: string;
   stripeInvoiceId: string;
   stripeSubscriptionId: string;
+  termMonths?: 6 | 12;
   amountPaid: number;
   billingReason: string | null;
   hostedInvoiceUrl: string | null;
@@ -54,15 +55,12 @@ export type ProcessOrgInvoiceResult =
 
 export interface ProcessOrgInvoiceDependencies {
   sendPaymentEmail: typeof sendOrgPaymentConfirmationEmail;
-  retrieveSubscription: (id: string) => Promise<{ current_period_start: number; current_period_end: number }>;
+  retrieveSubscription: (id: string) => Promise<{ current_period_start?: number; current_period_end?: number; items?: { data: { current_period_start?: number; current_period_end?: number }[] } }>;
 }
 
 export const productionProcessOrgInvoiceDependencies: ProcessOrgInvoiceDependencies = {
   sendPaymentEmail: sendOrgPaymentConfirmationEmail,
-  retrieveSubscription: async (id: string) => {
-    const sub = await stripe.subscriptions.retrieve(id) as any;
-    return { current_period_start: sub.current_period_start, current_period_end: sub.current_period_end };
-  },
+  retrieveSubscription: (id: string) => stripe.subscriptions.retrieve(id),
 };
 
 export async function processOrgInvoice(
@@ -90,16 +88,14 @@ export async function processOrgInvoice(
 
   try {
     let currentPeriodEnd: Date | null = null;
-    let currentPeriodStart: Date | null = null;
 
-      if (!claim.event.dbProcessed) {
-        const subData = await dependencies.retrieveSubscription(input.stripeSubscriptionId);
-        const fakeSub = { current_period_start: subData.current_period_start, current_period_end: subData.current_period_end };
-        const period = getSubscriptionPeriod(fakeSub as any);
-        currentPeriodEnd = period.currentPeriodEnd;
-        currentPeriodStart = period.currentPeriodStart;
+    if (!claim.event.dbProcessed) {
+      const subData = await dependencies.retrieveSubscription(input.stripeSubscriptionId);
+      const period = getSubscriptionPeriod(subData);
+      currentPeriodEnd = period.currentPeriodEnd;
+      const { currentPeriodStart } = period;
 
-      if (!currentPeriodEnd) {
+      if (!currentPeriodEnd || (input.termMonths === 6 && (!currentPeriodStart || currentPeriodStart >= currentPeriodEnd))) {
         throw new Error(`Could not resolve currentPeriodEnd for org invoice ${input.stripeInvoiceId}`);
       }
 
@@ -147,7 +143,7 @@ export async function processOrgInvoice(
       managerEmail: input.organization.managerEmail,
       orgName: input.organization.name,
       seats: input.organization.seatsTotal,
-      tierLabel: getOrganizationTierLabel(input.organization.tier, input.organization.province),
+      tierLabel: getOrganizationTierLabel(input.organization.tier, input.organization.province) + (input.termMonths === 6 ? " · billed every 6 months" : ""),
       amountFormatted,
       periodEnd: currentPeriodEnd,
       hostedInvoiceUrl: input.hostedInvoiceUrl,

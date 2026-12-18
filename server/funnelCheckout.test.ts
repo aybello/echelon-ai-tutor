@@ -5,8 +5,8 @@ import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
 import { ALL_PRODUCTS } from "../shared/products";
 
-const mocks = vi.hoisted(() => ({ create: vi.fn(), getDb: vi.fn(), availability: vi.fn(), track: vi.fn(), paymentSchemaReady: vi.fn() }));
-vi.mock("./stripe/stripe", () => ({ stripe: { checkout: { sessions: { create: mocks.create } } } }));
+const mocks = vi.hoisted(() => ({ create: vi.fn(), priceList: vi.fn(), priceCreate: vi.fn(), getDb: vi.fn(), availability: vi.fn(), track: vi.fn(), paymentSchemaReady: vi.fn() }));
+vi.mock("./stripe/stripe", () => ({ stripe: { prices: { list: mocks.priceList, create: mocks.priceCreate }, checkout: { sessions: { create: mocks.create } } } }));
 vi.mock("./db", () => ({ getDb: mocks.getDb }));
 vi.mock("./commercialAvailability", () => ({ getCommercialAvailability: mocks.availability, ORGANIZATION_COMMERCE_ENABLED: true }));
 vi.mock("./stripe/paymentSchemaReadiness", () => ({ assertIndividualPaymentSchemaReady: mocks.paymentSchemaReady }));
@@ -158,4 +158,45 @@ it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("
     line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency: "usd", unit_amount: 12900 }) })],
     metadata: expect.objectContaining({ product_key: productKey, currency: "usd" }),
   }));
+});
+
+describe("Canadian Teams subscription checkout", () => {
+  const order = { orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 10 } as const;
+  it("uses graduated six-month recurring billing and restores the selection on cancellation", async () => {
+    mocks.priceList.mockResolvedValue({ data: [] });
+    mocks.priceCreate.mockResolvedValue({ id: "price_six" });
+    await caller().createTeamCheckout({ ...order, termMonths: 6 });
+    expect(mocks.priceCreate.mock.calls[0][0]).toMatchObject({
+      currency: "cad", tax_behavior: "exclusive", billing_scheme: "tiered", tiers_mode: "graduated",
+      recurring: { interval: "month", interval_count: 6 }, lookup_key: expect.stringContaining("_6mo_"),
+      metadata: { list_price_cents: "32900", stream_tier: "all-access" },
+    });
+    expect(mocks.create.mock.calls[0][0]).toMatchObject({
+      mode: "subscription", line_items: [{ price: "price_six", quantity: 10 }],
+      metadata: { term_months: "6", expected_total_cents: "325710" },
+      automatic_tax: { enabled: true }, subscription_data: { metadata: { term_months: "6", subscription_tier: "all-access" } },
+      cancel_url: "https://echeloninstitute.ca/teams?plan=six-month&seats=10&tier=all-access&region=ontario",
+    });
+  });
+
+  it("preserves annual single-stream orders when the term is omitted", async () => {
+    mocks.priceList.mockResolvedValue({ data: [] });
+    mocks.priceCreate.mockResolvedValue({ id: "price_stream" });
+    await caller().createTeamCheckout({ ...order, tier: "stream-water" });
+    expect(mocks.priceCreate.mock.calls[0][0].recurring).toEqual({ interval: "year" });
+    expect(mocks.create.mock.calls[0][0]).toMatchObject({
+      mode: "subscription", line_items: [{ price: "price_stream", quantity: 10 }],
+      metadata: { term_months: "12", expected_total_cents: "444510" },
+    });
+  });
+
+  it("rejects invalid seats, stream, region or cadence before contacting Stripe", async () => {
+    for (const changes of [{ seats: 4 }, { seats: 501 }, { tier: "stream-water" }, { province: "united-states" }] as const) {
+      await expect(caller().createTeamCheckout({ ...order, termMonths: 6, ...changes })).rejects.toThrow();
+    }
+    // @ts-expect-error Simulate a client bypassing the allowed billing periods.
+    await expect(caller().createTeamCheckout({ ...order, termMonths: 3 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    expect(mocks.priceList).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
 });

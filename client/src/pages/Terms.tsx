@@ -69,7 +69,7 @@ export default function Terms() {
           <p><strong>Individual Exam Pass refunds:</strong> {INDIVIDUAL_REFUND_SUMMARY}</p>
           <p><strong>Teams refunds:</strong> {TEAM_REFUND_SUMMARY}</p>
           <p>To request a refund, email <a href={`mailto:${REFUND_CONTACT_EMAIL}`} style={{ color: "#3B82F6" }}>{REFUND_CONTACT_EMAIL}</a> with your purchase email and Stripe receipt.</p>
-          <p>Subscriptions auto-renew annually unless cancelled before the renewal date. You can cancel at any time from your Account page.</p>
+          <p>Teams 6-Month subscriptions renew every six months. Annual subscriptions renew yearly. Cancel before the next renewal through team billing in your manager dashboard or your Account page, as applicable. Teams Flex passes are one-time purchases.</p>
         </LegalSection>
 
         <LegalSection title="7. Disclaimer of Warranties">
