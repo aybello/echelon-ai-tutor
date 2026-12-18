@@ -20,6 +20,8 @@ vi.mock("@/components/SiteNav", () => ({ default: () => React.createElement("hea
 vi.mock("@/components/ModuleOverview", () => ({ default: () => null }));
 vi.mock("@/components/ReportErrorModal", () => ({ default: () => null }));
 vi.mock("@/components/FeedbackModal", () => ({ default: () => null }));
+vi.mock("@/components/FeatureSuggestion", () => ({ SuggestionInvitation: () => null }));
+vi.mock("@/components/ProductPulse", () => ({ default: () => null }));
 vi.mock("@/components/NextStepCard", () => ({ default: () => null }));
 vi.mock("@/components/PreviewStudyPlanPrompt", () => ({ default: () => null }));
 vi.mock("@/components/StudyNotesTopics", () => ({ default: () => null }));
