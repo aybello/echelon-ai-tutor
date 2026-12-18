@@ -268,7 +268,12 @@ for (const width of [390, 1440]) it(`shows California practice before scope deta
       return !!(element.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING);
     })).toBe(true);
     await details.locator('summary').click();
-    expect(await details.locator('[data-program-coverage="state-specific"]').isVisible()).toBe(true);
+    // California publishes wastewater grade requirements. The evidence does
+    // not establish a standardized class match or who supplies the exam bank.
+    const scope = details.locator('[data-program-coverage="scope-unconfirmed"]');
+    expect(await scope.isVisible()).toBe(true);
+    expect(await scope.innerText()).toContain("Exam scope unconfirmed");
+    expect(await details.locator('[data-program-coverage="state-specific"]').count()).toBe(0);
   });
   await fixture('/us/states/california', width, async page => {
     const program = page.locator('[data-program="wastewater-treatment"]');
