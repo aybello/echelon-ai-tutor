@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import SiteFooter from "@/components/SiteFooter";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Building2, CheckCircle2, Users, FileText, FlaskConical, CalendarClock, ArrowRight } from "lucide-react";
 import {
   type TeamStreamTier,
@@ -261,6 +261,12 @@ export default function Teams() {
         </section>}
         <div className="mt-10 text-center text-sm text-slate-600">{t("Training one operator? Flex Course Passes are available for a single operator with supervisor reporting. Annual plans have a five-seat minimum.", "Vous formez un seul opérateur? Les laissez-passer Flex sont offerts pour un seul opérateur, avec suivi par le superviseur. Les forfaits annuels exigent au moins cinq licences.")}</div>
 
+        <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-2 text-sm text-slate-600">
+          {t("Need custom software or training for your water utility?", "Besoin de logiciels ou de formations sur mesure pour votre service des eaux?")}
+          <Link href="/municipal-solutions" className="font-semibold text-[#1757b8] underline underline-offset-4 hover:text-[#10458f]">
+            {t("Explore municipal solutions", "Découvrez nos solutions municipales")}
+          </Link>
+        </p>
       </main>
       {inquiryOpen && <Dialog open onOpenChange={open => { if (!open) closeInquiry(); }}>
         <DialogContent className="teams-redesign-dialog w-[calc(100vw-2rem)] max-w-lg max-h-[90vh] overflow-y-auto bg-white">

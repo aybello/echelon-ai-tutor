@@ -20,7 +20,7 @@ export default function SiteFooter({ note, locale: fixedLocale }: { note?: React
         </SiteHomeLink>
         <nav className="site-footer-links" aria-label="Navigation du pied de page">
           <div><strong>Explorer</strong><Link href="/quebec#qc-certificats">Trouver mon cours</Link><Link href="/continuing-education">Formation continue</Link><Link href="/guides">Guides d'étude</Link><Link href="/formulas">Formules</Link></div>
-          <div><strong>Équipes</strong><Link href="/teams">Formation d'équipe</Link><Link href="/partnerships">Partenariats</Link><Link href="/jobs">Emplois</Link></div>
+          <div><strong>Équipes</strong><Link href="/teams">Formation d'équipe</Link><Link href="/municipal-solutions">Solutions municipales</Link><Link href="/partnerships">Partenariats</Link><Link href="/jobs">Emplois</Link></div>
           <div><strong>Aide</strong><Link href="/about">À propos d'Echelon</Link><Link href="/refund">Politique de remboursement</Link><Link href="/privacy">Confidentialité</Link><Link href="/terms">Conditions</Link></div>
         </nav>
       </div>
@@ -39,7 +39,7 @@ export default function SiteFooter({ note, locale: fixedLocale }: { note?: React
         </SiteHomeLink>
         <nav className="site-footer-links" aria-label="Footer navigation">
           <div><strong>Explore</strong><Link href="/#find-course">Find your course</Link><Link href="/continuing-education">Continuing education</Link><Link href="/guides">Study guides</Link><Link href="/formulas">Formula library</Link></div>
-          <div><strong>Teams</strong><Link href="/teams">Team training</Link><Link href="/partnerships">Partnerships</Link><Link href="/jobs">Jobs</Link></div>
+          <div><strong>Teams</strong><Link href="/teams">Team training</Link><Link href="/municipal-solutions">Municipal solutions</Link><Link href="/partnerships">Partnerships</Link><Link href="/jobs">Jobs</Link></div>
           <div><strong>Support</strong><Link href="/about">About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
         </nav>
       </div>
