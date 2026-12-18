@@ -15,6 +15,7 @@ import { resolveCourseKey } from "@shared/courseRegistry";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
+import SiteHomeLink from "./SiteHomeLink";
 
 export const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
@@ -291,13 +292,13 @@ export default function SiteNav({
   return (
     <header className={`echelon-site-header${learningMode ? " is-learning" : ""}`}>
       <nav className="echelon-global-nav" aria-label={fr ? "Navigation principale" : "Global navigation"}>
-        <Link href={isEmployerRoute ? teamsHref : isUSCourse ? "/us" : "/"} className="echelon-brand" aria-label={t("Echelon Institute home")}>
+        <SiteHomeLink currentPath={currentPath} search={search} className="echelon-brand" aria-label={t("Echelon Institute home")}>
           <img src={ECHELON_LOGO_URL} alt="Echelon Institute logo" width={42} height={40} />
           <span className="echelon-brand-copy">
             <strong>{brandName}</strong>
             <small>{t("Exam prep for skilled trades")}</small>
           </span>
-        </Link>
+        </SiteHomeLink>
 
         <div className="echelon-desktop-links">
           {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}

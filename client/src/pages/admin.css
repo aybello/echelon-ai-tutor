@@ -54,6 +54,7 @@
 }
 
 .admin-sidebar-brand { align-items: center; display: flex; gap: 10px; padding: 0 10px 24px; }
+.admin-sidebar-brand-link { align-items: center; color: inherit; display: flex; gap: inherit; min-width: 0; text-decoration: none; }
 .admin-sidebar-brand img { height: 42px; object-fit: contain; width: 44px; }
 .admin-sidebar-brand div { display: grid; gap: 3px; min-width: 0; }
 .admin-sidebar-brand strong { color: #ffffff; font-size: 14px; letter-spacing: -0.02em; line-height: 1.15; }

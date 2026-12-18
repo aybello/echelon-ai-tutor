@@ -25,6 +25,7 @@ import {
   type InteractiveDifficulty,
 } from "@shared/interactiveSessions";
 import { withUSStudyContext } from "@shared/usStudyContext";
+import SiteHomeLink from "@/components/SiteHomeLink";
 import "./InteractiveLearning.css";
 import "./CourseInteractiveLearning.css";
 
@@ -530,7 +531,7 @@ export default function CourseInteractiveLearning() {
     <div className="interactive-learning course-interactive">
       <nav className="interactive-learning__header" aria-label="Interactive practice navigation">
         <div className="interactive-learning__header-inner">
-          <Link href="/" className="interactive-learning__brand"><img src="/echelon-logo.webp" alt="" width="32" height="32" /><span>Echelon Institute</span></Link>
+          <SiteHomeLink currentPath={`/courses/${params?.courseKey ?? ""}/interactive`} search={search} className="interactive-learning__brand" aria-label="Echelon Institute home"><img src="/echelon-logo.webp" alt="" width="32" height="32" /><span>Echelon Institute</span></SiteHomeLink>
           <Link href={course ? quizHref(course, search) : "/"} className="interactive-learning__back">{course ? "← Back to course practice" : "← Home"}</Link>
         </div>
       </nav>

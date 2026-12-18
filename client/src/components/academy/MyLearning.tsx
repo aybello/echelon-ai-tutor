@@ -1,31 +1,66 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { ArrowRight, Award, BookOpenCheck, Printer } from "lucide-react";
 import { tr, useT } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
 import { signInHref } from "@shared/funnelNavigation";
 import { getCeuCourseByKey } from "@shared/ceuCourses";
+import { watchIdentityChanges } from "@shared/identityChange";
 import type { AcademyProgress } from "@shared/ceuAcademy";
 
+let learningGeneration = 0;
+
 export function useMyLearning() {
-  const identity = trpc.ceu.identity.useQuery(undefined, {
-    retry: false,
-    staleTime: 0,
+  const client = trpc.useUtils().client;
+  const queryClient = useQueryClient();
+  const [generation, setGeneration] = useState(() => ++learningGeneration);
+  const current = useRef(generation);
+  const refresh = useCallback(() => {
+    const previous = current.current;
+    current.current = ++learningGeneration;
+    // The hint is not identity proof. Hide even printable records before the
+    // fresh server checks begin, and never reuse a previous session's cache.
+    flushSync(() => setGeneration(current.current));
+    void queryClient.cancelQueries({ queryKey: ["academy-learning", previous] });
+  }, [queryClient]);
+  useEffect(() => {
+    const stop = watchIdentityChanges(refresh);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      stop();
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, [refresh]);
+  const options = {
+    retry: false as const, staleTime: 0, gcTime: 0,
+    refetchOnWindowFocus: false as const,
+  };
+  const identity = useQuery({
+    ...options,
+    queryKey: ["academy-learning", generation, "identity"],
+    queryFn: ({ signal }) => client.ceu.identity.query(undefined, { signal }),
   });
-  const signedIn = identity.data?.signedIn === true;
-  const learning = trpc.ceu.myLearning.useQuery(undefined, {
-    enabled: signedIn && !identity.isFetching,
-    gcTime: 0,
-    retry: false,
-    staleTime: 0,
-    refetchOnWindowFocus: false,
+  const active = current.current === generation;
+  const signedIn = active && identity.isSuccess && !identity.isFetching
+    && identity.data.signedIn === true;
+  const learning = useQuery({
+    ...options,
+    queryKey: ["academy-learning", generation, "records"],
+    queryFn: ({ signal }) => client.ceu.myLearning.query(undefined, { signal }),
+    enabled: signedIn,
   });
-  const pending = identity.isFetching || (signedIn && learning.isFetching);
+  const pending = !active || identity.isPending || identity.isFetching
+    || (signedIn && (learning.isPending || learning.isFetching));
   const failed = identity.isError || (signedIn && learning.isError);
   return {
     signedIn,
     pending,
     failed,
-    retry: () => (identity.isError ? identity.refetch() : learning.refetch()),
+    retry: refresh,
     entries:
       (!pending && !failed && signedIn ? learning.data : undefined) ?? [],
   };
