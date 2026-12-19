@@ -38,6 +38,14 @@ function dependencies() {
 beforeEach(() => vi.clearAllMocks());
 
 describe("partnership inquiry persistence", () => {
+  it("records an investor introduction as its own searchable partner type", async () => {
+    const { deps, leads } = dependencies();
+    const fields = { partnershipType: "Investor" as const, organization: "Independent" };
+    await expect(receivePartnershipInquiry({ ...input, ...fields }, deps)).resolves.toEqual({ success: true, receiptId: 1 });
+    expect(leads.get(input.requestKey)).toMatchObject(fields);
+    expect(deps.notify).toHaveBeenCalledWith(expect.objectContaining(fields));
+  });
+
   it("saves exact fields once before acknowledgment and deduplicates concurrent/retried receipt keys", async () => {
     const { deps, leads } = dependencies();
     const results = await Promise.all([receivePartnershipInquiry(input, deps), receivePartnershipInquiry(input, deps)]);
