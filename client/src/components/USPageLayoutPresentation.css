@@ -1,0 +1,37 @@
+/* Presentation additions load after the byte-protected historical layout. */
+.us-page #free-study { scroll-margin-top: calc(var(--us-header-height) + 16px); margin-bottom: 32px; }
+.us-page #free-study > .us-kicker { margin-bottom: 7px; }
+
+/* Keep the historical broad hero rule from resizing nested homepage components.
+   Direct USHero copy keeps its approved size; nested copy inherits unless its
+   component declares a size. Scoped declarations below retain those sizes and
+   responsive breakpoints from Landing, HomepageProductDemo and HomepageShowcase. */
+.us-page .us-hero p { font-size: inherit; }
+.us-page .us-hero .us-main > p { font-size: 1.08rem; }
+.us-page .us-hero .course-path-intro { font-size: 21px; }
+.us-page .us-hero .homepage-product-demo__eyebrow { font-size: 12px; }
+.us-page .us-hero .homepage-product-demo__question { font-size: 17px; }
+.us-page .us-hero .homepage-product-demo__first-attempt { font-size: 12px; }
+.us-page .us-hero .practice-solution-tip { font-size: 12px; }
+.us-page .us-hero .pump-preview__stage p { font-size: 13px; }
+.us-page .us-hero .pump-preview__row p { font-size: 16px; }
+@media (max-width: 640px) {
+  .us-page .us-hero .course-path-intro { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .us-page .us-hero .homepage-product-demo__question { font-size: 16px; }
+}
+@container (max-width: 440px) {
+  .us-page .us-hero .pump-preview__stage p { font-size: 12px; }
+  .us-page .us-hero .pump-preview__row p { font-size: 15px; }
+  .us-page .us-hero .tutor-example p { font-size: 15px; }
+}
+
+/* Keep all four US destinations together without reducing the tap height. */
+@media (max-width: 510px) {
+  .us-page .us-subnav .us-main { padding-inline: 8px; gap: 0; }
+  .us-page .us-subnav a { flex: 1 1 auto; justify-content: center; padding-inline: 4px; font-size: .86rem; }
+}
+@media (max-width: 354px) {
+  .us-page .us-subnav .us-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

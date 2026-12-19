@@ -93,13 +93,23 @@ describe("bounded company positioning alignment", () => {
     expect(landing).toContain('href="/guides"');
   });
 
-  it("uses the canonical three-organization list without inventing a paid-customer claim", () => {
-    expect(customers).toHaveLength(3);
+  it("uses the canonical four-organization list without inventing a paid-customer claim", () => {
+    expect(customers).toHaveLength(4);
+    expect(customers.map(({ slug, name, runtimeUrl, logoDisplayAllowed }) => ({ slug, name, runtimeUrl, logoDisplayAllowed }))).toEqual([
+      { slug: "utilities-kingston", name: "Utilities Kingston", runtimeUrl: "/manus-storage/utilities-kingston_ad5c63d6.png", logoDisplayAllowed: true },
+      { slug: "city-of-winnipeg", name: "City of Winnipeg", runtimeUrl: "/manus-storage/winnipeg_0a52a5b5.svg", logoDisplayAllowed: true },
+      { slug: "city-of-quinte-west", name: "City of Quinte West", runtimeUrl: "/manus-storage/quinte-west_fa850049.png", logoDisplayAllowed: true },
+      { slug: "clearford", name: "Clearford", runtimeUrl: "/organizations/clearford-f0c19002.png", logoDisplayAllowed: true },
+    ]);
     const strip = readFileSync("client/src/components/TrustedOrganizations.tsx", "utf8");
     expect(landing.match(/<TrustedOrganizations \/>/g)).toHaveLength(1);
     expect(strip).toContain("Used by operators at");
     expect(strip).toContain("customers.map");
-    expect(landing).not.toMatch(/paying customers|paid customers|paying municipalities/i);
+    expect(strip).toContain("organization.runtimeUrl");
+    expect(strip).toContain("organization.name");
+    for (const source of [landing, strip]) {
+      expect(source).not.toMatch(/paying customers|paid customers|paying municipalities|endorsed by|paid endorsement/i);
+    }
   });
 
   it("introduces the founder and review process before linking to updates", () => {

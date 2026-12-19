@@ -21,8 +21,30 @@ it("shows US course prices in the catalogue and leaves Canadian pricing intact",
   expect(renderToStaticMarkup(createElement(SiteNav, { currentPath: "/us/states/texas", variant: "marketing" }))).toContain('href="/us/courses?state=TX#course-prices" class="echelon-pricing-link"');
   expect(renderToStaticMarkup(createElement(SiteNav, { currentPath: "/", variant: "marketing" }))).toContain('href="/pricing" class="echelon-pricing-link"');
 });
+it("carries only matching, unambiguous selections into the catalogue", () => {
+  const ny = "/us/courses?state=NY&stream=wastewater-treatment";
+  expect(usMarketingCatalogueHref("/us/states/new-york", "stream=wastewater-treatment&grade=2a&token=private")).toBe(ny + "&grade=2A");
+  expect(usMarketingCatalogueHref(ny + "&grade=2A&grade=2", "")).toBe(ny);
+  expect(usMarketingCatalogueHref(ny + "&grade=III&usProduct=tx-wastewater-d", "")).toBe(ny);
+  const tx = "/us/courses?state=TX&stream=water-treatment&usProduct=us-texas-class-d-water";
+  expect(usMarketingCatalogueHref(tx + "&grade=II&next=private", "")).toBe(tx);
+});
 it.each(["/teams", "/team/training", "/partnerships", "/course-pass/claim"])("never displays individual pricing on employer route %s", path => {
   const html = renderToStaticMarkup(createElement(SiteNav, { currentPath: path, variant: "marketing" }));
   expect(html).not.toContain('href="/pricing');
   expect(html).not.toContain('class="echelon-pricing-link');
+});
+
+it("keeps the selected Virginia treatment grade through the US homepage and lesson", () => {
+  const scope = "state=VA&stream=wastewater-treatment";
+  const product = "wpi-class1-wastewater";
+  const course = "/us/courses?" + scope;
+  const selected = course + "&usProduct=" + product;
+  expect(usMarketingCatalogueHref("/us", scope + "&usProduct=" + product)).toBe(selected);
+  expect(usMarketingCatalogueHref("/", scope + "&usProduct=" + product, "echelonpass.com")).toBe(selected);
+  expect(usMarketingCatalogueHref("/us/courses", scope + "&lesson=" + product)).toBe(selected);
+  for (const bad of ["tx-wastewater-a", "wpi-class1-water-coll", "wwsp", product + "&lesson=" + product,
+    product + "&country=CA", product + "&province=ON", product + "&usProduct=" + product]) {
+    expect(usMarketingCatalogueHref("/us/courses", scope + "&lesson=" + bad)).toBe(course);
+  }
 });

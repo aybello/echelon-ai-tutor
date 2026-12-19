@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from 'react';
+import { BookOpen, ClipboardCheck, Files, Gamepad2, Layers } from 'lucide-react';
 import { courseSuiteTabs, MACHINIST_429A_SUITE, type SuitePage, type SuiteTab } from '@shared/courseSuite';
 import './StudyWorkspace.css';
 import './PracticeWorkspace.css';
@@ -45,24 +46,23 @@ export function CourseHeading({ title = COURSE_NAME, eyebrow = courseSummary, st
 }
 
 export const pageTitles = Object.fromEntries(defaultTabs.map(t => [t.id, t.title])) as Record<Page, string>;
+const tabIcons = { practice: BookOpen, mock: ClipboardCheck, flashcards: Layers, games: Gamepad2, home: Files };
+
 export function CourseTabs({ tabs = defaultTabs, page, onChange }: { tabs?: readonly SuiteTab[]; page: Page; onChange: (page: Page) => void }) {
   return (
-    <nav aria-label="Course sections" className="practice-quick-links machinist-tool-links">
-      {tabs.map(({ id, title, icon }) => (
-        <button type="button" key={id} value={id} className="practice-mode-shortcut" aria-pressed={page === id} onClick={() => onChange(id)}>
-          <span aria-hidden="true" className="machinist-tool-icon">{icon}</span>{title}
-        </button>
-      ))}
+    <nav aria-label="Course sections" className="suite-tools">
+      {tabs.map(({ id, title }) => {
+        const Icon = tabIcons[id];
+        return <button type="button" key={id} value={id} aria-pressed={page === id} onClick={() => onChange(id)}>
+          <Icon size={16} aria-hidden="true" />{title}
+        </button>;
+      })}
     </nav>
   );
 }
 
 export function CourseShell({ children }: { children: ReactNode }) {
   return <><CourseHeading /><div className="practice-content">{children}</div></>;
-}
-
-export function TopicBadge({ area, label }: { area: string; label: string }) {
-  return <span className="machinist-topic-badge" data-area={area}>{label}</span>;
 }
 
 export function QuestionOptions({ q, value, choose, locked = false, answerKey }: QuestionProps) {

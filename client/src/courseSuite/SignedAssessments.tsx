@@ -1,8 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref, type ButtonHTMLAttributes } from 'react';
 import { SectionQuickNotes } from './SectionNotes';
 import { TRPCClientError } from '@trpc/client';
 import PracticeOptions from '@/components/PracticeOptions';
-import { TopicBadge, QuestionOptions, AnswerFeedback } from '@/components/MachinistCoursePresentation';
+import { PracticeHeader, PracticeQuestion, PracticeFeedback, PracticeActions } from '@/components/PracticeQuiz';
+import { QuestionOptions } from '@/components/MachinistCoursePresentation';
 import { suiteItemId, type CourseSuiteDefinition, type SuitePrompt } from '@shared/courseSuite';
 import type { AssessmentDriver, AssessmentProps } from './CourseSuiteHost';
 import { CourseSuiteTutor } from './CourseSuiteTutor';
@@ -31,9 +32,9 @@ export interface SignedAuthority {
 type Selections = { pos: number; ticket: string; answers: (number | null)[] };
 export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 'submitted'; pos: number; ticket: string; attempt: string } | { kind: 'expired'; attempt?: string };
 export type SignedSession = {
-  saved: { practiceModule: string; pid: string; seen: string[]; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
+  saved: { practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
   // A refused sending patch must not be followed by a finish POST.
-  save: (patch: { pid?: string; seen?: string[]; mock?: SignedDraft | null; page?: 'home' }) => boolean;
+  save: (patch: { pid?: string; seen?: string[]; grades?: Record<string, boolean>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
   beginStart: () => string | null; retainStart: (operation: string, mock: ({ kind: 'open' } & Selections) | null) => boolean;
   changeModule: (value: string | null) => void; retainReceipt: (attempt: string, receipt: string) => void; denied: () => void; startLimitMessage?: string;
 };
@@ -123,50 +124,99 @@ function Options({ q, value, choose, locked = false }: { q: SuitePrompt; value: 
     </label>)}
   </fieldset>;
 }
-function PracticeControls({ study, session }: Props) {
-  return <PracticeOptions modules={study.lessons.map(l => ({ name: l.area }))} moduleLabels={Object.fromEntries(study.lessons.map(l => [l.area, l.title]))}
-    selectedModule={session.saved.practiceModule === 'all' ? null : session.saved.practiceModule} onModuleChange={session.changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}} />;
-}
-function Practice({ study, session: b, authority, inSuite }: Props) {
+function Practice({ study, session: b, authority, course, notice }: Props) {
   const { saved: s, save } = b;
   const list = study.practice.filter(q => s.practiceModule === 'all' || q.area === s.practiceModule);
   const at = Math.max(0, list.findIndex(q => q.id === s.pid));
   const q = list[at];
-  if (!q) return <p role='alert'>The saved section is unavailable. Choose another practice section.</p>;
+  const questionRef = useRef<HTMLParagraphElement>(null);
+  const lastQuestion = useRef(q?.id);
+  useEffect(() => {
+    if (lastQuestion.current === q?.id) return;
+    lastQuestion.current = q?.id;
+    questionRef.current?.focus({ preventScroll: true });
+    questionRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [q?.id]);
+  if (!q) return <p role="alert">The saved section is unavailable. Choose another practice section.</p>;
   const lesson = study.lessons.find(l => l.area === q.area)!;
-  return <section className='machinist-practice'>
-    <div className='qs-question-card machinist-question'>
-      <div className='qs-badges-row machinist-question-meta'><TopicBadge area={q.area} label={lesson.title} />{q.task != null && <span className='text-xs text-slate-600'>Task {q.task} · {q.topic}</span>}<span className='qs-q-counter'>Question {at + 1} of {list.length}</span></div>
-      <PracticeItem key={q.id} b={b} authority={authority} q={q} inSuite={inSuite} />
-      <div className={`${row} machinist-navigation`}><Button className='machinist-secondary' disabled={at === 0} onClick={() => save({ pid: list[at - 1]!.id })}>Previous question</Button>
-        {at + 1 < list.length ? <Button onClick={() => save({ pid: list[at + 1]!.id })}>Next Question</Button> : <Button onClick={() => save({ pid: list[0]!.id })}>Start again</Button>}
-      </div>
+  const seen = new Set(s.seen);
+  const answered = list.filter(item => seen.has(item.id));
+  // Existing saved sessions may only record completion. Never infer that a missing grade was a wrong answer.
+  const correctCount = answered.every(item => typeof s.grades?.[item.id] === 'boolean')
+    ? answered.filter(item => s.grades?.[item.id]).length : undefined;
+  const controls = (
+    <PracticeOptions modules={study.lessons.map(l => ({ name: l.area }))}
+      moduleLabels={Object.fromEntries(study.lessons.map(l => [l.area, l.title]))}
+      selectedModule={s.practiceModule === 'all' ? null : s.practiceModule}
+      onModuleChange={b.changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}} />
+  );
+  return <section className="practice-screen learning-redesign focused-practice suite-practice">
+    <PracticeHeader headingAs="h2" position={at + 1} total={list.length} answered={answered.length}
+      correctCount={correctCount} options={controls} subtitle={`${course.displayName} · ${course.access.label}`} />
+    <div className="practice-content" role="region" aria-label="Practice question and explanation">
+      {notice}
+      <PracticeItem key={q.id} b={b} authority={authority} q={q} inSuite module={lesson.title}
+        questionRef={questionRef} onBack={at > 0 ? () => save({ pid: list[at - 1]!.id }) : undefined}
+        onNext={() => save({ pid: list[(at + 1) % list.length]!.id })}
+        nextLabel={at + 1 === list.length ? 'Start again' : 'Next Question'} />
+      <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
     </div>
-    <div className='machinist-lesson'><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
   </section>;
 }
-export function PracticeItem({ b, authority, q, inSuite = false }: { b: SignedSession; authority: SignedAuthority; q: SuitePrompt; inSuite?: boolean }) {
+
+export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef }: {
+  b: SignedSession; authority: SignedAuthority; q: SuitePrompt; inSuite?: boolean; module: string;
+  onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>;
+}) {
+  const [confidence, setConfidence] = useState<number | null>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const [pick, setPick] = useState<number | null>(null);
   const [fb, setFeedback] = useState<PracticeFeedback | null>(null);
   const { busy, error, run } = useCall(b);
+  const confirmed = fb !== null;
+  useEffect(() => {
+    if (!confirmed) return;
+    feedbackRef.current?.focus({ preventScroll: true });
+    feedbackRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [confirmed]);
   function answer() {
     if (pick === null) return;
     void run(() => authority.practiceAnswer(q.id, pick), value => {
       if (!value || value.id !== q.id || typeof value.correct !== 'boolean' || !Number.isInteger(value.key) || value.key < 0 || value.key >= q.options.length || value.correct !== (pick === value.key) || typeof value.explanation !== 'string' || !value.explanation.trim() || !Array.isArray(value.steps) || !value.steps.every((step: unknown) => typeof step === 'string' && step.trim()) || inSuite && !validTicket(value.tutorReceipt)) throw new InvalidCourseReply('Practice feedback could not be verified. Please check the answer again.');
       setFeedback(value);
-      if (!b.saved.seen.includes(q.id)) b.save({ seen: [...b.saved.seen, q.id] });
+      // Keep only completion and the latest outcome in the existing owner-scoped tab store.
+      // An answer refresh or a second attempt cannot inflate the question count.
+      const { seen, grades } = b.saved;
+      b.save({
+        seen: seen.includes(q.id) ? seen : [...seen, q.id],
+        grades: { ...grades, [q.id]: value.correct },
+      });
     });
   }
-  return <div className='space-y-3'>
-    {!inSuite && <h3 className='font-semibold'>Task {q.task} · {q.topic}</h3>}
-    {inSuite ? <QuestionOptions q={q} value={pick} locked={busy || fb !== null} answerKey={fb?.key} choose={i => { setPick(i); setFeedback(null); }} /> : <Options q={q} value={pick} locked={busy} choose={i => { setPick(i); setFeedback(null); }} />}
-    {(!inSuite || fb === null) && <Button className={inSuite ? 'machinist-confirm' : ''} disabled={busy || pick === null || fb !== null} onClick={answer}>{inSuite ? 'Confirm Answer' : 'Check practice answer'}</Button>}
+  return <div className="qs-question-card">
+    <PracticeQuestion question={q.stem} questionRef={questionRef} options={q.options} radio
+      module={module} selected={pick} answerKey={fb?.key} disabled={busy || (inSuite && !!fb)}
+      supplement={q.task != null && <p className="mb-3 text-sm text-slate-600">Task {q.task} · {q.topic}</p>}
+      onSelect={choice => { setPick(choice); setFeedback(null); }} />
     <Notice busy={busy} error={error} />
-    {fb && inSuite && <><AnswerFeedback correct={fb.correct} answer={q.options[fb.key]!} explanation={fb.explanation} steps={fb.steps} />
-      <CourseSuiteTutor reference={{ kind: 'practice', id: q.id, feedback: fb.tutorReceipt! }} />
-      <p className='text-sm text-slate-600'>If AI Tutor asks you to confirm again, refresh this answer, then reopen AI Tutor.</p>
-      <Button className='machinist-secondary' disabled={busy || pick === null} onClick={answer}>Refresh answer confirmation</Button></>}
-    {fb && !inSuite && <div role='status' className='rounded-md bg-blue-50 p-3'><strong>{fb.correct ? 'Correct.' : 'Not correct.'} Answer: {q.options[fb.key]}</strong><p>{fb.explanation}</p>{fb.steps.length > 0 && <ol className='list-decimal pl-5'>{fb.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>}</div>}
+    {fb && <PracticeFeedback selected={pick} answerKey={fb.key} answer={q.options[fb.key]!}
+      explanation={fb.explanation} feedbackRef={feedbackRef}>
+      {!inSuite && <strong>Answer: {q.options[fb.key]}</strong>}
+      {fb.steps.length > 0 && <ol className="practice-solution-list">
+        {fb.steps.map((step, i) => <li key={i}>{step}</li>)}
+      </ol>}
+      {inSuite && <>
+        {confidence === 1 && fb.correct && <p>Try explaining why this answer works before moving on.</p>}
+        {confidence === 4 && !fb.correct && <p>What made your choice seem right? Compare it with the explanation above.</p>}
+        <div className="practice-study-tools">
+          <CourseSuiteTutor reference={{ kind: 'practice', id: q.id, feedback: fb.tutorReceipt! }} />
+        </div>
+        <div className="practice-refresh"><button type="button" disabled={busy} onClick={answer} title="Renew access if your tutor session has expired">Refresh answer confirmation</button></div>
+      </>}
+    </PracticeFeedback>}
+    <PracticeActions selected={pick} confirmed={!!fb} disabled={busy} onConfirm={answer}
+      onNext={onNext} onBack={onBack} nextLabel={nextLabel} confirmLabel={inSuite ? undefined : 'Check practice answer'}
+      confidence={confidence} onConfidenceChange={inSuite ? setConfidence : undefined} />
   </div>;
 }
 
@@ -306,7 +356,7 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
 }
 
 export const signedSplitDriver: AssessmentDriver<SignedAuthority, SignedSession> = {
-  family: 'signed-split', PracticeControls, Practice, Mock,
+  family: 'signed-split', Practice, Mock,
   check(authority, study) {
     for (const name of ['practiceAnswer', 'start', 'resume', 'review', 'finish'] as const) {
       if (typeof authority?.[name] !== 'function') throw new Error(`Course suite: missing assessment operation ${name}`);

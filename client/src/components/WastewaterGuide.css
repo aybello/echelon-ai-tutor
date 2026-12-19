@@ -1,7 +1,6 @@
 .us-page .ww-study { margin-bottom: 32px; }
-.us-page .ww-study .us-kicker { margin-bottom: 7px; }
 .us-page .ww-study > p { max-width: 78ch; margin-bottom: 23px; }
-.us-page .ww-study .newea-layout {
+.us-page .ww-study .guide-practice-layout {
   grid-template-columns: minmax(0, 1.45fr) minmax(310px, 1fr);
 }
 .us-page .ww-study .ww-path { background: #eff6ff; border-color: #d5e4f8; box-shadow: none; }
@@ -21,6 +20,6 @@
 .ww-field-note > svg { width: 100%; display: block; border-radius: 12px; }
 .us-page .ww-field-note p { max-width: 64ch; margin-bottom: 0; }
 @media (max-width: 790px) {
-  .us-page .ww-study .newea-layout, .ww-field-note { grid-template-columns: minmax(0, 1fr); }
+  .us-page .ww-study .guide-practice-layout, .ww-field-note { grid-template-columns: minmax(0, 1fr); }
   .ww-field-note > svg { max-width: 400px; margin-inline: auto; }
 }

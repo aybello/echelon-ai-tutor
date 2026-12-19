@@ -15,6 +15,7 @@ function storageSchema(book: Book, N: number) {
   ]);
   return z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.string().refine(id => sections.has(id)),
     practiceModule: z.string().refine(id => id === 'all' || sections.has(id)).default('all'), pid: z.string(), seen: z.array(z.string()).max(book.practice.length), mock: draft.nullable(),
+    grades: z.record(z.string(), z.boolean()).optional().catch(undefined),
     startOperation: z.object({ id: z.string().min(1).max(128), pending: z.boolean() }).optional(),
     flashcards: flashcardProgressSchema.optional().catch(undefined), game: matchProgressSchema.optional().catch(undefined) });
 }
@@ -29,6 +30,10 @@ function restore(slot: string, book: Book, publicCourse: boolean, snapshot: Snap
     const value = snapshot.parse(JSON.parse(raw));
     const ids = new Set(book.practice.map(q => q.id));
     value.seen = [...new Set(value.seen.filter(id => ids.has(id)))];
+    if (value.grades) {
+      const seen = new Set(value.seen);
+      value.grades = Object.fromEntries(Object.entries(value.grades).filter(([id]) => seen.has(id)));
+    }
     if (!ids.has(value.pid)) value.pid = '';
     return { value, warning: '' };
   } catch {

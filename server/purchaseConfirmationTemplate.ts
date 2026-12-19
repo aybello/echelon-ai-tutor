@@ -3,6 +3,7 @@ import { renderEchelonEmail } from "./emailDesign";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isInteractiveCourseEligible } from "../shared/interactiveEligibility";
 import { PRODUCT_STUDY_PATHS } from "./stripe/products";
+import { individualCheckoutState } from "../shared/funnelNavigation";
 import type { PurchaseConfirmationPayload } from "./email";
 
 export interface PurchaseConfirmationFormatting {
@@ -52,9 +53,21 @@ export function renderPurchaseConfirmationEmail(
   const course = resolved?.isActive ? resolved : undefined;
   const sharedUS = resolved?.examFamily === "western" && payload.checkoutSite === "US";
   const origin = sharedUS ? SITE_ORIGINS.US : courseEmailOrigin(resolved?.examFamily);
-  const studyUrl = (path: string) => {
-    const url = internalUrl(path, origin);
-    return url && sharedUS ? `${url}?country=US` : url;
+  const usStudy = origin === SITE_ORIGINS.US && payload.checkoutSite === "US";
+  const state = usStudy && individualCheckoutState(payload.productKey, payload.checkoutState);
+  const studyUrl = (path: string, notes = false) => {
+    const base = internalUrl(path, origin);
+    if (!base) return undefined;
+    const url = new URL(base);
+    if (usStudy) {
+      url.searchParams.set("country", "US");
+      if (state) url.searchParams.set("state", state);
+      // A shared sheet needs the canonical pass to route back to the right
+      // practice and mock, especially Collection vs. Treatment.
+      if (course?.formulaPath === path) url.searchParams.set("course", course.courseKey);
+    }
+    if (notes) url.searchParams.set("panel", "notes");
+    return url.href;
   };
   const ACCOUNT_URL = `${origin}/account`;
   const links: StudyLink[] = [];
@@ -71,8 +84,8 @@ export function renderPurchaseConfirmationEmail(
     addLink(L("Timed mock exam", "Examen blanc chronométré"), course.mockExamPath);
     addLink(L("Course flashcards", "Cartes mémoire du cours"), course.flashcardPath);
     // Same notes deep link as client/src/lib/courseNavigation.ts course tools.
-    const quizUrl = studyUrl(course.quizPath);
-    if (quizUrl) links.push({ label: L("Course study notes", "Notes d'étude du cours"), url: `${quizUrl}${sharedUS ? "&" : "?"}panel=notes` });
+    const notesUrl = studyUrl(course.quizPath, true);
+    if (notesUrl) links.push({ label: L("Course study notes", "Notes d'étude du cours"), url: notesUrl });
     addLink(L("Formula sheet", "Aide-mémoire de formules"), course.formulaPath);
     features.push(
       L("Question practice with AI Tutor explanations.", "Questions de pratique avec explications du Tuteur IA."),

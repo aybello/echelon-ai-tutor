@@ -115,11 +115,12 @@ beforeAll(async () => {
     base: `${process.cwd()}/client/src`, onDependency() {},
   });
   css = stylesheet.build(["font-semibold", "list-decimal", "list-inside", "prose", "prose-sm", "whitespace-normal", "max-w-none", "break-words"]) + css;
-  browser = await chromium.launch({ ...(process.env.ECHELON_SYSTEM_CHROMIUM ? {executablePath:"/usr/bin/chromium"} : {}), headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH || (process.env.ECHELON_SYSTEM_CHROMIUM ? "/usr/bin/chromium" : undefined);
+  browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function setup(phone: boolean, course = "class2-water") {
+async function setup(phone: boolean, course = "class2-water", search = "") {
   const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(3500);
@@ -128,7 +129,7 @@ async function setup(phone: boolean, course = "class2-water") {
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   page.on("dialog", dialog => dialog.accept());
-  const url = "https://mock-tutor.echelon.test/class2-water-mock";
+  const url = "https://mock-tutor.echelon.test/class2-water-mock" + search;
   await page.addInitScript(value => { (window as any).fixtureCourse = value; }, course);
   await context.route("**/*", route => {
     const request = route.request();
@@ -139,10 +140,12 @@ async function setup(phone: boolean, course = "class2-water") {
     return route.abort("blockedbyclient");
   });
   await page.goto(url);
+  await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+  const intro = await page.locator("body").innerText();
   await page.getByRole("button", { name: /Start Exam/ }).click();
   await page.getByRole("button", { name: "Submit ✓", exact: true }).click();
   await page.getByRole("button", { name: "Review Answers", exact: true }).click();
-  return { page, async close() {
+  return { page, intro, async close() {
     try {
       expect(errors, "React/browser runtime errors").toEqual([]);
       expect(unexpected, "Unexpected resource requests").toEqual([]);
@@ -170,6 +173,24 @@ async function toggleAnswers(page: Page) {
   const reopen = card(page).getByRole("button", { name: "Ask AI Tutor", exact: true });
   if (await reopen.count()) await reopen.click();
 }
+
+it.each([
+  ["wpi-class4-wastewater", "AZ", "Treatment processes: 42"],
+  ["wpi-class1-wastewater", "GA", "Equipment: 50"],
+  ["wpi-class1-water-coll", "NV", "Equipment: 28"],
+  ["wpi-class4-wastewater", "SC", "Treatment processes: 42"],
+  ["wpi-class2-water-coll", "AK", "Lift stations: 18"],
+] as const)("shows the US topic mix and submits the state for %s in %s", async (course, state, target) => {
+  const fixture = await setup(true, course, "?country=US&state=" + state);
+  try {
+    expect(fixture.intro).toContain(target);
+    if (state === "SC") expect(fixture.intro).toContain("four hours");
+    if (state === "GA" || state === "NV") expect(fixture.intro).toContain("April 2023");
+    expect(fixture.intro.includes("10 unscored questions")).toBe(course === "wpi-class4-wastewater");
+    const start = await fixture.page.evaluate(() => (window as any).requests.find((r: any) => r.kind === "start"));
+    expect(start.input).toMatchObject({ courseKey: course, studyState: state });
+  } finally { await fixture.close(); }
+});
 
 for (const course of ["class1-water", "wpi-class1-water", "us-class1-water", "electrician-309a"]) {
   it(`bounds active mock handler questions 11/12 and filters failed context without losing visible transcript — ${course}`, async () => {
@@ -238,6 +259,8 @@ it("renders real active mock bold/list/KaTeX safely and contains long math at ph
 }, 15000);
 
 for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? "phone" : "desktop"}`, () => {
+  // Three answers, a review toggle and two storage checks share one mounted
+  // browser session. Match the history case budget and keep each UI wait bounded.
   it("retains follow-up transcript and draft through Hide/Review without automatic resend", async () => {
     const fixture = await setup(phone); const { page } = fixture;
     try {
@@ -258,7 +281,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(storage).not.toContain("Private synthetic follow-up");
       expect(storage).not.toContain("Unsent private draft");
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("keeps an in-flight explanation through hide/reopen without a duplicate request", async () => {
     const fixture = await setup(phone); const { page } = fixture;

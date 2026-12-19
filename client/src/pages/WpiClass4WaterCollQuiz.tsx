@@ -1,4 +1,5 @@
 // WPI Class 4 Wastewater Collection Quiz — Unified via useQuizSession hook
+import { useMemo } from "react";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
 import AITutor from "@/components/AITutor";
 import QuizGate from "@/components/QuizGate";
@@ -8,6 +9,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { withClass4CollectionNotes } from "@/lib/studyNotesTopics";
 import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
@@ -34,6 +36,7 @@ export default function WpiClass4WaterCollQuiz() {
 
   const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank("wpi-class4-wastewater-coll", "lazy");
   const allQuestions = dbQuestions;
+  const overviews = useMemo(() => withClass4CollectionNotes(dbOverviews), [dbOverviews]);
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
     name: m,
@@ -99,7 +102,7 @@ export default function WpiClass4WaterCollQuiz() {
       onTimeUp={session.handleTimeUp}
       mockExamHref="/wpi-class4-water-coll-mock"
       formulaLinks={formulaLinks ?? undefined}
-      moduleOverviews={dbOverviews ?? undefined}
+      moduleOverviews={overviews}
       headerExtra={
         <>
           <QuizModeBar

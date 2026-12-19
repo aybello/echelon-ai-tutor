@@ -1,6 +1,6 @@
 /** Shared practice screen. Course pages supply content, tools and session actions. */
-import { BookOpen, Calculator, Check, CircleCheck, Clock3, Flag, GraduationCap, LockKeyhole, Sparkles, Target, X } from "lucide-react";
-import { class1OptionOrder, class1DisplayLetter } from "@/lib/class1OptionOrder";
+import { Calculator, Clock3, Flag, LockKeyhole, Sparkles } from "lucide-react";
+import { class1DisplayLetter } from "@/lib/class1OptionOrder";
 import { practiceOptionText } from "@/lib/practiceOptionText";
 import React, { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -8,7 +8,7 @@ import { TutorPanelPlacement } from "./TutorPanelPlacement";
 import SiteNav from "@/components/SiteNav";
 import ModuleOverviewPanel from "@/components/ModuleOverview";
 import type { ModuleOverview } from "@/lib/questionTypes";
-import ConfidenceMeter from "@/components/ConfidenceMeter";
+import { PracticeHeader, PracticeQuestion, PracticeFeedback, PracticeActions } from "./PracticeQuiz";
 import StepSolution from "@/components/StepSolution";
 import ReportErrorModal from "@/components/ReportErrorModal";
 import FeedbackModal from "@/components/FeedbackModal";
@@ -26,6 +26,8 @@ import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funn
 import UsQuizOffer from "@/components/UsQuizOffer";
 import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
+import { getStateByCode } from "@shared/usExamRouting";
+import { wastewaterLesson } from "@/lib/usWastewaterLesson";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { trpc } from "@/lib/trpc";
 import PracticeQuestionStatus from "@/components/PracticeQuestionStatus";
@@ -236,13 +238,6 @@ const DEFAULT_GRADIENT = "linear-gradient(135deg, #0369A1 0%, #0E7490 100%)";
 // ─── Component ───────────────────────────────────────────────────────────────
 
 
-const DIFFICULTY_KEYS = { easy: "practice.difficulty.easy", medium: "practice.difficulty.medium", hard: "practice.difficulty.hard" } as const;
-/** Difficulty badge text in the course's language; an unknown value shows as stored. */
-function difficultyLabel(value: string, t: (key: StudyStringKey) => string): string {
-  const key = DIFFICULTY_KEYS[value as keyof typeof DIFFICULTY_KEYS];
-  return key ? t(key) : value;
-}
-
 export default function QuizShell({
   currentPath,
   courseLabel,
@@ -312,11 +307,16 @@ export default function QuizShell({
   const labPlan = labCourse && labParams.has("fromLab") && planLink(labCourse.courseKey, labParams.get("topic"), search);
   const relatedLesson = lessonLink(labCourse?.courseKey, current?.topic ?? current?.module, current?.question, search);
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
+  const localStudy = React.useMemo(() => usContext.state
+    ? wastewaterLesson(getStateByCode(usContext.state.code), canonicalCourse) : undefined,
+    [canonicalCourse, usContext.state]);
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner
   // actually carries US study context, and stays honest about being shared.
   const displaySubtitle = canonicalCourse?.examFamily === "us-wpi"
     ? `${usContext.state?.name ?? "United States"} · US Class I preparation · Confirm your local exam requirements`
+    : localStudy?.kind === "wpi"
+      ? `${localStudy.title} · Shared WPI preparation. For local requirements, use your state’s rules. Some questions use Canadian examples.`
     : canonicalCourse?.examFamily === "western" && usContext.isUS
       ? `${usContext.state?.name ?? "US"} · Shared WPI preparation · Confirm your local exam requirements`
       : courseSubtitle;
@@ -594,8 +594,6 @@ export default function QuizShell({
   const reviewIndex = confirmed ? answerIndex(history, current?.id) : -1;
   const position = reviewIndex >= 0 ? reviewIndex + 1 : Math.max(1, history.length + (confirmed ? 0 : 1));
   const sessionTotal = sessionSize && sessionSize >= Math.max(position, history.length) ? sessionSize : null;
-  const progress = sessionTotal ? history.length / sessionTotal * 100 : 0;
-  const accuracy = history.length > 0 ? Math.round((correctCount / history.length) * 100) : null;
   const canGoBack = canNavigateToPreviousAnswer(history, current?.id, confirmed);
 
   // Delivery failures and genuinely empty selections are separate from a
@@ -633,6 +631,7 @@ export default function QuizShell({
           mockHref={mockExamHref ? withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
           onFeedback={examType && history.length >= FEEDBACK_MIN_QUESTIONS ? () => setShowSessionFeedback(true) : undefined}>
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
+            {localStudy && <Link className="practice-interactive-link" href={localStudy.href}>{localStudy.link}</Link>}
             {timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
             {timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
         {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
@@ -778,26 +777,14 @@ export default function QuizShell({
       <div className="practice-screen-main">
 
       {labPlan && <Link href={labPlan} className="inline-flex min-h-11 items-center px-4 text-sm font-semibold text-teal-800 underline">← Back to my study plan</Link>}
-      <section className="practice-header" aria-label={t("practice.sessionAria")}>
-        <div className="practice-header-inner">
-          <div className="practice-session-stats" aria-live="polite">
-            <h1 className="practice-position">{sessionTotal
-              ? t("quiz.questionCounter", { current: position, total: sessionTotal })
-              : t("practice.questionNumber", { current: position })}</h1>
-            <span className="practice-score"><CircleCheck size={16} aria-hidden="true" /><strong>{correctCount}</strong> {t("practice.statCorrect")}</span>
-            {accuracy !== null && <span className="practice-score"><Target size={16} aria-hidden="true" /><strong>{accuracy}%</strong> {t("practice.statAccuracy")}</span>}
-          </div>
+      <PracticeHeader position={position} total={sessionTotal} answered={history.length} correctCount={correctCount}
+        subtitle={displaySubtitle} options={
           <PracticeOptions modules={modules} selectedModule={selectedModule} onModuleChange={onModuleChange}
             hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={onCalcOnlyToggle}>
             <div className="practice-title-row"><strong>{courseTitle}</strong></div>
             {headerExtra}
           </PracticeOptions>
-          {sessionTotal && (
-            <div className="practice-progress" role="progressbar" aria-valuemin={0} aria-valuemax={sessionTotal} aria-valuenow={history.length} aria-label={t("practice.progressAria")}>
-              <span style={{ width: `${progress}%` }} />
-            </div>
-          )}
-          {displaySubtitle && <p className="practice-exam-context">{displaySubtitle}</p>}
+        }>
           {isFreePreview && (
             <div className="practice-preview-banner" role="note">
               <p><LockKeyhole size={15} aria-hidden="true" /><strong>{t("preview.label")}</strong> · {t("preview.used", { used: Math.min(history.length, freeLimit), limit: freeLimit })}</p>
@@ -806,8 +793,7 @@ export default function QuizShell({
                 : <Link href={buildPricingHref(canonicalCourse?.courseKey ?? "", null, search)} className="practice-preview-unlock">{t("preview.unlock")}</Link>}
             </div>
           )}
-        </div>
-      </section>
+      </PracticeHeader>
       {/* ── Body ── */}
       <div className="practice-content" tabIndex={0} role="region" aria-label={t("practice.contentAria")}>
 
@@ -877,138 +863,45 @@ export default function QuizShell({
             </div>
           )}
           <div inert={isQuestionLoading} aria-busy={isQuestionLoading || undefined}>
-          <div className="practice-question-meta">
-            <span className="practice-module">
-              {isCalculation ? <Calculator size={17} aria-hidden="true" /> : <BookOpen size={17} aria-hidden="true" />}
-              {current.module || courseLabel}
-            </span>
-            {current.difficulty && <span className="practice-level" data-level={current.difficulty}>
-              <span aria-hidden="true"><i /><i /><i /></span>
-              {difficultyLabel(current.difficulty, t)}
-            </span>}
-            {timedSeconds > 0 && !confirmed && (
+          <PracticeQuestion
+            id={current.id} examType={examType} question={current.question ?? current.q}
+            module={current.module || courseLabel} difficulty={current.difficulty} isCalculation={isCalculation}
+            options={current.options} selected={selected} onSelect={onSelect}
+            answerKey={confirmed ? correctIdx : undefined} disabled={confirmed || isQuestionLoading}
+            questionRef={questionRef} supplement={renderQuestionSupplement?.(current)}
+            timer={timedSeconds > 0 && !confirmed && (
               <span className="practice-clock" data-urgent={timerPct <= 25} style={{ borderColor: timerColor }}>
                 <Clock3 size={16} aria-hidden="true" />{timeLeft}s
               </span>
             )}
-          </div>
-          {/* Question text */}
-          {renderQuestionSupplement?.(current)}
-          <p ref={questionRef} tabIndex={-1} data-testid="practice-question" data-question-id={current.id}>
-            {current.question ?? (current as any).q}
-          </p>
-
-          {/* Answer options */}
-          <div className="practice-choices">
-            {class1OptionOrder(examType, current.id, current.options.length).map((idx, displayIndex) => {
-              const opt = practiceOptionText(current.options[idx]);
-              const isSelected = selected === idx;
-              const isCorrect  = confirmed && idx === correctIdx;
-              const isWrong    = confirmed && isSelected && idx !== correctIdx;
-
-              let bg     = "#F8FAFC";
-              let border = "#E2E8F0";
-              let color  = "#0F172A";
-
-              if (isCorrect)       { bg = "#DCFCE7"; border = "#86EFAC"; color = "#15803D"; }
-              else if (isWrong)    { bg = "#FEE2E2"; border = "#FCA5A5"; color = "#B91C1C"; }
-              else if (isSelected) { bg = "#EFF6FF"; border = "#93C5FD"; color = "#1D4ED8"; }
-
-              return (
-                <button
-                  key={idx}
-                  className="qs-option"
-                  data-result={isCorrect ? "correct" : isWrong ? "wrong" : undefined}
-                  aria-pressed={isSelected}
-                  onClick={() => !confirmed && !isQuestionLoading && onSelect(idx)}
-                  disabled={confirmed || isQuestionLoading}
-                  style={{ borderColor: border, background: bg, color }}
-                >
-                  <span className="qs-option-letter" aria-hidden="true">
-                    {String.fromCharCode(65 + displayIndex)}
-                  </span>
-                  <span className="practice-choice-text">{opt}</span>
-                  <span className="practice-choice-mark" aria-hidden="true">
-                    {isWrong ? <X size={15} /> : (isCorrect || isSelected) && <Check size={15} />}
-                  </span>
-                  {(isCorrect || isWrong) && <span className="sr-only">{t(isCorrect ? "quiz.correct" : "quiz.incorrect")}</span>}
-                </button>
-              );
-            })}
-          </div>
-
+          />
           {confirmed && (
-            <div className="practice-explanation" data-correct={selected === correctIdx} ref={feedbackRef} tabIndex={-1}
-            role="region" aria-labelledby="practice-result">
-            <div className="practice-result-label" id="practice-result" style={{ color: selected === correctIdx ? "#15803D" : "#C2410C" }}>
-              {selected === correctIdx ? <CircleCheck size={19} aria-hidden="true" /> : <GraduationCap size={20} aria-hidden="true" />}
-              {selected === correctIdx ? t("quiz.correct") : selected === null ? t("timer.timeUp") : t("quiz.incorrect")}
-              {selected !== correctIdx && (
-                <span>
-                  {t("practice.answerLetter", { letter: correctLetter })}
-                  <span className="sr-only"> {correctOption}</span>
-                </span>
+            <PracticeFeedback feedbackRef={feedbackRef} selected={selected} answerKey={correctIdx}
+              letter={correctLetter} answer={correctOption} explanation={current.explanation}>
+              {visual && <PracticeVisualGuide key={current.id} visual={visual} />}
+              <div className="practice-study-tools">
+                {current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>
+                  <Calculator size={16} />{showSteps ? t("practice.hideSteps") : t("practice.showSteps")}
+                </button>}
+                {renderAITutor && <button type="button" onClick={onTutorOpen}><Sparkles size={16} />{t("quiz.askTutor")}</button>}
+              </div>
+              {current.steps && current.steps.length > 0 && (
+                <div id="practice-worked-solution" hidden={!showSteps}>
+                  {showSteps && <StepSolution steps={current.steps} tip={current.tip ?? ""} />}
+                </div>
               )}
-            </div>
-            {current.explanation ? (
-              <div className="practice-explanation-content" style={{ fontSize: 15, color: "#374151", lineHeight: 1.7 }}>
-                {current.explanation.split("\n").map((line: string, i: number) => {
-                  const isBold = /^\*\*Step \d+/.test(line) || /^\*\*/.test(line);
-                  if (!line.trim()) return <div key={i} style={{ height: 6 }} />;
-                  return (
-                    <div key={i} style={{ marginBottom: 4 }}>
-                      {isBold ? (
-                        <strong style={{ color: "#0F172A" }}>
-                          {line.replace(/\*\*/g, "")}
-                        </strong>
-                      ) : (
-                        line
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            ) : <p>{correctOption}</p>}
 
-            {visual && <PracticeVisualGuide key={current.id} visual={visual} />}
-            <div className="practice-study-tools">
-              {current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>
-                <Calculator size={16} />{showSteps ? t("practice.hideSteps") : t("practice.showSteps")}
-              </button>}
-              {renderAITutor && <button type="button" onClick={onTutorOpen}><Sparkles size={16} />{t("quiz.askTutor")}</button>}
-            </div>
-            {current.steps && current.steps.length > 0 && (
-              <div id="practice-worked-solution" hidden={!showSteps}>
-                {showSteps && <StepSolution steps={current.steps} tip={current.tip ?? ""} />}
+              <div className="practice-resource-actions">
+                {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
+                {formulaLink && <a href={formulaLink} target="_blank" rel="noopener noreferrer">{t("practice.formulaSheet")}</a>}
+                {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
+                {relatedLesson && <a href={relatedLesson.href}>{t("guide.equipment")}</a>}
               </div>
-            )}
-
-            <div className="practice-resource-actions">
-              {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
-              {formulaLink && <a href={formulaLink} target="_blank" rel="noopener noreferrer">{t("practice.formulaSheet")}</a>}
-              {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
-              {relatedLesson && <a href={relatedLesson.href}>{t("guide.equipment")}</a>}
-            </div>
-          </div>
+            </PracticeFeedback>
           )}
-          <div className="qs-action-row practice-primary-actions">
-            {selected !== null && !confirmed && (
-              <details className="practice-confidence"><summary>{t("practice.confidencePrompt")}</summary>
-                <ConfidenceMeter value={confidence} onChange={onConfidenceChange} />
-              </details>
-            )}
-            <div className="practice-action-buttons">
-              {canGoBack && <button type="button" onClick={onGoBack}>{t("practice.backToPrevious")}</button>}
-              {!confirmed ? (
-                <button type="button" onClick={onConfirm} disabled={isQuestionLoading || selected === null}
-                  style={{ background: selected !== null ? headerGradient : undefined }}>
-                  {selected === null ? t("quiz.chooseAnswer") : t("quiz.confirmAnswer")}
-                </button>
-              ) : (
-                <button type="button" onClick={onNext} style={{ background: headerGradient }}>{t("practice.nextQuestion")}</button>
-              )}
-            </div>
-          </div>
+          <PracticeActions selected={selected} confirmed={confirmed} disabled={isQuestionLoading}
+            onConfirm={onConfirm} onNext={onNext} onBack={canGoBack ? onGoBack : undefined}
+            confidence={confidence} onConfidenceChange={onConfidenceChange} accent={headerGradient} />
           </div>
         </div>
 

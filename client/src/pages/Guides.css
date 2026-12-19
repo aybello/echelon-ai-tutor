@@ -1,0 +1,81 @@
+.guide-library {
+  --blue: var(--echelon-blue, #1757b8);
+  --line: var(--echelon-line, #d9e3ef);
+  background: var(--echelon-canvas, #f3f7fc);
+  color: #172536;
+  font: 1rem/1.5 "Source Sans 3", system-ui, sans-serif;
+}
+.guide-library *, .guide-library *::before { box-sizing: border-box; }
+.guide-library :is(a, button, summary, input):focus-visible { outline: 3px solid #2364c9; outline-offset: 3px; }
+.guide-library :is(button, summary) { cursor: pointer; }
+.guide-library :is(a, button, summary) { color: var(--blue); text-decoration: none; font-weight: 700; }
+.guide-library a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.guide-library :is(h1,h2,h3,p) { margin: 0; }
+.guide-library :is(h1,h2,h3) { font: 800 1.7rem/1.22 Manrope, system-ui, sans-serif; letter-spacing: -.036em; color: #000; }
+.guide-library svg { flex: none; }
+.guide-library-shell { max-width: 1200px; padding: clamp(26px, 3vw, 42px) clamp(16px, 4vw, 36px); margin: auto; }
+.guide-library-hero { background: linear-gradient(112deg, #f6faff, #e6f2ff); border-bottom: 1px solid var(--line); }
+.guide-library-hero .guide-library-shell { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 4%; }
+.guide-library-kicker { color: var(--blue); text-transform: uppercase; font-size: .79rem; font-weight: 750; letter-spacing: .1em; }
+.guide-library h1 { font-size: clamp(2.25rem,4.2vw,3.62rem); line-height: 1.08; letter-spacing: -.052em; margin: 14px 0; }
+.guide-library h1 span { display: block; color: var(--blue); }
+.guide-library-hero p { max-width: 49ch; margin-bottom: 22px; font-size: 1.11rem; color: #314762; }
+.guide-library-model { text-align: center; min-width: 0; }
+.guide-library .teams-waterworks { width: 100%; margin: 0 auto; }
+.guide-library-model a, .guide-library-open, .guide-library-team a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.guide-library-resume, .guide-library-progress { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; }
+.guide-library-resume div { display: grid; font-size: .95rem; line-height: 1.28; }
+.guide-library-progress { margin-top: 18px; font-size: .91rem; color: #425873; }
+.guide-library-progress progress { height: 8px; width: 110px; border: none; border-radius: 8px; background: #d3e2f4; overflow: hidden; }
+.guide-library-progress progress::-webkit-progress-bar { background: #d3e2f4; }
+.guide-library-progress progress::-webkit-progress-value { background: var(--blue); }
+.guide-library-progress progress::-moz-progress-bar { background: var(--blue); }
+.guide-library a.guide-library-cta { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; background: var(--blue); color: white; padding: 11px 20px; border-radius: 10px; }
+.guide-library a.guide-library-cta:hover { background: #104894; text-decoration: none; }
+#guide-catalogue { scroll-margin-top: 86px; }
+.guide-library-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.guide-library-controls h2 { margin-right: auto; }
+.guide-library-controls :is(label, button) { display: flex; border: 1px solid #b8cde7; border-radius: 10px; background: #fff; min-height: 46px; align-items: center; gap: 8px; padding: 0 14px; min-width: 0; }
+.guide-library-controls button[aria-pressed=true] { color: #fff; background: var(--blue); }
+.guide-library-controls input { width: 220px; min-width: 0; font: inherit; }
+.guide-library-controls input::placeholder { color: #51657d; }
+.guide-library-controls label:focus-within { outline: 3px solid #2364c9; outline-offset: 2px; }
+.guide-library-controls label input { border: 0; background: transparent; outline: 0; }
+.guide-library-status:not(:empty) { margin-bottom: 16px; }
+.guide-library-status button { padding: 10px 16px; text-decoration: underline; }
+.guide-library-grid { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.guide-library-card { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: var(--echelon-shadow-sm); }
+.guide-library-card:focus-within, .guide-library-card:hover { border-color: #93b8e7; }
+.guide-library-meta, .guide-library-meta span { display: flex; align-items: center; gap: 6px; color: #455970; font-size: .92rem; }
+.guide-library-meta span:first-child { margin-right: auto; padding: 10px; border-radius: 12px; }
+.guide-library-meta span:nth-child(2):not(:last-child) { color: #116454; margin-right: 10px; }
+.guide-library h3 { font-size: 1.25rem; margin: 16px 0 8px; }
+.guide-library h3 a { color: inherit; font-weight: inherit; }
+.guide-library-card p { line-height: 1.45; color: #41556c; margin-bottom: 16px; min-height: 4.35em; }
+.guide-library-card details { border-block: 1px solid var(--line); margin-bottom: 7px; }
+.guide-library-card details :is(summary, a) { display: flex; min-height: 44px; align-items: center; gap: 7px; }
+.guide-library-card summary { justify-content: space-between; color: #203b5b; }
+.guide-library-card summary::-webkit-details-marker { display: none; }
+.guide-library-card details[open] summary svg { transform: rotate(180deg); }
+.guide-library-card details span { margin-right: auto; }
+.guide-library-team { margin-top: 30px; display: grid; gap: 20px; grid-template-columns: auto 1fr auto; align-items: center; background: #e6f1fe; border-radius: 14px; padding: 24px; }
+.guide-library-team h2 { font-size: 1.25rem; margin-bottom: 4px; }
+@media (max-width: 970px) {
+  .guide-library-grid { grid-template-columns: repeat(2,minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .guide-library-controls h2 { width: 100%; }
+  .guide-library-controls label { flex: 1 1 165px; }
+  .guide-library-controls input { width: 100%; }
+  .guide-library-hero .guide-library-shell, .guide-library-team { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .guide-library-model { width: min(100%, 390px); margin: auto; }
+  .guide-library-hero p { font-size: 1.02rem; margin-bottom: 15px; }
+  .guide-library-progress { margin-top: 12px; gap: 4px; }
+  .guide-library-progress progress { width: 100%; }
+  .guide-library-model a { font-size: .95rem; }
+}
+@media (max-width: 600px) {
+  .guide-library-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-library-card p { min-height: 0; }
+  .guide-library-controls button { padding: 0 10px; }
+}

@@ -29,19 +29,10 @@
 }
 .machinist-course .machinist-button:disabled { background: #e3e9f0; color: #536273; cursor: not-allowed; }
 
-.machinist-course :is(.machinist-topic-badge, .practice-result-label) {
+.machinist-course .practice-result-label {
   display: inline-block; box-sizing: border-box; max-width: 100%; padding: 4px 10px;
   border-radius: 999px; font-size: 12px; font-weight: 700; overflow-wrap: anywhere;
 }
-.machinist-course .machinist-topic-badge { background: #E2E8F0; color: #17283e; }
-.machinist-course .machinist-topic-badge[data-area='A'] { background: #DBEAFE; }
-.machinist-course .machinist-topic-badge[data-area='B'] { background: #DCFCE7; }
-.machinist-course .machinist-topic-badge[data-area='C'] { background: #FEF3C7; }
-.machinist-course .machinist-topic-badge[data-area='D'] { background: #EDE9FE; }
-.machinist-course .machinist-topic-badge[data-area='E'] { background: #FCE7F3; }
-.machinist-course .machinist-topic-badge[data-area='F'] { background: #FFEDD5; }
-.machinist-course .machinist-topic-badge[data-area='G'] { background: #CFFAFE; }
-.machinist-course .machinist-topic-badge[data-area='H'] { background: #E0E7FF; }
 .machinist-course .practice-result-label { border: 1px solid transparent; }
 .machinist-course .practice-explanation-content p { margin: 8px 0 0; }
 
@@ -71,18 +62,60 @@
   .machinist-course .workspace-view-tabs button { padding-inline: 10px; }
 }
 
-/* Standard course layout: tool links as quick-link pills in the header, full-width primary answer button. */
-.machinist-course .machinist-tool-links { margin: 8px 0; }
-.machinist-course .machinist-tool-links { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: thin; }
-.machinist-course .machinist-tool-links .practice-mode-shortcut { gap: 6px; padding: 0 11px; white-space: nowrap; flex: 0 0 auto; }
-.machinist-course .machinist-tool-links .practice-mode-shortcut[aria-pressed='true'] { border-color: #0b5fa5; background: #e0f2fe; color: #075985; }
-.machinist-course .machinist-tool-icon { font-size: 15px; line-height: 1; }
-.machinist-course .machinist-confirm { width: 100%; min-height: 48px; margin-top: 16px; background: linear-gradient(90deg, #0b5fa5, #0e7490); }
-.machinist-course .machinist-navigation .machinist-button:not(.machinist-secondary):not(:disabled) { background: linear-gradient(90deg, #0b5fa5, #0e7490); }
+/* Keep every tool in normal flow, outside the stats and filter grid. */
+.suite-tools {
+  background: #080e18;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 12px;
+}
+.suite-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 16px;
+  color: #e6efff;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  font: 600 14px/1.25 "Sora", system-ui, sans-serif;
+  cursor: pointer;
+}
+.suite-tools button:hover { background: #223450; }
+.suite-tools button[aria-pressed=true] { color: white; background: #1757b8; }
+.suite-tools button:focus-visible { outline: 2px solid white !important; outline-offset: -3px !important; }
+@media (max-width: 680px) {
+  .suite-tools { gap: 2px; padding: 4px; }
+  .suite-tools button { flex: 1 0 auto; padding: 6px 10px; font-size: 13px; min-height: 44px; }
+}
+.machinist-course .practice-header:has(.workspace-eyebrow) .practice-header-inner {
+  display: flex; flex-direction: column; align-items: start; gap: 6px;
+}
 .machinist-course .machinist-secondary { background: #fff; color: #475569; border: 1.5px solid #e2e8f0; }
 .machinist-course .machinist-secondary:disabled { background: #fff; color: #94a3b8; }
 .machinist-course .machinist-body { padding-top: 16px; }
-@media (max-width: 720px) {
-  .machinist-course .machinist-tool-links { flex-wrap: nowrap; overflow-x: auto; }
-  .machinist-course .machinist-tool-links .practice-mode-shortcut { white-space: nowrap; min-height: 36px; padding: 0 12px; font-size: 13px; }
+
+.practice-screen.learning-redesign.focused-practice.suite-practice {
+  display: block; position: static; height: auto; min-height: 0; overflow: visible;
+  background: radial-gradient(ellipse at top left, #e8f1ff, transparent 53%), #f4f7fb !important;
 }
+.suite-practice .practice-header-inner { margin-inline: auto; }
+.suite-practice .practice-content { box-sizing: border-box; height: auto; overflow: visible; }
+.suite-practice .practice-options summary { min-width: 0; }
+.suite-practice .qs-question-card { overflow-wrap: anywhere; }
+.suite-practice .practice-module { min-width: 0; }
+.suite-practice .practice-choices .qs-option + .qs-option { margin-top: 0; }
+.suite-practice .practice-choices .qs-option:focus-within:not(:has(:focus-visible)) { outline: none; }
+.suite-practice .practice-explanation { width: auto; box-sizing: border-box; }
+.suite-practice .practice-result-label { display: flex; padding: 0; border: 0; }
+.suite-practice .practice-solution-list { margin-block: 8px; padding-left: 1.25em; list-style: decimal; }
+.suite-practice .machinist-lesson { font-size: 14px; color: #154e95; }
+.suite-practice .practice-study-tools .machinist-tutor > button { color: #1455a9; background: white; }
+.suite-practice .practice-refresh { font-size: 13px; color: #39526e; margin-top: 8px; }
+.suite-practice .practice-refresh button { text-decoration: underline; cursor: pointer; min-height: 40px; }
+.suite-practice .practice-refresh button:disabled { cursor: wait; }

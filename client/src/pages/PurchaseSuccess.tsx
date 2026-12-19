@@ -34,6 +34,7 @@ export default function PurchaseSuccess() {
   const [referralSubmitted, setReferralSubmitted] = useState(false);
   const [stripeSessionId, setStripeSessionId] = useState("");
   const [purchasedProductKey, setPurchasedProductKey] = useState("");
+  const [checkoutState, setCheckoutState] = useState<string>();
   const [accessExpiresAt, setAccessExpiresAt] = useState<Date | null>(null);
   const [fulfillmentPending, setFulfillmentPending] = useState(false);
   const [purchaseCurrent, setPurchaseCurrent] = useState<boolean | null>(null);
@@ -63,6 +64,7 @@ export default function PurchaseSuccess() {
         }
       }
       setPurchasedProductKey(data.paid ? data.productKey : "");
+      setCheckoutState(data.checkoutState);
       setVerified(data.paid);
       setRequiresSignIn(data.requiresSignIn);
       setVerifying(false);
@@ -110,7 +112,7 @@ export default function PurchaseSuccess() {
   );
   const showCurrent = !requiresSignIn && purchaseCurrent === true;
   const purchasedCourse = verified && (requiresSignIn || showCurrent)
-    ? purchasedCourseNavigation(purchasedProductKey, window.location.host) : null;
+    ? purchasedCourseNavigation(purchasedProductKey, window.location.host, checkoutState) : null;
   const courseLinks = purchasedCourse?.links ?? [{ label: tr("View current access in My Account", "Voir vos accès actuels dans Mon compte"), path: "/account" }];
 
   return (

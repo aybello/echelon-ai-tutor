@@ -4,12 +4,12 @@ import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 
 let browser: Browser;
-let script: string;
+const scripts = new Map<string, string>();
 let css: string;
 
 beforeAll(async () => {
   const result = await build({
-    absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
+    absWorkingDir: process.cwd(), bundle: true, write: false, format: "esm", jsx: "automatic", splitting: true, outdir: "/us-alignment-fixture",
     define: { "process.env.NODE_ENV": '"production"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
@@ -36,21 +36,33 @@ beforeAll(async () => {
         })})});` }));
     } }],
   });
-  script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
+  // Keep the real pump scene lazy, as in the app. Inlining Three.js in every
+  // document turned a simple link navigation into a multi-megabyte HTML parse.
+  for (const file of result.outputFiles) {
+    if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
+  }
   css = readFileSync("client/src/index.css", "utf8") + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox", "--disable-webgl"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
 async function fixture(path: string, width: number, check: (page: Page) => Promise<void>, host = "us-alignment.echelon.test") {
-  const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
+  // Exercise the selectable fallback in navigation tests. Even a paused
+  // software renderer can block scroll and selection during initialization.
+  // HomepagePump.browser.test.ts separately exercises WebGL and active rotation.
+  const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block", reducedMotion: "reduce" });
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  await context.route("**/*", route => route.request().resourceType() === "document"
-    ? route.fulfill({ contentType: "text/html", body: `<html><head><script id="initial-page-schema" type="application/ld+json">{"@type":"WebPage","name":"Initial document"}</script><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>${script}</script></body></html>` })
-    : route.abort());
+  await context.route("**/*", route => {
+    const request = route.request();
+    const script = scripts.get(new URL(request.url()).pathname);
+    if (script && request.resourceType() === "script") return route.fulfill({ contentType: "text/javascript", body: script });
+    return request.resourceType() === "document"
+    ? route.fulfill({ contentType: "text/html", body: `<html><head><script id="initial-page-schema" type="application/ld+json">{"@type":"WebPage","name":"Initial document"}</script><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script type="module" src="/stdin.js"></script></body></html>` })
+    : route.abort();
+  });
   try {
     await page.goto(`https://${host}${path}`);
     await page.locator(".us-page").waitFor();
@@ -59,6 +71,49 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   } finally { await context.close(); }
 }
+
+it.each([
+  ["OR", "wastewater-collection", "wpi-class3-water-coll", "Continuing inflow", "300 gpm"],
+  ["MS", "wastewater-treatment", "wpi-class2-wastewater", "Basin inflow", "3 hr"],
+  ["VA", "wastewater-treatment", "wpi-class1-wastewater", "Basin inflow", "3 hr"],
+  ["SC", "wastewater-treatment", "wpi-class4-wastewater", "Basin inflow", "3 hr"],
+  ["NV", "wastewater-collection", "wpi-class1-water-coll", "Continuing inflow", "300 gpm"],
+  ["GA", "wastewater-treatment", "wpi-class3-wastewater", "Basin inflow", "3 hr"],
+  ["AZ", "wastewater-treatment", "wpi-class1-wastewater", "Basin inflow", "3 hr"],
+  ["AK", "wastewater-collection", "wpi-class4-water-coll", "Continuing inflow", "300 gpm"],
+  ["TX", "wastewater-treatment", "tx-wastewater-treatment-c", "Basin inflow", "3 hr"],
+  ["TX", "wastewater-collection", "tx-wastewater-collection-ii", "Continuing inflow", "300 gpm"],
+])("opens the correct lesson and returns to the exact pass in %s %s", async (state, stream, key, label, value) => {
+  const path = `/us/courses?state=${state}&stream=${stream}&usProduct=${key}`;
+  await fixture(path, 320, async page => {
+    const selected = page.locator(`[data-selected-course="${key}"]`);
+    await selected.locator('a[href*="lesson=' + key + '"]').click();
+    const lesson = page.locator(`[data-lesson="${key}"]`);
+    await lesson.locator("summary").first().click();
+    expect(await lesson.locator("output").innerText()).toContain(value);
+    await lesson.getByRole("slider", { name: label }).press("ArrowRight");
+    expect(await lesson.locator("output").innerText()).not.toContain(value);
+    const quiz = lesson.locator("[data-study-questions]");
+    await quiz.getByRole("radio").first().check();
+    await quiz.getByRole("button", { name: /check answer|confirm answer/i }).click();
+    await quiz.getByRole("button", { name: /next question/i }).waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await lesson.getByRole("link", { name: "View this course pass" }).click();
+    await selected.locator(`[data-us-purchase="${key}"]`).waitFor();
+    expect(new URL(page.url()).searchParams.get("state")).toBe(state);
+  });
+}, 15000);
+
+it("keeps Alaska pond study free, with no commercial fallback on an ambiguous link", async () => {
+  await fixture("/us/courses?state=AK&stream=wastewater-treatment", 390, async page => {
+    await page.getByRole("link", { name: /open the free WWSP guide/i }).click();
+    await page.locator('[data-lesson="wwsp"] [data-study-questions]').waitFor();
+    expect(await page.locator("[data-us-purchase]").count()).toBe(0);
+    await page.goto(page.url() + "&usProduct=wpi-class1-wastewater");
+    await page.locator("main [role=alert]").waitFor();
+    expect(await page.locator("[data-us-purchase], [data-study-questions]").count()).toBe(0);
+  });
+}, 15000);
 
 for (const width of [320, 390, 768, 1440]) {
   it(`keeps all US discovery surfaces light and within ${width}px`, async () => {
@@ -81,7 +136,7 @@ for (const width of [390, 1440]) it(`opens the selected quiz directly from the U
     await page.getByLabel("1. State").selectOption("TX");
     await page.getByLabel("2. System").selectOption("water-treatment");
     await page.getByLabel("3. Level").selectOption("us-texas-class-d-water");
-    expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=water-treatment");
+    expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=water-treatment&usProduct=us-texas-class-d-water");
     const start = page.getByRole("link", { name: "Try this course", exact: true });
     expect(await start.getAttribute("href")).toBe("/us-texas-class-d-water?country=US&state=TX");
     expect(await page.getByRole("button", { name: "View courses", exact: false }).count()).toBe(0);
@@ -297,11 +352,16 @@ it('keeps matched courses visible and invalid filters honestly empty', async () 
 
 
 it.each([
+  ["OR", "wastewater-collection", "wpi-class3-water-coll", "CA$249"],
+  ["VA", "wastewater-treatment", "wpi-class1-wastewater", "CA$149"],
+  ["MS", "wastewater-treatment", "wpi-class4-wastewater", "CA$299"],
   ["TX", "water-distribution", "us-texas-class-d-water", "US$129"],
   ["AK", "water-treatment", "wpi-class2-water", "CA$199"],
   ["AK", "water-treatment", "us-class1-water", "US$129"],
 ])("keeps %s / %s / %s selected from finder to pass", async (state, stream, key, price) => {
   await fixture(`/us?state=${state}&stream=${stream}&usProduct=${key}`, 320, async page => {
+    const details = page.locator('.course-finder-other a[href*="/us/states/"]');
+    expect(await details.getAttribute("href")).toContain(`?stream=${stream}&usProduct=${key}`);
     const access = page.getByRole("link", { name: "View access plans", exact: true });
     expect(await access.getAttribute("href")).toBe(`/us/courses?country=US&state=${state}&stream=${stream}&usProduct=${key}#course-prices`);
     await access.click();
@@ -313,6 +373,26 @@ it.each([
     expect(await chosen.getByRole("link", { name: "Practice Quiz", exact: true }).getAttribute("href")).toContain(`?country=US&state=${state}`);
   });
 }, 10000);
+
+for (const width of [390, 1280]) it(`takes guide-only learners to free study without losing the selected grade at ${width}px`, async () => {
+  for (const [query, selector] of [
+    ["state=WA&stream=wastewater-collection", "[data-study-guide=WA]"],
+    ["state=MA&stream=wastewater-collection&grade=IV", "[data-newea-grade=IV]"],
+    ["state=NY&stream=wastewater-treatment&grade=2A", '[data-ny-grade="2A"]'],
+  ]) {
+    await fixture("/us/courses?" + query, width, async page => {
+      if (width < 1000) await page.getByRole("button", { name: "Open navigation menu" }).click();
+      const link = page.locator(width < 1000 ? ".echelon-mobile-pricing-link" : ".echelon-pricing-link");
+      expect(await link.innerText()).toBe("Free guide");
+      expect(await link.getAttribute("href")).toBe("/us/courses?" + query + "#free-study");
+      await link.click();
+      await page.waitForURL(url => url.hash === "#free-study", { waitUntil: "commit" });
+      await page.locator("#free-study " + selector + " .qs-question-card [data-testid=practice-question]").waitFor();
+      expect(await page.locator("[data-us-purchase], #course-prices").count()).toBe(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    });
+  }
+}, 25000);
 
 for (const width of [320, 390, 1280]) it(`keeps New York grade study separate from paid courses at ${width}px`, async () => {
   await fixture("/us?state=NY&stream=wastewater-treatment", width, async page => {
@@ -434,26 +514,37 @@ for (const width of [320, 1280]) it(`completes a free NEWEA set and clears stale
   await fixture("/us/courses?state=MA&stream=wastewater-collection&grade=I", width, async page => {
     const panel = page.locator("#newea-practice");
     const radios = panel.getByRole("radio");
-    const check = panel.getByRole("button", { name: "Check answer" });
-    expect(await check.isDisabled()).toBe(true);
+    const choose = panel.getByRole("button", { name: "Choose an answer" });
+    const feedback = panel.locator(".practice-explanation");
+    const progress = panel.getByRole("progressbar");
+    expect(await page.getByRole("heading", { level: 1 }).count()).toBe(1);
     for (let i = 0; i < 5; i++) {
+      expect(await choose.isDisabled()).toBe(true);
+      expect(await progress.getAttribute("aria-valuenow")).toBe(String(i));
+      expect(await panel.getByRole("heading", { level: 3, name: `Question ${i + 1} of 5` }).count()).toBe(1);
+      expect(await feedback.count()).toBe(0);
+      expect(await panel.locator("label.qs-option").evaluateAll(options =>
+        options.length === 4 && options.every(option => option.getBoundingClientRect().height >= 44))).toBe(true);
       await radios.nth([0, 3, 0, 2, 1][i]).check();
-      await check.click();
+      expect(await panel.locator("[data-result]").count()).toBe(0);
+      await panel.getByRole("button", { name: "Confirm Answer" }).click();
       expect(await radios.first().isDisabled()).toBe(true);
-      expect(await panel.getByRole("status").innerText()).toContain(i === 0 ? "The answer is" : "Correct.");
+      expect(await feedback.getAttribute("data-correct")).toBe(String(i !== 0));
+      expect(await feedback.innerText()).toContain(i === 0 ? "Correct answer · B" : "Correct");
+      expect(await progress.getAttribute("aria-valuenow")).toBe(String(i + 1));
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      await panel.getByRole("button", { name: i === 4 ? "See results" : "Next question" }).click();
+      await panel.getByRole("button", { name: i === 4 ? "See results" : "Next Question" }).click();
     }
     await panel.getByText("4 of 5 correct").waitFor();
     expect(await panel.locator("details").count()).toBe(1);
     await panel.locator("summary").click();
     await panel.getByText("You chose", { exact: false }).waitFor();
     await panel.getByRole("button", { name: "Try Grade I again" }).click();
-    expect(await check.isDisabled()).toBe(true);
+    expect(await choose.isDisabled()).toBe(true);
     await radios.first().check();
     await panel.getByRole("button", { name: "Grade III", exact: true }).click();
     await panel.locator('[data-newea-grade="III"]').waitFor();
-    expect(await check.isDisabled()).toBe(true);
+    expect(await choose.isDisabled()).toBe(true);
     await page.getByRole("link", { name: "View Massachusetts exam details" }).click();
     await page.getByRole("link", { name: "Return to Grade III NEWEA practice" }).first().click();
     await panel.locator('[data-newea-grade="III"]').waitFor();
@@ -472,25 +563,59 @@ for (const width of [320, 1280]) it(`keeps free study distinct from course acces
     await section.waitFor();
     expect(await section.innerText()).toContain("Voluntary certification");
     expect(await page.locator("[data-us-purchase], #course-prices").count()).toBe(0);
-    const check = section.getByRole("button", { name: "Check answer" });
-    expect(await check.isDisabled()).toBe(true);
+    const focusedPrompt = section.locator('[data-testid="practice-question"]:focus');
+    expect(await section.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
     for (let i = 0; i < 3; i++) {
-      await section.getByRole("radio").first().check();
-      await check.click();
-      expect(await section.getByRole("status").innerText()).toMatch(/Correct\.|The answer is/);
-      await section.getByRole("button", { name: i === 2 ? "See results" : "Next question" }).click();
+      const first = section.getByRole("radio").first();
+      await first.focus();
+      await first.press("Space");
+      await section.getByRole("button", { name: "Confirm Answer" }).press("Enter");
+      const feedback = section.locator(".practice-explanation:focus");
+      await feedback.waitFor();
+      expect(await feedback.innerText()).toMatch(/Correct|Incorrect/);
+      expect(await section.locator(".practice-explanation-content").innerText()).not.toBe("");
+      expect(await section.locator(".qs-option[data-result=correct]").count()).toBe(1);
+      await section.getByRole("button", { name: i === 2 ? "See results" : "Next Question" }).click();
+      if (i < 2) await focusedPrompt.waitFor();
     }
+    await section.locator("[data-study-questions] h3:focus").waitFor();
     await section.getByRole("button", { name: "Try again" }).click();
+    await focusedPrompt.waitFor();
     await section.getByRole("radio").last().check();
     await page.getByRole("combobox", { name: "State", exact: true }).selectOption("MI");
     expect(await section.count()).toBe(0);
     expect(await page.locator('[data-study-guide="MI"]').innerText()).toContain("State exams pending");
-    expect(await page.getByRole("button", { name: "Check answer" }).isDisabled()).toBe(true);
+    expect(await page.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
     await page.getByRole("link", { name: "View Michigan exam details" }).click();
     await page.getByRole("link", { name: "Open guide and practice" }).click();
     await page.locator('[data-study-guide="MI"]').waitFor();
     await page.getByLabel("Certification stream").selectOption("wastewater-treatment");
     expect(await page.locator("[data-study-guide]").count()).toBe(0);
     await page.locator("[data-us-purchase]").first().waitFor();
+  });
+}, 20000);
+
+it.each([390, 1440])("shares the pump, practice and tutor while keeping US inquiries at %ipx", async width => {
+  await fixture("/us?state=GA&stream=wastewater-treatment", width, async page => {
+    const showcase = page.locator(".homepage-showcase");
+    const equipment = showcase.getByRole("tab", { name: "Equipment" });
+    expect(await equipment.getAttribute("aria-selected")).toBe("true");
+    await showcase.getByRole("button", { name: "Next part" }).click();
+    await equipment.press("ArrowRight");
+    await showcase.getByLabel("Your answer (lbs/day)").fill("41.7");
+    await showcase.getByRole("button", { name: "Check answer" }).click();
+    expect(await showcase.getByText(/Correct\. 2\.0/).isVisible()).toBe(true);
+    await showcase.getByRole("tab", { name: "AI Tutor" }).click();
+    await showcase.getByRole("button", { name: "How does this damage the pump?" }).click();
+    expect(await showcase.getByText(/pits on the impeller/).isVisible()).toBe(true);
+    await showcase.getByRole("button", { name: "See the pump" }).click();
+    expect(await equipment.getAttribute("aria-selected")).toBe("true");
+    expect(await page.getByLabel("1. State").inputValue()).toBe("GA");
+    expect(await page.getByRole("link", { name: "Train your team", exact: true }).getAttribute("href")).toBe("/us/teams");
+    expect(await page.locator(".trusted-organizations").count()).toBe(1);
+    await page.locator("#teams summary").click();
+    expect(await page.locator(".homepage-teams-dashboard").isVisible()).toBe(true);
+    expect(await page.locator("#teams").innerText()).not.toMatch(/CA\$|Ontario OIT|Buy now/);
+    expect(await page.locator("#training-examples .training-showcase__more").getAttribute("href")).toBe("/us/teams#training-examples");
   });
 }, 20000);

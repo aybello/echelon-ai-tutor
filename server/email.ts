@@ -1,3 +1,4 @@
+import type { USStateCode } from "../shared/usStateNames";
 import { courseEmailOrigin } from "../shared/sitePolicy";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { renderEchelonEmail } from "./emailDesign";
@@ -23,6 +24,7 @@ export interface PurchaseConfirmationPayload {
   paymentCurrency?: "cad" | "usd";
   /** Shared WPI passes use the validated checkout site for return links. */
   checkoutSite?: "US";
+  checkoutState?: USStateCode;
   quizPath: string;  // e.g. "/class1-ww"
   mockPath: string;  // e.g. "/class1-ww-mock"
   accessExpiresAt: Date | string | null;

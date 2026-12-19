@@ -34,6 +34,7 @@ import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { FlexOrderBuilder } from "@/components/FlexOrderBuilder";
 import { MUNICIPAL_CALLBACK_NOTICE } from "@shared/municipalCallback";
 import TeamsWaterworks from "@/components/TeamsWaterworks";
+import { TeamsHiring } from "@/components/TeamsHiring";
 import TrustedOrganizations from "@/components/TrustedOrganizations";
 import { useT, tr, currentSiteLanguage } from "@/lib/siteLanguage";
 import { frLabel } from "@/lib/frenchLabels";
@@ -235,6 +236,7 @@ export default function Teams() {
               <a href="#team-plans">{t("Compare plans", "Comparer les forfaits")} <ArrowDown size={17} aria-hidden="true" /></a>
               <button type="button" disabled={planSwitchDisabled} onClick={() => openInquiry("pilot")}>{t("Request 3-operator pilot", "Essai pour 3 opérateurs")} <ArrowRight size={16} aria-hidden="true" /></button>
             </div>
+            <a className="teams-hiring__jump" href="#hiring">{t("Hiring operators? See a sample assessment report ↓", "Vous recrutez ? Consultez un exemple de rapport ↓")}</a>
           </div>
           <TeamsWaterworks />
         </div>
@@ -372,6 +374,7 @@ export default function Teams() {
           <h2>{t("Included with every plan", "Inclus dans chaque forfait")}</h2>
           <ul className="teams-benefits">{features().map(feature => <li key={feature}><CheckCircle2 size={19} aria-hidden="true"/>{feature}</li>)}</ul>
         </section>
+        <TeamsHiring />
         <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-2 text-sm text-slate-600">
           {t("Need custom software or training for your water utility?", "Besoin de logiciels ou de formations sur mesure pour votre service des eaux?")}
           <Link href="/municipal-solutions" className="font-semibold text-[#1757b8] underline underline-offset-4 hover:text-[#10458f]">

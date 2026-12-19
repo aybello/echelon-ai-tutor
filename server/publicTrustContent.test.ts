@@ -15,6 +15,14 @@ const source = (relativePath: string) => fs.readFileSync(
 );
 
 describe("public trust content", () => {
+  it("describes the job board as a collection of third-party listings", () => {
+    const page = STATIC_PAGE_META.find(candidate => candidate.path === "/jobs");
+    const schema = JSON.parse(page?.jsonLd ?? "{}");
+    expect(schema).toMatchObject({ "@type": "CollectionPage", publisher: { name: "Echelon Institute" } });
+    expect(schema).not.toHaveProperty("hiringOrganization");
+    expect(page?.bodyHtml).toContain("original posting");
+  });
+
   it("keeps the OIT seed guide free of the known unsafe exam claims", () => {
     const guide = source("server/scripts/seedBlog.mjs");
 

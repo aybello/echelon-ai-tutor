@@ -34,12 +34,15 @@ describe("practice feedback styling", () => {
   });
 
   it("retains distinct, readable selected and confirmed feedback in the quiz", () => {
-    const quiz = read("client/src/components/QuizShell.tsx");
+    const shell = read("client/src/components/QuizShell.tsx");
+    const quiz = read("client/src/components/PracticeQuiz.tsx");
+    expect(shell).toContain("<PracticeQuestion");
     expect(quiz).toContain('if (isCorrect)       { bg = "#DCFCE7"; border = "#86EFAC"; color = "#15803D"; }');
     expect(quiz).toContain('else if (isWrong)    { bg = "#FEE2E2"; border = "#FCA5A5"; color = "#B91C1C"; }');
     expect(quiz).toContain('else if (isSelected) { bg = "#EFF6FF"; border = "#93C5FD"; color = "#1D4ED8"; }');
-    expect(quiz).toContain('color: selected === correctIdx ? "#15803D" : "#C2410C"');
-    expect(quiz).toContain('disabled={confirmed || isQuestionLoading}');
+    expect(quiz).toContain('color: correct ? "#15803D" : "#C2410C"');
+    expect(shell).toContain('disabled={confirmed || isQuestionLoading}');
+    expect(quiz).toContain('disabled={disabled}');
     for (const [text, background] of [
       ["#15803D", "#DCFCE7"], ["#B91C1C", "#FEE2E2"], ["#1D4ED8", "#EFF6FF"],
       ["#15803D", "#FFFFFF"], ["#C2410C", "#FFFFFF"],

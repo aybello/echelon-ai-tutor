@@ -144,101 +144,74 @@ export const GUIDE_BY_ID = Object.fromEntries(
   GUIDE_REGISTRY.map((guide) => [guide.id, guide]),
 ) as Record<GuideId, GuideDefinition>;
 
-const ONTARIO_TOPIC_BY_GUIDE_STEP: Partial<Record<GuideId, Record<string, string>>> = {
-  "drinking-water": {
-    intake: "Water Sources & Quality",
-    coagulation: "Coagulation & Flocculation",
-    flocculation: "Coagulation & Flocculation",
-    sedimentation: "Sedimentation",
-    filtration: "Filtration",
-    disinfection: "Disinfection",
-    distribution: "Water Distribution",
-  },
-  "wastewater-treatment": {
-    screening: "Primary Treatment",
-    primary: "Primary Treatment",
-    biological: "Secondary Treatment",
-    secondary: "Secondary Treatment",
-    nutrient: "Biological Nutrient Removal",
-    disinfection: "Tertiary Treatment & Filtration",
-    sludge: "Solids Handling & Biosolids",
-  },
-  "pumping-systems": {
-    cutaway: "Hydraulics",
-    curves: "Hydraulics",
-    config: "Hydraulics",
-    tips: "Hydraulics",
-  },
-  instrumentation: {
-    instruments: "Water Quality & Regulations",
-    pid: "Chemical Feed & Dosing",
-    scada: "Water Quality & Regulations",
-    tips: "Water Quality & Regulations",
-  },
-  "chemical-feed": {
-    chlorine: "Chemical Feed & Dosing",
-    alum: "Coagulation & Flocculation",
-    lime: "Chemical Feed & Dosing",
-    fluoride: "Chemical Feed & Dosing",
-    polymer: "Chemical Feed & Dosing",
-  },
-};
+// Chapter names come from quiz.getBankMeta. Match only a chapter advertised by
+// the chosen bank. Diagnostic question topics use a different vocabulary.
+const drinking = ["Treatment Process", "Water Treatment"];
+const chemicals = ["Chemical Feed & Dosing", "Chemical Feed & Storage", ...drinking];
+const wastewater = ["Treatment Process Evaluation & Adjustment", "Treatment Process Monitoring", "Advanced Treatment Process Monitoring", "Treatment Process"];
+const biological = ["Secondary Treatment", "Secondary & Biological Treatment", ...wastewater];
+const distribution = ["Distribution System Components", "Processes", "Water Distribution"];
+const mains = ["Maintain & Restore Collection System", "Collection System O&M & Restoration", "Collection System Components", "Wastewater Collection Systems"];
+const monitoring = ["Monitor, Evaluate & Adjust Collection System", "Collection System Monitoring, Evaluation & Adjustment", "Collection System Monitoring & Evaluation", "Wastewater Collection Systems"];
+const pumps = ["Pumping Systems", "Equipment Operation & Maintenance", "Equipment O&M", "Hydraulics"];
+const control = ["Equipment Operation & Maintenance", "Equipment O&M"];
+const step = (label: string, ...modules: string[]) => ({ label, modules });
 
-const WPI_TOPIC_BY_GUIDE_STEP: Partial<Record<GuideId, Record<string, string>>> = {
+export const GUIDE_STEPS: Record<GuideId, Record<string, ReturnType<typeof step>>> = {
   "drinking-water": {
-    intake: "Source Water",
-    coagulation: "Treatment Process",
-    flocculation: "Treatment Process",
-    sedimentation: "Treatment Process",
-    filtration: "Treatment Process",
-    disinfection: "Treatment Process",
-    distribution: "Treatment Process",
+    intake: step("Intake & Screening", "Water Sources & Quality", "Source Water Characteristics", "Source Water Protection", "Source Water", "Water Quality & Sampling"),
+    coagulation: step("Coagulation", "Coagulation & Flocculation", ...drinking),
+    flocculation: step("Flocculation", "Coagulation & Flocculation", ...drinking),
+    sedimentation: step("Sedimentation", "Sedimentation", ...drinking),
+    filtration: step("Filtration", "Filtration", ...drinking),
+    disinfection: step("Disinfection", "Disinfection", ...drinking),
+    distribution: step("Distribution", "Water Distribution"),
   },
   "wastewater-treatment": {
-    screening: "Primary & Secondary Treatment",
-    primary: "Primary & Secondary Treatment",
-    biological: "Secondary Treatment",
-    secondary: "Secondary Treatment",
-    nutrient: "Secondary Treatment",
-    disinfection: "Disinfection",
-    sludge: "Solids Handling & Biosolids",
+    screening: step("Screening & Grit Removal", "Wastewater Characteristics & Preliminary Treatment", "Preliminary & Primary Treatment", ...wastewater),
+    primary: step("Primary Clarification", "Primary Treatment", "Preliminary & Primary Treatment", ...wastewater),
+    biological: step("Biological Treatment", ...biological),
+    secondary: step("Secondary Clarification", ...biological),
+    nutrient: step("Nutrient Removal", "Biological Nutrient Removal", "Nutrient Removal & Advanced Treatment", ...wastewater),
+    disinfection: step("Disinfection", "Disinfection", "Disinfection & Effluent Quality", ...wastewater),
+    sludge: step("Sludge Processing", "Solids Handling & Biosolids", "Biosolids Management & Regulations", ...wastewater),
   },
   "water-distribution": {
-    pumping: "Equipment Installation, O&M & Repair",
-    transmission: "Distribution System Components",
-    storage: "Distribution System Components",
-    pressurezones: "Hydraulics & Pressure Management",
-    distribution_mains: "Distribution System Components",
-    crossconnection: "Water Quality Monitoring & Lab",
-    service: "Distribution System Components",
+    pumping: step("High-Lift Pumping", "Equipment Installation, O&M & Repair", "Support Systems", "Pumping Systems"),
+    transmission: step("Transmission Mains", ...distribution),
+    storage: step("Storage & Reservoirs", ...distribution),
+    pressurezones: step("Pressure Zones", "Hydraulics & Pressure Management", ...distribution),
+    distribution_mains: step("Distribution Mains", ...distribution),
+    crossconnection: step("Cross-Connection Control", "Water Quality Monitoring & Laboratory Analysis", ...distribution),
+    service: step("Service Connections", ...distribution),
   },
   "wastewater-collection": {
-    sources: "Environmental & Public Health",
-    lateral: "Collection System Components",
-    gravity_sewer: "Collection System Components",
-    manholes: "Collection System Maintenance",
-    liftstation: "Equipment Operation & Maintenance",
-    forcemain: "Equipment Operation & Maintenance",
-    cso: "Environmental & Public Health",
+    sources: step("Wastewater Sources", ...monitoring),
+    lateral: step("Lateral & House Connection", ...mains),
+    gravity_sewer: step("Gravity Sewer Mains", ...mains),
+    manholes: step("Manholes & Access", ...mains),
+    liftstation: step("Lift Station", "Maintain Lift Stations", "Lift Station Operation & Maintenance", "Lift Station Operation and Maintenance", "Pumping & Hydraulics"),
+    forcemain: step("Force Main", ...mains),
+    cso: step("Overflow & CSO Control", ...monitoring),
   },
   "pumping-systems": {
-    cutaway: "Equipment O&M",
-    curves: "Equipment O&M",
-    config: "Equipment O&M",
-    tips: "Equipment O&M",
+    cutaway: step("Pump Anatomy", ...pumps),
+    curves: step("Pump Curves", "Hydraulics", ...pumps),
+    config: step("Series / Parallel", "Hydraulics", ...pumps),
+    tips: step("Exam Tips", ...pumps),
   },
   instrumentation: {
-    instruments: "Equipment O&M",
-    pid: "Treatment Process",
-    scada: "Equipment O&M",
-    tips: "Safety & Admin",
+    instruments: step("Instruments", ...control, "Water Quality & Sampling"),
+    pid: step("PID Control", ...control),
+    scada: step("SCADA", ...control),
+    tips: step("Exam Tips", ...control),
   },
   "chemical-feed": {
-    chlorine: "Treatment Process",
-    alum: "Treatment Process",
-    lime: "Treatment Process",
-    fluoride: "Treatment Process",
-    polymer: "Treatment Process",
+    chlorine: step("Chlorine", ...chemicals),
+    alum: step("Alum", "Coagulation & Flocculation", ...chemicals),
+    lime: step("Lime", ...chemicals),
+    fluoride: step("Fluoride", ...chemicals),
+    polymer: step("Polymer", ...chemicals),
   },
 };
 
@@ -277,14 +250,16 @@ export function getPracticePath(
 export function getPracticeHref(
   guideId: GuideId,
   stepId: string,
-  jurisdiction: GuideJurisdiction,
-  level: GuideLevel,
+  practicePath: string,
+  availableModules: readonly string[] = [],
 ): string {
-  const guide = GUIDE_BY_ID[guideId];
-  const basePath = getPracticePath(guide.stream, jurisdiction, level);
-  const topicMap = jurisdiction === "wpi" ? WPI_TOPIC_BY_GUIDE_STEP : ONTARIO_TOPIC_BY_GUIDE_STEP;
-  const topic = topicMap[guideId]?.[stepId];
-  return topic ? `${basePath}?topic=${encodeURIComponent(topic)}&source=process-guides` : `${basePath}?source=process-guides`;
+  const [path, context] = practicePath.split("?");
+  const steps = GUIDE_STEPS[guideId];
+  const chapter = Object.hasOwn(steps, stepId) && steps[stepId].modules.find(name => availableModules.includes(name));
+  const query = new URLSearchParams(context);
+  query.set("source", "process-guides");
+  if (chapter) query.set("module", chapter);
+  return path + "?" + query;
 }
 
 export function isGuideId(value: string): value is GuideId {

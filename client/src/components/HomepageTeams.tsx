@@ -20,18 +20,6 @@ type SampleOperator = { name: string; course: string; last: string; estimate: nu
 export default function HomepageTeams() {
   const t = useT();
   const price = teamPriceSummary();
-  const sample: SampleOperator[] = [
-    { name: "M. Tremblay", course: t("Class 2 Water", "Eau potable, classe 2"), last: t("Today", "Aujourd'hui"), estimate: 82, status: "ready" },
-    { name: "J. Singh", course: t("Class 1 Wastewater", "Eaux usées, classe 1"), last: t("2 days ago", "Il y a 2 jours"), estimate: 66, status: "track" },
-    { name: "R. Chen", course: t("Water OIT", "OIT eau potable"), last: t("Yesterday", "Hier"), estimate: 58, status: "exam" },
-    { name: "A. Okafor", course: t("Class 1 Distribution", "Distribution, classe 1"), last: t("19 days ago", "Il y a 19 jours"), estimate: 41, status: "stalled" },
-  ];
-  const statusLabel: Record<SampleOperator["status"], string> = {
-    ready: t("Ready", "Prêt"),
-    track: t("On track", "En bonne voie"),
-    exam: t("Exam in 12 days", "Examen dans 12 jours"),
-    stalled: t("Stalled", "Inactif"),
-  };
   const benefits = [
     { icon: Gauge, title: t("Know who is ready before exam day", "Sachez qui est prêt avant l'examen"), body: t("Each operator's study estimate, your team's pass rate from manager-recorded exam outcomes and alerts when an exam date is close.", "L'estimation d'étude de chaque opérateur, le taux de réussite selon les résultats d'examen consignés par le gestionnaire et des alertes à l'approche d'un examen.") },
     { icon: UserX, title: t("Catch stalled operators early", "Repérez tôt les opérateurs inactifs"), body: t("See who has stopped practising while there is still time to help.", "Voyez qui a cessé de pratiquer pendant qu'il est encore temps d'aider.") },
@@ -61,32 +49,7 @@ export default function HomepageTeams() {
             </ul>
           </div>
 
-          <figure className="homepage-teams-dashboard" aria-label={t("Example manager dashboard with sample data", "Exemple de tableau de bord avec données fictives")}>
-            <div className="homepage-teams-dash-head">
-              <strong>{t("Manager dashboard", "Tableau de bord du gestionnaire")}</strong>
-              <span>{t("Sample data", "Données fictives")}</span>
-            </div>
-            <dl className="homepage-teams-stats">
-              <div><dt>{t("Operators", "Opérateurs")}</dt><dd>12</dd></div>
-              <div><dt>{t("Practised this week", "Actifs cette semaine")}</dt><dd>9</dd></div>
-              <div><dt>{t("Pass rate this term", "Taux de réussite")}</dt><dd>86%</dd></div>
-              <div><dt>{t("Need attention", "À surveiller")}</dt><dd className="is-alert">2</dd></div>
-            </dl>
-            <table className="homepage-teams-table">
-              <thead><tr><th scope="col">{t("Operator", "Opérateur")}</th><th scope="col">{t("Last practice", "Dernière pratique")}</th><th scope="col">{t("Study estimate", "Estimation")}</th><th scope="col"><span className="sr-only">{t("Status", "Statut")}</span></th></tr></thead>
-              <tbody>
-                {sample.map(operator => (
-                  <tr key={operator.name}>
-                    <th scope="row"><span>{operator.name}</span><small>{operator.course}</small></th>
-                    <td>{operator.last}</td>
-                    <td><span className="homepage-teams-bar" role="img" aria-label={`${operator.estimate}%`}><span style={{ width: `${operator.estimate}%` }} data-status={operator.status} /></span><small>{operator.estimate}%</small></td>
-                    <td><span className="homepage-teams-chip" data-status={operator.status}>{statusLabel[operator.status]}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <figcaption><FileSignature size={15} aria-hidden="true" /> {t("Training-hour records ready to sign for 3 operators", "Relevés d'heures prêts à signer pour 3 opérateurs")}</figcaption>
-          </figure>
+          <ManagerDashboardExample />
         </div>
 
         <div className="homepage-teams-offer">
@@ -106,5 +69,49 @@ export default function HomepageTeams() {
         </div>
       </details>
     </section>
+  );
+}
+
+export function ManagerDashboardExample({ us = false }: { us?: boolean }) {
+  const t = useT();
+  const sample: SampleOperator[] = [
+    { name: "M. Tremblay", course: t("Class 2 Water", "Eau potable, classe 2"), last: t("Today", "Aujourd'hui"), estimate: 82, status: "ready" },
+    { name: "J. Singh", course: t("Class 1 Wastewater", "Eaux usées, classe 1"), last: t("2 days ago", "Il y a 2 jours"), estimate: 66, status: "track" },
+    { name: "R. Chen", course: us ? "Class I Collection" : t("Water OIT", "OIT eau potable"), last: t("Yesterday", "Hier"), estimate: 58, status: "exam" },
+    { name: "A. Okafor", course: t("Class 1 Distribution", "Distribution, classe 1"), last: t("19 days ago", "Il y a 19 jours"), estimate: 41, status: "stalled" },
+  ];
+  const statusLabel: Record<SampleOperator["status"], string> = {
+    ready: t("Ready", "Prêt"),
+    track: t("On track", "En bonne voie"),
+    exam: t("Exam in 12 days", "Examen dans 12 jours"),
+    stalled: t("Stalled", "Inactif"),
+  };
+  return (
+    <figure className="homepage-teams-dashboard" aria-label={t("Example manager dashboard with sample data", "Exemple de tableau de bord avec données fictives")}>
+      <div className="homepage-teams-dash-head">
+        <strong>{t("Manager dashboard", "Tableau de bord du gestionnaire")}</strong>
+        <span>{t("Sample data", "Données fictives")}</span>
+      </div>
+      <dl className="homepage-teams-stats">
+        <div><dt>{t("Operators", "Opérateurs")}</dt><dd>12</dd></div>
+        <div><dt>{us ? "Practiced this week" : t("Practised this week", "Actifs cette semaine")}</dt><dd>9</dd></div>
+        <div><dt>{t("Pass rate this term", "Taux de réussite")}</dt><dd>86%</dd></div>
+        <div><dt>{t("Need attention", "À surveiller")}</dt><dd className="is-alert">2</dd></div>
+      </dl>
+      <table className="homepage-teams-table">
+        <thead><tr><th scope="col">{t("Operator", "Opérateur")}</th><th scope="col">{t("Last practice", "Dernière pratique")}</th><th scope="col">{t("Study estimate", "Estimation")}</th><th scope="col"><span className="sr-only">{t("Status", "Statut")}</span></th></tr></thead>
+        <tbody>
+          {sample.map(operator => (
+            <tr key={operator.name}>
+              <th scope="row"><span>{operator.name}</span><small>{operator.course}</small></th>
+              <td>{operator.last}</td>
+              <td><span className="homepage-teams-bar" role="img" aria-label={`${operator.estimate}%`}><span style={{ width: `${operator.estimate}%` }} data-status={operator.status} /></span><small>{operator.estimate}%</small></td>
+              <td><span className="homepage-teams-chip" data-status={operator.status}>{statusLabel[operator.status]}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption><FileSignature size={15} aria-hidden="true" /> {us ? "Example study activity for four members of the crew" : t("Training-hour records ready to sign for 3 operators", "Relevés d'heures prêts à signer pour 3 opérateurs")}</figcaption>
+    </figure>
   );
 }

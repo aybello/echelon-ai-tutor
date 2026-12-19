@@ -1,5 +1,5 @@
 import type { USStateResearch } from "./usExamRouting";
-/** Program evidence from October 11, 2026 with targeted updates through December 18, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
+/** Program evidence from October 11, 2026 with targeted updates through December 19, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
 export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "AL",
@@ -226,7 +226,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://dec.alaska.gov/water/operator-certification/",
         "examSystem": "mixed",
         "localLevels": "Wastewater Stabilization Pond (WWSP); Provisional; Level 1; Level 2; Level 3; Level 4.",
-        "note": "DEC explicitly identifies standardized 2025 ABC/WPI exams for WWT Provisional/1–4; the state-linked WPI criteria identify Classes I–IV. Provisional and Level 1 share the examination. WWSP is a separate, lower, state-specific credential with an in-house-generated exam, not a customized ABC exam. WWSP certification is required for unaerated lagoon systems serving at least 500 people or having at least 100 service connections; smaller WWSP systems do not require certified operators. Provisional through Level 4 wastewater-treatment certificates also satisfy the WWSP requirement.",
+        "note": "Alaska uses the 2025 standardized WPI wastewater treatment exams. Provisional and Level 1 share the Class I exam but have different certification requirements. For Levels 2–4 you need a valid passing score one level below in wastewater treatment. DEC runs a separate Wastewater Stabilization Pond (WWSP) exam for systems scoring 1–30 points with only unaerated ponds for secondary treatment. The operator rules apply if a system has at least 100 service connections or is used or intended for use by at least 500 people per day. DEC also accepts Provisional through Level 4 wastewater treatment certificates for WWSP.",
         "sources": [
           {
             "evidence": "'2025 Standardized ABC exams are now being used'; lists 'Wastewater Treatment (WWT) Provisional/1, 2, 3, 4'; separately states that the program administers an 'in-house generated' Wastewater Stabilization Pond exam.",
@@ -242,6 +242,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "Cites 18 AAC 74.120(b)(1) for lagoons without aeration; gives the 500-person/100-connection certification thresholds; says Provisional through Level 4 certifications are higher than WWSP; links the WWSP exam description, formula sheet, study guide and DEC correspondence course.",
             "title": "Wastewater Stabilization Ponds (WWSP)",
             "url": "https://dec.alaska.gov/water/operator-certification/wastewater-stabilization-ponds/"
+          },
+          {
+            "evidence": "18 AAC 74.006(1) sets alternative connection and daily-use thresholds. Sections .040(b) and .050 distinguish exam progression from certification. Section .120(b)(1) requires both the 1–30 point score and unaerated ponds as the sole secondary treatment.",
+            "title": "Alaska Administrative Code · 18 AAC 74.006–74.120",
+            "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=18.74.006&secEnd=18.74.120"
           }
         ],
         "stream": "wastewater-treatment",
@@ -258,7 +263,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://dec.alaska.gov/water/operator-certification/",
         "examSystem": "wpi-standardized",
         "localLevels": "Provisional; Level 1; Level 2; Level 3; Level 4.",
-        "note": "Wastewater-collection scope is explicitly documented independently of drinking water: DEC identifies standardized 2025 ABC/WPI exams for WWC Provisional/1–4, and its linked WPI criteria identify Classes I–IV. Provisional and Level 1 share the examination. No customized ABC or separate state-specific collection examination was identified in the opened sources.",
+        "note": "Alaska uses the 2025 standardized WPI wastewater collection exams. Provisional and Level 1 share the Class I exam but have different certification requirements. To sit for Levels 2–4 you need a valid passing score one level below in wastewater collection. A wastewater treatment score does not satisfy that requirement.",
         "sources": [
           {
             "evidence": "'Alaska uses the standardized ABC exams'; '2025 Standardized ABC exams are now being used'; explicitly lists 'Wastewater Collection (WWC) Provisional/1, 2, 3, 4' and links WPI's 2025 criteria.",
@@ -269,6 +274,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "The state-linked '2025 Standardized Wastewater Collection Operator Need-to-Know' section provides WPI Standardized Wastewater Collection Operator Classes I, II, III and IV.",
             "title": "2025 Need-to-Know Criteria",
             "url": "https://www.gowpi.org/services/2025-need-to-know-criteria/"
+          },
+          {
+            "evidence": "18 AAC 74.040(b) requires a valid passing score one level lower in the same system type. Section .050 sets education and experience requirements and explains the application to upgrade from Provisional to Level 1.",
+            "title": "Alaska Administrative Code · 18 AAC 74.040–74.050",
+            "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=18.74.040&secEnd=18.74.050"
           }
         ],
         "stream": "wastewater-collection",
@@ -289,7 +299,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Assessment targets October 3, 2026; sources were retrieved October 4, 2026. No archived October 3 snapshot was obtained. ADEQ's examination page displays September 26, 2025 revision; its program page displays February 4, 2026 revision.",
       "Grade 1–4 to Class I–IV correspondence is supported by explicit ADEQ Grade/Class headings in a legacy document referencing 2012 criteria and 2016 administrative instructions. Its topic weights, fees and administrative instructions must not be treated as current. Current 2025 standardized scope is independently supported by ADEQ's current certification guide.",
       "The ADEQ-designated GateWay administrator corroborates the current edition: https://sites.google.com/gatewaycc.edu/adeq-water-operator-cert/home/about-the-exam says exams cover all four areas, each with four grades, and are based on the 2025 ABC edition. Its home page directs candidates to 'ABCs 2025 New Standardized Exam Need-To-Know Criteria'. Neither statement is used alone as proof.",
-      "Eight distinct source URLs were opened. WPI's ADEQ-linked 2025 criteria landing page returned an access-verification screen; individual current WPI class outlines were not inspected. The successful ADEQ guide extraction supplies the standardized-scope evidence.",
+      "On December 19, 2026, we checked GateWay’s exam instructions and all eight 2025 WPI wastewater outlines. The Arizona grade mappings still rely on the earlier ADEQ review. Confirm your wastewater stream, grade and eligibility with ADEQ before booking.",
       "No Arizona-customized exam, separate state-specific examination, Arizona-only regulatory exam component, or mandatory pre-exam course was established by the opened sources. Therefore no unique Arizona exam course is identified; local eligibility, early-exam approval and certification administration remain separate from shared exam preparation."
     ],
     "name": "Arizona",
@@ -363,8 +373,23 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://azdeq.gov/operator-certification",
         "examSystem": "wpi-standardized",
         "localLevels": "Wastewater Treatment  -  Grade 1, Grade 2, Grade 3, Grade 4 (W)",
-        "note": "Route to the corresponding 2025 WPI standardized Wastewater Treatment Class I–IV preparation. Wastewater scope is expressly documented, not inferred from drinking-water evidence. Grade/Class correspondence is explicitly documented in ADEQ's legacy reference guide; see limits.",
+        "note": "Choose treatment if you operate a wastewater plant. Arizona Grades 1–4 correspond to 2025 WPI Wastewater Treatment Classes I–IV. Focus on equipment, process control, laboratory work and safety.",
         "sources": [
+          {
+            "evidence": "GateWay administers the 2025 ABC exam. You have three hours for 100 scored questions and up to 10 unscored questions. GateWay supplies the conversion tables.",
+            "title": "GateWay Community College – About the exam",
+            "url": "https://sites.google.com/gatewaycc.edu/adeq-water-operator-cert/home/about-the-exam"
+          },
+          {
+            "evidence": "Grade 1 normally requires a high school diploma or equivalent. Check experience requirements with ADEQ and get approval before testing early or skipping a grade.",
+            "title": "GateWay Community College – Exam eligibility",
+            "url": "https://sites.google.com/gatewaycc.edu/adeq-water-operator-cert/home/qualify-for-the-exam"
+          },
+          {
+            "evidence": "The four wastewater treatment outlines give the scored question counts by topic. Calculations can be solved in either US customary or metric units.",
+            "title": "WPI – 2025 Need-to-Know Criteria",
+            "url": "https://gowpi.org/services/2025-need-to-know-criteria/"
+          },
           {
             "evidence": "Lists 'Wastewater Treatment Exam  -  Grade 1, 2, 3, 4 (W)' under Arizona classifications and grade levels.",
             "title": "ADEQ  -  Operator Certification Examination",
@@ -395,8 +420,23 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://azdeq.gov/operator-certification",
         "examSystem": "wpi-standardized",
         "localLevels": "Wastewater Collections  -  Grade 1, Grade 2, Grade 3, Grade 4 (C)",
-        "note": "Route to the corresponding 2025 WPI standardized Wastewater Collection Class I–IV preparation. ADEQ's examination page uses the plural 'Wastewater Collections'; its program page also uses singular 'wastewater collection'. This is an ADEQ certification stream, not evidence of a separate voluntary association credential.",
+        "note": "Choose collection if you operate sewers and lift stations. Arizona Grades 1–4 correspond to 2025 WPI Wastewater Collection Classes I–IV. Focus on equipment, sewer repairs, pumping, monitoring and safety.",
         "sources": [
+          {
+            "evidence": "GateWay administers the 2025 ABC exam. You have three hours for 100 scored questions and up to 10 unscored questions. GateWay supplies the conversion tables.",
+            "title": "GateWay Community College – About the exam",
+            "url": "https://sites.google.com/gatewaycc.edu/adeq-water-operator-cert/home/about-the-exam"
+          },
+          {
+            "evidence": "Grade 1 normally requires a high school diploma or equivalent. Check experience requirements with ADEQ and get approval before testing early or skipping a grade.",
+            "title": "GateWay Community College – Exam eligibility",
+            "url": "https://sites.google.com/gatewaycc.edu/adeq-water-operator-cert/home/qualify-for-the-exam"
+          },
+          {
+            "evidence": "The four wastewater collection outlines give the scored question counts by topic. Calculations can be solved in either US customary or metric units.",
+            "title": "WPI – 2025 Need-to-Know Criteria",
+            "url": "https://gowpi.org/services/2025-need-to-know-criteria/"
+          },
           {
             "evidence": "Lists 'Wastewater Collections Exam  -  Grade 1, 2, 3, 4 (C)' under Arizona classifications and grade levels.",
             "title": "ADEQ  -  Operator Certification Examination",
@@ -1237,7 +1277,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://sos.ga.gov/page/georgia-board-examiners-certification-water-wastewater-treatment-plant-operators-and",
         "examSystem": "wpi-standardized",
         "localLevels": "Wastewater Collection System Operator (one unnumbered certification).",
-        "note": "The Board's collection exam-content link matches WPI's explicitly standardized Wastewater Collection Class I outline. Do not extend this to WPI Classes II–IV or invent a Georgia numbered collection ladder. Mandatory Board certification, not voluntary certification.",
+        "note": "Georgia has one mandatory collection certification. The Board links to the ABC Class I collection outline reprinted in 2023. Confirm the current exam edition with the Board.",
         "sources": [
           {
             "evidence": "Rule 750-3-.03(e) lists 'Wastewater Collection System Operator' without classes; .01(2) requires certification and .04(b)7 requires a Board-approved 27-hour wastewater collection course.",
@@ -3301,7 +3341,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Nevada Division of Environmental Protection (NDEP), Bureau of Water Pollution Control; Nevada Water Environment Association (NWEA) administers the program under contract",
         "authorityUrl": "https://ndep.nv.gov/water/operator-certification/wastewater",
         "examSystem": "wpi-standardized",
-        "localLevels": "Wastewater Treatment Plant Operator Grade I, Grade II, Grade III, Grade IV; Restricted certification is a Grade I pathway, not an additional grade.",
+        "localLevels": "Wastewater Treatment Plant Operator Grades I–IV. Restricted certificates exist at each grade and do not authorize direct responsible charge at the restricted grade.",
         "note": "Treatment certification is mandatory. NWEA links Grades II, III and IV to standardized ABC treatment Classes II, III and IV. There is no verified match here for Grade I or Restricted status. The guides were reprinted in 2023. Check the current exam edition with NWEA.",
         "sources": [
           {
@@ -3313,6 +3353,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "‘Each standardized exam form for Wastewater Treatment Plant Operator and Collection System Operator’ includes unscored pre-test items allowing ABC to evaluate new questions. The FAQ describes Nevada's participation in future standardized exams and Restricted certification after passing a Grade I exam without all eligibility requirements.",
             "title": "NWEA  -  FAQ Applications",
             "url": "https://www.nvwea.org/faq-applications"
+          },
+          {
+            "evidence": "Subsections 1 and 2 cover restricted certificates and limitations on direct responsible charge. NWEA lists restricted certificates for Grades I through IV.",
+            "title": "Nevada restricted certificates · NAC 445A.2866",
+            "url": "https://www.law.cornell.edu/regulations/nevada/NAC-445A-2866"
+          },
+          {
+            "evidence": "The restricted certificate application lists all four grades.",
+            "title": "NWEA restricted wastewater operator application",
+            "url": "https://www.nvwea.org/_files/ugd/317995_049eebee46f246c3a1378fcba8df582b.pdf"
           },
           {
             "title": "NWEA grade-specific study guides",
@@ -4302,12 +4352,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "code": "OR",
     "dedicatedCourseNeeds": [
       "Oregon Treatment Level 2 Filtration Endorsement needs a separate outline/regulatory route: OHA publishes a Filtration Endorsement Need-to-Know guide, and OAR 333-061-0220 defines the local endorsement scope. Its examination system and equivalence to standardized treatment classes remain unverified.",
-      "Oregon Small Wastewater System operators need a separately scoped preparation route using DEQ's small-system Need-to-Know outline and applicable Oregon rules, not automatic substitution of WPI Classes I–IV. DEQ lists this outline separately; standardized versus customized examination status and treatment/collection credential scope require verification."
+      "DEQ lists the Small Wastewater System exam separately from Grades I–IV. It needs its own study route under OAR 340-049-0030(1)."
     ],
     "limits": [
       "Requested reference date is October 3, 2026. Sources were opened live on October 4, 2026; no archived October 3 snapshot comparison was obtained. DEQ's examination adoption notice has an explicit May 1, 2025 effective date.",
-      "Eight source opens were used. OHA's Operator Exam FAQs and the Secretary of State's wastewater rules division returned no substantive rule/FAQ text. DEQ's PSI handbook contained delivery policies, not a grade-to-class crosswalk.",
-      "Oregon Grade I has a WPI Class I study route in treatment and collection. Confirm the exam for Grades II–IV with Oregon DEQ.",
+      "December 19, 2026 update. Oregon DEQ identifies the national standardized exams by grade for both wastewater streams. Its May 2025 exam update supersedes earlier scoring information. OIT, provisional certification and the small-system exam remain separate.",
       "ABC study criteria, formula sheets, PSI delivery, and reciprocity language were not treated as proof of standardized exams. Mandatory versus voluntary status of ancillary credentials was not fully verified.",
       "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate."
     ],
@@ -4365,8 +4414,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Oregon Department of Environmental Quality (DEQ)  -  Wastewater Operator Certification Program",
         "authorityUrl": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
         "examSystem": "wpi-standardized",
-        "localLevels": "Grade I and Grade II explicitly confirmed for treatment; the general wastewater exam update also names Grade IV. Complete stream-specific higher-grade names remain unverified within the acquisition limit. Entry pathways include Operator-in-Training and Provisional Grade I; Small Wastewater System is a separate local route.",
-        "note": "DEQ adopted WPI standardized wastewater exams (May 1, 2025 update) and publishes WPI's 2025 Standardized Wastewater Treatment Operator Class I to IV Need-to-Know documents for its exams. DEQ's certification page (rechecked December 17, 2026) also says a passed standardized ABC exam earns a waiver 'from the exam at the same grade'. Following the same standard used for Oregon drinking water, Class I is the verified shared level. Higher grades are not mapped here because DEQ does not state the pairing grade by grade.",
+        "localLevels": "Wastewater treatment Grades I, II, III and IV. Operator-in-Training and Provisional Grade I have separate application requirements.",
+        "note": "DEQ lists four national standardized treatment exams. Oregon Grades I–IV map to the corresponding WPI 2025 classes. Confirm the grade on your DEQ approval before choosing a pass. The Small Wastewater System exam is separate.",
         "sources": [
           {
             "url": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
@@ -4387,18 +4436,33 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "Names 'Wastewater Collection and Treatment Grade I and II Exams'; links standardized wastewater treatment preparation resources. Separately lists Operator-in-Training/Provisional Grade I training and 'Small Wastewater System Operator ABC Need-to-Know Criteria'.",
             "title": "Wastewater Operator Certification Program",
             "url": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx"
+          },
+          {
+            "title": "Oregon Secretary of State · OAR 340-049-0030",
+            "url": "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=1466",
+            "evidence": "Requires passing the corresponding grade exam for each of four grades in both wastewater streams. Subsection (1) treats small systems separately."
+          },
+          {
+            "title": "Oregon DEQ · Certification questions, page 2",
+            "url": "https://www.oregon.gov/deq/FilterDocs/faqOpCert.pdf",
+            "evidence": "Identifies the national standardized exams by grade and stream, including a separate small-system exam. Use the 2025 notice for current scoring."
+          },
+          {
+            "title": "Oregon DEQ · Qualification pathways, page 3",
+            "url": "https://www.oregon.gov/deq/wq/Documents/Opcert-PathwayQualsForCollectionTreatment.pdf",
+            "evidence": "Lists the qualification pathways for treatment and collection Grades I–IV under the rules effective January 2025."
           }
         ],
         "stream": "wastewater-treatment",
-        "localLabelsByWpiClass": {"1": "Grade I"},
-        "verifiedSharedLevels": [1]
+        "localLabelsByWpiClass": {"1": "Grade I", "2": "Grade II", "3": "Grade III", "4": "Grade IV"},
+        "verifiedSharedLevels": [1, 2, 3, 4]
       },
       {
         "authorityName": "Oregon Department of Environmental Quality (DEQ)  -  Wastewater Operator Certification Program",
         "authorityUrl": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
         "examSystem": "wpi-standardized",
-        "localLevels": "Grade I and Grade II explicitly confirmed for collection; the general wastewater exam update also names Grade IV. Complete stream-specific higher-grade names remain unverified within the acquisition limit. Entry pathways include Operator-in-Training and Provisional Grade I.",
-        "note": "DEQ adopted WPI standardized wastewater exams (May 1, 2025 update) and publishes WPI's 2025 Standardized Wastewater Collection Operator Class I to IV Need-to-Know documents for its exams. DEQ's certification page (rechecked December 17, 2026) also says a passed standardized ABC exam earns a waiver 'from the exam at the same grade'. Following the same standard used for Oregon drinking water, Class I is the verified shared level. Higher grades are not mapped here because DEQ does not state the pairing grade by grade.",
+        "localLevels": "Wastewater collection Grades I, II, III and IV. Operator-in-Training and Provisional Grade I have separate application requirements.",
+        "note": "DEQ lists four national standardized collection exams. Oregon Grades I–IV map to the corresponding WPI 2025 classes. Confirm the grade on your DEQ approval before choosing a pass. The Small Wastewater System exam is separate.",
         "sources": [
           {
             "url": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx",
@@ -4419,11 +4483,26 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "Names 'Wastewater Collection and Treatment Grade I and II Exams' and links Wastewater Collection Operator Preparation Resources to WPI's standardized wastewater collection examinations.",
             "title": "Wastewater Operator Certification Program",
             "url": "https://www.oregon.gov/deq/wq/wqpermits/pages/wastewater-operator-certification.aspx"
+          },
+          {
+            "title": "Oregon Secretary of State · OAR 340-049-0030",
+            "url": "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=1466",
+            "evidence": "Requires passing the corresponding grade exam for each of four grades in both wastewater streams. Subsection (1) treats small systems separately."
+          },
+          {
+            "title": "Oregon DEQ · Certification questions, page 2",
+            "url": "https://www.oregon.gov/deq/FilterDocs/faqOpCert.pdf",
+            "evidence": "Identifies the national standardized exams by grade and stream, including a separate small-system exam. Use the 2025 notice for current scoring."
+          },
+          {
+            "title": "Oregon DEQ · Qualification pathways, page 3",
+            "url": "https://www.oregon.gov/deq/wq/Documents/Opcert-PathwayQualsForCollectionTreatment.pdf",
+            "evidence": "Lists the qualification pathways for treatment and collection Grades I–IV under the rules effective January 2025."
           }
         ],
         "stream": "wastewater-collection",
-        "localLabelsByWpiClass": {"1": "Grade I"},
-        "verifiedSharedLevels": [1]
+        "localLabelsByWpiClass": {"1": "Grade I", "2": "Grade II", "3": "Grade III", "4": "Grade IV"},
+        "verifiedSharedLevels": [1, 2, 3, 4]
       }
     ]
   },
@@ -4754,8 +4833,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://llr.sc.gov/env/",
         "examSystem": "mixed",
         "localLevels": "Biological Wastewater Treatment: Trainee, D, C, B, A. Physical/Chemical Wastewater Treatment: separate Trainee, D, C, B, A licenses.",
-        "note": "Shared levels apply ONLY to Biological Wastewater Treatment: the Board expressly adopted its standardized ABC exams and explicitly supplies D/WPI I and A/WPI IV correspondence. Intermediate correspondence remains unverified. Physical/Chemical has separate graded examinations and WPI study references, but the Board's standardized-adoption statement and current standard-exam FAQ do not include it. Physical/Chemical exam system is therefore unverified - not established as standardized, customized ABC, or state-specific. Mixed denotes this verified biological/unresolved physical-chemical split; do not apply biological shared routing to the industrial track.",
+        "note": "For Biological Wastewater Treatment, the Board identifies Class D with WPI I and Class A with WPI IV. Confirm the exam for B or C directly with the Board. Physical/Chemical Wastewater has separate licenses and examinations.",
         "sources": [
+          {
+            "evidence": "The Board records August 1, 2025 as the start date for the new WPI exams, including Biological Wastewater.",
+            "title": "Environmental Certification Board · July 24, 2025 minutes, page 3",
+            "url": "https://llr.sc.gov/env/Minutes/20260105113047750_Minutes%20-%20July%2024%202025.pdf"
+          },
           {
             "evidence": "Standardized ABC adoption explicitly names Biological Wastewater, Water Treatment and Water Distribution, not Physical/Chemical Wastewater.",
             "title": "Environmental Certification Board  -  Board News",
@@ -4784,7 +4868,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.scwaters.org/page/VCCHome",
         "examSystem": "wpi-standardized",
         "localLevels": "D, C, B, A Wastewater Collection System Operator certification; D is entry level and A is highest.",
-        "note": "This is WEASC's voluntary certification, distinct from the LLR mandatory operator-license program. Its own certification-program page explicitly establishes nationally standardized WPI exams and all four local-to-WPI correspondences. The page identifies its linked Need-to-Know Criteria as the 2025 edition. PSI is the delivery provider, not the certifying authority or proof of standardization.",
+        "note": "WEASC offers voluntary collection certification. Levels D, C, B and A correspond to WPI Classes I, II, III and IV. Confirm the edition with WEASC and check what your employer requires.",
         "sources": [
           {
             "evidence": "States 'The nationally standardized exams used for this certification are developed by Water Professionals International (WPI), formerly the Association of Boards of Certification (ABC).' Links explicitly label Class I Wastewater Collection Operator ('D' Level), Class II ('C' Level), Class III ('B' Level), and Class IV ('A' Level). Describes the program as voluntary.",
@@ -5110,18 +5194,38 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Texas Commission on Environmental Quality (TCEQ), Occupational Licensing",
         "authorityUrl": "https://www.tceq.texas.gov/licensing/licenses/wwlic",
         "examSystem": "unverified",
-        "localLevels": "Wastewater Class D; Wastewater Class C; Wastewater Class B; Wastewater Class A. Also Provisional Wastewater Class D.",
-        "note": "Treatment licensing is a regulated program: the required chief-operator class depends on facility category. The official treatment exam outlines are explicitly Texas-focused, but they do not establish whether the underlying bank is state-authored or customized ABC, nor standardized WPI/ABC adoption or class equivalence. Do not infer wastewater exam identity from drinking-water evidence.",
+        "localLevels": "Wastewater Treatment Classes D, C, B and A. TCEQ also offers a provisional Class D license.",
+        "note": "Choose the wastewater class on your TCEQ application. Each higher class builds on the earlier treatment criteria. For a chief operator role, check the treatment process and permitted flow in the facility chart. Echelon provides independent exam practice. You still need to meet TCEQ’s training and application requirements.",
         "sources": [
           {
-            "evidence": "Lists Wastewater Classes A, B, C, D and Provisional Wastewater Class D. Requires facility operation by a licensed operator at the required level or higher; directs applicants to training manuals and Texas licensing/operating rules.",
-            "title": "Occupational Licenses: Wastewater Treatment Plant and Collection System Operators",
+            "evidence": "Check education, experience and approved training before applying. Provisional Class D has its own licensing conditions. TCEQ publishes one Class D treatment exam outline.",
+            "title": "TCEQ wastewater licensing requirements",
             "url": "https://www.tceq.texas.gov/licensing/licenses/wwlic"
           },
           {
-            "evidence": "Provides separate treatment exam criteria for D, C, B and A. Includes TCEQ permits, self-reporting, Chapter 217 design criteria and facility categorization; Class A specifically includes the domestic-permit '75-90 Rule.'",
-            "title": "Wastewater Operators: What Applicants for Licensing Need to Know",
-            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html"
+            "evidence": "Find the minimum chief operator license by treatment process and permitted daily average flow. Check the notes for combinations of processes and conditions that raise the required class.",
+            "title": "TCEQ treatment facility categories (PDF)",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/requirements/license-level-required-for-domestic-wastewater-facilities.pdf"
+          },
+          {
+            "evidence": "Start with discharge permits, Chapter 217 design standards, treatment equipment and basic flow and dose calculations.",
+            "title": "TCEQ Class D treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassD"
+          },
+          {
+            "evidence": "Add self-reporting, sample preservation, minimum detention times and process monitoring at smaller plants.",
+            "title": "TCEQ Class C treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassC"
+          },
+          {
+            "evidence": "Use monitoring data to identify permit violations, diagnose treatment problems and determine staffing requirements by facility category.",
+            "title": "TCEQ Class B treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassB"
+          },
+          {
+            "evidence": "Review the 75–90 rule, complex design decisions, limitations of laboratory results and process control at large plants.",
+            "title": "TCEQ Class A treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassA"
           }
         ],
         "stream": "wastewater-treatment",
@@ -5131,18 +5235,33 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Texas Commission on Environmental Quality (TCEQ), Occupational Licensing",
         "authorityUrl": "https://www.tceq.texas.gov/licensing/licenses/wwlic",
         "examSystem": "unverified",
-        "localLevels": "Collection Class I; Collection Class II; Collection Class III.",
-        "note": "Separate collection licenses are offered; no Class IV is listed. Direct supervisors of domestic collection operation/maintenance crews must hold either a wastewater collection license or a wastewater treatment license, with the required supervisory level satisfied. This is not simply voluntary certification. Roman numerals I–III do not prove correspondence to standardized WPI Classes 1–3; explicit exam provenance and mapping remain unverified.",
+        "localLevels": "Wastewater Collection Classes I, II and III.",
+        "note": "Choose the collection class on your TCEQ application. Classes II and III build on the earlier collection criteria. If you supervise a crew, check the system category and accepted licenses in the collection chart. Echelon provides independent practice. Confirm your approved training and eligibility with TCEQ.",
         "sources": [
           {
-            "evidence": "Lists Collection Classes I, II and III. States that direct supervisors must be licensed collection or treatment operators, and at least one collection supervisor must hold the class required for the system category.",
-            "title": "Occupational Licenses: Wastewater Treatment Plant and Collection System Operators",
+            "evidence": "Direct supervisors of domestic collection crews need a collection or wastewater treatment license. At least one supervisor must meet the class required for the system.",
+            "title": "TCEQ wastewater licensing requirements",
             "url": "https://www.tceq.texas.gov/licensing/licenses/wwlic"
           },
           {
-            "evidence": "Publishes collection-specific I, II and III exam criteria, including TCEQ staffing/categorization rules and Chapter 217. Class II includes water/sewer clearances; Class III includes alternative materials when clearances cannot be maintained, flow velocities, SCADA and preventive-maintenance programs.",
-            "title": "Wastewater Operators: What Applicants for Licensing Need to Know",
-            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html"
+            "evidence": "Use daily average flow to find the system category and the minimum accepted collection or treatment license.",
+            "title": "TCEQ collection system categories (PDF)",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/requirements/collections-system-requirements.pdf"
+          },
+          {
+            "evidence": "Start with Chapter 217 design standards, traffic control, sewer inspection, cleaning and lift station equipment.",
+            "title": "TCEQ Class I collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassI"
+          },
+          {
+            "evidence": "Review staffing rules, separation of water and sewer lines, pump curves and how to select inspection and cleaning methods.",
+            "title": "TCEQ Class II collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassII"
+          },
+          {
+            "evidence": "Plan for restricted clearances, check flow velocities, interpret SCADA data and design preventive maintenance programs.",
+            "title": "TCEQ Class III collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassIII"
           }
         ],
         "stream": "wastewater-collection",
@@ -5438,7 +5557,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
         "examSystem": "wpi-standardized",
         "localLevels": "Wastewater Works Operator Class 1, Class 2, Class 3, Class 4.",
-        "note": "DPOR explicitly maps VA Class 4 → WPI/ABC Wastewater Treatment I, Class 3 → II, Class 2 → III and Class 1 → IV. verifiedSharedLevels denotes WPI classes. This is independently supported wastewater-treatment evidence, not an inference from drinking water. It does not establish a collection-system exam route.",
+        "note": "DPOR explicitly maps VA Class 4 → WPI/ABC Wastewater Treatment I, Class 3 → II, Class 2 → III and Class 1 → IV. Choose the Virginia class on your approval. Check the exam edition with DPOR before purchase. The 2025 practice targets are a study reference. A collection exam match has not been established.",
         "sources": [
           {
             "evidence": "Designates the Standardized Wastewater Treatment Operator Exams page as the Wastewater Works Classes 1–4 CIB and gives all four conversions: VA 4=ABC I, VA 3=II, VA 2=III, VA 1=IV.",

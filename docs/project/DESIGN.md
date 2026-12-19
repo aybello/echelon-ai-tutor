@@ -23,6 +23,16 @@ Use the existing CSS variables and scoped styles. The values below describe the 
 - The shared control and card radii are 10px and 14px. Keep focus visible around the entire control. Leave space between a label and its input so the focus ring clears the text. Connect labels and errors programmatically.
 - Use [site language helpers](../../client/src/lib/siteLanguage.tsx) for paired English and French UI. Check longer French labels, mobile wrapping and the distinction between interface language and actual course or narration language.
 
+## One practice quiz across exams
+
+Use [QuizShell](../../client/src/components/QuizShell.tsx) for course banks. For signed courses, Quick 10 and short guide sets, reuse the [practice header, question, feedback and actions](../../client/src/components/PracticeQuiz.tsx). Keep course navigation outside the score and filter grid. Check long module names, the expanded filter and the first graded answer at phone widths.
+
+Preserve each mode’s grading rules. The course owns access, answer verification and saved progress. Keep a displayed letter tied to its original option when shuffling. Show feedback only after grading. Quick 10 checks a tap immediately and timed mock exams withhold feedback until submission.
+
+Free guides use the same question cards as course practice. Keep numeric entry for calculations. Preserve a valid state, stream and grade or selected course through exam details and back. For a guide-only selection, link to the free guide. Only offer a pass for an available course through the existing catalogue and checkout checks.
+
+Use [course navigation](../../client/src/lib/courseNavigation.ts) for game links. Preserve the learner’s course, state or province on return. Only offer games with a supported route and suitable content. Check touch and keyboard play, restarts and the empty state.
+
 ## Equipment is part of the teaching
 
 When motion explains the equipment, prefer a working, controllable model. When a static section, chart or labelled diagram communicates the idea more clearly, use it. Choose visuals for the misconception or process they explain.
@@ -30,6 +40,7 @@ When motion explains the equipment, prefer a working, controllable model. When a
 | Reference | What to take from it |
 | --- | --- |
 | [Homepage pump](../../client/src/components/HomepagePump.tsx) | Expose the working parts, support controlled rotation and provide a useful first frame while loading. |
+| [Canadian plant tours](../plant-tours.md) | Use the narrated chapter timeline for equipment changes. Offer stills, captions, a transcript and links to the facility sources. |
 | [Teams waterworks](../../client/src/components/TeamsWaterworks.tsx) | Give a manager a calm overview with a moving clarifier bridge, pause and manual rotation. Inspect the site from every angle for misplaced landscaping or intersecting geometry. |
 | [Municipal town](../../client/src/components/municipal/MunicipalTown.tsx) | Connect the scene to concrete municipal workflows. Keep the service examples and inquiry accessible without touching the model. |
 | [Partnerships plant in #394](https://github.com/aybello/echelon-ai-tutor/tree/5615c76b40452cd39a2f789e025c0794b4fdd478/client/src/components/partnerships) | Let a visitor move from the whole facility to a clarifier, filter beds and an exposed impeller. This example was in review at the time of writing. |

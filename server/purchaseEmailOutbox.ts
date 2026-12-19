@@ -22,19 +22,21 @@ const PURCHASE_EMAIL_HEARTBEAT = {
     "Deliver queued individual purchase confirmation emails every minute.",
 };
 
-type PurchaseRecordInput = InsertPurchase & { paymentCurrency?: "cad" | "usd"; emailLocale?: "en" | "fr"; checkoutSite?: "US" };
+type PurchaseRecordInput = InsertPurchase
+  & Pick<PurchaseConfirmationPayload, "paymentCurrency" | "checkoutSite" | "checkoutState">
+  & { emailLocale?: "en" | "fr" };
 
 /** Purchase and delivery intent commit together. No historical email backfill. */
 export async function recordPurchaseWithConfirmation(db: Database, purchase: PurchaseRecordInput) {
   // Keep receipt-only metadata in the queued email, off the purchase row.
-  const { paymentCurrency = "cad", emailLocale = "en", checkoutSite, ...purchaseValues } = purchase;
+  const { paymentCurrency = "cad", emailLocale = "en", checkoutSite, checkoutState, ...purchaseValues } = purchase;
   const course = getCourseByKey(purchase.productKey);
   const paths = course ? { quizPath: course.quizPath, mockPath: course.mockExamPath }
     : PRODUCT_STUDY_PATHS[purchase.productKey] ?? { quizPath: "/quiz", mockPath: "/quiz" };
   const payload: PurchaseConfirmationPayload = {
     email: purchase.email, productKey: purchase.productKey, productName: purchase.productName,
     amountCAD: purchase.amountCAD, paymentCurrency, accessExpiresAt: purchase.accessExpiresAt ?? null, ...paths,
-    locale: emailLocale, checkoutSite,
+    locale: emailLocale, checkoutSite, checkoutState,
   };
   await db.transaction(async tx => {
     await tx.insert(purchases).values(purchaseValues);

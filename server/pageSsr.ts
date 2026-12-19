@@ -295,6 +295,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon offers bulk seat pricing for utilities, municipalities, and training organizations. Team plans include a shared admin dashboard and volume discounts. Contact us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> or visit <a href="${SITE_URL}/pricing">our pricing page</a> to learn more.</p>
 
       <h2>Study Resources</h2>
+      <p><a href="/plant-tours">Explore 22 narrated 3D plant tours</a> from all 10 Canadian provinces.</p>
       <p>The <a href="${SITE_URL}/guides">Echelon Process Guides</a> cover water treatment, distribution systems, wastewater treatment, collection, pumping, instrumentation and chemical feed through interactive diagrams and topic-linked practice. The <a href="${SITE_URL}/blog">Echelon blog</a> publishes in-depth certification guides for every province.</p>
     `,
   },
@@ -513,6 +514,18 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     `,
   },
   {
+    path: "/plant-tours",
+    title: "3D Canadian Plant Tours | Echelon Institute",
+    description: "Explore 22 narrated 3D tours of drinking water and wastewater treatment across Canada's 10 provinces. Independent educational illustrations with English audio.",
+    h1: "3D Canadian plant tours",
+    bodyHtml: `
+      <p>Explore 22 independent 3D illustrations of drinking water and wastewater treatment across all 10 Canadian provinces. Each tour includes English narration.</p>
+      <h2>Follow a treatment process</h2>
+      <p>See how Saskatoon recovers fertilizer, how Calgary supplies cooling water to a power plant and how Québec City turns organic waste and sewage sludge into renewable gas.</p>
+      <p>Enable JavaScript to explore the gallery. You can also study individual machines in the <a href="/equipment-lab">Equipment Lab</a> or browse the <a href="/guides">process guides</a>.</p>
+    `,
+  },
+  {
     path: "/changelog",
     title: "Platform updates — Echelon Institute",
     description: "Search Echelon Institute’s release notes for new courses, changes to study tools and bug fixes.",
@@ -525,41 +538,23 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
   },
   {
     path: "/jobs",
-    title: "Water Operator Jobs in Canada | Echelon Institute Job Board",
+    title: "Water & Wastewater Operator Jobs in Canada | Echelon Institute",
     description:
-      "Browse water and wastewater operator job postings across Canada. Find Class 1–4 operator roles in Ontario, BC, Alberta, Saskatchewan, and Manitoba.",
+      "Search Canadian water and wastewater jobs by role, employer, city and province. Check the original posting for requirements and how to apply.",
     h1: "Water & Wastewater Operator Jobs in Canada",
     jsonLd: JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "JobPosting",
-      title: "Water & Wastewater Operator",
-      description:
-        "Browse current water and wastewater operator job openings across Canada on the Echelon Institute job board.",
-      hiringOrganization: {
-        "@type": "Organization",
-        name: "Echelon Institute",
-        sameAs: SITE_URL,
-      },
-      jobLocation: {
-        "@type": "Place",
-        address: {
-          "@type": "PostalAddress",
-          addressCountry: "CA",
-        },
-      },
+      "@type": "CollectionPage",
+      name: "Water & Wastewater Operator Jobs in Canada",
+      url: `${SITE_URL}/jobs`,
+      publisher: { "@type": "Organization", name: "Echelon Institute", url: SITE_URL },
     }),
     bodyHtml: `
-      <h2>Find Water Operator Jobs Across Canada</h2>
-      <p>The Echelon Institute job board aggregates water and wastewater operator job postings from municipalities, utilities, and private operators across Canada. Roles are updated regularly and span all certification classes — from entry-level OIT positions to senior Class 4 operator and superintendent roles.</p>
-
-      <h2>Provinces Covered</h2>
-      <p>Job postings are sourced from Ontario, British Columbia, Alberta, Saskatchewan, Manitoba, and other provinces. Filter by province and certification class to find roles that match your credentials.</p>
-
-      <h2>Advance Your Career</h2>
-      <p>Preparing for a promotion or a new role? Echelon's exam prep platform supports higher-class certification study. Visit <a href="${SITE_URL}/pricing">our pricing page</a> to see Individual Exam Passes, or start with the <a href="${SITE_URL}/">free practice questions</a> available on every course.</p>
-
-      <h2>Water Operator Career Resources</h2>
-      <p>Read the <a href="${SITE_URL}/blog/water-operator-salary-canada-by-province-2026">2026 Water Operator Salary Guide</a> for current compensation context, and the <a href="${SITE_URL}/blog/canadian-water-operator-certification-by-province">Canadian Certification Guide</a> for a province-by-province overview.</p>
+      <h2>Search for an operator role</h2>
+      <p>Enable JavaScript to search Canadian job postings by title, employer, city or region. Filter by province and check the board’s update status. Coverage varies by source.</p>
+      <p>Echelon lists opportunities from other employers. Confirm requirements and deadlines on the original posting. You can also check <a href="https://www.canada.ca/en/services/jobs.html">Canada.ca</a> and the <a href="https://cwra.org/job-board/">CWRA job board</a>.</p>
+      <h2>Plan your next step</h2>
+      <p>Compare provincial certification requirements on the <a href="${SITE_URL}/career">operator career map</a> or <a href="${SITE_URL}/#find-course">find an exam preparation course</a>.</p>
     `,
   },
   {
@@ -762,6 +757,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon offers dedicated US Class I courses in Water Treatment and Water Distribution, written to the WPI Class 1 Need-to-Know Criteria in US customary units with cited public sources and worked calculation steps. Our shared WPI catalogue covers Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection at Class I to IV. Shared WPI courses teach standardized exam content; dedicated state practice follows the scope and limitations on its state page. <a href="${SITE_URL}/us/courses">Browse the course catalogue</a>.</p>
 
       <h2>Study Tools in Your Selected Course</h2>
+      <p><a href="/plant-tours">Explore 3D plant tours</a> illustrating Canadian drinking water and wastewater treatment.</p>
       <p>Use topic-based practice and explanations, flashcards, formula references, timed mock exams, and progress tracking. Active course-pass holders can use the AI Tutor for concepts and calculations. Practice scores and mock exams are study tools, not a guarantee of an exam result or an exact copy of your state's test.</p>
 
       <h2>Free Preview and Individual Exam Passes</h2>

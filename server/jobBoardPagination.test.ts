@@ -17,7 +17,7 @@ vi.mock("./jobBoardState", async importOriginal => ({
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
 const destination = (id: number) => `https://employer.echelon.test/careers/postings/${id}?ref=board#apply`;
 
-it("paginates ties by descending ID after featured status and verified date", async () => {
+it("paginates ties deterministically and filters the entire eligible board before paging", async () => {
   const sqlite = new DatabaseSync(":memory:");
   const recent = "2030-04-19T00:00:00.000Z";
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -50,6 +50,21 @@ it("paginates ties by descending ID after featured status and verified date", as
     const ids = [1, 2, ...Array.from({ length: 21 }, (_, i) => 23 - i)];
     expect(pages.flatMap(p => p.jobs.map(j => [j.id, j.sourceUrl, j.postedAt])))
       .toEqual(ids.map(id => [id, destination(id), id === 2 ? recent : null]));
+
+    // #3 is on the second page before filtering. Count and data must use
+    // the same filters and never surface hidden or aged-out postings.
+    sqlite.exec(`
+      UPDATE job_postings SET company='North District', location='North Bay', title='Plant Operator' WHERE id IN (3, 4, 5, 6);
+      UPDATE job_postings SET isActive=0 WHERE id=4;
+      UPDATE job_postings SET lastSeenAt='2029-01-01' WHERE id=5;
+      UPDATE job_postings SET province='BC', location='North Vancouver' WHERE id=6;
+    `);
+    const found = await caller.listJobs({ keyword: " dIstrIct ", location: "Bay", province: "ON" });
+    expect(found).toMatchObject({ total: 1, page: 1, totalPages: 1, jobs: [{ id: 3 }] });
+    expect((await caller.listJobs({ keyword: "plant" })).total).toBe(2);
+    expect((await caller.listJobs({ keyword: "plant", location: "north", province: "BC" })).jobs.map(job => job.id)).toEqual([6]);
+    expect((await caller.listJobs({ keyword: "%", location: "_" })).total).toBe(0);
+    await expect(caller.listJobs({ keyword: "a".repeat(101) })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   } finally {
     vi.mocked(getDb).mockReset();
     vi.useRealTimers();

@@ -51,6 +51,7 @@ beforeAll(async () => {
       name: "isolated-quiz-shell",
       setup(builder) {
         builder.onResolve({ filter: /^sonner$|^wouter$|^@\/components\/|^@\/lib\/|^@shared\// }, args => {
+          if (args.path === "@/lib/usWastewaterLesson") return;
           // Navigation stays real, including its pure eligibility dependency.
           if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
             "@shared/usExamRouting",
@@ -107,6 +108,7 @@ beforeAll(async () => {
               toggleBookmark:{useMutation:options=>({isPending:false,mutate:input=>{const context=options.onMutate?.(input);let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no});window.mutations.push({input,resolve,reject});promise.then(data=>options.onSuccess(data,input,context),error=>options.onError?.(error,input,context));}})}
             }};
           `, resolveDir: process.cwd() };
+          if (args.path === "@shared/usWastewaterRegionalOutline") return { contents: `export const hasLocalWastewaterStudy=code=>["NV","SC","GA","MS","VA","OR"].some(state=>state===code);` };
           return { contents: `export default function Stub(){return null}; export const TutorPanelPlacement={Provider:({children})=>children}; export const readUSStudyContext=()=>({isUS:false}); export const withUSStudyContext=x=>x; export const resolveCourseKey=value=>value?{courseKey:value,examFamily:'western'}:null; export const resolveStudyNotesTopics=()=>({initialTopic:null}); export const shouldShowReviewPrompt=()=>false; export const GOOGLE_REVIEW_URL=''; export const markReviewPromptShown=()=>{}; export const markAsReviewed=()=>{}; export const getPracticeGuidePath=()=>null; export const buildPricingHref=()=>'/pricing'; export const class1OptionOrder=(_e,_i,n)=>Array.from({length:n},(_,i)=>i); export const class1DisplayLetter=()=> 'A';` };
         });
       },

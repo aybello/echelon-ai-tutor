@@ -1,8 +1,10 @@
-/* US landing: sections that mirror the home page, built on the US layout tokens. */
-.us-page .usl .us-landing-hero { align-items: center; }
-.us-page .usl .us-landing-hero .us-actions { margin-top: 24px; }
-.us-page .usl-free { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: #152332; font-size: 1rem; font-weight: 650; }
-.us-page .usl-free svg { flex: none; color: var(--us-blue); }
+/* Reuse the Canadian homepage layout while preserving the US navigation and state finder. */
+.us-page .usl .homepage-hero { max-width: none; }
+.us-page .usl .homepage-hero .course-path-hero h1 { color: var(--home-ink); }
+.us-page .usl .homepage-hero .homepage-hero-note { font-size: .93rem; }
+.us-page .usl .homepage-hero-note svg { flex: none; }
+.us-page .usl .homepage-teams-copy h3 { font-size: 1.3rem; font-weight: 800; }
+.us-page .usl .homepage-teams-copy .homepage-teams-lead { margin-bottom: 16px; }
 .us-page .usl-note { max-width: none; margin-top: 16px; color: var(--us-muted); font-size: .94rem; }
 .us-page .usl-note .us-text-link { min-height: 0; margin-left: 4px; }
 
@@ -44,21 +46,6 @@
 /* Walkthrough band sits on the page canvas */
 .us-page .training-showcase { font-family: inherit; }
 
-/* Review */
-.us-page .usl-review-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
-.us-page .usl-review-layout .usl-heading { margin-bottom: 0; }
-.us-page .usl-review { margin: 0; padding: clamp(22px, 3vw, 36px); box-shadow: 0 16px 38px rgba(16, 37, 63, .08); }
-.us-page .usl-stars { display: flex; gap: 4px; color: #F59E0B; }
-.us-page .usl-review blockquote { margin: 14px 0 22px; }
-.us-page .usl-review blockquote p { max-width: none; color: #111C2B; font-size: 1.12rem; line-height: 1.6; }
-.us-page .usl-review figcaption { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--us-line); }
-.us-page .usl-review figcaption span { font-size: .9rem; }
-.us-page .usl-review figcaption small { color: #42556C; font-size: .78rem; }
-
-/* Team band */
-.us-page .usl-team { margin-top: 0; padding: clamp(24px, 3vw, 40px); }
-.us-page .usl-team h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
-
 /* FAQ */
 .us-page .usl-faq { max-width: 850px; }
 .us-page .usl-faq details { border-top: 1px solid var(--us-line); }
@@ -71,5 +58,4 @@
 
 @media (max-width: 60rem) {
   .us-page .usl-stages { grid-template-columns: minmax(0, 1fr); }
-  .us-page .usl-review-layout { grid-template-columns: minmax(0, 1fr); }
 }

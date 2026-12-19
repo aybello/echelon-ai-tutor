@@ -1,13 +1,28 @@
+import { alaskaPondHref } from "@/lib/usWastewaterLesson";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import USCourseCard from "@/components/USCourseCard";
-import { combinedUSWaterPracticeScope, usCatalogueCourses } from "@shared/usExamRouting";
+import { combinedUSWaterPracticeScope, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
 import { Link, useParams, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, independentUSPracticeCourses, usProgramLabel, resolveUSProgram } from "@/lib/stateConfig";
+
+// Keep the review records in usExamResearch for maintainers. Show learners
+// how to verify the scope instead of publishing internal research instructions.
+const examChecks: Partial<Record<string, string>> = {
+  OR: "Confirm the stream and grade on your DEQ exam approval. The Small Wastewater System exam is separate from Grades I–IV.",
+  VA: "Virginia numbers wastewater treatment classes in reverse order from WPI. Use the class on your DPOR approval and check the exam edition before choosing a pass.",
+  MS: "MDEQ treatment Classes I–IV have grade-specific study plans. Voluntary collection Classes I-C and II-C are separate. General practice does not establish a class match.",
+  NV: "Verify your grade with NWEA. Wastewater treatment certification is mandatory. Collection certification is voluntary.",
+  SC: "Check the exact license type and level on your exam notice. The Biological Wastewater license and the voluntary WEASC collection credential follow different rules.",
+  GA: "Use your Georgia class when choosing a course. The WPI class numbers for biological treatment differ from Georgia’s. Collection has a single separate certificate.",
+  AZ: "Verify the profession, grade and testing arrangements with ADEQ. Grade 1 is the usual entry point. Ask ADEQ about approval before testing early or skipping a grade.",
+  AK: "Confirm your facility classification, required level and current exam edition with Alaska DEC. The small water system exams and wastewater stabilization pond exam have separate requirements.",
+  TX: "Confirm the class on your TCEQ approval and the current testing arrangements before booking. Unlisted credentials need a separate review. Exam preparation does not replace approved training, experience or licensing fees.",
+};
 
 export default function USStatePage() {
   const inventory = useOperatorInventory();
@@ -25,8 +40,15 @@ export default function USStatePage() {
       <Link className="us-action" href={`/us/states/${state.slug}`}>Show all streams</Link>
     </main></USPageLayout>;
   }
+  const examCheck = examChecks[state.code];
   const streams = selected ? [selected, ...US_STREAMS.filter(item => item !== selected)] : US_STREAMS;
-  const available = !selected || usCatalogueCourses(state, selected.key).length > 0;
+  const catalogue = usCatalogueCourses(state, selected?.key);
+  const available = !selected || catalogue.length > 0;
+  const chosen = query.getAll("usProduct").length === 1
+    ? selectedUSCatalogueCourse(catalogue, query.get("usProduct")) : undefined;
+  const returnQuery = new URLSearchParams({ state: state.code });
+  if (selected && available) returnQuery.set("stream", selected.key);
+  if (chosen) returnQuery.set("usProduct", chosen.courseKey);
   const study = wastewaterStudy(state.code, selected?.key, available);
   const guide = !available && selected && hasNYGuide(state.code, selected.key) ? selected.key : undefined;
   const grade = guide && query.getAll("grade").length === 1 ? nyGrade(guide, query.get("grade"))?.grade : undefined;
@@ -46,8 +68,8 @@ export default function USStatePage() {
       : selectedNewea && !available ? <Link className="us-action" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link>
       : guide ? <Link className="us-action" href={`/us/courses?state=NY&stream=${guide}${grade ? `&grade=${grade}` : ""}`}>
         {grade ? `Return to Grade ${grade} study guide` : "Open the free grade guide"}
-      </Link> : <Link href={`/us/courses?state=${state.code}${selected && available ? `&stream=${selected.key}` : ""}`} className="us-action">
-        {selected ? available ? `View ${selected.label} courses` : `Browse other ${state.name} courses` : "View courses and practice"}
+      </Link> : <Link href={`/us/courses?${returnQuery}`} className="us-action">
+        {chosen ? `Return to ${chosen.displayName}` : selected ? available ? `View ${selected.label} courses` : `Browse other ${state.name} courses` : "View courses and practice"}
       </Link>}
       {selectedNewea && available && <p><Link className="us-text-link" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link></p>}
     </USHero>
@@ -72,6 +94,8 @@ export default function USStatePage() {
           <p>{program.note}</p>
           <p className="us-coverage-note"><strong>{coverage.label}.</strong> {coverage.note}</p>
           {program.authorityUrl && <a href={program.authorityUrl} target="_blank" rel="noopener noreferrer">Official program information</a>}
+          {state.code === "AK" && stream.key === "wastewater-treatment" &&
+            <p><Link className="us-text-link" href={alaskaPondHref}>Free guide for Alaska’s separate stabilization pond exam (WWSP)</Link></p>}
           {hasClassD && <p><a href="#combined-water">Texas Class D covers both water treatment and distribution</a></p>}
           {hasCombinedPractice && <p><a href="#combined-water">View independent practice for water treatment and distribution</a></p>}
           {courses.length > 0 && <div className="us-card-grid us-course-grid">{courses.map(course =>
@@ -101,8 +125,17 @@ export default function USStatePage() {
         <h2>Combined water treatment and distribution</h2>
         <div className="us-card-grid us-course-grid"><USCourseCard inventory={inventory} course={combinedWater} state={state} independent={!texasClassD} /></div>
       </section>}
-      {state.dedicatedCourseNeeds.length > 0 && <section className="us-card us-program"><h2>Dedicated course research</h2><p>{state.code === "PA" ? "Class E distribution and E4 collection practice are linked above. Other Pennsylvania credentials remain research needs. These practice banks are not official exam blueprints." : state.code === "TX" ? "Available Texas practice courses are listed above. Unlisted credentials and missing local exam mappings remain research needs." : "Available practice courses are listed above. The items below still need scope or local exam-mapping research; they are not a promise of complete coverage."}</p><ul>{state.dedicatedCourseNeeds.map(item => <li key={item}>{item}</li>)}</ul></section>}
-      {state.limits.length > 0 && <section className="us-card us-program"><h2>What still needs confirmation</h2><ul>{state.limits.map(item => <li key={item}>{item}</li>)}</ul></section>}
+      {examCheck ? <section className="us-card us-program">
+        <h2>Before you register</h2>
+        <p>{examCheck}</p>
+      </section> : <>
+        {state.dedicatedCourseNeeds.length > 0 && <section className="us-card us-program">
+          <h2>Dedicated course research</h2>
+          <p>{state.code === "PA" ? "Class E distribution and E4 collection practice are linked above. Other Pennsylvania credentials remain research needs. These practice banks are not official exam blueprints." : "Available practice courses are listed above. The items below still need scope or local exam-mapping research. They are not a promise of complete coverage."}</p>
+          <ul>{state.dedicatedCourseNeeds.map(item => <li key={item}>{item}</li>)}</ul>
+        </section>}
+        {state.limits.length > 0 && <section className="us-card us-program"><h2>What still needs confirmation</h2><ul>{state.limits.map(item => <li key={item}>{item}</li>)}</ul></section>}
+      </>}
       <Link href={selected ? `/us/states?stream=${selected.key}` : "/us/states"} className="us-action us-action-secondary">Back to all states</Link>
     </main>
   </USPageLayout>;

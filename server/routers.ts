@@ -6,6 +6,9 @@ import { persistedPartnershipInquiry } from "./partnershipInquiry";
 import { municipalProcurementRouter } from "./municipalProcurement";
 import { partnershipInquirySchema } from "../shared/partnershipInquiry";
 import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExamDate } from "./examDateRecords";
+import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
+import { usWastewaterMock } from "../shared/usWastewaterMock";
+import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
 import { examCourseFilter } from "./courseActivityScope";
@@ -439,7 +442,7 @@ export const appRouter = router({
     }),
 
     startMock: publicProcedure
-      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional() }))
+      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", ...REGIONAL_WASTEWATER_STATES]).optional() }))
       .mutation(async ({ input, ctx }) => {
         const spec = mockSpecification(input.courseKey);
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
@@ -489,6 +492,7 @@ export const appRouter = router({
         }
         const count = preview ? 30 : spec.scoredCount;
         let selected: typeof pool;
+        let generalPractice = false;
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
         const wastewaterProfile = preview ? null : ontarioWastewaterMockProfile(spec.bankKey);
         if (wastewaterProfile) {
@@ -504,7 +508,11 @@ export const appRouter = router({
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A balanced mock exam is temporarily unavailable. Practice questions remain available while we restore exam coverage." });
           }
         } else {
-          selected = selectMockQuestions(pool, preview ? {} : targets, count);
+          const regional = preview ? undefined : wastewaterTopicDraw(spec.courseKey, input.studyState, pool, count);
+          // Keep an existing paid practice mock usable when the local target
+          // mix cannot be drawn and explicitly disclose that to the learner.
+          generalPractice = regional?.selected === null;
+          selected = regional?.selected ?? selectMockQuestions(pool, preview ? {} : targets, count);
         }
         if (selected.length !== count) {
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable. Please try again shortly." });
@@ -555,6 +563,9 @@ export const appRouter = router({
           deadline: issued.manifest.deadline, duration: spec.duration,
           examType: spec.examType, preview,
           questions: deliveredQuestions, activityTracking,
+          ...(generalPractice ? { generalPractice: true } : {}),
+          ...(blueprint && usWastewaterMock(spec.courseKey, input.studyState)?.classFourOverride
+            ? { uses2025Blueprint: true } : {}),
         };
       }),
 
