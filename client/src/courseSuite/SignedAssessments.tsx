@@ -136,7 +136,7 @@ function Practice({ study, session: b, authority, inSuite }: Props) {
   const lesson = study.lessons.find(l => l.area === q.area)!;
   return <section className='machinist-practice'>
     <div className='qs-question-card machinist-question'>
-      <div className='qs-badges-row machinist-question-meta'><TopicBadge area={q.area} label={lesson.title} /><span className='text-xs text-slate-600'>Task {q.task} · {q.topic}</span><span className='qs-q-counter'>Question {at + 1} of {list.length}</span></div>
+      <div className='qs-badges-row machinist-question-meta'><TopicBadge area={q.area} label={lesson.title} />{q.task != null && <span className='text-xs text-slate-600'>Task {q.task} · {q.topic}</span>}<span className='qs-q-counter'>Question {at + 1} of {list.length}</span></div>
       <PracticeItem key={q.id} b={b} authority={authority} q={q} inSuite={inSuite} />
       <div className={`${row} machinist-navigation`}><Button className='machinist-secondary' disabled={at === 0} onClick={() => save({ pid: list[at - 1]!.id })}>Previous question</Button>
         {at + 1 < list.length ? <Button onClick={() => save({ pid: list[at + 1]!.id })}>Next Question</Button> : <Button onClick={() => save({ pid: list[0]!.id })}>Start again</Button>}
@@ -287,7 +287,7 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
         const r = result?.items[i];
         return `${x.area} · ${r ? r.selected === null ? 'unanswered' : r.selected === r.key ? 'correct' : 'incorrect' : picks[i] == null ? 'unanswered' : 'answered'}`;
       })} go={i => { if (d && 'pos' in d) b.save({ mock: { ...d, pos: i } }); }} />
-      <p>Section {q.area} · Task {q.task} · {q.topic}</p>
+      <p>Section {q.area}{q.task != null && <> · Task {q.task}</>}{q.topic && <> · {q.topic}</>}</p>
       {inSuite ? <QuestionOptions q={q} value={detail ? detail.selected : picks[at] ?? null} answerKey={detail?.key} choose={choose} locked={!live || busy || confirm !== null} /> : <Options q={q} value={detail ? detail.selected : picks[at] ?? null} choose={choose} locked={!live || busy || confirm !== null} />}
       {detail && <div className='space-y-2 rounded-md bg-blue-50 p-3'>
         <p><strong>Your selection: </strong>{detail.selected === null ? 'Unanswered' : q.options[detail.selected]}</p>

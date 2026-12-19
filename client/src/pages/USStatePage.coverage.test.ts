@@ -91,6 +91,52 @@ it("offers separate New York grade guides without treating them as bank access",
   }
 });
 
+it.each([
+  ["connecticut", "CT", ""],
+  ["maine", "ME", ""],
+  ["massachusetts", "MA", ""],
+  ["rhode-island", "RI", ""],
+  ["new-hampshire", "NH", "newea-collection-grade-1"],
+  ["vermont", "VT", "vt-wastewater-collection"],
+])("links free NEWEA practice from %s without changing course access", (stateSlug, code, bank) => {
+  slug = stateSlug;
+  search = "stream=wastewater-collection&grade=III";
+  const html = renderToStaticMarkup(createElement(USStatePage));
+  const hero = html.split('class="us-hero"')[1].split("</section>")[0];
+  const section = html.split('data-program="wastewater-collection"')[1].split("</section>")[0];
+  const catalogue = `/us/courses?state=${code}&amp;stream=wastewater-collection`;
+  const practice = `${catalogue}&amp;grade=III#newea-practice`;
+  expect(hero).toContain(`href="${practice}"`);
+  expect(hero).toContain("Return to Grade III NEWEA practice");
+  expect(section).toContain(`href="${practice}"`);
+  expect(section).toContain("voluntary regional certification");
+  if (bank) {
+    expect(hero).toContain(`href="${catalogue}"`);
+    expect(hero).toContain('class="us-text-link"');
+    expect(section).toContain(`data-us-purchase="${bank}"`);
+  } else {
+    expect(hero).toContain(`class="us-action" href="${practice}"`);
+    expect(section).not.toContain("data-us-purchase");
+  }
+});
+
+it("uses Grade I unless one valid NEWEA grade accompanies the collection filter", () => {
+  slug = "maine";
+  for (search of [
+    "grade=IV", "stream=water-treatment&grade=II", "stream=wastewater-collection&grade=V",
+    "stream=wastewater-collection&grade=IV&grade=III", "stream=wastewater-collection&grade=ii",
+  ]) {
+    const html = renderToStaticMarkup(createElement(USStatePage));
+    const section = html.split('data-program="wastewater-collection"')[1].split("</section>")[0];
+    expect(section).toContain('href="/us/courses?state=ME&amp;stream=wastewater-collection&amp;grade=I#newea-practice"');
+    expect(section).toContain("Try free NEWEA practice");
+    expect(html).not.toContain("Return to Grade");
+    if (!search.startsWith("stream=wastewater-collection")) {
+      expect(html.split('class="us-hero"')[1].split("</section>")[0]).not.toContain("#newea-practice");
+    }
+  }
+});
+
 it("keeps invalid stream links from showing all purchases", () => {
   for (search of ["stream=invalid", "stream=", "stream=water-treatment&stream=water-distribution"]) {
     const html = renderToStaticMarkup(createElement(USStatePage));

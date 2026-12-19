@@ -7,6 +7,7 @@ import { getCourseByKey } from "@shared/courseRegistry";
 import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, matchedUSCourses } from "@shared/usExamRouting";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 
+let reviewRole: string | undefined;
 let search = "state=AK&stream=water-treatment";
 
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
@@ -18,7 +19,7 @@ vi.mock("wouter", () => ({
 }));
 
 vi.mock("@/lib/trpc", () => ({
-  trpc: { stripe: { getCommercialAvailability: { useQuery: () => ({
+  trpc: { auth: { me: { useQuery: () => ({ data: reviewRole ? { role: reviewRole } : null }) } }, stripe: { getCommercialAvailability: { useQuery: () => ({
     data: { products: [{ key: "us-texas-class-d-water", questionCount: 135 }] },
   }) } } },
 }));
@@ -30,7 +31,7 @@ beforeEach(() => {
   vi.stubGlobal("React", React);
   vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { reviewRole = undefined; vi.unstubAllGlobals(); });
 
 function renderCourses(query: string) {
   search = query;
@@ -39,7 +40,7 @@ function renderCourses(query: string) {
 
 describe("U.S. catalogue source-backed coverage notes", () => {
   it("keeps price-section copy accurate for free cards and empty results", () => {
-    for (const query of ["state=MI&stream=wastewater-collection", "state=invalid"]) {
+    for (const query of ["state=invalid&stream=wastewater-collection", "state=invalid"]) {
       const html = renderCourses(query);
       expect(html).toContain('id="course-prices"');
       expect(html).toContain("Cards offering a course pass show its price and currency.");
@@ -131,6 +132,16 @@ describe("Course availability by state and stream", () => {
           expect(html).toContain(`data-ny-guide="${stream.key}"`);
           expect(html).not.toContain("Course prices and access");
           expect(html).not.toContain("Other streams available");
+        } else if (["MA", "ME", "CT", "RI"].includes(state.code) && stream.key === "wastewater-collection") {
+          expect(keys).toHaveLength(0);
+          expect(html).toContain('data-newea-grade="I"');
+          expect(html).not.toContain("Course prices and access");
+          expect(html).not.toContain("Other streams available");
+        } else if (!keys.length && stream.key.startsWith("wastewater-")) {
+          expect(html, query).toContain(`data-study-guide="${state.code}"`);
+          expect(html).toContain("Question 1 of 3");
+          expect(html).not.toContain("Course prices and access");
+          expect(html).not.toContain("Other streams available");
         } else if (!keys.length) {
           expect(html, query).toContain(`Other streams available in ${state.name}`);
           for (const other of available) expect(html).toContain(`/us/courses?state=${state.code}&amp;stream=${other.key}#course-prices`);
@@ -178,4 +189,38 @@ it("shows the Nevada edition caveat and rejects unverified treatment Grade I", (
   expect(collection).toContain("collection certification is voluntary");
   expect(collection).toContain('data-selected-course="wpi-class1-water-coll"');
   expect(renderCourses("state=NV&stream=water-treatment")).not.toContain("nvwea.org");
+});
+
+it("separates regional practice from course selection and rejects ambiguous filters", () => {
+  const suffix = "&stream=wastewater-collection&grade=III";
+  for (const code of ["CT", "MA", "ME", "NH", "RI", "VT"]) {
+    const html = renderCourses(`state=${code}${suffix}`);
+    expect(html).toContain('data-newea-grade="III"');
+    expect(html).toContain("add up to 99%");
+    expect(html).not.toContain("data-selected-course");
+    expect(html).toContain("wastewater-collection&amp;grade=III");
+    if (code === "NH" || code === "VT") {
+      const key = usCatalogueCourses(US_STATE_CONFIGS[code], "wastewater-collection")[0].courseKey;
+      expect(html).toContain(`data-us-purchase="${key}"`);
+      const selected = renderCourses(`state=${code}${suffix}&usProduct=${key}`);
+      expect(selected).not.toContain("data-newea-grade");
+      expect(selected).toContain(`data-selected-course="${key}"`);
+    }
+  }
+  for (const query of ["state=MA&state=ME", "state=MA&stream=water-treatment", "state=NY", "state=HI", "", "state=CT&grade=I"]) {
+    expect(renderCourses(query + suffix)).not.toContain("data-newea-grade");
+  }
+  expect(renderCourses("state=CT&stream=wastewater-collection&grade=2A")).toContain("identify a single grade");
+});
+
+it("links a selected guide to its draft for admins without listing a public product", () => {
+  const query = "state=MD&stream=wastewater-treatment";
+  const route = "/admin/course-review/wastewater/us-ww-md-treatment";
+  expect(renderCourses(query)).not.toContain(route);
+  reviewRole = "user";
+  expect(renderCourses(query)).not.toContain(route);
+  reviewRole = "admin";
+  expect(renderCourses(query)).toContain(route);
+  expect(renderCourses("state=MD&state=ME&stream=wastewater-treatment")).not.toContain(route);
+  expect(renderCourses("state=MD&stream=water-treatment")).not.toContain(route);
 });

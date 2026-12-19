@@ -28,13 +28,16 @@ beforeAll(async () => {
         import { createRoot } from 'react-dom/client';
         import HomepageCourseDiscovery from './client/src/components/HomepageCourseDiscovery';
         import CourseFinder from './client/src/components/CourseFinder';
+        import { SiteLanguageProvider } from './client/src/lib/siteLanguage';
         window.selections = [];
         window.provinceSelections = [];
         const Component = window.baseline ? CourseFinder : HomepageCourseDiscovery;
         createRoot(document.getElementById('root')).render(
-          <Component initialProvince={window.initialProvince}
-            onProvinceSelected={province => window.provinceSelections.push(province)}
-            onCourseSelected={selection => window.selections.push(selection)} />
+          <SiteLanguageProvider initial={window.language}>
+            <Component initialProvince={window.initialProvince}
+              onProvinceSelected={province => window.provinceSelections.push(province)}
+              onCourseSelected={selection => window.selections.push(selection)} />
+          </SiteLanguageProvider>
         );
       `,
     },
@@ -53,11 +56,13 @@ async function render({
   search = "",
   initialProvince = null,
   baseline = false,
+  language = "en",
 }: {
   width?: number;
   search?: string;
   initialProvince?: string | null;
   baseline?: boolean;
+  language?: "en" | "fr";
 } = {}) {
   const page = await browser.newPage({ viewport: { width, height: 1000 } });
   page.on("pageerror", error => console.error("Discovery render error:", error.message));
@@ -69,7 +74,7 @@ async function render({
     return route.abort();
   });
   await page.goto(`https://discovery.echelon.test/${search}`);
-  await page.evaluate(values => Object.assign(window, values), { baseline, initialProvince });
+  await page.evaluate(values => Object.assign(window, values), { baseline, initialProvince, language });
   await page.addStyleTag({ content: css });
   await page.addScriptTag({ content: script });
   await page.getByLabel("1. Province").waitFor();
@@ -244,6 +249,43 @@ describe("HomepageCourseDiscovery actual render", () => {
       expect(await page.getByLabel("2. System").count()).toBe(1);
       await page.getByLabel("2. System").selectOption("water-treatment");
       expect(await page.locator("[data-finder-none]").count()).toBe(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    } finally { await page.close(); }
+  });
+
+  it("offers free NEWEA collection practice in New England and keeps independent courses primary", async () => {
+    const page = await render({ width: 320 });
+    try {
+      await page.getByRole("tab", { name: "United States" }).click();
+      const practice = page.getByRole("link", { name: "Try free NEWEA practice" });
+      for (const state of ["CT", "MA", "ME", "RI", "VT", "NH"]) {
+        await page.getByLabel("1. State").selectOption(state);
+        expect(await practice.count()).toBe(0);
+        await page.getByLabel("2. System").selectOption("wastewater-collection");
+        expect(await practice.getAttribute("href")).toBe(`/us/courses?state=${state}&stream=wastewater-collection&grade=I#newea-practice`);
+        const paid = state === "VT" || state === "NH";
+        expect(await practice.getAttribute("class")).toBe(paid ? "workspace-text-link" : "workspace-primary");
+        expect(await page.getByRole("link", { name: "View access plans" }).count()).toBe(paid ? 1 : 0);
+        expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(paid ? 1 : 0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      }
+      await page.getByLabel("2. System").selectOption("wastewater-treatment");
+      expect(await practice.count()).toBe(0);
+      await page.getByLabel("1. State").selectOption("NY");
+      await page.getByLabel("2. System").selectOption("wastewater-collection");
+      expect(await practice.count()).toBe(0);
+      expect(await page.getByRole("link", { name: "Open the free grade guide" }).getAttribute("href"))
+        .toBe("/us/courses?state=NY&stream=wastewater-collection");
+    } finally { await page.close(); }
+  });
+
+  it("labels NEWEA practice in French and identifies the language of the questions", async () => {
+    const page = await render({ width: 320, language: "fr", search: "?state=ME&stream=wastewater-collection" });
+    try {
+      await page.getByRole("tab", { name: "États-Unis" }).click();
+      expect(await page.getByRole("link", { name: "Essayer les exercices gratuits de la NEWEA" }).getAttribute("href"))
+        .toBe("/us/courses?state=ME&stream=wastewater-collection&grade=I#newea-practice");
+      expect(await page.locator(".course-finder-result").innerText()).toContain("questions en anglais");
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     } finally { await page.close(); }
   });

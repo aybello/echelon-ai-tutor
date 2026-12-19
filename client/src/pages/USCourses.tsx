@@ -1,4 +1,11 @@
+import { trpc } from "@/lib/trpc";
+import { wastewaterPaths } from "@shared/wastewaterPaths";
+import { wastewaterGuide } from "@/lib/wastewaterGuides";
+import { wastewaterStudy } from "@/lib/wastewaterStudy";
+import WastewaterGuide from "@/components/WastewaterGuide";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import NeweaPractice from "@/components/NeweaPractice";
+import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import NYWastewaterGuide from "@/components/NYWastewaterGuide";
 import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import USCourseCard from "@/components/USCourseCard";
@@ -12,6 +19,9 @@ import type { CourseEntry } from "@shared/courseRegistry";
 
 export default function USCourses() {
   const inventory = useOperatorInventory();
+  // The nav already resolves identity. A cached role may show the link, but
+  // opening the course requires fresh admin authorization on every operation.
+  const { data: user } = trpc.auth.me.useQuery(undefined, { enabled: false });
   const search = useSearch();
   const [, navigate] = useLocation();
   const query = new URLSearchParams(search);
@@ -22,6 +32,8 @@ export default function USCourses() {
   const invalidState = query.getAll("state").length > 1 || (query.has("state") && !state);
   const invalidStream = query.getAll("stream").length > 1 || (query.has("stream") && !stream);
   const invalidFilter = invalidState || invalidStream;
+  const draft = !invalidFilter && user?.role === "admin" && wastewaterPaths.find(p =>
+    p.code === state?.code && "wastewater-" + p.stream === stream?.key);
   const courses = invalidFilter ? [] : state ? matchedUSCourses(state, stream?.key) : sharedUSCourses(stream?.key);
   const practiceCourses = invalidFilter ? [] : independentUSPracticeCourses(state, stream?.key)
     .filter(course => !courses.some(matched => matched.courseKey === course.courseKey));
@@ -30,8 +42,18 @@ export default function USCourses() {
   // exact page lists it, so an unknown or mismatched key selects nothing.
   const choices = [...courses, ...practiceCourses];
   const guideStream = !invalidFilter && !choices.length && stream && hasNYGuide(state?.code, stream.key) ? stream.key : undefined;
+  const localGuide = !invalidFilter && !choices.length && state && stream ? wastewaterGuide(state.code, stream.key) : undefined;
+  const guideLinks = !invalidFilter && state && !stream ? US_STREAMS.flatMap(item => {
+    const study = wastewaterStudy(state.code, item.key, usCatalogueCourses(state, item.key).length > 0);
+    return study ? [{ label: item.label, href: study.href }] : [];
+  }) : [];
   const requestedGrade = query.getAll("grade").length > 1 ? "" : query.get("grade");
-  const grade = guideStream && nyGrade(guideStream, requestedGrade)?.grade;
+  const regional = !invalidFilter && hasNeweaPractice(state?.code, stream?.key);
+  // Keep the independent course cards in NH and VT available. When someone
+  // opens a specific pass, the practice link stays secondary to that pass.
+  const showPractice = regional && (!choices.length || (query.has("grade") && !query.has("usProduct")));
+  const grade = guideStream ? nyGrade(guideStream, requestedGrade)?.grade
+    : showPractice ? neweaGrade(requestedGrade ?? "I") : undefined;
   const selected = selectedUSCatalogueCourse(choices, query.get("usProduct"));
   const notSelected = (course: CourseEntry) => course.courseKey !== selected?.courseKey;
   const texasClassD = state?.code === "TX" ? courses.find(course => course.courseKey === "us-texas-class-d-water" && notSelected(course)) : undefined;
@@ -66,7 +88,9 @@ export default function USCourses() {
   };
   return <USPageLayout>
     <USHero title="US operator exam courses">
-      {guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade to see the topics and try a calculation. A full course is not available yet.</p>
+      {localGuide ? <p>Check the certification path for {state?.name} and try a short practice set. No account or payment is needed.</p>
+        : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade to see the topics and try a calculation. A full course is not available yet.</p>
+        : regional && !choices.length ? <p>Explore free wastewater collection practice for New England. There’s no full collection course listed for {state?.name} yet.</p>
         : <p>{state ? `Review the courses listed for ${state.name}. Check your local class or grade before choosing a pass.` : "Choose your state and certification stream to find the courses available for your exam."} Independent practice banks are listed separately from confirmed program matches.</p>}
       <div className="us-filters">
         <label>State<select value={invalidState ? "invalid" : state?.code ?? ""} onChange={event => select("state", event.target.value)}>
@@ -90,8 +114,18 @@ export default function USCourses() {
       </div>
     </USHero>
     <main className="us-main">
+      {draft && <Link className="us-action" href={draft.route}>Review full course · Admin</Link>}
       {!state && !invalidFilter && <div className="us-notice"><h2>Check your state before buying</h2><p>The catalogue includes standardized WPI preparation and independent practice banks. Confirm which exam and grade your authority uses.</p><Link href={stream ? `/us/states?stream=${stream.key}` : "/us/states"} className="us-action">Find your state</Link></div>}
-      <section id="course-prices" className="us-course-section" aria-labelledby="us-prices-title">
+      {guideLinks.length > 0 && <div className="us-notice">
+        <h2>Free study guides for {state?.name}</h2>
+        <div className="us-actions">{guideLinks.map(link => <Link key={link.href} className="us-action us-action-secondary" href={link.href}>{link.label}</Link>)}</div>
+      </div>}
+      {localGuide && state && <WastewaterGuide key={state.code + localGuide.stream} guide={localGuide} stateName={state.name} />}
+      {showPractice && <NeweaPractice key={state?.code} grade={neweaGrade(grade ?? null)} onSelect={value => select("grade", value)} />}
+      {regional && !showPractice && state && <Link className="us-text-link" href={neweaHref(state.code)}>
+        Try free NEWEA practice
+      </Link>}
+      {!localGuide && (!regional || choices.length > 0) && <section id="course-prices" className="us-course-section" aria-labelledby="us-prices-title">
         {guideStream ? <NYWastewaterGuide stream={guideStream} requested={requestedGrade}
           onSelect={value => select("grade", value)} /> : <>
           <h2 id="us-prices-title">Course prices and access</h2>
@@ -120,7 +154,7 @@ export default function USCourses() {
             <USCourseCard inventory={inventory} key={selected.courseKey} course={selected} state={state} selected independent={practiceCourses.some(course => course.courseKey === selected.courseKey)} />
           </div>}
         </>}
-      </section>
+      </section>}
       {nationalTexasLink && <div className="us-notice">
         <h2>Studying for Texas Class D?</h2>
         <p>One Texas course covers both water treatment and water distribution.</p>

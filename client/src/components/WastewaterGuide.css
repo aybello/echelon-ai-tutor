@@ -1,0 +1,26 @@
+.us-page .ww-study { margin-bottom: 32px; }
+.us-page .ww-study .us-kicker { margin-bottom: 7px; }
+.us-page .ww-study > p { max-width: 78ch; margin-bottom: 23px; }
+.us-page .ww-study .newea-layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(310px, 1fr);
+}
+.us-page .ww-study .ww-path { background: #eff6ff; border-color: #d5e4f8; box-shadow: none; }
+.us-page .ww-path .ww-status { display: block; font-size: 14px; color: #1757a5; font-weight: 700; margin-bottom: 9px; }
+.us-page .ww-path p { margin-block: 12px; }
+.us-page .ww-path a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
+.us-page .ww-path a svg { display: inline; vertical-align: middle; margin-left: 6px; }
+.ww-field-note {
+  display: grid;
+  grid-template-columns: minmax(260px, 34%) 1fr;
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+  margin-top: 30px;
+  padding-top: 28px;
+  border-top: 1px solid var(--us-line);
+}
+.ww-field-note > svg { width: 100%; display: block; border-radius: 12px; }
+.us-page .ww-field-note p { max-width: 64ch; margin-bottom: 0; }
+@media (max-width: 790px) {
+  .us-page .ww-study .newea-layout, .ww-field-note { grid-template-columns: minmax(0, 1fr); }
+  .ww-field-note > svg { max-width: 400px; margin-inline: auto; }
+}

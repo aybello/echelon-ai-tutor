@@ -1,3 +1,4 @@
+import { wastewaterPaths, wastewaterVersion } from './wastewaterPaths';
 import { z } from 'zod';
 
 // Publication metadata, not a product registry. None of these fields authorize a request.
@@ -62,7 +63,17 @@ export const MACHINIST_429A_SUITE = defineCourseSuite({
   sections: [...'ABCDEFGH'], practiceCount: 115,
   exam: { questions: 135, poolSize: 135, durationMinutes: 240, passPercent: 70, pool: 'reserved' },
 });
-export const courseSuiteRegistry = createCourseSuiteRegistry([MACHINIST_429A_SUITE]);
+const wastewaterSuites = wastewaterPaths.map(({ key, title, route }) => defineCourseSuite({
+  key, version: wastewaterVersion, route, displayName: title, locale: 'en', subject: 'water-operations',
+  tutorIntroduction: 'Ask about the operating principle, US units or reasoning behind this question.',
+  family: 'signed-split', access: { authority: 'wastewaterCourse', label: 'Independent study · Private review' },
+  sources: { practice: key + '.practice', mock: key + '.reserved', lessons: key + '.lessons', cards: key + '.cards' },
+  sections: Array.from({ length: 11 }, (_, i) => String(i + 1)),
+  practiceCount: 156,
+  // Echelon study targets, independent of regulatory exam settings.
+  exam: { questions: 100, poolSize: 104, durationMinutes: 180, passPercent: 70, pool: 'reserved' },
+}));
+export const courseSuiteRegistry = createCourseSuiteRegistry([MACHINIST_429A_SUITE, ...wastewaterSuites]);
 
 // `home` is a persisted page ID. Tutor deliberately has no navigable page.
 export type SuitePage = 'practice' | 'mock' | 'flashcards' | 'games' | 'home';
