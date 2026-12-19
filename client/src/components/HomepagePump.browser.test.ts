@@ -110,6 +110,9 @@ it("rotates the pump body, pauses at the current angle and stops offscreen", asy
     await page.waitForTimeout(700);
     await page.getByRole("button", { name: "Pause animation", exact: true }).click();
     await page.waitForSelector('[data-pump-motion="paused"]');
+    // The control has a native title tooltip. Move off it before comparing the
+    // canvas region so a delayed tooltip cannot masquerade as pump movement.
+    await page.mouse.move(0, 0);
     // React updates the button before the canvas presents its last moving frame.
     // Wait for that paint even when software WebGL takes longer than 150 ms.
     await page.evaluate(() => new Promise<void>(resolve => {
