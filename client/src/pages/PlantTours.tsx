@@ -42,7 +42,12 @@ function Feature({ open }: { open: (tour: PlantTour) => void }) {
   const tour = featured[index];
   return (
     <section className="pt-feature" aria-label={t("Featured tours", "Visites en vedette")}>
-      <div className="pt-feature-visual">
+      <button
+        type="button"
+        className="pt-feature-visual"
+        onClick={() => open(tour)}
+        aria-label={t("Play tour of " + tour.name, "Visiter " + tour.name)}
+      >
         <img
           key={tour.id}
           src={poster(tour.id)}
@@ -51,7 +56,7 @@ function Feature({ open }: { open: (tour: PlantTour) => void }) {
           fetchPriority="high"
           alt={tour.name}
         />
-      </div>
+      </button>
       <div className="pt-feature-copy" aria-live="polite">
         <div className="pt-overline">
           <span>{t("Featured tour", "En vedette")}</span>

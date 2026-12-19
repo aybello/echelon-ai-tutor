@@ -25,7 +25,17 @@ import { fallback, formatTime, narration, readTime, type PlantTour } from "./lib
 
 type View = ReturnType<(typeof import("./scene"))["mountModel"]>;
 
-function Equipment({ model, playing, title }: { model: string; playing: boolean; title: string }) {
+function Equipment({
+  model,
+  playing,
+  title,
+  seconds,
+}: {
+  model: string;
+  playing: boolean;
+  title: string;
+  seconds: number;
+}) {
   const t = useT();
   const ref = useRef<HTMLCanvasElement>(null);
   const view = useRef<View | null>(null);
@@ -65,6 +75,9 @@ function Equipment({ model, playing, title }: { model: string; playing: boolean;
   useEffect(() => {
     view.current?.play(mode === "model" && playing);
   }, [playing, mode]);
+  useEffect(() => {
+    if (mode === "model") view.current?.position(seconds);
+  }, [mode, model, seconds]);
   return (
     <div className="pt-equipment">
       {mode !== "model" && <img alt={title} src={fallback(model)} />}
@@ -245,7 +258,7 @@ export default function Player({
             <h3>{stage.title}</h3>
             <p>{stage.note}</p>
           </div>
-          <Equipment model={stage.model} title={stage.label} playing={playing} />
+          <Equipment seconds={time - stage.start} model={stage.model} title={stage.label} playing={playing} />
         </div>
         {cc && !broken && (
           <p lang="en" className="pt-caption">

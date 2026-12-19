@@ -4,6 +4,7 @@ import { Box3, Mesh } from "three";
 import { describe, expect, it } from "vitest";
 import { fallback, filterTours, formatTime, narration, poster, provinces, readTime, tours } from "./library";
 import { batchParts, createModule } from "./model";
+import { contactField } from "./surfaces";
 
 const size = (path: string) => statSync(resolve(process.cwd(), "client/public", path.slice(1))).size;
 
@@ -53,6 +54,24 @@ describe("Canadian plant gallery", () => {
         expect(readTime(tour, cue.at).caption).toBe(cue.text);
       }
     });
+  });
+  it("keeps separate finishes and contact shading for the clarifier", () => {
+    const { root } = createModule("clarifier");
+    batchParts(root);
+    root.updateMatrixWorld();
+    const field = contactField(root);
+    expect(field.image.data?.some(value => value > 0)).toBe(true);
+    expect(field.image.data?.some(value => value === 0)).toBe(true);
+    field.dispose();
+    const surface = new Map<string, number>();
+    root.traverse(part => {
+      if (!(part instanceof Mesh)) return;
+      surface.set(part.material.name, part.material.roughness);
+      part.geometry.dispose();
+      part.material.dispose();
+    });
+    expect(surface.get("mineral")).toBeGreaterThan(surface.get("metal")!);
+    expect(surface.get("metal")).toBeGreaterThan(surface.get("liquid")!);
   });
   it("can animate every illustrated stage with finite transforms", () => {
     const keys = new Set(tours.flatMap(t => t.stages.map(s => s.model)));
