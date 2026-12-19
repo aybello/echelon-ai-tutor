@@ -46,6 +46,15 @@
   padding: 0 28px 0 0;
   list-style: none;
 }
+/* Teams shows one static group. Override its original three-column layout. */
+.teams-redesign--public .trusted-organizations .trusted-organizations-list {
+  grid-template-columns: repeat(var(--customer-count), minmax(0, 1fr));
+}
+@media (max-width: 780px) {
+  .teams-redesign--public .trusted-organizations .trusted-organizations-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .trusted-organizations-list { animation: trusted-organizations-marquee 24s linear infinite; }
   .trusted-organizations-customers:hover .trusted-organizations-list,

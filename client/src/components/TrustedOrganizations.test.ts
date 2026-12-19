@@ -123,6 +123,13 @@ describe("homepage trusted organizations", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation: none;\s*transform: none;/);
   });
 
+  it("fits the static Teams banner in one desktop row and two columns on phones", () => {
+    const teams = ".teams-redesign--public .trusted-organizations .trusted-organizations-list";
+    const rules = css.replace(/\s+/g, " ");
+    expect(rules).toContain(`${teams} { grid-template-columns: repeat(var(--customer-count), minmax(0, 1fr));`);
+    expect(rules).toContain(`@media (max-width: 780px) { ${teams} { grid-template-columns: repeat(2, minmax(0, 1fr));`);
+  });
+
   it("keeps full-color contained marks on white without an empty supporter column", () => {
     expect(css).toContain("background: #fff");
     expect(css).toContain("color: #000");
