@@ -127,9 +127,13 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
   const choices = state && stream ? usCatalogueCourses(state, stream) : undefined;
   const guideOnly = !!choices && choices.length === 0 && (stream === "wastewater-treatment" || stream === "wastewater-collection");
   // Carry only a single valid selection. A course key must belong to this exact catalogue.
-  if (state && choices && (statePath || path === "/us/courses")
+  if (state && choices && (statePath || path === "/us/courses" || path === "/us" || path === "/")
       && (statePath || source.getAll("state").length === 1) && source.getAll("stream").length === 1) {
-    const product = source.getAll("usProduct").length === 1 && selectedUSCatalogueCourse(choices, source.get("usProduct"));
+    const productKey = source.getAll("usProduct").length === 1 && !source.has("lesson") ? source.get("usProduct")
+      : path === "/us/courses" && source.getAll("lesson").length === 1 && !source.has("usProduct")
+        && !source.has("grade") && !source.has("province") && source.getAll("country").every(value => value === "US")
+        && stream?.startsWith("wastewater-") ? source.get("lesson") : null;
+    const product = selectedUSCatalogueCourse(choices, productKey);
     const rawGrade = source.getAll("grade").length === 1 ? source.get("grade") : null;
     if (product) context.set("usProduct", product.courseKey);
     else if (rawGrade) {
