@@ -287,6 +287,16 @@ describe("shared formula pages' own course-return buttons", () => {
 
 describe("exact state-course badges", () => {
   it.each([
+    ["newea-collection-grade-1", "NEWEA Collection Systems Grade I (New Hampshire)"],
+    ["abc-water-treatment", "WPI/ABC Water Treatment Operator (multi-state reference)"],
+    ["abc-water-distribution", "WPI/ABC Water Distribution Operator (multi-state reference)"],
+    ["abc-wastewater-treatment", "WPI/ABC Wastewater Treatment Operator (multi-state reference)"],
+    ["abc-wastewater-collection", "WPI/ABC Wastewater Collection Operator (multi-state reference)"],
+  ])("keeps the full program name when %s has no state prefix", (key, name) => {
+    expect(renderNav(resolveCourseKey(key)!.quizPath)).toContain(`<small>${name}</small>`);
+  });
+
+  it.each([
     ["us-texas-class-d-water", "Texas / Class D Water"],
     ["fl-water-distribution-l3", "Florida / Water Distribution Level 3"],
     ["pa-class-e-water-distribution", "Pennsylvania / Class E Water Distribution"],

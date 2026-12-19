@@ -9,6 +9,7 @@ import { usCatalogueProduct } from "@/lib/usCoursePass";
 
 let reviewRole: string | undefined;
 let search = "state=AK&stream=water-treatment";
+let slug = "";
 
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
@@ -16,6 +17,7 @@ vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
   useLocation: () => ["/us/courses", vi.fn()],
   useSearch: () => search,
+  useParams: () => ({ slug }),
 }));
 
 vi.mock("@/lib/trpc", () => ({
@@ -26,6 +28,7 @@ vi.mock("@/lib/trpc", () => ({
 vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { courseKey: string }) => createElement("div", { "data-us-purchase": courseKey }, "USD course pass") }));
 
 import USCourses from "./USCourses";
+import USStatePage from "./USStatePage";
 
 beforeEach(() => {
   vi.stubGlobal("React", React);
@@ -36,6 +39,12 @@ afterEach(() => { reviewRole = undefined; vi.unstubAllGlobals(); });
 function renderCourses(query: string) {
   search = query;
   return renderToStaticMarkup(createElement(USCourses));
+}
+
+function renderDetails(stateSlug: string, query: string) {
+  slug = stateSlug;
+  search = query;
+  return renderToStaticMarkup(createElement(USStatePage));
 }
 
 describe("U.S. catalogue source-backed coverage notes", () => {
@@ -223,4 +232,40 @@ it("links a selected guide to its draft for admins without listing a public prod
   expect(renderCourses(query)).toContain(route);
   expect(renderCourses("state=MD&state=ME&stream=wastewater-treatment")).not.toContain(route);
   expect(renderCourses("state=MD&stream=water-treatment")).not.toContain(route);
+});
+
+it("preserves just one listed course through exam details and back", () => {
+  const course = "us-texas-class-d-water";
+  const filters = `stream=water-distribution&usProduct=${course}`;
+  expect(renderCourses(`state=TX&${filters}`)).toContain(`href="/us/states/texas?stream=water-distribution&amp;usProduct=${course}"`);
+  expect(renderDetails("texas", filters)).toContain(`href="/us/courses?state=TX&amp;stream=water-distribution&amp;usProduct=${course}"`);
+  for (const query of [`${filters}&usProduct=${course}`, `stream=wastewater-treatment&usProduct=${course}`]) {
+    expect(renderCourses(`state=TX&${query}`)).not.toContain("data-selected-course");
+    expect(renderDetails("texas", query)).not.toContain("usProduct=");
+  }
+});
+
+it("keeps a NEWEA grade visible when a pass key is stale, empty or ambiguous", () => {
+  for (const state of ["NH", "VT"] as const) {
+    const key = usCatalogueCourses(US_STATE_CONFIGS[state], "wastewater-collection")[0].courseKey;
+    for (const product of ["", "unknown", `${key}&usProduct=${key}`]) {
+      const html = renderCourses(`state=${state}&stream=wastewater-collection&grade=IV&usProduct=${product}`);
+      expect(html).toContain('data-newea-grade="IV"');
+      expect(html).not.toContain("data-selected-course");
+      expect(html).toContain(`data-us-purchase="${key}"`);
+    }
+  }
+});
+
+it("forwards only valid public grades to private review links", () => {
+  reviewRole = "admin";
+  const ny = "state=NY&stream=wastewater-treatment";
+  const ma = "state=MA&stream=wastewater-collection";
+  expect(renderCourses(ny + "&grade=2a")).toContain('us-ww-ny-treatment?grade=2A"');
+  expect(renderCourses(ma + "&grade=III")).toContain('us-ww-ma-collection?grade=III"');
+  for (const query of [ny + "&grade=III", ma + "&grade=III&grade=II", ma + "&grade=2A"]) {
+    const html = renderCourses(query);
+    expect(html).not.toContain("?grade=");
+    expect(html).not.toContain("data-us-purchase");
+  }
 });

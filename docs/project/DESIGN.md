@@ -29,6 +29,8 @@ Use [QuizShell](../../client/src/components/QuizShell.tsx) for course banks. For
 
 Preserve each mode’s grading rules. The course owns access, answer verification and saved progress. Keep a displayed letter tied to its original option when shuffling. Show feedback only after grading. Quick 10 checks a tap immediately and timed mock exams withhold feedback until submission.
 
+Free guides use the same question cards as course practice. Keep numeric entry for calculations. Preserve a valid state, stream and grade or selected course through exam details and back. For a guide-only selection, link to the free guide. Only offer a pass for an available course through the existing catalogue and checkout checks.
+
 Use [course navigation](../../client/src/lib/courseNavigation.ts) for game links. Preserve the learner’s course, state or province on return. Only offer games with a supported route and suitable content. Check touch and keyboard play, restarts and the empty state.
 
 ## Equipment is part of the teaching

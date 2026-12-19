@@ -314,6 +314,26 @@ it.each([
   });
 }, 10000);
 
+for (const width of [390, 1280]) it(`takes guide-only learners to free study without losing the selected grade at ${width}px`, async () => {
+  for (const [query, selector] of [
+    ["state=WA&stream=wastewater-collection", "[data-study-guide=WA]"],
+    ["state=MA&stream=wastewater-collection&grade=IV", "[data-newea-grade=IV]"],
+    ["state=NY&stream=wastewater-treatment&grade=2A", '[data-ny-grade="2A"]'],
+  ]) {
+    await fixture("/us/courses?" + query, width, async page => {
+      if (width < 1000) await page.getByRole("button", { name: "Open navigation menu" }).click();
+      const link = page.locator(width < 1000 ? ".echelon-mobile-pricing-link" : ".echelon-pricing-link");
+      expect(await link.innerText()).toBe("Free guide");
+      expect(await link.getAttribute("href")).toBe("/us/courses?" + query + "#free-study");
+      await link.click();
+      await page.waitForURL(url => url.hash === "#free-study", { waitUntil: "commit" });
+      await page.locator("#free-study " + selector + " .qs-question-card [data-testid=practice-question]").waitFor();
+      expect(await page.locator("[data-us-purchase], #course-prices").count()).toBe(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    });
+  }
+}, 25000);
+
 for (const width of [320, 390, 1280]) it(`keeps New York grade study separate from paid courses at ${width}px`, async () => {
   await fixture("/us?state=NY&stream=wastewater-treatment", width, async page => {
     const tile = page.locator('.us-stream-tile[href*="stream=wastewater-treatment"]');

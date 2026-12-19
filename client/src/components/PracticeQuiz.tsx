@@ -65,13 +65,34 @@ type QuestionProps = {
   children?: ReactNode;
 };
 
+/** Numeric exercises use the same prompt without inventing multiple-choice options. */
+export function PracticePrompt({ promptId, id, questionRef, question, module, isCalculation, difficulty, timer, supplement }:
+  Pick<QuestionProps, "id" | "questionRef" | "question" | "module" | "isCalculation" | "difficulty" | "timer" | "supplement"> & { promptId: string }) {
+  const t = useStudyText();
+  const difficultyKey = difficultyKeys[difficulty as keyof typeof difficultyKeys];
+  return <>
+    <div className="practice-question-meta">
+      <span className="practice-module">
+        {isCalculation ? <Calculator size={17} aria-hidden="true" /> : <BookOpen size={17} aria-hidden="true" />}
+        {module}
+      </span>
+      {difficulty && <span className="practice-level" data-level={difficulty}>
+        <span aria-hidden="true"><i /><i /><i /></span>
+        {difficultyKey ? t(difficultyKey) : difficulty}
+      </span>}
+      {timer}
+    </div>
+    {supplement}
+    <p id={promptId} ref={questionRef} tabIndex={-1} data-testid="practice-question" data-question-id={id}>{question}</p>
+  </>;
+}
+
 export function PracticeQuestion({
   id, question, module, options, selected, answerKey, onSelect, disabled = false,
   isCalculation, difficulty, examType, radio, timer, supplement, questionRef, children,
 }: QuestionProps) {
   const t = useStudyText();
   const group = useId();
-  const difficultyKey = difficultyKeys[difficulty as keyof typeof difficultyKeys];
   const choices = class1OptionOrder(examType, id, options.length).map((idx, displayIndex) => {
     const isSelected = selected === idx;
     const isCorrect = idx === answerKey;
@@ -108,19 +129,8 @@ export function PracticeQuestion({
   });
 
   return <>
-    <div className="practice-question-meta">
-      <span className="practice-module">
-        {isCalculation ? <Calculator size={17} aria-hidden="true" /> : <BookOpen size={17} aria-hidden="true" />}
-        {module}
-      </span>
-      {difficulty && <span className="practice-level" data-level={difficulty}>
-        <span aria-hidden="true"><i /><i /><i /></span>
-        {difficultyKey ? t(difficultyKey) : difficulty}
-      </span>}
-      {timer}
-    </div>
-    {supplement}
-    <p id={group} ref={questionRef} tabIndex={-1} data-testid="practice-question" data-question-id={id}>{question}</p>
+    <PracticePrompt promptId={group} id={id} questionRef={questionRef} question={question} module={module}
+      isCalculation={isCalculation} difficulty={difficulty} timer={timer} supplement={supplement} />
     {radio
       ? <fieldset className="practice-choices" aria-labelledby={group} disabled={disabled}>{choices}</fieldset>
       : <div className="practice-choices">{choices}</div>}

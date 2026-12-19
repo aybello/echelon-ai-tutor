@@ -4,7 +4,7 @@ import "./StudyWorkspace.css";
 import "./PracticeWorkspace.css";
 import "./QuizPage.css";
 import { PracticeActions, PracticeFeedback, PracticeHeader, PracticeQuestion } from "./PracticeQuiz";
-import "./NeweaPractice.css";
+import "./StudyGuide.css";
 
 /** Embedded public examples. Scoring stays local and never changes course or exam progress. */
 export default function StudyQuestions({ pool, topics, title, retry }: {
