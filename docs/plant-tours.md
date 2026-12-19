@@ -27,14 +27,14 @@ The [media tag](https://github.com/aybello/echelon-ai-tutor/tree/plant-tour-film
    node --import tsx scripts/install-plant-films.ts "$media/films"
    ```
 
-2. From the same shell in the target Manus project, run the explicit upload once. This uses the project's existing server-side storage credentials. It verifies every file before writing and rechecks each upload. Repeating the command writes the same 44 versioned keys.
+2. From the same shell in the target Manus project, run the explicit upload once. This uses the current project's server-side `MANUS_API_URL` and `MANUS_API_KEY` with the storage presign APIs. The legacy Forge upload endpoint writes to a different storage space and must not be used for these public gateway links. The installer verifies every file before writing, then checks a real `video/mp4` byte-range response after each upload. Repeating the command writes the same 44 versioned keys.
 
    ```bash
    node --import tsx scripts/install-plant-films.ts "$media/films" --upload
    ```
 
-3. After all 44 uploads succeed, set `VITE_PLANT_FILM_BASE=/manus-storage/public/plant-tours/films-v1` in the persistent Manus build environment and rebuild. Keep storage credentials server-side. The existing storage proxy redirects to the approved media origin. A same-origin static root with the same filenames and byte-range support also works.
-4. Before publishing, verify the new covers at `/plant-tours` and play both versions of `saskatoon-recovery`. Check the final media response after redirects for `video/mp4` and HTTP 206 on a byte-range request. Check the first and last chapter of both films and switch to Interactive 3D while paused. If media hosting fails, unset the variable and rebuild to restore the interactive-only gallery.
+3. After all 44 uploads succeed, rebuild with `pnpm build`. The production build script persistently supplies the public setting `VITE_PLANT_FILM_BASE=/manus-storage/public/plant-tours/films-v1` when the variable is not provided. An explicit value overrides it, including an empty value. No storage credential is included in this setting. Keep storage credentials server-side. The existing storage proxy redirects to the approved media origin. A same-origin static root with the same filenames and byte-range support also works.
+4. Before publishing, verify the new covers at `/plant-tours` and play both versions of `saskatoon-recovery`. Check the final media response after redirects for `video/mp4` and HTTP 206 on a byte-range request. Check the first and last chapter of both films and switch to Interactive 3D while paused. If media hosting fails, run `VITE_PLANT_FILM_BASE='' pnpm build` to restore the interactive-only gallery.
 
 Use `/plant-tours?edition=cutaway&tour=saskatoon-recovery`, `?edition=original` or `?edition=interactive` to select an edition. The separate optional `VITE_PLANT_VIDEO_BASE` continues to point to the original download host for `Echelon-plant-tours.zip` and individual original MP4 downloads in interactive mode. The media tag does not contain that ZIP. Leave the download variable unset unless the archive is hosted.
 

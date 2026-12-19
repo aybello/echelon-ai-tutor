@@ -59,19 +59,21 @@ async function main() {
   if (!args.includes("--upload")) return;
 
   if (
-    !process.env.BUILT_IN_FORGE_API_URL ||
-    !process.env.BUILT_IN_FORGE_API_KEY
+    !process.env.MANUS_API_URL ||
+    !process.env.MANUS_API_KEY
   ) {
     throw new FilmError(
-      "Upload requires Manus storage credentials in the environment."
+      "Upload requires current Manus storage credentials in the environment."
     );
   }
-  const { storagePut } = await import("../server/storage");
+  const { putPlantFilm } = await import("./lib/plantFilmStorage");
+  const config = { baseUrl: process.env.MANUS_API_URL, apiKey: process.env.MANUS_API_KEY };
   for (const file of files) {
     // Verify the actual upload buffer in case a file changed after preflight.
     const bytes = verifiedBytes(directory, file);
     try {
-      await storagePut(`${prefix}/${file}`, bytes, "video/mp4");
+      await putPlantFilm(config, `${prefix}/${file}`, bytes);
+      console.log(`Uploaded and range-verified: ${file}`);
     } catch {
       throw new FilmError(
         `Upload failed for ${file}. Check Manus storage before retrying.`
