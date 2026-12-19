@@ -1,0 +1,40 @@
+.guide-nav { position: relative; color: #172536; font-size: .95rem; line-height: 1.45; }
+.guide-nav :is(a, button, select):focus-visible { outline: 3px solid #4a91e8; outline-offset: 2px; }
+.guide-nav :is(button, select) { cursor: pointer; }
+.guide-nav :is(.guide-nav__top,.guide-nav__toolbar) {
+  display: flex; flex-wrap: wrap; align-items: center; padding: 10px max(16px, (100% - 1144px) / 2); gap: 10px 18px;
+  border-bottom: 1px solid #d9e3ef;
+}
+.guide-nav__top a, .guide-nav__actions > button, .guide-nav__course > :is(select,a) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; gap: 6px; padding: 7px 11px;
+  font: inherit; font-weight: 650; border: 1px solid #b9cde3; background: #fff; color: #203856; border-radius: 8px;
+  text-decoration: none;
+}
+.guide-nav__top a { font-size: .89rem; min-height: 38px; white-space: nowrap; background: none; color: white; border: none; }
+.guide-nav__top a:hover { text-decoration: underline; }
+.guide-nav__top .guide-nav__hub-label { padding: 5px; }
+.guide-nav__rail { position: relative; display: flex; flex: 1; min-width: 0; gap: 4px; overflow-x: auto; padding: 6px; scrollbar-width: thin; }
+.guide-nav__progress { flex: 1 1 310px; }
+.guide-nav__progress > div:first-child { display: flex; gap: 10px; justify-content: space-between; }
+.guide-nav__progress span { white-space: nowrap; color: #4c617b; }
+.guide-nav__progress > div:last-child { height: 6px; border-radius: 8px; background: #e2edfc; margin-top: 6px; }
+.guide-nav__progress > div:last-child > div { border-radius: inherit; height: 100%; }
+.guide-nav__actions, .guide-nav__course { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.guide-nav__actions button[aria-pressed=true] { background: #e4f5ed; color: #126348; border-color: #65b69a; }
+.guide-nav__actions button[aria-expanded] { background: #1757b8; color: white; border-color: #1757b8; }
+.guide-nav__actions button:hover, .guide-nav__course a:hover { border-color: #1757b8; box-shadow: 0 0 0 1px #1757b8; }
+.guide-nav__course { width: 100%; padding-top: 10px; border-top: 1px solid #e0eaf4; }
+.guide-nav__course select { min-width: 0; max-width: 100%; }
+.guide-nav__course a { color: #1757b8; }
+.guide-nav__course small { font-size: .88rem; flex: 1 1 220px; color: #42556e; }
+.guide-nav .guide-check { width: min(100%, 720px); min-height: 0; margin: 8px auto; border-radius: 14px; }
+@media (max-width: 720px) {
+  .guide-nav__toolbar { font-size: .9rem; }
+  .guide-nav__actions { width: 100%; }
+  .guide-nav__actions button { flex: 1 1 auto; }
+  .guide-nav__actions button:first-child { flex: none; }
+  .guide-nav__course > :is(a, select) { flex: 1; min-width: max-content; }
+  .guide-nav__course > select:only-of-type { min-width: 0; }
+  .guide-nav__course > a { flex: 1 1 auto; }
+  .guide-nav__course small { flex-basis: 100%; }
+}

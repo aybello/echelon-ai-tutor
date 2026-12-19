@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { GuideId, GuideJurisdiction, GuideLevel } from "@/lib/guideRegistry";
+import { GUIDE_REGISTRY, GUIDE_STEPS, type GuideId, type GuideJurisdiction, type GuideLevel } from "@/lib/guideRegistry";
 
 const STORAGE_KEY = "echelon_process_guides_v1";
 const CHANGE_EVENT = "echelon:guide-progress";
@@ -21,14 +21,6 @@ interface GuideProgressStore {
   guides: Partial<Record<GuideId, GuideProgressRecord>>;
 }
 
-const EMPTY_RECORD: GuideProgressRecord = {
-  viewedStepIds: [],
-  completedStepIds: [],
-  bookmarkedStepIds: [],
-  lastStepId: null,
-  lastVisitedAt: null,
-};
-
 const DEFAULT_STORE: GuideProgressStore = {
   version: 1,
   preferences: { jurisdiction: "ontario", level: "1" },
@@ -39,22 +31,34 @@ function unique(values: string[]): string[] {
   return Array.from(new Set(values));
 }
 
-function normalizeRecord(value: Partial<GuideProgressRecord> | undefined): GuideProgressRecord {
+function normalizeRecord(id: GuideId, value?: Partial<GuideProgressRecord>): GuideProgressRecord {
+  const valid = (key: unknown): key is string => typeof key === "string" && Object.hasOwn(GUIDE_STEPS[id], key);
+  const list = (keys: unknown) => Array.isArray(keys) ? unique(keys.filter(valid)) : [];
   return {
-    viewedStepIds: unique(value?.viewedStepIds ?? []),
-    completedStepIds: unique(value?.completedStepIds ?? []),
-    bookmarkedStepIds: unique(value?.bookmarkedStepIds ?? []),
-    lastStepId: value?.lastStepId ?? null,
-    lastVisitedAt: value?.lastVisitedAt ?? null,
+    viewedStepIds: list(value?.viewedStepIds),
+    completedStepIds: list(value?.completedStepIds),
+    bookmarkedStepIds: list(value?.bookmarkedStepIds),
+    lastStepId: valid(value?.lastStepId) ? value.lastStepId : null,
+    lastVisitedAt: typeof value?.lastVisitedAt === "string" && Number.isFinite(Date.parse(value.lastVisitedAt))
+      ? value.lastVisitedAt : null,
   };
 }
 
+// Storage can be disabled or full. Keep this tab usable without claiming
+// that those changes survived a reload.
+let tabStore: GuideProgressStore | undefined;
 export function readGuideProgressStore(): GuideProgressStore {
   if (typeof window === "undefined") return DEFAULT_STORE;
+  if (tabStore) return tabStore;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STORE;
     const parsed = JSON.parse(raw) as Partial<GuideProgressStore>;
+    const guides: GuideProgressStore["guides"] = {};
+    for (const { id } of GUIDE_REGISTRY) {
+      const record = parsed.guides?.[id];
+      if (record) guides[id] = normalizeRecord(id, record);
+    }
     return {
       version: 1,
       preferences: {
@@ -63,7 +67,7 @@ export function readGuideProgressStore(): GuideProgressStore {
           ? parsed.preferences!.level
           : "1",
       },
-      guides: parsed.guides ?? {},
+      guides,
     };
   } catch {
     return DEFAULT_STORE;
@@ -74,13 +78,16 @@ function writeGuideProgressStore(store: GuideProgressStore): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+    tabStore = undefined;
   } catch {
-    // Progress is an enhancement. The guide remains usable when storage is blocked.
+    tabStore = store;
   }
+  window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
 }
 
 export function getGuideResumeStep(guideId: GuideId, validStepIds: string[]): string | null {
+  const requested = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("step");
+  if (requested && validStepIds.includes(requested)) return requested;
   const lastStepId = readGuideProgressStore().guides[guideId]?.lastStepId;
   return lastStepId && validStepIds.includes(lastStepId) ? lastStepId : null;
 }
@@ -103,7 +110,7 @@ export function useGuideOverview() {
     };
   }, []);
 
-  return store;
+  return { ...store, sessionOnly: !!tabStore };
 }
 
 export function useGuideProgress(guideId: GuideId, totalSteps: number, currentStepId?: string) {
@@ -117,15 +124,15 @@ export function useGuideProgress(guideId: GuideId, totalSteps: number, currentSt
   useEffect(() => {
     if (!currentStepId) return;
     const latest = readGuideProgressStore();
-    const current = normalizeRecord(latest.guides[guideId]);
+    const current = normalizeRecord(guideId, latest.guides[guideId]);
     const nextRecord: GuideProgressRecord = {
       ...current,
       viewedStepIds: unique([...current.viewedStepIds, currentStepId]),
       lastStepId: currentStepId,
       lastVisitedAt: new Date().toISOString(),
     };
-    const changed = current.lastStepId !== currentStepId || !current.viewedStepIds.includes(currentStepId);
-    if (changed) persist({ ...latest, guides: { ...latest.guides, [guideId]: nextRecord } });
+    // Reopening a saved step, even the same one, makes this guide the most recent.
+    persist({ ...latest, guides: { ...latest.guides, [guideId]: nextRecord } });
   }, [currentStepId, guideId, persist]);
 
   useEffect(() => {
@@ -134,14 +141,14 @@ export function useGuideProgress(guideId: GuideId, totalSteps: number, currentSt
     return () => window.removeEventListener("storage", refresh);
   }, []);
 
-  const record = normalizeRecord(store.guides[guideId]);
+  const record = normalizeRecord(guideId, store.guides[guideId]);
   const progressPercent = totalSteps > 0
     ? Math.round((record.completedStepIds.length / totalSteps) * 100)
     : 0;
 
   const updateRecord = useCallback((updater: (record: GuideProgressRecord) => GuideProgressRecord) => {
     const latest = readGuideProgressStore();
-    const current = normalizeRecord(latest.guides[guideId]);
+    const current = normalizeRecord(guideId, latest.guides[guideId]);
     persist({ ...latest, guides: { ...latest.guides, [guideId]: updater(current) } });
   }, [guideId, persist]);
 

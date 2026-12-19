@@ -1,17 +1,22 @@
-import { ArrowRight, Bookmark, Check, LayoutGrid } from "lucide-react";
-import { Link } from "wouter";
+import { ArrowRight, Bookmark, Check, CircleHelp, LayoutGrid } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearch } from "wouter";
 import GuideIcon from "@/components/GuideIcon";
 import {
-  GUIDE_BY_ID,
-  GUIDE_REGISTRY,
-  getPracticeHref,
-  type GuideId,
-  type GuideJurisdiction,
-  type GuideLevel,
+  GUIDE_BY_ID, GUIDE_REGISTRY, getPracticeHref, getPracticePath,
+  type GuideId, type GuideJurisdiction, type GuideLevel,
 } from "@/lib/guideRegistry";
 import { useGuideProgress } from "@/hooks/useGuideProgress";
+import { guideNavigation } from "@/lib/guideNavigation";
+import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
+import StudyQuestions from "@/components/StudyQuestions";
 import { getAllCourses } from "@shared/courseRegistry";
+import { getStateByCode, usCatalogueCourses, sharedUSCourses, usCourseChoiceLabel, usCourseHref } from "@shared/usExamRouting";
+import { trpc } from "@/lib/trpc";
+import { useT } from "@/lib/siteLanguage";
+import "./USPageLayout.css";
+import "./GuideNav.css";
 
 interface GuideNavProps {
   guideId: GuideId;
@@ -20,216 +25,95 @@ interface GuideNavProps {
   totalSteps: number;
 }
 
-const LEVELS: Array<{ value: GuideLevel; label: string }> = [
-  { value: "oit", label: "OIT" },
-  { value: "1", label: "Class 1" },
-  { value: "2", label: "Class 2" },
-  { value: "3", label: "Class 3" },
-  { value: "4", label: "Class 4" },
-];
+const LEVELS = ["oit", "1", "2", "3", "4"] as const;
 
 export default function GuideNav({ guideId, currentStepId, currentStepLabel, totalSteps }: GuideNavProps) {
+  const t = useT();
   const guide = GUIDE_BY_ID[guideId];
   const progress = useGuideProgress(guideId, totalSteps, currentStepId);
-  const practiceHref = getPracticeHref(
-    guideId,
-    currentStepId,
-    progress.preferences.jurisdiction,
-    progress.preferences.level,
+  const { jurisdiction, level } = progress.preferences;
+  const { isUS, state, link } = guideNavigation(useSearch(), typeof window === "undefined" ? undefined : window.location.hostname);
+  const [selection, setSelection] = useState("");
+  const [checking, setChecking] = useState(false);
+  const rail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = rail.current;
+    const active = row?.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+    if (row && active) row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+  }, [guideId]);
+  const stateConfig = getStateByCode(state?.code);
+  const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, guide.stream) : sharedUSCourses(guide.stream);
+  // A state credential is never inferred from a remembered Ontario or WPI class.
+  const course = isUS ? candidates.find(c => c.courseKey === selection)
+    : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(guide.stream, jurisdiction, level));
+  const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
+  const inventory = trpc.quiz.getBankMeta.useQuery(
+    { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
   );
-  const practicePath = practiceHref.split("?")[0];
-  const trackingCourse = getAllCourses().find((course) => course.quizPath === practicePath)?.courseKey ?? null;
+  const modules = inventory.data?.bankKey === course?.questionBankKey ? inventory.data?.modules : undefined;
+  const href = path && getPracticeHref(guideId, currentStepId, path, modules ?? []);
+  const chapter = href && new URLSearchParams(href.split("?")[1]).get("module");
+  const finder = `/us/courses?${state ? "state=" + state.code + "&" : ""}stream=${guide.stream}`;
+  const check = GUIDE_CHECKS[guideId][currentStepId];
+  const bookmark = progress.isCurrentBookmarked ? t("Remove bookmark", "Retirer le signet") : t("Bookmark this topic", "Enregistrer ce sujet");
 
-
-  const handleJurisdiction = (value: GuideJurisdiction) => progress.setJurisdiction(value);
-  const visibleLevels = progress.preferences.jurisdiction === "wpi"
-    ? LEVELS.filter((level) => level.value !== "oit")
-    : LEVELS;
-
-  return (
-    <section className="guide-nav learning-redesign" aria-label="Process Guides navigation">
-      <GuideStudyRecording preferredCourse={trackingCourse ?? undefined} topic={currentStepLabel} unitsCompleted={progress.record.completedStepIds.length} />
-      <style>{`
-        .guide-nav { position: relative; z-index: 30; font-family: 'Sora', sans-serif; }
-        .guide-nav__rail { scrollbar-width: none; }
-        .guide-nav__rail::-webkit-scrollbar { display: none; }
-        .guide-nav__selector { appearance: none; }
-        @media (max-width: 760px) {
-          .guide-nav__top { padding: 12px 14px !important; align-items: flex-start !important; }
-          .guide-nav__hub-label span { display: none; }
-          .guide-nav__rail { width: 100%; order: 3; }
-          .guide-nav__toolbar { padding: 12px 14px !important; }
-          .guide-nav__progress { width: 100% !important; min-width: 0 !important; }
-          .guide-nav__actions { width: 100%; }
-          .guide-nav__actions a { flex: 1; justify-content: center; }
-          .guide-nav__selectors { width: 100%; }
-          .guide-nav__selector { flex: 1; }
-        }
-      `}</style>
-
-      <div
-        className="guide-nav__top"
-        style={{
-          background: "#071A33",
-          color: "#fff",
-          padding: "12px 24px",
-          display: "flex",
-          alignItems: "center",
-          gap: 14,
-          flexWrap: "wrap",
-          borderBottom: "1px solid rgba(255,255,255,0.08)",
-        }}
-      >
-        <Link href="/guides" className="guide-nav__hub-label" style={{ textDecoration: "none", color: "#fff" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11, fontWeight: 800, letterSpacing: "0.1em", whiteSpace: "nowrap" }}>
-            <LayoutGrid size={15} /> PROCESS GUIDES
-          </span>
-        </Link>
-
-        <div
-          className="guide-nav__rail"
-          style={{ display: "flex", gap: 5, overflowX: "auto", flex: 1, padding: "1px 0" }}
-        >
-          {GUIDE_REGISTRY.map((item) => {
-            const active = item.id === guideId;
-            return (
-              <Link
-                key={item.id}
-                href={item.route}
-                aria-current={active ? "page" : undefined}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "7px 10px",
-                  borderRadius: 8,
-                  color: active ? "#071A33" : "rgba(255,255,255,0.68)",
-                  background: active ? "#fff" : "transparent",
-                  border: active ? "1px solid #fff" : "1px solid rgba(255,255,255,0.08)",
-                  textDecoration: "none",
-                  fontSize: 10,
-                  fontWeight: active ? 800 : 600,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                <GuideIcon guideId={item.id} size={13} strokeWidth={2.2} />
-                {item.shortTitle}
-              </Link>
-            );
-          })}
-        </div>
+  return <section className="guide-nav learning-redesign" aria-label={t("Process guides navigation", "Navigation des guides")}>
+    <GuideStudyRecording preferredCourse={course?.courseKey} topic={currentStepLabel} unitsCompleted={progress.record.completedStepIds.length} />
+    <div className="guide-nav__top">
+      <Link href={link("/guides")} className="guide-nav__hub-label"><LayoutGrid size={17} aria-hidden />{t("All guides", "Tous les guides")}</Link>
+      <div className="guide-nav__rail" lang="en" ref={rail}>
+        {GUIDE_REGISTRY.map(item =>
+          <Link key={item.id} href={link(item.route)} aria-current={guideId === item.id ? "page" : undefined}>
+            <GuideIcon guideId={item.id} size={15} /> {item.shortTitle}
+          </Link>)}
       </div>
-
-      <div
-        className="guide-nav__toolbar"
-        style={{
-          background: "#fff",
-          borderBottom: "1px solid #DDE5EF",
-          padding: "10px 24px",
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          flexWrap: "wrap",
-          boxShadow: "0 3px 12px rgba(15, 23, 42, 0.04)",
-        }}
-      >
-        <div className="guide-nav__progress" style={{ minWidth: 190, flex: "1 1 230px" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 5 }}>
-            <span style={{ color: "#0F172A", fontSize: 11, fontWeight: 800 }}>{currentStepLabel}</span>
-            <span style={{ color: "#64748B", fontSize: 10, fontWeight: 700 }}>
-              {progress.record.completedStepIds.length}/{totalSteps} complete
-            </span>
-          </div>
-          <div style={{ height: 5, borderRadius: 99, background: "#E8EEF5", overflow: "hidden" }}>
-            <div style={{ height: "100%", width: `${progress.progressPercent}%`, background: guide.accent, transition: "width 0.2s ease" }} />
-          </div>
-        </div>
-
-        <div className="guide-nav__selectors" style={{ display: "flex", gap: 6 }}>
-          <select
-            className="guide-nav__selector"
-            aria-label="Exam jurisdiction"
-            value={progress.preferences.jurisdiction}
-            onChange={(event) => handleJurisdiction(event.target.value as GuideJurisdiction)}
-            style={{ border: "1px solid #D5DEE9", borderRadius: 8, padding: "8px 28px 8px 10px", background: "#F8FAFC", color: "#334155", fontSize: 10, fontWeight: 700 }}
-          >
-            <option value="ontario">Ontario</option>
-            <option value="wpi">WPI / ABC</option>
-          </select>
-          <select
-            className="guide-nav__selector"
-            aria-label="Certification level"
-            value={progress.preferences.jurisdiction === "wpi" && progress.preferences.level === "oit" ? "1" : progress.preferences.level}
-            onChange={(event) => progress.setLevel(event.target.value as GuideLevel)}
-            style={{ border: "1px solid #D5DEE9", borderRadius: 8, padding: "8px 28px 8px 10px", background: "#F8FAFC", color: "#334155", fontSize: 10, fontWeight: 700 }}
-          >
-            {visibleLevels.map((level) => <option key={level.value} value={level.value}>{level.label}</option>)}
-          </select>
-        </div>
-
-        <div className="guide-nav__actions" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button
-            type="button"
-            onClick={() => progress.toggleBookmark(currentStepId)}
-            aria-pressed={progress.isCurrentBookmarked}
-            style={{
-              width: 36,
-              height: 36,
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 9,
-              border: `1px solid ${progress.isCurrentBookmarked ? guide.accent : "#D5DEE9"}`,
-              background: progress.isCurrentBookmarked ? guide.softAccent : "#fff",
-              color: progress.isCurrentBookmarked ? guide.accent : "#64748B",
-              cursor: "pointer",
-            }}
-            title={progress.isCurrentBookmarked ? "Remove bookmark" : "Bookmark this topic"}
-          >
-            <Bookmark size={16} fill={progress.isCurrentBookmarked ? "currentColor" : "none"} />
-          </button>
-          <button
-            type="button"
-            onClick={() => progress.toggleComplete(currentStepId)}
-            aria-pressed={progress.isCurrentComplete}
-            style={{
-              minHeight: 36,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              borderRadius: 9,
-              border: `1px solid ${progress.isCurrentComplete ? guide.accent : "#D5DEE9"}`,
-              background: progress.isCurrentComplete ? guide.softAccent : "#fff",
-              color: progress.isCurrentComplete ? guide.accent : "#475569",
-              padding: "0 11px",
-              fontSize: 10,
-              fontWeight: 800,
-              cursor: "pointer",
-            }}
-          >
-            <Check size={15} /> {progress.isCurrentComplete ? "Completed" : "Mark complete"}
-          </button>
-          <a
-            href={practiceHref}
-            style={{
-              minHeight: 36,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 7,
-              borderRadius: 9,
-              background: guide.accent,
-              color: "#fff",
-              padding: "0 13px",
-              fontSize: 10,
-              fontWeight: 800,
-              textDecoration: "none",
-              boxShadow: `0 5px 14px ${guide.accent}2A`,
-            }}
-          >
-            Practise this topic <ArrowRight size={14} />
-          </a>
-        </div>
+    </div>
+    <div className="guide-nav__toolbar">
+      <div className="guide-nav__progress">
+        <div><strong lang="en">{currentStepLabel}</strong>
+          <span>{progress.record.completedStepIds.length}/{totalSteps} {t("complete", "terminés")}</span></div>
+        <div><div style={{ width: progress.progressPercent + "%" }} /></div>
       </div>
-    </section>
-  );
+      <div className="guide-nav__actions">
+        <button type="button" aria-label={bookmark} title={bookmark} aria-pressed={progress.isCurrentBookmarked}
+          onClick={() => progress.toggleBookmark(currentStepId)}>
+          <Bookmark size={17} fill={progress.isCurrentBookmarked ? "currentColor" : "none"} aria-hidden />
+        </button>
+        <button type="button" aria-pressed={progress.isCurrentComplete} onClick={() => progress.toggleComplete(currentStepId)}>
+          <Check size={16} aria-hidden /> {progress.isCurrentComplete ? t("Completed", "Terminé") : t("Mark complete", "Marquer comme terminé")}
+        </button>
+        {check && <button type="button" aria-expanded={checking} aria-controls="guide-check" onClick={() => setChecking(!checking)}>
+          <CircleHelp size={16} aria-hidden /> {checking ? t("Close question", "Fermer la question") : t("Practise this topic", "S’exercer sur ce sujet")}
+        </button>}
+      </div>
+      <div id="guide-check" className="guide-check us-page" hidden={!checking} lang="en">
+        {checking && check && <StudyQuestions key={currentStepId} pool={[check]} topics={[currentStepLabel]}
+          title={currentStepLabel} retry="Try again" />}
+      </div>
+      <div className="guide-nav__course">
+        {isUS ? <>
+          {candidates.length > 0 && <select aria-label="Practice course" value={course?.courseKey ?? ""} onChange={event => setSelection(event.target.value)}>
+            <option value="">Choose a course{state ? " · " + state.name : ""}</option>
+            {candidates.map(item => <option key={item.courseKey} value={item.courseKey}>{usCourseChoiceLabel(stateConfig, item)}{item.examFamily === "us-state" ? " · Independent practice" : ""}</option>)}
+          </select>}
+        </> : <>
+          <select aria-label={t("Exam jurisdiction", "Territoire d’examen")} value={jurisdiction}
+            onChange={event => progress.setJurisdiction(event.target.value as GuideJurisdiction)}>
+            <option value="ontario">Ontario</option><option value="wpi">WPI / ABC</option>
+          </select>
+          <select aria-label={t("Certification level", "Niveau de certification")} value={jurisdiction === "wpi" && level === "oit" ? "1" : level}
+            onChange={event => progress.setLevel(event.target.value as GuideLevel)}>
+            {LEVELS.filter(n => jurisdiction !== "wpi" || n !== "oit").map(n =>
+              <option key={n} value={n}>{n === "oit" ? "OIT" : t("Class ", "Classe ") + n}</option>)}
+          </select>
+        </>}
+        {href ? <a href={href}>
+          {chapter ? t("Practise chapter", "Exercices du chapitre") : t("Course practice", "Exercices du cours")} <ArrowRight size={15} aria-hidden />
+        </a> : isUS && <Link href={finder}>Find your exam <ArrowRight size={15} aria-hidden /></Link>}
+        {href && <small aria-live="polite">{chapter
+          ? <><strong lang="en">{chapter}</strong> · {t("Free previews may include other chapters.", "L’aperçu gratuit peut inclure d’autres chapitres.")}</>
+          : inventory.isLoading ? t("Checking chapters…", "Vérification des chapitres…") : t("General practice for this course", "Exercices généraux de ce cours")}</small>}
+      </div>
+    </div>
+  </section>;
 }
