@@ -102,16 +102,23 @@ describe("bounded company positioning alignment", () => {
     expect(landing).not.toMatch(/paying customers|paid customers|paying municipalities/i);
   });
 
-  it("preserves the About live changelog refresh and historical context", () => {
+  it("introduces the founder and review process before linking to updates", () => {
     expect(about).toContain(aboutMeta.description);
-    expect(about).toContain("staleTime: 0");
-    expect(about).toContain('refetchOnMount: "always"');
-    expect(about).toContain("refetchOnWindowFocus: true");
-    expect(about).toContain("latestChangelogTimestamp(changelogQuery.data ?? [])");
-    expect(about).toContain("entries={changelogQuery.data}");
-    expect(about).toContain('{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}');
-    expect(about).toContain("Older entries may describe retired products or prices");
-    expect(about).toContain("identified a clear gap in Canada's water sector");
+    expect(about).toContain("Ay Bello");
+    expect(about).toContain("How we check our questions");
+    expect(about).toContain('href="/changelog"');
+    expect(about).not.toContain("trpc.changelog");
+  });
+
+  it("preserves live changelog refresh and historical context on the dedicated page", () => {
+    const updates = readFileSync("client/src/pages/Changelog.tsx", "utf8");
+    expect(updates).toContain("staleTime: 0");
+    expect(updates).toContain('refetchOnMount: "always"');
+    expect(updates).toContain("refetchOnWindowFocus: true");
+    expect(updates).toContain("latestChangelogTimestamp(changelogQuery.data ?? [])");
+    expect(updates).toContain("entries={changelogQuery.data}");
+    expect(updates).toContain('{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}');
+    expect(updates).toContain("Older entries may describe retired products or prices");
   });
 
   it("keeps the fallback shell, private noindex and quiet app-loader behavior unchanged", () => {

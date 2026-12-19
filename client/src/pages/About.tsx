@@ -1,84 +1,102 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight,
-  Droplets, GraduationCap, Mail, Users, Wrench,
+  ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, Calculator, Flag,
+  Droplets, GraduationCap, History, Mail, Users, Wrench,
 } from "lucide-react";
 import LandingNav from "@/components/LandingNav";
 import SiteFooter from "@/components/SiteFooter";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
-import { trpc } from "@/lib/trpc";
-import { formatChangelogTimestamp, latestChangelogTimestamp } from "@shared/changelog";
-import type { ChangelogEntry } from "../../../drizzle/schema";
+import ClarifierExample from "@/components/about/ClarifierExample";
 import "@/styles/About.css";
 
-function ClarifierExample() {
+function OverflowExample() {
   const t = useT();
-  const [selected, setSelected] = useState(0);
-  const parts = [
-    {
-      name: t("Centre feedwell", "Puits d’alimentation central"),
-      text: t("Water enters at the centre. The feedwell slows the flow and spreads it evenly so particles can settle.",
-        "L’eau entre au centre. Le puits ralentit et répartit le débit pour limiter les turbulences qui gênent la décantation."),
-      left: "49%", top: "40%",
-    },
-    {
-      name: t("Settling zone", "Zone de décantation"),
-      text: t("As water moves slowly outwards, heavier particles sink to the bottom under gravity.",
-        "À mesure que l’eau se déplace vers le bord, les particules plus lourdes tombent au fond sous l’effet de la gravité."),
-      left: "26%", top: "62%",
-    },
-    {
-      name: t("Sludge scrapers", "Racleurs de boues"),
-      text: t("Rotating arms move settled solids towards the centre of the tank floor, where operators can remove the sludge.",
-        "Les bras rotatifs ramènent les matières décantées vers le centre du fond du bassin, où les boues sont évacuées."),
-      left: "64%", top: "78%",
-    },
-    {
-      name: t("Overflow weir", "Déversoir périphérique"),
-      text: t("Clarified water flows over the toothed edge into a channel that carries it to the next treatment stage.",
-        "L’eau clarifiée passe par-dessus le rebord dentelé et rejoint une goulotte qui l’achemine vers la prochaine étape du traitement."),
-      left: "85%", top: "24%",
-    },
-  ];
-  const part = parts[selected];
-
+  const [flow, setFlow] = useState(6280);
+  const number = (n: number, digits: number) => n.toLocaleString(t("en-CA", "fr-CA"), {
+    minimumFractionDigits: digits, maximumFractionDigits: digits,
+  });
+  const area = Math.PI * 10 ** 2;
+  const unit = t("m³/day", "m³/j");
+  const rateUnit = t("m³/(m²·day)", "m³/(m²·j)");
   return (
-    <figure className="about-example" aria-labelledby="clarifier-label">
-      <div className="about-figure-header">
-        <h3 id="clarifier-label">{t("Inside a clarifier", "Dans un décanteur")}</h3>
-        <span>{t("Select a number", "Choisissez un numéro")}</span>
-      </div>
-      <div className="about-figure-image" role="group" aria-labelledby="clarifier-label">
-        <img src="/images/about-clarifier.webp" width="1672" height="941"
-          alt={t("Cutaway of a circular clarifier showing a central inlet, settled solids below the water and an outlet at the rim.",
-            "Coupe d’un décanteur circulaire avec une entrée centrale, des boues au fond et une sortie en périphérie.")} />
-        {parts.map(({ left, top, name }, index) => (
-          <button key={index} style={{ left, top }} type="button" aria-pressed={index === selected}
-            aria-label={`${index + 1}. ${name}`} onClick={() => setSelected(index)}>
-            <span>{index + 1}</span>
-          </button>
-        ))}
-      </div>
-      <figcaption>
-        <div aria-live="polite" aria-atomic="true">
-          <strong>{selected + 1}. {part.name}</strong>
-          <p>{part.text}</p>
+    <div className="about-worked">
+      <p className="about-label">{t("Worked example", "Exemple de calcul")}</p>
+      <h3>{t("Surface overflow rate", "Charge hydraulique superficielle")}</h3>
+      <div className="about-sketch">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <circle cx="70" cy="70" r="65" fill="none" stroke="#88bbdc" />
+          <circle cx="70" cy="70" r="59" fill="#36beeb26" stroke="#84dcff" strokeWidth="2" />
+          <circle cx="70" cy="70" r="54" fill="none" stroke="#62cde5" strokeDasharray="1 3" />
+          <path d="M27 32L66 66M33 26L72 60M33 26L35 39L46 37L47 50L58 49L59 60" stroke="#8cd8ea" fill="none" />
+          <circle cx="70" cy="70" r="11" fill="#164568" stroke="#93eafa" strokeWidth="2" />
+          <path d="M11 70H129M17 66L11 70L17 74M123 66L129 70L123 74" fill="none" stroke="#fff" strokeWidth="1.6" />
+          <text x="70" y="98" fill="#fff" fontSize="14" textAnchor="middle">20 m</text>
+        </svg>
+        <div>
+          <p>{t("A tank 20 m across has a radius of 10 m.", "Un décanteur de 20 m de diamètre a un rayon de 10 m.")}</p>
+          <strong>π × (10 m)² ≈ 314 m²</strong>
         </div>
-        <div className="about-arrows">
-          <button type="button" aria-label={t("Previous part", "Élément précédent")}
-            onClick={() => setSelected((selected + parts.length - 1) % parts.length)}>
-            <ChevronLeft aria-hidden="true" />
-          </button>
-          <button type="button" aria-label={t("Next part", "Élément suivant")}
-            onClick={() => setSelected((selected + 1) % parts.length)}>
-            <ChevronRight aria-hidden="true" />
-          </button>
+      </div>
+      <label htmlFor="about-flow">
+        {t("Daily flow", "Débit journalier")}
+        <strong>{number(flow, 0)} {unit}</strong>
+      </label>
+      <input type="range" id="about-flow" min="3140" max="12560" step="314"
+        value={flow} aria-valuetext={number(flow, 0) + " " + unit}
+        onChange={event => setFlow(event.currentTarget.valueAsNumber)} />
+      <div className="about-result">
+        <p>{t("Flow ÷ surface area", "Débit ÷ superficie")}</p>
+        <output htmlFor="about-flow">{number(flow / area, 1)} <span>{rateUnit}</span></output>
+      </div>
+      <p>{t("Move the slider to see how a higher flow increases the load on the same tank.",
+        "Déplacez le curseur pour voir comment une hausse du débit augmente la charge du même bassin.")}</p>
+    </div>
+  );
+}
+
+function AcademicQuality() {
+  const t = useT();
+  return (
+    <section className="about-quality" aria-labelledby="quality-title">
+      <div className="about-wrap about-split">
+        <div>
+          <p className="about-label">{t("Academic quality", "Qualité pédagogique")}</p>
+          <h2 id="quality-title">{t("How we check our questions", "Comment nous vérifions nos questions")}</h2>
+          <div className="about-standard">
+            <BookOpenCheck aria-hidden="true" />
+            <div>
+              <h3>{t("Start with the exam outline", "Consulter le plan d’examen")}</h3>
+              <p>{t("We use published topic lists to write practice questions. For example, ", "Nous rédigeons les exercices à partir des sujets publiés. Par exemple, ")}
+                <a href="https://owwco.ca/preparing-for-your-exam/" target="_blank" rel="noopener noreferrer">
+                  {t("Ontario’s exam guide", "le guide d’examen de l’Ontario")}
+                </a>
+                {t(" points operators to the criteria for their certification level.", " oriente les opérateurs vers les critères de leur niveau de certification.")}
+              </p>
+            </div>
+          </div>
+          <div className="about-standard">
+            <Calculator aria-hidden="true" />
+            <div>
+              <h3>{t("Work through the numbers", "Refaire les calculs")}</h3>
+              <p>{t("We recalculate answers and check the units. In the clarifier example, using the diameter instead of the radius would make the surface area four times too large.",
+                "Nous refaisons les calculs et vérifions les unités. Dans l’exemple du décanteur, remplacer le rayon par le diamètre donnerait une superficie quatre fois trop grande.")}</p>
+            </div>
+          </div>
+          <div className="about-standard">
+            <Flag aria-hidden="true" />
+            <div>
+              <h3>{t("Review reported errors", "Examiner les erreurs signalées")}</h3>
+              <p>{t("See something that doesn’t add up? After answering, use the flag on the question to tell us. We check the report and correct the question or explanation when needed.",
+                "Un résultat vous semble étrange? Après avoir répondu, utilisez le drapeau pour nous le signaler. Nous examinons le signalement et corrigeons la question ou l’explication au besoin.")}</p>
+            </div>
+          </div>
         </div>
-      </figcaption>
-    </figure>
+        <OverflowExample />
+      </div>
+    </section>
   );
 }
 
@@ -133,11 +151,11 @@ function LearningPaths() {
       <div className="about-wrap">
         <div className="about-paths-heading">
           <div>
-            <p className="about-label">{t("Who we serve", "À qui s’adressent nos cours")}</p>
-            <h2 id="about-paths-title">{t("What you can study", "Nos formations")}</h2>
+            <p className="about-label">{t("Our future", "Notre avenir")}</p>
+            <h2 id="about-paths-title">{t("From water to the skilled trades", "De l’eau aux métiers spécialisés")}</h2>
           </div>
-          <p>{t("Echelon is an independent study provider. Check with your certifying authority for current exam and licensing requirements.",
-            "Echelon offre une préparation indépendante aux examens. Vérifiez les exigences en vigueur auprès de votre organisme de certification.")}</p>
+          <p>{t("Water is where we started. We’re bringing the same practical approach to electricians and machinists in Ontario, with more trades in mind.",
+            "Nous avons fait nos débuts dans le secteur de l’eau. Nous appliquons la même approche pratique à l’électricité et à l’usinage en Ontario, et comptons l’étendre à d’autres métiers.")}</p>
         </div>
         <div className="about-audiences">
           {paths.map(({ icon: Icon, title, description, links }) => (
@@ -155,83 +173,9 @@ function LearningPaths() {
             </article>
           ))}
         </div>
+        <p className="about-independent">{t("Echelon provides independent exam preparation. Confirm licensing requirements with your certifying authority.",
+          "Echelon offre une préparation indépendante aux examens. Vérifiez les exigences en vigueur auprès de votre organisme de certification.")}</p>
       </div>
-    </section>
-  );
-}
-
-function ChangelogList({ entries, isLoading, error, onRetry }: {
-  entries: ChangelogEntry[] | undefined;
-  isLoading: boolean;
-  error: { message: string } | null;
-  onRetry: () => void;
-}) {
-  const t = useT();
-  const [expanded, setExpanded] = useState(false);
-  const initialCount = 3;
-  if (isLoading) return <p role="status">{t("Loading updates…", "Chargement des nouveautés…")}</p>;
-  if (error && !entries?.length) return (
-    <p role="status">
-      {t("We couldn’t load the latest updates.", "Impossible de charger les nouveautés.")}{" "}
-      <button type="button" className="about-link" onClick={onRetry}>{t("Try again", "Réessayer")}</button>
-    </p>
-  );
-  if (!entries?.length) return <p>{t("No updates have been published yet.", "Aucune nouveauté publiée pour le moment.")}</p>;
-  const renderEntry = (item: ChangelogEntry) => (
-    <details key={item.id} lang="en">
-      <summary>
-        <span className="about-date">{item.date}</span>
-        <strong>{item.title}</strong>
-        {item.badge && <span className="about-badge">{item.badge}</span>}
-        <ChevronDown aria-hidden="true" />
-      </summary>
-      <p>{item.body}</p>
-    </details>
-  );
-  return (
-    <>
-      {error && <p role="status">{t("Showing saved updates. Refresh failed.", "Échec de l’actualisation. Les nouveautés enregistrées restent visibles.")}</p>}
-      <div>{entries.slice(0, initialCount).map(renderEntry)}</div>
-      {entries.length > initialCount && (
-        <>
-          <button type="button" className="about-link about-expand" aria-expanded={expanded}
-            aria-controls="about-releases" onClick={() => setExpanded(!expanded)}>
-            {expanded ? t("Show fewer updates", "Réduire la liste") : t(`View all ${entries.length} updates`, `Voir les ${entries.length} nouveautés`)}
-            <ChevronDown aria-hidden="true" />
-          </button>
-          <div id="about-releases" hidden={!expanded}>
-            {expanded && entries.slice(initialCount).map(renderEntry)}
-          </div>
-        </>
-      )}
-    </>
-  );
-}
-
-function PlatformUpdates() {
-  const t = useT();
-  const changelogQuery = trpc.changelog.list.useQuery(undefined, {
-    staleTime: 0,
-    refetchOnMount: "always",
-    refetchOnWindowFocus: true,
-  });
-  const lastUpdate = latestChangelogTimestamp(changelogQuery.data ?? []);
-  const changelogUpdatedAt = lastUpdate && t(
-    formatChangelogTimestamp(lastUpdate),
-    lastUpdate.toLocaleDateString("fr-CA", { dateStyle: "medium" }),
-  );
-  return (
-    <section className="about-wrap about-updates" aria-labelledby="about-updates-title">
-      <div className="about-update-heading">
-        <h2 id="about-updates-title">{t("Platform updates", "Nouveautés de la plateforme")}</h2>
-        {changelogUpdatedAt && <span>{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}</span>}
-      </div>
-      <p>
-        {t("Older entries may describe retired products or prices.", "Les annonces sont en anglais. Certains produits ou tarifs ont pu changer.")}{" "}
-        <Link href="/pricing">{t("See current pricing and terms", "Voir les tarifs et conditions en vigueur")}</Link>
-      </p>
-      <ChangelogList entries={changelogQuery.data} isLoading={changelogQuery.isLoading}
-        error={changelogQuery.error} onRetry={() => void changelogQuery.refetch()} />
     </section>
   );
 }
@@ -240,8 +184,8 @@ export default function About() {
   const t = useT();
   usePageMeta({
     title: t("About — Echelon Institute", "À propos — Echelon Institute"),
-    description: t("Echelon Institute provides AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses, supported US preparation and free Ontario 309A practice and mock exams.",
-      "Découvrez Echelon Institute, un fournisseur canadien indépendant de préparation aux examens en eau potable, en eaux usées et dans les métiers spécialisés."),
+    description: t("Meet Echelon Institute founder Ay Bello, MEng, and see how we build and review exam preparation for water and wastewater operators and skilled trades.",
+      "Faites connaissance avec Ay Bello, fondateur d’Echelon Institute, et découvrez comment nous préparons et révisons nos cours pour les opérateurs et les gens de métier."),
     path: "/about",
   });
   const { isAuthenticated } = useAuth({ lazy: true });
@@ -249,12 +193,12 @@ export default function About() {
   return (
     <>
       <LandingNav isAuthenticated={isAuthenticated} currentPath="/about" />
-      <main className="about-page">
+      <article className="about-page" aria-labelledby="about-title">
         <header className="about-banner">
           <img src="/images/about-operator.webp" fetchPriority="high" alt="" width="1942" height="809" />
           <div className="about-wrap">
             <p className="about-label">{t("About Echelon Institute", "À propos d’Echelon Institute")}</p>
-            <h1>{t("Built for the people", "Pour les gens")}{" "}<br />{t("behind clean water.", "qui veillent sur l’eau.")}</h1>
+            <h1 id="about-title">{t("Built for the people", "Pour les gens")}{" "}<br />{t("behind clean water.", "qui veillent sur l’eau.")}</h1>
             <p>{t("We help water and wastewater operators in Canada and the United States prepare for certification and practise the skills they use on shift.",
               "Nous aidons les opérateurs en eau potable et en eaux usées du Canada et des États-Unis à préparer leurs examens et à exercer les compétences du métier.")}</p>
             <div className="about-actions">
@@ -267,24 +211,34 @@ export default function About() {
         </header>
 
         <section id="our-story" className="about-wrap about-story about-split" aria-labelledby="about-story-title">
-          <div>
-            <p className="about-label">{t("Our story", "Notre histoire")}</p>
-            <h2 id="about-story-title">{t("From the study guide to the plant floor", "Du guide d’étude à l’usine")}</h2>
-            <p>{t("In 2025, ", "En 2025, ")}<strong>Ay Bello</strong>{t(" identified a clear gap in Canada's water sector. Operators studying for their exams had few ways to see what happens inside the equipment they work with.",
-              " a constaté une lacune dans la formation des opérateurs au Canada. En préparant leurs examens, ils avaient peu d’occasions de voir ce qui se passe à l’intérieur des équipements qu’ils utilisent.")}</p>
-            <p>{t("Ay founded Echelon Institute to help operators learn by exploring that equipment. An environmental engineer-in-training (EIT), he holds a Master of Engineering in Engineering Management from the University of Ottawa.",
-              "Ay a fondé Echelon Institute pour permettre aux opérateurs d’explorer ces équipements. Ingénieur stagiaire en environnement (EIT), il est titulaire d’une maîtrise en génie (gestion de l’ingénierie) de l’Université d’Ottawa.")}</p>
-            <p>{t("We launched in Ontario in 2026 with practice questions for operators-in-training. Today, you can trace the flow through a clarifier, try an exam question and ask the AI tutor to walk you through a calculation.",
-              "En 2026, nous avons lancé nos premiers exercices pour les opérateurs en formation de l’Ontario. Aujourd’hui, vous pouvez suivre le trajet de l’eau dans un décanteur, répondre à une question d’examen et demander au tuteur IA de détailler un calcul.")}</p>
+          <div className="about-opening">
+            <p className="about-label">{t("A note from our founder", "Un mot du fondateur")}</p>
+            <h2 id="about-story-title">{t("What happens below the surface?", "Que se passe-t-il sous la surface?")}</h2>
+            <p>{t("Stand on a clarifier walkway and you can see water spilling over the rim. How do you learn what the scrapers are doing several metres below your feet?",
+              "Du haut de la passerelle d’un décanteur, on voit l’eau franchir le déversoir. Mais comment comprendre ce que font les racleurs à plusieurs mètres sous nos pieds?")}</p>
+          </div>
+          <div className="about-illustration">
+            <ClarifierExample />
             <Link href="/equipment-lab#clarifier" className="about-link">
               {t("Explore the Equipment Lab", "Explorer le labo en anglais")}<ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <ClarifierExample />
+          <div className="about-letter">
+            <p>{t("I started Echelon in 2025 so operators studying for their exams could look inside the equipment they were reading about.",
+              "En 2025, j’ai fondé Echelon pour permettre aux opérateurs qui préparent leurs examens de voir l’intérieur des équipements qu’ils utilisent.")}</p>
+            <p>{t("We launched in Ontario in 2026 with practice questions for operators-in-training. Today, you can turn this model, follow the water and see where the solids go. If you spot solids in the outflow on your next shift, I want you to know where to look and what to check.",
+              "En 2026, nous avons lancé nos premiers exercices pour les opérateurs en formation de l’Ontario. Aujourd’hui, vous pouvez faire pivoter ce modèle, suivre l’eau et voir où vont les matières solides. Si vous voyez des matières solides dans l’effluent lors de votre prochain quart, je veux que vous sachiez où regarder et quoi vérifier.")}</p>
+            <div className="about-signature">
+              <strong>Ay Bello</strong>
+              <span>{t("Founder, Echelon Institute", "Fondateur, Echelon Institute")}</span>
+              <p>{t("Environmental engineer-in-training (EIT) with a Master of Engineering in Engineering Management from the University of Ottawa.",
+                "Ingénieur stagiaire en environnement (EIT), titulaire d’une maîtrise en génie (gestion de l’ingénierie) de l’Université d’Ottawa.")}</p>
+            </div>
+          </div>
         </section>
 
+        <AcademicQuality />
         <LearningPaths />
-        <PlatformUpdates />
 
         <section className="about-invite" aria-labelledby="about-invite-title">
           <div className="about-wrap">
@@ -299,12 +253,13 @@ export default function About() {
           </div>
         </section>
         <div className="about-wrap about-contact">
+          <Link href="/changelog"><History aria-hidden="true" />{t("Platform updates", "Nouveautés de la plateforme")}</Link>
           <a href="mailto:abello@echeloninstitute.ca"><Mail aria-hidden="true" />abello@echeloninstitute.ca</a>
           <a href="https://g.page/r/CWsjBbkUlS8rEBM/review" target="_blank" rel="noopener noreferrer">
             {t("Leave a Google review", "Laisser un avis sur Google")}<ArrowUpRight aria-hidden="true" />
           </a>
         </div>
-      </main>
+      </article>
       <SiteFooter />
     </>
   );

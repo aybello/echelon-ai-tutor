@@ -2,7 +2,7 @@ import * as THREE from "three";
 
 // Two scrolling scales of intersecting wave normals. Using one tile keeps
 // surface lighting inexpensive even in the close-up views on mobile.
-function waveMap() {
+export function waveMap() {
   const size = 192;
   const bytes = new Uint8Array(size * size * 4);
   const waves = [

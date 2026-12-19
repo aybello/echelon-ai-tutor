@@ -89,29 +89,50 @@
 .about-banner .about-primary:hover { color: var(--about-ink); background: #eaf4ff; }
 .about-banner :focus-visible { outline-color: #fff; }
 
-.about-split { display: grid; grid-template-columns: 45% minmax(0, 1fr); gap: 8%; }
-.about-story, .about-paths, .about-updates { padding-block: clamp(56px, 5.5vw, 84px); }
-.about-story { align-items: center; scroll-margin-top: 68px; }
-.about-story .about-link { margin-top: 15px; }
-
+.about-split { display: grid; grid-template-columns: 42% minmax(0, 1fr); column-gap: 6%; }
+.about-story, .about-quality, .about-paths { padding-block: clamp(58px, 6vw, 92px); }
+.about-story { scroll-margin-top: 68px; grid-template-rows: auto auto; row-gap: 16px; }
+.about-opening { align-self: end; }
+.about-letter { align-self: start; }
+.about-illustration { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+.about-illustration .about-link { margin-top: 12px; font-size: 17px; }
+.about-signature { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--about-line); }
+.about-signature strong { font: italic 32px/1.2 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
+.about-signature span { display: block; font-size: 16px; font-weight: 650; color: var(--about-accent); }
+.about-signature p { font-size: 15px; margin-top: 6px; line-height: 1.45; }
 .about-example {
-  border: 1px solid #d2e0ef;
+  border: 1px solid #cddfee;
   border-radius: 18px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 12px 32px #1d456411;
+  background: linear-gradient(160deg, #f4faff, #e0eff9);
+  box-shadow: 0 14px 34px #173e660e;
 }
-.about-figure-header {
+.about-figure-header, .about-part {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 5px 16px;
+  gap: 6px;
   align-items: center;
-  padding: 18px 23px;
 }
-.about-figure-header span { font-size: 15px; }
-.about-figure-image { position: relative; background: #e1f3ff; }
-.about-figure-image img { width: 100%; height: auto; display: block; }
+.about-figure-header { padding: 13px 20px 0 24px; min-height: 57px; }
+.about-figure-image { position: relative; aspect-ratio: 8 / 5; isolation: isolate; }
+.about-figure-image::before {
+  content: "";
+  position: absolute;
+  inset: 42% 1% -2%;
+  background: radial-gradient(ellipse, #23445c73 39%, #22466148 55%, transparent 69%);
+  z-index: -1;
+}
+.about-figure-image img, .about-figure-image canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.about-figure-image img { pointer-events: none; }
+.about-figure-image canvas { touch-action: pan-y pinch-zoom; cursor: grab; }
+.about-figure-image canvas[aria-hidden=true] { pointer-events: none; }
+.about-figure-image canvas:active { cursor: grabbing; }
+.about-figure-image canvas:focus-visible { outline-offset: -4px; }
 .about-figure-image button {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -140,28 +161,69 @@
   box-shadow: 0 0 0 6px #ffffff75, 0 2px 8px #071a3959;
 }
 .about-figure-image button:hover span { border-color: #a6d0ff; }
-.about-example figcaption {
+.about-hint {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 18px 22px;
-  gap: 18px;
-  min-height: 132px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px 17px;
+  font-size: 15px;
+  line-height: 1.3;
 }
-.about-example figcaption p, .about-audiences p { font-size: 17px; line-height: 1.45; margin-top: 4px; }
-.about-arrows { display: flex; gap: 8px; }
-.about-arrows button {
-  border-radius: 50%;
-  border: 1px solid #c9d9ec;
+.about-example figcaption {
+  padding: 14px 24px 22px;
   background: white;
+  border-top: 1px solid var(--about-line);
+}
+.about-part strong { font: 800 19px/1.26 Manrope, sans-serif; letter-spacing: -.03em; }
+.about-example figcaption p, .about-audiences p, .about-standard p { font-size: 17px; line-height: 1.45; margin-top: 6px; }
+.about-example figcaption p { min-height: 3em; }
+.about-buttons { display: flex; gap: 6px; }
+.about-buttons button {
+  border-radius: 50%;
+  border: 1px solid #ccdeee;
+  background: #ffffffdc;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
 }
-.about-arrows button:hover { background: #edf5ff; border-color: var(--about-accent); }
-
-.about-paths { background: #f2f7fd; border-block: 1px solid var(--about-line); }
+.about-buttons button:hover { background: #edf5ff; border-color: var(--about-accent); }
+.about-quality { background: #f2f7fc; border-block: 1px solid var(--about-line); }
+.about-quality .about-split { grid-template-columns: 46% 1fr; column-gap: 8%; align-items: center; }
+.about-quality .about-split > div:first-child { grid-area: 1 / 2; }
+.about-standard { display: flex; gap: 16px; margin-top: 28px; }
+.about-standard > svg { width: 24px; height: 24px; color: var(--about-accent); stroke-width: 1.8; }
+.about-standard a { text-decoration: underline; text-underline-offset: 3px; }
+.about-worked {
+  padding: clamp(24px, 3vw, 40px);
+  color: #e3f0ff;
+  font-size: 17px;
+  line-height: 1.48;
+  background: radial-gradient(ellipse at top left, #164870, transparent 72%), #082544;
+  border-radius: 18px;
+  box-shadow: 0 14px 28px #0e385424;
+}
+.about-worked .about-label { color: #8bdef3; margin-bottom: 10px; }
+.about-worked h3 { color: white; font-size: clamp(23px, 2.2vw, 31px); }
+.about-worked strong { color: white; font: 550 17px/1.5 "IBM Plex Mono", monospace; }
+.about-sketch { display: flex; align-items: center; gap: 7%; margin-block: 25px; }
+.about-sketch svg { width: 31%; height: auto; }
+.about-sketch strong { display: block; margin-top: 8px; }
+.about-worked label, .about-result {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+.about-worked input { display: block; height: 44px; width: 100%; cursor: pointer; accent-color: #74e7f8; }
+.about-worked input:focus-visible { outline-color: #a0eeff; }
+.about-result { margin: 8px 0; border-top: 1px solid #94cdea59; padding-top: 14px; }
+.about-result output { color: #83edff; font: 600 29px/1.45 "IBM Plex Mono", monospace; }
+.about-result output span { font: 500 17px/1.3 "Source Sans 3", sans-serif; }
+.about-worked > p:last-child { color: #cde0f2; font-size: 16px; }
+.about-independent { margin-top: 24px; font-size: 16px; }
 .about-paths-heading, .about-audiences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 6%; }
 .about-paths-heading { margin-bottom: 36px; align-items: end; }
 .about-audiences article { display: flex; gap: 20px; padding-top: 26px; border-top: 1px solid #cedeee; }
@@ -171,37 +233,14 @@
 .about-links a { font-size: 16px; gap: 5px; }
 .about-links svg { width: 15px; }
 
-.about-update-heading, .about-invite .about-wrap, .about-contact {
+.about-invite .about-wrap, .about-contact {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 36px;
 }
-.about-update-heading span { font-size: 15px; }
-.about-updates > p { margin: 12px 0 26px; font-size: 17px; }
-.about-updates details { border-top: 1px solid var(--about-line); }
-.about-updates details:last-child { border-bottom: 1px solid var(--about-line); }
-.about-updates summary {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 160px 1fr auto 22px;
-  align-items: center;
-  gap: 20px;
-  padding: 21px 0;
-  line-height: 1.4;
-}
-.about-updates summary::-webkit-details-marker { display: none; }
-.about-updates summary:hover strong, .about-updates summary svg { color: var(--about-accent); }
-.about-updates summary svg { grid-column: -2; }
-.about-updates details p { padding: 0 44px 24px 180px; max-width: 970px; font-size: 17px; }
-.about-updates :is(summary, details p) { overflow-wrap: anywhere; }
-.about-date { font-size: 16px; }
-.about-badge { font-size: 14px; padding: 4px 10px; border-radius: 6px; background: #edf5ff; color: #174f9c; font-weight: 650; }
-.about-expand { margin-top: 15px; font-size: 17px; }
-.about-expand[aria-expanded=true] { margin-bottom: 15px; }
-.about-updates details[open] svg, .about-expand[aria-expanded=true] svg { transform: rotate(180deg); }
-.about-invite { padding-block: 50px; background: #e8f2ff; }
+.about-invite { padding-block: 50px; background: #e9f3ff; }
 .about-invite .about-wrap > div { flex: 1 1 440px; max-width: 635px; }
 .about-invite h2 { font-size: clamp(27px, 2.45vw, 36px); }
 .about-invite h2 + p { margin-top: 8px; }
@@ -211,23 +250,22 @@
   .about-split { gap: 5%; }
   .about-page { font-size: 17px; }
   .about-figure-header { padding: 16px 18px; }
-  .about-example figcaption { display: grid; gap: 10px; padding: 13px 18px 16px; }
-  .about-arrows { justify-content: flex-end; }
-  .about-updates summary { grid-template-columns: 145px 1fr auto 20px; gap: 12px; }
-  .about-updates details p { padding-left: 157px; }
+  .about-quality .about-split { column-gap: 5%; }
+  .about-figure-header { padding-bottom: 0; }
+  .about-example figcaption { padding: 14px 18px 18px; }
+  .about-worked strong { font-size: 16px; }
 }
 @media (max-width: 900px) {
-  .about-story, .about-audiences, .about-paths-heading { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .about-story, .about-audiences, .about-paths-heading, .about-quality .about-split { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .about-paths-heading { gap: 14px; margin-bottom: 26px; }
   .about-wrap { width: min(680px, 90%); }
   .about-banner .about-wrap { padding-block: 52px; width: 90%; }
   .about-banner h1 + p { font-size: 18px; max-width: 57%; }
   .about-page .about-banner h1 { font-size: clamp(36px, 5.3vw, 45px); }
   .about-banner img { object-position: 69% 22%; }
-  .about-example figcaption { display: flex; min-height: 120px; }
-  .about-badge { display: none; }
-  .about-updates summary { grid-template-columns: 140px 1fr 20px; }
-  .about-updates details p { padding-left: 152px; }
+  .about-illustration, .about-quality .about-split > div:first-child { grid-area: auto; }
+  .about-quality .about-split { row-gap: 32px; }
+  .about-illustration .about-link { margin-top: 6px; }
   .about-invite .about-wrap { gap: 20px; }
 }
 @media (max-width: 670px) {
@@ -242,28 +280,37 @@
   .about-actions { flex-wrap: wrap; gap: 8px 19px; margin-top: 22px; }
   .about-actions a, .about-page .about-primary { font-size: 16px; gap: 7px; }
   .about-page .about-primary { padding: 12px 15px; min-height: 47px; }
-  .about-story, .about-paths, .about-updates, .about-invite { padding-block: 40px; }
+  .about-story, .about-paths, .about-quality, .about-invite { padding-block: 40px; }
   .about-page h2 { font-size: 29px; }
   .about-page h3 { font-size: 19px; }
   .about-story { gap: 18px; }
-  .about-figure-header { padding: 14px 16px; gap: 4px 8px; }
-  .about-figure-header span { font-size: 14px; }
-  .about-example figcaption { display: grid; gap: 8px; padding-inline: 16px; }
+  .about-figure-header { padding: 10px 12px 0 16px; }
+  .about-figure-header h3 { font-size: 17px; }
+  .about-hint { font-size: 14px; gap: 5px; padding: 6px 5px 14px; }
+  .about-part strong { font-size: 17px; }
+  .about-example figcaption { padding: 10px 16px 16px; }
+  .about-example figcaption p { min-height: 4.35em; }
+  .about-standard { gap: 12px; margin-top: 23px; }
+  .about-sketch { margin-block: 20px; gap: 5%; }
+  .about-worked { padding: 22px 18px; font-size: 16px; }
+  .about-worked strong { font-size: 15px; }
+  .about-worked input { margin-block: 2px; }
   .about-figure-image button span { height: 28px; width: 28px; font-size: 14px; }
   .about-audiences { gap: 12px; }
   .about-audiences article { gap: 12px; padding-top: 21px; }
   .about-audiences article > svg { width: 22px; height: 22px; }
-  .about-audiences p, .about-example figcaption p, .about-updates details p { font-size: 16px; }
+  .about-audiences p, .about-example figcaption p, .about-standard p { font-size: 16px; }
   .about-links { column-gap: 15px; }
-  .about-updates summary { grid-template-columns: minmax(0, 1fr) 20px; gap: 4px 12px; padding: 16px 0; }
-  .about-updates summary strong { grid-area: 2 / 1; }
-  .about-updates summary svg { grid-row: 1 / 3; }
-  .about-date { font-size: 15px; }
-  .about-updates details p { padding: 0 10px 18px 0; }
   .about-contact { gap: 0 18px; padding-block: 14px; }
 }
+@media (max-width: 370px) {
+  .about-hint svg { display: none; }
+  .about-hint { font-size: 13px; }
+  .about-sketch { display: grid; gap: 12px; }
+  .about-sketch svg { width: 100px; justify-self: center; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .about-figure-image button span, .about-primary, .about-arrows button {
+  .about-figure-image button span, .about-primary, .about-buttons button {
     transition: background-color .18s, box-shadow .18s, border-color .18s;
   }
 }
