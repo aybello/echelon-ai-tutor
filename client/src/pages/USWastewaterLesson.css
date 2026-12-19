@@ -28,3 +28,8 @@
   .ww-guide { grid-template-columns: minmax(0, 1fr); }
   .us-page .us-ww-lesson > header .us-actions { gap: 6px 16px; }
 }
+
+.ww-local { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; margin-bottom: 20px; }
+.us-page .us-ww-lesson .ww-local article { border-top: 3px solid var(--ww-teal); }
+.us-page .us-ww-lesson .ww-local h2 { font-size: 1.2rem; color: var(--ww-ink); }
+.us-page .us-ww-lesson .ww-local p { color: var(--us-muted); }

@@ -4,12 +4,12 @@ import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 
 let browser: Browser;
-let script: string;
+const scripts = new Map<string, string>();
 let css: string;
 
 beforeAll(async () => {
   const result = await build({
-    absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
+    absWorkingDir: process.cwd(), bundle: true, write: false, format: "esm", jsx: "automatic", splitting: true, outdir: "/us-alignment-fixture",
     define: { "process.env.NODE_ENV": '"production"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
@@ -36,21 +36,32 @@ beforeAll(async () => {
         })})});` }));
     } }],
   });
-  script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
+  // Keep the real pump scene lazy, as in the app. Inlining Three.js in every
+  // document turned a simple link navigation into a multi-megabyte HTML parse.
+  for (const file of result.outputFiles) {
+    if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
+  }
   css = readFileSync("client/src/index.css", "utf8") + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
 async function fixture(path: string, width: number, check: (page: Page) => Promise<void>, host = "us-alignment.echelon.test") {
-  const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
+  // Navigation and keyboard checks should not compete with a continuous
+  // software 3D render. HomepagePump.browser.test.ts covers active rotation.
+  const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block", reducedMotion: "reduce" });
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
-  await context.route("**/*", route => route.request().resourceType() === "document"
-    ? route.fulfill({ contentType: "text/html", body: `<html><head><script id="initial-page-schema" type="application/ld+json">{"@type":"WebPage","name":"Initial document"}</script><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>${script}</script></body></html>` })
-    : route.abort());
+  await context.route("**/*", route => {
+    const request = route.request();
+    const script = scripts.get(new URL(request.url()).pathname);
+    if (script && request.resourceType() === "script") return route.fulfill({ contentType: "text/javascript", body: script });
+    return request.resourceType() === "document"
+    ? route.fulfill({ contentType: "text/html", body: `<html><head><script id="initial-page-schema" type="application/ld+json">{"@type":"WebPage","name":"Initial document"}</script><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script type="module" src="/stdin.js"></script></body></html>` })
+    : route.abort();
+  });
   try {
     await page.goto(`https://${host}${path}`);
     await page.locator(".us-page").waitFor();
@@ -61,6 +72,9 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
 }
 
 it.each([
+  ["SC", "wastewater-treatment", "wpi-class4-wastewater", "Basin inflow", "3 hr"],
+  ["NV", "wastewater-collection", "wpi-class1-water-coll", "Continuing inflow", "300 gpm"],
+  ["GA", "wastewater-treatment", "wpi-class3-wastewater", "Basin inflow", "3 hr"],
   ["AZ", "wastewater-treatment", "wpi-class1-wastewater", "Basin inflow", "3 hr"],
   ["AK", "wastewater-collection", "wpi-class4-water-coll", "Continuing inflow", "300 gpm"],
   ["TX", "wastewater-treatment", "tx-wastewater-treatment-c", "Basin inflow", "3 hr"],
@@ -529,5 +543,30 @@ for (const width of [320, 1280]) it(`keeps free study distinct from course acces
     await page.getByLabel("Certification stream").selectOption("wastewater-treatment");
     expect(await page.locator("[data-study-guide]").count()).toBe(0);
     await page.locator("[data-us-purchase]").first().waitFor();
+  });
+}, 20000);
+
+it.each([390, 1440])("shares the pump, practice and tutor while keeping US inquiries at %ipx", async width => {
+  await fixture("/us?state=GA&stream=wastewater-treatment", width, async page => {
+    const showcase = page.locator(".homepage-showcase");
+    const equipment = showcase.getByRole("tab", { name: "Equipment" });
+    expect(await equipment.getAttribute("aria-selected")).toBe("true");
+    await showcase.getByRole("button", { name: "Next part" }).click();
+    await equipment.press("ArrowRight");
+    await showcase.getByLabel("Your answer (lbs/day)").fill("41.7");
+    await showcase.getByRole("button", { name: "Check answer" }).click();
+    expect(await showcase.getByText(/Correct\. 2\.0/).isVisible()).toBe(true);
+    await showcase.getByRole("tab", { name: "AI Tutor" }).click();
+    await showcase.getByRole("button", { name: "How does this damage the pump?" }).click();
+    expect(await showcase.getByText(/pits on the impeller/).isVisible()).toBe(true);
+    await showcase.getByRole("button", { name: "See the pump" }).click();
+    expect(await equipment.getAttribute("aria-selected")).toBe("true");
+    expect(await page.getByLabel("1. State").inputValue()).toBe("GA");
+    expect(await page.getByRole("link", { name: "Train your team", exact: true }).getAttribute("href")).toBe("/us/teams");
+    expect(await page.locator(".trusted-organizations").count()).toBe(1);
+    await page.locator("#teams summary").click();
+    expect(await page.locator(".homepage-teams-dashboard").isVisible()).toBe(true);
+    expect(await page.locator("#teams").innerText()).not.toMatch(/CA\$|Ontario OIT|Buy now/);
+    expect(await page.locator("#training-examples .training-showcase__more").getAttribute("href")).toBe("/us/teams#training-examples");
   });
 }, 20000);

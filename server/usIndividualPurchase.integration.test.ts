@@ -5,6 +5,7 @@ import type { SQL } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { purchaseEmailOutbox, purchases, questions, stripeEventLog, type InsertPurchase } from "../drizzle/schema";
 import { getFormulaStudyLinks } from "../client/src/lib/courseNavigation";
+import { otpSuccessDestination, purchasedCourseNavigation } from "../client/src/pages/accountAccess";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { buildPricingHref, readPricingSelection } from "../shared/funnelNavigation";
 import { ALL_PRODUCTS, productCurrency, productUnitAmountCents } from "../shared/products";
@@ -47,9 +48,20 @@ const banks = courses.map(p => getCourseByKey(p.key)!.questionBankKey);
 // These expectations are independent of the catalogue. In particular, a WPI
 // Collection pass and its question bank have different canonical keys.
 const sharedWastewater = [14900, 19900, 24900, 29900].flatMap((cents, i) => [
-  { key: `wpi-class${i + 1}-wastewater`, bank: `wpi-class${i + 1}-wastewater`, cents },
-  { key: `wpi-class${i + 1}-water-coll`, bank: `wpi-class${i + 1}-wastewater-coll`, cents },
+  { key: `wpi-class${i + 1}-wastewater`, bank: `wpi-class${i + 1}-wastewater`, cents, level: i + 1, stream: "treatment" as const },
+  { key: `wpi-class${i + 1}-water-coll`, bank: `wpi-class${i + 1}-wastewater-coll`, cents, level: i + 1, stream: "collection" as const },
 ]);
+// WPI class numbers, not state grades. Georgia Biological II, for instance,
+// uses WPI III. A generic pass is still purchasable without a local match.
+const sharedWastewaterCases = [
+  { state: "AZ", treatment: [1, 2, 3, 4], collection: [1, 2, 3, 4] },
+  { state: "AK", treatment: [1, 2, 3, 4], collection: [1, 2, 3, 4] },
+  { state: "NV", treatment: [2, 3, 4], collection: [1, 2, 3, 4] },
+  { state: "SC", treatment: [1, 4], collection: [1, 2, 3, 4] },
+  { state: "GA", treatment: [1, 3, 4], collection: [1] },
+].flatMap(row => sharedWastewater.map(pass => ({
+  ...pass, state: row.state, currency: "cad", matches: row[pass.stream].includes(pass.level),
+})));
 const texasWastewater = [
   { key: "tx-wastewater-d", cents: 7900 },
   { key: "tx-wastewater-treatment-c", cents: 12900 },
@@ -60,7 +72,7 @@ const texasWastewater = [
   { key: "tx-wastewater-collection-iii", cents: 17900 },
 ].map(pass => ({ ...pass, bank: pass.key }));
 const wastewaterCases = [
-  ...["AZ", "AK"].flatMap(state => sharedWastewater.map(pass => ({ ...pass, state, currency: "cad" }))),
+  ...sharedWastewaterCases.filter(pass => pass.matches),
   ...texasWastewater.map(pass => ({ ...pass, state: "TX", currency: "usd" })),
 ];
 
@@ -213,6 +225,36 @@ describe("Individual passes on echelonpass.com", () => {
     }
   });
 
+  it.each(sharedWastewaterCases.filter(pass => !pass.matches))(
+    "drops an unverified $state match without substituting a different pass for $key",
+    async ({ state, key, bank, cents }) => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date("2026-07-01T00:00:00Z"));
+      const { receipts } = fixture([bank]);
+      const pricing = buildPricingHref(key, undefined, `country=US&state=${state}`);
+      const { session, params } = await checkout(key, origin, origin + pricing);
+      expect(params.metadata.checkout_state).toBeUndefined();
+      expect(params.cancel_url).toBe(origin + "/pricing?product=" + key + "&country=US");
+      expect(session).toMatchObject({ amount_subtotal: cents, currency: "cad", metadata: { product_key: key } });
+      // A stale state on an existing session must also be rechecked during
+      // fulfilment and return to study, independently of checkout creation.
+      const stale = { ...session, metadata: { ...session.metadata, checkout_state: state } };
+      mocks.retrieve.mockResolvedValue(stale);
+      expect(await deliver(stale)).toBe(200);
+      const verified = await caller(buyer).verifySession({ sessionId: session.id });
+      expect(verified.unlockedExamTypes).toEqual([key]);
+      expect(verified.checkoutState).toBeUndefined();
+      expect(receipts).toHaveLength(1);
+      expect(receipts[0].checkoutState).toBeUndefined();
+      const receipt = renderPurchaseConfirmationEmail(receipts[0], {
+        amountFormatted: formatPurchasePaymentAmount(cents, "cad"), accessLabel: "12 months",
+      });
+      expect(receipt.text).toContain(origin + getCourseByKey(key)!.quizPath + "?country=US");
+      expect(receipt.text).not.toContain("state=");
+      expect(receipt.html).not.toContain("state=");
+    },
+  );
+
   it.each([
     { key: "tx-water-a", state: "TX", bank: "tx-water-a", currency: "usd", cents: 22900 },
     { key: "us-class1-water", state: "", bank: "us-class1-water", currency: "usd", cents: 12900 },
@@ -262,6 +304,13 @@ describe("Individual passes on echelonpass.com", () => {
     expect(confirmed).toMatchObject({
       purchaseCurrent: true, fulfillmentPending: false, unlockedExamTypes: [key], accessExpiresAt: expiry,
     });
+    if (state) {
+      const navigation = purchasedCourseNavigation(confirmed.productKey, new URL(origin).host, confirmed.checkoutState);
+      expect(navigation?.links.map(link => otpSuccessDestination(link.path, false))).toEqual([
+        course.quizPath + "?country=US&state=" + state,
+        course.mockExamPath + "?country=US&state=" + state,
+      ]);
+    }
     expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([key]);
     const access = { examType: bankKeyToExamType(bank) };
     expect(await caller(buyer).checkAccess(access)).toMatchObject({ hasAccess: true, isOwner: false });
@@ -288,6 +337,11 @@ describe("Individual passes on echelonpass.com", () => {
       expect(links.course?.courseKey).toBe(key);
       expect(new URL(links.practiceHref, origin).pathname).toBe(course.quizPath);
       expect(new URL(links.mockHref, origin).pathname).toBe(course.mockExamPath);
+      for (const href of [links.practiceHref, links.mockHref]) {
+        const params = new URL(href, origin).searchParams;
+        expect(params.get("country")).toBe("US");
+        expect(params.get("state")).toBe(state || null);
+      }
     }
     // Ignore the common logo asset. Every clickable return link is US-local.
     for (const [, href] of receipt.html.matchAll(/href="([^"]+)"/g)) {

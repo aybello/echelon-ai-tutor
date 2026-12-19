@@ -28,14 +28,24 @@ export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
       scope: "Independent practice for the TCEQ Class " + grade + " topics. This pass gives you exam prep only. Texas requires separate training and license approval.",
     };
   }
-  if (state.code !== "AZ" && state.code !== "AK") return;
+  const regional = state.code === "GA" || state.code === "NV" || state.code === "SC";
+  if (!regional && state.code !== "AZ" && state.code !== "AK") return;
   const label = usLocalExamLabel(state, course);
   const grade = course.classLevel;
   if (!label || (grade !== 1 && grade !== 2 && grade !== 3 && grade !== 4)) return;
+  const collection = stream === "wastewater-collection";
+  const localScope = state.code === "GA"
+    ? collection ? "Georgia requires a separate, unnumbered collection certificate." : "Georgia uses different biological class numbers. Small systems and industrial exams are separate."
+    : state.code === "NV"
+      ? collection ? "This NWEA collection credential is voluntary." : "Check your treatment grade and exam edition with NWEA."
+      : collection ? "This WEASC collection credential is voluntary." : "This plan covers biological treatment. Physical/chemical exams are separate.";
   return {
+    regional,
     kind: "wpi" as const, grade, href, title: state.name + " " + label,
-    link: "Exam outline and US calculation practice",
-    scope: "This shared WPI bank includes metric calculations and Canadian examples. Try the US unit exercises below. Your pass is billed in Canadian dollars.",
+    link: regional ? "Study plan and free local practice" : "Exam outline and US calculation practice",
+    scope: regional
+      ? localScope + " The shared WPI pass is billed in Canadian dollars and includes metric and Canadian examples."
+      : "This shared WPI bank includes metric calculations and Canadian examples. Try the US unit exercises below. Your pass is billed in Canadian dollars.",
   };
 }
 

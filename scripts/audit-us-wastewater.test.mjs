@@ -37,7 +37,7 @@ function fixture(bank) {
   if (!pos && bank.startsWith("wpi-")) {
     const sample = bank.endsWith("-coll") ? "wpi-class4-wastewater-coll" : "wpi-class4-wastewater";
     for (const area of mockBlueprintForBank(sample, 2025)) {
-      for (let i = 0; i < 45; i++) rows[pos++].module = area.module;
+      for (let i = 0; i < 50; i++) rows[pos++].module = area.module;
     }
   }
   for (const edit of edits.filter(e => e.bankKey === bank)) rows[pos++] = revised(edit, true);
@@ -50,6 +50,10 @@ test("all 15 individual products pass with matching usable inventory, mock cover
   rows.push({ ...rows[0], reviewStatus: "in_review" }, { ...rows[0], reviewStatus: "rejected" });
   const report = auditWastewater(rows, meta);
   assert.equal(report.length, 15);
+  const paths = report.flatMap(b => b.regionalDraws);
+  assert.deepEqual(["NV", "SC", "GA"].map(state => paths.filter(d => d.state === state).length), [7, 6, 4]);
+  assert.ok(paths.every(d => d.complete));
+  assert.ok(report.filter(b => b.strict2025Enabled).flatMap(b => b.regionalDraws).every(d => d.mix === "2025 WPI"));
   assert.equal(report.reduce((n, b) => n + b.unreviewed, 0), 1);
   assert.equal(report.reduce((n, b) => n + b.corrections.applied, 0), 9);
   assert.deepEqual(report.filter(b => !b.passed), []);
@@ -144,5 +148,17 @@ test("a complete generic mock can still be short on a US practice topic", () => 
   assert.equal(report.mockDraw, true);
   assert.deepEqual(report.shortTopics, ["Laboratory analysis"]);
   assert.equal(report.usTopicDraw, false);
+  assert.equal(report.passed, false);
+});
+
+test("the Georgia equipment target can be short even when the 2025 Class I draw succeeds", () => {
+  const bank = "wpi-class1-wastewater";
+  const rows = fixture(bank);
+  const equipment = rows.filter(r => r.module.startsWith("Equipment"));
+  for (const row of equipment.slice(45)) row.module = "Other";
+  const report = auditWastewater(rows, meta).find(item => item.courseKey === bank);
+  assert.equal(report.usTopicDraw, true);
+  assert.equal(report.regionalDraws.find(draw => draw.state === "SC").complete, true);
+  assert.deepEqual(report.regionalDraws.find(draw => draw.state === "GA").shortTopics, ["Equipment"]);
   assert.equal(report.passed, false);
 });

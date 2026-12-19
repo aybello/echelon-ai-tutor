@@ -100,6 +100,18 @@ describe("US WPI practice on shared banks", () => {
     expect(selected.every(q => !("correctIndex" in q))).toBe(true);
   });
 
+  it.each(["GA", "NV"] as const)("keeps strict Class IV and identifies the different outline in %s", async studyState => {
+    const input = { courseKey: WPI_CLASS4_BANK, studyState };
+    const strict = await caller.exam.startMock(input);
+    expect(strict.uses2025Blueprint).toBe(true);
+    expect(strict.generalPractice).toBeUndefined();
+    version = 2;
+    const regional = await caller.exam.startMock(input);
+    expect(regional.uses2025Blueprint).toBeUndefined();
+    const scored = new Set(scoredMockQuestionNums(verifyMockSession(regional.token, mockOwner({ userId: null, studentEmail: "mock@example.test" }))));
+    expect(regional.questions.filter(q => scored.has(q.id) && q.module === "Laboratory Analysis")).toHaveLength(20);
+  });
+
   it("flags a general practice draw and never downgrades an active strict profile", async () => {
     version = 2;
     rows = rows.filter(q => q.module !== "Laboratory Analysis");

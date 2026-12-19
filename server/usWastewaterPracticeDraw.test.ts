@@ -37,3 +37,32 @@ it("does not infer a regional profile for another course, country or state", () 
   expect(usWastewaterMock("tx-wastewater-d", "AK")).toBeUndefined();
   expect(usWastewaterMock("unknown", "AZ")).toBeUndefined();
 });
+
+const historicalCounts = {
+  wastewater: [[50,30,10,10], [45,30,15,10], [45,30,15,10], [35,35,20,10]],
+  "water-coll": [[28,20,18,18,16], [23,23,15,15,24], [25,25,15,15,20], [25,25,15,15,20]],
+};
+for (const [state, biological, sewer] of [
+  ["GA", [1, 3, 4], [1]],
+  ["SC", [1, 4], [1, 2, 3, 4]],
+  ["NV", [2, 3, 4], [1, 2, 3, 4]],
+] as const) {
+  for (const key of ["wastewater", "water-coll"] as const) {
+    const modules = key === "wastewater" ? treatment : collection;
+    const allowed = new Set<number>(key === "wastewater" ? biological : sewer);
+    const reference = state === "SC" ? counts : historicalCounts;
+    reference[key].forEach((expected, i) => {
+      const course = `wpi-class${i + 1}-${key}`;
+      it(`validates the regional practice mix for ${state} ${course}`, () => {
+        const result = wastewaterTopicDraw(course, state, sample(modules), 100);
+        if (!allowed.has(i + 1)) {
+          expect(result).toBeUndefined();
+          return;
+        }
+        const chosen = result!.selected!;
+        expect(new Set(chosen.map(q => q.id)).size).toBe(100);
+        expect(modules.map(m => chosen.filter(q => q.module === m).length)).toEqual(expected);
+      });
+    });
+  }
+}

@@ -8,6 +8,8 @@
 
 **19 December update** · Start with Arizona, Alaska and Texas. Check the [Arizona](../us-launch/ARIZONA-WASTEWATER.md), [Alaska](../us-launch/ALASKA-WASTEWATER.md) and [Texas](../us-launch/TEXAS-WASTEWATER.md) scope and run the [read-only check for 15 banks](../us-launch/WPI-WASTEWATER-CHECKS.md#read-only-release-check-for-all-three-states) against the deployed database. Confirm payment, receipt links and access in the release environment before promoting a state. The Alaska pond guide stays free. The New York treatment review remains open.
 
+**Next three states** · [Nevada, South Carolina and Georgia](../us-launch/WPI-REGIONAL-OUTLINES.md) continue the shared courses in [PR #411](https://github.com/aybello/echelon-ai-tutor/pull/411). Verify the 17 local selections and the 2023 versus 2025 practice draws. The US homepage now shares the Canadian equipment preview and manager example while keeping US units and employer inquiries. Check both domains after an approved release.
+
 The table below records the earlier snapshot. Keep draft content outside checkout until its identity, quality and access path are verified.
 
 | Work | Evidence at review | Next action |

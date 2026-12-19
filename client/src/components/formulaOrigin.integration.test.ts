@@ -5,6 +5,7 @@ import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import { funnelProvince } from "@shared/funnelNavigation";
+import { operatorCountAnswer, operatorInventory } from "@shared/operatorInventory";
 import { withUSStudyContext } from "@shared/usStudyContext";
 import { getCourseForPath, getCourseWorkspaceTabs } from "@/lib/courseNavigation";
 
@@ -146,9 +147,16 @@ if (!faqDeclaration?.initializer) throw new Error("Missing FAQ answers");
 const faqExpression = ts.transpileModule(`return (${faqDeclaration.initializer.getText(faqAst)});`, {
   compilerOptions: { target: ts.ScriptTarget.ES2022 },
 }).outputText;
-const answers = new Map<string, string>(new Function(faqExpression)());
+const faqRows: [string, string | typeof operatorCountAnswer][] =
+  new Function("operatorCountAnswer", faqExpression)(operatorCountAnswer);
+const answers = new Map(faqRows.map(([question, answer]) =>
+  [question, typeof answer === "function" ? answer(operatorInventory(), "en") : answer] as const
+));
 
 describe("client FAQ hydration copy", () => {
+  it("renders the operator inventory answer using the shared snapshot", () => {
+    expect(answers.get("How many practice questions are available?")).toBe(operatorCountAnswer(operatorInventory(), "en"));
+  });
   it("qualifies supported certifications without implying broad trade availability", () => {
     const answer = answers.get("Which certifications are supported?")!;
     for (const phrase of ["starting with water and wastewater", "Ontario 309A Construction Electrician", "supported US jurisdictions", "not every trade or exam is offered", "full, partial, or limited"]) expect(answer).toContain(phrase);

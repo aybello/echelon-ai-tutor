@@ -6,6 +6,7 @@ import { persistedPartnershipInquiry } from "./partnershipInquiry";
 import { municipalProcurementRouter } from "./municipalProcurement";
 import { partnershipInquirySchema } from "../shared/partnershipInquiry";
 import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExamDate } from "./examDateRecords";
+import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
@@ -440,7 +441,7 @@ export const appRouter = router({
     }),
 
     startMock: publicProcedure
-      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK"]).optional() }))
+      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", "NV", "GA", "SC"]).optional() }))
       .mutation(async ({ input, ctx }) => {
         const spec = mockSpecification(input.courseKey);
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
@@ -562,6 +563,8 @@ export const appRouter = router({
           examType: spec.examType, preview,
           questions: deliveredQuestions, activityTracking,
           ...(generalPractice ? { generalPractice: true } : {}),
+          ...(blueprint && usWastewaterMock(spec.courseKey, input.studyState)?.classFourOverride
+            ? { uses2025Blueprint: true } : {}),
         };
       }),
 

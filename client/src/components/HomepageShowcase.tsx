@@ -11,7 +11,7 @@ import HomepagePump from "./HomepagePump";
 import "./HomepageShowcase.css";
 
 /** Worked examples only. Visiting this page never opens a live tutor session. */
-function TutorExample({ onExplore }: { onExplore: () => void }) {
+function TutorExample({ onExplore, us }: { onExplore: () => void; us: boolean }) {
   const t = useT();
   const [question, setQuestion] = useState(0);
   const examples = [
@@ -21,7 +21,7 @@ function TutorExample({ onExplore }: { onExplore: () => void }) {
         "Pourquoi la pompe fait-elle un bruit de gravier ?"
       ),
       reply: t(
-        "It could be cavitation. If pressure at the impeller eye drops below the water’s vapour pressure, bubbles form. They collapse as pressure rises, making that rattling sound.",
+        `It could be cavitation. If pressure at the impeller eye drops below the water’s ${us ? "vapor" : "vapour"} pressure, bubbles form. They collapse as pressure rises, making that rattling sound.`,
         "Il peut s’agir de cavitation. Si la pression à l’entrée de la roue descend sous la pression de vapeur de l’eau, des bulles se forment. Elles implosent quand la pression remonte, ce qui produit ce bruit."
       ),
     },
@@ -86,8 +86,10 @@ function TutorExample({ onExplore }: { onExplore: () => void }) {
 
 export default function HomepageShowcase({
   children,
+  us = false,
 }: {
   children: ReactNode;
+  us?: boolean;
 }) {
   const t = useT();
   const id = useId();
@@ -129,9 +131,9 @@ export default function HomepageShowcase({
   }
 
   const panels = [
-    <HomepagePump active={selected === 0} />,
+    <HomepagePump us={us} active={selected === 0} />,
     children,
-    <TutorExample onExplore={() => activate(0)} />,
+    <TutorExample us={us} onExplore={() => activate(0)} />,
   ];
   return (
     <div className="homepage-showcase">

@@ -146,14 +146,14 @@ function PumpDiagram({
   );
 }
 
-export default function HomepagePump({ active }: { active: boolean }) {
+export default function HomepagePump({ active, us = false }: { active: boolean; us?: boolean }) {
   const t = useT();
   const parts = [
     {
       id: "impeller",
       label: t("Impeller", "Roue"),
       detail: t(
-        "The spinning vanes transfer energy to the water, moving it out from the centre.",
+        `The spinning vanes transfer energy to the water, moving it out from the ${us ? "center" : "centre"}.`,
         "Les aubes en rotation transmettent de l’énergie à l’eau et la poussent du centre vers la périphérie."
       ),
     },
@@ -193,7 +193,7 @@ export default function HomepagePump({ active }: { active: boolean }) {
       id: "suction",
       label: t("Suction inlet", "Aspiration"),
       detail: t(
-        "Water enters the centre of the impeller here. Too little inlet pressure can lead to cavitation.",
+        `Water enters the ${us ? "center" : "centre"} of the impeller here. Too little inlet pressure can lead to cavitation.`,
         "L’eau entre ici au centre de la roue. Une pression insuffisante peut provoquer la cavitation."
       ),
     },

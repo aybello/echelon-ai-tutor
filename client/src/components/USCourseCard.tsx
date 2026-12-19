@@ -26,10 +26,6 @@ function describeCourse({ course, state, independent }: CourseCardProps) {
     label: "Independent practice · free preview",
     description: independentWastewaterScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Original practice questions. Not an official exam blueprint or a confirmed match for your exam.",
   };
-  if (state?.code === "GA" && course.track === "wastewater-treatment") return {
-    label: "Shared WPI preparation",
-    description: "Georgia uses different biological class numbers. Check your exam edition against the Board’s study guides, reprinted in 2023. Small systems and industrial exams are separate.",
-  };
   if (course.courseKey === "us-texas-class-d-water") return {
     label: "Texas-specific preparation",
     description: "Covers Texas water treatment and water distribution. Includes original questions based on the public TCEQ Class D topic scope. Echelon is an independent preparation provider and is not endorsed by TCEQ.",
