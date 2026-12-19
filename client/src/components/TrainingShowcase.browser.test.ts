@@ -12,7 +12,13 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react';import {createRoot} from 'react-dom/client';
       import TrainingShowcase from './client/src/components/TrainingShowcase';
-      createRoot(document.getElementById('root')).render(<><video id="unrelated"/><TrainingShowcase compact={location.search.includes('compact')}/></>);` },
+      import { SiteLanguageProvider } from './client/src/lib/siteLanguage';
+      createRoot(document.getElementById('root')).render(
+        <SiteLanguageProvider>
+          <video id="unrelated"/>
+          <TrainingShowcase compact={location.search.includes('compact')}/>
+        </SiteLanguageProvider>
+      );` },
     alias: { "@": `${process.cwd()}/client/src` },
   });
   script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
@@ -71,11 +77,18 @@ it("features only the two Peel walkthroughs on the compact homepage showcase", a
   await page.goto("https://training-showcase.echelon.test/?compact");
   await page.waitForSelector(".training-showcase video");
   expect(await page.locator(".training-showcase video").count()).toBe(2);
+  await expect(page.getByRole("link", { name: "Explore 22 Canadian plant tours" }).getAttribute("href")).resolves.toBe("/plant-tours");
   expect(await page.locator(".training-showcase__card h3").allTextContents()).toEqual([
     "Arthur P. Kennedy Water Treatment Plant", "Peel Region Wastewater Treatment",
   ]);
   expect(await page.getByRole("link", { name: "Talk about your plant or equipment", exact: true }).getAttribute("href")).toBe("/partnerships#contact");
   expect(await page.getByRole("link", { name: "Discuss your equipment project", exact: true }).getAttribute("href")).toBe("/partnerships#contact");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.evaluate(() => localStorage.setItem("echelon-site-language", "fr"));
+  await page.reload();
+  const gallery = page.getByRole("link", { name: "Voir les 22 visites en 3D au Canada" });
+  expect(await gallery.getAttribute("href")).toBe("/plant-tours");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await context.close();
 }, 30000);

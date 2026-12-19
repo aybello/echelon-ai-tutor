@@ -1,0 +1,49 @@
+import { test, expect } from "@playwright/test";
+
+test("find a tour by process, seek, read the lesson, and return to the filtered list", async ({ page }) => {
+  await page.goto("/plant-tours");
+  const cards = page.locator(".pt-card");
+  await expect(cards).toHaveCount(22);
+  await page.getByRole("searchbox", { name: "Search tours" }).fill("struvite");
+  await expect(cards).toHaveCount(1);
+  await cards.getByRole("button").click();
+  await expect(page).toHaveURL(/tour=saskatoon-recovery/);
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: /Crystallization/ }).click();
+  await expect(dialog.locator("h3")).toHaveText("Give crystals room to grow");
+  await expect(dialog.locator(".pt-caption")).toContainText("magnesium");
+  await dialog.getByText("English transcript").click();
+  await expect(dialog.locator("details[open]")).toContainText("fertilizer");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(cards).toHaveCount(1);
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(cards).toHaveCount(22);
+});
+
+test("French mobile direct links preserve chapters and stills without 3D or sound", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 810 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    localStorage.setItem("echelon-site-language", "fr");
+    const get = HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value: function (kind: string, ...args: unknown[]) {
+        return kind === "webgl2" ? null : Reflect.apply(get, this, [kind, ...args]);
+      },
+    });
+  });
+  await page.route("**/plant-tours/audio/*", route => route.abort());
+  await page.goto("/plant-tours?tour=quebec-gas");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator(".pt-equipment img")).toBeVisible();
+  await expect(dialog.getByRole("status")).toBeVisible();
+  await dialog.getByRole("button", { name: "Chapitre suivant" }).click();
+  await expect(dialog.locator('[aria-current="step"]')).toContainText("02");
+  await expect(dialog.locator(".pt-equipment img")).toHaveAttribute("src", /pump.webp$/);
+  expect(await dialog.evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true);
+  await dialog.getByRole("button", { name: "Fermer la visite" }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

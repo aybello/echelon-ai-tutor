@@ -56,6 +56,19 @@ function TrainingCard({ example, onPlay }: TrainingCardProps) {
   );
 }
 
+function PlantTourLink() {
+  const t = useT();
+  return (
+    <div className="training-showcase__gallery">
+      <a className="training-showcase__cta" href="/plant-tours">
+        {t("Explore 22 Canadian plant tours", "Voir les 22 visites en 3D au Canada")}
+        <span aria-hidden="true">→</span>
+      </a>
+      <span>{t("10 provinces · English narration", "10 provinces · Narration en anglais")}</span>
+    </div>
+  );
+}
+
 export default function TrainingShowcase({ compact = false, playlist = false }: TrainingShowcaseProps) {
   const t = useT();
   const sectionRef = useRef<HTMLElement>(null);
@@ -82,6 +95,7 @@ export default function TrainingShowcase({ compact = false, playlist = false }: 
         <h2 id="training-examples-title">{t("Take a tour of a treatment plant", "Visitez une usine de traitement")}</h2>
         <p>{t("Choose a walkthrough to see how operators can follow a process or look inside a machine. Each video includes English captions.",
           "Choisissez une visite pour suivre un procédé ou voir l’intérieur d’une machine. La narration et les sous-titres sont en anglais.")}</p>
+        <PlantTourLink />
         <div className="partners-playlist">
           <div id="partners-player" aria-live="polite">
             {examples.map((example, i) => (
@@ -133,6 +147,7 @@ export default function TrainingShowcase({ compact = false, playlist = false }: 
         <p className="training-showcase__intro">
           {t("Explore full-length narrated plant and equipment walkthroughs for operator learning and commissioning preparation.", "Explorez des visites complètes et commentées d'installations et d'équipement pour la formation des opérateurs et la préparation à la mise en service. Narration en anglais.")}
         </p>
+        {compact && <PlantTourLink />}
       </header>
 
       <aside className="training-showcase__equipment-offer" aria-label={t("Custom equipment visualisation", "Visualisation d'équipement sur mesure")}>

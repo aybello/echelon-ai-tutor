@@ -37,6 +37,16 @@ describe("finished training showcase", () => {
     expect(full).toContain("Dewatering centrifuge");
   });
 
+  it("links the homepage and Partnerships to a separate public plant gallery", () => {
+    const playlist = renderToStaticMarkup(createElement(TrainingShowcase, { playlist: true }));
+    for (const html of [render(true), playlist]) {
+      expect(html.match(/href="\/plant-tours"/g)).toHaveLength(1);
+      expect(html).toContain("Explore 22 Canadian plant tours");
+      expect(html).toContain("10 provinces · English narration");
+    }
+    expect(isEmployerPath("/plant-tours")).toBe(false);
+  });
+
   it("uses native, inline, user-controlled video without auto-download or autoplay", () => {
     const html = render();
     expect(html.match(/controls=""/g)).toHaveLength(4);

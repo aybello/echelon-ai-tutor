@@ -1,0 +1,2836 @@
+[
+  {
+    "id": "kennedy",
+    "province": "ON",
+    "city": "Mississauga",
+    "name": "Arthur P. Kennedy Water Treatment Plant",
+    "water": true,
+    "title": "Four barriers for Lake Ontario water",
+    "summary": "Follow the Kennedy treatment route that pairs ozone and carbon with ultraviolet light and membranes.",
+    "source": "https://peelregion.ca/sites/default/files/2024-07/ea-peel-2020-master-plan-volume-3.pdf#page=22",
+    "sourceLabel": "Peel Region water master plan",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Ozone starts the change",
+        "model": "ozone",
+        "label": "Ozonation",
+        "note": "Ozone breaks some large organic molecules into smaller fragments.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Water from Lake Ontario takes several routes through the"
+          },
+          {
+            "at": 3.216,
+            "text": "Arthur P. Kennedy plant in Mississauga."
+          },
+          {
+            "at": 6.116,
+            "text": "Follow the route with four barriers."
+          },
+          {
+            "at": 8.691,
+            "text": "In the first chamber, ozone reacts with dissolved organic matter,"
+          },
+          {
+            "at": 13.316,
+            "text": "breaking some larger molecules into smaller pieces."
+          }
+        ]
+      },
+      {
+        "title": "A living carbon bed",
+        "model": "carbon",
+        "label": "Activated carbon",
+        "note": "Carbon grains support microbes that feed on the new fragments.",
+        "start": 17.292,
+        "captions": [
+          {
+            "at": 17.292,
+            "text": "Those smaller molecules help explain why carbon comes next."
+          },
+          {
+            "at": 21.705,
+            "text": "Each grain provides a large surface where microorganisms can live."
+          },
+          {
+            "at": 26.555,
+            "text": "As water passes through the bed, they consume some of the"
+          },
+          {
+            "at": 29.755,
+            "text": "organic matter that ozone has made easier to break down."
+          }
+        ]
+      },
+      {
+        "title": "Light adds protection",
+        "model": "uv",
+        "label": "Ultraviolet light",
+        "note": "This route adds UV between the carbon bed and the membranes.",
+        "start": 34.25,
+        "captions": [
+          {
+            "at": 34.25,
+            "text": "Here the two ozone treatment routes at Kennedy differ."
+          },
+          {
+            "at": 37.909,
+            "text": "One goes straight from the carbon bed to membranes."
+          },
+          {
+            "at": 41.384,
+            "text": "The route we’re following adds ultraviolet light in between."
+          },
+          {
+            "at": 45.434,
+            "text": "This light damages genetic material, preventing exposed"
+          },
+          {
+            "at": 49.359,
+            "text": "microorganisms from reproducing."
+          }
+        ]
+      },
+      {
+        "title": "A physical barrier",
+        "model": "membrane",
+        "label": "Membrane filtration",
+        "note": "Pore size determines which particles the membrane holds back.",
+        "start": 52.25,
+        "captions": [
+          {
+            "at": 52.25,
+            "text": "Water now passes through tiny pores in a membrane."
+          },
+          {
+            "at": 56.016,
+            "text": "Particles too large for those openings stay behind."
+          },
+          {
+            "at": 59.541,
+            "text": "That gives this route four distinct actions to remember."
+          },
+          {
+            "at": 63.291,
+            "text": "Ozone changes molecules, microbes consume organics,"
+          },
+          {
+            "at": 67.291,
+            "text": "light inactivates microorganisms and membranes separate particles."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Quatre barrières pour l’eau du lac Ontario",
+    "summaryFr": "Explorez la filière de l’usine Kennedy qui combine ozone, charbon actif, rayons UV et membranes.",
+    "duration": 72.125
+  },
+  {
+    "id": "calgary-reuse",
+    "province": "AB",
+    "city": "Calgary",
+    "name": "Bonnybrook Wastewater Treatment Plant",
+    "water": false,
+    "title": "Wastewater cools a power plant",
+    "summary": "Trace a stream of treated water from Bonnybrook to the cooling towers at Shepard Energy Centre.",
+    "source": "https://www.calgary.ca/planning/water/bonnybrook-wastewaste-treatment-plant-upgrade-and-expansions.html",
+    "sourceLabel": "City of Calgary",
+    "source2": "https://www.capitalpower.com/operations/shepard-energy-centre/",
+    "sourceLabel2": "Capital Power",
+    "status": "process",
+    "stages": [
+      {
+        "title": "A second job for water",
+        "model": "nutrient",
+        "label": "Biological treatment",
+        "note": "Microbes remove nutrients before the water takes on a new job.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "How does water from a Calgary shower end up cooling a power plant?"
+          },
+          {
+            "at": 4.188,
+            "text": "Start at Bonnybrook, where wastewater has already passed"
+          },
+          {
+            "at": 7.438,
+            "text": "through primary treatment."
+          },
+          {
+            "at": 9.313,
+            "text": "In these basins, communities of microbes break down organic matter"
+          },
+          {
+            "at": 13.863,
+            "text": "and remove nutrients."
+          }
+        ]
+      },
+      {
+        "title": "Separate the solids",
+        "model": "clarifier",
+        "label": "Settling",
+        "note": "The clarifier recycles working microbes and releases clearer water.",
+        "start": 16.083,
+        "captions": [
+          {
+            "at": 16.083,
+            "text": "The microbes travel with the water in small clusters."
+          },
+          {
+            "at": 19.874,
+            "text": "Inside a secondary clarifier, the flow slows enough"
+          },
+          {
+            "at": 23.249,
+            "text": "for those clusters to settle."
+          },
+          {
+            "at": 25.374,
+            "text": "Clearer water spills over the rim, while much of the settled"
+          },
+          {
+            "at": 28.824,
+            "text": "material returns to the biological process."
+          }
+        ]
+      },
+      {
+        "title": "Send a share to Shepard",
+        "model": "pump",
+        "label": "Water reuse",
+        "note": "One stream supports Bonnybrook. Another supplies a power station.",
+        "start": 32.458,
+        "captions": [
+          {
+            "at": 32.458,
+            "text": "Bonnybrook uses ultraviolet light to disinfect treated water."
+          },
+          {
+            "at": 37.367,
+            "text": "Some of the plant’s treated water circulates back to help run the facility."
+          },
+          {
+            "at": 42.017,
+            "text": "Pumps also send a share to another customer, the Shepard Energy Centre."
+          }
+        ]
+      },
+      {
+        "title": "Carry heat away",
+        "model": "cooling",
+        "label": "Cooling towers",
+        "note": "Reclaimed water replaces what the towers lose through evaporation.",
+        "start": 47.125,
+        "captions": [
+          {
+            "at": 47.125,
+            "text": "At Shepard, heat from gas turbines makes steam for another turbine."
+          },
+          {
+            "at": 51.866,
+            "text": "The plant needs cooling to turn spent steam back into liquid."
+          },
+          {
+            "at": 55.766,
+            "text": "As some cooling water evaporates in the towers, it carries away heat."
+          },
+          {
+            "at": 60.391,
+            "text": "Reclaimed water replenishes the supply."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Des eaux usées pour refroidir une centrale",
+    "summaryFr": "Suivez l’eau traitée à Bonnybrook jusqu’aux tours de refroidissement de la centrale Shepard.",
+    "duration": 63.542
+  },
+  {
+    "id": "seymour",
+    "province": "BC",
+    "city": "North Vancouver",
+    "name": "Seymour–Capilano Filtration Plant",
+    "water": true,
+    "title": "When rain clouds two reservoirs",
+    "summary": "Discover how storm runoff shapes the choice of filtration and disinfection in Metro Vancouver.",
+    "source": "https://metrovancouver.org/services/water/water-treatment-facilities",
+    "sourceLabel": "Metro Vancouver",
+    "source2": "https://metrovancouver.org/services/water/Documents/seymour-capilano-filtration-plant-brochure.pdf",
+    "sourceLabel2": "Seymour–Capilano process guide",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Rain moves soil",
+        "model": "intake",
+        "label": "Rain and runoff",
+        "note": "Runoff can carry fine soil into both mountain reservoirs.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Heavy rain can change the water reaching North Vancouver’s filtration plant."
+          },
+          {
+            "at": 4.963,
+            "text": "Runoff carries fine soil down steep slopes into the Seymour"
+          },
+          {
+            "at": 8.963,
+            "text": "and Capilano reservoirs."
+          },
+          {
+            "at": 11.138,
+            "text": "Both feed the same plant, where the first challenge is"
+          },
+          {
+            "at": 14.188,
+            "text": "removing those suspended particles."
+          }
+        ]
+      },
+      {
+        "title": "Catch the clusters",
+        "model": "filter",
+        "label": "Filtration",
+        "note": "Large clusters are easier to catch throughout the depth of a filter.",
+        "start": 17.167,
+        "captions": [
+          {
+            "at": 17.167,
+            "text": "Before filtration, treatment brings tiny particles together"
+          },
+          {
+            "at": 21.008,
+            "text": "in larger clusters called floc."
+          },
+          {
+            "at": 23.633,
+            "text": "Water then passes through one of twenty-four filters."
+          },
+          {
+            "at": 27.208,
+            "text": "The grains in each bed catch floc throughout their depth,"
+          },
+          {
+            "at": 30.608,
+            "text": "taking out particles and some microorganisms together."
+          }
+        ]
+      },
+      {
+        "title": "A clearer light path",
+        "model": "uv",
+        "label": "Ultraviolet light",
+        "note": "Even a tiny particle can shield a microbe from light.",
+        "start": 34.667,
+        "captions": [
+          {
+            "at": 34.667,
+            "text": "Imagine trying to shine a light through muddy water."
+          },
+          {
+            "at": 38.358,
+            "text": "A particle can cast a shadow large enough to shield a microorganism."
+          },
+          {
+            "at": 43.158,
+            "text": "With much of that material removed, ultraviolet light can"
+          },
+          {
+            "at": 46.858,
+            "text": "reach microorganisms more effectively and stop them from reproducing."
+          }
+        ]
+      },
+      {
+        "title": "Protection beyond the plant",
+        "model": "chlorine",
+        "label": "Clearwells",
+        "note": "Storage gives chlorine time to act before the water enters distribution.",
+        "start": 52.042,
+        "captions": [
+          {
+            "at": 52.042,
+            "text": "The light stays in the reactor."
+          },
+          {
+            "at": 54.455,
+            "text": "Chlorine can travel with the water."
+          },
+          {
+            "at": 56.855,
+            "text": "Two large storage chambers called clearwells give chlorine time"
+          },
+          {
+            "at": 60.655,
+            "text": "to work, and a small amount remains in the water to help protect it"
+          },
+          {
+            "at": 64.555,
+            "text": "on the journey to customers."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Quand la pluie trouble deux réservoirs",
+    "summaryFr": "Voyez comment le ruissellement guide le choix des filtres et de la désinfection dans le Grand Vancouver.",
+    "duration": 66.917
+  },
+  {
+    "id": "quebec-gas",
+    "province": "QC",
+    "city": "Québec City",
+    "name": "Centre de biométhanisation de la matière organique",
+    "water": false,
+    "title": "From food scraps to renewable gas",
+    "summary": "Trace a potato peel from a purple bag to the gas network as food pulp meets wastewater sludge.",
+    "source": "https://www.ville.quebec.qc.ca/citoyens/environnement/installations-municipales/cbmo.aspx",
+    "sourceLabel": "Ville de Québec",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Open the purple bag",
+        "model": "organics",
+        "label": "Food scraps",
+        "note": "A discarded potato peel still holds energy the city can recover.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "What could a potato peel possibly have in common with sewage sludge?"
+          },
+          {
+            "at": 4.409,
+            "text": "In Québec City, both still hold energy."
+          },
+          {
+            "at": 7.709,
+            "text": "The peel starts in a purple collection bag with other kitchen scraps."
+          },
+          {
+            "at": 11.784,
+            "text": "A recovery centre turns those scraps into a pumpable pulp."
+          }
+        ]
+      },
+      {
+        "title": "Two streams meet",
+        "model": "pump",
+        "label": "Blending",
+        "note": "Food pulp and wastewater solids share a route to digestion.",
+        "start": 15.917,
+        "captions": [
+          {
+            "at": 15.917,
+            "text": "Pumps carry the food pulp to the city’s biomethanation centre."
+          },
+          {
+            "at": 20.426,
+            "text": "A second stream arrives from wastewater treatment,"
+          },
+          {
+            "at": 23.776,
+            "text": "carrying the organic solids separated from sewage."
+          },
+          {
+            "at": 27.376,
+            "text": "The two streams meet in a tank where the breakdown of larger"
+          },
+          {
+            "at": 30.601,
+            "text": "particles begins."
+          }
+        ]
+      },
+      {
+        "title": "Capture the gas",
+        "model": "digester",
+        "label": "Digestion",
+        "note": "Some carbon from the kitchen scraps becomes methane in the sealed tanks.",
+        "start": 32.625,
+        "captions": [
+          {
+            "at": 32.625,
+            "text": "Inside the sealed digesters, microorganisms break down"
+          },
+          {
+            "at": 36.816,
+            "text": "organic matter without oxygen."
+          },
+          {
+            "at": 39.441,
+            "text": "Some of the carbon from our potato peel can now leave as methane."
+          },
+          {
+            "at": 43.716,
+            "text": "A flexible gas holder collects the mixture of methane,"
+          },
+          {
+            "at": 47.216,
+            "text": "carbon dioxide and other gases."
+          }
+        ]
+      },
+      {
+        "title": "Fuel and fertilizer",
+        "model": "gas",
+        "label": "Gas purification",
+        "note": "Purified gas enters the network while nutrients remain in the digestate.",
+        "start": 50.5,
+        "captions": [
+          {
+            "at": 50.5,
+            "text": "Purification brings the gas to about ninety-eight percent methane."
+          },
+          {
+            "at": 55.484,
+            "text": "It can now enter the local gas network as renewable natural gas."
+          },
+          {
+            "at": 60.109,
+            "text": "What stayed behind in the digester?"
+          },
+          {
+            "at": 62.584,
+            "text": "A nutrient-rich material called digestate,"
+          },
+          {
+            "at": 65.584,
+            "text": "which the city separates into liquid and solid fertilizers."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Des résidus alimentaires au gaz renouvelable",
+    "summaryFr": "À Québec, les résidus du sac mauve et les boues d’épuration servent à produire du gaz naturel renouvelable.",
+    "duration": 69.958
+  },
+  {
+    "id": "saskatoon-water",
+    "province": "SK",
+    "city": "Saskatoon",
+    "name": "Saskatoon Water Treatment Plant",
+    "water": true,
+    "title": "Why filter before ultraviolet light?",
+    "summary": "Follow river water through softening, layered filters and UV disinfection in Saskatoon.",
+    "source": "https://www.saskatoon.ca/services-residents/power-water-sewer/drinking-water/water-treatment-plant",
+    "sourceLabel": "City of Saskatoon",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Soften the river water",
+        "model": "mix",
+        "label": "Softening",
+        "note": "Softening makes some dissolved minerals settle like particles.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Some minerals in Saskatoon’s river water are dissolved,"
+          },
+          {
+            "at": 3.813,
+            "text": "so they can pass straight through an ordinary filter."
+          },
+          {
+            "at": 7.238,
+            "text": "Lime helps convert some of those minerals into solid particles."
+          },
+          {
+            "at": 11.288,
+            "text": "They gather with other particles into larger clumps that can settle."
+          }
+        ]
+      },
+      {
+        "title": "Catch the fine particles",
+        "model": "filter",
+        "label": "Filtration",
+        "note": "Removing fine particles reduces the shadows they cast in a UV chamber.",
+        "start": 15.583,
+        "captions": [
+          {
+            "at": 15.583,
+            "text": "After clarification and an initial chlorine contact stage,"
+          },
+          {
+            "at": 19.574,
+            "text": "water passes through anthracite and sand."
+          },
+          {
+            "at": 22.749,
+            "text": "The spaces between the grains trap fine particles that escaped settling."
+          },
+          {
+            "at": 27.549,
+            "text": "The clearer the water, the fewer places remain for microbes"
+          },
+          {
+            "at": 30.999,
+            "text": "to hide from light."
+          }
+        ]
+      },
+      {
+        "title": "Expose microbes to light",
+        "model": "uv",
+        "label": "Ultraviolet light",
+        "note": "Light must reach a microbe to interrupt its ability to multiply.",
+        "start": 32.833,
+        "captions": [
+          {
+            "at": 32.833,
+            "text": "Pumps carry the filtered water through chambers with ultraviolet lamps."
+          },
+          {
+            "at": 37.721,
+            "text": "As water passes the lamps, the light can damage genetic material"
+          },
+          {
+            "at": 41.971,
+            "text": "in microbes and prevent them from multiplying."
+          },
+          {
+            "at": 45.371,
+            "text": "That exposure lasts only while water is inside the chamber."
+          }
+        ]
+      },
+      {
+        "title": "Extend protection beyond treatment",
+        "model": "reservoir",
+        "label": "Distribution",
+        "note": "Chloramines carry protection from the plant into the pipe network.",
+        "start": 49.833,
+        "captions": [
+          {
+            "at": 49.833,
+            "text": "The water receives more chlorine, then travels around partitions"
+          },
+          {
+            "at": 54.024,
+            "text": "in reservoirs that provide time for disinfection."
+          },
+          {
+            "at": 57.649,
+            "text": "Further along, ammonia combines with chlorine to form chloramines."
+          },
+          {
+            "at": 62.449,
+            "text": "These last longer and help protect the water as it travels through the city."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Pourquoi filtrer avant les UV?",
+    "summaryFr": "À Saskatoon, suivez l’eau de la rivière de l’adoucissement aux UV, en passant par les filtres multicouches.",
+    "duration": 67.167
+  },
+  {
+    "id": "booth",
+    "province": "ON",
+    "city": "Mississauga",
+    "name": "G.E. Booth Water Resource Recovery Facility",
+    "water": false,
+    "title": "Why sludge meets hot sand",
+    "summary": "Follow two sources of sludge to the fluidized sand bed that handles solids from both Peel plants.",
+    "source": "https://peelregion.ca/water/wastewater/water-resource-recovery-facilities/water-resource-recovery-processes-clarkson-ge-booth",
+    "sourceLabel": "Peel Region wastewater treatment",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Follow what sinks",
+        "model": "primary",
+        "label": "Primary solids",
+        "note": "The first sludge stream begins with particles heavy enough to sink.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "At the Booth plant in Mississauga, the solids have a journey of their own."
+          },
+          {
+            "at": 4.663,
+            "text": "It begins when wastewater slows down in a primary settling tank."
+          },
+          {
+            "at": 9.238,
+            "text": "Heavier particles sink, and collectors sweep that layer of sludge"
+          },
+          {
+            "at": 13.038,
+            "text": "into hoppers for removal."
+          }
+        ]
+      },
+      {
+        "title": "A second solids stream",
+        "model": "clarifier",
+        "label": "Secondary solids",
+        "note": "Excess microbes join the solids collected during primary treatment.",
+        "start": 15.375,
+        "captions": [
+          {
+            "at": 15.375,
+            "text": "The secondary clarifier looks familiar,"
+          },
+          {
+            "at": 18.063,
+            "text": "but a different material settles here."
+          },
+          {
+            "at": 20.413,
+            "text": "These clumps contain microorganisms from the aeration tanks."
+          },
+          {
+            "at": 24.463,
+            "text": "Some return to keep biological treatment going."
+          },
+          {
+            "at": 27.713,
+            "text": "The excess joins the solids stream as waste activated sludge."
+          }
+        ]
+      },
+      {
+        "title": "Take out water",
+        "model": "centrifuge",
+        "label": "Dewatering",
+        "note": "Removing liquid mechanically saves the energy needed to evaporate it later.",
+        "start": 32.833,
+        "captions": [
+          {
+            "at": 32.833,
+            "text": "Every litre of water left in the sludge takes energy to evaporate."
+          },
+          {
+            "at": 37.653,
+            "text": "Thickening and dewatering reduce that burden."
+          },
+          {
+            "at": 40.703,
+            "text": "A centrifuge illustrates the separation."
+          },
+          {
+            "at": 43.778,
+            "text": "Spinning concentrates the solids into a damp cake,"
+          },
+          {
+            "at": 47.053,
+            "text": "while the separated liquid returns to treatment."
+          }
+        ]
+      },
+      {
+        "title": "The moving sand bed",
+        "model": "incinerator",
+        "label": "Hot sand",
+        "note": "Air lifts hot sand into motion, bringing heat into contact with the cake.",
+        "start": 50.375,
+        "captions": [
+          {
+            "at": 50.375,
+            "text": "Booth also receives dewatered biosolids from the nearby Clarkson plant."
+          },
+          {
+            "at": 55.713,
+            "text": "Inside the incinerator, rising air keeps hot sand grains"
+          },
+          {
+            "at": 59.663,
+            "text": "moving like a fluid."
+          },
+          {
+            "at": 61.288,
+            "text": "Contact with that sand helps evaporate moisture and burn organic matter."
+          },
+          {
+            "at": 66.563,
+            "text": "Mineral ash remains for storage."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Pourquoi brûler les boues dans du sable?",
+    "summaryFr": "Suivez les boues des deux usines de Peel jusqu’à l’incinérateur à lit de sable fluidisé.",
+    "duration": 69.542
+  },
+  {
+    "id": "vercheres",
+    "province": "QC",
+    "city": "Verchères",
+    "name": "Usine de filtration de Verchères",
+    "water": true,
+    "title": "How pressure moves water through fibres",
+    "summary": "Explore pressurized ultrafiltration as an example of a physical barrier in river water treatment.",
+    "source": "https://www.environnement.gouv.qc.ca/eau/potable/production/resultats.asp?muncp=Verch%C3%A8res",
+    "sourceLabel": "Québec drinking water directory",
+    "source2": "https://www.bnq.qc.ca/documents/nc/fr_ftep_vws_prfm_01va_01.pdf#page=3",
+    "sourceLabel2": "Bureau de normalisation du Québec, Pentair X-Flow UF",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Water from the river",
+        "model": "intake",
+        "label": "River supply",
+        "note": "A membrane provides a physical barrier between river water and filtered water.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "At Verchères, along the Saint Lawrence River,"
+          },
+          {
+            "at": 2.916,
+            "text": "drinking water treatment includes filtration and chlorination."
+          },
+          {
+            "at": 7.391,
+            "text": "How can a filter keep tiny particles out while letting water through?"
+          },
+          {
+            "at": 11.466,
+            "text": "Follow a pressurized ultrafiltration example to see what"
+          },
+          {
+            "at": 14.816,
+            "text": "happens inside a membrane."
+          }
+        ]
+      },
+      {
+        "title": "What drives the flow",
+        "model": "pump",
+        "label": "Pressure",
+        "note": "The difference in pressure across the membrane drives water through it.",
+        "start": 17.333,
+        "captions": [
+          {
+            "at": 17.333,
+            "text": "A pump adds energy to the incoming water."
+          },
+          {
+            "at": 20.692,
+            "text": "The pressure on the feed side of the membrane is higher than"
+          },
+          {
+            "at": 23.942,
+            "text": "on the filtered side."
+          },
+          {
+            "at": 25.617,
+            "text": "That difference pushes water through the membrane wall,"
+          },
+          {
+            "at": 28.642,
+            "text": "even though its openings are extremely small."
+          }
+        ]
+      },
+      {
+        "title": "Inside a hollow fibre",
+        "model": "membrane",
+        "label": "Hollow fibres",
+        "note": "Water flows outward through the fibre wall while larger particles stay inside.",
+        "start": 32.208,
+        "captions": [
+          {
+            "at": 32.208,
+            "text": "Each module holds a bundle of hollow fibres."
+          },
+          {
+            "at": 35.724,
+            "text": "Imagine a drinking straw with microscopic pores along its sides."
+          },
+          {
+            "at": 40.374,
+            "text": "At Verchères, water flows inside each fibre and passes out"
+          },
+          {
+            "at": 44.349,
+            "text": "through the wall, leaving larger particles behind inside the fibre."
+          }
+        ]
+      },
+      {
+        "title": "What chlorine adds",
+        "model": "chlorine",
+        "label": "Chlorination",
+        "note": "A chlorine residual travels beyond the membrane system into supply pipes.",
+        "start": 49.208,
+        "captions": [
+          {
+            "at": 49.208,
+            "text": "Filtration and chlorination protect water in different ways."
+          },
+          {
+            "at": 53.792,
+            "text": "The membrane physically separates particles by size."
+          },
+          {
+            "at": 57.492,
+            "text": "Chlorine inactivates susceptible microorganisms and can remain"
+          },
+          {
+            "at": 61.617,
+            "text": "in the treated water as it travels through the pipes"
+          },
+          {
+            "at": 64.267,
+            "text": "that supply homes and businesses."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Des fibres creuses pour filtrer l’eau",
+    "summaryFr": "À Verchères, la pression pousse l’eau du Saint-Laurent à travers la paroi des fibres d’ultrafiltration.",
+    "duration": 67.083
+  },
+  {
+    "id": "aerotech",
+    "province": "NS",
+    "city": "Goffs",
+    "name": "Aerotech Wastewater Treatment Facility",
+    "water": false,
+    "title": "How a membrane holds solids back",
+    "summary": "At Aerotech, membranes keep treatment organisms in the tank while water moves on to UV disinfection.",
+    "source": "https://halifaxwater.ca/sites/default/files/2025-12/WEBCOPY_2024-2025%20Halifax%20Water%20Annual%20Report_INCLFINANCIALSTATEMENTS.pdf#page=112",
+    "sourceLabel": "Halifax Water annual report",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Keep the biology working",
+        "model": "aeration",
+        "label": "Aeration",
+        "note": "Air supplies the oxygen microbes need to break down waste.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Wastewater from the airport and Aerotech Park reaches a"
+          },
+          {
+            "at": 3.521,
+            "text": "small treatment facility near Halifax."
+          },
+          {
+            "at": 6.511,
+            "text": "Inside the biological process, microorganisms consume organic matter."
+          },
+          {
+            "at": 12.001,
+            "text": "Air supplies oxygen and helps keep the mixture moving."
+          },
+          {
+            "at": 15.727,
+            "text": "But how does the plant keep those organisms from washing away?"
+          }
+        ]
+      },
+      {
+        "title": "Separate through tiny pores",
+        "model": "mbr",
+        "label": "Membranes",
+        "note": "Membranes let water leave while holding treatment organisms in the tank.",
+        "start": 19.792,
+        "captions": [
+          {
+            "at": 19.792,
+            "text": "Aerotech pairs biological treatment with membranes."
+          },
+          {
+            "at": 23.858,
+            "text": "Water passes through tiny pores while most suspended solids"
+          },
+          {
+            "at": 27.883,
+            "text": "and treatment organisms stay behind."
+          },
+          {
+            "at": 30.733,
+            "text": "That separation lets the plant retain a working population"
+          },
+          {
+            "at": 34.108,
+            "text": "of microbes even as treated water leaves the tank."
+          }
+        ]
+      },
+      {
+        "title": "Pass through ultraviolet light",
+        "model": "uv",
+        "label": "UV disinfection",
+        "note": "Fewer particles mean fewer places for microbes to hide from UV.",
+        "start": 38.208,
+        "captions": [
+          {
+            "at": 38.208,
+            "text": "The next barrier uses ultraviolet light."
+          },
+          {
+            "at": 41.524,
+            "text": "Suspended particles can shield microorganisms from the light,"
+          },
+          {
+            "at": 45.774,
+            "text": "so the membrane has already helped by removing much of that material."
+          },
+          {
+            "at": 50.049,
+            "text": "The light damages genetic material, limiting the ability of"
+          },
+          {
+            "at": 53.999,
+            "text": "remaining microorganisms to reproduce."
+          }
+        ]
+      },
+      {
+        "title": "Follow the final discharge",
+        "model": "effluent",
+        "label": "River discharge",
+        "note": "A clear sample still needs a check for indicator bacteria.",
+        "start": 57.5,
+        "captions": [
+          {
+            "at": 57.5,
+            "text": "The treated water flows to the Johnson River."
+          },
+          {
+            "at": 60.766,
+            "text": "Halifax Water reports separate results for suspended solids"
+          },
+          {
+            "at": 64.716,
+            "text": "and indicator bacteria."
+          },
+          {
+            "at": 66.616,
+            "text": "That distinction matters here."
+          },
+          {
+            "at": 68.691,
+            "text": "A clear discharge shows how well particles were removed,"
+          },
+          {
+            "at": 72.291,
+            "text": "but appearance alone cannot tell us how well disinfection worked."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Une membrane qui retient les solides",
+    "summaryFr": "À Aerotech, les membranes retiennent les microorganismes dans le bassin avant la désinfection de l’eau aux UV.",
+    "duration": 76.792
+  },
+  {
+    "id": "winnipeg-water",
+    "province": "MB",
+    "city": "Winnipeg",
+    "name": "Winnipeg Water Treatment Plant",
+    "water": true,
+    "title": "Why Winnipeg pairs ozone with carbon",
+    "summary": "Discover what lives in a carbon filter and how it helps prepare water for disinfection.",
+    "source": "https://legacy.winnipeg.ca/WaterAndWaste/water/treatment/plant.stm",
+    "sourceLabel": "City of Winnipeg",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Start with ozone",
+        "model": "ozone",
+        "label": "Ozonation",
+        "note": "Ozone changes dissolved material before the water reaches the carbon bed.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "At Winnipeg’s treatment plant near Deacon Reservoir,"
+          },
+          {
+            "at": 3.541,
+            "text": "tiny bubbles have already lifted clumps of organic matter out of the water."
+          },
+          {
+            "at": 8.141,
+            "text": "Now ozone reacts with material still dissolved in it."
+          },
+          {
+            "at": 11.991,
+            "text": "This helps control taste and odour and improves the next"
+          },
+          {
+            "at": 15.666,
+            "text": "stage of filtration."
+          }
+        ]
+      },
+      {
+        "title": "Meet the living filter",
+        "model": "carbon",
+        "label": "Biological filtration",
+        "note": "The carbon grains double as a home for helpful microbes.",
+        "start": 17.708,
+        "captions": [
+          {
+            "at": 17.708,
+            "text": "A bed of activated carbon does two jobs."
+          },
+          {
+            "at": 21.196,
+            "text": "It traps particles and provides a surface where helpful microbes can grow."
+          },
+          {
+            "at": 26.246,
+            "text": "Those microbes break down dissolved organic matter"
+          },
+          {
+            "at": 29.796,
+            "text": "that would otherwise travel on to the chlorine chamber."
+          }
+        ]
+      },
+      {
+        "title": "Reduce unwanted reactions",
+        "model": "chlorine",
+        "label": "Chlorination",
+        "note": "Removing organic matter leaves fewer opportunities for disinfection byproducts to form.",
+        "start": 33.458,
+        "captions": [
+          {
+            "at": 33.458,
+            "text": "Why remove that organic material before adding chlorine?"
+          },
+          {
+            "at": 37.571,
+            "text": "Chlorine kills many harmful microbes, but it can also react"
+          },
+          {
+            "at": 41.521,
+            "text": "with organic matter to form unwanted byproducts."
+          },
+          {
+            "at": 45.221,
+            "text": "Removing some of that material earlier limits what can form here."
+          }
+        ]
+      },
+      {
+        "title": "Add a light barrier",
+        "model": "uv",
+        "label": "UV disinfection",
+        "note": "UV adds protection against parasites that can survive chlorination.",
+        "start": 49.583,
+        "captions": [
+          {
+            "at": 49.583,
+            "text": "From storage, pumps send water through chambers fitted"
+          },
+          {
+            "at": 53.046,
+            "text": "with ultraviolet lamps."
+          },
+          {
+            "at": 54.971,
+            "text": "The light helps inactivate parasites such as Giardia"
+          },
+          {
+            "at": 58.246,
+            "text": "that can resist chlorine."
+          },
+          {
+            "at": 60.221,
+            "text": "Winnipeg combines these barriers because each tackles a"
+          },
+          {
+            "at": 63.621,
+            "text": "different challenge in the water."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Pourquoi combiner ozone et charbon actif?",
+    "summaryFr": "À Winnipeg, les microorganismes du filtre à charbon actif préparent l’eau à la désinfection.",
+    "duration": 66.0
+  },
+  {
+    "id": "saskatoon-recovery",
+    "province": "SK",
+    "city": "Saskatoon",
+    "name": "Nutrient Recovery Facility",
+    "water": false,
+    "title": "From clogged pipes to fertilizer",
+    "summary": "See how Saskatoon captures the mineral that clogs pipes and turns it into slow-release fertilizer.",
+    "source": "https://www.saskatoon.ca/services-residents/power-water-sewer/wastewater/wastewater-treatment-plant/nutrient-recovery-facility",
+    "sourceLabel": "City of Saskatoon",
+    "source2": "https://www.saskatoon.ca/services-residents/power-water-sewer/wastewater/wastewater-treatment-plant",
+    "sourceLabel2": "Saskatoon treatment process",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Follow the phosphorus",
+        "model": "nutrient",
+        "label": "Nutrient capture",
+        "note": "Phosphorus first travels inside tiny living cells.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "A mineral called struvite can build up like cement inside wastewater pipes."
+          },
+          {
+            "at": 5.191,
+            "text": "In Saskatoon, that same mineral leaves the plant as fertilizer."
+          },
+          {
+            "at": 10.041,
+            "text": "The story begins in a biological treatment basin,"
+          },
+          {
+            "at": 13.416,
+            "text": "where microbes take up phosphorus from wastewater."
+          }
+        ]
+      },
+      {
+        "title": "Take the solids route",
+        "model": "clarifier",
+        "label": "Solids separation",
+        "note": "A small share of settled solids supplies the recovery process.",
+        "start": 17.25,
+        "captions": [
+          {
+            "at": 17.25,
+            "text": "In the clarifier, those microbes settle to the bottom."
+          },
+          {
+            "at": 20.941,
+            "text": "Most go back to the basin."
+          },
+          {
+            "at": 22.941,
+            "text": "A smaller share takes a side route, where the microbes"
+          },
+          {
+            "at": 26.291,
+            "text": "release some of their stored phosphorus and magnesium"
+          },
+          {
+            "at": 29.416,
+            "text": "into the surrounding liquid."
+          }
+        ]
+      },
+      {
+        "title": "Give crystals room to grow",
+        "model": "struvite",
+        "label": "Crystallization",
+        "note": "Controlled crystal growth puts the mineral where operators can collect it.",
+        "start": 31.583,
+        "captions": [
+          {
+            "at": 31.583,
+            "text": "Thickening separates that nutrient-rich liquid from the solids."
+          },
+          {
+            "at": 35.717,
+            "text": "It joins a second stream rich in ammonia."
+          },
+          {
+            "at": 38.892,
+            "text": "As the blend flows upward through a reactor, magnesium,"
+          },
+          {
+            "at": 42.767,
+            "text": "ammonium and phosphate come together as struvite crystals."
+          }
+        ]
+      },
+      {
+        "title": "Harvest the mineral",
+        "model": "fertilizer",
+        "label": "Fertilizer",
+        "note": "Each granule returns three useful nutrients to the soil.",
+        "start": 47.167,
+        "captions": [
+          {
+            "at": 47.167,
+            "text": "The crystals grow into granules of slow-release fertilizer."
+          },
+          {
+            "at": 51.405,
+            "text": "Each grain carries phosphorus, nitrogen and magnesium that plants can use."
+          },
+          {
+            "at": 57.355,
+            "text": "By giving the mineral a place to form and collecting it there,"
+          },
+          {
+            "at": 60.78,
+            "text": "Saskatoon also reduces the buildup that once clogged its equipment."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Quand la struvite devient un engrais",
+    "summaryFr": "À Saskatoon, le minéral qui obstrue les conduites devient un engrais à libération lente.",
+    "duration": 65.625
+  },
+  {
+    "id": "edmonton-water",
+    "province": "AB",
+    "city": "Edmonton",
+    "name": "E.L. Smith Water Treatment Plant",
+    "water": true,
+    "title": "From a fish-friendly intake to UV",
+    "summary": "See how Edmonton protects river life at the intake and treats the water that continues into the plant.",
+    "source": "https://www.epcor.com/ca/en/ab/edmonton/operations/water-wastewater/el-smith-water-treatment-plant/el-smith-operations.html",
+    "sourceLabel": "EPCOR",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Leave fish in the river",
+        "model": "intake",
+        "label": "River intake",
+        "note": "The intake gives fish a path back to the North Saskatchewan River.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Edmonton’s E. L. Smith plant draws water from the North Saskatchewan River."
+          },
+          {
+            "at": 5.466,
+            "text": "A fish return system gives fish caught in the intake flow"
+          },
+          {
+            "at": 9.091,
+            "text": "a route back downstream."
+          },
+          {
+            "at": 11.066,
+            "text": "Screens keep larger debris away from the pumps."
+          }
+        ]
+      },
+      {
+        "title": "Build settleable clumps",
+        "model": "mix",
+        "label": "Flocculation",
+        "note": "As small particles join together, gravity can pull them out of suspension.",
+        "start": 14.667,
+        "captions": [
+          {
+            "at": 14.667,
+            "text": "Tiny suspended particles slip through those screens."
+          },
+          {
+            "at": 18.255,
+            "text": "Rapid mixing spreads treatment chemicals through the water."
+          },
+          {
+            "at": 21.88,
+            "text": "Gentler mixing then helps fine particles collide and stick together,"
+          },
+          {
+            "at": 25.93,
+            "text": "forming soft clumps called floc."
+          },
+          {
+            "at": 28.505,
+            "text": "In quieter water, the floc settles."
+          }
+        ]
+      },
+      {
+        "title": "Pass through two layers",
+        "model": "filter",
+        "label": "Filter bed",
+        "note": "Water travels down during filtration and reverses direction during cleaning.",
+        "start": 31.667,
+        "captions": [
+          {
+            "at": 31.667,
+            "text": "After settling and an initial disinfection step,"
+          },
+          {
+            "at": 34.808,
+            "text": "the water flows down through anthracite coal and sand."
+          },
+          {
+            "at": 38.658,
+            "text": "Particles collect in the spaces between grains."
+          },
+          {
+            "at": 41.858,
+            "text": "During cleaning, air and water move back up through the bed"
+          },
+          {
+            "at": 45.458,
+            "text": "to loosen the trapped material."
+          }
+        ]
+      },
+      {
+        "title": "Disinfect the filtered water",
+        "model": "uv",
+        "label": "Disinfection",
+        "note": "UV acts in the chamber. Monochloramine travels with the water.",
+        "start": 48.042,
+        "captions": [
+          {
+            "at": 48.042,
+            "text": "Ultraviolet light acts on microbes that remain in the filtered water."
+          },
+          {
+            "at": 52.937,
+            "text": "Once water leaves the lamps, that light can no longer protect it."
+          },
+          {
+            "at": 57.237,
+            "text": "Edmonton also uses a longer-lasting disinfectant called"
+          },
+          {
+            "at": 61.187,
+            "text": "monochloramine to protect the water in distribution."
+          }
+        ]
+      }
+    ],
+    "titleFr": "De la prise d’eau aux UV",
+    "summaryFr": "Voyez comment Edmonton protège les poissons à la prise d’eau et traite l’eau qui entre à l’usine.",
+    "duration": 65.333
+  },
+  {
+    "id": "gold-bar",
+    "province": "AB",
+    "city": "Edmonton",
+    "name": "Gold Bar Wastewater Treatment Plant",
+    "water": false,
+    "title": "A finer filter for industrial reuse",
+    "summary": "Follow the portion of Gold Bar’s treated water that passes through membranes for refinery use.",
+    "source": "https://www.epcor.com/ca/en/ab/edmonton/operations/water-wastewater/gold-bar-wastewater-treatment-plant/gold-bar-walking-tour.html",
+    "sourceLabel": "EPCOR Gold Bar tour",
+    "source2": "https://www.epcor.com/content/dam/epcor/documents/supporting-documents/edmonton-wastewater-system-epea-renewal-application.pdf#page=42",
+    "sourceLabel2": "EPCOR reuse report (PDF)",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Catch the large debris",
+        "model": "screen",
+        "label": "Screening",
+        "note": "The first barrier protects machinery from objects carried down the drain.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Two kinds of filters bookend this journey through Gold Bar in Edmonton."
+          },
+          {
+            "at": 4.938,
+            "text": "The first has openings you can see."
+          },
+          {
+            "at": 7.613,
+            "text": "At the head of the plant, screens catch large objects carried"
+          },
+          {
+            "at": 11.213,
+            "text": "in by wastewater and keep them out of downstream machinery."
+          }
+        ]
+      },
+      {
+        "title": "Remove dissolved nutrients",
+        "model": "nutrient",
+        "label": "Nutrient removal",
+        "note": "Different oxygen conditions support different jobs in biological treatment.",
+        "start": 15.708,
+        "captions": [
+          {
+            "at": 15.708,
+            "text": "Dissolved nutrients pass through a screen with ease."
+          },
+          {
+            "at": 19.449,
+            "text": "After initial settling, wastewater reaches biological treatment."
+          },
+          {
+            "at": 24.249,
+            "text": "Different zones in the basins let communities of microbes"
+          },
+          {
+            "at": 27.924,
+            "text": "remove nitrogen and phosphorus, helping protect the North"
+          },
+          {
+            "at": 31.699,
+            "text": "Saskatchewan River from excess nutrients."
+          }
+        ]
+      },
+      {
+        "title": "Recover the settling solids",
+        "model": "clarifier",
+        "label": "Clarification",
+        "note": "Returning settled cells keeps a working population in the basins.",
+        "start": 35.208,
+        "captions": [
+          {
+            "at": 35.208,
+            "text": "Water leaves the biological basins carrying the microbes that did the work."
+          },
+          {
+            "at": 40.671,
+            "text": "In secondary clarifiers, gravity separates those solids from the water."
+          },
+          {
+            "at": 45.546,
+            "text": "Settled microbes can go back to the basins,"
+          },
+          {
+            "at": 48.346,
+            "text": "while clarified water continues toward disinfection."
+          }
+        ]
+      },
+      {
+        "title": "Reclaim a separate stream",
+        "model": "membrane",
+        "label": "Industrial reuse",
+        "note": "A refinery receives the share of treated water that passes through ultrafiltration.",
+        "start": 52.25,
+        "captions": [
+          {
+            "at": 52.25,
+            "text": "Some treated water gets an extra step before it goes to a nearby refinery."
+          },
+          {
+            "at": 57.659,
+            "text": "Ultrafiltration membranes have microscopic pores that hold"
+          },
+          {
+            "at": 61.959,
+            "text": "back very fine particles."
+          },
+          {
+            "at": 64.234,
+            "text": "The refinery receives reclaimed water, giving this portion"
+          },
+          {
+            "at": 67.834,
+            "text": "of Edmonton’s wastewater another use."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Une filtration plus fine pour la raffinerie",
+    "summaryFr": "À Gold Bar, une partie des eaux traitées passe à travers des membranes avant de servir à la raffinerie.",
+    "duration": 71.0
+  },
+  {
+    "id": "kline",
+    "province": "NS",
+    "city": "Halifax",
+    "name": "J. Douglas Kline Water Supply Plant",
+    "water": true,
+    "title": "How two layers catch particles",
+    "summary": "Follow water from Pockwock Lake through a filter that does its work without a separate settling basin.",
+    "source": "https://halifaxwater.ca/sites/default/files/2025-12/WEBCOPY_2024-2025%20Halifax%20Water%20Annual%20Report_INCLFINANCIALSTATEMENTS.pdf#page=107",
+    "sourceLabel": "Halifax Water annual report",
+    "source2": "https://www.halifaxwater.ca/water-service",
+    "sourceLabel2": "Halifax Water",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Start at Pockwock Lake",
+        "model": "intake",
+        "label": "Pockwock Lake",
+        "note": "The particles arriving from the lake set the workload for filtration.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "How can a treatment plant skip the settling basin?"
+          },
+          {
+            "at": 3.334,
+            "text": "At the Kline plant near Halifax, the answer starts with Pockwock Lake."
+          },
+          {
+            "at": 8.134,
+            "text": "The lake supplies the raw water, and the particles it carries"
+          },
+          {
+            "at": 11.584,
+            "text": "determine how much work the filters face."
+          }
+        ]
+      },
+      {
+        "title": "Gather the fine particles",
+        "model": "mix",
+        "label": "Coagulation",
+        "note": "Direct filtration sends newly formed clusters straight to the filter bed.",
+        "start": 14.917,
+        "captions": [
+          {
+            "at": 14.917,
+            "text": "Tiny particles can travel through water for a long time without settling."
+          },
+          {
+            "at": 19.88,
+            "text": "In direct filtration, a coagulant helps them stick together."
+          },
+          {
+            "at": 24.13,
+            "text": "The water carries these small clusters straight to the filters,"
+          },
+          {
+            "at": 27.98,
+            "text": "bypassing the long settling step used in conventional treatment."
+          }
+        ]
+      },
+      {
+        "title": "Look inside the bed",
+        "model": "filter",
+        "label": "Dual media",
+        "note": "Coarse and fine grains share the work of trapping particles.",
+        "start": 32.917,
+        "captions": [
+          {
+            "at": 32.917,
+            "text": "Halifax Water lists eight filters at Kline."
+          },
+          {
+            "at": 36.38,
+            "text": "In a typical dual media bed, a coarse upper layer catches"
+          },
+          {
+            "at": 39.905,
+            "text": "particles throughout its depth."
+          },
+          {
+            "at": 42.08,
+            "text": "Finer material underneath catches more of what passes through,"
+          },
+          {
+            "at": 45.78,
+            "text": "sharing the load between the two layers."
+          }
+        ]
+      },
+      {
+        "title": "Check two barriers",
+        "model": "chlorine",
+        "label": "Water quality",
+        "note": "Two separate checks track clarity and the disinfectant still available.",
+        "start": 48.625,
+        "captions": [
+          {
+            "at": 48.625,
+            "text": "After filtration, chlorine helps disinfect the water."
+          },
+          {
+            "at": 52.763,
+            "text": "Halifax Water tracks both turbidity and chlorine residual."
+          },
+          {
+            "at": 57.388,
+            "text": "Turbidity tells operators how much cloudiness remains,"
+          },
+          {
+            "at": 60.863,
+            "text": "while the residual tells them how much disinfectant is still"
+          },
+          {
+            "at": 64.188,
+            "text": "available to protect the water on its journey."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Deux couches pour capter les particules",
+    "summaryFr": "Suivez l’eau du lac Pockwock à travers un filtre à deux couches, sans décantation préalable.",
+    "duration": 67.25
+  },
+  {
+    "id": "transaqua",
+    "province": "NB",
+    "city": "Riverview",
+    "name": "TransAqua Wastewater Treatment Facility",
+    "water": false,
+    "title": "How wastewater solids become compost",
+    "summary": "Follow the solids from a four-step biological process to compost windrows on a heat recovery pad.",
+    "source": "https://www.transaqua.ca/wastewater-treatment/wastewater-treatment-facility",
+    "sourceLabel": "TransAqua treatment process",
+    "source2": "https://www.transaqua.ca/compost/how-its-made",
+    "sourceLabel2": "TransAqua composting process",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Follow the nutrients",
+        "model": "nutrient",
+        "label": "Biological removal",
+        "note": "Some phosphorus leaves the water inside growing cells.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "At TransAqua in Riverview, wastewater enters the biological"
+          },
+          {
+            "at": 4.116,
+            "text": "process at four feed points."
+          },
+          {
+            "at": 6.566,
+            "text": "Zones with different oxygen conditions let microorganisms remove nutrients."
+          },
+          {
+            "at": 12.216,
+            "text": "Some phosphorus ends up inside the growing cells."
+          },
+          {
+            "at": 15.666,
+            "text": "To see where that phosphorus goes, follow the solids."
+          }
+        ]
+      },
+      {
+        "title": "Split the flow",
+        "model": "clarifier",
+        "label": "Clarification",
+        "note": "Settling separates two journeys, one for water and another for solids.",
+        "start": 19.708,
+        "captions": [
+          {
+            "at": 19.708,
+            "text": "In the secondary clarifiers, clusters of cells settle as the water slows."
+          },
+          {
+            "at": 24.824,
+            "text": "Rotating arms gather sludge from the tank floor."
+          },
+          {
+            "at": 28.374,
+            "text": "Clarified water heads toward the Petitcodiac River,"
+          },
+          {
+            "at": 31.699,
+            "text": "while a portion of the settled solids continues to solids processing."
+          }
+        ]
+      },
+      {
+        "title": "Remove excess water",
+        "model": "centrifuge",
+        "label": "Dewatering",
+        "note": "Less water in the cake means less weight to transport.",
+        "start": 36.542,
+        "captions": [
+          {
+            "at": 36.542,
+            "text": "Wet sludge is heavy to haul."
+          },
+          {
+            "at": 39.105,
+            "text": "A spinning centrifuge separates dense solids from much of the liquid,"
+          },
+          {
+            "at": 43.13,
+            "text": "leaving a thicker material called cake."
+          },
+          {
+            "at": 45.98,
+            "text": "TransAqua conditions the dewatered material with lime"
+          },
+          {
+            "at": 49.58,
+            "text": "before sending the biosolids to its composting facility."
+          }
+        ]
+      },
+      {
+        "title": "Recover compost and heat",
+        "model": "compost",
+        "label": "Composting",
+        "note": "Recovered heat from the compost piles helps melt ice in winter.",
+        "start": 53.792,
+        "captions": [
+          {
+            "at": 53.792,
+            "text": "Wood chips and bark add carbon and create air spaces in the compost piles."
+          },
+          {
+            "at": 59.026,
+            "text": "Air enters from below, and decomposition releases heat."
+          },
+          {
+            "at": 63.076,
+            "text": "TransAqua even captures some of that heat through pipes"
+          },
+          {
+            "at": 66.576,
+            "text": "in the concrete pad to help melt winter ice."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Des boues d’épuration au compost",
+    "summaryFr": "Découvrez comment TransAqua transforme les biosolides en compost et récupère la chaleur des andains.",
+    "duration": 70.417
+  },
+  {
+    "id": "charlottetown-water",
+    "province": "PE",
+    "city": "Charlottetown",
+    "name": "Charlottetown Wellfields",
+    "water": true,
+    "title": "From island wells to kitchen taps",
+    "summary": "Explore how Charlottetown lifts and disinfects groundwater from its wellfields.",
+    "source": "https://www.charlottetown.ca/common/pages/GetFile.ashx?key=m5NGASJt#page=4",
+    "sourceLabel": "Charlottetown utility report",
+    "source2": "https://www.charlottetown.ca/resident_services/water_services/water_supply",
+    "sourceLabel2": "City of Charlottetown",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Look below the surface",
+        "model": "well",
+        "label": "Wellfields",
+        "note": "Protecting land above the aquifer helps protect drinking water below.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Charlottetown draws drinking water from underground."
+          },
+          {
+            "at": 3.659,
+            "text": "Rain and melting snow seep into the ground and replenish"
+          },
+          {
+            "at": 7.484,
+            "text": "the water held in soil and rock."
+          },
+          {
+            "at": 10.209,
+            "text": "Protecting the land around the city’s wellfields helps protect"
+          },
+          {
+            "at": 13.609,
+            "text": "that supply long before it reaches a pump."
+          }
+        ]
+      },
+      {
+        "title": "Lift the groundwater",
+        "model": "pump",
+        "label": "Pumping",
+        "note": "Well pumps lift water. Booster pumps add pressure along the route.",
+        "start": 16.875,
+        "captions": [
+          {
+            "at": 16.875,
+            "text": "A submersible pump works below the water level in a well,"
+          },
+          {
+            "at": 20.563,
+            "text": "pushing groundwater up into the supply system."
+          },
+          {
+            "at": 23.538,
+            "text": "Charlottetown also uses booster pumps."
+          },
+          {
+            "at": 26.513,
+            "text": "These have a different job, adding pressure to water"
+          },
+          {
+            "at": 29.513,
+            "text": "that has already left the wells."
+          }
+        ]
+      },
+      {
+        "title": "Track the chlorine residual",
+        "model": "chlorine",
+        "label": "Chlorine residual",
+        "note": "The residual is the free chlorine still available after initial reactions.",
+        "start": 31.875,
+        "captions": [
+          {
+            "at": 31.875,
+            "text": "Even clear groundwater can carry microorganisms."
+          },
+          {
+            "at": 35.641,
+            "text": "Charlottetown disinfects its supply with chlorine."
+          },
+          {
+            "at": 38.991,
+            "text": "Some chlorine reacts with substances in the water,"
+          },
+          {
+            "at": 42.351,
+            "text": "and the amount still available afterward is called the free"
+          },
+          {
+            "at": 45.601,
+            "text": "chlorine residual."
+          },
+          {
+            "at": 47.426,
+            "text": "Operators track that residual as water travels to customers."
+          }
+        ]
+      },
+      {
+        "title": "Connect demand to recharge",
+        "model": "reservoir",
+        "label": "Water demand",
+        "note": "Storage handles short peaks. Aquifers replenish on a longer timescale.",
+        "start": 51.792,
+        "captions": [
+          {
+            "at": 51.792,
+            "text": "Storage can help a water system manage a busy morning."
+          },
+          {
+            "at": 55.451,
+            "text": "Replenishing groundwater takes longer."
+          },
+          {
+            "at": 58.051,
+            "text": "In the Winter River watershed, streams and private wells"
+          },
+          {
+            "at": 61.376,
+            "text": "also depend on groundwater."
+          },
+          {
+            "at": 63.601,
+            "text": "Cutting water waste at home reduces how much the city needs to draw."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Des puits de l’île au robinet",
+    "summaryFr": "Découvrez comment Charlottetown pompe l’eau souterraine de ses champs de captage et la désinfecte.",
+    "duration": 68.5
+  },
+  {
+    "id": "mcloughlin",
+    "province": "BC",
+    "city": "Esquimalt",
+    "name": "McLoughlin Point Wastewater Treatment Plant",
+    "water": false,
+    "title": "Three stages before the Pacific",
+    "summary": "See what each level of treatment removes from Greater Victoria’s wastewater before ocean discharge.",
+    "source": "https://www.crd.ca/programs-services/wastewater/wastewater-treatment/core-area-wastewater-treatment",
+    "sourceLabel": "Capital Regional District",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Separate the solids",
+        "model": "primary",
+        "label": "Primary treatment",
+        "note": "Settling captures smaller particles that pass through a screen.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Before McLoughlin Point opened in twenty twenty,"
+          },
+          {
+            "at": 3.191,
+            "text": "Greater Victoria’s core area relied on basic screening"
+          },
+          {
+            "at": 6.666,
+            "text": "before ocean discharge."
+          },
+          {
+            "at": 8.666,
+            "text": "Today, advanced primary treatment removes much smaller solids."
+          },
+          {
+            "at": 13.491,
+            "text": "Think of this settling tank as a way to let gravity separate"
+          },
+          {
+            "at": 16.916,
+            "text": "particles from water."
+          }
+        ]
+      },
+      {
+        "title": "Remove dissolved organics",
+        "model": "aeration",
+        "label": "Biological treatment",
+        "note": "Microbes reduce the amount of oxygen the remaining waste would consume.",
+        "start": 19.042,
+        "captions": [
+          {
+            "at": 19.042,
+            "text": "Some organic matter stays dissolved even when the water looks clear."
+          },
+          {
+            "at": 24.001,
+            "text": "Secondary treatment puts microorganisms to work on that material."
+          },
+          {
+            "at": 28.326,
+            "text": "As they consume it, they reduce the amount of oxygen the"
+          },
+          {
+            "at": 31.951,
+            "text": "remaining waste would use up in the ocean."
+          }
+        ]
+      },
+      {
+        "title": "Catch finer particles",
+        "model": "filter",
+        "label": "Tertiary filtration",
+        "note": "A final filter catches fine solids left after biological treatment.",
+        "start": 35.167,
+        "captions": [
+          {
+            "at": 35.167,
+            "text": "A few fine solids can still travel with the water"
+          },
+          {
+            "at": 38.555,
+            "text": "after biological treatment."
+          },
+          {
+            "at": 40.78,
+            "text": "That’s where tertiary filtration comes in."
+          },
+          {
+            "at": 43.605,
+            "text": "The filter illustrates a final physical separation"
+          },
+          {
+            "at": 46.955,
+            "text": "that catches more of those particles before treated water leaves the plant."
+          }
+        ]
+      },
+      {
+        "title": "Two destinations",
+        "model": "effluent",
+        "label": "Outfall and solids",
+        "note": "Water travels offshore. Solids head inland to Hartland.",
+        "start": 51.958,
+        "captions": [
+          {
+            "at": 51.958,
+            "text": "The treated water now travels through a marine outfall to the ocean."
+          },
+          {
+            "at": 56.624,
+            "text": "The solids have a different destination."
+          },
+          {
+            "at": 59.324,
+            "text": "A pipeline carries them inland to Hartland,"
+          },
+          {
+            "at": 62.299,
+            "text": "where they become biosolids and provide energy for their own drying process."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Trois étapes avant le Pacifique",
+    "summaryFr": "Voyez ce que chaque étape retire des eaux usées du Grand Victoria avant leur rejet en mer.",
+    "duration": 67.75
+  },
+  {
+    "id": "petty-harbour",
+    "province": "NL",
+    "city": "St. John’s",
+    "name": "Petty Harbour Long Pond Water Treatment Facility",
+    "water": true,
+    "title": "How a pond serves a city",
+    "summary": "Follow water through ultraviolet disinfection and discover why a city stores treated water.",
+    "source": "https://www.stjohns.ca/resident-services/water-and-sewer-services/water-treatment-quality/",
+    "sourceLabel": "City of St. John’s",
+    "source2": "https://www.stjohns.ca/media/ap3nq4wt/regional-drinking-water-study.pdf#page=52",
+    "sourceLabel2": "Regional drinking water study",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Meet the smallest plant",
+        "model": "intake",
+        "label": "Pond supply",
+        "note": "Daily treatment capacity tells only part of the story when demand peaks.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Petty Harbour Long Pond is the smallest of the three drinking"
+          },
+          {
+            "at": 3.638,
+            "text": "water plants serving St. John’s."
+          },
+          {
+            "at": 6.188,
+            "text": "Its rated capacity is fourteen and a half million litres a day."
+          },
+          {
+            "at": 10.913,
+            "text": "But the water people need can change dramatically from hour to hour."
+          }
+        ]
+      },
+      {
+        "title": "Disinfect with light",
+        "model": "uv",
+        "label": "UV disinfection",
+        "note": "The light acts only while water passes through the reactor.",
+        "start": 15.75,
+        "captions": [
+          {
+            "at": 15.75,
+            "text": "The city’s regional drinking water study identifies ultraviolet light"
+          },
+          {
+            "at": 20.495,
+            "text": "as the primary disinfection barrier at Petty Harbour Long Pond."
+          },
+          {
+            "at": 24.685,
+            "text": "Light acts on microorganisms as the water passes through the reactor."
+          },
+          {
+            "at": 29.757,
+            "text": "The effect is local, so the light leaves no disinfectant"
+          },
+          {
+            "at": 33.358,
+            "text": "in the distribution system."
+          }
+        ]
+      },
+      {
+        "title": "Store water between peaks",
+        "model": "reservoir",
+        "label": "Storage",
+        "note": "Stored water helps the system keep up with a morning rush.",
+        "start": 35.542,
+        "captions": [
+          {
+            "at": 35.542,
+            "text": "Treated water can wait in a reservoir until customers need it."
+          },
+          {
+            "at": 39.755,
+            "text": "During quieter hours, storage can fill."
+          },
+          {
+            "at": 43.03,
+            "text": "When many households turn on their taps at once,"
+          },
+          {
+            "at": 45.73,
+            "text": "water from storage can help meet the extra demand"
+          },
+          {
+            "at": 48.73,
+            "text": "while the plant keeps treating water."
+          }
+        ]
+      },
+      {
+        "title": "Maintain pressure and quality",
+        "model": "pump",
+        "label": "Delivery",
+        "note": "Sampling throughout the city extends quality checks beyond the plant.",
+        "start": 51.375,
+        "captions": [
+          {
+            "at": 51.375,
+            "text": "Across a city, elevation and pumping help maintain pressure"
+          },
+          {
+            "at": 55.338,
+            "text": "as demand changes. Water quality also needs checking along the way."
+          },
+          {
+            "at": 60.588,
+            "text": "St. John’s collects samples every day across its distribution system,"
+          },
+          {
+            "at": 64.813,
+            "text": "extending the checks well beyond the treatment plant."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Un étang au service d’une ville",
+    "summaryFr": "Suivez l’eau pendant la désinfection aux UV et découvrez pourquoi la ville stocke de l’eau traitée.",
+    "duration": 68.625
+  },
+  {
+    "id": "hartland",
+    "province": "BC",
+    "city": "Saanich",
+    "name": "Hartland Residuals Treatment Facility",
+    "water": false,
+    "title": "Sludge that fuels its own dryer",
+    "summary": "Follow the gas and solids from one digester to see how they meet again at the dryer.",
+    "source": "https://www.crd.ca/programs-services/wastewater/wastewater-treatment/residuals-treatment-facility",
+    "sourceLabel": "Capital Regional District",
+    "source2": "https://www.crd.ca/programs-services/wastewater/wastewater-treatment/core-area-wastewater-treatment",
+    "sourceLabel2": "Core Area treatment system",
+    "status": "process",
+    "stages": [
+      {
+        "title": "The inland journey",
+        "model": "pump",
+        "label": "Sludge transfer",
+        "note": "Water lets sludge flow through a pipeline from the coast.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "How can a pump move solids?"
+          },
+          {
+            "at": 2.334,
+            "text": "The sludge collected at McLoughlin Point still contains enough water"
+          },
+          {
+            "at": 6.334,
+            "text": "to flow."
+          },
+          {
+            "at": 7.409,
+            "text": "Pumps move that mixture inland to Hartland,"
+          },
+          {
+            "at": 10.259,
+            "text": "where the same water that made transport possible will"
+          },
+          {
+            "at": 13.359,
+            "text": "eventually need to come out."
+          }
+        ]
+      },
+      {
+        "title": "One tank, two products",
+        "model": "digester",
+        "label": "Digestion",
+        "note": "Digestion yields both a wet solids stream and a fuel.",
+        "start": 15.625,
+        "captions": [
+          {
+            "at": 15.625,
+            "text": "Inside a sealed digester, microorganisms break down part of"
+          },
+          {
+            "at": 20.066,
+            "text": "the organic material without oxygen."
+          },
+          {
+            "at": 22.816,
+            "text": "Follow two products leaving this stage."
+          },
+          {
+            "at": 25.391,
+            "text": "One is a wet mixture of treated solids."
+          },
+          {
+            "at": 28.191,
+            "text": "The other is biogas, a fuel containing methane."
+          }
+        ]
+      },
+      {
+        "title": "Separate the liquid",
+        "model": "centrifuge",
+        "label": "Dewatering",
+        "note": "The separated liquid returns to McLoughlin Point for treatment.",
+        "start": 32.458,
+        "captions": [
+          {
+            "at": 32.458,
+            "text": "Mechanical separation removes much of the liquid before drying."
+          },
+          {
+            "at": 37.096,
+            "text": "This centrifuge shows how spinning can concentrate solids into a cake."
+          },
+          {
+            "at": 41.971,
+            "text": "At Hartland, the separated liquid has a return journey"
+          },
+          {
+            "at": 45.271,
+            "text": "through the wastewater system to McLoughlin Point for treatment."
+          }
+        ]
+      },
+      {
+        "title": "The streams meet again",
+        "model": "dryer",
+        "label": "Thermal drying",
+        "note": "Recovered biogas supplies heat to dry the remaining solids.",
+        "start": 49.667,
+        "captions": [
+          {
+            "at": 49.667,
+            "text": "Remember the gas from the digester?"
+          },
+          {
+            "at": 52.258,
+            "text": "It fuels the dryer that evaporates moisture from the cake."
+          },
+          {
+            "at": 56.233,
+            "text": "Hartland produces dried Class A biosolids,"
+          },
+          {
+            "at": 59.733,
+            "text": "using energy recovered from the very material that arrived"
+          },
+          {
+            "at": 63.033,
+            "text": "in the pipeline from the coast."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Du biogaz pour sécher les boues",
+    "summaryFr": "À Hartland, le biogaz du digesteur fournit la chaleur nécessaire au séchage des biosolides.",
+    "duration": 65.458
+  },
+  {
+    "id": "turtle-creek",
+    "province": "NB",
+    "city": "Greater Moncton",
+    "name": "Turtle Creek Water Supply",
+    "water": true,
+    "title": "What gives reservoir water its colour?",
+    "summary": "Trace colour, iron and manganese from the Turtle Creek Reservoir through Greater Moncton’s water supply.",
+    "source": "https://www.moncton.ca/en/water/water-quality-services",
+    "sourceLabel": "City of Moncton",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Read the water",
+        "model": "intake",
+        "label": "Reservoir",
+        "note": "Water can have a distinct tint even when it looks clear.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Picture two glasses of water."
+          },
+          {
+            "at": 2.413,
+            "text": "One looks cloudy, and the other is clear but tinted like weak tea."
+          },
+          {
+            "at": 6.838,
+            "text": "These are different treatment challenges."
+          },
+          {
+            "at": 9.288,
+            "text": "At Turtle Creek Reservoir, the water supply for Greater Moncton,"
+          },
+          {
+            "at": 13.238,
+            "text": "operators have to consider both."
+          }
+        ]
+      },
+      {
+        "title": "Carry the source water",
+        "model": "pump",
+        "label": "Pumping",
+        "note": "Pumps move both suspended particles and dissolved substances.",
+        "start": 15.958,
+        "captions": [
+          {
+            "at": 15.958,
+            "text": "Pumps lift reservoir water to the treatment facility."
+          },
+          {
+            "at": 19.696,
+            "text": "Suspended particles travel along with the flow,"
+          },
+          {
+            "at": 22.671,
+            "text": "and so do dissolved substances."
+          },
+          {
+            "at": 25.346,
+            "text": "Natural organic matter can give water a tint, while iron"
+          },
+          {
+            "at": 29.146,
+            "text": "and manganese can cause discolouration as their chemical form changes."
+          }
+        ]
+      },
+      {
+        "title": "Separate particles from water",
+        "model": "filter",
+        "label": "Particle removal",
+        "note": "Changing a substance into particles can make it easier to filter.",
+        "start": 34.458,
+        "captions": [
+          {
+            "at": 34.458,
+            "text": "Moncton uses several treatment steps to remove suspended material,"
+          },
+          {
+            "at": 38.799,
+            "text": "colour, iron and manganese."
+          },
+          {
+            "at": 41.474,
+            "text": "A filter illustrates why chemistry matters."
+          },
+          {
+            "at": 44.549,
+            "text": "A bed can trap particles, but a dissolved substance may pass"
+          },
+          {
+            "at": 48.449,
+            "text": "between the grains unless treatment first changes its form."
+          }
+        ]
+      },
+      {
+        "title": "Protect three communities",
+        "model": "chlorine",
+        "label": "Distribution",
+        "note": "One treatment plant serves Moncton, Dieppe and Riverview.",
+        "start": 52.875,
+        "captions": [
+          {
+            "at": 52.875,
+            "text": "The plant also adjusts water chemistry to reduce corrosion in metal pipes."
+          },
+          {
+            "at": 58.463,
+            "text": "Chlorine disinfects the water, and a small residual helps"
+          },
+          {
+            "at": 61.963,
+            "text": "protect it in the distribution system."
+          },
+          {
+            "at": 64.463,
+            "text": "Those final barriers serve customers in Moncton, Dieppe and Riverview."
+          }
+        ]
+      }
+    ],
+    "titleFr": "D’où vient la couleur de l’eau?",
+    "summaryFr": "Découvrez comment le Grand Moncton élimine la couleur, le fer et le manganèse de l’eau de Turtle Creek.",
+    "duration": 69.917
+  },
+  {
+    "id": "charlottetown-wastewater",
+    "province": "PE",
+    "city": "Charlottetown",
+    "name": "Riverside Drive Treatment Plant",
+    "water": false,
+    "title": "Where the oxygen goes in wastewater",
+    "summary": "Find out why Charlottetown adds air to wastewater before ultraviolet disinfection and discharge.",
+    "source": "https://www.charlottetown.ca/resident_services/water_services/sewer_collection_and_treatment",
+    "sourceLabel": "City of Charlottetown",
+    "status": "process",
+    "stages": [
+      {
+        "title": "Supply oxygen in the tank",
+        "model": "aeration",
+        "label": "Aeration",
+        "note": "Breaking down organic waste at the plant reduces oxygen demand downstream.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "When microorganisms break down waste in a river,"
+          },
+          {
+            "at": 3.313,
+            "text": "they consume oxygen that fish also need."
+          },
+          {
+            "at": 6.588,
+            "text": "Charlottetown’s Riverside Drive plant puts that work inside an aerated tank."
+          },
+          {
+            "at": 11.663,
+            "text": "There, oxygen supports microorganisms that break down organic matter"
+          },
+          {
+            "at": 16.588,
+            "text": "and help reduce ammonia."
+          }
+        ]
+      },
+      {
+        "title": "Keep the sludge active",
+        "model": "clarifier",
+        "label": "Activated sludge",
+        "note": "A return stream brings settled treatment organisms back to work.",
+        "start": 19.0,
+        "captions": [
+          {
+            "at": 19.0,
+            "text": "The microorganisms form small clusters called flocs."
+          },
+          {
+            "at": 23.088,
+            "text": "In a typical activated sludge clarifier, flocs sink"
+          },
+          {
+            "at": 26.738,
+            "text": "while clearer water leaves near the surface."
+          },
+          {
+            "at": 29.488,
+            "text": "Returning some settled sludge keeps the process working."
+          },
+          {
+            "at": 33.138,
+            "text": "Charlottetown also produces Class A biosolids from its solids treatment."
+          }
+        ]
+      },
+      {
+        "title": "Disinfect the clarified water",
+        "model": "uv",
+        "label": "Disinfection",
+        "note": "Removing solids first gives ultraviolet light a clearer path.",
+        "start": 38.583,
+        "captions": [
+          {
+            "at": 38.583,
+            "text": "Once the solids separate, ultraviolet light can reach"
+          },
+          {
+            "at": 42.354,
+            "text": "microorganisms more easily."
+          },
+          {
+            "at": 44.799,
+            "text": "At Riverside Drive, light provides disinfection without chlorine gas."
+          },
+          {
+            "at": 49.957,
+            "text": "This step addresses a different concern from aeration,"
+          },
+          {
+            "at": 53.249,
+            "text": "reducing the ability of microorganisms to reproduce before discharge."
+          }
+        ]
+      },
+      {
+        "title": "Check the oxygen demand",
+        "model": "effluent",
+        "label": "Oxygen demand",
+        "note": "A sample can reveal how much oxygen the remaining waste would consume.",
+        "start": 58.375,
+        "captions": [
+          {
+            "at": 58.375,
+            "text": "The treated water reaches the Hillsborough River and Charlottetown Harbour."
+          },
+          {
+            "at": 63.213,
+            "text": "One measure the city reports is biochemical oxygen demand."
+          },
+          {
+            "at": 67.988,
+            "text": "It tells us how much oxygen microorganisms would consume"
+          },
+          {
+            "at": 71.688,
+            "text": "breaking down material left in a sample of the treated water."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Où va l’oxygène dans les eaux usées?",
+    "summaryFr": "Voyez pourquoi Charlottetown aère ses eaux usées avant de les désinfecter aux UV et de les rejeter.",
+    "duration": 75.958
+  },
+  {
+    "id": "north-end",
+    "province": "MB",
+    "city": "Winnipeg",
+    "name": "North End Wastewater Treatment Plant",
+    "water": false,
+    "title": "What changed at the headworks?",
+    "summary": "Explore the inlet works that began operating in 2026 and see where they fit in a larger upgrade.",
+    "source": "https://www.winnipeg.ca/news/2026-08-26-north-end-wastewater-treatment-plant-upgrade-project-reaches-major-milestone",
+    "sourceLabel": "City of Winnipeg",
+    "source2": "https://legacy.winnipeg.ca/waterandwaste/sewage/treatmentPlant/NEWPCC.stm",
+    "sourceLabel2": "North End upgrade program",
+    "status": "upgrade",
+    "stages": [
+      {
+        "title": "Lift the incoming flow",
+        "model": "pump",
+        "label": "Incoming flow",
+        "note": "The new headworks began lifting incoming sewage in August 2026.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "In August 2026, Winnipeg announced that new headworks had"
+          },
+          {
+            "at": 4.491,
+            "text": "begun operating at its North End wastewater plant."
+          },
+          {
+            "at": 7.891,
+            "text": "Headworks are where incoming sewage first enters treatment."
+          },
+          {
+            "at": 11.616,
+            "text": "Here, pumps lift wastewater from deep underground to the surface."
+          }
+        ]
+      },
+      {
+        "title": "Intercept large objects",
+        "model": "screen",
+        "label": "Screening",
+        "note": "Screen openings determine which objects continue with the flow.",
+        "start": 16.583,
+        "captions": [
+          {
+            "at": 16.583,
+            "text": "Incoming sewage carries more than water and organic waste."
+          },
+          {
+            "at": 20.924,
+            "text": "Rags and other bulky items can snag on equipment and obstruct the flow."
+          },
+          {
+            "at": 25.999,
+            "text": "Screens catch objects too large to pass through their openings,"
+          },
+          {
+            "at": 29.824,
+            "text": "while smaller particles travel on."
+          }
+        ]
+      },
+      {
+        "title": "Separate the heavy grains",
+        "model": "grit",
+        "label": "Grit removal",
+        "note": "Dense grit can wear away pumps and other machinery over time.",
+        "start": 32.667,
+        "captions": [
+          {
+            "at": 32.667,
+            "text": "A grain of sand can slip between screen bars."
+          },
+          {
+            "at": 36.233,
+            "text": "Its weight makes it easier to separate in a grit chamber,"
+          },
+          {
+            "at": 39.583,
+            "text": "where dense particles settle out."
+          },
+          {
+            "at": 41.958,
+            "text": "Removing those abrasive grains early reduces wear on the equipment"
+          },
+          {
+            "at": 46.033,
+            "text": "that follows."
+          }
+        ]
+      },
+      {
+        "title": "Place the milestone in context",
+        "model": "construction",
+        "label": "Upgrade program",
+        "note": "The biosolids and nutrient removal projects have their own timelines.",
+        "start": 47.667,
+        "captions": [
+          {
+            "at": 47.667,
+            "text": "The new headworks mark one step in Winnipeg’s wider upgrade program."
+          },
+          {
+            "at": 52.33,
+            "text": "Separate projects cover biosolids treatment and nutrient removal."
+          },
+          {
+            "at": 57.13,
+            "text": "Those projects tackle different problems,"
+          },
+          {
+            "at": 59.68,
+            "text": "including how the plant manages solids and reduces the"
+          },
+          {
+            "at": 63.105,
+            "text": "nutrients reaching downstream waters."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Du nouveau à l’entrée de l’usine",
+    "summaryFr": "Découvrez les ouvrages d’entrée mis en service en 2026 et leur rôle dans la modernisation de North End.",
+    "duration": 66.292
+  },
+  {
+    "id": "riverhead",
+    "province": "NL",
+    "city": "St. John’s",
+    "name": "Riverhead Wastewater Treatment Facility",
+    "water": false,
+    "title": "What changes after primary treatment?",
+    "summary": "See Riverhead’s existing treatment route and what the first phase of its expansion is designed to do.",
+    "source": "https://www.stjohns.ca/resident-services/water-and-sewer-services/wastewater-treatment/",
+    "sourceLabel": "City of St. John’s",
+    "source2": "https://www.stjohns.ca/news/posts/wastewater-infrastructure-expansion-announced/",
+    "sourceLabel2": "Riverhead expansion announcement",
+    "status": "upgrade",
+    "stages": [
+      {
+        "title": "Catch the debris",
+        "model": "screen",
+        "label": "Inlet works",
+        "note": "Screens and grit removal protect the equipment that follows.",
+        "start": 0,
+        "captions": [
+          {
+            "at": 0.0,
+            "text": "Riverhead handles wastewater from St. John’s, Mount Pearl and Paradise."
+          },
+          {
+            "at": 5.438,
+            "text": "As the flow enters the plant, large debris gets caught first."
+          },
+          {
+            "at": 9.638,
+            "text": "Sand and gravel then separate from the water,"
+          },
+          {
+            "at": 12.388,
+            "text": "protecting downstream equipment from the wear those hard grains can cause."
+          }
+        ]
+      },
+      {
+        "title": "Let gravity separate solids",
+        "model": "primary",
+        "label": "Primary treatment",
+        "note": "Gravity removes heavy solids but leaves dissolved material in the water.",
+        "start": 17.417,
+        "captions": [
+          {
+            "at": 17.417,
+            "text": "In primary treatment, the flow slows enough for heavier solids"
+          },
+          {
+            "at": 21.408,
+            "text": "to fall to the bottom."
+          },
+          {
+            "at": 23.083,
+            "text": "The plant removes that material for separate treatment."
+          },
+          {
+            "at": 26.633,
+            "text": "Some organic matter stays dissolved in the water,"
+          },
+          {
+            "at": 29.758,
+            "text": "where gravity alone has little effect on it."
+          }
+        ]
+      },
+      {
+        "title": "Trace the existing outlet",
+        "model": "effluent",
+        "label": "Harbour outfall",
+        "note": "Disinfection and organic matter removal solve different treatment problems.",
+        "start": 33.0,
+        "captions": [
+          {
+            "at": 33.0,
+            "text": "Riverhead disinfects the water before it reaches St. John’s Harbour."
+          },
+          {
+            "at": 37.491,
+            "text": "Disinfection targets microorganisms."
+          },
+          {
+            "at": 40.691,
+            "text": "Removing more of the dissolved organic matter would require"
+          },
+          {
+            "at": 44.316,
+            "text": "a different treatment step, which explains why the city’s"
+          },
+          {
+            "at": 47.591,
+            "text": "expansion plan distinguishes primary capacity from secondary treatment."
+          }
+        ]
+      },
+      {
+        "title": "Read the expansion plan",
+        "model": "construction",
+        "label": "Expansion plans",
+        "note": "The 2026 funding announcement placed secondary construction in a later phase.",
+        "start": 52.917,
+        "captions": [
+          {
+            "at": 52.917,
+            "text": "In February twenty twenty-six, the city announced funding"
+          },
+          {
+            "at": 56.633,
+            "text": "to expand primary treatment and prepare the site and design"
+          },
+          {
+            "at": 60.583,
+            "text": "for secondary treatment."
+          },
+          {
+            "at": 62.408,
+            "text": "The announcement put construction of the secondary facility"
+          },
+          {
+            "at": 65.508,
+            "text": "in a later phase, dependent on future funding."
+          }
+        ]
+      }
+    ],
+    "titleFr": "Quel avenir après le traitement primaire?",
+    "summaryFr": "Découvrez le traitement actuel à Riverhead et les travaux prévus lors de la première phase d’agrandissement.",
+    "duration": 69.333
+  }
+]
