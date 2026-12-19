@@ -72,6 +72,9 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
 }
 
 it.each([
+  ["OR", "wastewater-collection", "wpi-class3-water-coll", "Continuing inflow", "300 gpm"],
+  ["MS", "wastewater-treatment", "wpi-class2-wastewater", "Basin inflow", "3 hr"],
+  ["VA", "wastewater-treatment", "wpi-class1-wastewater", "Basin inflow", "3 hr"],
   ["SC", "wastewater-treatment", "wpi-class4-wastewater", "Basin inflow", "3 hr"],
   ["NV", "wastewater-collection", "wpi-class1-water-coll", "Continuing inflow", "300 gpm"],
   ["GA", "wastewater-treatment", "wpi-class3-wastewater", "Basin inflow", "3 hr"],
@@ -132,7 +135,7 @@ for (const width of [390, 1440]) it(`opens the selected quiz directly from the U
     await page.getByLabel("1. State").selectOption("TX");
     await page.getByLabel("2. System").selectOption("water-treatment");
     await page.getByLabel("3. Level").selectOption("us-texas-class-d-water");
-    expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=water-treatment");
+    expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=water-treatment&usProduct=us-texas-class-d-water");
     const start = page.getByRole("link", { name: "Try this course", exact: true });
     expect(await start.getAttribute("href")).toBe("/us-texas-class-d-water?country=US&state=TX");
     expect(await page.getByRole("button", { name: "View courses", exact: false }).count()).toBe(0);
@@ -348,11 +351,16 @@ it('keeps matched courses visible and invalid filters honestly empty', async () 
 
 
 it.each([
+  ["OR", "wastewater-collection", "wpi-class3-water-coll", "CA$249"],
+  ["VA", "wastewater-treatment", "wpi-class1-wastewater", "CA$149"],
+  ["MS", "wastewater-treatment", "wpi-class4-wastewater", "CA$299"],
   ["TX", "water-distribution", "us-texas-class-d-water", "US$129"],
   ["AK", "water-treatment", "wpi-class2-water", "CA$199"],
   ["AK", "water-treatment", "us-class1-water", "US$129"],
 ])("keeps %s / %s / %s selected from finder to pass", async (state, stream, key, price) => {
   await fixture(`/us?state=${state}&stream=${stream}&usProduct=${key}`, 320, async page => {
+    const details = page.locator('.course-finder-other a[href*="/us/states/"]');
+    expect(await details.getAttribute("href")).toContain(`?stream=${stream}&usProduct=${key}`);
     const access = page.getByRole("link", { name: "View access plans", exact: true });
     expect(await access.getAttribute("href")).toBe(`/us/courses?country=US&state=${state}&stream=${stream}&usProduct=${key}#course-prices`);
     await access.click();

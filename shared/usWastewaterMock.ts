@@ -1,6 +1,6 @@
 import { getCourseByKey } from "./courseRegistry";
 import { getStateByCode, usLocalExamLabel } from "./usExamRouting";
-import { regionalWastewaterOutline } from "./usWastewaterRegionalOutline";
+import { regionalWastewaterOutline, hasLocalWastewaterStudy } from "./usWastewaterRegionalOutline";
 import { usWastewaterOutline } from "./usWastewaterOutline";
 
 // Exact labels observed in the learner-facing metadata, 19 Dec 2026. These
@@ -24,7 +24,7 @@ const labels: Record<"wastewater-treatment" | "wastewater-collection", Record<st
 };
 
 export function usWastewaterMock(courseKey: string, stateCode?: string) {
-  if (stateCode !== "AK" && stateCode !== "AZ" && stateCode !== "SC" && stateCode !== "GA" && stateCode !== "NV") return;
+  if (stateCode !== "AK" && stateCode !== "AZ" && !hasLocalWastewaterStudy(stateCode)) return;
   const course = getCourseByKey(courseKey);
   if (!course) return;
   const stream = course.track;

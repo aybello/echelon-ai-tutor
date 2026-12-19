@@ -31,7 +31,7 @@ All 3,396 candidates parsed. The [expansion](../../content/exam-bank-expansion/t
 
 On December 19, 2026 all eight public WPI target sets differed from the [2025 topic counts](../../shared/usWastewaterOutline.ts). For example, Treatment I allocated 35 questions to process, 28 to equipment, 20 to lab and 17 to safety and administration. The corresponding 2025 targets are 38, 39, 10 and 13.
 
-The [regional draw](../../server/usWastewaterPracticeDraw.ts) applies to paid Arizona, Alaska and [three additional states’](WPI-REGIONAL-OUTLINES.md) WPI practice when a governed selector has not already taken precedence. It uses [explicit module matches](../../shared/usWastewaterMock.ts) to select 100 scored questions. A topic shortage triggers a general practice draw and a learner notice. A governed draw that fails stays unavailable. Canadian sessions, previews and Texas keep their existing selection rules.
+The [regional draw](../../server/usWastewaterPracticeDraw.ts) applies to paid Arizona, Alaska and [six additional states’](WPI-REGIONAL-OUTLINES.md) WPI practice when a governed selector has not already taken precedence. It uses [explicit module matches](../../shared/usWastewaterMock.ts) to select 100 scored questions. A topic shortage triggers a general practice draw and a learner notice. A governed draw that fails stays unavailable. Canadian sessions, previews and Texas keep their existing selection rules.
 
 The audit checks `usTopicDraw` and lists `shortTopics` independently of the deployed targets. These checks measure topic counts only. Confirm the exam edition with the issuing authority before describing alignment. A topic match does not guarantee the underlying question uses the correct local rules.
 
@@ -48,11 +48,11 @@ env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety
 env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run shared/usWastewaterCalculations.test.ts shared/usWastewaterOutline.test.ts server/mockExamSession.test.ts server/mockBlueprint.test.ts server/collectionMockBlueprint.test.ts --maxWorkers 1 --minWorkers 1
 ```
 
-## Read-only release check for all three states
+## Read-only release check for nine states
 
-The [active database audit](../../scripts/audit-us-wastewater.ts) also covers the [seven Texas banks](TEXAS-BANK-CHECKS.md). In the authorized Echelon environment with the same database configuration as the deployed app, run `node --import tsx scripts/audit-us-wastewater.ts --active`. It reads only question content and metadata for the 15 fixed keys inside a read-only snapshot and rolls back. Keep only the aggregate JSON and the deployed commit as evidence.
+The [active database audit](../../scripts/audit-us-wastewater.ts) also covers the [seven Texas banks](TEXAS-BANK-CHECKS.md) and the two independent [Mississippi](MISSISSIPPI-WASTEWATER.md) practice banks. In the authorized Echelon environment with the same database configuration as the deployed app, run `node --import tsx scripts/audit-us-wastewater.ts --active`. It reads only question content and metadata for the 17 fixed keys inside a read-only snapshot and rolls back. Keep only the aggregate JSON and the deployed commit as evidence.
 
-Exit 0 means the course and product are eligible, learner-visible and usable counts match the published snapshot, a full mock draw succeeds, configured quotas and the US WPI topic counts are available and all nine guarded edits match their proposed final values. Class IV requires the strict 2025 selectors. For the additional states, also check the 17 [regional draws](WPI-REGIONAL-OUTLINES.md#practice-and-release-checks). Legacy unreviewed rows remain visible and are counted separately. Exit 1 identifies banks for review. Exit 2 means no conclusion. This audit cannot certify regulatory accuracy or prove a purchase, payment or entitlement. It makes no corrections.
+Exit 0 means the course and product are eligible, learner-visible and usable counts match the published snapshot, a full mock draw succeeds, configured quotas and the US WPI topic counts are available and all nine guarded edits match their proposed final values. Class IV requires the strict 2025 selectors. For the additional states, also check the 33 [regional draws](WPI-REGIONAL-OUTLINES.md#practice-and-release-checks). Legacy unreviewed rows remain visible and are counted separately. Exit 1 identifies banks for review. Exit 2 means no conclusion. This audit cannot certify regulatory accuracy or prove a purchase, payment or entitlement. It makes no corrections.
 
 Run [synthetic tests](../../scripts/audit-us-wastewater.test.mjs) without a database.
 

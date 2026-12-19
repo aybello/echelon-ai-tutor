@@ -6,6 +6,7 @@ import { persistedPartnershipInquiry } from "./partnershipInquiry";
 import { municipalProcurementRouter } from "./municipalProcurement";
 import { partnershipInquirySchema } from "../shared/partnershipInquiry";
 import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExamDate } from "./examDateRecords";
+import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
 import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
@@ -441,7 +442,7 @@ export const appRouter = router({
     }),
 
     startMock: publicProcedure
-      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", "NV", "GA", "SC"]).optional() }))
+      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", ...REGIONAL_WASTEWATER_STATES]).optional() }))
       .mutation(async ({ input, ctx }) => {
         const spec = mockSpecification(input.courseKey);
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";

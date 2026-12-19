@@ -59,6 +59,9 @@ const sharedWastewaterCases = [
   { state: "NV", treatment: [2, 3, 4], collection: [1, 2, 3, 4] },
   { state: "SC", treatment: [1, 4], collection: [1, 2, 3, 4] },
   { state: "GA", treatment: [1, 3, 4], collection: [1] },
+  { state: "OR", treatment: [1, 2, 3, 4], collection: [1, 2, 3, 4] },
+  { state: "VA", treatment: [1, 2, 3, 4], collection: [] },
+  { state: "MS", treatment: [1, 2, 3, 4], collection: [] },
 ].flatMap(row => sharedWastewater.map(pass => ({
   ...pass, state: row.state, currency: "cad", matches: row[pass.stream].includes(pass.level),
 })));
@@ -73,6 +76,9 @@ const texasWastewater = [
 ].map(pass => ({ ...pass, bank: pass.key }));
 const wastewaterCases = [
   ...sharedWastewaterCases.filter(pass => pass.matches),
+  ...["ms-wastewater-treatment", "ms-wastewater-collection"].map(key => ({
+    key, bank: key, currency: "usd", cents: 7900, state: "MS",
+  })),
   ...texasWastewater.map(pass => ({ ...pass, state: "TX", currency: "usd" })),
 ];
 

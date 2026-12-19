@@ -44,13 +44,16 @@ const historicalCounts = {
 };
 for (const [state, biological, sewer] of [
   ["GA", [1, 3, 4], [1]],
+  ["OR", [1, 2, 3, 4], [1, 2, 3, 4]],
+  ["VA", [1, 2, 3, 4], []],
+  ["MS", [1, 2, 3, 4], []],
   ["SC", [1, 4], [1, 2, 3, 4]],
   ["NV", [2, 3, 4], [1, 2, 3, 4]],
 ] as const) {
   for (const key of ["wastewater", "water-coll"] as const) {
     const modules = key === "wastewater" ? treatment : collection;
     const allowed = new Set<number>(key === "wastewater" ? biological : sewer);
-    const reference = state === "SC" ? counts : historicalCounts;
+    const reference = state === "GA" || state === "NV" ? historicalCounts : counts;
     reference[key].forEach((expected, i) => {
       const course = `wpi-class${i + 1}-${key}`;
       it(`validates the regional practice mix for ${state} ${course}`, () => {

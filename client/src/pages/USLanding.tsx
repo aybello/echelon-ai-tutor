@@ -45,9 +45,9 @@ export default function USLanding() {
     const next = new URLSearchParams();
     if (stateCode) next.set("state", stateCode); else next.delete("state");
     if (stream) next.set("stream", stream); else next.delete("stream");
+    if (selectedKey && stream === streamKey) next.set("usProduct", selectedKey);
     return `/us/courses${next.size ? `?${next}` : ""}`;
   };
-  const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}`;
   const invalidSelection = (query.has("state") && !state) || (query.has("stream") && !streamKey);
   const dedicatedCourses = invalidSelection ? [] : sharedUSCourses(streamKey).filter(course => course.examFamily === "us-wpi");
   const stateConfig = getStateByCode(stateCode);
@@ -55,6 +55,9 @@ export default function USLanding() {
   const example = query.has("usProduct")
     ? selectedUSCatalogueCourse(filtered, query.get("usProduct"))
     : !stateConfig || filtered.length === 1 ? filtered[0] : undefined;
+  const selectedKey = stateConfig && streamKey && ["usProduct", "state", "stream"].every(key => query.getAll(key).length === 1)
+    ? example?.courseKey : undefined;
+  const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}${selectedKey ? `&usProduct=${encodeURIComponent(selectedKey)}` : ""}`;
   const formulaHref = example && usCourseHref(example, "formula", stateConfig?.code);
   const practiceHref = example && usCourseHref(example, "practice", stateConfig?.code);
   const mockHref = example && usCourseHref(example, "mock", stateConfig?.code);

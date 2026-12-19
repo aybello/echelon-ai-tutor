@@ -2,6 +2,13 @@ import { getCourseByKey } from "./courseRegistry";
 import { getStateByCode, usLocalExamLabel } from "./usExamRouting";
 import { usWastewaterOutline } from "./usWastewaterOutline";
 
+export const REGIONAL_WASTEWATER_STATES = ["NV", "SC", "GA", "MS", "VA", "OR"] as const;
+export type RegionalWastewaterState = typeof REGIONAL_WASTEWATER_STATES[number];
+
+export function hasLocalWastewaterStudy(code?: string): code is RegionalWastewaterState {
+  return REGIONAL_WASTEWATER_STATES.some(state => state === code);
+}
+
 type RegionalOutline = {
   edition: string;
   url: string;
@@ -136,16 +143,16 @@ const historical: Record<Stream, Record<Grade, HistoricalGuide>> = {
   },
 };
 
-/** Study references only. An outline does not select a mock or establish eligibility. */
+/** Source and practice targets for a verified grade. Eligibility is determined by the certifier. */
 export function regionalWastewaterOutline(stateCode: string, courseKey: string): RegionalOutline | undefined {
-  if (stateCode !== "NV" && stateCode !== "GA" && stateCode !== "SC") return;
+  if (!hasLocalWastewaterStudy(stateCode)) return;
   const course = getCourseByKey(courseKey);
   if (!course || !usLocalExamLabel(getStateByCode(stateCode), course)) return;
   const { track, classLevel } = course;
   if (track !== "wastewater-treatment" && track !== "wastewater-collection") return;
   if (classLevel !== 1 && classLevel !== 2 && classLevel !== 3 && classLevel !== 4) return;
 
-  if (stateCode === "SC") return { edition: "2025 WPI", ...usWastewaterOutline(track, classLevel) };
+  if (stateCode !== "NV" && stateCode !== "GA") return { edition: "2025 WPI", ...usWastewaterOutline(track, classLevel) };
 
   const { sources, calculations, exercises } = historical[track][classLevel];
   const url = sources[stateCode];

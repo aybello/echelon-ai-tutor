@@ -7,6 +7,7 @@ import corrections from "../content/question-review-2026-12/corrections.json" wi
 
 const banks = [
   ...[1, 2, 3, 4].flatMap(n => [`wpi-class${n}-wastewater`, `wpi-class${n}-wastewater-coll`]),
+  "ms-wastewater-treatment", "ms-wastewater-collection",
   ...["d", "treatment-c", "b", "a", "collection-i", "collection-ii", "collection-iii"].map(n => "tx-wastewater-" + n),
 ];
 const edits = corrections.filter(e => banks.includes(e.bankKey));
@@ -44,14 +45,17 @@ function fixture(bank) {
   return rows;
 }
 
-test("all 15 individual products pass with matching usable inventory, mock coverage and nine applied proposals", () => {
+test("all 17 individual products pass with matching usable inventory, mock coverage and nine applied proposals", () => {
   const rows = banks.flatMap(fixture);
   rows[0].reviewStatus = "unreviewed";
   rows.push({ ...rows[0], reviewStatus: "in_review" }, { ...rows[0], reviewStatus: "rejected" });
   const report = auditWastewater(rows, meta);
-  assert.equal(report.length, 15);
+  assert.equal(report.length, 17);
+  const independent = report.filter(b => b.courseKey.startsWith("ms-"));
+  assert.equal(independent.length, 2);
+  assert.ok(independent.every(b => b.published === 250 && b.regionalDraws.length === 0 && !("usTopicDraw" in b)));
   const paths = report.flatMap(b => b.regionalDraws);
-  assert.deepEqual(["NV", "SC", "GA"].map(state => paths.filter(d => d.state === state).length), [7, 6, 4]);
+  assert.deepEqual(["NV", "SC", "GA", "OR", "VA", "MS"].map(state => paths.filter(d => d.state === state).length), [7, 6, 4, 8, 4, 4]);
   assert.ok(paths.every(d => d.complete));
   assert.ok(report.filter(b => b.strict2025Enabled).flatMap(b => b.regionalDraws).every(d => d.mix === "2025 WPI"));
   assert.equal(report.reduce((n, b) => n + b.unreviewed, 0), 1);
@@ -125,7 +129,7 @@ test("reads only two scoped tables in a read-only snapshot and rolls back on suc
       query: async sql => calls.push(sql),
       execute: async (sql, params) => {
         assert.deepEqual([...params].sort(), [...banks].sort());
-        assert.match(sql, /^SELECT [^;]+ FROM (?:questions|question_bank_meta) WHERE bankKey IN \(\?(?:, \?){14}\)/);
+        assert.match(sql, /^SELECT [^;]+ FROM (?:questions|question_bank_meta) WHERE bankKey IN \(\?(?:, \?){16}\)/);
         assert.doesNotMatch(sql, /;|\b(join|email|users|orders|purchases|update|insert|delete|reviewedBy)\b/i);
         calls.push("select");
         if (fail && sql.includes("FROM questions ")) throw new Error("synthetic failure");
@@ -134,7 +138,7 @@ test("reads only two scoped tables in a read-only snapshot and rolls back on suc
       rollback: async () => calls.push("rollback"),
     };
     if (fail) await assert.rejects(readAudit(db), /synthetic failure/);
-    else assert.equal((await readAudit(db)).length, 15);
+    else assert.equal((await readAudit(db)).length, banks.length);
     assert.deepEqual(calls, ["SET TRANSACTION ISOLATION LEVEL REPEATABLE READ",
       "START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY", "select", "select", "rollback"]);
   }

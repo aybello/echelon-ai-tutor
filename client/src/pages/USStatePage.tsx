@@ -13,6 +13,9 @@ import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCover
 // Keep the review records in usExamResearch for maintainers. Show learners
 // how to verify the scope instead of publishing internal research instructions.
 const examChecks: Partial<Record<string, string>> = {
+  OR: "Confirm the stream and grade on your DEQ exam approval. The Small Wastewater System exam is separate from Grades I–IV.",
+  VA: "Virginia numbers wastewater treatment classes in reverse order from WPI. Use the class on your DPOR approval and check the exam edition before choosing a pass.",
+  MS: "MDEQ treatment Classes I–IV have grade-specific study plans. Voluntary collection Classes I-C and II-C are separate. General practice does not establish a class match.",
   NV: "Verify your grade with NWEA. Wastewater treatment certification is mandatory. Collection certification is voluntary.",
   SC: "Check the exact license type and level on your exam notice. The Biological Wastewater license and the voluntary WEASC collection credential follow different rules.",
   GA: "Use your Georgia class when choosing a course. The WPI class numbers for biological treatment differ from Georgia’s. Collection has a single separate certificate.",

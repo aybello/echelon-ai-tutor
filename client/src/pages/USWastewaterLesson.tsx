@@ -13,7 +13,10 @@ import { usWastewaterCalculations } from "@shared/usWastewaterCalculations";
 import { georgiaWastewater } from "@/lib/georgiaWastewater";
 import { nevadaWastewater } from "@/lib/nevadaWastewater";
 import { southCarolinaWastewater } from "@/lib/southCarolinaWastewater";
-import { regionalWastewaterOutline } from "@shared/usWastewaterRegionalOutline";
+import { oregonWastewater } from "@/lib/oregonWastewater";
+import { mississippiWastewater } from "@/lib/mississippiWastewater";
+import { virginiaWastewater } from "@/lib/virginiaWastewater";
+import { regionalWastewaterOutline, hasLocalWastewaterStudy } from "@shared/usWastewaterRegionalOutline";
 import { usWastewaterOutline } from "@shared/usWastewaterOutline";
 import "./USWastewaterLesson.css";
 
@@ -60,7 +63,10 @@ const texasObjectives = {
   ],
 };
 
-const regionalStudies = { GA: georgiaWastewater, NV: nevadaWastewater, SC: southCarolinaWastewater } as const;
+const regionalStudies = {
+  GA: georgiaWastewater, NV: nevadaWastewater, SC: southCarolinaWastewater,
+  MS: mississippiWastewater, VA: virginiaWastewater, OR: oregonWastewater,
+} as const;
 
 function studyPlan(plan: Plan) {
   if (plan.kind === "pond") return {
@@ -79,7 +85,7 @@ function studyPlan(plan: Plan) {
     notes: texasObjectives[plan.grade].map(([title, body]) => ({ title, body })),
   };
   const code = plan.state.code;
-  if (code === "GA" || code === "NV" || code === "SC") {
+  if (hasLocalWastewaterStudy(code)) {
     const study = regionalStudies[code][plan.course.courseKey];
     const outline = regionalWastewaterOutline(code, plan.course.courseKey);
     if (!study || !outline) return;

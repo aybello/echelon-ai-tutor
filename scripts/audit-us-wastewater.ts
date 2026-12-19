@@ -9,6 +9,7 @@ import { selectCommercialAvailability } from "../server/commercialAvailability";
 import { mockBlueprintForBank, normalizeWpiClass4Module, selectBlueprintQuestions, WPI_CLASS4_BANK } from "../server/mockBlueprint";
 import { canSnapshotMockSteps, mockSpecification, selectMockQuestions } from "../server/mockExamSession";
 import { parseLearnerQuestions } from "../server/routers/quizRouter";
+import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
 import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "../server/usWastewaterPracticeDraw";
 import { getActiveIndividualProductByKey } from "../shared/products";
@@ -20,6 +21,7 @@ const keys = [
   "wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class3-wastewater", "wpi-class4-wastewater",
   "wpi-class1-water-coll", "wpi-class2-water-coll", "wpi-class3-water-coll", "wpi-class4-water-coll",
   "tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a",
+  "ms-wastewater-treatment", "ms-wastewater-collection",
   "tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii",
 ] as const;
 const bankKeys = keys.map(k => k.startsWith("wpi-") ? k.replace("-water-coll", "-wastewater-coll") : k);
@@ -82,7 +84,7 @@ export function auditWastewater(rows: Row[], metadata: Meta[]) {
     const pool = parsed.filter(q => q.id > 0 && q.module.trim() && q.question.trim() && q.explanation?.trim()
       && canSnapshotMockSteps(q.steps) && q.options.every(o => o.trim())
       && new Set(q.options.map(o => o.trim().toLowerCase())).size === 4);
-    const product = courseKey.startsWith("tx-") ? getReleasedUSProduct(courseKey) : getActiveIndividualProductByKey(courseKey);
+    const product = courseKey.startsWith("wpi-") ? getActiveIndividualProductByKey(courseKey) : getReleasedUSProduct(courseKey);
     const commerciallyEligible = !!product &&
       selectCommercialAvailability([product], new Map([[bank, visible.length]])).length === 1;
     const metas = metadata.filter(m => m.bankKey === bank);
@@ -95,8 +97,8 @@ export function auditWastewater(rows: Row[], metadata: Meta[]) {
         checkDraw(courseKey, bank, pool, { bankKey: bank, blueprintVersion: 2025, moduleTargets: null }).mockDraw,
     } : undefined;
     // Check the 2025 target set once for all WPI courses (AZ, AK and
-    // the confirmed SC levels), then check the distinct regional paths.
-    // No subject quota is inferred for Texas.
+    // the states using 2025 study references), then check the distinct regional paths.
+    // No WPI subject quotas apply to the separate Texas or Mississippi products.
     let usTopicMix: { usTopicDraw: boolean; shortTopics: string[] } | undefined;
     if (courseKey.startsWith("wpi-")) {
       try {
@@ -106,7 +108,7 @@ export function auditWastewater(rows: Row[], metadata: Meta[]) {
         usTopicMix = { usTopicDraw: false, shortTopics: [] };
       }
     }
-    const regionalDraws = courseKey.startsWith("wpi-") ? (["NV", "SC", "GA"] as const).flatMap(state => {
+    const regionalDraws = courseKey.startsWith("wpi-") ? REGIONAL_WASTEWATER_STATES.flatMap(state => {
       const profile = usWastewaterMock(courseKey, state);
       if (!profile) return [];
       // A governed Class IV blueprint always takes precedence, including
