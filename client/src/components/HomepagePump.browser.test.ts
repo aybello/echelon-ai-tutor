@@ -12,8 +12,11 @@ beforeAll(async () => {
     define: { "process.env.NODE_ENV": '"production"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
+      import {_roots} from '@react-three/fiber';
       import HomepagePump from './client/src/components/HomepagePump';
       import './client/src/components/HomepageShowcase.css';
+      window.pumpTurntableAngle = () => Array.from(_roots.values())[0]?.store.getState()
+        .scene.getObjectByName('homepage-pump-turntable')?.rotation.y;
       createRoot(document.getElementById('root')).render(<div className='homepage-showcase'><HomepagePump active={true}/></div>);
     ` },
   });
@@ -93,6 +96,10 @@ it("rotates the pump body, pauses at the current angle and stops offscreen", asy
     await page.waitForSelector('[data-pump-state="ready"]', { timeout: 20000 });
     const stage = page.locator(".pump-preview__stage");
     expect(await stage.getAttribute("data-pump-motion")).toBe("paused");
+    const readAngle = () => page.evaluate(() =>
+      (window as unknown as { pumpTurntableAngle: () => number }).pumpTurntableAngle());
+    const initialAngle = await readAngle();
+    expect(Number.isFinite(initialAngle)).toBe(true);
     const box = (await page.locator("canvas").boundingBox())!;
     // This right-hand region contains the motor and skid, not the impeller.
     // Its real rendered pixels must move too when the whole pump rotates.
@@ -103,15 +110,30 @@ it("rotates the pump body, pauses at the current angle and stops offscreen", asy
     await page.waitForTimeout(700);
     await page.getByRole("button", { name: "Pause animation", exact: true }).click();
     await page.waitForSelector('[data-pump-motion="paused"]');
+    // The control has a native title tooltip. Move off it before comparing the
+    // canvas region so a delayed tooltip cannot masquerade as pump movement.
+    await page.mouse.move(0, 0);
     // React updates the button before the canvas presents its last moving frame.
     // Wait for that paint even when software WebGL takes longer than 150 ms.
     await page.evaluate(() => new Promise<void>(resolve => {
       requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
     }));
-    const paused = await page.screenshot({ clip });
+    const pausedAngle = await readAngle();
+    expect(pausedAngle).toBeGreaterThan(initialAngle);
+    // Check the actual turntable stops, independent of software-GPU presentation.
+    await page.waitForTimeout(250);
+    expect(await readAngle()).toBe(pausedAngle);
+    let paused = await page.screenshot({ clip });
+    await expect.poll(async () => {
+      const next = await page.screenshot({ clip });
+      const settled = next.equals(paused);
+      paused = next;
+      return settled;
+    }, { interval: 250, timeout: 5000 }).toBe(true);
     expect(paused.equals(before)).toBe(false);
     await page.waitForTimeout(250);
     expect((await page.screenshot({ clip })).equals(paused)).toBe(true);
+    expect(await readAngle()).toBe(pausedAngle);
     await page.getByRole("button", { name: "Play animation", exact: true }).click();
     await page.evaluate(() => { document.body.style.minHeight = "2400px"; window.scrollTo(0, 1500); });
     await page.waitForSelector('[data-pump-motion="paused"]');

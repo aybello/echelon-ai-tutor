@@ -49,7 +49,7 @@ for (const [width, language] of [[1440, "en"], [390, "fr"], [320, "en"]] as cons
     await expect(playlist.locator("video:visible track")).toHaveAttribute("kind", "captions");
 
     const options = main.locator(".partners-choices").getByRole("button");
-    await expect(options).toHaveCount(5);
+    await expect(options).toHaveCount(6);
     for (const button of await options.all()) {
       await button.click();
       await expect(button).toHaveAttribute("aria-pressed", "true");
@@ -77,5 +77,30 @@ for (const [width, language] of [[1440, "en"], [390, "fr"], [320, "en"]] as cons
     await expect(main.getByRole("status")).toContainText(fr ? "Demande reçue" : "Inquiry received");
     expect(inquiries).toHaveLength(1);
     expect(inquiries[0]).toMatchObject({ partnershipType: "College or University", message: "Prepare our water treatment students." });
+
+    // A fresh visit through the investor link must work without a company name.
+    await page.goto("/partnerships#investors");
+    await page.reload();
+    const investors = main.getByRole("button", { name: fr ? "Investisseurs" : "Investors", exact: true });
+    await expect(investors).toHaveAttribute("aria-pressed", "true");
+    await expect(investors).toBeInViewport();
+    await expect(main.locator("#partner-example a[href='/about']")).toBeVisible();
+    await main.locator("#partner-example a[href='#contact']").press("Enter");
+    await expect(form.getByRole("combobox")).toHaveValue("Investor");
+    await expect(form.locator("#partner-independent")).toBeVisible();
+    await expect(form.locator("#partner-length")).toContainText(fr ? "confidentiels" : "confidential");
+    await expect(form.locator("#partner-organization")).not.toHaveAttribute("required");
+    await form.getByRole("combobox").selectOption("Municipal Utility");
+    await expect(form.locator("#partner-organization")).toHaveAttribute("required", "");
+    await expect(form.locator("#partner-independent")).toHaveCount(0);
+    await form.getByRole("combobox").selectOption("Investor");
+    await form.locator("#partner-name").fill("Synthetic Investor");
+    await form.locator("#partner-email").fill("investor@example.test");
+    await form.locator("textarea").fill("I’m interested in skilled trades training.");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await submit.click();
+    await expect(main.getByRole("status")).toBeVisible();
+    expect(inquiries).toHaveLength(2);
+    expect(inquiries[1]).toMatchObject({ partnershipType: "Investor", organization: "Independent", message: "I’m interested in skilled trades training." });
   });
 }

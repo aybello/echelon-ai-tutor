@@ -9,7 +9,7 @@ const concrete = 0xe9e8e0;
 
 // Formwork joints, tie recesses and a darker damp apron, in a single draw.
 // Mipmaps let the small details soften when the camera leaves this tank.
-function tankWall() {
+export function tankWall(start = 0, arc = Math.PI * 2) {
   const width = 1536,
     height = 120;
   const data = new Uint8Array(width * height * 4);
@@ -38,7 +38,7 @@ function tankWall() {
   map.magFilter = THREE.LinearFilter;
   map.needsUpdate = true;
   const wall = new THREE.Mesh(
-    new THREE.CylinderGeometry(4.58, 4.58, 2.23, 128, 1, true),
+    new THREE.CylinderGeometry(4.58, 4.58, 2.23, 128, 1, true, start, arc),
     new THREE.MeshLambertMaterial({ map })
   );
   wall.position.y = 1.115;
@@ -138,7 +138,7 @@ function buildTank(root: THREE.Group) {
   k.build(root);
 }
 
-function buildBridge(root: THREE.Group) {
+export function buildBridge(root: THREE.Group) {
   const k = new Kit();
   const quarter = Math.PI / 2;
   // Tapered edges on the girders, a Warren truss and galvanized grating.

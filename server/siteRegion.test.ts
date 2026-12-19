@@ -8,6 +8,7 @@ import { prepareAppFallback } from "./staticHead";
 import { buildDynamicSitemap } from "./blogSsr";
 import { hostnameFromAuthority, regionalRobots } from "../shared/sitePolicy";
 import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
+import { getStateByCode, independentUSPracticeCourses, US_STREAMS } from "../shared/usExamRouting";
 
 const template = readFileSync("client/index.html", "utf8");
 const servers: Server[] = [];
@@ -124,12 +125,18 @@ describe("regional initial HTML", () => {
 
 });
 
-it("keeps every inline source pricing action in the selected state and stream", async () => {
+it("preserves the selected stream on general pricing links and each course's stream on product links", async () => {
   const get = await setup();
   for (const path of ["/?state=TX&stream=water-distribution", "/us/states?state=TX&stream=water-distribution", "/us/states/texas/?stream=water-distribution"]) {
     const {html} = await get("echelonpass.com", path);
     const prices = [...html.matchAll(/href="([^"]*#course-prices)"/g)].map(match => match[1]);
-    expect(prices.length).toBeGreaterThan(0);
-    expect(prices.every(href => href === "/us/courses?state=TX&amp;stream=water-distribution#course-prices")).toBe(true);
+    const selected = "/us/courses?state=TX&amp;stream=water-distribution#course-prices";
+    expect(prices).toContain(selected);
+    // Only the state detail page also lists individual products across all streams.
+    const texas = getStateByCode("TX")!;
+    const products = path.startsWith("/us/states/texas/") ? US_STREAMS.flatMap(({ key }) =>
+      independentUSPracticeCourses(texas, key).map(course =>
+        `/us/courses?state=TX&amp;stream=${key}&amp;usProduct=${course.courseKey}#course-prices`)) : [];
+    expect(prices.filter(href => href !== selected).sort()).toEqual(products.sort());
   }
 });

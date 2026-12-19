@@ -221,6 +221,7 @@
 .partners-contact :where(input[type=text], input[type=email], select, textarea)[aria-invalid=true] { border-color: #b91c1c; }
 .partners-contact .partners-error { color: #a92323; font-size: 16px; }
 .partners-contact #partner-length { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--copy); margin-top: 5px; font-size: 14px; }
+.partners-contact #partner-independent { margin-top: 6px; color: var(--copy); font-size: 15px; line-height: 1.35; }
 .partners-contact .partners-button { width: 100%; }
 .partners-receipt svg { width: 36px; height: 36px; color: #157349; margin-bottom: 16px; }
 
@@ -262,7 +263,7 @@
   .partners-heading .partners-link { margin-top: 4px; }
   .partners-choices [role=group] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .partners-choices button { padding: 11px; border-color: var(--line); background: white; line-height: 1.2; font-size: 16px; min-height: 48px; }
-  .partners-choices button:last-child { grid-column: 1 / -1; }
+  .partners-choices button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .partners-choices button svg:first-child { width: 20px; height: 20px; }
   .partners-choices button svg:last-child { display: none; }
   .partners-guide { display: contents; }
