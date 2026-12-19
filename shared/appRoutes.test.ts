@@ -5,6 +5,7 @@ import { classifyAppRoute, PUBLIC_APP_PATHS, PRIVATE_APP_PATTERNS, DYNAMIC_PUBLI
 import { COURSE_SEO_PAGES, REGION_SEO_PAGES } from "./seoCatalog";
 import { CEU_COURSES } from "./ceuCourses";
 import { US_STATE_CONFIGS } from "../client/src/lib/stateConfig";
+import { wastewaterPaths, wastewaterReviewRoot } from "./wastewaterPaths";
 
 const app = readFileSync("client/src/App.tsx", "utf8");
 const appPaths = Array.from(app.matchAll(/<Route path=\{"([^"]+)"\}/g), match => match[1]);
@@ -22,7 +23,9 @@ describe("App route existence contract", () => {
     expect(classifyAppRoute(route === "/" ? "/" : `${route}/`).kind).toBe("public");
   });
   it.each(PRIVATE_APP_PATTERNS)("keeps protected route %s client-side without any private read", route => {
-    const concrete = route.replace(/:[^/]+/, "synthetic-record");
+    const concrete = route === `${wastewaterReviewRoot}/:course`
+      ? route.replace(":course", wastewaterPaths[0].key)
+      : route.replace(/:[^/]+/, "synthetic-record");
     expect(classifyAppRoute(`${concrete}?next=%2Fdashboard`).kind).toBe("private");
   });
   it("supports every current course, region, state and non-credit CEU route", () => {
