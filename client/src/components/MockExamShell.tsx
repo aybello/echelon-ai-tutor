@@ -28,7 +28,8 @@ import { boundTutorHistory } from "@shared/tutorHistory";
 import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
-import { readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
+import { usWastewaterMock } from "@shared/usWastewaterMock";
+import { readUSStudyContext, readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
 import { funnelProvince } from "@shared/funnelNavigation";
 import { getCourseWorkspaceTabs } from "@/lib/courseNavigation";
 import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
@@ -500,7 +501,8 @@ export default function MockExamShell({
   const productKey     = selectedStream?.productKey     ?? productKeyProp;
   const productName    = selectedStream?.productName    ?? productNameProp;
   const price          = selectedStream?.price          ?? priceProp;
-  const moduleTargets  = selectedStream?.moduleTargets  ?? moduleTargetsProp;
+  const localPractice = useMemo(() => usWastewaterMock(productKey, readUSStudyContext(search).state?.code), [productKey, search]);
+  const moduleTargets = localPractice?.targets ?? selectedStream?.moduleTargets ?? moduleTargetsProp;
   const moduleColors   = selectedStream?.moduleColors   ?? moduleColorsProp;
   const stream         = selectedStream?.stream         ?? streamProp;
   const scoreExamType  = selectedStream?.scoreExamType  ?? scoreExamTypeProp;
@@ -615,8 +617,14 @@ export default function MockExamShell({
     if (startingRef.current || !currentActorRef.current || !activityActorKey) return;
     startingRef.current = true;
     try {
-      const issued = await startMock.mutateAsync({ courseKey: productKey, accessToken: storedAccessTokenForAccess });
+      const issued = await startMock.mutateAsync({
+        courseKey: productKey, accessToken: storedAccessTokenForAccess,
+        ...(localPractice ? { studyState: localPractice.stateCode } : {}),
+      });
       if (currentActorRef.current !== activityActorKey) return;
+      if (issued.generalPractice) {
+        toast.info("This mock uses the general course mix. Some topics have too few questions for the 2025 mix.", { duration: 10000 });
+      }
       if (showProvinceSelector) {
         try { localStorage.setItem("echelon_province", selectedProvince); } catch {}
       }
@@ -651,7 +659,7 @@ export default function MockExamShell({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; }
-  }, [productKey, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [productKey, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   const handleSubmit = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -1006,7 +1014,11 @@ export default function MockExamShell({
                 {badge}
               </div>
               <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
-              {infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
+              {localPractice ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
+                {localPractice.name} · Independent practice. The targets below use the 2025 WPI topic counts for 100 scored questions.
+                {productKey === "wpi-class4-wastewater" && " This mock also includes 10 unscored questions."}
+                {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
+              </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
 
               {/* Province selector */}
               {showProvinceSelector && (
@@ -1046,7 +1058,7 @@ export default function MockExamShell({
                   { icon: "📝", label: t("mock.intro.statQuestions"),  value: t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
                   { icon: "🎯", label: t("mock.intro.statPassMark"),  value: `${Math.round(passThreshold * 100)}% (${Math.round(passThreshold * (productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS))}/${productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS})` },
-                  { icon: "📊", label: t("mock.intro.statModules"),    value: t("mock.intro.statModulesValue", { count: moduleCount ?? Object.keys(moduleTargets).length }) },
+                  { icon: "📊", label: t("mock.intro.statModules"),    value: t("mock.intro.statModulesValue", { count: localPractice ? Object.keys(moduleTargets).length : moduleCount ?? Object.keys(moduleTargets).length }) },
                 ].map(({ icon, label, value }) => (
                   <div key={label} style={{ padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
                     <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>

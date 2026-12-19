@@ -4,14 +4,16 @@ import Stripe from "stripe";
 import type { SQL } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { purchaseEmailOutbox, purchases, questions, stripeEventLog, type InsertPurchase } from "../drizzle/schema";
+import { getFormulaStudyLinks } from "../client/src/lib/courseNavigation";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { buildPricingHref, readPricingSelection } from "../shared/funnelNavigation";
 import { ALL_PRODUCTS, productCurrency, productUnitAmountCents } from "../shared/products";
 import { SITE_ORIGINS } from "../shared/sitePolicy";
 import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
+import { getStateByCode, usCatalogueCourses } from "../shared/usExamRouting";
 import { bankKeyToExamType, resolveEntitlementsByEmail } from "./_core/access";
 import type { TrpcContext } from "./_core/context";
-import type { PurchaseConfirmationPayload } from "./email";
+import { formatPurchasePaymentAmount, type PurchaseConfirmationPayload } from "./email";
 import { renderPurchaseConfirmationEmail } from "./purchaseConfirmationTemplate";
 import { stripeRouter } from "./routers/stripeRouter";
 import { registerStripeWebhook } from "./stripe/webhook";
@@ -42,13 +44,33 @@ const released = new Set<string>([...US_COMMERCIAL_RELEASE_KEYS, ...dedicated]);
 const courses = ALL_PRODUCTS.filter(p => released.has(p.key) || p.key.startsWith("wpi-"));
 const banks = courses.map(p => getCourseByKey(p.key)!.questionBankKey);
 
+// These expectations are independent of the catalogue. In particular, a WPI
+// Collection pass and its question bank have different canonical keys.
+const sharedWastewater = [14900, 19900, 24900, 29900].flatMap((cents, i) => [
+  { key: `wpi-class${i + 1}-wastewater`, bank: `wpi-class${i + 1}-wastewater`, cents },
+  { key: `wpi-class${i + 1}-water-coll`, bank: `wpi-class${i + 1}-wastewater-coll`, cents },
+]);
+const texasWastewater = [
+  { key: "tx-wastewater-d", cents: 7900 },
+  { key: "tx-wastewater-treatment-c", cents: 12900 },
+  { key: "tx-wastewater-b", cents: 17900 },
+  { key: "tx-wastewater-a", cents: 22900 },
+  { key: "tx-wastewater-collection-i", cents: 7900 },
+  { key: "tx-wastewater-collection-ii", cents: 12900 },
+  { key: "tx-wastewater-collection-iii", cents: 17900 },
+].map(pass => ({ ...pass, bank: pass.key }));
+const wastewaterCases = [
+  ...["AZ", "AK"].flatMap(state => sharedWastewater.map(pass => ({ ...pass, state, currency: "cad" }))),
+  ...texasWastewater.map(pass => ({ ...pass, state: "TX", currency: "usd" })),
+];
+
 // Model just the Drizzle boundaries used by this route. Leave release checks,
 // payment guards, transaction writers, email rendering and access logic intact.
-function fixture() {
+function fixture(availableBanks: string[] = banks) {
   const orders: InsertPurchase[] = [];
   const receipts: PurchaseConfirmationPayload[] = [];
   const guards = new Map<string, Record<string, string>>();
-  const inventory = banks.map(bankKey => ({ bankKey, questionCount: 100 }));
+  const inventory = availableBanks.map(bankKey => ({ bankKey, questionCount: 100 }));
   const db = {
     execute: vi.fn(async () => []),
     transaction: (work: (tx: unknown) => Promise<unknown>): Promise<unknown> => work(db),
@@ -176,20 +198,49 @@ describe("Individual passes on echelonpass.com", () => {
     expect(receipt.text).not.toContain(origin);
   });
 
+  it("uses only the matching US state page or catalogue for shared passes", async () => {
+    fixture();
+    const key = "wpi-class2-water-coll";
+    const path = "/us/states/alaska?state=TX&stream=wastewater-collection&token=private";
+    const { params } = await checkout(key, origin, origin + path);
+    expect(params.metadata.checkout_state).toBe("AK");
+    expect(params.cancel_url).toBe(origin + "/pricing?product=" + key + "&country=US&state=AK");
+    expect(JSON.stringify(params)).not.toContain("private");
+    for (const referrer of [undefined, SITE_ORIGINS.CA + path, origin + "/us/courses?state=TX"]) {
+      const { params } = await checkout(key, origin, referrer);
+      expect(params.metadata.checkout_state).toBeUndefined();
+      expect(new URL(params.cancel_url).searchParams.has("state")).toBe(false);
+    }
+  });
+
   it.each([
-    ["tx-water-a", "usd", 22900],
-    ["us-class1-water", "usd", 12900],
-    ["us-texas-class-d-water", "usd", 12900],
-    ["wpi-class1-water-coll", "cad", 14900],
-  ] as const)("grants %s only on signed fulfilment and returns the verified learner to the US course", async (key, currency, cents) => {
+    { key: "tx-water-a", state: "TX", bank: "tx-water-a", currency: "usd", cents: 22900 },
+    { key: "us-class1-water", state: "", bank: "us-class1-water", currency: "usd", cents: 12900 },
+    { key: "us-texas-class-d-water", state: "TX", bank: "us-texas-class-d-water", currency: "usd", cents: 12900 },
+    ...wastewaterCases,
+  ])("grants $key ($state) only on signed fulfilment and returns the verified learner to the US course", async ({ key, state, bank, currency, cents }) => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-07-01T00:00:00Z"));
-    const { orders, receipts } = fixture();
-    const { session } = await checkout(key);
+    const course = getCourseByKey(key)!;
+    expect(course).toMatchObject({ productKey: key, questionBankKey: bank, isActive: true });
+    expect(bankKeyToExamType(bank)).toBe(key);
+    const { orders, receipts } = fixture([bank]);
+    expect((await caller().getCommercialAvailability()).products.map(p => p.key)).toEqual([key]);
+    const pricing = buildPricingHref(key, undefined, `country=US&state=${state}`);
+    const { session, params } = await checkout(key, origin, origin + pricing);
     expect(session).toMatchObject({ amount_subtotal: cents, currency });
+    expect(params.metadata.checkout_state).toBe(state || undefined);
+    if (state) {
+      expect(usCatalogueCourses(getStateByCode(state), course.track)).toContainEqual(course);
+      const cancel = new URL(params.cancel_url);
+      expect(cancel.searchParams.get("state")).toBe(state);
+      expect(cancel.searchParams.get("usProduct") ?? cancel.searchParams.get("product")).toBe(key);
+    }
     // A receipt URL alone cannot issue access, even to the right email.
     const lookup = { sessionId: session.id };
-    expect(await caller(buyer).verifySession(lookup)).toMatchObject({ paid: true, fulfillmentPending: true, unlockedExamTypes: [] });
+    const pending = await caller(buyer).verifySession(lookup);
+    expect(pending).toMatchObject({ paid: true, fulfillmentPending: true, unlockedExamTypes: [] });
+    expect(pending.checkoutState).toBeUndefined();
     expect(orders).toHaveLength(0);
     expect(await deliver(session)).toBe(200);
     expect(await deliver(session)).toBe(200);
@@ -199,29 +250,65 @@ describe("Individual passes on echelonpass.com", () => {
     expiry.setUTCFullYear(expiry.getUTCFullYear() + 1);
     expect(orders[0]).toMatchObject({ email: buyer, productKey: key, amountCAD: cents, accessExpiresAt: expiry });
     expect(orders[0]).not.toHaveProperty("checkoutSite");
+    expect(orders[0]).not.toHaveProperty("checkoutState");
+    expect(receipts[0].checkoutState).toBe(state || undefined);
     expect(receipts[0]).toMatchObject({ email: buyer, paymentCurrency: currency, amountCAD: cents, checkoutSite: "US" });
     expect(await caller().verifySession(lookup)).toMatchObject({ requiresSignIn: true, email: "", unlockedExamTypes: [] });
-    expect(await caller("other@example.test").verifySession(lookup)).toMatchObject({ requiresSignIn: true, email: "", unlockedExamTypes: [] });
-    expect(await caller(buyer).verifySession(lookup)).toMatchObject({
+    const other = await caller("other@example.test").verifySession(lookup);
+    expect(other).toMatchObject({ requiresSignIn: true, email: "", unlockedExamTypes: [] });
+    expect(other.checkoutState).toBeUndefined();
+    const confirmed = await caller(buyer).verifySession(lookup);
+    expect(confirmed.checkoutState).toBe(state || undefined);
+    expect(confirmed).toMatchObject({
       purchaseCurrent: true, fulfillmentPending: false, unlockedExamTypes: [key], accessExpiresAt: expiry,
     });
-    const course = getCourseByKey(key)!;
-    expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([bankKeyToExamType(course.questionBankKey)]);
+    expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([key]);
+    const access = { examType: bankKeyToExamType(bank) };
+    expect(await caller(buyer).checkAccess(access)).toMatchObject({ hasAccess: true, isOwner: false });
+    expect(await caller().checkAccess({ ...access, email: buyer })).toMatchObject({ hasAccess: false });
     expect((await resolveEntitlementsByEmail("other@example.test")).unlockedExamTypes).toEqual([]);
-    const receipt = renderPurchaseConfirmationEmail(receipts[0], { amountFormatted: String(cents), accessLabel: expiry.toISOString() });
+    const receipt = renderPurchaseConfirmationEmail(receipts[0], {
+      amountFormatted: formatPurchasePaymentAmount(receipts[0].amountCAD, receipts[0].paymentCurrency),
+      accessLabel: expiry.toISOString(),
+    });
     for (const message of [receipt.text, receipt.html]) {
+      expect(message).toContain(`${currency === "cad" ? "CA" : "US"}$${(cents / 100).toFixed(2)}`);
       expect(message).toContain(origin + "/account");
       expect(message).toContain(origin + course.quizPath + (currency === "cad" ? "?country=US" : ""));
       expect(message).toContain(origin + course.mockExamPath);
       expect(message).not.toContain(SITE_ORIGINS.CA + "/account");
     }
+    // Formula sheets can serve more than one course. Follow the receipt link
+    // through the same resolver as the sheet's practice and mock buttons.
+    if (course.formulaPath) {
+      const formula = new URL(receipt.text.match(/^Formula sheet: (\S+)/m)![1]);
+      expect(formula.pathname).toBe(course.formulaPath);
+      expect(receipt.html).toContain(formula.href.replaceAll("&", "&amp;"));
+      const links = getFormulaStudyLinks(formula.pathname, formula.search);
+      expect(links.course?.courseKey).toBe(key);
+      expect(new URL(links.practiceHref, origin).pathname).toBe(course.quizPath);
+      expect(new URL(links.mockHref, origin).pathname).toBe(course.mockExamPath);
+    }
     // Ignore the common logo asset. Every clickable return link is US-local.
     for (const [, href] of receipt.html.matchAll(/href="([^"]+)"/g)) {
-      expect(new URL(href).origin).toBe(origin);
+      const url = new URL(href.replaceAll("&amp;", "&"));
+      expect(url.origin).toBe(origin);
+      if (url.pathname !== "/account") {
+        expect(url.searchParams.get("country")).toBe("US");
+        expect(url.searchParams.get("state")).toBe(state || null);
+        expect(receipt.text).toContain(url.href);
+      }
     }
     vi.setSystemTime(expiry);
+    // A delayed repeat delivery must neither renew the pass nor enqueue a receipt.
+    expect(await deliver(session)).toBe(200);
+    expect(orders).toHaveLength(1);
+    expect(receipts).toHaveLength(1);
     expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([]);
-    expect(await caller(buyer).verifySession(lookup)).toMatchObject({ purchaseCurrent: false, unlockedExamTypes: [] });
+    const expired = await caller(buyer).verifySession(lookup);
+    expect(expired).toMatchObject({ purchaseCurrent: false, unlockedExamTypes: [] });
+    expect(expired.checkoutState).toBeUndefined();
+    expect(await caller(buyer).checkAccess(access)).toMatchObject({ hasAccess: false });
   });
 
   it.each([
@@ -244,6 +331,17 @@ describe("Individual passes on echelonpass.com", () => {
     expect(receipts[0]).toMatchObject({ productKey: key, amountCAD: total, paymentCurrency: session.currency });
     mocks.retrieve.mockResolvedValue(paid);
     expect(await caller(buyer, site).verifySession({ sessionId: session.id })).toMatchObject({ purchaseCurrent: true, fulfillmentPending: false });
+  });
+
+  it("blocks each wastewater pass if only its own bank falls short, even with all sibling banks ready", async () => {
+    const { inventory } = fixture();
+    for (const { key, bank } of [...sharedWastewater, ...texasWastewater]) {
+      const target = inventory.find(row => row.bankKey === bank)!;
+      target.questionCount = 99;
+      await expect(caller().createCheckoutSession({ productKey: key })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+      target.questionCount = 100;
+    }
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 
   it("rejects orders below the live inventory threshold and orders with unavailable payment storage before Stripe", async () => {

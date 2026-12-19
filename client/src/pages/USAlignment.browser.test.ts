@@ -60,6 +60,43 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
   } finally { await context.close(); }
 }
 
+it.each([
+  ["AZ", "wastewater-treatment", "wpi-class1-wastewater", "Basin inflow", "3 hr"],
+  ["AK", "wastewater-collection", "wpi-class4-water-coll", "Continuing inflow", "300 gpm"],
+  ["TX", "wastewater-treatment", "tx-wastewater-treatment-c", "Basin inflow", "3 hr"],
+  ["TX", "wastewater-collection", "tx-wastewater-collection-ii", "Continuing inflow", "300 gpm"],
+])("opens the correct lesson and returns to the exact pass in %s %s", async (state, stream, key, label, value) => {
+  const path = `/us/courses?state=${state}&stream=${stream}&usProduct=${key}`;
+  await fixture(path, 320, async page => {
+    const selected = page.locator(`[data-selected-course="${key}"]`);
+    await selected.locator('a[href*="lesson=' + key + '"]').click();
+    const lesson = page.locator(`[data-lesson="${key}"]`);
+    await lesson.locator("summary").first().click();
+    expect(await lesson.locator("output").innerText()).toContain(value);
+    await lesson.getByRole("slider", { name: label }).press("ArrowRight");
+    expect(await lesson.locator("output").innerText()).not.toContain(value);
+    const quiz = lesson.locator("[data-study-questions]");
+    await quiz.getByRole("radio").first().check();
+    await quiz.getByRole("button", { name: /check answer|confirm answer/i }).click();
+    await quiz.getByRole("button", { name: /next question/i }).waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await lesson.getByRole("link", { name: "View this course pass" }).click();
+    await selected.locator(`[data-us-purchase="${key}"]`).waitFor();
+    expect(new URL(page.url()).searchParams.get("state")).toBe(state);
+  });
+}, 15000);
+
+it("keeps Alaska pond study free, with no commercial fallback on an ambiguous link", async () => {
+  await fixture("/us/courses?state=AK&stream=wastewater-treatment", 390, async page => {
+    await page.getByRole("link", { name: /open the free WWSP guide/i }).click();
+    await page.locator('[data-lesson="wwsp"] [data-study-questions]').waitFor();
+    expect(await page.locator("[data-us-purchase]").count()).toBe(0);
+    await page.goto(page.url() + "&usProduct=wpi-class1-wastewater");
+    await page.locator("main [role=alert]").waitFor();
+    expect(await page.locator("[data-us-purchase], [data-study-questions]").count()).toBe(0);
+  });
+}, 15000);
+
 for (const width of [320, 390, 768, 1440]) {
   it(`keeps all US discovery surfaces light and within ${width}px`, async () => {
     for (const path of ["/us", "/us/states", "/us/states/texas", "/us/courses?state=TX&stream=water-distribution"]) {

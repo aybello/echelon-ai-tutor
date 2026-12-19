@@ -7,13 +7,39 @@ import { Link, useParams, useSearch } from "wouter";
 import { getFormulaStudyLinks } from "@/lib/courseNavigation";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
-import { getCourseByKey } from "@shared/courseRegistry";
+import { getCourseByKey, type CourseEntry } from "@shared/courseRegistry";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getUsFormulaCategories } from "@shared/usFormulaSheets";
+import { getStateByCode } from "@shared/usExamRouting";
+import { readUSStudyContext } from "@shared/usStudyContext";
+import { wastewaterLesson } from "@/lib/usWastewaterLesson";
+
+type StudyLinks = ReturnType<typeof getFormulaStudyLinks>;
+
+// Shared WPI pages serve two streams. Only select US formulas after the
+// registered sheet, original course and local program all agree.
+export function useWastewaterReference(path: string) {
+  const search = useSearch();
+  const study = getFormulaStudyLinks(path, search);
+  const { course } = study;
+  const params = new URLSearchParams(search);
+  const state = getStateByCode(readUSStudyContext(search).state?.code);
+  const lesson = wastewaterLesson(state, course);
+  if (!course || !state || lesson?.kind !== "wpi" || params.has("province") ||
+      params.getAll("state").length !== 1 || params.getAll("country").length !== 1) return { study };
+  const href = path + "?" + new URLSearchParams({ country: "US", state: state.code, course: course.courseKey });
+  if (params.get("units") === "metric") return { study, usHref: href };
+  return {
+    study,
+    reference: <UsFormulaReference key={course.courseKey} course={course} study={study} path={path}
+      stateName={state.name} lessonHref={lesson.href} sharedHref={href + "&units=metric"} />,
+  };
+}
 
 export default function UsFormulaSheet() {
   const { courseKey = "" } = useParams<{ courseKey: string }>();
-  const study = getFormulaStudyLinks(`/us/formula/${courseKey}`, useSearch());
+  const search = useSearch();
+  const study = getFormulaStudyLinks(`/us/formula/${courseKey}`, search);
   const bank = statePracticeBank(courseKey);
   const course = getCourseByKey(courseKey);
 
@@ -25,9 +51,6 @@ export default function UsFormulaSheet() {
     path: `/us/formula/${courseKey}`,
     noindex: true,
   });
-
-  const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   if (!bank || !course?.isActive) {
     return (
@@ -41,6 +64,23 @@ export default function UsFormulaSheet() {
     );
   }
 
+  const context = readUSStudyContext(search);
+  const lesson = context.state?.code === bank.stateCode && wastewaterLesson(getStateByCode(bank.stateCode), course);
+  return <UsFormulaReference key={courseKey} course={course} study={study} path={`/us/formula/${courseKey}`}
+    stateName={bank.stateName} lessonHref={lesson ? lesson.href : undefined} />;
+}
+
+function UsFormulaReference({ course, study, path, stateName, lessonHref, sharedHref }: {
+  course: CourseEntry;
+  study: StudyLinks;
+  path: string;
+  stateName: string;
+  lessonHref?: string;
+  sharedHref?: string;
+}) {
+  const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const courseKey = course.courseKey;
   // Combined water-supply banks (IL/KS/MN) carry track water-treatment but cover
   // treatment + distribution, so route them to the combined set.
   const stream = courseKey.endsWith("-water-supply") ? "water-supply" : course.track;
@@ -69,7 +109,7 @@ export default function UsFormulaSheet() {
           .us-formula-content { padding: 16px 14px 60px !important; }
         }
       `}</style>
-      <SiteNav currentPath={`/us/formula/${courseKey}`} />
+      <SiteNav currentPath={path} />
 
       <div style={{ background: "linear-gradient(135deg, #1D4ED8 0%, #0369A1 60%, #1757B8 100%)", padding: "48px 24px 40px", color: "#fff" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
@@ -87,13 +127,17 @@ export default function UsFormulaSheet() {
           <p style={{ fontSize: 16, opacity: 0.85, marginTop: 8, marginBottom: 0 }}>
             Formula Sheet — {totalFormulas} formulas across {CATEGORIES.length} categories · US customary units
           </p>
-          <p style={{ fontSize: 13, opacity: 0.65, marginTop: 4, marginBottom: 0 }}>
-            Echelon practice reference — not an official {bank.stateName} exam document.
+          <p style={{ fontSize: 14, marginTop: 6, marginBottom: 0 }}>
+            Echelon study reference. Check the current exam materials for {stateName}.
           </p>
         </div>
       </div>
 
-      <div className="us-formula-content" style={{ maxWidth: 900, margin: "0 auto", padding: "32px 16px 64px" }}>
+      <div className="us-formula-content" style={{ overflowWrap: "anywhere", maxWidth: 900, margin: "0 auto", padding: "32px 16px 64px" }}>
+        {lessonHref && <nav aria-label="More study resources" style={{display:"flex", gap:"4px 20px", flexWrap:"wrap", marginBottom:16}}>
+          <Link href={lessonHref} style={{color:"#1757B8", fontWeight:700, paddingBlock:12, textDecoration:"underline"}}>{stateName} study plan and free exercises</Link>
+          {sharedHref && <Link href={sharedHref} style={{color:"#1757B8", fontWeight:700, paddingBlock:12, textDecoration:"underline"}}>Shared WPI sheet with metric examples</Link>}
+        </nav>}
         <input
           type="text"
           aria-label="Search formulas"

@@ -40,7 +40,7 @@ import { hashAnalyticsAnonymousId, trackEvent } from "../analytics";
 import { savePurchaseExamDate } from "../purchaseExamDate";
 import { buildTeamSubscriptionBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
-import { funnelProvince } from "../../shared/funnelNavigation";
+import { funnelProvince, individualCheckoutCancelPath, individualCheckoutState } from "../../shared/funnelNavigation";
 import { hasNovaScotiaProvince, isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
 import { createHiringCheckout } from "../hiring/service";
 import {
@@ -127,7 +127,8 @@ export const stripeRouter = router({
       if (!product) throw new Error("Product not found");
       const appBaseUrl = requestCheckoutOrigin(ctx.req);
       let referrerProvince: string | undefined;
-      let usCheckout = productCurrency(product) === "usd" || siteForHostname(new URL(appBaseUrl).hostname)?.region === "US";
+      const usSite = siteForHostname(new URL(appBaseUrl).hostname)?.region === "US";
+      let usCheckout = productCurrency(product) === "usd" || usSite;
       try {
         const referrer = ctx.req.headers.referer && new URL(ctx.req.headers.referer);
         if (referrer && referrer.origin === appBaseUrl) {
@@ -171,6 +172,10 @@ export const stripeRouter = router({
       // catalogue stays CAD; US state banks are USD), never by client input.
       const currency = productCurrency(product);
       const unitAmount = productUnitAmountCents(product);
+      // The cancel path already strips foreign referrers and private query
+      // parameters. Keep only a state that actually lists this course.
+      const cancelUrl = new URL(individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl), appBaseUrl);
+      const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
 
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
@@ -213,7 +218,8 @@ export const stripeRouter = router({
           site_locale: input.locale ?? "en",
           // Only the validated site can select the receipt region. A shared
           // WPI product has the same key and native price on both sites.
-          ...(siteForHostname(new URL(appBaseUrl).hostname)?.region === "US" ? { checkout_site: "US" } : {}),
+          ...(usSite ? { checkout_site: "US" } : {}),
+          ...(checkoutState ? { checkout_state: checkoutState } : {}),
           ...individualExamPassCheckoutMetadata(),
         },
         allow_promotion_codes: true,
@@ -228,7 +234,7 @@ export const stripeRouter = router({
         // so availability is checked again before a new checkout.
         ...individualCheckoutRecoveryOptions(product.key, currency),
         success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${appBaseUrl}${(await import("../../shared/funnelNavigation")).individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl)}`,
+        cancel_url: cancelUrl.href,
       });
 
       const checkoutAnalytics = {
@@ -292,6 +298,8 @@ export const stripeRouter = router({
         return { email: identityMatches ? email : "", productKey, paid: true,
           requiresSignIn: !identityMatches,
           purchaseCurrent,
+          checkoutState: purchaseCurrent && session.metadata?.checkout_site === "US"
+            ? individualCheckoutState(productKey, session.metadata.checkout_state) : undefined,
           unlockedExamTypes: purchaseCurrent === true ? getAllUnlockedExamTypes([productKey]) : [],
           accessToken: null, accessExpiresAt: identityMatches ? accessExpiresAt : null, fulfillmentPending,
           adsConversion: googleAdsPurchaseConversion(checkout, session, !fulfillmentPending) };
@@ -301,7 +309,7 @@ export const stripeRouter = router({
           title: "\u26a0\ufe0f verifySession Error",
           content: `verifySession failed for session ${input.sessionId}.\n\nError: ${err.message}\n\nAction required: check signed Stripe webhook delivery before any manual recovery.`,
         }).catch((err) => { console.error("[stripe] notifyOwner failed:", err); });
-        return { email: "", productKey: "", paid: false, requiresSignIn: true, purchaseCurrent: null, unlockedExamTypes: [], accessToken: null, accessExpiresAt: null, fulfillmentPending: false, adsConversion: null };
+        return { email: "", productKey: "", paid: false, requiresSignIn: true, purchaseCurrent: null, checkoutState: undefined, unlockedExamTypes: [], accessToken: null, accessExpiresAt: null, fulfillmentPending: false, adsConversion: null };
       }
     }),
 

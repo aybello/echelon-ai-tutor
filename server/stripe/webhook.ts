@@ -1,3 +1,4 @@
+import { individualCheckoutState } from "../../shared/funnelNavigation";
 import { validateOneTimeCheckout } from "./validateOneTimeCheckout";
 import { POST_CUTOVER_CAD_ONLY_PRODUCTS } from "./legacyUsdCheckout";
 import { getProductByKey, productCurrency } from "../../shared/products";
@@ -251,7 +252,10 @@ export function registerStripeWebhook(app: Express) {
             amountCAD: amountPaidCents, paymentCurrency, stripeSessionId, stripePaymentIntentId,
             // The language the buyer checked out in, for the receipt only.
             emailLocale: session.metadata?.site_locale === "fr" ? "fr" : "en",
-            ...(usCheckout ? { checkoutSite: "US" as const } : {}),
+            ...(usCheckout ? {
+              checkoutSite: "US" as const,
+              checkoutState: individualCheckoutState(productKey, session.metadata?.checkout_state),
+            } : {}),
           }, paymentIntentId => stripe.paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge"] }));
           if (fulfilled.state === "blocked") {
             return res.json({ received: true, accessBlocked: fulfilled.reason });

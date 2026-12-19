@@ -51,6 +51,7 @@ beforeAll(async () => {
       name: "isolated-quiz-shell",
       setup(builder) {
         builder.onResolve({ filter: /^sonner$|^wouter$|^@\/components\/|^@\/lib\/|^@shared\// }, args => {
+          if (args.path === "@/lib/usWastewaterLesson") return;
           // Navigation stays real, including its pure eligibility dependency.
           if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
             "@shared/usExamRouting",

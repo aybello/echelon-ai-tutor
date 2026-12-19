@@ -87,3 +87,26 @@ describe("issued Collection mock blueprint wiring", () => {
     expect((await caller.exam.startMock({ courseKey: "wpi-class4-water-coll" })).questions).toHaveLength(100);
   });
 });
+
+describe("US WPI practice on shared banks", () => {
+  it("uses the regional topic counts and keeps the ten unscored questions separate", async () => {
+    version = 2;
+    const issued = await caller.exam.startMock({ courseKey: WPI_CLASS4_BANK, studyState: "AZ" });
+    const scored = new Set(scoredMockQuestionNums(verifyMockSession(issued.token, mockOwner({ userId: null, studentEmail: "mock@example.test" }))));
+    expect(issued.questions).toHaveLength(110);
+    expect(issued.generalPractice).toBeUndefined();
+    const selected = issued.questions.filter(q => scored.has(q.id));
+    expect(selected.filter(q => q.module === "Laboratory Analysis")).toHaveLength(15);
+    expect(selected.every(q => !("correctIndex" in q))).toBe(true);
+  });
+
+  it("flags a general practice draw and never downgrades an active strict profile", async () => {
+    version = 2;
+    rows = rows.filter(q => q.module !== "Laboratory Analysis");
+    const input = { courseKey: WPI_CLASS4_BANK, studyState: "AK" as const };
+    expect((await caller.exam.startMock(input)).generalPractice).toBe(true);
+    expect((await caller.exam.startMock({ courseKey: WPI_CLASS4_BANK })).generalPractice).toBeUndefined();
+    version = 2025;
+    await expect(caller.exam.startMock(input)).rejects.toThrow("balanced mock exam");
+  });
+});

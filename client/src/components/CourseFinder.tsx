@@ -1,4 +1,5 @@
 import { FinderInventory } from "@/hooks/useOperatorInventory";
+import { alaskaPondHref, wastewaterLesson } from "@/lib/usWastewaterLesson";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { useContext, useId } from "react";
@@ -97,6 +98,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
     : null;
   const independent = isUS && state && course && !matchedUSCourses(state, track).some(item => item.courseKey === course.courseKey);
   const study = isUS ? wastewaterStudy(state?.code, track, courses.length > 0) : undefined;
+  const lesson = isUS ? wastewaterLesson(state, course) : undefined;
   const freeGuide = study?.kind === "ny";
   const neweaPractice = study?.kind === "regional" ? study.href : undefined;
   const practiceOnly = neweaPractice && usResult?.kind === "none";
@@ -150,6 +152,11 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
         : isUS && usResult?.kind === "several" ? <p>{t(`Choose from ${courses.length} ${trackLabel.toLowerCase()} courses for ${state?.name}. Check the class or local grade on your exam notice.`, `Choisissez parmi les ${courses.length} cours offerts dans ce domaine pour ${state?.name}. Vérifiez le niveau sur votre avis d'examen.`)}</p>
         : isUS ? <p>{t("Choose your state and system to find your course. You can try practice questions before buying.", "Choisissez votre État et votre domaine pour trouver votre cours. Vous pouvez essayer des questions avant d'acheter.")}</p>
         : <p>{t("Select all three options to open the right course. You can try practice questions before buying.", "Faites les trois choix pour ouvrir le bon cours. Vous pouvez essayer des questions avant d'acheter.")}</p>}
+      {lesson && <a className="workspace-text-link" href={lesson.href}>
+        {t("Study plan and free exercises", "Plan d’étude et exercices gratuits")}
+      </a>}
+      {isUS && state?.code === "AK" && track === "wastewater-treatment" &&
+        <a className="workspace-text-link" href={alaskaPondHref}>{t("Free guide for the separate WWSP exam", "Guide gratuit pour l’examen distinct WWSP")}</a>}
       {freeGuide && <a className="workspace-primary" href={`/us/courses?state=NY&stream=${track}`}>
         {t("Open the free grade guide", "Voir le guide gratuit par niveau")} <ArrowRight size={17} />
       </a>}

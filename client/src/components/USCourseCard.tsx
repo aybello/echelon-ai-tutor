@@ -1,3 +1,4 @@
+import { alaskaPondHref, wastewaterLesson } from "@/lib/usWastewaterLesson";
 import { independentWastewaterScope } from "@/lib/usWastewaterScope";
 import { CoursePracticeCount } from "./CoursePracticeCount";
 import type { OperatorInventory } from "@shared/operatorInventory";
@@ -50,6 +51,7 @@ function describeCourse({ course, state, independent }: CourseCardProps) {
 export default function USCourseCard(props: CourseCardProps) {
   const { course, state, stream, selected, independent } = props;
   const localGrade = usLocalExamLabel(state, course);
+  const lesson = wastewaterLesson(state, course);
   const { label, description } = describeCourse(props);
   const titleId = selected ? "us-selected-course" : `course-${course.courseKey}`;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -78,7 +80,12 @@ export default function USCourseCard(props: CourseCardProps) {
       </div>
       <h3 id={titleId} ref={heading} aria-describedby={localGrade ? `${titleId}-grade` : undefined} tabIndex={selected ? -1 : undefined}>{course.displayName}</h3>
       <CoursePracticeCount inventory={props.inventory} courseKey={course.courseKey} />
-      <p>{description}</p>
+      <p>{lesson?.scope ?? description}</p>
+      {lesson && <div>
+        <Link className="us-text-link" aria-describedby={titleId} href={lesson.href}>{lesson.link}</Link>
+        {state?.code === "AK" && course.track === "wastewater-treatment" && course.classLevel === 1 &&
+          <div><Link className="us-text-link" href={alaskaPondHref}>Studying for WWSP? Use the free pond guide</Link></div>}
+      </div>}
       <div className="us-actions">
         <Link href={practice} className="us-action us-action-secondary" aria-describedby={titleId}>Practice Quiz</Link>
         {mock && <Link href={mock} className="us-text-link" aria-describedby={titleId}>Mock Exam</Link>}

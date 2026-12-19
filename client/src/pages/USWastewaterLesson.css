@@ -1,0 +1,30 @@
+.us-page .us-ww-lesson { --ww-ink: #123556; --ww-teal: #086962; }
+.us-page .us-ww-lesson > header { padding: 0 0 clamp(24px, 3vw, 36px); }
+.us-page .us-ww-lesson > header h1 { max-width: 36ch; font-size: clamp(2rem, 4vw, 3rem); text-wrap: balance; }
+.us-page .us-ww-lesson > header p { font-size: 1.125rem; max-width: 71ch; }
+.ww-guide { display: grid; gap: 20px; align-items: start; grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr); }
+.us-page .ww-guide .us-card { padding: clamp(18px, 3vw, 32px); min-width: 0; }
+.us-page .ww-guide :is(h2, h3) { color: var(--ww-ink); }
+.us-page .ww-guide h2 { font-size: clamp(1.3rem, 2.3vw, 1.65rem); }
+.us-page .ww-guide p { color: var(--us-muted); }
+.us-page .ww-guide aside { background: #e7f6f4; border-color: #c1e6e0; }
+.ww-guide aside > svg { color: var(--ww-teal); margin-bottom: 14px; }
+.us-page .ww-guide aside h3 { margin: 16px 0 4px; padding-top: 20px; border-top: 1px solid #b7dad7; }
+.us-page .ww-guide aside a { display: flex; justify-content: space-between; color: #075a60; padding-block: 8px; }
+.ww-objectives { margin: 0; padding: 0; list-style: none; }
+.ww-objectives li { border-top: 1px solid var(--us-line); padding-top: 18px; }
+.ww-objectives li + li { margin-top: 18px; }
+.ww-objectives li > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; }
+.us-page .ww-objectives h3 { margin: 0; font-size: 1.06rem; }
+.ww-objectives strong { color: var(--ww-teal); font-variant-numeric: tabular-nums; }
+.ww-count { background: #e3edf2; margin: 8px 0 10px; border-radius: 6px; }
+.ww-count span { background: #0a8179; height: 6px; display: block; border-radius: inherit; }
+.us-page .ww-exercises { margin: clamp(24px, 5vw, 54px) auto 0; max-width: 760px; scroll-margin-top: 96px; }
+.us-page .ww-exercises .us-kicker { margin-bottom: 8px; }
+.ww-lab { margin-bottom: 18px; }
+.ww-lab summary { cursor: pointer; color: var(--us-blue); font-weight: 700; min-height: 44px; padding: 12px 16px; background: var(--us-pale); border-radius: 10px; }
+.ww-lab[open] summary { margin-bottom: 10px; }
+@media (max-width: 800px) {
+  .ww-guide { grid-template-columns: minmax(0, 1fr); }
+  .us-page .us-ww-lesson > header .us-actions { gap: 6px 16px; }
+}

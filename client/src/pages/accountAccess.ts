@@ -1,6 +1,6 @@
 import { getCourseByKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
-import { sharedUSCourses } from "@shared/usExamRouting";
+import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
 import { withUSStudyContext } from "@shared/usStudyContext";
 
 /** Keep sign-in destinations inside this application, including after URL decoding. */
@@ -36,15 +36,21 @@ export function sharedWpiStudyLinks(courseKey: string, authority?: string) {
 }
 
 /** Presentation only: call with the server-verified purchase key, never to grant access. */
-export function purchasedCourseNavigation(productKey: string, authority?: string) {
+export function purchasedCourseNavigation(productKey: string, authority?: string, checkoutState?: string) {
   const course = getCourseByKey(productKey);
   if (!course || course.productKey !== productKey) return null;
   const study = sharedWpiStudyLinks(productKey, authority);
+  // State from the verified session is advisory. Recheck the state/course
+  // pairing so a stale mapping can never send a learner to a different pass.
+  const state = siteForHostname(hostnameFromAuthority(authority))?.region === "US"
+    ? getStateByCode(checkoutState)?.code : undefined;
+  const practice = state && usCourseHref(course, "practice", state);
+  const mock = state && usCourseHref(course, "mock", state);
   return {
     courseKey: course.courseKey,
     links: [
-      { label: `${course.displayName} — Practice Quiz`, path: study?.quizPath ?? course.quizPath },
-      { label: `${course.displayName} — Mock Exam`, path: study?.mockPath ?? course.mockExamPath },
+      { label: `${course.displayName} — Practice Quiz`, path: practice ?? study?.quizPath ?? course.quizPath },
+      { label: `${course.displayName} — Mock Exam`, path: mock ?? study?.mockPath ?? course.mockExamPath },
     ],
   };
 }
