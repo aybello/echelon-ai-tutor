@@ -34,14 +34,25 @@ test("French mobile direct links preserve chapters and stills without 3D or soun
       },
     });
   });
-  await page.route("**/plant-tours/audio/*", route => route.abort());
+  await page.route("**/plant-tours/audio/*", route =>
+    route.fulfill({ status: 404, body: "Audio unavailable" })
+  );
   await page.goto("/plant-tours?tour=quebec-gas");
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator(".pt-equipment img")).toBeVisible();
-  await expect(dialog.getByRole("status")).toBeVisible();
+  await expect(dialog.getByRole("status")).toContainText("Le son est indisponible");
   await dialog.getByRole("button", { name: "Chapitre suivant" }).click();
   await expect(dialog.locator('[aria-current="step"]')).toContainText("02");
   await expect(dialog.locator(".pt-equipment img")).toHaveAttribute("src", /pump.webp$/);
+  const start = Number(await dialog.getByRole("slider").inputValue());
+  await page.unroute("**/plant-tours/audio/*");
+  await dialog.getByRole("button", { name: "Réessayer la narration" }).click();
+  await expect(dialog.getByRole("button", { name: "Pause" })).toBeVisible();
+  await expect(dialog.getByRole("status")).toHaveCount(0);
+  await expect
+    .poll(() => dialog.locator("audio").evaluate(el => (el as HTMLAudioElement).currentTime))
+    .toBeGreaterThan(start + 0.2);
+  await expect(dialog.locator('[aria-current="step"]')).toContainText("02");
   expect(await dialog.evaluate(e => e.scrollWidth <= e.clientWidth)).toBe(true);
   await dialog.getByRole("button", { name: "Fermer la visite" }).click();
   await expect(dialog).toHaveCount(0);

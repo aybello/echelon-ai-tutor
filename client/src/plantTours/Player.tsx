@@ -147,6 +147,9 @@ export default function Player({
     const oldOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     modal.showModal();
+    // Start loading only after React has connected the player. A fast error on
+    // a detached audio element can otherwise arrive before its React handler.
+    sound.src = narration(tour.id);
     const pauseHidden = () => {
       if (document.hidden) sound.pause();
     };
@@ -158,7 +161,7 @@ export default function Player({
       modal.close();
       document.body.style.overflow = oldOverflow;
     };
-  }, [autoplay]);
+  }, [autoplay, tour.id]);
   function seek(seconds: number) {
     const target = Math.max(0, Math.min(tour.duration, seconds));
     if (audio.current && !broken) audio.current.currentTime = target;
@@ -173,16 +176,15 @@ export default function Player({
     if (atEnd) seek(0);
     if (broken) {
       el.load();
+      el.currentTime = atEnd ? 0 : time;
       setBroken(false);
     }
-    void el
-      .play()
-      .then(() => {
-        if (broken) el.currentTime = time;
-      })
-      .catch(() => {
-        if (el.error) setBroken(true);
-      });
+    void el.play().catch(() => {
+      if (el.error) {
+        setBroken(true);
+        setPlaying(false);
+      }
+    });
   }
   const label = broken
     ? t("Retry narration", "Réessayer la narration")
@@ -209,7 +211,6 @@ export default function Player({
           ref={audio}
           preload="auto"
           muted={muted}
-          src={narration(tour.id)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => {
