@@ -258,6 +258,8 @@ it("renders real active mock bold/list/KaTeX safely and contains long math at ph
 }, 15000);
 
 for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? "phone" : "desktop"}`, () => {
+  // Three answers, a review toggle and two storage checks share one mounted
+  // browser session. Match the history case budget and keep each UI wait bounded.
   it("retains follow-up transcript and draft through Hide/Review without automatic resend", async () => {
     const fixture = await setup(phone); const { page } = fixture;
     try {
@@ -278,7 +280,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(storage).not.toContain("Private synthetic follow-up");
       expect(storage).not.toContain("Unsent private draft");
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("keeps an in-flight explanation through hide/reopen without a duplicate request", async () => {
     const fixture = await setup(phone); const { page } = fixture;

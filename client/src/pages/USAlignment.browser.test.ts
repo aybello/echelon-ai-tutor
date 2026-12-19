@@ -42,13 +42,14 @@ beforeAll(async () => {
     if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
   }
   css = readFileSync("client/src/index.css", "utf8") + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox", "--disable-webgl"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
 async function fixture(path: string, width: number, check: (page: Page) => Promise<void>, host = "us-alignment.echelon.test") {
-  // Navigation and keyboard checks should not compete with a continuous
-  // software 3D render. HomepagePump.browser.test.ts covers active rotation.
+  // Exercise the selectable fallback in navigation tests. Even a paused
+  // software renderer can block scroll and selection during initialization.
+  // HomepagePump.browser.test.ts separately exercises WebGL and active rotation.
   const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block", reducedMotion: "reduce" });
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
@@ -572,9 +573,7 @@ it.each([390, 1440])("shares the pump, practice and tutor while keeping US inqui
     expect(await page.getByLabel("1. State").inputValue()).toBe("GA");
     expect(await page.getByRole("link", { name: "Train your team", exact: true }).getAttribute("href")).toBe("/us/teams");
     expect(await page.locator(".trusted-organizations").count()).toBe(1);
-    // Scrolling from the WebGL hero can take several frames on software renderers.
-    // Keep the real click and the visibility check within the existing test budget.
-    await page.locator("#teams summary").click({ timeout: 10000 });
+    await page.locator("#teams summary").click();
     expect(await page.locator(".homepage-teams-dashboard").isVisible()).toBe(true);
     expect(await page.locator("#teams").innerText()).not.toMatch(/CA\$|Ontario OIT|Buy now/);
     expect(await page.locator("#training-examples .training-showcase__more").getAttribute("href")).toBe("/us/teams#training-examples");
