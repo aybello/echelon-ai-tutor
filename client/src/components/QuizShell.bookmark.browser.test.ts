@@ -53,6 +53,7 @@ beforeAll(async () => {
         builder.onResolve({ filter: /^sonner$|^wouter$|^@\/components\/|^@\/lib\/|^@shared\// }, args => {
           // Navigation stays real, including its pure eligibility dependency.
           if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
+            "@shared/usExamRouting",
             // The locale catalogue is pure and has no runtime dependency, so the
             // real one runs here and this test checks the real English wording.
             "@/lib/studyLocale", "@shared/studyLocale", "@/lib/practiceOptionText"].includes(args.path)) return;
