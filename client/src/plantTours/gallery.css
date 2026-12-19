@@ -205,6 +205,9 @@
   mix-blend-mode: multiply;
   position: relative;
 }
+.pt-page button.pt-feature-visual:focus-visible {
+  outline-offset: -4px;
+}
 .pt-feature-visual img {
   position: absolute;
   width: 99%;
