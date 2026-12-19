@@ -57,6 +57,18 @@ suite("Jobs real SQL durable state in a disposable database", () => {
     await pool.execute("DELETE FROM scheduled_work WHERE workKey LIKE 'job-board:%' OR workKey LIKE ?", [`${prefix}%`]);
     await pool.end();
   });
+  it("searches verified postings by title, employer and location with literal wildcards", async () => {
+    expect((await run()).ok).toBe(true);
+    await pool.execute("UPDATE job_postings SET company=?, location=? WHERE province='ON'",
+      ["Example_Utility", "North Bay, ON"]);
+    const matches = await caller.listJobs({ keyword: "_utIL", location: "north BAY" });
+    expect(matches.total).toBe(1);
+    expect(matches.jobs[0].province).toBe("ON");
+    expect((await caller.listJobs({ keyword: "WATER" })).total).toBe(2);
+    expect((await caller.listJobs({ keyword: "%", location: "bay" })).total).toBe(0);
+    expect((await caller.listJobs({ keyword: "_", province: "AB" })).total).toBe(0);
+  });
+
   it("persists run/source/vacancy JSON, source dates and degraded last success across fresh connections", async () => {
     expect((await run()).ok).toBe(true);
     const health = await readJobRefreshHealth(state.db);

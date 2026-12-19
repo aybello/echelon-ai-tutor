@@ -20,10 +20,12 @@ export const jobsRouter = router({
         page: z.number().int().min(1).default(1),
         province: ProvinceEnum.nullable().default(null),
         jobType: JobTypeEnum.nullable().default(null),
+        keyword: z.string().trim().max(100).optional(),
+        location: z.string().trim().max(100).optional(),
       })
     )
     .query(({ input }) => publicDatabaseRead("Jobs", async db => {
-      const { page, province, jobType } = input;
+      const { page, province, jobType, keyword, location } = input;
       const offset = (page - 1) * PAGE_SIZE;
       const publicCutoff = new Date(
         Date.now() - PUBLIC_STALE_JOB_DAYS * 24 * 60 * 60 * 1000
@@ -36,6 +38,15 @@ export const jobsRouter = router({
       ];
       if (province) conditions.push(eq(jobPostings.province, province));
       if (jobType) conditions.push(eq(jobPostings.jobType, jobType));
+      // Search the whole eligible board before pagination. INSTR treats % and _
+      // literally and binds each value separately from the SQL statement.
+      if (keyword) {
+        conditions.push(sql`(
+          instr(lower(${jobPostings.title}), lower(${keyword})) > 0
+          OR instr(lower(${jobPostings.company}), lower(${keyword})) > 0
+        )`);
+      }
+      if (location) conditions.push(sql`instr(lower(${jobPostings.location}), lower(${location})) > 0`);
       const where = and(...conditions);
 
       const [jobs, countResult] = await Promise.all([

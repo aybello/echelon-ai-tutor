@@ -1,3 +1,4 @@
+import { assertAuditIntegrationDatabaseTarget } from "./auditIntegrationGuard";
 import mysql from "mysql2/promise";
 import { createHash } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -224,8 +225,12 @@ describe("Jobs callback budget and durable fairness", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
   it.runIf(process.env.JOBS_SQL_CLOSEOUT_DB === "1")("bounds real mysql2 Prepare waiting for a disposable metadata lock", async () => {
-    // No dotenv/app credentials, configurable host, or production fallback.
-    const config = { host: "127.0.0.1", port: 3306, user: "root", password: process.env.JOBS_SQL_CLOSEOUT_PASSWORD, database: "echelon_ci", connectTimeout: 1000 };
+    // The safety preload forbids standalone password variables. Require the
+    // same pinned disposable CI URL as the board tests and verify the lock
+    // fixture's data directory below before creating any tables.
+    const target = assertAuditIntegrationDatabaseTarget(process.env.DATABASE_URL, () => false);
+    expect(target.hostname).toBe("127.0.0.1");
+    const config = { host: "127.0.0.1", port: 3306, user: "root", password: target.password, database: "echelon_ci", connectTimeout: 1000 };
     const connections: any[] = [];
     const table = `sql_closeout_${process.pid}_${Date.now()}`;
     let created = false;

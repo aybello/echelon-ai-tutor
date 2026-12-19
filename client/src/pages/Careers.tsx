@@ -7,20 +7,11 @@ import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { tr, currentSiteLanguage, useT } from "@/lib/siteLanguage";
 import {
-  Briefcase,
-  MapPin,
-  Clock,
-  Building2,
-  ExternalLink,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  DollarSign,
-  Calendar,
-  Globe,
-  AlertTriangle,
-  RefreshCw,
+  AlertTriangle, ArrowRight, ArrowUpRight, Banknote, Building2, Calendar,
+  ChevronLeft, ChevronRight, Clock, ExternalLink, Globe, MapPin, Route,
+  Search, SearchX, X,
 } from "lucide-react";
+import "./Careers.css";
 
 const PROVINCES = [
   { value: null, label: "All Provinces", fr: "Toutes les provinces" },
@@ -54,51 +45,34 @@ type Job = {
   isFeatured: number | null;
 };
 
-function formatDate(date: Date | string | null) {
-  if (!date) return "";
-  return new Date(date).toLocaleDateString(currentSiteLanguage() === "fr" ? "fr-CA" : "en-CA", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+function formatDate(date: Date | string | null, withTime = false) {
+  if (!date || !Number.isFinite(new Date(date).getTime())) return "";
+  // A source's calendar date must not move to the prior day in Canada.
+  const value = new Date(date);
+  const locale = currentSiteLanguage() === "fr" ? "fr-CA" : "en-CA";
+  return withTime
+    ? value.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" })
+    : value.toLocaleDateString(locale, { dateStyle: "medium", timeZone: "UTC" });
 }
 
-function timeAgo(date: Date | string | null) {
-  if (!date) return "";
-  const diff = Date.now() - new Date(date).getTime();
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  if (days === 0) return tr("Today", "Aujourd'hui");
-  if (days === 1) return tr("Yesterday", "Hier");
-  if (days < 7) return tr(`${days} days ago`, `il y a ${days} jours`);
-  if (days < 30) return tr(`${Math.floor(days / 7)}w ago`, `il y a ${Math.floor(days / 7)} sem.`);
-  return formatDate(date);
+function salaryText(value: string) {
+  return /^\d/.test(value) && !value.includes("$") ? `$${value}` : value;
 }
 
-function ProvinceBadge({ province }: { province: string | null }) {
-  const colors: Record<string, string> = {
-    ON: "bg-blue-50 text-blue-700 border-blue-100",
-    BC: "bg-blue-50 text-blue-700 border-blue-100",
-    AB: "bg-amber-50 text-amber-700 border-amber-100",
-    SK: "bg-green-50 text-green-700 border-green-100",
-    MB: "bg-purple-50 text-purple-700 border-purple-100",
-    other: "bg-slate-50 text-slate-600 border-slate-200",
-  };
-  const labels: Record<string, string> = {
-    ON: "Ontario",
-    BC: tr("British Columbia", "Colombie-Britannique"),
-    AB: "Alberta",
-    SK: "Saskatchewan",
-    MB: "Manitoba",
-    other: "Canada",
-  };
-  const key = province ?? "other";
-  return (
-    <span
-      className={`inline-block text-xs font-medium px-2 py-0.5 rounded-full border ${colors[key] ?? colors.other}`}
-    >
-      {labels[key] ?? key}
-    </span>
-  );
+// Legacy importers default unspecified schedules to full-time.
+function schedule(value: string | null) {
+  if (value === "part-time") return tr("Part-time", "Temps partiel");
+  if (value === "contract") return tr("Contract", "Contrat");
+  return null;
+}
+
+function locationText(job: Job) {
+  const region = PROVINCES.find(p => p.value === job.province);
+  const name = region?.value && region.value !== "other" ? provinceName(region.value) : "";
+  if (!job.location) return name;
+  if (!name || !region?.value || job.location.toLowerCase().includes(region.label.toLowerCase()) ||
+    job.location.endsWith(" " + region.value)) return job.location;
+  return `${job.location}, ${region.value}`;
 }
 
 // ─── Job Detail Modal ─────────────────────────────────────────────────────────
@@ -117,436 +91,374 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
             event.preventDefault();
             returnFocusTo?.focus({ preventScroll: true });
           }}
-          className="public-redesign-dialog fixed bottom-0 left-1/2 z-[9999] w-full -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:max-w-2xl max-h-[92vh] sm:max-h-[85vh] bg-white sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden"
+          className="public-redesign-dialog jobs-modal fixed bottom-0 left-1/2 z-[9999] w-full -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:max-w-2xl max-h-[92vh] sm:max-h-[85vh] bg-white sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden"
         >
-        {/* Header */}
-        <div className="shrink-0 flex items-start justify-between gap-3 p-5 border-b border-slate-100">
-          <div className="min-w-0">
-            {job.isFeatured ? (
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 mb-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block" />
-                {tr("Featured", "En vedette")}
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            {/* Header */}
+            <div className="shrink-0 flex items-start justify-between gap-3 p-5 border-b border-slate-100">
+              <div className="min-w-0">
+                {job.isFeatured ? (
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 mb-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block" />
+                    {tr("Featured", "En vedette")}
+                  </div>
+                ) : null}
+                <DialogTitle className="text-xl font-bold text-slate-900 leading-snug">
+                  {job.title}
+                </DialogTitle>
+                {job.company && (
+                  <div className="flex items-center gap-1.5 mt-1 text-sm text-slate-600">
+                    <Building2 className="w-4 h-4 text-slate-500 shrink-0" />
+                    <span>{job.company}</span>
+                  </div>
+                )}
               </div>
-            ) : null}
-            <DialogTitle className="text-xl font-bold text-slate-900 leading-snug capitalize">
-              {job.title}
-            </DialogTitle>
-            {job.company && (
-              <div className="flex items-center gap-1.5 mt-1 text-sm text-slate-600">
-                <Building2 className="w-4 h-4 text-slate-400 shrink-0" />
-                <span>{job.company}</span>
-              </div>
-            )}
-          </div>
-          <DialogClose
-            className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-            aria-label={tr("Close", "Fermer")}
-          >
-            <X className="w-5 h-5" />
-          </DialogClose>
-        </div>
-
-        {/* Meta row */}
-        <div className="shrink-0 flex flex-wrap gap-x-4 gap-y-2 px-5 py-3 bg-slate-50 border-b border-slate-100">
-          {job.location && (
-            <span className="flex items-center gap-1.5 text-sm text-slate-600">
-              <MapPin className="w-4 h-4 text-slate-400" />
-              {job.location}
-            </span>
-          )}
-          {job.salary && (
-            <span className="flex items-center gap-1.5 text-sm text-slate-600">
-              <DollarSign className="w-4 h-4 text-slate-400" />
-              {job.salary}
-            </span>
-          )}
-          {job.jobType && (
-            <span className="flex items-center gap-1.5 text-sm text-slate-600">
-              <Clock className="w-4 h-4 text-slate-400" />
-              {job.jobType}
-            </span>
-          )}
-          <ProvinceBadge province={job.province} />
-          {job.postedAt && (
-            <span className="flex items-center gap-1.5 text-sm text-slate-500">
-              <Calendar className="w-4 h-4 text-slate-400" />
-              {tr("Posted", "Publié le")} {formatDate(job.postedAt)}
-            </span>
-          )}
-        </div>
-
-        {/* Body — description */}
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
-          {job.description ? (
-            <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
-              {job.description}
+              <DialogClose
+                className="shrink-0 p-2.5 rounded-lg text-slate-600 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                aria-label={tr("Close", "Fermer")}
+              >
+                <X className="w-5 h-5" />
+              </DialogClose>
             </div>
-          ) : (
-            <div className="text-center py-10 text-slate-400">
-              <Globe className="w-10 h-10 mx-auto mb-3 opacity-40" />
-              <p className="text-sm font-medium text-slate-500">
-                {tr("Full description on the employer's site", "Description complète sur le site de l'employeur")}
-              </p>
-              <p className="text-xs mt-1 max-w-xs mx-auto">
-                {tr("Click \"View Full Posting\" below to see the complete job description, requirements, and how to apply.", "Cliquez sur « Voir l'offre complète » ci-dessous pour lire la description, les exigences et la façon de postuler.")}
-              </p>
-            </div>
-          )}
-        </div>
 
-        {/* Footer — source + apply CTA */}
-        <div className="shrink-0 border-t border-slate-100 px-5 py-4 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="text-xs text-slate-400">
-            <span className="font-medium text-slate-500">
-              {job.sourceName ?? "Job Bank Canada"}
-            </span>
-            {job.postedAt && <span> · {timeAgo(job.postedAt)}</span>}
+            {/* Meta row */}
+            <div className="shrink-0 flex flex-wrap gap-x-4 gap-y-2 px-5 py-3 bg-slate-50 border-b border-slate-100">
+              {locationText(job) && (
+                <span className="flex items-center gap-1.5 text-sm text-slate-600">
+                  <MapPin className="w-4 h-4 text-slate-500" />
+                  {locationText(job)}
+                </span>
+              )}
+              {job.salary && (
+                <span className="flex items-center gap-1.5 text-sm text-slate-600">
+                  <Banknote className="w-4 h-4 text-slate-500" />
+                  {salaryText(job.salary)}
+                </span>
+              )}
+              {schedule(job.jobType) && (
+                <span className="flex items-center gap-1.5 text-sm text-slate-600">
+                  <Clock className="w-4 h-4 text-slate-500" />
+                  {schedule(job.jobType)}
+                </span>
+              )}
+              {formatDate(job.postedAt) && (
+                <span className="flex items-center gap-1.5 text-sm text-slate-500">
+                  <Calendar className="w-4 h-4 text-slate-500" />
+                  {tr("Posted", "Publié le")} {formatDate(job.postedAt)}
+                </span>
+              )}
+            </div>
+
+            {/* Body — description */}
+            <div className="px-5 py-5">
+              {job.description ? (
+                <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                  {job.description}
+                </div>
+              ) : (
+                <div className="text-center py-10 text-slate-500">
+                  <Globe className="w-10 h-10 mx-auto mb-3 opacity-40" />
+                  <p className="text-sm font-medium text-slate-500">
+                    {tr("Full description on the employer's site", "Description complète sur le site de l'employeur")}
+                  </p>
+                  <p className="text-xs mt-1 max-w-xs mx-auto">
+                    {tr("Click \"View Full Posting\" below to see the complete job description, requirements, and how to apply.", "Cliquez sur « Voir l'offre complète » ci-dessous pour lire la description, les exigences et la façon de postuler.")}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
-          <a
-            href={job.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors w-full sm:w-auto justify-center"
-          >
-            {tr("View Full Posting", "Voir l'offre complète")}
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
+          {/* Footer — source + apply CTA */}
+          <div className="shrink-0 border-t border-slate-100 px-5 py-4 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="text-xs text-slate-500">
+              <span className="font-medium text-slate-500">
+                {job.sourceName || tr("Original posting", "Offre originale")}
+              </span>
+            </div>
+            <a
+              href={job.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition-colors w-full sm:w-auto justify-center"
+            >
+              {tr("View Full Posting", "Voir l'offre complète")}
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          </div>
         </DialogPrimitive.Content>
       </DialogPortal>
     </Dialog>
   );
 }
 
-// ─── Job Card ─────────────────────────────────────────────────────────────────
-
 function JobCard({ job, onClick }: { job: Job; onClick: (event: MouseEvent<HTMLButtonElement>) => void }) {
+  const date = formatDate(job.postedAt);
+  const location = locationText(job);
+  const type = schedule(job.jobType);
   return (
-    <button
-      onClick={onClick}
-      className={`w-full text-left bg-white rounded-xl border transition-all group ${
-        job.isFeatured
-          ? "border-blue-300 shadow-sm ring-1 ring-blue-100"
-          : "border-slate-200 hover:border-blue-300 hover:shadow-sm"
-      }`}
-    >
-      <div className="p-5">
-        {job.isFeatured ? (
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block" />
-            {tr("Featured", "En vedette")}
-          </div>
-        ) : null}
-
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-base font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug capitalize">
-              {job.title}
-            </h2>
-            {job.company && (
-              <div className="flex items-center gap-1.5 mt-1 text-sm text-slate-600">
-                <Building2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span className="truncate">{job.company}</span>
-              </div>
-            )}
-          </div>
-          <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-blue-400 transition-colors shrink-0 mt-0.5" />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-3">
-          {job.location && (
-            <span className="flex items-center gap-1 text-xs text-slate-500">
-              <MapPin className="w-3.5 h-3.5 text-slate-400" />
-              {job.location}
-            </span>
-          )}
-          {job.salary && (
-            <span className="flex items-center gap-1 text-xs text-slate-500">
-              <span className="text-slate-400">$</span>
-              {job.salary}
-            </span>
-          )}
-          {job.jobType && (
-            <span className="flex items-center gap-1 text-xs text-slate-500">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
-              {job.jobType}
-            </span>
-          )}
-          <ProvinceBadge province={job.province} />
-        </div>
-
-        {job.description && (
-          <p className="mt-3 text-xs text-slate-500 leading-relaxed line-clamp-2">
-            {job.description}
-          </p>
-        )}
-
-        <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-100">
-          <span className="text-xs text-slate-400">
-            {job.sourceName ?? "Job Bank Canada"}{job.postedAt ? tr(` · Posted ${timeAgo(job.postedAt)}`, ` · Publié ${timeAgo(job.postedAt)}`) : tr(" · Source date unavailable", " · Date de la source non disponible")}
+    <li>
+      <button type="button" aria-haspopup="dialog" className="jobs-card" onClick={onClick}>
+        {job.isFeatured ? <span className="jobs-featured">{tr("Featured", "En vedette")}</span> : null}
+        <span className="jobs-title">{job.title}</span>
+        {job.company && <span className="jobs-company">{job.company}</span>}
+        <span className="jobs-facts">
+          {location && <span><MapPin />{location}</span>}
+          {job.salary && <span><Banknote />{salaryText(job.salary)}</span>}
+          {type && <span><Clock />{type}</span>}
+        </span>
+        <span className="jobs-card-foot">
+          <span>
+            {job.sourceName && <>{job.sourceName} · </>}
+            {date ? tr(`Posted ${date}`, `Publié le ${date}`) : tr("Posting date unavailable", "Date de publication inconnue")}
           </span>
-          <span className="text-xs font-semibold text-blue-600 group-hover:text-blue-700">
-            {tr("View details →", "Voir les détails →")}
-          </span>
-        </div>
-      </div>
-    </button>
+          <span>{tr("View details", "Voir les détails")} <ArrowRight /></span>
+        </span>
+      </button>
+    </li>
   );
 }
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
+function BoardStatus() {
+  const t = useT();
+  const { data: stats, isError, refetch, isFetching } = trpc.jobs.stats.useQuery(undefined, { retry: 1 });
+  if (isError) return (
+    <div role="status" className="jobs-notice">
+      <AlertTriangle />
+      <span>{t("Refresh status is temporarily unavailable.", "L’état de la mise à jour est temporairement indisponible.")}{" "}
+        <button type="button" disabled={isFetching} onClick={() => void refetch()}>{t("Retry status", "Réessayer")}</button>
+      </span>
+    </div>
+  );
+  if (!stats) return null;
+  const lastCheck = formatDate(stats.lastRefreshedAt, true);
+  if (!stats.isStale) return lastCheck ? (
+    <p className="jobs-checked">{t("Last checked", "Dernière vérification")} · {lastCheck}</p>
+  ) : null;
+  return (
+    <div className="jobs-notice" role="status">
+      <AlertTriangle />
+      <div>
+        <strong>{t("Updates are incomplete.", "Mise à jour incomplète.")}</strong>{" "}
+        {t("Check availability on the employer’s site.", "Vérifiez la disponibilité sur le site de l’employeur.")}
+        <details>
+          <summary>{t("Source status", "État des sources")}</summary>
+          {stats.expectedSourceCount > 0 && <p>{t(
+            `Verified sources in the latest run: ${stats.refreshedSourceCount} of ${stats.expectedSourceCount}.`,
+            `Sources vérifiées lors de la dernière mise à jour : ${stats.refreshedSourceCount} sur ${stats.expectedSourceCount}.`,
+          )}</p>}
+          {lastCheck && <p>{t("Last check", "Dernière vérification")} · {lastCheck}</p>}
+          <p>{t("Retained listings are not proof that a position is still open.", "Une offre conservée ne garantit pas que le poste est toujours vacant.")}</p>
+        </details>
+      </div>
+    </div>
+  );
+}
+
+function JobResources({ province }: { province: Province }) {
+  const t = useT();
+  const regional = province && province !== "other" ? province : null;
+  const map = regional ? `/career?province=${regional.toLowerCase()}` : "/career";
+  const [board, url] = regional ? {
+    ON: [t("OWWA job board", "Emplois de l’OWWA"), "https://owwa.ca/job-board/"],
+    BC: [t("CivicInfo BC careers", "Emplois de CivicInfo BC"), "https://www.civicinfo.bc.ca/careers"],
+    AB: [t("AWWOA job board", "Emplois de l’AWWOA"), "https://www.awwoa.ca/careers/career-posting"],
+    SK: [t("SWWA job board", "Emplois de la SWWA"), "https://www.swwa.ca/careers"],
+    MB: [t("Manitoba government jobs", "Emplois du Manitoba"), "https://www.gov.mb.ca/govjobs/"],
+  }[regional] : [t("CWRA job board", "Emplois de l’ACRH"), t("https://cwra.org/job-board/", "https://cwra.org/fr/job-board/")];
+  return (
+    <aside className="jobs-resources" aria-label={t("Career resources", "Ressources pour votre carrière")}>
+      <section>
+        <Route aria-hidden="true" />
+        <h2>{t("Which certificate do I need?", "Quel certificat me faut-il?")}</h2>
+        <p>{t("Compare operator levels, training and experience requirements by province.", "Comparez les niveaux, la formation et l’expérience exigés selon la province.")}</p>
+        <a href={map}>{t("Explore the career map", "Voir la carte des carrières")} <ArrowRight /></a>
+        <a href={t("/#find-course", "/quebec#qc-certificats")}>{t("Find an exam prep course", "Trouver un cours préparatoire")} <ArrowRight /></a>
+      </section>
+      <section>
+        <h2>{t("Other places to look", "D’autres offres")}</h2>
+        <p>{t("Employers may post openings on other boards before they appear here.", "D’autres sites peuvent publier des offres avant qu’elles apparaissent ici.")}</p>
+        <a href={url} target="_blank" rel="noopener noreferrer">{board} <ArrowUpRight /></a>
+        <a href={t("https://www.canada.ca/en/services/jobs.html", "https://www.canada.ca/fr/services/emplois.html")} target="_blank" rel="noopener noreferrer">
+          {t("Canada.ca job search", "Emplois sur Canada.ca")} <ArrowUpRight />
+        </a>
+      </section>
+    </aside>
+  );
+}
+
+const emptySearch = { keyword: "", location: "" };
 
 export default function Careers() {
   const t = useT();
   usePageMeta({
     title: t("Water & Wastewater Operator Jobs in Canada | Echelon Institute", "Emplois d'opérateur en eau potable et eaux usées au Canada | Echelon Institute"),
     description: t(
-      "Browse live water and wastewater operator job postings across Canada — Ontario, BC, Alberta, Saskatchewan, and Manitoba. Updated daily from Job Bank Canada and OWWA.",
-      "Consultez les offres d'emploi d'opérateur en eau potable et en eaux usées au Canada : Ontario, Colombie-Britannique, Alberta, Saskatchewan et Manitoba. Mises à jour chaque jour à partir du Guichet-Emplois et de l'OWWA."),
-    keywords:
-      "water operator jobs Canada, wastewater operator jobs, water treatment operator employment, Ontario water operator jobs, BC water operator jobs, Alberta water operator jobs",
+      "Search Canadian water and wastewater jobs by role, employer, city and province. Check the original posting for requirements and how to apply.",
+      "Cherchez un emploi en eau potable et en eaux usées au Canada par poste, employeur, ville et province. Consultez les exigences et postulez sur le site d’origine.",
+    ),
+    keywords: "water operator jobs Canada, wastewater operator jobs, water treatment jobs, operator in training",
   });
 
   const [province, setProvince] = useState<Province>(null);
+  const [draft, setDraft] = useState(emptySearch);
+  const [search, setSearch] = useState(emptySearch);
   const [page, setPage] = useState(1);
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const jobTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
+  const keywordRef = useRef<HTMLInputElement>(null);
 
   const { data, isLoading, isError, isFetching, refetch } = trpc.jobs.listJobs.useQuery(
-    { page, province },
-    { retry: 1 }
+    { page, province, ...search },
+    { retry: 1 },
   );
-  const { data: stats, isError: statsError, refetch: refetchStats } = trpc.jobs.stats.useQuery(undefined, { retry: 1 });
-
   const jobs = data?.jobs ?? [];
-  const totalPages = data?.totalPages ?? 1;
+  const totalPages = Math.max(1, data?.totalPages ?? 1);
   const total = data?.total ?? 0;
+  const correctingPage = data && !isError && page > totalPages;
+  const loading = isLoading || correctingPage;
+  const filtered = Boolean(province || search.keyword || search.location);
+  const scope = [search.keyword, search.location, province ? provinceName(province) : ""].filter(Boolean);
 
   useEffect(() => {
-    if (data && !isError && !isFetching && page > Math.max(1, data.totalPages)) {
-      setPage(Math.max(1, data.totalPages));
-    }
-  }, [data, isError, isFetching, page]);
+    if (correctingPage && !isFetching) setPage(totalPages);
+  }, [correctingPage, isFetching, totalPages]);
 
-  function handleProvinceChange(p: Province) {
-    setProvince(p);
+  function apply(nextProvince: Province) {
+    setProvince(nextProvince);
+    setSearch({ keyword: draft.keyword.trim(), location: draft.location.trim() });
     setPage(1);
   }
 
-  return (
-    <div className="public-redesign public-redesign-careers min-h-screen bg-slate-50">
-      <SiteNav currentPath="/jobs" />
+  function reset() {
+    setDraft(emptySearch);
+    setSearch(emptySearch);
+    setProvince(null);
+    setPage(1);
+    keywordRef.current?.focus();
+  }
 
-      {/* Job detail modal */}
+  function showPage(next: number) {
+    setPage(next);
+    resultsRef.current?.focus({ preventScroll: true });
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  }
+
+  return (
+    <div className="public-redesign public-redesign-careers">
+      <SiteNav currentPath="/jobs" />
       {selectedJob && (
         <JobModal job={selectedJob} onClose={() => setSelectedJob(null)} returnFocusTo={jobTriggerRef.current} />
       )}
-
-      {/* Hero */}
-      <div className="bg-white border-b border-slate-200">
-        <div className="max-w-4xl mx-auto px-4 py-12">
-          <div className="flex items-center gap-2 text-blue-600 text-sm font-medium mb-3">
-            <Briefcase className="w-4 h-4" />
-            <span>{t("Operator Job Board", "Emplois pour opérateurs")}</span>
+      <main className="jobs-board">
+        <header className="jobs-hero">
+          <img src="/images/about-operator.webp" alt="" width={1942} height={809} fetchPriority="high" />
+          <div className="jobs-wrap">
+            <p className="jobs-kicker">{t("Canadian job board", "Emplois au Canada")}</p>
+            <h1>{t("Water & wastewater", "Eau potable et eaux usées")}<br />
+              <span>{t("operator jobs", "Emplois en exploitation")}</span>
+            </h1>
+            <p>{t("Find your next role and apply on the original posting.", "Postulez sur le site d’origine. Les offres sont dans leur langue de publication.")}</p>
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 mb-3">
-            {t("Water & Wastewater Operator Jobs in Canada", "Emplois d'opérateur en eau potable et eaux usées au Canada")}
-          </h1>
-          <p className="text-slate-600 text-lg max-w-2xl">
-            {t("Live job postings for certified water and wastewater operators across Ontario, BC, Alberta, Saskatchewan, and Manitoba. Refreshed automatically from Job Bank Canada, OWWA, and municipal employers.", "Offres d'emploi en cours pour les opérateurs certifiés en eau potable et en eaux usées en Ontario, en Colombie-Britannique, en Alberta, en Saskatchewan et au Manitoba. Mises à jour automatiquement à partir du Guichet-Emplois, de l'OWWA et d'employeurs municipaux. Les offres sont affichées dans leur langue d'origine.")}
-          </p>
-          {stats && !statsError && !stats.isStale && stats.total > 0 && (
-            <div className="mt-4 inline-flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-full px-4 py-1.5 text-sm text-blue-700 font-medium">
-              <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-              {t(`${stats.total} active posting${stats.total !== 1 ? "s" : ""} right now`, `${stats.total} offre${stats.total !== 1 ? "s" : ""} active${stats.total !== 1 ? "s" : ""} en ce moment`)}
-              {stats.lastRefreshedAt && (
-                <span className="font-normal text-blue-500">
-                  {" "}· {t("refreshed", "mise à jour")} {timeAgo(stats.lastRefreshedAt).toLowerCase()}
-                </span>
-              )}
+        </header>
+
+        <div className="jobs-wrap jobs-content">
+          <form className="jobs-search" role="search" aria-label={t("Search jobs", "Recherche d’emploi")}
+            onSubmit={event => { event.preventDefault(); apply(province); }}>
+            <label>
+              {t("Job title or employer", "Poste ou employeur")}
+              <span><Search /><input type="search" ref={keywordRef} maxLength={100}
+                placeholder={t("e.g. Treatment operator", "Ex. Opérateur")}
+                value={draft.keyword} onChange={event => setDraft({ ...draft, keyword: event.target.value })} /></span>
+            </label>
+            <label>
+              {t("City or region", "Ville ou région")}
+              <span><MapPin /><input type="search" maxLength={100}
+                placeholder={t("Any location", "Tous les lieux")}
+                value={draft.location} onChange={event => setDraft({ ...draft, location: event.target.value })} /></span>
+            </label>
+            <label className="jobs-mobile-province">
+              {t("Province", "Province")}
+              <select value={province ?? ""} onChange={e => apply((e.target.value || null) as Province)}>
+                {PROVINCES.map(p => <option key={p.value ?? "all"} value={p.value ?? ""}>{t(p.label, p.fr)}</option>)}
+              </select>
+            </label>
+            <button type="submit" className="jobs-primary">{t("Search jobs", "Rechercher")} <ArrowRight /></button>
+            <div className="jobs-provinces" role="group" aria-label={t("Province", "Province")}>
+              {PROVINCES.map(p => (
+                <button key={p.value ?? "all"} type="button" aria-pressed={province === p.value} onClick={() => apply(p.value)}>
+                  {t(p.label, p.fr)}
+                </button>
+              ))}
             </div>
-          )}
-          {(statsError || stats?.isStale) && (
-            <div className="mt-4 inline-flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5 text-sm text-amber-800">
-              <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
-              <span>
-                {statsError ? t("Refresh status is temporarily unavailable.", "L'état de la mise à jour est temporairement indisponible.") : t("The latest refresh did not verify complete source coverage or is overdue.", "La dernière mise à jour n'a pas vérifié toutes les sources ou est en retard.")}
-                {stats && !statsError && <> {t(`Verified sources in the latest run: ${stats.refreshedSourceCount} of ${stats.expectedSourceCount}.`, `Sources vérifiées lors de la dernière mise à jour : ${stats.refreshedSourceCount} sur ${stats.expectedSourceCount}.`)}</>}
-                {" "}{t("Retained listings are not proof of a successful refresh. Please verify availability on the employer's site.", "Les offres conservées ne prouvent pas que la mise à jour a réussi. Vérifiez la disponibilité sur le site de l'employeur.")}
-                {statsError && <button type="button" onClick={() => void refetchStats()} className="ml-2 font-semibold underline">{t("Retry status", "Réessayer")}</button>}
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
+          </form>
 
-      <div className="max-w-4xl mx-auto px-4 py-8">
-        {/* Province filter */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {PROVINCES.map(p => (
-            <button
-              key={String(p.value)}
-              type="button"
-              aria-pressed={province === p.value}
-              onClick={() => handleProvinceChange(p.value as Province)}
-              className={`px-3.5 py-1.5 rounded-full text-sm font-medium border transition-all ${
-                province === p.value
-                  ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                  : "bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-700"
-              }`}
-            >
-              {t(p.label, p.fr)}
-            </button>
-          ))}
-        </div>
-
-        {/* Results count */}
-        {!isLoading && total > 0 && (
-          <p className="text-sm text-slate-500 mb-4">
-            {t(`Showing ${jobs.length} of ${total} posting${total !== 1 ? "s" : ""}`, `${jobs.length} offre${jobs.length !== 1 ? "s" : ""} sur ${total}`)}
-            {province
-              ? t(` in ${provinceName(province)}`, ` – ${provinceName(province)}`)
-              : ""}
-          </p>
-        )}
-
-        {/* Loading skeleton */}
-        {isLoading && (
-          <div className="space-y-4">
-            {[1, 2, 3, 4].map(i => (
-              <div
-                key={i}
-                className="bg-white rounded-xl border border-slate-200 p-5 animate-pulse"
-              >
-                <div className="h-5 bg-slate-200 rounded w-2/3 mb-2" />
-                <div className="h-4 bg-slate-200 rounded w-1/3 mb-3" />
-                <div className="h-3 bg-slate-200 rounded w-full mb-1" />
-                <div className="h-3 bg-slate-200 rounded w-4/5" />
+          <div className="jobs-grid">
+            <section aria-labelledby="jobs-results">
+              <div className="jobs-results-heading">
+                <h2 tabIndex={-1} ref={resultsRef} id="jobs-results" aria-live="polite">
+                  {loading || !data ? t("Job postings", "Offres d’emploi")
+                    : t(`${total} posting${total !== 1 ? "s" : ""}`, `${total} offre${total !== 1 ? "s" : ""}`)}
+                  {filtered && <span> · {scope.join(" · ")}</span>}
+                </h2>
+                {filtered && <button type="button" onClick={reset}><X />{t("Clear filters", "Effacer les filtres")}</button>}
               </div>
-            ))}
-          </div>
-        )}
 
-        {isError && (
-          <div role="alert" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
-            <p className="font-semibold">{t("Jobs are temporarily unavailable", "Les offres sont temporairement indisponibles")}</p>
-            <p className="mt-1 text-sm">{jobs.length ? t("Showing previously loaded postings. Availability has not been rechecked.", "Offres chargées précédemment. Leur disponibilité n'a pas été revérifiée.") : t("We could not load postings. This is not an empty search result.", "Nous n'avons pas pu charger les offres. Ce n'est pas un résultat de recherche vide.")}</p>
-            <button type="button" disabled={isFetching} onClick={() => void refetch()} className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{isFetching ? t("Retrying...", "Nouvel essai...") : t("Retry", "Réessayer")}</button>
-          </div>
-        )}
+              <BoardStatus />
 
-        {/* Empty state */}
-        {!isLoading && !isError && data && jobs.length === 0 && (
-          <div className="text-center py-20 text-slate-500">
-            <div className="text-5xl mb-4">🔍</div>
-            <p className="text-lg font-medium text-slate-700">
-              {t("No postings found", "Aucune offre trouvée")}
-            </p>
-            <p className="text-sm mt-1 max-w-sm mx-auto">
-              {stats?.isStale
-                ? t("Job updates are delayed. Please check back later or visit the source job boards linked below.", "Les mises à jour sont en retard. Revenez plus tard ou consultez les sites d'emploi indiqués ci-dessous.")
-                : province
-                  ? t(`No active postings in ${provinceName(province)} right now. Try "All Provinces" or check back soon.`, `Aucune offre active en ce moment pour ${provinceName(province)}. Essayez « Toutes les provinces » ou revenez bientôt.`)
-                  : t("No active postings right now. New verified listings will appear automatically.", "Aucune offre active en ce moment. Les nouvelles offres vérifiées s'afficheront automatiquement.")}
-            </p>
-            {province && (
-              <button
-                onClick={() => handleProvinceChange(null)}
-                className="mt-4 text-blue-600 text-sm font-medium hover:underline"
-              >
-                {t("View all provinces", "Voir toutes les provinces")}
-              </button>
-            )}
-          </div>
-        )}
+              {loading && (
+                <div className="jobs-message" role="status">{t("Loading postings…", "Chargement des offres…")}</div>
+              )}
+              {isError && (
+                <div role="alert" className="jobs-message">
+                  <h3>{t("Jobs are temporarily unavailable", "Les offres sont temporairement indisponibles")}</h3>
+                  <p>{jobs.length ? t("Showing previously loaded postings. Availability has not been rechecked.", "Offres chargées précédemment. Leur disponibilité n’a pas été revérifiée.") : t("We could not load postings. Please try again.", "Impossible de charger les offres. Veuillez réessayer.")}</p>
+                  <button type="button" className="jobs-primary" disabled={isFetching} onClick={() => void refetch()}>
+                    {isFetching ? t("Retrying...", "Nouvel essai...") : t("Retry", "Réessayer")}
+                  </button>
+                </div>
+              )}
+              {!loading && !isError && data && jobs.length === 0 && (
+                <div className="jobs-message">
+                  <SearchX />
+                  <h3>{t("No postings found", "Aucune offre trouvée")}</h3>
+                  <p>{filtered
+                    ? t("Try a shorter job title, a nearby city or a different province.", "Essayez un titre plus court, une ville voisine ou une autre province.")
+                    : t("Check the other job boards or come back later.", "Consultez les autres sites d’emploi ou revenez plus tard.")}</p>
+                  {filtered && <button type="button" className="jobs-primary" onClick={reset}>{t("View all postings", "Voir toutes les offres")}</button>}
+                </div>
+              )}
 
-        {/* Job cards */}
-        {!isLoading && jobs.length > 0 && (
-          <div className="space-y-4">
-            {jobs.map(job => (
-              <JobCard
-                key={job.id}
-                job={job}
-                onClick={event => {
-                  jobTriggerRef.current = event.currentTarget;
-                  setSelectedJob(job);
-                }}
-              />
-            ))}
+              {!loading && jobs.length > 0 && (
+                <ul className="jobs-list">
+                  {jobs.map(job => (
+                    <JobCard key={job.id} job={job} onClick={event => {
+                      jobTriggerRef.current = event.currentTarget;
+                      setSelectedJob(job);
+                    }} />
+                  ))}
+                </ul>
+              )}
+              {!loading && totalPages > 1 && (
+                <nav className="jobs-pages" aria-label={t("Job posting pages", "Pages des offres")}>
+                  <button type="button" disabled={page === 1} onClick={() => showPage(page - 1)}>
+                    <ChevronLeft />{t("Previous", "Précédent")}
+                  </button>
+                  <span>{t(`Page ${page} of ${totalPages}`, `Page ${page} sur ${totalPages}`)}</span>
+                  <button type="button" disabled={page === totalPages} onClick={() => showPage(page + 1)}>
+                    {t("Next", "Suivant")}<ChevronRight />
+                  </button>
+                </nav>
+              )}
+            </section>
+            <JobResources province={province} />
           </div>
-        )}
-
-        {/* Pagination */}
-        {!isLoading && totalPages > 1 && (
-          <div className="flex items-center justify-center gap-3 mt-8">
-            <button
-              onClick={() => setPage(p => Math.max(1, p - 1))}
-              disabled={page === 1}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:border-blue-300 hover:text-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all bg-white"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              {t("Previous", "Précédent")}
-            </button>
-            <span className="text-sm text-slate-500">
-              {t(`Page ${page} of ${totalPages}`, `Page ${page} sur ${totalPages}`)}
-            </span>
-            <button
-              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:border-blue-300 hover:text-blue-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all bg-white"
-            >
-              {t("Next", "Suivant")}
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        )}
-
-        {/* CTA */}
-        <div className="mt-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl p-6 text-white">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <p className="font-bold text-lg">
-                {t("Need your certification first?", "Vous devez d'abord obtenir votre certificat?")}
-              </p>
-              <p className="text-blue-100 text-sm mt-0.5">
-                {t("Prepare for your operator exam with Echelon's AI-powered practice questions.", "Préparez votre examen d'opérateur avec les questions de pratique d'Echelon, appuyées par l'IA.")}
-              </p>
-            </div>
-            <a
-              href={t("/quiz", "/quebec")}
-              className="shrink-0 bg-white text-blue-700 font-semibold px-5 py-2.5 rounded-lg text-sm hover:bg-blue-50 transition-colors"
-            >
-              {t("Start Free Practice", "Voir les cours du Québec")}
-            </a>
-          </div>
+          <p className="jobs-note">{t(
+            "Echelon Institute is independent of the employers listed here. Confirm schedules, qualifications and closing dates on the original posting.",
+            "Echelon Institute n’est affilié à aucun employeur affiché. Vérifiez l’horaire, les qualifications et la date limite dans l’offre originale.",
+          )}</p>
         </div>
-
-        {/* Source note */}
-        <p className="mt-6 text-xs text-slate-400 text-center">
-          <RefreshCw className="w-3 h-3 inline mr-1 -mt-0.5" />
-          {t("Job postings sourced from", "Offres provenant du")}{" "}
-          <a
-            href={t("https://www.jobbank.gc.ca", "https://www.guichetemplois.gc.ca")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-slate-600"
-          >
-            {t("Government of Canada Job Bank", "Guichet-Emplois du gouvernement du Canada")}
-          </a>
-          ,{" "}
-          <a
-            href="https://owwa.ca/job-board/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-slate-600"
-          >
-            OWWA
-          </a>
-          {t(", and municipal employers. Echelon Institute is not affiliated with any employer. Always verify postings directly.", " et d'employeurs municipaux. Echelon Institute n'est affilié à aucun employeur. Vérifiez toujours les offres directement.")}
-        </p>
-      </div>
-
-      {/* Footer */}
+      </main>
       <SiteFooter />
     </div>
   );

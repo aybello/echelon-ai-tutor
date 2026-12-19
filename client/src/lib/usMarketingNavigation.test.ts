@@ -34,3 +34,17 @@ it.each(["/teams", "/team/training", "/partnerships", "/course-pass/claim"])("ne
   expect(html).not.toContain('href="/pricing');
   expect(html).not.toContain('class="echelon-pricing-link');
 });
+
+it("keeps the selected Virginia treatment grade through the US homepage and lesson", () => {
+  const scope = "state=VA&stream=wastewater-treatment";
+  const product = "wpi-class1-wastewater";
+  const course = "/us/courses?" + scope;
+  const selected = course + "&usProduct=" + product;
+  expect(usMarketingCatalogueHref("/us", scope + "&usProduct=" + product)).toBe(selected);
+  expect(usMarketingCatalogueHref("/", scope + "&usProduct=" + product, "echelonpass.com")).toBe(selected);
+  expect(usMarketingCatalogueHref("/us/courses", scope + "&lesson=" + product)).toBe(selected);
+  for (const bad of ["tx-wastewater-a", "wpi-class1-water-coll", "wwsp", product + "&lesson=" + product,
+    product + "&country=CA", product + "&province=ON", product + "&usProduct=" + product]) {
+    expect(usMarketingCatalogueHref("/us/courses", scope + "&lesson=" + bad)).toBe(course);
+  }
+});

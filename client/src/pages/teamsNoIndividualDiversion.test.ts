@@ -26,6 +26,7 @@ const EMPLOYER_SURFACE_FILES = [
   "client/src/pages/USTeams.tsx",
   "client/src/components/SiteFooter.tsx",
   "client/src/components/FlexOrderBuilder.tsx",
+  "client/src/components/TeamsHiring.tsx",
   "client/src/pages/OrgDashboard.tsx",
   "client/src/components/RecruitmentPanel.tsx",
 ];
