@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, Check, RotateCcw, X } from 'lucide-react';
 import { z } from 'zod';
+import './MatchGame.css';
 import { StudyNotesBook } from './SectionNotes';
 import { MAX_SUITE_CARDS, suiteItemId, type StudyLesson, type Flashcard, type MatchRound } from '@shared/courseSuite';
 
@@ -101,48 +103,108 @@ export function MatchGame({ rounds, onExit, initialState, onStateChange, testId 
     return { roundIndex, matched, misses, picked: pick !== null && indices.includes(pick) && !matched.includes(pick) ? pick : null };
   }, onStateChange);
   const firstTry = matched.filter(i => !misses.includes(i)).length;
-  const [message, setMessage] = useState(picked !== null ? 'Now choose the matching answer.' : matched.length ? 'Matched.' : 'Pick a question, then its answer.');
+  const [wrong, setWrong] = useState<number | null>(null);
   const round = rounds[roundIndex];
   const pairs = round?.pairs ?? [];
   const layout = useMemo(() => matchLayout(pairs.length, roundIndex + 1), [pairs.length, roundIndex]);
   const finished = matched.length === pairs.length && pairs.length > 0;
+
+  // The selected question disappears on phones, and a matched answer becomes disabled.
+  // Move keyboard focus to the next playable card only after a deliberate action.
+  const game = useRef<HTMLElement>(null);
+  const focusAfter = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (!focusAfter.current) return;
+    const target = game.current?.querySelector<HTMLButtonElement>(focusAfter.current);
+    target?.focus();
+    // Keep the prompt visible with the first answer when a tall list changes to a single phone panel.
+    const guide = game.current?.querySelector('.match-guide');
+    if (picked !== null && target && guide && target.getBoundingClientRect().bottom - guide.getBoundingClientRect().top < window.innerHeight - 24) {
+      guide.scrollIntoView({ block: 'nearest' });
+    }
+    focusAfter.current = null;
+  }, [picked, matched, roundIndex]);
+
   if (!round || pairs.length < 2) return <section className={card}><p role='alert'>Course unavailable: no playable matching round.</p></section>;
   const resetRound = (nextRound: number) => {
-    update({ roundIndex: nextRound, picked: null, matched: [], misses: [] }); setMessage('Pick a question, then its answer.');
+    focusAfter.current = '[data-question]';
+    setWrong(null);
+    update({ roundIndex: nextRound, picked: null, matched: [], misses: [] });
   };
-  const chooseSection = (pairIndex: number) => {
-    if (picked === null) { setMessage('Choose a question first.'); return; }
-    if (picked === pairIndex) { update({ matched: [...matched, picked], picked: null }); setMessage('Matched.'); }
-    else { if (!misses.includes(picked)) update({ misses: [...misses, picked] }); setMessage('Not that answer. Try again.'); }
+  const chooseQuestion = (index: number | null) => {
+    focusAfter.current = index === null ? `[data-question="${picked}"]` : '[data-answer]:enabled';
+    setWrong(null);
+    update({ picked: index });
   };
+  const chooseAnswer = (index: number) => {
+    if (picked === null) return;
+    if (index !== picked) {
+      setWrong(index);
+      if (!misses.includes(picked)) update({ misses: [...misses, picked] });
+      return;
+    }
+    focusAfter.current = matched.length + 1 === pairs.length ? '.match-actions button' : '[data-question]:enabled';
+    setWrong(null);
+    update({ matched: [...matched, picked], picked: null });
+  };
+  const numberFor = (i: number) => layout.left.indexOf(i) + 1;
   return (
-    <section className={card} aria-labelledby='match-heading' data-testid={testId}>
-      <h2 id='match-heading' className='text-xl font-semibold'>Match each question to its answer</h2>
-      <p className='text-sm text-slate-700'>Round {round.number} of {rounds.length}. Each question has exactly one answer. The questions and answers come from the study cards.</p>
-      <p role='status' className='font-semibold text-slate-900'>{finished ? `Round complete. ${firstTry} of ${pairs.length} matched on the first try.` : message}</p>
-      <div className='grid gap-4 md:grid-cols-2'>
-        <div className='space-y-2'><h3 className='font-semibold'>Questions</h3>
+    <section ref={game} className='study-match' aria-labelledby='match-heading' data-testid={testId} data-picking={picked !== null}>
+      <div className='match-meta'>
+        <span>Round {round.number} of {rounds.length}.</span>
+        <span>{matched.length} of {pairs.length} matched</span>
+      </div>
+      <progress value={matched.length} max={pairs.length} aria-label='Pairs matched this round' />
+      <h2 id='match-heading'>Match each question to its answer</h2>
+      <div className='match-guide' data-tone={wrong !== null ? 'retry' : matched.length && picked === null ? 'success' : 'guide'}>
+        <div role='status' aria-atomic='true'>
+          {finished ? `Round complete. ${firstTry} of ${pairs.length} matched on the first try.`
+            : picked !== null ? <>
+              <strong>{wrong !== null ? 'Not that answer. Try again.' : 'Choose the matching answer.'}</strong>
+              <span>{pairs[picked]!.prompt}</span>
+            </> : matched.length ? 'Matched. Choose another question.' : 'Choose a question, then find its answer among the study cards.'}
+        </div>
+        {picked !== null && <button type='button' onClick={() => chooseQuestion(null)}>Change question</button>}
+      </div>
+      {!finished && <div className='match-board'>
+        <div className='match-questions'>
+          <h3>Questions</h3>
           {layout.left.map(i => {
             const pair = pairs[i]!, done = matched.includes(i);
-            return <button type='button' key={pair.id} disabled={done} aria-pressed={picked === i}
-              onClick={() => { update({ picked: i }); setMessage('Now choose the matching answer.'); }}
-              className={`block min-h-11 w-full rounded-md border p-3 text-left text-slate-950 ${done ? 'border-green-700 bg-green-50' : picked === i ? 'border-blue-900 bg-blue-50' : 'border-slate-400 bg-white hover:bg-slate-50'}`}>{pair.prompt}</button>;
+            return <button type='button' key={pair.id} data-question={i} disabled={done} aria-pressed={picked === i}
+              data-state={done ? 'matched' : picked === i ? 'selected' : undefined} onClick={() => chooseQuestion(picked === i ? null : i)}>
+              <span aria-hidden='true' data-label={numberFor(i)} />
+              <span>{pair.prompt}</span>
+              {done ? <Check aria-hidden='true' /> : picked === i && <ArrowRight aria-hidden='true' />}
+            </button>;
           })}
         </div>
-        <div className='space-y-2'><h3 className='font-semibold'>Answers</h3>
-          {layout.right.map(i => {
+        <div className='match-answers'>
+          <h3>Answers</h3>
+          {layout.right.map((i, position) => {
             const pair = pairs[i]!, done = matched.includes(i);
-            return <button type='button' key={pair.id} disabled={done || finished} onClick={() => chooseSection(i)}
-              className={`block min-h-11 w-full rounded-md border p-3 text-left text-slate-950 ${done ? 'border-green-700 bg-green-50' : 'border-slate-400 bg-white hover:bg-slate-50'}`}>{pair.answer}</button>;
+            return <button type='button' key={pair.id} data-answer={position} disabled={done || picked === null}
+              data-state={done ? 'matched' : wrong === i ? 'retry' : undefined} onClick={() => chooseAnswer(i)}>
+              <span aria-hidden='true' data-label={done ? numberFor(i) : String.fromCharCode(65 + position)} />
+              <span>{pair.answer}</span>
+              {done ? <Check aria-hidden='true' /> : wrong === i && <X aria-hidden='true' />}
+            </button>;
           })}
         </div>
+      </div>}
+      <div className='match-actions'>
+        {finished && roundIndex < rounds.length - 1 && <button type='button' onClick={() => resetRound(roundIndex + 1)}>Next round <ArrowRight aria-hidden='true' /></button>}
+        {finished && roundIndex > 0 && roundIndex === rounds.length - 1 && <button type='button' onClick={() => resetRound(0)}>Start from round 1</button>}
+        <button type='button' onClick={() => resetRound(roundIndex)}><RotateCcw aria-hidden='true' />{finished ? 'Play this round again' : 'Restart round'}</button>
+        <button type='button' onClick={onExit}><BookOpen aria-hidden='true' />Back to notes</button>
       </div>
-      <div className='flex flex-wrap items-center gap-2'>
-        {finished && roundIndex < rounds.length - 1 && <button type='button' className={button} onClick={() => resetRound(roundIndex + 1)}>Next round</button>}
-        {finished && <button type='button' className={quiet} onClick={() => resetRound(roundIndex)}>Play this round again</button>}
-        {!finished && <button type='button' className={quiet} onClick={() => resetRound(roundIndex)}>Restart round</button>}
-        <button type='button' className={quiet} onClick={onExit}>Back to notes</button>
-      </div>
+      {finished && <div className='match-review'>
+        <h3>Review your matches</h3>
+        <dl>{layout.left.map(i => <div key={pairs[i]!.id}>
+          <dt>{pairs[i]!.prompt}{misses.includes(i) && <small>Matched after a retry</small>}</dt>
+          <dd>{pairs[i]!.answer}</dd>
+        </div>)}</dl>
+      </div>}
     </section>
   );
 }

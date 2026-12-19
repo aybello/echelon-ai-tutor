@@ -23,6 +23,8 @@ interface DrillBase {
 
 export interface RapidSwipeExample extends DrillBase {
   mode: "rapid-swipe";
+  /** Bank drills present an unchanged source question and a candidate to evaluate. */
+  source?: { question: string; options: readonly string[]; candidate: number; decision: string };
   /** True means Yes / swipe right; false means No / swipe left. */
   correctAnswer: boolean;
   explanation: string;
@@ -207,6 +209,19 @@ interface ActivityProps {
   focusHeadingIfRequested: (heading: HTMLHeadingElement | null) => void;
 }
 
+function SwipeOptions({ source }: { source: NonNullable<RapidSwipeExample["source"]> }) {
+  return <>
+    <ol className="interactive-drill__source-options" aria-label="Question choices">
+      {source.options.map((option, index) =>
+        <li key={index} data-candidate={source.candidate === index || undefined}>
+          <span>{String.fromCharCode(65 + index)}</span>{option}
+        </li>
+      )}
+    </ol>
+    <p className="interactive-drill__decision">{source.decision}</p>
+  </>;
+}
+
 function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewRound, onStartRound, onResult, onActivity, onFinished, saveNote, timerSeconds, focusHeadingIfRequested }: ActivityProps) {
   const titleId = useId();
   const instructionId = useId();
@@ -225,6 +240,7 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
   const focusFeedback = useRef(false);
   const swipeStart = useRef<{ id: number; x: number; y: number; element: HTMLDivElement } | null>(null);
   const valid = isValidExample(example);
+  const source = example.mode === "rapid-swipe" ? example.source : undefined;
   const nextRef = useRef(onNext);
   nextRef.current = onNext;
   const navigatedRef = useRef(false);
@@ -413,7 +429,8 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
         <span style={{ width: `${((index + 1) / count) * 100}%` }} />
       </div>
       <div className="interactive-drill__content">
-        <h2 id={titleId} ref={headingRef} tabIndex={-1}>{!valid && example.mode === "before-after" && example.options !== undefined ? "Before/After activity unavailable" : example.prompt}</h2>
+        <h2 id={titleId} ref={headingRef} tabIndex={-1}>{!valid && example.mode === "before-after" && example.options !== undefined ? "Before/After activity unavailable" : source?.question ?? example.prompt}</h2>
+        {source && <SwipeOptions source={source} />}
         <p id={instructionId} className="interactive-drill__instruction">
           {(!valid && example.mode === "before-after" && example.options !== undefined ? undefined : example.instruction) || (example.mode === "rapid-swipe"
             ? "Swipe left for No or right for Yes, or choose a button."
@@ -717,14 +734,16 @@ function RapidSwipeRound({ examples, onExit, timerSeconds, onResult, onComplete,
             <div><strong>{bestStreak}</strong><span>best combo</span></div>
           </div>
           {answers.length > 0 && <><h3>Answer review</h3><ol className="interactive-drill__review">{answers.map((answer, index) => <li key={index}>
-            <strong>{answer.example.prompt}</strong><br />
+            <strong>{answer.example.source?.question ?? answer.example.prompt}</strong>
+            {answer.example.source ? <SwipeOptions source={answer.example.source} /> : <br />}
             {answer.correct ? "Correct" : "Not quite"} · Your answer: {answer.choice ? "Yes" : "No"} · Correct answer: {answer.example.correctAnswer ? "Yes" : "No"}. {answer.example.explanation}
           </li>)}</ol></>}
           <button type="button" className="interactive-drill__primary" onClick={onExit}>Back to practice</button>
         </> : <>
           <p className="interactive-drill__instruction">Swipe or use ← No / Yes →. Statements repeat.</p>
           <>
-            <h3 ref={promptRef} tabIndex={-1}>{current.prompt}</h3>
+            <h3 ref={promptRef} tabIndex={-1}>{current.source?.question ?? current.prompt}</h3>
+            {current.source && <SwipeOptions source={current.source} />}
             {current.instruction && <p>{current.instruction}</p>}
             <div className="interactive-drill__swipe" data-picked={phase === "feedback" && lastAnswer ? (lastAnswer.choice ? "yes" : "no") : undefined} onPointerDown={onSwipeStart} onPointerMove={onSwipeMove} onPointerUp={onSwipeEnd} onPointerCancel={onSwipeCancel} onLostPointerCapture={onSwipeCancel}>
               <span aria-hidden="true">← No</span><span className="interactive-drill__swipe-token">Swipe to choose</span><span aria-hidden="true">Yes →</span>

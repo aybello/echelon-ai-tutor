@@ -434,26 +434,37 @@ for (const width of [320, 1280]) it(`completes a free NEWEA set and clears stale
   await fixture("/us/courses?state=MA&stream=wastewater-collection&grade=I", width, async page => {
     const panel = page.locator("#newea-practice");
     const radios = panel.getByRole("radio");
-    const check = panel.getByRole("button", { name: "Check answer" });
-    expect(await check.isDisabled()).toBe(true);
+    const choose = panel.getByRole("button", { name: "Choose an answer" });
+    const feedback = panel.locator(".practice-explanation");
+    const progress = panel.getByRole("progressbar");
+    expect(await page.getByRole("heading", { level: 1 }).count()).toBe(1);
     for (let i = 0; i < 5; i++) {
+      expect(await choose.isDisabled()).toBe(true);
+      expect(await progress.getAttribute("aria-valuenow")).toBe(String(i));
+      expect(await panel.getByRole("heading", { level: 3, name: `Question ${i + 1} of 5` }).count()).toBe(1);
+      expect(await feedback.count()).toBe(0);
+      expect(await panel.locator("label.qs-option").evaluateAll(options =>
+        options.length === 4 && options.every(option => option.getBoundingClientRect().height >= 44))).toBe(true);
       await radios.nth([0, 3, 0, 2, 1][i]).check();
-      await check.click();
+      expect(await panel.locator("[data-result]").count()).toBe(0);
+      await panel.getByRole("button", { name: "Confirm Answer" }).click();
       expect(await radios.first().isDisabled()).toBe(true);
-      expect(await panel.getByRole("status").innerText()).toContain(i === 0 ? "The answer is" : "Correct.");
+      expect(await feedback.getAttribute("data-correct")).toBe(String(i !== 0));
+      expect(await feedback.innerText()).toContain(i === 0 ? "Correct answer · B" : "Correct");
+      expect(await progress.getAttribute("aria-valuenow")).toBe(String(i + 1));
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      await panel.getByRole("button", { name: i === 4 ? "See results" : "Next question" }).click();
+      await panel.getByRole("button", { name: i === 4 ? "See results" : "Next Question" }).click();
     }
     await panel.getByText("4 of 5 correct").waitFor();
     expect(await panel.locator("details").count()).toBe(1);
     await panel.locator("summary").click();
     await panel.getByText("You chose", { exact: false }).waitFor();
     await panel.getByRole("button", { name: "Try Grade I again" }).click();
-    expect(await check.isDisabled()).toBe(true);
+    expect(await choose.isDisabled()).toBe(true);
     await radios.first().check();
     await panel.getByRole("button", { name: "Grade III", exact: true }).click();
     await panel.locator('[data-newea-grade="III"]').waitFor();
-    expect(await check.isDisabled()).toBe(true);
+    expect(await choose.isDisabled()).toBe(true);
     await page.getByRole("link", { name: "View Massachusetts exam details" }).click();
     await page.getByRole("link", { name: "Return to Grade III NEWEA practice" }).first().click();
     await panel.locator('[data-newea-grade="III"]').waitFor();
@@ -472,20 +483,29 @@ for (const width of [320, 1280]) it(`keeps free study distinct from course acces
     await section.waitFor();
     expect(await section.innerText()).toContain("Voluntary certification");
     expect(await page.locator("[data-us-purchase], #course-prices").count()).toBe(0);
-    const check = section.getByRole("button", { name: "Check answer" });
-    expect(await check.isDisabled()).toBe(true);
+    const focusedPrompt = section.locator('[data-testid="practice-question"]:focus');
+    expect(await section.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
     for (let i = 0; i < 3; i++) {
-      await section.getByRole("radio").first().check();
-      await check.click();
-      expect(await section.getByRole("status").innerText()).toMatch(/Correct\.|The answer is/);
-      await section.getByRole("button", { name: i === 2 ? "See results" : "Next question" }).click();
+      const first = section.getByRole("radio").first();
+      await first.focus();
+      await first.press("Space");
+      await section.getByRole("button", { name: "Confirm Answer" }).press("Enter");
+      const feedback = section.locator(".practice-explanation:focus");
+      await feedback.waitFor();
+      expect(await feedback.innerText()).toMatch(/Correct|Incorrect/);
+      expect(await section.locator(".practice-explanation-content").innerText()).not.toBe("");
+      expect(await section.locator(".qs-option[data-result=correct]").count()).toBe(1);
+      await section.getByRole("button", { name: i === 2 ? "See results" : "Next Question" }).click();
+      if (i < 2) await focusedPrompt.waitFor();
     }
+    await section.locator("[data-study-questions] h3:focus").waitFor();
     await section.getByRole("button", { name: "Try again" }).click();
+    await focusedPrompt.waitFor();
     await section.getByRole("radio").last().check();
     await page.getByRole("combobox", { name: "State", exact: true }).selectOption("MI");
     expect(await section.count()).toBe(0);
     expect(await page.locator('[data-study-guide="MI"]').innerText()).toContain("State exams pending");
-    expect(await page.getByRole("button", { name: "Check answer" }).isDisabled()).toBe(true);
+    expect(await page.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
     await page.getByRole("link", { name: "View Michigan exam details" }).click();
     await page.getByRole("link", { name: "Open guide and practice" }).click();
     await page.locator('[data-study-guide="MI"]').waitFor();

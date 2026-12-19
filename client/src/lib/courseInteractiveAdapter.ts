@@ -180,10 +180,12 @@ export function adaptCourseQuestionsToInteractiveDrills(
     // Preserve the source quiz's A/B/C labels and show the candidate only once.
     const label = (optionIndex: number) => String.fromCharCode(65 + optionIndex);
     const choices = item.options.map((option, optionIndex) => `${label(optionIndex)}. ${option}`).join("  |  ");
+    const decision = `Is option ${label(candidateIndex)} the correct answer?`;
     return {
       id: `course-rapid-${item.sourceIndex}`,
       mode: "rapid-swipe",
-      prompt: `${item.question}\n\n${choices}\n\nIs option ${label(candidateIndex)} the correct answer?`,
+      prompt: `${item.question}\n\n${choices}\n\n${decision}`,
+      source: { question: item.question, options: item.options, candidate: candidateIndex, decision },
       correctAnswer,
       explanation: `Correct option: ${label(item.correctIndex)}. ${item.options[item.correctIndex]}\n${item.explanation}`,
     };

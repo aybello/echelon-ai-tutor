@@ -10,7 +10,7 @@ afterEach(() => { expect(pageErrors.splice(0), "Unhandled browser page errors").
 beforeAll(async () => {
   workspaceCss = (await Promise.all([
     "components/StudyWorkspace.css", "components/PracticeWorkspace.css", "components/QuizPage.css",
-    "components/AITutor.css", "pages/Quick10.css",
+    "components/FocusedPractice.css", "components/AITutor.css", "pages/Quick10.css",
   ].map(path => readFile(`${process.cwd()}/client/src/${path}`, "utf8")))).join("\n");
   const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic",
     loader: { ".css": "empty" },
@@ -37,7 +37,7 @@ beforeAll(async () => {
         window.feedbackSaves=[];window.suggestionSaves=[];window.pulseSaves=[];
         const courses=[{courseKey:'class1-water',shortName:'Water',displayName:'Water'},{courseKey:'class2-water',shortName:'Water II',displayName:'Water II'}];
         export const trpc={auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:()=>({data:{email:'synthetic@example.test'}})}},featureRequests:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.suggestionSaves.push(input);if(window.failSuggestion)options.onError();else options.onSuccess({success:true})}})}},quick10:{courses:{useQuery:()=>({data:{courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses?'electrician-309a':'class1-water'}})},
-          start:{useMutation:()=>({mutateAsync:async input=>{window.starts.push(input);return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,attemptToken:'synthetic-receipt',questions:Array.from({length:input.questionCount},(_,i)=>({id:i+1,module:'Safety',isCalc:false,question:'Synthetic question '+(i+1),options:['Synthetic correct','Synthetic wrong']}))}}})},
+          start:{useMutation:()=>({mutateAsync:async input=>{window.starts.push(input);return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,attemptToken:'synthetic-receipt',questions:Array.from({length:input.questionCount},(_,i)=>({id:i+1,module:'Safety',difficulty:'medium',isCalc:false,question:'Synthetic question '+(i+1),options:['Synthetic correct','Synthetic wrong']}))}}})},
           answer:{useMutation:()=>({mutateAsync:async input=>{window.saves.push(input);if(window.holdAnswer)await new Promise(resolve=>{window.releaseAnswer=resolve});if(window.failFirstAnswer&&window.saves.length===1)throw Error('Synthetic offline');return {saved:!window.unsavedAnswer,correct:input.selectedIndex===0,correctIndex:0,explanation:'Synthetic saved explanation',steps:[{l:'Given',c:'Synthetic worked step'}],tip:'Synthetic saved tip'}}})}},
           feedback:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.feedbackSaves.push(input);if(window.failFeedback)options.onError();else options.onSuccess({success:true})}})}},
           productPulse:{submit:{useMutation:()=>({isPending:false,error:null,mutateAsync:async input=>{window.pulseSaves.push(input);return {success:true}}})}},
@@ -140,6 +140,38 @@ describe('Quick 10 synthetic browser interactions',()=>{
       await page.getByRole('link',{name:/Retry mistakes/}).click();
       expect(new URL(page.url()).pathname).toBe('/class2-water');
       expect(new URL(page.url()).searchParams.get('mode')).toBe('missed');
+    }finally{await page.close()}
+  },30000);
+  it('uses the shared layout on narrow screens and never reveals grades until the one-tap save returns',async()=>{
+    const page=await setup(320);
+    try{
+      await page.addStyleTag({content:'*,*::before,*::after{box-sizing:border-box}body{margin:0}'+workspaceCss});
+      await page.getByText('Synthetic question 1',{exact:true}).waitFor();
+      const heading=page.locator('.focused-practice .practice-position');
+      const progress=page.getByRole('progressbar');
+      expect(await heading.innerText()).toBe('Question 1 of 10');
+      expect(await page.locator('.practice-question-meta .practice-module').innerText()).toBe('Safety');
+      expect(await page.locator('.practice-level').getAttribute('data-level')).toBe('medium');
+      expect(await page.locator('.practice-choices .qs-option-letter').allTextContents()).toEqual(['A','B']);
+      expect(await progress.getAttribute('aria-valuenow')).toBe('0');
+      const bounds=await page.locator('.practice-session-stats, .quick10-header-actions, .practice-progress, .practice-exam-context').evaluateAll(els=>els.map(el=>el.getBoundingClientRect()));
+      expect(bounds).toHaveLength(4);
+      for(let i=1;i<bounds.length;i++) expect(bounds[i]!.top).toBeGreaterThanOrEqual(bounds[i-1]!.bottom);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      await page.evaluate(()=>{(window as any).holdAnswer=true});
+      await page.getByRole('button',{name:/Synthetic wrong/}).click();
+      await page.getByText('Checking your answer…',{exact:true}).waitFor();
+      expect(await page.locator('.qs-option[data-result], .practice-explanation').count()).toBe(0);
+      expect(await progress.getAttribute('aria-valuenow')).toBe('0');
+      await page.evaluate(()=>(window as any).releaseAnswer());
+      await page.getByText('Synthetic saved explanation',{exact:true}).waitFor();
+      expect(await page.locator('.qs-option[data-result="correct"] .qs-option-letter').innerText()).toBe('A');
+      expect(await page.locator('.qs-option[data-result="wrong"] .qs-option-letter').innerText()).toBe('B');
+      expect(await page.evaluate(()=>(window as any).saves.map((s:any)=>s.selectedIndex))).toEqual([1]);
+      expect(await progress.getAttribute('aria-valuenow')).toBe('1');
+      await page.getByRole('button',{name:'Next question'}).click();
+      await page.getByText('Synthetic question 2',{exact:true}).waitFor();
+      await expect.poll(()=>page.getByTestId('practice-question').evaluate(el=>el===document.activeElement)).toBe(true);
     }finally{await page.close()}
   },30000);
   it('retains the original answer and operation through a failed save in the shared workspace',async()=>{

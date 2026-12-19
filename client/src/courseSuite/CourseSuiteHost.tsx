@@ -4,14 +4,13 @@ import { CourseHeading, CourseTabs, type CourseStat } from '@/components/Machini
 import { CourseSuiteTutorProvider, type SuiteTutorSend } from './CourseSuiteTutor';
 import { FlashcardDeck, MatchGame, StudyNotes, type FlashcardProgress, type MatchProgress } from './StudyTools';
 
-export type AssessmentProps<A, P> = { authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true };
+export type AssessmentProps<A, P> = { authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true; notice?: ReactNode };
 /** Bind an existing assessment engine once, keeping its own attempt/progress contract. */
 export interface AssessmentDriver<A, P> {
   family: CourseSuiteDefinition['family'];
   check(authority: A, study: PreparedCourseStudy): void;
   Practice: ComponentType<AssessmentProps<A, P>>;
   Mock: ComponentType<AssessmentProps<A, P>>;
-  PracticeControls?: ComponentType<AssessmentProps<A, P>>;
 }
 export interface BoundCourseSuite<A, P> {
   course: CourseSuiteDefinition; owner: string; authority: A; study: PreparedCourseStudy; tutor: SuiteTutorSend; driver: AssessmentDriver<A, P>;
@@ -49,7 +48,7 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   /** Opens practice filtered to one section, from that section's notes. */
   onPracticeSection?: (area: string) => void;
 }) {
-  const { course, study, driver: { Practice, Mock, PracticeControls } } = binding;
+  const { course, study, driver: { Practice, Mock } } = binding;
   const { exam } = course;
   const tabs = courseSuiteTabs(course.locale);
   const selected = tabs.find(t => t.id === page);
@@ -62,7 +61,7 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   // Each navigable tool has both its session stats and its working view. Only
   // the selected element mounts; switching tabs cannot start or resume a mock.
   const views: Record<SuitePage, { stats: CourseStat[]; view: ReactNode }> = {
-    practice: { stats: [done, sections], view: <Practice {...assessment} /> },
+    practice: { stats: [done, sections], view: <Practice {...assessment} notice={notice} /> },
     mock: { stats: [{ value: exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }], view: <Mock {...assessment} /> },
     flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
     games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
@@ -72,10 +71,13 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   };
   const { stats, view } = views[selected.id];
   return <CourseSuiteTutorProvider key={JSON.stringify([course.key, course.version, binding.owner])} binding={binding}>
-    <CourseHeading eyebrow={`${course.displayName} · ${course.access.label}`} title={selected.title} stats={stats}>
-      <CourseTabs tabs={tabs} page={page} onChange={onPage} />
-      {page === 'practice' && PracticeControls && <PracticeControls {...assessment} />}
-    </CourseHeading>
-    <div className='practice-content machinist-body'>{notice}{view}</div>
+    <CourseTabs tabs={tabs} page={page} onChange={onPage} />
+    {page === 'practice' ? <>
+      <h1 className="sr-only">{selected.title}</h1>
+      {view}
+    </> : <>
+      <CourseHeading eyebrow={`${course.displayName} · ${course.access.label}`} title={selected.title} stats={stats} />
+      <div className="practice-content machinist-body">{notice}{view}</div>
+    </>}
   </CourseSuiteTutorProvider>;
 }

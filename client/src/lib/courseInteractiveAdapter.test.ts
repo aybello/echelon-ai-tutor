@@ -34,6 +34,12 @@ describe("adaptCourseQuestionsToInteractiveDrills", () => {
       expect(candidateIndex).toBeGreaterThanOrEqual(0);
       expect(candidateIndex).toBeLessThan(original.options.length);
       expect(item.correctAnswer).toBe(candidateIndex === original.correctIndex);
+      expect(item.source).toEqual({
+        question: original.question,
+        options: original.options,
+        candidate: candidateIndex,
+        decision: `Is option ${candidateLabel} the correct answer?`,
+      });
       expect(item.prompt).toBe(`${original.question}\n\n${original.options.map((option, optionIndex) => `${String.fromCharCode(65 + optionIndex)}. ${option}`).join("  |  ")}\n\nIs option ${candidateLabel} the correct answer?`);
       expect(item.explanation).toContain(original.options[original.correctIndex]);
       expect(item.explanation).toContain(original.explanation);

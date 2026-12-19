@@ -3,6 +3,7 @@ import { TRPCClientError } from '@trpc/client';
 import { useSignedSession, type Saved } from '@/courseSuite/useSignedSession';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { trpc } from '@/lib/trpc';
+import { PracticeHeader } from '@/components/PracticeQuiz';
 import { CourseShell } from '@/components/MachinistCoursePresentation';
 import { MACHINIST_FLASHCARDS } from '@/components/machinistFlashcardDeck';
 import { courseSuiteMetadataSchema, courseSuiteRegistry, MACHINIST_429A_SUITE as course } from '@shared/courseSuite';
@@ -116,7 +117,7 @@ function Desk(base: Base & { authority: SignedAuthority; suite?: Suite }) {
       {(['home', 'practice', 'mock'] as const).map((page, i) => <Button key={page} aria-pressed={saved.page === page} onClick={() => save({ page })}>{['Overview', 'Section practice', 'Timed mock'][i]}</Button>)}
     </nav>
     {warning && <p role='status'>{warning}</p>}
-    {saved.page === 'practice' ? <LegacyPractice book={book} s={saved} save={save} session={session} authority={base.authority} /> : saved.page === 'mock' ? <Mock session={session} authority={base.authority} course={course} /> : <section className={card}>
+    {saved.page === 'practice' ? <ReviewPractice book={book} s={saved} save={save} session={session} authority={base.authority} /> : saved.page === 'mock' ? <Mock session={session} authority={base.authority} course={course} /> : <section className={card}>
       <h2 className='text-xl font-semibold'>Review workspace</h2>
       <p>Study eight section lessons and work through 115 practice items. The four-hour mock uses a separate set of 135 items.</p>
       <p>{saved.seen.length} / 115 practice items answered. Progress is local to this browser tab when tab storage is available.</p>
@@ -124,15 +125,17 @@ function Desk(base: Base & { authority: SignedAuthority; suite?: Suite }) {
     </section>}
   </>;
 }
-function LegacyPractice({ book, s, save, session, authority }: { book: Catalog; s: Saved; save: (patch: Partial<Saved>) => void; session: SignedSession; authority: SignedAuthority }) {
+function ReviewPractice({ book, s, save, session, authority }: { book: Catalog; s: Saved; save: (patch: Partial<Saved>) => void; session: SignedSession; authority: SignedAuthority }) {
   const lesson = book.lessons.find(l => l.area === s.area)!;
   const list = book.practice.filter(q => q.area === lesson.area);
   const at = Math.max(0, list.findIndex(q => q.id === s.pid));
   const q = list[at]!;
   const seen = new Set(s.seen);
   const next = [...list.slice(at + 1), ...list.slice(0, at + 1)].find(item => !seen.has(item.id));
-  return <section className={card}>
-    <h2 className='text-xl font-semibold'>Section practice</h2>
+  return <section className="practice-screen learning-redesign focused-practice suite-practice">
+    <PracticeHeader headingAs="h2" position={at + 1} total={list.length}
+      answered={list.filter(item => seen.has(item.id)).length} subtitle="Administrator review · You can revise a graded answer." />
+    <div className="practice-content space-y-4">
     <label className='block'>Study section<select className={select} value={lesson.area} onChange={e => {
       const selected = book.lessons.find(l => l.area === e.target.value);
       if (selected) save({ area: selected.area, pid: book.practice.find(x => x.area === selected.area && !seen.has(x.id))?.id ?? '' });
@@ -145,8 +148,11 @@ function LegacyPractice({ book, s, save, session, authority }: { book: Catalog; 
     </details>
     <p>{list.filter(x => seen.has(x.id)).length} / {list.length} answered in section {lesson.area}; {seen.size} / 115 overall.</p>
     <Jump at={at} labels={list.map(x => `${x.topic} · ${seen.has(x.id) ? 'answered' : 'unanswered'}`)} go={i => save({ pid: list[i]!.id })} />
-    <PracticeItem key={q.id} b={session} authority={authority} q={q} />
-    <Button disabled={!next} onClick={() => next && save({ pid: next.id })}>Next unanswered in section</Button>
-    {!next && <p role='status'>Section complete. Choose another section or revisit an item.</p>}
+    <PracticeItem key={q.id} b={session} authority={authority} q={q} module={lesson.title}
+      onBack={at > 0 ? () => save({ pid: list[at - 1]!.id }) : undefined}
+      onNext={() => save({ pid: next?.id ?? list[0]!.id })}
+      nextLabel={next ? 'Next unanswered in section' : 'Start again'} />
+    {!next && <p role="status">Section complete. Choose another section or revisit an item.</p>}
+    </div>
   </section>;
 }

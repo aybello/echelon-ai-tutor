@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Link, useLocation, useSearch } from "wouter";
 import AITutor from "@/components/AITutor";
 import NextStepCard from "@/components/NextStepCard";
@@ -13,6 +13,7 @@ import { TutorPanelPlacement } from "@/components/TutorPanelPlacement";
 import "@/components/StudyWorkspace.css";
 import "@/components/PracticeWorkspace.css";
 import "@/components/QuizPage.css";
+import { PracticeActions, PracticeFeedback, PracticeHeader, PracticeQuestion } from "@/components/PracticeQuiz";
 import "./Quick10.css";
 import { useVerifiedPracticeSaveScope } from "@/components/PracticeSaveStatus";
 import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
@@ -25,7 +26,7 @@ import type { Question } from "@/lib/questionTypes";
 import { getCourseByKey } from "@shared/courseRegistry";
 
 type Phase = "loading" | "asking" | "checking" | "revealed" | "done" | "empty" | "error";
-type SessionQuestion = { id: number; module: string; topic?: string; isCalc: boolean; question: string; options: string[] };
+type SessionQuestion = { id: number; module: string; topic?: string; difficulty?: string | null; isCalc: boolean; question: string; options: string[] };
 type Session = { courseKey: string; courseName: string; locked: boolean; attemptToken: string; questions: SessionQuestion[]; activityTracking?: AssessmentActivityCapability | { tracking: false } };
 type Reveal = { correct: boolean; correctIndex: number; picked: number; explanation: string; steps?: { l: string; c: string }[]; tip?: string };
 export type PendingQuick10Answer = {
@@ -72,6 +73,7 @@ export default function Quick10() {
   const generation = useRef(0);
   const busy = useRef(false);
   const nextButton = useRef<HTMLButtonElement>(null);
+  const questionRef = useRef<HTMLParagraphElement>(null);
   const startedKey = useRef("");
   const { observe, retry, saveError } = useAssessmentActivity(session?.activityTracking?.tracking ? session.activityTracking : null, actorKey);
   const course = session ? getCourseByKey(session.courseKey) : undefined;
@@ -106,6 +108,10 @@ export default function Quick10() {
     return () => { generation.current++; startedKey.current = ""; };
   }, [begin, requestedCourse, sessionLength, round, actorKey]);
   useEffect(() => { if (phase === "revealed") nextButton.current?.focus(); }, [phase]);
+  useEffect(() => {
+    // A keyboard user should land back on the prompt when the Next button disappears.
+    if (index > 0) questionRef.current?.focus();
+  }, [index]);
 
   const current = session?.questions[index];
   // Include the request scope so a course/actor transition hides the old panel
@@ -211,41 +217,40 @@ export default function Quick10() {
   const courseList = courses.data?.courses ?? [];
   // SiteNav resolves course tabs from registered study paths, not /quick-10.
   const navigationCourse = course ?? getCourseByKey(requestedCourse ?? courses.data?.currentCourseKey ?? "");
+  const courseControls = (
+    <div className="quick10-header-actions">
+      <Link href="/dashboard">← Dashboard</Link>
+      {courseList.length > 1 && (
+        <label className="quick10-course-select">
+          <span className="sr-only">Course</span>
+          <select className="quick10-course-input"
+            value={session?.courseKey ?? requestedCourse ?? courses.data?.currentCourseKey ?? ""}
+            onChange={event => navigate(quick10Href(event.target.value, search, sessionLength === 1 ? 1 : undefined))}>
+            {courseList.map(c => <option key={c.courseKey} value={c.courseKey}>{c.shortName}</option>)}
+          </select>
+        </label>
+      )}
+    </div>
+  );
   return (
-    <div className={`practice-page practice-screen learning-redesign quick10-page${tutorOpen ? " has-tutor" : ""}`}>
+    <div className={`practice-page practice-screen focused-practice learning-redesign quick10-page${tutorOpen ? " has-tutor" : ""}`}>
       <SiteNav currentPath={navigationCourse?.quizPath ?? "/quick-10"} variant="learning" />
       <main className="practice-screen-main">
-        <header className="practice-header" aria-label="Practice session">
-          <div className="practice-header-inner">
-            <div className="practice-title-row">
-              <div>
-                <span className="workspace-eyebrow">Course practice</span>
-                <h1>Quick 10</h1>
-                {session && <p>{session.courseName}</p>}
-              </div>
-              <div className="quick10-header-actions">
-                <Link href="/dashboard" className="text-sm font-medium text-primary hover:underline">← Dashboard</Link>
-                {courseList.length > 1 && (
-                  <label className="quick10-course-select">
-                    <span className="text-muted-foreground">Course</span>
-                    <select className="quick10-course-input"
-                      value={session?.courseKey ?? requestedCourse ?? courses.data?.currentCourseKey ?? ""}
-                      onChange={event => navigate(quick10Href(event.target.value, search, sessionLength === 1 ? 1 : undefined))}>
-                      {courseList.map(c => <option key={c.courseKey} value={c.courseKey}>{c.shortName}</option>)}
-                    </select>
-                  </label>
-                )}
-              </div>
+        {session && phase !== "done" ? (
+          <PracticeHeader position={index + 1} total={total} answered={results.length} correctCount={score}
+            options={courseControls}
+            subtitle={`Quick 10 · ${session.courseName} · Answers are checked immediately.`}>
+            {session.locked && <div className="practice-preview-banner"><p>You're trying the free preview questions.</p></div>}
+          </PracticeHeader>
+        ) : (
+          <header className="practice-header">
+            <div className="practice-header-inner">
+              <h1 className="practice-position">Quick 10</h1>
+              {courseControls}
+              {session && <p className="practice-exam-context">{session.courseName}</p>}
             </div>
-            {session && <>
-              <div className="practice-session-stats"><span><strong>{Math.min(index + 1, total)} / {total}</strong> questions</span><span><strong>{score}</strong> correct</span></div>
-              <div role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={results.length} aria-label="Progress" className="practice-progress">
-                <span style={{ width: `${(results.length / total) * 100}%` }} />
-              </div>
-            </>}
-            {session?.locked && phase !== "done" && <div className="practice-preview-banner"><p>You're trying the free preview questions.</p></div>}
-          </div>
-        </header>
+          </header>
+        )}
         <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
         {saveError && <p role="status" className="mt-2 text-sm">Activity observations not saved; your answer score is separate. <button type="button" onClick={() => void retry()} className="underline">Retry activity save</button></p>}
         {phase === "loading" && <p role="status" className="mt-8 text-muted-foreground">Getting your questions…</p>}
@@ -261,40 +266,44 @@ export default function Quick10() {
         {session && current && (phase === "asking" || phase === "checking" || phase === "revealed") && (
           <section aria-label={`Question ${index + 1} of ${total}`} className="quick10-question">
             <div className="qs-question-card">
-            <div className="qs-badges-row quick10-badges"><span>Question {index + 1} of {total}</span><span>{current.module}</span></div>
-            <h2 data-testid="practice-question" data-question-id={current.id}>{current.question}</h2>
-            <div className="mt-4 grid gap-3" role="group" aria-label="Answer choices">
-              {current.options.map((option, i) => {
-                const isPicked = reveal ? reveal.picked === i : pendingAnswer?.selectedIndex === i;
-                const isRight = reveal ? reveal.correctIndex === i : false;
-                const state = !reveal ? isPicked ? "is-selected" : ""
-                  : isRight ? "is-correct" : isPicked ? "is-incorrect" : "is-muted";
-                return <button key={i} type="button" disabled={phase !== "asking" || pendingAnswer !== null} onClick={() => void choose(i)}
-                  aria-pressed={isPicked}
-                  className={`qs-option ${state}`}>
-                  <span className="qs-option-letter" aria-hidden="true">{LETTERS[i]}</span>
-                  <span className="flex-1">{option}</span>
-                  {reveal && isRight && <CheckCircle2 size={20} className="mt-0.5 shrink-0" aria-label="Correct answer" />}
-                  {reveal && isPicked && !isRight && <XCircle size={20} className="mt-0.5 shrink-0 text-destructive" aria-label="Your answer" />}
-                </button>;
-              })}
+              <PracticeQuestion
+                questionRef={questionRef}
+                id={current.id}
+                module={current.module}
+                difficulty={current.difficulty ?? undefined}
+                isCalculation={current.isCalc}
+                question={current.question}
+                options={current.options}
+                selected={reveal?.picked ?? pendingAnswer?.selectedIndex ?? null}
+                answerKey={reveal?.correctIndex}
+                disabled={phase !== "asking" || pendingAnswer !== null}
+                onSelect={i => void choose(i)}
+              />
+              {phase === "checking" && <p role="status" className="mt-4 text-sm text-muted-foreground">Checking your answer…</p>}
+              {message && phase === "asking" && <p role="alert" className="mt-4 text-sm text-destructive">{message}</p>}
+              {pendingAnswer && phase === "asking" && <button type="button" onClick={() => void choose(pendingAnswer.selectedIndex)} className="mt-3 min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">Retry original answer {LETTERS[pendingAnswer.selectedIndex]}</button>}
+              <div aria-live="polite">
+                {phase === "revealed" && reveal && (
+                  <PracticeFeedback selected={reveal.picked} answerKey={reveal.correctIndex}
+                    answer={current.options[reveal.correctIndex]!} explanation={reveal.explanation}>
+                    {reveal.steps && reveal.steps.length > 0 && <StepSolution steps={reveal.steps} tip={reveal.tip} />}
+                    {reveal.tip && !reveal.steps?.length && <p className="mt-3 text-sm text-muted-foreground">Tip: {reveal.tip}</p>}
+                  </PracticeFeedback>
+                )}
+              </div>
+              <div className="practice-study-tools">
+                <button type="button" aria-expanded={tutorOpen}
+                  aria-controls={tutorOpen ? "quick10-tutor" : undefined}
+                  onClick={() => setTutorContext(tutorContextKey)}>
+                  <Sparkles size={16} aria-hidden="true" /> Ask AI Tutor
+                </button>
+              </div>
+              {phase === "revealed" && reveal && (
+                <PracticeActions selected={reveal.picked} confirmed nextButtonRef={nextButton}
+                  onNext={next} nextLabel={index + 1 >= total ? "See my result" : "Next question"}
+                  accent="var(--blue)" />
+              )}
             </div>
-            <div className="practice-resource-actions quick10-tutor-actions">
-              <button type="button" className="quick10-tutor-trigger" aria-expanded={tutorOpen}
-                aria-controls={tutorOpen ? "quick10-tutor" : undefined}
-                onClick={() => setTutorContext(tutorContextKey)}>Ask AI Tutor</button>
-            </div>
-            {phase === "checking" && <p role="status" className="mt-4 text-sm text-muted-foreground">Checking your answer…</p>}
-            {message && phase === "asking" && <p role="alert" className="mt-4 text-sm text-destructive">{message}</p>}
-            {pendingAnswer && phase === "asking" && <button type="button" onClick={() => void choose(pendingAnswer.selectedIndex)} className="mt-3 min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">Retry original answer {LETTERS[pendingAnswer.selectedIndex]}</button>}
-            </div>
-            {phase === "revealed" && reveal && <div className="practice-explanation" role="status" aria-live="polite">
-              <p className="practice-result-label font-bold">{reveal.correct ? "Correct." : `Not quite. The answer is ${LETTERS[reveal.correctIndex]}.`}</p>
-              <p className="practice-explanation-content">{reveal.explanation}</p>
-              {reveal.steps && reveal.steps.length > 0 && <StepSolution steps={reveal.steps} tip={reveal.tip} />}
-              {reveal.tip && !reveal.steps?.length && <p className="mt-3 text-sm text-muted-foreground">Tip: {reveal.tip}</p>}
-              <button ref={nextButton} type="button" onClick={next} className="quick10-primary mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg px-5 text-base font-semibold sm:w-auto">{index + 1 >= total ? "See my result" : "Next question"} <ArrowRight size={18} aria-hidden="true" /></button>
-            </div>}
           </section>
         )}
         {phase === "done" && session && <section aria-label="Your result" className="quick10-state-card">

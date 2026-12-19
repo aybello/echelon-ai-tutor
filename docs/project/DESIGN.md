@@ -23,6 +23,14 @@ Use the existing CSS variables and scoped styles. The values below describe the 
 - The shared control and card radii are 10px and 14px. Keep focus visible around the entire control. Leave space between a label and its input so the focus ring clears the text. Connect labels and errors programmatically.
 - Use [site language helpers](../../client/src/lib/siteLanguage.tsx) for paired English and French UI. Check longer French labels, mobile wrapping and the distinction between interface language and actual course or narration language.
 
+## One practice quiz across exams
+
+Use [QuizShell](../../client/src/components/QuizShell.tsx) for course banks. For signed courses, Quick 10 and short guide sets, reuse the [practice header, question, feedback and actions](../../client/src/components/PracticeQuiz.tsx). Keep course navigation outside the score and filter grid. Check long module names, the expanded filter and the first graded answer at phone widths.
+
+Preserve each mode’s grading rules. The course owns access, answer verification and saved progress. Keep a displayed letter tied to its original option when shuffling. Show feedback only after grading. Quick 10 checks a tap immediately and timed mock exams withhold feedback until submission.
+
+Use [course navigation](../../client/src/lib/courseNavigation.ts) for game links. Preserve the learner’s course, state or province on return. Only offer games with a supported route and suitable content. Check touch and keyboard play, restarts and the empty state.
+
 ## Equipment is part of the teaching
 
 When motion explains the equipment, prefer a working, controllable model. When a static section, chart or labelled diagram communicates the idea more clearly, use it. Choose visuals for the misconception or process they explain.

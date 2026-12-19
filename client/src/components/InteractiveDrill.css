@@ -120,6 +120,52 @@
   overflow-wrap: anywhere;
 }
 
+/* Bank-derived swipes ask about one proposed choice. Blue indicates the
+   proposal, never whether it is right. The No/Yes controls grade the swipe. */
+.interactive-drill .interactive-drill__source-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.interactive-drill .interactive-drill__source-options li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: #f7faff;
+  color: #152d49;
+  border: 1px solid var(--echelon-line, #d9e3ef);
+  border-radius: 10px;
+  font: 500 16px/1.35 "Source Sans 3", sans-serif;
+  overflow-wrap: anywhere;
+}
+.interactive-drill__source-options li > span {
+  display: grid;
+  place-items: center;
+  min-height: 26px;
+  border-radius: 7px;
+  background: #e6edf7;
+  color: #344f70;
+  font-weight: 700;
+}
+.interactive-drill .interactive-drill__source-options li[data-candidate] {
+  background: #eaf2ff;
+  border-color: var(--echelon-blue, #1757b8);
+}
+.interactive-drill__source-options li[data-candidate] > span {
+  background: var(--echelon-blue, #1757b8);
+  color: white;
+}
+.interactive-drill .interactive-drill__decision {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
 .interactive-drill__instruction {
   margin: 0 0 18px;
   color: #40576a;
@@ -610,7 +656,8 @@
 .interactive-drill .interactive-drill__nav button[data-mode="before-after"]::before { content: "\21C5" / ""; }
 .interactive-drill .interactive-drill__nav button[data-mode].is-active,
 .course-interactive .interactive-drill__nav button[data-mode].is-active { border-color: var(--m); background: var(--m); color: #fff; }
-.interactive-drill .interactive-drill__nav button[data-mode].is-active::before { color: #fff; }
+.interactive-drill .interactive-drill__nav button[data-mode].is-active::before,
+.interactive-drill .interactive-drill__nav button[data-mode].is-active small { color: #fff; }
 .interactive-drill .interactive-drill__nav button[data-mode]:not(.is-active):hover { background: var(--m-soft); }
 
 /* The timer bar lies over the card's top edge, so the round takes no extra height. */
