@@ -1,267 +1,161 @@
 /**
- * Echelon Job Board — Canadian Municipal Careers Page Scraper
- *
- * Scrapes the careers/job-postings pages of municipalities across Canada
- * that post water/wastewater operator jobs on their own sites (or ATS platforms)
- * rather than submitting to Job Bank Canada.
- *
- * Ontario (11 sources):
- *   1. City of Cambridge         — own site (HTML table)
- *   2. City of Guelph            — iCIMS ATS
- *   3. City of Barrie            — own site
- *   4. OCWA                      — gojobs.gov.on.ca (OPS job board)
- *   5. Region of Waterloo        — custom ATS (careers.regionofwaterloo.ca)
- *   6. Region of Peel            — own site
- *   7. York Region               — own site
- *   8. City of Ottawa            — official SuccessFactors careers search
- *   9. City of Hamilton          — own site
- *  10. Durham Region             — own site
- *  11. City of Brantford         — own site
- *
- * British Columbia (2 sources):
- *  12. Metro Vancouver           — own site
- *  13. City of Surrey            — own site (blocks bots — graceful skip)
- *
- * Alberta (3 sources):
- *  14. City of Calgary           — own site (PeopleSoft ATS)
- *  15. City of Edmonton          — own site
- *  16. EPCOR                     — own site
- *
- * Saskatchewan (2 sources):
- *  17. City of Saskatoon         — own site
- *  18. City of Regina            — own site
- *
- * Manitoba (2 sources):
- *  19. City of Winnipeg          — own site
- *  20. Manitoba Civil Service    — official government job-search table
- *
- * Strategy: fetch HTML, extract job titles from known job-listing containers,
- * filter by water keywords. Each source has its own parser.
- * All errors are caught and logged; a failed source never blocks others.
+ * Current public Canadian employer listings. A successful empty result requires
+ * evidence of a real list. A redirect, login shell or changed layout is a
+ * failed source. Every candidate still needs independent detail verification.
  */
+import { decodeHtmlEntities, detectJobType } from "./jobUtils.mjs";
+import { municipalRss, waterRole, epcorJobs, brantfordJobs, hamiltonJobs } from "./jobRegionalBoards.mjs";
+import { parseJobDates, sourceDate } from "./jobVerification.mjs";
 
-import { decodeHtmlEntities } from "./jobUtils.mjs";
-import { sourceDate } from "./jobVerification.mjs";
-
-const WATER_KEYWORDS = [
-  "water operator",
-  "wastewater operator",
-  "waste water operator",
-  "water treatment operator",
-  "distribution operator",
-  "water works operator",
-  "waterworks operator",
-  "water & wastewater",
-  "water and wastewater",
-  "water superintendent",
-  "water supervisor",
-  "water technician",
-  "water quality",
-  "water infrastructure",
-  "water network",
-  "water main",
-  "wtp operator",
-  "wwtp operator",
-  "pumping station operator",
-  "utilities operator",
-  "water trainee",
-  "wastewater trainee",
-];
-
-// Broader fallback keywords for pages where we already know all listings are jobs
-const BROAD_WATER_KEYWORDS = [
-  "water",
-  "wastewater",
-  "waste water",
-  "waterworks",
-  "treatment plant",
-  "water treatment",
-  "pumping station",
-];
-
-function isWaterJob(title = "", broad = false) {
-  const t = title.toLowerCase();
-  const keywords = broad ? BROAD_WATER_KEYWORDS : WATER_KEYWORDS;
-  return keywords.some(kw => t.includes(kw));
-}
-
-async function fetchHtml(url, options = {}) {
+async function fetchSource(url, options = {}, searchBody) {
+  const timeout = AbortSignal.timeout(options.timeoutMs ?? 15000);
   const res = await fetch(url, {
+    ...(searchBody ? { method: "POST", body: JSON.stringify(searchBody), redirect: "error" } : {}),
     headers: {
-      "User-Agent":
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      ...(searchBody ? { "Content-Type": "application/json" } : {}),
+      "User-Agent": "EchelonInstitute-JobBoard/1.0 (+https://echeloninstitute.ca)",
+      Accept: "text/html,application/rss+xml,application/xml,application/json,*/*;q=0.8",
       "Accept-Language": "en-CA,en;q=0.9",
       "Cache-Control": "no-cache",
     },
-    signal: options.signal ?? AbortSignal.timeout(options.timeoutMs ?? 15000),
+    signal: options.signal ? AbortSignal.any([options.signal, timeout]) : timeout,
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
-  return res.text();
+  const body = await res.text();
+  if (!body.trim() || /<title[^>]*>\s*(?:page not found|404\b|an error has occurred|just a moment|access denied|sign in\b)/i.test(body) ||
+      /(?:checking your browser|verify you are human|cf-chl-|cf-browser-verification)/i.test(body) ||
+      /[?&](?:cmd=login|errorPg=ckreq)\b/i.test(res.url ?? "")) throw new Error("Source listing unavailable");
+  return body;
 }
 
-/**
- * Generic extractor: find all <a> tags whose text matches water keywords.
- * Excludes navigation/footer links by requiring href to contain job-related path segments.
- */
-function extractJobLinks(
-  html,
-  baseUrl,
-  company,
-  location,
-  jobPathPatterns = []
-) {
+async function icims(host, company, location, options) {
+  const origin = "https://" + host;
+  const html = await fetchSource(origin + "/jobs/search", options);
+  const links = [...html.matchAll(/<a\b[^>]*href="([^"]*\/jobs\/\d+\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+  if (!links.length) throw new Error("iCIMS listings unavailable");
   const jobs = [];
-  const seen = new Set();
-
-  // Match all anchor tags
-  const linkRe = /<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
-  let m;
-  while ((m = linkRe.exec(html)) !== null) {
-    const href = m[1].trim();
-    // Strip HTML tags from link text
-    const title = m[2]
-      .replace(/<[^>]+>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    if (!title || title.length < 5 || title.length > 200) continue;
-    if (!isWaterJob(title)) continue;
-
-    // If jobPathPatterns provided, only accept hrefs matching at least one pattern
-    if (
-      jobPathPatterns.length > 0 &&
-      !jobPathPatterns.some(p => href.includes(p))
-    )
-      continue;
-
-    const url = href.startsWith("http") ? href : `${baseUrl}${href}`;
-    if (seen.has(url)) continue;
-    seen.add(url);
-
-    jobs.push({ title, company, location, province: "ON", sourceUrl: url });
+  for (const link of links) {
+    const title = listingText(link[2]);
+    const url = new URL(decodeHtmlEntities(link[1]), origin);
+    if (url.origin === origin && waterRole(title)) jobs.push({ title, company, location, province: "ON", sourceUrl: url.href });
   }
+  return jobs;
+}
+
+async function peopleSoft(search, company, location, province, options) {
+  const html = await fetchSource(search, options);
+  const jobs = [];
+  let found = false;
+  for (const link of html.matchAll(/<a\b[^>]*href="([^"]*JobOpeningId=[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const url = new URL(decodeHtmlEntities(link[1]), search);
+    if (url.origin !== new URL(search).origin || !/^\d+$/.test(url.searchParams.get("JobOpeningId") ?? "")) continue;
+    found = true;
+    const title = listingText(link[2]);
+    if (waterRole(title)) jobs.push({ title, company, location, province, sourceUrl: url.href });
+  }
+  if (!found) throw new Error("PeopleSoft openings unavailable");
   return jobs;
 }
 
 // ─── Per-municipality scrapers ────────────────────────────────────────────
 
 async function scrapeCambridge(options = {}) {
-  const html = await fetchHtml("https://www.cambridge.ca/mayor-city-council-government/careers-volunteering/current-opportunities/", options);
-  return extractJobLinks(
-    html,
-    "https://www.cambridge.ca",
-    "City of Cambridge",
-    "Cambridge, ON",
-    ["/careers", "/current-opportunities", "/job", "/employment"]
-  );
+  const html = await fetchSource("https://www.cambridge.ca/mayor-city-council-government/careers/current-opportunities/", options);
+  const jobs = [];
+  let found = false;
+  for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const link = row[1].match(/<a\b[^>]*href="(https:\/\/career17\.sapsf\.com\/sfcareer\/jobreqcareer\?jobId=\d+&(?:amp;)?company=corporcamb)"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!link) continue;
+    found = true;
+    const title = listingText(link[2]);
+    if (!waterRole(title)) continue;
+    const dates = [...row[1].matchAll(/>\s*(\d{2})\/(\d{2})\/(\d{4})\s*</g)].map(m => m[3] + "-" + m[1] + "-" + m[2]);
+    const closingAt = dates.length === 2 && parseJobDates("Closing: " + dates[1]).closingAt;
+    if (!closingAt) throw new Error("Cambridge vacancy deadlines unavailable");
+    jobs.push({ title, company: "City of Cambridge", location: "Cambridge, ON", province: "ON",
+      sourceUrl: decodeHtmlEntities(link[1]), postedAt: sourceDate(dates[0]), closingAt });
+  }
+  if (!found) throw new Error("Cambridge vacancy table unavailable");
+  return jobs;
 }
 
 async function scrapeGuelph(options = {}) {
-  // iCIMS ATS — search for water keyword
-  const html = await fetchHtml("https://careers-guelph.icims.com/jobs/search?ss=1&searchKeyword=water&mobile=false&width=1903&height=500&bga=true&needsRedirect=false", options);
+  return icims("careers-guelph.icims.com", "City of Guelph", "Guelph, ON", options);
+}
+
+async function scrapeBarrie(options = {}) {
+  const html = await fetchSource("https://careers.barrie.ca/search/", options);
+  // The Astro search embeds the actual collection as typed [tag, value] pairs.
+  const lists = [...html.matchAll(/<astro-island\b[^>]*\bprops="([^"]+)"/gi)]
+    .map(match => JSON.parse(decodeHtmlEntities(match[1])).jobs)
+    .filter(Boolean);
+  if (lists.length !== 1 || !Array.isArray(lists[0][1])) throw new Error("Barrie search unavailable");
   const jobs = [];
-  // iCIMS job titles are in <h3 class="iCIMS_JobTitle"> or similar
-  const titleRe = /<a[^>]+href="(\/jobs\/\d+\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
-  let m;
-  while ((m = titleRe.exec(html)) !== null) {
-    const title = m[2]
-      .replace(/<[^>]+>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-    if (!isWaterJob(title)) continue;
-    jobs.push({
-      title,
-      company: "City of Guelph",
-      location: "Guelph, ON",
-      province: "ON",
-      sourceUrl: `https://careers-guelph.icims.com${m[1]}`,
-    });
+  for (const [, item] of lists[0][1]) {
+    const context = item.context?.[1];
+    const title = context?.title?.[1];
+    const path = context?.jobPath?.[1], code = context?.jobCode?.[1];
+    if (!title || context.company?.[1] !== "City of Barrie" || !/^\/[\w-]+-CA-\d+-en$/.test(path ?? "") ||
+        !path.endsWith("-" + code) || path !== item.path?.[1]) throw new Error("Unexpected Barrie vacancy");
+    if (!waterRole(title)) continue;
+    jobs.push({ title, company: "City of Barrie", location: "Barrie, ON", province: "ON",
+      jobType: context.jobType?.[1] === "Co-op or Student" ? "contract" : detectJobType(context.jobType?.[1]),
+      sourceUrl: "https://careers.barrie.ca/careers" + path + "/", postedAt: sourceDate(context.postingDate?.[1]) });
   }
   return jobs;
 }
 
-async function scrapeBarrie(options = {}) {
-  const html = await fetchHtml("https://www.barrie.ca/government-news/employment-opportunities", options);
-  // Barrie job links are under /government-news/employment-opportunities/
-  return extractJobLinks(
-    html,
-    "https://www.barrie.ca",
-    "City of Barrie",
-    "Barrie, ON",
-    [
-      "/employment-opportunities/",
-      "/job-posting",
-      "/careers/",
-      "employment-opportunities/",
-    ]
-  );
-}
-
 async function scrapeOCWA(options = {}) {
-  const jobs = [];
-  try {
-    // OCWA posts on OPS job board
-    const html = await fetchHtml("https://www.gojobs.gov.on.ca/Jobs.aspx?SearchText=water+operator&OrganizationID=&JobID=&JobTypeID=&SalaryID=&CityID=&RegionID=&LanguageID=1", options);
-    const linkRe =
-      /<a[^>]+href="([^"]*JobDetails\.aspx[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi;
-    let m;
-    while ((m = linkRe.exec(html)) !== null) {
-      const title = m[2]
-        .replace(/<[^>]+>/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      if (!isWaterJob(title)) continue;
-      const href = m[1];
-      const url = href.startsWith("http")
-        ? href
-        : `https://www.gojobs.gov.on.ca${href}`;
-      jobs.push({
-        title,
-        company: "Ontario Clean Water Agency (OCWA)",
-        location: "Ontario",
-        province: "ON",
-        sourceUrl: url,
-      });
+  // OCWA's old OPS URL redirects to the unfiltered search form. The current
+  // OCWA career page links to its public Workday search, a read-only POST.
+  const request = regionalRequestOptions(options, 10000);
+  const jobs = [], seen = new Set();
+  const limit = 20;
+  let total;
+  for (let offset = 0; offset < 100; offset += limit) {
+    const response = await fetchSource("https://ocwa.wd10.myworkdayjobs.com/wday/cxs/ocwa/External/jobs",
+      request, { appliedFacets: {}, limit, offset, searchText: "" });
+    const data = JSON.parse(response);
+    if (!offset) total = data.total;
+    if (!Number.isInteger(total) || total < 0 || total > 100 || !Array.isArray(data.jobPostings) ||
+        data.jobPostings.length !== Math.min(limit, total - offset)) throw new Error("OCWA search incomplete");
+    for (const row of data.jobPostings) {
+      const id = row.externalPath?.match(/^\/job\/[\w%-]+\/[\w%-]+_(JR\d+)(?:-\d+)?$/)?.[1];
+      if (!id || !row.title || !row.locationsText || !row.bulletFields?.includes(id) || seen.has(id)) throw new Error("Unexpected OCWA record");
+      seen.add(id);
+      if (!waterRole(row.title) && !/\b(?:W & WW|maintenance foreperson)\b/i.test(row.title)) continue;
+      jobs.push({ title: row.title, company: "Ontario Clean Water Agency", location: row.locationsText,
+        province: "ON", sourceUrl: "https://ocwa.wd10.myworkdayjobs.com/en-US/External" + row.externalPath });
     }
-  } catch (error) {
-    throw error; // blocked is a failed source, not successful empty inventory
+    if (seen.size === total) break;
   }
   return jobs;
 }
 
 async function scrapeWaterloo(options = {}) {
-  const html = await fetchHtml("https://careers.regionofwaterloo.ca/RoW/", options);
-  return extractJobLinks(
-    html,
-    "https://careers.regionofwaterloo.ca",
-    "Region of Waterloo",
-    "Waterloo Region, ON",
-    ["/RoW/", "/jobs/", "/posting/", "/position/"]
-  );
+  const xml = await fetchSource("https://careers.regionofwaterloo.ca/services/rss/job/?locale=en_US&keywords=(water)", options);
+  return municipalRss(xml, "careers.regionofwaterloo.ca");
 }
 
 async function scrapePeel(options = {}) {
-  const html = await fetchHtml("https://www.peelregion.ca/careers/", { ...options, timeoutMs: 25000 });
-  // Peel job links are under /careers/ subdirectory
-  return extractJobLinks(
-    html,
-    "https://www.peelregion.ca",
-    "Region of Peel",
-    "Peel Region, ON",
-    ["/careers/", "/job/", "/posting/", "/position/", "/employment/"]
-  );
+  return icims("careers-peelregion.icims.com", "Region of Peel", "Peel Region, ON", options);
 }
 
 async function scrapeYorkRegion(options = {}) {
-  const html = await fetchHtml("https://www.york.ca/careers", options);
-  return extractJobLinks(
-    html,
-    "https://www.york.ca",
-    "York Region",
-    "York Region, ON",
-    ["/careers/", "/job/", "/posting/", "/position/", "/employment/"]
-  );
+  const origin = "https://york.hua.hrsmart.com";
+  const table = regionalTable(await fetchSource(origin + "/hr/ats/JobSearch/viewAll", options), "jobSearchResultsGrid_table");
+  const jobs = [];
+  for (const row of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...row[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m => listingText(m[1]));
+    if (!cells.length) continue;
+    const [id, title, type, division, address, , posted] = cells;
+    if (!/^\d+$/.test(id) || cells.length !== 8 || !row[1].includes('href="/hr/ats/Posting/view/' + id + '"')) throw new Error("Unrecognized York vacancy row");
+    if (!waterRole(title) && !waterRole(division)) continue;
+    const city = address.match(/,\s*([^,]+), ON, CA\b/)?.[1];
+    jobs.push({ title, company: "York Region", location: city ? city + ", ON" : "York Region, ON", province: "ON",
+      jobType: detectJobType(type), sourceUrl: origin + "/hr/ats/Posting/view/" + id, postedAt: sourceDate(posted) });
+  }
+  return jobs;
 }
 
 // These current public listings were checked on 2026-10-17. A missing table
@@ -276,9 +170,9 @@ function regionalTable(html, id) {
   return table[1];
 }
 
-function regionalRequestOptions(options) {
+function regionalRequestOptions(options, ms = 8000) {
   // A caller signal must not disable the source-local bound, nor vice versa.
-  const local = AbortSignal.timeout(8000);
+  const local = AbortSignal.timeout(ms);
   return { ...options, signal: options.signal ? AbortSignal.any([options.signal, local]) : local };
 }
 
@@ -286,14 +180,14 @@ const listingText = html => decodeHtmlEntities(html.replace(/<[^>]+>/g, " ")).re
 
 async function scrapeOttawa(options = {}) {
   const origin = "https://jobs-emplois.ottawa.ca";
-  const html = await fetchHtml(`${origin}/city-jobs/search/?q=water&sortColumn=referencedate&sortDirection=desc`, regionalRequestOptions(options));
+  const html = await fetchSource(`${origin}/city-jobs/search/?q=water&sortColumn=referencedate&sortDirection=desc`, regionalRequestOptions(options));
   const table = regionalTable(html, "searchresults");
   const jobs = [], seen = new Set();
   for (const link of table.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a\s*>/gi)) {
     const title = listingText(link[2]);
     // Ottawa's official water search includes a current water-purification role
     // called Process Operator. Do not broaden other municipalities' filters.
-    if (title.length < 5 || title.length > 200 || (!isWaterJob(title, true) && !/^process operator(?:\b|\/)/i.test(title))) continue;
+    if (title.length < 5 || title.length > 200 || (!waterRole(title) && !/^process operator(?:\b|\/)/i.test(title))) continue;
     let url;
     try { url = new URL(decodeHtmlEntities(link[1]), origin); } catch { continue; }
     // Unknown ATS parameters/fragments must not disappear before verification.
@@ -306,150 +200,87 @@ async function scrapeOttawa(options = {}) {
 }
 
 async function scrapeHamilton(options = {}) {
-  const html = await fetchHtml("https://www.hamilton.ca/city-council/jobs-city", options);
-  return extractJobLinks(
-    html,
-    "https://www.hamilton.ca",
-    "City of Hamilton",
-    "Hamilton, ON",
-    [
-      "/jobs/",
-      "/posting/",
-      "/position/",
-      "/employment/",
-      "/careers/",
-      "/city-council/jobs-city/",
-    ]
-  );
+  return hamiltonJobs(await fetchSource("https://cityofhamilton.bamboohr.com/careers/list", options));
 }
 
 async function scrapeDurham(options = {}) {
-  const html = await fetchHtml("https://www.durham.ca/en/regional-government/careers-and-volunteering.aspx", options);
-  return extractJobLinks(
-    html,
-    "https://www.durham.ca",
-    "Durham Region",
-    "Durham Region, ON",
-    ["/careers", "/job", "/posting", "/employment", "/volunteering"]
-  );
+  return peopleSoft("https://recruitregion.durham.ca/psc/recruit_rmd/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB&Action=U&FOCUS=Applicant&SiteId=3",
+    "Durham Region", "Durham Region, ON", "ON", options);
 }
 
 async function scrapeBrantford(options = {}) {
-  const html = await fetchHtml("https://www.brantford.ca/your-government/careers/", options);
-  return extractJobLinks(
-    html,
-    "https://www.brantford.ca",
-    "City of Brantford",
-    "Brantford, ON",
-    ["/careers/", "/job/", "/posting/", "/position/", "/employment/"]
-  );
+  const json = await fetchSource("https://int.brantford.ca/API/HR/JobPostings/listings_summary_govstack.json", options);
+  return brantfordJobs(json, parseJobDates);
 }
 
 // ─── BC Scrapers ──────────────────────────────────────────────────────────
 
 async function scrapeMetroVancouver(options = {}) {
-  const html = await fetchHtml("https://metrovancouver.org/about-us/careers/job-opportunities", options);
-  return extractJobLinks(
-    html,
-    "https://metrovancouver.org",
-    "Metro Vancouver",
-    "Metro Vancouver, BC",
-    ["/careers/", "/job-opportunities/", "/posting/", "/position/"]
-  ).map(j => ({ ...j, province: "BC" }));
+  return peopleSoft("https://careers.metrovancouver.org/psc/CAREERS/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant&SiteId=1",
+    "Metro Vancouver", "Metro Vancouver, BC", "BC", options);
 }
 
 async function scrapeSurrey(options = {}) {
-  // Surrey blocks server-side requests — graceful skip
-  // Their jobs typically appear on Job Bank Canada
-  throw new Error("Source unavailable to server-side verification");
+  return peopleSoft("https://careers.surrey.ca/psc/CAREERS/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant",
+    "City of Surrey", "Surrey, BC", "BC", options);
 }
 
 // ─── AB Scrapers ──────────────────────────────────────────────────────────
 
 async function scrapeCalgary(options = {}) {
-  const html = await fetchHtml("https://www.calgary.ca/careers.html", options);
+  const html = await fetchSource("https://www.calgary.ca/careers.html", options);
   const jobs = [];
-  // Calgary uses PeopleSoft ATS — job links are in class="job-title" anchors
-  const linkRe = /class="job-title"[^>]*href="([^"]+)"[^>]*>([^<]+)/gi;
-  let m;
-  while ((m = linkRe.exec(html)) !== null) {
-    const title = m[2].trim();
-    if (!isWaterJob(title)) continue;
-    const url = m[1].startsWith("http")
-      ? m[1]
-      : `https://www.calgary.ca${m[1]}`;
-    jobs.push({
-      title,
-      company: "City of Calgary",
-      location: "Calgary, AB",
-      province: "AB",
-      sourceUrl: url,
-    });
+  let found = false;
+  for (const row of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const link = row[1].match(/<a\b[^>]*class="job-title"[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/i);
+    if (!link) continue;
+    found = true;
+    const title = listingText(link[2]);
+    if (!waterRole(title)) continue;
+    const url = new URL(decodeHtmlEntities(link[1]));
+    const date = listingText(row[1]).match(/Closing date:\s*(\d{4})\/(\d{2})\/(\d{2})$/i);
+    const closingAt = date && parseJobDates("Closing: " + date.slice(1).join("-")).closingAt;
+    if (!closingAt || url.origin !== "https://recruiting.calgary.ca" || !/^\d+$/.test(url.searchParams.get("JobOpeningId") ?? "")) throw new Error("Calgary vacancy details unavailable");
+    jobs.push({ title, company: "City of Calgary", location: "Calgary, AB", province: "AB", sourceUrl: url.href, closingAt });
   }
+  if (!found) throw new Error("Calgary vacancy table unavailable");
   return jobs;
 }
 
 async function scrapeEdmonton(options = {}) {
-  const html = await fetchHtml("https://www.edmonton.ca/city_government/jobs", options);
-  return extractJobLinks(
-    html,
-    "https://www.edmonton.ca",
-    "City of Edmonton",
-    "Edmonton, AB",
-    ["/jobs/", "/careers/", "/posting/", "/position/", "/employment/"]
-  ).map(j => ({ ...j, province: "AB" }));
+  const html = await fetchSource("https://www.edmonton.ca/city_government/jobs", options);
+  const links = [...html.matchAll(/<a\b[^>]*href="(https:\/\/recruitment\.edmonton\.ca\/job\/\d+\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+  if (!links.length || !html.includes("Featured Job Postings")) throw new Error("Edmonton featured openings unavailable");
+  return links.map(link => ({ title: listingText(link[2]), company: "City of Edmonton", location: "Edmonton, AB",
+    province: "AB", sourceUrl: decodeHtmlEntities(link[1]) })).filter(job => waterRole(job.title));
 }
 
 async function scrapeEpcor(options = {}) {
-  const html = await fetchHtml("https://www.epcor.com/about/careers", options);
-  return extractJobLinks(
-    html,
-    "https://www.epcor.com",
-    "EPCOR",
-    "Edmonton, AB",
-    ["/careers/", "/jobs/", "/posting/", "/apply/", "/opportunities/"]
-  ).map(j => ({ ...j, province: "AB" }));
+  const json = await fetchSource("https://www.epcor.com/content/epcor/home/ca/en/careers/jobs/search-jobs/jcr:content/root/container/container/joblisting.model.json", options);
+  return epcorJobs(json);
 }
 
 // ─── SK Scrapers ──────────────────────────────────────────────────────────
 
 async function scrapeSaskatoon(options = {}) {
-  const html = await fetchHtml("https://www.saskatoon.ca/city-hall/careers-city", options);
-  return extractJobLinks(
-    html,
-    "https://www.saskatoon.ca",
-    "City of Saskatoon",
-    "Saskatoon, SK",
-    ["/careers-city/", "/job/", "/posting/", "/position/", "/employment/"]
-  ).map(j => ({ ...j, province: "SK" }));
+  const xml = await fetchSource("https://careers.saskatoon.ca/services/rss/job/?locale=en_US&keywords=(water)", options);
+  return municipalRss(xml, "careers.saskatoon.ca");
 }
 
 async function scrapeRegina(options = {}) {
-  const html = await fetchHtml("https://www.regina.ca/about-regina/job-opportunities/", options);
-  return extractJobLinks(
-    html,
-    "https://www.regina.ca",
-    "City of Regina",
-    "Regina, SK",
-    ["/job-opportunities/", "/job/", "/posting/", "/position/", "/employment/"]
-  ).map(j => ({ ...j, province: "SK" }));
+  const xml = await fetchSource("https://jobs.regina.ca/services/rss/job/?locale=en_US&keywords=(water)", options);
+  return municipalRss(xml, "jobs.regina.ca");
 }
 
 // ─── MB Scrapers ──────────────────────────────────────────────────────────
 
 async function scrapeWinnipeg(options = {}) {
-  const html = await fetchHtml("https://www.winnipeg.ca/careers/job-postings", options);
-  return extractJobLinks(
-    html,
-    "https://www.winnipeg.ca",
-    "City of Winnipeg",
-    "Winnipeg, MB",
-    ["/careers/", "/job-postings/", "/job/", "/posting/", "/position/"]
-  ).map(j => ({ ...j, province: "MB" }));
+  return peopleSoft("https://careers.winnipeg.ca/psc/cgext/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant",
+    "City of Winnipeg", "Winnipeg, MB", "MB", options);
 }
 
 async function scrapeManitobaCivilService(options = {}) {
-  const html = await fetchHtml("https://jobsearch.gov.mb.ca/search.action", regionalRequestOptions(options));
+  const html = await fetchSource("https://jobsearch.gov.mb.ca/search.action", regionalRequestOptions(options));
   const table = regionalTable(html, "results_list_table");
   const jobs = [], seen = new Set();
   for (const row of table.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr\s*>/gi)) {
@@ -457,7 +288,7 @@ async function scrapeManitobaCivilService(options = {}) {
     const cells = [...row[2].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td\s*>/gi)].map(cell => listingText(cell[1]));
     if (!id || cells.length < 6 || !/^\d+$/.test(cells[0])) continue;
     const [, title, company, location, posted] = cells;
-    if (!title || title.length > 200 || !company || !location || !isWaterJob(title, true) || seen.has(id)) continue;
+    if (!title || title.length > 200 || !company || !location || !waterRole(title) || seen.has(id)) continue;
     seen.add(id);
     // The site's row handler uses advancedResult.action?ID=<tr id>, NOT the
     // advertised competition number in column 1. Department is the employer;
@@ -571,12 +402,13 @@ export async function ingestMunicipal(upsertJob, options = {}) {
             location: job.location,
             province: job.province ?? "ON",
             salary: null,
-            jobType: "full-time",
+            jobType: job.jobType ?? "full-time",
             sourceUrl: job.sourceUrl,
             sourceName: scraper.sourceName,
             sourceType: "scraper",
-            description: null,
+            description: job.description ?? null,
             postedAt: job.postedAt ?? null,
+            ...(job.closingAt ? { closingAt: job.closingAt } : {}),
           });
           scraperCount++;
           totalFetched++;

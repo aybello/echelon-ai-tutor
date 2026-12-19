@@ -509,41 +509,23 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
   },
   {
     path: "/jobs",
-    title: "Water Operator Jobs in Canada | Echelon Institute Job Board",
+    title: "Water & Wastewater Operator Jobs in Canada | Echelon Institute",
     description:
-      "Browse water and wastewater operator job postings across Canada. Find Class 1–4 operator roles in Ontario, BC, Alberta, Saskatchewan, and Manitoba.",
+      "Search Canadian water and wastewater jobs by role, employer, city and province. Check the original posting for requirements and how to apply.",
     h1: "Water & Wastewater Operator Jobs in Canada",
     jsonLd: JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "JobPosting",
-      title: "Water & Wastewater Operator",
-      description:
-        "Browse current water and wastewater operator job openings across Canada on the Echelon Institute job board.",
-      hiringOrganization: {
-        "@type": "Organization",
-        name: "Echelon Institute",
-        sameAs: SITE_URL,
-      },
-      jobLocation: {
-        "@type": "Place",
-        address: {
-          "@type": "PostalAddress",
-          addressCountry: "CA",
-        },
-      },
+      "@type": "CollectionPage",
+      name: "Water & Wastewater Operator Jobs in Canada",
+      url: `${SITE_URL}/jobs`,
+      publisher: { "@type": "Organization", name: "Echelon Institute", url: SITE_URL },
     }),
     bodyHtml: `
-      <h2>Find Water Operator Jobs Across Canada</h2>
-      <p>The Echelon Institute job board aggregates water and wastewater operator job postings from municipalities, utilities, and private operators across Canada. Roles are updated regularly and span all certification classes — from entry-level OIT positions to senior Class 4 operator and superintendent roles.</p>
-
-      <h2>Provinces Covered</h2>
-      <p>Job postings are sourced from Ontario, British Columbia, Alberta, Saskatchewan, Manitoba, and other provinces. Filter by province and certification class to find roles that match your credentials.</p>
-
-      <h2>Advance Your Career</h2>
-      <p>Preparing for a promotion or a new role? Echelon's exam prep platform supports higher-class certification study. Visit <a href="${SITE_URL}/pricing">our pricing page</a> to see Individual Exam Passes, or start with the <a href="${SITE_URL}/">free practice questions</a> available on every course.</p>
-
-      <h2>Water Operator Career Resources</h2>
-      <p>Read the <a href="${SITE_URL}/blog/water-operator-salary-canada-by-province-2026">2026 Water Operator Salary Guide</a> for current compensation context, and the <a href="${SITE_URL}/blog/canadian-water-operator-certification-by-province">Canadian Certification Guide</a> for a province-by-province overview.</p>
+      <h2>Search for an operator role</h2>
+      <p>Enable JavaScript to search Canadian job postings by title, employer, city or region. Filter by province and check the board’s update status. Coverage varies by source.</p>
+      <p>Echelon lists opportunities from other employers. Confirm requirements and deadlines on the original posting. You can also check <a href="https://www.canada.ca/en/services/jobs.html">Canada.ca</a> and the <a href="https://cwra.org/job-board/">CWRA job board</a>.</p>
+      <h2>Plan your next step</h2>
+      <p>Compare provincial certification requirements on the <a href="${SITE_URL}/career">operator career map</a> or <a href="${SITE_URL}/#find-course">find an exam preparation course</a>.</p>
     `,
   },
   {
