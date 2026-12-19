@@ -5,6 +5,7 @@ const entry = { id: 1, title: "Synthetic equipment release", date: "December 18,
 for (const mode of ["empty", "retry"] as const) {
   test(`changelog preserves its ${mode} state and navigation`, async ({ page, context, baseURL }) => {
     let reads = 0;
+    let serviceRecovered = false;
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     await context.route("**/*", async route => {
@@ -16,7 +17,7 @@ for (const mode of ["empty", "retry"] as const) {
       const results = names.map(name => {
         if (name !== "changelog.list") return { result: { data: { json: null } } };
         reads++;
-        if (mode === "retry" && reads === 1) return { error: { json: { message: "Synthetic unavailable", code: -32603, data: { code: "INTERNAL_SERVER_ERROR", httpStatus: 500, path: name } } } };
+        if (mode === "retry" && !serviceRecovered) return { error: { json: { message: "Synthetic unavailable", code: -32603, data: { code: "INTERNAL_SERVER_ERROR", httpStatus: 500, path: name } } } };
         return { result: { data: { json: mode === "empty" ? [] : [entry] } } };
       });
       return route.fulfill({ json: results });
@@ -28,7 +29,12 @@ for (const mode of ["empty", "retry"] as const) {
       await expect(main.getByText("No updates have been published yet.")).toBeVisible();
       await expect(main.getByRole("searchbox")).toHaveCount(0);
     } else {
-      await main.getByRole("button", { name: "Try again", exact: true }).click();
+      const retry = main.getByRole("button", { name: "Try again", exact: true });
+      await expect(retry).toBeVisible({ timeout: 15000 });
+      const failedReads = reads;
+      serviceRecovered = true;
+      await retry.click();
+      await expect.poll(() => reads).toBeGreaterThan(failedReads);
       await expect(main.locator("details")).toHaveCount(1);
       await main.getByRole("searchbox").fill(" EQUIPMENT ");
       await expect(main.locator("details")).toHaveCount(1);
