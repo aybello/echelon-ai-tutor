@@ -36,7 +36,7 @@ beforeAll(async () => {
   });
   script = result.outputFiles.find(f => f.path.endsWith(".js"))!.text;
   css = result.outputFiles.find(f => f.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ args: ["--no-sandbox"] });
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ["--no-sandbox"] });
 }, 30000);
 
 afterAll(async () => { await browser?.close(); vi.unstubAllEnvs(); });
