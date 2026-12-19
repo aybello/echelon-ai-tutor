@@ -295,6 +295,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon offers bulk seat pricing for utilities, municipalities, and training organizations. Team plans include a shared admin dashboard and volume discounts. Contact us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> or visit <a href="${SITE_URL}/pricing">our pricing page</a> to learn more.</p>
 
       <h2>Study Resources</h2>
+      <p><a href="/plant-tours">Explore 22 narrated 3D plant tours</a> from all 10 Canadian provinces.</p>
       <p>The <a href="${SITE_URL}/guides">Echelon Process Guides</a> cover water treatment, distribution systems, wastewater treatment, collection, pumping, instrumentation and chemical feed through interactive diagrams and topic-linked practice. The <a href="${SITE_URL}/blog">Echelon blog</a> publishes in-depth certification guides for every province.</p>
     `,
   },
@@ -510,6 +511,18 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Contact Us</h2>
       <p>Questions about Echelon? Reach us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>. For team and organizational inquiries, visit <a href="${SITE_URL}/teams">team training</a>.</p>
+    `,
+  },
+  {
+    path: "/plant-tours",
+    title: "3D Canadian Plant Tours | Echelon Institute",
+    description: "Explore 22 narrated 3D tours of drinking water and wastewater treatment across Canada's 10 provinces. Independent educational illustrations with English audio.",
+    h1: "3D Canadian plant tours",
+    bodyHtml: `
+      <p>Explore 22 independent 3D illustrations of drinking water and wastewater treatment across all 10 Canadian provinces. Each tour includes English narration.</p>
+      <h2>Follow a treatment process</h2>
+      <p>See how Saskatoon recovers fertilizer, how Calgary supplies cooling water to a power plant and how Québec City turns organic waste and sewage sludge into renewable gas.</p>
+      <p>Enable JavaScript to explore the gallery. You can also study individual machines in the <a href="/equipment-lab">Equipment Lab</a> or browse the <a href="/guides">process guides</a>.</p>
     `,
   },
   {
@@ -744,6 +757,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon offers dedicated US Class I courses in Water Treatment and Water Distribution, written to the WPI Class 1 Need-to-Know Criteria in US customary units with cited public sources and worked calculation steps. Our shared WPI catalogue covers Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection at Class I to IV. Shared WPI courses teach standardized exam content; dedicated state practice follows the scope and limitations on its state page. <a href="${SITE_URL}/us/courses">Browse the course catalogue</a>.</p>
 
       <h2>Study Tools in Your Selected Course</h2>
+      <p><a href="/plant-tours">Explore 3D plant tours</a> illustrating Canadian drinking water and wastewater treatment.</p>
       <p>Use topic-based practice and explanations, flashcards, formula references, timed mock exams, and progress tracking. Active course-pass holders can use the AI Tutor for concepts and calculations. Practice scores and mock exams are study tools, not a guarantee of an exam result or an exact copy of your state's test.</p>
 
       <h2>Free Preview and Individual Exam Passes</h2>

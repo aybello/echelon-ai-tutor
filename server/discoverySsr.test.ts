@@ -2,7 +2,7 @@ import express from "express";
 import { createServer, type Server } from "node:http";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { registerPageSsrRoutes, injectSeoIntoTemplate, META_MAP } from "./pageSsr";
+import { registerPageSsrRoutes, injectSeoIntoTemplate, META_MAP, regionalPageMeta } from "./pageSsr";
 import { registerViteFallback, serveStatic } from "./_core/vite";
 import { prepareAppFallback } from "./staticHead";
 import { WPI_PAGE_COPY } from "../shared/wpiContent";
@@ -69,6 +69,24 @@ describe("discovery HTTP contract", () => {
       expect(html, path).toMatch(new RegExp(`<link rel="canonical" href="https://[^"]+${path}/?"`));
     }
   });
+  it("serves the plant gallery directly on both sites with a single Canadian canonical", async () => {
+    const path = "/plant-tours";
+    expect(JSON.parse(readFileSync("client/public/manus-routes.json", "utf8")).routes).toContainEqual({ path });
+    const app = express();
+    registerPageSsrRoutes(app, true, devVite());
+    const response = await fetch(`${await origin(app)}${path}?province=SK`);
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain("<h1>3D Canadian plant tours</h1>");
+    for (const host of ["echeloninstitute.ca", "echelonpass.com"]) {
+      const html = injectSeoIntoTemplate(template, regionalPageMeta(META_MAP.get(path)!, host));
+      expect(html).toContain("<title>3D Canadian Plant Tours | Echelon Institute</title>");
+      expect(html).toContain("22 independent 3D illustrations");
+      expect(html).toContain('name="robots" content="index, follow"');
+      expect(html).toContain('rel="canonical" href="https://echeloninstitute.ca/plant-tours"');
+      expect(regionalPageMeta(META_MAP.get("/")!, host).bodyHtml).toContain('href="/plant-tours"');
+    }
+  });
+
   it("returns true 404/noindex without a homepage canonical in development", async () => {
     const app = express(); registerViteFallback(app, devVite()); const base = await origin(app);
     for (const path of ["/missing-page", "/courses/missing", "/canada/missing", "/pricing/extra"]) {

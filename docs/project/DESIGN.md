@@ -40,6 +40,7 @@ When motion explains the equipment, prefer a working, controllable model. When a
 | Reference | What to take from it |
 | --- | --- |
 | [Homepage pump](../../client/src/components/HomepagePump.tsx) | Expose the working parts, support controlled rotation and provide a useful first frame while loading. |
+| [Canadian plant tours](../plant-tours.md) | Use the narrated chapter timeline for equipment changes. Offer stills, captions, a transcript and links to the facility sources. |
 | [Teams waterworks](../../client/src/components/TeamsWaterworks.tsx) | Give a manager a calm overview with a moving clarifier bridge, pause and manual rotation. Inspect the site from every angle for misplaced landscaping or intersecting geometry. |
 | [Municipal town](../../client/src/components/municipal/MunicipalTown.tsx) | Connect the scene to concrete municipal workflows. Keep the service examples and inquiry accessible without touching the model. |
 | [Partnerships plant in #394](https://github.com/aybello/echelon-ai-tutor/tree/5615c76b40452cd39a2f789e025c0794b4fdd478/client/src/components/partnerships) | Let a visitor move from the whole facility to a clarifier, filter beds and an exposed impeller. This example was in review at the time of writing. |
