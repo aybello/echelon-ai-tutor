@@ -20,6 +20,7 @@
   min-width: 0;
 }
 .trusted-organizations .trusted-organizations-heading {
+  text-wrap: balance;
   margin: 0;
   color: var(--home-teal, #1757b8);
   font-family: "Source Sans 3", sans-serif;
@@ -34,7 +35,7 @@
 .trusted-organizations-list {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  grid-template-columns: repeat(var(--customer-count), minmax(120px, 1fr));
   align-items: start;
   gap: 28px;
   flex-shrink: 0;
@@ -44,6 +45,15 @@
   /* Include the seam gap in each group's own width, not on the track. */
   padding: 0 28px 0 0;
   list-style: none;
+}
+/* Teams shows one static group. Override its original three-column layout. */
+.teams-redesign--public .trusted-organizations .trusted-organizations-list {
+  grid-template-columns: repeat(var(--customer-count), minmax(0, 1fr));
+}
+@media (max-width: 780px) {
+  .teams-redesign--public .trusted-organizations .trusted-organizations-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .trusted-organizations-list { animation: trusted-organizations-marquee 24s linear infinite; }
@@ -72,6 +82,8 @@
   max-height: 46px;
   object-fit: contain;
 }
+/* The Clearford wordmark is five times as wide as it is tall. */
+.trusted-organizations-mark--clearford img { max-width: min(100%, 150px); }
 .trusted-organizations-mark figcaption {
   margin-top: 9px;
   color: #000;
@@ -99,7 +111,7 @@
   .trusted-organizations-viewport { overflow: visible; }
   .trusted-organizations-track { display: block; }
   .trusted-organizations-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--customer-count), minmax(0, 1fr));
     min-width: 0;
     width: 100%;
     padding: 0;

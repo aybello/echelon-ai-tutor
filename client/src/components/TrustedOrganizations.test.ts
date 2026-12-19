@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
@@ -14,19 +15,20 @@ const source = readFileSync(new URL("./TrustedOrganizations.tsx", import.meta.ur
 const customerLists = (html: string) => [...html.matchAll(/<ul\b[^>]*>([\s\S]*?)<\/ul>/g)];
 
 describe("homepage trusted organizations", () => {
-  it("lists exactly the three requested customer organizations in the original list", () => {
+  it("lists exactly the four requested customer organizations in the original list", () => {
     expect(customers.map(item => item.name)).toEqual([
-      "Utilities Kingston", "City of Winnipeg", "City of Quinte West",
+      "Utilities Kingston", "City of Winnipeg", "City of Quinte West", "Clearford",
     ]);
     const html = render();
     const customerGroup = html.split('class="trusted-organizations-customers"')[1].split('class="trusted-organizations-supporter"')[0];
     expect(customerGroup).toContain('aria-labelledby="trusted-organizations-title"');
     expect(customerGroup).toContain(">Used by operators at</h2>");
+    expect(customerGroup).toContain(`--customer-count:${customers.length}`);
     expect(customerGroup).not.toContain("Trusted by");
     expect(customerGroup).not.toContain("<p>");
     const [original] = customerLists(customerGroup);
     expect(original[0]).not.toContain("aria-hidden");
-    expect(original[1].match(/<li>/g)).toHaveLength(3);
+    expect(original[1].match(/<li>/g)).toHaveLength(customers.length);
     for (const customer of customers) expect(original[1]).toContain(`<figcaption>${customer.name}</figcaption>`);
     expect(customerGroup).not.toContain("Black Entrepreneurship Alliance");
   });
@@ -37,7 +39,7 @@ describe("homepage trusted organizations", () => {
     const [original, clone] = lists;
     expect(clone[0]).toContain('aria-hidden="true" role="presentation"');
     expect(clone[1]).toBe(original[1]);
-    expect(clone[1].match(/<li>/g)).toHaveLength(3);
+    expect(clone[1].match(/<li>/g)).toHaveLength(customers.length);
     expect(clone[1]).not.toMatch(/<(?:a|button|input|select|textarea)\b|tabindex|\bid=/i);
   });
 
@@ -49,11 +51,18 @@ describe("homepage trusted organizations", () => {
     expect(render()).not.toMatch(/endorsed|official partner|funded by|applied to|Startup Canada|Black Founders Network/i);
   });
 
-  it("uses managed official assets with meaningful alt text, dimensions and persistent labels", () => {
+  it("uses official assets with meaningful alt text, dimensions and persistent labels", () => {
     const html = render();
-    expect(html.match(/<img /g)).toHaveLength(6);
+    expect(html.match(/<img /g)).toHaveLength(2 * customers.length);
     for (const organization of customers) {
-      expect(organization.runtimeUrl).toMatch(/^\/manus-storage\/[\w.-]+$/);
+      if (organization.slug === "clearford") {
+        expect(organization.runtimeUrl).toBe(`/organizations/clearford-${organization.sha256.slice(0, 8)}.png`);
+        const png = readFileSync(new URL(`../../public${organization.runtimeUrl}`, import.meta.url));
+        expect(createHash("sha256").update(png).digest("hex")).toBe(organization.sha256);
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([organization.width, organization.height]);
+      } else {
+        expect(organization.runtimeUrl).toMatch(/^\/manus-storage\/[\w.-]+$/);
+      }
       expect(organization.sourcePage).toMatch(/^https:\/\//);
       expect(organization.sourceAsset).toMatch(/^https:\/\//);
       expect(organization.sha256).toMatch(/^[a-f0-9]{64}$/);
@@ -68,13 +77,13 @@ describe("homepage trusted organizations", () => {
       expect(html).toContain(`width="${organization.width}" height="${organization.height}"`);
       expect(html).toContain(`<figcaption>${organization.name}</figcaption>`);
     }
-    expect(html.match(/loading="eager" decoding="async"/g)).toHaveLength(6);
+    expect(html.match(/loading="eager" decoding="async"/g)).toHaveLength(2 * customers.length);
     expect(html).not.toContain("<a ");
     expect(source).not.toMatch(/onError|useEffect|IntersectionObserver|ResizeObserver|setTimeout|setInterval|requestAnimationFrame|carousel|scrollIntoView/);
   });
 
   it.each(
-    ["city-of-winnipeg"].flatMap(slug =>
+    ["city-of-winnipeg", "clearford"].flatMap(slug =>
       [false, undefined, "true"].map(flag => ({ slug, flag })),
     ),
   )("withholds original and cloned marks unless the display flag is strict true ($slug, $flag)", ({ slug, flag }) => {
@@ -83,7 +92,7 @@ describe("homepage trusted organizations", () => {
     try {
       Object.assign(organization, { logoDisplayAllowed: flag });
       const html = render();
-      expect(html.match(/<img /g)).toHaveLength(4);
+      expect(html.match(/<img /g)).toHaveLength(2 * (customers.length - 1));
       expect(html).not.toContain(`src="${organization.runtimeUrl}"`);
       for (const list of customerLists(html)) expect(list[1]).toContain(`<figcaption>${organization.name}</figcaption>`);
       expect(html).not.toMatch(/permission|pending|written|legal/i);
@@ -102,7 +111,7 @@ describe("homepage trusted organizations", () => {
 
   it("uses equal viewport-filling groups and a transform-only 24-second seamless loop", () => {
     expect(css).toContain(".trusted-organizations-track { display: flex; width: 100%; }");
-    expect(css).toMatch(/\.trusted-organizations-list\s*\{[^}]*grid-template-columns: repeat\(3, minmax\(120px, 1fr\)\)/);
+    expect(css).toMatch(/\.trusted-organizations-list\s*\{[^}]*grid-template-columns: repeat\(var\(--customer-count\), minmax\(120px, 1fr\)\)/);
     expect(css).toMatch(/\.trusted-organizations-list\s*\{[^}]*gap: 28px;[^}]*flex-shrink: 0;[^}]*min-width: 100%;[^}]*width: max-content;[^}]*padding: 0 28px 0 0;/);
     expect(css).toContain("animation: trusted-organizations-marquee 24s linear infinite");
     expect(css).toContain("from { transform: translateX(0); }");
@@ -114,11 +123,18 @@ describe("homepage trusted organizations", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?animation: none;\s*transform: none;/);
   });
 
+  it("fits the static Teams banner in one desktop row and two columns on phones", () => {
+    const teams = ".teams-redesign--public .trusted-organizations .trusted-organizations-list";
+    const rules = css.replace(/\s+/g, " ");
+    expect(rules).toContain(`${teams} { grid-template-columns: repeat(var(--customer-count), minmax(0, 1fr));`);
+    expect(rules).toContain(`@media (max-width: 780px) { ${teams} { grid-template-columns: repeat(2, minmax(0, 1fr));`);
+  });
+
   it("keeps full-color contained marks on white without an empty supporter column", () => {
     expect(css).toContain("background: #fff");
     expect(css).toContain("color: #000");
     expect(css).toContain("object-fit: contain");
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?grid-template-columns: repeat\(var\(--customer-count\), minmax\(0, 1fr\)\)/);
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?@media \(max-width: 640px\)\s*\{\s*\.trusted-organizations-list\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
     expect(css).not.toContain("li:last-child");
     expect(css).not.toContain("max-width: 360px");
