@@ -17,6 +17,20 @@ beforeAll(async () => {
       import './client/src/components/HomepageShowcase.css';
       window.pumpTurntableAngle = () => Array.from(_roots.values())[0]?.store.getState()
         .scene.getObjectByName('homepage-pump-turntable')?.rotation.y;
+      window.pumpModelScreenshot = () => {
+        const state = Array.from(_roots.values())[0].store.getState();
+        // Render the current real scene without advancing Fiber's frame callbacks.
+        // Read immediately: WebGL need not preserve its drawing buffer after paint.
+        state.gl.render(state.scene, state.camera);
+        const canvas = state.gl.domElement;
+        const body = document.createElement('canvas');
+        body.width = Math.round(canvas.width * 0.25);
+        body.height = Math.round(canvas.height * 0.5);
+        body.getContext('2d').drawImage(canvas,
+          canvas.width * 0.58, canvas.height * 0.28, canvas.width * 0.25, canvas.height * 0.5,
+          0, 0, body.width, body.height);
+        return { full: canvas.toDataURL('image/png'), body: body.toDataURL('image/png') };
+      };
       createRoot(document.getElementById('root')).render(<div className='homepage-showcase'><HomepagePump active={true}/></div>);
     ` },
   });
@@ -100,11 +114,14 @@ it("rotates the pump body, pauses at the current angle and stops offscreen", asy
       (window as unknown as { pumpTurntableAngle: () => number }).pumpTurntableAngle());
     const initialAngle = await readAngle();
     expect(Number.isFinite(initialAngle)).toBe(true);
-    const box = (await page.locator("canvas").boundingBox())!;
     // This right-hand region contains the motor and skid, not the impeller.
     // Its real rendered pixels must move too when the whole pump rotates.
-    const clip = { x: box.x + box.width * 0.58, y: box.y + box.height * 0.28, width: box.width * 0.25, height: box.height * 0.5 };
-    const before = await page.screenshot({ clip });
+    // Read the real renderer, not the DOM compositor: the translucent canvas over
+    // CSS gradients/blur intermittently changes by 1–2 RGB values while paused,
+    // even when both the model framebuffer and turntable angle are unchanged.
+    const screenshot = () => page.evaluate(() =>
+      (window as unknown as { pumpModelScreenshot: () => { full: string; body: string } }).pumpModelScreenshot());
+    const before = await screenshot();
     await page.getByRole("button", { name: "Play animation", exact: true }).click();
     await page.waitForSelector('[data-pump-motion="running"]');
     await page.waitForTimeout(700);
@@ -123,22 +140,36 @@ it("rotates the pump body, pauses at the current angle and stops offscreen", asy
     // Check the actual turntable stops, independent of software-GPU presentation.
     await page.waitForTimeout(250);
     expect(await readAngle()).toBe(pausedAngle);
-    let paused = await page.screenshot({ clip });
+    let paused = await screenshot();
     await expect.poll(async () => {
-      const next = await page.screenshot({ clip });
-      const settled = next.equals(paused);
+      const next = await screenshot();
+      const settled = next.full === paused.full;
       paused = next;
       return settled;
     }, { interval: 250, timeout: 5000 }).toBe(true);
-    expect(paused.equals(before)).toBe(false);
+    expect(paused.body).not.toBe(before.body);
     await page.waitForTimeout(250);
-    expect((await page.screenshot({ clip })).equals(paused)).toBe(true);
+    expect(await screenshot()).toEqual(paused);
     expect(await readAngle()).toBe(pausedAngle);
     await page.getByRole("button", { name: "Play animation", exact: true }).click();
+    await page.waitForSelector('[data-pump-motion="running"]');
+    await page.waitForTimeout(250);
+    expect(await readAngle()).toBeGreaterThan(pausedAngle);
+    expect((await screenshot()).body).not.toBe(paused.body);
     await page.evaluate(() => { document.body.style.minHeight = "2400px"; window.scrollTo(0, 1500); });
     await page.waitForSelector('[data-pump-motion="paused"]');
+    await page.evaluate(() => new Promise<void>(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
+    const offscreenAngle = await readAngle();
+    const offscreen = await screenshot();
+    await page.waitForTimeout(250);
+    expect(await readAngle()).toBe(offscreenAngle);
+    expect(await screenshot()).toEqual(offscreen);
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForSelector('[data-pump-motion="running"]');
+    await page.waitForTimeout(250);
+    expect(await readAngle()).toBeGreaterThan(offscreenAngle);
     expect(errors).toEqual([]);
   } finally { await context.close(); }
 }, 30000);

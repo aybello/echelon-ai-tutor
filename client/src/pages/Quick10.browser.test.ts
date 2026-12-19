@@ -73,7 +73,8 @@ beforeAll(async () => {
     }}],
   });
   script=result.outputFiles[0].text;
-  browser=await chromium.launch({headless:true});
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH;
+  browser=await chromium.launch({headless:true,...(executablePath ? { executablePath } : {})});
 },30000);
 afterAll(async()=>{await browser?.close()});
 async function setup(width:number, fixture="quiz", noCourses=false, failFirstAnswer=false, search="?course=class1-water"){

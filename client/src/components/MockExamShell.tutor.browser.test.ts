@@ -115,7 +115,8 @@ beforeAll(async () => {
     base: `${process.cwd()}/client/src`, onDependency() {},
   });
   css = stylesheet.build(["font-semibold", "list-decimal", "list-inside", "prose", "prose-sm", "whitespace-normal", "max-w-none", "break-words"]) + css;
-  browser = await chromium.launch({ ...(process.env.ECHELON_SYSTEM_CHROMIUM ? {executablePath:"/usr/bin/chromium"} : {}), headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH || (process.env.ECHELON_SYSTEM_CHROMIUM ? "/usr/bin/chromium" : undefined);
+  browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 

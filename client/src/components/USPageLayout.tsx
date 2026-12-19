@@ -5,6 +5,7 @@ import { ECHELON_LOGO_URL, usMarketingCatalogueHref } from "./SiteNav";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
 import SiteHomeLink from "./SiteHomeLink";
 import "./USPageLayout.css";
+import "./USPageLayoutPresentation.css";
 import "./USCourseCatalogue.css";
 
 const SECTIONS = [

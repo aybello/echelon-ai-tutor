@@ -23,7 +23,8 @@ beforeAll(async () => {
   });
   script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   css = result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ headless: true });
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH;
+  browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
 }, 20000);
 afterAll(async () => browser?.close());
 

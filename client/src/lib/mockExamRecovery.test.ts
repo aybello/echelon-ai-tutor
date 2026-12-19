@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 import { studyText } from "@shared/studyLocale";
+import { usWastewaterMock } from "@shared/usWastewaterMock";
 
 // Execute the component's real callbacks, following mockAssessmentTracking.test.ts.
 // No component imports, DOM, network, database, credentials, or copied handler logic.
@@ -143,7 +144,10 @@ describe("mock exam terminal results recovery action", () => {
     expect(disabled?.getText(ast)).toContain("startMock.isPending");
     expect(studyText("en", "mock.finalizing.startNew")).toBe("Start a new exam");
   });
-  it("existing startExam suppresses duplicate starts until the in-flight start finishes", async () => {
+  it.each([undefined, "NV"] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s)", async stateCode => {
+    const productKey = stateCode ? "wpi-class2-wastewater" : "class1-water";
+    const localPractice = usWastewaterMock(productKey, stateCode);
+    if (stateCode) expect(localPractice?.stateCode).toBe(stateCode);
     let finish!: (issued: unknown) => void;
     const mutateAsync = vi.fn(() => new Promise(resolve => { finish = resolve; }));
     const startingRef = { current: false };
@@ -155,7 +159,9 @@ describe("mock exam terminal results recovery action", () => {
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview",
     ].map(name => [name, vi.fn()]));
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
-      ...setters, startingRef, startMock: { mutateAsync }, productKey: "class1-water", storedAccessTokenForAccess: undefined,
+      ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
+      // These are lexical dependencies of the real component callback, not handler logic.
+      localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: "user:5" }, activityActorKey: "user:5", showProvinceSelector: false, selectedProvince: "Ontario",
       resolveCourseKey: () => ({ questionBankKey: "class1-water" }), deadlineRef: { current: null }, finalTimeRef: { current: 0 },
       submitMock: { reset: vi.fn() }, resultSavedRef: { current: true }, setExamState, toast: { error },
@@ -163,6 +169,7 @@ describe("mock exam terminal results recovery action", () => {
     const first = callback();
     await callback();
     expect(mutateAsync).toHaveBeenCalledTimes(1);
+    expect(mutateAsync).toHaveBeenCalledWith({ courseKey: productKey, accessToken: undefined, ...(stateCode ? { studyState: stateCode } : {}) });
     expect(startingRef.current).toBe(true);
     finish({ sessionId: "new-exam", token: "new-token", examType: "class1-water", preview: false, duration: 3600, deadline: Date.now() + 3600000, questions: [cachedQuestion()] });
     await first;
@@ -187,12 +194,14 @@ describe("mock exam terminal results recovery action", () => {
     const resultSavedRef = { current: true };
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
       ...setters, startingRef, startMock: { mutateAsync }, productKey: "class1-water", storedAccessTokenForAccess: undefined,
+      localPractice: undefined, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: reason === "actor changed" ? "user:6" : "user:5" }, activityActorKey: "user:5",
       showProvinceSelector: false, selectedProvince: "Ontario", resolveCourseKey: () => ({ questionBankKey: "class1-water" }),
       deadlineRef, finalTimeRef: { current: 321 }, submitMock: { reset }, resultSavedRef, toast: { error },
     });
     await callback();
     expect(mutateAsync).toHaveBeenCalledTimes(1);
+    expect(mutateAsync).toHaveBeenCalledWith({ courseKey: "class1-water", accessToken: undefined });
     for (const setter of Object.values(setters)) expect(setter).not.toHaveBeenCalled();
     expect(reset).not.toHaveBeenCalled();
     expect(deadlineRef.current).toBe(123);

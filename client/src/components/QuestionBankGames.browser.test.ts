@@ -33,7 +33,8 @@ beforeAll(async () => {
   });
   js = bundle.outputFiles.find(f => f.path.endsWith(".js"))!.text;
   css = bundle.outputFiles.find(f => f.path.endsWith(".css"))!.text;
-  browser = await chromium.launch({ args: ["--no-sandbox"] });
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH;
+  browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 

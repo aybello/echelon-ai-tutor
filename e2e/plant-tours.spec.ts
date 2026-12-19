@@ -18,6 +18,7 @@ test("find a tour by process, seek, read the lesson, and return to the filtered 
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(cards).toHaveCount(1);
+  await expect(cards.getByRole("button")).toBeFocused();
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(cards).toHaveCount(22);
 });
