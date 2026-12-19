@@ -1,0 +1,79 @@
+.bank-games {
+  min-height: 100dvh;
+  background: var(--echelon-canvas, #f3f7fc);
+  color: #102747;
+  font-family: "Source Sans 3", sans-serif;
+}
+.bank-games nav[aria-label="Study navigation"] {
+  display: flex;
+  align-items: center;
+  gap: 2px clamp(12px, 2vw, 24px);
+  flex-wrap: wrap;
+  padding: 4px max(16px, (100% - 920px) / 2);
+  background: #101820;
+}
+.bank-games nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.bank-games nav a:first-child { margin-right: auto; }
+.bank-games nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bank-games nav a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.bank-games__workspace {
+  max-width: 952px;
+  margin-inline: auto;
+  padding: 22px 16px 56px;
+  overflow-wrap: anywhere;
+}
+.bank-games header p {
+  color: var(--echelon-blue, #1757b8);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin: 0;
+}
+.bank-games header h1 {
+  font: 800 clamp(21px, 3vw, 30px)/1.2 Manrope, sans-serif;
+  letter-spacing: -.025em;
+  margin: 6px 0 14px;
+}
+.bank-games__notice {
+  border: 1px solid var(--echelon-line, #d9e3ef);
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+}
+.bank-games__notice button {
+  background: var(--echelon-blue, #1757b8);
+  color: white;
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin-top: 12px;
+  min-height: 44px;
+  font-weight: 700;
+}
+/* Allow room for all four choices and the swipe controls on the same screen. */
+.bank-games .interactive-drill__activity { padding: 16px 18px; }
+.bank-games .interactive-drill__content h2 {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.35;
+}
+.bank-games .interactive-drill__track:not(.interactive-drill__track--timer) { margin: 12px 0 14px; }
+.bank-games .interactive-drill__swipe { min-height: 60px; padding: 8px 12px; margin-bottom: 8px; }
+.bank-games .interactive-drill__instruction { font-size: 15px; margin-bottom: 10px; }
+.bank-games .interactive-drill__round-start { margin-bottom: 10px; }
+.bank-games .interactive-drill__controls { margin-top: 12px; }
+@media (max-width: 420px) {
+  .bank-games nav[aria-label="Study navigation"] { padding-inline: 10px; gap: 8px; }
+  .bank-games nav a { font-size: 13px; }
+  .bank-games__workspace { padding: 14px 10px 36px; }
+  .bank-games .interactive-drill__layout { gap: 6px; }
+  .bank-games .interactive-drill__activity { padding: 12px; }
+  .bank-games .interactive-drill__source-options li { padding: 4px 8px; }
+}

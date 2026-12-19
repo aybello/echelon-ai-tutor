@@ -60,13 +60,16 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
       : r.abort());
     const button = (name: string) => page.getByRole("button", { name, exact: true });
     const load = async () => {
-      await page.goto(preview + "/" + key);
+      await page.goto(preview + "/" + key + "?grade=III");
       await page.addStyleTag({ content: "body{margin:0}*{box-sizing:border-box}" + css });
       await page.addScriptTag({ content: script });
     };
     try {
       await load();
       await page.getByTestId("ww-course-notes").waitFor();
+      expect(await page.getByRole("link", { name: "Free guide" }).getAttribute("href")).toBe(
+        `/us/courses?state=${code.toUpperCase()}&stream=wastewater-${stream}${code === "ma" ? "&grade=III" : ""}`
+      );
       expect(await page.locator(".section-notes-card").count()).toBe(11);
       await page.locator(".section-notes-card").nth(4).click();
       const detail = page.locator(".ww-lesson-detail");
@@ -76,9 +79,40 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
       await button("All sections").click();
       await page.locator(".section-notes-card").first().click();
       await page.getByRole("button", { name: /Practise Section 1 / }).click();
-      await page.getByRole("radio").first().check();
+      // Regress the 390px tab/stats collision in the real course frame.
+      const practice = page.locator(".focused-practice");
+      const progress = practice.getByRole("progressbar");
+      await practice.getByRole("heading", { name: "Question 1 of 6" }).waitFor();
+      expect(await progress.getAttribute("aria-valuenow")).toBe("0");
+      expect(await page.evaluate(() => {
+        const tabs = document.querySelector(".suite-tools")!.getBoundingClientRect();
+        const stats = document.querySelector(".practice-session-stats")!.getBoundingClientRect();
+        const options = document.querySelector(".practice-options")!.getBoundingClientRect();
+        return tabs.bottom <= stats.top && tabs.bottom <= options.top
+          && (stats.right <= options.left || stats.bottom <= options.top)
+          && document.documentElement.scrollWidth <= window.innerWidth;
+      })).toBe(true);
+      expect(await practice.locator(".practice-choices .qs-option").count()).toBe(4);
+      const firstItem = banks[key]!.practice[0]!;
+      await practice.getByRole("radio").nth(firstItem.key).check();
+      expect(await practice.locator("[data-result], .practice-explanation").count()).toBe(0);
       await button("Confirm Answer").click();
       await button("AI Tutor").waitFor();
+      expect(await progress.getAttribute("aria-valuenow")).toBe("1");
+      expect(await practice.locator(".practice-score").last().innerText()).toContain("100%");
+      await button("Next Question").click();
+      await practice.getByRole("heading", { name: "Question 2 of 6" }).waitFor();
+      expect(await button("AI Tutor").count()).toBe(0);
+      await practice.locator(".practice-action-buttons button").first().click();
+      await practice.getByRole("radio").nth((firstItem.key + 1) % 4).check();
+      await button("Confirm Answer").click();
+      await button("AI Tutor").waitFor();
+      expect(await progress.getAttribute("aria-valuenow")).toBe("1");
+      expect(await practice.locator(".practice-score").first().innerText()).toMatch(/^0\s+correct/);
+      await load();
+      await practice.getByRole("heading", { name: "Question 1 of 6" }).waitFor();
+      expect(await progress.getAttribute("aria-valuenow")).toBe("1");
+      expect(await practice.locator(".practice-explanation, [data-result]").count()).toBe(0);
       await button("Flashcards").click();
       await button("Reveal answer").click();
       await button("Games").click();

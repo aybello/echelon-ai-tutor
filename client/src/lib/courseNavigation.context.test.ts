@@ -6,7 +6,7 @@ import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import * as courseRegistry from "@shared/courseRegistry";
 import { courseProvinceHref } from "@shared/funnelNavigation";
 import { US_STATE_CONFIGS, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
-import { getCourseForPath, getCourseWorkspaceTabs, getFormulaStudyLinks } from "./courseNavigation";
+import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getFormulaStudyLinks } from "./courseNavigation";
 
 const state = vi.hoisted(() => ({ search: "", menuOpen: false, signedIn: false, courseKey: "" }));
 vi.mock("react", async (importOriginal) => {
@@ -55,6 +55,35 @@ const renderNav = (currentPath: string) => renderToStaticMarkup(createElement(Si
 
 const sharedCourses = getAllCourses().filter(course => course.isActive && course.formulaPath &&
   getAllCourses().some(other => other.isActive && other.courseKey !== course.courseKey && other.formulaPath === course.formulaPath));
+
+describe("game access from the study workspace", () => {
+  it("resolves every available Games tab back to its exact course and marks it current", () => {
+    for (const course of getAllCourses().filter(item => item.isActive)) {
+      const games = getCourseWorkspaceTabs(course).filter(tab => tab.kind === "games");
+      if (course.examFamily === "qc-state" || course.courseKey === "electrician-309a") {
+        expect(games, course.courseKey).toHaveLength(0);
+        continue;
+      }
+      expect(games, course.courseKey).toHaveLength(1);
+      const path = games[0].href + "?course=unrelated";
+      expect(getCourseForPath(path)?.courseKey, path).toBe(course.courseKey);
+      expect(getActiveWorkspaceTab(path, course)).toBe("games");
+    }
+  });
+
+  it("links Limited Surface Water from desktop and mobile to its own practice games", () => {
+    state.menuOpen = true;
+    state.search = "province=ON";
+    const nav = renderNav("/limited-surface-water");
+    expect(nav.match(/href="\/limited-surface-water-games\?province=ON"/g)).toHaveLength(2);
+    expect(nav).not.toContain("/courses/limited-surface-water/interactive");
+  });
+
+  it.each(["/us/games/oit", "/courses/tx-wastewater-d/interactive", "/courses/electrician-309a/interactive",
+    "/us/games/tx-wastewater-d/extra", "/courses/limited-surface-water/interactive"])(
+    "does not advertise a different game system for %s", path => expect(getCourseForPath(path)).toBeUndefined(),
+  );
+});
 
 describe("independent US bank tools", () => {
   it("renders canonical formulas and classic drills on desktop and opened mobile menus", () => {
@@ -257,6 +286,16 @@ describe("shared formula pages' own course-return buttons", () => {
 });
 
 describe("exact state-course badges", () => {
+  it.each([
+    ["newea-collection-grade-1", "NEWEA Collection Systems Grade I (New Hampshire)"],
+    ["abc-water-treatment", "WPI/ABC Water Treatment Operator (multi-state reference)"],
+    ["abc-water-distribution", "WPI/ABC Water Distribution Operator (multi-state reference)"],
+    ["abc-wastewater-treatment", "WPI/ABC Wastewater Treatment Operator (multi-state reference)"],
+    ["abc-wastewater-collection", "WPI/ABC Wastewater Collection Operator (multi-state reference)"],
+  ])("keeps the full program name when %s has no state prefix", (key, name) => {
+    expect(renderNav(resolveCourseKey(key)!.quizPath)).toContain(`<small>${name}</small>`);
+  });
+
   it.each([
     ["us-texas-class-d-water", "Texas / Class D Water"],
     ["fl-water-distribution-l3", "Florida / Water Distribution Level 3"],

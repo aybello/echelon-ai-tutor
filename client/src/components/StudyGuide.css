@@ -1,0 +1,41 @@
+#newea-practice { scroll-margin-top: 90px; margin-bottom: 32px; }
+.newea-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 490px; margin-bottom: 22px; }
+:is(.newea-grades, .ny-groups) button {
+  background: white; color: var(--us-blue); border: 1px solid #a4bad3; border-radius: 10px;
+  font: inherit; font-weight: 700; padding: 7px 4px; min-height: 44px; cursor: pointer;
+}
+:is(.newea-grades, .ny-groups) button[aria-pressed=true] { background: var(--us-blue); border-color: var(--us-blue); color: white; }
+:is(.newea-grades, .ny-groups) button[aria-pressed=false]:hover { background: var(--us-pale); }
+.guide-practice-layout { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
+/* Keep the shared practice card in the guide column, without a second viewport. */
+.us-page [data-study-questions].practice-screen {
+  display: block; min-width: 0; min-height: 0; height: auto; overflow: visible;
+  background: transparent !important;
+}
+.us-page [data-study-questions].focused-practice.learning-redesign .practice-header {
+  position: static; max-height: none; padding: 0 0 14px; overflow: visible;
+}
+.us-page [data-study-questions].focused-practice.learning-redesign .practice-header-inner { grid-template-columns: minmax(0, 1fr); }
+.us-page [data-study-questions] .practice-position { margin: 0 auto 0 0; color: var(--ink); }
+.us-page [data-study-questions] .practice-module svg { box-sizing: content-box; }
+.us-page [data-study-questions].focused-practice.learning-redesign :is([tabindex="-1"], .practice-explanation) {
+  scroll-margin-block: calc(var(--us-header-height) + 24px) 24px;
+}
+.us-page [data-study-questions] > .qs-question-card > .us-action { margin-top: 18px; }
+.us-page [data-study-questions] details { border-top: 1px solid var(--us-line); }
+.us-page [data-study-questions] summary { padding: 12px 0; font-weight: 700; color: var(--us-blue); cursor: pointer; }
+.guide-outline { color: var(--us-muted); font-size: .95rem; }
+.guide-outline > svg { display: block; width: 100%; border-radius: 10px; margin-bottom: 18px; }
+.guide-outline ul { list-style: none; padding: 0; margin: 14px 0; }
+.guide-outline li { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin-bottom: 12px; }
+.guide-outline strong { color: #123964; font-variant-numeric: tabular-nums; }
+.guide-topic-bar { grid-column: 1/-1; height: 5px; border-radius: 4px; background: #e3ecf7; }
+.guide-topic-bar span { display: block; border-radius: inherit; height: 100%; background: #176aca; }
+@media (max-width: 800px) {
+  .guide-practice-layout { grid-template-columns: minmax(0, 1fr); }
+  .guide-outline > svg { max-width: 340px; margin-inline: auto; }
+  [data-study-questions] .us-action { width: 100%; }
+}
+@media (max-width: 405px) {
+  .newea-grades { grid-template-columns: 1fr 1fr; }
+}

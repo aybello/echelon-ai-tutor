@@ -1,56 +1,31 @@
-.us-page .ny-guide {
-  border: 1px solid var(--us-line);
-  border-radius: 18px;
-  background: white;
-  box-shadow: 0 8px 24px #17355e08;
-  --ny-pad: clamp(18px, 3vw, 36px);
-}
-.us-page .ny-guide :is(.ny-picker, .ny-study) {
+.us-page .ny-picker {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  align-items: start; gap: 20px; margin-bottom: 22px;
 }
-.us-page .ny-picker { align-items: center; }
-.us-page .ny-guide :is(.ny-picker, .ny-study) > div { padding: var(--ny-pad); min-width: 0; }
-.us-page .ny-picker p { margin-bottom: 4px; color: var(--us-muted); }
-.us-page .ny-groups { display: grid; gap: 14px; }
+.us-page .ny-picker p { margin-bottom: 8px; }
+.us-page .ny-groups { display: grid; gap: 12px; }
 .us-page .ny-groups fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
-.us-page .ny-groups fieldset > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.us-page .ny-groups fieldset > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .us-page .ny-groups legend, .us-page .ny-exercise label {
   display: block; margin-bottom: 8px; font-size: .95rem; font-weight: 650;
 }
-.us-page .ny-groups button {
-  min-height: 44px; background: var(--us-canvas); color: var(--us-blue); cursor: pointer;
-  border: 1px solid #b8cee8; border-radius: 10px; font: 750 1rem var(--us-display);
-}
-.us-page .ny-groups button:hover { border-color: var(--us-blue); }
-.us-page .ny-groups button[aria-pressed=true] { background: var(--us-blue); border-color: var(--us-blue); color: white; }
-.us-page .ny-study { border-top: 1px solid var(--us-line); }
 .us-page .ny-eyebrow {
   display: flex; gap: 8px; align-items: center; margin-bottom: 12px;
   color: var(--us-blue); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
 }
-.us-page .ny-study h3 { font-size: 1.45rem; }
-.us-page .ny-outline p { color: var(--us-muted); }
-.us-page .ny-outline ul { list-style: none; margin: 0 0 12px; padding: 0; }
-.us-page .ny-outline li {
-  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-top: 12px; font-variant-numeric: tabular-nums;
-}
-.us-page .ny-outline li > div { grid-column: 1 / -1; background: #e2ebf7; }
-.us-page .ny-outline li div { height: 6px; border-radius: 6px; }
-.us-page .ny-outline li div div { background: var(--us-blue); }
-.us-page .ny-exercise { background: var(--us-canvas); border-radius: 0 0 18px 0; }
-.us-page .ny-exercise form { margin: 24px 0 12px; }
+.us-page .ny-exercise form { margin: 24px 0 18px; }
 .us-page .ny-answer { display: flex; flex-wrap: wrap; gap: 12px; }
 .us-page .ny-answer input {
   flex: 1 1 120px; min-width: 0; min-height: 46px; background: white; font: inherit; font-size: 1rem;
-  border: 1px solid #7389a0; border-radius: 8px; padding: 9px 12px;
+  border: 1px solid #7389a0; border-radius: 10px; padding: 9px 12px;
 }
-.us-page .ny-feedback:not(:empty) { margin-top: 12px; }
-.us-page .ny-feedback strong { display: flex; gap: 8px; align-items: center; color: #11624e; }
-.us-page .ny-exercise summary { color: var(--us-blue); font-weight: 700; padding-block: 10px; min-height: 44px; cursor: pointer; }
-@media (max-width: 760px) {
-  .us-page .ny-guide :is(.ny-picker, .ny-study) { grid-template-columns: 1fr; }
-  .us-page .ny-picker .ny-groups { padding-top: 0; }
-  .us-page .ny-exercise { border-radius: 0 0 18px 18px; }
+.us-page .ny-feedback:not(:empty) {
+  padding: 14px 16px; margin-top: 16px; color: #80370d; background: #fff7ed; border-radius: 12px;
+}
+.us-page .ny-feedback[data-result=correct] { color: #11624e; background: #eefaf4; }
+.us-page .ny-feedback strong { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 800px) {
+  .us-page .ny-picker { grid-template-columns: minmax(0, 1fr); }
   .us-page .ny-answer button { flex: 1 1 auto; }
 }

@@ -127,8 +127,13 @@
   margin: 0 0 22px !important;
   white-space: pre-line;
 }
+fieldset.practice-choices { min-width: 0; border: 0; margin: 0; padding: 0; }
+.practice-choices label.qs-option { position: relative; margin: 0; line-height: 1.45; }
+.practice-choices label.qs-option input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.practice-choices label.qs-option:has(:focus-visible) { outline: 3px solid #1757b8; outline-offset: 2px; }
+.practice-choices label.qs-option:has(input:disabled) { cursor: default; }
 .practice-choices { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
-.practice-screen.learning-redesign.focused-practice .qs-question-card button.qs-option {
+.practice-screen.learning-redesign.focused-practice .qs-question-card :is(button,label).qs-option {
   display: flex; align-items: center; gap: 14px;
   text-align: left; font-size: 16px !important; min-height: 58px;
   padding: 10px 17px 10px 13px !important;
@@ -137,7 +142,7 @@
   cursor: pointer;
   transition: border-color .16s, background .16s, box-shadow .16s;
 }
-.practice-screen.learning-redesign.focused-practice .qs-option[aria-pressed=false]:not(:disabled) { background: white !important; border-color: #d4dfed !important; }
+.practice-screen.learning-redesign.focused-practice .qs-option:is([aria-pressed=false]:not(:disabled), [data-state=default]:has(input:enabled)) { background: white !important; border-color: #d4dfed !important; }
 .practice-screen.learning-redesign.focused-practice .qs-option:disabled { opacity: 1; cursor: default; }
 .practice-screen.learning-redesign.focused-practice .qs-option-letter {
   width: 32px; height: 32px; border-radius: 8px; font-size: 14px;
@@ -149,7 +154,7 @@
   display: grid; place-items: center; flex-shrink: 0;
 }
 .practice-choice-mark svg { stroke-width: 3; }
-.practice-screen.learning-redesign.focused-practice .qs-option:is([aria-pressed=true],[data-result]) {
+.practice-screen.learning-redesign.focused-practice .qs-option:is([aria-pressed=true],[data-state=selected],[data-result]) {
   --tone: #155bc5;
   font-weight: 650;
   border-color: var(--tone) !important;
@@ -157,10 +162,11 @@
 }
 .practice-screen.learning-redesign.focused-practice .qs-option[data-result=correct] { --tone: #087452; }
 .practice-screen.learning-redesign.focused-practice .qs-option[data-result=wrong] { --tone: #b83335; }
-.practice-screen.learning-redesign.focused-practice .qs-option:is([aria-pressed=true],[data-result]) :is(.qs-option-letter,.practice-choice-mark) {
+.practice-screen.learning-redesign.focused-practice .qs-question-card :is(button,label).qs-option[data-result] { transition: none; }
+.practice-screen.learning-redesign.focused-practice .qs-option:is([aria-pressed=true],[data-state=selected],[data-result]) :is(.qs-option-letter,.practice-choice-mark) {
   color: white; background: var(--tone); border-color: var(--tone);
 }
-.practice-screen.learning-redesign.focused-practice .qs-option:disabled:not([data-result]) .practice-choice-mark { visibility: hidden; }
+.practice-screen.learning-redesign.focused-practice .qs-option:is(:disabled,:has(input:disabled)):not([data-result]) .practice-choice-mark { visibility: hidden; }
 .practice-screen.learning-redesign.focused-practice .practice-primary-actions {
   position: static; margin-top: 22px; padding: 18px 0 0; border-top: 1px solid #e6edf5;
 }
@@ -189,6 +195,8 @@
 .practice-screen.learning-redesign.focused-practice .practice-session-options .qs-mode-bar-wrap { overflow: visible !important; flex-wrap: wrap !important; }
 .practice-screen.learning-redesign.focused-practice .practice-rail-row strong { white-space: nowrap; }
 .practice-screen.learning-redesign.focused-practice .practice-header .practice-options summary strong { flex-shrink: 1; }
+.practice-screen.learning-redesign.focused-practice .practice-header .practice-options[data-filtered] summary strong { flex-shrink: 0; }
+.practice-screen.learning-redesign.focused-practice .practice-options summary span { min-width: 0; }
 .practice-screen.learning-redesign.focused-practice .practice-explanation {
   scroll-margin-block-start: 18px;
   scroll-margin-block-end: 108px;
@@ -278,7 +286,7 @@
   .practice-screen.learning-redesign.focused-practice .practice-options summary {
     min-height: 44px; font-size: 12px; padding: 7px 9px; gap: 5px;
   }
-  .practice-screen.learning-redesign.focused-practice .practice-options:is([open],[data-filtered]) { grid-area: 2 / 1 / auto / -1; max-width: none; }
+  .practice-screen.learning-redesign.focused-practice .practice-header .practice-options:is([open],[data-filtered]) { grid-area: 2 / 1 / auto / -1; max-width: none; }
   .practice-screen.learning-redesign.focused-practice .practice-preview-banner p { font-size: 12px; }
   .practice-screen.learning-redesign.focused-practice .practice-preview-banner svg { display: none; }
   .practice-screen.learning-redesign.focused-practice .practice-preview-unlock { font-size: 12px; min-height: 44px; max-width: 44%; text-align: right; display: block; }
@@ -289,7 +297,7 @@
   .practice-module svg { padding: 5px; }
   .practice-screen.learning-redesign.focused-practice .qs-question-card [data-testid=practice-question] { font-size: 17px !important; margin-bottom: 17px !important; }
   .practice-choices { gap: 8px; }
-  .practice-screen.learning-redesign.focused-practice .qs-question-card button.qs-option {
+  .practice-screen.learning-redesign.focused-practice .qs-question-card :is(button,label).qs-option {
     min-height: 52px; font-size: 15px !important; gap: 10px; padding: 9px 12px 9px 10px !important;
   }
   .practice-screen.learning-redesign.focused-practice .qs-option-letter { width: 28px; height: 28px; font-size: 13px; }
@@ -314,5 +322,6 @@
   @keyframes practice-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 }
 @media (prefers-reduced-motion:reduce) {
-  .practice-screen.learning-redesign.focused-practice .practice-progress > span, .practice-screen.learning-redesign.focused-practice .qs-question-card button { transition: none; transform: none !important; }
+  .practice-screen.learning-redesign.focused-practice .practice-progress > span,
+  .practice-screen.learning-redesign.focused-practice .qs-question-card :is(button,label.qs-option) { transition: none; transform: none !important; }
 }

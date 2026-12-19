@@ -16,6 +16,14 @@ export function getCourseInteractiveHref(courseKey: string | undefined, search: 
   return withUSStudyContext(path, course.courseKey, search);
 }
 
+/** Separate generated bank drills from the published interactive catalogue. */
+function courseGamesPath(course: CourseEntry): string | undefined {
+  if (!course.isActive) return undefined;
+  if (course.courseKey === "limited-surface-water") return "/limited-surface-water-games";
+  if (statePracticeBank(course.courseKey)) return `/us/games/${course.courseKey}`;
+  return getCourseInteractiveHref(course.courseKey, "");
+}
+
 export type CourseWorkspaceTab = {
   label: string;
   href: string;
@@ -31,6 +39,13 @@ function cleanPath(path: string): string {
 /** Query context may disambiguate a formula sheet, never override another study page. */
 export function getCourseForPath(path: string, search = path.split("?")[1]?.split("#")[0] ?? ""): CourseEntry | undefined {
   const current = cleanPath(path);
+  const gameKey = /^\/us\/games\/([a-z0-9-]+)$/.exec(current)?.[1]
+    ?? /^\/courses\/([a-z0-9-]+)\/interactive$/.exec(current)?.[1]
+    ?? (current === "/limited-surface-water-games" ? "limited-surface-water" : undefined);
+  if (gameKey) {
+    const course = resolveCourseKey(gameKey);
+    return course && courseGamesPath(course) === current ? course : undefined;
+  }
   const candidates = getAllCourses().filter((course) =>
     course.isActive && [
       course.quizPath,
@@ -90,8 +105,7 @@ export function getCourseWorkspaceTabs(course: CourseEntry): CourseWorkspaceTab[
     tabs.push({ label: "Flashcards", href: course.flashcardPath, kind: "flashcards" });
   }
 
-  const gamesHref = getCourseInteractiveHref(course.courseKey, "") ??
-    (course.isActive && statePracticeBank(course.courseKey) ? `/us/games/${course.courseKey}` : undefined);
+  const gamesHref = courseGamesPath(course);
   if (gamesHref) tabs.push({ label: "Games", href: gamesHref, kind: "games" });
 
   tabs.push({ label: "Notes", href: `${course.quizPath}?panel=notes`, kind: "notes" });
@@ -127,7 +141,7 @@ export function getActiveWorkspaceTab(path: string, course: CourseEntry): Course
   if (current === cleanPath(course.mockExamPath)) return "mock";
   if (course.flashcardPath && current === cleanPath(course.flashcardPath)) return "flashcards";
   if (course.formulaPath && current === cleanPath(course.formulaPath)) return "formulas";
-  if (current === cleanPath(`/courses/${course.courseKey}/interactive`)) return "games";
+  if (current === courseGamesPath(course)) return "games";
   if (current === "/dashboard") return "progress";
   return null;
 }

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { TRPCClientError } from "@trpc/client";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
+import { hasNeweaPractice, neweaGrade } from "@/lib/newea";
+import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { CourseFrame } from "@/components/MachinistCoursePresentation";
@@ -94,6 +96,14 @@ function Workspace({ binding, book, deny }: {
 }
 
 function Edition({ path, owner }: { path: WastewaterPath; owner: string }) {
+  // The grade belongs to the public guide only. Never use it to scope the review bank.
+  const grades = new URLSearchParams(useSearch()).getAll("grade");
+  const stream = `wastewater-${path.stream}`;
+  const grade = grades.length !== 1 ? undefined
+    : hasNYGuide(path.code, stream) ? nyGrade(stream, grades[0])?.grade
+    : hasNeweaPractice(path.code, stream) ? neweaGrade(grades[0]) : undefined;
+  const guide = new URLSearchParams({ state: path.code, stream });
+  if (grade) guide.set("grade", grade);
   const utils = trpc.useUtils();
   const api = useMemo(() => utils.client.wastewaterCourse, [utils]);
   const scope = useMemo<Scope>(() => ({ key: path.key, owner, version: wastewaterVersion }), [path, owner]);
@@ -128,7 +138,7 @@ function Edition({ path, owner }: { path: WastewaterPath; owner: string }) {
   return <>
     <div className="ww-review-links">
       <Link href={wastewaterReviewRoot}>← All editions</Link>
-      <Link href={`/us/courses?state=${path.code}&stream=wastewater-${path.stream}`}>Free guide ↗</Link>
+      <Link href={`/us/courses?${guide}`}>Free guide ↗</Link>
     </div>
     {failed ? <p className="ww-directory" role="alert">Review access could not be verified. Check your account and reload.</p>
       : book ? <Study api={api} scope={scope} book={book} deny={() => { setFailed(true); setBook(undefined); }} />

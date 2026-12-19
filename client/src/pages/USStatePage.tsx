@@ -3,7 +3,7 @@ import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import USCourseCard from "@/components/USCourseCard";
-import { combinedUSWaterPracticeScope, usCatalogueCourses } from "@shared/usExamRouting";
+import { combinedUSWaterPracticeScope, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
 import { Link, useParams, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
@@ -26,7 +26,13 @@ export default function USStatePage() {
     </main></USPageLayout>;
   }
   const streams = selected ? [selected, ...US_STREAMS.filter(item => item !== selected)] : US_STREAMS;
-  const available = !selected || usCatalogueCourses(state, selected.key).length > 0;
+  const catalogue = usCatalogueCourses(state, selected?.key);
+  const available = !selected || catalogue.length > 0;
+  const chosen = query.getAll("usProduct").length === 1
+    ? selectedUSCatalogueCourse(catalogue, query.get("usProduct")) : undefined;
+  const returnQuery = new URLSearchParams({ state: state.code });
+  if (selected && available) returnQuery.set("stream", selected.key);
+  if (chosen) returnQuery.set("usProduct", chosen.courseKey);
   const study = wastewaterStudy(state.code, selected?.key, available);
   const guide = !available && selected && hasNYGuide(state.code, selected.key) ? selected.key : undefined;
   const grade = guide && query.getAll("grade").length === 1 ? nyGrade(guide, query.get("grade"))?.grade : undefined;
@@ -46,8 +52,8 @@ export default function USStatePage() {
       : selectedNewea && !available ? <Link className="us-action" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link>
       : guide ? <Link className="us-action" href={`/us/courses?state=NY&stream=${guide}${grade ? `&grade=${grade}` : ""}`}>
         {grade ? `Return to Grade ${grade} study guide` : "Open the free grade guide"}
-      </Link> : <Link href={`/us/courses?state=${state.code}${selected && available ? `&stream=${selected.key}` : ""}`} className="us-action">
-        {selected ? available ? `View ${selected.label} courses` : `Browse other ${state.name} courses` : "View courses and practice"}
+      </Link> : <Link href={`/us/courses?${returnQuery}`} className="us-action">
+        {chosen ? `Return to ${chosen.displayName}` : selected ? available ? `View ${selected.label} courses` : `Browse other ${state.name} courses` : "View courses and practice"}
       </Link>}
       {selectedNewea && available && <p><Link className="us-text-link" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link></p>}
     </USHero>

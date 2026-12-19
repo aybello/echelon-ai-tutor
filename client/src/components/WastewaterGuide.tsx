@@ -63,10 +63,9 @@ export default function WastewaterGuide({ guide, stateName }: { guide: Guide; st
   const collection = guide.stream === "wastewater-collection";
   const topic = collection ? "Wastewater collection" : "Wastewater treatment";
   return <section className="ww-study" data-study-guide={guide.state} aria-labelledby="ww-guide-title">
-    <span className="us-kicker">Free study guide · {stateName}</span>
     <h2 id="ww-guide-title">{topic}</h2>
     <p>Try three original questions with worked explanations. These exercises are independent practice. No full course or exam match is listed for this selection.</p>
-    <div className="newea-layout">
+    <div className="guide-practice-layout">
       <StudyQuestions pool={guide.questions} title={stateName} retry="Try again" />
       <aside className="us-card ww-path" aria-label={`${stateName} certification guidance`}>
         <span className="ww-status">{statusLabels[guide.status]}</span>
