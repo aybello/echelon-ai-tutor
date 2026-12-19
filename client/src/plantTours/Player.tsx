@@ -145,6 +145,7 @@ export default function Player({
     const modal = dialog.current!,
       sound = audio.current!;
     const oldOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
     document.body.style.overflow = "hidden";
     modal.showModal();
     // Start loading only after React has connected the player. A fast error on
@@ -160,6 +161,9 @@ export default function Player({
       sound.pause();
       modal.close();
       document.body.style.overflow = oldOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
   }, [autoplay, tour.id]);
   function seek(seconds: number) {
