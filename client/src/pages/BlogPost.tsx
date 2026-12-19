@@ -5,6 +5,10 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { useMemo } from "react";
+import { BlogFooter, BlogNextStep, useBlogNavigation } from "@/components/BlogLinks";
+import { currentSiteLanguage, useT } from "@/lib/siteLanguage";
+import { articleTags } from "@/lib/blogNavigation";
+import "./Blog.css";
 
 // Configure marked for safe, clean output
 marked.setOptions({ gfm: true, breaks: false });
@@ -15,16 +19,26 @@ function isMarkdown(content: string): boolean {
   return /^\s*#/.test(content) || /\n##\s/.test(content);
 }
 
-function renderContent(content: string): string {
+function renderContent(content: string, courses: string, teams: string, us: boolean): string {
   const html = isMarkdown(content) ? (marked.parse(content) as string) : content;
   // Blog content includes AI-generated posts: never render it unsanitized.
   // DOMPurify strips scripts, event handlers, and javascript: URLs while
   // preserving class attributes used by the prose styling above.
-  return DOMPurify.sanitize(html);
+  if (!us) return DOMPurify.sanitize(html);
+  // Older articles contain Canadian calls to action in the stored HTML.
+  // Change only the exact generic destinations on the sanitized DOM.
+  const body = DOMPurify.sanitize(html, { RETURN_DOM: true });
+  body.querySelectorAll("a[href]").forEach(anchor => {
+    const href = anchor.getAttribute("href");
+    if (href === "/quiz" || href === "/pricing" || href === "/wpi") anchor.setAttribute("href", courses);
+    if (href === "/teams") anchor.setAttribute("href", teams);
+  });
+  return DOMPurify.sanitize(body.innerHTML);
 }
 
 function formatDate(d: Date | string) {
-  return new Date(d).toLocaleDateString("en-CA", {
+  return new Date(d).toLocaleDateString(currentSiteLanguage() === "fr" ? "fr-CA" : "en-CA", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -33,7 +47,7 @@ function formatDate(d: Date | string) {
 
 function TagBadge({ tag }: { tag: string }) {
   return (
-    <span className="inline-block bg-blue-50 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full border border-blue-100">
+    <span lang="en" className="inline-block bg-blue-50 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full border border-blue-100">
       {tag.trim()}
     </span>
   );
@@ -52,6 +66,11 @@ export default function BlogPost() {
     { enabled: !!slug, retry: 1 }
   );
 
+  const t = useT();
+  const nav = useBlogNavigation(post?.tags);
+  const content = useMemo(() => post ? renderContent(post.content, nav.courses, nav.teams, nav.us) : "",
+    [post, nav.courses, nav.teams, nav.us]);
+
   usePageMeta({
     title:
       post?.metaTitle ??
@@ -59,17 +78,17 @@ export default function BlogPost() {
     description:
       post?.metaDescription ??
       post?.excerpt ??
-      "Ontario water and wastewater operator certification study guides.",
+      "Water and wastewater operator certification study guides.",
     keywords:
       post?.tags ??
-      "Ontario water operator exam, OIT certification, wastewater operator",
+      "water operator exam, certification, wastewater operator",
   });
 
   if (!post && fetchStatus === "paused") {
-    return <div className="public-redesign public-redesign-blog-post min-h-screen bg-slate-50"><SiteNav currentPath={`/blog/${slug}`} /><div role="status" className="max-w-3xl mx-auto px-4 py-20">You are offline. Reconnect to load this article.</div></div>;
+    return <div className="public-redesign public-redesign-blog-post min-h-screen bg-slate-50"><SiteNav currentPath={`/blog/${slug}`} /><div role="status" className="max-w-3xl mx-auto px-4 py-20">{t("You are offline. Reconnect to load this article.", "Vous êtes hors ligne. Reconnectez-vous pour charger cet article.")}</div></div>;
   }
 
-  if (isPending || isLoading) {
+  if (!post && (isPending || isLoading)) {
     return (
       <div className="public-redesign public-redesign-blog-post min-h-screen bg-slate-50">
         <SiteNav currentPath={`/blog/${slug}`} />
@@ -93,9 +112,9 @@ export default function BlogPost() {
       <div className="public-redesign public-redesign-blog-post min-h-screen bg-slate-50">
         <SiteNav currentPath={`/blog/${slug}`} />
         <div role="alert" className="max-w-3xl mx-auto px-4 py-20 text-center">
-          <h1 className="text-2xl font-bold text-slate-900 mb-2">Article temporarily unavailable</h1>
-          <p className="text-slate-500 mb-6">We could not check this article. This does not mean it was removed.</p>
-          <button type="button" disabled={isFetching} onClick={() => void refetch()} className="bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg disabled:opacity-50">{isFetching ? "Retrying..." : "Retry"}</button>
+          <h1 className="text-2xl font-bold text-slate-900 mb-2">{t("Article temporarily unavailable", "Article temporairement indisponible")}</h1>
+          <p className="text-slate-500 mb-6">{t("We could not check this article. This does not mean it was removed.", "Nous ne pouvons pas vérifier cet article pour le moment.")}</p>
+          <button type="button" disabled={isFetching} onClick={() => void refetch()} className="bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg disabled:opacity-50">{isFetching ? t("Retrying...", "Nouvel essai...") : t("Retry", "Réessayer")}</button>
         </div>
       </div>
     );
@@ -108,15 +127,13 @@ export default function BlogPost() {
         <div className="max-w-3xl mx-auto px-4 py-20 text-center">
           <div className="text-4xl mb-4">📄</div>
           <h1 className="text-2xl font-bold text-slate-900 mb-2">
-            Post not found
+            {t("Post not found", "Article introuvable")}
           </h1>
           <p className="text-slate-500 mb-6">
-            This article may have been moved or removed.
+            {t("This article may have been moved or removed.", "Cet article a peut-être été déplacé ou supprimé.")}
           </p>
-          <Link href="/blog">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded-lg text-sm transition-colors">
-              Back to Blog
-            </button>
+          <Link href={`/blog${nav.context}`} className="text-blue-600 font-semibold">
+            {t("Back to Blog", "Retour au blogue")}
           </Link>
         </div>
       </div>
@@ -127,139 +144,95 @@ export default function BlogPost() {
     <div className="public-redesign public-redesign-blog-post min-h-screen bg-slate-50">
       <SiteNav currentPath={`/blog/${slug}`} />
 
-      {(isError || fetchStatus === "paused") && <div role="status" className="max-w-3xl mx-auto px-4 py-4 text-amber-900">Showing the previously loaded article. {fetchStatus === "paused" ? "Reconnect to check for updates." : "The latest version could not be checked."} <button type="button" disabled={isFetching} onClick={() => void refetch()}>Retry</button></div>}
+      {(isError || fetchStatus === "paused") && <div role="status" className="max-w-3xl mx-auto px-4 py-4 text-amber-900">{t("Showing the previously loaded article.", "Article chargé précédemment.")} {fetchStatus === "paused" ? t("Reconnect to check for updates.", "Reconnectez-vous pour vérifier les mises à jour.") : t("The latest version could not be checked.", "Impossible de vérifier la dernière version.")} <button type="button" disabled={isFetching} onClick={() => void refetch()}>{t("Retry", "Réessayer")}</button></div>}
 
-      {/* Article header */}
-      <div className="bg-white border-b border-slate-200">
+      <main>
+        <div className="journal-heading">
+          <div className="max-w-3xl mx-auto px-4 py-10">
+            <Link href={`/blog${nav.context}`}>
+              <span className="text-blue-600 text-sm font-medium hover:text-blue-800 cursor-pointer flex items-center gap-1 mb-5">
+                ← {t("Blog", "Blogue")}
+              </span>
+            </Link>
+
+            {post.tags && (
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {articleTags(post.tags).map(tag => (
+                  <TagBadge key={tag} tag={tag} />
+                ))}
+              </div>
+            )}
+
+            <h1 lang="en" className="mb-4 leading-tight">
+              {post.title}
+            </h1>
+
+            <p lang="en" className="text-slate-600 text-lg leading-relaxed mb-6">
+              {post.excerpt}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-4">
+              <span className="font-medium text-slate-700">{post.author}</span>
+              <span>·</span>
+              <span>{formatDate(post.publishedAt)}</span>
+              <span>·</span>
+              <span>{post.readingTimeMinutes} {t("min read", "min de lecture")}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Article body */}
         <div className="max-w-3xl mx-auto px-4 py-10">
-          <Link href="/blog">
-            <span className="text-blue-600 text-sm font-medium hover:text-blue-800 cursor-pointer flex items-center gap-1 mb-5">
-              ← Blog
-            </span>
-          </Link>
+          <article lang="en"
+            className="journal-reading prose prose-slate prose-lg max-w-none
+              prose-headings:font-bold prose-headings:text-slate-900
+              prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+              prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+              prose-p:text-slate-700 prose-p:leading-relaxed prose-p:mb-5
+              prose-ul:text-slate-700 prose-ol:text-slate-700
+              prose-li:mb-1.5
+              prose-strong:text-slate-900
+              prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline
+              prose-blockquote:border-l-blue-400 prose-blockquote:bg-blue-50 prose-blockquote:rounded-r-lg prose-blockquote:py-1
+              prose-table:text-sm prose-th:bg-slate-100 prose-th:text-slate-800
+              prose-code:bg-slate-100 prose-code:text-slate-800 prose-code:rounded prose-code:px-1
+              [&_.content-governance]:mt-12 [&_.content-governance]:rounded-xl [&_.content-governance]:border [&_.content-governance]:border-slate-200
+              [&_.content-governance]:bg-white [&_.content-governance]:p-6 [&_.content-governance_h2]:mt-0 [&_.content-governance_h2]:text-lg
+              [&_.content-governance_p]:text-sm [&_.content-governance_li]:text-sm"
+            dangerouslySetInnerHTML={{ __html: content }}
+          />
 
-          {post.tags && (
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {post.tags.split(",").map(tag => (
-                <TagBadge key={tag} tag={tag} />
-              ))}
+          <BlogNextStep nav={nav} />
+
+          {/* Related posts */}
+          {related && related.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-xl font-bold text-slate-900 mb-5">
+                {t("More articles", "Autres articles")}
+              </h2>
+              <div className="space-y-4">
+                {related.map(r => (
+                  <Link key={r.slug} href={`/blog/${r.slug}${nav.context}`}>
+                    <div className="bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-300 hover:shadow-sm transition-all cursor-pointer group">
+                      <div className="text-xs text-slate-500 mb-1">
+                        {formatDate(r.publishedAt)} · {r.readingTimeMinutes} {t("min read", "min de lecture")}
+                      </div>
+                      <h3 lang="en" className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                        {r.title}
+                      </h3>
+                      <p lang="en" className="text-slate-600 text-sm mt-1 line-clamp-2">
+                        {r.excerpt}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
-
-          <h1 className="text-3xl font-bold text-slate-900 mb-4 leading-tight">
-            {post.title}
-          </h1>
-
-          <p className="text-slate-600 text-lg leading-relaxed mb-6">
-            {post.excerpt}
-          </p>
-
-          <div className="flex items-center gap-3 text-sm text-slate-500 border-t border-slate-100 pt-4">
-            <span className="font-medium text-slate-700">{post.author}</span>
-            <span>·</span>
-            <span>{formatDate(post.publishedAt)}</span>
-            <span>·</span>
-            <span>{post.readingTimeMinutes} min read</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Article body */}
-      <div className="max-w-3xl mx-auto px-4 py-10">
-        <article
-          className="prose prose-slate prose-lg max-w-none
-            prose-headings:font-bold prose-headings:text-slate-900
-            prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-            prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-            prose-p:text-slate-700 prose-p:leading-relaxed prose-p:mb-5
-            prose-ul:text-slate-700 prose-ol:text-slate-700
-            prose-li:mb-1.5
-            prose-strong:text-slate-900
-            prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline
-            prose-blockquote:border-l-blue-400 prose-blockquote:bg-blue-50 prose-blockquote:rounded-r-lg prose-blockquote:py-1
-            prose-table:text-sm prose-th:bg-slate-100 prose-th:text-slate-800
-            prose-code:bg-slate-100 prose-code:text-slate-800 prose-code:rounded prose-code:px-1
-            [&_.content-governance]:mt-12 [&_.content-governance]:rounded-xl [&_.content-governance]:border [&_.content-governance]:border-slate-200
-            [&_.content-governance]:bg-white [&_.content-governance]:p-6 [&_.content-governance_h2]:mt-0 [&_.content-governance_h2]:text-lg
-            [&_.content-governance_p]:text-sm [&_.content-governance_li]:text-sm"
-          dangerouslySetInnerHTML={{ __html: renderContent(post.content) }}
-        />
-
-        <div className="mt-10 rounded-xl border border-blue-100 bg-blue-50 p-6 text-center">
-          <h2 className="text-lg font-bold text-slate-900">
-            {(post.tags ?? "").includes("Employer Resources")
-              ? "Build a certification-ready team"
-              : "Turn the guide into practice"}
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            {(post.tags ?? "").includes("Employer Resources")
-              ? "Onboard operators, assign paid licences, and monitor readiness without exposing individual answers."
-              : "Try free questions first, then choose the course and access term that match your certification goal."}
-          </p>
-          <Link
-            href={
-              (post.tags ?? "").includes("Employer Resources")
-                ? "/teams"
-                : "/quiz"
-            }
-          >
-            <button className="mt-4 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
-              {(post.tags ?? "").includes("Employer Resources")
-                ? "Explore Echelon for Teams"
-                : "Start Free Practice"}
-            </button>
-          </Link>
         </div>
 
-        {/* Related posts */}
-        {related && related.length > 0 && (
-          <div className="mt-10">
-            <h2 className="text-xl font-bold text-slate-900 mb-5">
-              More Articles
-            </h2>
-            <div className="space-y-4">
-              {related.map(r => (
-                <Link key={r.slug} href={`/blog/${r.slug}`}>
-                  <div className="bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-300 hover:shadow-sm transition-all cursor-pointer group">
-                    <div className="text-xs text-slate-500 mb-1">
-                      {formatDate(r.publishedAt)} · {r.readingTimeMinutes} min
-                      read
-                    </div>
-                    <h3 className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
-                      {r.title}
-                    </h3>
-                    <p className="text-slate-600 text-sm mt-1 line-clamp-2">
-                      {r.excerpt}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white mt-8">
-        <div className="max-w-3xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
-          <span>© {new Date().getFullYear()} Echelon Institute</span>
-          <div className="flex gap-4">
-            <Link href="/blog">
-              <span className="hover:text-slate-700 cursor-pointer">Blog</span>
-            </Link>
-            <Link href="/pricing">
-              <span className="hover:text-slate-700 cursor-pointer">
-                Pricing
-              </span>
-            </Link>
-            <Link href="/quiz">
-              <span className="hover:text-slate-700 cursor-pointer">
-                Practice
-              </span>
-            </Link>
-          </div>
-        </div>
-      </footer>
+      </main>
+      <BlogFooter nav={nav} />
     </div>
   );
 }
