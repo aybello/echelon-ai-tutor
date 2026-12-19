@@ -3,6 +3,7 @@
   "include": [
     "scripts/db/**/*.ts",
     "scripts/buildServer.ts",
+    "scripts/install-plant-films.ts",
     "scripts/audit-answer-length-bias.ts",
     "scripts/fix-answer-length-bias.ts",
     "server/answerLengthBias.ts",

@@ -2,7 +2,7 @@ import { statSync } from "node:fs";
 import { resolve } from "node:path";
 import { Box3, Mesh } from "three";
 import { describe, expect, it } from "vitest";
-import { fallback, filterTours, formatTime, narration, poster, provinces, readTime, tours } from "./library";
+import { currentEdition, fallback, filmUrl, filterTours, formatTime, narration, poster, provinces, readTime, tours } from "./library";
 import { batchParts, createModule } from "./model";
 import { contactField } from "./surfaces";
 
@@ -35,9 +35,22 @@ describe("Canadian plant gallery", () => {
     expect(formatTime(68.7)).toBe("1:08");
   });
 
+  it("only offers films when both editions have a media host", () => {
+    expect(currentEdition("original", "")).toBe("interactive");
+    expect(currentEdition("cutaway", "")).toBe("interactive");
+    expect(currentEdition(null, "/films")).toBe("cutaway");
+    expect(currentEdition("unknown", "/films")).toBe("cutaway");
+    expect(currentEdition("original", "/films")).toBe("original");
+    expect(currentEdition("interactive", "/films")).toBe("interactive");
+  });
+
   it.each(tours)("has four playable, sourced chapters for $id", tour => {
     expect(size(narration(tour.id))).toBeGreaterThan(100_000);
     expect(size(poster(tour.id))).toBeGreaterThan(5000);
+    expect(size(poster(tour.id, "cutaway"))).toBeGreaterThan(5000);
+    expect(poster(tour.id, "original")).toBe(poster(tour.id));
+    expect(filmUrl(tour.id, "original").split("/").pop()).toBe(tour.id + ".mp4");
+    expect(filmUrl(tour.id, "cutaway").split("/").pop()).toBe("cutaway-" + tour.id + ".mp4");
     expect(tour.titleFr).not.toEqual(tour.title);
     expect(new URL(tour.source).protocol).toBe("https:");
     expect(tour.stages[0].start).toBe(0);
