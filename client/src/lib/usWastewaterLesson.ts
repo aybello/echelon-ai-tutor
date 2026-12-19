@@ -1,0 +1,56 @@
+import type { TexasWastewaterGrade } from "./texasWastewaterSupplement";
+import type { CourseEntry } from "@shared/courseRegistry";
+import {
+  getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses, usLocalExamLabel, type USStateConfig,
+} from "@shared/usExamRouting";
+
+const texasClasses = new Map<string, TexasWastewaterGrade>([
+  ["tx-wastewater-d", "D"], ["tx-wastewater-treatment-c", "C"],
+  ["tx-wastewater-b", "B"], ["tx-wastewater-a", "A"],
+  ["tx-wastewater-collection-i", "I"], ["tx-wastewater-collection-ii", "II"], ["tx-wastewater-collection-iii", "III"],
+] as const);
+
+export const alaskaPondHref = "/us/courses?state=AK&stream=wastewater-treatment&lesson=wwsp";
+
+// A lesson adds local context to an existing catalogue entry. It never creates a
+// match, switches a bank or supplies a checkout price.
+export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
+  if (!state || !course) return;
+  const stream = course.track;
+  if (stream !== "wastewater-treatment" && stream !== "wastewater-collection") return;
+  const href = "/us/courses?" + new URLSearchParams({ state: state.code, stream, lesson: course.courseKey });
+  if (state.code === "TX") {
+    const grade = texasClasses.get(course.courseKey);
+    if (!grade) return;
+    return {
+      kind: "texas" as const, grade, href, title: "Texas Class " + grade,
+      link: "Class " + grade + " study plan and free practice",
+      scope: "Independent practice for the TCEQ Class " + grade + " topics. This pass gives you exam prep only. Texas requires separate training and license approval.",
+    };
+  }
+  if (state.code !== "AZ" && state.code !== "AK") return;
+  const label = usLocalExamLabel(state, course);
+  const grade = course.classLevel;
+  if (!label || (grade !== 1 && grade !== 2 && grade !== 3 && grade !== 4)) return;
+  return {
+    kind: "wpi" as const, grade, href, title: state.name + " " + label,
+    link: "Exam outline and US calculation practice",
+    scope: "This shared WPI bank includes metric calculations and Canadian examples. Try the US unit exercises below. Your pass is billed in Canadian dollars.",
+  };
+}
+
+export function resolveWastewaterLesson(query: URLSearchParams) {
+  if (["state", "stream", "lesson"].some(key => query.getAll(key).length !== 1)
+    || query.has("usProduct") || query.has("grade") || query.has("province")
+    || query.getAll("country").some(country => country !== "US")) return;
+  const state = getStateByCode(query.get("state"));
+  const stream = query.get("stream");
+  const key = query.get("lesson");
+  if (!state || (stream !== "wastewater-treatment" && stream !== "wastewater-collection")) return;
+  if (key === "wwsp" && state.code === "AK" && stream === "wastewater-treatment") {
+    return { kind: "pond" as const, state };
+  }
+  const course = selectedUSCatalogueCourse(usCatalogueCourses(state, stream), key);
+  const lesson = wastewaterLesson(state, course);
+  if (lesson && course) return { ...lesson, stream, state, course } as const;
+}

@@ -50,7 +50,10 @@ describe("Texas published course identity", () => {
       expect(html).toContain(`href="${path}?country=US&amp;state=TX"`);
     }
     expect(html).toContain("State-specific / no shared course.");
-    expect(html).toContain("Unlisted credentials and missing local exam mappings remain research needs.");
+    expect(html).toContain("Confirm the class on your TCEQ approval");
+    expect(html).toContain("Unlisted credentials need a separate review.");
+    expect(html).not.toContain("do not invent a Texas Collection Class IV");
+    expect(html).not.toContain("exploration cap");
     expect(html).toContain("This course pass is not available to buy right now. Your free preview is still open.");
     expect(html).not.toContain("Dedicated prep is not available or being sold yet");
   });

@@ -234,6 +234,30 @@ describe("shared formula pages' own course-return buttons", () => {
     expect(body).toContain(`href="${course.mockExamPath}?country=US&amp;state=${code}"`);
   });
 
+  it.each([FormulasWpiClass1Ww, FormulasWpiClass2Ww, FormulasWpiClass3Ww, FormulasWpiClass4Ww].map(
+    (Component, index) => [Component, index + 1] as const,
+  ))("shows stream-specific US wastewater formulas and a reversible metric option for class %#", (Component, n) => {
+    for (const code of ["AZ", "AK"] as const) {
+      for (const suffix of ["water-coll", "wastewater"]) {
+        const course = resolveCourseKey(`wpi-class${n}-${suffix}`)!;
+        state.search = usCourseHref(course, "formula", code)!.split("?")[1];
+        const sheet = () => renderToStaticMarkup(createElement(Component)).split("</header>")[1];
+        const html = sheet();
+        expect(html).toContain("US customary units");
+        expect(html).toContain("lesson=" + course.courseKey);
+        expect(html.includes("Wet-Well Pump-Down Time")).toBe(suffix === "water-coll");
+        expect(html.includes("Sludge Volume Index")).toBe(suffix === "wastewater");
+        expect(html).toContain("units=metric");
+        state.search += "&units=metric";
+        const metric = sheet();
+        expect(metric).toContain("Return to US customary formulas");
+        expect(metric).toContain(`href="${course.quizPath}?country=US&amp;state=${code}"`);
+        state.search = `course=${course.courseKey}&province=AB`;
+        expect(sheet()).not.toContain("Return to US customary formulas");
+      }
+    }
+  });
+
   it("keeps generic US formula sheets unassigned when course context is missing or invalid", () => {
     state.search = "country=US&state=AK&course=class1-water";
     const body = renderToStaticMarkup(createElement(FormulasUsClass1)).split("</header>")[1];

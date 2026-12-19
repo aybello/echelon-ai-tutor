@@ -59,7 +59,15 @@ Reviewed [public note topics](https://echeloninstitute.ca/api/trpc/quiz.getModul
 | Laboratory Analysis | Laboratory & Monitoring | Sampling, BOD/TSS, DO/pH and QA/QC. |
 | Security, Safety & Administrative Procedures | Safety, Regulations & Admin | Hazards, confined spaces, reporting and emergency response. |
 
-Single-topic mappings open readable notes; multi-topic mappings show a clearly labelled chooser rather than an arbitrary first note. Every available note remains selectable, including when a recommendation or cached note key is unavailable. Deep-link Notes and the post-answer shortcut use the same resolver. Other courses retain exact-match note behavior, with a chooser fallback.
+Single-topic mappings open readable notes. Multi-topic mappings show a chooser. Every available note remains selectable, including when a recommendation or cached note key is unavailable. Deep-link Notes and the post-answer shortcut use the same resolver.
+
+### Classes I–IV treatment and collection
+
+On 19 December 2026 we compared public `quiz.getBankMeta` modules and `quiz.getModuleOverviews` headings across eight WPI wastewater banks. Of 61 course/module labels, three matched a note title exactly. The [reviewed suggestions](../client/src/lib/studyNotesTopics.ts) connect 59 labels to existing notes. The Class IV collection quiz adds one worked pump drawdown example for the remaining two spellings of lift station operation and maintenance. If the bank supplies either spelling, its content takes precedence.
+
+Treatment recommendations follow process controls, equipment, monitoring and safety. For example, Class III laboratory practice points to toxicity testing and sludge volume index. Class IV laboratory suggestions cover receiving water monitoring and confirmatory sampling. Collection suggestions cover sewer inspection, rehabilitation, pumping, flow and operating risks. Class IV equipment coverage is limited to sensors, automated inspection and predictive maintenance.
+
+The count includes old and new names for the same subject. A recommendation indicates related reading only. It does not establish complete topic coverage or verify legal requirements. Shared notes may describe Canadian rules. Check local regulatory guidance for the intended jurisdiction. Unrecognized labels leave all available notes in the chooser.
 
 ## Sludge unit check
 

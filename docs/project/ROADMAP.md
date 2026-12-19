@@ -6,7 +6,9 @@
 
 ## First priority · US wastewater
 
-**Start by reconciling the US coverage edits with current main.** Then complete the New York treatment review. Keep draft content outside checkout until its identity, quality and access path are verified.
+**19 December update** · Start with Arizona, Alaska and Texas. Check the [Arizona](../us-launch/ARIZONA-WASTEWATER.md), [Alaska](../us-launch/ALASKA-WASTEWATER.md) and [Texas](../us-launch/TEXAS-WASTEWATER.md) scope and run the [read-only check for 15 banks](../us-launch/WPI-WASTEWATER-CHECKS.md#read-only-release-check-for-all-three-states) against the deployed database. Confirm payment, receipt links and access in the release environment before promoting a state. The Alaska pond guide stays free. The New York treatment review remains open.
+
+The table below records the earlier snapshot. Keep draft content outside checkout until its identity, quality and access path are verified.
 
 | Work | Evidence at review | Next action |
 | --- | --- | --- |

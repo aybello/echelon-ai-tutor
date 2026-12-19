@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+import { alaskaPondHref } from "@/lib/usWastewaterLesson";
 import { trpc } from "@/lib/trpc";
 import { wastewaterPaths } from "@shared/wastewaterPaths";
 import { wastewaterGuide } from "@/lib/wastewaterGuides";
@@ -17,7 +19,17 @@ import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sha
 import { usCatalogueCourses, usCourseChoiceLabel, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 
+const USWastewaterLesson = lazy(() => import("./USWastewaterLesson"));
+
 export default function USCourses() {
+  const search = useSearch();
+  if (new URLSearchParams(search).has("lesson")) return <Suspense fallback={<p role="status">Loading study guide…</p>}>
+    <USWastewaterLesson key={search} search={search} />
+  </Suspense>;
+  return <CourseCatalogue />;
+}
+
+function CourseCatalogue() {
   const inventory = useOperatorInventory();
   // The nav already resolves identity. A cached role may show the link, but
   // opening the course requires fresh admin authorization on every operation.
@@ -117,6 +129,8 @@ export default function USCourses() {
           </select>
         </label>}
       </div>
+      {!invalidFilter && state?.code === "AK" && (!stream || stream.key === "wastewater-treatment") &&
+        <Link className="us-text-link" href={alaskaPondHref}>Taking the separate pond exam? Open the free WWSP guide</Link>}
     </USHero>
     <main className="us-main">
       {draft && <Link className="us-action" href={draft.route + (grade && requestedGrade ? `?grade=${grade}` : "")}>Review full course · Admin</Link>}

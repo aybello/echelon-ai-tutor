@@ -1,8 +1,8 @@
 // WPI Class I Wastewater Treatment — Formula & Reference Sheet
 import { useState } from "react";
-import { Link, useSearch } from "wouter";
+import { Link } from "wouter";
 import SiteNav from "@/components/SiteNav";
-import { getFormulaStudyLinks } from "@/lib/courseNavigation";
+import { useWastewaterReference } from "./UsFormulaSheet";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 interface FormulaCard {
@@ -381,7 +381,7 @@ const SECTIONS: FormulaSection[] = [
 ];
 
 export default function FormulasWpiClass1Ww() {
-  const study = getFormulaStudyLinks("/formulas-wpi-class1-ww", useSearch());
+  const { study, reference, usHref } = useWastewaterReference("/formulas-wpi-class1-ww");
   usePageMeta({
     title: "WPI Class 1 Wastewater Formulas",
     description: "Essential formulas and calculations for WPI Class 1 Wastewater operator certification exam. Quick reference formula sheet.",
@@ -393,6 +393,8 @@ export default function FormulasWpiClass1Ww() {
   const filtered = activeSection
     ? SECTIONS.filter((s) => s.id === activeSection)
     : SECTIONS;
+
+  if (reference) return reference;
 
   return (
     <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#0F172A", color: "#F1F5F9" }}>      <style>{`
@@ -408,6 +410,9 @@ export default function FormulasWpiClass1Ww() {
       `}</style>
 
       <SiteNav currentPath="/formulas-wpi-class1-ww" />
+      {usHref && <Link href={usHref} style={{ display: "block", padding: "14px 24px", color: "#1757B8", background: "#EAF2FE", fontWeight: 700, textDecoration: "underline" }}>
+        Return to US customary formulas
+      </Link>}
 
       {/* Hero */}
       <div style={{ background: "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)", borderBottom: "1px solid #334155", padding: "48px 24px 32px" }}>

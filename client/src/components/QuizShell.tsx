@@ -26,6 +26,8 @@ import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funn
 import UsQuizOffer from "@/components/UsQuizOffer";
 import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
+import { getStateByCode } from "@shared/usExamRouting";
+import { wastewaterLesson } from "@/lib/usWastewaterLesson";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { trpc } from "@/lib/trpc";
 import PracticeQuestionStatus from "@/components/PracticeQuestionStatus";
@@ -305,11 +307,16 @@ export default function QuizShell({
   const labPlan = labCourse && labParams.has("fromLab") && planLink(labCourse.courseKey, labParams.get("topic"), search);
   const relatedLesson = lessonLink(labCourse?.courseKey, current?.topic ?? current?.module, current?.question, search);
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
+  const localStudy = React.useMemo(() => usContext.state
+    ? wastewaterLesson(getStateByCode(usContext.state.code), canonicalCourse) : undefined,
+    [canonicalCourse, usContext.state]);
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner
   // actually carries US study context, and stays honest about being shared.
   const displaySubtitle = canonicalCourse?.examFamily === "us-wpi"
     ? `${usContext.state?.name ?? "United States"} · US Class I preparation · Confirm your local exam requirements`
+    : localStudy?.kind === "wpi"
+      ? `${localStudy.title} · Shared WPI preparation. For local requirements, use your state’s rules. Some questions use Canadian examples.`
     : canonicalCourse?.examFamily === "western" && usContext.isUS
       ? `${usContext.state?.name ?? "US"} · Shared WPI preparation · Confirm your local exam requirements`
       : courseSubtitle;
@@ -624,6 +631,7 @@ export default function QuizShell({
           mockHref={mockExamHref ? withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
           onFeedback={examType && history.length >= FEEDBACK_MIN_QUESTIONS ? () => setShowSessionFeedback(true) : undefined}>
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
+            {localStudy && <Link className="practice-interactive-link" href={localStudy.href}>{localStudy.link}</Link>}
             {timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
             {timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
         {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}

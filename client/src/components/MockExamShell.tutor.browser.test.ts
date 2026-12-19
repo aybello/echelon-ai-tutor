@@ -119,7 +119,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function setup(phone: boolean, course = "class2-water") {
+async function setup(phone: boolean, course = "class2-water", search = "") {
   const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(3500);
@@ -128,7 +128,7 @@ async function setup(phone: boolean, course = "class2-water") {
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   page.on("dialog", dialog => dialog.accept());
-  const url = "https://mock-tutor.echelon.test/class2-water-mock";
+  const url = "https://mock-tutor.echelon.test/class2-water-mock" + search;
   await page.addInitScript(value => { (window as any).fixtureCourse = value; }, course);
   await context.route("**/*", route => {
     const request = route.request();
@@ -139,10 +139,12 @@ async function setup(phone: boolean, course = "class2-water") {
     return route.abort("blockedbyclient");
   });
   await page.goto(url);
+  await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+  const intro = await page.locator("body").innerText();
   await page.getByRole("button", { name: /Start Exam/ }).click();
   await page.getByRole("button", { name: "Submit ✓", exact: true }).click();
   await page.getByRole("button", { name: "Review Answers", exact: true }).click();
-  return { page, async close() {
+  return { page, intro, async close() {
     try {
       expect(errors, "React/browser runtime errors").toEqual([]);
       expect(unexpected, "Unexpected resource requests").toEqual([]);
@@ -170,6 +172,19 @@ async function toggleAnswers(page: Page) {
   const reopen = card(page).getByRole("button", { name: "Ask AI Tutor", exact: true });
   if (await reopen.count()) await reopen.click();
 }
+
+it.each([
+  ["wpi-class4-wastewater", "AZ", "Treatment processes: 42"],
+  ["wpi-class2-water-coll", "AK", "Lift stations: 18"],
+] as const)("shows the US topic mix and submits the state for %s in %s", async (course, state, target) => {
+  const fixture = await setup(true, course, "?country=US&state=" + state);
+  try {
+    expect(fixture.intro).toContain(target);
+    expect(fixture.intro.includes("10 unscored questions")).toBe(course === "wpi-class4-wastewater");
+    const start = await fixture.page.evaluate(() => (window as any).requests.find((r: any) => r.kind === "start"));
+    expect(start.input).toMatchObject({ courseKey: course, studyState: state });
+  } finally { await fixture.close(); }
+});
 
 for (const course of ["class1-water", "wpi-class1-water", "us-class1-water", "electrician-309a"]) {
   it(`bounds active mock handler questions 11/12 and filters failed context without losing visible transcript — ${course}`, async () => {

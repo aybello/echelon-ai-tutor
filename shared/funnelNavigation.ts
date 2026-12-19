@@ -6,7 +6,7 @@ import { marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { getReleasedUSProduct } from "./usCommercialRelease";
-import { combinedUSWaterPracticeScope, getStateByCode, selectedUSCatalogueCourse, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 
 export const FUNNEL_PROVINCES = ["ON", "BC", "AB", "SK", "MB", "NS"] as const;
@@ -123,6 +123,17 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
   return withUSStudyContext(`${url.pathname}${url.search}${url.hash}`, productKey, search);
 }
 
+/**
+ * Optional study context only. State never selects a product, payment currency
+ * or entitlement. Ignore stale or unrelated state hints on a returning learner.
+ */
+export function individualCheckoutState(productKey: string, code?: string | null) {
+  if (!code || typeof code !== "string") return undefined;
+  const state = getStateByCode(code);
+  return state && usCatalogueCourses(state).some(course => course.productKey === productKey)
+    ? state.code : undefined;
+}
+
 /** Same-origin referrer preserves the province without adding an untrusted checkout redirect input. */
 export function individualCheckoutCancelPath(productKey: string, referrer: string | undefined, appBaseUrl: string): string {
   if (quebecBank(productKey)) return resolveCourseKey(productKey)!.quizPath;
@@ -137,15 +148,24 @@ export function individualCheckoutCancelPath(productKey: string, referrer: strin
       if (url.origin === app.origin) {
         usSite = marketingRegion(app.hostname, url.pathname) === "US";
         province = hasNovaScotiaProvince(url.searchParams) ? "NS" : funnelProvince(url.searchParams.get("province"));
+        // A course card on /us/states/:slug need not have a state query.
+        // As on that page, the path wins over a stale query parameter.
+        const slug = /^\/us\/states\/([a-z-]+)\/?$/.exec(url.pathname)?.[1];
+        const state = slug && getStateBySlug(slug);
+        if (state) url.searchParams.set("state", state.code);
         studySearch = url.search;
       }
     }
   } catch { /* No valid referrer: use the product's jurisdiction, never another product. */ }
   // Some browsers omit Referer. A shared WPI buyer on our US site should
   // still return to the same US price card, without guessing a state.
-  if (usSite && !province && !readUSStudyContext(studySearch).isUS) {
+  if (usSite && !province) {
     const context = new URLSearchParams(studySearch);
     if (!context.has("country")) context.set("country", "US");
+    // A shared course has no home state. Drop a mismatched state instead
+    // of presenting a different jurisdiction as an approved course match.
+    if (context.has("state") && sharedUSCourses().some(course => course.productKey === productKey)
+        && !individualCheckoutState(productKey, context.get("state"))) context.delete("state");
     studySearch = context.toString();
   }
   return buildPricingHref(productKey, province, studySearch);
