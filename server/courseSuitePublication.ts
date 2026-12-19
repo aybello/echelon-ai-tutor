@@ -1,3 +1,4 @@
+import { banks, validateWastewaterGrades } from './wastewaterCourses/banks';
 import { courseSuiteRegistry, validateCourseSuiteSources, type CourseSuiteDefinition, type CourseSuiteRegistry } from '../shared/courseSuite';
 import bank from './private/machinist429aBank.json';
 import lessons from './private/machinist429aLessons.json';
@@ -11,11 +12,13 @@ const practice = bank.filter(q => q.pool === 'practice');
 const mock = bank.filter(q => q.pool === 'mock');
 if (practice.length + mock.length !== bank.length) throw new Error('Course suite: unbound rows in machinist bank');
 const registeredSources: Readonly<Record<string, Binding>> = {
+  ...banks,
   [MACHINIST_SUITE_METADATA.key]: {
     metadata: MACHINIST_SUITE_METADATA, practice, mock, lessons, cards: MACHINIST_FLASHCARDS,
   },
 };
 const graders = new Map<string, { family: CourseSuiteDefinition['family']; validate: (source: Sources) => void }>([
+  ['wastewaterCourse', { family: 'signed-split', validate: validateWastewaterGrades }],
   [MACHINIST_SUITE_METADATA.authority, { family: 'signed-split', validate: validateMachinistGradedSources }],
 ]);
 

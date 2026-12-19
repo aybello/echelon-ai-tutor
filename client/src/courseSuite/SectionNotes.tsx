@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BookOpen, Calculator, CheckCircle2, ChevronLeft, ChevronRight, Lightbulb, ListChecks, TriangleAlert } from 'lucide-react';
 import { workedExampleSteps, type StudyLesson } from '@shared/courseSuite';
 import './SectionNotes.css';
@@ -51,7 +51,7 @@ function WorkedExample({ lesson }: { lesson: StudyLesson }) {
 }
 
 /** The complete notes for one section, laid out for study rather than reading. */
-export function SectionNotesBody({ lesson }: { lesson: StudyLesson }) {
+export function SectionNotesBody({ lesson, visual }: { lesson: StudyLesson; visual?: ReactNode }) {
   const structured = hasStudyNotes(lesson);
   return <div className='section-notes-body'>
     {lesson.summary && <p className='section-notes-summary'>{lesson.summary}</p>}
@@ -59,6 +59,7 @@ export function SectionNotesBody({ lesson }: { lesson: StudyLesson }) {
       <h3 id={`goals-${lesson.area}`}><CheckCircle2 size={18} aria-hidden='true' />By the end of this section you can</h3>
       <ul>{lesson.objectives.map(line => <li key={line}>{line}</li>)}</ul>
     </section>
+    {visual}
     <KeyFacts lesson={lesson} />
     <Formulas lesson={lesson} />
     {structured
@@ -106,11 +107,12 @@ export function SectionQuickNotes({ lesson }: { lesson: StudyLesson }) {
 
 type NotesProps = {
   lessons: readonly StudyLesson[]; answered: number; total: number; intro: string; testId?: string;
+  renderVisual?: (area: string) => ReactNode;
   practiceCounts?: Readonly<Record<string, number>>; onPracticeSection?: (area: string) => void;
 };
 
 /** Section list, then one section at a time with previous/next and a practice link. */
-export function StudyNotesBook({ lessons, answered, total, intro, testId, practiceCounts, onPracticeSection }: NotesProps) {
+export function StudyNotesBook({ lessons, answered, total, intro, testId, practiceCounts, onPracticeSection, renderVisual }: NotesProps) {
   const [open, setOpen] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const index = open === null ? -1 : lessons.findIndex(l => l.area === open);
@@ -147,7 +149,7 @@ export function StudyNotesBook({ lessons, answered, total, intro, testId, practi
     <button type='button' className='section-notes-back' onClick={() => setOpen(null)}><ChevronLeft size={16} aria-hidden='true' />All sections</button>
     <p className='section-notes-eyebrow'>Section {lesson.area} of {lessons.length}</p>
     <h2 id='notes-heading' ref={heading} tabIndex={-1}>{lesson.title}</h2>
-    <SectionNotesBody lesson={lesson} />
+    <SectionNotesBody lesson={lesson} visual={renderVisual?.(lesson.area)} />
     <div className='section-notes-actions'>
       {onPracticeSection && <button type='button' className='section-notes-primary' onClick={() => onPracticeSection(lesson.area)}>
         Practise Section {lesson.area}{count ? ` (${count} questions)` : ''}

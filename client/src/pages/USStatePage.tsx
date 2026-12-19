@@ -1,5 +1,7 @@
+import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
+import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import USCourseCard from "@/components/USCourseCard";
 import { combinedUSWaterPracticeScope, usCatalogueCourses } from "@shared/usExamRouting";
 import { Link, useParams, useSearch } from "wouter";
@@ -25,20 +27,29 @@ export default function USStatePage() {
   }
   const streams = selected ? [selected, ...US_STREAMS.filter(item => item !== selected)] : US_STREAMS;
   const available = !selected || usCatalogueCourses(state, selected.key).length > 0;
+  const study = wastewaterStudy(state.code, selected?.key, available);
   const guide = !available && selected && hasNYGuide(state.code, selected.key) ? selected.key : undefined;
   const grade = guide && query.getAll("grade").length === 1 ? nyGrade(guide, query.get("grade"))?.grade : undefined;
+  const selectedNewea = hasNeweaPractice(state.code, selected?.key);
+  const practiceGrade = selectedNewea && query.getAll("grade").length === 1 ? neweaGrade(query.get("grade")) : undefined;
+  const practiceLabel = practiceGrade ? `Return to Grade ${practiceGrade} NEWEA practice` : "Try free NEWEA practice";
   const texasClassD = matchedUSCourses(state).find(course => course.courseKey === "us-texas-class-d-water");
   const combinedWater = texasClassD ?? independentUSPracticeCourses(state).find(course => combinedUSWaterPracticeScope(course.courseKey));
   return <USPageLayout>
     <USHero title={`${state.name} operator exam preparation`}>
-      <span className="us-badge">{state.code} · Source check: {US_RESEARCH_CHECKED_DATE}</span>
+      <span className="us-badge">{state.code} · Research baseline {US_RESEARCH_CHECKED_DATE}</span>
       <p>Choose your certification stream first. We link shared WPI courses only where the standardized exam and class match are confirmed. Other programs need separate preparation.</p>
-      {selected && !available && <p role="status">No {selected.label.toLowerCase()} course is listed for {state.name} yet. The exam information for this stream is shown first.</p>}
-      {guide ? <Link className="us-action" href={`/us/courses?state=NY&stream=${guide}${grade ? `&grade=${grade}` : ""}`}>
+      {selectedNewea && <p>Practice for NEWEA’s voluntary regional collection certification, Grades I–IV.</p>}
+      {study?.kind === "local" && <p>Try three practice questions and check the credential requirements. A full course is not available for this selection.</p>}
+      {selected && !available && !study && <p role="status">No {selected.label.toLowerCase()} course is listed for {state.name} yet. The exam information for this stream is shown first.</p>}
+      {study?.kind === "local" ? <Link className="us-action" href={study.href}>Open guide and practice</Link>
+      : selectedNewea && !available ? <Link className="us-action" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link>
+      : guide ? <Link className="us-action" href={`/us/courses?state=NY&stream=${guide}${grade ? `&grade=${grade}` : ""}`}>
         {grade ? `Return to Grade ${grade} study guide` : "Open the free grade guide"}
       </Link> : <Link href={`/us/courses?state=${state.code}${selected && available ? `&stream=${selected.key}` : ""}`} className="us-action">
         {selected ? available ? `View ${selected.label} courses` : `Browse other ${state.name} courses` : "View courses and practice"}
       </Link>}
+      {selectedNewea && available && <p><Link className="us-text-link" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link></p>}
     </USHero>
     <main className="us-main">
       <div className="us-notice"><h2>Confirm your exact exam</h2><p>Local grade names may not match WPI class numbers. Your authority sets eligibility, rules, exam dates, passing requirements and calculator policies. A WPI course is not a state-approved licence or a guarantee of complete exam coverage.</p></div>
@@ -52,6 +63,8 @@ export default function USStatePage() {
           .filter(course => !matches.some(matched => matched.courseKey === course.courseKey));
         const hasCombinedPractice = practiceCourses.some(course => course.courseKey === combinedWater?.courseKey);
         const otherPractice = practiceCourses.filter(course => course.courseKey !== combinedWater?.courseKey);
+        const option = wastewaterStudy(state.code, stream.key, !!(matches.length || practiceCourses.length));
+        const newea = hasNeweaPractice(state.code, stream.key);
         return <section key={stream.key} className="us-card us-program" data-program={stream.key}>
           <span className={`us-badge us-coverage-${coverage.kind}`} data-coverage={coverage.kind}>{matches.some(course => course.examFamily === "us-state") ? "State-specific preparation available" : courses.length === 0 && practiceCourses.length > 0 ? "Independent practice available" : usProgramLabel(program)}</span><h2>{stream.label}</h2>
           {program.authorityName && <p><strong>Program authority:</strong> {program.authorityName}</p>}
@@ -63,12 +76,18 @@ export default function USStatePage() {
           {hasCombinedPractice && <p><a href="#combined-water">View independent practice for water treatment and distribution</a></p>}
           {courses.length > 0 && <div className="us-card-grid us-course-grid">{courses.map(course =>
             <USCourseCard inventory={inventory} key={course.courseKey} course={course} state={state} />)}</div>}
-          {!matches.length && !practiceCourses.length && hasNYGuide(state.code, stream.key)
+          {option?.kind === "local" ? <Link className="us-action" href={option.href}>{stream.label} guide and practice</Link>
+            : !matches.length && !practiceCourses.length && hasNYGuide(state.code, stream.key)
             ? <div className="us-actions"><Link className="us-action us-action-secondary"
                 href={`/us/courses?state=NY&stream=${stream.key}${guide === stream.key && grade ? `&grade=${grade}` : ""}`}>
                 {stream.label} study guide
               </Link></div>
-            : !matches.length && !practiceCourses.length && <p><strong>No state-matched course is linked for this stream yet.</strong> {program.examSystem === "not-offered" ? "Check with the authority about the certification path for your role." : "We need a verified local course or class mapping before presenting one as a match."}</p>}
+            : !matches.length && !practiceCourses.length && !newea && <p><strong>No state-matched course is linked for this stream yet.</strong> {program.examSystem === "not-offered" ? "Check with the authority about the certification path for your role." : "We need a verified local course or class mapping before presenting one as a match."}</p>}
+          {newea && <div>
+            <h3>NEWEA collection practice</h3>
+            <p>Choose Grade I, II, III or IV for free practice questions. NEWEA offers voluntary regional certification for collection operators. Check which credential your employer requires.</p>
+            <Link className={matches.length || practiceCourses.length ? "us-text-link" : "us-action"} href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link>
+          </div>}
           {otherPractice.length > 0 && <div data-independent-practice>
             <h3>Independent practice</h3>
             <p>Try 15 original questions. Course passes include 12 months of access with a one-time payment.</p>

@@ -861,15 +861,15 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "verifiedSharedLevels": []
       },
       {
-        "authorityName": "New England Water Environment Association (NEWEA), Collection System Certification Sub Committee  -  voluntary regional certifier, not a Connecticut state licensing authority",
+        "authorityName": "New England Water Environment Association (NEWEA), voluntary regional Collection Systems Certification Program",
         "authorityUrl": "https://www.newea.org/careers/certification/collection-systems-certification-program/",
         "examSystem": "state-specific",
-        "localLevels": "Grade I, Grade II, Grade III, Grade IV; Operator-in-Training status available for all four grades.",
-        "note": "Independent NEWEA regional examination, not a demonstrated WPI standardized or customized exam. ‘state-specific’ is used as the schema’s non-WPI unique-exam category: these are regional NEWEA exams, NOT Connecticut-authored exams. The June 2026 brochure explicitly identifies a voluntary program across New England, including Connecticut, and requires its own committee to prepare examinations and NEWEA to grade them. No separate mandatory Connecticut collection credential or designation of NEWEA as a DEEP testing contractor was established.",
+        "localLevels": "NEWEA Collection Systems Grade I, Grade II, Grade III and Grade IV. Operator-in-Training (OIT) status is available at each grade.",
+        "note": "NEWEA’s subcommittee writes the exams for this voluntary regional credential, and NEWEA grades them. Connecticut DEEP treatment certification is separate. The sources establish neither a mandatory Connecticut collection credential nor DEEP designation of NEWEA. No standardized WPI class match has been established.",
         "sources": [
           {
-            "evidence": "Section 2.1: ‘This is a voluntary program.’ Sections 4.5 and 6.1 require the Sub Committee to prepare examinations; section 5.1 says NEWEA grades them. Sections 9–10 identify Grades I–IV, and section 3.3 extends OIT to all four grades. Connecticut is named among the six represented states.",
-            "title": "NEWEA Collection Systems Certification Program  -  Rev. 06/2026",
+            "evidence": "Sections 1 and 2.1 establish a voluntary New England program. Sections 3.3 and 10 cover Grades I–IV and OIT status at every grade. Sections 5.1, 6.1 and 6.4 specify NEWEA grading, subcommittee exam preparation and a minimum passing score of 70%. Page 11 lists 100 multiple-choice questions per exam and grade-specific study criteria.",
+            "title": "NEWEA Collection Systems Certification Program, revised June 2026",
             "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
           },
           {
@@ -1105,7 +1105,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Separate Georgia water Class IV Very Small Water System and biological wastewater Class IV Small Wastewater System preparation; neither is equivalent to the generic WPI treatment Class IV course.",
       "If industrial wastewater is included, provide a distinct unnumbered Industrial Wastewater Treatment System Operator route tied to its physical/chemical industrial outline rather than the biological treatment ladder.",
       "Apply Georgia's actual class crosswalk and local certification requirements. Board-approved coursework requirements are water IV 6 hours, III 40 hours, IIIG 40 groundwater hours, II 48 advanced hours; biological wastewater IV 6 hours of waste-stabilization-pond instruction, III 40 hours, II 48 advanced hours; distribution, collection and industrial wastewater each 27 hours. Exam preparation is not automatically Board-approved prerequisite training.",
-      "Resolve biological wastewater Classes I and II before shared-course routing; no exact standardized class mapping for those branches was verified in this acquisition."
+      "Confirm the edition on your exam notice before using the biological Class I–III study outlines."
     ],
     "limits": [
       "As-of target: October 3, 2026. Live sources were accessed October 4, 2026; they are not archived snapshots proving their wording on the cutoff date.",
@@ -1187,7 +1187,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://sos.ga.gov/page/georgia-board-examiners-certification-water-wastewater-treatment-plant-operators-and",
         "examSystem": "mixed",
         "localLevels": "Biological Wastewater Treatment System Operator: Class I, II, III or IV; Industrial Wastewater Treatment System Operator (unnumbered).",
-        "note": "Georgia biological Class III → ABC/WPI standardized Wastewater Treatment Class I is verified through the Board's exact link and the opened outline. Georgia biological Class IV links to Standardized Small Wastewater System Operator, not treatment Class IV. The industrial certificate links to Standardized Physical Chemical Industrial Waste Treatment Operator, a separate specialty. Georgia biological Classes I and II have Board-linked outlines, but their standardized scope and WPI class correspondence were not verified within the source-open cap; do not infer them from the drinking-water crosswalk. Full-stream routing remains unverified.",
+        "note": "For biological treatment, Georgia’s Board links Class III to WPI I, Class II to WPI III and Class I to WPI IV. The Board links Class IV to the small systems exam. Industrial wastewater is a separate specialty. Check the exam edition with the Board because the linked treatment outlines were reprinted in 2023.",
         "sources": [
           {
             "evidence": "Rule 750-3-.03(c) lists Biological Wastewater Treatment System Operator Classes I–IV; .03(d) separately lists Industrial Wastewater Treatment System Operator. Certification is mandatory under .01.",
@@ -1195,7 +1195,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://rules.sos.ga.gov/gac/750-3"
           },
           {
-            "evidence": "Georgia Wastewater Class III links to /1147/; Class IV to /6293/; Industrial Operator to /6287/. Georgia Classes I and II link to /1156/ and /1153/, whose contents were not opened.",
+            "evidence": "The Board links local Classes I, II and III to WPI outlines 1156, 1153 and 1147, respectively. The small system and industrial outlines are separate.",
             "title": "Georgia Board FAQ  -  Examination Study Guides",
             "url": "https://sos.ga.gov/page/georgia-board-examiners-certification-water-wastewater-treatment-plant-operators-and"
           },
@@ -1208,12 +1208,28 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "Explicitly identifies /6293/ as Standardized Small Wastewater System Operator and /6287/ as Standardized Physical Chemical Industrial Waste Treatment Operator.",
             "title": "WPI Historical Need-to-Know Criteria",
             "url": "https://gowpi.org/services/abc-testing/need-to-know-criteria/"
+          },
+          {
+            "title": "Georgia biological Class I · WPI treatment Class IV",
+            "url": "https://www.gowpi.org/download/1156/?tmstv=1683650160",
+            "evidence": "The Board’s Class I link opens the ABC Standardized Wastewater Treatment Operator Class IV outline, reprinted April 2023. Checked December 18, 2026."
+          },
+          {
+            "title": "Georgia biological Class II · WPI treatment Class III",
+            "url": "https://www.gowpi.org/download/1153/?tmstv=1683650140",
+            "evidence": "The Board’s Class II link opens the ABC Standardized Wastewater Treatment Operator Class III outline, reprinted April 2023. Checked December 18, 2026."
           }
         ],
         "stream": "wastewater-treatment",
-        "localLabelsByWpiClass": {"1": "Biological Class III"},
+        "localLabelsByWpiClass": {
+          "1": "Biological Class III",
+          "3": "Biological Class II",
+          "4": "Biological Class I"
+        },
         "verifiedSharedLevels": [
-          1
+          1,
+          3,
+          4
         ]
       },
       {
@@ -2242,21 +2258,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "verifiedSharedLevels": []
       },
       {
-        "authorityName": "New England Water Environment Association (NEWEA), voluntary regional collection-system certification; not Maine DEP treatment licensure",
+        "authorityName": "New England Water Environment Association (NEWEA), voluntary regional Collection Systems Certification Program",
         "authorityUrl": "https://www.newea.org/careers/certification/collection-systems-certification-program/",
         "examSystem": "unverified",
-        "localLevels": "NEWEA Collection Systems Grade I, Grade II, Grade III, Grade IV; Operator-in-Training status is available for all four grades.",
-        "note": "The offered route is a voluntary regional NEWEA program. Its own committee prepares the examinations; this is not evidence of WPI standardized collection exams. The schema has no regional association-authored exam category, so unverified is used rather than incorrectly labeling it a Maine state-authored exam. Program existence and NEWEA exam ownership are verified; no separate Maine state-issued collection credential was established in the opened sources.",
+        "localLevels": "NEWEA Collection Systems Grade I, Grade II, Grade III and Grade IV. Operator-in-Training (OIT) status is available at each grade.",
+        "note": "NEWEA’s subcommittee writes the exams for this voluntary regional credential, and NEWEA grades them. Maine DEP describes preparation for these exams. A separate Maine-issued collection credential remains unverified. No standardized WPI class match has been established.",
         "sources": [
+          {
+            "evidence": "Sections 1 and 2.1 establish a voluntary New England program. Sections 3.3 and 10 cover Grades I–IV and OIT status at every grade. Sections 5.1, 6.1 and 6.4 specify NEWEA grading, subcommittee exam preparation and a minimum passing score of 70%. Page 11 lists 100 multiple-choice questions per exam and grade-specific study criteria.",
+            "title": "NEWEA Collection Systems Certification Program, revised June 2026",
+            "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
+          },
           {
             "evidence": "DEP identifies Maine preparation for 'Grades 1 through 4 of the NEWEA Collection Systems Certification exams,' establishing the collection route independently of drinking-water certification.",
             "title": "Maine DEP September 2023 O&M Newsletter",
             "url": "https://content.govdelivery.com/accounts/MEDEP/bulletins/36cc6a1"
-          },
-          {
-            "evidence": "Section 2.1: 'This is a voluntary program.' Sections 4.5 and 6.1 assign examination preparation to NEWEA's subcommittee. Sections 9–10 identify Grades I–IV; the brochure supplies its own Need-to-Know Criteria and NEWEA formula sheet.",
-            "title": "NEWEA Collection Systems Certification Program, revised June 2026",
-            "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
           }
         ],
         "stream": "wastewater-collection",
@@ -2385,13 +2401,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "For drinking-water eligibility information, distinguish Board-approved Basic Treatment training for Grade 2, Advanced Treatment training for Grades 3–4, and Distribution training covering Grades 2–4; these are prerequisites, not evidence of unique exam content.",
       "Wastewater-treatment course specifications must preserve the Municipal, Industrial and Combined local tracks. Use the Massachusetts exam-reference subjects, including industrial pretreatment and metal-wastestream treatment; obtain grade-specific blueprints before assigning shared WPI courses.",
       "A Massachusetts wastewater regulatory supplement can separately address the MassDEP-listed 257 CMR 2.00 certification rules and 314 CMR 12.00 operation, maintenance and pretreatment standards; their listing does not establish exam weighting.",
-      "For any NEWEA collection course route, first verify the June 2026 brochure, exact four-grade names and grade-specific examination outline; do not substitute WPI collection classes on the basis of similar numbering."
+      "Use NEWEA’s June 2026 grade-specific criteria and formula sheet for voluntary regional collection Grades I–IV. Confirm the Grade III percentages with NEWEA before setting question counts because the published weights total 99%."
     ],
     "limits": [
-      "Eight source opens were used; all cited evidence comes from opened pages/documents, not search snippets.",
+      "The initial review used eight sources. The collection update also uses NEWEA’s June 2026 program brochure.",
       "Assessment targets October 3, 2026; live sources were accessed October 4, 2026, without an archived October 3 snapshot.",
       "No explicit Massachusetts Grade-to-WPI Class crosswalk was established, so verifiedSharedLevels remains empty even where standardized drinking-water adoption is supported.",
-      "Wastewater exam origin and collection legal status/grade names remain unverified, not unsupported or not-offered. NEWEA is primary evidence for its regional program, not verified evidence of Massachusetts state designation.",
+      "Wastewater treatment exam origin and state designation of NEWEA remain unverified. NEWEA confirms its own voluntary regional collection program.",
       "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate."
     ],
     "name": "Massachusetts",
@@ -2476,12 +2492,17 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "verifiedSharedLevels": []
       },
       {
-        "authorityName": "New England Water Environment Association (NEWEA), regional certification issuer; Massachusetts statutory certifying authority or state designation not verified",
+        "authorityName": "New England Water Environment Association (NEWEA), voluntary regional Collection Systems Certification Program",
         "authorityUrl": "https://www.newea.org/careers/certification/collection-systems-certification-program/",
         "examSystem": "unverified",
-        "localLevels": "Four grade levels are confirmed for NEWEA's regional program; exact current grade names were not verified in the opened source.",
-        "note": "NEWEA explicitly offers collection-personnel certification in the New England States, but the opened sources do not establish Massachusetts mandatory collection licensure, state designation, or standardized WPI/ABC exam adoption. Keep this association program distinct from MassDEP wastewater-treatment licensure; its voluntary/mandatory legal status and exam origin remain unverified in this acquisition set.",
+        "localLevels": "NEWEA Collection Systems Grade I, Grade II, Grade III and Grade IV. Operator-in-Training (OIT) status is available at each grade.",
+        "note": "NEWEA’s subcommittee writes the exams for this voluntary regional credential, and NEWEA grades them. MassDEP treatment licensure is separate. Neither Massachusetts designation of NEWEA nor mandatory state collection licensure has been verified. No standardized WPI class match has been established.",
         "sources": [
+          {
+            "evidence": "Sections 1 and 2.1 establish a voluntary New England program. Sections 3.3 and 10 cover Grades I–IV and OIT status at every grade. Sections 5.1, 6.1 and 6.4 specify NEWEA grading, subcommittee exam preparation and a minimum passing score of 70%. Page 11 lists 100 multiple-choice questions per exam and grade-specific study criteria.",
+            "title": "NEWEA Collection Systems Certification Program, revised June 2026",
+            "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
+          },
           {
             "evidence": "Program is 'offered in four grade levels' for collection-systems personnel 'in the New England States'; links a June 2026 brochure and eligibility point system. No standardized WPI/ABC scope is stated.",
             "title": "NEWEA: Collection Systems Certification Program",
@@ -2503,7 +2524,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "limits": [
       "Assessment target: October 3, 2026. Live official sources were retrieved October 4, 2026; this is not an archived October 3 snapshot. The collection implementation page explicitly carries an August 17, 2026 update.",
       "Eight official state pages/documents were opened; no search snippet was used as proof.",
-      "Wastewater-treatment findings verify the municipal program. Separate industrial wastewater credentials and voluntary collection credentials remain unverified, not classified as unsupported or absent.",
+      "Municipal wastewater treatment is documented. Separate industrial wastewater credentials remain unverified. In December 2026 MWEA listed voluntary Collection System Maintenance Grades 1–4 separately from the future EGLE certification.",
       "All verifiedSharedLevels arrays are empty: no opened source establishes both standardized WPI/ABC exam scope and an explicit Michigan-grade-to-WPI-class correspondence. State preparation is supported by explicit rule text, not inferred from membership, delivery vendor, reciprocity or generic ABC content."
     ],
     "name": "Michigan",
@@ -2586,7 +2607,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.michigan.gov/egle/about/organization/water-resources/wastewater/operator-certification/municipal/collection-system-rtb-certs",
         "examSystem": "not-offered",
         "localLevels": "New statutory collection-system classes: Class C1, Class C2, Class C3, Class C4, with C1 highest. These are not currently offered EGLE exam levels as of the requested date.",
-        "note": "Not offered refers specifically to EGLE's new state collection certification exams, not to a claim that no voluntary credential exists. Rules are effective, but communities need not comply immediately; EGLE must first classify systems. Exam development and implementation are pending, with earliest anticipated offerings mid- to late 2028. The rules prescribe state-prepared class-specific exams; no operating standardized WPI/ABC route or crosswalk is verified. Voluntary association credentials were not independently verified.",
+        "note": "EGLE anticipates initial classification and state collection exams no earlier than mid to late 2028. MWEA offers voluntary CWEA Collection System Maintenance certification separately. EGLE does not recognize it as state certification.",
         "sources": [
           {
             "evidence": "'While the rules are now in effect, communities are not required to comply immediately.' EGLE must first classify collection systems. 'The earliest anticipated timeline for initial system classifications and exam offerings is mid- to late 2028.' The page says supporting materials and exam development are still being developed; updated August 17, 2026.",
@@ -2597,6 +2618,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "R 299.2911 names collection classes 'C1, C2, C3, or C4, with class C1 being the highest'; R 299.2918 sets their operator qualification requirements. R 299.2922 requires department-prepared, separate class examinations.",
             "title": "Sewerage Systems  -  Michigan Administrative Rules, effective April 29, 2026",
             "url": "https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20299.2901%20to%20R%20299.2974.pdf"
+          },
+          {
+            "title": "Michigan Water Environment Association · Technical certifications",
+            "url": "https://www.mi-wea.org/technical_certifications.php",
+            "evidence": "MWEA lists voluntary Collection System Maintenance Grades 1–4 and distinguishes these from EGLE certification."
           }
         ],
         "stream": "wastewater-collection",
@@ -2779,12 +2805,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/",
         "examSystem": "wpi-standardized",
         "localLevels": "Class I, Class II, Class III, Class IV",
-        "note": "MDEQ moved to WPI standardized wastewater examinations in 2026. Its Wastewater Exams page (rechecked December 17, 2026) links WPI's Wastewater Treatment Operator Class I to IV Need-to-Know Criteria as the criteria for its exam levels, and Mississippi's local classes are Class I to IV. Following the same standard used for Wyoming and Oregon drinking water (a state exam page linking the WPI criteria for its entry level), Class I is the verified shared level. Higher classes are not mapped here because MDEQ does not state the pairing class by class.",
+        "note": "MDEQ adopted standardized WPI wastewater exams in 2026. Its exam page links each of the four treatment classes to the corresponding WPI treatment outline. These mappings apply to treatment only. Voluntary collection Classes I-C and II-C are separate.",
         "sources": [
           {
             "url": "https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/wastewater-exams/",
-            "title": "MDEQ - Wastewater Exams (rechecked 2026-12-17)",
-            "evidence": "'In 2026, MDEQ's wastewater operator certification program transitioned to the standardized wastewater examinations developed by our testing partner, WPI.' Under 'Need-To-Know Criteria' ('These documents are developed by WPI and provide an explanation of exam content areas') it links 'Class I Need-To-Know Criteria' to 'Class IV Need-To-Know Criteria'. The Class I file is WPI's 'Need-to-Know Criteria, Wastewater Treatment Operator Class I' for the 'Wastewater Treatment Operator Class I Certification Exam'. The resources page says the criteria are 'for each exam level'."
+            "title": "MDEQ · Wastewater Exams (checked December 18, 2026)",
+            "evidence": "MDEQ confirms the 2026 transition to WPI standardized exams. Its four labeled exam-level links each open a state-hosted WPI treatment outline for that class."
           },
           {
             "evidence": "'In 2026, MDEQ’s wastewater operator certification program transitioned from our existing wastewater examinations to the standardized wastewater examinations developed by our testing partner, WPI.' It links the 2025 Need-to-Know Criteria and describes criteria 'for each exam level.'",
@@ -2797,14 +2823,39 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.mdeq.ms.gov/wp-content/uploads/2017/06/11-Miss.-Admin.-Code-Pt.-6.-Ch.-3.pdf"
           },
           {
-            "evidence": "Lists '2025 Standardized Wastewater Treatment Operator' Classes I, II, III and IV, but provides no Mississippi local-class crosswalk; instructs candidates to confirm appropriate materials with their certifying authority.",
-            "title": "WPI 2025 Need-to-Know Criteria  -  linked by MDEQ",
-            "url": "https://gowpi.org/services/2025-need-to-know-criteria/"
+            "title": "MDEQ · Treatment Class I criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-I-NTKC.pdf",
+            "evidence": "MDEQ’s Class I exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class I criteria. Checked December 18, 2026."
+          },
+          {
+            "title": "MDEQ · Treatment Class II criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-II-NTKC.pdf",
+            "evidence": "MDEQ’s Class II exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class II criteria. Checked December 18, 2026."
+          },
+          {
+            "title": "MDEQ · Treatment Class III criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-III-NTKC.pdf",
+            "evidence": "MDEQ’s Class III exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class III criteria. Checked December 18, 2026."
+          },
+          {
+            "title": "MDEQ · Treatment Class IV criteria (PDF)",
+            "url": "https://www.mdeq.ms.gov/wp-content/uploads/2026/11/Wastewater-Treatment-Class-IV-NTKC.pdf",
+            "evidence": "MDEQ’s Class IV exam link opens WPI’s 2025 standardized Wastewater Treatment Operator Class IV criteria. Checked December 18, 2026."
           }
         ],
         "stream": "wastewater-treatment",
-        "localLabelsByWpiClass": {"1": "Class I"},
-        "verifiedSharedLevels": [1]
+        "localLabelsByWpiClass": {
+          "1": "Class I",
+          "2": "Class II",
+          "3": "Class III",
+          "4": "Class IV"
+        },
+        "verifiedSharedLevels": [
+          1,
+          2,
+          3,
+          4
+        ]
       },
       {
         "authorityName": "Mississippi Department of Environmental Quality (MDEQ), Wastewater Operator Training and Certification Program",
@@ -3417,27 +3468,32 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "Lists Grades I–IV and their OIT statuses. Exam-format table specifies matching, math-word problems and Grade III–IV essays. Requires a Certification Committee interview for Grade II or higher, or Grade I operators in responsible charge, once during a career.",
             "title": "Wastewater Operator FAQ  -  NHDES",
             "url": "https://www.des.nh.gov/wastewater-operator-faq"
+          },
+          {
+            "title": "New Hampshire · Env-Wq 304",
+            "url": "https://gc.nh.gov/rules/state_agencies/env-wq300.html",
+            "evidence": "Sections 304.05, 304.07 and 304.13 cover the three-year operator-in-training period, exam eligibility and certification committee meeting. Check the exception for previously certified operators."
           }
         ],
         "stream": "wastewater-treatment",
         "verifiedSharedLevels": []
       },
       {
-        "authorityName": "New England Water Environment Association (NEWEA), Collection System Certification Sub Committee  -  voluntary regional certification",
+        "authorityName": "New England Water Environment Association (NEWEA), voluntary regional Collection Systems Certification Program",
         "authorityUrl": "https://www.newea.org/careers/certification/collection-systems-certification-program/",
         "examSystem": "state-specific",
-        "localLevels": "Grade I, Grade II, Grade III and Grade IV; OIT status available at all four grades.",
-        "note": "NH-specific administrator information identifies this as voluntary NEWEA certification, separate from mandatory NHDES wastewater-treatment certification. The state-specific label denotes NEWEA's own regional program-specific examinations, not an NH government-authored exam: its June 2026 brochure explicitly assigns exam preparation to its Sub Committee. No standardized WPI/ABC adoption or shared-class mapping is established.",
+        "localLevels": "NEWEA Collection Systems Grade I, Grade II, Grade III and Grade IV. Operator-in-Training (OIT) status is available at each grade.",
+        "note": "NEWEA’s subcommittee writes the exams for this voluntary regional credential, and NEWEA grades them. NHDES treatment certification is separate. The state sources establish neither NHDES designation of NEWEA nor a mandatory New Hampshire collection credential. No standardized WPI class match has been established.",
         "sources": [
+          {
+            "evidence": "Sections 1 and 2.1 establish a voluntary New England program. Sections 3.3 and 10 cover Grades I–IV and OIT status at every grade. Sections 5.1, 6.1 and 6.4 specify NEWEA grading, subcommittee exam preparation and a minimum passing score of 70%. Page 11 lists 100 multiple-choice questions per exam and grade-specific study criteria.",
+            "title": "NEWEA Collection Systems Certification Program, revised June 2026",
+            "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
+          },
           {
             "evidence": "'Certification for Collection System Operators is a voluntary program administered through the New England Water Environment Association'; identifies four grades and NEWEA's examination committee.",
             "title": "Resources  -  New Hampshire  -  NEWEA",
             "url": "https://www.newea.org/careers/professional-development/resources-new-hampshire/"
-          },
-          {
-            "evidence": "Sections 2.1, 3.3, 6.1 and 10 establish voluntary status, OIT at Grades 1–4, and Sub Committee preparation of examinations. Its exam section supplies a four-grade Need to Know outline and describes 100 multiple-choice questions.",
-            "title": "Collection Systems Certification Program  -  NEWEA, revised June 2026",
-            "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
           }
         ],
         "stream": "wastewater-collection",
@@ -4251,7 +4307,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "limits": [
       "Requested reference date is October 3, 2026. Sources were opened live on October 4, 2026; no archived October 3 snapshot comparison was obtained. DEQ's examination adoption notice has an explicit May 1, 2025 effective date.",
       "Eight source opens were used. OHA's Operator Exam FAQs and the Secretary of State's wastewater rules division returned no substantive rule/FAQ text. DEQ's PSI handbook contained delivery policies, not a grade-to-class crosswalk.",
-      "The complete local wastewater grade ladder and explicit per-stream local Grade-to-WPI Class correspondence were not independently established in the acquired text. Empty verifiedSharedLevels arrays deliberately prevent unsupported grade routing.",
+      "Oregon Grade I has a WPI Class I study route in treatment and collection. Confirm the exam for Grades II–IV with Oregon DEQ.",
       "ABC study criteria, formula sheets, PSI delivery, and reciprocity language were not treated as proof of standardized exams. Mandatory versus voluntary status of ancillary credentials was not fully verified.",
       "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate."
     ],
@@ -4500,12 +4556,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "dedicatedCourseNeeds": [
       "Separate VSS Treatment and VSS Distribution routing from numerical drinking-water Classes 1–4; obtain the VSS-specific exam outline before assigning shared content.",
       "For wastewater treatment, align preparation to the current RIDEM grade-specific study guides rather than assuming a WPI-standardized outline. The opened Grade 1 guide specifically supports Rhode Island certification-law/regulation content alongside its listed treatment, laboratory, maintenance and safety topics; Grade 2–4 guide contents were not opened.",
-      "Keep the NEWEA voluntary collection-certification route separate from mandatory RIDEM treatment licensure. Confirm its current four-grade brochure, exact labels and exam specifications before deciding whether dedicated NEWEA preparation or shared WPI courses are appropriate."
+      "Use NEWEA’s June 2026 grade-specific criteria and formula sheet for voluntary regional collection Grades I–IV. Confirm the Grade III percentages with NEWEA before setting question counts because the published weights total 99%."
     ],
     "limits": [
       "Target date is October 3, 2026; sources were accessed October 4, 2026. Current official/administrator pages and documents dated before the target support these findings, but no archived October 3 snapshot was acquired.",
-      "Eight source opens were used, including one obsolete NEWEA voluntary-certification URL that returned page-not-found. No further sources were opened; the current NEWEA brochure and WPI class specifications were not inspected.",
-      "Drinking-water standardized status is directly verified, but explicit local-to-WPI class crosswalks remain unverified under the requested strict routing rule. Wastewater exam provenance remains unverified, not proven unsupported or state-specific.",
+      "The initial review included an obsolete NEWEA link. The June 2026 brochure now confirms the regional collection grades and exam outline. WPI class specifications were outside this collection review.",
+      "The initial review confirmed standardized drinking-water exams without establishing the class crosswalks. Wastewater treatment exam provenance remains unverified.",
       "The older NEWEA Rhode Island resource page conflicts with RIDEM/RIDOH on some renewal and OIT details; it is used only for the collection-program distinction, corroborated by the current NEWEA program page. No private records or exam-result rosters were used.",
       "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate."
     ],
@@ -4586,12 +4642,17 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "verifiedSharedLevels": []
       },
       {
-        "authorityName": "New England Water Environment Association (NEWEA), Collection Systems Certification Committee  -  voluntary regional certification, not RIDEM treatment licensure",
+        "authorityName": "New England Water Environment Association (NEWEA), voluntary regional Collection Systems Certification Program",
         "authorityUrl": "https://www.newea.org/careers/certification/collection-systems-certification-program/",
         "examSystem": "unverified",
-        "localLevels": "Four grade levels confirmed; exact current grade labels were not enumerated in the opened administrator pages and remain unverified.",
-        "note": "Do not mark collection not-offered merely because RIDEM lacks authority over full-time collection crews: NEWEA administers a separate voluntary program serving Rhode Island. Opened administrator pages do not explicitly identify standardized WPI, customized ABC, or independent exam authorship. No shared-level correspondence is verified.",
+        "localLevels": "NEWEA Collection Systems Grade I, Grade II, Grade III and Grade IV. Operator-in-Training (OIT) status is available at each grade.",
+        "note": "NEWEA’s subcommittee writes the exams for this voluntary regional credential, and NEWEA grades them. RIDEM says full-time collection maintenance crews fall outside its treatment operator licensing authority. No standardized WPI class match has been established.",
         "sources": [
+          {
+            "evidence": "Sections 1 and 2.1 establish a voluntary New England program. Sections 3.3 and 10 cover Grades I–IV and OIT status at every grade. Sections 5.1, 6.1 and 6.4 specify NEWEA grading, subcommittee exam preparation and a minimum passing score of 70%. Page 11 lists 100 multiple-choice questions per exam and grade-specific study criteria.",
+            "title": "NEWEA Collection Systems Certification Program, revised June 2026",
+            "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
+          },
           {
             "evidence": "Full-time collection-system maintenance crews are not considered treatment operators and do not need that licensure; the Board lacks authority to license those positions.",
             "title": "Wastewater Operator Certification: Frequently Asked Questions  -  RIDEM",
@@ -5197,13 +5258,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Vermont drinking-water local-class and regulatory overlay: groundwater Class 2 versus advanced-treatment Class 3, surface-water/GWUDI Class 4A/B/C, and the Vermont Water Supply Rule. Obtain actual Class 2/3/4 exam outlines before declaring these unique or shared WPI exams; 1A/1B are not examination-preparation routes.",
       "Separate Class D routing and local requirements, including the July 1, 2029 implementation deadline and restricted legacy training alternative. Obtain the D examination outline rather than assigning an unsupported WPI distribution level.",
       "Separate outline verification for Domestic V and Industrial Paper/Dairy/Metal I, II and IV. Their distinct local license types/grades are explicit, but their unique-exam syllabi are not verified. Include applicable OPR licensing rules and DEC facility/scope requirements in a Vermont regulatory overlay.",
-      "For collection, verify NEWEA’s current voluntary-program grade labels and exam outlines before preparing a dedicated regional-exam route; no mandatory Vermont or shared WPI collection route is established."
+      "Use NEWEA’s June 2026 grade-specific criteria and formula sheet for voluntary regional collection Grades I–IV. Confirm the Grade III percentages with NEWEA before setting question counts because the published weights total 99%."
     ],
     "limits": [
-      "Eight source URLs were opened, respecting the exploration cap. Findings use opened text, not search snippets.",
+      "The initial review used eight sources. The collection update also uses NEWEA’s June 2026 program brochure.",
       "Research targeted October 3, 2026; live pages were retrieved October 4, 2026. No archived October 3 snapshot was obtained. The drinking-water exam page explicitly contains the 2026 schedule.",
       "No opened source explicitly establishes standardized WPI/ABC scope together with local-grade correspondence; all verifiedSharedLevels therefore remain empty. ‘Unverified’ denotes an evidence gap, not proof that shared or customized exams are absent.",
-      "The undefined ‘4A1’ entry and exact current voluntary collection grade labels remain unresolved. NEWEA’s Vermont resource is used only for its collection-program statement, not its superseded state treatment authority or requirements.",
+      "The undefined ‘4A1’ entry remains unresolved. NEWEA’s Vermont resource supports the collection program only. Its treatment licensing information predates the transfer to OPR.",
       "October 11, 2026 update: This state has a local, customized or state-defined drinking-water exam route that is not a verified match for Echelon's standardized WPI Class I course. Shared routing remains off."
     ],
     "name": "Vermont",
@@ -5277,12 +5338,17 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "verifiedSharedLevels": []
       },
       {
-        "authorityName": "New England Water Environment Association (NEWEA), Collection Systems Certification Committee  -  voluntary program; no mandatory Vermont collection-certification authority verified",
-        "authorityUrl": "https://www.newea.org/careers/professional-development/resources-vermont/",
+        "authorityName": "New England Water Environment Association (NEWEA), voluntary regional Collection Systems Certification Program",
+        "authorityUrl": "https://www.newea.org/careers/certification/collection-systems-certification-program/",
         "examSystem": "unverified",
-        "localLevels": "Four voluntary certification grades; exact current grade labels were not verified in the opened source.",
-        "note": "NEWEA’s Vermont resource explicitly identifies a separate voluntary collection certification program. It does not establish standardized ABC/WPI use, customized ABC use, or exam authorship. Its treatment-licensing material is outdated relative to the official OPR transfer, so current collection grade names and program details require confirmation. Do not infer collection certification from either drinking-water or wastewater-treatment exams.",
+        "localLevels": "NEWEA Collection Systems Grade I, Grade II, Grade III and Grade IV. Operator-in-Training (OIT) status is available at each grade.",
+        "note": "NEWEA’s subcommittee writes the exams for this voluntary regional credential, and NEWEA grades them. A mandatory Vermont collection credential remains unverified. Use OPR for current state treatment licensing requirements. No standardized WPI class match has been established.",
         "sources": [
+          {
+            "evidence": "Sections 1 and 2.1 establish a voluntary New England program. Sections 3.3 and 10 cover Grades I–IV and OIT status at every grade. Sections 5.1, 6.1 and 6.4 specify NEWEA grading, subcommittee exam preparation and a minimum passing score of 70%. Page 11 lists 100 multiple-choice questions per exam and grade-specific study criteria.",
+            "title": "NEWEA Collection Systems Certification Program, revised June 2026",
+            "url": "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf"
+          },
           {
             "evidence": "‘Certification for Collection System Operators is a voluntary program administered through the New England Water Environment Association, Inc.’ The page says there are ‘four Grades’ based on complexity and flow, and that examinations are held by NEWEA’s Collection Systems Certification Committee. It does not identify WPI/ABC standardized exams.",
             "title": "Resources – Vermont: Vermont Wastewater and Drinking Water Certification and Training Requirements",

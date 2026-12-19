@@ -1,3 +1,4 @@
+import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { CoursePracticeCount } from "@/components/CoursePracticeCount";
 import { operatorCountAnswer } from "@shared/operatorInventory";
 import { FinderInventory, useOperatorInventory } from "@/hooks/useOperatorInventory";
@@ -134,13 +135,14 @@ export default function USLanding() {
           <div className="usl-stream-grid">
             {US_STREAMS.map(item => {
               const summary = streamSummary(item.key);
+              const study = wastewaterStudy(stateConfig?.code, item.key, summary.count > 0);
               return (
                 <Link className="us-card us-stream-tile" key={item.key} href={catalogueHref(item.key)}>
                   <span className="usl-stream-icon">{STREAM_DETAILS[item.key]?.icon}</span>
                   <h3>{item.label}</h3>
                   <p>{STREAM_DETAILS[item.key]?.description}</p>
-                  <span className="usl-stream-meta">{summary.count ? `${summary.count} ${state ? "" : "WPI "}${summary.count === 1 ? "course" : "courses"}` : "No courses listed"}{summary.range ? ` · ${summary.range}` : ""}</span>
-                  <span className="usl-stream-link">{state ? summary.count ? `View courses for ${state.name}` : `Check ${state.name} options` : "View courses"} <ArrowRight size={16} aria-hidden="true" /></span>
+                  <span className="usl-stream-meta">{summary.count ? `${summary.count} ${state ? "" : "WPI "}${summary.count === 1 ? "course" : "courses"}` : study?.title ?? "No courses listed"}{summary.range ? ` · ${summary.range}` : ""}</span>
+                  <span className="usl-stream-link">{state ? summary.count ? `View courses for ${state.name}` : study ? `Study in ${state.name}` : `Check ${state.name} options` : "View courses"} <ArrowRight size={16} aria-hidden="true" /></span>
                 </Link>
               );
             })}

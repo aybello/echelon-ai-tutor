@@ -1,3 +1,4 @@
+import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -46,11 +47,13 @@ export default function USStates() {
         const total = usCatalogueCourses(state, stream?.key).length;
         const matched = matchedUSCourses(state, stream?.key).length;
         const independent = total - matched;
+        const option = wastewaterStudy(state.code, stream?.key, total > 0);
         return <Link key={state.code} href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}`} className="us-card us-state-card">
           <span className="us-code">{state.code}</span><strong>{state.name}</strong>
           {matched > 0 && <small>{matched} confirmed program {matched === 1 ? "match" : "matches"}</small>}
           {independent > 0 && <small>{independent} independent practice {independent === 1 ? "bank" : "banks"}</small>}
-          {!total && <small>No course listed for this stream. Check the state guide.</small>}
+          {option && <small>{option.title}</small>}
+          {!total && !option && <small>No course listed for this stream. Check the state guide.</small>}
         </Link>;
       })}</div>
       {states.length === 0 && <p className="us-empty">No states match. Clear the search or choose another filter.</p>}

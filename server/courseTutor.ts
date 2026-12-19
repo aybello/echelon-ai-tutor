@@ -38,6 +38,7 @@ export interface FreeCourseTutorAuthority {
   readonly version: string;
   readonly courseName: string;
   readonly examFamily: PromptInput['examFamily'];
+  readonly usContext?: PromptInput['usContext'];
   readonly subject: NonNullable<PromptInput['subject']>;
   resolve(verifiedOwner: string, reference: CourseTutorInput['reference']): Promise<ItemContext>;
 }
@@ -82,7 +83,7 @@ export async function runFreeCourseTutor(authority: FreeCourseTutorAuthority, ve
   const { question, selectedIndex } = await authority.resolve(verifiedOwner, input.reference);
   const systemPrompt = buildTutorSystemPrompt({
     courseKey: authority.courseKey, courseName: authority.courseName, examFamily: authority.examFamily,
-    subject: authority.subject, question, selectedIndex, patternMode: false, recentPerformance: [],
+    subject: authority.subject, ...(authority.usContext && { usContext: authority.usContext }), question, selectedIndex, patternMode: false, recentPerformance: [],
   });
   const userId = ctx.user?.id?.toString() ?? null;
   const email = identityEmail(resolveVerifiedIdentity(ctx));

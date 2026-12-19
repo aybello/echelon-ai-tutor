@@ -1,10 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TRPCClientError } from '@trpc/client';
-import { z } from 'zod';
+import { useSignedSession, type Saved } from '@/courseSuite/useSignedSession';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { trpc } from '@/lib/trpc';
 import { CourseShell } from '@/components/MachinistCoursePresentation';
-import { flashcardProgressSchema, matchProgressSchema } from '@/components/MachinistStudyTools';
 import { MACHINIST_FLASHCARDS } from '@/components/machinistFlashcardDeck';
 import { courseSuiteMetadataSchema, courseSuiteRegistry, MACHINIST_429A_SUITE as course } from '@shared/courseSuite';
 import { bindCourseSuite, CourseSuiteHost, type BoundCourseSuite } from '@/courseSuite/CourseSuiteHost';
@@ -20,34 +19,8 @@ function useApi() {
 export type Api = ReturnType<typeof useApi>;
 type Scope = { owner: string; version: typeof VERSION };
 type Catalog = Awaited<ReturnType<Api['open']['mutate']>>;
-const pos = z.number().int().min(0).max(N - 1);
-const ticket = z.string().min(1).max(16384);
-const draft = z.union([
-  z.object({ kind: z.enum(['open', 'sending']), pos, ticket, answers: z.array(z.number().int().nonnegative().nullable()).length(N) }),
-  z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
-]);
-const snapshot = z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.enum(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']),
-  practiceModule: z.enum(['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).default('all'), pid: z.string(), seen: z.array(z.string()).max(115), mock: draft.nullable(),
-  startOperation: z.object({ id: z.string().min(1).max(128), pending: z.boolean() }).optional(),
-  flashcards: flashcardProgressSchema.optional().catch(undefined), game: matchProgressSchema.optional().catch(undefined) });
-type Saved = z.infer<typeof snapshot>;
 type Base = { api: Api; scope: Scope; catalog: Catalog; denied: () => void; publicCourse?: boolean };
 type Suite = BoundCourseSuite<SignedAuthority, SignedSession>;
-function restore(slot: string, book: Catalog, publicCourse = false) {
-  const empty: Saved = { page: publicCourse ? 'practice' : 'home', area: book.lessons[0]!.area, practiceModule: 'all', pid: '', seen: [], mock: null };
-  try {
-    const raw = sessionStorage.getItem(slot);
-    if (raw === null) return { value: empty, warning: '' };
-    const value = snapshot.parse(JSON.parse(raw));
-    const ids = new Set(book.practice.map(q => q.id));
-    value.seen = [...new Set(value.seen.filter(id => ids.has(id)))];
-    if (!ids.has(value.pid)) value.pid = '';
-    return { value, warning: '' };
-  } catch {
-    return { value: empty, warning: 'Tab progress is unavailable or could not be restored. No mock was started.' };
-  }
-}
-
 export default function Machinist429AReview() {
   const { user, loading } = useAuth({ redirectOnUnauthenticated: false });
   const api = useApi();
@@ -131,104 +104,10 @@ function PublicBinding(base: Base & { authority: SignedAuthority }) {
   if (!result.suite) return <CourseShell><p role='alert'>Course unavailable: {result.error}</p></CourseShell>;
   return <Desk {...base} suite={result.suite} />;
 }
-function matchesAttempt(mock: Saved['mock'], attempt: string) {
-  return !!mock && ('answers' in mock ? mock.ticket : mock.attempt) === attempt;
-}
-function waitingForReceipt(value: Saved, attempt: string) {
-  const mock = value.mock;
-  return !value.startOperation?.pending && (mock?.kind === 'sending' || mock?.kind === 'expired') && matchesAttempt(mock, attempt);
-}
-function readSnapshot(slot: string) { return snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null')); }
-// Merge only the operation result, never the hidden view's page or other study state.
-function reconcile(slot: string, value: Saved): Saved {
-  const op = value.startOperation;
-  if (!op?.pending && (!value.mock || value.mock.kind === 'submitted')) return value;
-  try {
-    const stored = readSnapshot(slot);
-    if (op?.pending && (!value.mock || value.mock.kind === 'expired') && stored.startOperation?.id === op.id && !stored.startOperation.pending) {
-      return { ...value, startOperation: stored.startOperation, mock: stored.mock };
-    }
-    if (!op?.pending && stored.mock?.kind === 'submitted' && matchesAttempt(value.mock, stored.mock.attempt)) return { ...value, mock: stored.mock };
-  } catch { /* Keep the current state if tab storage is unavailable. */ }
-  return value;
-}
 function Desk(base: Base & { authority: SignedAuthority; suite?: Suite }) {
   const slot = `echelon:private:429a:${VERSION}:${encodeURIComponent(base.catalog.owner)}`;
-  const [initial] = useState(() => restore(slot, base.catalog, base.publicCourse));
-  const [saved, setSaved] = useState(initial.value);
-  const current = useRef(saved);
-  const mounted = useRef(false);
-  const [warning, setWarning] = useState(initial.warning);
-  const sync = useCallback(() => {
-    const value = reconcile(slot, current.current);
-    if (value !== current.current) { current.current = value; setSaved(value); }
-    return value;
-  }, [slot]);
-  function commit(value: Saved) {
-    current.current = value; setSaved(value);
-    try { sessionStorage.setItem(slot, JSON.stringify(value)); }
-    catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); }
-  }
-  function save(patch: Partial<Saved>) {
-    const changesMock = Object.prototype.hasOwnProperty.call(patch, 'mock');
-    const change = patch.mock;
-    const prior = change === null ? current.current : sync();
-    // Explicit discard is allowed; a stale edit, retry latch or expiry is not.
-    if (change && change.kind !== 'submitted' && prior.mock?.kind === 'submitted' && matchesAttempt(change, prior.mock.attempt)) return false;
-    const value = { ...prior, ...patch };
-    if (changesMock) delete value.startOperation;
-    commit(value);
-    return true;
-  }
-  // Completion is not owned by the requesting React view. Once this Desk has
-  // unmounted, compare against the same verified owner/version slot, not a
-  // captured draft. A deleted slot or a superseded operation is never recreated.
-  function handoff(update: (value: Saved) => Saved | null): boolean {
-    try {
-      const value = update(mounted.current ? sync() : readSnapshot(slot));
-      if (!value) return false;
-      if (mounted.current) commit(value);
-      else {
-        sessionStorage.setItem(slot, JSON.stringify(value));
-        window.dispatchEvent(new CustomEvent('echelon:429a:handoff', { detail: { slot } }));
-      }
-      return true;
-    } catch { return false; }
-  }
-  function beginStart() {
-    if (!mounted.current) return null;
-    const value = sync();
-    if (value.startOperation?.pending || (value.mock && value.mock.kind !== 'expired')) return null;
-    const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
-    commit({ ...value, startOperation: { id, pending: true } });
-    return id;
-  }
-  const retainStart: SignedSession['retainStart'] = (id, mock) => handoff(value => {
-    if (!value.startOperation?.pending || value.startOperation.id !== id || (value.mock && value.mock.kind !== 'expired')) return null;
-    // Keep the completed operation ID until the next draft change so a Desk
-    // that missed the completion event can match either success or failure.
-    return { ...value, startOperation: { id, pending: false }, mock: mock ?? value.mock };
-  });
-  function retainReceipt(attempt: string, receipt: string) {
-    handoff(value => waitingForReceipt(value, attempt) ? { ...value, mock: { kind: 'submitted', ticket: receipt, attempt, pos: 0 } } : null);
-  }
-  useLayoutEffect(() => {
-    mounted.current = true;
-    const receive = (event: Event) => { if ((event as CustomEvent).detail?.slot === slot) sync(); };
-    window.addEventListener('echelon:429a:handoff', receive);
-    sync(); // Completion may have happened between restore and subscription.
-    return () => { mounted.current = false; window.removeEventListener('echelon:429a:handoff', receive); };
-  }, [slot, sync]);
   const book = base.catalog;
-  const session: SignedSession = { saved, save, denied: base.denied, beginStart, retainStart, retainReceipt,
-    startLimitMessage: 'This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.',
-    changeModule: value => {
-      const area = value ?? 'all';
-      const lesson = book.lessons.find(l => l.area === area);
-      if (area !== 'all' && !lesson) return;
-      save({ practiceModule: lesson?.area ?? 'all', pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(lesson ? { area: lesson.area } : {}) });
-    },
-  };
+  const { saved, save, session, warning } = useSignedSession(slot, book, N, base.denied, base.publicCourse, 'echelon:429a:handoff');
   if (base.suite) return <CourseSuiteHost binding={base.suite} session={session} page={saved.page} onPage={page => save({ page })} answered={saved.seen.length}
     flashcards={saved.flashcards} game={saved.game} onFlashcards={flashcards => save({ flashcards })} onGame={game => save({ game })} toolPrefix='machinist' notice={warning && <p role='status'>{warning}</p>}
     onPracticeSection={area => { session.changeModule(area); save({ page: 'practice' }); }} />;

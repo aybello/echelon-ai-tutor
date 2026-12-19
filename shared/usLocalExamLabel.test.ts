@@ -18,6 +18,11 @@ it("uses the local name for the exact stream and WPI course, including descendin
   expect(label("CT", "wpi-class2-water-dist")).toBe("DS Class I");
   expect(label("GA", "wpi-class1-wastewater")).toBe("Biological Class III");
   expect(label("GA", "wpi-class2-wastewater")).toBeUndefined();
+  expect(label("GA", "wpi-class3-wastewater")).toBe("Biological Class II");
+  expect(label("GA", "wpi-class4-wastewater")).toBe("Biological Class I");
+  expect(matchedUSCourses(US_STATE_CONFIGS.MS, "wastewater-treatment").map(course =>
+    usLocalExamLabel(US_STATE_CONFIGS.MS, course))).toEqual(["Class I", "Class II", "Class III", "Class IV"]);
+  expect(matchedUSCourses(US_STATE_CONFIGS.MS, "wastewater-collection")).toEqual([]);
   expect(label("OH", "wpi-class2-water-dist")).toBeUndefined();
   expect(label("VA", "wpi-class1-water")).toBeUndefined();
   expect(label("VA", "tx-wastewater-b")).toBeUndefined();
