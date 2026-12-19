@@ -1,0 +1,21 @@
+.ww-directory, .ww-review-links, .ww-benchmark {
+  color: #112943;
+  font: 1rem/1.5 "Source Sans 3", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.ww-directory { width: min(1120px, 92%); margin: 44px auto; }
+.ww-directory h1 { font: 750 clamp(2rem, 4vw, 3rem)/1.15 "Manrope", sans-serif; letter-spacing: -.035em; margin: 12px 0; }
+.ww-directory p { max-width: 68ch; margin-block: 14px; }
+.ww-directory label { display: grid; gap: 8px; font-weight: 650; max-width: 32rem; }
+.ww-directory input { min-width: 0; border: 1px solid #829dba; border-radius: 9px; font-weight: 400; min-height: 44px; padding: 10px 14px; }
+.ww-editions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 14px; }
+.ww-editions a { display: grid; color: #135cbf; background: #f6faff; border: 1px solid #ccdff4; border-radius: 14px; padding: 20px; gap: 8px; }
+.ww-editions strong { color: #0e243b; font-size: 1.3rem; }
+.ww-directory small, .ww-editions span { color: #325277; font-weight: 650; font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; }
+.ww-editions a:is(:hover,:focus-visible) { border-color: #135cbf; background: #edf6ff; }
+.ww-review-links { background: #0b2846; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 12px max(5%, calc((100% - 1100px)/2)); }
+.ww-review-links a { color: white; font-weight: 650; }
+.ww-benchmark { padding: 16px 20px; border-left: 4px solid #135cbf; background: #edf6ff; margin: 0 0 18px; border-radius: 6px; }
+.ww-benchmark summary, .ww-benchmark h3 { font-weight: 700; margin-top: 12px; }
+.ww-benchmark summary { cursor: pointer; }
+.ww-benchmark a { display: block; color: #135397; text-decoration: underline; margin-top: 6px; }

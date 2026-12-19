@@ -1,3 +1,5 @@
+import { trpc } from "@/lib/trpc";
+import { wastewaterPaths } from "@shared/wastewaterPaths";
 import { wastewaterGuide } from "@/lib/wastewaterGuides";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import WastewaterGuide from "@/components/WastewaterGuide";
@@ -17,6 +19,9 @@ import type { CourseEntry } from "@shared/courseRegistry";
 
 export default function USCourses() {
   const inventory = useOperatorInventory();
+  // The nav already resolves identity. A cached role may show the link, but
+  // opening the course requires fresh admin authorization on every operation.
+  const { data: user } = trpc.auth.me.useQuery(undefined, { enabled: false });
   const search = useSearch();
   const [, navigate] = useLocation();
   const query = new URLSearchParams(search);
@@ -27,6 +32,8 @@ export default function USCourses() {
   const invalidState = query.getAll("state").length > 1 || (query.has("state") && !state);
   const invalidStream = query.getAll("stream").length > 1 || (query.has("stream") && !stream);
   const invalidFilter = invalidState || invalidStream;
+  const draft = !invalidFilter && user?.role === "admin" && wastewaterPaths.find(p =>
+    p.code === state?.code && "wastewater-" + p.stream === stream?.key);
   const courses = invalidFilter ? [] : state ? matchedUSCourses(state, stream?.key) : sharedUSCourses(stream?.key);
   const practiceCourses = invalidFilter ? [] : independentUSPracticeCourses(state, stream?.key)
     .filter(course => !courses.some(matched => matched.courseKey === course.courseKey));
@@ -107,6 +114,7 @@ export default function USCourses() {
       </div>
     </USHero>
     <main className="us-main">
+      {draft && <Link className="us-action" href={draft.route}>Review full course · Admin</Link>}
       {!state && !invalidFilter && <div className="us-notice"><h2>Check your state before buying</h2><p>The catalogue includes standardized WPI preparation and independent practice banks. Confirm which exam and grade your authority uses.</p><Link href={stream ? `/us/states?stream=${stream.key}` : "/us/states"} className="us-action">Find your state</Link></div>}
       {guideLinks.length > 0 && <div className="us-notice">
         <h2>Free study guides for {state?.name}</h2>

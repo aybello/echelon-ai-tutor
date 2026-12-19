@@ -87,6 +87,7 @@ const USStatePage = lazy(() => import("./pages/USStatePage"));
 const USCourses = lazy(() => import("./pages/USCourses"));
 
 // Skilled-trades expansion — standard Ontario 309A course family
+const WastewaterCourse = lazy(() => import("./pages/WastewaterCourse"));
 const Machinist429AReview = lazy(() => import("./pages/Machinist429AReview"));
 const Machinist429ACourse = lazy(() => import("./pages/Machinist429ACourse"));
 const Electrician309APractice = lazy(() => import("./pages/Electrician309APractice"));
@@ -484,6 +485,8 @@ function Router() {
         <Route path={"/collection-guide"} component={WastewaterCollectionGuide} />
         <Route path={"/preview"} component={PreviewMode} />
         <Route path={"/machinist-429a"} component={Machinist429ACourse} />
+        <Route path={"/admin/course-review/wastewater"} component={WastewaterCourse} />
+        <Route path={"/admin/course-review/wastewater/:course"} component={WastewaterCourse} />
         <Route path={"/admin/course-review/machinist-429a"} component={Machinist429AReview} />
         <Route path={"/electrician-309a"} component={Electrician309APractice} />
         <Route path={"/electrician-309a-mock"} component={Electrician309AMockExam} />

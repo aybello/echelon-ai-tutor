@@ -54,22 +54,22 @@ describe('registered course publication completeness', () => {
     it(`rejects an out-of-range key on a complete four-option ${pool} row`, () => {
       const source = binding(), row = source[pool][0]!;
       source[pool][0] = { ...row, key: row.options.length };
-      expect(() => validateRegisteredCourseSuites({ [key]: source })).toThrow(/Private course content/);
+      expect(() => validateRegisteredCourseSuites({ [key]: source }, createCourseSuiteRegistry([def]))).toThrow(/Private course content/);
     });
     it(`rejects three nonblank options even with a valid key in ${pool}`, () => {
       const source = binding(), row = source[pool][0]!;
       source[pool][0] = { ...row, options: row.options.slice(0, 3), key: 0 };
-      expect(() => validateRegisteredCourseSuites({ [key]: source })).toThrow();
+      expect(() => validateRegisteredCourseSuites({ [key]: source }, createCourseSuiteRegistry([def]))).toThrow();
     });
   }
   it('requires usable explanation and steps on the actual graded rows', () => {
     for (const edit of [{ explanation: '   ' }, { steps: ['  '] }]) {
       const source = binding();
       source.mock[0] = { ...source.mock[0]!, ...edit };
-      expect(() => validateRegisteredCourseSuites({ [key]: source })).toThrow(/Private course content/);
+      expect(() => validateRegisteredCourseSuites({ [key]: source }, createCourseSuiteRegistry([def]))).toThrow(/Private course content/);
     }
     const source = binding();
     source.mock[0] = { ...source.mock[0]!, steps: [] };
-    expect(() => validateRegisteredCourseSuites({ [key]: source })).not.toThrow();
+    expect(() => validateRegisteredCourseSuites({ [key]: source }, createCourseSuiteRegistry([def]))).not.toThrow();
   });
 });

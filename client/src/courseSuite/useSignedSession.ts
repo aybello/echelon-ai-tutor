@@ -1,0 +1,140 @@
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { z } from 'zod';
+import { flashcardProgressSchema, matchProgressSchema } from './StudyTools';
+import type { SignedSession } from './SignedAssessments';
+
+type Book = { lessons: readonly { area: string }[]; practice: readonly { id: string; area: string }[] };
+
+function storageSchema(book: Book, N: number) {
+  const sections = new Set(book.lessons.map(l => l.area));
+  const pos = z.number().int().min(0).max(N - 1);
+  const ticket = z.string().min(1).max(16384);
+  const draft = z.union([
+    z.object({ kind: z.enum(['open', 'sending']), pos, ticket, answers: z.array(z.number().int().min(0).max(3).nullable()).length(N) }),
+    z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
+  ]);
+  return z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.string().refine(id => sections.has(id)),
+    practiceModule: z.string().refine(id => id === 'all' || sections.has(id)).default('all'), pid: z.string(), seen: z.array(z.string()).max(book.practice.length), mock: draft.nullable(),
+    startOperation: z.object({ id: z.string().min(1).max(128), pending: z.boolean() }).optional(),
+    flashcards: flashcardProgressSchema.optional().catch(undefined), game: matchProgressSchema.optional().catch(undefined) });
+}
+type Snapshot = ReturnType<typeof storageSchema>;
+export type Saved = z.infer<Snapshot>;
+
+function restore(slot: string, book: Book, publicCourse: boolean, snapshot: Snapshot) {
+  const empty: Saved = { page: publicCourse ? 'practice' : 'home', area: book.lessons[0]!.area, practiceModule: 'all', pid: '', seen: [], mock: null };
+  try {
+    const raw = sessionStorage.getItem(slot);
+    if (raw === null) return { value: empty, warning: '' };
+    const value = snapshot.parse(JSON.parse(raw));
+    const ids = new Set(book.practice.map(q => q.id));
+    value.seen = [...new Set(value.seen.filter(id => ids.has(id)))];
+    if (!ids.has(value.pid)) value.pid = '';
+    return { value, warning: '' };
+  } catch {
+    return { value: empty, warning: 'Tab progress is unavailable or could not be restored. No mock was started.' };
+  }
+}
+
+function matchesAttempt(mock: Saved['mock'], attempt: string) {
+  return !!mock && ('answers' in mock ? mock.ticket : mock.attempt) === attempt;
+}
+function waitingForReceipt(value: Saved, attempt: string) {
+  const mock = value.mock;
+  return !value.startOperation?.pending && (mock?.kind === 'sending' || mock?.kind === 'expired') && matchesAttempt(mock, attempt);
+}
+function readSnapshot(slot: string, snapshot: Snapshot) { return snapshot.parse(JSON.parse(sessionStorage.getItem(slot) ?? 'null')); }
+// Merge only the operation result, never the hidden view's page or other study state.
+function reconcile(slot: string, value: Saved, snapshot: Snapshot): Saved {
+  const op = value.startOperation;
+  if (!op?.pending && (!value.mock || value.mock.kind === 'submitted')) return value;
+  try {
+    const stored = readSnapshot(slot, snapshot);
+    if (op?.pending && (!value.mock || value.mock.kind === 'expired') && stored.startOperation?.id === op.id && !stored.startOperation.pending) {
+      return { ...value, startOperation: stored.startOperation, mock: stored.mock };
+    }
+    if (!op?.pending && stored.mock?.kind === 'submitted' && matchesAttempt(value.mock, stored.mock.attempt)) return { ...value, mock: stored.mock };
+  } catch { /* Keep the current state if tab storage is unavailable. */ }
+  return value;
+}
+
+// Mount with a key containing the verified owner, course and version. Each
+// transport response belongs exclusively to the slot where it originated.
+export function useSignedSession(slot: string, book: Book, questions: number, denied: () => void, publicCourse = false, handoffEvent = 'echelon:course-suite:handoff') {
+  const snapshot = useMemo(() => storageSchema(book, questions), [book, questions]);
+  const [initial] = useState(() => restore(slot, book, publicCourse, snapshot));
+  const [saved, setSaved] = useState(initial.value);
+  const current = useRef(saved);
+  const mounted = useRef(false);
+  const [warning, setWarning] = useState(initial.warning);
+  const sync = useCallback(() => {
+    const value = reconcile(slot, current.current, snapshot);
+    if (value !== current.current) { current.current = value; setSaved(value); }
+    return value;
+  }, [slot, snapshot]);
+  function commit(value: Saved) {
+    current.current = value; setSaved(value);
+    try { sessionStorage.setItem(slot, JSON.stringify(value)); }
+    catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); }
+  }
+  function save(patch: Partial<Saved>) {
+    const changesMock = Object.prototype.hasOwnProperty.call(patch, 'mock');
+    const change = patch.mock;
+    const prior = change === null ? current.current : sync();
+    // Explicit discard is allowed; a stale edit, retry latch or expiry is not.
+    if (change && change.kind !== 'submitted' && prior.mock?.kind === 'submitted' && matchesAttempt(change, prior.mock.attempt)) return false;
+    const value = { ...prior, ...patch };
+    if (changesMock) delete value.startOperation;
+    commit(value);
+    return true;
+  }
+  // Completion is not owned by the requesting React view. Once this Desk has
+  // unmounted, compare against the same verified owner/version slot, not a
+  // captured draft. A deleted slot or a superseded operation is never recreated.
+  function handoff(update: (value: Saved) => Saved | null): boolean {
+    try {
+      const value = update(mounted.current ? sync() : readSnapshot(slot, snapshot));
+      if (!value) return false;
+      if (mounted.current) commit(value);
+      else {
+        sessionStorage.setItem(slot, JSON.stringify(value));
+        window.dispatchEvent(new CustomEvent(handoffEvent, { detail: { slot } }));
+      }
+      return true;
+    } catch { return false; }
+  }
+  function beginStart() {
+    if (!mounted.current) return null;
+    const value = sync();
+    if (value.startOperation?.pending || (value.mock && value.mock.kind !== 'expired')) return null;
+    const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+    commit({ ...value, startOperation: { id, pending: true } });
+    return id;
+  }
+  const retainStart: SignedSession['retainStart'] = (id, mock) => handoff(value => {
+    if (!value.startOperation?.pending || value.startOperation.id !== id || (value.mock && value.mock.kind !== 'expired')) return null;
+    // Keep the completed operation ID until the next draft change so a Desk
+    // that missed the completion event can match either success or failure.
+    return { ...value, startOperation: { id, pending: false }, mock: mock ?? value.mock };
+  });
+  function retainReceipt(attempt: string, receipt: string) {
+    handoff(value => waitingForReceipt(value, attempt) ? { ...value, mock: { kind: 'submitted', ticket: receipt, attempt, pos: 0 } } : null);
+  }
+  useLayoutEffect(() => {
+    mounted.current = true;
+    const receive = (event: Event) => { if ((event as CustomEvent).detail?.slot === slot) sync(); };
+    window.addEventListener(handoffEvent, receive);
+    sync(); // Completion may have happened between restore and subscription.
+    return () => { mounted.current = false; window.removeEventListener(handoffEvent, receive); };
+  }, [slot, sync, handoffEvent]);
+  const session: SignedSession = { saved, save, denied, beginStart, retainStart, retainReceipt,
+    startLimitMessage: publicCourse ? 'This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.' : undefined,
+    changeModule: value => {
+      const area = value ?? 'all';
+      const lesson = book.lessons.find(l => l.area === area);
+      if (area !== 'all' && !lesson) return;
+      save({ practiceModule: lesson?.area ?? 'all', pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(lesson ? { area: lesson.area } : {}) });
+    },
+  };
+  return { saved, save, session, warning };
+}

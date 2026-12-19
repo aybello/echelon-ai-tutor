@@ -14,6 +14,8 @@ On 18 December 2026 the catalogue code returned at least one course for **65 of 
 
 The [routing code](../../shared/usExamRouting.ts) determines these results. Before offering a pass, check [commercial release](../../shared/usCommercialRelease.ts), [server availability](../../server/commercialAvailability.ts), reviewed inventory, checkout and access after payment separately. This snapshot makes no claim about production deployment.
 
+The [private course review](WASTEWATER-COURSES.md) now covers all 35 guide-only paths. Those draft editions do not change the public counts in this table.
+
 ## Coverage and outstanding checks
 
 - **State guides** cover 29 of the 35 guide-only combinations with 87 original questions. The [guide records](../../client/src/lib/wastewaterGuides) include credential scope, an external reference, a next step and three worked questions each. The [coverage test](../../client/src/lib/wastewaterGuides.test.ts) checks for real guide content on every empty route.

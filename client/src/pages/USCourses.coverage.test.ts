@@ -7,6 +7,7 @@ import { getCourseByKey } from "@shared/courseRegistry";
 import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, matchedUSCourses } from "@shared/usExamRouting";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 
+let reviewRole: string | undefined;
 let search = "state=AK&stream=water-treatment";
 
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
@@ -18,7 +19,7 @@ vi.mock("wouter", () => ({
 }));
 
 vi.mock("@/lib/trpc", () => ({
-  trpc: { stripe: { getCommercialAvailability: { useQuery: () => ({
+  trpc: { auth: { me: { useQuery: () => ({ data: reviewRole ? { role: reviewRole } : null }) } }, stripe: { getCommercialAvailability: { useQuery: () => ({
     data: { products: [{ key: "us-texas-class-d-water", questionCount: 135 }] },
   }) } } },
 }));
@@ -30,7 +31,7 @@ beforeEach(() => {
   vi.stubGlobal("React", React);
   vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { reviewRole = undefined; vi.unstubAllGlobals(); });
 
 function renderCourses(query: string) {
   search = query;
@@ -210,4 +211,16 @@ it("separates regional practice from course selection and rejects ambiguous filt
     expect(renderCourses(query + suffix)).not.toContain("data-newea-grade");
   }
   expect(renderCourses("state=CT&stream=wastewater-collection&grade=2A")).toContain("identify a single grade");
+});
+
+it("links a selected guide to its draft for admins without listing a public product", () => {
+  const query = "state=MD&stream=wastewater-treatment";
+  const route = "/admin/course-review/wastewater/us-ww-md-treatment";
+  expect(renderCourses(query)).not.toContain(route);
+  reviewRole = "user";
+  expect(renderCourses(query)).not.toContain(route);
+  reviewRole = "admin";
+  expect(renderCourses(query)).toContain(route);
+  expect(renderCourses("state=MD&state=ME&stream=wastewater-treatment")).not.toContain(route);
+  expect(renderCourses("state=MD&stream=water-treatment")).not.toContain(route);
 });
