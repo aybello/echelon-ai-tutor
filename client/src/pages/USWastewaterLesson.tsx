@@ -10,6 +10,13 @@ import { alaskaPondHref, resolveWastewaterLesson } from "@/lib/usWastewaterLesso
 import { usCataloguePassHref } from "@/lib/usCoursePass";
 import { usCourseHref } from "@shared/usExamRouting";
 import { usWastewaterCalculations } from "@shared/usWastewaterCalculations";
+import { georgiaWastewater } from "@/lib/georgiaWastewater";
+import { nevadaWastewater } from "@/lib/nevadaWastewater";
+import { southCarolinaWastewater } from "@/lib/southCarolinaWastewater";
+import { oregonWastewater } from "@/lib/oregonWastewater";
+import { mississippiWastewater } from "@/lib/mississippiWastewater";
+import { virginiaWastewater } from "@/lib/virginiaWastewater";
+import { regionalWastewaterOutline, hasLocalWastewaterStudy } from "@shared/usWastewaterRegionalOutline";
 import { usWastewaterOutline } from "@shared/usWastewaterOutline";
 import "./USWastewaterLesson.css";
 
@@ -56,6 +63,11 @@ const texasObjectives = {
   ],
 };
 
+const regionalStudies = {
+  GA: georgiaWastewater, NV: nevadaWastewater, SC: southCarolinaWastewater,
+  MS: mississippiWastewater, VA: virginiaWastewater, OR: oregonWastewater,
+} as const;
+
 function studyPlan(plan: Plan) {
   if (plan.kind === "pond") return {
     ...alaskaPondGuide, caption: "Alaska DEC · Separate credential", practice: "Pond operations",
@@ -72,6 +84,29 @@ function studyPlan(plan: Plan) {
     scope: plan.scope,
     notes: texasObjectives[plan.grade].map(([title, body]) => ({ title, body })),
   };
+  const code = plan.state.code;
+  if (hasLocalWastewaterStudy(code)) {
+    const study = regionalStudies[code][plan.course.courseKey];
+    const outline = regionalWastewaterOutline(code, plan.course.courseKey);
+    if (!study || !outline) return;
+    const math = usWastewaterCalculations(plan.stream, plan.grade);
+    const sources = [
+      { title: outline.edition + " outline (PDF)", url: outline.url },
+      ...study.sources,
+      { title: "WPI formula and conversion tables", url: "https://gowpi.org/services/abc-testing/formula-conversion-tables/" },
+    ];
+    return {
+      title, caption: plan.course.displayName,
+      scope: study.scope, advice: study.advice, fieldNotes: study.notes,
+      intro: "The " + outline.edition + " outline lists " + outline.calculations +
+        " calculations within 100 scored questions. Confirm your exam edition before using these study targets. The practice mock can have a different mix.",
+      sources: sources.filter((source, i) => sources.findIndex(other => other.url === source.url) === i),
+      notes: outline.topics.map(topic => ({ title: topic.name, count: topic.count, body: topic.objective })),
+      practice: plan.state.name + " decisions and US calculations",
+      questions: [...study.questions, ...math.questions],
+      topics: [...study.questions.map(q => q.topic), ...math.topics],
+    };
+  }
   const outline = usWastewaterOutline(plan.stream, plan.grade);
   const az = plan.state.code === "AZ";
   return {
@@ -120,9 +155,14 @@ export default function USWastewaterLesson({ search }: { search: string }) {
           <Link className="us-text-link" href={back}>{course ? "View course and pricing" : "Alaska exam details"}<ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </header>
+      {"fieldNotes" in lesson && lesson.fieldNotes && <section className="ww-local" aria-label={plan.state.name + " field notes"}>
+        {lesson.fieldNotes.map(note => <article className="us-card" key={note.title}>
+          <h2>{note.title}</h2><p>{note.body}</p>
+        </article>)}
+      </section>}
       <div className="ww-guide">
         <section className="us-card">
-          <h2>{plan.kind === "wpi" ? "What’s on the exam" : "What to study"}</h2>
+          <h2>{plan.kind === "wpi" ? plan.regional ? "Exam guide by topic" : "What’s on the exam" : "What to study"}</h2>
           <p>{lesson.intro}</p>
           <ol className="ww-objectives">{notes.map(({ title, body, count }) => <li key={title}>
             <div><h3>{title}</h3>{count !== undefined && <strong>{count} of 100</strong>}</div>
@@ -136,6 +176,10 @@ export default function USWastewaterLesson({ search }: { search: string }) {
           <p>{lesson.advice}</p>
           {plan.state.code === "AK" && course?.track === "wastewater-treatment" &&
             <Link className="us-text-link" href={alaskaPondHref}>Taking the separate WWSP exam?</Link>}
+          {plan.kind === "wpi" && plan.regional && <>
+            <h3>What the pass covers</h3>
+            <p>The local questions here are free. The 12-month pass unlocks the shared WPI course shown above. It includes metric calculations and Canadian examples. If you own this course already, use your existing access.</p>
+          </>}
           <h3>Reference materials</h3>
           {lesson.sources.map(source => <a key={source.url} className="us-text-link" href={source.url} target="_blank" rel="noopener noreferrer">
             {source.title}<ExternalLink size={15} aria-hidden="true" /></a>)}
@@ -149,7 +193,7 @@ export default function USWastewaterLesson({ search }: { search: string }) {
           <summary>{plan.stream === "wastewater-treatment" ? "Explore flow and detention time" : "Explore wet well drawdown"} · Interactive example</summary>
           <WastewaterFlowLab stream={plan.stream} />
         </details>}
-        <StudyQuestions pool={lesson.questions} topics={lesson.topics} title={lesson.practice} retry="Try the set again" />
+        <StudyQuestions key={lesson.title + plan.state.code} pool={lesson.questions} topics={lesson.topics} title={lesson.practice} retry="Try the set again" />
         <div className="us-actions">
           {practice && <Link className="us-action" href={practice}>Open course practice<ArrowRight size={17} aria-hidden="true" /></Link>}
           <Link className="us-text-link" href={back}>{course ? "View this course pass" : "Back to Alaska exam details"}</Link>

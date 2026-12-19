@@ -1,5 +1,6 @@
 import { getCourseByKey } from "./courseRegistry";
 import { getStateByCode, usLocalExamLabel } from "./usExamRouting";
+import { regionalWastewaterOutline, hasLocalWastewaterStudy } from "./usWastewaterRegionalOutline";
 import { usWastewaterOutline } from "./usWastewaterOutline";
 
 // Exact labels observed in the learner-facing metadata, 19 Dec 2026. These
@@ -23,7 +24,7 @@ const labels: Record<"wastewater-treatment" | "wastewater-collection", Record<st
 };
 
 export function usWastewaterMock(courseKey: string, stateCode?: string) {
-  if (stateCode !== "AK" && stateCode !== "AZ") return;
+  if (stateCode !== "AK" && stateCode !== "AZ" && !hasLocalWastewaterStudy(stateCode)) return;
   const course = getCourseByKey(courseKey);
   if (!course) return;
   const stream = course.track;
@@ -33,15 +34,32 @@ export function usWastewaterMock(courseKey: string, stateCode?: string) {
   const state = getStateByCode(stateCode);
   const level = usLocalExamLabel(state, course);
   if (!state || !level) return;
-  const { topics } = usWastewaterOutline(stream, grade);
+  const historical = stateCode === "NV" || stateCode === "GA";
+  const regional = historical ? regionalWastewaterOutline(stateCode, courseKey) : undefined;
+  if (historical && !regional) return;
+  const { topics } = regional ?? usWastewaterOutline(stream, grade);
+  // The shared bank does not separate the two equipment areas in the
+  // historical treatment outline. Only the combined target is enforceable.
+  const commonName: Record<string, string> = {
+    "Equipment operation": "Equipment",
+    "Equipment evaluation and maintenance": "Equipment",
+    "Equipment operation and maintenance": "Equipment",
+    "Treatment process monitoring and adjustment": "Treatment processes",
+    "System monitoring and adjustment": "Monitoring and adjustment",
+  };
   const targets: Record<string, number> = {};
   const byModule = new Map<string, string>();
   for (const topic of topics) {
-    targets[topic.name] = topic.count;
-    for (const label of labels[stream][topic.name]) byModule.set(label, topic.name);
+    const name = commonName[topic.name] ?? topic.name;
+    targets[name] = (targets[name] ?? 0) + topic.count;
+    for (const label of labels[stream][name]) byModule.set(label, name);
   }
   return {
     stateCode, name: state.name + " " + level, targets,
+    edition: regional?.edition ?? "2025 WPI",
+    combinesEquipment: historical && stream === "wastewater-treatment",
+    classFourOverride: historical && grade === 4,
+    fourHourExam: stateCode === "SC" && stream === "wastewater-treatment" && grade === 4,
     topicFor: (item: { module: string }) => byModule.get(item.module) ?? null,
   } as const;
 }

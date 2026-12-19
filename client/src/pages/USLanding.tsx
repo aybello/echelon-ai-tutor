@@ -3,18 +3,23 @@ import { CoursePracticeCount } from "@/components/CoursePracticeCount";
 import { operatorCountAnswer } from "@shared/operatorInventory";
 import { FinderInventory, useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { US_DOCUMENTS } from "@shared/sitePolicy";
-import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Droplets, MessageSquareText, Network, PencilLine, Recycle, Star, Waves } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ClipboardCheck, Droplets, MessageSquareText, Network, PencilLine, Play, Recycle, Waves } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import HomepageCourseDiscovery from "@/components/HomepageCourseDiscovery";
 import TrainingShowcase from "@/components/TrainingShowcase";
 import USPageLayout from "@/components/USPageLayout";
+import HomepageShowcase from "@/components/HomepageShowcase";
+import TrustedOrganizations from "@/components/TrustedOrganizations";
+import LearnerReviews from "@/components/LearnerReviews";
+import { ManagerDashboardExample } from "@/components/HomepageTeams";
 import USProductDemo from "@/components/USProductDemo";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { US_STREAMS, sharedUSCourses, usCourseHref, getStateByCode, matchedUSCourses, usCatalogueCourses, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 import { formatProductPrice } from "@shared/products";
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
+import "./Landing.css";
 import "./USLanding.css";
 
 const ROMAN = ["", "I", "II", "III", "IV"] as const;
@@ -40,9 +45,9 @@ export default function USLanding() {
     const next = new URLSearchParams();
     if (stateCode) next.set("state", stateCode); else next.delete("state");
     if (stream) next.set("stream", stream); else next.delete("stream");
+    if (selectedKey && stream === streamKey) next.set("usProduct", selectedKey);
     return `/us/courses${next.size ? `?${next}` : ""}`;
   };
-  const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}`;
   const invalidSelection = (query.has("state") && !state) || (query.has("stream") && !streamKey);
   const dedicatedCourses = invalidSelection ? [] : sharedUSCourses(streamKey).filter(course => course.examFamily === "us-wpi");
   const stateConfig = getStateByCode(stateCode);
@@ -50,6 +55,9 @@ export default function USLanding() {
   const example = query.has("usProduct")
     ? selectedUSCatalogueCourse(filtered, query.get("usProduct"))
     : !stateConfig || filtered.length === 1 ? filtered[0] : undefined;
+  const selectedKey = stateConfig && streamKey && ["usProduct", "state", "stream"].every(key => query.getAll(key).length === 1)
+    ? example?.courseKey : undefined;
+  const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}${selectedKey ? `&usProduct=${encodeURIComponent(selectedKey)}` : ""}`;
   const formulaHref = example && usCourseHref(example, "formula", stateConfig?.code);
   const practiceHref = example && usCourseHref(example, "practice", stateConfig?.code);
   const mockHref = example && usCourseHref(example, "mock", stateConfig?.code);
@@ -72,28 +80,34 @@ export default function USLanding() {
 
   return (
     <USPageLayout>
-      <main className="usl">
+      <main className="echelon-homepage usl">
         <section className="us-hero" aria-labelledby="us-intro-title">
-          <div className="us-main us-landing-hero">
-            <div>
-              <span className="us-kicker">United States · Water and wastewater</span>
-              <h1 id="us-intro-title">Prepare for your operator exam.</h1>
-              <p className="us-lead">Practice questions with explanations, worked calculations in US customary units, timed mock exams and flashcards, in one study workspace.</p>
-              <div className="us-actions">
-                <a className="us-action" href="#find-course">Find your course <ArrowRight size={16} aria-hidden="true" /></a>
-                <Link href="/us/courses" className="us-action us-action-secondary">Browse all US courses <ArrowRight size={16} aria-hidden="true" /></Link>
+          <div className="homepage-hero">
+            <div className="homepage-hero-copy">
+              <div className="course-path-hero">
+                <span className="homepage-kicker">US water &amp; wastewater certification</span>
+                <h1 id="us-intro-title" className="landing-hero-reveal landing-hero-reveal-1">Prepare for your <span>operator exam.</span></h1>
+                <p className="course-path-intro landing-hero-reveal landing-hero-reveal-2">Explore equipment in 3D, practice in US units and get step-by-step help from your AI Tutor.</p>
+                <div className="homepage-hero-actions">
+                  <a className="homepage-primary-button" href="#find-course">Find your course <ArrowRight size={18} aria-hidden="true" /></a>
+                  <Link href="/us/teams" className="homepage-secondary-button">Train your team <ArrowRight size={17} aria-hidden="true" /></Link>
+                </div>
+                <p className="homepage-hero-note"><Check size={16} aria-hidden="true" /> Start free: 15 practice questions per course, no account needed.</p>
               </div>
-              <p className="usl-free"><Check size={17} aria-hidden="true" /> Start free: 15 practice questions per course, no account needed.</p>
             </div>
-            <USProductDemo />
+            <div className="homepage-hero-visual">
+              <HomepageShowcase us><USProductDemo /></HomepageShowcase>
+            </div>
           </div>
         </section>
 
-        <section className="us-main" id="find-course" aria-label="Find your certification course">
+        <TrustedOrganizations />
+
+        <section className="homepage-finder-section" id="find-course" aria-label="Find your certification course">
           <FinderInventory.Provider value={inventory}>
             <HomepageCourseDiscovery defaultCountry="us" />
           </FinderInventory.Provider>
-          <p className="usl-note">Exam providers and local grades differ by state. Independent practice banks are listed separately from confirmed exam matches. <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link></p>
+          <p className="usl-note">Exam providers and local grades differ by state. Independent practice banks are listed separately from confirmed exam matches. <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link> <Link className="us-text-link" href="/us/courses">Browse all US courses</Link></p>
         </section>
 
         {!state && dedicatedCourses.length > 0 && (
@@ -182,42 +196,49 @@ export default function USLanding() {
           </div>
         </section>
 
-        <TrainingShowcase compact />
+        <details open className="homepage-disclosure homepage-tours" onToggle={event => {
+          if (!event.currentTarget.open) event.currentTarget.querySelectorAll("video").forEach(video => video.pause());
+        }}>
+          <summary><Play size={16} aria-hidden="true" /> Watch narrated plant tours <ChevronDown size={18} aria-hidden="true" /></summary>
+          <TrainingShowcase compact us />
+        </details>
 
-        <section className="usl-band" aria-labelledby="us-review-title">
-          <div className="us-main usl-review-layout">
-            <div className="usl-heading">
-              <span className="us-kicker">From Echelon learners</span>
-              <h2 id="us-review-title">Learning that fits around the job.</h2>
-              <p>Real experiences from learners using Echelon to prepare.</p>
-              <a href="https://www.google.com/maps/place/?q=place_id:ChIJ_eBKhGWFK4gRayMFuRSVLys&hl=en" target="_blank" rel="noopener noreferrer" className="us-text-link">Read reviews on Google <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <LearnerReviews />
+
+        <section className="homepage-teams" id="teams" aria-labelledby="us-team-title">
+          <div className="homepage-teams-summary">
+            <div>
+              <span className="homepage-kicker">For utilities and employers</span>
+              <h2 id="us-team-title">Prepare your crew for exam day</h2>
+              <p className="homepage-teams-lead">Tell us your state, the grades your operators need and how many people are studying. We’ll confirm course coverage and pricing with you.</p>
             </div>
-            <figure className="us-card usl-review">
-              <div className="usl-stars" role="img" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={20} fill="currentColor" aria-hidden="true" />)}</div>
-              <blockquote><p>“I have to retake my OIT certificate because it expired a long time ago. These mok questions are great, they explain if you got a question wrong along with what the correct answer is. I will be studying with this for sure.”</p></blockquote>
-              <figcaption><strong>Canadian Veggie</strong><span>Google reviewer · 5 stars</span><small>Public Google review, checked November 20, 2026. Original wording.</small></figcaption>
-            </figure>
+            <Link className="homepage-primary-button" href="/us/teams">Explore team training <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-        </section>
-
-        <section className="us-main" aria-labelledby="us-team-title">
-          <aside className="us-team usl-team">
-            <div><span className="us-kicker">For utilities and employers</span><h2 id="us-team-title">Training a team?</h2><p>Give each operator a structured path to their next exam, and see where they need support.</p></div>
-            <Link className="us-action" href="/us/teams">Explore team training <ArrowRight size={16} aria-hidden="true" /></Link>
-          </aside>
+          <details className="homepage-disclosure">
+            <summary>Preview the manager dashboard <ChevronDown size={18} aria-hidden="true" /></summary>
+            <div className="homepage-teams-inner">
+              <div className="homepage-teams-copy">
+                <h3>See who could use a hand</h3>
+                <p className="homepage-teams-lead">Check when each operator last practiced and who has an exam coming up. Use the study estimates to decide where a review session could help.</p>
+                <p className="homepage-teams-lead">US team training is arranged by inquiry. We can also build walkthroughs for your plant and equipment.</p>
+                <Link className="homepage-text-link" href="/us/teams#contact">Discuss your training needs <ArrowRight size={16} aria-hidden="true" /></Link>
+              </div>
+              <ManagerDashboardExample us />
+            </div>
+          </details>
         </section>
 
         <section className="usl-band" aria-labelledby="us-faq-title">
           <div className="us-main usl-faq">
             <div className="usl-heading usl-heading-center">
               <span className="us-kicker">Before you start</span>
-              <h2 id="us-faq-title">A few useful answers.</h2>
+              <h2 id="us-faq-title">Common questions</h2>
             </div>
             <details><summary>How many practice questions are available?</summary><p>{operatorCountAnswer(inventory, "en")}</p></details>
             <details><summary>Can I try a course before I buy?</summary><p>Yes. Each paid operator course includes 15 free practice questions, with no account or credit card.</p></details>
-            <details><summary>Does a course cover my state’s exam?</summary><p>Courses use US customary units. Coverage of state-specific rules varies by course. Use the course finder or your state’s page to see confirmed routes, and confirm the exam and class with your state authority.</p></details>
-            <details><summary>How does course access work?</summary><p>An Individual Exam Pass gives 12 months of access to one selected course from successful payment. Employers can assign access through a team licence.</p></details>
-            <details><summary>What is included in a course?</summary><p>Practice questions with explanations, timed mock exams, flashcards, formula references and progress tracking, plus 10 free AI Tutor messages per course and a daily allowance with an active course pass. Tools vary by course; open a course to see what it includes.</p></details>
+            <details><summary>Does a course cover my state’s exam?</summary><p>Choose your state, system and grade in the course finder. Check the exam edition with your certifying authority. Shared WPI courses include metric calculations and Canadian examples. State study plans add local guidance and US unit practice.</p></details>
+            <details><summary>How does course access work?</summary><p>An Individual Exam Pass gives 12 months of access to one selected course from successful payment. Dedicated US passes are priced in US dollars. Shared WPI passes are priced in Canadian dollars. If two states use the same WPI course, one pass covers that course in both states.</p></details>
+            <details><summary>What is included in a course?</summary><p>Practice questions with explanations, timed mock exams, flashcards, formula references and progress tracking, plus 10 free AI Tutor messages per course and a daily allowance with an active course pass. Open a course to check which tools it includes.</p></details>
           </div>
         </section>
       </main>

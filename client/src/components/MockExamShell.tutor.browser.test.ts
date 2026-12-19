@@ -175,11 +175,16 @@ async function toggleAnswers(page: Page) {
 
 it.each([
   ["wpi-class4-wastewater", "AZ", "Treatment processes: 42"],
+  ["wpi-class1-wastewater", "GA", "Equipment: 50"],
+  ["wpi-class1-water-coll", "NV", "Equipment: 28"],
+  ["wpi-class4-wastewater", "SC", "Treatment processes: 42"],
   ["wpi-class2-water-coll", "AK", "Lift stations: 18"],
 ] as const)("shows the US topic mix and submits the state for %s in %s", async (course, state, target) => {
   const fixture = await setup(true, course, "?country=US&state=" + state);
   try {
     expect(fixture.intro).toContain(target);
+    if (state === "SC") expect(fixture.intro).toContain("four hours");
+    if (state === "GA" || state === "NV") expect(fixture.intro).toContain("April 2023");
     expect(fixture.intro.includes("10 unscored questions")).toBe(course === "wpi-class4-wastewater");
     const start = await fixture.page.evaluate(() => (window as any).requests.find((r: any) => r.kind === "start"));
     expect(start.input).toMatchObject({ courseKey: course, studyState: state });
@@ -253,6 +258,8 @@ it("renders real active mock bold/list/KaTeX safely and contains long math at ph
 }, 15000);
 
 for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? "phone" : "desktop"}`, () => {
+  // Three answers, a review toggle and two storage checks share one mounted
+  // browser session. Match the history case budget and keep each UI wait bounded.
   it("retains follow-up transcript and draft through Hide/Review without automatic resend", async () => {
     const fixture = await setup(phone); const { page } = fixture;
     try {
@@ -273,7 +280,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(storage).not.toContain("Private synthetic follow-up");
       expect(storage).not.toContain("Unsent private draft");
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("keeps an in-flight explanation through hide/reopen without a duplicate request", async () => {
     const fixture = await setup(phone); const { page } = fixture;

@@ -90,6 +90,9 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const catalogueParams = new URLSearchParams();
   if (state) catalogueParams.set("state", state.code);
   if (track && usResult?.kind !== "none") catalogueParams.set("stream", track);
+  const explicitUSCourse = isUS && course && requestedCourseKey === course.courseKey
+    && ["state", "stream", "usProduct"].every(key => params.getAll(key).length === 1);
+  if (explicitUSCourse) catalogueParams.set("usProduct", course.courseKey);
   const catalogueHref = `/us/courses${catalogueParams.size ? `?${catalogueParams}` : ""}`;
   const accessHref = course
     ? isUS
@@ -102,7 +105,10 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const freeGuide = study?.kind === "ny";
   const neweaPractice = study?.kind === "regional" ? study.href : undefined;
   const practiceOnly = neweaPractice && usResult?.kind === "none";
-  const stateGuideHref = state ? `/us/states/${state.slug}${track ? `?stream=${track}` : ""}` : null;
+  const details = new URLSearchParams(catalogueParams);
+  details.delete("state");
+  if (track) details.set("stream", track);
+  const stateGuideHref = state ? `/us/states/${state.slug}${details.size ? `?${details}` : ""}` : null;
   const quizHref = course ? isUS ? usCourseHref(course, "practice", state?.code) : courseProvinceHref(course.quizPath, course.courseKey, province) : null;
   const regionLabel = isUS ? t("State", "État") : "Province";
   const isQuebecCourse = course?.examFamily === "qc-state";
@@ -183,6 +189,6 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       </div>;
     })()}
     {isUS && course && <p className="course-finder-scope">{course.examFamily === "us-state" ? t("Independent practice, not an official exam blueprint.", "Pratique indépendante, pas un plan d'examen officiel.") : t("Confirm your local exam and class with your state authority.", "Confirmez votre examen et votre classe auprès de l'autorité de votre État.")} </p>}
-    <div className="course-finder-other">{isUS ? <><a href={catalogueHref}>{t("Browse US courses", "Parcourir les cours américains")}</a>{state && <a href={`/us/states/${state.slug}${track ? `?stream=${track}` : ""}`}>{t(`View ${state.name} exam details`, `Détails de l'examen : ${state.name}`)}</a>}<a href="/us/teams">{t("Training a team?", "Vous formez une équipe?")}</a></> : <><a href="/us">{t("Looking for a US exam?", "Vous cherchez un examen américain?")}</a><a href="/electrician-309a">{t("Ontario 309A electrician", "Électricien 309A (Ontario)")}</a><a href="/teams">{t("Training a team?", "Vous formez une équipe?")}</a></>}</div>
+    <div className="course-finder-other">{isUS ? <><a href={catalogueHref}>{t("Browse US courses", "Parcourir les cours américains")}</a>{state && <a href={stateGuideHref!}>{t(`View ${state.name} exam details`, `Détails de l'examen : ${state.name}`)}</a>}<a href="/us/teams">{t("Training a team?", "Vous formez une équipe?")}</a></> : <><a href="/us">{t("Looking for a US exam?", "Vous cherchez un examen américain?")}</a><a href="/electrician-309a">{t("Ontario 309A electrician", "Électricien 309A (Ontario)")}</a><a href="/teams">{t("Training a team?", "Vous formez une équipe?")}</a></>}</div>
   </section>;
 }

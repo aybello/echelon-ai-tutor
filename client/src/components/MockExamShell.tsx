@@ -622,8 +622,10 @@ export default function MockExamShell({
         ...(localPractice ? { studyState: localPractice.stateCode } : {}),
       });
       if (currentActorRef.current !== activityActorKey) return;
-      if (issued.generalPractice) {
-        toast.info("This mock uses the general course mix. Some topics have too few questions for the 2025 mix.", { duration: 10000 });
+      if (issued.uses2025Blueprint) {
+        toast.info("This Class IV mock uses the 2025 WPI mix. Your state’s linked study guide uses an earlier outline.", { duration: 10000 });
+      } else if (issued.generalPractice) {
+        toast.info("This mock uses the general course mix. Some topics have too few questions for the study guide mix.", { duration: 10000 });
       }
       if (showProvinceSelector) {
         try { localStorage.setItem("echelon_province", selectedProvince); } catch {}
@@ -1015,7 +1017,10 @@ export default function MockExamShell({
               </div>
               <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
               {localPractice ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
-                {localPractice.name} · Independent practice. The targets below use the 2025 WPI topic counts for 100 scored questions.
+                {localPractice.name} · Independent practice. The targets below follow the {localPractice.edition} outline for 100 scored questions.
+                {localPractice.combinesEquipment && " Equipment evaluation and operation are grouped together."}
+                {localPractice.classFourOverride && " Some Class IV mocks use the 2025 WPI mix. We’ll tell you when you start."}
+                {localPractice.fourHourExam && " South Carolina allows four hours for the Class A exam. This practice timer runs for three hours."}
                 {productKey === "wpi-class4-wastewater" && " This mock also includes 10 unscored questions."}
                 {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
               </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}

@@ -48,11 +48,8 @@
 
 .us-page .us-hero { background: var(--us-pale); border-bottom: 1px solid var(--us-line); }
 .us-page .us-hero .us-main { padding-block: clamp(32px, 4.5vw, 64px); }
-.us-page .us-hero p { font-size: 1.08rem; }
-.us-page .us-landing-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
-.us-page .us-landing-hero h1 { max-width: 17ch; }
+.us-page .us-hero .us-main > p { font-size: 1.08rem; }
 .us-page .us-kicker { display: block; margin-bottom: 16px; color: var(--us-blue); font-size: .76rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-.us-page .us-landing-hero .us-lead { max-width: 52ch; color: #152332; font-size: clamp(1.06rem, 1.5vw, 1.25rem); }
 .us-page .us-filters, .us-page .us-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .us-page .us-filters { align-items: end; margin-top: 24px; }
 .us-page .us-filters label { display: grid; gap: 6px; flex: 1 1 250px; min-width: 0; max-width: 360px; color: #182536; font-size: .94rem; font-weight: 700; }
@@ -124,9 +121,6 @@
 .us-page .us-footer .us-footer-brand img { filter: brightness(0) invert(1); }
 .us-page .us-footer .us-disclaimer { max-width: none; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .16); color: #A9BACD; font-size: .875rem; }
 
-@media (min-width: 50rem) {
-  .us-page .us-landing-hero { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
-}
 @media (min-width: 36rem) and (max-width: 65rem) {
   .us-page .us-stream-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -139,4 +133,13 @@
 @media (max-width: 24rem) {
   .us-page .echelon-account-link { justify-content: center; width: 44px; padding-inline: 0; }
   .us-page .echelon-account-link > span { display: none; }
+}
+
+/* Keep all four US destinations together without reducing the tap height. */
+@media (max-width: 510px) {
+  .us-page .us-subnav .us-main { padding-inline: 8px; gap: 0; }
+  .us-page .us-subnav a { flex: 1 1 auto; justify-content: center; padding-inline: 4px; font-size: .86rem; }
+}
+@media (max-width: 354px) {
+  .us-page .us-subnav .us-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

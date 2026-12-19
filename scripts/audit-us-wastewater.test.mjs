@@ -7,6 +7,7 @@ import corrections from "../content/question-review-2026-12/corrections.json" wi
 
 const banks = [
   ...[1, 2, 3, 4].flatMap(n => [`wpi-class${n}-wastewater`, `wpi-class${n}-wastewater-coll`]),
+  "ms-wastewater-treatment", "ms-wastewater-collection",
   ...["d", "treatment-c", "b", "a", "collection-i", "collection-ii", "collection-iii"].map(n => "tx-wastewater-" + n),
 ];
 const edits = corrections.filter(e => banks.includes(e.bankKey));
@@ -37,19 +38,26 @@ function fixture(bank) {
   if (!pos && bank.startsWith("wpi-")) {
     const sample = bank.endsWith("-coll") ? "wpi-class4-wastewater-coll" : "wpi-class4-wastewater";
     for (const area of mockBlueprintForBank(sample, 2025)) {
-      for (let i = 0; i < 45; i++) rows[pos++].module = area.module;
+      for (let i = 0; i < 50; i++) rows[pos++].module = area.module;
     }
   }
   for (const edit of edits.filter(e => e.bankKey === bank)) rows[pos++] = revised(edit, true);
   return rows;
 }
 
-test("all 15 individual products pass with matching usable inventory, mock coverage and nine applied proposals", () => {
+test("all 17 individual products pass with matching usable inventory, mock coverage and nine applied proposals", () => {
   const rows = banks.flatMap(fixture);
   rows[0].reviewStatus = "unreviewed";
   rows.push({ ...rows[0], reviewStatus: "in_review" }, { ...rows[0], reviewStatus: "rejected" });
   const report = auditWastewater(rows, meta);
-  assert.equal(report.length, 15);
+  assert.equal(report.length, 17);
+  const independent = report.filter(b => b.courseKey.startsWith("ms-"));
+  assert.equal(independent.length, 2);
+  assert.ok(independent.every(b => b.published === 250 && b.regionalDraws.length === 0 && !("usTopicDraw" in b)));
+  const paths = report.flatMap(b => b.regionalDraws);
+  assert.deepEqual(["NV", "SC", "GA", "OR", "VA", "MS"].map(state => paths.filter(d => d.state === state).length), [7, 6, 4, 8, 4, 4]);
+  assert.ok(paths.every(d => d.complete));
+  assert.ok(report.filter(b => b.strict2025Enabled).flatMap(b => b.regionalDraws).every(d => d.mix === "2025 WPI"));
   assert.equal(report.reduce((n, b) => n + b.unreviewed, 0), 1);
   assert.equal(report.reduce((n, b) => n + b.corrections.applied, 0), 9);
   assert.deepEqual(report.filter(b => !b.passed), []);
@@ -121,7 +129,7 @@ test("reads only two scoped tables in a read-only snapshot and rolls back on suc
       query: async sql => calls.push(sql),
       execute: async (sql, params) => {
         assert.deepEqual([...params].sort(), [...banks].sort());
-        assert.match(sql, /^SELECT [^;]+ FROM (?:questions|question_bank_meta) WHERE bankKey IN \(\?(?:, \?){14}\)/);
+        assert.match(sql, /^SELECT [^;]+ FROM (?:questions|question_bank_meta) WHERE bankKey IN \(\?(?:, \?){16}\)/);
         assert.doesNotMatch(sql, /;|\b(join|email|users|orders|purchases|update|insert|delete|reviewedBy)\b/i);
         calls.push("select");
         if (fail && sql.includes("FROM questions ")) throw new Error("synthetic failure");
@@ -130,7 +138,7 @@ test("reads only two scoped tables in a read-only snapshot and rolls back on suc
       rollback: async () => calls.push("rollback"),
     };
     if (fail) await assert.rejects(readAudit(db), /synthetic failure/);
-    else assert.equal((await readAudit(db)).length, 15);
+    else assert.equal((await readAudit(db)).length, banks.length);
     assert.deepEqual(calls, ["SET TRANSACTION ISOLATION LEVEL REPEATABLE READ",
       "START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY", "select", "select", "rollback"]);
   }
@@ -144,5 +152,17 @@ test("a complete generic mock can still be short on a US practice topic", () => 
   assert.equal(report.mockDraw, true);
   assert.deepEqual(report.shortTopics, ["Laboratory analysis"]);
   assert.equal(report.usTopicDraw, false);
+  assert.equal(report.passed, false);
+});
+
+test("the Georgia equipment target can be short even when the 2025 Class I draw succeeds", () => {
+  const bank = "wpi-class1-wastewater";
+  const rows = fixture(bank);
+  const equipment = rows.filter(r => r.module.startsWith("Equipment"));
+  for (const row of equipment.slice(45)) row.module = "Other";
+  const report = auditWastewater(rows, meta).find(item => item.courseKey === bank);
+  assert.equal(report.usTopicDraw, true);
+  assert.equal(report.regionalDraws.find(draw => draw.state === "SC").complete, true);
+  assert.deepEqual(report.regionalDraws.find(draw => draw.state === "GA").shortTopics, ["Equipment"]);
   assert.equal(report.passed, false);
 });

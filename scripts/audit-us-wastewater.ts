@@ -9,6 +9,8 @@ import { selectCommercialAvailability } from "../server/commercialAvailability";
 import { mockBlueprintForBank, normalizeWpiClass4Module, selectBlueprintQuestions, WPI_CLASS4_BANK } from "../server/mockBlueprint";
 import { canSnapshotMockSteps, mockSpecification, selectMockQuestions } from "../server/mockExamSession";
 import { parseLearnerQuestions } from "../server/routers/quizRouter";
+import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
+import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "../server/usWastewaterPracticeDraw";
 import { getActiveIndividualProductByKey } from "../shared/products";
 import { getReleasedUSProduct } from "../shared/usCommercialRelease";
@@ -19,6 +21,7 @@ const keys = [
   "wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class3-wastewater", "wpi-class4-wastewater",
   "wpi-class1-water-coll", "wpi-class2-water-coll", "wpi-class3-water-coll", "wpi-class4-water-coll",
   "tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a",
+  "ms-wastewater-treatment", "ms-wastewater-collection",
   "tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii",
 ] as const;
 const bankKeys = keys.map(k => k.startsWith("wpi-") ? k.replace("-water-coll", "-wastewater-coll") : k);
@@ -81,7 +84,7 @@ export function auditWastewater(rows: Row[], metadata: Meta[]) {
     const pool = parsed.filter(q => q.id > 0 && q.module.trim() && q.question.trim() && q.explanation?.trim()
       && canSnapshotMockSteps(q.steps) && q.options.every(o => o.trim())
       && new Set(q.options.map(o => o.trim().toLowerCase())).size === 4);
-    const product = courseKey.startsWith("tx-") ? getReleasedUSProduct(courseKey) : getActiveIndividualProductByKey(courseKey);
+    const product = courseKey.startsWith("wpi-") ? getActiveIndividualProductByKey(courseKey) : getReleasedUSProduct(courseKey);
     const commerciallyEligible = !!product &&
       selectCommercialAvailability([product], new Map([[bank, visible.length]])).length === 1;
     const metas = metadata.filter(m => m.bankKey === bank);
@@ -93,7 +96,9 @@ export function auditWastewater(rows: Row[], metadata: Meta[]) {
       strict2025Feasible: !!mockBlueprintForBank(bank, 2025) &&
         checkDraw(courseKey, bank, pool, { bankKey: bank, blueprintVersion: 2025, moduleTargets: null }).mockDraw,
     } : undefined;
-    // AZ and AK use the same WPI class counts. No subject quota is inferred for Texas.
+    // Check the 2025 target set once for all WPI courses (AZ, AK and
+    // the states using 2025 study references), then check the distinct regional paths.
+    // No WPI subject quotas apply to the separate Texas or Mississippi products.
     let usTopicMix: { usTopicDraw: boolean; shortTopics: string[] } | undefined;
     if (courseKey.startsWith("wpi-")) {
       try {
@@ -103,18 +108,34 @@ export function auditWastewater(rows: Row[], metadata: Meta[]) {
         usTopicMix = { usTopicDraw: false, shortTopics: [] };
       }
     }
+    const regionalDraws = courseKey.startsWith("wpi-") ? REGIONAL_WASTEWATER_STATES.flatMap(state => {
+      const profile = usWastewaterMock(courseKey, state);
+      if (!profile) return [];
+      // A governed Class IV blueprint always takes precedence, including
+      // for a state whose linked study document uses historical counts.
+      const governed = strict?.strict2025Enabled === true;
+      const mix = governed ? "2025 WPI" : profile.edition;
+      if (governed) return [{ state, mix, complete: mockDraw, shortTopics: [] as string[] }];
+      try {
+        const draw = wastewaterTopicDraw(courseKey, state, pool, 100, () => 0.5);
+        return [{ state, mix, complete: draw?.selected?.length === 100, shortTopics: draw?.missing ?? [] }];
+      } catch {
+        return [{ state, mix, complete: false, shortTopics: [] as string[] }];
+      }
+    }) : [];
     const published = inventory.counts[courseKey];
     const corrections = correctionCounts(edits, bank, byNumber);
     const duplicateNumbers = visible.length - byNumber.size;
     const passed = commerciallyEligible && visible.length === published && pool.length === published &&
       !duplicateNumbers && mockDraw && moduleTargetsMet && (!usTopicMix || usTopicMix.usTopicDraw) &&
+      regionalDraws.every(draw => draw.complete) &&
       (!strict || (strict.strict2025Enabled && strict.strict2025Feasible)) &&
       !corrections.pending && !corrections.mismatch;
     return {
       courseKey, published, visible: visible.length, usable: pool.length, duplicateNumbers, commerciallyEligible,
       unreviewed: visible.filter(r => r.reviewStatus === "unreviewed").length,
       unparseable: visible.length - parsed.length, invalid: parsed.length - pool.length,
-      metadataPresent: !!meta, blueprintVersion, mockDraw, moduleTargetsMet, ...usTopicMix, ...strict, corrections, passed,
+      metadataPresent: !!meta, blueprintVersion, mockDraw, moduleTargetsMet, ...usTopicMix, regionalDraws, ...strict, corrections, passed,
     };
   });
 }

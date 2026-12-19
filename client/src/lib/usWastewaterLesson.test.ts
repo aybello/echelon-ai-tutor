@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { US_STATE_CONFIGS, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
+import { US_STATE_CONFIGS, matchedUSCourses, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
 import { usCataloguePassHref, usCatalogueProduct } from "./usCoursePass";
 import { alaskaPondHref, resolveWastewaterLesson, wastewaterLesson } from "./usWastewaterLesson";
 import { purchasedCourseNavigation } from "../pages/accountAccess";
@@ -68,5 +68,32 @@ describe("US wastewater study links and verified purchase returns", () => {
     for (const [host, state] of [["echelonpass.com", "TX"], ["echelonpass.com", "unknown"], ["echeloninstitute.ca", "AZ"]]) {
       expect(purchasedCourseNavigation(key, host, state)).toEqual(purchasedCourseNavigation(key, host));
     }
+  });
+});
+
+describe("state-specific WPI study plans", () => {
+  it.each([["NV", 7], ["GA", 4], ["SC", 6], ["OR", 8], ["VA", 4], ["MS", 4]] as const)("preserves all %s grade and stream combinations", (code, count) => {
+    const state = US_STATE_CONFIGS[code];
+    const courses = matchedUSCourses(state).filter(c => c.track.startsWith("wastewater-"));
+    expect(courses).toHaveLength(count);
+    for (const course of courses) {
+      const lesson = wastewaterLesson(state, course)!;
+      const params = query(lesson.href);
+      const plan = resolveWastewaterLesson(params);
+      if (plan?.kind !== "wpi") throw new Error(lesson.href);
+      expect(plan.regional).toBe(true);
+      expect(plan.course.courseKey).toBe(course.courseKey);
+      expect(plan.stream).toBe(course.track);
+      expect(plan.state.code).toBe(code);
+      expect(usCatalogueProduct(course)?.key).toBe(course.productKey);
+      expect(query(usCataloguePassHref(plan.course, state)).get("usProduct")).toBe(course.productKey);
+      expect(query(usCourseHref(course, "formula", code)!).get("course")).toBe(course.courseKey);
+      params.set("stream", course.track === "wastewater-treatment" ? "wastewater-collection" : "wastewater-treatment");
+      expect(resolveWastewaterLesson(params)).toBeUndefined();
+    }
+  });
+  it.each([["NV", 1], ["GA", 2], ["SC", 2], ["SC", 3]])("does not sell an unconfirmed treatment class for %s", (state, grade) => {
+    const params = new URLSearchParams(`state=${state}&stream=wastewater-treatment&lesson=wpi-class${grade}-wastewater`);
+    expect(resolveWastewaterLesson(params)).toBeUndefined();
   });
 });
