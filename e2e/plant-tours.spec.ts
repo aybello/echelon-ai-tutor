@@ -70,3 +70,28 @@ test("French mobile direct links preserve chapters and stills without 3D or soun
   await expect(dialog).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("featured image opens by keyboard, renders real 3D controls and returns focus", async ({ page }, testInfo) => {
+  const renderingErrors: string[] = [];
+  page.on("pageerror", error => renderingErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error" && /shader|WebGL|GL_INVALID|THREE/i.test(message.text())) renderingErrors.push(message.text());
+  });
+  await page.goto("/plant-tours");
+  const featured = page.locator("button.pt-feature-visual");
+  await featured.focus();
+  await featured.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Pause", exact: true }).click();
+  const canvas = dialog.locator(".pt-equipment canvas");
+  await expect(canvas).toBeVisible({ timeout: 15000 });
+  await dialog.getByRole("button", { name: "Rotate left", exact: true }).click();
+  await dialog.getByRole("button", { name: "Zoom in", exact: true }).click();
+  await dialog.getByRole("button", { name: "Reset view", exact: true }).click();
+  await canvas.screenshot({ path: testInfo.outputPath("featured-real-3d.png") });
+  await dialog.getByRole("button", { name: "Close tour" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(featured).toBeFocused();
+  expect(renderingErrors).toEqual([]);
+});
