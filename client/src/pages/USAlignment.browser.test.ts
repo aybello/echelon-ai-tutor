@@ -572,7 +572,9 @@ it.each([390, 1440])("shares the pump, practice and tutor while keeping US inqui
     expect(await page.getByLabel("1. State").inputValue()).toBe("GA");
     expect(await page.getByRole("link", { name: "Train your team", exact: true }).getAttribute("href")).toBe("/us/teams");
     expect(await page.locator(".trusted-organizations").count()).toBe(1);
-    await page.locator("#teams summary").click();
+    // Scrolling from the WebGL hero can take several frames on software renderers.
+    // Keep the real click and the visibility check within the existing test budget.
+    await page.locator("#teams summary").click({ timeout: 10000 });
     expect(await page.locator(".homepage-teams-dashboard").isVisible()).toBe(true);
     expect(await page.locator("#teams").innerText()).not.toMatch(/CA\$|Ontario OIT|Buy now/);
     expect(await page.locator("#training-examples .training-showcase__more").getAttribute("href")).toBe("/us/teams#training-examples");
