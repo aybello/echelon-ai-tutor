@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PROVINCE_STORAGE_KEY } from "@/hooks/useProvince";
-import { readCheckoutJurisdiction, readIndividualCheckoutContext, studyRouteJurisdiction } from "./checkoutJurisdiction";
+import { missouriCheckoutSelection, readCheckoutJurisdiction, readIndividualCheckoutContext, studyRouteJurisdiction } from "./checkoutJurisdiction";
 import { getAllCourses } from "@shared/courseRegistry";
 
 describe("readCheckoutJurisdiction", () => {
@@ -26,6 +26,32 @@ describe("readCheckoutJurisdiction", () => {
 
 describe("individual US checkout jurisdiction", () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  it("sends an explicit Missouri study hint only for an active grade on the US site", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const site = (host: string, pathname = "/wpi-class3-wastewater") => vi.stubGlobal("window", { location: { host, pathname } });
+      const key = "wpi-class3-wastewater";
+      const valid = "country=US&state=MO";
+      site("echelonpass.com");
+      vi.setSystemTime(new Date("2027-01-01T05:59:59.999Z"));
+      expect(missouriCheckoutSelection(key, valid)).toBeUndefined();
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      expect(missouriCheckoutSelection(key, valid + "&token=private")).toEqual({ studyState: "MO" });
+      for (const search of [valid + "&state=AZ", valid + "&province=BC", valid + "&country=US", "state=MO", "country=CA&state=MO", "country=US&state=AK"]) {
+        expect(missouriCheckoutSelection(key, search)).toBeUndefined();
+      }
+      expect(missouriCheckoutSelection("wpi-class3-water-coll", valid)).toBeUndefined();
+      site("echelonpass.com", "/pricing");
+      expect(missouriCheckoutSelection(key, valid + "&province=BC")).toEqual({ studyState: "MO" });
+      for (const province of ["NS", "ON", "AB", "BC&province=NS", "BC&province=BC", "BC&state=AZ", "BC&country=CA"]) {
+        expect(missouriCheckoutSelection(key, valid + "&province=" + province)).toBeUndefined();
+      }
+      site("echeloninstitute.ca", "/pricing");
+      expect(missouriCheckoutSelection(key, valid)).toBeUndefined();
+      expect(missouriCheckoutSelection(key, valid + "&province=BC")).toBeUndefined();
+    } finally { vi.useRealTimers(); }
+  });
 
   it.each(["echelonpass.com", "www.echelonpass.com:443"])("lets dedicated US study tools open despite stale NS on %s", host => {
     vi.stubGlobal("window", { location: { host }, localStorage: { getItem: () => "ns" } });

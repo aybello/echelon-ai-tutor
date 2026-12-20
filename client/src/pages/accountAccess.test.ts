@@ -235,6 +235,45 @@ describe("canonical purchased-course destinations", () => {
       expect(markup).toContain(`href="/activate/${productKey}?country=US&amp;state=${code}"`);
     }
   });
+  it.each(["us-class1-water", "wpi-class2-water-dist", "wpi-class4-wastewater"])(
+    "preserves Missouri practice, timed mock and setup links for %s after guest checkout", productKey => {
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      window.location.host = "www.echelonpass.com:443";
+      window.location.search = "?session_id=cs_fixture&studyState=MO&next=https://example.invalid&token=private";
+      const guest = verifiedPurchase({ productKey, requiresSignIn: true, email: "" });
+      const buyer = verifiedPurchase({ productKey, requiresSignIn: false, purchaseCurrent: true, checkoutState: "MO" });
+      const course = getCourseByKey(productKey)!;
+      for (const path of [course.quizPath, course.mockExamPath]) {
+        const href = path + "?country=US&state=MO";
+        expect(guest).toContain(`href="/login/otp?next=${encodeURIComponent(href)}"`);
+        expect(buyer).toContain(`href="${href.replace("&", "&amp;")}"`);
+      }
+      for (const markup of [guest, buyer]) {
+        expect(markup).toContain(`href="/activate/${productKey}?country=US&amp;state=MO"`);
+        expect(markup).not.toMatch(/example.invalid|token=private/);
+      }
+    },
+  );
+
+  it("drops early, duplicate, off-site and mismatched Missouri return hints", () => {
+    const host = "echelonpass.com";
+    const key = "wpi-class2-water-dist";
+    for (const [authority, productKey, hint, time] of [
+      [host, key, "MO", "2027-01-01T05:59:59.999Z"],
+      [host, key, "MO&studyState=AZ"],
+      [host, "us-class1-water-dist", "MO"],
+      [host, "wpi-class4-water-coll", "MO"],
+      [host, "mo-water-distribution", "MO"],
+      ["echeloninstitute.ca", key, "MO"],
+      ["echelonpass.com.invalid", key, "MO"],
+    ]) {
+      vi.setSystemTime(new Date(time ?? "2027-01-01T06:00:00Z"));
+      window.location.host = authority;
+      window.location.search = "?session_id=cs_fixture&studyState=" + hint;
+      const guest = verifiedPurchase({ productKey, requiresSignIn: true, email: "" });
+      expect(guest).not.toMatch(/state%3DMO|state=MO/);
+    }
+  });
   it("ignores duplicate, nonparticipating and off-site guest hints on a shared water pass", () => {
     for (const [host, hint] of [["echelonpass.com", "VA"], ["echelonpass.com", "MD&studyState=NH"], ["echeloninstitute.ca", "MD"]]) {
       window.location.host = host;

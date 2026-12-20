@@ -26,7 +26,7 @@ beforeAll(async () => {
         getMySubscriptions:empty,getMySubscriptionsForEmailSession:empty,
         createSubscriptionCheckout:mutateNothing,
         getCommercialAvailability:{useQuery:()=>({
-          data:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
+          data:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class2-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
           isError:window.statusFlag==="inventory-error"
         })},
         checkAccess:{useQuery:({examType})=>{
@@ -73,6 +73,20 @@ async function mount(page: Page, url: string, statusFlag = "", owned = "") {
 const calls = (page: Page) => page.evaluate(() => (window as any).calls);
 
 describe("US individual pricing checkout", {timeout: 20_000}, () => {
+  it.each([
+    ["us-class1-water", ""],
+    ["wpi-class2-water-dist", "&province=BC"],
+  ])("keeps Missouri when reopening the %s pricing link after cancelling checkout", async (productKey, suffix) => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.clock.setFixedTime(new Date("2027-01-01T06:00:00Z"));
+      await mount(page, `https://echelonpass.com/pricing?product=${productKey}&country=US&state=MO${suffix}`);
+      expect(await page.evaluate(() => document.referrer)).toBe("");
+      await page.getByRole("button", { name: /Buy course pass/ }).click();
+      expect(await calls(page)).toMatchObject([{ productKey, studyState: "MO" }]);
+    } finally { await page.close(); }
+  });
+
   it("takes a bookmarked Canadian pass to the same product on the Canadian site only after a click", async () => {
     const page = await browser.newPage();
     try {

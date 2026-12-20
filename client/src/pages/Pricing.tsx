@@ -25,7 +25,7 @@ import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPr
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { getStateByCode, usLocalExamLabel } from "@shared/usExamRouting";
-import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
+import { missouriCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
@@ -747,6 +747,7 @@ function CheckoutButton({
   province,
   jurisdiction,
   usCourseHref,
+  usPricingSearch,
 }: {
   productKey: string;
   label: string;
@@ -755,6 +756,7 @@ function CheckoutButton({
   province?: "ontario" | "western" | "nova-scotia" | "unknown";
   jurisdiction?: "ON" | "BC" | "AB" | "SK" | "MB" | "NS";
   usCourseHref?: string;
+  usPricingSearch?: string;
 }) {
   const tr = useT();
   const trackProductSelection = trpc.funnelAnalytics.track.useMutation();
@@ -804,6 +806,7 @@ function CheckoutButton({
     });
     createSession.mutate({
       productKey,
+      ...missouriCheckoutSelection(productKey, usPricingSearch),
       locale: currentSiteLanguage(),
       province: jurisdiction,
       visitorId: getAnonymousAnalyticsId(),
@@ -2234,6 +2237,7 @@ function ProductCard({
           productKey={product.key}
           label={usPricingSearch ? tr(`Buy course pass · ${price}`, `Acheter le cours · ${price}`) : `Get ${product.shortName} Pass →`}
           usCourseHref={usPricingSearch ? quizHref : undefined}
+          usPricingSearch={usPricingSearch}
           disabled={!product.available}
           province={usPricingSearch || isUS ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : "ontario"}
           jurisdiction={jurisdiction}

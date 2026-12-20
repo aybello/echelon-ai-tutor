@@ -44,7 +44,7 @@ import { hashAnalyticsAnonymousId, trackEvent } from "../analytics";
 import { savePurchaseExamDate } from "../purchaseExamDate";
 import { buildTeamSubscriptionBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
-import { funnelProvince, individualCheckoutCancelPath, individualCheckoutState, usCoursePassHref } from "../../shared/funnelNavigation";
+import { buildPricingHref, funnelProvince, individualCheckoutCancelPath, individualCheckoutState, missouriCheckoutState } from "../../shared/funnelNavigation";
 import { hasNovaScotiaProvince, isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
 import { createHiringCheckout } from "../hiring/service";
 import {
@@ -133,7 +133,8 @@ export const stripeRouter = router({
       if (!product) throw new Error("Product not found");
       const appBaseUrl = requestCheckoutOrigin(ctx.req);
       let referrerProvince: string | undefined;
-      const usSite = siteForHostname(new URL(appBaseUrl).hostname)?.region === "US";
+      const site = new URL(appBaseUrl);
+      const usSite = siteForHostname(site.hostname)?.region === "US";
       let usCheckout = productCurrency(product) === "usd" || usSite;
       try {
         const referrer = ctx.req.headers.referer && new URL(ctx.req.headers.referer);
@@ -193,12 +194,13 @@ export const stripeRouter = router({
       const unitAmount = productUnitAmountCents(product);
       // The cancel path already strips foreign referrers and private query
       // parameters. Keep only a state that actually lists this course.
-      const acceptsState = stream || (usSite && waterPracticeForCourse(input.studyState, product.key));
-      const studyState = acceptsState && individualCheckoutState(product.key, input.studyState);
-      const selectedPass = studyState ? usCoursePassHref(product.key, `country=US&state=${studyState}`) : null;
+      const publicStudyState = (code?: string) => stream ? individualCheckoutState(product.key, code)
+        : waterPracticeForCourse(code, product.key)?.state ?? missouriCheckoutState(product.key, code, site.host);
+      const studyState = usSite || stream ? publicStudyState(input.studyState) : undefined;
+      const selectedPass = studyState ? buildPricingHref(product.key, undefined, `country=US&state=${studyState}`) : null;
       const cancelUrl = new URL(selectedPass ?? individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl), appBaseUrl);
       const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
-      const guestState = stream ? checkoutState : waterPracticeForCourse(checkoutState, product.key)?.state;
+      const guestState = publicStudyState(checkoutState);
 
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],

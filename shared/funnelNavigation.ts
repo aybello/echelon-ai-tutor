@@ -8,7 +8,7 @@ import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotia
 import { resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
-import { marketingRegion, siteForHostname } from "./sitePolicy";
+import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { getReleasedUSProduct } from "./usCommercialRelease";
@@ -156,6 +156,25 @@ export function individualCheckoutState(productKey: string, code?: string | null
     ? state.code : undefined;
 }
 
+/** Public return hint only. The dated catalogue determines which Missouri
+ * grades are active. Independent state banks do not inherit a WPI format. */
+export function missouriCheckoutState(productKey: string, code?: string | null, authority?: string) {
+  if (code !== "MO" || siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
+  const course = resolveCourseKey(productKey);
+  if (!course?.isActive || course.productKey !== productKey || course.courseKey !== productKey
+    || (course.examFamily !== "us-wpi" && course.examFamily !== "western")) return;
+  return individualCheckoutState(productKey, code) === "MO" ? "MO" : undefined;
+}
+
+/** BC is also the legacy pricing picker's WPI tab. It cannot select
+ * Missouri on a study route or override another provincial selection. */
+export function validMissouriCheckoutQuery(query: URLSearchParams, pathname?: string) {
+  if (query.has("province") && (pathname !== "/pricing" || query.getAll("province").length !== 1
+    || query.get("province") !== "BC")) return false;
+  return query.getAll("state").length === 1 && query.get("state") === "MO"
+    && query.getAll("country").length === 1 && query.get("country") === "US";
+}
+
 /** Same-origin referrer preserves the province without adding an untrusted checkout redirect input. */
 export function individualCheckoutCancelPath(productKey: string, referrer: string | undefined, appBaseUrl: string): string {
   if (quebecBank(productKey)) return resolveCourseKey(productKey)!.quizPath;
@@ -175,6 +194,12 @@ export function individualCheckoutCancelPath(productKey: string, referrer: strin
         const slug = /^\/us\/states\/([a-z-]+)\/?$/.exec(url.pathname)?.[1];
         const state = slug && getStateBySlug(slug);
         if (state) url.searchParams.set("state", state.code);
+        const context = url.searchParams;
+        if (siteForHostname(app.hostname)?.region === "US" && context.get("state")?.toUpperCase() === "MO"
+          && sharedUSCourses().some(course => course.productKey === productKey)) {
+          if (!context.has("country") && !context.has("province")) context.set("country", "US");
+          if (!validMissouriCheckoutQuery(context, url.pathname) || !individualCheckoutState(productKey, "MO")) context.delete("state");
+        }
         studySearch = url.search;
       }
     }

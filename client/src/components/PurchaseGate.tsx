@@ -15,7 +15,7 @@ import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { resolvePurchaseGateOffer } from "@shared/checkoutOffer";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
-import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
+import { missouriCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { getStoredAccessToken, useQcAccess, type QcStudyScope } from "@/hooks/useQcAccess";
 
 /** Read the email stored after a completed purchase or sign-in for access lookup. */
@@ -164,6 +164,7 @@ export default function PurchaseGate({
     if (!offer.available) return;
     createCheckout.mutate({
       productKey,
+      ...missouriCheckoutSelection(productKey, searchString),
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
       locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
       province: course?.examFamily === "qc-state" ? undefined : jurisdiction,

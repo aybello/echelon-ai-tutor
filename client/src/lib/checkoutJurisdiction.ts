@@ -1,3 +1,4 @@
+import { missouriCheckoutState, validMissouriCheckoutQuery } from "@shared/funnelNavigation";
 import type { ExamFamily } from "@shared/courseRegistry";
 import { hasNovaScotiaProvince, isDedicatedUSStudyPath, isDedicatedUSStudySite, isNovaScotiaCourseSupported } from "@shared/novaScotiaPreparation";
 import { PROVINCE_STORAGE_KEY } from "@/hooks/useProvince";
@@ -22,6 +23,14 @@ export function readCheckoutJurisdiction(search: string, storedProvince?: string
   } catch {
     return undefined;
   }
+}
+
+/** Send only a single verified public state when the browser omits Referer. */
+export function missouriCheckoutSelection(productKey: string, search?: string) {
+  const query = new URLSearchParams(search);
+  if (!validMissouriCheckoutQuery(query, globalThis.window?.location?.pathname)) return;
+  const studyState = missouriCheckoutState(productKey, query.get("state"), globalThis.window?.location?.host);
+  return studyState ? { studyState } : undefined;
 }
 
 /** The app's course guard runs before a quiz, mock or study tool is mounted. */
