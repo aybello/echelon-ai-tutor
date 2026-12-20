@@ -15,9 +15,10 @@ describe("issued mock scoring", () => {
     expect(mockPassThreshold(key)).toBe(spec.passThreshold);
   });
 
-  it("keeps the existing threshold for every non-Quebec family", () => {
+  it("uses 75% for the two Wisconsin waterworks mocks and 70% for other non-Quebec courses", () => {
     for (const course of getAllCourses().filter(c => c.examFamily !== "qc-state")) {
-      expect(mockPassThreshold(course.courseKey)).toBe(0.7);
+      const waterworks = ["wi-water-treatment", "wi-water-distribution"].includes(course.courseKey);
+      expect(mockPassThreshold(course.courseKey), course.courseKey).toBe(waterworks ? 0.75 : 0.7);
     }
   });
 
@@ -25,6 +26,8 @@ describe("issued mock scoring", () => {
     { key: "qc-opa", count: 50, below: 29, passing: 30 },
     { key: "qc-ord", count: 50, below: 29, passing: 30 },
     { key: "oit", count: 100, below: 69, passing: 70 },
+    { key: "wi-water-treatment", count: 80, below: 59, passing: 60 },
+    { key: "wi-water-distribution", count: 40, below: 29, passing: 30 },
   ])("grades $key at the inclusive boundary for every manifest version", ({ key, count, below, passing }) => {
     const spec = mockSpecification(key);
     const ids = Array.from({ length: count }, (_, i) => i + 1);
