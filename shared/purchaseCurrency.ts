@@ -119,6 +119,8 @@ export const USD_NATIVE_PURCHASE_KEYS: string[] = [
   "vt-water-distribution",
   "vt-wastewater-treatment",
   "vt-wastewater-collection",
+  "us-ww-treatment",
+  "us-ww-collection",
 ];
 const usdKeys = new Set(USD_NATIVE_PURCHASE_KEYS);
 export function purchaseCurrency(productKey: string): "cad" | "usd" {

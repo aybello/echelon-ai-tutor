@@ -5,13 +5,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   search: "course=class1-water", tutorError: false, tutorRows: [] as any[],
-  topicQuery: vi.fn(),
+  topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
 }));
 vi.mock("react", async importOriginal => {
   const actual = await importOriginal<typeof import("react")>();
   return { ...actual, useState: (initial: unknown) => actual.useState(initial === "study" ? "progress" : initial) };
 });
-vi.mock("wouter", () => ({ useSearch: () => state.search, useLocation: () => ["/dashboard", vi.fn()] }));
+vi.mock("wouter", () => ({
+  Redirect: ({ to }: { to: string }) => createElement("a", { href: to }, "Redirect"),
+  useSearch: () => state.search, useLocation: () => ["/dashboard", vi.fn()],
+}));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: null, loading: false, isAuthenticated: false }) }));
 vi.mock("@/_core/hooks/useLogout", () => ({ useLogout: () => ({ logout: vi.fn(), isPending: false }) }));
@@ -31,14 +34,16 @@ vi.mock("@/lib/trpc", () => ({
       if (namespace === "useUtils") return () => ({});
       return new Proxy({}, {
         get: (_target, procedure) => ({
-          useQuery: (input: unknown) => {
+          useQuery: (input: unknown, options?: { enabled?: boolean }) => {
+            if (options?.enabled !== false) state.requests.push(String(namespace) + "." + String(procedure));
             let data: unknown;
             if (namespace === "dashboardAuth" && procedure === "me") data = { email: "learner-fixture@echelon.test" };
             if (procedure === "topicAccuracy") {
               state.topicQuery(input);
               data = { topics: [{ name: "Pumps & Flow / Safety?", status: "weak", accuracy: 25 }], weakTopics: [], strongTopics: [] };
             }
-            if (procedure === "studyFocus") data = { courseKey: "oit" };
+            if (namespace === "activation" && options?.enabled !== false) state.activationQuery(input);
+            if (procedure === "studyFocus") data = { courseKey: state.focus };
             if (procedure === "aiSessionHistory") data = state.tutorRows;
             if (["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown"].includes(String(procedure))) data = [];
             return { data, isLoading: false, isError: procedure === "aiSessionHistory" && state.tutorError, refetch: vi.fn() };
@@ -59,6 +64,9 @@ beforeEach(() => {
   state.tutorError = false;
   state.tutorRows = [];
   state.topicQuery.mockClear();
+  state.activationQuery.mockClear();
+  state.requests = [];
+  state.focus = "oit";
 });
 
 describe("learner dashboard scoped practice and history", () => {
@@ -82,6 +90,27 @@ describe("learner dashboard scoped practice and history", () => {
     expect(html).not.toMatch(/href="[^\"]*\?topic=/);
     expect(html).toContain("Open a course dashboard from My Courses for topic practice.");
     expect(state.topicQuery).toHaveBeenCalledWith(undefined);
+  });
+
+  it.each([
+    ["course=us-ww-treatment&state=NY&tab=practice&token=drop", "oit", "/us/wastewater/treatment?state=NY&amp;tab=practice"],
+    ["course=us-ww-collection&state=TX&tab=mock", "oit", "/us/wastewater/collection?tab=mock"],
+    ["", "us-ww-treatment", "/us/wastewater/treatment"],
+    ["", "us-ww-collection", "/us/wastewater/collection"],
+  ])("sends a signed pass to its workspace without quiz queries (%s, %s)", (search, focus, route) => {
+    state.search = search;
+    state.focus = focus;
+    const html = render();
+    expect(html).toContain(`href="${route}"`);
+    expect(state.requests).toEqual(search ? ["dashboardAuth.me"] : ["dashboardAuth.me", "dashboard.studyFocus"]);
+    expect(html).not.toMatch(/quick10|quiz|diagnostic/i);
+  });
+
+  it("requests activation only for the focused quiz on a mixed account", () => {
+    state.search = "";
+    state.focus = "class1-water";
+    render();
+    expect(state.activationQuery).toHaveBeenCalledWith({ courseKey: "class1-water" });
   });
 
   it("labels quiz-only metrics and empty histories without merging game observations", () => {

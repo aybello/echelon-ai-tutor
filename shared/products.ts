@@ -14,7 +14,8 @@
 
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { US_STATE_PRACTICE_BANKS } from "./pennsylvaniaBanks";
-import { usStateUsdPriceCents } from "./usStatePricing";
+import { wastewaterPassName, wastewaterPaths, wastewaterProductKey, wastewaterStreams, wastewaterStudyHref } from "./wastewaterPaths";
+import { US_STATE_USD_TIERS, usStateUsdPriceCents } from "./usStatePricing";
 import { INDIVIDUAL_PRICES_CAD } from "./pricingCatalogue";
 
 export interface EchelonProduct {
@@ -467,6 +468,20 @@ const US_TRACK_LABEL: Record<string, string> = {
   "wastewater-collection": "Wastewater Collection",
 };
 
+// The ten technical chapters are shared across all editions of a stream.
+// Selling one pass per stream avoids charging twice for the same core.
+export const US_WASTEWATER_PRODUCTS: EchelonProduct[] = wastewaterStreams.map(stream => {
+  const key = wastewaterProductKey(stream);
+  const count = wastewaterPaths.filter(path => path.stream === stream).length;
+  const priceUSD = US_STATE_USD_TIERS.entry;
+  return {
+    key, shortName: wastewaterPassName(stream),
+    name: wastewaterPassName(stream) + " Study Pass",
+    description: `12 months of independent ${stream} study. Includes ${count} state editions sharing ten technical chapters, with a local chapter per edition. Practice, timed mocks, flashcards and AI Tutor. No certification, credit or state endorsement.`,
+    currency: "usd", priceUSD, priceCAD: priceUSD, examTypes: [key],
+  };
+});
+
 export const US_STATE_PRODUCTS: EchelonProduct[] = US_STATE_PRACTICE_BANKS.map((bank) => {
   const priceUSD = usStateUsdPriceCents(bank.courseKey);
   if (priceUSD == null) {
@@ -563,6 +578,7 @@ export function formatProductPrice(product: EchelonProduct): string {
 export function getProductByKey(key: string): EchelonProduct | EchelonBundle | undefined {
   return (
     INDIVIDUAL_PRODUCTS.find(p => p.key === key) ??
+    US_WASTEWATER_PRODUCTS.find(p => p.key === key) ??
     US_STATE_PRODUCTS.find(p => p.key === key) ??
     US_STATE_BUNDLES.find(b => b.key === key) ??
     BUNDLES.find(b => b.key === key)
@@ -586,7 +602,7 @@ export function formatPriceCAD(cents: number): string {
 // US state banks are included so checkout validation and entitlement resolve,
 // but they remain gated by the commercial release allowlist (unpurchasable
 // until explicitly released).
-export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS, ...US_STATE_PRODUCTS];
+export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS, ...US_STATE_PRODUCTS, ...US_WASTEWATER_PRODUCTS];
 
 /** Every currently supported individual course, deduplicated. */
 export const ALL_INDIVIDUAL_EXAM_TYPES = Array.from(
@@ -595,6 +611,9 @@ export const ALL_INDIVIDUAL_EXAM_TYPES = Array.from(
 
 /** Maps product key to quiz and mock exam paths */
 export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
+  ...Object.fromEntries(wastewaterStreams.map(stream => [
+    wastewaterProductKey(stream), { quizPath: wastewaterStudyHref(stream), mockPath: wastewaterStudyHref(stream) + "?tab=mock" },
+  ])),
   "oit":                    { quizPath: "/quiz",                      mockPath: "/oit-mock" },
   "oit-ww":                 { quizPath: "/oit-ww",                    mockPath: "/oit-ww-mock" },
   "class1-water":           { quizPath: "/class1-water",              mockPath: "/class1-water-mock" },

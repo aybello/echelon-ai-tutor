@@ -33,7 +33,11 @@ describe("individual US checkout jurisdiction", () => {
     expect(courses.length).toBeGreaterThan(100);
     for (const course of courses) {
       expect(readIndividualCheckoutContext("", course.examFamily)).toEqual({ isUSStudy: true, jurisdiction: undefined });
-      for (const path of [course.quizPath, course.mockExamPath, course.flashcardPath, course.formulaPath]) {
+      const signed = course.quizPath.startsWith("/us/wastewater/");
+      if (signed) expect(course.formulaPath).toBeNull();
+      else expect(course.formulaPath).toBeTruthy();
+      const tools = [course.quizPath, course.mockExamPath, course.flashcardPath, signed ? course.quizPath + "?tab=games" : course.formulaPath];
+      for (const path of tools) {
         expect(studyRouteJurisdiction(path!, "", "ns", host), path!).toBeUndefined();
         expect(studyRouteJurisdiction(path!, "country=US&province=NS", "ns", host)).toBe("NS");
       }

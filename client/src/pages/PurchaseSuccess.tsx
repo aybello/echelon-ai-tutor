@@ -12,6 +12,7 @@ import LandingNav from "@/components/LandingNav";
 import PurchaseExamDatePrompt from "@/components/PurchaseExamDatePrompt";
 import { adsMeasurement } from "@/lib/googleAds";
 import { purchasedCourseNavigation } from "./accountAccess";
+import { wastewaterEdition, wastewaterPassName, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 
 const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
@@ -64,7 +65,11 @@ export default function PurchaseSuccess() {
         }
       }
       setPurchasedProductKey(data.paid ? data.productKey : "");
-      setCheckoutState(data.checkoutState);
+      const stream = wastewaterStreamForProduct(data.productKey);
+      const hint = params.getAll("studyState");
+      const guestState = stream && data.requiresSignIn && hint.length === 1
+        ? wastewaterEdition(stream, hint[0])?.code : undefined;
+      setCheckoutState(data.checkoutState ?? guestState);
       setVerified(data.paid);
       setRequiresSignIn(data.requiresSignIn);
       setVerifying(false);
@@ -113,6 +118,7 @@ export default function PurchaseSuccess() {
   const showCurrent = !requiresSignIn && purchaseCurrent === true;
   const purchasedCourse = verified && (requiresSignIn || showCurrent)
     ? purchasedCourseNavigation(purchasedProductKey, window.location.host, checkoutState) : null;
+  const wastewater = wastewaterStreamForProduct(purchasedCourse?.courseKey);
   const courseLinks = purchasedCourse?.links ?? [{ label: tr("View current access in My Account", "Voir vos accès actuels dans Mon compte"), path: "/account" }];
 
   return (
@@ -199,7 +205,7 @@ export default function PurchaseSuccess() {
                     : tr("We are checking for your course access automatically.", "Nous vérifions automatiquement votre accès au cours.")}</>
               ) : showCurrent ? (
                 <>
-                  Your {accessExpiresAt ? tr("Individual Exam Pass", "Accès à un seul examen") : "grandfathered Practice Pass"} has been recorded for <strong>{email}</strong>.
+                  Your {wastewater ? `${wastewaterPassName(wastewater)} Study Pass` : accessExpiresAt ? tr("Individual Exam Pass", "Accès à un seul examen") : "grandfathered Practice Pass"} has been recorded for <strong>{email}</strong>.
                   {accessExpiresAt ? ` You have unlimited practice through ${new Date(accessExpiresAt).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })}.` : " Your original permanent-access terms remain unchanged."}
                 </>
               ) : (
@@ -266,7 +272,7 @@ export default function PurchaseSuccess() {
             {/* Exam date: lets the reminder engine reach this learner. Only
                 shown once the purchase is recorded, because the date is
                 attached to that record. */}
-            {!fulfillmentPending && (requiresSignIn || showCurrent) && stripeSessionId && <PurchaseExamDatePrompt sessionId={stripeSessionId} />}
+            {!wastewater && !fulfillmentPending && (requiresSignIn || showCurrent) && stripeSessionId && <PurchaseExamDatePrompt sessionId={stripeSessionId} />}
 
             {/* How did you hear about us */}
             {!referralSubmitted ? (
@@ -322,7 +328,7 @@ export default function PurchaseSuccess() {
             </div>
 
             <div style={{ marginTop: 24, display: "flex", gap: 12, justifyContent: "center" }}>
-              {!fulfillmentPending && purchasedCourse && (
+              {!fulfillmentPending && purchasedCourse && !wastewater && (
                 <Link href={`/activate/${encodeURIComponent(purchasedCourse.courseKey)}`}>
                   <button
                     style={{

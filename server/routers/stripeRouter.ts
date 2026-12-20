@@ -1,3 +1,6 @@
+import { wastewaterStreamForProduct, wastewaterPassHref } from "../../shared/wastewaterPaths";
+import { hasWastewaterPass } from "../wastewaterCourses/access";
+import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
 import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { checkoutOrigin, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
@@ -104,6 +107,8 @@ export const stripeRouter = router({
   createCheckoutSession: publicProcedure
     .input(z.object({
       productKey: z.string(),
+      // Optional catalogue context when the browser suppresses Referer.
+      studyState: z.string().regex(/^[A-Z]{2}$/).optional(),
       email: z.string().email().optional(),
       utmSource: z.string().max(128).optional(),
       utmMedium: z.string().max(128).optional(),
@@ -167,14 +172,29 @@ export const stripeRouter = router({
           message: "This course is not currently available for purchase. Join the course launch list and we will notify you when its verified question bank is ready.",
         });
       }
-      const userEmail = ctx.user?.email ?? input.email;
+      const stream = wastewaterStreamForProduct(product.key);
+      let userEmail = ctx.user?.email ?? input.email;
+      if (stream) {
+        assertLearnerStateAllowed(ctx);
+        const identity = resolveVerifiedIdentity(ctx);
+        const email = identityEmail(identity);
+        if (identity.type !== "anonymous" && !email) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Sign in with a verified email before purchasing a study pass." });
+        }
+        userEmail = email ?? input.email;
+        if (await hasWastewaterPass(identity, product.key)) {
+          throw new TRPCError({ code: "CONFLICT", message: "You already have this study pass. Open your course to continue." });
+        }
+      }
       // Charge currency is governed by the product's native currency (the CAD
       // catalogue stays CAD; US state banks are USD), never by client input.
       const currency = productCurrency(product);
       const unitAmount = productUnitAmountCents(product);
       // The cancel path already strips foreign referrers and private query
       // parameters. Keep only a state that actually lists this course.
-      const cancelUrl = new URL(individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl), appBaseUrl);
+      const studyState = stream && individualCheckoutState(product.key, input.studyState);
+      const cancelUrl = new URL(stream && studyState ? wastewaterPassHref(stream, studyState)
+        : individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl), appBaseUrl);
       const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
 
       const session = await stripe.checkout.sessions.create({
@@ -233,7 +253,9 @@ export const stripeRouter = router({
         // Native-USD and Quebec banks must re-enter through this mutation
         // so availability is checked again before a new checkout.
         ...individualCheckoutRecoveryOptions(product.key, currency),
-        success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}`,
+        // A guest can return to the public edition they browsed without the
+        // receipt endpoint disclosing any private metadata before sign-in.
+        success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}${stream && checkoutState ? "&studyState=" + checkoutState : ""}`,
         cancel_url: cancelUrl.href,
       });
 
@@ -526,6 +548,9 @@ export const stripeRouter = router({
     .query(async ({ input, ctx }): Promise<{ hasAccess: boolean; isOwner: boolean; recoveryOwner?: string }> => {
       assertLearnerStateAllowed(ctx);
       const canonical = resolveCourseKey(input.examType);
+      if (wastewaterStreamForProduct(input.examType)) {
+        return { hasAccess: await hasWastewaterPass(resolveVerifiedIdentity(ctx), input.examType), isOwner: false };
+      }
       if (canonical?.examFamily === "qc-state") {
         const hasAccess = canonical.isActive && await resolveAccessForRequest(ctx, canonical.courseKey, {
           accessToken: input.accessToken,

@@ -1,37 +1,39 @@
-# U.S. wastewater courses for private review
+# US wastewater study passes
 
-The [35 editions](../../shared/wastewaterPaths.ts) cover the 13 treatment and 22 collection selections marked **Guide only** in the [December 18 catalogue](WASTEWATER-ROUTES.md). They span 24 states. The public catalogue retains its free guides. Signed-in administrators can follow **Review full course** from a guide or open the directory at `/admin/course-review/wastewater`. The branch has no new products, prices, sales or student entitlements.
+The [35 editions](../../shared/wastewaterPaths.ts) span 24 states. They cover the selections marked **Guide only** in the [December 18 catalogue](WASTEWATER-ROUTES.md). Free study guides remain available without payment. The two [individual products](../../shared/products.ts) are separate from the existing state banks, WPI preparation and employer plans.
 
-## What an edition contains
+| Pass | Editions | Distinct practice questions | Distinct reserved questions | One payment for 12 months |
+| --- | ---: | ---: | ---: | ---: |
+| Treatment · `us-ww-treatment` | 13 | 228 | 152 | US$79 plus applicable tax |
+| Collection · `us-ww-collection` | 22 | 273 | 182 | US$79 plus applicable tax |
 
-A local chapter addresses the credential, its limits and a field decision. Ten technical chapters cover the stream. Each edition has 156 practice questions, 104 reserved questions and 86 flashcards. Matching games use the cards. Twelve interactive diagram tours in the technical chapters connect equipment and process decisions. Chapter references are available in Notes.
+Each pass covers all listed states within its stream. A learner who changes states keeps the same expiration date and pays nothing extra. Selecting a grade in a free guide does not buy a grade-specific bank. The price uses the existing entry tier. Confirm these proposed terms before enabling orders.
 
-Each mock selects the four local questions and 96 of the 100 technical questions. Echelon sets a three-hour timer and a 70% practice benchmark. These settings do not describe a regulator’s exam. The local material has six practice items, four reserved items and six cards. A core chapter has 15 practice items, ten reserved items and eight cards.
+## Start with New York
 
-Across both streams there are 20 shared technical chapters and 35 local chapters. The 835 distinct prompts include 501 for practice and 334 for mock exams. The four New England collection editions intentionally share five regional questions, each kept in the same pool. The editions of a given stream share 250 technical prompts. Disclose this overlap to learners and employers before offering multiple editions. Avoid charging a returning learner for the same core twice.
+- The treatment page at `/us/courses?state=NY&stream=wastewater-treatment` opens the grade guide, including activated sludge suffixes. Study the grade approval and plant classification examples in `/us/wastewater/treatment?state=NY`.
+- The collection page at `/us/courses?state=NY&stream=wastewater-collection` explains the four voluntary NYWEA grades. Study the published exam weights and station calculations in `/us/wastewater/collection?state=NY`.
+- The separate [500-question New York draft](../../content/us-banks-v2/ny-wastewater-treatment/BUILD-NOTES.md) remains outside these passes. These changes neither import it nor approve it.
+- Open the learner URL without a state to choose another edition. The state controls study context only. Receipts deep-link to practice, the mock, flashcards and notes. Admins retain the private directory at `/admin/course-review/wastewater`.
 
-## Credential scope
+## Curriculum and limitations
 
-| Subject of local chapter | Editions | Sales review |
-| --- | ---: | --- |
-| State program | 19 | Check grade, current outline, dates, wording and exclusions with the issuing authority. |
-| Voluntary credential | 10 | Identify the certifier. Do not imply a state license or guaranteed employer acceptance. |
-| Separate credential unconfirmed | 5 | Delaware, Hawaiʻi, Montana, Nebraska and Virginia collection cover operational skills. Keep state-exam claims off these paths. |
-| Future state exam | 1 | Michigan collection distinguishes the voluntary credential from the pending EGLE rollout. Confirm dates with EGLE. |
+Each edition has one local chapter, ten technical chapters, 156 practice questions, 104 reserved questions, 86 cards, matching games, illustrated notes and AI Tutor. A mock draws four local questions and 96 technical questions. Its 180-minute timer and 70% practice benchmark belong to Echelon. Check the issuer’s own timing, format and scoring.
 
-All editions are independent preparation. None adds a standardized exam mapping. Arkansas and Florida collection and the New Jersey program need a fresh issuer check where sources were unavailable. The existing [New York 500-item draft](../../content/us-banks-v2/ny-wastewater-treatment/BUILD-NOTES.md) is separate from this curriculum. It was neither imported nor signed off here. Existing New Hampshire and Vermont collection products retain their own scope.
+The [technical review](TECHNICAL-REVIEW.md) covers both 250-question cores. Each edition adds six local practice and four local mock items. Four New England collection chapters share five regional questions in the same pools. Counting every prompt once gives 501 practice and 334 reserved questions. The catalogue reports only distinct practice prompts per pass. Avoid multiplying per-edition counts by the number of states.
 
-## Architecture and verification
+See the [treatment review](LOCAL-TREATMENT-REVIEW.md) and [collection review](LOCAL-COLLECTION-REVIEW.md) for the state-by-state evidence and limits. The software and editorial checks do not establish professional signoff, an official exam match, training credit or eligibility. The 35 chapters include 19 state programs and ten voluntary credentials. Delaware, Hawaii, Montana, Nebraska and Virginia collection are operations practice only. Michigan separates the voluntary route from the pending state exam. Keep those distinctions on the sales surface. Confirm outstanding issuer details, particularly Arkansas, Florida, Indiana and New Jersey.
 
-- [Course declarations](../../shared/courseSuite.ts) and [server-only authoring sources](../../server/wastewaterCourses) are bound by the [publication gate](../../server/courseSuitePublication.ts). The operator route checks the administrator on each call. Changing content, IDs, answer position logic or the assessment profile requires a new course version on both sides. Recheck pending reviews and persisted attempts.
-- [Private course operations](../../server/routers/wastewaterCourseRouter.ts) use the shared [signed assessment service](../../server/signedMock.ts). Active exam prompts exclude answers. The AI Tutor takes short-lived practice proofs or a submitted report with exact item membership. The draft uses review quota accounting. The service keeps active attempts on the issuing process. A lost process requires a restart of the attempt. Browser progress is per tab.
-- [Course tests](../../server/wastewaterCourse.test.ts) exercise all 35 real banks, permissions, mock submissions, receipt boundaries and simulated tutor transport. [Arithmetic and reuse tests](../../server/wastewaterCalculations.test.ts) check the supplied numeric expressions and normalized stems, including the regional exception. The [browser test](../../client/src/pages/WastewaterCourse.browser.test.ts) checks chapter practice, visual exploration, the tutor button, study tools, mock recovery and submission using a synthetic reviewer.
-- Follow the [safe test setup](../test-safety.md). Run both TypeScript projects, the development build and the signed-course, study-tool, catalogue and US access tests. Check that the client build contains no mock banks. Confirm the machine-readable release inventory before any live change.
+## Release and rollback for Manus
 
-## Before offering a pass
+1. Review the local chapters and both cores with a qualified reviewer. Confirm the scope, sources, safety examples and price. Resolve disputed guidance before accepting orders. Follow the [production release gate](../production-release-gate.md) and record the deployed revision.
+2. Merge and deploy the reviewed branch via the existing Manus process. By default only the guides are offered. No database migration, import, new Stripe price ID or manual access grant is required. The existing individual checkout creates the USD line item, calculates tax and relies on a verified paid webhook.
+3. On a staging instance with test services, set the server variable `US_WASTEWATER_RELEASE=ww-2026-12-v2` and restart. The [commercial check](../../server/commercialAvailability.ts) accepts the exact reviewed version only. The [server inventory](../../server/wastewaterCourses/inventory.ts) validates the actual source bindings and counts unique practice prompts. SQL rows cannot release this content. Confirm the two keys and counts above in `stripe.getCommercialAvailability`.
+4. Check both New York links with and without an account. Test cancellation, completed checkout, email sign-in, return to the correct state, the four receipt links, another included state, wrong-stream denial, tutor quota and a timed submission. Check a free guide, an existing US pass and a Canadian pass. Confirm production readiness separately from local tests. Enable the same revision in production only after approval.
+5. To pause new sales, unset the variable on every instance and restart. Confirm both keys disappear and new checkout is denied. Honor existing paid sessions, receipts and active purchases. Keep the course routes and entitlement code in place. Any change to assessment sources, IDs, answer placement or the profile requires a new version in both [declarations](../../shared/wastewaterPaths.ts) and [banks](../../server/wastewaterCourses/banks.ts), fresh review and a matching release setting.
 
-1. Have qualified reviewers check the two shared cores once and each local chapter separately, including the application of the formulas, references and current local rules. Resolve any disputed or held content. Verify proposed exam-specific alignment independently.
-2. Decide whether an offer buys one stream across jurisdictions or a single edition. Set the USD terms and disclose shared coverage. Preserve previous purchases and the free guides.
-3. Bind the approved course identity to learner access, tutor accounting, inventory and a product through the existing commercial controls. The draft is file-backed and the current commercial inventory counts database rows. Do not treat the review registry or a fabricated question count as paid availability.
-4. Test account and entitlement isolation, checkout, fulfilment, return to the right study tools, expired access, mock recovery and AI Tutor accounting with test services. Review the [release gate](../production-release-gate.md) before any approved rollout. Keep US employer checkout separate.
-5. Coordinate an approved revision and rollback with Manus. This review build needs no database writes, content imports or Stripe changes. To withdraw the preview, revert the course change as a unit while preserving the preceding free-guide changes.
+## Verification and recovery
+
+- [Browser coverage](../../client/src/pages/WastewaterOffer.browser.test.ts) and [catalogue checks](../../client/src/pages/USCourses.coverage.test.ts) exercise both checkout cards, the 35 guide pairings, paused sales and ambiguous links. [Mobile study checks](../../client/src/pages/WastewaterCourse.browser.test.ts) cover the signed workspace. [Learner tests](../../server/wastewaterLearner.test.ts) cover access, refunds, expiry and tutor usage.
+- The [isolated payment suite](../../server/usWastewaterPass.integration.test.ts) runs in the audit database job. It uses disposable MySQL, test Stripe signatures and simulated delivery. Follow [test safety](../test-safety.md). Keep credentials, real payment sessions and learner data out of tests.
+- Practice, games and card progress are browser-local, scoped to the verified learner, edition and version. Signing out clears local progress. Mock recovery and review need the original browser tab. Signed drafts can move between workers with the same key and version. Duplicate submission locks are local to the accepting process. Another process can accept a different submission before the practice deadline. Results are for independent practice only and never certify an operator.

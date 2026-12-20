@@ -6,6 +6,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Arkansas collection crews and repeat stoppages",
+      summary: "Arkansas Water Environment Association (AWEA) offers voluntary collection certification. Check the class your employer accepts and practice comparing repeat stoppages across routes.",
       objectives: [
         "Identify the voluntary collection pathway",
         "Compare service problems across unequal routes",
@@ -16,6 +17,28 @@ export const localCollection: Record<string, Module> = {
         "Consider a main serving several restaurants. Five properties call during one backup. Dispatch opens five tickets, but the crew finds a single obstruction. Retain each complaint and link it to the common incident. Record the pipe segment, material recovered, date, affected properties and evidence that service returned. A later obstruction after documented restoration belongs in a new incident record.",
         "To compare routes, count confirmed incidents over the same months and divide by the sewer miles maintained on each route. Examine the highest rates alongside potential harm to customers. A short route can appear unusually bad after one event. Before changing the cleaning schedule, check earlier years and review what crews found at each location.",
       ],
+      topics: [
+        { heading: "Check the requested credential", points: [
+          "Ask AWEA for the class application and the study outline for that sitting. Approval of a program alone does not identify the version of an exam.",
+          "Record the assets you maintained, the dates and your duties. Ask separately about state requirements if the job includes plant operation.",
+        ] },
+        { heading: "Count events consistently", points: [
+          "Keep individual customer reports. Link reports from one unresolved obstruction to one incident number.",
+          "Start a new incident if the line was restored and later blocked again. Review several years of data and the consequences of a backup before revising a route.",
+        ] },
+      ],
+      formulas: [{ name: "Stoppage rate", formula: "Confirmed incidents ÷ miles maintained",
+        note: "Compare equal periods. A single event can produce a large rate on a short route." }],
+      table: {
+        title: "Example dispatch log for one pipe",
+        columns: ["Time", "Observation", "Incident record"],
+        rows: [
+          ["08:10", "First backup reported", "Open incident A"],
+          ["08:17", "Two more calls about the same blockage", "Link both to A"],
+          ["09:35", "Crew confirms flow restored", "Record restoration and close A"],
+          ["16:20", "Crew verifies a new obstruction", "Open incident B"],
+        ],
+      },
       keyFacts: [
         { label: "Program", value: "AWEA Classes 1 through 4" },
         { label: "Measure", value: "Confirmed incidents per mile over a common period" },
@@ -91,12 +114,14 @@ export const localCollection: Record<string, Module> = {
     ],
     sources: [
       { title: "AWEA Collection System Certification", url: "https://awea-ar.org/certification/" },
+      { title: "Arkansas DEQ · Wastewater treatment plant operator licensing", url: "https://adeq.state.ar.us/water/wwl/" },
     ],
   },
   DE: {
     lesson: {
       area: "local",
       title: "Delaware coastal sewers and the tide clock",
+      summary: "Use this chapter for coastal sewer investigation. Delaware’s treatment facility licensing program is documented. A separate statewide collection exam is unconfirmed.",
       objectives: [
         "Separate treatment licensing from network duties",
         "Align flow observations with tide records",
@@ -107,6 +132,27 @@ export const localCollection: Record<string, Module> = {
         "In a coastal district, operators notice two high flow periods on several dry days. Retrieve local tide observations, nearby station logs and flow readings for the same dates. Check time zones and daylight saving settings before lining up the records. Compare daily peaks with the moving tide times and with fixed schedules such as commercial discharges.",
         "A recurring lag behind the local tide is a reason to investigate hydraulic connections. High downstream water may also slow the sewer and raise its depth without increasing discharge. Compare depth with velocity or independent pumped volume. Record the association, equipment checks and alternative explanations before assigning a repair location.",
       ],
+      topics: [
+        { heading: "Confirm the assigned work", points: [
+          "Take a duty list to the employer and DNREC. Ask which plant duties require a license and what the employer expects for pump station work.",
+          "For the treatment facility route, keep the passing exam result and subsequent license application separate.",
+        ] },
+        { heading: "Test the tide hypothesis", points: [
+          "Align clocks using the UTC offset on the date measured. Compare several dry days as the local tide peak shifts.",
+          "A moving flow peak can justify investigation. Check commercial schedules, downstream water levels and meter quality before attributing the signal to a leak.",
+        ] },
+      ],
+      formulas: [{ name: "Peak lag", formula: "Flow peak time − tide peak time",
+        note: "Use complete dates on a common clock, especially across midnight." }],
+      table: {
+        title: "Example on a date when local time is UTC−4",
+        columns: ["Event", "UTC", "Local time"],
+        rows: [
+          ["Tide peak", "12:15", "08:15"],
+          ["Flow peak", "13:00", "09:00"],
+          ["Elapsed time", "45 min", "45 min"],
+        ],
+      },
       keyFacts: [
         { label: "Licensing source", value: "DNREC and 7 DE Admin. Code 7204" },
         { label: "Diagnostic check", value: "Compare local tide and flow on a common time base" },
@@ -189,6 +235,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Florida collection supervision and storm work orders",
+      summary: "Florida’s voluntary FW&PCOA collection route progresses from Level 3 to Level 1. Use the storm scenario to practice the supervisory decisions expected of a crew lead.",
       objectives: [
         "Read the association level sequence",
         "Prioritize competing calls",
@@ -199,6 +246,27 @@ export const localCollection: Record<string, Module> = {
         "After intense rainfall a supervisor may have more open calls than crews. Use the utility’s emergency plan to escalate reported releases and immediate service threats. Separate active alarms from routine inspections. Identify the affected station, last confirmed condition and consequence of delay. Send updates to dispatch so a second report of the same event reaches the assigned team.",
         "For routine work that can proceed, budget the time each complete crew is available. Subtract travel, required briefings and reserved coverage before promising a completion time. A job needing two crews simultaneously can exceed available capacity even when the total hours look adequate. Give the next supervisor a named owner, next check time and unresolved conditions for each open priority.",
       ],
+      topics: [
+        { heading: "Check your training route", points: [
+          "Confirm the current prerequisite, course and application with the association. Use the past event notices for context and check the association calendar for new dates.",
+          "Ask Florida DEP about any separate domestic wastewater treatment duties. A collection course completion record is distinct from a treatment license.",
+        ] },
+        { heading: "Protect response capacity", points: [
+          "Follow the emergency plan for active releases and immediate service threats. Assign a named owner and next check time to each open priority.",
+          "Reserve qualified response coverage before assigning routine work. A job requiring both crews together must fit their overlapping window.",
+        ] },
+      ],
+      formulas: [{ name: "Routine capacity", formula: "Total available crew-hours − committed crew-hours",
+        note: "Count a complete crew as one unit. Deduct travel, briefings and emergency reserves once." }],
+      table: {
+        title: "Example after reserving four crew-hours",
+        columns: ["Crew", "Six-hour shift", "Available for routine work"],
+        rows: [
+          ["A", "08:00–14:00", "08:00–12:00"],
+          ["B", "08:00–14:00", "10:00–14:00"],
+          ["Both together", "Eight routine crew-hours in total", "10:00–12:00 only"],
+        ],
+      },
       keyFacts: [
         { label: "Collection program", value: "Voluntary FW&PCOA Levels 3, 2 and 1" },
         { label: "Work planning", value: "One crew-hour is one crew available for one hour" },
@@ -282,6 +350,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Hawaiʻi coastal districts and conductivity trends",
+      summary: "Hawaiʻi lists collection coursework for treatment personnel. A separate statewide collection exam is unconfirmed. Practice comparing conductivity across coastal branches.",
       objectives: [
         "Document education credit accurately",
         "Compare conductivity across sewer branches",
@@ -292,6 +361,27 @@ export const localCollection: Record<string, Module> = {
         "A coastal station reports unusually high conductivity. Dissolved ions help water conduct electricity, so saltwater can raise this reading. Industrial discharges can produce a similar signal. Compare results reported in the same units and referenced to the same temperature. Review instrument checks and compare the station’s recent readings with its ordinary range at that hour. When comparing values, one millisiemens per centimeter equals 1,000 microsiemens per centimeter. Convert the units before calculating differences.",
         "To narrow the search, examine available monitoring records from branches entering the station. Pair observations from comparable periods, accounting for travel time. A rise in one branch that consistently precedes the station change can direct follow-up. Compare that branch with tide records and permitted industrial schedules. Neither a single high reading nor proximity to shore identifies the source or establishes a permit violation.",
       ],
+      topics: [
+        { heading: "Verify training credit", points: [
+          "Keep the completion record, outline and provider name for the Board of Certification. Verify how the course counts for the credential you hold.",
+          "Ask the county which qualifications apply to a sewer maintenance position.",
+        ] },
+        { heading: "Check comparability before mapping a spike", points: [
+          "Check meter calibration, temperature compensation and units. Align upstream readings with estimated travel time to the station.",
+          "Compare the rise with tide cycles and industrial discharge records. Conductivity measures the combined effect of dissolved ions and cannot identify their source on its own.",
+        ] },
+      ],
+      formulas: [{ name: "Conductivity conversion", formula: "µS/cm = mS/cm × 1,000",
+        note: "Use the same temperature reference for both readings." }],
+      table: {
+        title: "Two branches at the same reference temperature",
+        columns: ["Branch", "Reading", "Change from 1,600 µS/cm"],
+        rows: [
+          ["Harbor", "2.4 mS/cm", "+800 µS/cm"],
+          ["Inland", "1,650 µS/cm", "+50 µS/cm"],
+          ["Next check", "Review Harbor first", "Compare discharge and tide times"],
+        ],
+      },
       keyFacts: [
         { label: "Board scope", value: "Wastewater treatment plant personnel" },
         { label: "Conductivity", value: "A measure of how readily water carries electric current" },
@@ -374,6 +464,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Idaho experience records and pump duty logs",
+      summary: "Check the Idaho collections license that fits your system. Keep a supervised work log separate from elapsed-time meters on the pumps.",
       objectives: [
         "Distinguish the Idaho collections license types",
         "Check experience and education separately",
@@ -384,6 +475,26 @@ export const localCollection: Record<string, Module> = {
         "An operator in training works under direct supervision by an appropriately licensed operator. The Class I Restricted route calls for 260 hours of relevant on-site operating experience during twelve consecutive months with a system and 16 hours of relevant continuing education. Its restriction applies to a specific system. A log should identify the system, dates, duties and supervisor so a reviewer can distinguish qualifying time from other work. The regular Class I route lists 1,600 relevant on-site operating hours or successful completion of a board-approved Class I apprenticeship. Check all examination and application requirements separately.",
         "At a duplex station, a trainee reviews the elapsed-time meters for two pumps. Subtract each starting reading from its ending reading after checking for resets. Compare the individual changes to see how the pumps shared duty. Simultaneous operation can produce more combined pump-hours than elapsed clock hours. Equipment records support a work narrative, but they do not measure the trainee’s attendance.",
       ],
+      topics: [
+        { heading: "Build a qualifying record", points: [
+          "An operator in training needs direct supervision by an appropriately licensed operator. Record each task, system, supervisor and date.",
+          "A restricted license is system-specific. Ask the Board about a transfer before relying on it at another system. Check the current examination and application criteria separately.",
+        ] },
+        { heading: "Reconcile station hours", points: [
+          "Read both meters at shift boundaries and check for resets. If cumulative pump-hours exceed shift length, some overlap must have occurred.",
+          "Inactive periods can mean more overlap than the minimum. Use start and stop times to reconstruct the actual overlap.",
+        ] },
+      ],
+      formulas: [{ name: "Minimum overlap for two pumps", formula: "Larger of zero and (pump A hours + pump B hours − shift hours)",
+        note: "Applies only to two pumps measured over the same uninterrupted shift." }],
+      table: {
+        title: "Selected Idaho Class I criteria under IDAPA 24.05.01",
+        columns: ["Route", "Operating experience", "Additional check"],
+        rows: [
+          ["Class I Restricted", "260 relevant on-site hours in 12 consecutive months with a system", "16 hours of relevant continuing education"],
+          ["Class I", "1,600 relevant on-site hours or a Board-approved Class I apprenticeship", "Confirm completion and application evidence"],
+        ],
+      },
       keyFacts: [
         { label: "Restricted license", value: "Specific to one system" },
         { label: "Trainee supervision", value: "Direct supervision by an appropriately licensed operator" },
@@ -417,7 +528,7 @@ export const localCollection: Record<string, Module> = {
       [
         "An Idaho restricted applicant has 245 qualifying on-site hours in the period and 20 relevant education hours. Which gap remains?",
         "15 operating hours", "11 operating hours", "5 education hours", "4 education hours",
-        "The operating threshold is 260 hours. Extra education does not fill the 15-hour operating gap.", "m",
+        "The operating threshold is 260 hours. Extra education does not fill the 15-hour operating gap.", "m", "260-245",
       ],
       [
         "A pump counter advances from 613.5 to 620.25 hours without resetting. How long did the pump run?",
@@ -465,6 +576,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Indiana collection certification and accepted inspection footage",
+      summary: "Indiana Water Environment Association (IWEA) runs voluntary collection certification. Learn how to document operating responsibility and check contractors’ inspection footage.",
       objectives: [
         "Identify the roles of IWEA and ABC Testing",
         "Document supervisory decisions",
@@ -475,6 +587,28 @@ export const localCollection: Record<string, Module> = {
         "For a collection application, retain verification of education and give an accurate supervisor contact. When describing responsibility for work, distinguish decisions you made from work you observed. For example, a supervisor might review an inspection contract, reject unreadable footage and arrange a second visit. A crew member might operate the camera and record the obstruction that ended the survey.",
         "Apply that distinction when reporting progress. A contractor’s total footage may include repeated passes and rejected sections. Put every accepted interval on one common distance scale. Count overlapping segments once and mark missing coverage explicitly. If a second pass fills an earlier gap, add the newly accepted part to the total. Preserve rejected footage and its reason in the project record.",
       ],
+      topics: [
+        { heading: "Match the system and the role", points: [
+          "IWEA’s program information uses service population for system classes. Your individual application also depends on qualifying duties and experience.",
+          "Give a current supervisor contact for verification. Check the study documents that apply to your class with IWEA before relying on an exam edition.",
+        ] },
+        { heading: "Reconcile camera surveys", points: [
+          "Put accepted intervals on a common scale and mark rejected sections and gaps. When two passes show the same pipe, count each foot only once.",
+          "For a rejected survey, preserve the footage and name the unmet quality criterion. Distinguish who operated the camera from who accepted the work.",
+        ] },
+      ],
+      formulas: [{ name: "Two accepted intervals", formula: "Unique feet = first length + second length − overlap",
+        note: "Only subtract overlap when both lengths refer to the same pipe." }],
+      table: {
+        title: "IWEA system classifications by service population",
+        columns: ["System class", "People served"],
+        rows: [
+          ["I", "Up to 1,500"],
+          ["II", "1,501 to 15,000"],
+          ["III", "15,001 to 50,000"],
+          ["IV", "50,001 or more"],
+        ],
+      },
       keyFacts: [
         { label: "Certification", value: "Voluntary IWEA Classes I through IV" },
         { label: "Inspection credit", value: "Count unique lengths that meet the specified acceptance criteria" },
@@ -551,12 +685,14 @@ export const localCollection: Record<string, Module> = {
     sources: [
       { title: "Collection Systems Exam Portal", url: "https://indianawea.org/collections-exams-portal-2/" },
       { title: "Indiana Wastewater Collection System Operator Certification Program, Program Information", url: "https://indianawea.org/wp-content/uploads/2021/11/Certification-Program-Info.pdf" },
+      { title: "Indiana DEM · Treatment operator certification and continuing education", url: "https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/" },
     ],
   },
   KS: {
     lesson: {
       area: "local",
       title: "Kansas collection applications and production estimates",
+      summary: "Kansas Water Environment Association (KWEA) offers voluntary collection certification. Check qualifying experience alongside points, then compare the cost in time of two cleaning assignments.",
       objectives: [
         "Check class eligibility against both thresholds",
         "Document qualifying operating work",
@@ -567,6 +703,28 @@ export const localCollection: Record<string, Module> = {
         "Read both columns of the class table. Classes I and II each need one year of qualifying experience and require 13 and 14 points respectively. Classes III and IV each need two years and require 16 and 18 points respectively. Keep records of daily operating responsibilities. A point total by itself does not demonstrate the duration of qualifying work.",
         "Use the same care with production estimates. A crew that cleans several short reaches may spend considerable time moving between access points. To predict a similar assignment, divide completed footage by full shift hours including routine moves. A rate based on active cleaning time alone will overstate expected daily output. Separate unusually difficult jobs and check pipe size and deposit type before comparing crews.",
       ],
+      topics: [
+        { heading: "Document eligibility", points: [
+          "Confirm qualifying current employment and high school diploma or GED with KWEA. Retain records of daily operations, education and approved training.",
+          "Check both minimums below. For example, 16 points and one year still fall short of the experience requirement for Class III.",
+        ] },
+        { heading: "Select a useful production rate", points: [
+          "Use all paid crew-hours for scheduling. A nozzle-only production rate leaves out travel and setup.",
+          "Pool route totals before dividing. Compare like pipe conditions, service interruptions and access restrictions.",
+        ] },
+      ],
+      formulas: [{ name: "Crew production", formula: "Accepted feet cleaned ÷ paid crew-hours",
+        note: "For a time estimate, divide planned feet by the rate on comparable work." }],
+      table: {
+        title: "KWEA minimum points and operating experience",
+        columns: ["Class", "Points", "Qualifying years"],
+        rows: [
+          ["I", "13", "1"],
+          ["II", "14", "1"],
+          ["III", "16", "2"],
+          ["IV", "18", "2"],
+        ],
+      },
       keyFacts: [
         { label: "KWEA Classes I and II", value: "13 and 14 points respectively, each with one year" },
         { label: "KWEA Classes III and IV", value: "16 and 18 points respectively, each with two years" },
@@ -649,6 +807,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Michigan classification planning and boundary meters",
+      summary: "Michigan adopted collection rules, but EGLE estimates initial classifications and exams no earlier than mid to late 2028. This is planning and operations practice. The MWEA maintenance credential is voluntary and separate.",
       objectives: [
         "Separate pending state exams from voluntary credentials",
         "Identify a contributing municipality",
@@ -659,11 +818,33 @@ export const localCollection: Record<string, Module> = {
         "A contributing municipality sends wastewater to a treatment plant owned by another unit of government. Draw a boundary around the system and identify each incoming connection, outgoing connection and place where wastewater can accumulate. Confirm which utility maintains each meter and whether reported values represent a flow rate or a total volume.",
         "To compare a day’s incoming and outgoing volumes, account for changes in stored wastewater. When storage rises, part of the incoming flow has yet to cross the boundary. Align the start and end times for all meters and check for missing intervals. Investigate any remaining difference before attributing it to leaks or billing errors.",
       ],
+      topics: [
+        { heading: "Read the proposed assignment", points: [
+          "Use the service or design population to discuss the group with EGLE. Ask EGLE to confirm classification, restricted options and registration availability.",
+          "Wait for an official exam notice before scheduling. A treatment certificate does not automatically confer a collection class.",
+        ] },
+        { heading: "Reconcile a municipal boundary", points: [
+          "Map every inlet, outlet and storage location. Match meter IDs, start times and end times before comparing totals.",
+          "A tank that fills retains some inflow. A tank that drains contributes to exports. Check missing intervals and meter accuracy before assigning a discrepancy to leakage.",
+        ] },
+      ],
+      formulas: [{ name: "Daily balance for a single outlet", formula: "Estimated export = total inflow − (closing storage − opening storage)",
+        note: "Use volumes in the same units and account for other withdrawals or losses separately." }],
+      table: {
+        title: "Michigan rule bands for planning · EGLE assigns the class",
+        columns: ["Class", "Population served or designed to serve"],
+        rows: [
+          ["C1", "50,000 or more"],
+          ["C2", "10,000 to 49,999"],
+          ["C3", "2,000 to 9,999"],
+          ["C4", "150 to 1,999 unless EGLE requires otherwise"],
+        ],
+      },
       keyFacts: [
         { label: "State framework", value: "C1 is the highest of C1–C4" },
         { label: "Planning status", value: "EGLE must classify systems before state exam selection" },
       ],
-      workedExample: "A town receives 82,000 gallons and stores 7,000 more gallons than at midnight. Step 1: Subtract the increase from inflow to estimate 75,000 gallons exported. Step 2: Compare that estimate with the receiving utility’s meter over the same day.",
+      workedExample: "A town receives 82,000 gallons over one day. Stored volume rises by 7,000 gallons during the same day. Assume one outlet and no losses. Step 1: Subtract the increase from inflow to estimate 75,000 gallons exported. Step 2: Compare that estimate with the receiving utility’s meter over the same day.",
       takeaway: "A state classification comes from EGLE. A defensible flow comparison comes from matching boundaries and time periods.",
       mistakes: [
         "Treating a forecast as an exam booking",
@@ -742,6 +923,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Montana snowmelt and minimum night flow",
+      summary: "Prepare for a thaw investigation. Montana DEQ lists 1C and 3C among municipal treatment resources. A separate statewide collection exam is unconfirmed.",
       objectives: [
         "Recognize Montana treatment exam labels",
         "Build a comparable nighttime baseline",
@@ -752,6 +934,28 @@ export const localCollection: Record<string, Module> = {
         "A town suspects thawing snow is adding water to sanitary sewers. Select several nights before the thaw with stable weather, similar occupancy and comparable business activity. Compare the same quiet interval on each night. Never assume sanitary use falls to zero. Overnight shifts, cleaning and continuous industrial processes may contribute legitimate flow. Record thaw timing, snow cover and temperatures alongside the flow chart. Compare similar weekdays so a weekend shift change does not look like a weather response.",
         "Review the minimum sustained rate during the thaw against that baseline. Check the gauge record for missing values and compare water use at large customers. A brief afternoon rise points toward a different entry mechanism than a nighttime elevation lasting many days. Rank branches by the size and persistence of the change. Flag where timing or customer patterns make a comparison uncertain and request targeted evidence before recommending repairs.",
       ],
+      topics: [
+        { heading: "Identify the role", points: [
+          "Check whether the posting assigns sewer maintenance, plant operation or both. Ask which authority issues the requested credential.",
+          "Look under municipal treatment for 1C and 3C. The drinking water distribution category addresses a different network.",
+        ] },
+        { heading: "Build a defensible baseline", points: [
+          "Compare the same quiet hours on dry nights with similar occupancy and commercial schedules. Ordinary sewage flow can continue overnight.",
+          "Compare the onset of thaw, sustained groundwater levels and shifts at local factories. Report gaps in the record before estimating a full-night volume.",
+        ] },
+      ],
+      formulas: [{ name: "Excess volume", formula: "(Observed gpm − baseline gpm) × minutes",
+        note: "For changing rates, estimate each interval separately and add the volumes." }],
+      table: {
+        title: "Example during a three-hour thaw with a 42 gpm baseline",
+        columns: ["Hour", "Measured rate", "Gallons above baseline"],
+        rows: [
+          ["01:00–02:00", "56 gpm", "840"],
+          ["02:00–03:00", "68 gpm", "1,560"],
+          ["03:00–04:00", "60 gpm", "1,080"],
+          ["Total", "180 minutes", "3,480"],
+        ],
+      },
       keyFacts: [
         { label: "Credential scope", value: "1C and 3C are municipal wastewater treatment references" },
         { label: "Screening measure", value: "Nighttime flow above a comparable dry baseline" },
@@ -834,6 +1038,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Nebraska collection boundaries and force main turnover",
+      summary: "Nebraska Title 197 distinguishes collection functions from treatment plant ratings. A separate statewide collection exam is unconfirmed. Estimate turnover during low flow.",
       objectives: [
         "Interpret Title 197 facility terminology",
         "Estimate travel time in a full main",
@@ -844,6 +1049,27 @@ export const localCollection: Record<string, Module> = {
         "Consider a lift station transferring wastewater from a small community to another facility. A force main can remain full when pumping stops. Estimate the time needed to displace one pipe volume by dividing the stored gallons by the average forward flow in gallons per minute. For a cycling station, calculate that average over elapsed time including periods between runs.",
         "A long interval between pump cycles can increase wastewater age. During low use, compare overnight flows and event histories with receiving facility odor reports. Distinguish movement through the main from time spent in the upstream wet well. Mixing, backflow and changes in pump output limit the estimate. Use the result to investigate timing with the receiving operator.",
       ],
+      topics: [
+        { heading: "Check the facility boundary", points: [
+          "Appendix A addresses the plant rating of a network with only collection, lift stations and chlorination. Keep that determination separate from an operator’s certificate.",
+          "Check the treatment responsibilities in your job description before choosing a municipal, industrial or Class L route.",
+        ] },
+        { heading: "Account for cycling", points: [
+          "Use delivered volume over elapsed time, including idle periods. Pump discharge while running overstates the average rate on an intermittent station.",
+          "Compare estimates with receiving station observations. Mixing, backflow and time in the wet well affect the age of the arriving wastewater.",
+        ] },
+      ],
+      formulas: [{ name: "Nominal turnover time", formula: "Full main volume in gallons ÷ average forward gpm",
+        note: "The result is in minutes. With no forward flow, a displacement time cannot be calculated from this rate." }],
+      table: {
+        title: "Example for a full 12,000-gallon force main",
+        columns: ["Delivery over two hours", "Average flow", "One nominal volume"],
+        rows: [
+          ["12,000 gallons", "100 gpm", "2 hours"],
+          ["6,000 gallons", "50 gpm", "4 hours"],
+          ["3,000 gallons", "25 gpm", "8 hours"],
+        ],
+      },
       keyFacts: [
         { label: "Rule scope", value: "Collection is a function within the facility definition" },
         { label: "Travel estimate", value: "Full-pipe volume divided by average forward flow" },
@@ -926,16 +1152,37 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "New Jersey C licenses and basin response to rain",
+      summary: "Check the New Jersey C license for public wastewater collection work. Then use storm and dry-weather records to compare basins of different sizes.",
       objectives: [
         "Select the public collection license series",
         "Compare storm response per acre",
         "Recognize nested meter boundaries",
       ],
       lesson: [
-        "New Jersey DEP uses the C series for public wastewater collection systems. The S series covers public wastewater treatment. A utility operating both must distinguish the duties of each position. NJDEP’s licensing FAQ identifies Introduction to Water/Wastewater for C-1 and the Collections Course for C-2. Review the current eligibility rule and confirm approved training before enrollment. For Classes 2 through 4 the eligibility rules address Department-approved advanced training relevant to the license. Retain course details when seeking review of earlier training.",
+        "New Jersey DEP uses the C series for public wastewater collection systems. The S series covers public wastewater treatment. A utility operating both must distinguish the duties of each position. Under N.J.A.C. 7:10A-1.15, a high school graduate with no higher degree seeking C-1 needs the approved introductory course unless NJDEP accepts equivalent training. Class 2, 3 and 4 applicants need relevant advanced training or an approved waiver. For equivalency, submit transcripts and course descriptions including textbooks. Check Table IIIA for the experience attached to your degree category. A passing score and a license are separate steps.",
         "During wet weather, the collection staff may need to identify which drainage area contributes the largest response relative to its size. Begin with comparable storm and dry periods. Subtract the expected dry volume from the measured storm volume at each outlet. Divide the excess gallons by the acres tributary to that meter.",
         "Map the contributing areas before adding results. An upstream branch can already be included at the downstream outlet. Check for flow diversions, differences in local rainfall and delays between gauges. A high number of gallons per acre helps direct inspection. It cannot by itself distinguish a direct connection from groundwater entering defective joints.",
       ],
+      topics: [
+        { heading: "Before enrolling in training", points: [
+          "Distinguish the public collection C series from public treatment S duties. For example, Table IIIA lists one year of operating experience for C-1. A high school graduate with no higher degree needs three years for C-2.",
+          "Check department approval, relevant advanced training, experience and any prior-course credit with NJDEP. A course name or class number cannot establish the exam edition.",
+        ] },
+        { heading: "Prioritize a basin for inspection", points: [
+          "Match storms, dry baselines and observation windows. Trace the upstream boundaries so nested meters do not count the same gallons twice.",
+          "Rank comparable basins by excess volume per acre. Check rainfall coverage and response timing before choosing the next inspection.",
+        ] },
+      ],
+      formulas: [{ name: "Storm response", formula: "(Storm gallons − expected dry gallons) ÷ contributing acres",
+        note: "The result screens for excess flow. Identifying an entry point still requires field evidence." }],
+      table: {
+        title: "Two independent basins during the same storm",
+        columns: ["Basin", "Measured / expected dry", "Area", "Excess per acre"],
+        rows: [
+          ["East", "150,000 / 90,000 gal", "120 acres", "500 gal"],
+          ["West", "190,000 / 130,000 gal", "300 acres", "200 gal"],
+        ],
+      },
       keyFacts: [
         { label: "Public sewers", value: "NJDEP licenses C-1 through C-4" },
         { label: "Public treatment", value: "S licenses cover a different operating function" },
@@ -950,7 +1197,7 @@ export const localCollection: Record<string, Module> = {
     cards: [
       ["What is New Jersey’s public collection license series?", "C-1 through C-4."],
       ["Which discipline does the S series cover?", "Public wastewater treatment."],
-      ["Which course does the licensing FAQ identify for C-2?", "The Collections Course."],
+      ["What supports a New Jersey request for equivalent training?", "Transcripts and relevant course descriptions, including the textbooks used."],
       ["How is wet-weather excess volume estimated?", "Subtract a comparable dry-weather volume."],
       ["What is a nested meter?", "A meter whose contributing area lies inside another monitored area."],
       ["Why compare excess gallons per acre?", "To account for unequal service areas when rainfall is comparable."],
@@ -962,9 +1209,9 @@ export const localCollection: Record<string, Module> = {
         "NJDEP assigns C to public collection systems and S to public wastewater treatment.", "e",
       ],
       [
-        "Which course does the NJDEP FAQ associate with initial C-1 preparation?",
-        "Introduction to Water/Wastewater", "Advanced Industrial Waste Treatment", "Water Distribution Management", "Advanced Treatment Process Control",
-        "NJDEP lists the introductory course for C-1. Check the complete eligibility criteria separately.", "e",
+        "An applicant for C-1 has a high school diploma, no higher degree and no waiver. Which training must be documented before applying for the examination?",
+        "An approved introductory course relevant to C-1", "A drinking water distribution renewal seminar", "An advanced industrial waste treatment course", "A training certificate in public treatment only",
+        "The introductory course must be approved by the Department and relevant to the license. Experience is a separate requirement under Table IIIA.", "e",
       ],
       [
         "A C-3 applicant has advanced training in an unrelated field. What should be verified before counting it?",
@@ -1013,26 +1260,56 @@ export const localCollection: Record<string, Module> = {
       { title: "NJDEP, Water & Wastewater System Operator Licensing", url: "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/" },
       { title: "NJDEP, Operator Licensing Frequently Asked Questions", url: "https://dep.nj.gov/wp-content/uploads/watersupply/bwse/water-wastewater-system-operator-licensing/faqs/view-faqs.pdf" },
       { title: "NJDEP, N.J.A.C. 7:10A Operator Licensing Rules", url: "https://dep.nj.gov/wp-content/uploads/watersupply/bwse/water-wastewater-system-operator-licensing/rules/licensing.pdf" },
+      { title: "N.J.A.C. 7:10A-1.15 · Exam eligibility and Table IIIA, Cornell LII copy", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-15" },
     ],
   },
   NY: {
     lesson: {
       area: "local",
-      title: "New York voluntary grades and service population",
+      title: "New York voluntary grades and collection exam planning",
+      summary: "Prepare for the voluntary NYWEA collection program. Match your system and documented experience to the grade you plan to take. This course does not grant a credential or training credit.",
       objectives: [
-        "Classify systems using NYWEA population bands",
-        "Distinguish individual eligibility from system grade",
-        "Track training through renewal",
+        "Classify a collection system by population served",
+        "Check education, operating experience and training against the target grade",
+        "Plan practice from the current grade outline and interpret pump records",
       ],
       lesson: [
-        "New York Water Environment Association (NYWEA) offers voluntary collection certification. Its process includes training, experience and an ABC examination. New York’s treatment plant certification requirements are separate. Look up the collection system’s population served before assigning experience to an application. Count people served rather than multiplying the number of properties by an assumed household size.",
-        "NYWEA’s table places up to 1,500 people in Grade 1, 1,501 through 15,000 in Grade 2, 15,001 through 50,000 in Grade 3 and larger systems in Grade 4. These bands classify the system. An employee still needs individual qualifications. Grade 2 calls for a year at Grade 2 or higher. For Grade 3, verify both the total experience for the applicant’s education and the time at Grade 3 or 4.",
-        "Retain course completion records. All four grades call for confined space awareness training or an accepted equivalent. Awareness training alone does not authorize entry. Renewal uses a five-year certificate period and approved contact hours that increase by grade. Grade 3 requires 18 months at Grade 3 or 4. Grade 4 requires two years at a Grade 4 system. Track approved renewal hours separately, from 10 for Grade 1 to 20, 30 and 40 for Grades 2, 3 and 4.",
+        "The New York Water Environment Association (NYWEA) offers voluntary collection certification. New York’s treatment plant certification is separate. Use documented population served, not property or account counts. Grade 1 covers up to 1,500 people, Grade 2 covers 1,501 to 15,000, Grade 3 covers 15,001 to 50,000 and Grade 4 starts at 50,001.",
+        "For the usual exam route, start with a high school diploma or GED. Grade 1 requires six months of experience at any grade. Grade 2 requires a year at Grade 2 or above. At higher grades, check both the total and where you earned it. With a high school diploma, A.A.S. or B.S. respectively, Grade 3 totals are 4½, 3 or 1½ years, including 18 months at Grade 3 or 4. Grade 4 totals are 8, 5 or 2 years, including two years at Grade 4. Check degree eligibility with NYWEA.",
+        "Document four hours of confined space awareness with an agenda and the required collection operation and maintenance training. Volume 1 applies at every grade. Add Volume 2 from Grade 2 and the specified supervision course or accepted equivalent from Grade 3. Awareness training alone never authorizes entry. Send the current application, supporting documents and fee to NYWEA. Wait for approval and exam instructions before making travel plans.",
+        "NYWEA lists 110 multiple-choice questions in three hours, including 10 unscored items. Answer every item. Practice with a non-programmable calculator and the posted formula sheet. NYWEA supplies the sheet at the exam. The table shows scored topic counts in the WPI outlines linked by NYWEA, effective September 15, 2025. Echelon’s independent mock uses its own question mix.",
+        "Use the table to plan two short review sessions. In Grade 1, start with equipment and sewer maintenance, which together account for 54 scored items. For Grade 4, put extra time into interpreting monitoring data. A station logging 40% more pump runtime might have more inflow, less output per minute or a faulty timer. Compare measured flow, level trends and recorded starts over the same period before assigning a cause.",
+        "After certification, keep completion notices for approved training earned during each five-year certificate period. Grades 1 through 4 require 10, 20, 30 and 40 approved contact hours respectively. Allow at least 45 days for renewal as the linked form recommends. The program page lists a shorter lead time, so verify the latest mailing instructions with NYWEA.",
       ],
+      topics: [
+        { heading: "Build your application", points: [
+          "Use population served to place a system. The first three grades end at 1,500, 15,000 and 50,000 people respectively. Above 50,000 the system is Grade 4.",
+          "Document six months at any grade for Grade 1 or a year at Grade 2 or higher for Grade 2. For Grades 3 and 4, check both the education row and the minimum time on a higher-grade system.",
+          "Attach your diploma, course records and confined space awareness agenda. Check NYWEA’s requirements for collection O&M and supervision at your grade. An awareness course alone never authorizes entry.",
+        ] },
+        { heading: "Use your grade’s outline", points: [
+          "NYWEA describes a three-hour ABC exam with 100 scored questions and 10 unscored questions. Bring a non-programmable calculator and practice with the formula sheet supplied at the exam.",
+          "Read down your grade column. For example, Grade 1 gives 54 of 100 scored items to the first two topics. Echelon’s mock has its own mix.",
+          "For a monitoring drill, compare metered gallons per run minute over two shifts. If runtime rises but delivery per minute falls, check pump performance and lift before concluding that more wastewater arrived.",
+        ] },
+      ],
+      formulas: [{ name: "Delivery while running", formula: "Metered discharge in gallons ÷ minutes running",
+        note: "Compare gpm for the same pump configuration and similar discharge head. If pumps run together, use their combined volume over the shared interval." }],
       keyFacts: [
-        { label: "Population bands", value: "Grade 1 through 1,500 and Grade 2 through 15,000" },
-        { label: "Upper bands", value: "Grade 3 through 50,000 and Grade 4 above 50,000" },
+        { label: "System grade", value: "Population served sets the grade. It does not award a personal credential." },
+        { label: "Exam pacing", value: "Budget about 90 seconds per question to leave 15 minutes for review." },
       ],
+      table: {
+        title: "Scored questions by topic in NYWEA’s linked WPI outlines",
+        columns: ["Collection topic", "Grade 1", "Grade 2", "Grade 3", "Grade 4"],
+        rows: [
+          ["Equipment operation and maintenance", "27", "25", "23", "23"],
+          ["Sewer operation, maintenance and restoration", "27", "25", "24", "23"],
+          ["Lift station operation and maintenance", "18", "18", "18", "16"],
+          ["Monitoring, evaluation and adjustment", "14", "16", "18", "20"],
+          ["Security, safety and administration", "14", "16", "17", "18"],
+        ],
+      },
       workedExample: "A system grows from 14,900 to 15,200 people served. Step 1: Compare each figure with the 15,000 upper boundary for Grade 2. Step 2: Record the date the system moved into Grade 3 and confirm how NYWEA will credit each work period.",
       takeaway: "Document when and where experience was earned. A change in system grade does not confer a personal credential.",
       mistakes: [
@@ -1043,10 +1320,10 @@ export const localCollection: Record<string, Module> = {
     cards: [
       ["Who administers the voluntary New York collection program?", "NYWEA."],
       ["What sets the system grade?", "Population served."],
-      ["Where does Grade 3 begin?", "15,001 people served."],
+      ["Which two Grade 1 topics account for 54 scored items together?", "Equipment and sewer operation, maintenance and restoration."],
       ["What system experience is required for Grade 2?", "One year at a Grade 2 or higher collection system."],
-      ["How long is the certificate period?", "Five years."],
-      ["How many approved hours are required at renewal?", "10, 20, 30 and 40 contact hours for Grades 1 through 4 respectively."],
+      ["How should you pace a 110-question, three-hour NYWEA exam?", "About 90 seconds per question leaves 15 minutes for review."],
+      ["How many approved hours are required per five-year renewal period?", "10, 20, 30 and 40 contact hours for Grades 1 through 4 respectively."],
     ],
     practice: [
       [
@@ -1060,9 +1337,9 @@ export const localCollection: Record<string, Module> = {
         "The Grade 2 experience row specifies a year on a system of Grade 2 or above.", "m",
       ],
       [
-        "An operator works at a system serving 52,000 people. What follows from the population alone?",
-        "The system falls in Grade 4", "The operator has earned Grade 4", "The operator may skip the ABC exam", "The certificate renews for ten years",
-        "Population determines system grade. NYWEA evaluates individual training, experience and testing separately.", "m",
+        "A candidate has 180 minutes for NYWEA’s 110 questions and wants to leave 15 minutes to review. What average time per question fits that plan?",
+        "90 seconds", "99 seconds", "108 seconds", "75 seconds",
+        "Budget for every question, including the unidentified unscored items. Divide 165 working minutes by 110 and convert minutes to seconds.", "m", "(180-15)*60/110",
       ],
       [
         "A training log includes an in-house confined space awareness course. What supports review of an equivalent four-hour program?",
@@ -1082,9 +1359,9 @@ export const localCollection: Record<string, Module> = {
     ],
     mock: [
       [
-        "A sewer position specifically requests NYWEA voluntary certification. Which record most directly demonstrates current status?",
-        "A current NYWEA collection certificate", "A receipt for a treatment examination fee", "A record of enrollment in a training course", "A map showing the employer’s service population",
-        "An issued, current NYWEA collection certificate documents personal certification.", "e",
+        "A New York pump station logged 40% more runtime last month. Which records best distinguish increased flow from reduced pump output?",
+        "Metered volume, wet well levels and runtime for matching periods", "Monthly rainfall and the highest single inlet level", "Service population and number of sewer accounts", "Motor nameplate horsepower and the utility bill",
+        "Compare gallons delivered per run minute and account for changes in stored volume. Runtime alone cannot tell you how much wastewater entered the station.", "e",
       ],
       [
         "A system serves exactly 50,000 people before adding 80 more. Which change occurs under the population table?",
@@ -1104,12 +1381,19 @@ export const localCollection: Record<string, Module> = {
     ],
     sources: [
       { title: "Voluntary Collection System Certification Program, NYWEA", url: "https://nywea.org/operator-certification/voluntary-collections/" },
+      { title: "NYWEA voluntary collections application", url: "https://nywea.org/wp-content/uploads/2025/12/Certification-ApplicationRevised.pdf" },
+      { title: "NYWEA Grade 1 study outline · WPI Class 1", url: "https://www.gowpi.org/wp-content/uploads/2025/06/Collection-%E2%80%93-Class-1.pdf" },
+      { title: "NYWEA Grade 2 study outline · WPI Class 2", url: "https://www.gowpi.org/wp-content/uploads/2025/06/Collection-%E2%80%93-Class-2.pdf" },
+      { title: "NYWEA Grade 3 study outline · WPI Class 3", url: "https://www.gowpi.org/wp-content/uploads/2025/06/Collection-%E2%80%93-Class-3.pdf" },
+      { title: "NYWEA Grade 4 study outline · WPI Class 4", url: "https://www.gowpi.org/wp-content/uploads/2025/06/Collection-%E2%80%93-Class-4.pdf" },
+      { title: "NYWEA · Voluntary collections renewal application", url: "https://nywea.org/wp-content/uploads/2025/09/Collections-Cert-renewal-application-CS.pdf" },
     ],
   },
   SD: {
     lesson: {
       area: "local",
       title: "South Dakota service thresholds and per-person flow",
+      summary: "South Dakota DANR uses a 500-person or equivalent threshold for responsible collection coverage. Use per-person flow for demand analysis and verify the official population separately.",
       objectives: [
         "Check when collection certification applies",
         "Separate pond and sewer coverage",
@@ -1120,6 +1404,27 @@ export const localCollection: Record<string, Module> = {
         "Collection has its own Class I through IV examinations. Check the classification of the sewer system separately from the associated treatment plant. A stabilization pond certificate addresses pond treatment. Review the assigned collection operator’s credential as a separate part of staffing.",
         "For operating analysis, divide a representative daily volume by the number of people actually served. Compare matching seasons and identify large nonresidential contributions. A small community with a busy campground may show a sharp rise in reported gallons per resident even if household use stays constant. This calculation helps assess service demand. It does not determine the official regulatory population equivalent or assign a certification class.",
       ],
+      topics: [
+        { heading: "Check responsibility and category", points: [
+          "At or above the threshold, check the credential of the operator in direct responsible charge. Below it, DANR recommends voluntary certification.",
+          "Confirm classification with DANR and document operating duties in collection. A stabilization pond exam addresses treatment. It does not establish collection coverage.",
+        ] },
+        { heading: "Investigate changes in demand", points: [
+          "Use representative daily totals and population actually served. Compare similar seasons and account for campground use and nonresidential discharge.",
+          "A large per-resident value alone cannot establish the regulatory population equivalent. Check the applicable determination before deciding on coverage.",
+        ] },
+      ],
+      formulas: [{ name: "Flow per person", formula: "Daily gallons ÷ people served",
+        note: "Report gallons per person per day and identify which contributors the denominator includes." }],
+      table: {
+        title: "Examples using confirmed service figures",
+        columns: ["Residents served", "DANR population equivalent", "Coverage finding"],
+        rows: [
+          ["450", "470", "Below threshold, voluntary recommended"],
+          ["450", "500", "Threshold met"],
+          ["600", "600", "Above threshold"],
+        ],
+      },
       keyFacts: [
         { label: "DANR threshold", value: "500 people or equivalent, including exactly 500" },
         { label: "Collection classes", value: "I through IV, separate from treatment exams" },
@@ -1196,12 +1501,15 @@ export const localCollection: Record<string, Module> = {
     sources: [
       { title: "DANR Water & Wastewater Operator Certification FAQ, revised June 2, 2022", url: "https://danr.sd.gov/OfficeOfWater/OperatorCert/PDF/OpCert%20Summary.pdf" },
       { title: "Administrative Rules of South Dakota, Article 74:21, Water System Operators", url: "https://www.sdlegislature.gov/Rules/Administrative/27258" },
+      { title: "DANR · Operator certification instructions and system ratings", url: "https://danr.sd.gov/OfficeOfWater/OperatorCert/default.aspx" },
+      { title: "DANR · Exam application and qualifying operating duties", url: "https://danr.sd.gov/OfficeOfWater/OperatorCert/PDF/OpCertExamApp.pdf" },
     ],
   },
   VA: {
     lesson: {
       area: "local",
       title: "Virginia wastewater works and pump energy comparisons",
+      summary: "Practice energy comparisons for Virginia sewer stations. The state’s wastewater works rules describe treatment authority. A separate statewide collection exam is unconfirmed.",
       objectives: [
         "Interpret Virginia license scope",
         "Calculate energy per unit of delivery",
@@ -1212,6 +1520,27 @@ export const localCollection: Record<string, Module> = {
         "A collection crew can help a utility control pumping costs by comparing the electrical energy needed to deliver a given volume. Read cumulative energy and flow totals at matching times. Subtract opening totals from closing totals and convert the delivered gallons to million gallons. Divide kilowatt-hours by that volume to obtain energy intensity.",
         "Compare periods at similar lift and operating conditions. A higher receiving water elevation can increase required pumping head. More electricity in a rainy month may simply reflect greater volume delivered. Check whether lighting or other equipment shares the energy meter before attributing a change to pump condition. Use observed differences to request a focused performance review.",
       ],
+      topics: [
+        { heading: "Read the license scope", points: [
+          "Under 18VAC160-30-360, a Class 2 wastewater works license covers Class II, III and IV treatment works. Confirm which duties the position actually assigns.",
+          "If the employer uses a numbered collection job level, ask whether it describes pay, operating responsibilities or a required credential.",
+        ] },
+        { heading: "Compare equivalent deliveries", points: [
+          "Subtract opening readings from closing readings for both electricity and pumped volume. Match meter boundaries and dates.",
+          "Review static lift, discharge pressure and shared building loads before concluding that a pump has lost efficiency.",
+        ] },
+      ],
+      formulas: [{ name: "Energy intensity", formula: "kWh consumed ÷ million gallons delivered",
+        note: "Divide gallons by 1,000,000 first. Use energy consumed, not the bill in dollars." }],
+      table: {
+        title: "Example of equal intensity at different volumes",
+        columns: ["Period", "Electricity", "Volume", "kWh per MG"],
+        rows: [
+          ["Dry", "180 kWh", "0.30 MG", "600"],
+          ["Wet", "270 kWh", "0.45 MG", "600"],
+          ["Same lift, higher use per MG", "315 kWh", "0.45 MG", "700"],
+        ],
+      },
       keyFacts: [
         { label: "Class scope", value: "18VAC160-30-360 addresses wastewater works" },
         { label: "Energy intensity", value: "Kilowatt-hours consumed per million gallons delivered" },
@@ -1293,6 +1622,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Washington specialist decisions and station redundancy",
+      summary: "Washington’s WWCPA specialist program is voluntary. Practice explaining the capacity left after a pump outage, including the assumptions that could change your answer.",
       objectives: [
         "Compare WWCPA routes",
         "Evaluate capacity during an outage",
@@ -1303,6 +1633,26 @@ export const localCollection: Record<string, Module> = {
         "One way to practice explaining a supervisory decision is to review a station outage. Identify the largest unit, then ask what flow the remaining equipment can deliver together under the expected discharge conditions. Pumps sharing a force main can operate against greater resistance when running together. Their separate test rates may overstate the combined delivery.",
         "Compare a verified remaining capacity with the expected peak inflow. Express the difference in gallons per minute and state what could change the result. A positive hydraulic margin offers little protection if the remaining pumps share an unavailable power source. Include common dependencies, the latest performance evidence and the point at which the utility’s response plan calls for escalation.",
       ],
+      topics: [
+        { heading: "Select a specialist route", points: [
+          "Specialist in Training and Specialist I share an exam. Their experience and training requirements differ. Check general education and all other conditions in Article 7.",
+          "Specialist IV includes an oral exam. Practice stating a decision, the measurements behind it and when you would escalate.",
+        ] },
+        { heading: "Check remaining capacity", points: [
+          "Use a verified combined flow at the expected head. Individual pump test rates may overstate delivery through a shared force main.",
+          "Check shared power and control dependencies. Follow the response plan if capacity is inadequate, including when the available redundancy is uncertain.",
+        ] },
+      ],
+      formulas: [{ name: "Remaining flow margin", formula: "Verified remaining delivery − expected peak inflow",
+        note: "A negative result indicates a shortfall. Multiply the shortfall in gpm by the duration in minutes to estimate excess gallons." }],
+      table: {
+        title: "WWCPA alternatives for qualifying work and training",
+        columns: ["Route", "Work pathway", "Alternative pathway"],
+        rows: [
+          ["Specialist in Training", "3 months of qualifying work", "33 hours of specialized training"],
+          ["Specialist I", "1 year of qualifying work", "6 months plus 33 specialized hours"],
+        ],
+      },
       keyFacts: [
         { label: "Program", value: "Voluntary WWCPA Specialist in Training and Specialists I–IV" },
         { label: "Senior assessment", value: "Specialist IV requires an oral examination" },
@@ -1379,12 +1729,14 @@ export const localCollection: Record<string, Module> = {
     sources: [
       { title: "Certification information, Operating Experience", url: "https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification/certification-information" },
       { title: "WWCPA Articles of Incorporation & By-Laws", url: "https://www.wastewatercpa.com/articles.html" },
+      { title: "Washington RCW 70A.212.020 · Plant and collection definitions", url: "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.212.020" },
     ],
   },
   WV: {
     lesson: {
       area: "local",
       title: "West Virginia Class C coverage and alarm follow-up",
+      summary: "West Virginia Class C covers collection facilities upstream of treatment. Check continuous operator coverage and document the alarm timeline through verified recovery.",
       objectives: [
         "Identify certified Class C coverage",
         "Separate on-call duty from site visits",
@@ -1395,6 +1747,28 @@ export const localCollection: Record<string, Module> = {
         "Section 5.6.3 requires qualified coverage on call around the clock and an adequate number of site visits to ensure proper operation under the discharge permit. The rule does not turn acknowledgment of an alarm into a site visit. Review the coverage schedule and actual visits together.",
         "Consider a station level alert received after hours. Record when the condition began, when the message reached the operator, when it was acknowledged and when recovery was verified. Follow the utility’s response and notification procedures. A stale reading can appear reassuring after communications fail. Compare the last valid update with independent records and carry open findings into the next handoff.",
       ],
+      topics: [
+        { heading: "Verify coverage under 64CSR5", points: [
+          "Table 64-5B lists a high school diploma or GED, an approved course and passage of the Class C exam. It lists no prior experience for Class C. Applicants seeking Class I start with operator-in-training status.",
+          "Check the schedule for a Class C, Class I or higher operator on call at all times. Section 5.6.3 also requires enough site visits to ensure proper operation under the permit.",
+        ] },
+        { heading: "Separate message receipt from recovery", points: [
+          "Compare timestamps from the station, dispatch and operator on the same clock. A slow relay of the message needs a different investigation from a delay after receipt.",
+          "Record the actual finding and next action under the response plan. Acknowledgment alone proves neither a site visit nor recovery.",
+        ] },
+      ],
+      formulas: [{ name: "Acknowledgment delay after receipt", formula: "Acknowledgment time − message receipt time",
+        note: "Measure transmission time separately from the first recorded condition to receipt." }],
+      table: {
+        title: "Example station log with synchronized clocks",
+        columns: ["Event", "Local time", "What it establishes"],
+        rows: [
+          ["High level first logged", "21:02", "Condition recorded"],
+          ["Message delivered", "21:09", "7 minutes to transmit"],
+          ["Operator acknowledges", "21:12", "3 minutes from delivery"],
+          ["Current level verified normal", "21:28", "Recovery confirmed by this time"],
+        ],
+      },
       keyFacts: [
         { label: "Authority", value: "Bureau for Public Health Commissioner under 64CSR5" },
         { label: "Class C coverage", value: "Class C or Class I and higher wastewater operators" },
@@ -1476,6 +1850,7 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Wyoming sewer specialists and winter pipe profiles",
+      summary: "Wyoming DEQ offers Level 1 and Level 2 collection exams. Match your duties to the right pathway and learn to read winter cover from a surveyed pipe profile.",
       objectives: [
         "Distinguish collection and lagoon exam routes",
         "Calculate cover from a surveyed profile",
@@ -1486,6 +1861,26 @@ export const localCollection: Record<string, Module> = {
         "After repeated winter service complaints, a supervisor compares pipe profiles along a road. The invert is the inside bottom of the pipe. To find the elevation of the outside top, add the inside diameter and the thickness of the top wall to the invert elevation. Convert inches to feet first. Subtract the outside top elevation from the finished surface at the same location.",
         "A newly graded ditch can reduce cover even when the sewer stays in its original position. Compare current survey data with construction records, checking that both use the same elevation reference. Shallow cover is a reason to examine exposure. A blockage, low flow or other condition may also explain a winter complaint.",
       ],
+      topics: [
+        { heading: "Confirm your pathway", points: [
+          "Start with Level 1 for specialist work on collection mains, manholes, lift stations and pumps.",
+          "For a mixed assignment, separate the time spent operating a lagoon from network duties. Ask DEQ whether the Lagoon System option fits.",
+        ] },
+        { heading: "Use the current ground surface", points: [
+          "Confirm that pipe and surface elevations share a datum and station. Add the inside diameter and top wall thickness to the invert to locate the outside top.",
+          "Check for changes in ditch depth or grading. Reduced cover justifies a closer look, but only field evidence can distinguish ice from another obstruction.",
+        ] },
+      ],
+      formulas: [{ name: "Cover in feet", formula: "Ground elevation − invert elevation − (inside diameter + top wall thickness) ÷ 12",
+        note: "This form uses elevations in feet and pipe dimensions in inches. Include the top wall once." }],
+      table: {
+        title: "Example with the pipe unchanged after grading",
+        columns: ["Survey", "Surface elevation", "Outside top", "Cover"],
+        rows: [
+          ["Before", "6,126.00 ft", "6,121.75 ft", "4.25 ft"],
+          ["After", "6,125.00 ft", "6,121.75 ft", "3.25 ft"],
+        ],
+      },
       keyFacts: [
         { label: "Specialist route", value: "Wyoming DEQ Collection Systems Levels 1 and 2" },
         { label: "Cover", value: "Vertical distance from finished surface to the outside top of the pipe" },

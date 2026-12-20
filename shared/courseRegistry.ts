@@ -1,3 +1,5 @@
+import { wastewaterPassName, wastewaterProductKey, wastewaterStreams, wastewaterStudyHref } from "./wastewaterPaths";
+
 /**
  * Echelon Institute — Canonical Course Registry
  *
@@ -84,6 +86,21 @@ export interface CourseEntry {
 // ---------------------------------------------------------------------------
 
 const REGISTRY: CourseEntry[] = [
+  // A multi-state independent study pass opens the signed course workspace.
+  // Its bank key identifies a server-side inventory, never a SQL question set.
+  ...wastewaterStreams.map((stream): CourseEntry => {
+    const key = wastewaterProductKey(stream);
+    const path = wastewaterStudyHref(stream);
+    return {
+      courseKey: key, productKey: key, questionBankKey: key,
+      displayName: wastewaterPassName(stream) + " Study Pass",
+      shortName: wastewaterPassName(stream),
+      provinceOrRegion: "united-states", examFamily: "us-state",
+      track: `wastewater-${stream}`, classLevel: 0, subscriptionTier: "all-access",
+      quizPath: path, mockExamPath: path + "?tab=mock", flashcardPath: path + "?tab=flashcards", formulaPath: null,
+      teamAssignable: false, aliases: [], isActive: true,
+    };
+  }),
   // ── Ontario Skilled Trades ────────────────────────────────────────────────
   {
     courseKey: "electrician-309a",

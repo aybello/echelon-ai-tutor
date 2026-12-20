@@ -1,3 +1,4 @@
+import { wastewaterPaths, wastewaterProductKey, wastewaterPassHref } from "@shared/wastewaterPaths";
 import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -7,6 +8,7 @@ import { getCourseByKey } from "@shared/courseRegistry";
 import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, matchedUSCourses } from "@shared/usExamRouting";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 
+let signedPasses = false;
 let reviewRole: string | undefined;
 let search = "state=AK&stream=water-treatment";
 let slug = "";
@@ -22,7 +24,9 @@ vi.mock("wouter", () => ({
 
 vi.mock("@/lib/trpc", () => ({
   trpc: { auth: { me: { useQuery: () => ({ data: reviewRole ? { role: reviewRole } : null }) } }, stripe: { getCommercialAvailability: { useQuery: () => ({
-    data: { products: [{ key: "us-texas-class-d-water", questionCount: 135 }] },
+    data: { products: signedPasses ? [
+      { key: "us-ww-treatment", questionCount: 228 }, { key: "us-ww-collection", questionCount: 273 },
+    ] : [{ key: "us-texas-class-d-water", questionCount: 135 }] },
   }) } } },
 }));
 vi.mock("@/components/UsCoursePurchase", () => ({ default: ({ courseKey }: { courseKey: string }) => createElement("div", { "data-us-purchase": courseKey }, "USD course pass") }));
@@ -34,7 +38,7 @@ beforeEach(() => {
   vi.stubGlobal("React", React);
   vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
 });
-afterEach(() => { reviewRole = undefined; vi.unstubAllGlobals(); });
+afterEach(() => { signedPasses = false; reviewRole = undefined; vi.unstubAllGlobals(); });
 
 function renderCourses(query: string) {
   search = query;
@@ -268,4 +272,41 @@ it("forwards only valid public grades to private review links", () => {
     expect(html).not.toContain("?grade=");
     expect(html).not.toContain("data-us-purchase");
   }
+});
+
+describe("Independent wastewater pass discovery", () => {
+  it.each(wastewaterPaths)("keeps the free guide and sells only the corresponding stream for $key", path => {
+    const key = wastewaterProductKey(path.stream);
+    const selection = `state=${path.code}&stream=wastewater-${path.stream}`;
+    const url = wastewaterPassHref(path.stream, path.code);
+    expect(renderCourses(selection)).not.toContain("data-wastewater-offer");
+    signedPasses = true;
+    const html = renderCourses(selection);
+    expect(html).toContain('id="free-study"');
+    expect(html).toContain(`data-wastewater-offer="${key}"`);
+    expect(html).toContain(`data-us-purchase="${key}"`);
+    expect(html.match(/data-us-purchase=/g)).toHaveLength(1);
+    expect(html).toContain("250 shared questions");
+    expect(html).toContain("Switch states at no extra charge");
+    expect(html).not.toContain("available yet");
+    expect(html).not.toContain("/admin/course-review");
+    expect(renderCourses(selection + "&usProduct=" + key)).toContain(`data-us-purchase="${key}"`);
+    const state = US_STATE_CONFIGS[path.code];
+    expect(renderDetails(state.slug, "stream=wastewater-" + path.stream)).toContain(url.replaceAll("&", "&amp;"));
+    if (path.stream === "collection" && ["DE", "HI", "MT", "NE", "VA"].includes(path.code))
+      expect(html).toContain("separate state collection exam has not been confirmed");
+  });
+
+  it("never substitutes a different edition, duplicated key, stream or stale pass", () => {
+    signedPasses = true;
+    const ny = "state=NY&stream=wastewater-treatment";
+    for (const suffix of ["&usProduct=", "&usProduct=us-ww-ny-treatment", "&usProduct=us-ww-collection",
+      "&usProduct=us-ww-treatment&usProduct=us-ww-treatment", "&state=NY", "&stream=wastewater-collection"]) {
+      expect(renderCourses(ny + suffix), suffix).not.toContain("data-us-purchase");
+    }
+    expect(renderCourses("stream=wastewater-treatment&usProduct=us-ww-treatment")).toContain("Choose your state to review local coverage");
+    expect(renderCourses("stream=wastewater-treatment&usProduct=us-ww-treatment")).not.toContain('data-us-purchase="us-ww-treatment"');
+    expect(renderCourses("state=NY")).toContain("US Wastewater Treatment");
+    expect(renderCourses("state=NY")).toContain("US Wastewater Collection");
+  });
 });

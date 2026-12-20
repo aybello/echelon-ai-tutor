@@ -357,6 +357,8 @@ function Router() {
         <Route path={"/formulas-ww4"} component={FormulasWW4} />
         <Route path={"/wpi-class1-water"} component={WpiClass1WaterQuiz} />
         <Route path={"/wpi-class1-water-mock"} component={WpiClass1WaterMockExam} />
+        <Route path={"/us/wastewater/treatment"} component={WastewaterCourse} />
+        <Route path={"/us/wastewater/collection"} component={WastewaterCourse} />
         <Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>
         <Route path={"/us/mock/:courseKey"}>{() => <UsBankStudyRoute tool="mock" />}</Route>
         <Route path={"/us/flashcards/:courseKey"}>{() => <UsBankStudyRoute tool="flashcards" />}</Route>

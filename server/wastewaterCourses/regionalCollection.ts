@@ -1,3 +1,4 @@
+import type { StudyFormula } from "../../shared/courseSuite";
 import type { Module } from "./module";
 
 // The four state paths share a voluntary regional credential. Keep the same
@@ -6,6 +7,7 @@ type Case = {
   state: string;
   distinction: string;
   scenario: string;
+  formula: StudyFormula;
   workedExample: string;
   sources: Module["sources"];
   cards: Module["cards"];
@@ -24,12 +26,19 @@ function regional(local: Case): Module {
         local.distinction,
         "Start with the duties in the job description. Maintaining a public sewer and running a treatment process involve different decisions, even when the same utility owns both assets. Ask which certification the employer accepts. Document your own work, its dates and the responsibility you held. A training attendance record cannot establish the duties you performed.",
         "The New England Water Environment Association (NEWEA) offers voluntary Collection Systems Grades I through IV. NEWEA assigns points to classify the collection system. Use that system grade when documenting where you worked. Your own eligibility depends on the duties you performed, your experience and the criteria for the grade you seek. Operator-in-Training (OIT) status applies at all four grades when you meet the grade’s exam and education requirements but lack sufficient operating experience. Under NEWEA’s June 2026 rules, applicants with less than one year of qualifying work experience can take only the Grade I-OIT exam.",
+        "For full certification, Grade I starts with one year of relevant experience. For Grade II, NEWEA lists two years at Grade I or one year at Grade II or higher. Grade III lists six years at Grade II or four at Grade III or higher. Grade IV lists seven years at Grade III or six at Grade IV. These are experience routes before any approved education substitutions. For Grades II through IV, also document mechanical aptitude. Ask NEWEA to assess substitutions and any mixed-grade history.",
+        "Use the current NEWEA formula sheet and a basic non-programmable calculator in practice. Weight your time toward the larger topics for your grade, then revisit weak areas. For example, in a ten-hour Grade IV plan, the 26% math, safety and administration share works out to about two hours and 36 minutes.",
         local.scenario,
       ],
       topics: [
-        { heading: "Confirm your route", points: [local.distinction, "Compare the employer’s named credential with NEWEA’s current application. Distinguish an Operator-in-Training application from full certification."] },
+        { heading: "Check voluntary NEWEA eligibility", points: [
+          "The New England Water Environment Association rates the system by points. Separately document the grade of each system where you worked, dates of service and your own duties.",
+          "With less than a year of qualifying work, the only exam option is Grade I Operator-in-Training (OIT). OIT status is available at each grade for eligible candidates who still need experience.",
+          "Use the grade weights to plan study time. Practice with the NEWEA formula sheet, blank scratch paper and a basic non-programmable calculator.",
+        ] },
         { heading: "Evidence from the field", points: [local.scenario] },
       ],
+      formulas: [local.formula],
       keyFacts: [
         { label: "Exam owner", value: "NEWEA prepares and grades the regional exams." },
         { label: "Exam format", value: "The June 2026 brochure describes 100 multiple-choice items and a 70% minimum. The Echelon mock is independent." },
@@ -38,7 +47,7 @@ function regional(local: Case): Module {
         rows: [["Equipment", "28%", "21%", "23%", "19%"], ["Sewer operation and restoration", "20%", "22%", "18%", "21%"],
           ["Lift stations", "14%", "15%", "15%", "18%"], ["Monitoring and evaluation", "19%", "26%", "23%", "16%"],
           ["Math, safety and administration", "19%", "16%", "20%", "26%"]] },
-      mistakes: ["The Grade III percentages total 99% as published. Do not infer the exact number of items from rounded weights.", "A regional Roman numeral does not establish a WPI class or a treatment license."],
+      mistakes: ["The Grade III percentages total 99% as published. Treat them as study guidance and ask NEWEA about exact counts.", "A regional Roman numeral does not establish a WPI class or a treatment license."],
       takeaway: "Verify the credential with the issuer and the job requirement with the employer. Use measured evidence when evaluating a collection problem.",
       workedExample: local.workedExample,
     },
@@ -50,7 +59,7 @@ function regional(local: Case): Module {
       ["Who grades a NEWEA collection exam?", "The regional association, under its own certification program."],
       ["What can the employer confirm?", "Which credential and grade the position requires."],
       ["What does NEWEA’s OIT status mean?", "The applicant meets the grade’s exam and education requirements but still needs qualifying operating experience."],
-      ["How should rounded study weights be used?", "To plan revision time without predicting exact question counts."],
+      ["How should the published study weights be used?", "To plan revision time without predicting exact question counts."],
       ...local.cards,
     ],
     practice: [
@@ -71,6 +80,7 @@ export const regionalCollection: Record<string, Module> = {
   CT: regional({
     state: "Connecticut",
     distinction: "Connecticut DEEP treatment certification and voluntary collection credentials serve different purposes. Check the duties of a mixed assignment with DEEP before counting regional training toward treatment work.",
+    formula: { name: "Pumped volume", formula: "Gallons = average gpm during the run × minutes running", note: "Use a combined rate for simultaneous pumps. A single-pump test may overstate delivery when pumps share a discharge line." },
     scenario: "An upstream pump has just returned to service. At a downstream interceptor, a level rise coincides with the upstream start. Align both clocks before attributing the rise to rainfall. Record whether a flow estimate came from pump hours or a calibrated meter.",
     workedExample: "A station records a 9-minute run at an assumed constant 420 gpm. Step 1: Check that the run tag refers to one pump. Step 2: Multiply 9 by 420 to estimate 3,780 gallons. Step 3: Flag the assumption if a second pump changed the discharge head.",
     sources: [{ title: "Connecticut DEEP · Operator guidance", url: "https://portal.ct.gov/-/media/deep/water/municipal_wastewater/wastewateroperatorguidelinepdf.pdf" }],
@@ -88,6 +98,7 @@ export const regionalCollection: Record<string, Module> = {
   ME: regional({
     state: "Maine",
     distinction: "Maine DEP has described training for the NEWEA collection program. A state training notice does not establish a separate Maine collection license. Check the voluntary program criteria with NEWEA.",
+    formula: { name: "Volume above baseline", formula: "(Measured gpm − baseline gpm) × elapsed minutes", note: "Calculate separately for each interval as the rate changes. Keep the same observation hours on the comparison days." },
     scenario: "During spring thaw, compare the same hours on dry baseline days and melt days. Separate a brief daytime rise tied to surface drainage from a sustained rise in minimum overnight flow as groundwater rises. These patterns guide inspection. They do not identify a particular defect by themselves.",
     workedExample: "Minimum overnight flow rises from 80 to 115 gpm after thaw. Step 1: Compare like weekdays with similar industrial schedules. Step 2: Subtract the baseline to obtain 35 gpm. Step 3: Review groundwater and inspection data before attributing the excess to infiltration.",
     sources: [{ title: "Maine DEP · Collection operator training", url: "https://content.govdelivery.com/accounts/MEDEP/bulletins/36cc6a1" }],
@@ -105,6 +116,7 @@ export const regionalCollection: Record<string, Module> = {
   MA: regional({
     state: "Massachusetts",
     distinction: "Massachusetts treatment grades describe treatment credentials. NEWEA’s voluntary collection grades follow their own criteria. Confirm the employer’s requested grade before studying a similarly numbered treatment outline.",
+    formula: { name: "Reverse inspection distance", formula: "Distance from upstream end = reach length − distance from downstream end", note: "Verify a common segment, endpoints, units and camera offsets before comparing defects." },
     scenario: "A collection crew reviewing rehabilitation work needs more than a count of repairs. Connect each defect to a pipe segment and direction of travel, record the distance from the reference structure, and compare pre- and post-work footage with the same orientation. A repaired joint does not establish that an entire reach is watertight.",
     workedExample: "An inspection travels 75 ft upstream from the downstream end of a 300 ft reach. Step 1: Use the upstream end as the common zero. Step 2: Subtract 75 ft from the measured reach length. Step 3: Record the observation at 225 ft from the upstream reference and preserve the inspection direction.",
     sources: [{ title: "NEWEA · Regional credential overview", url: "https://www.newea.org/careers/certification/collection-systems-certification-program/" }],
@@ -121,13 +133,17 @@ export const regionalCollection: Record<string, Module> = {
   }),
   RI: regional({
     state: "Rhode Island",
-    distinction: "Rhode Island DEM distinguishes full-time collection maintenance crews from operators under its treatment licensing authority. A change to treatment duties calls for another check. The NEWEA credential is voluntary.",
+    distinction: "The NEWEA collection credential is voluntary. For a Rhode Island assignment that includes treatment work, verify the actual operator duties with DEM before relying on a maintenance job title.",
+    formula: { name: "Tidal lag", formula: "Sewer peak time − tide peak time", note: "Use complete dates and synchronized clocks. Compare repeated lags against regular customer discharge times." },
     scenario: "A coastal district suspects tidal entry through a low-lying collection reach. Compare synchronized flow and tide records across several dry cycles. Track the time lag, inspect for possible entry paths and record changes in pumping. Elevated conductivity can support an investigation but can also reflect another discharge.",
     workedExample: "Tide peaks at 14:10 and sewer flow at 14:45. Step 1: Confirm both clocks use local time. Step 2: Calculate a 35-minute lag. Step 3: Test whether the same lag recurs on dry days before assigning a cause.",
-    sources: [{ title: "Rhode Island DEM · Operator certification FAQ", url: "https://dem.ri.gov/programs/water/wwtf/certification/faq.php" }],
+    sources: [
+      { title: "Rhode Island DEM · Operator certification FAQ", url: "https://dem.ri.gov/programs/water/wwtf/certification/faq.php" },
+      { title: "Rhode Island · Treatment operator rules, 250-RICR-150-10-5", url: "https://rules.sos.ri.gov/regulations/part/250-150-10-5" },
+    ],
     cards: [["Which Rhode Island job change merits a licensing check?", "Moving from collection maintenance to treatment operation."], ["Why compare tides across multiple dry cycles?", "To separate a recurring coastal response from rainfall and isolated events."]],
     practice: [
-      ["An employee maintains Rhode Island gravity mains full time. Which document best establishes whether those duties fall under the state’s treatment operator licensing rules?", "DEM’s guidance on operator certification coverage", "NEWEA’s criteria for grading a collection system", "A municipal pay schedule for certified sewer crews", "A treatment plant’s staffing plan for holiday shifts", "DEM distinguishes full-time collection maintenance from treatment operation in its certification guidance. A regional grade and a local pay schedule serve different purposes.", "e"],
+      ["An employee maintains Rhode Island gravity mains full time. Which document best establishes whether those duties fall under the state’s treatment operator licensing rules?", "DEM’s guidance on operator certification coverage", "NEWEA’s criteria for grading a collection system", "A municipal pay schedule for certified sewer crews", "A treatment plant’s staffing plan for holiday shifts", "DEM and the state board define treatment operator coverage. Supply a description of the maintenance duties and check for additional responsibilities at the treatment facility.", "e"],
       ["A coastal meter shows both higher flow and higher conductivity during high tide. What should the team conclude at this point?", "The pattern supports checking potential saline entry", "The data locate the defect at the nearest manhole", "The readings establish a specific industrial violation", "The measured increase proves a meter malfunction", "A recurring pattern suggests a hypothesis. Other salt sources and meter performance still need consideration.", "m"],
       ["Two coastal districts report peak times using UTC and local daylight time respectively. What is needed for a valid comparison?", "Convert the records to a common time basis", "Subtract each district’s minimum daily flow", "Normalize both records by the pipe length", "Sort the readings by descending water level", "Apparent lead or lag can be a clock artifact. Preserve the original time zone and the conversion.", "m"],
     ],
@@ -146,13 +162,32 @@ export const regionalCollection: Record<string, Module> = {
         "For a separately classified network, follow the wastewater from the service area to the receiving facility. A gravity system falls under Class 1. Gravity combined with pumped flow or with vacuum flow falls under Class 2. Inspect the current asset map and operating records. A proposed station on a capital plan is different from an operating station.",
         "The state application lists a C2 examination. A class appearing in the regulation does not guarantee a separate exam is offered for that class. Ask the Board to confirm the route for the actual job before paying an exam fee. Keep the Board’s response with the system classification and job description.",
       ],
+      topics: [
+        { heading: "Trace the decision", points: [
+          "Check whether certified wastewater treatment personnel both operate and supervise the network. If they do, Maryland treats it as part of that operation for classification.",
+          "For a separately classified network, inspect the current flow path. Use operating logs to confirm whether proposed or installed pumps are in service.",
+        ] },
+        { heading: "Check the operator’s duties", points: [
+          "COMAR identifies decisions about emergency remedial action as an operator responsibility requiring certification. Give the Board the job description and who has decision authority.",
+          "The state application lists C2 for collection. Confirm the route with the Maryland Board before paying a fee, especially for a Class 1 system.",
+        ] },
+      ],
+      table: {
+        title: "Maryland collection operator experience before approved substitutions",
+        columns: ["System class", "Conveyance", "Table 6 minimum, whichever is longer"],
+        rows: [
+          ["1", "Gravity flow", "1,800 hours or 1 year"],
+          ["2", "Gravity plus pumped or vacuum flow", "3,600 hours or 2 years"],
+        ],
+      },
+      formulas: [{ name: "Force main share", formula: "Force main length ÷ total network length × 100%", note: "Use matching units. The length share describes the network but does not determine the class." }],
       keyFacts: [{ label: "Class 1", value: "Gravity flow in a separately classified system." }, { label: "Class 2", value: "Gravity with pumped or vacuum flow." }],
       workedExample: "A town buys a gravity network and assigns a separate collection crew. Step 1: Establish who operates and supervises it. Step 2: Confirm whether a remote pump is in service. Step 3: If separate classification applies and pumping is active alongside gravity flow, document the Class 2 basis for the Board.",
       mistakes: ["Confusing town ownership with operating supervision.", "Reading a certificate class directly from the number of exam choices."],
       takeaway: "Verify operating responsibility, then conveyance, then the application path.",
     },
     sources: [
-      { title: "Maryland · COMAR 26.06.01.03C", url: "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/COMAR%2026.06.01_WWSO_Board_Regulations.pdf" },
+      { title: "Maryland · COMAR 26.06.01, classification, duties and Table 6", url: "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/COMAR%2026.06.01_WWSO_Board_Regulations.pdf" },
       { title: "Maryland Board · Examination application", url: "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/WWSO-Operator-Exam-Application.pdf" },
     ],
     cards: [

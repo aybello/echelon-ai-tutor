@@ -2,7 +2,7 @@ import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const testState = vi.hoisted(() => ({
-  values: [] as any[], cursor: 0, effects: [] as (() => unknown)[], observe: vi.fn(),
+  courseKey: "oit", values: [] as any[], cursor: 0, effects: [] as (() => unknown)[], observe: vi.fn(),
   submitOptions: null as any, submit: vi.fn(), refetch: vi.fn(),
   questions: Array.from({ length: 15 }, (_, i) => ({ id: i + 1, module: "Safety", question: `Question ${i + 1}`, options: ["Original A", "Original B"] })),
 }));
@@ -15,7 +15,7 @@ vi.mock("react", async importOriginal => {
     useEffect: (fn: any) => { testState.effects.push(fn); },
   };
 });
-vi.mock("wouter", () => ({ useRoute: () => [true, { courseKey: "oit" }], Link: "a" }));
+vi.mock("wouter", () => ({ useRoute: () => [true, { courseKey: testState.courseKey }], Link: "a", Redirect: "redirect" }));
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: 7, email: "owner@example.test" }, isAuthenticated: true, loading: false }) }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: () => {} }));
 vi.mock("@/components/SiteNav", () => ({ default: () => null }));
@@ -47,6 +47,7 @@ function findHandler(tree: any, match: (node: any) => boolean): any {
   return null;
 }
 beforeEach(() => {
+  testState.courseKey = "oit";
   vi.stubGlobal("React", React);
   const storage = new Map<string, string>();
   vi.stubGlobal("window", { localStorage: { getItem: (key: string) => storage.get(key) ?? null, setItem: (key: string, value: string) => storage.set(key, value) }, scrollTo: vi.fn() });
@@ -57,6 +58,13 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("real diagnostic UI handlers with offline hook harness", () => {
+  it.each(["treatment", "collection"])("skips the SQL diagnostic for an old %s pass link", stream => {
+    testState.courseKey = `us-ww-${stream}`;
+    vi.stubGlobal("window", { location: { search: "?state=NY&tab=notes&next=/quiz" } });
+    const page = LearnerActivation();
+    expect(page.type).toBe("redirect");
+    expect(page.props).toMatchObject({ replace: true, to: `/us/wastewater/${stream}?state=NY&tab=notes` });
+  });
   it("preserves the first selected index and revision values without inventing correctness", () => {
     let tree = renderFlow();
     findHandler(tree, node => node.type === "button" && node.props.children?.[1]?.props?.children === "Original B").props.onClick();

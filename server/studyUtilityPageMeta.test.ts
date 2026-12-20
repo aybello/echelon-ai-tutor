@@ -1,3 +1,4 @@
+import { wastewaterStreamForProduct } from "../shared/wastewaterPaths";
 /**
  * Guarantees that every publicly linked study-utility route (mock exams,
  * flashcards, formula sheets, hub pages) has SSR metadata so crawlers never
@@ -12,6 +13,9 @@ import { getStudyUtilityPageMeta } from "./studyUtilityPageMeta";
 describe("study-utility SSR page metadata", () => {
   const utility = getStudyUtilityPageMeta();
   const pathsInStatic = new Set(STATIC_PAGE_META.map(m => m.path));
+  it("keeps signed study tabs out of public page metadata", () => {
+    expect([...pathsInStatic, ...utility.map(page => page.path)].filter(path => path.startsWith("/us/wastewater/"))).toEqual([]);
+  });
 
   it("keeps Quebec study paths out of utility and static page metadata", () => {
     const isQuebecStudyPath = (path: string) => /^\/quebec\/(?:pratique|examen|cartes)\//.test(path);
@@ -19,9 +23,9 @@ describe("study-utility SSR page metadata", () => {
     expect([...pathsInStatic].filter(isQuebecStudyPath)).toEqual([]);
   });
 
-  it("covers active non-qc-state course paths (mock, flashcards, formulas)", () => {
+  it("covers active public course paths (mock, flashcards, formulas)", () => {
     const activeCourses = getAllCourses().filter(
-      c => c.isActive && c.courseKey !== "electrician-309a" && !quebecBank(c.courseKey)
+      c => c.isActive && c.courseKey !== "electrician-309a" && !quebecBank(c.courseKey) && !wastewaterStreamForProduct(c.courseKey)
     );
     for (const course of activeCourses) {
       expect(pathsInStatic.has(course.mockExamPath)).toBe(true);

@@ -1,3 +1,4 @@
+import { wastewaterStreamForProduct } from "../shared/wastewaterPaths";
 import { courseEmailOrigin, SITE_ORIGINS } from "../shared/sitePolicy";
 import { renderEchelonEmail } from "./emailDesign";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
@@ -55,8 +56,13 @@ export function renderPurchaseConfirmationEmail(
   const origin = sharedUS ? SITE_ORIGINS.US : courseEmailOrigin(resolved?.examFamily);
   const usStudy = origin === SITE_ORIGINS.US && payload.checkoutSite === "US";
   const state = usStudy && individualCheckoutState(payload.productKey, payload.checkoutState);
+  const wastewater = wastewaterStreamForProduct(course?.courseKey);
   const studyUrl = (path: string, notes = false) => {
-    const base = internalUrl(path, origin);
+    // Keep rejecting arbitrary query strings. Only registry-backed workspace
+    // tools can add a tab to the validated study URL.
+    const tab = wastewater && course && (notes ? "notes" : path === course.mockExamPath ? "mock"
+      : path === course.flashcardPath ? "flashcards" : "practice");
+    const base = internalUrl(tab && course ? course.quizPath : path, origin);
     if (!base) return undefined;
     const url = new URL(base);
     if (usStudy) {
@@ -66,7 +72,8 @@ export function renderPurchaseConfirmationEmail(
       // practice and mock, especially Collection vs. Treatment.
       if (course?.formulaPath === path) url.searchParams.set("course", course.courseKey);
     }
-    if (notes) url.searchParams.set("panel", "notes");
+    if (tab) url.searchParams.set("tab", tab);
+    else if (notes) url.searchParams.set("panel", "notes");
     return url.href;
   };
   const ACCOUNT_URL = `${origin}/account`;
@@ -90,6 +97,7 @@ export function renderPurchaseConfirmationEmail(
     features.push(
       L("Question practice with AI Tutor explanations.", "Questions de pratique avec explications du Tuteur IA."),
       L("Timed mock exams with course-specific settings.", "Examens blancs chronométrés adaptés à votre cours."),
+      wastewater ? L("Choose any included state in your stream. Progress stays in this browser.", "Choisissez un État inclus dans votre filière. La progression reste dans ce navigateur.") :
       L("Study notes and progress tracking for your course.", "Notes d'étude et suivi de votre progression."),
     );
     if (course.flashcardPath) features.push(L("Course flashcards for review.", "Cartes mémoire pour réviser."));

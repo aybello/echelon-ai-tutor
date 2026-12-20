@@ -108,7 +108,7 @@ function PublicBinding(base: Base & { authority: SignedAuthority }) {
 function Desk(base: Base & { authority: SignedAuthority; suite?: Suite }) {
   const slot = `echelon:private:429a:${VERSION}:${encodeURIComponent(base.catalog.owner)}`;
   const book = base.catalog;
-  const { saved, save, session, warning } = useSignedSession(slot, book, N, base.denied, base.publicCourse, 'echelon:429a:handoff');
+  const { saved, save, session, warning } = useSignedSession(slot, book, N, base.denied, { mode: base.publicCourse ? 'free' : 'review', handoffEvent: 'echelon:429a:handoff' });
   if (base.suite) return <CourseSuiteHost binding={base.suite} session={session} page={saved.page} onPage={page => save({ page })} answered={saved.seen.length}
     flashcards={saved.flashcards} game={saved.game} onFlashcards={flashcards => save({ flashcards })} onGame={game => save({ game })} toolPrefix='machinist' notice={warning && <p role='status'>{warning}</p>}
     onPracticeSection={area => { session.changeModule(area); save({ page: 'practice' }); }} />;

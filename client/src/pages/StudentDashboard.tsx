@@ -7,8 +7,9 @@ import { useLogout } from "@/_core/hooks/useLogout";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useLocation, useSearch } from "wouter";
-import { dashboardExamResult, signInHref } from "@shared/funnelNavigation";
+import { Redirect, useLocation, useSearch } from "wouter";
+import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
+import { dashboardExamResult, safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
 import { withUSStudyContext } from "@shared/usStudyContext";
@@ -130,7 +131,6 @@ export default function StudentDashboard() {
   const requestedCourse = dashboardParams.get("course");
   const requestedResult = dashboardExamResult(dashboardParams);
   const selectedCourseKey = requestedCourse ? resolveCourseKey(requestedCourse)?.courseKey : undefined;
-  const dashboardDestination = `/dashboard${dashboardSearch ? `?${dashboardSearch}` : ""}`;
 
   const [dashboardView, setDashboardView] = useState<"study" | "progress">(requestedResult ? "progress" : "study");
   const [otpEmail, setOtpEmail] = useState("");
@@ -167,7 +167,17 @@ export default function StudentDashboard() {
 
   // Determine if the user is authenticated via either OAuth or email OTP
   const emailSession = dashboardMe.data?.email ?? null;
-  const hasAccess = isAuthenticated || !!emailSession;
+  const signedIn = isAuthenticated || !!emailSession;
+  // Multi-state passes track activity in their own workspace. Wait for the
+  // default course before starting any quiz metrics or diagnostic requests.
+  const studyFocus = trpc.dashboard.studyFocus.useQuery(undefined, { enabled: signedIn && !selectedCourseKey, retry: false });
+  const waitingForFocus = signedIn && !selectedCourseKey && studyFocus.isLoading;
+  const dashboardCourseKey = selectedCourseKey ?? studyFocus.data?.courseKey;
+  const pass = wastewaterStreamForProduct(dashboardCourseKey);
+  const dashboardDestination = pass
+    ? safeCurrentDestination(`${wastewaterStudyHref(pass)}?${dashboardSearch}`)
+    : `/dashboard${dashboardSearch ? `?${dashboardSearch}` : ""}`;
+  const hasAccess = signedIn && !waitingForFocus && !pass; // Standard quiz dashboard only
   const authResolved = !authLoading && !dashboardMe.isLoading;
   const displayName = user?.name?.split(" ")[0] ?? emailSession?.split("@")[0] ?? "Operator";
 
@@ -204,8 +214,7 @@ export default function StudentDashboard() {
   const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, { enabled: hasAccess, retry: false });
   const recommendedResources = trpc.dashboard.recommendedResources.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
   const readinessScore = trpc.dashboard.readinessScore.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
-  const studyFocus = trpc.dashboard.studyFocus.useQuery(undefined, { enabled: hasAccess, retry: false });
-  const outcomeCourseKey = selectedCourseKey ?? studyFocus.data?.courseKey ?? "oit";
+  const outcomeCourseKey = dashboardCourseKey ?? "oit";
   const myExamOutcome = trpc.dashboard.myExamOutcome.useQuery(
     { courseKey: outcomeCourseKey },
     { enabled: hasAccess, retry: false },
@@ -222,7 +231,7 @@ export default function StudentDashboard() {
   // Older bookings fall outside the dashboard prompt window. Look up only a
   // result link's exact course, using the same verified identity as the server.
   const learnerEmail = (isAuthenticated ? user?.email : emailSession)?.trim().toLowerCase();
-  const needsBooking = Boolean(authResolved && learnerEmail && requestedResult && selectedCourseKey
+  const needsBooking = Boolean(authResolved && hasAccess && learnerEmail && requestedResult && selectedCourseKey
     && !pendingExamResult.isLoading && !pendingDate);
   const booking = trpc.examDate.get.useQuery(
     { email: learnerEmail ?? "", productKey: selectedCourseKey ?? "" },
@@ -255,9 +264,11 @@ export default function StudentDashboard() {
   const openExamResult = (courseKey: string, result: "passed" | "failed") =>
     navigate(`/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}`);
   const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  // Unscoped activation chooses the first registered entitlement. A mixed
+  // account can have a signed pass there even while studying a normal quiz.
   const activation = trpc.activation.status.useQuery(
-    selectedCourseKey ? { courseKey: selectedCourseKey } : undefined,
-    { enabled: hasAccess, retry: false },
+    dashboardCourseKey ? { courseKey: dashboardCourseKey } : undefined,
+    { enabled: hasAccess && !!dashboardCourseKey, retry: false },
   );
 
   /* ── Activity chart data (last 30 days) ── */
@@ -343,13 +354,13 @@ export default function StudentDashboard() {
 
   /* ── Auth gate — MUST be before any early return to respect Rules of Hooks ── */
   useEffect(() => {
-    if (authResolved && !hasAccess) {
+    if (authResolved && !signedIn) {
       window.location.replace(signInHref(dashboardDestination));
     }
-  }, [authResolved, hasAccess, dashboardDestination]);
+  }, [authResolved, signedIn, dashboardDestination]);
 
   /* ── Loading state ── */
-  if (authLoading || dashboardMe.isLoading) {
+  if (authLoading || dashboardMe.isLoading || waitingForFocus) {
     return (
       <div className="learner-redesign learner-dashboard" style={{ fontFamily: "Sora, sans-serif", background: "#F8FAFC", minHeight: "100vh" }}>
         <SiteNav currentPath="/dashboard" />
@@ -360,7 +371,9 @@ export default function StudentDashboard() {
     );
   }
 
-  if (!authResolved || !hasAccess) {
+  if (signedIn && pass) return <Redirect replace to={dashboardDestination} />;
+
+  if (!authResolved || !signedIn) {
     return (
       <div className="learner-redesign learner-dashboard" style={{ fontFamily: "Sora, sans-serif", background: "#F8FAFC", minHeight: "100vh" }}>
         <SiteNav currentPath="/dashboard" />

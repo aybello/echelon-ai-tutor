@@ -1,3 +1,4 @@
+import { wastewaterStreamForProduct } from "../shared/wastewaterPaths";
 /**
  * Study-utility page metadata (mock exams, flashcards, formula sheets, standalone hubs).
  *
@@ -435,8 +436,8 @@ export function getStudyUtilityPageMeta(): StudyUtilityPageMeta[] {
   for (const hub of STANDALONE_HUBS) push(hub);
 
   for (const course of getAllCourses()) {
-    // qc-state study tools belong to the French, noindex app fallback.
-    if (!course.isActive || quebecBank(course.courseKey)) continue;
+    // Quebec tools and signed wastewater tabs use private, noindex app routes.
+    if (!course.isActive || quebecBank(course.courseKey) || wastewaterStreamForProduct(course.courseKey)) continue;
     // Skip the 309A mock/flashcards — those are hand-authored in pageSsr.ts already.
     if (course.courseKey === "electrician-309a") continue;
     push(mockPageMeta(course));

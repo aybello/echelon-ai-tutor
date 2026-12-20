@@ -1,7 +1,9 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
 import { trpc } from "@/lib/trpc";
-import { wastewaterPaths } from "@shared/wastewaterPaths";
+import WastewaterOffer, { WastewaterPassLink } from "@/components/WastewaterOffer";
+import { listedStreams } from "@/lib/wastewaterOffer";
+import { wastewaterPaths, wastewaterProductKey } from "@shared/wastewaterPaths";
 import { wastewaterGuide } from "@/lib/wastewaterGuides";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import WastewaterGuide from "@/components/WastewaterGuide";
@@ -44,6 +46,17 @@ function CourseCatalogue() {
   const invalidState = query.getAll("state").length > 1 || (query.has("state") && !state);
   const invalidStream = query.getAll("stream").length > 1 || (query.has("stream") && !stream);
   const invalidFilter = invalidState || invalidStream;
+  const passes = invalidFilter ? [] : listedStreams(inventory, state?.code, stream?.key);
+  const chosenPass = query.getAll("usProduct").length === 1
+    ? passes.find(item => wastewaterProductKey(item) === query.get("usProduct")) : undefined;
+  const expandedPass = chosenPass ?? (!query.has("usProduct") && state && stream ? passes[0] : undefined);
+  const passMismatch = state && stream && passes.length > 0 && query.has("usProduct") && !chosenPass;
+  useEffect(() => {
+    if (window.location.hash !== "#free-study") return;
+    const target = document.getElementById("free-study");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }, [search, expandedPass]);
   const draft = !invalidFilter && user?.role === "admin" && wastewaterPaths.find(p =>
     p.code === state?.code && "wastewater-" + p.stream === stream?.key);
   const courses = invalidFilter ? [] : state ? matchedUSCourses(state, stream?.key) : sharedUSCourses(stream?.key);
@@ -106,8 +119,8 @@ function CourseCatalogue() {
   return <USPageLayout>
     <USHero title="US operator exam courses">
       {localGuide ? <p>Check the certification path for {state?.name} and try a short practice set. No account or payment is needed.</p>
-        : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade to see the topics and try a calculation. A full course is not available yet.</p>
-        : regional && !choices.length ? <p>Explore free wastewater collection practice for New England. There’s no full collection course listed for {state?.name} yet.</p>
+        : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade to see the topics and try a calculation.</p>
+        : regional && !choices.length ? <p>Explore free wastewater collection practice for New England.</p>
         : <p>{state ? `Review the courses listed for ${state.name}. Check your local class or grade before choosing a pass.` : "Choose your state and certification stream to find the courses available for your exam."} Independent practice banks are listed separately from confirmed program matches.</p>}
       <div className="us-filters">
         <label>State<select value={invalidState ? "invalid" : state?.code ?? ""} onChange={event => select("state", event.target.value)}>
@@ -135,6 +148,16 @@ function CourseCatalogue() {
     <main className="us-main">
       {draft && <Link className="us-action" href={draft.route + (grade && requestedGrade ? `?grade=${grade}` : "")}>Review full course · Admin</Link>}
       {!state && !invalidFilter && <div className="us-notice"><h2>Check your state before buying</h2><p>The catalogue includes standardized WPI preparation and independent practice banks. Confirm which exam and grade your authority uses.</p><Link href={stream ? `/us/states?stream=${stream.key}` : "/us/states"} className="us-action">Find your state</Link></div>}
+      {passMismatch && <p role="status">The requested pass doesn’t match this selection. Review the available pass before continuing.</p>}
+      {passes.length > 0 && !expandedPass && <section className="us-notice" aria-label="Wastewater study passes">
+        <h2>Wastewater study passes</h2>
+        <p>Study one stream for 12 months. Move between included states without buying the shared material again.</p>
+        <div className="us-actions">{passes.map(item =>
+          <WastewaterPassLink key={item} stream={item} state={state?.code} />)}</div>
+      </section>}
+      {expandedPass && <section id="course-prices" aria-label="Wastewater study pass">
+        <WastewaterOffer key={expandedPass} stream={expandedPass} state={state?.code} selected={Boolean(chosenPass)} />
+      </section>}
       {guideLinks.length > 0 && <div className="us-notice">
         <h2>Free study guides for {state?.name}</h2>
         <div className="us-actions">{guideLinks.map(link => <Link key={link.href} className="us-action us-action-secondary" href={link.href}>{link.label}</Link>)}</div>
@@ -149,7 +172,7 @@ function CourseCatalogue() {
       {regional && !showPractice && state && <Link className="us-text-link" href={neweaHref(state.code)}>
         Try free NEWEA practice
       </Link>}
-      {!localGuide && !guideStream && (!regional || choices.length > 0) && <section id="course-prices" className="us-course-section" aria-labelledby="us-prices-title">
+      {!localGuide && !guideStream && (!regional || choices.length > 0) && <section id={expandedPass ? "other-course-prices" : "course-prices"} className="us-course-section" aria-labelledby="us-prices-title">
           <h2 id="us-prices-title">Course prices and access</h2>
           {!choices.length && <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>}
           {choices.length > 0 && <p>Try 15 questions free. Each pass covers one course for 12 months. Prices are in US dollars (US$) or Canadian dollars (CA$). Applicable taxes appear at checkout.</p>}
@@ -170,7 +193,7 @@ function CourseCatalogue() {
                 href={`/us/courses?state=${state.code}&stream=${item.key}#course-prices`}>{item.label}</Link>)}</div>
             </div>
             : !courses.length && !practiceCourses.length ? <p className="us-empty" role="status">No courses are listed for this selection. Check the exam guide for official sources.</p>
-            : query.get("usProduct") && !selected ? <p role="status">Your requested course is not listed for this selection. Review the options below before choosing a course.</p>
+            : query.get("usProduct") && !selected && !chosenPass && !passMismatch ? <p role="status">Your requested course is not listed for this selection. Review the options below before choosing a course.</p>
             : null}
           {selected && <div className="us-card-grid us-course-grid" data-selected-course={selected.courseKey}>
             <USCourseCard inventory={inventory} key={selected.courseKey} course={selected} state={state} selected independent={practiceCourses.some(course => course.courseKey === selected.courseKey)} />

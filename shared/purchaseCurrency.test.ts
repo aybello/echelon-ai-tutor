@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { purchaseCurrency, formatPurchaseAmount, USD_NATIVE_PURCHASE_KEYS } from "./purchaseCurrency";
-import { US_STATE_PRODUCTS } from "./products";
+import { US_STATE_PRODUCTS, US_WASTEWATER_PRODUCTS } from "./products";
 
 describe("native USD state purchase display", () => {
-  it.each(US_STATE_PRODUCTS)("shows $key amounts as USD even if the course is later inactive", product => {
+  it.each([...US_STATE_PRODUCTS, ...US_WASTEWATER_PRODUCTS])("shows $key amounts as USD even if the course is later inactive", product => {
     expect(purchaseCurrency(product.key)).toBe("usd");
     expect(formatPurchaseAmount(product.key, product.priceUSD!)).toBe(`US$${(product.priceUSD! / 100).toFixed(2)}`);
   });

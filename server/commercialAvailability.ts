@@ -1,3 +1,4 @@
+import { wastewaterProductKey, wastewaterStreamForProduct, wastewaterStreams, wastewaterVersion } from "../shared/wastewaterPaths";
 import { and, count, inArray } from "drizzle-orm";
 import { questions } from "../drizzle/schema";
 import { getCourseByKey } from "../shared/courseRegistry";
@@ -63,6 +64,7 @@ export const COMMERCIAL_RELEASE_PRODUCT_KEYS = [
   "qc-opa",
   "qc-ord",
   ...US_COMMERCIAL_RELEASE_KEYS,
+  ...wastewaterStreams.map(wastewaterProductKey),
 ] as const;
 const COMMERCIAL_RELEASE_PRODUCT_KEY_SET = new Set<string>(COMMERCIAL_RELEASE_PRODUCT_KEYS);
 export const MINIMUM_LIVE_QUESTION_COUNT = 100;
@@ -96,6 +98,7 @@ type ProductWithKey = Pick<EchelonProduct, "key">;
 export function selectCommercialAvailability(
   products: readonly ProductWithKey[],
   questionCountsByBank: ReadonlyMap<string, number>,
+  publishedInventory?: ReadonlyMap<string, number>,
 ): CommercialAvailability[] {
   return products.flatMap((product) => {
     if (NON_COMMERCIAL_PRODUCT_KEY_SET.has(product.key)) return [];
@@ -103,7 +106,9 @@ export function selectCommercialAvailability(
     const course = getCourseByKey(product.key);
     if (!course || !course.isActive) return [];
 
-    const questionCount = Number(questionCountsByBank.get(course.questionBankKey) ?? 0);
+    // A SQL row with a matching string must never release a file-backed pass.
+    const counts = wastewaterStreamForProduct(product.key) ? publishedInventory : questionCountsByBank;
+    const questionCount = Number(counts?.get(course.questionBankKey) ?? 0);
     if (!Number.isSafeInteger(questionCount) || questionCount < MINIMUM_LIVE_QUESTION_COUNT) return [];
 
     return [{ key: product.key, questionCount }];
@@ -117,6 +122,7 @@ export async function getCommercialAvailability(
   products: readonly ProductWithKey[],
 ): Promise<CommercialAvailability[]> {
   const candidateCourses = COMMERCIAL_RELEASE_PRODUCT_KEYS
+    .filter(key => !wastewaterStreamForProduct(key))
     .map((productKey) => getCourseByKey(productKey))
     .filter((course): course is NonNullable<typeof course> => Boolean(course?.isActive));
   const bankKeys = candidateCourses.map((course) => course.questionBankKey);
@@ -134,5 +140,10 @@ export async function getCommercialAvailability(
       Number(row.questionCount),
     ]),
   );
-  return selectCommercialAvailability(products, questionCountsByBank);
+  // Manus can enable the reviewed revision or pause new orders without
+  // affecting previously purchased access. New revisions require fresh review.
+  const published = process.env.US_WASTEWATER_RELEASE === wastewaterVersion &&
+    products.some(product => wastewaterStreamForProduct(product.key))
+    ? (await import("./wastewaterCourses/inventory")).wastewaterInventory : undefined;
+  return selectCommercialAvailability(products, questionCountsByBank, published);
 }

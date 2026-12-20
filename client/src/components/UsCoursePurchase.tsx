@@ -1,3 +1,4 @@
+import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
@@ -24,6 +25,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   source?: string;
 }) {
   const course = getCourseByKey(courseKey);
+  const wastewater = wastewaterStreamForProduct(courseKey);
   const { jurisdiction } = readIndividualCheckoutContext(globalThis.window?.location?.search ?? "", course?.examFamily, courseKey);
   const practiceHref = course && usCourseHref(course, "practice", stateCode);
   const product = course && practiceHref ? usCatalogueProduct(course) : undefined;
@@ -68,7 +70,11 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const price = formatProductPrice(product);
   // Inclusions come from this course's own registry entry, so they are true for
   // the course on sale rather than copied from another.
-  const inclusions = [
+  const inclusions = wastewater ? [
+    "156 practice questions per edition",
+    "100-question timed mock from a separate pool of 104",
+    "86 flashcards, matching games and AI Tutor",
+  ] : [
     !availability.isError && listed?.questionCount
       ? `${listed.questionCount.toLocaleString("en-US")} practice questions with worked solutions`
       : "Full practice question bank with worked solutions",
@@ -90,7 +96,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         if (status !== "available" || inFlight.current) return;
         inFlight.current = true;
         setError("");
-        checkout.mutate({ productKey: courseKey, utmSource: source });
+        checkout.mutate({ productKey: courseKey, utmSource: source, ...(wastewater && stateCode ? { studyState: stateCode } : {}) });
       }}>
       {pending ? "Opening checkout…" : `Buy course pass · ${price}`}
     </button>

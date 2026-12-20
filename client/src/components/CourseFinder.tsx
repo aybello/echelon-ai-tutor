@@ -1,3 +1,5 @@
+import { listedEdition } from "@/lib/wastewaterOffer";
+import { wastewaterPassHref } from "@shared/wastewaterPaths";
 import { FinderInventory } from "@/hooks/useOperatorInventory";
 import { alaskaPondHref, wastewaterLesson } from "@/lib/usWastewaterLesson";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
@@ -61,7 +63,9 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const course = usResult ? usResult.course : courses.find(item => item.courseKey === requestedCourseKey);
   const trackLabel = tracks.find(item => item.id === track)?.label ?? "";
   const courseKey = course?.courseKey ?? "";
-  const questionCount = useContext(FinderInventory).countFor(courseKey);
+  const inventory = useContext(FinderInventory);
+  const questionCount = inventory.countFor(courseKey);
+  const edition = isUS && listedEdition(inventory, state?.code, track);
   const countLabel = questionCount?.toLocaleString(fr ? "fr-CA" : "en-CA");
   const choose = (nextRegion: string, nextTrack = "", nextCourse = "") => {
     const next = new URLSearchParams();
@@ -144,10 +148,14 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
           </p>
         </div>
         <a className="workspace-primary" href={quizHref}>{t("Try this course", "Essayer ce cours")} <ArrowRight size={17} /></a>{!isQuebecCourse && <a className="workspace-text-link" href={accessHref!}>{t("View access plans", "Voir les forfaits")}</a>}</>
+        : freeGuide ? <div>
+          <strong><BookOpen size={17} />{t("New York grade guide", "Guide par niveau de New York")}</strong>
+          <p>{t("Choose your grade and try a worked example.", "Choisissez votre niveau et essayez un exercice corrigé.")}</p>
+        </div>
         : study?.kind === "local" ? <div>
           <strong><BookOpen size={17} />{t("Free study guide", "Guide d’étude gratuit")}</strong>
-          <p>{t(`Check ${state?.name} requirements and try three practice questions. A full course isn’t available for this selection.`,
-            "Consultez les exigences de cet État et répondez à trois questions en anglais. Aucun cours complet n’est offert pour cette sélection.")}</p>
+          <p>{t(`Check ${state?.name} requirements and try three practice questions.`,
+            "Consultez les exigences de cet État et répondez à trois questions en anglais.")}</p>
         </div>
         : isUS && stateIsEmpty && !track && state ? <p data-finder-none>{t(`We do not have a course for ${state.name} yet.`, `Nous n'avons pas encore de cours pour l'État : ${state.name}.`)} <a href={`/us/states/${state.slug}`}>{t(`See the ${state.name} exam guide`, `Voir le guide d'examen : ${state.name}`)}</a> {t("for what the state requires.", "pour connaître les exigences de l'État.")}</p>
         : practiceOnly ? <div>
@@ -163,6 +171,9 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       </a>}
       {isUS && state?.code === "AK" && track === "wastewater-treatment" &&
         <a className="workspace-text-link" href={alaskaPondHref}>{t("Free guide for the separate WWSP exam", "Guide gratuit pour l’examen distinct WWSP")}</a>}
+      {edition && <a className="workspace-text-link" href={wastewaterPassHref(edition.stream, edition.code)}>
+        {t("View the full study pass", "Voir le parcours d’étude complet")}
+      </a>}
       {freeGuide && <a className="workspace-primary" href={`/us/courses?state=NY&stream=${track}`}>
         {t("Open the free grade guide", "Voir le guide gratuit par niveau")} <ArrowRight size={17} />
       </a>}

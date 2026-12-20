@@ -12,11 +12,11 @@ const primer = {
 };
 const reporting = {
   title: "US EPA · NPDES Permit Writers’ Manual, Chapter 8",
-  url: "https://www.epa.gov/npdes/npdes-permit-writers-manual",
+  url: "https://www.epa.gov/sites/default/files/2015-09/documents/pwm_chapt_08.pdf",
 };
 const energyControl = {
-  title: "OSHA · Control of Hazardous Energy",
-  url: "https://www.osha.gov/control-hazardous-energy",
+  title: "OSHA · Control of Hazardous Energy, 29 CFR 1910.147",
+  url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
 };
 
 export const treatmentOperations: Module[] = [
@@ -48,8 +48,17 @@ export const treatmentOperations: Module[] = [
       formulas: [
         { name: "Nominal detention", formula: "Time = working volume ÷ flow", note: "Gallons divided by gpm gives minutes." },
         { name: "Surface overflow rate", formula: "Flow in gal/day ÷ surface area in ft²", note: "Use the flow basis specified for the unit." },
-        { name: "Water horsepower", formula: "gpm × head in feet ÷ 3,960", note: "Divide by pump efficiency as a decimal for shaft horsepower." },
+        { name: "Water horsepower", formula: "gpm × head in feet ÷ 3,960", note: "Use the total head added to water. Divide water horsepower by pump efficiency as a decimal for shaft horsepower." },
       ],
+      table: {
+        title: "Power through a pumping system",
+        columns: ["Power", "Where measured", "How to find it for water"],
+        rows: [
+          ["Hydraulic", "In the liquid", "Flow in gpm × total head in ft ÷ 3,960 gives hp"],
+          ["Shaft", "At the pump coupling", "Hydraulic hp ÷ pump efficiency as a decimal"],
+          ["Electrical", "At the motor input", "Shaft hp × 0.746 ÷ motor efficiency as a decimal gives kW, assuming direct drive"],
+        ],
+      },
       workedExample: "A tank receives 840 gpm and releases 600 gpm for 45 minutes. It starts with 15,000 gallons of spare capacity. Will the flow fit? Step 1: The net inflow is 840 − 600 = 240 gpm. Step 2: Storage rises by 240 × 45 = 10,800 gallons. Step 3: Subtract 10,800 from 15,000. The tank has 4,200 gallons of spare capacity remaining.",
       mistakes: ["Counting an offline basin in available storage.", "Using a pump nameplate rating as the measured flow.", "Mixing feet of depth with square feet of surface."],
       takeaway: "Choose the boundary and time interval first. Then check that the units of the answer match the question.",
@@ -72,10 +81,10 @@ export const treatmentOperations: Module[] = [
       ["A rectangular basin is 65 ft long and 20 ft wide. Its walls are 12 ft high and the water is 9 ft deep. Using 7.48 gal/ft³, what volume is in use to the nearest gallon?", "87516 gal", "116688 gal", "11700 gal", "29172 gal", "Use the liquid depth. The volume is 65 × 20 × 9 = 11,700 ft³, or 87,516 gallons.", "m", "65*20*9*7.48"],
       ["Operators compare two basins with the same volume and inlet flow. Which feature is most likely to promote even use of the available volume?", "Baffles that direct water across the basin", "An inlet discharging toward a nearby outlet", "An outlet beside a single inlet port", "An isolated corner outside the main flow path", "Baffles can distribute flow and reduce shortcuts. Equal volume and flow yield the same theoretical detention time but can conceal different travel paths.", "m"],
       ["A line returns 340 gpm from a downstream unit to a basin receiving 1260 gpm of fresh influent. What is the total water entering that basin to the nearest gpm?", "1600 gpm", "920 gpm", "1260 gpm", "340 gpm", "Both streams cross the basin inlet. Add 1,260 and 340 gpm to obtain 1,600 gpm.", "m", "1260+340"],
-      ["In a fixed piping system, why does the head required to move water generally rise as flow increases?", "Friction losses increase with velocity.", "The liquid density increases with velocity.", "The static elevation difference grows.", "A larger flow reduces the pipe length.", "Faster flow generally increases friction in pipes and fittings. The elevation difference may stay fixed.", "e"],
-      ["A pump moves 880 gpm against 54 ft of head at 75% pump efficiency. Use water horsepower = gpm × ft ÷ 3960. What shaft input is required to the nearest horsepower?", "16 hp", "12 hp", "9 hp", "21 hp", "Hydraulic output is 880 × 54 ÷ 3,960 = 12 hp. Divide by 0.75 to find 16 hp at the shaft.", "h", "880*54/3960/0.75"],
+      ["In a fixed piping system, why does the head required to move water generally rise as flow increases?", "Friction losses increase with velocity.", "The liquid density increases with velocity.", "The static elevation difference grows.", "The available pump head increases with flow.", "Faster flow generally increases friction in pipes and fittings. The elevation difference may stay fixed.", "e"],
+      ["A pump moves 660 gpm of water against 72 ft of total head at 75% pump efficiency. Use water horsepower = gpm × ft ÷ 3960. What shaft input is required to the nearest horsepower?", "16 hp", "12 hp", "9 hp", "21 hp", "The liquid receives 660 × 72 ÷ 3,960 = 12 hp. Only 75% of the shaft power reaches the water, so the shaft must supply 12 ÷ 0.75 = 16 hp.", "h", "660*72/3960/0.75"],
       ["The discharge water level rises while the suction level stays fixed. What happens to a fixed-speed centrifugal pump on a normally descending head curve if the piping stays unchanged?", "Its operating point shifts toward less flow.", "Its operating point shifts toward more flow.", "Its available head curve shifts upward.", "Its impeller speed rises with static lift.", "The system requires more head at each flow. The new intersection lies farther left on the same pump curve.", "m"],
-    ["An orifice meter displays a flow rate that drifts upward while an independent volume check stays steady. What trend should the operator first compare with the instrument history?", "The measured pressure difference across the orifice", "The rated horsepower of the nearest mixer", "The diameter of the downstream settling tank", "The nominal depth of the receiving channel", "An orifice meter infers flow from differential pressure. A drifting input can make the displayed flow rise without a matching volume change.", "m"],
+    ["An orifice meter displays a flow rate that drifts upward while an independent volume check stays steady. What trend should the operator first compare with the instrument history?", "The measured pressure difference across the orifice", "The absolute pressure upstream of the meter", "The daily maximum level at the discharge point", "The pressure at the pump outlet alone", "An orifice meter infers flow from differential pressure. A drifting input can make the displayed flow rise without a matching volume change.", "m"],
       ["An inlet meter shows the same daily volume on two days. The second day had a much higher peak. What record would best reveal brief periods of high hydraulic loading?", "A time series of short-interval flow rates", "One totalizer reading at each midnight", "An inventory of installed basin volumes", "The daily average for the preceding month", "A short-interval trace preserves peaks that a midnight-to-midnight total can hide.", "m"],
       ["A design review calls for a nominal 2.5 hours of storage at 800 gpm. Using 60 minutes per hour and 7.48 gal/ft³, what working volume in cubic feet is needed to the nearest whole cubic foot?", "16043 ft³", "120000 ft³", "267 ft³", "897600 ft³", "The required volume is 2.5 × 60 × 800 = 120,000 gallons. Divide by 7.48 gallons per cubic foot to get approximately 16,043 ft³.", "h", "2.5*60*800/7.48"],
       ["Which measurement would distinguish increased static lift from increased pipe friction between two open reservoirs?", "The change in elevation between free surfaces", "The change in the totalizer reading", "The change in motor run hours", "The change in the discharge pipe temperature", "The free surface elevation difference gives the static lift independently of the flowing friction loss.", "m"],
@@ -93,7 +102,10 @@ export const treatmentOperations: Module[] = [
       ["Pressure rises by 18 psi across a station. Assume water, negligible changes in elevation and velocity, and 2.31 ft of water per psi. How much head does this represent to the nearest tenth of a foot?", "41.6 ft", "7.8 ft", "18.0 ft", "83.2 ft", "Multiply the pressure difference by the head per psi. The result is 41.58 ft, rounded to 41.6 ft.", "m", "18*2.31"],
       ["A lift pump alternates between two measured flow rates during a shift. What calculation gives the most defensible estimate of its delivered volume?", "Sum each rate multiplied by its own run time.", "Multiply the higher rate by the full shift length.", "Multiply the average of the rates by the idle time.", "Divide the sum of the rates by the run time.", "Each operating interval contributes its own volume. Adding the products accounts for unequal durations and excludes idle time.", "m"],
     ],
-    sources: [pumping, primer],
+    sources: [
+      pumping, primer,
+      { title: "Pennsylvania DEP · Basics of Pumps and Hydraulics, Unit 4", url: "https://files.dep.state.pa.us/water/bsdw/operatorcertification/TrainingModules/WW-9%20Pumps%20and%20Hydraulics_WB_Final.pdf" },
+    ],
   },
   {
     lesson: {
@@ -125,6 +137,16 @@ export const treatmentOperations: Module[] = [
         { name: "Relative percent difference", formula: "Absolute difference ÷ pair mean × 100", note: "For a positive mean where the quality plan permits this comparison." },
         { name: "Reference recovery", formula: "Measured value ÷ assigned value × 100%", note: "For a reference of known nonzero concentration." },
       ],
+      table: {
+        title: "Which result needs review?",
+        columns: ["Evidence", "Possible issue", "Look for"],
+        rows: [
+          ["Duplicates disagree", "Poor precision or a nonuniform sample", "Pair identifiers, sample condition and quality criteria"],
+          ["Duplicates agree but an independent check reads high", "Positive bias", "Calibration and reference records"],
+          ["Target appears in a field blank", "Contamination", "Handling, transport and other blanks"],
+          ["Sampler outage during peak flow", "Incomplete time coverage", "Missing interval and flow volume"],
+        ],
+      },
       workedExample: "A duplicate pair reads 38 and 42 mg/L. The exercise allows a relative percent difference up to 12%. Does this pair meet the check? Step 1: The mean is (38 + 42) ÷ 2 = 40 mg/L. Step 2: The absolute difference is 4 mg/L. Step 3: The relative difference is 4 ÷ 40 × 100 = 10%. The pair meets this precision check. Accuracy still requires separate evidence.",
       mistakes: ["Replacing a qualified result with zero by default.", "Comparing a result in µg/L with a limit in mg/L without converting.", "Treating a close duplicate pair as proof of accuracy."],
       takeaway: "Verify the sample, the comparison basis and the controls before using a result to make a decision.",
@@ -143,10 +165,10 @@ export const treatmentOperations: Module[] = [
       ["A supervisor wants evidence of the conditions during a brief visible pulse at the outfall. Which existing record most directly describes that moment?", "A grab result from the pulse at that point", "A full-day composite from that point", "A weekly mean from the inlet channel", "A composite from the previous day", "The grab coincides with the event in time and location. A long composite could dilute its signal.", "e"],
       ["A flow-proportional composite gives greater weight to one of two equal-length periods. Which observation best explains why?", "More wastewater passed in that period.", "The sample label was printed later.", "The measured concentration was lower.", "The laboratory processed that portion first.", "The represented water volume sets the weighting. The measured concentration is an outcome of sampling.", "e"],
       ["One interval passes 12000 gal at 10 mg/L and another passes 36000 gal at 18 mg/L. What is the volume-weighted mean to the nearest mg/L?", "16 mg/L", "14 mg/L", "12 mg/L", "28 mg/L", "Multiply each concentration by the volume it represents. Divide the combined products by 48,000 gallons to get 16 mg/L.", "h", "(12000*10+36000*18)/(12000+36000)"],
-      ["A laboratory result carries the right date but a different sample identifier from the field log. What is the first issue to resolve?", "Which sample the result belongs to", "How many decimals the form accepts", "Whether the month had high flows", "Which graph scale best fits the result", "A date may cover many samples. Resolve identity through the custody record before assigning the result to a stream.", "e"],
+      ["A laboratory result carries the right date but a different sample identifier from the field log. What is the first issue to resolve?", "Which sample the result belongs to", "Whether to include the value in the monthly mean", "Which reporting limit applies to this result", "Whether the result exceeds an outfall limit", "A date may cover many samples. Resolve identity through the custody record before assigning the result to a stream.", "e"],
       ["An independent reference assigned 50 mg/L repeatedly reads near 56 mg/L. Duplicate pairs agree closely. What do these results suggest?", "Good repeatability with a possible high bias", "Poor repeatability with a possible low bias", "Good accuracy with random scatter", "Poor precision without a directional error", "Agreement between repeats supports precision. Consistent readings above an independent reference suggest positive bias.", "m"],
       ["A check standard has an assigned concentration of 80 mg/L. Its measured value is 76 mg/L. What is percent recovery to the nearest whole percent?", "95%", "5%", "105%", "76%", "Divide the measured value by the assigned value and multiply by 100. The missing fraction of 5% is the shortfall.", "m", "76/80*100"],
-      ["A field blank contains a measurable amount of the target constituent. What concern should the quality review address?", "Contamination during handling or transport", "A sudden increase in daily discharge volume", "A consistent decrease in influent loading", "An incorrect choice of averaging period", "The blank should carry no meaningful target signal. Review the handling chain and related controls for possible contamination.", "m"],
+      ["A field blank contains a measurable amount of the target constituent. What concern should the quality review address?", "Contamination during handling or transport", "Inconsistent sample volumes in a composite", "Unrepresentative timing of an outfall grab", "Poor agreement between duplicate effluent results", "The blank should carry no meaningful target signal. Review the handling chain and related controls for possible contamination.", "m"],
       ["A laboratory reports less than 0.08 mg/L. Which transcription best preserves the finding while reporting instructions are checked?", "Record the result as <0.08 mg/L.", "Record exactly 0.08 mg/L.", "Record an estimated 0.04 mg/L.", "Record a measured zero mg/L.", "The reported threshold does not establish an exact concentration. Retain the qualifier for the applicable reporting rule.", "m"],
       ["Two duplicates are 27 and 33 mg/L. Using absolute difference divided by the pair mean times 100, what is the relative percent difference to the nearest percent?", "20%", "10%", "18%", "22%", "The pair mean is 30 mg/L and the difference is 6 mg/L. Dividing by one member of the pair would give a different percentage.", "m", "(33-27)/((27+33)/2)*100"],
       ["An automatic sampler ran for a full day but its event log shows a four-hour gap during peak discharge. What question matters most before using the composite?", "Does the collected sample represent the required period?", "Should the missing hours be counted as zero flow?", "Can a later grab stand in for the peak interval?", "Can the peak concentration be inferred from flow alone?", "The missing period may account for a large fraction of the water discharged. Apply the sampling plan’s criteria for incomplete coverage.", "h"],
@@ -189,6 +211,7 @@ export const treatmentOperations: Module[] = [
         "A filter can collect material while the water leaving it stays clear. As deposits accumulate, water meets more resistance. At a comparable flow, an increasing loss of head across the bed can signal this buildup. Compare the individual filter trends as well as the combined effluent. One poorly performing unit can be hard to spot after its effluent mixes with several clear streams.",
         "Carry that observation forward to disinfection. Suspended particles may shield material from ultraviolet light. Dissolved substances can also absorb light, so a low turbidity reading gives an incomplete picture of UV transmission. An intensity sensor measures light at its location. Its reading can change with lamp output, sleeve condition, water quality or the condition of the sensor itself.",
         "For any contact process, ask how much water passes through the active volume and how long it stays. A high flow shortens the theoretical travel time. Uneven channel distribution can leave part of the flow with even less exposure. Use the approved performance records and site criteria to evaluate operation. A classroom volume calculation gives a screening estimate.",
+        "Where a plant uses chlorine, the total residual includes both the free and combined fractions. A permit may specify a sample after dechlorination, the step that reduces residual chlorine to protect aquatic life. Check the required sampling point as closely as the name of the parameter.",
         "At the discharge point, separate concentration from mass. A low concentration at high flow can release a larger mass per day than a high concentration at low flow. Use values that represent the same outfall and time period. Read the parameter name and unit on the reporting form before choosing a conversion or comparing a result with a limit.",
       ],
       topics: [
@@ -200,6 +223,16 @@ export const treatmentOperations: Module[] = [
         { name: "Mass rate", formula: "lb/day = flow in MGD × concentration in mg/L × 8.34" },
         { name: "Transmittance", formula: "Transmitted light ÷ incident light × 100%" },
       ],
+      table: {
+        title: "What do the readings establish?",
+        columns: ["Reading", "What it measures", "What it can miss"],
+        rows: [
+          ["Turbidity", "Scattering by particles", "Dissolved compounds that absorb UV light"],
+          ["UV transmittance", "Fraction of incident light passing through the sample", "Actual lamp output in the channel"],
+          ["UV intensity", "Light detected at one sensor", "Exposure elsewhere in the channel"],
+          ["Nominal contact time", "Active volume divided by flow", "Short paths through the tank"],
+        ],
+      },
       workedExample: "Four 150 ft² filters share 1,800 gpm equally. One filter goes offline and flow is unchanged. What is the new rate per square foot? Step 1: The original rate was 1,800 ÷ (4 × 150) = 3 gpm/ft². Step 2: Three filters provide 450 ft². Step 3: The new rate is 1,800 ÷ 450 = 4 gpm/ft². Compare that rate with the site’s operating criteria.",
       mistakes: ["Using the installed filter area when one unit is offline.", "Treating NTU and mg/L as interchangeable.", "Comparing a concentration to a mass limit."],
       takeaway: "Follow the water through each barrier. Identify the measurement, its location and its units before judging performance.",
@@ -223,7 +256,7 @@ export const treatmentOperations: Module[] = [
       ["Which result directly quantifies the mass of suspended solids per volume of effluent?", "Total suspended solids in mg/L", "A turbidity result in NTU", "A transmittance result in percent", "A discharged solids load in lb/day", "The mass per liter is a concentration. Optical measurements reflect how particles or dissolved substances interact with light.", "e"],
       ["An outfall carries 1.8 MGD at a representative suspended solids concentration of 14 mg/L. Use lb/day = MGD × mg/L × 8.34. What is the daily load to the nearest pound?", "210 lb/day", "25 lb/day", "117 lb/day", "1072 lb/day", "The calculation is 1.8 × 14 × 8.34 = 210.168 lb/day. Report 210 lb/day at the requested precision.", "m", "1.8*14*8.34"],
       ["A UV intensity reading declines at one sensor while adjacent sensors, measured transmittance and recorded lamp power stay steady. Which explanation deserves attention first?", "A local sensor or optical path problem", "A uniform decrease in water transmittance", "A plantwide increase in electrical power", "A common drop in output across the banks", "A change confined to one location points toward a local issue. The other readings provide independent context for the investigation.", "h"],
-      ["Why can suspended particles interfere with a UV barrier even when electrical input stays steady?", "Particles can block the light path.", "Particles increase the distance between lamp banks.", "Particles extend the contact channel.", "Particles increase the rated power of a lamp.", "Shielding reduces the light reaching material behind or inside particles even with stable power to the lamps.", "e"],
+      ["Why can suspended particles interfere with a UV barrier even when electrical input stays steady?", "Particles can block the light path.", "Particles raise the transmittance of the water.", "Particles increase contact time at the same flow.", "Particles consume the residual UV in the outfall.", "Shielding reduces the light reaching material behind or inside particles even with stable power to the lamps.", "e"],
       ["A channel has 36000 gallons of active volume. Flow rises from 1200 to 1800 gpm. Assuming uniform flow, by how many minutes does nominal contact time decrease? Round to the nearest minute.", "10 min", "20 min", "30 min", "50 min", "The first estimate is 36,000 ÷ 1,200 = 30 minutes. The second is 20 minutes. The decrease is 10 minutes.", "h", "36000/1200-36000/1800"],
       ["A report calls for total residual chlorine. The worksheet lists a free chlorine value and a separately measured total value. Which entry belongs in the report?", "The total result for the required sample", "The sum of the free and total results", "The difference between total and free results", "The free result adjusted for the flow rate", "The total measurement includes the free fraction. Adding the two would count that fraction twice.", "m"],
       ["A record says the final discharge contained 0.42 mg/L of a constituent. The form requires µg/L. Use 1 mg = 1000 µg. What is the value to the nearest whole µg/L?", "420 µg/L", "42 µg/L", "4 µg/L", "4200 µg/L", "There are 1,000 micrograms in a milligram. Multiply 0.42 by 1,000 to get 420 µg/L.", "m", "0.42*1000"],
@@ -234,7 +267,7 @@ export const treatmentOperations: Module[] = [
     mock: [
       ["The permit lists both mg/L and lb/day for the same parameter. What additional measurement is needed to derive mass rate from a representative concentration?", "Discharge flow for the corresponding period", "Depth of water above the sample intake", "Laboratory receiving temperature", "Elapsed time since the previous calibration", "Flow converts mass per volume into mass per time. Use flow from the same discharge and interval.", "e"],
       ["A filter passes 720 gpm over 180 ft². Flow increases to 900 gpm with area unchanged. By what percent does hydraulic loading increase? Round to the nearest percent.", "25%", "20%", "80%", "125%", "The loading changes from 4 to 5 gpm/ft². Divide the increase of 1 by the original 4 and multiply by 100.", "h", "((900/180)-(720/180))/(720/180)*100"],
-      ["A dashboard lists UV lamp operating hours, power input and measured intensity. Which field most directly reflects the light detected at the sensor?", "Measured intensity", "Cumulative operating hours", "Electrical power input", "Rated lamp life", "A sensor measures incident light at its location. Power and aging data help explain changes in that reading.", "e"],
+      ["A UV channel is receiving twice its usual flow through the same active volume. Sensor intensity and UV transmittance are steady. Why should the operator review the exposure record?", "The nominal time in the channel has halved.", "The nominal time in the channel has doubled.", "The unchanged sensor reading proves equal exposure.", "The water now transmits half as much light.", "Divide active volume by flow to estimate travel time. Doubling flow halves that time. A steady reading at one sensor cannot establish the exposure of every part of the flow.", "m"],
       ["Which evidence best supports comparing two ultraviolet transmittance results taken with different instruments?", "The same wavelength, path length and valid quality checks", "Identical measurement times but different path lengths", "Similar sample color and different wavelengths", "The same electrical supply and instrument age", "Both wavelength and light path influence the fraction transmitted. Quality checks establish whether the readings are usable.", "m"],
       ["At one outfall the total load is 125.1 lb/day and the corresponding discharge is 2.5 MGD. Use lb/day = MGD × mg/L × 8.34. Find the concentration to the nearest tenth of a mg/L.", "6.0 mg/L", "15.0 mg/L", "50.0 mg/L", "37.5 mg/L", "Divide the mass rate by the product of flow and the conversion factor. The concentration is 125.1 ÷ (2.5 × 8.34) = 6.0 mg/L.", "m", "125.1/(2.5*8.34)"],
       ["A permit sample point is downstream of a final treatment step. A process sample upstream meets a numeric target. What can the operator conclude?", "The process sample describes conditions before the final step.", "The final outfall necessarily met the permit target.", "Both locations have identical residual concentrations.", "The upstream result can replace a missing outfall sample.", "Conditions can change between points. The upstream sample supports process review while the permit defines the compliance location.", "m"],
@@ -275,6 +308,16 @@ export const treatmentOperations: Module[] = [
         { name: "Electrical energy", formula: "kWh = average input kW × hours" },
         { name: "Efficiency", formula: "Useful output power ÷ input power × 100%", note: "Use the same power units for both values." },
       ],
+      table: {
+        title: "Two instruments on the same 4–20 mA scale",
+        columns: ["Linear output", "Level range of 0–12 ft", "Pressure range of 20–80 psi"],
+        rows: [
+          ["4 mA · 0% of span", "0 ft", "20 psi"],
+          ["8 mA · 25% of span", "3 ft", "35 psi"],
+          ["12 mA · 50% of span", "6 ft", "50 psi"],
+          ["20 mA · 100% of span", "12 ft", "80 psi"],
+        ],
+      },
       workedExample: "A linear 4–20 mA transmitter represents 10–90 psi. What pressure corresponds to 14 mA? Step 1: The input fraction is (14 − 4) ÷ 16 = 0.625. Step 2: The pressure span is 90 − 10 = 80 psi. Multiply by 0.625 to get 50 psi above the baseline. Step 3: Add 10 psi to obtain a displayed pressure of 60 psi.",
       mistakes: ["Treating a start request as proof of flow.", "Dividing the current by 20 instead of accounting for the live zero.", "Comparing energy totals without checking the volume pumped."],
       takeaway: "Cross-check the command, feedback and physical result. Record the operating conditions that give each measurement meaning.",
@@ -300,10 +343,10 @@ export const treatmentOperations: Module[] = [
       ["What is the main purpose of a separate start level and stop level in a level-controlled pumping cycle?", "Reduce repeated starts near a single threshold", "Maintain the precise same level during each cycle", "Measure the pressure at the pump discharge", "Eliminate the effect of changing inflow", "The difference between thresholds lets the level move through a useful band before the next change in state.", "e"],
       ["A duty pump has accumulated 1640 hours toward a 2000-hour service interval. At 12 operating hours per day, how many days remain to the nearest whole day?", "30 days", "15 days", "137 days", "167 days", "The remaining interval is 2,000 − 1,640 = 360 hours. At 12 hours per day this lasts 30 days.", "m", "(2000-1640)/12"],
       ["A motor run indicator is active but a branch flow meter reads zero. What evidence best distinguishes a failed flow signal from loss of delivery when this pump is the sole source to a tank with no outlet flow?", "A measured rise in receiving tank volume", "A controller record of the pump start command", "A second display repeating the same meter signal", "A log of the motor’s cumulative run hours", "Rising storage with no other source or outlet indicates water arrived at the tank. A second readout of the same signal adds no independent evidence.", "m"],
-      ["Two pumps move the same volume. One operates against a much higher discharge head. Why is comparing kWh per million gallons insufficient to rank pump efficiency?", "The useful work per gallon differs between the duties.", "The same volume means the useful work is identical.", "Energy use decreases whenever discharge head rises.", "A head measurement directly replaces electrical power.", "Useful hydraulic work depends on both water volume and head. Account for the different duties before judging efficiency.", "h"],
+      ["Two pumping systems move the same volume of water. One supplies much more total dynamic head. Why is electrical energy per million gallons insufficient to rank their overall efficiencies?", "The useful work per gallon differs between the duties.", "The same volume means the useful work is identical.", "Electrical energy always decreases as head rises.", "A head measurement directly replaces electrical power.", "Useful work depends on both the volume lifted and the total head added. Compare hydraulic output with electrical input for each duty. Discharge pressure alone omits the suction conditions.", "h"],
       ["An electric motor draws 30 kW and delivers 27 kW at its shaft. What is its efficiency to the nearest percent?", "90%", "10%", "111%", "81%", "Divide the shaft output of 27 kW by 30 kW of electrical input. The resulting 0.90 equals 90%.", "m", "27/30*100"],
       ["A maintenance planner has one team available. Which failure consequence most strongly raises the priority of an asset?", "A fault would disable the sole available discharge path.", "A spare of equal capacity is ready on the same line.", "A duplicate unit can carry the full current load.", "A backup path has recently passed its capacity check.", "Loss of a critical function with no available backup has a greater immediate consequence than a failure covered by tested redundancy.", "m"],
-      ["A local reading tracks normal changes while the remote value stays fixed. The remote display shows an old time and a bad data flag. Which investigation best fits the evidence?", "Review the signal transmission and update history.", "Review the installed maximum motor horsepower.", "Review the plant’s seasonal flow forecast.", "Review the pressure rating of the discharge pipe.", "The timestamp and data flag point to a problem delivering current information. A field process change alone would not explain the stale update.", "m"],
+      ["A local reading tracks normal changes while the remote value stays fixed. The remote display shows an old time and a bad data flag. Which investigation best fits the evidence?", "Review the signal transmission and update history.", "Review the current motor speed setpoint.", "Review the transmitter’s upper range setting.", "Review the seasonal change in operating load.", "The timestamp and data flag point to a problem delivering current information. A field process change alone would not explain the stale update.", "m"],
       ["What information makes a reported bearing temperature rise most useful to a mechanic?", "Equipment tag, trend, speed and recent load", "Asset class, building name and purchase date", "Work order number and general equipment type", "Shift average for the entire equipment room", "Trend and operating conditions help distinguish a change in load from a change in the bearing’s behavior.", "m"],
     ],
     mock: [
@@ -316,7 +359,7 @@ export const treatmentOperations: Module[] = [
       ["An operator acknowledges a high-level alarm. Which conclusion follows from the acknowledgment itself?", "The system recorded that the alarm was recognized.", "The level fell below the reset threshold.", "The sensor passed its accuracy check.", "The underlying process problem was corrected.", "Acknowledgment records recognition of the alarm. The process reading and alarm state show whether the condition cleared.", "m"],
       ["A motor is available for 168 scheduled hours in a week except for two separate outages of 7 and 5 hours. What percentage of scheduled hours was it available? Round to one decimal place.", "92.9%", "7.1%", "95.8%", "97.0%", "The two outages total 12 hours. Availability is (168 − 12) ÷ 168 × 100 = 92.9% to one decimal place.", "h", "(168-7-5)/168*100"],
       ["A speed trend and a vibration trend appear out of sequence. The two recording systems use different time zones. What should the analyst do before inferring a cause?", "Align the records to a common time reference.", "Shift one curve until the two peaks match.", "Treat the larger peak as the earlier event.", "Compare the daily averages instead of the event.", "A common clock allows the order of changes to be assessed. Forcing peaks to coincide would impose the conclusion in advance.", "m"],
-      ["After an overhaul, pump flow is higher but so is motor power. What additional comparison would best establish whether useful output per input improved?", "Hydraulic power from flow and head divided by measured input", "The ratio of rated motor power to current run hours", "Discharge pressure divided by cumulative motor starts", "A comparison of the two nameplate speed ratings", "Calculate useful hydraulic output at each observed head and flow. Compare that output with corresponding electrical input using consistent units.", "h"],
+      ["After an overhaul, pump flow is higher but so is motor power. What additional comparison would best establish whether useful output per input improved?", "Hydraulic power from flow and head divided by measured input", "Delivered flow divided by input power without head", "Motor input power divided by its nameplate rating", "Discharge gauge pressure divided by flow rate", "Calculate useful hydraulic output at each observed head and flow. Compare that output with corresponding electrical input using consistent units.", "h"],
     ],
     sources: [pumping, energyControl],
   },
@@ -339,7 +382,7 @@ export const treatmentOperations: Module[] = [
         "Read a permit table across a single row. Identify the outfall, parameter, units, sampling frequency, sample type, averaging period and applicable dates. Different rows can use the same constituent name while imposing different conditions. A monthly average and a daily maximum answer separate questions. Check both when the permit calls for both.",
         "Keep the evidence that supports each reported value. A reviewer may need the original instrument record, a laboratory report with qualifiers, a calculation and the reason for any correction. Preserve the original entry and document who made the correction, when and why. Refer missing or questionable information to the responsible reviewer under the applicable reporting instructions.",
         "A good handoff starts with a timestamp and a physical observation. Include the equipment or sample point, how conditions changed, what has already been communicated, the current status and who accepted the next task. A suspected cause belongs in a separate statement with the evidence supporting it. Distinguish an acknowledged alarm from a resolved condition.",
-        "Some responsibilities require specific authorization. A screen that shows a stopped motor gives no assurance that hazardous energy has been controlled. A space that looks familiar may still have restricted entry conditions. Recognize the boundary of your assignment and refer uncertain conditions to the designated person under the site safety program. Production demands do not change that boundary.",
+        "Some responsibilities require specific authorization. A screen that shows a stopped motor gives no assurance that hazardous energy has been controlled. A stop command can leave a drive energized, a spring compressed or a line under pressure. The equipment and work determine which isolation and verification procedures apply. A space that looks familiar may still have restricted entry conditions. A routine permit entry program and the rules for construction work can differ. Check the applicable state or federal requirements and employer program. Recognize the boundary of your assignment and refer uncertain conditions to the designated person under the site safety program. Production demands do not change that boundary.",
       ],
       topics: [
         { heading: "Review the reporting period", points: ["Check the permit version and effective dates that cover the event.", "Use the specified statistic and preserve unrounded source values through the calculation."] },
@@ -349,6 +392,15 @@ export const treatmentOperations: Module[] = [
         { name: "Arithmetic average", formula: "Sum of valid results ÷ number of valid results", note: "Use when the governing instructions specify this statistic." },
         { name: "Coverage", formula: "Documented qualifying events ÷ required events × 100%", note: "A coverage percentage does not determine the regulatory response to missing data." },
       ],
+      table: {
+        title: "Separate observations from conclusions",
+        columns: ["Shift note", "What is established", "What still needs confirmation"],
+        rows: [
+          ["Alarm acknowledged at 07:10", "Someone received the alert", "Whether the condition has cleared"],
+          ["One sample reported below 0.05 mg/L", "Result is below the stated threshold", "How the permit treats this qualifier in an average"],
+          ["Motor status reads stopped", "The display reports a stop", "Control of all hazardous energy under the site program"],
+        ],
+      },
       workedExample: "For a training report, four daily values are 6, 8, 9 and 13 mg/L. Compare the arithmetic mean with 10 mg/L and the highest value with 12 mg/L. Step 1: The mean is (6 + 8 + 9 + 13) ÷ 4 = 9 mg/L. Step 2: The highest result is 13 mg/L. Step 3: The mean is below its target and the highest value exceeds its separate target. Flag the high result for review.",
       mistakes: ["Using a monthly mean to dismiss a high daily value.", "Filling a missing observation with an assumed reading.", "Closing an item before documenting its disposition."],
       takeaway: "Record facts, keep the original evidence and make responsibility for the next decision explicit.",

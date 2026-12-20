@@ -8,14 +8,43 @@
 .ww-directory p { max-width: 68ch; margin-block: 14px; }
 .ww-directory label { display: grid; gap: 8px; font-weight: 650; max-width: 32rem; }
 .ww-directory input { min-width: 0; border: 1px solid #829dba; border-radius: 9px; font-weight: 400; min-height: 44px; padding: 10px 14px; }
-.ww-editions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 14px; }
-.ww-editions a { display: grid; color: #135cbf; background: #f6faff; border: 1px solid #ccdff4; border-radius: 14px; padding: 20px; gap: 8px; }
-.ww-editions strong { color: #0e243b; font-size: 1.3rem; }
-.ww-directory small, .ww-editions span { color: #325277; font-weight: 650; font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; }
-.ww-editions a:is(:hover,:focus-visible) { border-color: #135cbf; background: #edf6ff; }
-.ww-review-links { background: #0b2846; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 12px max(5%, calc((100% - 1100px)/2)); }
+.ww-directory .ww-editions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 14px; }
+.ww-directory .ww-editions a { display: grid; color: #135cbf; background: #f6faff; border: 1px solid #ccdff4; border-radius: 14px; padding: 20px; gap: 8px; }
+.ww-directory .ww-editions strong { color: #0e243b; font-size: 1.3rem; }
+.ww-directory small, .ww-directory .ww-editions span { color: #325277; font-weight: 650; font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; }
+.ww-directory .ww-editions a:is(:hover,:focus-visible) { border-color: #135cbf; background: #edf6ff; }
+.ww-review-links {
+  background: #0b2846; color: #d3e5fc; display: flex; gap: 4px 14px; align-items: center;
+  flex-wrap: wrap; justify-content: space-between; padding: 4px max(5%, calc((100% - 1100px)/2));
+}
 .ww-review-links a { color: white; font-weight: 650; }
 .ww-benchmark { padding: 16px 20px; border-left: 4px solid #135cbf; background: #edf6ff; margin: 0 0 18px; border-radius: 6px; }
 .ww-benchmark summary, .ww-benchmark h3 { font-weight: 700; margin-top: 12px; }
 .ww-benchmark summary { cursor: pointer; }
 .ww-benchmark a { display: block; color: #135397; text-decoration: underline; margin-top: 6px; }
+.ww-directory .ww-back { width: fit-content; margin-bottom: 22px; }
+.ww-directory small { display: block; }
+.ww-review-links a, .ww-directory .ww-back, .ww-actions a, .ww-directory button {
+  min-height: 44px; display: inline-flex; align-items: center; font-weight: 650;
+}
+.ww-directory button, .ww-directory .ww-back, .ww-actions a, .ww-directory p a { color: var(--echelon-blue, #1757b8); }
+.ww-directory button { cursor: pointer; }
+.ww-directory p a, .ww-directory .ww-back:hover, .ww-review-links a:hover, .ww-actions :hover { text-decoration: underline; }
+.ww-access { max-width: 660px; border: 1px solid var(--echelon-line, #d9e3ef); background: white; padding: clamp(20px, 4vw, 44px); border-radius: 14px; }
+.ww-actions { display: flex; gap: 8px 24px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.ww-actions > :first-child { border-radius: 10px; padding: 10px 20px; color: white; background: var(--echelon-blue, #1757b8); }
+.ww-directory :is(input, a, button):focus-visible, .ww-review-links a:focus-visible {
+  outline: 3px solid #437dce; outline-offset: 3px;
+}
+.ww-review-links a:focus-visible { outline-color: white; }
+.ww-benchmark p { margin-top: 6px; }
+.ww-intro { margin-bottom: 12px; color: #112943; }
+.ww-intro button {
+  color: var(--echelon-blue, #1757b8); font-weight: 650; text-decoration: underline;
+  text-underline-offset: 3px; min-height: 44px; cursor: pointer;
+}
+.ww-intro button:focus-visible { outline: 3px solid #437dce; outline-offset: 3px; }
+@media (max-width: 425px) {
+  .ww-review-links { font-size: .9rem; gap: 4px 10px; padding-inline: 3%; }
+  .ww-directory { margin-block: 24px; }
+}

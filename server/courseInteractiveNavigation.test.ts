@@ -22,6 +22,12 @@ describe("course-specific interactive navigation", () => {
 
   it("links supported active registry quizzes to their canonical course-specific routes", () => {
     for (const course of getAllCourses().filter((item) => item.isActive)) {
+      if (["us-ww-treatment", "us-ww-collection"].includes(course.courseKey)) {
+        expect(app).toContain(`<Route path={"${course.quizPath}"} component={WastewaterCourse} />`);
+        expect(classifyAppRoute(course.quizPath + "?tab=games").kind).toBe("private");
+        expect(getCourseInteractiveHref(course.courseKey, "")).toBeUndefined();
+        continue;
+      }
       if (statePracticeBank(course.courseKey)) {
         expect(course.quizPath).toBe(`/us/practice/${course.courseKey}`);
         expect(app).toContain('<Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>');

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { classifyAppRoute } from "../shared/appRoutes";
-import { wastewaterPaths, wastewaterReviewRoot } from "../shared/wastewaterPaths";
+import { wastewaterPaths, wastewaterReviewRoot, wastewaterStudyHref } from "../shared/wastewaterPaths";
 import { prepareAppFallback } from "./staticHead";
 
 const template = readFileSync("client/index.html", "utf8");
@@ -25,7 +25,25 @@ describe("private wastewater direct-route delivery", () => {
       expect(response.html).toContain('<script type="module" src="/src/main.tsx"');
     }
   });
+  it.each(["treatment", "collection"] as const)("delivers only the private shell to the %s state picker and every learner link", stream => {
+    const picker = wastewaterStudyHref(stream);
+    const editions = wastewaterPaths.filter(p => p.stream === stream);
+    for (const url of [picker, picker + "/", ...editions.map(p => wastewaterStudyHref(stream, p.code))]) {
+      expect(classifyAppRoute(url)).toEqual({ kind: "private", path: picker });
+      const response = prepareAppFallback(template, url, "www.echelonpass.com");
+      expect(response.status).toBe(200);
+      expect(response.html).toContain('content="noindex, nofollow"');
+      expect(response.html).toContain('class="app-loading" role="status"');
+      expect(response.html).not.toContain('rel="canonical"');
+      expect(response.html).not.toContain("course-review");
+      expect(response.html).not.toContain("?state=");
+    }
+  });
   it.each([
+    "/us/wastewater",
+    "/us/wastewater/treatment/NY",
+    "/us/wastewater/us-ww-ny-treatment",
+    "/us/wastewater/%63ollection",
     wastewaterReviewRoot + "/unknown-course",
     wastewaterReviewRoot + "/us-ww-ca-treatment",
     wastewaterReviewRoot + "/us-ww-md-treatment/extra",

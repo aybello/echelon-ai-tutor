@@ -1,12 +1,17 @@
+import { createHmac } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { wastewaterPaths } from "../../shared/wastewaterPaths";
-import { adminProcedure, router } from "../_core/trpc";
+import { wastewaterPaths, wastewaterProductKey } from "../../shared/wastewaterPaths";
+import { publicProcedure, router } from "../_core/trpc";
+import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
+import { hasWastewaterPass } from "../wastewaterCourses/access";
 import { banks, prompt, VERSION, type WastewaterBank } from "../wastewaterCourses/banks";
 import { createSignedMock } from "../signedMock";
 import { practiceProofs } from "../practiceTutorProof";
-import { courseTutorInput, runFreeCourseTutor, type FreeCourseTutorAuthority } from "../courseTutor";
+import { courseTutorInput, runCourseTutor, type CourseTutorAuthority } from "../courseTutor";
+
+const learnerPrefix = "ww-";
 
 function authority(key: string, bank: WastewaterBank) {
   const path = wastewaterPaths.find(p => p.key === key);
@@ -17,6 +22,7 @@ function authority(key: string, bank: WastewaterBank) {
     version: VERSION, issuer, type: "echelon-wastewater+jwt", questions: exam.questions, poolSize: exam.poolSize,
     guaranteed: 4, seconds: exam.durationMinutes * 60, passPercent: exam.passPercent,
     areas: bank.lessons.map(l => l.area), data: () => bank, prompt,
+    portablePractice: owner => owner.startsWith(learnerPrefix),
   });
   const proofs = practiceProofs(issuer + ":practice", "echelon-ww-practice+jwt", VERSION);
   function practice(id: string) {
@@ -24,7 +30,7 @@ function authority(key: string, bank: WastewaterBank) {
     if (!item) throw new TRPCError({ code: "NOT_FOUND", message: "Unknown practice question." });
     return item;
   }
-  const tutor: FreeCourseTutorAuthority = {
+  const tutor: CourseTutorAuthority = {
     courseKey: key, version: VERSION, courseName: path.title, examFamily: "us-state", subject: "water_operator",
     usContext: { stateName: path.state, unitConvention: "us-customary" },
     async resolve(owner, ref) {
@@ -43,27 +49,45 @@ function authority(key: string, bank: WastewaterBank) {
       } };
     },
   };
-  return { mock, tutor, proofs, practice, bank };
+  return { mock, tutor, proofs, practice, bank, productKey: wastewaterProductKey(path.stream) };
 }
 
 const courses = new Map(Object.entries(banks).map(([key, bank]) => [key, authority(key, bank)]));
 const ticket = z.string().min(1).max(16384);
 
-// Draft access is intentionally separate from products, guest trials and
-// customer entitlements. All reads are private POSTs and recheck identity.
-const scoped = adminProcedure.input(z.object({
-  key: z.string().min(1).max(64), owner: z.string().min(1).max(128), version: z.literal(VERSION),
-})).use(({ ctx, input, next }) => {
+// OTP and OAuth sessions for the same verified mailbox share a draft. Never
+// place the address itself in a ticket, response or browser storage key.
+const authenticated = publicProcedure.use(({ ctx, next }) => {
   ctx.res.setHeader("Cache-Control", "private, no-store");
   assertLearnerStateAllowed(ctx);
-  if (ctx.user.id == null || input.owner !== String(ctx.user.id))
-    throw new TRPCError({ code: "FORBIDDEN", message: "Review identity changed." });
+  const identity = resolveVerifiedIdentity(ctx);
+  if (ctx.user?.role === "admin" && ctx.user.id != null) {
+    return next({ ctx: { identity, owner: String(ctx.user.id), reviewer: true } });
+  }
+  const email = identityEmail(identity);
+  if (!email) throw new TRPCError({ code: "FORBIDDEN", message: "Sign in to access this course." });
+  const key = process.env.JWT_SECRET;
+  if (!key?.trim()) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Course identity is unavailable." });
+  const owner = learnerPrefix + createHmac("sha256", key).update("echelon:wastewater:owner:v1:").update(email).digest("base64url");
+  return next({ ctx: { identity, owner, reviewer: false } });
+});
+
+const scoped = authenticated.input(z.object({
+  key: z.string().min(1).max(64), owner: z.string().min(1).max(128), version: z.literal(VERSION),
+})).use(async ({ ctx, input, next }) => {
+  if (input.owner !== ctx.owner)
+    throw new TRPCError({ code: "FORBIDDEN", message: "Course identity changed." });
   const course = courses.get(input.key);
   if (!course) throw new TRPCError({ code: "NOT_FOUND", message: "Course unavailable." });
-  return next({ ctx: { course, owner: String(ctx.user.id) } });
+  // Recheck the exact individual pass on every operation, including review
+  // and tutoring. A team seat, another stream or a signed ticket cannot grant it.
+  if (!ctx.reviewer && !(await hasWastewaterPass(ctx.identity, course.productKey)))
+    throw new TRPCError({ code: "FORBIDDEN", message: "An active Exam Pass for this stream is required." });
+  return next({ ctx: { course } });
 });
 
 export const wastewaterCourseRouter = router({
+  identity: authenticated.input(z.void()).mutation(({ ctx }) => ({ owner: ctx.owner })),
   open: scoped.mutation(({ ctx }) => {
     const { metadata, practice, cards, lessons, references } = ctx.course.bank;
     return { owner: ctx.owner, version: VERSION, suite: metadata, practice: practice.map(prompt), cards, lessons, references };
@@ -80,5 +104,6 @@ export const wastewaterCourseRouter = router({
     .mutation(({ ctx, input }) => ctx.course.mock.finishMock(ctx.owner, input.ticket, input.answers)),
   review: scoped.input(z.object({ ticket })).mutation(({ ctx, input }) => ctx.course.mock.readReview(ctx.owner, input.ticket)),
   tutor: scoped.input(z.object(courseTutorInput.shape))
-    .mutation(({ ctx, input, signal }) => runFreeCourseTutor(ctx.course.tutor, ctx.owner, { ctx, input, signal })),
+    .mutation(({ ctx, input, signal }) => runCourseTutor(ctx.course.tutor, ctx.owner, { ctx, input, signal },
+      ctx.reviewer ? null : ctx.course.productKey)),
 });

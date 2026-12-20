@@ -21,7 +21,7 @@ beforeAll(async () => {
       builder.onResolve({ filter: /(?:lib\/trpc|_core\/hooks\/useAuth)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: `
         export const useAuth = () => ({user: null, isAuthenticated: false});
-        export const trpc = {dashboardAuth: {me: {useQuery: () => ({data: null})}}};
+        export const trpc = {stripe: {getCommercialAvailability: {useQuery: () => ({data: null})}}, dashboardAuth: {me: {useQuery: () => ({data: null})}}};
       ` }));
     } }],
   });

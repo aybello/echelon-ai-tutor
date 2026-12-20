@@ -1,5 +1,5 @@
 import type { CourseEntry } from "@shared/courseRegistry";
-import { getActiveIndividualProductByKey } from "@shared/products";
+import { getActiveIndividualProductByKey, US_WASTEWATER_PRODUCTS } from "@shared/products";
 import { getReleasedUSProduct } from "@shared/usCommercialRelease";
 import { sharedUSCourses, type USStateConfig } from "@shared/usExamRouting";
 
@@ -11,7 +11,7 @@ export function usCatalogueProduct(course: CourseEntry) {
     || sharedUSCourses().some(item => item.courseKey === course.courseKey)) {
     return getActiveIndividualProductByKey(course.courseKey);
   }
-  return getReleasedUSProduct(course.courseKey);
+  return US_WASTEWATER_PRODUCTS.find(item => item.key === course.courseKey) ?? getReleasedUSProduct(course.courseKey);
 }
 
 // The caller has already resolved this course against the selected state and

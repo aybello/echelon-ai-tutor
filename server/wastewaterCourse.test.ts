@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 describe("US independent wastewater courses", () => {
-  it("covers exactly the 35 guide-only selections and does not release them", () => {
+  it("covers the 35 independent editions without registering each as its own product", () => {
     const at = new Date("2026-12-18T12:00:00Z");
     const gaps = Object.values(US_STATE_CONFIGS).flatMap(state =>
       (["wastewater-treatment", "wastewater-collection"] as const)
@@ -79,7 +79,7 @@ describe("US independent wastewater courses", () => {
     expect(setHeader).toHaveBeenCalledWith("Cache-Control", "private, no-store");
   }, 20000);
 
-  it("refuses guests, customers, owner changes, unknown editions and wrong pool submissions", async () => {
+  it("refuses guests, unverified users, owner changes, unknown editions and wrong pool submissions", async () => {
     for (const role of [null, "user"] as const)
       await expect(caller(4, role).rpc.open(scope)).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(caller(7).rpc.start(scope)).rejects.toMatchObject({ code: "FORBIDDEN" });

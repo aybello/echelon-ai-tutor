@@ -395,6 +395,7 @@ jobs:
           node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1
           server/auth.atomicVerification.integration.test.ts
           server/stripe/paymentInvariant.integration.test.ts
+          server/usWastewaterPass.integration.test.ts
           server/teams/auditTeams.integration.test.ts
           server/teams/auditBillingScope.integration.test.ts
           server/partnershipInquiry.integration.test.ts
