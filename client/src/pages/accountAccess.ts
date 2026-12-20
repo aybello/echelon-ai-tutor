@@ -1,6 +1,7 @@
 import { getCourseByKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
+import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { withUSStudyContext } from "@shared/usStudyContext";
 
 /** Keep sign-in destinations inside this application, including after URL decoding. */
@@ -35,6 +36,13 @@ export function sharedWpiStudyLinks(courseKey: string, authority?: string) {
   };
 }
 
+/** Only a supported independent water practice context follows the learner through study setup. */
+export function waterStudySearch(courseKey: string, authority?: string, state?: string) {
+  const practice = waterPracticeForCourse(state, courseKey);
+  return practice && siteForHostname(hostnameFromAuthority(authority))?.region === "US"
+    ? `?country=US&state=${practice.state}` : "";
+}
+
 /** Presentation only: call with the server-verified purchase key, never to grant access. */
 export function purchasedCourseNavigation(productKey: string, authority?: string, checkoutState?: string) {
   const course = getCourseByKey(productKey);
@@ -48,6 +56,7 @@ export function purchasedCourseNavigation(productKey: string, authority?: string
   const mock = state && usCourseHref(course, "mock", state);
   return {
     courseKey: course.courseKey,
+    activationPath: `/activate/${encodeURIComponent(course.courseKey)}${waterStudySearch(course.courseKey, authority, state)}`,
     links: [
       { label: `${course.displayName} — Practice Quiz`, path: practice ?? study?.quizPath ?? course.quizPath },
       { label: `${course.displayName} — Mock Exam`, path: mock ?? study?.mockPath ?? course.mockExamPath },

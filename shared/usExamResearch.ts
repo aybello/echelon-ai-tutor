@@ -1,5 +1,5 @@
 import type { USStateResearch } from "./usExamRouting";
-/** Program evidence from October 11, 2026 with targeted updates through December 19, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
+/** Program evidence from October 11, 2026 with targeted updates through December 20, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
 export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "AL",
@@ -2344,8 +2344,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Maryland Board of Waterworks and Waste Systems Operators, Maryland Department of the Environment (MDE)",
         "authorityUrl": "https://mde.maryland.gov/programs/permits/environmentalboards/pages/bww.aspx",
         "examSystem": "wpi-customized",
-        "localLevels": "Maryland T1 is the local treatment credential for disinfection and chlorination systems.",
-        "note": "Maryland records distinguish its customized water treatment examinations from the ABC standardized route. The narrow T1 scope is not a standardized WPI Class I treatment match, so shared routing is off.",
+        "localLevels": "Maryland classifies treatment by process. Check your plant record for T1–T4, a specialist or supplemental T5 category, or TG.",
+        "note": "Maryland has used customized treatment exams. Use the free plant classification guide and optional multi-state bank for independent practice. No treatment class has a verified standardized WPI match here.",
         "sources": [
           {
             "url": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/BWW-Meetings/WWSO-2019-06-20-Minutes.pdf",
@@ -3464,8 +3464,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "New Hampshire Department of Environmental Services (NHDES), Water Works Operator Certification Program",
         "authorityUrl": "https://www.des.nh.gov/water/drinking-water/public-water-systems/operator-certification",
         "examSystem": "unverified",
-        "localLevels": "Treatment Grade I through Grade IV; Grade 1A is a separate combined small-system credential.",
-        "note": "New Hampshire offers local Treatment Grade I examinations, but current qualifying state sources do not name the exam publisher or establish WPI standardized Class I use. Shared routing remains off.",
+        "localLevels": "Treatment Grades I–IV. Grade I-A is a separate combined small-system credential.",
+        "note": "The state rules describe treatment grades and eligibility. Check your assigned grade with NHDES. The free lessons and shared technical practice do not establish the exam publisher or a WPI class match.",
         "sources": [
           {
             "url": "https://www.des.nh.gov/water/drinking-water/public-water-systems/operator-certification",
@@ -3485,8 +3485,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "New Hampshire Department of Environmental Services (NHDES), Water Works Operator Certification Program",
         "authorityUrl": "https://www.des.nh.gov/water/drinking-water/public-water-systems/operator-certification",
         "examSystem": "unverified",
-        "localLevels": "Distribution Grade I through Grade IV; Grade 1A is a separate combined small-system credential.",
-        "note": "New Hampshire offers local Distribution Grade I examinations, but current qualifying state sources do not name the exam publisher or establish WPI standardized Class I use. Shared routing remains off.",
+        "localLevels": "Distribution Grades I–IV. Grade I-A is a separate combined small-system credential.",
+        "note": "The state rules describe distribution grades and eligibility. Check your assigned grade with NHDES. The free lessons and shared technical practice do not establish the exam publisher or a WPI class match.",
         "sources": [
           {
             "url": "https://www.des.nh.gov/water/drinking-water/public-water-systems/operator-certification",
@@ -5530,8 +5530,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Virginia DPOR, Board for Waterworks and Wastewater Works Operators and Onsite Sewage System Professionals (waterworks licensing pathway, not a separately verified distribution credential)",
         "authorityUrl": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
         "examSystem": "unverified",
-        "localLevels": "Waterworks Operator Class 5 and Class 6 are the distribution-experience licensing pathways; these are not established WPI Water Distribution Class I–IV equivalents.",
-        "note": "Virginia rules expressly accept distribution-system experience only for Class 5/6 waterworks applicants. These local classes cover no-treatment or specified limited-treatment systems, with higher waterworks licenses also authorizing lower-class facilities. PSI offers distinct Virginia Class 5 and Class 6 exams, but the opened sources do not establish whether those exams are WPI-customized or state-specific, nor any standardized WPI distribution mapping. No separate voluntary distribution certification was verified.",
+        "localLevels": "Virginia may consider distribution operations and maintenance experience for Waterworks Operator Classes 5 and 6 only.",
+        "note": "Confirm your experience and assigned exam with DPOR. The distribution guide and optional practice cover operations only. We could not verify a separate distribution license or an equivalent WPI distribution exam. Virginia’s water treatment exam mappings are separate.",
         "sources": [
           {
             "evidence": "Section 95(C): 'Experience operating and maintaining water distribution systems will only be considered for Class 5 or Class 6 waterworks operator license applicants.' Section 370 defines local waterworks license operating scope. Amendments effective January 16, 2026.",

@@ -1,3 +1,4 @@
+import { waterPracticeForCourse, waterPracticeHref } from "../shared/usWaterPractice";
 import { wastewaterStreamForProduct } from "../shared/wastewaterPaths";
 import { courseEmailOrigin, SITE_ORIGINS } from "../shared/sitePolicy";
 import { renderEchelonEmail } from "./emailDesign";
@@ -87,6 +88,12 @@ export function renderPurchaseConfirmationEmail(
 
   if (course) {
     // Known products always use canonical paths, never stale queued routes.
+    const water = state && waterPracticeForCourse(state, course.courseKey);
+    if (water) {
+      const lesson = new URL(waterPracticeHref(water), origin);
+      lesson.searchParams.set("country", "US");
+      links.push({ label: L(water.title, `Leçon de préparation (${water.state})`), url: lesson.href });
+    }
     addLink(L("Question practice", "Questions de pratique"), course.quizPath);
     addLink(L("Timed mock exam", "Examen blanc chronométré"), course.mockExamPath);
     addLink(L("Course flashcards", "Cartes mémoire du cours"), course.flashcardPath);

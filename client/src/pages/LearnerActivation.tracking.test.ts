@@ -23,7 +23,12 @@ vi.mock("@/hooks/useAssessmentActivity", () => ({ useAssessmentActivity: () => (
 vi.mock("@/lib/trpc", () => ({ trpc: {
   dashboardAuth: { me: { useQuery: () => ({ data: { email: "owner@example.test" }, isLoading: false }) } },
   activation: {
-    status: { useQuery: () => ({ data: { status: "diagnostic_started", course: { quizPath: "/quiz" } }, refetch: testState.refetch, isLoading: false }) },
+    status: { useQuery: () => ({
+      data: testState.courseKey === "abc-water-treatment"
+        ? { status: "completed", course: { quizPath: "/us/practice/abc-water-treatment" }, diagnostic: { weakTopics: ["Water quality"], strongTopics: [] } }
+        : { status: "diagnostic_started", course: { quizPath: "/quiz" } },
+      refetch: testState.refetch, isLoading: false,
+    }) },
     diagnosticQuestions: { useQuery: () => ({ data: { questions: testState.questions, activityTracking: { tracking: true, sessionId: "observed-segment", capability: "signed", nextSequence: 2 } }, isLoading: false }) },
     saveProfile: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },
     submitDiagnostic: { useMutation: (options: any) => { testState.submitOptions = options; return { mutate: testState.submit, isPending: false }; } },
@@ -64,6 +69,36 @@ describe("real diagnostic UI handlers with offline hook harness", () => {
     const page = LearnerActivation();
     expect(page.type).toBe("redirect");
     expect(page.props).toMatchObject({ replace: true, to: `/us/wastewater/${stream}?state=NY&tab=notes` });
+  });
+  it.each([
+    ["?country=US&state=MD&token=secret", "MD"],
+    ["?country=US&state=NH", "NH"],
+    ["?country=US&state=VA", null],
+    ["?country=US&state=MD&state=NH", null],
+    ["?country=US&state=MD&province=NS", null],
+  ])("keeps only a matching water selection through sign-in and setup (%s)", (search, code) => {
+    testState.courseKey = "abc-water-treatment";
+    const replace = vi.fn();
+    vi.stubGlobal("window", { location: { host: "echelonpass.com", search, replace } });
+    const next = "/activate/abc-water-treatment" + (code ? "?country=US&state=" + code : "");
+    const root = LearnerActivation() as any;
+    testState.cursor = 0;
+    testState.effects = [];
+    root.type({ ...root.props, auth: { isLoading: false }, oauth: { loading: false, isAuthenticated: false } });
+    testState.effects[0]();
+    expect(replace).toHaveBeenCalledWith("/account?next=" + encodeURIComponent(next));
+
+    testState.values[0] = "result";
+    const tree = renderFlow();
+    for (const path of ["/us/practice/abc-water-treatment", "/dashboard"]) {
+      const link = findHandler(tree, node => node.props?.href?.startsWith(path));
+      const url = new URL(link.props.href, "https://echelonpass.com");
+      expect(url.searchParams.get("country")).toBe(code ? "US" : null);
+      expect(url.searchParams.get("state")).toBe(code);
+      expect(url.searchParams.has("token")).toBe(false);
+      if (path === "/dashboard") expect(url.searchParams.get("course")).toBe(testState.courseKey);
+      else expect(url.searchParams.get("topic")).toBe("Water quality");
+    }
   });
   it("preserves the first selected index and revision values without inventing correctness", () => {
     let tree = renderFlow();

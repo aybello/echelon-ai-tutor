@@ -1,3 +1,4 @@
+import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { resolveCourseKey } from "./courseRegistry";
@@ -50,7 +51,9 @@ export function usCoursePassHref(productKey: string, search = ""): string | null
   const stream = combinedUSWaterPracticeScope(productKey) && new URLSearchParams(search).get("stream") === "water-distribution"
     ? "water-distribution" : course.track;
   const lists = (state?: USStateConfig) => usCatalogueCourses(state, stream).some(item => item.courseKey === productKey);
-  const browsing = getStateByCode(readUSStudyContext(search).state?.code);
+  const local = !params.has("country") && waterPracticeForCourse(params.get("state"), productKey);
+  const browsing = params.getAll("state").length === 1 && params.getAll("country").length <= 1
+    ? getStateByCode(local ? local.state : readUSStudyContext(search).state?.code) : undefined;
   const own = getStateByCode(statePracticeBank(productKey)?.stateCode);
   const state = browsing && lists(browsing) ? browsing
     : own && lists(own) ? own
@@ -126,7 +129,8 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
   }
   if (getReleasedUSProduct(productKey)) {
     const { state } = readUSStudyContext(search);
-    const matches = !state || statePracticeBank(productKey)?.stateCode === state.code;
+    const matches = !state || statePracticeBank(productKey)?.stateCode === state.code
+      || (new URLSearchParams(search).getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
     return withUSStudyContext(path, productKey, matches ? search : "country=US");
   }
   if (!getActiveIndividualProductByKey(productKey)) return path;
@@ -206,6 +210,8 @@ export function safeCurrentDestination(destination: string): string {
   if (url.pathname === "/us/courses" || url.pathname === "/us/courses/") {
     const query = url.searchParams;
     if (hasNovaScotiaProvince(query)) return "/pricing?province=NS";
+    const water = waterPracticeFromQuery(query);
+    if (water) return waterPracticeHref(water);
     const state = getStateByCode(query.get("state"));
     const stream = US_STREAMS.find(item => item.key === query.get("stream"))?.key;
     if (query.get("country") === "US") params.set("country", "US");

@@ -27,7 +27,7 @@ import UsQuizOffer from "@/components/UsQuizOffer";
 import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { getStateByCode } from "@shared/usExamRouting";
-import { wastewaterLesson } from "@/lib/usWastewaterLesson";
+import { localStudyLesson } from "@/lib/usWastewaterLesson";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { trpc } from "@/lib/trpc";
 import PracticeQuestionStatus from "@/components/PracticeQuestionStatus";
@@ -308,7 +308,7 @@ export default function QuizShell({
   const relatedLesson = lessonLink(labCourse?.courseKey, current?.topic ?? current?.module, current?.question, search);
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
   const localStudy = React.useMemo(() => usContext.state
-    ? wastewaterLesson(getStateByCode(usContext.state.code), canonicalCourse) : undefined,
+    ? localStudyLesson(getStateByCode(usContext.state.code), canonicalCourse) : undefined,
     [canonicalCourse, usContext.state]);
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner

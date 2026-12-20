@@ -6,6 +6,8 @@
 
 ## First priority · US wastewater
 
+**50-state audit · 20 December** · The [catalogue audit](../us-launch/US-CATALOGUE-AUDIT.md) and [state-by-state review](../us-launch/US-STATE-REVIEW.md) cover 200 selections. Four new independent water guides use existing passes. Follow the state checks before expanding claims. Integrate the wastewater changes first, then verify both new passes before advertising.
+
 **20 December update** · [PR #417](https://github.com/aybello/echelon-ai-tutor/pull/417) adds [two wastewater study passes covering 35 editions](../us-launch/WASTEWATER-COURSES.md). Start release checks with New York treatment and voluntary NYWEA collection. Confirm professional review, the deployed version, both test purchases and learner access before enabling sales or promoting either pass. The separate 500-question New York draft remains under review.
 
 **19 December update** · Start with Arizona, Alaska and Texas. Check the [Arizona](../us-launch/ARIZONA-WASTEWATER.md), [Alaska](../us-launch/ALASKA-WASTEWATER.md) and [Texas](../us-launch/TEXAS-WASTEWATER.md) scope and run the [read-only check for 17 banks](../us-launch/WPI-WASTEWATER-CHECKS.md#read-only-release-check-for-nine-states) against the deployed database. Confirm payment, receipt links and access in the release environment before promoting a state. The Alaska pond guide stays free. The New York treatment review remains open.

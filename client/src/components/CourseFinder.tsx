@@ -1,7 +1,7 @@
 import { listedEdition } from "@/lib/wastewaterOffer";
 import { wastewaterPassHref } from "@shared/wastewaterPaths";
 import { FinderInventory } from "@/hooks/useOperatorInventory";
-import { alaskaPondHref, wastewaterLesson } from "@/lib/usWastewaterLesson";
+import { alaskaPondHref, localStudyLesson } from "@/lib/usWastewaterLesson";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { useContext, useId } from "react";
@@ -105,7 +105,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
     : null;
   const independent = isUS && state && course && !matchedUSCourses(state, track).some(item => item.courseKey === course.courseKey);
   const study = isUS ? wastewaterStudy(state?.code, track, courses.length > 0) : undefined;
-  const lesson = isUS ? wastewaterLesson(state, course) : undefined;
+  const lesson = isUS ? localStudyLesson(state, course) : undefined;
   const freeGuide = study?.kind === "ny";
   const neweaPractice = study?.kind === "regional" ? study.href : undefined;
   const practiceOnly = neweaPractice && usResult?.kind === "none";

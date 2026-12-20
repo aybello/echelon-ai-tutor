@@ -1,4 +1,4 @@
-import { alaskaPondHref, wastewaterLesson } from "@/lib/usWastewaterLesson";
+import { alaskaPondHref, localStudyLesson } from "@/lib/usWastewaterLesson";
 import { independentWastewaterScope } from "@/lib/usWastewaterScope";
 import { CoursePracticeCount } from "./CoursePracticeCount";
 import type { OperatorInventory } from "@shared/operatorInventory";
@@ -47,7 +47,7 @@ function describeCourse({ course, state, independent }: CourseCardProps) {
 export default function USCourseCard(props: CourseCardProps) {
   const { course, state, stream, selected, independent } = props;
   const localGrade = usLocalExamLabel(state, course);
-  const lesson = wastewaterLesson(state, course);
+  const lesson = localStudyLesson(state, course);
   const { label, description } = describeCourse(props);
   const titleId = selected ? "us-selected-course" : `course-${course.courseKey}`;
   const heading = useRef<HTMLHeadingElement>(null);

@@ -12,7 +12,7 @@ import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getUsFormulaCategories } from "@shared/usFormulaSheets";
 import { getStateByCode } from "@shared/usExamRouting";
 import { readUSStudyContext } from "@shared/usStudyContext";
-import { wastewaterLesson } from "@/lib/usWastewaterLesson";
+import { localStudyLesson, wastewaterLesson } from "@/lib/usWastewaterLesson";
 
 type StudyLinks = ReturnType<typeof getFormulaStudyLinks>;
 
@@ -65,9 +65,9 @@ export default function UsFormulaSheet() {
   }
 
   const context = readUSStudyContext(search);
-  const lesson = context.state?.code === bank.stateCode && wastewaterLesson(getStateByCode(bank.stateCode), course);
+  const lesson = localStudyLesson(getStateByCode(context.state?.code), course);
   return <UsFormulaReference key={courseKey} course={course} study={study} path={`/us/formula/${courseKey}`}
-    stateName={bank.stateName} lessonHref={lesson ? lesson.href : undefined} />;
+    stateName={lesson && context.state ? context.state.name : bank.stateName} lessonHref={lesson?.href} />;
 }
 
 function UsFormulaReference({ course, study, path, stateName, lessonHref, sharedHref }: {

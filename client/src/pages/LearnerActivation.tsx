@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Redirect, useRoute } from "wouter";
 import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
+import { waterStudySearch } from "./accountAccess";
+import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import {
   ArrowRight,
@@ -65,6 +67,11 @@ function ActivationFlow({ auth, oauth }: {
 }) {
   const [, params] = useRoute("/activate/:courseKey");
   const courseKey = decodeURIComponent(params?.courseKey ?? "");
+  const location = globalThis.window?.location;
+  const query = new URLSearchParams(location?.search);
+  const studyState = query.getAll("state").length === 1 && query.getAll("country").length === 1
+    ? readUSStudyContext(location.search).state?.code : undefined;
+  const studySearch = waterStudySearch(courseKey, location?.host, studyState);
   usePageMeta({
     title: "Set Up Your Study Plan — Echelon Institute",
     description: "Create your personalized Echelon study plan and starting baseline.",
@@ -125,10 +132,10 @@ function ActivationFlow({ auth, oauth }: {
 
   useEffect(() => {
     if (!auth.isLoading && !oauth.loading && !auth.data?.email && !oauth.isAuthenticated) {
-      const next = `/activate/${encodeURIComponent(courseKey)}`;
+      const next = `/activate/${encodeURIComponent(courseKey)}${studySearch}`;
       window.location.replace(`/account?next=${encodeURIComponent(next)}`);
     }
-  }, [auth.isLoading, auth.data?.email, oauth.loading, oauth.isAuthenticated, courseKey]);
+  }, [auth.isLoading, auth.data?.email, oauth.loading, oauth.isAuthenticated, courseKey, studySearch]);
 
   useEffect(() => {
     if (!status.data) return;
@@ -214,8 +221,9 @@ function ActivationFlow({ auth, oauth }: {
   const todayPlanHref = useMemo(() => {
     const quizPath = status.data?.course.quizPath ?? "/dashboard";
     const weakTopic = result?.weakTopics?.[0];
-    return weakTopic ? `${quizPath}?topic=${encodeURIComponent(weakTopic)}` : quizPath;
-  }, [result, status.data]);
+    const destination = weakTopic ? `${quizPath}?topic=${encodeURIComponent(weakTopic)}` : quizPath;
+    return withUSStudyContext(destination, courseKey, studySearch);
+  }, [result, status.data, courseKey, studySearch]);
 
   const submitProfile = () => {
     saveProfile.mutate({
@@ -457,7 +465,7 @@ function ActivationFlow({ auth, oauth }: {
 
             <div className="flex flex-col items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row">
               <p className="text-xs leading-5 text-slate-500">{result.calibrationNote}</p>
-              <Button asChild variant="outline"><Link href={`/dashboard?course=${encodeURIComponent(courseKey)}`}>Open My Study Plan</Link></Button>
+              <Button asChild variant="outline"><Link href={withUSStudyContext(`/dashboard?course=${encodeURIComponent(courseKey)}`, courseKey, studySearch)}>Open My Study Plan</Link></Button>
             </div>
           </div>
         )}

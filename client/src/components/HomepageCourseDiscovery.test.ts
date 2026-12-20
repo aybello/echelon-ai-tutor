@@ -229,20 +229,22 @@ describe("HomepageCourseDiscovery actual render", () => {
     });
   }
 
-  for (const width of [320, 390, 1280]) it(`tells US learners plainly when a state or system has no course at ${width}px`, async () => {
+  for (const width of [320, 390, 1280]) it(`distinguishes independent water practice from a free wastewater guide at ${width}px`, async () => {
     const page = await render({ width });
     try {
       await page.getByRole("tab", { name: "United States" }).click();
-      // Maryland drinking water still has no course. New York wastewater
-      // has its own grade guide even when live pass inventory is unavailable.
+      // Maryland has a local guide with optional shared practice. New York
+      // retains a free grade guide when live pass inventory is unavailable.
       await page.getByLabel("1. State").selectOption("MD");
       await page.getByLabel("2. System").selectOption("water-treatment");
       const none = page.locator("[data-finder-none]");
-      expect(await none.innerText()).toContain("We do not have a water treatment course for Maryland yet.");
-      expect(await none.getByRole("link").getAttribute("href")).toBe("/us/states/maryland?stream=water-treatment");
-      expect(await page.getByLabel("3. Level").count()).toBe(0);
-      expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
-      expect(await page.getByRole("link", { name: "View access plans" }).count()).toBe(0);
+      expect(await none.count()).toBe(0);
+      expect(await page.locator(".course-finder-result").innerText()).toContain("Independent practice");
+      expect(await page.getByRole("link", { name: "Study plan and free exercises" }).getAttribute("href"))
+        .toBe("/us/courses?state=MD&stream=water-treatment&lesson=abc-water-treatment");
+      expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toContain("state=MD");
+      expect(await page.getByRole("link", { name: "View access plans" }).getAttribute("href"))
+        .toContain("state=MD&stream=water-treatment&usProduct=abc-water-treatment");
       await page.getByLabel("1. State").selectOption("NY");
       await page.getByLabel("2. System").selectOption("wastewater-treatment");
       expect(await none.count()).toBe(0);

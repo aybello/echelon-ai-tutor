@@ -217,6 +217,33 @@ describe("canonical purchased-course destinations", () => {
       expect(verifiedPurchase(guest)).not.toContain("state%3D");
     }
   });
+  it.each([
+    ["abc-water-treatment", "MD"], ["abc-water-treatment", "NH"],
+    ["abc-water-distribution", "NH"], ["abc-water-distribution", "VA"],
+  ])("returns %s / %s buyers to practice, mock and study setup after sign-in", (productKey, code) => {
+    window.location.host = "echelonpass.com";
+    window.location.search = "?session_id=cs_fixture&studyState=" + code;
+    const guest = verifiedPurchase({ productKey, requiresSignIn: true, email: "" });
+    window.location.search = "?session_id=cs_fixture&studyState=" + (code === "NH" ? "MD" : "NH");
+    const buyer = verifiedPurchase({ productKey, requiresSignIn: false, purchaseCurrent: true, checkoutState: code });
+    for (const tool of ["practice", "mock"]) {
+      const href = `/us/${tool}/${productKey}?country=US&state=${code}`;
+      expect(guest).toContain(`href="/login/otp?next=${encodeURIComponent(href)}"`);
+      expect(buyer).toContain(`href="${href.replace("&", "&amp;")}"`);
+    }
+    for (const markup of [guest, buyer]) {
+      expect(markup).toContain(`href="/activate/${productKey}?country=US&amp;state=${code}"`);
+    }
+  });
+  it("ignores duplicate, nonparticipating and off-site guest hints on a shared water pass", () => {
+    for (const [host, hint] of [["echelonpass.com", "VA"], ["echelonpass.com", "MD&studyState=NH"], ["echeloninstitute.ca", "MD"]]) {
+      window.location.host = host;
+      window.location.search = "?session_id=cs_fixture&studyState=" + hint;
+      const markup = verifiedPurchase({ productKey: "abc-water-treatment", requiresSignIn: true, email: "" });
+      expect(markup).toContain(encodeURIComponent("/us/practice/abc-water-treatment"));
+      expect(markup).not.toMatch(/state%3D|state=/);
+    }
+  });
   it("uses the verified product, not the URL hint, and preserves each OTP course next", () => {
     const markup = verifiedPurchase({ email: "", purchaseCurrent: null, accessExpiresAt: null });
     expect(markup).toContain("check current access");

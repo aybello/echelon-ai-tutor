@@ -1,4 +1,5 @@
 import { wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
+import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
@@ -116,7 +117,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         checkout.mutate({
           productKey: courseKey,
           ...(campaign ?? { utmSource: source }),
-          ...(wastewater && stateCode ? { studyState: stateCode } : {}),
+          ...(stateCode && (wastewater || waterPracticeForCourse(stateCode, courseKey)) ? { studyState: stateCode } : {}),
         });
       }}>
       {pending ? "Opening checkout…" : `Buy course pass · ${price}`}

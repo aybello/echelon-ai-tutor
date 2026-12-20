@@ -1,4 +1,5 @@
-import { wastewaterStreamForProduct, wastewaterPassHref } from "../../shared/wastewaterPaths";
+import { waterPracticeForCourse } from "../../shared/usWaterPractice";
+import { wastewaterStreamForProduct } from "../../shared/wastewaterPaths";
 import { hasWastewaterPass } from "../wastewaterCourses/access";
 import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
 import { randomInt } from "node:crypto";
@@ -43,7 +44,7 @@ import { hashAnalyticsAnonymousId, trackEvent } from "../analytics";
 import { savePurchaseExamDate } from "../purchaseExamDate";
 import { buildTeamSubscriptionBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
-import { funnelProvince, individualCheckoutCancelPath, individualCheckoutState } from "../../shared/funnelNavigation";
+import { funnelProvince, individualCheckoutCancelPath, individualCheckoutState, usCoursePassHref } from "../../shared/funnelNavigation";
 import { hasNovaScotiaProvince, isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
 import { createHiringCheckout } from "../hiring/service";
 import {
@@ -192,10 +193,12 @@ export const stripeRouter = router({
       const unitAmount = productUnitAmountCents(product);
       // The cancel path already strips foreign referrers and private query
       // parameters. Keep only a state that actually lists this course.
-      const studyState = stream && individualCheckoutState(product.key, input.studyState);
-      const cancelUrl = new URL(stream && studyState ? wastewaterPassHref(stream, studyState)
-        : individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl), appBaseUrl);
+      const acceptsState = stream || (usSite && waterPracticeForCourse(input.studyState, product.key));
+      const studyState = acceptsState && individualCheckoutState(product.key, input.studyState);
+      const selectedPass = studyState ? usCoursePassHref(product.key, `country=US&state=${studyState}`) : null;
+      const cancelUrl = new URL(selectedPass ?? individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl), appBaseUrl);
       const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
+      const guestState = stream ? checkoutState : waterPracticeForCourse(checkoutState, product.key)?.state;
 
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
@@ -255,7 +258,7 @@ export const stripeRouter = router({
         ...individualCheckoutRecoveryOptions(product.key, currency),
         // A guest can return to the public edition they browsed without the
         // receipt endpoint disclosing any private metadata before sign-in.
-        success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}${stream && checkoutState ? "&studyState=" + checkoutState : ""}`,
+        success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}${guestState ? "&studyState=" + guestState : ""}`,
         cancel_url: cancelUrl.href,
       });
 
