@@ -473,3 +473,51 @@ async function reviewThreshold(state: string | undefined, key: string, score: nu
       Number(n.parentElement!.innerText.match(/Q(\d+)\. Practice item/)?.[1])))).toEqual(unscored);
   });
 }
+
+it.each([
+  ["OR", "wpi-class2-wastewater", 100],
+  ["NV", "wpi-class3-wastewater", 100],
+  ["AZ", "us-class1-water", 100],
+  ["SD", "us-class1-water-dist", 100],
+  ["SC", "wpi-class4-water", 100],
+  ["SC", "wpi-class4-wastewater", 110],
+] as const)("explicitly recovers the released %s / %s draft without replacing its %i-item attempt", async (state, key, count) => {
+  await fixture(() => format(110), async (page, starts) => {
+    const instant = Date.now();
+    const oldKey = "echelon.mock.v1:" + key + ":learner@example.test";
+    const regionalKey = "echelon.mock.v1:" + key + ":" + state + ":learner@example.test";
+    await page.clock.setFixedTime(new Date(instant));
+    await page.goto(url(key, state));
+    await page.evaluate(({ oldKey, count, instant, key }) => {
+      sessionStorage.setItem(oldKey, JSON.stringify({
+        version: 2, updatedAt: instant, sessionId: "released-original", sessionToken: "original-signed-token",
+        sessionExamType: key, previewSession: false, trackingActorKey: "user:1",
+        questions: Array.from({ length: count }, (_, i) => ({ id: 9001 + i, module: "Operations",
+          question: "Released item " + (i + 1), options: ["Alpha", "Bravo", "Charlie", "Delta"] })),
+        answers: Array.from({ length: count }, (_, i) => ({ questionIndex: i, selected: i === 1 ? 1 : null })),
+        currentIdx: 1, flagged: [1], examState: "active", deadline: instant + 600000, timeLeft: 600,
+      }));
+    }, { oldKey, count, instant, key });
+    await page.reload();
+    const recovery = page.getByRole("link", { name: "Recover previous attempt" });
+    await recovery.waitFor();
+    expect(starts).toEqual([]);
+    expect(await page.evaluate(k => sessionStorage.getItem(k), regionalKey)).toBeNull();
+    await recovery.click();
+    await page.getByText("Released item 2", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(await page.locator(".mes-navigator > div > button").count()).toBe(count);
+    expect(await page.locator(".mes-active-header-right").innerText()).toContain("10:00");
+    expect(new URL(page.url()).searchParams.has("state")).toBe(false);
+    expect(starts).toEqual([]);
+    expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!), oldKey)).toMatchObject({
+      sessionId: "released-original", sessionToken: "original-signed-token", deadline: instant + 600000,
+    });
+    await page.goto(url(key, state));
+    await page.getByRole("button", { name: /Start Exam/ }).click();
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(starts).toEqual([{ courseKey: key, studyState: state }]);
+    expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, oldKey)).toBe("original-signed-token");
+    expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, regionalKey)).toBe("ticket-1");
+  });
+}, 20000);
