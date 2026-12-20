@@ -9,7 +9,7 @@ import { localTreatment } from "./localTreatment";
 import { regionalCollection } from "./regionalCollection";
 import type { Item, Module } from "./module";
 
-export const VERSION = "ww-2026-12-v2";
+export const VERSION = "ww-2026-12-v3";
 type Pool = "practice" | "mock";
 type Row = ReturnType<typeof makeRow>;
 const normalize = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();

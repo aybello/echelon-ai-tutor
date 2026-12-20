@@ -1,4 +1,4 @@
-import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
+import { wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
 import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
@@ -7,7 +7,23 @@ import { usCourseHref, type USStateCode } from "@/lib/stateConfig";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { isNovaScotiaCheckoutAllowed } from "@shared/novaScotiaPreparation";
 import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
+import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import "./UsCoursePurchase.css";
+
+// Only the four NY launch links can replace the generic catalogue source.
+// Never copy arbitrary query values, visitor IDs or click IDs to checkout.
+function launchCampaign(stream: WastewaterStream) {
+  const params = new URLSearchParams(window.location.search);
+  const exact = (key: string, value: string) => params.getAll(key).length === 1 && params.get(key) === value;
+  const utmCampaign = "ny_ww_" + stream;
+  if (!exact("utm_campaign", utmCampaign) || learnerActivityPreference() !== "allowed") return;
+  if (exact("utm_source", "google") && exact("utm_medium", "cpc")) {
+    return { utmSource: "google", utmMedium: "cpc", utmCampaign };
+  }
+  if (exact("utm_source", "meta") && exact("utm_medium", "paid_social")) {
+    return { utmSource: "meta", utmMedium: "paid_social", utmCampaign };
+  }
+}
 
 /**
  * The course pass offer for one course in the US catalogue.
@@ -96,7 +112,12 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         if (status !== "available" || inFlight.current) return;
         inFlight.current = true;
         setError("");
-        checkout.mutate({ productKey: courseKey, utmSource: source, ...(wastewater && stateCode ? { studyState: stateCode } : {}) });
+        const campaign = wastewater && stateCode === "NY" ? launchCampaign(wastewater) : undefined;
+        checkout.mutate({
+          productKey: courseKey,
+          ...(campaign ?? { utmSource: source }),
+          ...(wastewater && stateCode ? { studyState: stateCode } : {}),
+        });
       }}>
       {pending ? "Opening checkout…" : `Buy course pass · ${price}`}
     </button>

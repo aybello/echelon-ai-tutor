@@ -6,21 +6,22 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Arkansas collection crews and repeat stoppages",
-      summary: "Arkansas Water Environment Association (AWEA) offers voluntary collection certification. Check the class your employer accepts and practice comparing repeat stoppages across routes.",
+      summary: "Check whether your employer requests a voluntary collection credential from the Arkansas Water Environment Association (AWEA). Compare repeat stoppages across routes and identify when to ask about state treatment licensing.",
       objectives: [
-        "Identify the voluntary collection pathway",
+        "Separate a voluntary collection credential from state treatment licensing",
         "Compare service problems across unequal routes",
         "Separate repeat calls from repeat failures",
       ],
       lesson: [
-        "An Arkansas sewer crew may be asked to document experience for the Arkansas Water Environment Association (AWEA). Its voluntary collection program runs from Class 1 through Class 4. Request the current class application from the association. The state treatment licensing process is separate. An employer can specify an association credential in a job description even though the program is voluntary. Check the exam materials that apply to your class instead of inferring an exam edition from program approval.",
+        "An Arkansas utility may request a voluntary collection credential from AWEA. Get the exact requirement from the employer and confirm current availability, class and exam materials with AWEA. A voluntary certificate does not replace any state license required for treatment work.",
+        "For mixed assignments, Arkansas rule 8 CAR § 22-103 distinguishes responsible charge involving individual operating judgment from general administrative supervision alone. A pumping station can fall within the treatment plant definition when it uses the specified chemical or biological processes and meets the discharge or municipal land application condition. Send DEQ a description of the process, discharge route and your actual responsibilities before assuming the name of the station settles the question.",
         "Consider a main serving several restaurants. Five properties call during one backup. Dispatch opens five tickets, but the crew finds a single obstruction. Retain each complaint and link it to the common incident. Record the pipe segment, material recovered, date, affected properties and evidence that service returned. A later obstruction after documented restoration belongs in a new incident record.",
         "To compare routes, count confirmed incidents over the same months and divide by the sewer miles maintained on each route. Examine the highest rates alongside potential harm to customers. A short route can appear unusually bad after one event. Before changing the cleaning schedule, check earlier years and review what crews found at each location.",
       ],
       topics: [
         { heading: "Check the requested credential", points: [
-          "Ask AWEA for the class application and the study outline for that sitting. Approval of a program alone does not identify the version of an exam.",
-          "Record the assets you maintained, the dates and your duties. Ask separately about state requirements if the job includes plant operation.",
+          "Ask the hiring utility what it accepts. Confirm the current application and study outline directly with AWEA before choosing a class.",
+          "For a mixed role, document the facility process, where the wastewater goes and who makes operating decisions. Check state treatment licensing with Arkansas DEQ.",
         ] },
         { heading: "Count events consistently", points: [
           "Keep individual customer reports. Link reports from one unresolved obstruction to one incident number.",
@@ -40,7 +41,7 @@ export const localCollection: Record<string, Module> = {
         ],
       },
       keyFacts: [
-        { label: "Program", value: "AWEA Classes 1 through 4" },
+        { label: "Program", value: "Confirm the requested voluntary credential with AWEA and the employer" },
         { label: "Measure", value: "Confirmed incidents per mile over a common period" },
       ],
       workedExample: "Two routes each had six stoppages last year. Step 1: Divide six by three miles on Pine and six by twelve miles on Oak. Step 2: Pine had 2 per mile and Oak had 0.5. Review Pine’s incident history first if consequences are comparable.",
@@ -51,8 +52,8 @@ export const localCollection: Record<string, Module> = {
       ],
     },
     cards: [
-      ["Who offers Arkansas voluntary sewer collection certification?", "The Arkansas Water Environment Association (AWEA)."],
-      ["Where does the AWEA class sequence end?", "Class 4, after a sequence beginning with Class 1."],
+      ["Where should you verify a requested AWEA collection credential?", "With the Arkansas Water Environment Association for current program details and the utility for job requirements."],
+      ["What distinguishes an operator from a purely administrative supervisor under Arkansas treatment rules?", "Responsible charge and individual judgment affecting plant operation."],
       ["What does a linked complaint record preserve?", "The impact on individual customers during a common incident."],
       ["What separates two stoppages in the same reach?", "Documented return of service followed by another obstruction."],
       ["How can routes of different lengths be compared?", "Use confirmed events per mile over the same period."],
@@ -60,14 +61,14 @@ export const localCollection: Record<string, Module> = {
     ],
     practice: [
       [
-        "A utility wants to support its collection crew through all four AWEA classes. How should the training plan describe the program?",
-        "Voluntary sewer collection certification", "State licensing for municipal treatment operators", "Required certification for private septic installers", "Drinking water distribution operator licensing",
-        "AWEA sponsors a voluntary program specifically for collection operators.", "e",
+        "An Arkansas utility supervisor only approves leave and maintains payroll. What additional evidence would support identifying that person as an operator under the state treatment plant rule?",
+        "Responsible charge involving decisions that affect plant operation", "The number of people reporting to the supervisor", "Authority to approve overtime for all departments", "A signed inventory of the collection crew’s equipment",
+        "Under 8 CAR § 22-103, administrative supervision alone is insufficient. Check actual operating authority and the judgment exercised.", "e",
       ],
       [
         "An Arkansas position lists a desired AWEA class. Who can clarify whether the hiring utility accepts a lower class initially?",
         "The utility’s hiring manager", "The treatment license examiner", "The state drinking water board", "The sewer equipment supplier",
-        "The employer sets the position requirements. AWEA administers its certification process.", "e",
+        "The utility can clarify the hiring requirement. Verify the available credentials and application process separately with AWEA.", "e",
       ],
       [
         "Four reports trace to one obstruction on Elm and two more to a separate obstruction on Main. How many confirmed events belong in the stoppage count?",
@@ -92,7 +93,7 @@ export const localCollection: Record<string, Module> = {
     ],
     mock: [
       [
-        "A training flyer describes AWEA program approval as proof of a particular national exam edition. What should a reviewer request?",
+        "An Arkansas training flyer cites an association’s program approval as proof of a particular national exam edition. What should a reviewer request?",
         "A provider statement naming the exam edition", "The year the association began the program", "The operator’s treatment renewal record", "The membership list of the training committee",
         "Review of a program does not identify the specific examination or its edition.", "m",
       ],
@@ -113,7 +114,9 @@ export const localCollection: Record<string, Module> = {
       ],
     ],
     sources: [
-      { title: "AWEA Collection System Certification", url: "https://awea-ar.org/certification/" },
+      { title: "US EPA · CMOM § 2.3.3, sewer cleaning and stoppages per mile", url: "https://www.epa.gov/sites/default/files/2015-10/documents/cmom_guide_for_collection_systems.pdf" },
+      { title: "Arkansas DEQ · Operator and treatment plant definitions, 8 CAR § 22-103", url: "https://adeq.state.ar.us/regs/files/car/8CARpt.22.pdf" },
+      { title: "AWEA · Check current collection certification information", url: "https://awea-ar.org/certification/" },
       { title: "Arkansas DEQ · Wastewater treatment plant operator licensing", url: "https://adeq.state.ar.us/water/wwl/" },
     ],
   },
@@ -235,21 +238,28 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Florida collection supervision and storm work orders",
-      summary: "Florida’s voluntary FW&PCOA collection route progresses from Level 3 to Level 1. Use the storm scenario to practice the supervisory decisions expected of a crew lead.",
+      summary: "FW&PCOA has described voluntary collection certification in past course notices. Check its current requirements before applying. Practice Florida storm response, spill reporting and crew scheduling.",
       objectives: [
-        "Read the association level sequence",
+        "Distinguish storm assistance requests from spill notifications",
         "Prioritize competing calls",
         "Plan coverage in crew-hours",
       ],
       lesson: [
-        "The Florida Water and Pollution Control Operators Association (FW&PCOA) offers voluntary collection certification. The progression starts at Level 3 and advances through Level 2 to Level 1. Level 1 training emphasizes supervision, leadership and decisions. Florida DEP licenses domestic wastewater treatment operators separately. Ask the association about current course and certification applications before scheduling training. Completing coursework and applying for the credential are separate steps. Retain the course record with the application materials.",
+        "An October 2025 short school notice from the Florida Water and Pollution Control Operators Association (FW&PCOA) described a voluntary collection sequence from Level 3 through Level 2 to Level 1. Confirm the current sequence, prerequisites and application with the association. The Florida Department of Environmental Protection (DEP) separately licenses domestic wastewater treatment plant operators.",
+        "A hurricane can interrupt lift station power just as heavy rain increases incoming flow. Before hurricane season, review mutual aid agreements, response contacts and backup power coverage. After a storm passes, authorized utility staff can use WATER Tracker to report facility status and request assistance. Florida’s Water-Wastewater Agency Response Network (FlaWARN) coordinates mutual aid between utilities.",
+        "A spill needs its own response. Follow the utility’s emergency plan and permit immediately. Under DEP guidance, an owner or operator reports an unauthorized discharge to the DEP district office or delegated local program. A spill over 1,000 gallons or a possible threat to public health or the environment also requires State Watch Office notification. For example, a 300-gallon release threatening a public beach triggers both routes. Record the time, location, estimated volume, affected area and response. A WATER Tracker update cannot replace those notifications.",
         "After intense rainfall a supervisor may have more open calls than crews. Use the utility’s emergency plan to escalate reported releases and immediate service threats. Separate active alarms from routine inspections. Identify the affected station, last confirmed condition and consequence of delay. Send updates to dispatch so a second report of the same event reaches the assigned team.",
         "For routine work that can proceed, budget the time each complete crew is available. Subtract travel, required briefings and reserved coverage before promising a completion time. A job needing two crews simultaneously can exceed available capacity even when the total hours look adequate. Give the next supervisor a named owner, next check time and unresolved conditions for each open priority.",
       ],
       topics: [
         { heading: "Check your training route", points: [
-          "Confirm the current prerequisite, course and application with the association. Use the past event notices for context and check the association calendar for new dates.",
+          "Verify collection prerequisites directly with FW&PCOA. A past course notice describes the program at that time.",
           "Ask Florida DEP about any separate domestic wastewater treatment duties. A collection course completion record is distinct from a treatment license.",
+        ] },
+        { heading: "Separate assistance and notification", points: [
+          "After a storm, WATER Tracker records utility status and resource needs. FlaWARN helps utilities coordinate mutual aid.",
+          "Notify the DEP district office or delegated local program of an unauthorized discharge. For a spill over 1,000 gallons or a possible threat to people or the environment, also notify the State Watch Office.",
+          "Follow the emergency plan and permit promptly. Record who received each report and track required written follow-up.",
         ] },
         { heading: "Protect response capacity", points: [
           "Follow the emergency plan for active releases and immediate service threats. Assign a named owner and next check time to each open priority.",
@@ -268,10 +278,11 @@ export const localCollection: Record<string, Module> = {
         ],
       },
       keyFacts: [
-        { label: "Collection program", value: "Voluntary FW&PCOA Levels 3, 2 and 1" },
+        { label: "Collection program", value: "Confirm current voluntary certification requirements with FW&PCOA." },
+        { label: "Storm assistance", value: "WATER Tracker records status and assistance requests. Spill notifications are separate." },
         { label: "Work planning", value: "One crew-hour is one crew available for one hour" },
       ],
-      workedExample: "Two crews have six hours each. Four crew-hours are reserved for storm response. Step 1: Calculate 2 × 6 = 12 crew-hours available. Step 2: Subtract four to leave eight for scheduled work, then check whether the crews are available together.",
+      workedExample: "The two crews in the table reserve four crew-hours for storm response. Can they perform a three-hour inspection together? Step 1: Two six-hour shifts provide 12 crew-hours. Step 2: Subtract the four reserved hours. The eight routine crew-hours exceed the six the job requires. Step 3: The crews overlap only from 10:00 to 12:00. Reschedule the inspection to protect storm coverage.",
       takeaway: "A useful assignment specifies responsibility, urgency and a time to verify progress.",
       mistakes: [
         "Confusing crew-hours with person-hours",
@@ -279,8 +290,8 @@ export const localCollection: Record<string, Module> = {
       ],
     },
     cards: [
-      ["Which association offers Florida voluntary collection certification?", "FW&PCOA."],
-      ["Which association level emphasizes supervision?", "Level 1, following Levels 3 and 2."],
+      ["How can Florida utilities report status and request assistance after a storm?", "Use WATER Tracker for facility status and resource needs."],
+      ["What does FlaWARN coordinate?", "Mutual aid among water and wastewater utilities."],
       ["What agency licenses Florida domestic wastewater treatment operators?", "Florida Department of Environmental Protection."],
       ["What is one crew-hour?", "One complete crew available for one hour."],
       ["What makes a storm handoff actionable?", "A location, owner, current condition and next check time."],
@@ -288,9 +299,9 @@ export const localCollection: Record<string, Module> = {
     ],
     practice: [
       [
-        "A Florida supervisor wants association coursework on conflict resolution and leadership. Which collection offering best fits?",
-        "FW&PCOA Level 1", "FW&PCOA Level 3", "DEP treatment Class C", "DEP water distribution Level 3",
-        "Level 1 collection training emphasizes supervision and leadership.", "e",
+        "A hurricane has passed and a Florida utility needs help restoring lift station service. Which system lets it record its operating status and request assistance?",
+        "WATER Tracker", "DEP’s sanitary sewer spill reporting tool", "The operator licensing portal", "The State Watch Office spill hotline",
+        "WATER Tracker records utility status and requests for support after a storm. A spill requires separate reporting under the emergency plan and permit.", "e",
       ],
       [
         "A trainee earns an association collection credential and applies for domestic treatment duties. Which program should verify the plant requirements?",
@@ -313,16 +324,16 @@ export const localCollection: Record<string, Module> = {
         "The incident record should retain both reports and route new evidence promptly to responders.", "m",
       ],
       [
-        "A survey needs two crews together for three hours. One is free 08:00–12:00 and one 10:00–14:00. What limits the plan?",
-        "Two hours of overlapping availability", "A shortage of total scheduled crew-hours", "Four hours of overlapping availability", "Three hours of mandatory travel time",
-        "The shared window is 10:00 to noon. Eight total crew-hours do not provide three concurrent hours.", "h",
+        "A survey needs two crews together for 90 minutes. One is free 07:30–10:15 and the other 09:00–12:00. Using 60 minutes per hour, how many additional minutes of shared availability are needed?",
+        "15 minutes", "30 minutes", "75 minutes", "45 minutes",
+        "Both crews are free from 09:00 to 10:15, or 75 minutes. The survey needs another 15 minutes with both crews present.", "h", "90-((10-9)*60+15)",
       ],
     ],
     mock: [
       [
-        "A training budget lists the first and final levels of Florida’s voluntary collection sequence. Which order is correct?",
-        "Level 3 to Level 1", "Level 1 to Level 3", "Level 2 to Level 4", "Level 4 to Level 2",
-        "The association starts the collection series at 3 and advances toward 1.", "e",
+        "A Florida utility reports a 600-gallon sanitary sewer spill threatening a creek to its DEP district office. Which additional notification does DEP guidance require because of the potential environmental impact?",
+        "The State Watch Office", "The operator certification program", "The association training office", "The FlaWARN mutual aid coordinator",
+        "A possible environmental or public health threat triggers State Watch Office notification even when the release is under 1,000 gallons.", "m",
       ],
       [
         "A station alert disappears before verification. Which handoff gives the incoming supervisor a clear assignment?",
@@ -341,8 +352,9 @@ export const localCollection: Record<string, Module> = {
       ],
     ],
     sources: [
-      { title: "Region 11 Wastewater Collection Short School, October 2025", url: "https://www.fwpcoa.org/content.aspx?page_id=4002&club_id=859275&item_id=2544576" },
-      { title: "Region 9 Wastewater Collections 1 and Water Distribution 1 Courses, September 2026", url: "https://fwpcoa.org/content.aspx?page_id=4002&club_id=859275&item_id=2768749" },
+      { title: "Florida DEP · Hurricane preparedness for domestic wastewater facilities", url: "https://floridadep.gov/sites/default/files/Hurricane%20Prep%20for%20DW%20Facilities%20Pamphlet-Final.pdf" },
+      { title: "Florida DEP · Wastewater incident reporting", url: "https://floridadep.gov/water/water-compliance-assurance/content/wastewater-incident-reporting" },
+      { title: "FlaWARN · Utility mutual aid", url: "https://flawarn.pwd.aa.ufl.edu/" },
       { title: "Florida DEP domestic wastewater licensing", url: "https://floridadep.gov/water/certification-restoration/content/water-and-domestic-wastewater-operator-certification" },
     ],
   },
@@ -576,21 +588,22 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Indiana collection certification and accepted inspection footage",
-      summary: "Indiana Water Environment Association (IWEA) runs voluntary collection certification. Learn how to document operating responsibility and check contractors’ inspection footage.",
+      summary: "Prepare for Indiana’s voluntary collection route. Confirm current requirements with the Indiana Water Environment Association (IWEA), document your operating decisions and reconcile contractors’ inspection footage.",
       objectives: [
         "Identify the roles of IWEA and ABC Testing",
         "Document supervisory decisions",
         "Reconcile inspected and accepted lengths",
       ],
       lesson: [
-        "The Indiana Water Environment Association (IWEA) administers voluntary collection certification. Its portal identifies standardized exams from ABC Testing, a WPI service. Check the current class and study documents with IWEA. The program name alone does not identify an edition for each class. Indiana treatment operator certification has a separate application. IWEA sends a verification request directly to the supervisor’s email after application. Distinguish the automatic receipt from the later exam confirmation.",
+        "IWEA’s program materials describe voluntary certification for collection operators. Confirm the available classes, qualifying experience and current exam materials through IWEA’s Certification Exams section. Indiana’s Department of Environmental Management (IDEM) handles state treatment certification separately. Its list of training providers includes IWEA. A provider listing alone does not grant a certificate or establish which courses qualify for credit.",
+        "Past IWEA application instructions asked for supervisor verification and listed standardized exams from ABC Testing, a WPI service. Check the instructions for your sitting. WPI lists both 2019 and 2025 collection criteria, so the most recent publication date alone cannot tell you which to study. Keep your application receipt and a separate confirmation of the actual appointment.",
         "For a collection application, retain verification of education and give an accurate supervisor contact. When describing responsibility for work, distinguish decisions you made from work you observed. For example, a supervisor might review an inspection contract, reject unreadable footage and arrange a second visit. A crew member might operate the camera and record the obstruction that ended the survey.",
         "Apply that distinction when reporting progress. A contractor’s total footage may include repeated passes and rejected sections. Put every accepted interval on one common distance scale. Count overlapping segments once and mark missing coverage explicitly. If a second pass fills an earlier gap, add the newly accepted part to the total. Preserve rejected footage and its reason in the project record.",
       ],
       topics: [
         { heading: "Match the system and the role", points: [
-          "IWEA’s program information uses service population for system classes. Your individual application also depends on qualifying duties and experience.",
-          "Give a current supervisor contact for verification. Check the study documents that apply to your class with IWEA before relying on an exam edition.",
+          "Ask IWEA about the class, qualifying duties and required experience. Verify treatment responsibilities separately with IDEM.",
+          "Provide a supervisor contact who can verify your duties. WPI publishes more than one edition of its collection criteria. Confirm the applicable outline with IWEA.",
         ] },
         { heading: "Reconcile camera surveys", points: [
           "Put accepted intervals on a common scale and mark rejected sections and gaps. When two passes show the same pipe, count each foot only once.",
@@ -600,20 +613,20 @@ export const localCollection: Record<string, Module> = {
       formulas: [{ name: "Two accepted intervals", formula: "Unique feet = first length + second length − overlap",
         note: "Only subtract overlap when both lengths refer to the same pipe." }],
       table: {
-        title: "IWEA system classifications by service population",
-        columns: ["System class", "People served"],
+        title: "Example inspection log for a 500-foot reach",
+        columns: ["Survey pass", "Accepted interval", "New coverage"],
         rows: [
-          ["I", "Up to 1,500"],
-          ["II", "1,501 to 15,000"],
-          ["III", "15,001 to 50,000"],
-          ["IV", "50,001 or more"],
+          ["First", "0 to 320 ft", "320 ft"],
+          ["Second", "280 to 460 ft", "140 ft"],
+          ["Combined", "0 to 460 ft", "460 ft total"],
+          ["Remaining", "None beyond 460 ft", "40 ft still to inspect"],
         ],
       },
       keyFacts: [
-        { label: "Certification", value: "Voluntary IWEA Classes I through IV" },
+        { label: "Certification", value: "Confirm the voluntary collection route directly with IWEA" },
         { label: "Inspection credit", value: "Count unique lengths that meet the specified acceptance criteria" },
       ],
-      workedExample: "A camera records feet 0–320 and 280–460 on the same scale. Step 1: The 40 feet from 280 to 320 appear twice. Step 2: Subtract that overlap from 500 recorded feet to obtain 460 unique feet.",
+      workedExample: "On a 500-foot reach, the crew accepts footage from 0–320 ft and 280–460 ft measured from the same end. Step 1: The 40 feet from 280 to 320 appear twice. Step 2: Subtract that overlap from 500 recorded feet to obtain 460 unique feet. Step 3: Request coverage from 460 to 500 ft before closing the work order.",
       takeaway: "Tie each inspection decision to a person and each accepted length to a traceable interval.",
       mistakes: [
         "Adding overlapping passes twice",
@@ -621,23 +634,23 @@ export const localCollection: Record<string, Module> = {
       ],
     },
     cards: [
-      ["Who administers Indiana voluntary collection certification?", "IWEA."],
+      ["Who can confirm the current Indiana voluntary collection application?", "The Indiana Water Environment Association (IWEA)."],
       ["What role does ABC Testing have?", "It provides standardized testing through WPI."],
-      ["Why supply an accurate supervisor email?", "IWEA sends a verification request to the supervisor."],
+      ["Why supply an accurate supervisor contact?", "The supervisor can verify duties, dates and the decisions you made."],
       ["What is accepted footage?", "Coverage meeting the agreed inspection quality criteria."],
       ["How do repeated passes affect unique coverage?", "Overlapping accepted intervals count once."],
       ["What helps defend rejection of a survey?", "A specific unmet criterion linked to the affected footage."],
     ],
     practice: [
       [
-        "An Indiana applicant needs to correct a supervisor email on a voluntary collection application. Which organization handles the application?",
-        "Indiana Water Environment Association", "The treatment facility permitting office", "The local drinking water utility", "The camera inspection contractor",
-        "IWEA administers the collection program and sends the supervisor verification request.", "e",
+        "IDEM lists IWEA among Indiana wastewater training providers. What does that listing establish?",
+        "IWEA is a potential source of wastewater training", "Every IWEA course earns state renewal credit", "IWEA issues every Indiana treatment license", "Training attendance satisfies all experience requirements",
+        "IDEM directs operators to check approval for the specific course. A provider listing alone cannot confirm credit or eligibility.", "e",
       ],
       [
-        "Which claim does the IWEA testing portal support?",
-        "ABC Testing provides a standardized exam", "Indiana develops every question locally", "Each class uses the oldest posted outline", "The testing center issues treatment licenses",
-        "IWEA identifies standardized testing from ABC Testing, a WPI service.", "e",
+        "A supervisor reviews an Indiana camera inspection log. Which entry documents a decision made by the applicant?",
+        "I rejected the blurred footage and requested a second survey", "I attended the pre-inspection meeting", "The contractor recorded a second camera pass", "The inspection truck was on site for six hours",
+        "Rejecting the footage and directing follow-up identifies the applicant’s own judgment. Attendance and equipment records alone leave the decision maker unclear.", "e",
       ],
       [
         "An inspector rejects footage where glare obscures a pipe joint. What should accompany the rejection?",
@@ -683,8 +696,11 @@ export const localCollection: Record<string, Module> = {
       ],
     ],
     sources: [
-      { title: "Collection Systems Exam Portal", url: "https://indianawea.org/collections-exams-portal-2/" },
-      { title: "Indiana Wastewater Collection System Operator Certification Program, Program Information", url: "https://indianawea.org/wp-content/uploads/2021/11/Certification-Program-Info.pdf" },
+      { title: "US EPA · CMOM § 2.4.3.1, CCTV inspection records", url: "https://www.epa.gov/sites/default/files/2015-10/documents/cmom_guide_for_collection_systems.pdf" },
+      { title: "IWEA · Education and certification exams", url: "https://indianawea.org/" },
+      { title: "IDEM · Wastewater associations and training providers, April 2026", url: "https://www.in.gov/dA/f33c8eb508/wastewater_cert_training_providers.pdf?language_id=1" },
+      { title: "WPI · Standardized collection exam study criteria", url: "https://www.gowpi.org/services/abc-testing/standardized-exams/standardized-wastewater-collection-operator-exams/" },
+      { title: "IWEA · Check current collection exam instructions", url: "https://indianawea.org/collections-exams-portal-2/" },
       { title: "Indiana DEM · Treatment operator certification and continuing education", url: "https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/" },
     ],
   },
@@ -1159,14 +1175,15 @@ export const localCollection: Record<string, Module> = {
         "Recognize nested meter boundaries",
       ],
       lesson: [
-        "New Jersey DEP uses the C series for public wastewater collection systems. The S series covers public wastewater treatment. A utility operating both must distinguish the duties of each position. Under N.J.A.C. 7:10A-1.15, a high school graduate with no higher degree seeking C-1 needs the approved introductory course unless NJDEP accepts equivalent training. Class 2, 3 and 4 applicants need relevant advanced training or an approved waiver. For equivalency, submit transcripts and course descriptions including textbooks. Check Table IIIA for the experience attached to your degree category. A passing score and a license are separate steps.",
+        "New Jersey’s Department of Environmental Protection (NJDEP) uses C for public wastewater collection and S for public treatment. Under N.J.A.C. 7:10A-1.14, NJDEP classifies collection systems by population served or population equivalent. For example, if NJDEP uses the flow basis of 100 gallons per person per day, 600,000 gallons per day represents 6,000 people. That falls in the C-2 band of 1,501–15,000. Confirm the assigned class before applying.",
+        "Use Table IIIA of 7:10A-1.15 to check your own experience. A C-1 applicant with only a high school diploma needs the approved introductory course. Classes C-2 through C-4 also require approved advanced collection training. A shared introductory course for C-1 and S-1 does not establish advanced collection credit. To request a waiver, submit transcripts and relevant course descriptions listing the textbooks. NJDEP must accept the equivalency. Echelon provides independent practice without licensing credit.",
         "During wet weather, the collection staff may need to identify which drainage area contributes the largest response relative to its size. Begin with comparable storm and dry periods. Subtract the expected dry volume from the measured storm volume at each outlet. Divide the excess gallons by the acres tributary to that meter.",
         "Map the contributing areas before adding results. An upstream branch can already be included at the downstream outlet. Check for flow diversions, differences in local rainfall and delays between gauges. A high number of gallons per acre helps direct inspection. It cannot by itself distinguish a direct connection from groundwater entering defective joints.",
       ],
       topics: [
         { heading: "Before enrolling in training", points: [
           "Distinguish the public collection C series from public treatment S duties. For example, Table IIIA lists one year of operating experience for C-1. A high school graduate with no higher degree needs three years for C-2.",
-          "Check department approval, relevant advanced training, experience and any prior-course credit with NJDEP. A course name or class number cannot establish the exam edition.",
+          "For C-2 through C-4, verify advanced collection training or an approved waiver. Check the education definitions in 7:10A-1.2 before using a degree to select an experience row.",
         ] },
         { heading: "Prioritize a basin for inspection", points: [
           "Match storms, dry baselines and observation windows. Trace the upstream boundaries so nested meters do not count the same gallons twice.",
@@ -1214,8 +1231,8 @@ export const localCollection: Record<string, Module> = {
         "The introductory course must be approved by the Department and relevant to the license. Experience is a separate requirement under Table IIIA.", "e",
       ],
       [
-        "A C-3 applicant has advanced training in an unrelated field. What should be verified before counting it?",
-        "Course relevance and DEP approval", "Distance between the classroom and work site", "The number of classmates employed by utilities", "The training provider’s years in business",
+        "A C-3 applicant completed an advanced course for another license series. What determines whether the course can count toward the collection requirement?",
+        "Course relevance and DEP approval", "Course duration and final grade alone", "The license level held by the instructor", "Approval for the other license series alone",
         "NJDEP specifies relevant approved advanced training for the higher classes.", "m",
       ],
       [
@@ -1236,9 +1253,9 @@ export const localCollection: Record<string, Module> = {
     ],
     mock: [
       [
-        "A New Jersey supervisor preparing a C-2 application has a public treatment course record. Which training reference is most relevant to check next?",
+        "A New Jersey C-2 applicant has completed an introductory course accepted for both C-1 and S-1. Which training reference is most relevant to check next?",
         "NJDEP’s collection course requirements", "Industrial wastewater sampling schedules", "The S-series treatment plant design outline", "The drinking water renewal fee schedule",
-        "C-2 and S credentials serve different functions. Review the C-2 training requirement with NJDEP.", "m",
+        "The shared introductory course covers the first level. Check the advanced collection course required for C-2 and any waiver NJDEP has accepted.", "m",
       ],
       [
         "A common outlet has 84,000 excess gallons, including 31,000 from one upstream branch. With matched timing and negligible storage, what is the remaining contribution?",
@@ -1257,10 +1274,11 @@ export const localCollection: Record<string, Module> = {
       ],
     ],
     sources: [
+      { title: "New Jersey exam admission, N.J.A.C. 7:10A-1.15 (Cornell LII copy)", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-15" },
+      { title: "System classification, N.J.A.C. 7:10A-1.14 (Cornell LII copy)", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-14" },
+      { title: "Experience and other definitions, N.J.A.C. 7:10A-1.2 (Cornell LII copy)", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-2" },
+      { title: "New Jersey Office of Administrative Law, access to the current code", url: "https://www.nj.gov/oal/rules/accessp/" },
       { title: "NJDEP, Water & Wastewater System Operator Licensing", url: "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/" },
-      { title: "NJDEP, Operator Licensing Frequently Asked Questions", url: "https://dep.nj.gov/wp-content/uploads/watersupply/bwse/water-wastewater-system-operator-licensing/faqs/view-faqs.pdf" },
-      { title: "NJDEP, N.J.A.C. 7:10A Operator Licensing Rules", url: "https://dep.nj.gov/wp-content/uploads/watersupply/bwse/water-wastewater-system-operator-licensing/rules/licensing.pdf" },
-      { title: "N.J.A.C. 7:10A-1.15 · Exam eligibility and Table IIIA, Cornell LII copy", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-15" },
     ],
   },
   NY: {

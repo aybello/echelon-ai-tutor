@@ -1,5 +1,4 @@
-import { wastewaterStreamForProduct } from "./wastewaterPaths";
-import { getAllActiveCourseKeys, getCourseByKey } from "./courseRegistry";
+import { getAllActiveCourseKeys, getCourseByKey, wastewaterStreamForProduct } from "./courseRegistry";
 
 /** Independent state SQL question banks have no trusted interactive game release. */
 export function isInteractiveCourseEligible(courseKey: string): boolean {

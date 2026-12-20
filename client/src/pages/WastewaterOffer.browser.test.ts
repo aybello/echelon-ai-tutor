@@ -74,3 +74,33 @@ it.each(["treatment", "collection"] as const)("keeps the New York %s offer, free
     expect(await card.count()).toBe(0);
   } finally { await page.close(); }
 }, 25000);
+
+it.each(["treatment", "collection"] as const)("sends only the selected New York %s launch tags and respects opt-outs", async stream => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(5000);
+  await page.route("**/*", route => route.request().resourceType() === "document"
+    ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
+  const checkout = async (query: string, state = "NY") => {
+    await page.goto(origin + wastewaterPassHref(stream, state).replace("#", "&" + query + "#"));
+    await page.getByRole("button", { name: "Buy course pass · US$79" }).click();
+    return page.evaluate(() => (window as any).calls);
+  };
+  const base = { productKey: "us-ww-" + stream, studyState: "NY" };
+  const generic = { ...base, utmSource: "us-course-catalogue" };
+  const utmCampaign = "ny_ww_" + stream;
+  const google = "utm_source=google&utm_medium=cpc&utm_campaign=" + utmCampaign;
+  try {
+    expect(await checkout(google + "&gclid=ignored&utm_content=ignored")).toEqual([
+      { ...base, utmSource: "google", utmMedium: "cpc", utmCampaign },
+    ]);
+    expect(await checkout("utm_source=meta&utm_medium=paid_social&utm_campaign=" + utmCampaign)).toEqual([
+      { ...base, utmSource: "meta", utmMedium: "paid_social", utmCampaign },
+    ]);
+    expect(await checkout(google + "&utm_source=other")).toEqual([generic]);
+    expect(await checkout(google.replace("google", "arbitrary"))).toEqual([generic]);
+    expect(await checkout(google.replace(stream, stream === "collection" ? "treatment" : "collection"))).toEqual([generic]);
+    expect(await checkout(google, "NJ")).toEqual([{ ...generic, studyState: "NJ" }]);
+    await page.evaluate(() => localStorage.setItem("echelon:ads-choice:v1", "denied"));
+    expect(await checkout(google)).toEqual([generic]);
+  } finally { await page.close(); }
+}, 25000);

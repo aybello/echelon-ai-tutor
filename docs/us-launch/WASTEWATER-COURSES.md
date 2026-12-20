@@ -7,7 +7,7 @@ The [35 editions](../../shared/wastewaterPaths.ts) span 24 states. They cover th
 | Treatment · `us-ww-treatment` | 13 | 228 | 152 | US$79 plus applicable tax |
 | Collection · `us-ww-collection` | 22 | 273 | 182 | US$79 plus applicable tax |
 
-Each pass covers all listed states within its stream. A learner who changes states keeps the same expiration date and pays nothing extra. Selecting a grade in a free guide does not buy a grade-specific bank. The price uses the existing entry tier. Confirm these proposed terms before enabling orders.
+Each pass covers all listed states within its stream. A learner who changes states keeps the same expiration date and pays nothing extra. Selecting a grade in a free guide does not buy a grade-specific bank. The launch price uses the [US entry tier](../../shared/usStatePricing.ts). Each edition combines the same technical core with one local chapter. The single price reflects how much of the curriculum the editions share.
 
 ## Start with New York
 
@@ -22,13 +22,24 @@ Each edition has one local chapter, ten technical chapters, 156 practice questio
 
 The [technical review](TECHNICAL-REVIEW.md) covers both 250-question cores. Each edition adds six local practice and four local mock items. Four New England collection chapters share five regional questions in the same pools. Counting every prompt once gives 501 practice and 334 reserved questions. The catalogue reports only distinct practice prompts per pass. Avoid multiplying per-edition counts by the number of states.
 
-See the [treatment review](LOCAL-TREATMENT-REVIEW.md) and [collection review](LOCAL-COLLECTION-REVIEW.md) for the state-by-state evidence and limits. The software and editorial checks do not establish professional signoff, an official exam match, training credit or eligibility. The 35 chapters include 19 state programs and ten voluntary credentials. Delaware, Hawaii, Montana, Nebraska and Virginia collection are operations practice only. Michigan separates the voluntary route from the pending state exam. Keep those distinctions on the sales surface. Confirm outstanding issuer details, particularly Arkansas, Florida, Indiana and New Jersey.
+See the [treatment review](LOCAL-TREATMENT-REVIEW.md) and [collection review](LOCAL-COLLECTION-REVIEW.md) for the state-by-state evidence and limits. The software and editorial checks do not establish professional signoff, an official exam match, training credit or eligibility. The 35 chapters include 19 state programs and ten voluntary credentials. Delaware, Hawaii, Montana, Nebraska and Virginia collection are operations practice only. Michigan separates the voluntary route from the pending state exam. Keep those distinctions on the sales surface. In the December 20 follow-up, Arkansas, Florida and Indiana collection exercises moved to documented operating decisions. Current association classes, availability and prerequisites remain unconfirmed. The New Jersey treatment and collection reviews use published copies of N.J.A.C. 7:10A and Rutgers training descriptions. Confirm current requirements directly with NJDEP before relying on them for an application.
+
+## New York campaign checks
+
+Start at `/us/courses?state=NY&stream=wastewater-treatment&usProduct=us-ww-treatment#course-prices` or the equivalent collection link. Insert the three query fields before the fragment.
+
+| Channel | utm_source | utm_medium | utm_campaign |
+| --- | --- | --- | --- |
+| Google Search | google | cpc | ny_ww_treatment or ny_ww_collection |
+| Meta | meta | paid_social | ny_ww_treatment or ny_ww_collection |
+
+Check the test checkout session metadata. The selected New York stream must match the campaign. Other states, ambiguous tags, unknown combinations and tracking opt-outs keep the generic catalogue source. The page forwards only these fixed values on a direct checkout. It does not persist campaign data across visits, add advertising pixels or report purchases to ad platforms. Confirm the live offer, tracking policy and spending limit before starting any paid campaign.
 
 ## Release and rollback for Manus
 
 1. Review the local chapters and both cores with a qualified reviewer. Confirm the scope, sources, safety examples and price. Resolve disputed guidance before accepting orders. Follow the [production release gate](../production-release-gate.md) and record the deployed revision.
 2. Merge and deploy the reviewed branch via the existing Manus process. By default only the guides are offered. No database migration, import, new Stripe price ID or manual access grant is required. The existing individual checkout creates the USD line item, calculates tax and relies on a verified paid webhook.
-3. On a staging instance with test services, set the server variable `US_WASTEWATER_RELEASE=ww-2026-12-v2` and restart. The [commercial check](../../server/commercialAvailability.ts) accepts the exact reviewed version only. The [server inventory](../../server/wastewaterCourses/inventory.ts) validates the actual source bindings and counts unique practice prompts. SQL rows cannot release this content. Confirm the two keys and counts above in `stripe.getCommercialAvailability`.
+3. On a staging instance with test services, set the server variable `US_WASTEWATER_RELEASE=ww-2026-12-v3` and restart. The [commercial check](../../server/commercialAvailability.ts) accepts the exact reviewed version only. The [server inventory](../../server/wastewaterCourses/inventory.ts) validates the actual source bindings and counts unique practice prompts. SQL rows cannot release this content. Confirm the two keys and counts above in `stripe.getCommercialAvailability`.
 4. Check both New York links with and without an account. Test cancellation, completed checkout, email sign-in, return to the correct state, the four receipt links, another included state, wrong-stream denial, tutor quota and a timed submission. Check a free guide, an existing US pass and a Canadian pass. Confirm production readiness separately from local tests. Enable the same revision in production only after approval.
 5. To pause new sales, unset the variable on every instance and restart. Confirm both keys disappear and new checkout is denied. Honor existing paid sessions, receipts and active purchases. Keep the course routes and entitlement code in place. Any change to assessment sources, IDs, answer placement or the profile requires a new version in both [declarations](../../shared/wastewaterPaths.ts) and [banks](../../server/wastewaterCourses/banks.ts), fresh review and a matching release setting.
 

@@ -41,6 +41,25 @@ describe("US collection chapters", () => {
     expect(michigan).toMatch(/MWEA.*voluntary/);
   });
 
+  it("grounds graded decisions in current public sources when association details are uncertain", () => {
+    for (const [code, agency, answer] of [
+      ["AR", "adeq.state.ar.us", "Responsible charge involving decisions that affect plant operation"],
+      ["FL", "floridadep.gov", "The State Watch Office"],
+      ["IN", "www.in.gov", "IWEA is a potential source of wastewater training"],
+      ["NJ", "www.law.cornell.edu", "NJDEP’s collection course requirements"],
+    ] as const) {
+      const chapter = chapters[code]!;
+      expect(chapter.sources.map(source => new URL(source.url).hostname), code).toContain(agency);
+      const items = [...chapter.practice, ...chapter.mock];
+      expect(items.map(item => item[1]), code).toContain(answer);
+      if (code !== "NJ") {
+        expect(items.map(([stem, key]) => stem + " " + key).join(" "), code)
+          .not.toMatch(/(?:AWEA|FW&PCOA|IWEA).{0,35}(?:class|level|grade) (?:[A-D]|[1-4]|I{1,3}|IV)\b/i);
+      }
+    }
+    expect(chapters.NJ!.mock.find(([stem]) => stem.includes("C-2"))?.[5]).toContain("advanced collection");
+  });
+
   it("ties the New York scored counts to four published outlines without treating unscored items as a topic", () => {
     const { lesson, sources } = chapters.NY!;
     expect(gradeTotals("NY")).toEqual([100, 100, 100, 100]);

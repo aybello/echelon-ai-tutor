@@ -115,18 +115,21 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     const { owner } = await course.identity();
     const ny = { owner, version: wastewaterVersion, key: "us-ww-ny-" + stream } as const;
 
-    vi.stubEnv("US_WASTEWATER_RELEASE", "ww-2026-12-v1");
+    vi.stubEnv("US_WASTEWATER_RELEASE", "ww-2026-12-v2");
     await expect(guest.stripe.createCheckoutSession({ productKey })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     expect(mocks.create).not.toHaveBeenCalled();
-    vi.stubEnv("US_WASTEWATER_RELEASE", "ww-2026-12-v2");
+    vi.stubEnv("US_WASTEWATER_RELEASE", wastewaterVersion);
     const availableProducts = await guest.stripe.getCommercialAvailability();
     expect(availableProducts.products).toContainEqual({ key: productKey, questionCount: distinct });
     await expect(guest.stripe.createCheckoutSession({ productKey: ny.key })).rejects.toThrow();
     await expect(learner("stale@example.test", referer, { id: 2, email: null }).stripe.createCheckoutSession({ productKey }))
       .rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     // Exercise both same-origin referral and explicit selection without a Referer.
-    if (stream === "treatment") await guest.stripe.createCheckoutSession({ productKey });
-    else await learner(null).stripe.createCheckoutSession({ productKey, studyState: "NY" });
+    const tags = stream === "treatment"
+      ? { utmSource: "google", utmMedium: "cpc", utmCampaign: "ny_ww_treatment" }
+      : { utmSource: "meta", utmMedium: "paid_social", utmCampaign: "ny_ww_collection" };
+    if (stream === "treatment") await guest.stripe.createCheckoutSession({ productKey, ...tags });
+    else await learner(null).stripe.createCheckoutSession({ productKey, studyState: "NY", ...tags });
     expect(mocks.create).toHaveBeenCalledOnce();
     const params = mocks.create.mock.lastCall![0];
     expect(params).toMatchObject({
@@ -134,6 +137,7 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
       line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: 7900, tax_behavior: "exclusive" } }],
       metadata: {
         product_key: productKey, checkout_site: "US", checkout_state: "NY",
+        utm_source: tags.utmSource, utm_medium: tags.utmMedium, utm_campaign: tags.utmCampaign,
         entitlement_type: "individual_exam_pass", individual_access_policy: "individual-exam-pass-12-month-v1",
       },
     });

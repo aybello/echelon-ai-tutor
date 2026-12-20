@@ -344,13 +344,37 @@ export const localTreatment: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "New Jersey S and N licenses at the industrial discharge boundary",
+      summary: "Follow wastewater from industrial pretreatment through the sewer to the public plant. Check the assigned system class, then find the admission requirements for that license.",
       objectives: ["Separate the responsibilities of S, N and C operators.", "Identify the appropriate training evidence.", "Evaluate the combined strength of two waste streams."],
       lesson: [
-        "New Jersey’s public wastewater treatment licenses run from S-1 to S-4. The industrial wastewater treatment series runs from N-1 to N-4. The public collection system is a third category, C. Start by identifying the licensed system and the duties under discussion. A wastewater sample can pass through all three operations on its way from a production line to the receiving water.",
-        "NJDEP lists different admission requirements for the two treatment series. Examine Table IIIA of N.J.A.C. 7:10A-1.15 for the public treatment route and Table IIIB for industrial treatment. Public treatment Classes 2 through 4 require approved advanced training, subject to accepted equivalency. The industrial route calls for an approved industrial waste course or a Department-accepted equivalent. If seeking a course waiver, submit transcripts and relevant course descriptions, including the textbooks used. A study subscription supplies practice and cannot award that approval.",
-        "Compare two Class 3 applicants with high school diplomas. Table IIIA lists three operating years plus three years of direct responsible charge for S-3. Table IIIB lists six operating years for N-3. The totals match, but the S-3 applicant needs a record of responsible charge. Check your own education category and the Department’s current criteria.",
+        "New Jersey’s public wastewater treatment licenses run from S-1 to S-4. The industrial wastewater treatment series runs from N-1 to N-4. The public collection system is a third category, C. Start by identifying the licensed system and the duties under discussion. For example, a permitted industrial system can discharge to a public sewer leading to a municipal plant. Trace the sequence from N to C to S. Check the designation at each location before choosing a license.",
+        "N.J.A.C. 7:10A-1.14 classifies treatment systems by points. The public and industrial scales differ. A score of 52 places a public plant in S-2 and an industrial plant in N-3. Use the points assigned by the New Jersey Department of Environmental Protection (NJDEP).",
+        "For exam admission, use Table IIIA of 7:10A-1.15 for S and Table IIIB for N. An S applicant with only a high school diploma needs the approved introductory course. S-2 through S-4 also require approved advanced training in the relevant subject. N applicants at every level need an approved industrial waste course. To request a waiver, submit transcripts and course descriptions identifying the textbooks used. NJDEP decides whether the training is equivalent. Echelon provides independent practice without licensing credit.",
+        "Compare two Class 3 applicants in the high school diploma category. Table IIIA lists three operating years plus three years of direct responsible charge for S-3. Table IIIB lists six operating years for N-3. For S-3, document daily, on-site supervision of operations and maintenance at a Class 2 or higher system while holding at least a second-level license. For N, the Board may accept manufacturing and process experience in place of operating experience. Verify the education category under 7:10A-1.2, especially for degrees outside engineering or a related science.",
         "For a plant receiving an industrial discharge, compare mass as well as concentration. The mixed concentration of a conservative constituent depends on how much each stream contributes. Multiply each concentration by its corresponding flow, add those products, and divide by total flow. Use consistent units and the same interval. This simple balance assumes complete mixing without reaction, settling or other sources.",
       ],
+      topics: [
+        { heading: "Read the right table", points: [
+          "Check the system’s assigned class in 7:10A-1.14. Use 7:10A-1.15 to check your own eligibility. A system’s points cannot show whether you have enough experience.",
+          "Check introductory coursework for public treatment and advanced training for S-2 through S-4. Verify industrial waste training separately for all N levels.",
+        ] },
+        { heading: "Check a proposed blend", points: [
+          "Use representative concentrations from the same interval and convert both flows to the same units.",
+          "For a conservative constituent with two positive flows, the result must lie between the inlet concentrations. For pH, investigate buffering and reactions before predicting a mixed value.",
+        ] },
+      ],
+      table: {
+        title: "NJDEP treatment system point ranges under 7:10A-1.14",
+        columns: ["Class", "Public treatment (S)", "Industrial treatment (N)"],
+        rows: [
+          ["1", "30 or less", "6–19"],
+          ["2", "31–55", "20–49"],
+          ["3", "56–75", "50–69"],
+          ["4", "76 or more", "70 or more"],
+        ],
+      },
+      formulas: [{ name: "Flow-weighted concentration", formula: "(Q₁ × C₁ + Q₂ × C₂) ÷ (Q₁ + Q₂)",
+        note: "Use the flow Q and concentration C for each inlet. Assume complete mixing of a conservative constituent." }],
       keyFacts: [
         { label: "S license", value: "Public wastewater treatment. Confirm the assigned level and education requirements." },
         { label: "N license", value: "Industrial wastewater treatment has a separate experience table." },
@@ -365,7 +389,7 @@ export const localTreatment: Record<string, Module> = {
       ["New Jersey N series", "Industrial wastewater treatment system operators"],
       ["New Jersey C series", "Public wastewater collection system operators"],
       ["Admission table for industrial treatment", "Table IIIB of N.J.A.C. 7:10A-1.15"],
-      ["Training equivalency evidence", "Transcripts and descriptions of relevant coursework for NJDEP review"],
+      ["Training equivalency evidence", "Transcripts and relevant course descriptions listing the textbooks used"],
       ["Mixed conservative concentration", "Sum of each flow times its concentration divided by total flow"],
     ],
     practice: [
@@ -377,14 +401,17 @@ export const localTreatment: Record<string, Module> = {
       ["A report predicts the pH of combined industrial and public wastewater by averaging the two measured pH numbers. What is the problem?", "pH is logarithmic and the streams can have different buffering capacities", "A direct mean works only for a public treatment license", "pH always follows the stream with the greater volume", "The higher pH must be subtracted from the lower one", "Acid-base reactions and buffering control the final pH. A linear average of pH readings cannot represent those effects.", "h"],
     ],
     mock: [
-      ["A New Jersey applicant with a high school diploma compares S-3 and N-3. What does the S-3 experience row specifically require within its six-year total?", "Three years in direct responsible charge", "Six years in direct responsible charge", "Two years in direct responsible charge", "One year in direct responsible charge", "Table IIIA lists three operating years plus three years of direct responsible charge for this S-3 education category. Table IIIB lists six operating years for N-3.", "m"],
-      ["A manufacturer discharges to a public sewer after on-site industrial treatment. Which pair describes the on-site treatment system and the downstream public collection system, in that order?", "N then C", "C then N", "S then C", "N then S", "Industrial treatment falls under N. The next system named is the collection network, which falls under C.", "m"],
+      ["A New Jersey applicant in the high school diploma category compares S-3 and N-3. What does the S-3 experience row specifically require within its six-year total?", "Three years in direct responsible charge", "Six years in direct responsible charge", "Two years in direct responsible charge", "One year in direct responsible charge", "Table IIIA lists three operating years plus three years of direct responsible charge for this S-3 education category. Table IIIB lists six operating years for N-3.", "m"],
+      ["A manufacturer operates an NJDEP-classified industrial wastewater treatment system discharging to a public sewer. Which pair describes the on-site treatment system and the downstream public collection system, in that order?", "N then C", "C then N", "S then C", "N then S", "Industrial treatment falls under N. The next system named is the collection network, which falls under C.", "m"],
       ["A dissolved tracer enters at 60 gpm and 240 mg/L. The receiving stream contributes 180 gpm with no tracer. What concentration follows complete mixing?", "60 mg/L", "80 mg/L", "120 mg/L", "180 mg/L", "The tracer-bearing stream supplies one quarter of the combined flow. Multiply 240 mg/L by one quarter.", "m", "60*240/(60+180)"],
       ["A calculated nonreactive mixed concentration exceeds both inlet concentrations. No other sources are reported. What should be checked first?", "Flow units, sample timing and the denominator", "Whether the smaller flow should be omitted", "Whether both concentrations should be added directly", "Whether a larger discharge pipe would raise the predicted value", "A positive weighted average lies between the inlet values. An outlying prediction indicates an input, calculation or assumption problem.", "h"],
     ],
     sources: [
+      { title: "New Jersey exam admission, N.J.A.C. 7:10A-1.15 (Cornell LII copy)", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-15" },
+      { title: "System classification, N.J.A.C. 7:10A-1.14 (Cornell LII copy)", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-14" },
+      { title: "Experience and other definitions, N.J.A.C. 7:10A-1.2 (Cornell LII copy)", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-2" },
+      { title: "New Jersey Office of Administrative Law, access to the current code", url: "https://www.nj.gov/oal/rules/accessp/" },
       { title: "NJDEP water and wastewater operator licensing", url: "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/" },
-      { title: "New Jersey examination criteria, N.J.A.C. 7:10A-1.15 (Cornell LII copy)", url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-15" },
     ],
   },
   NY: {

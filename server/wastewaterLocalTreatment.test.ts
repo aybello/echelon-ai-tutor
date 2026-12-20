@@ -23,6 +23,16 @@ describe("State wastewater treatment chapters", () => {
     }
   });
 
+  it("keeps New Jersey S and N admission rules separate from the collection route", () => {
+    const chapter = localTreatment.NJ!;
+    const answer = (pattern: RegExp) =>
+      [...chapter.practice, ...chapter.mock].find(([stem]) => pattern.test(stem))?.[1];
+    expect(answer(/designated N-3/)).toBe("Industrial treatment under Table IIIB");
+    expect(answer(/S-2 applicant/)).toBe("An approved advanced treatment course");
+    expect(answer(/compares S-3 and N-3/)).toBe("Three years in direct responsible charge");
+    expect(chapter.sources.some(source => source.url.endsWith("7-10A-1-15"))).toBe(true);
+  });
+
   it("distinguishes New York process scope, application approval and chief/shift grade boundaries", () => {
     const bank = banks["us-ww-ny-treatment"]!;
     const answer = (pool: "practice" | "mock", pattern: RegExp) => {

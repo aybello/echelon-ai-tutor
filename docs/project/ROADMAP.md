@@ -6,6 +6,8 @@
 
 ## First priority · US wastewater
 
+**20 December update** · [PR #417](https://github.com/aybello/echelon-ai-tutor/pull/417) adds [two wastewater study passes covering 35 editions](../us-launch/WASTEWATER-COURSES.md). Start release checks with New York treatment and voluntary NYWEA collection. Confirm professional review, the deployed version, both test purchases and learner access before enabling sales or promoting either pass. The separate 500-question New York draft remains under review.
+
 **19 December update** · Start with Arizona, Alaska and Texas. Check the [Arizona](../us-launch/ARIZONA-WASTEWATER.md), [Alaska](../us-launch/ALASKA-WASTEWATER.md) and [Texas](../us-launch/TEXAS-WASTEWATER.md) scope and run the [read-only check for 17 banks](../us-launch/WPI-WASTEWATER-CHECKS.md#read-only-release-check-for-nine-states) against the deployed database. Confirm payment, receipt links and access in the release environment before promoting a state. The Alaska pond guide stays free. The New York treatment review remains open.
 
 **Regional study plans** · [Nevada, South Carolina, Georgia, Oregon, Mississippi and Virginia](../us-launch/WPI-REGIONAL-OUTLINES.md) continue the shared courses in [PR #411](https://github.com/aybello/echelon-ai-tutor/pull/411). Verify the 33 regional selections and the 2023 versus 2025 practice draws. The [nine-state checks](../us-launch/WPI-REGIONAL-OUTLINES.md#nine-state-release-checks) cover 56 grade-specific paths and two separate Mississippi practice passes. The US homepage now shares the Canadian equipment preview and manager example while keeping US units and employer inquiries. Check both domains after an approved release.

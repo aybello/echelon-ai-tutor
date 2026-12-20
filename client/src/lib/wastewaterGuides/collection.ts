@@ -4,25 +4,25 @@ export const collectionGuides: WastewaterGuide[] = [
   {
     state: "AR",
     stream: "wastewater-collection",
-    credential: "AWEA Collection System Operator, Classes 1–4",
+    credential: "Arkansas collection operator preparation",
     status: "voluntary",
-    scope: "The Arkansas Water Environment Association (AWEA) offers voluntary certification for collection system operators. The program starts at Class 1 and progresses to Class 4.",
-    nextStep: "Ask AWEA’s certification committee which class fits your experience and request its current study outline.",
+    scope: "A utility may ask for voluntary collection certification through the Arkansas Water Environment Association (AWEA). Arkansas DEQ regulates treatment plant operators separately.",
+    nextStep: "Confirm the credential with the employer and current availability with AWEA. If your duties include treatment decisions, check the facility process and licensing requirements with DEQ.",
     source: {
-      title: "AWEA collection system certification",
-      url: "https://awea-ar.org/certification/",
+      title: "Arkansas DEQ · Treatment operator and facility definitions, § 22-103",
+      url: "https://adeq.state.ar.us/regs/files/car/8CARpt.22.pdf",
     },
     questions: [
       {
-        prompt: "An Arkansas employer asks for AWEA Class 2 in collections. A new employee holds a wastewater treatment license. Which document would show whether the employee meets the employer’s requirement?",
+        prompt: "An Arkansas employer requests proof of a specific voluntary collection credential. Which document most directly shows whether a licensed treatment operator holds that credential?",
         choices: [
           "The treatment plant’s classification letter",
           "The operator’s treatment license renewal receipt",
-          "An AWEA collection operator certificate showing the class",
+          "A current collection certificate from the requested issuer showing the class earned",
           "A distribution operator training transcript",
         ],
         correct: 2,
-        explanation: "AWEA issues a separate voluntary collection credential. The certificate identifies the class earned. A treatment license alone does not document that award.",
+        explanation: "The employer can compare the issuer, class and validity of the collection certificate against the job requirement. A state treatment license alone does not establish that separate award.",
       },
       {
         prompt: "A survey shows an upstream sewer invert at 412.8 ft and a downstream invert at 410.4 ft. The horizontal distance is 600 ft. What is the pipe slope as a percentage?",
@@ -88,25 +88,25 @@ export const collectionGuides: WastewaterGuide[] = [
   {
     state: "FL",
     stream: "wastewater-collection",
-    credential: "FW&PCOA Wastewater Collection, Levels 3, 2 and 1",
+    credential: "FW&PCOA wastewater collection",
     status: "voluntary",
-    scope: "The Florida Water and Pollution Control Operators Association (FW&PCOA) offers voluntary collection certification starting at Level 3 and advancing to Level 1. Florida DEP separately licenses domestic wastewater treatment operators.",
-    nextStep: "Confirm your entry level and certification application with FW&PCOA. Check DEP licensing requirements if your duties also include treatment plant operation.",
+    scope: "Past Florida Water and Pollution Control Operators Association (FW&PCOA) notices describe voluntary collection certification. Florida DEP separately licenses domestic wastewater treatment plant operators. This guide covers lift stations and Florida storm response.",
+    nextStep: "Confirm current levels and application requirements with FW&PCOA. Check Florida DEP licensing requirements if you will also operate a treatment plant.",
     source: {
-      title: "Florida DEP operator licensing requirements",
-      url: "https://floridadep.gov/water/certification-restoration/content/water-and-domestic-wastewater-operator-certification",
+      title: "Florida DEP emergency preparedness and response",
+      url: "https://floridadep.gov/water/water-compliance-assurance/content/emergency-response",
     },
     questions: [
       {
-        prompt: "A Florida crew member has earned FW&PCOA Wastewater Collection Level 3 and wants the next credential in that program. Which application should the operator investigate?",
+        prompt: "After a hurricane, a Florida utility needs equipment from neighboring utilities to restore wastewater pumping. Which network coordinates this kind of mutual aid?",
         choices: [
-          "DEP Wastewater Treatment Class C",
-          "FW&PCOA Wastewater Collection Level 1",
-          "DEP Water Distribution Level 2",
-          "FW&PCOA Wastewater Collection Level 2",
+          "The DEP operator certification program",
+          "The State Watch Office spill hotline",
+          "The DEP wastewater permit program",
+          "Florida’s Water-Wastewater Agency Response Network (FlaWARN)",
         ],
         correct: 3,
-        explanation: "The voluntary collection sequence runs from Level 3 to Level 2 and then to Level 1. State treatment and distribution licenses follow their own requirements.",
+        explanation: "FlaWARN coordinates mutual aid between utilities. After a storm, utilities can record operational status and request help through WATER Tracker. Spill notifications follow a separate process.",
       },
       {
         prompt: "A lift station pump draws the wet well down by 1,800 US gal in six minutes. Inflow averages 120 US gal/min during the test. What is the pump’s average discharge rate?",
@@ -125,17 +125,17 @@ export const collectionGuides: WastewaterGuide[] = [
   {
     state: "IN",
     stream: "wastewater-collection",
-    credential: "IWEA Collection Systems, CS-I through CS-IV",
+    credential: "Indiana voluntary collection preparation",
     status: "voluntary",
-    scope: "The Indiana Water Environment Association (IWEA) offers four voluntary classes and uses standardized ABC Testing exams through WPI. The exam portal does not pair each Indiana class with a specific WPI class and edition.",
-    nextStep: "Confirm the class and exam edition with IWEA before choosing an outline. For CS-III or CS-IV, document your in-charge duties on the application.",
+    scope: "Indiana Water Environment Association (IWEA) materials describe voluntary certification for collection operators. Indiana’s state treatment operator certification follows a separate process.",
+    nextStep: "Use Education → Certification Exams on IWEA’s website. Confirm the current class, study outline and required experience. Record the decisions you made and who can verify them.",
     source: {
-      title: "IWEA collection systems exam portal",
-      url: "https://indianawea.org/collections-exams-portal-2/",
+      title: "IWEA · Education and certification exams",
+      url: "https://indianawea.org/",
     },
     questions: [
       {
-        prompt: "A CS-III applicant supervised a crew and also made decisions about collection system operations. Which application entry best documents the in-charge work IWEA asks about?",
+        prompt: "An Indiana applicant supervised a crew and made decisions about collection system operations. Which application entry best documents direct operating responsibility?",
         choices: [
           "The job title and number of direct reports",
           "The operating decisions made, responsibility held and dates of service",
@@ -143,7 +143,7 @@ export const collectionGuides: WastewaterGuide[] = [
           "The pump stations served and the total length of sewer maintained",
         ],
         correct: 1,
-        explanation: "IWEA asks higher-class applicants to document their in-charge experience. A description of operational authority and when it was exercised helps reviewers assess duties beyond staff supervision.",
+        explanation: "A reviewer can check the decisions against dates and operating records. A job title and head count alone do not identify who directed the work.",
       },
       {
         prompt: "A utility schedules 12% of its 75 miles of sewer for inspection this year. Crews have completed 31,680 ft. How many miles remain in the annual target? Use 5,280 ft per mile.",
