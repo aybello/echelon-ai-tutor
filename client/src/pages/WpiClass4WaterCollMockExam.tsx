@@ -2,7 +2,8 @@ import MockExamShell from "@/components/MockExamShell";
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
-// WPI Class IV Wastewater Collection exam blueprint: 100 questions
+
+const MOCK_DESCRIPTION = "Take a three-hour WPI Class IV wastewater collection mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Equipment Operation, Evaluation & Maintenance": { bg: "#DBEAFE", color: "#1D4ED8" },
   "Collection System O&M & Restoration": { bg: "#DCFCE7", color: "#15803D" },
@@ -18,7 +19,7 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 export default function WpiClass4WaterCollMockExam() {
   usePageMeta({
     title: "WPI Class IV Wastewater Collection Mock Exam",
-    description: "Timed practice for WPI Class IV Wastewater Collection topics. Check your certifying authority's exam edition and local requirements.",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -32,7 +33,8 @@ export default function WpiClass4WaterCollMockExam() {
     <MockExamShell
       title="WPI Class IV Wastewater Collection Mock Exam"
       badge="WPI CLASS IV · WASTEWATER COLLECTION"
-      metaDescription="100-question timed mock exam for the WPI Class IV Wastewater Collection certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class IV wastewater collection mock exam, ABC WPI exam prep, BC EOCP Level IV, Alberta AWWOA Class IV, US wastewater collection operator exam"
       examQuestions={100}
       examDuration={3 * 60 * 60}

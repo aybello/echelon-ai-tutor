@@ -1,5 +1,6 @@
 import { useParams } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
+import { wastewaterMockFormat } from "@shared/usWastewaterMock";
 import { statePracticeBank, PA_PRACTICE_MOCK, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
 import QuestionBankGames from "@/components/QuestionBankGames";
 import UsBankQuiz from "./UsBankQuiz";
@@ -24,6 +25,7 @@ export default function UsBankStudyRoute({ tool }: { tool: StudyTool }) {
 function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
+  const count = wastewaterMockFormat(courseKey)?.count ?? PA_PRACTICE_MOCK.count;
   const { isLoading, dbUnavailable } = useMockExamMetadata(courseKey);
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
@@ -32,7 +34,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     badge={`${bank.stateName.toUpperCase()} · INDEPENDENT PRACTICE`}
     noindex
     metaDescription={`Echelon practice session, not an official ${bank.stateName} exam blueprint or prediction.`}
-    examQuestions={PA_PRACTICE_MOCK.count}
+    examQuestions={count}
     examDuration={PA_PRACTICE_MOCK.duration}
     passThreshold={PA_PRACTICE_MOCK.passThreshold}
     moduleTargets={{}}
@@ -43,7 +45,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     formulaPath={course.formulaPath ?? undefined}
     formulaLabel={course.formulaPath ? "Formula sheet" : undefined}
     currentPath={course.mockExamPath}
-    infoLine={`Echelon practice settings only: 100 questions, 3 hours, 70% practice target. Not ${bank.stateName} exam requirements.`}
+    infoLine={`Echelon practice uses ${count} questions, a three-hour timer and a 70% target. Check your ${bank.stateName} exam notice for current requirements.`}
     stream={course.track === "wastewater-collection" || course.track === "wastewater-treatment" ? "wastewater" : "water"}
     showProvinceSelector={false}
     accentColor="#0369A1"

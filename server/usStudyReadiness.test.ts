@@ -76,7 +76,9 @@ describe("US individual course access and study content", () => {
     const preview = buildPreviewSample(previewRowsForBank(rows, key), FREE_TRIAL_LIMIT, "practice");
     expect(parseLearnerQuestions(preview)).toHaveLength(FREE_TRIAL_LIMIT);
     const mock = mockSpecification(key);
-    expect(mock.count).toBe(100);
+    const utahWastewater = key === "ut-wastewater-treatment" || key === "ut-wastewater-collection";
+    expect(mock.count).toBe(utahWastewater ? 110 : 100);
+    expect(mock.scoredCount).toBe(100);
     expect(selectMockQuestions(pool, {}, mock.count, () => 0.5)).toHaveLength(mock.count);
     expect(pool.filter(q => !q.isCalc)).toHaveLength(bank.conceptualCount);
     const sample = parseLearnerQuestions(buildFullAccessSample(rows, undefined, () => 0.5));

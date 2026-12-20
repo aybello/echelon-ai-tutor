@@ -13,6 +13,7 @@ import { dashboardExamResult, safeCurrentDestination, signInHref } from "@shared
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
 import { withUSStudyContext } from "@shared/usStudyContext";
+import { regionalWpiStudySearch } from "./accountAccess";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
@@ -390,6 +391,15 @@ export default function StudentDashboard() {
   const focusCourse = (selectedCourseKey ? resolveCourseKey(selectedCourseKey) : undefined)
     ?? (studyFocus.data?.courseKey ? resolveCourseKey(studyFocus.data.courseKey) : undefined)
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
+  const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
+  function studyHref(path: string) {
+    if (!regionalSearch || !focusCourse) return path;
+    // Recommendations may point outside this course. Scope only the final
+    // study links, after their mode and topic parameters have been added.
+    const [target] = path.split(/[?#]/, 1);
+    if (target !== focusCourse.quizPath && target !== focusCourse.mockExamPath && target !== "/account") return path;
+    return withUSStudyContext(path, focusCourse.courseKey, regionalSearch);
+  }
   // Topic totals are scoped only by selectedCourseKey, not the primary study
   // focus. Never attach an all-course topic aggregate to one course's quiz.
   const topicPracticeCourse = selectedCourseKey ? resolveCourseKey(selectedCourseKey) : undefined;
@@ -424,7 +434,7 @@ export default function StudentDashboard() {
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <ReviewButton examType={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
             <SuggestionButton courseKey={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
-            <a href="/account" style={{
+            <a href={studyHref("/account")} style={{
               background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8,
               padding: "7px 14px", color: "#475569", fontSize: 13, fontWeight: 600, cursor: "pointer",
               textDecoration: "none", display: "inline-block",
@@ -467,9 +477,9 @@ export default function StudentDashboard() {
           course={focusCourse?.displayName ?? tr("Your courses", "Vos cours")}
           title={setupNeeded ? tr("Build your study plan", "Créez votre plan d’étude") : nextRecommendation?.title ?? (focusCourse ? tr("Pick up your next study session", "Passez à votre prochaine séance d’étude") : tr("Choose your course", "Choisissez votre cours"))}
           description={setupNeeded ? tr("A short diagnostic can help focus your practice. If you want to get started straight away, try a Quick 10.", "Un court test diagnostique peut vous aider à cibler votre pratique. Si vous voulez commencer tout de suite, essayez une série de 10 questions rapides.") : nextRecommendation?.description ?? tr("Practise, review the explanation and keep building your understanding.", "Exercez-vous, revoyez l’explication et continuez d’approfondir vos connaissances.")}
-          href={setupNeeded && focusCourse ? `/activate/${encodeURIComponent(focusCourse.courseKey)}` : nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account"}
+          href={setupNeeded && focusCourse ? `/activate/${encodeURIComponent(focusCourse.courseKey)}` : studyHref(nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account")}
           actionLabel={setupNeeded ? (activation.data?.status === "not_started" ? tr("Set up my plan", "Configurer mon plan") : tr("Continue setup", "Poursuivre la configuration")) : nextRecommendation?.action ?? (focusCourse ? tr("Continue studying", "Continuer à étudier") : tr("Choose a course", "Choisir un cours"))}
-          secondaryHref={focusCourse ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : `${focusCourse.quizPath}?mode=quick10`) : undefined}
+          secondaryHref={focusCourse ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : studyHref(`${focusCourse.quizPath}?mode=quick10`)) : undefined}
           weeklyGoal={activation.data?.profile?.weeklyQuestionGoal}
         />}
         {hasAccess && reviewed && (
@@ -665,7 +675,7 @@ export default function StudentDashboard() {
                       </div>
                       <div style={{ color: "#0F172A", fontSize: 13, fontWeight: 850, marginBottom: 5 }}>{step.title}</div>
                       <p style={{ color: "#64748B", fontSize: 11, lineHeight: 1.45, margin: "0 0 12px" }}>{step.detail}</p>
-                      <a href={step.href} style={{ marginTop: "auto", color: palette.accent, fontSize: 11, fontWeight: 800, textDecoration: "none" }}>{step.action} →</a>
+                      <a href={studyHref(step.href)} style={{ marginTop: "auto", color: palette.accent, fontSize: 11, fontWeight: 800, textDecoration: "none" }}>{step.action} →</a>
                     </div>
                   );
                 })}
@@ -747,7 +757,7 @@ export default function StudentDashboard() {
         <div className="dashboard-action-grid">
 
           {/* Use this course's scoped study plan, rather than cross-course topic totals. */}
-          <a href={focusedWeakRecommendation?.actionHref ?? `${focusCourse?.quizPath ?? "/account"}?mode=standard`} style={{ textDecoration: "none" }}>
+          <a href={studyHref(focusedWeakRecommendation?.actionHref ?? `${focusCourse?.quizPath ?? "/account"}?mode=standard`)} style={{ textDecoration: "none" }}>
             <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", height: "100%", boxSizing: "border-box" }}>
               <AlertTriangle size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
               <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{focusedWeakRecommendation ? tr("Review Weak Topics", "Revoir les sujets moins bien maîtrisés") : tr("Focused Practice", "Pratique ciblée")}</div>
@@ -756,7 +766,7 @@ export default function StudentDashboard() {
           </a>
 
           {/* Take Mock Exam */}
-          <a href={focusCourse?.mockExamPath ?? "/account"} style={{ textDecoration: "none" }}>
+          <a href={studyHref(focusCourse?.mockExamPath ?? "/account")} style={{ textDecoration: "none" }}>
             <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", cursor: "pointer", height: "100%", boxSizing: "border-box" }}>
               <ClipboardCheck size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
               <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Take Mock Exam", "Passer un examen blanc")}</div>
@@ -765,7 +775,7 @@ export default function StudentDashboard() {
           </a>
 
           {/* Review Missed Questions */}
-          <a href={`${focusCourse?.quizPath ?? "/account"}?mode=missed`} style={{ textDecoration: "none" }}>
+          <a href={studyHref(`${focusCourse?.quizPath ?? "/account"}?mode=missed`)} style={{ textDecoration: "none" }}>
             <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", cursor: "pointer", height: "100%", boxSizing: "border-box" }}>
               <RotateCcw size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
               <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Review Missed", "Revoir les questions manquées")}</div>
@@ -857,7 +867,7 @@ export default function StudentDashboard() {
                         <div style={{ height: 5, borderRadius: 3, background: "#E2E8F0", overflow: "hidden", marginBottom: 8 }}>
                           <div style={{ height: "100%", width: `${acc}%`, borderRadius: 3, background: acc < 40 ? "#EF4444" : "#F59E0B" }} />
                         </div>
-                        {topicPracticeCourse ? <a href={`${topicPracticeCourse.quizPath}?topic=${encodeURIComponent(t.name)}`} style={{ display: "inline-block", padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: acc < 40 ? "#EF444415" : "#F59E0B15", color: acc < 40 ? "#EF4444" : "#F59E0B", textDecoration: "none", border: `1px solid ${acc < 40 ? "#EF444433" : "#F59E0B33"}` }}>
+                        {topicPracticeCourse ? <a href={studyHref(`${topicPracticeCourse.quizPath}?topic=${encodeURIComponent(t.name)}`)} style={{ display: "inline-block", padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: acc < 40 ? "#EF444415" : "#F59E0B15", color: acc < 40 ? "#EF4444" : "#F59E0B", textDecoration: "none", border: `1px solid ${acc < 40 ? "#EF444433" : "#F59E0B33"}` }}>
                           {tr("Practice →", "Pratiquer →")}
                         </a> : <span style={{ color: "#64748B", fontSize: 11 }}>{tr("Open a course dashboard from My Courses for topic practice.", "Ouvrez le tableau de bord d’un cours à partir de Mes cours pour vous exercer par sujet.")}</span>}
                       </div>
@@ -964,7 +974,7 @@ export default function StudentDashboard() {
                         {rec.lesson && <a className="mt-1 inline-block text-xs font-semibold text-teal-800 underline" href={withUSStudyContext(rec.lesson.href, studyPlan.data?.examType, dashboardSearch)}>Explore {rec.lesson.part} in the lab</a>}
                       </div>
                       {rec.actionHref && (
-                        <a href={rec.actionHref} style={{ padding: "4px 10px", borderRadius: 6, background: color, color: "#fff", fontSize: 11, fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>{tr("Go", "Aller")}</a>
+                        <a href={studyHref(rec.actionHref)} style={{ padding: "4px 10px", borderRadius: 6, background: color, color: "#fff", fontSize: 11, fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>{tr("Go", "Aller")}</a>
                       )}
                     </div>
                   );
@@ -972,13 +982,13 @@ export default function StudentDashboard() {
                 {/* Review mode quick-links */}
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
                   {(studyPlan.data.totalMissed ?? 0) > 0 && (
-                    <a href={`${focusCourse?.quizPath ?? "/account"}?mode=missed`} style={{ padding: "4px 10px", borderRadius: 6, background: "#F59E0B20", color: "#F59E0B", fontSize: 11, fontWeight: 700, textDecoration: "none", border: "1px solid #F59E0B33" }}>Missed ({studyPlan.data.totalMissed})</a>
+                    <a href={studyHref(`${focusCourse?.quizPath ?? "/account"}?mode=missed`)} style={{ padding: "4px 10px", borderRadius: 6, background: "#F59E0B20", color: "#F59E0B", fontSize: 11, fontWeight: 700, textDecoration: "none", border: "1px solid #F59E0B33" }}>Missed ({studyPlan.data.totalMissed})</a>
                   )}
                   {(studyPlan.data.totalBookmarked ?? 0) > 0 && (
-                    <a href={`${focusCourse?.quizPath ?? "/account"}?mode=bookmarked`} style={{ padding: "4px 10px", borderRadius: 6, background: "#3B82F620", color: "#3B82F6", fontSize: 11, fontWeight: 700, textDecoration: "none", border: "1px solid #3B82F633" }}>Bookmarks ({studyPlan.data.totalBookmarked})</a>
+                    <a href={studyHref(`${focusCourse?.quizPath ?? "/account"}?mode=bookmarked`)} style={{ padding: "4px 10px", borderRadius: 6, background: "#3B82F620", color: "#3B82F6", fontSize: 11, fontWeight: 700, textDecoration: "none", border: "1px solid #3B82F633" }}>Bookmarks ({studyPlan.data.totalBookmarked})</a>
                   )}
                   {(studyPlan.data.totalLowConf ?? 0) > 0 && (
-                    <a href={`${focusCourse?.quizPath ?? "/account"}?mode=low-confidence`} style={{ padding: "4px 10px", borderRadius: 6, background: "#EF444420", color: "#EF4444", fontSize: 11, fontWeight: 700, textDecoration: "none", border: "1px solid #EF444433" }}>Low Confidence ({studyPlan.data.totalLowConf})</a>
+                    <a href={studyHref(`${focusCourse?.quizPath ?? "/account"}?mode=low-confidence`)} style={{ padding: "4px 10px", borderRadius: 6, background: "#EF444420", color: "#EF4444", fontSize: 11, fontWeight: 700, textDecoration: "none", border: "1px solid #EF444433" }}>Low Confidence ({studyPlan.data.totalLowConf})</a>
                   )}
                 </div>
               </div>

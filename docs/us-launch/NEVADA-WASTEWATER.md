@@ -18,9 +18,15 @@ Reviewed December 19, 2026 UTC. The [Nevada Division of Environmental Protection
 
 Treatment counts follow lab work, equipment evaluation and maintenance, equipment operation, process monitoring and control, and safety and administration. Collection counts follow equipment, sewer operations and repair, lift stations, system monitoring, and safety and administration.
 
-**Exam edition remains open.** All seven guides are 2017 criteria reprinted in April 2023. [NWEA’s additional exam resources](https://www.nvwea.org/wpi-abcexam) link to [WPI’s historical criteria](https://gowpi.org/services/abc-testing/need-to-know-criteria/). WPI publishes [2025 criteria](https://gowpi.org/services/2025-need-to-know-criteria/) separately. Ask NWEA which edition applies on the candidate’s exam date. The [NWEA FAQ](https://www.nvwea.org/faq-applications) describes three hours with 100 scored and ten unidentified pretest items in both programs. Follow the actual exam notice. Echelon practice may differ in length, topic distribution and units.
+**Exam edition remains open.** All seven guides are 2017 criteria reprinted in April 2023. [NWEA’s additional exam resources](https://www.nvwea.org/wpi-abcexam) link to [WPI’s historical criteria](https://gowpi.org/services/abc-testing/need-to-know-criteria/). WPI publishes [2025 criteria](https://gowpi.org/services/2025-need-to-know-criteria/) separately. Ask NWEA which edition applies on the candidate’s exam date. Practice topic weights and units can differ from the official exam.
 
 **Treatment Grade I exists.** NDEP and the [treatment application](https://www.nvwea.org/_files/ugd/317995_94e27957f4c5421385071d0c11761676.pdf) confirm the grade. The NWEA index omits a Grade I treatment guide. No direct class pairing was verified for treatment Grade I or any restricted credential. Keep these outside grade-specific purchase recommendations until NWEA confirms the mapping.
+
+## Full practice exams
+
+Format checked December 20, 2026 UTC. The [NWEA FAQ](https://www.nvwea.org/faq-applications) and its [print version](https://www.nvwea.org/_files/ugd/6ead95_d794e836ba754a3bb9da1fb40aacd220.pdf) describe three hours for 110 questions on both standardized exams. Ten unidentified pretest questions appear among 100 scored questions.
+
+Selecting Nevada for WPI Treatment II–III or voluntary Collection I–IV now gives a 110-question full mock. Treatment IV already uses that format. Echelon mixes the 10 unscored questions into the attempt and identifies them only in review. The timer covers all 110 questions in 180 minutes. The 70% practice target uses only the 100 scored questions. Check the [practice selection rules](WPI-REGIONAL-OUTLINES.md#practice-and-release-checks) for topic differences. The format alone cannot establish a Treatment Grade I match.
 
 ## Check the credential before applying
 

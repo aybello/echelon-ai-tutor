@@ -2,7 +2,8 @@ import MockExamShell from "@/components/MockExamShell";
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
-// WPI Class I Wastewater Collection exam blueprint: 100 questions
+
+const MOCK_DESCRIPTION = "Take a three-hour WPI Class I wastewater collection mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Equipment Operation & Maintenance":         { bg: "#DBEAFE", color: "#1D4ED8" },
   "Collection System Components":              { bg: "#DCFCE7", color: "#15803D" },
@@ -12,8 +13,8 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 };
 export default function WpiClass1WaterCollMockExam() {
   usePageMeta({
-    title: "WPI Class 1 Water Collection Mock Exam",
-    description: "Mock Exam for WPI Class 1 Water Collection operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    title: "WPI Class I Wastewater Collection Mock Exam",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -27,7 +28,8 @@ export default function WpiClass1WaterCollMockExam() {
     <MockExamShell
       title="WPI Class I Wastewater Collection Mock Exam"
       badge="WPI CLASS I · WASTEWATER COLLECTION"
-      metaDescription="100-question timed mock exam for the WPI Class I Wastewater Collection certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class I wastewater collection mock exam, ABC WPI exam prep, BC EOCP Level I, Alberta AWWOA Class I, US wastewater collection operator exam"
       examQuestions={100}
       examDuration={3 * 60 * 60}
@@ -42,7 +44,7 @@ export default function WpiClass1WaterCollMockExam() {
       practiceLabel="Class I Collection Practice"
       showProvinceSelector={false}
       currentPath="/wpi-class1-water-coll-mock"
-      infoLine={`${totalQuestions} questions · Canada & US · ABC/WPI Standard · Class I`}
+      infoLine={`${totalQuestions} practice questions · Class I Collection · Check your exam edition with your certifying authority`}
       stream="wastewater"
       accentColor="#065F46"
     />

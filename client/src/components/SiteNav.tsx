@@ -14,6 +14,7 @@ import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnel
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
+import { regionalWpiStudySearch } from "@/pages/accountAccess";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
 import { hasNeweaPractice, neweaGrade } from "@/lib/newea";
@@ -290,7 +291,8 @@ export default function SiteNav({
   const priceAnchor = destinationPath === "/us/courses" && typeof window !== "undefined" &&
     window.location.hash === "#course-prices" ? "#course-prices" : "";
   const destination = `${destinationPath}${search ? `?${search}` : ""}${priceAnchor}`;
-  const accountHref = isSignedIn ? "/account" : signInHref(destination);
+  const accountContext = onUSHost && isSignedIn && regionalWpiStudySearch(course, search);
+  const accountHref = isSignedIn ? (accountContext ? `/account?${accountContext}` : "/account") : signInHref(destination);
   const courseProvince = new URLSearchParams(search).get("province");
   const usContext = readUSStudyContext(search);
   // Course Pass claiming is employer-funded access, not an individual plan sale.

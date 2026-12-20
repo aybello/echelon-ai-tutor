@@ -29,8 +29,8 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass4WaterCollQuiz() {
   usePageMeta({
-    title: "WPI Class 4 Water Collection Practice Questions",
-    description: "Practice Questions for WPI Class 4 Water Collection operator certification exam. Practise with questions aligned to Canadian provincial standards.",
+    title: "WPI Class IV Wastewater Collection Practice Quiz",
+    description: "Study WPI Class IV wastewater collection by topic. Review answer explanations and take a three-hour mock exam with 100 scored questions.",
     noindex: true
   });
 
@@ -59,9 +59,9 @@ export default function WpiClass4WaterCollQuiz() {
     <QuizShell
       examType="wpi-class4-water-coll"
       currentPath="/wpi-class4-water-coll"
-      courseLabel="WPI Class 4 · Wastewater Collection"
-      courseTitle="WPI Class 4 Wastewater Collection Quiz"
-      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class IV`}
+      courseLabel="WPI Class IV · Wastewater Collection"
+      courseTitle="WPI Class IV Wastewater Collection Practice Quiz"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · WPI Class IV Wastewater Collection`}
       headerGradient="linear-gradient(135deg, #065F46 0%, #059669 100%)"
       headerIcon="🚧"
       headerActions={[
@@ -140,10 +140,10 @@ export default function WpiClass4WaterCollQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class4-water-coll"
-          productName="WPI Class 4 Wastewater Collection Practice Pass"
+          productName="WPI Class IV Wastewater Collection Practice Pass"
           priceLabel="CA$299"
           paidFeatures={[
-            "Timed 100-question mock exam",
+            "Three-hour mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

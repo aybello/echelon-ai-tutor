@@ -27,8 +27,8 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass3WastewaterQuiz() {
   usePageMeta({
-    title: "WPI Class 3 Wastewater Treatment Practice Questions",
-    description: "Practice Questions for WPI Class 3 Wastewater Treatment operator certification exam. Practise with questions aligned to Canadian provincial standards.",
+    title: "WPI Class III Wastewater Treatment Practice Quiz",
+    description: "Study WPI Class III wastewater treatment by topic. Review answer explanations and take a three-hour mock exam with 100 scored questions.",
     noindex: true
   });
 
@@ -56,9 +56,9 @@ export default function WpiClass3WastewaterQuiz() {
     <QuizShell
       examType="wpi-class3-wastewater"
       currentPath="/wpi-class3-wastewater"
-      courseLabel="WPI Class 3 · Wastewater Treatment"
-      courseTitle="WPI Class 3 Wastewater Practice Quiz"
-      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class III`}
+      courseLabel="WPI Class III · Wastewater Treatment"
+      courseTitle="WPI Class III Wastewater Treatment Practice Quiz"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · WPI Class III Wastewater Treatment`}
       headerGradient="linear-gradient(135deg, #1D4ED8 0%, #0E7490 100%)"
       headerIcon="🏭"
       headerActions={[
@@ -137,10 +137,10 @@ export default function WpiClass3WastewaterQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class3-wastewater"
-          productName="WPI Class 3 Wastewater Practice Pass"
+          productName="WPI Class III Wastewater Treatment Practice Pass"
           priceLabel="CA$199"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Three-hour mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

@@ -1,7 +1,7 @@
-import { getCourseByKey } from "@shared/courseRegistry";
+import { getCourseByKey, type CourseEntry } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
-import { withUSStudyContext } from "@shared/usStudyContext";
+import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 
 /** Keep sign-in destinations inside this application, including after URL decoding. */
 export function sanitizeAccountNext(raw: string): string {
@@ -19,13 +19,23 @@ export function otpSuccessDestination(next: string, isManager: boolean): string 
   return sanitizeAccountNext(next) || (isManager ? "/team" : "/account");
 }
 
-/** Restore the US study context only for WPI courses listed on the US site.
- * A receipt or account URL cannot establish the learner's state or course. */
-export function sharedWpiStudyLinks(courseKey: string, authority?: string) {
+/** Only carry an explicit regional wastewater selection to a matching course.
+ * The query is advisory and never selects the pass or grants access. */
+export function regionalWpiStudySearch(course: CourseEntry | undefined, search: string) {
+  if (course?.examFamily !== "western" || !course.track.startsWith("wastewater-")) return;
+  const params = new URLSearchParams(search);
+  if (params.getAll("country").length !== 1 || params.getAll("state").length !== 1 || params.has("province")) return;
+  const state = readUSStudyContext(search).state?.code;
+  if ((state === "OR" || state === "NV") && usCourseHref(course, "mock", state)) return `country=US&state=${state}`;
+}
+
+/** Restore US study links only for WPI courses listed on the US site. */
+export function sharedWpiStudyLinks(courseKey: string, authority?: string, search = "") {
   if (siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
   const course = sharedUSCourses().find(item => item.examFamily === "western" && item.courseKey === courseKey);
   if (!course) return;
-  const studyPath = (path: string) => withUSStudyContext(path, courseKey, "country=US");
+  const context = regionalWpiStudySearch(course, search) ?? "country=US";
+  const studyPath = (path: string) => withUSStudyContext(path, courseKey, context);
   return {
     quizPath: studyPath(course.quizPath),
     mockPath: studyPath(course.mockExamPath),
