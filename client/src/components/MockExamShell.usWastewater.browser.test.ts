@@ -36,6 +36,13 @@ beforeAll(async () => {
     { page: "WpiClass" + level + "WastewaterMockExam", path: "/wpi-class" + level + "-wastewater-mock" },
     { page: "WpiClass" + level + "WaterCollMockExam", path: "/wpi-class" + level + "-water-coll-mock" },
   ]);
+  pages.push(
+    { page: "UsClass1WaterMockExam", path: "/us-class1-water-mock" },
+    { page: "UsClass1WaterDistMockExam", path: "/us-class1-water-dist-mock" },
+    { page: "WpiClass4WaterMockExam", path: "/wpi-class4-water-mock" },
+    { page: "WpiClass4WaterDistMockExam", path: "/wpi-class4-water-dist-mock" },
+    { page: "UsTexasClassDMockExam", path: "/us-texas-class-d-water-mock" },
+  );
   const bundle = await build({
     bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
     define: { "process.env.NODE_ENV": '"production"' },
@@ -73,36 +80,48 @@ type Start = { courseKey: string; studyState?: string };
 type Submit = { bankKey: string; sessionToken: string; answers: { questionNum: number; selectedIndex: number | null }[] };
 const trials = [1, 7, 17, 29, 38, 55, 70, 82, 99, 110];
 const origin = "https://mock.echelon.test";
-const url = (key: string, state?: string) => origin + (key.startsWith("wpi-") ? "/" + key + "-mock" : "/us/mock/" + key)
+const standalone = (key: string) => key.startsWith("wpi-") || key.startsWith("us-");
+const url = (key: string, state?: string) => origin + (standalone(key) ? "/" + key + "-mock" : "/us/mock/" + key)
   + (state ? "?country=US&state=" + state : "");
 
-async function fixture(count: (input: Start) => number, run: (p: Page, starts: Start[], submits: Submit[]) => Promise<void>) {
+// Expectations are independent of the production format resolver. Only 110-item
+// forms in this matrix include trial questions.
+const format = (count: number, hours = 3, percent = 70) => ({ count, hours, percent, scored: count === 110 ? 100 : count });
+type Format = ReturnType<typeof format>;
+async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[]) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const errors: string[] = [], starts: Start[] = [], submits: Submit[] = [];
+  const sessions = new Map<string, Format>();
   page.setDefaultTimeout(4000);
   page.on("pageerror", e => errors.push(e.message));
   page.on("dialog", dialog => dialog.accept());
   try {
+    await page.clock.setFixedTime(new Date());
     await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(origin + "/")
       ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
     await page.exposeFunction("start", (input: Start, now: number) => {
       const id = starts.push(input);
-      return { sessionId: "mock-" + id, token: "ticket-" + id, examType: input.courseKey, preview: false,
-        duration: 10800, deadline: now + 10800000,
-        questions: Array.from({ length: count(input) }, (_, i) => ({
+      const spec = settings(input);
+      const duration = spec.hours * 3600;
+      const token = "ticket-" + id;
+      sessions.set(token, spec);
+      return { sessionId: "mock-" + id, token, examType: input.courseKey, preview: false,
+        duration, deadline: now + duration * 1000,
+        questions: Array.from({ length: spec.count }, (_, i) => ({
           id: 7001 + i, module: "Operations", question: "Practice item " + (i + 1),
           options: ["Alpha", "Bravo", "Charlie", "Delta"],
         })) };
     });
     await page.exposeFunction("submit", (input: Submit) => {
       submits.push(input);
+      const spec = sessions.get(input.sessionToken)!;
       const review = input.answers.map(({ questionNum }) => ({
         questionNum, correctIndex: 0, explanation: "Explanation for " + questionNum,
-        scored: input.answers.length === 100 || !trials.includes(questionNum - 7000),
+        scored: spec.count === spec.scored || !trials.includes(questionNum - 7000),
       }));
       const total = review.filter(item => item.scored).length;
       const score = review.filter((item, i) => item.scored && item.correctIndex === input.answers[i].selectedIndex).length;
-      return { score, total, pct: Math.round(score / total * 100), passed: score / total >= 0.7, persisted: true,
+      return { score, total, pct: Math.round(score / total * 100), passed: score / total >= spec.percent / 100, persisted: true,
         unavailableCount: 0, moduleBreakdown: { Operations: { correct: score, total } }, reviewToken: "receipt", review };
     });
     await run(page, starts, submits);
@@ -110,13 +129,15 @@ async function fixture(count: (input: Start) => number, run: (p: Page, starts: S
   } finally { await page.close(); }
 }
 
-async function start(page: Page, count: number) {
+async function start(page: Page, { count, hours, percent, scored }: Format) {
   const button = page.getByRole("button", { name: /Start Exam/ });
   await button.waitFor();
   const intro = await page.locator(".mes-intro-card").innerText();
   expect(intro).toContain(count + " MCQ");
-  expect(intro).toContain("3 Hours");
-  expect(intro).toContain("70% (70/100)");
+  expect(intro).toContain(hours + " Hours");
+  expect(intro).toContain(percent + "% (" + Math.ceil(scored * percent / 100) + "/" + scored + ")");
+  if (hours !== 3) expect(intro).not.toMatch(/(?:three|3)[ -]hours?/i);
+  if (percent !== 70) expect(intro).not.toContain("70%");
   if (count === 110) {
     expect(intro).toContain("100 scored questions");
     expect(intro).toContain("10 unscored questions");
@@ -124,37 +145,52 @@ async function start(page: Page, count: number) {
   await button.click();
   await page.getByText("Practice item 1", { exact: true }).waitFor();
   expect(await page.locator(".mes-active-header").innerText()).toContain("Q1 / " + count);
+  expect(await page.locator(".mes-active-header-right").innerText()).toContain(hours + ":00:00");
   const labels = await page.locator(".mes-navigator > div > button").evaluateAll(nodes => nodes.map(n => n.getAttribute("aria-label")));
   expect(labels).toEqual(Array.from({ length: count }, (_, i) => "Question " + (i + 1) + ", unanswered"));
   expect(await page.locator("body").innerText()).not.toMatch(/unscored|excluded from|explanation for/i);
 }
 
 const wpi = (grade: number, course: string) => "wpi-class" + grade + "-" + course;
-const formats = [
-  ...[1, 2, 3, 4].flatMap(level => [
+const formats: [state: string | undefined, key: string, count: number, forwarded?: string, hours?: number, percent?: number][] = [
+  ...[1, 2, 3, 4].flatMap<[string, string, number, string | undefined]>(level => [
     ["OR", wpi(level, "water-coll"), 110, "OR"],
     ["NV", wpi(level, "water-coll"), 110, "NV"],
     ["OR", wpi(level, "wastewater"), 110, "OR"],
     ["NV", wpi(level, "wastewater"), level === 1 ? 100 : 110, level === 1 ? undefined : "NV"],
-  ] as const),
+  ]),
   [undefined, "ut-wastewater-treatment", 110, undefined],
   [undefined, "ut-wastewater-collection", 110, undefined],
   [undefined, "ut-water-treatment", 100, undefined],
   [undefined, "ky-wastewater-treatment", 100, undefined],
   ["AZ", "wpi-class2-water-coll", 100, "AZ"],
   ["AZ", "wpi-class4-wastewater", 110, "AZ"],
-] as const;
-it.each(formats)("starts %s / %s with %i questions and the matching state context", async (state, key, count, forwarded) => {
-  await fixture(() => count, async (page, starts) => {
+  ["SD", "us-class1-water", 110, "SD"],
+  ["SD", "us-class1-water-dist", 110, "SD"],
+  ["SC", "wpi-class4-water", 100, "SC", 4],
+  ["SC", "wpi-class4-water-dist", 100, "SC", 4],
+  ["SC", "wpi-class4-wastewater", 110, "SC", 4],
+  ["WI", "wi-water-treatment", 80, undefined, 3, 75],
+  ["WI", "wi-water-distribution", 40, undefined, 3, 75],
+  ["WI", "wi-wastewater-general", 50],
+  ["WI", "wi-wastewater-ss-basic", 50],
+  ["FL", "fl-water-distribution-l3", 50, undefined, 2],
+  ["TX", "tx-water-a", 100, undefined, 6],
+  ["TX", "tx-wastewater-a", 100, undefined, 6],
+  ["TX", "us-texas-class-d-water", 60],
+];
+it.each(formats)("starts %s / %s with %i questions and the matching state context", async (state, key, count, forwarded, hours, percent) => {
+  const spec = format(count, hours, percent);
+  await fixture(() => spec, async (page, starts) => {
     await page.goto(url(key, state));
-    await start(page, count);
+    await start(page, spec);
     expect(starts).toEqual([{ courseKey: key, ...(forwarded ? { studyState: forwarded } : {}) }]);
   });
 }, 15000);
 
 it.each([2, 4])("keeps Arizona, Oregon and Nevada drafts and their deadlines separate on WPI treatment %i", async grade => {
   const azCount = grade === 4 ? 110 : 100;
-  await fixture(input => input.studyState === "AZ" ? azCount : 110, async (page, starts) => {
+  await fixture(input => format(input.studyState === "AZ" ? azCount : 110), async (page, starts) => {
     const key = wpi(grade, "wastewater");
     const instant = Date.now();
     const advanceTo = (minutes: number) => page.clock.setFixedTime(new Date(instant + minutes * 60000));
@@ -163,17 +199,17 @@ it.each([2, 4])("keeps Arizona, Oregon and Nevada drafts and their deadlines sep
     const timer = page.locator(".mes-active-header-right");
     await advanceTo(0);
     await page.goto(url(key, "AZ"));
-    await start(page, azCount);
+    await start(page, format(azCount));
     await choose("Alpha").click();
     await advanceTo(2);
     await switchTo("OR");
-    await start(page, 110);
+    await start(page, format(110));
     await page.getByRole("button", { name: "Next →" }).click();
     await choose("Bravo").click();
     expect(await timer.innerText()).toContain("3:00:00");
     await advanceTo(7);
     await switchTo("NV");
-    await start(page, 110);
+    await start(page, format(110));
     await choose("Charlie").click();
     await advanceTo(12);
     await switchTo("OR");
@@ -195,17 +231,48 @@ it.each([2, 4])("keeps Arizona, Oregon and Nevada drafts and their deadlines sep
 }, 20000);
 
 it.each([
-  ["OR", "wpi-class3-wastewater", 70, "PASSED"],
-  [undefined, "ut-wastewater-collection", 69, "NOT YET"],
-] as const)("reveals trial items after submitting %s / %s, with %i scored answers correct", async (state, key, score, verdict) => {
-  await fixture(() => 110, async (page, _, submits) => {
+  ["SD", "us-class1-water", 110, 3, 100],
+  ["SC", "wpi-class4-water-dist", 100, 4, 100],
+  ["SC", "wpi-class4-wastewater", 110, 4, 110],
+] as const)("restores the %s draft and deadline independently of generic %s", async (state, key, count, hours, genericCount) => {
+  const local = format(count, hours), generic = format(genericCount);
+  await fixture(input => input.studyState === state ? local : generic, async (page, starts) => {
+    const now = Date.now();
+    await page.clock.setFixedTime(new Date(now));
     await page.goto(url(key, state));
-    await start(page, 110);
+    await start(page, local);
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(now + 300000));
+    await page.evaluate(href => history.pushState(null, "", href), url(key));
+    await start(page, generic);
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    await page.clock.setFixedTime(new Date(now + 600000));
+    await page.goto(url(key, state));
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: /Alpha/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(await page.locator(".mes-active-header-right").innerText()).toContain((hours - 1) + ":50:00");
+    expect(await page.locator(".mes-navigator > div > button").count()).toBe(count);
+    expect(starts).toEqual([{ courseKey: key, studyState: state }, { courseKey: key }]);
+  });
+}, 20000);
+
+it.each([
+  ["OR", "wpi-class3-wastewater", 70, "PASSED", format(110)],
+  [undefined, "ut-wastewater-collection", 69, "NOT YET", format(110)],
+  ["SD", "us-class1-water-dist", 70, "PASSED", format(110)],
+  ["WI", "wi-water-distribution", 29, "NOT YET", format(40, 3, 75)],
+  ["WI", "wi-water-distribution", 30, "PASSED", format(40, 3, 75)],
+] as const)("reviews %s / %s with %i correct at the local pass threshold", async (state, key, score, verdict, spec) => {
+  const { count, scored, percent } = spec;
+  const unscored = count > scored ? trials : [];
+  await fixture(() => spec, async (page, _, submits) => {
+    await page.goto(url(key, state));
+    await start(page, spec);
     // Mix one correct, one wrong and eight skipped unscored answers among
     // scored answers just at/below the threshold. IDs are not display numbers.
     let scoredIndex = 0;
-    const answers = Array.from({ length: 110 }, (_, i) => {
-      if (trials.includes(i + 1)) return i === 0 ? 0 : i === 109 ? 1 : null;
+    const answers = Array.from({ length: count }, (_, i) => {
+      if (unscored.includes(i + 1)) return i === 0 ? 0 : i === count - 1 ? 1 : null;
       scoredIndex++;
       return scoredIndex <= score ? 0 : scoredIndex === score + 1 ? 1 : null;
     });
@@ -221,26 +288,31 @@ it.each([
         await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       }
     }, answers);
-    expect(await page.locator(".mes-active-header").innerText()).toContain("Q110 / 110");
+    expect(await page.locator(".mes-active-header").innerText()).toContain("Q" + count + " / " + count);
     await page.locator(".mes-question-card").getByRole("button", { name: "Submit Exam ✓", exact: true }).click();
     const hero = page.locator(".mes-results-hero");
     await hero.waitFor();
     expect(submits).toHaveLength(1);
     expect(submits[0]).toMatchObject({ bankKey: key, sessionToken: "ticket-1" });
+    expect(submits[0]).not.toHaveProperty("timeTakenSeconds");
     expect(submits[0].answers).toEqual(answers.map((selectedIndex, i) => ({ questionNum: 7001 + i, selectedIndex })));
     expect(await hero.getByText(verdict, { exact: true }).isVisible()).toBe(true);
-    expect(await hero.innerText()).toContain(score + " / 100 scored questions correct");
-    expect(await hero.innerText()).toContain("10 unscored practice items are excluded from your result and readiness history.");
+    const detail = verdict === "PASSED" ? "You met the " + percent + "% pass threshold" : percent + "% required to pass";
+    expect(await hero.innerText()).toContain(score + " / " + scored + " scored questions correct · " + detail);
+    if (unscored.length) expect(await hero.innerText()).toContain("10 unscored practice items are excluded from your result and readiness history.");
+    else expect(await hero.innerText()).not.toContain("unscored");
     expect(await page.locator(".mes-stats-4 > div").allTextContents()).toEqual([
-      score + "Correct", "1Incorrect", (99 - score) + "Skipped", "0Flagged",
+      score + "Correct", "1Incorrect", (scored - 1 - score) + "Skipped", "0Flagged",
     ]);
-    expect(await page.getByText(score + "/100 (" + score + "%)", { exact: true }).isVisible()).toBe(true);
-    if (state) expect(await hero.getByRole("link").getAttribute("href")).toBe("/" + key + "?country=US&state=" + state);
+    const moduleScore = score + "/" + scored + " (" + Math.round(score / scored * 100) + "%)";
+    expect(await page.getByText(moduleScore, { exact: true }).isVisible()).toBe(true);
+    const practice = (standalone(key) ? "/" : "/us/practice/") + key;
+    expect(await hero.getByRole("link").getAttribute("href")).toBe(practice + (state ? "?country=US&state=" + state : ""));
     await page.getByRole("button", { name: "Review Answers", exact: true }).click();
     await page.getByText("Question Review", { exact: true }).waitFor();
-    expect(await page.getByText(/^Q\d+\. Practice item \d+$/).count()).toBe(110);
+    expect(await page.getByText(/^Q\d+\. Practice item \d+$/).count()).toBe(count);
     const notes = page.getByText("Unscored practice item — excluded from your score and readiness.", { exact: true });
     expect(await notes.evaluateAll(nodes => nodes.map(n =>
-      Number(n.parentElement!.innerText.match(/Q(\d+)\. Practice item/)?.[1])))).toEqual(trials);
+      Number(n.parentElement!.innerText.match(/Q(\d+)\. Practice item/)?.[1])))).toEqual(unscored);
   });
 }, 25000);

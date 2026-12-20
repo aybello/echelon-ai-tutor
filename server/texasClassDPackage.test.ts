@@ -93,7 +93,9 @@ describe("Texas Class D governed package", () => {
     expect(mockPage).toContain("TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS");
     expect(TEXAS_CLASS_D_WATER_TOTAL_QUESTIONS).toBe(pkg.questions.length);
     expect(TEXAS_CLASS_D_WATER_MOCK_QUESTIONS).toBe(60);
-    expect(TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS).toBe(7200);
+    expect(quizPage).toContain("TEXAS_CLASS_D_WATER_MOCK_DURATION_HOURS");
+    expect(mockPage).toContain("TEXAS_CLASS_D_WATER_MOCK_DURATION_HOURS");
+    expect(TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS).toBe(10800);
     expect(TEXAS_CLASS_D_WATER_MOCK_BLUEPRINT.reduce((total, area) => total + area.total, 0)).toBe(TEXAS_CLASS_D_WATER_MOCK_QUESTIONS);
     expect(TEXAS_CLASS_D_WATER_BLUEPRINT).toBe(TEXAS_CLASS_D_WATER_MOCK_BLUEPRINT);
     expect(TEXAS_CLASS_D_WATER_MATH_QUESTIONS_PER_MOCK).toBe(mathBlueprint?.calculations);

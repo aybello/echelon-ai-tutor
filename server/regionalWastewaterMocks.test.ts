@@ -10,6 +10,7 @@ import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
 import { trackEvent } from "./analytics";
 import { getDb } from "./db";
+import { mockBlueprintForBank } from "./mockBlueprint";
 import * as session from "./mockExamSession";
 import {
   mockOwner, mockSpecification, scoredMockQuestionNums, verifyMockReviewContext, verifyMockSession,
@@ -71,15 +72,16 @@ const editions: [State, string, number[]][] = [
 function fixture(courseKey: string, targets?: number[], blueprintVersion = 1) {
   // Collection has a different canonical course and question-bank key.
   const bankKey = courseKey.replace("-water-coll", "-wastewater-coll");
-  const modules = courseKey.startsWith("ut-") ? ["Local operations", "Field checks"]
-    : courseKey.endsWith("-water-coll") ? collection : treatment;
+  const modules = mockBlueprintForBank(bankKey, blueprintVersion)?.map(area => area.module)
+    ?? (courseKey.startsWith("ut-") ? ["Local operations", "Field checks"]
+      : courseKey.endsWith("-water-coll") ? collection : treatment);
   const rows = modules.flatMap((module, area) => Array.from({ length: 60 }, (_, i) => {
     const questionNum = 1000 + area * 60 + i;
     return {
       questionNum, bankKey, module, topic: "Private topic", difficulty: "medium",
       question: "Synthetic prompt " + questionNum, options: JSON.stringify(["Alpha", "Beta", "Gamma", "Delta"]),
       correctIndex: questionNum % 4, explanation: "Private explanation " + questionNum,
-      cognitiveLevel: i < 12 ? "recall" : "application", isCalc: i >= 12 && i < 22 ? "yes" : "no",
+      cognitiveLevel: i < 16 ? "recall" : "application", isCalc: i >= 16 && i < 26 ? "yes" : "no",
     };
   }));
   const meta = {
@@ -236,5 +238,91 @@ describe("regional wastewater mock issuance and submission", () => {
     rows.length = 109;
     await expect(exam.startMock({ courseKey })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     expect(results).toHaveLength(0);
+  });
+});
+
+describe("US drinking water and wastewater exam formats", () => {
+  // Synthetic metadata in original bank order. In the 50-question draw all
+  // four remainders are .5, so the first two modules win the extra places.
+  const weights = [37, 29, 21, 13];
+  const scaled: Record<number, number[]> = {
+    80: [30, 23, 17, 10], 40: [15, 12, 8, 5], 50: [19, 15, 10, 6],
+  };
+  const formats: {
+    courseKey: string; studyState?: "SD" | "SC"; hours?: number; scored?: number; extras?: number; percent?: number;
+  }[] = [
+    { courseKey: "us-class1-water", studyState: "SD", extras: 10 },
+    { courseKey: "us-class1-water-dist", studyState: "SD", extras: 10 },
+    { courseKey: "wi-water-treatment", scored: 80, percent: 75 },
+    { courseKey: "wi-water-distribution", scored: 40, percent: 75 },
+    { courseKey: "wi-wastewater-general", scored: 50 },
+    { courseKey: "wi-wastewater-ss-basic", scored: 50 },
+    { courseKey: "fl-water-distribution-l3", scored: 50, hours: 2 },
+    { courseKey: "tx-water-a", hours: 6 },
+    { courseKey: "tx-wastewater-a", hours: 6 },
+    { courseKey: "us-texas-class-d-water", scored: 60 },
+    { courseKey: "wpi-class4-water", studyState: "SC", hours: 4 },
+    { courseKey: "wpi-class4-water-dist", studyState: "SC", hours: 4 },
+    { courseKey: "wpi-class4-wastewater", studyState: "SC", hours: 4, extras: 10 },
+  ];
+  const boundaries = formats.flatMap(({ courseKey, studyState, hours = 3, scored = 100, extras = 0, percent = 70 }) =>
+    [false, true].map(passed => ({ courseKey, studyState, hours, scored, extras, passed,
+      score: Math.ceil(scored * percent / 100) - (passed ? 0 : 1) })));
+
+  it.each(boundaries)("saves $score/$scored for $courseKey under the issued rules", async ({
+    courseKey, studyState, hours, scored, extras, passed, score,
+  }) => {
+    const version = courseKey === "us-texas-class-d-water" ? 1 : 2025;
+    const { exam, rows, modules, results, attempts } = fixture(courseKey, scaled[scored] ? weights : undefined, version);
+    const active = await exam.startMock({ courseKey, studyState });
+    const ids = active.questions.map(q => q.id);
+    expect(ids).toHaveLength(scored + extras);
+    expect(new Set(ids).size).toBe(scored + extras);
+    expect(active.duration).toBe(hours * 3600);
+    expect(active.questions.every(q => !("scored" in q || "correctIndex" in q || "explanation" in q))).toBe(true);
+    const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+    expect(active.deadline - manifest.startedAt).toBe(hours * 3600_000);
+    if (studyState === "SD") expect(manifest.pretestState).toBe("SD");
+    const included = new Set(scoredMockQuestionNums(manifest));
+    expect(included.size).toBe(scored);
+    const draw = rows.filter(q => included.has(q.questionNum));
+    if (studyState === "SD" || courseKey === "us-texas-class-d-water" || courseKey === "wpi-class4-wastewater") {
+      const blueprint = mockBlueprintForBank(courseKey, version)!;
+      for (const area of blueprint) {
+        const group = draw.filter(q => q.module === area.module);
+        expect(group).toHaveLength(area.total);
+        expect(group.filter(q => q.cognitiveLevel === "recall")).toHaveLength(area.recall);
+        expect(group.filter(q => q.isCalc === "yes")).toHaveLength(area.calculations);
+      }
+    } else if (scaled[scored]) {
+      expect(modules.map(m => draw.filter(q => q.module === m).length)).toEqual(scaled[scored]);
+    }
+    const keys = new Map(rows.map(q => [q.questionNum, q.correctIndex]));
+    let index = 0;
+    const answers = ids.map(questionNum => {
+      const correct = included.has(questionNum) ? index++ < score : !passed;
+      return { questionNum, selectedIndex: correct ? keys.get(questionNum)! : null };
+    });
+    const input = { sessionId: active.sessionId, sessionToken: active.token, examType: active.examType, bankKey: courseKey, answers };
+    const result = await exam.submitMock(input);
+    expect(result).toMatchObject({ score, total: scored, passed, pct: Math.round(score / scored * 100), persisted: true });
+    expect(result.review.filter(q => !q.scored).map(q => q.questionNum)).toEqual(ids.filter(id => !included.has(id)));
+    expect(Object.values(result.moduleBreakdown).reduce((sum, group) => sum + group.total, 0)).toBe(scored);
+    expect(await exam.submitMock(input)).toEqual(result);
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({ courseKey, score, total: scored, passed: passed ? "yes" : "no",
+      stream: courseKey.includes("wastewater") ? "wastewater" : "water" });
+    expect(attempts.map(q => q.questionId)).toEqual([...included]);
+    expect(attempts.filter(q => q.correct === "yes")).toHaveLength(score);
+  });
+
+  it.each(["us-class1-water", "us-class1-water-dist", "wpi-class4-water", "wpi-class4-water-dist",
+    "wpi-class4-water-coll", "tx-water-b", "tx-wastewater-d", "fl-water-treatment-c"])("keeps %s at its normal 100 items and three hours", async courseKey => {
+    const { exam } = fixture(courseKey, undefined, 2025);
+    const active = await exam.startMock(courseKey === "wpi-class4-water-coll" ? { courseKey, studyState: "SC" } : { courseKey });
+    expect(active.duration).toBe(10800);
+    expect(active.questions).toHaveLength(100);
+    const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+    expect(scoredMockQuestionNums(manifest)).toEqual(active.questions.map(q => q.id));
   });
 });

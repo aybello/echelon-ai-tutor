@@ -1,6 +1,6 @@
 import { useParams } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
-import { wastewaterMockFormat } from "@shared/usWastewaterMock";
+import { usMockFormat } from "@shared/usMockFormat";
 import { statePracticeBank, PA_PRACTICE_MOCK, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
 import QuestionBankGames from "@/components/QuestionBankGames";
 import UsBankQuiz from "./UsBankQuiz";
@@ -25,8 +25,8 @@ export default function UsBankStudyRoute({ tool }: { tool: StudyTool }) {
 function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
-  const count = wastewaterMockFormat(courseKey)?.count ?? PA_PRACTICE_MOCK.count;
-  const { isLoading, dbUnavailable } = useMockExamMetadata(courseKey);
+  const { count, duration, passThreshold } = usMockFormat(courseKey) ?? PA_PRACTICE_MOCK;
+  const { isLoading, dbUnavailable, modules } = useMockExamMetadata(courseKey);
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
   return <MockExamShell
@@ -35,9 +35,10 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     noindex
     metaDescription={`Echelon practice session, not an official ${bank.stateName} exam blueprint or prediction.`}
     examQuestions={count}
-    examDuration={PA_PRACTICE_MOCK.duration}
-    passThreshold={PA_PRACTICE_MOCK.passThreshold}
+    examDuration={duration}
+    passThreshold={passThreshold}
     moduleTargets={{}}
+    moduleCount={modules?.length || undefined}
     moduleColors={{}}
     productKey={courseKey}
     practicePath={course.quizPath}
@@ -45,7 +46,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     formulaPath={course.formulaPath ?? undefined}
     formulaLabel={course.formulaPath ? "Formula sheet" : undefined}
     currentPath={course.mockExamPath}
-    infoLine={`Echelon practice uses ${count} questions, a three-hour timer and a 70% target. Check your ${bank.stateName} exam notice for current requirements.`}
+    infoLine={`Echelon practice uses ${count} questions, a ${duration / 3600}-hour timer and a ${Math.round(passThreshold * 100)}% target. Check your ${bank.stateName} exam notice for current requirements.`}
     stream={course.track === "wastewater-collection" || course.track === "wastewater-treatment" ? "wastewater" : "water"}
     showProvinceSelector={false}
     accentColor="#0369A1"

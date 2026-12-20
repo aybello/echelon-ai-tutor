@@ -1,6 +1,7 @@
 import MockExamShell from "@/components/MockExamShell";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import {
+  TEXAS_CLASS_D_WATER_MOCK_DURATION_HOURS,
   TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS,
   TEXAS_CLASS_D_WATER_MOCK_BLUEPRINT,
   TEXAS_CLASS_D_WATER_MOCK_QUESTIONS,
@@ -17,11 +18,12 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Water utility math": { bg: "#FEFCE8", color: "#A16207" },
 };
 
-/** Not registered publicly until Texas content and commerce are governed live. */
+const MOCK_DESCRIPTION = `Take Echelon’s ${TEXAS_CLASS_D_WATER_MOCK_DURATION_HOURS}-hour Texas Class D Water mock exam. Practice ${TEXAS_CLASS_D_WATER_MOCK_QUESTIONS} original questions based on public TCEQ topics.`;
+
 export default function UsTexasClassDMockExam() {
   usePageMeta({
     title: "Texas Class D Water Mock Exam | Echelon Institute",
-    description: "A timed Texas Class D Water practice mock built from original Echelon questions and the public TCEQ topic scope.",
+    description: MOCK_DESCRIPTION,
     noindex: true,
   });
 
@@ -29,7 +31,7 @@ export default function UsTexasClassDMockExam() {
     <MockExamShell
       title="Texas Class D Water Mock Exam"
       badge="TEXAS CLASS D · WATER"
-      metaDescription="60-question timed Texas Class D Water practice mock. Original Echelon study content based on the public TCEQ topic scope."
+      metaDescription={MOCK_DESCRIPTION}
       metaKeywords="Texas Class D water mock exam, TCEQ water operator practice, Texas water operator exam prep"
       noindex
       examQuestions={TEXAS_CLASS_D_WATER_MOCK_QUESTIONS}

@@ -3,7 +3,7 @@ import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-const MOCK_DESCRIPTION = "Take a three-hour WPI Class IV wastewater treatment mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
+const MOCK_DESCRIPTION = "Take a timed WPI Class IV wastewater treatment mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Equipment Evaluation, Maintenance & Operation": { bg: "#DBEAFE", color: "#1D4ED8" },
   "Treatment Process Evaluation & Adjustment":     { bg: "#DCFCE7", color: "#15803D" },
@@ -44,7 +44,7 @@ export default function WpiClass4WastewaterMockExam() {
       practiceLabel="Class IV Wastewater Practice"
       showProvinceSelector={false}
       currentPath="/wpi-class4-wastewater-mock"
-      infoLine="110 questions · 100 scored + 10 unscored practice items · 3 hours · WPI Class IV"
+      infoLine="110 questions · 100 scored + 10 unscored practice items · WPI Class IV"
       stream="wastewater"
       accentColor="#0F766E"
     />

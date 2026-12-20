@@ -2,17 +2,18 @@ import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type Cours
 import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
+import { regionalMockState } from "@shared/usMockFormat";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
-/** Only carry an explicit regional wastewater selection to a matching course.
+/** Only carry an explicit regional mock selection to a matching course.
  * The query is advisory and never selects the pass or grants access. */
 export function regionalWpiStudySearch(course: CourseEntry | undefined, search: string) {
-  if (course?.examFamily !== "western" || !course.track.startsWith("wastewater-")) return;
+  if (!course?.isActive) return;
   const params = new URLSearchParams(search);
   if (params.getAll("country").length !== 1 || params.getAll("state").length !== 1 || params.has("province")) return;
-  const state = readUSStudyContext(search).state?.code;
-  if ((state === "OR" || state === "NV") && usCourseHref(course, "mock", state)) return `country=US&state=${state}`;
+  const state = regionalMockState(course.courseKey, readUSStudyContext(search).state?.code);
+  if (state) return `country=US&state=${state}`;
 }
 
 /** Use the quiz's registry key, never a derived label or path, for the activity surface. */

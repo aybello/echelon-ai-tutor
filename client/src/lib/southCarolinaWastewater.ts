@@ -72,7 +72,7 @@ export const southCarolinaWastewater: Readonly<Record<string, LocalWastewaterStu
   },
   "wpi-class4-wastewater": {
     scope: "Biological Class A corresponds to WPI Treatment Class IV. A Group IVB plant requires a Biological A operator in charge. Physical/Chemical licenses follow a separate track.",
-    advice: "The Board lists four hours for Class A. Echelon’s three-hour mock is a pacing exercise. Check your Class B license, experience and upgrade documentation with the Board.",
+    advice: "The Board allows four hours for Class A. Echelon’s South Carolina Biological A mock uses the same four-hour limit. Check your Class B license, experience and upgrade documentation with the Board.",
     notes: [
       {
         title: "Verify the discharge report",

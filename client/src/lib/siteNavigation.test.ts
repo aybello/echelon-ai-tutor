@@ -76,6 +76,21 @@ function expectLabelsInOrder(html: string, labels: string[]) {
 }
 
 describe("primary navigation hierarchy", () => {
+  it.each([
+    ["SD", "us-class1-water"], ["SD", "us-class1-water-dist"],
+    ["SC", "wpi-class4-water"], ["SC", "wpi-class4-water-dist"], ["SC", "wpi-class4-wastewater"],
+  ])("keeps the %s format across the account, dashboard and mock tabs for %s", (code, key) => {
+    vi.stubGlobal("window", { location: { host: "echelonpass.com", hash: "" } });
+    authState.isAuthenticated = true;
+    authState.user = { role: "user" };
+    authState.search = `country=US&state=${code}&token=ignored`;
+    const html = renderNavigation(`/${key}`, "learning");
+    const context = `country=US&amp;state=${code}`;
+    expect(html).toContain(`href="/account?${context}"`);
+    expect(html).toContain(`href="/${key}-mock?${context}"`);
+    expect(html).toContain(`href="/dashboard?course=${key}&amp;${context}"`);
+  });
+
   it("returns signed-in learners to their regional wastewater passes with only the validated state context", () => {
     vi.stubGlobal("window", { location: { host: "echelonpass.com", hash: "" } });
     authState.isAuthenticated = true;

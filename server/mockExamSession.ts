@@ -7,7 +7,7 @@ import type { LearningIdentity } from "./_core/learningIdentity";
 import { statePracticeBank, PA_PRACTICE_MOCK } from "../shared/pennsylvaniaBanks";
 import { quebecBank, QC_PRACTICE_MOCK } from "../shared/quebecBanks";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import { wastewaterMockFormat } from "../shared/usWastewaterMock";
+import { issuedPracticeThreshold, usMockFormat } from "../shared/usMockFormat";
 import {
   TEXAS_CLASS_D_WATER_COURSE_KEY,
   TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS,
@@ -18,7 +18,8 @@ const manifestSchema = z.object({
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]), sessionId: z.string().uuid(), owner: z.string(),
   courseKey: z.string(), bankKey: z.string(), examType: z.string(),
   questionNums: z.array(z.number().int().positive()).min(1).max(110),
-  pretestState: z.enum(["OR", "NV", "UT"]).optional(),
+  pretestState: z.enum(["OR", "NV", "UT", "SD"]).optional(),
+  timerState: z.literal("SC").optional(),
   scoring: z.string().optional(),
   issuedSnapshot: z.string().min(1).max(50_000).optional(),
   attribution: z.object({ orgId: z.number().int().positive().nullable(), organizationMemberId: z.number().int().positive().nullable(), flexLicenceId: z.number().int().positive().nullable() }).optional(),
@@ -77,7 +78,7 @@ function mockRuntimeSettingsForCourseKey(courseKey: string) {
 
 /** Use the canonical course in the signed manifest, including for legacy sessions. */
 export function mockPassThreshold(courseKey: string): number {
-  return mockRuntimeSettingsForCourseKey(courseKey).passThreshold;
+  return usMockFormat(courseKey)?.passThreshold ?? mockRuntimeSettingsForCourseKey(courseKey).passThreshold;
 }
 
 export function mockSpecification(courseKey: string, studyState?: string) {
@@ -87,7 +88,7 @@ export function mockSpecification(courseKey: string, studyState?: string) {
     courseKey: course.courseKey, bankKey: course.questionBankKey,
     examType: course.courseKey === "class1-water" ? "class1" : course.courseKey,
     ...mockRuntimeSettingsForCourseKey(course.courseKey),
-    ...wastewaterMockFormat(course.courseKey, studyState),
+    ...usMockFormat(course.courseKey, studyState),
   };
 }
 
@@ -165,9 +166,10 @@ export function mockOwner(identity: Pick<LearningIdentity, "userId" | "studentEm
 export function issueMockSession(input: Omit<MockManifest, "version" | "sessionId" | "startedAt" | "deadline" | "issuedSnapshot"> & { duration: number; unscoredQuestionNums?: number[]; issuedQuestions?: IssuedMockQuestion[] }, now = Date.now()) {
   const { duration, unscoredQuestionNums = [], issuedQuestions, ...rest } = input;
   const manifest = manifestSchema.parse({ ...rest, version: issuedQuestions ? 3 : 2, sessionId: randomUUID(), startedAt: now, deadline: now + duration * 1000 });
-  const spec = mockSpecification(manifest.courseKey, manifest.pretestState);
+  const spec = mockSpecification(manifest.courseKey, manifest.pretestState ?? manifest.timerState);
   const required = manifest.preview ? 30 : spec.count;
-  if (manifest.pretestState !== spec.pretestState || manifest.questionNums.length !== required || new Set(manifest.questionNums).size !== required
+  if (manifest.pretestState !== spec.pretestState || manifest.timerState !== spec.timerState
+    || manifest.questionNums.length !== required || new Set(manifest.questionNums).size !== required
     || spec.bankKey !== manifest.bankKey || spec.examType !== manifest.examType || duration !== spec.duration
     || (manifest.preview && !["oit", "oit-ww"].includes(manifest.courseKey))) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "A complete, valid exam is required." });
@@ -209,11 +211,13 @@ export function scoredMockQuestionNums(manifest: MockManifest): number[] {
   if (manifest.version === 1) return manifest.questionNums; // Already issued exams retain their scoring.
   // The signed form, never a submission parameter or the current URL, determines
   // the scoring plan. Existing 100-question drafts and receipts have no state.
-  const format = wastewaterMockFormat(manifest.courseKey, manifest.pretestState);
-  if (format?.pretestState === "UT" && !manifest.pretestState && !manifest.scoring && manifest.questionNums.length === 100)
+  const format = usMockFormat(manifest.courseKey, manifest.pretestState ?? manifest.timerState);
+  if (format && (format.pretestState === "UT" || format.count < 100)
+    && !manifest.pretestState && !manifest.timerState && !manifest.scoring && manifest.questionNums.length === 100)
     return manifest.questionNums;
-  if (manifest.pretestState !== format?.pretestState || (format && manifest.questionNums.length !== format.count)
-    || (!format && manifest.questionNums.length > 100 && manifest.courseKey.startsWith("wpi-")))
+  if (manifest.pretestState !== format?.pretestState || manifest.timerState !== format?.timerState
+    || (format && manifest.questionNums.length !== format.count)
+    || (!format && manifest.questionNums.length > 100 && /^(wpi-|us-class1-water)/.test(manifest.courseKey)))
     throw new Error("Invalid scoring plan");
   const expected = format && !manifest.preview ? format.count - format.scoredCount : 0;
   if (!expected && !manifest.scoring) return manifest.questionNums;
@@ -285,10 +289,25 @@ export function validateMockSubmission(manifest: MockManifest, input: {
     || ids.some(id => !manifest.questionNums.includes(id))) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Every issued exam question must appear exactly once, including unanswered questions." });
   }
-  const threshold = mockPassThreshold(manifest.courseKey);
+  const threshold = issuedPracticeThreshold(manifest.courseKey, manifest.questionNums.length, mockPassThreshold(manifest.courseKey));
   return {
     passes: (correct: number, scoredCount: number) => !manifest.preview && correct / scoredCount >= threshold,
   };
+}
+
+/** Preserve all topic weights when a shorter state exam uses a full-length mix.
+ * Assign leftover slots by largest remainder, breaking ties in metadata order. */
+export function shortenMockTargets(targets: Record<string, number>, count: number) {
+  const areas = Object.entries(targets).filter(([, n]) => Number.isFinite(n) && n > 0);
+  const total = areas.reduce((sum, [, n]) => sum + n, 0);
+  if (total <= count) return targets;
+  const quotas = areas.map(([module, n]) => {
+    const exact = n * count / total;
+    return { module, slots: Math.floor(exact), remainder: exact - Math.floor(exact) };
+  });
+  const missing = count - quotas.reduce((sum, area) => sum + area.slots, 0);
+  for (const area of [...quotas].sort((a, b) => b.remainder - a.remainder).slice(0, missing)) area.slots++;
+  return Object.fromEntries(quotas.map(area => [area.module, area.slots]));
 }
 
 /** Server-side weighted sampling; question IDs/counts never come from the browser. */

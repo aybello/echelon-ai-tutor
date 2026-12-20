@@ -1,4 +1,4 @@
-// WPI Class 4 Water Practice Quiz — Unified via useQuizSession hook
+// WPI Class IV Water Treatment Practice Quiz — Unified via useQuizSession hook
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
@@ -27,10 +27,10 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass4WaterQuiz() {
   usePageMeta({
-    title: "WPI Class 4 Water Treatment Practice Quiz",
-    description: "Practice for the WPI Class 4 Water Treatment operator exam with explanations and calculation practice.",
+    title: "WPI Class IV Water Treatment Practice Quiz",
+    description: "Study WPI Class IV water treatment by topic. Review answer explanations and take a timed mock exam with 100 scored questions.",
     path: "/wpi-class4-water",
-    keywords: "WPI Class 4 water treatment, operator exam prep",
+    keywords: "WPI Class IV water treatment, operator exam prep",
     noindex: true
   });
 
@@ -58,8 +58,8 @@ export default function WpiClass4WaterQuiz() {
     <QuizShell
       examType="wpi-class4-water"
       currentPath="/wpi-class4-water"
-      courseLabel="WPI Class 4 · Water Treatment"
-      courseTitle="WPI Class 4 Water Practice Quiz"
+      courseLabel="WPI Class IV · Water Treatment"
+      courseTitle="WPI Class IV Water Treatment Practice Quiz"
       courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class IV`}
       headerGradient="linear-gradient(135deg, #1D4ED8 0%, #0E7490 100%)"
       headerIcon="👑"
@@ -139,10 +139,10 @@ export default function WpiClass4WaterQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class4-water"
-          productName="WPI Class 4 Water Treatment Practice Pass"
+          productName="WPI Class IV Water Treatment Practice Pass"
           priceLabel="CA$299"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

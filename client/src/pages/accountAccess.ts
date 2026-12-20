@@ -23,9 +23,11 @@ export function otpSuccessDestination(next: string, isManager: boolean): string 
 /** Restore US study links only for WPI courses listed on the US site. */
 export function sharedWpiStudyLinks(courseKey: string, authority?: string, search = "") {
   if (siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
-  const course = sharedUSCourses().find(item => item.examFamily === "western" && item.courseKey === courseKey);
+  const course = sharedUSCourses().find(item => item.courseKey === courseKey);
   if (!course) return;
-  const context = regionalWpiStudySearch(course, search) ?? "country=US";
+  // US-only courses keep their existing direct paths when no state applies.
+  const context = regionalWpiStudySearch(course, search) ?? (course.examFamily === "western" ? "country=US" : undefined);
+  if (!context) return;
   const studyPath = (path: string) => withUSStudyContext(path, courseKey, context);
   return {
     quizPath: studyPath(course.quizPath),

@@ -16,9 +16,18 @@ import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
 import { getDb } from "./db";
 import { validateIssuedAttribution } from "./teams/attemptAttribution";
+import { usMockFormat } from "../shared/usMockFormat";
+import { MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
 
 const NOT_RECORDED: AssessmentActivityNotRecorded = { tracking: false, recorded: false, source: "observed" };
 const TTL_MS = 6 * 60 * 60 * 1000;
+// Six-hour mocks can time out just as the default activity window closes.
+// Keep the final observation eligible through the same submission grace.
+function activityWindow(courseKey: string, mode: string) {
+  if (mode !== "mock") return TTL_MS;
+  const duration = usMockFormat(courseKey)?.duration ?? 0;
+  return Math.max(TTL_MS, duration * 1000 + MOCK_SUBMISSION_GRACE_MS);
+}
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const sameHash = (left: string, right: string) => /^[a-f0-9]{64}$/.test(left) && /^[a-f0-9]{64}$/.test(right)
   && timingSafeEqual(Buffer.from(left, "hex"), Buffer.from(right, "hex"));
@@ -78,7 +87,8 @@ export function createAssessmentActivitySecurity(secret: string) {
     try {
       const cap = capSchema.parse(JSON.parse(Buffer.from(body, "base64url").toString("utf8")));
       const resolved = actor(ctx, cap.anonymousNonce);
-      if (cap.expires <= now || cap.expires > now + TTL_MS || !resolved || resolved.identityKind !== cap.identityKind || !sameHash(resolved.actorHash, cap.actorHash)) return null;
+      if (cap.expires <= now || cap.expires > now + activityWindow(cap.courseKey, cap.mode)
+        || !resolved || resolved.identityKind !== cap.identityKind || !sameHash(resolved.actorHash, cap.actorHash)) return null;
       if ((cap.identityKind === "anonymous") !== !!cap.anonymousNonce) return null;
       return cap;
     } catch { return null; }
@@ -203,7 +213,7 @@ export async function issueAssessmentActivity(ctx: TrpcContext, supplied: Assess
     // This is a separate observation-session ID, never an attempt ID invented by the browser.
     const sessionId = randomUUID();
     const now = Date.now();
-    const expiresAt = now + TTL_MS;
+    const expiresAt = now + activityWindow(course.courseKey, input.mode);
     const issuedItemsJson = JSON.stringify(input.items);
     const manifestHash = digest(issuedItemsJson);
     const db = await getDb();

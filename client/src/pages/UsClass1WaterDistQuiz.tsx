@@ -137,7 +137,7 @@ export default function UsClass1WaterDistQuiz() {
           priceLabel="CA$149"
           paidFeatures={[
             "Original US Class I Water Distribution questions with cited sources",
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam with 100 scored questions",
             "Worked step-by-step solutions on every calculation",
             "AI Tutor explanations and module performance tracking",
           ]}

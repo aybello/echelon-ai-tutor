@@ -44,10 +44,10 @@ describe("South Carolina wastewater practice", () => {
     });
   }
 
-  it("distinguishes Board time allowances from Echelon's mock and separates industrial licensing", () => {
+  it("matches the Board’s Class A time limit and separates industrial licensing", () => {
     expect(studies[treatmentD].advice).toContain("three-hour D exam");
     expect(studies[treatmentA].advice).toContain("four hours for Class A");
-    expect(studies[treatmentA].advice).toContain("three-hour mock");
+    expect(studies[treatmentA].advice).toContain("South Carolina Biological A mock uses the same four-hour limit");
     expect(studies[treatmentD].scope).toContain("Physical/Chemical");
     expect(studies[treatmentA].scope).toContain("Physical/Chemical");
     expect(answer(treatmentA, "Operator in charge")).toBe("Biological Class A");

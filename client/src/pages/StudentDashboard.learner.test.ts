@@ -74,7 +74,11 @@ beforeEach(() => {
 });
 
 describe("learner dashboard scoped practice and history", () => {
-  it.each([["OR", "wpi-class1-wastewater"], ["NV", "wpi-class4-water-coll"]])(
+  it.each([
+    ["OR", "wpi-class1-wastewater"], ["NV", "wpi-class4-water-coll"],
+    ["SD", "us-class1-water"], ["SD", "us-class1-water-dist"],
+    ["SC", "wpi-class4-water"], ["SC", "wpi-class4-water-dist"], ["SC", "wpi-class4-wastewater"],
+  ])(
     "preserves %s on dashboard quiz, mock and recommendation links for %s", (code, key) => {
       state.search = `course=${key}&country=US&state=${code}&token=ignore`;
       state.plan = {

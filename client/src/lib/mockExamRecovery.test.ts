@@ -144,10 +144,10 @@ describe("mock exam terminal results recovery action", () => {
     expect(disabled?.getText(ast)).toContain("startMock.isPending");
     expect(studyText("en", "mock.finalizing.startNew")).toBe("Start a new exam");
   });
-  it.each([undefined, "NV"] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s)", async stateCode => {
-    const productKey = stateCode ? "wpi-class2-wastewater" : "class1-water";
+  it.each([undefined, "NV", "SD"] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s)", async stateCode => {
+    const productKey = stateCode === "SD" ? "us-class1-water" : stateCode ? "wpi-class2-wastewater" : "class1-water";
     const localPractice = usWastewaterMock(productKey, stateCode);
-    if (stateCode) expect(localPractice?.stateCode).toBe(stateCode);
+    if (stateCode === "NV") expect(localPractice?.stateCode).toBe(stateCode);
     let finish!: (issued: unknown) => void;
     const mutateAsync = vi.fn(() => new Promise(resolve => { finish = resolve; }));
     const startingRef = { current: false };
@@ -161,7 +161,7 @@ describe("mock exam terminal results recovery action", () => {
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       // These are lexical dependencies of the real component callback, not handler logic.
-      localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
+      region: stateCode, localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: "user:5" }, activityActorKey: "user:5", showProvinceSelector: false, selectedProvince: "Ontario",
       resolveCourseKey: () => ({ questionBankKey: "class1-water" }), deadlineRef: { current: null }, finalTimeRef: { current: 0 },
       submitMock: { reset: vi.fn() }, resultSavedRef: { current: true }, setExamState, toast: { error },
@@ -194,7 +194,7 @@ describe("mock exam terminal results recovery action", () => {
     const resultSavedRef = { current: true };
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
       ...setters, startingRef, startMock: { mutateAsync }, productKey: "class1-water", storedAccessTokenForAccess: undefined,
-      localPractice: undefined, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
+      region: undefined, localPractice: undefined, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: reason === "actor changed" ? "user:6" : "user:5" }, activityActorKey: "user:5",
       showProvinceSelector: false, selectedProvince: "Ontario", resolveCourseKey: () => ({ questionBankKey: "class1-water" }),
       deadlineRef, finalTimeRef: { current: 321 }, submitMock: { reset }, resultSavedRef, toast: { error },
