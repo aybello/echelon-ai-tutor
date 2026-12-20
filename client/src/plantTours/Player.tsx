@@ -21,7 +21,8 @@ import {
 } from "lucide-react";
 import { useT } from "@/lib/siteLanguage";
 import { supportsWebGL2 } from "@/lib/webglSupport";
-import { fallback, formatTime, narration, readTime, type PlantTour } from "./library";
+import { fallback, filmUrl, formatTime, narration, readTime, type Edition, type PlantTour } from "./library";
+import Modes, { type ModeProps } from "./Modes";
 
 type View = ReturnType<(typeof import("./scene"))["mountModel"]>;
 
@@ -136,16 +137,19 @@ export default function Player({
   tour,
   close,
   autoplay,
-  films,
-}: {
+  downloads,
+  edition,
+  onEdition,
+}: ModeProps & {
   tour: PlantTour;
   close: () => void;
   autoplay: boolean;
-  films: string;
+  downloads: string;
 }) {
   const t = useT();
   const dialog = useRef<HTMLDialogElement>(null);
-  const audio = useRef<HTMLAudioElement>(null);
+  const media = useRef<HTMLMediaElement | null>(null);
+  const playhead = useRef({ at: 0, resume: autoplay, volume: 1 });
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -153,39 +157,81 @@ export default function Player({
   const [broken, setBroken] = useState(false);
   const { index, stage, caption } = readTime(tour, time);
   const atEnd = time >= tour.duration - 0.05;
-  const link = films && films + "/" + tour.id + ".mp4";
+  const interactive = edition === "interactive";
+  const src = interactive ? narration(tour.id) : filmUrl(tour.id, edition);
+  const link = interactive ? downloads && downloads + "/" + tour.id + ".mp4" : src;
+
+  // Keep one modal open across editions so focus and scroll stay in the same lesson.
   useEffect(() => {
-    const modal = dialog.current!,
-      sound = audio.current!;
+    const modal = dialog.current!;
     const oldOverflow = document.body.style.overflow;
     const previousFocus = document.activeElement;
     document.body.style.overflow = "hidden";
     modal.showModal();
-    // Start loading only after React has connected the player. A fast error on
-    // a detached audio element can otherwise arrive before its React handler.
-    sound.src = narration(tour.id);
     const pauseHidden = () => {
-      if (document.hidden) sound.pause();
+      if (document.hidden) media.current?.pause();
     };
     document.addEventListener("visibilitychange", pauseHidden);
-    if (autoplay) void sound.play().catch(() => setPlaying(false));
     return () => {
       document.removeEventListener("visibilitychange", pauseHidden);
-      sound.pause();
       modal.close();
       document.body.style.overflow = oldOverflow;
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
         previousFocus.focus({ preventScroll: true });
       }
     };
-  }, [autoplay, tour.id]);
+  }, []);
+
+  useEffect(() => {
+    const el = media.current!;
+    // Attach the source after mounting so even a cached failure reaches onError.
+    el.src = src;
+    const { at, resume, volume } = playhead.current;
+    if (at > 0) el.currentTime = at;
+    el.volume = volume;
+    if (resume) {
+      void el.play().catch(() => {
+        if (media.current === el && el.paused) setPlaying(false);
+      });
+    }
+    return () => el.pause();
+  }, [src]);
+
+  function changeEdition(next: Edition) {
+    const el = media.current!;
+    const at = el.ended ? 0 : broken ? time : el.currentTime;
+    playhead.current = { at, resume: !broken && !el.paused && !el.ended, volume: el.volume };
+    setTime(at);
+    setPlaying(false);
+    setBroken(false);
+    onEdition(next);
+  }
+
+  const mediaProps = {
+    ref: (el: HTMLMediaElement | null) => { media.current = el; },
+    muted,
+    onPlay: () => setPlaying(true),
+    onPause: () => setPlaying(false),
+    onVolumeChange: () => setMuted(media.current?.muted ?? false),
+    onError: () => {
+      setBroken(true);
+      setPlaying(false);
+    },
+    onEnded: () => {
+      setTime(tour.duration);
+      setPlaying(false);
+    },
+    onTimeUpdate: () => {
+      if (!broken && media.current) setTime(media.current.currentTime);
+    },
+  };
   function seek(seconds: number) {
     const target = Math.max(0, Math.min(tour.duration, seconds));
-    if (audio.current && !broken) audio.current.currentTime = target;
+    if (media.current && !broken) media.current.currentTime = target;
     setTime(target);
   }
   function toggle() {
-    const el = audio.current!;
+    const el = media.current!;
     if (playing) {
       el.pause();
       return;
@@ -213,7 +259,7 @@ export default function Player({
   return (
     <dialog
       ref={dialog}
-      className="pt-dialog"
+      className={interactive ? "pt-dialog" : "pt-dialog pt-cinema"}
       aria-labelledby="tour-heading"
       onCancel={event => {
         event.preventDefault();
@@ -224,24 +270,6 @@ export default function Player({
       }}
     >
       <div className="pt-window">
-        <audio
-          ref={audio}
-          preload="auto"
-          muted={muted}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onError={() => {
-            setBroken(true);
-            setPlaying(false);
-          }}
-          onEnded={() => {
-            setTime(tour.duration);
-            setPlaying(false);
-          }}
-          onTimeUpdate={event => {
-            if (!broken) setTime(event.currentTarget.currentTime);
-          }}
-        />
         <header className="pt-window-head">
           <div>
             <div className="pt-overline">
@@ -250,81 +278,108 @@ export default function Player({
             <h2 id="tour-heading">{t(tour.title, tour.titleFr)}</h2>
             <p>{tour.name}</p>
           </div>
+          <Modes edition={edition} onEdition={changeEdition} />
           <button className="pt-close" onClick={close} aria-label={t("Close tour", "Fermer la visite")}>
             <X />
           </button>
         </header>
-        <div className="pt-screen">
-          <div className="pt-script" lang="en">
-            <span className="pt-overline">
-              {String(index + 1).padStart(2, "0")} / 04 &nbsp; {stage.label}
-            </span>
-            <h3>{stage.title}</h3>
-            <p>{stage.note}</p>
-          </div>
-          <Equipment seconds={time - stage.start} model={stage.model} title={stage.label} playing={playing} />
-        </div>
-        {cc && !broken && (
-          <p lang="en" className="pt-caption">
-            {caption}
-          </p>
-        )}
-        {broken && (
-          <p role="status" className="pt-warning">
-            {t(
-              "The audio could not load. Select a chapter or read the transcript below.",
-              "Le son est indisponible. Sélectionnez un chapitre ou lisez la transcription ci-dessous."
+        {interactive ? (
+          <>
+            <audio {...mediaProps} preload="auto" />
+            <div className="pt-screen">
+              <div className="pt-script" lang="en">
+                <span className="pt-overline">
+                  {String(index + 1).padStart(2, "0")} / 04 &nbsp; {stage.label}
+                </span>
+                <h3>{stage.title}</h3>
+                <p>{stage.note}</p>
+              </div>
+              <Equipment seconds={time - stage.start} model={stage.model} title={stage.label} playing={playing} />
+            </div>
+            {cc && !broken && (
+              <p lang="en" className="pt-caption">
+                {caption}
+              </p>
             )}
-          </p>
+            {broken && (
+              <p role="status" className="pt-warning">
+                {t(
+                  "The audio could not load. Select a chapter or read the transcript below.",
+                  "Le son est indisponible. Sélectionnez un chapitre ou lisez la transcription ci-dessous."
+                )}
+              </p>
+            )}
+            <div className="pt-transport">
+              <button
+                aria-label={t("Previous chapter", "Chapitre précédent")}
+                disabled={index === 0}
+                onClick={() => seek(tour.stages[index - 1].start)}
+              >
+                <SkipBack />
+              </button>
+              <button className="pt-play" aria-label={label} onClick={toggle}>
+                {playing ? <Pause fill="currentColor" /> : atEnd ? <RotateCcw /> : <Play fill="currentColor" />}
+              </button>
+              <button
+                aria-label={t("Next chapter", "Chapitre suivant")}
+                disabled={index === 3}
+                onClick={() => seek(tour.stages[index + 1].start)}
+              >
+                <SkipForward />
+              </button>
+              <input
+                aria-label={t("Tour position", "Position dans la visite")}
+                type="range"
+                min={0}
+                max={tour.duration}
+                step=".1"
+                value={time}
+                onChange={e => seek(Number(e.target.value))}
+                aria-valuetext={formatTime(time) + " / " + formatTime(tour.duration)}
+                style={{
+                  background: "linear-gradient(90deg,#62d9d8 " + (100 * time) / tour.duration + "%,#536a80 0)",
+                }}
+              />
+              <span>
+                {formatTime(time)} / {formatTime(tour.duration)}
+              </span>
+              <button
+                aria-label={t("English captions", "Sous-titres en anglais")}
+                aria-pressed={cc}
+                onClick={() => setCc(!cc)}
+              >
+                <Captions />
+              </button>
+              <button
+                aria-label={muted ? t("Unmute", "Rétablir le son") : t("Mute", "Couper le son")}
+                onClick={() => setMuted(!muted)}
+              >
+                {muted ? <VolumeX /> : <Volume2 />}
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <video
+              key={edition}
+              {...mediaProps}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={t(tour.title, tour.titleFr)}
+            />
+            {broken ? (
+              <p role="status" className="pt-warning">
+                {t(
+                  "This film could not load. Try the other film or switch to Interactive 3D.",
+                  "Impossible de charger le film. Essayez l’autre film ou passez à la 3D interactive."
+                )}
+              </p>
+            ) : (
+              <p className="pt-film-caption" lang="en">{caption}</p>
+            )}
+          </>
         )}
-        <div className="pt-transport">
-          <button
-            aria-label={t("Previous chapter", "Chapitre précédent")}
-            disabled={index === 0}
-            onClick={() => seek(tour.stages[index - 1].start)}
-          >
-            <SkipBack />
-          </button>
-          <button className="pt-play" aria-label={label} onClick={toggle}>
-            {playing ? <Pause fill="currentColor" /> : atEnd ? <RotateCcw /> : <Play fill="currentColor" />}
-          </button>
-          <button
-            aria-label={t("Next chapter", "Chapitre suivant")}
-            disabled={index === 3}
-            onClick={() => seek(tour.stages[index + 1].start)}
-          >
-            <SkipForward />
-          </button>
-          <input
-            aria-label={t("Tour position", "Position dans la visite")}
-            type="range"
-            min={0}
-            max={tour.duration}
-            step=".1"
-            value={time}
-            onChange={e => seek(Number(e.target.value))}
-            aria-valuetext={formatTime(time) + " / " + formatTime(tour.duration)}
-            style={{
-              background: "linear-gradient(90deg,#62d9d8 " + (100 * time) / tour.duration + "%,#536a80 0)",
-            }}
-          />
-          <span>
-            {formatTime(time)} / {formatTime(tour.duration)}
-          </span>
-          <button
-            aria-label={t("English captions", "Sous-titres en anglais")}
-            aria-pressed={cc}
-            onClick={() => setCc(!cc)}
-          >
-            <Captions />
-          </button>
-          <button
-            aria-label={muted ? t("Unmute", "Rétablir le son") : t("Mute", "Couper le son")}
-            onClick={() => setMuted(!muted)}
-          >
-            {muted ? <VolumeX /> : <Volume2 />}
-          </button>
-        </div>
         <div className="pt-chapters" aria-label={t("Chapters", "Chapitres")} role="group" lang="en">
           {tour.stages.map((s, i) => (
             <button

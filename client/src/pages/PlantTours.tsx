@@ -19,24 +19,28 @@ import SiteFooter from "@/components/SiteFooter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
 import {
+  currentEdition,
+  filmBase,
   filterTours,
   formatTime,
   galleryPath,
   poster,
   provinces,
   tours,
+  type Edition,
   type PlantTour,
 } from "../plantTours/library";
+import Modes from "../plantTours/Modes";
 import Player from "../plantTours/Player";
 import "../plantTours/gallery.css";
 
-// The interactive player is independent of an optional host for downloadable films.
-const films = (import.meta.env.VITE_PLANT_VIDEO_BASE || "").replace(/\/$/, "");
+// The optional original ZIP can live on a separate host.
+const downloads = (import.meta.env.VITE_PLANT_VIDEO_BASE || "").replace(/\/$/, "");
 const featured = ["saskatoon-recovery", "calgary-reuse", "quebec-gas"].map(id =>
   tours.find(t => t.id === id)!
 );
 
-function Feature({ open }: { open: (tour: PlantTour) => void }) {
+function Feature({ open, edition }: { open: (tour: PlantTour) => void; edition: Edition }) {
   const [index, setIndex] = useState(0);
   const t = useT();
   const tour = featured[index];
@@ -50,7 +54,7 @@ function Feature({ open }: { open: (tour: PlantTour) => void }) {
       >
         <img
           key={tour.id}
-          src={poster(tour.id)}
+          src={poster(tour.id, edition)}
           width={1200}
           height={750}
           fetchPriority="high"
@@ -67,7 +71,11 @@ function Feature({ open }: { open: (tour: PlantTour) => void }) {
         <div className="pt-actions">
           <button className="pt-primary" onClick={() => open(tour)}>
             <Play fill="currentColor" size={17} />
-            {t("Play 3D tour", "Lancer la visite 3D")}
+            {edition === "interactive"
+              ? t("Play 3D tour", "Lancer la visite 3D")
+              : edition === "original"
+                ? t("Play original film", "Voir le film original")
+                : t("Play cutaway film", "Voir le film en coupe")}
           </button>
           <span>
             <Clock3 size={16} />
@@ -105,19 +113,32 @@ export default function PlantTours() {
   const [clicked, setClicked] = useState("");
   const [, navigate] = useLocation();
   const search = useSearch();
-  const id = new URLSearchParams(search).get("tour");
+  const params = new URLSearchParams(search);
+  const id = params.get("tour");
+  const edition = currentEdition(params.get("edition"));
   const active = tours.find(tour => tour.id === id);
   useEffect(() => {
     if (!id) setClicked("");
   }, [id]);
   const visible = filterTours(query, province, stream);
+  function galleryUrl(mode: Edition, tourId?: string) {
+    const next = new URLSearchParams(search);
+    if (tourId) next.set("tour", tourId);
+    else next.delete("tour");
+    if (filmBase) next.set("edition", mode);
+    else next.delete("edition");
+    return next.size ? galleryPath + "?" + next : galleryPath;
+  }
+  function changeEdition(mode: Edition) {
+    navigate(galleryUrl(mode, active?.id), { replace: true });
+  }
   function open(tour: PlantTour) {
     setClicked(tour.id);
-    navigate(galleryPath + "?tour=" + tour.id);
+    navigate(galleryUrl(edition, tour.id));
   }
   function close() {
     if (clicked === id) window.history.back();
-    else navigate(galleryPath, { replace: true });
+    else navigate(galleryUrl(edition), { replace: true });
   }
   function clear() {
     setStream("");
@@ -140,7 +161,7 @@ export default function PlantTours() {
   return (
     <>
       <LandingNav currentPath={galleryPath} />
-      <main className="pt-page">
+      <main className="pt-page" data-edition={edition}>
         <div className="pt-inner">
           <header className="pt-heading">
             <div>
@@ -154,7 +175,21 @@ export default function PlantTours() {
               {t("English audio & captions", "Audio et sous-titres en anglais")}
             </div>
           </header>
-          <Feature open={open} />
+          {filmBase && (
+            <div className="pt-mode-row">
+              <Modes edition={edition} onEdition={changeEdition} />
+              <p>
+                {edition === "cutaway"
+                  ? t("Look inside the equipment with moving cutaways and magnified views.",
+                      "Explorez les équipements en coupe avec des vues agrandies.")
+                  : edition === "original"
+                    ? t("Watch the original narrated walkthroughs.", "Regardez les visites commentées originales.")
+                    : t("Rotate the models and explore each step at your own pace.",
+                        "Faites pivoter les modèles et explorez chaque étape à votre rythme.")}
+              </p>
+            </div>
+          )}
+          <Feature open={open} edition={edition} />
           <section className="pt-library" aria-label={t("Tour library", "Bibliothèque de visites")}>
             <div className="pt-toolbar">
               <div className="pt-filters" role="group" aria-label={t("Treatment type", "Type de traitement")}>
@@ -238,7 +273,7 @@ export default function PlantTours() {
                   <button className="pt-card-button" onClick={() => open(tour)}>
                     <span className="pt-media">
                       <img
-                        src={poster(tour.id)}
+                        src={poster(tour.id, edition)}
                         width={1200}
                         height={750}
                         alt=""
@@ -274,16 +309,24 @@ export default function PlantTours() {
                 "Ces modèles pédagogiques indépendants illustrent les principes du traitement. L’aménagement et les équipements réels varient. Les services publics présentés n’ont ni commandé ni approuvé ces visites."
               )}
             </p>
-            {films && (
-              <a download href={films + "/Echelon-plant-tours.zip"}>
+            {downloads && (
+              <a download href={downloads + "/Echelon-plant-tours.zip"}>
                 <ArrowDownToLine size={18} />
-                {t("Download all 22 films", "Télécharger les 22 films")}
+                {t("Download 22 original films", "Télécharger les 22 films originaux")}
               </a>
             )}
           </div>
         </div>
         {active && (
-          <Player key={active.id} tour={active} autoplay={clicked === id} close={close} films={films} />
+          <Player
+            key={active.id}
+            tour={active}
+            autoplay={clicked === id}
+            close={close}
+            edition={edition}
+            onEdition={changeEdition}
+            downloads={downloads}
+          />
         )}
       </main>
       <SiteFooter />

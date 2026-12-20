@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("find a tour by process, seek, read the lesson, and return to the filtered list", async ({ page }) => {
-  await page.goto("/plant-tours");
+  await page.goto("/plant-tours?edition=interactive");
   const cards = page.locator(".pt-card");
   await expect(cards).toHaveCount(22);
   await page.getByRole("searchbox", { name: "Search tours" }).fill("struvite");
@@ -49,7 +49,7 @@ test("French mobile direct links preserve chapters and stills without 3D or soun
   await page.route("**/plant-tours/audio/*", route =>
     route.fulfill({ status: 404, body: "Audio unavailable" })
   );
-  await page.goto("/plant-tours?tour=quebec-gas");
+  await page.goto("/plant-tours?tour=quebec-gas&edition=interactive");
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator(".pt-equipment img")).toBeVisible();
   await expect(dialog.getByRole("status")).toContainText("Le son est indisponible");
@@ -77,7 +77,7 @@ test("featured image opens by keyboard, renders real 3D controls and returns foc
   page.on("console", message => {
     if (message.type() === "error" && /shader|WebGL|GL_INVALID|THREE/i.test(message.text())) renderingErrors.push(message.text());
   });
-  await page.goto("/plant-tours");
+  await page.goto("/plant-tours?edition=interactive");
   const featured = page.locator("button.pt-feature-visual");
   await featured.focus();
   await featured.press("Enter");
