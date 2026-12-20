@@ -65,6 +65,7 @@ import { activationRouter } from "./routers/activationRouter";
 import { funnelAnalyticsRouter } from "./routers/funnelAnalyticsRouter";
 import { machinistReviewRouter } from "./routers/machinistReviewRouter";
 import { machinistCourseRouter } from "./routers/machinistCourseRouter";
+import { nyGradeRouter } from "./routers/nyGradeRouter";
 import { wastewaterCourseRouter } from "./routers/wastewaterCourseRouter";
 import { electricianReviewRouter } from "./routers/electricianReviewRouter";
 import { ceuRouter } from "./routers/ceuRouter";
@@ -210,6 +211,7 @@ export const appRouter = router({
   machinistReview: machinistReviewRouter,
   machinistCourse: machinistCourseRouter,
   wastewaterCourse: wastewaterCourseRouter,
+  nyGrade: nyGradeRouter,
   electricianReview: electricianReviewRouter,
   training: trainingRouter,
   ceu: ceuRouter,

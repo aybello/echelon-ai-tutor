@@ -1,0 +1,30 @@
+/* Signed practice sits below the course tabs. Keep document scrolling and
+   reserve the same centered workspace and desktop rail as bank practice. */
+.practice-screen.learning-redesign.focused-practice.suite-practice .practice-screen-main {
+  display: block;
+  overflow: visible;
+}
+.suite-practice:has(.machinist-tutor [aria-expanded=true]) .practice-session-rail {
+  display: none;
+}
+.suite-practice .practice-rail-row strong {
+  flex-shrink: 0;
+}
+.suite-practice .practice-quick-links button {
+  font-family: inherit;
+}
+.suite-practice .practice-refresh button {
+  background: none;
+  font-family: inherit;
+}
+.suite-practice .qs-mode-card-desc {
+  display: none;
+}
+@media (max-width: 480px) {
+  .practice-screen.learning-redesign.suite-practice .practice-session-options .qs-mode-bar-wrap {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .suite-practice .qs-mode-card {
+    align-items: center !important;
+  }
+}

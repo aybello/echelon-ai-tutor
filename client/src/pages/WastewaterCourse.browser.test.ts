@@ -43,7 +43,7 @@ beforeAll(async () => {
              const client={wastewaterCourse};
              const stripe={getCommercialAvailability:{useQuery:()=>({data:{products:window.paused ? [] :
                [{ key:"us-ww-collection",questionCount:354 }, { key:"us-ww-treatment",questionCount:370 }]}})}};
-             export const trpc={useUtils:()=>({client}),stripe};`,
+             export const trpc={nyGrade:{status:{useQuery:()=>({data:{enabled:false}})}},useUtils:()=>({client}),stripe};`,
       }));
     }}],
   });

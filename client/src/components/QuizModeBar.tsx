@@ -16,6 +16,8 @@ export type QuizMode = "standard" | "quick10" | "missed" | "bookmarked" | "low-c
 interface QuizModeBarProps {
   examType: string;          // e.g. "oit" | "wpi-class1-water"
   currentMode: QuizMode;
+  /** Scoped or ordered study sessions can describe their actual question order. */
+  standardDescription?: string;
   onModeChange: (mode: QuizMode) => void;
   missedCount?: number;
   /** If provided, a "Quiz Settings ⚙️" button is shown to the right of the mode cards */
@@ -35,6 +37,7 @@ interface ModeCard {
 export default function QuizModeBar({
   examType,
   currentMode,
+  standardDescription,
   onModeChange,
   missedCount,
   onSettingsOpen,
@@ -51,7 +54,7 @@ export default function QuizModeBar({
       id: "standard",
       icon: "📚",
       label: t("mode.standard"),
-      description: t("mode.standardDesc"),
+      description: standardDescription ?? t("mode.standardDesc"),
       color: "#1D4ED8",
     },
     {

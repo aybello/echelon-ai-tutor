@@ -1,3 +1,6 @@
+import { nyStudyPageHref, readNYStudyPage } from "./nyStudyPages";
+import { readGuidePractice, guidePracticeHref } from "./usGuidePractice";
+import { nyPracticeHref, nyPracticeQuery } from "./nyGradePractice";
 import { nyExamProfile, nyWaterGrade, nyWaterQuizGrade } from "./nyExamPrep";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
@@ -214,8 +217,18 @@ export function safeCurrentDestination(destination: string): string {
   if (url.pathname === "/us/courses" || url.pathname === "/us/courses/") {
     const query = url.searchParams;
     if (hasNovaScotiaProvince(query)) return "/pricing?province=NS";
+    const practice = nyPracticeQuery(query);
+    if (practice) return nyPracticeHref(practice.selection, practice.sample ? "sample" : "course");
+    const reading = readNYStudyPage(query);
+    if (reading) return nyStudyPageHref(reading.selection, reading.activity, {
+      section: query.has("section") ? Number(query.get("section")) : undefined,
+      from: query.get("from") === "course" ? "course" : undefined,
+    });
     const water = waterPracticeFromQuery(query);
-    if (water) return waterPracticeHref(water);
+    if (water) {
+      const unit = readGuidePractice(url.search);
+      return unit ? guidePracticeHref(url.search, unit) : waterPracticeHref(water);
+    }
     const state = getStateByCode(query.get("state"));
     const stream = US_STREAMS.find(item => item.key === query.get("stream"))?.key;
     if (query.get("country") === "US") params.set("country", "US");

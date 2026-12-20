@@ -24,7 +24,7 @@ export async function createViteRenderer(server: Server): Promise<ViteDevServer>
   const vite = await createViteServer({
     ...config,
     configFile: false,
-    server: serverOptions,
+    server: { ...serverOptions, fs: config.server?.fs },
     appType: "custom",
   });
 

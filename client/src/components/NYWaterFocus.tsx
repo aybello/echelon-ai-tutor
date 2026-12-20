@@ -1,3 +1,5 @@
+import NYPracticeLink from "./NYPracticeLink";
+import { nySelection } from "@shared/nyGradePractice";
 import { nyWaterGrade, nyWaterGrades, nyWaterQuizGrade } from "@shared/nyExamPrep";
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
@@ -39,6 +41,7 @@ export default function NYWaterFocus({ stream, modules, unlocked, current, onMod
       </select>
     </label>
     {grade && <>
+      {unlocked && <NYPracticeLink selection={nySelection(stream, grade)!} />}
       {unlocked && available.length > 0 ? <>
         <p>Suggested chapters for Grade {grade}. Choose one to practice. The full bank covers the wider stream.</p>
         <div className="grid gap-2 sm:grid-cols-2">

@@ -1,3 +1,7 @@
+import { readGuidePractice } from "@shared/usGuidePractice";
+import { readNYStudyPage } from "@shared/nyStudyPages";
+import { practice as regionalPractice, topics as regionalTopics } from "@/lib/neweaPractice";
+import { nyPracticeQuery } from "@shared/nyGradePractice";
 import { nyWaterGrade, nyWaterGrades } from "@shared/nyExamPrep";
 import NYGradeStudy from "@/components/NYGradeStudy";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
@@ -24,12 +28,23 @@ import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sha
 import { usCatalogueCourses, usCourseChoiceLabel, usCourseHref, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 
+const FreeQuiz = lazy(() => import("./USGuideQuiz"));
+const GradeStudyPage = lazy(() => import("./NYGradeStudyPage"));
+const GradePractice = lazy(() => import("./NYGradeQuiz"));
 const USWaterStudy = lazy(() => import("./USWaterStudy"));
 const USWastewaterLesson = lazy(() => import("./USWastewaterLesson"));
 
 export default function USCourses() {
   const search = useSearch();
   const query = new URLSearchParams(search);
+  const activity = readNYStudyPage(query);
+  if (activity) return <Suspense fallback={<p role="status">Loading study page…</p>}>
+    <GradeStudyPage key={search} {...activity} />
+  </Suspense>;
+  const gradeQuiz = nyPracticeQuery(query);
+  if (gradeQuiz) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
+    <GradePractice key={search} {...gradeQuiz} />
+  </Suspense>;
   const water = waterPracticeFromQuery(query);
   if (water) return <Suspense fallback={<p role="status">Loading water study guide…</p>}>
     <USWaterStudy key={search} route={water} />
@@ -61,8 +76,8 @@ function CourseCatalogue() {
   const expandedPass = chosenPass ?? (!query.has("usProduct") && state && stream ? passes[0] : undefined);
   const passMismatch = state && stream && passes.length > 0 && query.has("usProduct") && !chosenPass;
   useEffect(() => {
-    if (window.location.hash !== "#free-study") return;
-    const target = document.getElementById("free-study");
+    if (!["#free-study", "#ny-grade-plan"].includes(window.location.hash)) return;
+    const target = document.getElementById(window.location.hash.slice(1));
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: "start" });
   }, [search, expandedPass]);
@@ -120,8 +135,19 @@ function CourseCatalogue() {
   const mixedPrograms = coveragePrograms.filter(item => item.coverage.kind === "state-with-wpi-component");
   const withoutSharedCourses = coveragePrograms.filter(item => !item.coverage.hasSharedCourse);
   usePageMeta({ title: "US Operator Exam Courses | Echelon Institute", description: "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation for other streams and class levels." });
+  if (state && readGuidePractice(search) === 1) {
+    const regionGrade = showPractice && neweaGrade(grade ?? null);
+    if (regionGrade) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
+      <FreeQuiz key={search} pool={regionalPractice[regionGrade]} topics={regionalTopics}
+        title={state.name + " · NEWEA collection · Grade " + regionGrade} />
+    </Suspense>;
+    if (localGuide && stream && !query.has("grade")) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
+      <FreeQuiz key={search} pool={localGuide.questions} title={state.name + " · " + stream.label} />
+    </Suspense>;
+  }
   const select = (key: "state" | "stream" | "usProduct" | "grade", value: string) => {
     const next = new URLSearchParams(search);
+    next.delete("practice");
     if (value) next.set(key, value); else next.delete(key);
     // A changed filter makes the old selection stale; drop it rather than risk
     // presenting a course from a different state or stream as the choice.

@@ -9,6 +9,7 @@ import { useStudyText } from "@/lib/studyLocale";
 type Answer = {
   module?: string;
   correct?: boolean;
+  selectedOption?: number | null;
   questionObj?: AnyQuizQuestion & { correctIndex: number };
 };
 
@@ -95,11 +96,14 @@ export function PracticeResults({
             </summary>
             <ol>
               {missed.map(
-                ({ questionObj: q }, i) =>
+                ({ questionObj: q, selectedOption }, i) =>
                   q && (
                     <li key={i}>
                       {renderQuestionSupplement?.(q)}
                       <p>{q.question}</p>
+                      {typeof selectedOption === "number" && q.options?.[selectedOption] && (
+                        <p>{t("practice.yourChoice", { answer: practiceOptionText(q.options[selectedOption]) })}</p>
+                      )}
                       {q.options?.[q.correctIndex] && (
                         <strong>{practiceOptionText(q.options[q.correctIndex])}</strong>
                       )}

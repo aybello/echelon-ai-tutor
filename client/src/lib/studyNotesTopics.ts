@@ -76,6 +76,27 @@ export function withClass4CollectionNotes(overviews: Record<string, ModuleOvervi
 
 // The quiz supplies course keys, which differ from the collection bank keys.
 const relatedByCourse = new Map<string, Suggestions>([
+  ["ny-water-treatment", {
+    "New York operator roles": ["New York water operator certification rules"],
+    "Sources and water quality": ["Source water and water quality"],
+    "Coagulation and clarification": ["Coagulation, flocculation and sedimentation"],
+    "Filtration and backwash": ["Filtration"],
+    "Chemical treatment and feed": ["Chemical feed and process control", "Corrosion control, fluoridation and softening"],
+    "Safety and emergencies": ["Safety"],
+    "Specialized treatment": ["Iron, manganese and specialized treatment"],
+    "Operations and compliance": ["Monitoring, regulations and reporting"],
+    "Sampling and laboratory": ["Laboratory"],
+  }],
+  ["ny-water-distribution", {
+    "New York operator roles": ["New York water operator certification rules"],
+    "Cross-connection control": ["Backflow and cross-connection control"],
+    "Safety and emergency response": ["Safety"],
+    "Disinfection and flushing": ["Disinfection and water quality in distribution"],
+    "Water quality and sampling": ["Sampling, corrosion and regulations"],
+    "Storage and demand": ["Storage facilities"],
+    "Pumps and hydraulics": ["Pumping and pressure", "Distribution system components and hydraulics"],
+    "Mains and service lines": ["Mains, pipe and installation"],
+  }],
   ["wpi-class1-wastewater", WPI_CLASS1_WASTEWATER_NOTE_TOPICS],
   ["wpi-class2-wastewater", treatment({
     process: ["Secondary Treatment Processes", "Nutrient Removal", "Advanced Treatment & Effluent Quality", "Biosolids Management"],

@@ -1,12 +1,19 @@
-import StudyQuestions from "./StudyQuestions";
+import { Link, useSearch } from "wouter";
+import { guidePracticeHref } from "@shared/usGuidePractice";
 import { neweaGrades, type NeweaGrade } from "@/lib/newea";
-import { neweaBrochure, practice, topics, weights } from "@/lib/neweaPractice";
+import { neweaBrochure, topics, weights } from "@/lib/neweaPractice";
 import CollectionLiftStation from "./CollectionLiftStation";
 import "./StudyGuide.css";
 
 function GradeSession({ grade }: { grade: NeweaGrade }) {
+  const search = useSearch();
   return <div className="guide-practice-layout" data-newea-grade={grade}>
-    <StudyQuestions pool={practice[grade]} topics={topics} title={`Grade ${grade}`} retry={`Try Grade ${grade} again`} />
+    <div className="us-card">
+      <span className="us-kicker">Free practice</span>
+      <h3>Grade {grade} collection systems</h3>
+      <p>Try a question from each exam topic and review your answers.</p>
+      <Link className="us-action" href={guidePracticeHref(search)}>Practice 5 questions</Link>
+    </div>
     <aside className="us-card guide-outline" aria-label="NEWEA topic weights">
       <CollectionLiftStation />
       <h3>Grade {grade} exam topics</h3>

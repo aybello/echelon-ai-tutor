@@ -56,7 +56,7 @@ export function ScreeningDiagram({ active, onClick, color }: DiagramProps) {
     { id: "gritpump",    x: 580, y: 195, text: "Grit Pump" },
   ];
   return (
-    <svg viewBox="0 0 640 240" width="100%" height="auto">
+    <svg viewBox="0 0 640 240" width="100%">
       {/* Flow pipe */}
       <rect x={20} y={96} width={600} height={20} rx={6} fill="#DDD6FE" opacity={0.3} />
       <line x1={20} y1={106} x2={618} y2={106} stroke={color} strokeWidth={2.5}
@@ -104,7 +104,7 @@ export function PrimaryDiagram({ active, onClick, color }: DiagramProps) {
     { id: "weir2",    x: 575, y: 195, text: "Effluent Weir" },
   ];
   return (
-    <svg viewBox="0 0 640 240" width="100%" height="auto">
+    <svg viewBox="0 0 640 240" width="100%">
       {/* Tank */}
       <path d="M 44 44 L 44 172 L 148 172 L 310 186 L 472 172 L 590 172 L 590 44 Z"
         fill="#FEF3C7" stroke={color} strokeWidth={2} />
@@ -154,7 +154,7 @@ export function BiologicalDiagram({ active, onClick, color }: DiagramProps) {
     { id: "do_sensor", x: 580, y: 195, text: "DO Sensor" },
   ];
   return (
-    <svg viewBox="0 0 640 240" width="100%" height="auto">
+    <svg viewBox="0 0 640 240" width="100%">
       {/* Aeration tank */}
       <rect x={44} y={44} width={550} height={130} rx={10} fill="#D1FAE5" stroke={color} strokeWidth={2} />
       <rect x={46} y={46} width={546} height={126} rx={8} fill="#6EE7B7" opacity={0.18} />
@@ -208,7 +208,7 @@ export function SecondaryClarifierDiagram({ active, onClick, color }: DiagramPro
     { id: "effweir",  x: 578, y: 195, text: "Effluent Weir" },
   ];
   return (
-    <svg viewBox="0 0 640 240" width="100%" height="auto">
+    <svg viewBox="0 0 640 240" width="100%">
       {/* Tank */}
       <path d="M 44 44 L 44 172 L 148 172 L 310 186 L 472 172 L 590 172 L 590 44 Z"
         fill="#E0F2FE" stroke={color} strokeWidth={2} />
@@ -276,7 +276,7 @@ export function NutrientDiagram({ active, onClick, color }: DiagramProps) {
     { x: 368, w: 210, label: "AEROBIC",   sublabel: "Nitrification + P Uptake", fill: "#D1FAE5", stroke: "#059669", textColor: "#059669" },
   ];
   return (
-    <svg viewBox="0 0 640 240" width="100%" height="auto">
+    <svg viewBox="0 0 640 240" width="100%">
       {zones.map((z, i) => (
         <g key={i}>
           <rect x={z.x} y={44} width={z.w} height={126}
@@ -335,7 +335,7 @@ export function WastewaterDisinfectionDiagram({ active, onClick, color }: Diagra
     { id: "ecoli",     x: 575, y: 195, text: "E. coli Sampling" },
   ];
   return (
-    <svg viewBox="0 0 640 240" width="100%" height="auto">
+    <svg viewBox="0 0 640 240" width="100%">
       {/* Channel */}
       <rect x={36} y={76} width={568} height={66} rx={8} fill="#FEF9C3" stroke={color} strokeWidth={2} />
       <rect x={38} y={78} width={564} height={62} rx={6} fill="#FDE68A" opacity={0.2} />
@@ -389,7 +389,7 @@ export function SludgeDiagram({ active, onClick, color }: DiagramProps) {
     { id: "biosolids",  x: 570, y: 195, text: "Biosolids" },
   ];
   return (
-    <svg viewBox="0 0 640 240" width="100%" height="auto">
+    <svg viewBox="0 0 640 240" width="100%">
       {/* Thickener tank */}
       <path d="M 22 52 L 22 152 L 70 162 L 118 152 L 118 52 Z"
         fill="#F3F4F6" stroke={color} strokeWidth={1.5} />

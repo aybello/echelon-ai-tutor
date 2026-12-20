@@ -152,7 +152,9 @@ describe("Course availability by state and stream", () => {
           expect(html).not.toContain("Other streams available");
         } else if (!keys.length && stream.key.startsWith("wastewater-")) {
           expect(html, query).toContain(`data-study-guide="${state.code}"`);
-          expect(html).toContain("Question 1 of 3");
+          expect(html).toContain("Practice 3 questions");
+          expect(html).toContain(`href="/us/courses?state=${state.code}&amp;stream=${stream.key}&amp;practice=guide-1"`);
+          expect(html).not.toContain('data-testid="practice-question"');
           expect(html).not.toContain("Course prices and access");
           expect(html).not.toContain("Other streams available");
         } else if (!keys.length) {

@@ -17,6 +17,7 @@ let html: string;
 
 beforeAll(async () => {
   const bundle = await build({
+    loader: { ".woff2": "empty", ".woff": "empty", ".ttf": "empty" },
     bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "ny-prep.js",
     define: { "process.env.NODE_ENV": '"production"' },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
@@ -39,7 +40,11 @@ beforeAll(async () => {
         const products = ["ny-water-treatment", "ny-water-distribution"].map(key => ({ key, questionCount: 250 }));
         export const useAuth = () => ({user: null, isAuthenticated: false});
         export const usePageMeta = () => {};
-        export const trpc = {dashboardAuth: {me: empty}, auth: {me: empty}, stripe: {
+        const utils = { client: { nyGrade: {} } };
+        export const trpc = { useUtils: () => utils, quiz: { getMissedQuestions: empty, logAttempt: {useMutation: () => ({})} },
+          dashboard: {toggleBookmark: {useMutation: () => ({})}},
+          nyGrade: {status: {useQuery: () => ({ data: {enabled: false} })}},
+          dashboardAuth: {me: empty}, auth: {me: empty}, stripe: {
           getCommercialAvailability: {useQuery: () => ({data: {products}})},
           checkAccess: {useQuery: () => ({data: {hasAccess: false}})},
           createCheckoutSession: {useMutation: () => ({mutate: () => { throw Error("Unexpected checkout"); }})}
@@ -57,6 +62,7 @@ afterAll(async () => { await browser?.close(); });
 
 async function offlinePage(stream: string, grade: string) {
   const page = await browser.newPage({ viewport: { width: 360, height: 820 }, reducedMotion: "reduce" });
+  page.on("pageerror", e => console.error(e.message));
   page.setDefaultTimeout(5000);
   await page.route("**/*", request => request.request().resourceType() === "document"
     ? request.fulfill({ contentType: "text/html", body: html }) : request.abort());
@@ -84,8 +90,8 @@ it.each(programs)("loads each $stream grade by URL on mobile with only the two N
       if (page.url() !== url) await page.evaluate(href => history.replaceState({}, "", href), url);
       const plan = page.locator(`[data-grade-plan="${guide.grade}"]`);
       expect(await plan.locator("h2").textContent()).toBe(guide.title);
-      expect(await plan.getByRole("group", { name: "Study topics" }).getByRole("button").count()).toBe(guide.sections.length);
-      expect(await plan.locator("article h3").textContent()).toBe(guide.sections[0].title);
+      expect(await plan.getByRole("navigation", { name: "Study topics" }).getByRole("link").count()).toBe(guide.sections.length);
+      expect(await plan.locator(".ny-topics a").first().textContent()).toContain(guide.sections[0].title);
       expect(await plan.locator("footer").textContent()).toContain(guide.eligibility);
       expect(await plan.locator("footer details a").count()).toBe(guide.sources.length);
       expect(await page.locator("[data-grade-plan]").count()).toBe(1);
@@ -109,42 +115,50 @@ it("works through Grade 3A, recommends the highest-weight missed topic, retries 
   try {
     const source = activated.find(g => g.grade === "3A")!;
     const plan = page.locator('[data-grade-plan="3A"]');
-    const activity = (name: string) => plan.getByRole("group", { name: "Study activity" }).getByRole("button", { name, exact: true }).click();
+    const activity = (name: string) => plan.getByRole("group", { name: "Study activity" }).getByRole("link", { name, exact: true }).click();
+    const overview = () => page.getByRole("link", { name: "Grade overview", exact: true }).click();
     await activity("Worked case");
     expect(await plan.locator("article").textContent()).toContain(source.worked.problem);
     expect(await plan.locator("article li").count()).toBe(source.worked.steps.length);
     await checkWidth(page);
+    await overview();
     await activity("Equipment");
     const figure = plan.getByRole("figure");
     expect(await figure.locator("figcaption").textContent()).toContain("nitrogen");
     await figure.getByRole("button", { name: "Next diagram label" }).click();
     expect(await figure.locator('[aria-live="polite"]').textContent()).toContain("Anoxic Zone");
     await checkWidth(page);
+    await overview();
     await activity("Practice");
-    const quiz = plan.locator("[data-study-questions]");
+    const quiz = page.locator(".practice-screen");
+    await quiz.locator(".qs-option").first().waitFor();
+    expect(page.url()).toBe(route("wastewater-treatment", "3A") + "&practice=sample");
+    expect(await plan.count()).toBe(0);
+    const action = quiz.locator(".practice-action-buttons button").last();
     for (const question of source.questions) {
       expect(await quiz.textContent()).toContain(question.prompt);
-      await quiz.getByRole("radio").nth((question.correct + 1) % 4).check();
-      await quiz.getByRole("button").click();
+      await quiz.locator(".qs-option").filter({ hasText: question.choices[(question.correct + 1) % 4] }).first().click();
+      await action.click();
       expect(await quiz.locator('[data-correct="false"]').textContent()).toContain(question.explanation);
-      await quiz.getByRole("button").click();
+      await action.click();
     }
-    expect(await quiz.locator("h3").textContent()).toBe("0 of 12 correct");
-    const report = quiz.getByRole("region", { name: "Your topic results" });
-    expect(await report.locator("strong").count()).toBe(4);
+    const report = page.locator(".practice-results");
+    expect(await report.locator(".practice-result-ring").textContent()).toContain("0%");
     await checkWidth(page);
     // Process control is 40 of 100 in the linked Grade 3A outline.
     const topic = source.sections[1];
-    await report.getByRole("button", { name: "Review " + topic.title }).click();
-    expect(await plan.locator("article h3").textContent()).toBe(topic.title);
-    await activity("Practice");
+    const review = await report.getByRole("link", { name: "Review " + topic.title }).getAttribute("href");
+    expect(review).toContain("practice=plan&section=1");
     await report.getByRole("button", { name: "Retry missed questions (12)" }).click();
     expect(await quiz.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
     expect(await quiz.textContent()).toContain(source.questions[0].prompt);
-    await quiz.getByRole("radio").nth(source.questions[0].correct).check();
-    await quiz.getByRole("button").click();
+    await quiz.locator(".qs-option").filter({ hasText: source.questions[0].choices[source.questions[0].correct] }).click();
+    await action.click();
     await quiz.locator('[data-correct="true"]').waitFor();
     expect(await quiz.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("1");
+    await page.goto(origin + review);
+    expect(await plan.locator("article h3").textContent()).toBe(topic.title);
+    await overview();
     await page.getByRole("button", { name: "Grade 2A", exact: true }).click();
     await page.locator('[data-grade-plan="2A"]').waitFor();
     expect(new URL(page.url()).searchParams.get("grade")).toBe("2A");

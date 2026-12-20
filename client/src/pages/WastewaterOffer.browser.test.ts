@@ -8,6 +8,7 @@ let html: string;
 const origin = "https://echelonpass.com";
 beforeAll(async () => {
   const bundle = await build({
+    loader: { ".woff2": "empty", ".woff": "empty", ".ttf": "empty" },
     bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "catalogue.js",
     define: { "process.env.NODE_ENV": '"production"' },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
@@ -24,7 +25,7 @@ beforeAll(async () => {
         const empty = {useQuery: () => ({data: null})};
         export const useAuth = () => ({user: null, isAuthenticated: false});
         export const usePageMeta = () => {};
-        export const trpc = {dashboardAuth: {me: empty}, auth: {me: empty}, stripe: {
+        export const trpc = {nyGrade: {status: empty}, dashboardAuth: {me: empty}, auth: {me: empty}, stripe: {
           getCommercialAvailability: {useQuery: () => ({data: {products: params.has("paused") ? [] : [
             {key: "us-ww-treatment", questionCount: 228}, {key: "us-ww-collection", questionCount: 273}
           ]}})},

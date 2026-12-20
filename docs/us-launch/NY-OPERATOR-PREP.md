@@ -2,7 +2,29 @@
 
 Reviewed December 20, 2026. New York is the first state in the grade-by-grade review of independent practice. The free lessons run in the US course finder. A grade selects content within a stream. It never changes the product purchased, grants access, awards a credential or establishes equivalence to a state exam.
 
-## What an operator can study
+## Grade practice candidate
+
+The [grade inventory](../../content/ny-grade-practice/inventory.json) has **19 sets of 1,000 questions**. There are 19,000 placements, 13,878 distinct prompts after normalizing numbers and punctuation, and 2,570 worked calculation placements. Students will encounter some of the same fundamentals at different levels. Every set has 1,000 unique normalized prompts. Grade C has two study paths for a single credential. The existing technical chapters and protected exam forms remain available separately.
+
+| Practice | Paths | Selection and review |
+| --- | ---: | --- |
+| Wastewater treatment 1–4 | 4 | [Non-activated sludge](NY-1000-NONACTIVATED.md) |
+| Wastewater treatment 1A–4A | 4 | [Activated sludge](NY-1000-ACTIVATED.md) |
+| Voluntary wastewater collection 1–4 | 4 | [Collection](NY-1000-COLLECTION.md) |
+| Drinking water treatment C, IIB, IB, IIA, IA | 5 | [Treatment](NY-1000-TREATMENT.md) |
+| Drinking water distribution C, D | 2 | [Distribution](NY-1000-DISTRIBUTION.md) |
+
+These sets draw from existing Echelon material. The automated checks cover the answer fields, arithmetic, selection rules, duplicate prompts and separation from reserved wastewater forms. Independent technical review is still outstanding. The wastewater practice topics follow the reference study proportions. Drinking water practice uses editorial study categories. Neither establishes the actual state exam distribution.
+
+The course finder opens the standard quiz at `/us/courses?state=NY&stream=wastewater-treatment&grade=3A&practice=sample`. Replace `sample` with `plan`, `case` or `equipment` for study pages. Use `course` for the protected practice set. Verified reviewers can inspect the candidate before release. The data service rechecks the existing stream pass and identity on each learner request. A page has up to 20 prompts. Feedback and the tutor require a valid signed reference. Practice marks and bookmarks stay in the learner’s browser, scoped by identity, grade and content version. They do not count toward dashboard performance or credentials.
+
+### Review and deployment
+
+1. Keep `NY_GRADE_PRACTICE_RELEASE` unset during review. Compare the [indexed sources](../../scripts/ny-grade/) and projected corrections with the release being reviewed. After intentional source changes, regenerate the affected indexes with their Python scripts and run `pnpm exec tsx scripts/ny-grade/compile.ts --refresh`. Review changes to the inventory and run the grade integrity, access, browser and correction tests with [test safety](../test-safety.md).
+2. Build and deploy the matching server and its private `dist/ny-grade-practice` directory together. Only `dist/public` belongs on the public asset host. Check the production build against the [inventory](../../content/ny-grade-practice/inventory.json). A missing file or checksum mismatch blocks that bank.
+3. After content sign-off and the checks below, verify each stream, a wrong pass, revocation, an expired pass and account switching in a test deployment. Enabling the reviewed revision requires setting `NY_GRADE_PRACTICE_RELEASE` to the exact inventory revision in the target environment. Clearing it disables the grade banks for learners. It neither publishes a product nor changes any orders, prices or existing database rows.
+
+## Existing chapter practice and timed exams
 
 | Selection | Free study plan | Practice after access verification | Reference |
 | --- | --- | --- | --- |

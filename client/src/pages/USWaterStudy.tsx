@@ -1,7 +1,8 @@
 import WaterModel from "@/components/WaterStudyModel";
-import { Link } from "wouter";
-import StudyQuestions from "@/components/StudyQuestions";
-import USPageLayout from "@/components/USPageLayout";
+import { Link, useSearch } from "wouter";
+import USGuideQuiz from "./USGuideQuiz";
+import QuizWorkspacePage from "@/components/QuizWorkspacePage";
+import { readGuidePractice, guidePracticeHref } from "@shared/usGuidePractice";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 import { waterLesson } from "@/lib/waterStudy";
@@ -17,12 +18,16 @@ export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
   const product = course && usCatalogueProduct(course);
   const practice = course && usCourseHref(course, "practice", state.code);
   usePageMeta({ title: lesson.title + " | Independent practice", description: lesson.summary, path: waterPracticeHref(route), noindex: true });
-  return <USPageLayout><main data-water-study className="us-main water-study">
+  const search = useSearch();
+  const index = readGuidePractice(search);
+  const selected = index && lesson.units[index - 1];
+  if (selected) return <USGuideQuiz key={search} pool={selected.questions}
+    title={state.name + " · " + selected.title} returnLabel="Return to lesson" />;
+  return <QuizWorkspacePage title={lesson.title} subtitle="Free study guide · 4 lessons · 16 questions">
+    <div data-water-study className="us-main water-study">
     <Link className="us-text-link" href={`/us/states/${state.slug}?stream=${route.stream}`}>← {state.name} exam guide</Link>
     <header className="water-intro">
       <div>
-        <span className="us-kicker">Free study guide · 4 lessons · 16 questions</span>
-        <h1>{lesson.title}</h1>
         <p>{lesson.summary}</p>
         <p className="water-note">{lesson.boundary}</p>
         <div className="us-actions">
@@ -35,8 +40,8 @@ export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
     <div className="water-body">
       <section id="water-lessons" aria-labelledby="water-learn">
         <h2 id="water-learn">Practice on shift</h2>
-        <p>Work through each example, then try four questions. You can review every answer here. Your scores stay on this page.</p>
-        {lesson.units.map((unit, i) => <details data-water-unit key={unit.title} open={i === 0}>
+        <p>Work through each example, then try four questions. Each quiz opens in the practice workspace. It does not change your course score.</p>
+        {lesson.units.map((unit, i) => <details data-water-unit id={"water-unit-" + (i + 1)} key={unit.title} open={i === 0}>
           <summary><span>0{i + 1}</span>{unit.title}</summary>
           <div className="water-unit">
             <p><strong>{unit.objective}</strong></p>
@@ -47,7 +52,7 @@ export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
               <ol>{unit.example.steps.map(text => <li key={text}>{text}</li>)}</ol>
               <p><strong>{unit.example.takeaway}</strong></p>
             </section>
-            <StudyQuestions pool={unit.questions} title={unit.title} retry="Try these questions again" />
+            <Link className="us-action" href={guidePracticeHref(search, i + 1)}>Practice 4 questions</Link>
           </div>
         </details>)}
       </section>
@@ -76,5 +81,5 @@ export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
         </section>}
       </aside>
     </div>
-  </main></USPageLayout>;
+  </div></QuizWorkspacePage>;
 }

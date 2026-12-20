@@ -5,6 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import * as courseRegistry from "@shared/courseRegistry";
 import { courseProvinceHref } from "@shared/funnelNavigation";
+import { nyGradePaths, nyPracticeHref } from "@shared/nyGradePractice";
+import { nyStudyPageHref } from "@shared/nyStudyPages";
+import { waterPracticeRoutes, waterPracticeHref } from "@shared/usWaterPractice";
+import { usPracticeNavigation } from "./usPracticeNavigation";
 import { US_STATE_CONFIGS, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getFormulaStudyLinks } from "./courseNavigation";
 
@@ -377,5 +381,99 @@ describe("employer claim funnel without removing personal navigation", () => {
       expect(html).toContain('href="/account"');
       expect(html).toContain("My account");
     }
+  });
+});
+
+describe("US lesson and practice navigation", () => {
+  const path = "/us/courses";
+  const tools = (url: string, hash = "") => usPracticeNavigation(path, url.split("?")[1], hash);
+
+  it("returns every New York study tool to the same grade and source without adding paid tools", () => {
+    for (const selection of nyGradePaths) {
+      for (const mode of ["course", "sample"] as const) {
+        const quiz = nyPracticeHref(selection, mode);
+        const workspace = tools(quiz + "&token=synthetic")!;
+        expect(workspace.active).toBe("practice");
+        expect(workspace.tabs.map(t => t.kind)).toEqual(["practice", "plan", "case", "equipment"]);
+        for (const tool of workspace.tabs.slice(1)) {
+          if (tool.kind === "practice") throw new Error("Unexpected duplicate practice link");
+          const target = nyStudyPageHref(selection, tool.kind, mode === "course" ? { from: "course" } : {});
+          expect(tool.href).toBe(target);
+          const reading = tools(target)!;
+          expect(reading.active).toBe(tool.kind);
+          expect(reading.tabs[0].href).toBe(quiz);
+        }
+      }
+    }
+  });
+
+  it("shows the same course bar on desktop and mobile and highlights the active reading page", () => {
+    state.menuOpen = true;
+    state.search = "state=NY&stream=wastewater-treatment&grade=3A&practice=equipment&from=course&section=2";
+    const html = renderNav(path);
+    expect(html).toContain("echelon-site-header is-learning");
+    const bar = html.split('class="echelon-course-bar"')[1].split('class="echelon-menu-backdrop"')[0];
+    expect(bar).toContain("<span>New York · Grade 3A</span>");
+    expect(bar).toContain("<small>Wastewater treatment</small>");
+    for (const label of ["Practice", "Study plan", "Worked case", "Equipment"]) {
+      expect(bar.split(">" + label + "</span>")).toHaveLength(3);
+    }
+    expect(bar).toContain('practice=plan&amp;section=2&amp;from=course');
+    expect(bar).toContain('class="echelon-course-tab is-active" aria-current="page"');
+    expect(bar).toContain('class="echelon-mobile-tool-link is-active" aria-current="page"');
+    expect(bar).not.toMatch(/Mock Exam|Flashcards|AI Tutor|Bookmarks|timer/);
+  });
+
+  it("brings every water unit back to its own lesson and reopens that unit from the course bar", () => {
+    for (const water of waterPracticeRoutes) {
+      const href = waterPracticeHref(water);
+      for (const index of [1, 2, 3, 4]) {
+        const hash = "#water-unit-" + index;
+        const quiz = href + "&practice=guide-" + index;
+        const navigation = tools(quiz + "&next=/account&token=synthetic")!;
+        expect(navigation.tabs.map(tab => tab.href)).toEqual([quiz, href + hash]);
+        const reading = tools(href, hash)!;
+        expect(reading.active).toBe("plan");
+        expect(reading.tabs[0].href).toBe(quiz);
+      }
+    }
+  });
+
+  it.each([
+    ["state=AK&stream=wastewater-treatment&lesson=wwsp", "#free-exercises"],
+    ["state=TX&stream=wastewater-treatment&lesson=tx-wastewater-d", "#free-exercises"],
+    ["state=VA&stream=wastewater-treatment&lesson=wpi-class1-wastewater", "#free-exercises"],
+    ["state=NH&stream=wastewater-collection&grade=II", "#free-study"],
+    ["state=AR&stream=wastewater-collection", "#free-study"],
+  ])("preserves just the original guide for %s", (query, anchor) => {
+    const guide = path + "?" + query;
+    const quiz = guide + "&practice=guide-1";
+    const navigation = tools(quiz + "&token=synthetic")!;
+    expect(navigation.active).toBe("practice");
+    expect(navigation.tabs.map(tab => tab.href)).toEqual([quiz, guide + anchor]);
+    if (query.includes("lesson=")) expect(tools(guide)?.tabs[0].href).toBe(quiz);
+  });
+
+  it.each([
+    "state=NY&stream=wastewater-treatment&grade=1",
+    "state=NY&stream=wastewater-treatment&grade=1&grade=2&practice=sample",
+    "state=NY&stream=wastewater-collection&grade=1A&practice=plan",
+    "state=TX&stream=wastewater-treatment&lesson=wwsp",
+    "state=AK&stream=wastewater-treatment&lesson=wwsp&practice=guide-2",
+    "state=MD&stream=water-treatment&lesson=abc-water-treatment&practice=guide-5",
+    "state=MD&stream=water-treatment&lesson=abc-water-treatment&practice=guide-1&practice=guide-2",
+    "state=AR&stream=wastewater-collection&practice=guide-1&country=CA",
+    "state=NH&stream=wastewater-collection&grade=5&practice=guide-1",
+  ])("does not add a course workspace to the catalogue or invalid study URL %s", query => {
+    expect(usPracticeNavigation(path, query)).toBeUndefined();
+  });
+
+  it("keeps regional study menus on dedicated US courses and shared courses with explicit US context", () => {
+    state.menuOpen = true;
+    expect(renderNav("/us-class1-water")).toContain('href="/us/resources"');
+    expect(renderNav("/wpi-class3-water")).not.toContain('href="/us/resources"');
+    state.search = "country=US&state=AK";
+    expect(renderNav("/wpi-class3-water")).toContain('href="/us/resources?state=AK"');
+    expect(renderNav("/class1-water")).not.toContain('href="/us/resources?state=AK"');
   });
 });

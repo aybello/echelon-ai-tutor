@@ -1,7 +1,9 @@
 import { Link } from "wouter";
 import { ArrowRight, BookOpen, ExternalLink, ListChecks } from "lucide-react";
 import USPageLayout from "@/components/USPageLayout";
-import StudyQuestions from "@/components/StudyQuestions";
+import USGuideQuiz from "./USGuideQuiz";
+import QuizWorkspacePage from "@/components/QuizWorkspacePage";
+import { readGuidePractice, guidePracticeHref } from "@shared/usGuidePractice";
 import WastewaterFlowLab from "@/components/WastewaterFlowLab";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { alaskaPondGuide } from "@/lib/alaskaPondGuide";
@@ -144,14 +146,14 @@ export default function USWastewaterLesson({ search }: { search: string }) {
   const course = plan.kind !== "pond" ? plan.course : undefined;
   const practice = course && usCourseHref(course, "practice", plan.state.code);
   const back = course ? usCataloguePassHref(course, plan.state) : "/us/states/alaska?stream=wastewater-treatment";
-  return <USPageLayout>
-    <main className="us-main us-ww-lesson" data-lesson={course?.courseKey ?? "wwsp"}>
+  if (readGuidePractice(search) === 1) return <USGuideQuiz key={search} title={lesson.title}
+    pool={lesson.questions} topics={lesson.topics} returnLabel="Return to lesson" />;
+  return <QuizWorkspacePage title={lesson.title} subtitle={lesson.caption}>
+    <div className="us-main us-ww-lesson" data-lesson={course?.courseKey ?? "wwsp"}>
       <header>
-        <span className="us-kicker">{lesson.caption}</span>
-        <h1>{lesson.title}</h1>
         <p>{lesson.scope}</p>
         <div className="us-actions">
-          <a className="us-action" href="#free-exercises"><ListChecks size={18} aria-hidden="true" />Try {lesson.questions.length} free questions</a>
+          <Link className="us-action" href={guidePracticeHref(search)}><ListChecks size={18} aria-hidden="true" />Try {lesson.questions.length} free questions</Link>
           <Link className="us-text-link" href={back}>{course ? "View course and pricing" : "Alaska exam details"}<ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </header>
@@ -188,17 +190,17 @@ export default function USWastewaterLesson({ search }: { search: string }) {
       <section id="free-exercises" className="ww-exercises" tabIndex={-1}>
         <span className="us-kicker">Free practice · {plan.state.name}</span>
         <h2>{lesson.practice}</h2>
-        <p>Check each answer to see the reasoning. This short set stays on this page and doesn’t change your course score.</p>
+        <p>Check each answer to see the reasoning. Your free practice score stays separate from course progress.</p>
         {plan.kind !== "pond" && <details className="ww-lab">
           <summary>{plan.stream === "wastewater-treatment" ? "Explore flow and detention time" : "Explore wet well drawdown"} · Interactive example</summary>
           <WastewaterFlowLab stream={plan.stream} />
         </details>}
-        <StudyQuestions key={lesson.title + plan.state.code} pool={lesson.questions} topics={lesson.topics} title={lesson.practice} retry="Try the set again" />
+        <Link className="us-action" href={guidePracticeHref(search)}>Start free practice</Link>
         <div className="us-actions">
           {practice && <Link className="us-action" href={practice}>Open course practice<ArrowRight size={17} aria-hidden="true" /></Link>}
           <Link className="us-text-link" href={back}>{course ? "View this course pass" : "Back to Alaska exam details"}</Link>
         </div>
       </section>
-    </main>
-  </USPageLayout>;
+    </div>
+  </QuizWorkspacePage>;
 }

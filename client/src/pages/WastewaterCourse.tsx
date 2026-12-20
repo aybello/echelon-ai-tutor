@@ -1,3 +1,5 @@
+import NYPracticeLink from "@/components/NYPracticeLink";
+import { nySelection } from "@shared/nyGradePractice";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
@@ -195,6 +197,7 @@ function Workspace({ binding, book, deny, learner, profile }: {
             </select>
           </label>
           {new URLSearchParams(search).has("grade") && !profile && <p role="alert">That grade is unavailable. Choose your approved grade above.</p>}
+          {page === "practice" && profile && <NYPracticeLink selection={nySelection(stream, profile.grade)!} />}
           {page === "practice" && topics?.length && profile ? <label>Practice focus
             <select value={topic} onChange={e => setTopic(e.target.value)}>
               <option value="all">All grade topics ({topics.length})</option>

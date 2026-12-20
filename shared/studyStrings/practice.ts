@@ -12,6 +12,7 @@ export const PRACTICE_STRINGS = {
   // Session header
   "practice.questionNumber": { en: "Question {current}", fr: "Question nº {current}" },
   "practice.answerLetter": { en: "Correct answer · {letter}", fr: "Bonne réponse · {letter}" },
+  "practice.yourChoice": { en: "You chose “{answer}”", fr: "Votre choix · « {answer} »" },
   "practice.completedScore": { en: "{correct} of {total} correct", fr: "{correct} bonnes réponses sur {total}" },
   "practice.unanswered": { en: "Unanswered · {count}", fr: "Sans réponse · {count}" },
   "practice.missedCount": { en: "Missed or unanswered · {count}", fr: "Erreurs ou sans réponse · {count}" },

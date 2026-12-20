@@ -6,6 +6,7 @@ import { getDb } from "../db";
 import { drizzle } from "drizzle-orm/mysql2";
 import type { PoolConnection } from "mysql2/promise";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { nyGradePaths, nyStreamTitles } from "../../shared/nyGradePractice";
 
 export const AI_TUTOR_DAILY_MESSAGE_LIMIT = 100;
 export const AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT = 10;
@@ -160,6 +161,15 @@ ${questionContext}`;
   // ministry, so the tutor answers in French and never speaks for the Ministry.
   const isQuebec = input.examFamily === "qc-state";
   const course = input.courseKey ? resolveCourseKey(input.courseKey) : undefined;
+  // A New York grade is a study path inside an existing purchase. Only the
+  // exact server-selected path and jurisdiction establish that local grade.
+  const nyPath = !course && input.examFamily === "us-state" && input.subject === "water_operator"
+    && input.usContext?.stateName === "New York" && input.usContext.unitConvention === "us-customary"
+    ? nyGradePaths.find(path => path.id === input.courseKey)
+    : undefined;
+  const courseName = nyPath
+    ? `New York ${nyStreamTitles[nyPath.stream]} · Grade ${nyPath.grade}`
+    : input.courseName;
   const courseScope = course?.isActive
     ? JSON.stringify({
         courseKey: course.courseKey,
@@ -169,7 +179,12 @@ ${questionContext}`;
         examFamily: course.examFamily,
         studyJurisdiction: isUS ? "united-states" : course.provinceOrRegion,
       })
-    : "Course stream and level are unverified. Ask the learner to clarify before offering exam-specific practice; do not guess from the course name or key.";
+    : nyPath
+      ? JSON.stringify({
+          courseKey: nyPath.id, courseName, stream: nyPath.stream, grade: nyPath.grade,
+          examFamily: input.examFamily, studyJurisdiction: "united-states",
+        })
+      : "Course stream and level are unverified. Ask the learner to clarify before offering exam-specific practice; do not guess from the course name or key.";
   const regulatoryContext = isElectrician
     ? "Ontario Construction Electrician (309A) study context"
     : isQuebec
@@ -207,7 +222,7 @@ ${questionContext}`;
 - Ne dis jamais que ce cours est accredite, approuve ou reconnu par le Ministere, ni qu'il donne droit a un certificat, a des heures de formation ou a une equivalence.`
     : "";
 
-  return `You are the Echelon Institute AI Tutor for ${input.courseName} (${regulatoryContext}).
+  return `You are the Echelon Institute AI Tutor for ${courseName} (${regulatoryContext}).
 
 NON-NEGOTIABLE RULES:
 - ${subjectRule}${usRules}${quebecRules}

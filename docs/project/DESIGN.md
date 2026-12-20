@@ -25,7 +25,9 @@ Use the existing CSS variables and scoped styles. The values below describe the 
 
 ## One practice quiz across exams
 
-Use [QuizShell](../../client/src/components/QuizShell.tsx) for course banks. For signed courses, Quick 10 and short guide sets, reuse the [practice header, question, feedback and actions](../../client/src/components/PracticeQuiz.tsx). Keep course navigation outside the score and filter grid. Check long module names, the expanded filter and the first graded answer at phone widths.
+Use the Ontario [Class 1 quiz](../../client/src/pages/Class1WaterQuiz.tsx) as the reference for US course practice. Use [QuizShell](../../client/src/components/QuizShell.tsx) for course banks and [USGuideQuiz](../../client/src/pages/USGuideQuiz.tsx) for free US lesson sets. A free set opens its own question page. Signed courses keep their grading and access checks while sharing the [question, feedback and action controls](../../client/src/components/PracticeQuiz.tsx), session rail and results. Keep the learner’s selected course, state, grade and practice mode in the return links.
+
+Give each new course tool a page inside the quiz layout. Use [QuizWorkspacePage](../../client/src/components/QuizWorkspacePage.tsx) for reading and equipment, and register the page in [course navigation](../../client/src/lib/usPracticeNavigation.ts) for desktop and mobile. Keep catalogue discovery separate. Test the course tabs, long module names, the expanded filter, keyboard feedback, review, and return from a lesson at phone widths.
 
 Preserve each mode’s grading rules. The course owns access, answer verification and saved progress. Keep a displayed letter tied to its original option when shuffling. Show feedback only after grading. Quick 10 checks a tap immediately and timed mock exams withhold feedback until submission.
 

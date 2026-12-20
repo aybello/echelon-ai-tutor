@@ -6,7 +6,7 @@
 
 ## First priority · US wastewater
 
-**New York grade review · 20 December** · [19 study paths](../us-launch/NY-OPERATOR-PREP.md) cover four streams. Twelve wastewater grades have topic practice and separate timed forms. Verify the [drinking water corrections](../us-launch/NY-WATER-BANK-REVIEW.md) and complete the release checks before promoting. For the next state, confirm local authority evidence, approved grades and credible study outlines before adding weighted forms.
+**New York grade review · 20 December** · [19 study paths](../us-launch/NY-OPERATOR-PREP.md) cover four streams. All 19 grade paths have 1,000 indexed practice questions in a private release candidate. Twelve wastewater grades have separate timed forms. Keep the grade release disabled until technical review and access checks pass. Use the [Ontario quiz layout](DESIGN.md#one-practice-quiz-across-exams) for new study tools in every state. Verify the [drinking water corrections](../us-launch/NY-WATER-BANK-REVIEW.md) and complete the release checks before promoting. For the next state, confirm local authority evidence, approved grades and credible study outlines before adding weighted forms.
 
 **50-state audit · 20 December** · The [catalogue audit](../us-launch/US-CATALOGUE-AUDIT.md) and [state-by-state review](../us-launch/US-STATE-REVIEW.md) cover 200 selections. Four new independent water guides use existing passes. Follow the state checks before expanding claims. Integrate the wastewater changes first, then verify both new passes before advertising.
 

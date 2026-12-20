@@ -38,7 +38,8 @@ window.rejections=()=>{let errors=[];const mustReject=(a,d,s,r=registry)=>{try{b
 function App(){const [s,set]=useState({page:'practice',practiceModule:'all',pid:'',mock:null,seen:[],flashcards:{index:0,revealed:false,reviewing:false,reviewLater:['obsolete']}});const current=useRef(s);
  const save=p=>{const next={...current.current,...p};if('mock' in p&&!('startOperation' in p))delete next.startOperation;current.current=next;set(next);return true;};
  // Even a progress owner with the old presentation flag off must get both suite launchers.
- const session={saved:s,save,changeModule:v=>save({practiceModule:v??'all',pid:''}),publicCourse:false,denied:()=>{throw Error('Denied');},
+ const practiceFocus=window.singleQuestion ? new Set([practice[0].id]) : undefined;
+ const session={saved:s,save,practiceFocus,changeModule:v=>save({practiceModule:v??'all',pid:''}),publicCourse:false,denied:()=>{throw Error('Denied');},
  beginStart:()=>{if(current.current.mock||current.current.startOperation?.pending)return null;const id=String(++sequence);save({startOperation:{id,pending:true}});return id;},
  retainStart:(id,mock)=>{const op=current.current.startOperation;if(!op?.pending||op.id!==id)return false;save({mock,startOperation:{id,pending:false}});return true;},
  retainReceipt:(attempt,ticket)=>save({mock:{kind:'submitted',attempt,ticket,pos:0}})};
@@ -81,3 +82,118 @@ it('runs both assessments, notes, deck, matching and item tutor through the same
     expect(failures).toEqual([]);
   } finally { await p.close(); }
 }, 20000);
+
+it('keeps signed grades, short rounds and the topic rail in the shared practice workspace', async () => {
+  const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors: string[] = [];
+  p.on('pageerror', e => errors.push(e.message));
+  p.setDefaultTimeout(4500);
+  const button = (name: string) => p.getByRole('button', { name, exact: true });
+  const choices = p.getByRole('radio');
+  const practice = p.locator('.suite-practice');
+  const progress = practice.getByRole('progressbar');
+  const rail = practice.getByRole('complementary', { name: 'This session' });
+  const question = p.getByTestId('practice-question');
+  const grade = async (index: number) => {
+    await choices.nth(index).check();
+    expect(await practice.locator('.practice-explanation, [data-result]').count()).toBe(0);
+    await button('Confirm Answer').click();
+    await button('AI Tutor').waitFor();
+  };
+  try {
+    await p.setContent('<div class="machinist-course practice-screen learning-redesign"><div id="app"></div></div>');
+    await p.addStyleTag({ content: 'body{margin:0}*{box-sizing:border-box}' + css });
+    await p.addScriptTag({ content: script });
+    await question.waitFor();
+    expect(errors).toEqual([]);
+    expect(await rail.count()).toBe(0);
+    await grade(1);
+    await rail.waitFor();
+    expect(await rail.innerText()).toContain('0/1');
+    expect(await p.evaluate(() => {
+      const rail = document.querySelector('.practice-session-rail')!.getBoundingClientRect();
+      const card = document.querySelector('.qs-question-card')!.getBoundingClientRect();
+      return rail.left >= card.right && rail.right <= window.innerWidth;
+    })).toBe(true);
+    await button('AI Tutor').click();
+    await p.getByRole('textbox').waitFor();
+    expect(await rail.isVisible()).toBe(false);
+    await p.keyboard.press('Escape');
+    await rail.waitFor();
+    await button('Next Question').click();
+    expect(await question.innerText()).toBe('Read practice meter 1');
+    await button('Retry mistakes (1)').click();
+    expect(await question.innerText()).toBe('Read practice meter 0');
+    expect(await progress.getAttribute('aria-valuenow')).toBe('0');
+    await grade(0);
+    expect(await rail.innerText()).toContain('1/1');
+    await button('See results').click();
+    await p.getByRole('heading', { name: 'Session Complete!' }).waitFor();
+    await button('Return to course practice').click();
+    expect(await question.innerText()).toBe('Read practice meter 1');
+    expect(await progress.getAttribute('aria-valuenow')).toBe('1');
+    expect(await button('Retry mistakes (1)').count()).toBe(0);
+
+    await p.setViewportSize({ width: 320, height: 650 });
+    await practice.locator('.practice-options summary').click();
+    await p.getByLabel('Module', { exact: true }).selectOption('units');
+    await practice.locator('.practice-options summary').click();
+    expect(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await practice.locator('.qs-mode-card').first().getAttribute('title')).toBe('Continue the selected questions in course order');
+    await practice.locator('.qs-mode-card').filter({ hasText: 'Quick 10' }).click();
+    const prompts = new Set<string>();
+    for (let i = 0; i < 10; i++) {
+      await practice.getByRole('heading', { name: 'Question ' + (i + 1) + ' of 10' }).waitFor();
+      const prompt = await question.innerText();
+      prompts.add(prompt);
+      expect(Number(prompt.split(' ').at(-1)) % 2).toBe(1);
+      await grade(i === 0 ? 2 : 0);
+      expect(await progress.getAttribute('aria-valuenow')).toBe(String(i + 1));
+      expect(await rail.isVisible()).toBe(false);
+      expect(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await button(i === 9 ? 'See results' : 'Next Question').click();
+    }
+    expect(prompts.size).toBe(10);
+    await p.getByRole('heading', { name: 'Session Complete!' }).waitFor();
+    expect(await p.locator('.practice-result-ring').innerText()).toBe('90%');
+    await p.locator('.practice-misses summary').click();
+    expect(await p.locator('.practice-misses li').innerText()).toContain('The scale begins at red.');
+    await button('Retry mistakes (1)').click();
+    expect(await question.innerText()).toBe([...prompts][0]);
+    expect(await choices.count()).toBe(4);
+    await practice.locator('.practice-options summary').click();
+    await p.getByLabel('Module', { exact: true }).selectOption('range');
+    expect(await question.innerText()).toBe('Read practice meter 0');
+    expect(await progress.getAttribute('aria-valuemax')).toBe('49');
+    expect(await practice.locator('.practice-explanation').count()).toBe(0);
+    expect(await errors).toEqual([]);
+  } finally { await p.close(); }
+}, 30000);
+
+it('keeps a small grade focus inside its signed pool, including restart and retry', async () => {
+  const p = await browser.newPage({ viewport: { width: 390, height: 750 } });
+  p.setDefaultTimeout(4500);
+  const button = (name: string) => p.getByRole('button', { name, exact: true });
+  const prompt = p.getByTestId('practice-question');
+  try {
+    await p.setContent('<main id="app"></main>');
+    await p.evaluate(() => { (window as any).singleQuestion = true; });
+    await p.addStyleTag({ content: css });
+    await p.addScriptTag({ content: script });
+    await p.getByRole('heading', { name: 'Question 1 of 1' }).waitFor();
+    expect(await p.getByText('Quick 10', { exact: true }).count()).toBe(0);
+    expect(await p.getByLabel('Module', { exact: true }).count()).toBe(0);
+    await p.getByRole('radio').last().check();
+    await button('Confirm Answer').click();
+    await button('Start again').click();
+    expect(await prompt.innerText()).toBe('Read practice meter 0');
+    expect(await p.getByRole('radio').first().isEnabled()).toBe(true);
+    await p.locator('.practice-options summary').click();
+    await button('Retry 1 missed question').click();
+    expect(await prompt.innerText()).toBe('Read practice meter 0');
+    await p.getByRole('radio').first().check();
+    await button('Confirm Answer').click();
+    await button('See results').click();
+    expect(await p.locator('.practice-result-ring').innerText()).toBe('100%');
+  } finally { await p.close(); }
+}, 18000);

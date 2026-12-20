@@ -1,3 +1,4 @@
+import { buildNYPractice } from "./ny-grade/compile";
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -178,6 +179,7 @@ if (
   const staging = checkedName === undefined ? undefined : mkdtempSync(resolve(tmpdir(), "interactive-checked-build-"));
   try {
     validateCommittedOverlays();
+    buildNYPractice(resolve("dist/ny-grade-practice"));
     const interactiveArtifacts = checkedName === undefined ? compileApprovedOrLegacyRelease() : compilePrivateInput(checkedName, staging!);
     await build({
       entryPoints: ["server/_core/index.ts"],

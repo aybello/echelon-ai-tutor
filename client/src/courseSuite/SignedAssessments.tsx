@@ -2,11 +2,16 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref, type But
 import { SectionQuickNotes } from './SectionNotes';
 import { TRPCClientError } from '@trpc/client';
 import PracticeOptions from '@/components/PracticeOptions';
+import PracticeSessionRail from '@/components/PracticeSessionRail';
+import { PracticeResults } from '@/components/PracticeResults';
+import QuizModeBar, { type QuizMode } from '@/components/QuizModeBar';
+import { shuffle } from '@/lib/utils';
 import { PracticeHeader, PracticeQuestion, PracticeFeedback, PracticeActions } from '@/components/PracticeQuiz';
 import { QuestionOptions } from '@/components/MachinistCoursePresentation';
 import { suiteItemId, type CourseSuiteDefinition, type SuitePrompt } from '@shared/courseSuite';
 import type { AssessmentDriver, AssessmentProps } from './CourseSuiteHost';
 import { CourseSuiteTutor } from './CourseSuiteTutor';
+import './SignedPractice.css';
 
 export const card = 'min-w-0 space-y-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-6';
 export const select = 'block min-h-11 w-full max-w-full rounded-md border border-slate-500 bg-white p-2 text-slate-950';
@@ -128,49 +133,125 @@ function Options({ q, value, choose, locked = false }: { q: SuitePrompt; value: 
     </label>)}
   </fieldset>;
 }
-function Practice({ study, session: b, authority, course, notice }: Props) {
+type Mode = Extract<QuizMode, 'standard' | 'quick10' | 'missed'>;
+type Mark = Pick<PracticeFeedback, 'correct' | 'key' | 'explanation'>;
+type Round = {
+  mode: Mode;
+  questions: readonly SuitePrompt[];
+  cursor: number;
+  marks: Map<string, Mark>;
+  revision: number;
+};
+
+function Practice(props: Props) {
+  const { practiceFocus, saved } = props.session;
+  const pool = props.study.practice.filter(q => practiceFocus
+    ? practiceFocus.has(q.id) : saved.practiceModule === 'all' || q.area === saved.practiceModule);
+  if (!pool.length) return <p role="alert">The saved section is unavailable. Choose another practice section.</p>;
+  // A grade or chapter change replaces even a short round that shared its first question.
+  const scope = practiceFocus ? ['focus', ...pool.map(q => q.id)] : ['chapter', saved.practiceModule];
+  return <PracticeRound key={JSON.stringify(scope)} {...props} pool={pool} />;
+}
+
+function PracticeRound({ pool, study, session: b, authority, course, notice }: Props & { pool: SuitePrompt[] }) {
   const { saved: s, save } = b;
-  const list = study.practice.filter(q => b.practiceFocus ? b.practiceFocus.has(q.id) : s.practiceModule === 'all' || q.area === s.practiceModule);
-  const at = Math.max(0, list.findIndex(q => q.id === s.pid));
-  const q = list[at];
+  const [round, setRound] = useState<Round>({ mode: 'standard', questions: pool, cursor: 0, marks: new Map(), revision: 0 });
+  const { mode, questions, marks, revision } = round;
+  const standard = mode === 'standard';
+  const at = standard ? Math.max(0, questions.findIndex(item => item.id === s.pid)) : round.cursor;
+  const q = questions[at];
   const questionRef = useRef<HTMLParagraphElement>(null);
-  const lastQuestion = useRef(q?.id);
+  const itemKey = revision + ':' + q?.id;
+  const lastQuestion = useRef(itemKey);
   useEffect(() => {
-    if (lastQuestion.current === q?.id) return;
-    lastQuestion.current = q?.id;
+    if (lastQuestion.current === itemKey) return;
+    lastQuestion.current = itemKey;
     questionRef.current?.focus({ preventScroll: true });
     questionRef.current?.scrollIntoView({ block: 'nearest' });
-  }, [q?.id]);
-  if (!q) return <p role="alert">The saved section is unavailable. Choose another practice section.</p>;
-  const lesson = study.lessons.find(l => l.area === q.area)!;
+  }, [itemKey]);
+
+  const labels = Object.fromEntries(study.lessons.map(lesson => [lesson.area, lesson.title]));
   const seen = new Set(s.seen);
-  const answered = list.filter(item => seen.has(item.id));
-  // Existing saved sessions may only record completion. Never infer that a missing grade was a wrong answer.
-  const correctCount = answered.every(item => typeof s.grades?.[item.id] === 'boolean')
-    ? answered.filter(item => s.grades?.[item.id]).length : undefined;
-  const controls = b.practiceFocus ? undefined : (
-    <PracticeOptions modules={study.lessons.map(l => ({ name: l.area }))}
-      moduleLabels={Object.fromEntries(study.lessons.map(l => [l.area, l.title]))}
-      selectedModule={s.practiceModule === 'all' ? null : s.practiceModule}
-      onModuleChange={b.changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}} />
-  );
-  return <section className="practice-screen learning-redesign focused-practice suite-practice">
-    <PracticeHeader headingAs="h2" position={at + 1} total={list.length} answered={answered.length}
-      correctCount={correctCount} options={controls} subtitle={`${course.displayName} · ${course.access.label}`} />
-    <div className="practice-content" role="region" aria-label="Practice question and explanation">
-      {notice}
-      <PracticeItem key={q.id} b={b} authority={authority} q={q} inSuite module={lesson.title}
-        questionRef={questionRef} onBack={at > 0 ? () => save({ pid: list[at - 1]!.id }) : undefined}
-        onNext={() => save({ pid: list[(at + 1) % list.length]!.id })}
-        nextLabel={at + 1 === list.length ? 'Start again' : 'Next Question'} />
-      <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
+  const missed = pool.filter(item => seen.has(item.id) && s.grades?.[item.id] === false);
+  // Preserve the standard course position during quick and retry rounds.
+  // Retain only verified marks in memory. Never store tutor receipts in review data.
+  function begin(next: QuizMode, retry = missed) {
+    if (next !== 'standard' && next !== 'quick10' && next !== 'missed') return;
+    if ((next === 'quick10' && pool.length < 10) || (next === 'missed' && !retry.length)) return;
+    setRound({
+      mode: next, questions: next === 'quick10' ? shuffle(pool).slice(0, 10) : next === 'missed' ? retry : pool,
+      cursor: 0, marks: new Map(), revision: revision + 1,
+    });
+  }
+  function move(cursor: number) {
+    if (!standard) {
+      setRound(prev => ({ ...prev, cursor }));
+      return;
+    }
+    save({ pid: questions[cursor % questions.length]!.id });
+    // A one-question section still needs to unlock when the learner restarts.
+    if (cursor === questions.length) begin('standard');
+  }
+  const history = questions.flatMap(item => {
+    const mark = marks.get(item.id);
+    return mark ? [{ module: labels[item.area], correct: mark.correct,
+      questionObj: { question: item.stem, options: item.options, correctIndex: mark.key, explanation: mark.explanation } }] : [];
+  });
+  const mistakes = questions.filter(item => marks.get(item.id)?.correct === false);
+  const title = course.displayName + ' · ' + course.access.label;
+  const subtitle = standard ? title : title + (mode === 'quick10' ? ' · Quick 10' : ' · Retry mistakes');
+  if (!q) return <PracticeResults history={history} correctCount={history.length - mistakes.length}
+    wrongCount={mistakes.length} courseLabel={subtitle} onRestart={() => begin(mode === 'missed' && !mistakes.length ? 'standard' : mode, mistakes)}>
+    <div className="practice-result-actions">
+      {mistakes.length > 0 && <button type="button" onClick={() => begin('missed', mistakes)}>Retry mistakes ({mistakes.length})</button>}
+      <button type="button" onClick={() => begin('standard')}>Return to course practice</button>
     </div>
+    {notice}
+  </PracticeResults>;
+
+  const lesson = study.lessons.find(l => l.area === q.area)!;
+  const answered = standard ? pool.filter(item => seen.has(item.id)) : questions.filter(item => marks.has(item.id));
+  // Legacy sessions recorded completion alone. A missing grade is never a wrong answer.
+  const correctCount = standard
+    ? answered.every(item => typeof s.grades?.[item.id] === 'boolean')
+      ? answered.filter(item => s.grades?.[item.id]).length : undefined
+    : history.length - mistakes.length;
+  const controls = <PracticeOptions key={revision} modules={b.practiceFocus ? [] : study.lessons.map(l => ({ name: l.area }))}
+    moduleLabels={labels} selectedModule={b.practiceFocus || s.practiceModule === 'all' ? null : s.practiceModule}
+    onModuleChange={b.changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}}>
+    {pool.length >= 10
+      ? <QuizModeBar examType={course.key} currentMode={mode} missedCount={missed.length} onModeChange={begin}
+          standardDescription="Continue the selected questions in course order" />
+      : missed.length > 0 && <div className="practice-quick-links">
+          <button type="button" onClick={() => begin('missed')}>Retry {missed.length} missed {missed.length === 1 ? 'question' : 'questions'}</button>
+        </div>}
+  </PracticeOptions>;
+  const last = at + 1 === questions.length;
+  return <section className={'practice-page practice-screen focused-practice learning-redesign suite-practice' + (history.length ? ' has-session-rail' : '')}>
+    <div className="practice-screen-main">
+      <PracticeHeader headingAs="h2" position={at + 1} total={questions.length} answered={answered.length}
+        correctCount={correctCount} options={b.practiceFocus && pool.length < 10 && !missed.length ? undefined : controls} subtitle={subtitle} />
+      <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
+        {notice}
+        <PracticeItem key={itemKey} b={b} authority={authority} q={q} inSuite module={lesson.title}
+          questionRef={questionRef} onBack={at > 0 ? () => move(at - 1) : undefined}
+          onGraded={mark => setRound(prev => ({ ...prev, marks: new Map(prev.marks).set(q.id, mark) }))}
+          onNext={() => move(at + 1)} nextLabel={last ? standard ? 'Start again' : 'See results' : 'Next Question'} />
+        <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
+        <div className="practice-quick-links" aria-label="Practice shortcuts">
+          {mode !== 'quick10' && pool.length >= 10 && <button type="button" onClick={() => begin('quick10')}>Quick 10</button>}
+          {mode !== 'missed' && missed.length > 0 && <button type="button" onClick={() => begin('missed')}>Retry mistakes ({missed.length})</button>}
+          {!standard && <button type="button" onClick={() => begin('standard')}>Return to course practice</button>}
+        </div>
+      </div>
+    </div>
+    {history.length > 0 && <PracticeSessionRail history={history} missedCount={mistakes.length} />}
   </section>;
 }
 
-export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef }: {
+export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef, onGraded }: {
   b: SignedSession; authority: SignedAuthority; q: SuitePrompt; inSuite?: boolean; module: string;
-  onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>;
+  onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>; onGraded?: (mark: Mark) => void;
 }) {
   const [confidence, setConfidence] = useState<number | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
@@ -188,6 +269,7 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
     void run(() => authority.practiceAnswer(q.id, pick), value => {
       if (!value || value.id !== q.id || typeof value.correct !== 'boolean' || !Number.isInteger(value.key) || value.key < 0 || value.key >= q.options.length || value.correct !== (pick === value.key) || typeof value.explanation !== 'string' || !value.explanation.trim() || !Array.isArray(value.steps) || !value.steps.every((step: unknown) => typeof step === 'string' && step.trim()) || inSuite && !validTicket(value.tutorReceipt)) throw new InvalidCourseReply('Practice feedback could not be verified. Please check the answer again.');
       setFeedback(value);
+      onGraded?.({ correct: value.correct, key: value.key, explanation: value.explanation });
       // Keep only completion and the latest outcome in the existing owner-scoped tab store.
       // An answer refresh or a second attempt cannot inflate the question count.
       const { seen, grades } = b.saved;
@@ -215,12 +297,13 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
         <div className="practice-study-tools">
           <CourseSuiteTutor reference={{ kind: 'practice', id: q.id, feedback: fb.tutorReceipt! }} />
         </div>
-        <div className="practice-refresh"><button type="button" disabled={busy} onClick={answer} title="Renew access if your tutor session has expired">Refresh answer confirmation</button></div>
+        <div className="practice-resource-actions practice-refresh"><button type="button" disabled={busy} onClick={answer} title="Renew access if your tutor session has expired">Refresh answer confirmation</button></div>
       </>}
     </PracticeFeedback>}
     <PracticeActions selected={pick} confirmed={!!fb} disabled={busy} onConfirm={answer}
       onNext={onNext} onBack={onBack} nextLabel={nextLabel} confirmLabel={inSuite ? undefined : 'Check practice answer'}
-      confidence={confidence} onConfidenceChange={inSuite ? setConfidence : undefined} />
+      confidence={confidence} onConfidenceChange={inSuite ? setConfidence : undefined}
+      accent={inSuite ? 'linear-gradient(135deg, #0369A1 0%, #0E7490 100%)' : undefined} />
   </div>;
 }
 
