@@ -550,6 +550,7 @@ function MockExamWorkspace({
     ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${qc.proof.owner}` : null
     : `echelon.mock.v1:${productKeyProp}:${region ? region + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
   const recoveryLoaded = useRef<string | null>(null);
+  const [previousAttemptHref, setPreviousAttemptHref] = useState<string>();
 
   const activityActorKey = isQuebec ? qc.proof?.owner ?? ""
     : user ? `user:${user.id}` : `local:${storedEmailForAccess ?? "guest"}`;
@@ -741,9 +742,39 @@ function MockExamWorkspace({
     }
     recoveryLoaded.current = identityRecoveryKey;
     if (!recoveryKey) return;
+    setPreviousAttemptHref(undefined);
     try {
       const raw = sessionStorage.getItem(recoveryKey);
-      if (!raw) return;
+      if (!raw) {
+        // Released shared-route drafts did not record a reliable study state.
+        // Never copy or reinterpret one as a new regional form. Let its owner
+        // deliberately open the original generic route, whose existing restore
+        // path retains the issued questions, signed token, answers and deadline.
+        if (region && !isQuebec) {
+          const previousKey = `echelon.mock.v1:${productKeyProp}:${user?.email ?? storedEmailForAccess ?? "guest"}`;
+          const previousRaw = sessionStorage.getItem(previousKey);
+          if (previousRaw) {
+            const previous = JSON.parse(previousRaw);
+            if (previous.version === 2 && Number.isFinite(previous.updatedAt)
+              && Date.now() - previous.updatedAt <= 86400000
+              && typeof previous.sessionToken === "string" && previous.sessionToken
+              && typeof previous.sessionExamType === "string" && typeof previous.sessionId === "string"
+              && Number.isFinite(previous.deadline) && ["active", "results"].includes(previous.examState)
+              && Array.isArray(previous.questions) && previous.questions.length > 0 && previous.questions.length <= 200
+              && previous.questions.every((q: ExamQuestion) => Number.isInteger(q.id) && Array.isArray(q.options))
+              && Array.isArray(previous.answers) && previous.answers.length === previous.questions.length
+              && previous.answers.every((a: ExamAnswer, i: number) => a.questionIndex === i
+                && (a.selected === null || (Number.isInteger(a.selected) && a.selected >= 0 && a.selected < 4)))
+              && (!previous.trackingActorKey || previous.trackingActorKey === activityActorKey)
+              && (!streamOptions?.length || streamOptions.some(option => option.productKey === previous.streamKey))) {
+              const href = new URL(window.location.href);
+              href.searchParams.delete("state");
+              setPreviousAttemptHref(`${href.pathname}${href.search}${href.hash}`);
+            }
+          }
+        }
+        return;
+      }
       const saved = JSON.parse(raw);
       if (![1, 2].includes(saved.version) || Date.now() - saved.updatedAt > 86400000
         || !Array.isArray(saved.questions) || !saved.questions.length || saved.questions.length > 200
@@ -793,7 +824,7 @@ function MockExamWorkspace({
       setSaveStatus(legacy ? "guest" : "idle");
       toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
     } catch { /* Storage may be unavailable or an old draft invalid. */ }
-  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, isQuebec, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, startMock.reset, submitMock.reset]);
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, isQuebec, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, startMock.reset, submitMock.reset, region, user?.email, storedEmailForAccess]);
 
   useEffect(() => {
     if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
@@ -1120,6 +1151,15 @@ function MockExamWorkspace({
                 </div>
               </div>}
 
+              {previousAttemptHref && <div style={{ marginBottom: 20, padding: 14, border: "1px solid #CBD5E1", borderRadius: 12, textAlign: "left" }}>
+                <p style={{ margin: "0 0 8px", fontSize: 13, color: "#475569" }}>
+                  A previous attempt is saved in this tab. Its state was not recorded.
+                  Recover it with its original questions and timer, or start a separate new state attempt below.
+                </p>
+                <Link href={previousAttemptHref} style={{ color: resolvedAccent, fontSize: 14, fontWeight: 700 }}>
+                  Recover previous attempt
+                </Link>
+              </div>}
               <button
                 className="mes-start-button"
                 disabled={startMock.isPending || !activityActorKey}
