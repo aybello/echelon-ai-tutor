@@ -6,6 +6,7 @@ import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "../shared/novaScotiaPreparation";
 import { PENNSYLVANIA_BANKS, statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { quebecBank } from "../shared/quebecBanks";
+import { waterPracticeContext, waterPracticeRoutes } from "../shared/usWaterPractice";
 import { getStateByCode } from "../shared/usExamRouting";
 
 const app = readFileSync("client/src/App.tsx", "utf8");
@@ -91,6 +92,11 @@ describe("course-specific interactive navigation", () => {
   ])("keeps the %s preview gate copy and return link in its own state", (courseKey, stateName, href) => {
     const bank = statePracticeBank(courseKey)!;
     expect(bank.stateName).toBe(stateName);
+    // Only the four local guides on shared water banks have a lesson return.
+    // A query string alone must never redirect a state-specific quiz there.
+    for (const state of [bank.stateCode, ...waterPracticeRoutes.map(route => route.state)]) {
+      expect(waterPracticeContext("?country=US&state=" + state, courseKey)).toBeUndefined();
+    }
     expect(`/us/states/${getStateByCode(bank.stateCode)!.slug}`).toBe(href);
     const quiz = readFileSync("client/src/pages/UsBankQuiz.tsx", "utf8");
     expect(quiz).toContain("const bank = statePracticeBank(courseKey)!");
@@ -98,7 +104,8 @@ describe("course-specific interactive navigation", () => {
     expect(gate).toContain("session.trialDone && !session.trialUnlocked");
     expect(gate).toContain("<QuizGate");
     expect(gate).toContain("productKey={course.productKey}");
-    expect(gate).toContain('backPath={state ? `/us/states/${state.slug}` : "/us/courses"}');
+    expect(quiz).toContain("const water = waterPracticeContext(useSearch(), courseKey)");
+    expect(gate).toContain('backPath={water ? waterPracticeHref(water) : state ? `/us/states/${state.slug}` : "/us/courses"}');
     expect(gate).not.toContain("course-pass sales are not available yet");
     expect(gate).not.toContain('bank.stateName.toLowerCase()');
     expect(gate).not.toMatch(/Pennsylvania|pennsylvania|Florida|florida/);
