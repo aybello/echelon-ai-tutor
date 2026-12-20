@@ -41,9 +41,34 @@ it("only attaches grade labels to verified WPI classes, including at the Missour
       if (levels.length) expect(program.sources.length).toBeGreaterThan(0);
     }
   }
-  const course = getCourseByKey("wpi-class2-water-dist");
-  expect(usLocalExamLabel(US_STATE_CONFIGS.MO, course, before)).toBeUndefined();
-  expect(usLocalExamLabel(US_STATE_CONFIGS.MO, course, after)).toBe("Distribution System 1");
+});
+
+it("pairs the eleven Missouri grades with the DNR exam table only when the change takes effect", () => {
+  const state = US_STATE_CONFIGS.MO;
+  const exams = "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator/exams";
+  const grades = {
+    "us-class1-water": "Drinking Water D",
+    "wpi-class2-water": "Drinking Water C",
+    "wpi-class3-water": "Drinking Water B",
+    "wpi-class4-water": "Drinking Water A",
+    "wpi-class2-water-dist": "Distribution System 1",
+    "wpi-class3-water-dist": "Distribution System 2",
+    "wpi-class4-water-dist": "Distribution System 3",
+    "wpi-class1-wastewater": "Wastewater D",
+    "wpi-class2-wastewater": "Wastewater C",
+    "wpi-class3-wastewater": "Wastewater B",
+    "wpi-class4-wastewater": "Wastewater A",
+  };
+  expect(matchedUSCourses(state, undefined, after).map(c => c.courseKey).sort()).toEqual(Object.keys(grades).sort());
+  for (const [key, grade] of Object.entries(grades)) {
+    const course = getCourseByKey(key)!;
+    expect(usLocalExamLabel(state, course, before)).toBeUndefined();
+    expect(usLocalExamLabel(state, course, after)).toBe(grade);
+    const program = state.programs.find(item => item.stream === course.track)!;
+    expect(program.sources.some(source => source.url === exams)).toBe(true);
+  }
+  expect(resolveUSProgram(state.programs.find(p => p.stream === "wastewater-treatment")!, after).note).toContain("CAFO");
+  expect(usLocalExamLabel(state, getCourseByKey("wpi-class1-water-coll"), after)).toBeUndefined();
 });
 
 it("links only the Nevada wastewater grades with an NWEA guide naming the ABC class", () => {

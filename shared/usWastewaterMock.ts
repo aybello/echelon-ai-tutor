@@ -37,7 +37,7 @@ const labels: Record<"wastewater-treatment" | "wastewater-collection", Record<st
 };
 
 export function usWastewaterMock(courseKey: string, stateCode?: string) {
-  if (stateCode !== "AK" && stateCode !== "AZ" && !hasLocalWastewaterStudy(stateCode)) return;
+  if (stateCode !== "AK" && stateCode !== "AZ" && stateCode !== "MO" && !hasLocalWastewaterStudy(stateCode)) return;
   const course = getCourseByKey(courseKey);
   if (!course) return;
   const stream = course.track;

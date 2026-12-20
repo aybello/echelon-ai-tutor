@@ -37,6 +37,7 @@ import PracticeSaveStatus, { useVerifiedPracticeSaveScope } from "@/components/P
 import PracticeOptions from "@/components/PracticeOptions";
 import { getPracticeGuidePath } from "@/lib/practiceResources";
 import { getCourseInteractiveHref, getCourseWorkspaceTabs } from "@/lib/courseNavigation";
+import { missouriMockGrade } from "@shared/usMockFormat";
 import NextStepCard from "@/components/NextStepCard";
 import StudyNotesTopics from "@/components/StudyNotesTopics";
 import PreviewStudyPlanPrompt from "@/components/PreviewStudyPlanPrompt";
@@ -313,7 +314,11 @@ export default function QuizShell({
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner
   // actually carries US study context, and stays honest about being shared.
-  const displaySubtitle = canonicalCourse?.examFamily === "us-wpi"
+  const missouriGrade = React.useMemo(() => usContext.state?.code === "MO" && canonicalCourse
+    ? missouriMockGrade(canonicalCourse.courseKey, search) : undefined, [canonicalCourse, search, usContext.state?.code]);
+  const displaySubtitle = missouriGrade
+    ? `Missouri ${missouriGrade} · ${canonicalCourse?.examFamily === "us-wpi" ? "US Class I" : "Shared WPI"} preparation · 110-question mock`
+    : canonicalCourse?.examFamily === "us-wpi"
     ? `${usContext.state?.name ?? "United States"} · US Class I preparation · Confirm your local exam requirements`
     : localStudy?.kind === "wpi"
       ? `${localStudy.title} · Shared WPI preparation. For local requirements, use your state’s rules. Some questions use Canadian examples.`

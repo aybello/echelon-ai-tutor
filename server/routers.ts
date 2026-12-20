@@ -9,7 +9,8 @@ import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExam
 import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
 import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
-import { arizonaWaterPool, compactWaterPool } from "./arizonaWaterMock";
+import { regionalWaterPool, compactWaterPool } from "./regionalWaterMock";
+import { missouriWaterTargets } from "../shared/missouriWaterMock";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
@@ -444,9 +445,12 @@ export const appRouter = router({
     }),
 
     startMock: publicProcedure
-      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", "SD", ...REGIONAL_WASTEWATER_STATES]).optional() }))
+      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", "SD", "MO", ...REGIONAL_WASTEWATER_STATES]).optional() }))
       .mutation(async ({ input, ctx }) => {
         const spec = mockSpecification(input.courseKey, input.studyState);
+        if (input.studyState === "MO" && spec.pretestState !== "MO") {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "This Missouri grade is unavailable. Refresh the course list and check the exam date." });
+        }
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
         const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
         const identity = await resolveLearningIdentity(mockContext);
@@ -495,8 +499,27 @@ export const appRouter = router({
         const count = preview ? 30 : spec.scoredCount;
         if (!preview && count < 100 && statePracticeBank(spec.courseKey)) targets = shortenMockTargets(targets, count);
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
-        const arizonaWater = spec.pretestState === "AZ" && !blueprint && /^wpi-class[234]-water(-dist)?$/.test(spec.courseKey);
-        if (arizonaWater) pool = arizonaWaterPool(spec.courseKey, pool, targets, spec.count);
+        const missouriWater = spec.pretestState === "MO" ? missouriWaterTargets(spec.courseKey) : undefined;
+        if (missouriWater) targets = missouriWater;
+        const regionalWater = (spec.pretestState === "AZ" || spec.pretestState === "MO")
+          && !blueprint && /^wpi-class[234]-water(-dist)?$/.test(spec.courseKey);
+        if (regionalWater) pool = regionalWaterPool(spec.courseKey, pool, targets, spec.count);
+        if (spec.pretestState === "MO") {
+          // Unrelated module labels would give away the unscored questions.
+          // Require a full topic mix before selecting either part of this form.
+          const treatment = usWastewaterMock(spec.courseKey, "MO");
+          const outline = missouriWater ?? treatment?.targets;
+          const available = new Map<string, number>();
+          pool = pool.filter(question => {
+            const area = treatment ? treatment.topicFor(question) : question.module;
+            if (!area || !outline || !Object.hasOwn(outline, area)) return false;
+            available.set(area, (available.get(area) ?? 0) + 1);
+            return true;
+          });
+          if (!outline || Object.entries(outline).some(([area, quota]) => (available.get(area) ?? 0) < quota)) {
+            throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Some topics have too few questions for this Missouri mock. You can still use practice mode." });
+          }
+        }
         const wastewaterProfile = preview ? null : ontarioWastewaterMockProfile(spec.bankKey);
         const attribution = preview ? undefined : await resolveAttemptAttribution(identity, spec.courseKey);
         const drawForm = () => {
@@ -560,7 +583,7 @@ export const appRouter = router({
           form = drawForm();
         } catch (error) {
           if (!spec.pretestState || !(error instanceof MockReviewTooLargeError)) throw error;
-          if (arizonaWater) pool = compactWaterPool(pool, targets, spec.count);
+          if (regionalWater) pool = compactWaterPool(pool, targets, spec.count);
           form = drawForm();
         }
         const { issued, selected, generalPractice } = form;

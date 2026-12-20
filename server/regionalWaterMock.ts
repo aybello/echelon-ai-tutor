@@ -14,9 +14,9 @@ const distributionLabels = [
 
 type WaterItem = { module: string; question: string; options: string[]; steps?: unknown };
 
-/** Applies only to the six shared Class II–IV Arizona drinking-water mocks.
+/** Applies only to the shared Class II–IV drinking-water mocks in Arizona and Missouri.
  * The two Class I banks use their own governed selectors. */
-export function arizonaWaterPool<T extends WaterItem>(
+export function regionalWaterPool<T extends WaterItem>(
   courseKey: string, rows: T[], targets: Record<string, number>, count: number,
 ) {
   const labels = courseKey.endsWith("-dist") ? distributionLabels : treatmentLabels;

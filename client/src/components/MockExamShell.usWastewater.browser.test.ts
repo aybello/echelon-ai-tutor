@@ -199,6 +199,71 @@ it.each(formats)("starts %s / %s with %i questions and the matching state contex
   });
 }, 15000);
 
+// Missouri changes at midnight Central. Keep the expected local credentials
+// separate from the app's lookup, especially the one-level distribution offset.
+const missouriSwitch = Date.parse("2027-01-01T00:00:00-06:00");
+it.each([
+  ["us-class1-water", "Drinking Water D"],
+  ["wpi-class2-water", "Drinking Water C"],
+  ["wpi-class3-water", "Drinking Water B"],
+  ["wpi-class4-water", "Drinking Water A"],
+  ["wpi-class2-water-dist", "Distribution System 1"],
+  ["wpi-class3-water-dist", "Distribution System 2"],
+  ["wpi-class4-water-dist", "Distribution System 3"],
+  ["wpi-class1-wastewater", "Wastewater D"],
+  ["wpi-class2-wastewater", "Wastewater C"],
+  ["wpi-class3-wastewater", "Wastewater B"],
+  ["wpi-class4-wastewater", "Wastewater A"],
+] as const)("opens %s as Missouri %s from midnight Central", async (key, grade) => {
+  await fixture(() => format(110), async (page, starts) => {
+    await page.clock.setFixedTime(new Date(missouriSwitch));
+    await page.goto(url(key, "MO"));
+    const intro = page.locator(".mes-intro-card");
+    expect(await intro.getByRole("heading").innerText()).toContain("Missouri " + grade);
+    expect(await intro.innerText()).not.toMatch(/Canad(?:a|ian)|provinc(?:e|ial)/i);
+    const topics = await intro.locator("span").filter({ hasText: /: \d+$/ }).allTextContents();
+    expect(topics.reduce((sum, label) => sum + Number(label.split(": ").pop()), 0)).toBe(100);
+    await start(page, format(110));
+    expect(starts).toEqual([{ courseKey: key, studyState: "MO" }]);
+  });
+}, 15000);
+
+it.each(["us-class1-water-dist", "wpi-class1-water-coll"])(
+  "leaves %s outside Missouri's new grade list", async key => {
+    await fixture(() => format(100), async (page, starts) => {
+      await page.clock.setFixedTime(new Date(missouriSwitch));
+      await page.goto(url(key, "MO"));
+      await start(page, format(100));
+      expect(starts).toEqual([{ courseKey: key }]);
+    });
+  }, 15000);
+
+it("keeps the old water draft separate from the Missouri form across midnight", async () => {
+  const key = "us-class1-water";
+  await fixture(input => format(input.studyState === "MO" ? 110 : 100), async (page, starts) => {
+    await page.clock.setFixedTime(new Date(missouriSwitch - 60000));
+    await page.goto(url(key, "MO"));
+    await start(page, format(100));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(missouriSwitch));
+    await page.reload();
+    await start(page, format(110));
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    await page.clock.setFixedTime(new Date(missouriSwitch + 60000));
+    for (const [path, option, count, time] of [
+      [url(key), /Alpha/, 100, "2:58:00"],
+      [url(key, "MO"), /Bravo/, 110, "2:59:00"],
+    ] as const) {
+      await page.goto(path);
+      await page.getByText("Practice item 1", { exact: true }).waitFor();
+      expect(await page.getByRole("button", { name: option }).getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".mes-active-header-right").innerText()).toContain(time);
+      expect(await page.locator(".mes-navigator > div > button").count()).toBe(count);
+    }
+    expect(starts).toEqual([{ courseKey: key }, { courseKey: key, studyState: "MO" }]);
+  });
+}, 20000);
+
 it.each(["state=AZ", "country=US&state=AZ&state=SD", "country=US&state=AZ&province=BC"])(
   "keeps ambiguous or incomplete state context off the water mock (%s)", async search => {
     const key = "us-class1-water";
@@ -284,6 +349,7 @@ it.each([
 it.each([
   ["AZ", "wpi-class3-water", 70, "PASSED", format(110)],
   ["AZ", "wpi-class2-wastewater", 69, "NOT YET", format(110)],
+  ["MO", "wpi-class2-water-dist", 70, "PASSED", format(110)],
   ["OR", "wpi-class3-wastewater", 70, "PASSED", format(110)],
   [undefined, "ut-wastewater-collection", 69, "NOT YET", format(110)],
   ["SD", "us-class1-water-dist", 70, "PASSED", format(110)],
@@ -293,6 +359,7 @@ it.each([
   const { count, scored, percent } = spec;
   const unscored = count > scored ? trials : [];
   await fixture(() => spec, async (page, _, submits) => {
+    if (state === "MO") await page.clock.setFixedTime(new Date(missouriSwitch));
     await page.goto(url(key, state));
     await start(page, spec);
     // Mix one correct, one wrong and eight skipped unscored answers among
