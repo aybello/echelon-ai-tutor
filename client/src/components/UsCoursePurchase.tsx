@@ -1,6 +1,7 @@
 import { wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
 import { missouriCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
+import { isPublicUSCheckoutContext } from "@shared/usStudyContext";
 import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
@@ -115,8 +116,12 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         inFlight.current = true;
         setError("");
         const campaign = wastewater && stateCode === "NY" ? launchCampaign(wastewater) : undefined;
-        const studyState = wastewater ? stateCode : waterPracticeForCourse(stateCode, courseKey)?.state
+        const candidateState = wastewater ? stateCode : waterPracticeForCourse(stateCode, courseKey)?.state
           ?? missouriCheckoutState(courseKey, stateCode, window.location.host);
+        // A state prop can survive a picker change or an ambiguous public URL.
+        // Recheck at the tap, including when the browser suppresses Referer.
+        const studyState = candidateState && isPublicUSCheckoutContext(new URL(window.location.href), candidateState)
+          ? candidateState : undefined;
         checkout.mutate({
           productKey: courseKey,
           ...(campaign ?? { utmSource: source }),

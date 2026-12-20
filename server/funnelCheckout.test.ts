@@ -63,6 +63,87 @@ describe("individual checkout funnel cancellation", () => {
     } finally { vi.useRealTimers(); }
   });
 
+  it.each([
+    "country=CA&state=MO",
+    "country=CA&country=US&state=MO",
+    "country=US&country=CA&state=MO",
+    "country=US&country=US&state=MO",
+    "country=US&state=MO&state=MO",
+    "country=US&state=MO&state=AZ",
+    "country=US&state=MO&province=BC",
+    "country=US&state=MO&province=AB",
+  ])("does not let an explicit MO hint override trusted catalogue context: %s", async search => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      const productKey = "wpi-class2-water-dist";
+      const host = "echelonpass.com";
+      for (const studyState of [undefined, "MO"]) {
+        await caller(`https://${host}/us/courses?${search}&usProduct=${productKey}`, null, host)
+          .createCheckoutSession({ productKey, studyState });
+        const session = mocks.create.mock.lastCall![0];
+        expect(session.metadata.checkout_state).toBeUndefined();
+        expect(session.success_url).not.toContain("studyState=");
+        expect(session.cancel_url).not.toContain("state=MO");
+        expect(session.metadata.product_key).toBe(productKey);
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
+  it.each(["country=CA", "country=CA&country=US", "state=MO&state=MO"])(
+    "rejects conflicting state-page context before path normalization: %s", async search => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      try {
+        vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+        for (const studyState of [undefined, "MO"]) {
+          await caller(`https://echelonpass.com/us/states/missouri?${search}`, null, "echelonpass.com")
+            .createCheckoutSession({ productKey: "wpi-class2-water-dist", studyState });
+          const session = mocks.create.mock.lastCall![0];
+          expect(session.metadata.checkout_state).toBeUndefined();
+          expect(session.success_url).not.toContain("studyState=");
+          expect(session.cancel_url).not.toContain("state=MO");
+        }
+      } finally { vi.useRealTimers(); }
+    },
+  );
+
+  it.each(["country=CA&state=MO", "country=CA&country=US&state=MO"])(
+    "keeps the client-filtered no-referrer checkout free of MO context: %s", async _publicSearch => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      try {
+        vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+        // The server cannot see a suppressed public URL. The browser regression
+        // proves these URLs omit studyState; exercise exactly that wire payload.
+        await caller(undefined, null, "echelonpass.com")
+          .createCheckoutSession({ productKey: "wpi-class2-water-dist" });
+        const session = mocks.create.mock.lastCall![0];
+        expect(session.metadata.checkout_state).toBeUndefined();
+        expect(session.success_url).not.toContain("studyState=");
+        expect(session.cancel_url).not.toContain("state=MO");
+      } finally { vi.useRealTimers(); }
+    },
+  );
+
+  it.each([
+    "/us/courses?state=MO",
+    "/us/courses",
+    "/us/states/missouri",
+    "/us/states/missouri?state=AZ",
+    "/pricing?country=US&state=MO&province=BC",
+  ])("retains an explicit MO hint for compatible trusted public context: %s", async path => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      const productKey = "wpi-class2-water-dist";
+      await caller(`https://echelonpass.com${path}`, null, "echelonpass.com")
+        .createCheckoutSession({ productKey, studyState: "MO", ...(path.startsWith("/pricing") ? { province: "BC" as const } : {}) });
+      const session = mocks.create.mock.lastCall![0];
+      expect(session.metadata.checkout_state).toBe("MO");
+      expect(session.cancel_url).toBe(`https://echelonpass.com/pricing?product=${productKey}&country=US&state=MO`);
+      expect(session.success_url).toContain("&studyState=MO");
+    } finally { vi.useRealTimers(); }
+  });
+
   it("keeps Missouri on the legacy BC pricing tab with or without a referrer", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {

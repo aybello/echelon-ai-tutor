@@ -1,8 +1,40 @@
 import { describe, expect, it } from "vitest";
 import { ALL_PRODUCTS } from "./products";
 import { buildPricingHref, courseProvinceHref, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination } from "./funnelNavigation";
-import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
+import { isPublicUSCheckoutContext, readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { US_STATE_NAMES } from "./usStateNames";
+
+describe("public US checkout context", () => {
+  it.each([
+    ["/us/courses?country=CA&state=MO", false],
+    ["/us/courses?country=&state=MO", false],
+    ["/us/courses?state=", false],
+    ["/us/courses?state=XX", false],
+    ["/us/courses?country=CA&country=US&state=MO", false],
+    ["/us/courses?country=US&country=CA&state=MO", false],
+    ["/us/courses?country=US&country=US&state=MO", false],
+    ["/us/courses?state=MO&state=MO", false],
+    ["/us/courses?state=MO&state=AZ", false],
+    ["/us/courses?country=US&state=MO&province=BC", false],
+    ["/us/courses?country=US&state=MO&province=AB", false],
+    ["/us/courses?country=US&state=AZ", false],
+    ["/us/courses?state=MO", true],
+    ["/us/courses", true],
+    ["/us/courses/?state=MO", true],
+    ["/us/states/missouri", true],
+    ["/us/states/missouri?state=AZ", true],
+    ["/us/states/missouri?state=MO&state=MO", false],
+    ["/us/states/missouri?country=CA", false],
+    ["/us/states/missouri?country=CA&country=US", false],
+    ["/us/states/arizona?country=US&state=MO", false],
+    ["/pricing?country=US&state=MO&province=BC", true],
+    ["/pricing?country=US&state=MO&province=BC&province=BC", false],
+    ["/pricing?state=MO", false],
+    ["/wpi-class2-water-dist?country=US&state=MO&province=BC", false],
+  ] as const)("validates %s as %s", (path, allowed) => {
+    expect(isPublicUSCheckoutContext(new URL(path, "https://echelonpass.com"), "MO")).toBe(allowed);
+  });
+});
 
 describe("US display context keeps shared course identity", () => {
   it.each(US_STATE_NAMES)("accepts $name only with explicit US context", state => {
