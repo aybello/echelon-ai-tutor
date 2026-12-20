@@ -14,7 +14,7 @@ On 18 December 2026 the catalogue code returned at least one course for **65 of 
 
 The [routing code](../../shared/usExamRouting.ts) determines these results. Before offering a pass, check [commercial release](../../shared/usCommercialRelease.ts), [server availability](../../server/commercialAvailability.ts), reviewed inventory, checkout and access after payment separately. This snapshot makes no claim about production deployment.
 
-The [private course review](WASTEWATER-COURSES.md) now covers all 35 guide-only paths. Those draft editions do not change the public counts in this table.
+The [two independent study passes](WASTEWATER-COURSES.md) cover all 35 guide-only paths in this historical snapshot. When the reviewed release is enabled, the free guides remain and each of those 35 pages also offers its stream pass. No new official exam matches are inferred.
 
 ## Coverage and outstanding checks
 

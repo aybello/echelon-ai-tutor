@@ -41,8 +41,12 @@ function expectLinkParity(result: ReturnType<typeof render>, origin = SITE) {
     expect(url.username).toBe("");
     expect(url.password).toBe("");
     expect(url.hash).toBe("");
-    expect([...url.searchParams.keys()]).toEqual(url.search ? ["panel"] : []);
-    if (url.search) expect(url.search).toBe("?panel=notes");
+    if (/^\/us\/wastewater\/(treatment|collection)$/.test(url.pathname)) {
+      expect(["?tab=practice", "?tab=mock", "?tab=flashcards", "?tab=notes"]).toContain(url.search);
+    } else {
+      expect([...url.searchParams.keys()]).toEqual(url.search ? ["panel"] : []);
+      if (url.search) expect(url.search).toBe("?panel=notes");
+    }
     expect(classifyAppRoute(url.pathname).kind).not.toBe("not-found");
     expect(result.text).toContain(href);
     expect(href).not.toContain(base.email);
@@ -230,7 +234,10 @@ describe("renderPurchaseConfirmationEmail", () => {
       const SITE = courseEmailOrigin(course.examFamily);
       const result = render({ productKey: course.productKey });
       expectLinkParity(result, SITE);
-      expect(hrefs(result.html)).toContain(`${SITE}${course.quizPath}`);
+      if (course.quizPath.startsWith("/us/wastewater/")) {
+        expect(hrefs(result.html)).toEqual([`${SITE}/account`, ...["practice", "mock", "flashcards", "notes"]
+          .map(tab => `${SITE}${course.quizPath}?tab=${tab}`)]);
+      } else expect(hrefs(result.html)).toContain(`${SITE}${course.quizPath}`);
       expect(hrefs(result.html).includes(`${SITE}/courses/${course.courseKey}/interactive`)).toBe(isInteractiveCourseEligible(course.courseKey));
     }
   });

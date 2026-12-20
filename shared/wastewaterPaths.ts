@@ -1,6 +1,8 @@
+import { wastewaterProductKey, wastewaterStreams, wastewaterStudyRoot, type WastewaterStream } from "./courseRegistry";
+export { wastewaterPassName, wastewaterProductKey, wastewaterStreamForProduct, wastewaterStreams, type WastewaterStream } from "./courseRegistry";
 import { usStateIdentity, type USStateCode } from "./usStateNames";
 
-export const wastewaterVersion = "ww-2026-12-v1";
+export const wastewaterVersion = "ww-2026-12-v3";
 export const wastewaterReviewRoot = "/admin/course-review/wastewater";
 
 // A path describes a curriculum, never an entitlement or an official exam
@@ -10,7 +12,7 @@ const states = {
   collection: ["AR", "CT", "DE", "FL", "HI", "ID", "IN", "KS", "ME", "MD", "MA", "MI", "MT", "NE", "NJ", "NY", "RI", "SD", "VA", "WA", "WV", "WY"],
 } as const satisfies Record<string, readonly USStateCode[]>;
 
-export const wastewaterPaths = (["treatment", "collection"] as const).flatMap(stream =>
+export const wastewaterPaths = wastewaterStreams.flatMap(stream =>
   states[stream].map(code => {
     const key = `us-ww-${code.toLowerCase()}-${stream}`;
     const state = usStateIdentity(code)!.name;
@@ -21,3 +23,21 @@ export const wastewaterPaths = (["treatment", "collection"] as const).flatMap(st
   }),
 );
 export type WastewaterPath = typeof wastewaterPaths[number];
+
+export function wastewaterEdition(stream: WastewaterStream, state?: string | null) {
+  return wastewaterPaths.find(path => path.stream === stream && path.code === state?.toUpperCase());
+}
+
+export function wastewaterStudyHref(stream: WastewaterStream, state?: string | null) {
+  const edition = wastewaterEdition(stream, state);
+  return `${wastewaterStudyRoot(stream)}${edition ? "?state=" + edition.code : ""}`;
+}
+
+export function wastewaterPassHref(stream: WastewaterStream, state?: string | null) {
+  const edition = wastewaterEdition(stream, state);
+  const params = new URLSearchParams();
+  if (edition) params.set("state", edition.code);
+  params.set("stream", "wastewater-" + stream);
+  params.set("usProduct", wastewaterProductKey(stream));
+  return `/us/courses?${params}#course-prices`;
+}

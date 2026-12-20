@@ -66,7 +66,7 @@ export const MACHINIST_429A_SUITE = defineCourseSuite({
 const wastewaterSuites = wastewaterPaths.map(({ key, title, route }) => defineCourseSuite({
   key, version: wastewaterVersion, route, displayName: title, locale: 'en', subject: 'water-operations',
   tutorIntroduction: 'Ask about the operating principle, US units or reasoning behind this question.',
-  family: 'signed-split', access: { authority: 'wastewaterCourse', label: 'Independent study · Private review' },
+  family: 'signed-split', access: { authority: 'wastewaterCourse', label: 'Independent study' },
   sources: { practice: key + '.practice', mock: key + '.reserved', lessons: key + '.lessons', cards: key + '.cards' },
   sections: Array.from({ length: 11 }, (_, i) => String(i + 1)),
   practiceCount: 156,

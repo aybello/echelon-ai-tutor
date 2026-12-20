@@ -319,7 +319,7 @@ export default function SiteNav({
   const PricingLink = !course && regionalCoursesHref ? "a" : Link;
   const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, label: t(tab.label), href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
   const { primaryTabs: mobilePrimaryTabs, secondaryTabs: mobileSecondaryTabs } = getMobileWorkspaceTabs(workspaceTabs);
-  const activeTab = course ? getActiveWorkspaceTab(currentPath, course) : null;
+  const activeTab = course ? getActiveWorkspaceTab(currentPath, course, search) : null;
 
   useEffect(() => {
     setMenuOpen(false);

@@ -53,7 +53,7 @@ describe("regional site policy", () => {
   it("assigns dedicated US course documents to the US origin on either host", () => {
     for (const course of getAllCourses().filter(item => ["us-state", "us-wpi"].includes(item.examFamily))) {
       for (const path of [`/courses/${course.courseKey}`, course.quizPath, course.mockExamPath, course.flashcardPath, course.formulaPath].filter((path): path is string => !!path)) {
-        for (const host of ["echeloninstitute.ca", "echelonpass.com"]) expect(canonicalPage(host, { indexable: true, path })?.href).toBe(`https://echelonpass.com${path}`);
+        for (const host of ["echeloninstitute.ca", "echelonpass.com"]) expect(canonicalPage(host, { indexable: true, path })?.href).toBe(`https://echelonpass.com${path.split("?")[0]}`);
       }
     }
   });

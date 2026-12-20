@@ -65,10 +65,26 @@ describe("game access from the study workspace", () => {
         continue;
       }
       expect(games, course.courseKey).toHaveLength(1);
-      const path = games[0].href + "?course=unrelated";
+      const url = new URL(games[0].href, "https://echelon.invalid");
+      url.searchParams.append("course", "unrelated");
+      const path = url.pathname + url.search;
       expect(getCourseForPath(path)?.courseKey, path).toBe(course.courseKey);
       expect(getActiveWorkspaceTab(path, course)).toBe("games");
     }
+  });
+
+  it.each(["us-ww-treatment", "us-ww-collection"])("keeps the selected New York workspace tab for %s", key => {
+    const course = resolveCourseKey(key)!;
+    for (const tab of getCourseWorkspaceTabs(course)) {
+      const url = new URL(tab.href, "https://echelon.invalid");
+      url.searchParams.set("state", "NY");
+      expect(getActiveWorkspaceTab(url.pathname, course, url.search), tab.href).toBe(tab.kind);
+      expect(getActiveWorkspaceTab(url.pathname + url.search + "#details", course), tab.href).toBe(tab.kind);
+    }
+    expect(getActiveWorkspaceTab(course.quizPath, course, "?tab=games&tab=mock")).toBe("practice");
+    state.search = "state=NY&tab=games";
+    const nav = renderNav(course.quizPath);
+    expect(nav).toContain('href="' + course.quizPath + '?tab=games&amp;state=NY" class="echelon-course-tab is-active" aria-current="page"');
   });
 
   it("links Limited Surface Water from desktop and mobile to its own practice games", () => {

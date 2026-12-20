@@ -49,7 +49,7 @@ function useProgress<T extends object>(initial: () => T, onStateChange?: (state:
   return [state, update] as const;
 }
 
-export function FlashcardDeck({ deck, onExit, initialState, onStateChange, testId }: ToolProps<FlashcardProgress> & { deck: readonly Flashcard[] }) {
+export function FlashcardDeck({ deck, onExit, initialState, onStateChange, testId, persistProgress }: ToolProps<FlashcardProgress> & { deck: readonly Flashcard[]; persistProgress?: boolean }) {
   const [{ index, revealed, reviewLater, reviewing }, update] = useProgress<FlashcardProgress>(() => {
     const marked = new Set(initialState?.reviewLater);
     const reviewLater = deck.filter(c => marked.has(c.id)).map(c => c.id);
@@ -87,7 +87,7 @@ export function FlashcardDeck({ deck, onExit, initialState, onStateChange, testI
           : index === deck.length - 1 && reviewLater.length > 0 && <button type='button' className={button} onClick={() => update({ reviewing: true, index: 0, revealed: false })}>Review marked cards</button>}
         <button type='button' className={quiet} onClick={onExit}>Back to notes</button>
       </div>
-      <p className='text-sm text-slate-700'>Marked to review in this tab: {reviewLater.length} of {deck.length}.</p>
+      <p className='text-sm text-slate-700'>Marked to review in this {persistProgress ? 'browser' : 'tab'}: {reviewLater.length} of {deck.length}.</p>
     </section>
   );
 }

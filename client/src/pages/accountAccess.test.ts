@@ -196,6 +196,27 @@ describe("canonical purchased-course destinations", () => {
       expect(purchasedCourseNavigation(unknown)).toBeNull();
     }
   });
+  it.each([true, false])("bypasses study setup for a verified multi-state pass (OTP %s)", requiresSignIn => {
+    window.location.host = "echelonpass.com";
+    window.location.search = "?session_id=cs_fixture&product=oit&state=TX";
+    const markup = verifiedPurchase({ productKey: "us-ww-treatment", requiresSignIn, purchaseCurrent: !requiresSignIn, checkoutState: "NY" });
+    for (const tab of ["practice", "mock"]) {
+      const href = `/us/wastewater/treatment?state=NY&tab=${tab}`;
+      expect(markup).toContain(requiresSignIn ? `/login/otp?next=${encodeURIComponent(href)}` : href.replace("&", "&amp;"));
+    }
+    expect(markup).not.toMatch(/activate\/|Continue to Study Setup|state=TX/);
+  });
+  it("keeps a guest on the browsed edition without returning account metadata", () => {
+    window.location.host = "echelonpass.com";
+    window.location.search = "?session_id=cs_fixture&studyState=NY";
+    const guest = { productKey: "us-ww-collection", requiresSignIn: true, purchaseCurrent: null };
+    expect(verifiedPurchase(guest)).toContain(encodeURIComponent("/us/wastewater/collection?state=NY&tab=practice"));
+    for (const hint of ["TX", "NY&studyState=CT", "CA"]) {
+      window.location.search = "?session_id=cs_fixture&studyState=" + hint;
+      expect(verifiedPurchase(guest)).toContain(encodeURIComponent("/us/wastewater/collection"));
+      expect(verifiedPurchase(guest)).not.toContain("state%3D");
+    }
+  });
   it("uses the verified product, not the URL hint, and preserves each OTP course next", () => {
     const markup = verifiedPurchase({ email: "", purchaseCurrent: null, accessExpiresAt: null });
     expect(markup).toContain("check current access");

@@ -152,7 +152,11 @@ describe("diagnostic UI observation boundaries (source guards)", () => {
     expect(canonicalSubmit).toContain("answer.selectedIndex === row.correctIndex");
   });
   it("freshens tracking on restart, retains canonical draft identity validation, and reports storage failure separately", () => {
-    const restart = page.slice(page.indexOf("const restartDiagnostic"), page.indexOf("if (auth.isLoading"));
+    const start = page.indexOf("const restartDiagnostic");
+    const end = page.indexOf("if (auth.isLoading", start);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    const restart = page.slice(start, end);
     expect(restart).toContain('activity.observe({ action: "abandoned" })');
     expect(restart).toContain("setDiagnosticDeliveryId(crypto.randomUUID())");
     expect(page).toContain("refetchOnWindowFocus: false");

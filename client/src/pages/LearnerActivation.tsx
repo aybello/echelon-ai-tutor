@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useRoute } from "wouter";
+import { Link, Redirect, useRoute } from "wouter";
+import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
+import { safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import {
   ArrowRight,
   CalendarDays,
@@ -46,6 +48,14 @@ export default function LearnerActivation() {
   const [, params] = useRoute("/activate/:courseKey");
   const auth = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
   const oauth = useAuth();
+  // Older receipt links may point to setup. These passes open directly in
+  // the signed workspace, which checks access for the chosen state.
+  const pass = wastewaterStreamForProduct(params?.courseKey);
+  if (pass) {
+    if (auth.isLoading || oauth.loading) return <p role="status">Checking sign-in…</p>;
+    const href = safeCurrentDestination(wastewaterStudyHref(pass) + window.location.search);
+    return <Redirect replace to={auth.data?.email || oauth.isAuthenticated ? href : signInHref(href)} />;
+  }
   return <ActivationFlow key={`${params?.courseKey}:${resolveDiagnosticDraftIdentity(oauth.user?.id, auth.data?.email) ?? "anonymous"}`} auth={auth} oauth={oauth} />;
 }
 

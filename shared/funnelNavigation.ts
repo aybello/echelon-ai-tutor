@@ -1,3 +1,4 @@
+import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
@@ -39,7 +40,11 @@ function productProvince(productKey: string, province?: string | null): FunnelPr
  * the selection can never fall through to a different one.
  */
 export function usCoursePassHref(productKey: string, search = ""): string | null {
-  if (!getReleasedUSProduct(productKey) || hasNovaScotiaProvince(new URLSearchParams(search))) return null;
+  const params = new URLSearchParams(search);
+  if (hasNovaScotiaProvince(params)) return null;
+  const wastewater = wastewaterStreamForProduct(productKey);
+  if (wastewater) return wastewaterPassHref(wastewater, params.getAll("state").length === 1 ? params.get("state") : undefined);
+  if (!getReleasedUSProduct(productKey)) return null;
   const course = resolveCourseKey(productKey);
   if (!course?.isActive) return null;
   const stream = combinedUSWaterPracticeScope(productKey) && new URLSearchParams(search).get("stream") === "water-distribution"
@@ -91,7 +96,7 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   // A released US state bank is sold from its own course card. This used to
   // return the course's quiz path, which left a learner who tapped "Unlock all
   // questions" or "Pricing" on the quiz they were already taking.
-  if (productKey && getReleasedUSProduct(productKey)) {
+  if (productKey && (wastewaterStreamForProduct(productKey) || getReleasedUSProduct(productKey))) {
     if (funnelProvince(province) === "NS" || hasNovaScotiaProvince(new URLSearchParams(search))) return "/pricing?province=NS";
     return usCoursePassHref(productKey, search) ?? "/us/courses#course-prices";
   }
@@ -112,6 +117,13 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
   if (quebecBank(productKey)) return path;
   if (hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
   if (funnelProvince(province) === "NS" && !isNovaScotiaCourseSupported(productKey)) return buildPricingHref(undefined, "NS");
+  const wastewater = wastewaterStreamForProduct(productKey);
+  if (wastewater) {
+    const url = new URL(path, "https://echelon.invalid");
+    const state = wastewaterEdition(wastewater, new URLSearchParams(search).get("state"));
+    if (state) url.searchParams.set("state", state.code);
+    return url.pathname + url.search;
+  }
   if (getReleasedUSProduct(productKey)) {
     const { state } = readUSStudyContext(search);
     const matches = !state || statePracticeBank(productKey)?.stateCode === state.code;
@@ -129,6 +141,8 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
  */
 export function individualCheckoutState(productKey: string, code?: string | null) {
   if (!code || typeof code !== "string") return undefined;
+  const wastewater = wastewaterStreamForProduct(productKey);
+  if (wastewater) return wastewaterEdition(wastewater, code)?.code;
   const state = getStateByCode(code);
   return state && usCatalogueCourses(state).some(course => course.productKey === productKey)
     ? state.code : undefined;
@@ -178,6 +192,15 @@ export function safeCurrentDestination(destination: string): string {
   try { url = new URL(destination, "https://echelon.invalid"); } catch { return "/dashboard"; }
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || /\/(?:api|account|login|logout|auth|magic|token|invite|preview|purchase-success|unsubscribe)(?:\/|$)/i.test(url.pathname)) return "/dashboard";
   const params = new URLSearchParams();
+  const wastewater = wastewaterStreams.find(stream => url.pathname === wastewaterStudyHref(stream));
+  if (wastewater) {
+    const query = url.searchParams;
+    const edition = query.getAll("state").length === 1 && wastewaterEdition(wastewater, query.get("state"));
+    if (edition) params.set("state", edition.code);
+    const tab = query.get("tab");
+    if (tab && query.getAll("tab").length === 1 && ["practice", "mock", "flashcards", "games", "notes", "home"].includes(tab)) params.set("tab", tab);
+    return url.pathname + (params.size ? "?" + params : "");
+  }
   // The state picker also works without country=US. Rebuild the selection from
   // the same catalogue as the destination page, never an arbitrary product ID.
   if (url.pathname === "/us/courses" || url.pathname === "/us/courses/") {
@@ -192,7 +215,9 @@ export function safeCurrentDestination(destination: string): string {
     const product = query.get("usProduct");
     if (product && validFilters && ["state", "stream", "usProduct"].every(key => query.getAll(key).length <= 1)) {
       const selected = selectedUSCatalogueCourse(usCatalogueCourses(state, stream), product);
-      if (selected) params.set("usProduct", selected.courseKey);
+      const pass = wastewaterStreamForProduct(product);
+      if (pass && stream === "wastewater-" + pass && (!state || wastewaterEdition(pass, state.code))) params.set("usProduct", product);
+      else if (selected) params.set("usProduct", selected.courseKey);
     }
     const hash = url.hash === "#course-prices" || url.hash === "#courses" ? url.hash : "";
     return `${url.pathname}${params.size ? `?${params}` : ""}${hash}`;

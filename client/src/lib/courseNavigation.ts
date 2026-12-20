@@ -1,4 +1,4 @@
-import { getAllCourses, resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
+import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type CourseEntry } from "@shared/courseRegistry";
 import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
@@ -19,6 +19,7 @@ export function getCourseInteractiveHref(courseKey: string | undefined, search: 
 /** Separate generated bank drills from the published interactive catalogue. */
 function courseGamesPath(course: CourseEntry): string | undefined {
   if (!course.isActive) return undefined;
+  if (wastewaterStreamForProduct(course.courseKey)) return course.quizPath + "?tab=games";
   if (course.courseKey === "limited-surface-water") return "/limited-surface-water-games";
   if (statePracticeBank(course.courseKey)) return `/us/games/${course.courseKey}`;
   return getCourseInteractiveHref(course.courseKey, "");
@@ -108,6 +109,10 @@ export function getCourseWorkspaceTabs(course: CourseEntry): CourseWorkspaceTab[
   const gamesHref = courseGamesPath(course);
   if (gamesHref) tabs.push({ label: "Games", href: gamesHref, kind: "games" });
 
+  if (wastewaterStreamForProduct(course.courseKey)) {
+    tabs.push({ label: "Notes", href: course.quizPath + "?tab=notes", kind: "notes" });
+    return tabs;
+  }
   tabs.push({ label: "Notes", href: `${course.quizPath}?panel=notes`, kind: "notes" });
 
   if (course.formulaPath) {
@@ -132,11 +137,19 @@ export function getMobileWorkspaceTabs(tabs: CourseWorkspaceTab[]) {
   };
 }
 
-export function getActiveWorkspaceTab(path: string, course: CourseEntry): CourseWorkspaceTab["kind"] | null {
+export function getActiveWorkspaceTab(path: string, course: CourseEntry, search?: string): CourseWorkspaceTab["kind"] | null {
   const current = cleanPath(path);
-  const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
-  if (current === cleanPath(course.quizPath) && params?.get("panel") === "notes") return "notes";
-  if (current === cleanPath(course.quizPath) && params?.get("panel") === "tutor") return "tutor";
+  // A full link carries its own query. Routers may instead supply a bare path
+  // and the current search separately, including during server rendering.
+  const inline = path.split("#")[0].split("?")[1];
+  const params = new URLSearchParams(inline ?? search ?? globalThis.window?.location?.search);
+  if (wastewaterStreamForProduct(course.courseKey) && current === cleanPath(course.quizPath)) {
+    const tabs = params.getAll("tab");
+    const tab = tabs.length === 1 ? tabs[0] : undefined;
+    return tab === "mock" || tab === "games" || tab === "notes" || tab === "flashcards" ? tab : "practice";
+  }
+  if (current === cleanPath(course.quizPath) && params.get("panel") === "notes") return "notes";
+  if (current === cleanPath(course.quizPath) && params.get("panel") === "tutor") return "tutor";
   if (current === cleanPath(course.quizPath)) return "practice";
   if (current === cleanPath(course.mockExamPath)) return "mock";
   if (course.flashcardPath && current === cleanPath(course.flashcardPath)) return "flashcards";

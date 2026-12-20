@@ -1,6 +1,7 @@
 import { useT } from "@/lib/siteLanguage";
 import { formatPurchaseAmount } from "@shared/purchaseCurrency";
 import { getAllCourses } from "@shared/courseRegistry";
+import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 // Account.tsx — Restore Access / My Passes
 // Design: Light theme — white cards, #F1F5F9 background, slate text (matches site)
 import { useState, useEffect } from "react";
@@ -235,9 +236,27 @@ export default function Account() {
   // OTP login redirect state — email form now redirects to /login/otp with email pre-filled
   const [otpRedirecting, setOtpRedirecting] = useState(false);
 
+  // FIX 4: Prefer live entitlements as primary source; fall back to legacy purchase queries for OAuth users
+  const entitlementCourses = entitlementsQuery.data?.accessibleCourses ?? [];
+  const personalExamTypes = [
+    ...getAllUnlockedExamTypes(entitlementsQuery.data?.purchasedProductKeys ?? []),
+    ...getAllSubscriptionExamTypes(personalSubscriptions),
+  ].filter((v, i, a) => a.indexOf(v) === i);
+  const unlockedExamTypes = isPersonalBilling ? personalExamTypes : entitlementCourses.length > 0
+    ? entitlementCourses.map((c: { courseKey: string }) => c.courseKey)
+    : [
+        ...(getPurchases.data?.unlockedExamTypes ?? []),
+        ...(getSubscriptions.data?.unlockedExamTypes ?? []),
+      ].filter((v, i, a) => a.indexOf(v) === i);
+  const purchases = getPurchases.data?.purchases ?? [];
+  const hasActiveAccess = unlockedExamTypes.length > 0;
+
   const getFlashcardProgress = trpc.flashcard.getAllProgress.useQuery(
     undefined,
-    { enabled: !!submittedEmail && isAnyAuthenticated, retry: false, staleTime: 30_000 }
+    {
+      enabled: !!submittedEmail && isAnyAuthenticated && unlockedExamTypes.some((key: string) => !wastewaterStreamForProduct(key)),
+      retry: false, staleTime: 30_000,
+    }
   );
   const flashcardMastery = getFlashcardProgress.data?.progress ?? {};
 
@@ -267,21 +286,6 @@ export default function Account() {
     window.location.href = `/login/otp?email=${encodeURIComponent(trimmed)}${safeNext ? `&next=${encodeURIComponent(safeNext)}` : ""}`;
   };
 
-  // FIX 4: Prefer live entitlements as primary source; fall back to legacy purchase queries for OAuth users
-  const entitlementCourses = entitlementsQuery.data?.accessibleCourses ?? [];
-  const personalExamTypes = [
-    ...getAllUnlockedExamTypes(entitlementsQuery.data?.purchasedProductKeys ?? []),
-    ...getAllSubscriptionExamTypes(personalSubscriptions),
-  ].filter((v, i, a) => a.indexOf(v) === i);
-  const unlockedExamTypes = isPersonalBilling ? personalExamTypes : entitlementCourses.length > 0
-    ? entitlementCourses.map((c: { courseKey: string }) => c.courseKey)
-    : [
-        ...(getPurchases.data?.unlockedExamTypes ?? []),
-        ...(getSubscriptions.data?.unlockedExamTypes ?? []),
-      ].filter((v, i, a) => a.indexOf(v) === i);
-  const purchases = getPurchases.data?.purchases ?? [];
-  const hasActiveAccess = unlockedExamTypes.length > 0;
-
   if (isManager && !isPersonalBilling) {
     return (
       <div className="learner-redesign learner-account-page" style={{ fontFamily: "'Sora', sans-serif", background: "#F1F5F9", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
@@ -304,6 +308,8 @@ export default function Account() {
         .account-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
         .pass-row { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #F1F5F9; }
         .pass-row-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+        .pass-row-main.multi-state-pass { flex-direction: column; align-items: flex-start; }
+        .multi-state-pass .pass-actions { flex-wrap: wrap; width: 100%; }
         .pass-row:last-child { border-bottom: none; }
         .pass-actions { display: flex; gap: 8px; flex-shrink: 0; }
         .pass-btn { padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; white-space: nowrap; }
@@ -665,21 +671,22 @@ export default function Account() {
                       {usPasses.map((examType: string) => {
                         const meta = EXAM_META[examType];
                         if (!meta) return null;
+                        const pass = wastewaterStreamForProduct(examType);
                         return (
                           <div key={examType} className="pass-row">
-                            <div className="pass-row-main">
+                            <div className={pass ? "pass-row-main multi-state-pass" : "pass-row-main"}>
                               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                                 <div style={{ width: 42, height: 42, borderRadius: 10, background: meta.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
                                   {meta.icon}
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{pass ? tr("State editions · Practice · AI Tutor", "Éditions par État · Pratique · Tuteur IA") : tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                 </div>
                               </div>
                               <div className="pass-actions">
                                 <Link href={meta.quizPath}>
-                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>{tr("Practice →", "Pratiquer →")}</span>
+                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>{pass ? tr("Choose state →", "Choisir un État →") : tr("Practice →", "Pratiquer →")}</span>
                                 </Link>
                                 {meta.mockPath && (
                                   <Link href={meta.mockPath}>
@@ -696,15 +703,18 @@ export default function Account() {
                                     <span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>{tr("📐 Formulas", "📐 Formules")}</span>
                                   </Link>
                                 )}
-                                <GamesPassButton courseKey={examType} />
+                                {pass ? <>
+                                  <Link href={`${meta.quizPath}?tab=notes`}><span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>{tr("Notes", "Notes")}</span></Link>
+                                  <Link href={`${meta.quizPath}?tab=games`}><span className="pass-btn" style={{ background: "#FFF7ED", color: "#C2410C" }}>{tr("Play games", "Jouer")}</span></Link>
+                                </> : <GamesPassButton courseKey={examType} />}
                               </div>
                             </div>
-                            {meta.flashcardPath && flashcardMastery[examType] && (
+                            {!pass && meta.flashcardPath && flashcardMastery[examType] && (
                               <div style={{ paddingLeft: 54 }}>
                                 <MasteryBadge knownCount={flashcardMastery[examType].knownCount} totalCards={flashcardMastery[examType].totalCards} />
                               </div>
                             )}
-                            {submittedEmail && (
+                            {!pass && submittedEmail && (
                               <ExamDateTracker email={submittedEmail} productKey={examType} productLabel={meta.label} color={meta.color} />
                             )}
                           </div>

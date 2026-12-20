@@ -41,7 +41,8 @@ export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
   return { course, owner: adapter.owner, authority: adapter.assessment, tutor: adapter.tutor, study, driver };
 }
 
-export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, renderVisual }: {
+export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, renderVisual, persistProgress }: {
+  persistProgress?: boolean;
   binding: BoundCourseSuite<A, P>; session: P; page: SuitePage; onPage: (page: SuitePage) => void; answered: number;
   flashcards?: FlashcardProgress; game?: MatchProgress; onFlashcards: (s: FlashcardProgress) => void; onGame: (s: MatchProgress) => void; notice?: ReactNode; toolPrefix?: string;
   renderVisual?: (area: string) => ReactNode;
@@ -63,7 +64,7 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   const views: Record<SuitePage, { stats: CourseStat[]; view: ReactNode }> = {
     practice: { stats: [done, sections], view: <Practice {...assessment} notice={notice} /> },
     mock: { stats: [{ value: exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }], view: <Mock {...assessment} /> },
-    flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
+    flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck persistProgress={persistProgress} deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
     games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
     home: { stats: [sections, done], view: <StudyNotes lessons={study.lessons} total={study.practice.length} answered={answered} testId={`${toolPrefix}-notes`}
       practiceCounts={practiceCounts} onPracticeSection={onPracticeSection} renderVisual={renderVisual}

@@ -6,11 +6,11 @@ export const eastGuides: WastewaterGuide[] = [
     stream: "wastewater-treatment",
     credential: "Public treatment S-1 to S-4 and industrial treatment N-1 to N-4",
     status: "state",
-    scope: "New Jersey assigns S licenses to public wastewater treatment systems and N licenses to industrial wastewater treatment systems. The training requirements differ even at the same level.",
-    nextStep: "Check your facility’s license designation, then compare your training and operating experience with the NJDEP requirements for that series and level.",
+    scope: "New Jersey uses S for public wastewater treatment and N for industrial wastewater treatment. The two series have different point scales and exam admission requirements.",
+    nextStep: "Confirm your plant’s class with NJDEP. Check Table IIIA for S or Table IIIB for N. Verify advanced training for S-2 through S-4 and industrial waste training for every N level. Ask NJDEP to review any equivalent coursework.",
     source: {
-      title: "NJDEP operator licensing and exam requirements",
-      url: "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/",
+      title: "New Jersey treatment exam requirements, N.J.A.C. 7:10A-1.15 (Cornell LII copy)",
+      url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-15",
     },
     questions: [
       {
@@ -38,11 +38,11 @@ export const eastGuides: WastewaterGuide[] = [
     stream: "wastewater-collection",
     credential: "Public wastewater collection C-1 to C-4",
     status: "state",
-    scope: "New Jersey licenses operators of public sewers and wastewater collection systems under the C series. The S series covers public treatment plants.",
-    nextStep: "Confirm the collection level with your utility. For C-2 through C-4, check NJDEP’s advanced training requirement and how to document equivalent training before applying.",
+    scope: "New Jersey uses C for public wastewater collection and S for public treatment. NJDEP assigns the collection system class by population served or population equivalent.",
+    nextStep: "Confirm the system class with your utility. Use Table IIIA to check qualifying experience. A C-1 applicant with only a high school diploma needs introductory training. C-2 through C-4 also require advanced collection training. Confirm any waiver with NJDEP.",
     source: {
-      title: "NJDEP operator licensing FAQs and training requirements",
-      url: "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/",
+      title: "New Jersey collection exam requirements, N.J.A.C. 7:10A-1.15 (Cornell LII copy)",
+      url: "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-15",
     },
     questions: [
       {

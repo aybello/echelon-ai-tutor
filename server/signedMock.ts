@@ -13,11 +13,14 @@ type GradedPrompt = SuitePrompt & { key: number; explanation: string; steps: rea
 // The caller supplies an allowlisted prompt serializer, never the grading row.
 export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>({
   version: VERSION, areas: AREAS, questions: MOCK, poolSize, seconds: DURATION, passPercent: PASS_PERCENT,
-  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0,
+  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0, portablePractice,
 }: {
   version: string; areas: readonly string[]; questions: number; poolSize: number; seconds: number;
   passPercent: number; issuer: string; type: string; guaranteed?: number;
   data: () => { mock: readonly R[] }; prompt: (row: R) => P;
+  /** Only for unlimited-retake practice with no official result. A signed attempt can
+   * survive a process change, but there is no cross-instance submission lock. */
+  portablePractice?: (verifiedOwner: string) => boolean;
 }) {
   if (guaranteed > MOCK || MOCK > poolSize) throw new Error('Inconsistent mock settings');
   const answerList = z.array(z.number().int().nonnegative().nullable()).length(MOCK);
@@ -66,16 +69,33 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     return c;
   }
 
-  // Bounded, volatile first-submission latch. No account, answers, or token in this
-  // map. Unknown nonce fails CLOSED (e.g. process restart), not open for replay.
+  // Bounded, volatile first-submission latch. No answers or tokens in this map.
   // The digest only compares retries; all authentication/signing is done by jose.
   type Lease = { source?: string; owner: string; end: number; lock?: { digest: string; accepted: number } };
   const privateLeases = new Map<string, Lease>();
   const guestLeases = new Map<string, Lease>();
-  function leasesFor(owner: string) { return owner.startsWith('guest:') ? guestLeases : privateLeases; }
+  const practiceLeases = new Map<string, Lease>();
+  function leasesFor(owner: string) {
+    return owner.startsWith('guest:') ? guestLeases : portablePractice?.(owner) ? practiceLeases : privateLeases;
+  }
+  function register(c: Fields, source?: string) {
+    const t = now();
+    const leases = leasesFor(c.sub);
+    for (const [id, entry] of leases) if (entry.end <= t) leases.delete(id);
+    if (leases === guestLeases && source && [...leases.values()].filter(entry => entry.source === source).length >= 64) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'This network has reached its four-hour mock-start limit. Resume a saved mock or try later.' });
+    if (leases === guestLeases && [...leases.values()].filter(entry => entry.owner === c.sub).length >= 8) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'This browser has reached its limit of eight mock starts in four hours. Resume a saved mock or try later.' });
+    if (leases.size >= 2048) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'Too many open practice attempts.' });
+    const entry: Lease = { owner: c.sub, source, end: c.deadline };
+    leases.set(c.jti, entry);
+    return entry;
+  }
   function lease(c: Fields) {
-    const entry = leasesFor(c.sub).get(c.jti);
-    if (!entry || entry.end !== c.deadline) throw new TRPCError({ code: 'CONFLICT', message: 'Draft is not open on this server. Discard it to restart.' });
+    const leases = leasesFor(c.sub);
+    const entry = leases.get(c.jti);
+    // Only after verifying the ticket and its original deadline. A different
+    // worker can restore paid practice, never a private review or guest draft.
+    if (!entry && leases === practiceLeases) return undefined;
+    if (!entry || entry.owner !== c.sub || entry.end !== c.deadline) throw new TRPCError({ code: 'CONFLICT', message: 'Draft is not open on this server. Discard it to restart.' });
     return entry;
   }
   const expired = () => ({ status: 'expired' as const });
@@ -101,19 +121,15 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     }
     const c = { sub: owner, iat, deadline: iat + DURATION, jti: randomUUID(), order };
     const ticket = await sign('attempt', c);
-    const t = now();
-    const leases = leasesFor(owner);
-    for (const [id, entry] of leases) if (entry.end <= t) leases.delete(id);
-    if (owner.startsWith('guest:') && source && [...leases.values()].filter(entry => entry.source === source).length >= 64) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'This network has reached its four-hour mock-start limit. Resume a saved mock or try later.' });
-    if (owner.startsWith('guest:') && [...leases.values()].filter(entry => entry.owner === owner).length >= 8) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'This browser has reached its limit of eight mock starts in four hours. Resume a saved mock or try later.' });
-    if (leases.size >= 2048) throw new TRPCError({ code: 'TOO_MANY_REQUESTS', message: 'Too many open private attempts.' });
-    leases.set(c.jti, { owner, source, end: c.deadline });
+    // Paid practice drafts require no worker affinity. Allocate a bounded
+    // local lock only at submission so abandoned drafts cannot fill the map.
+    if (leasesFor(owner) !== practiceLeases) register(c, source);
     return active(c, ticket);
   }
   async function resumeMock(owner: string, ticket: string) {
     const c = await verify('attempt', owner, ticket);
     if (now() >= c.deadline) return expired();
-    if (lease(c).lock) return { status: 'sealed' as const };
+    if (lease(c)?.lock) return { status: 'sealed' as const };
     return active(c, ticket);
   }
   function checkPicks(order: number[], answers: Picks) {
@@ -142,13 +158,13 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
   async function finishMock(owner: string, ticket: string, answers: Picks) {
     const c = await verify('attempt', owner, ticket);
     if (now() >= c.deadline) return expired();
-    const entry = lease(c);
     checkPicks(c.order, answers);
     const digest = createHash('sha256').update(JSON.stringify(answers)).digest('hex');
     const accepted = now();
     // No await between the deadline check and first-answer-set lock.
     if (accepted >= c.deadline) return expired();
     if (accepted < c.iat) throw invalidTicket();
+    const entry = lease(c) ?? register(c);
     if (entry.lock && entry.lock.digest !== digest) throw new TRPCError({ code: 'CONFLICT', message: 'Submission already finalized with other selections.' });
     entry.lock ??= { digest, accepted };
     const receipt = await sign('receipt', c, { answers, accepted: entry.lock.accepted });

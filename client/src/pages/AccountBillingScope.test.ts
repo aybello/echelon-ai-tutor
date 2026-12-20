@@ -90,6 +90,16 @@ describe("personal billing UI without changing team membership or terms", () => 
     expect(html).not.toContain("Other Passes");
     expect(html).not.toContain('href="/quiz"');
   });
+  it.each(["treatment", "collection"])("opens %s in the state picker with workspace tools", stream => {
+    state.purchases = [`us-ww-${stream}`];
+    state.subscriptions = [];
+    const html = render();
+    for (const tab of ["", "?tab=mock", "?tab=flashcards", "?tab=notes", "?tab=games"]) {
+      expect(html).toContain(`href="/us/wastewater/${stream}${tab}"`);
+    }
+    expect(state.queryCalls.find(call => call.namespace === "flashcard").options.enabled).toBe(false);
+    expect(html).not.toContain('href="/quiz"');
+  });
   it("makes the personal empty state distinct from missing Team access", () => {
     state.subscriptions = [];
     const html = render();

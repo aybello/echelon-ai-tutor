@@ -1,3 +1,5 @@
+import { listedEdition } from "@/lib/wastewaterOffer";
+import { wastewaterPassHref } from "@shared/wastewaterPaths";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
@@ -62,7 +64,7 @@ export default function USStatePage() {
       <span className="us-badge">{state.code} · Research baseline {US_RESEARCH_CHECKED_DATE}</span>
       <p>Choose your certification stream first. We link shared WPI courses only where the standardized exam and class match are confirmed. Other programs need separate preparation.</p>
       {selectedNewea && <p>Practice for NEWEA’s voluntary regional collection certification, Grades I–IV.</p>}
-      {study?.kind === "local" && <p>Try three practice questions and check the credential requirements. A full course is not available for this selection.</p>}
+      {study?.kind === "local" && <p>Try three practice questions and check the credential requirements.</p>}
       {selected && !available && !study && <p role="status">No {selected.label.toLowerCase()} course is listed for {state.name} yet. The exam information for this stream is shown first.</p>}
       {study?.kind === "local" ? <Link className="us-action" href={study.href}>Open guide and practice</Link>
       : selectedNewea && !available ? <Link className="us-action" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link>
@@ -85,6 +87,7 @@ export default function USStatePage() {
           .filter(course => !matches.some(matched => matched.courseKey === course.courseKey));
         const hasCombinedPractice = practiceCourses.some(course => course.courseKey === combinedWater?.courseKey);
         const otherPractice = practiceCourses.filter(course => course.courseKey !== combinedWater?.courseKey);
+        const edition = listedEdition(inventory, state.code, stream.key);
         const option = wastewaterStudy(state.code, stream.key, !!(matches.length || practiceCourses.length));
         const newea = hasNeweaPractice(state.code, stream.key);
         return <section key={stream.key} className="us-card us-program" data-program={stream.key}>
@@ -100,6 +103,9 @@ export default function USStatePage() {
           {hasCombinedPractice && <p><a href="#combined-water">View independent practice for water treatment and distribution</a></p>}
           {courses.length > 0 && <div className="us-card-grid us-course-grid">{courses.map(course =>
             <USCourseCard inventory={inventory} key={course.courseKey} course={course} state={state} />)}</div>}
+          {edition && <div className="us-actions"><Link className="us-action" href={wastewaterPassHref(edition.stream, state.code)}>
+            View {stream.label.toLowerCase()} study pass
+          </Link></div>}
           {option?.kind === "local" ? <Link className="us-action" href={option.href}>{stream.label} guide and practice</Link>
             : !matches.length && !practiceCourses.length && hasNYGuide(state.code, stream.key)
             ? <div className="us-actions"><Link className="us-action us-action-secondary"

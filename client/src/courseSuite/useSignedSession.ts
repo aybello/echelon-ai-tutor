@@ -22,23 +22,45 @@ function storageSchema(book: Book, N: number) {
 type Snapshot = ReturnType<typeof storageSchema>;
 export type Saved = z.infer<Snapshot>;
 
-function restore(slot: string, book: Book, publicCourse: boolean, snapshot: Snapshot) {
-  const empty: Saved = { page: publicCourse ? 'practice' : 'home', area: book.lessons[0]!.area, practiceModule: 'all', pid: '', seen: [], mock: null };
+// A browser can retain study position and completion for a verified learner.
+// Signed mock attempts, answers, receipts and pending operations stay tab-only.
+// Whitelist on both read and write, including when restoring untrusted data.
+function progressSchema(snapshot: Snapshot) {
+  return snapshot.pick({
+    page: true, area: true, practiceModule: true, pid: true, seen: true, grades: true, flashcards: true, game: true,
+  });
+}
+type Progress = ReturnType<typeof progressSchema>;
+
+function restore(slot: string, book: Book, page: Saved['page'], snapshot: Snapshot, progress?: Progress) {
+  const empty: Saved = { page, area: book.lessons[0]!.area, practiceModule: 'all', pid: '', seen: [], mock: null };
+  let value = empty;
+  let warning = '';
   try {
     const raw = sessionStorage.getItem(slot);
-    if (raw === null) return { value: empty, warning: '' };
-    const value = snapshot.parse(JSON.parse(raw));
-    const ids = new Set(book.practice.map(q => q.id));
-    value.seen = [...new Set(value.seen.filter(id => ids.has(id)))];
-    if (value.grades) {
-      const seen = new Set(value.seen);
-      value.grades = Object.fromEntries(Object.entries(value.grades).filter(([id]) => seen.has(id)));
-    }
-    if (!ids.has(value.pid)) value.pid = '';
-    return { value, warning: '' };
-  } catch {
-    return { value: empty, warning: 'Tab progress is unavailable or could not be restored. No mock was started.' };
+    if (raw !== null) value = snapshot.parse(JSON.parse(raw));
+  } catch { warning = 'Tab progress is unavailable or could not be restored. No mock was started.'; }
+
+  // Refresh study progress on re-entry, but preserve this tab's signed mock
+  // and active tool even when a different tab has updated the study position.
+  if (progress) {
+    try {
+      const raw = localStorage.getItem(slot);
+      if (raw !== null) {
+        const stored = progress.parse(JSON.parse(raw));
+        const tool = value === empty && stored.page !== 'mock' ? stored.page : value.page;
+        value = { ...value, ...stored, page: tool, seen: [...value.seen, ...stored.seen], grades: { ...value.grades, ...stored.grades } };
+      }
+    } catch { warning ||= 'Browser progress is unavailable. You can still study in this tab.'; }
   }
+  const ids = new Set(book.practice.map(q => q.id));
+  value.seen = [...new Set(value.seen.filter(id => ids.has(id)))];
+  if (value.grades) {
+    const seen = new Set(value.seen);
+    value.grades = Object.fromEntries(Object.entries(value.grades).filter(([id]) => seen.has(id)));
+  }
+  if (!ids.has(value.pid)) value.pid = '';
+  return { value, warning };
 }
 
 function matchesAttempt(mock: Saved['mock'], attempt: string) {
@@ -65,9 +87,12 @@ function reconcile(slot: string, value: Saved, snapshot: Snapshot): Saved {
 
 // Mount with a key containing the verified owner, course and version. Each
 // transport response belongs exclusively to the slot where it originated.
-export function useSignedSession(slot: string, book: Book, questions: number, denied: () => void, publicCourse = false, handoffEvent = 'echelon:course-suite:handoff') {
+type SessionOptions = { mode: 'review' | 'free' | 'paid'; handoffEvent?: string };
+export function useSignedSession(slot: string, book: Book, questions: number, denied: () => void, options: SessionOptions) {
+  const { mode, handoffEvent = 'echelon:course-suite:handoff' } = options;
   const snapshot = useMemo(() => storageSchema(book, questions), [book, questions]);
-  const [initial] = useState(() => restore(slot, book, publicCourse, snapshot));
+  const progress = useMemo(() => mode === 'paid' ? progressSchema(snapshot) : undefined, [snapshot, mode]);
+  const [initial] = useState(() => restore(slot, book, mode === 'review' ? 'home' : 'practice', snapshot, progress));
   const [saved, setSaved] = useState(initial.value);
   const current = useRef(saved);
   const mounted = useRef(false);
@@ -90,6 +115,10 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
     if (change && change.kind !== 'submitted' && prior.mock?.kind === 'submitted' && matchesAttempt(change, prior.mock.attempt)) return false;
     const value = { ...prior, ...patch };
     if (changesMock) delete value.startOperation;
+    if (progress && !changesMock && value.page !== 'mock') {
+      try { localStorage.setItem(slot, JSON.stringify(progress.parse(value))); }
+      catch { setWarning('This browser could not save study progress beyond this tab.'); }
+    }
     commit(value);
     return true;
   }
@@ -133,7 +162,7 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
     return () => { mounted.current = false; window.removeEventListener(handoffEvent, receive); };
   }, [slot, sync, handoffEvent]);
   const session: SignedSession = { saved, save, denied, beginStart, retainStart, retainReceipt,
-    startLimitMessage: publicCourse ? 'This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.' : undefined,
+    startLimitMessage: mode === 'free' ? 'This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.' : undefined,
     changeModule: value => {
       const area = value ?? 'all';
       const lesson = book.lessons.find(l => l.area === area);

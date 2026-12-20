@@ -1,3 +1,5 @@
+import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { listedStreams } from "@/lib/wastewaterOffer";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
@@ -6,6 +8,7 @@ import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, matchedUSCourses, usCatalogueCourses } from "@shared/usExamRouting";
 
 export default function USStates() {
+  const inventory = useOperatorInventory();
   const streamKeys = new URLSearchParams(useSearch()).getAll("stream");
   const stream = US_STREAMS.find(item => item.key === streamKeys[0]);
   const [search, setSearch] = useState("");
@@ -52,6 +55,7 @@ export default function USStates() {
           <span className="us-code">{state.code}</span><strong>{state.name}</strong>
           {matched > 0 && <small>{matched} confirmed program {matched === 1 ? "match" : "matches"}</small>}
           {independent > 0 && <small>{independent} independent practice {independent === 1 ? "bank" : "banks"}</small>}
+          {listedStreams(inventory, state.code, stream?.key).map(item => <small key={item}>Wastewater {item} study pass</small>)}
           {option && <small>{option.title}</small>}
           {!total && !option && <small>No course listed for this stream. Check the state guide.</small>}
         </Link>;

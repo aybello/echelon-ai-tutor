@@ -37,7 +37,7 @@ beforeAll(async () => {
         builder.onResolve({ filter: /^@\/lib\/trpc$|^@\/_core\/hooks\/useAuth$|^@\/components\/SiteNav$|^@\/hooks\/usePageMeta$|^wouter$|^sonner$/ }, args => ({ path: args.path, namespace: "mock" }));
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {
           const contents: Record<string, string> = {
-            "wouter": `import React from 'react'; export const useRoute = () => [true, {courseKey:'oit'}]; export const Link = props => React.createElement('a', props);`,
+            "wouter": `import React from 'react'; export const useRoute = () => [true, {courseKey:'oit'}]; export const Link = props => React.createElement('a', props); export function Redirect() { throw Error('Unexpected redirect from OIT activation'); }`,
             "sonner": "export const toast = {error() {}};",
             "@/components/SiteNav": "export default function Nav() {return null;}",
             "@/hooks/usePageMeta": "export function usePageMeta() {}",

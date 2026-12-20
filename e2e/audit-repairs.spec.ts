@@ -259,6 +259,11 @@ for (const width of [1280, 390]) {
       await page.goto('/', { waitUntil: 'commit' });
       const shell = page.locator('#ssr-page-shell');
       await expect(shell).toBeAttached();
+      // The navigation can commit before Chromium paints its first frame at
+      // the resized viewport. Keep the app bundle paused through that paint.
+      await page.evaluate(() => new Promise<void>(resolve => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }));
       await expect(shell).toBeHidden();
       expect(await page.evaluate(() => document.documentElement.classList.contains('echelon-boot-pending'))).toBe(true);
       await page.screenshot({ path: testInfo.outputPath(`startup-pending-${width}.png`) });

@@ -1,3 +1,4 @@
+import { wastewaterPaths, wastewaterStreamForProduct, wastewaterStudyHref } from "../shared/wastewaterPaths";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -24,7 +25,7 @@ describe("US individual course access and study content", () => {
   it("offers a USD route in every state and a study destination for every USD pass", () => {
     const products = ALL_PRODUCTS.filter(product => product.currency === "usd");
     const expected = [...US_COMMERCIAL_RELEASE_KEYS, "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"];
-    expect(products.map(product => product.key).sort()).toEqual(expected.sort());
+    expect(products.map(product => product.key).sort()).toEqual([...expected, "us-ww-treatment", "us-ww-collection"].sort());
     const reachable = new Set(usCatalogueCourses().map(course => course.courseKey));
     const states = Object.values(US_STATE_CONFIGS);
     expect(states).toHaveLength(50);
@@ -34,6 +35,17 @@ describe("US individual course access and study content", () => {
       for (const course of listed) reachable.add(course.courseKey);
     }
     for (const { key } of products) {
+      const signedStream = wastewaterStreamForProduct(key);
+      if (signedStream) {
+        expect(COMMERCIAL_RELEASE_PRODUCT_KEYS).toContain(key);
+        expect(getAllUnlockedExamTypes([key])).toEqual([key]);
+        for (const edition of wastewaterPaths.filter(path => path.stream === signedStream)) {
+          const href = wastewaterStudyHref(signedStream, edition.code);
+          expect(purchasedCourseNavigation(key, "echelonpass.com", edition.code)?.links.map(link => link.path))
+            .toEqual([href + "&tab=practice", href + "&tab=mock"]);
+        }
+        continue;
+      }
       expect(reachable.has(key), key).toBe(true);
       expect(COMMERCIAL_RELEASE_PRODUCT_KEYS).toContain(key);
       const { course } = courseActivityScope(key, { requireActive: true });
