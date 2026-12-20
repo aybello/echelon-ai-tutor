@@ -160,7 +160,8 @@ describe("regional wastewater session compatibility", () => {
 
   it.each([
     ["wpi-class1-wastewater", "NV"], ["wpi-class2-wastewater", undefined],
-    ["wpi-class3-wastewater", "AZ"], ["wpi-class4-water-coll", "AK"],
+    ["wpi-class3-wastewater", "AK"], ["wpi-class4-water-coll", "AK"],
+    ["wpi-class1-water", "AZ"], ["wpi-class1-water-dist", "AZ"],
     ["wpi-class4-water-coll", undefined], ["wpi-class2-water-coll", "GA"],
     ["wpi-class2-water", "OR"], ["ut-water-treatment", undefined],
     ["oh-wastewater-treatment", "NV"],
@@ -187,7 +188,9 @@ describe("regional wastewater session compatibility", () => {
     ["ut-wastewater-treatment", "OR", 110], ["wpi-class1-wastewater", "NV", 110],
     ["wpi-class2-wastewater", "OR", 100], ["wpi-class3-water-coll", "NV", 100],
     ["wpi-class4-water-coll", "UT", 110], ["wpi-class4-wastewater", "NV", 110],
-    ["wpi-class2-water", "OR", 110],
+    ["wpi-class2-water", "OR", 110], ["wpi-class1-water", "AZ", 110],
+    ["us-class1-water-dist", "AZ", 100], ["wpi-class4-water-coll", "AZ", 100],
+    ["wpi-class4-wastewater", "AZ", 110], ["tx-water-a", "AZ", 110],
   ] as const)("rejects an invalid %s form with marker %s and %i questions", (courseKey, pretestState, count) => {
     const spec = mockSpecification(courseKey, pretestState);
     expect(() => issueMockSession({ ...spec, owner, preview: false, pretestState,

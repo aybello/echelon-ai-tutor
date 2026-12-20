@@ -3,8 +3,7 @@ import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-
-// WPI Class II Water Distribution exam blueprint: 100 questions
+const MOCK_DESCRIPTION = "Take a timed WPI Class II water distribution mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Distribution System Components":                { bg: "#DBEAFE", color: "#1D4ED8" },
@@ -15,8 +14,8 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 
 export default function WpiClass2WaterDistMockExam() {
   usePageMeta({
-    title: "WPI Class 2 Water Distribution Mock Exam",
-    description: "Mock Exam for WPI Class 2 Water Distribution operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    title: "WPI Class II Water Distribution Mock Exam",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -30,7 +29,8 @@ export default function WpiClass2WaterDistMockExam() {
     <MockExamShell
       title="WPI Class II Water Distribution Mock Exam"
       badge="WPI CLASS II · WATER DISTRIBUTION"
-      metaDescription="100-question timed mock exam for the WPI Class II Water Distribution certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class II water distribution mock exam, ABC WPI exam prep, BC EOCP Level II, Alberta AWWOA Class II, US water distribution operator exam"
       examQuestions={100}
       examDuration={3 * 60 * 60}
@@ -45,7 +45,7 @@ export default function WpiClass2WaterDistMockExam() {
       practiceLabel="Class II Distribution Practice"
       showProvinceSelector={false}
       currentPath="/wpi-class2-water-dist-mock"
-      infoLine={`${totalQuestions} questions · Canada & US · ABC/WPI Standard · Class II`}
+      infoLine={`${totalQuestions} practice questions · Canada & US · ABC/WPI Standard · Class II`}
       stream="water"
       accentColor="#0369A1"
     />

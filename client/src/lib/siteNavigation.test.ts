@@ -77,6 +77,8 @@ function expectLabelsInOrder(html: string, labels: string[]) {
 
 describe("primary navigation hierarchy", () => {
   it.each([
+    ["AZ", "us-class1-water-dist"], ["AZ", "wpi-class2-water"],
+    ["AZ", "wpi-class4-wastewater"], ["AZ", "wpi-class3-water-coll"],
     ["SD", "us-class1-water"], ["SD", "us-class1-water-dist"],
     ["SC", "wpi-class4-water"], ["SC", "wpi-class4-water-dist"], ["SC", "wpi-class4-wastewater"],
   ])("keeps the %s format across the account, dashboard and mock tabs for %s", (code, key) => {

@@ -2,7 +2,7 @@ import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type Cours
 import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
-import { regionalMockState } from "@shared/usMockFormat";
+import { mockStudyState, regionalMockState } from "@shared/usMockFormat";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
@@ -10,9 +10,7 @@ import { statePracticeBank } from "@shared/pennsylvaniaBanks";
  * The query is advisory and never selects the pass or grants access. */
 export function regionalWpiStudySearch(course: CourseEntry | undefined, search: string) {
   if (!course?.isActive) return;
-  const params = new URLSearchParams(search);
-  if (params.getAll("country").length !== 1 || params.getAll("state").length !== 1 || params.has("province")) return;
-  const state = regionalMockState(course.courseKey, readUSStudyContext(search).state?.code);
+  const state = regionalMockState(course.courseKey, mockStudyState(search));
   if (state) return `country=US&state=${state}`;
 }
 

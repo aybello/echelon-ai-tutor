@@ -33,14 +33,14 @@ const modules: Record<string, string> = {
 };
 beforeAll(async () => {
   const pages = [1, 2, 3, 4].flatMap(level => [
+    { page: "WpiClass" + level + "WaterMockExam", path: "/wpi-class" + level + "-water-mock" },
+    { page: "WpiClass" + level + "WaterDistMockExam", path: "/wpi-class" + level + "-water-dist-mock" },
     { page: "WpiClass" + level + "WastewaterMockExam", path: "/wpi-class" + level + "-wastewater-mock" },
     { page: "WpiClass" + level + "WaterCollMockExam", path: "/wpi-class" + level + "-water-coll-mock" },
   ]);
   pages.push(
     { page: "UsClass1WaterMockExam", path: "/us-class1-water-mock" },
     { page: "UsClass1WaterDistMockExam", path: "/us-class1-water-dist-mock" },
-    { page: "WpiClass4WaterMockExam", path: "/wpi-class4-water-mock" },
-    { page: "WpiClass4WaterDistMockExam", path: "/wpi-class4-water-dist-mock" },
     { page: "UsTexasClassDMockExam", path: "/us-texas-class-d-water-mock" },
   );
   const bundle = await build({
@@ -133,6 +133,8 @@ async function start(page: Page, { count, hours, percent, scored }: Format) {
   const button = page.getByRole("button", { name: /Start Exam/ });
   await button.waitFor();
   const intro = await page.locator(".mes-intro-card").innerText();
+  if (count === 110 && new URL(page.url()).searchParams.get("state") === "AZ")
+    expect(intro).toMatch(/up to 110\b/i);
   expect(intro).toContain(count + " MCQ");
   expect(intro).toContain(hours + " Hours");
   expect(intro).toContain(percent + "% (" + Math.ceil(scored * percent / 100) + "/" + scored + ")");
@@ -141,7 +143,7 @@ async function start(page: Page, { count, hours, percent, scored }: Format) {
   if (count === 110) {
     expect(intro).toContain("100 scored questions");
     expect(intro).toContain("10 unscored questions");
-  } else expect(intro).not.toMatch(/unscored|110 MCQ/i);
+  } else expect(intro).not.toMatch(/unscored|110 MCQ|up to 110/i);
   await button.click();
   await page.getByText("Practice item 1", { exact: true }).waitFor();
   expect(await page.locator(".mes-active-header").innerText()).toContain("Q1 / " + count);
@@ -154,6 +156,10 @@ async function start(page: Page, { count, hours, percent, scored }: Format) {
 const wpi = (grade: number, course: string) => "wpi-class" + grade + "-" + course;
 const formats: [state: string | undefined, key: string, count: number, forwarded?: string, hours?: number, percent?: number][] = [
   ...[1, 2, 3, 4].flatMap<[string, string, number, string | undefined]>(level => [
+    ["AZ", level === 1 ? "us-class1-water" : wpi(level, "water"), 110, "AZ"],
+    ["AZ", level === 1 ? "us-class1-water-dist" : wpi(level, "water-dist"), 110, "AZ"],
+    ["AZ", wpi(level, "wastewater"), 110, "AZ"],
+    ["AZ", wpi(level, "water-coll"), 110, "AZ"],
     ["OR", wpi(level, "water-coll"), 110, "OR"],
     ["NV", wpi(level, "water-coll"), 110, "NV"],
     ["OR", wpi(level, "wastewater"), 110, "OR"],
@@ -163,8 +169,13 @@ const formats: [state: string | undefined, key: string, count: number, forwarded
   [undefined, "ut-wastewater-collection", 110, undefined],
   [undefined, "ut-water-treatment", 100, undefined],
   [undefined, "ky-wastewater-treatment", 100, undefined],
-  ["AZ", "wpi-class2-water-coll", 100, "AZ"],
-  ["AZ", "wpi-class4-wastewater", 110, "AZ"],
+  // Arizona uses the dedicated US Class I pages for water treatment and distribution.
+  ["AZ", "wpi-class1-water", 100],
+  ["AZ", "wpi-class1-water-dist", 100],
+  ["ID", "us-class1-water-dist", 100],
+  ["AK", "wpi-class3-water", 100],
+  ["AK", "wpi-class2-water-coll", 100, "AK"],
+  ["GA", "wpi-class3-wastewater", 100, "GA"],
   ["SD", "us-class1-water", 110, "SD"],
   ["SD", "us-class1-water-dist", 110, "SD"],
   ["SC", "wpi-class4-water", 100, "SC", 4],
@@ -188,10 +199,23 @@ it.each(formats)("starts %s / %s with %i questions and the matching state contex
   });
 }, 15000);
 
-it.each([2, 4])("keeps Arizona, Oregon and Nevada drafts and their deadlines separate on WPI treatment %i", async grade => {
-  const azCount = grade === 4 ? 110 : 100;
-  await fixture(input => format(input.studyState === "AZ" ? azCount : 110), async (page, starts) => {
-    const key = wpi(grade, "wastewater");
+it.each(["state=AZ", "country=US&state=AZ&state=SD", "country=US&state=AZ&province=BC"])(
+  "keeps ambiguous or incomplete state context off the water mock (%s)", async search => {
+    const key = "us-class1-water";
+    await fixture(() => format(100), async (page, starts) => {
+      await page.goto(url(key) + "?" + search);
+      await start(page, format(100));
+      expect(starts).toEqual([{ courseKey: key }]);
+    });
+  }, 15000);
+
+it.each([
+  ["wpi-class2-wastewater", "OR", "NV", 110, "OR"],
+  ["wpi-class4-wastewater", "OR", "NV", 110, "OR"],
+  ["us-class1-water", "ID", "SD", 100, undefined],
+  ["wpi-class2-water-coll", "AK", "OR", 100, "AK"],
+] as const)("keeps separate drafts and deadlines for %s in Arizona, %s and %s", async (key, second, third, secondCount, forwarded) => {
+  await fixture(input => format(input.studyState === forwarded ? secondCount : 110), async (page, starts) => {
     const instant = Date.now();
     const advanceTo = (minutes: number) => page.clock.setFixedTime(new Date(instant + minutes * 60000));
     const switchTo = (state: string) => page.evaluate(href => history.pushState(null, "", href), url(key, state));
@@ -199,25 +223,26 @@ it.each([2, 4])("keeps Arizona, Oregon and Nevada drafts and their deadlines sep
     const timer = page.locator(".mes-active-header-right");
     await advanceTo(0);
     await page.goto(url(key, "AZ"));
-    await start(page, format(azCount));
+    await start(page, format(110));
     await choose("Alpha").click();
     await advanceTo(2);
-    await switchTo("OR");
-    await start(page, format(110));
+    await switchTo(second);
+    await start(page, format(secondCount));
     await page.getByRole("button", { name: "Next →" }).click();
     await choose("Bravo").click();
     expect(await timer.innerText()).toContain("3:00:00");
     await advanceTo(7);
-    await switchTo("NV");
+    await switchTo(third);
     await start(page, format(110));
     await choose("Charlie").click();
     await advanceTo(12);
-    await switchTo("OR");
+    await switchTo(second);
     await page.getByText("Practice item 2", { exact: true }).waitFor();
     expect(await choose("Bravo").getAttribute("aria-pressed")).toBe("true");
     expect(await timer.innerText()).toContain("2:50:00");
+    expect(await page.locator(".mes-navigator > div > button").count()).toBe(secondCount);
     // Revisit the other two drafts via full navigations as well.
-    await page.goto(url(key, "NV"));
+    await page.goto(url(key, third));
     await page.getByText("Practice item 1", { exact: true }).waitFor();
     expect(await choose("Charlie").getAttribute("aria-pressed")).toBe("true");
     expect(await timer.innerText()).toContain("2:55:00");
@@ -225,8 +250,8 @@ it.each([2, 4])("keeps Arizona, Oregon and Nevada drafts and their deadlines sep
     await page.getByText("Practice item 1", { exact: true }).waitFor();
     expect(await choose("Alpha").getAttribute("aria-pressed")).toBe("true");
     expect(await timer.innerText()).toContain("2:48:00");
-    expect(await page.locator(".mes-navigator > div > button").count()).toBe(azCount);
-    expect(starts.map(s => s.studyState)).toEqual(["AZ", "OR", "NV"]);
+    expect(await page.locator(".mes-navigator > div > button").count()).toBe(110);
+    expect(starts.map(s => s.studyState)).toEqual(["AZ", forwarded, third]);
   });
 }, 20000);
 
@@ -257,6 +282,8 @@ it.each([
 }, 20000);
 
 it.each([
+  ["AZ", "wpi-class3-water", 70, "PASSED", format(110)],
+  ["AZ", "wpi-class2-wastewater", 69, "NOT YET", format(110)],
   ["OR", "wpi-class3-wastewater", 70, "PASSED", format(110)],
   [undefined, "ut-wastewater-collection", 69, "NOT YET", format(110)],
   ["SD", "us-class1-water-dist", 70, "PASSED", format(110)],

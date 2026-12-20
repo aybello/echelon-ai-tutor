@@ -30,8 +30,8 @@ import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { usWastewaterMock } from "@shared/usWastewaterMock";
-import { issuedPracticeThreshold, regionalMockState, usMockFormat } from "@shared/usMockFormat";
-import { readUSStudyContext, readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
+import { issuedPracticeThreshold, mockStudyState, regionalMockState, usMockFormat } from "@shared/usMockFormat";
+import { readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
 import { funnelProvince } from "@shared/funnelNavigation";
 import { getCourseWorkspaceTabs } from "@/lib/courseNavigation";
 import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
@@ -404,7 +404,7 @@ const PROVINCE_OPTIONS_DEFAULT: ProvinceOption[] = [
 
 export default function MockExamShell(config: MockExamConfig) {
   const search = useSearch();
-  const state = readUSStudyContext(search).state?.code;
+  const state = mockStudyState(search);
   const format = usMockFormat(config.productKey, state);
   // A shared WPI route can switch between state forms without a page load.
   // Remount before restoring so an in-flight response cannot cross attempts.
@@ -521,7 +521,7 @@ function MockExamWorkspace({
   const productKey     = selectedStream?.productKey     ?? productKeyProp;
   const productName    = selectedStream?.productName    ?? productNameProp;
   const price          = selectedStream?.price          ?? priceProp;
-  const localPractice = useMemo(() => usWastewaterMock(productKey, readUSStudyContext(search).state?.code), [productKey, search]);
+  const localPractice = useMemo(() => usWastewaterMock(productKey, mockStudyState(search)), [productKey, search]);
   const moduleTargets = localPractice?.targets ?? selectedStream?.moduleTargets ?? moduleTargetsProp;
   const moduleColors   = selectedStream?.moduleColors   ?? moduleColorsProp;
   const stream         = selectedStream?.stream         ?? streamProp;
@@ -1046,6 +1046,7 @@ function MockExamWorkspace({
               </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
               {EXAM_QUESTIONS > scoredQuestions && <p className="mes-scoring-note">
                 <strong>{scoredQuestions} scored questions · {EXAM_QUESTIONS - scoredQuestions} unscored questions</strong>
+                {region === "AZ" && "Arizona exams can include up to 110 questions. This mock uses the full length. "}
                 Answer all {EXAM_QUESTIONS}. The unscored questions are mixed in and identified only in your review.
               </p>}
 

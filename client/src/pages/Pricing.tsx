@@ -703,7 +703,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: ["100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
+    features: [tr("Timed mock with 100 scored questions", "Examen blanc chronométré de 100 questions notées"), tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
   {
     key: "us-texas-class-d-water",
@@ -733,7 +733,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: ["100-question timed mock", tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
+    features: [tr("Timed mock with 100 scored questions", "Examen blanc chronométré de 100 questions notées"), tr("US customary formula sheet", "Feuille de formules en unités usuelles américaines"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards"],
   },
 ];
 

@@ -1,4 +1,4 @@
-// WPI Class 3 Water Distribution Quiz — Unified via useQuizSession hook
+// WPI Class III Water Distribution Practice Quiz — Unified via useQuizSession hook
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
 import AITutor from "@/components/AITutor";
 import QuizGate from "@/components/QuizGate";
@@ -27,8 +27,8 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass3WaterDistQuiz() {
   usePageMeta({
-    title: "WPI Class 3 Water Distribution Practice Questions",
-    description: "Practice Questions for WPI Class 3 Water Distribution operator certification exam. Practise with questions aligned to Canadian provincial standards.",
+    title: "WPI Class III Water Distribution Practice Quiz",
+    description: "Study WPI Class III water distribution by topic. Review answer explanations and take a timed mock exam with 100 scored questions.",
     noindex: true
   });
 
@@ -56,8 +56,8 @@ export default function WpiClass3WaterDistQuiz() {
     <QuizShell
       examType="wpi-class3-water-dist"
       currentPath="/wpi-class3-water-dist"
-      courseLabel="WPI Class 3 · Water Distribution"
-      courseTitle="WPI Class 3 Water Distribution Quiz"
+      courseLabel="WPI Class III · Water Distribution"
+      courseTitle="WPI Class III Water Distribution Practice Quiz"
       courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class III`}
       headerGradient="linear-gradient(135deg, #0369A1 0%, #0E7490 100%)"
       headerIcon="🚰"
@@ -137,10 +137,10 @@ export default function WpiClass3WaterDistQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class3-water-dist"
-          productName="WPI Class 3 Water Distribution Practice Pass"
+          productName="WPI Class III Water Distribution Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

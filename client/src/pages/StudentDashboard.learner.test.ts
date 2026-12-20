@@ -76,6 +76,8 @@ beforeEach(() => {
 describe("learner dashboard scoped practice and history", () => {
   it.each([
     ["OR", "wpi-class1-wastewater"], ["NV", "wpi-class4-water-coll"],
+    ["AZ", "us-class1-water"], ["AZ", "wpi-class3-water-dist"],
+    ["AZ", "wpi-class2-wastewater"], ["AZ", "wpi-class1-water-coll"],
     ["SD", "us-class1-water"], ["SD", "us-class1-water-dist"],
     ["SC", "wpi-class4-water"], ["SC", "wpi-class4-water-dist"], ["SC", "wpi-class4-wastewater"],
   ])(

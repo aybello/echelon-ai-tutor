@@ -9,6 +9,7 @@ import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExam
 import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
 import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
+import { arizonaWaterPool, compactWaterPool } from "./arizonaWaterMock";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
@@ -494,6 +495,8 @@ export const appRouter = router({
         const count = preview ? 30 : spec.scoredCount;
         if (!preview && count < 100 && statePracticeBank(spec.courseKey)) targets = shortenMockTargets(targets, count);
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
+        const arizonaWater = spec.pretestState === "AZ" && !blueprint && /^wpi-class[234]-water(-dist)?$/.test(spec.courseKey);
+        if (arizonaWater) pool = arizonaWaterPool(spec.courseKey, pool, targets, spec.count);
         const wastewaterProfile = preview ? null : ontarioWastewaterMockProfile(spec.bankKey);
         const attribution = preview ? undefined : await resolveAttemptAttribution(identity, spec.courseKey);
         const drawForm = () => {
@@ -557,6 +560,7 @@ export const appRouter = router({
           form = drawForm();
         } catch (error) {
           if (!spec.pretestState || !(error instanceof MockReviewTooLargeError)) throw error;
+          if (arizonaWater) pool = compactWaterPool(pool, targets, spec.count);
           form = drawForm();
         }
         const { issued, selected, generalPractice } = form;

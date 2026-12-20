@@ -8,6 +8,10 @@ Reviewed 19 December 2026. Arizona has two distinct ADEQ credentials. Wastewater
 
 [GateWay’s eligibility instructions](https://sites.google.com/gatewaycc.edu/adeq-water-operator-cert/home/qualify-for-the-exam) start at Grade 1 with a diploma or equivalent. The normal wait is 365 days from the effective date of certification. Obtain ADEQ approval before testing early or skipping a grade. [R18-5-112](https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R18-5-112) also requires qualifying experience for higher grades and specifies education alternatives. [R18-5-106](https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R18-5-106) requires valid photo ID and a 70% passing score. After passing, submit the Individual Mastery Report, application, evidence and fee to ADEQ for [certification](https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R18-5-105). Rule links use Cornell’s reproduction of the Arizona Administrative Code.
 
+## Full practice exams
+
+The [Arizona full-length simulation](US-MOCK-FORMATS.md#arizona-full-length-practice) uses GateWay’s upper limit of 110 questions in 180 minutes. Treatment I–III and Collection I–IV now include ten unscored questions. Treatment IV already included them. All eight mocks mix these questions into the attempt and identify them only during review. The 70% practice target uses the 100 scored questions. Keep “up to 110” in guidance about the actual exam.
+
 ## Exam weights
 
 All eight [2025 WPI outlines](https://gowpi.org/services/2025-need-to-know-criteria/) were checked against page 4. Counts below are per 100 scored questions. Calculations are included in the topic totals. [Echelon’s study objectives](../../shared/usWastewaterOutline.ts) are original exercises.

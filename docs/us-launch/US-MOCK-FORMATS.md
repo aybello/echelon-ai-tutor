@@ -1,6 +1,6 @@
 # US full mock release checks
 
-The first 13 changes in the exam backlog cover **eight dedicated courses and five regional selections**. The [course registry](../../shared/courseRegistry.ts) defines the paths. Use the [format rules](../../shared/usMockFormat.ts) and [signed sessions](../../server/mockExamSession.ts) to check new full attempts. Counts and targets below describe Echelon practice. The issuer notes identify the confirmed exam rules.
+The first 13 changes in the exam backlog cover **eight dedicated courses and five regional selections**. The [Arizona review](#arizona-full-length-practice) adds 15 changes and checks one existing 110-question mock. The [course registry](../../shared/courseRegistry.ts) defines the paths. Use the [format rules](../../shared/usMockFormat.ts) and [signed sessions](../../server/mockExamSession.ts) to check new full attempts. Counts and targets below describe Echelon practice. The issuer notes identify the confirmed exam rules.
 
 ## Dedicated courses
 
@@ -36,8 +36,22 @@ Use the full query shown. These exceptions depend on both the course and the sel
 - **South Dakota.** [DANR, sections 6 and 19](https://danr.sd.gov/OfficeOfWater/OperatorCert/PDF/OpCert%20Summary.pdf) describes 100 scored questions, ten unidentified experimental questions and a 70% pass mark. The three-hour session may cover several exams. Small Water Treatment System and Stabilization Pond have 50 questions each. This change covers standard Class I drinking water only.
 - **South Carolina.** The [Board](https://llr.sc.gov/env/examinfo.aspx) and its [exam guide](https://llr.sc.gov/env/PDF_Files/2018_AllAboutExams.pdf) agree on four hours for these Class A exams. Only the timer changes. Treatment IV retains ten unscored questions. Voluntary WEASC collection remains separate. Confirm Class B timing and grade mapping before extending the rule.
 
+## Arizona full-length practice
+
+[GateWay Community College](https://sites.google.com/gatewaycc.edu/adeq-water-operator-cert/home/about-the-exam), an ADEQ exam proctor, lists **up to 110 questions** in three hours for all four streams and grades. Only 100 count toward the exam score. Echelon uses the maximum length for pacing practice. Each full mock has 110 questions in 180 minutes, with ten unscored questions mixed in and identified only in review. The 70% practice target uses the 100 scored questions.
+
+Append `?country=US&state=AZ` to every path below. The eight drinking water selections and seven [wastewater selections](ARIZONA-WASTEWATER.md) gain ten questions each. Wastewater treatment IV already uses 110.
+
+| Stream | Grade I | Grade II | Grade III | Grade IV |
+| --- | --- | --- | --- | --- |
+| Water treatment | `/us-class1-water-mock` | `/wpi-class2-water-mock` | `/wpi-class3-water-mock` | `/wpi-class4-water-mock` |
+| Water distribution | `/us-class1-water-dist-mock` | `/wpi-class2-water-dist-mock` | `/wpi-class3-water-dist-mock` | `/wpi-class4-water-dist-mock` |
+| Wastewater treatment | `/wpi-class1-wastewater-mock` | `/wpi-class2-wastewater-mock` | `/wpi-class3-wastewater-mock` | `/wpi-class4-wastewater-mock` |
+| Wastewater collection | `/wpi-class1-water-coll-mock` | `/wpi-class2-water-coll-mock` | `/wpi-class3-water-coll-mock` | `/wpi-class4-water-coll-mock` |
+
 ## Verify the release candidate
 
 1. Open each route with an entitled test learner. Check the start screen, distinct questions, timer, resume and final score against the tables. Confirm the state survives sign-in. Open the same shared courses without the regional selection to check the original format.
-2. On each 110-question form, confirm the ten unscored questions are mixed in, identified only in review and excluded from the denominator. A score of 70/100 meets the target even if all ten unscored answers are wrong.
-3. For Wisconsin waterworks, verify 59/80 and 29/40 fall short while 60/80 and 30/40 meet the target. Previously issued 100-question waterworks attempts retain 70%. Verify a resumed attempt keeps its original deadline and scoring even after the URL changes.
+2. Compare the shared Class IV mocks in Arizona and South Carolina. Confirm 180 minutes for Arizona and 240 for South Carolina’s three state Class A selections. Check that switching states keeps each attempt separate.
+3. On each 110-question form, confirm the ten unscored questions are mixed in, identified only in review and excluded from the denominator. A score of 70/100 meets the target even if all ten unscored answers are wrong.
+4. For Wisconsin waterworks, verify 59/80 and 29/40 fall short while 60/80 and 30/40 meet the target. Previously issued 100-question waterworks attempts retain 70%. Verify a resumed attempt keeps its original deadline and scoring even after the URL changes.
