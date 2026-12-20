@@ -1,4 +1,6 @@
 import "./MockExamShell.css";
+import { municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
+import MunicipalMockPicker from "./MunicipalMockPicker";
 import "./MockExamScoring.css";
 // MockExamShell — unified mock exam UI shared by all Ontario and WPI exam pages.
 // Full feature parity: ScoreHistory, usePageMeta, stats grid, weakest-first module sort,
@@ -407,12 +409,20 @@ export default function MockExamShell(config: MockExamConfig) {
   const search = useSearch();
   const state = mockStudyState(search);
   const now = new Date();
-  const format = usMockFormat(config.productKey, state, now);
+  const municipalGrade = municipalSelection(config.productKey, new URLSearchParams(search));
+  if (municipalGrade === "invalid") {
+    return <main className="mx-auto max-w-xl p-6">
+      <h1 className="text-xl font-bold">Check your wastewater exam selection</h1>
+      <p className="my-4">This link has a conflicting state or grade. Your saved exams are still available.</p>
+      <Link className="underline" href={config.currentPath}>Choose a grade</Link>
+    </main>;
+  }
+  const format = usMockFormat(config.productKey, state, now, municipalGrade);
   // A shared WPI route can switch between state forms without a page load.
   // Remount before restoring so an in-flight response cannot cross attempts.
   const region = regionalMockState(config.productKey, state, now);
   const grade = region === "MO" ? missouriMockGrade(config.productKey, search, now) : undefined;
-  return <MockExamWorkspace key={config.productKey + ":" + (region ?? "")} {...config}
+  return <MockExamWorkspace key={config.productKey + ":" + (region ?? municipalGrade ?? "")} {...config} municipalGrade={municipalGrade}
     title={grade ? `Missouri ${grade} Mock Exam` : config.title}
     moduleTargets={grade ? missouriWaterTargets(config.productKey) ?? config.moduleTargets : config.moduleTargets}
     examQuestions={format?.count ?? config.examQuestions}
@@ -432,6 +442,7 @@ function MockExamWorkspace({
   examQuestions: EXAM_QUESTIONS,
   scoredQuestions,
   region,
+  municipalGrade,
   examDuration: EXAM_DURATION,
   passThreshold,
   moduleTargets: moduleTargetsProp,
@@ -457,7 +468,7 @@ function MockExamWorkspace({
   scoreExamType: scoreExamTypeProp,
   streamOptions,
   renderQuestionSupplement,
-}: MockExamConfig & { scoredQuestions: number; region?: ReturnType<typeof regionalMockState> }) {
+}: MockExamConfig & { scoredQuestions: number; region?: ReturnType<typeof regionalMockState>; municipalGrade?: MunicipalGrade }) {
   const search = useSearch();
   // The study screens follow the course's own language: a Quebec course is in
   // French because its qualification exam is. Never the browser locale, so an
@@ -546,9 +557,14 @@ function MockExamWorkspace({
   const startMock = trpc.exam.startMock.useMutation();
   const startingRef = useMemo(() => ({ current: false }), [qc.proof]);
   const finalTimeRef = useRef(EXAM_DURATION);
+  const municipal = municipalMock(productKeyProp);
+  const gradeChoice = (mode: "intro" | "active" | "results") => municipal &&
+    <MunicipalMockPicker mode={mode} profile={municipal} grade={municipalGrade} path={currentPath}
+      disabled={startMock.isPending || (mode === "results" && saveStatus === "saving")} />;
+  const recoveryForm = region ?? municipalGrade;
   const recoveryKey = isQuebec
     ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${qc.proof.owner}` : null
-    : `echelon.mock.v1:${productKeyProp}:${region ? region + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
+    : `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
   const recoveryLoaded = useRef<string | null>(null);
 
   const activityActorKey = isQuebec ? qc.proof?.owner ?? ""
@@ -645,9 +661,14 @@ function MockExamWorkspace({
     try {
       const issued = await startMock.mutateAsync({
         courseKey: productKey, accessToken: storedAccessTokenForAccess,
+        ...(municipalGrade && { municipalGrade }),
         ...(region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
       });
       if (currentActorRef.current !== activityActorKey) return;
+      if (municipalGrade && (issued.municipalGrade !== municipalGrade || issued.questions.length !== EXAM_QUESTIONS
+          || issued.duration !== EXAM_DURATION || issued.preview)) {
+        throw new Error("This exam did not match your selected grade. Refresh the page and try again.");
+      }
       if (issued.uses2025Blueprint) {
         toast.info("This Class IV mock uses the 2025 WPI mix. Your state’s linked study guide uses an earlier outline.", { duration: 10000 });
       } else if (issued.generalPractice) {
@@ -687,7 +708,7 @@ function MockExamWorkspace({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; }
-  }, [productKey, region, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [productKey, region, municipalGrade, EXAM_QUESTIONS, EXAM_DURATION, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   const handleSubmit = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -745,6 +766,7 @@ function MockExamWorkspace({
       const raw = sessionStorage.getItem(recoveryKey);
       if (!raw) return;
       const saved = JSON.parse(raw);
+      if (municipalMock(productKeyProp) && (saved.municipalGrade !== municipalGrade || saved.questions?.length !== EXAM_QUESTIONS)) return;
       if (![1, 2].includes(saved.version) || Date.now() - saved.updatedAt > 86400000
         || !Array.isArray(saved.questions) || !saved.questions.length || saved.questions.length > 200
         || !Array.isArray(saved.answers) || saved.answers.length !== saved.questions.length
@@ -793,7 +815,7 @@ function MockExamWorkspace({
       setSaveStatus(legacy ? "guest" : "idle");
       toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
     } catch { /* Storage may be unavailable or an old draft invalid. */ }
-  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, isQuebec, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, startMock.reset, submitMock.reset]);
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, isQuebec, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, startMock.reset, submitMock.reset]);
 
   useEffect(() => {
     if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
@@ -803,13 +825,13 @@ function MockExamWorkspace({
       sessionStorage.setItem(recoveryKey, JSON.stringify({
         version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
         activityTracking, trackingActorKey, trackingBankKey, activityCompleted,
-        examState, timeLeft: finalTimeRef.current, deadline: deadlineRef.current, streamKey: selectedStream?.productKey,
+        examState, municipalGrade, timeLeft: finalTimeRef.current, deadline: deadlineRef.current, streamKey: selectedStream?.productKey,
         saved: saveStatus === "saved",
       }));
     } catch { /* Saving to the server remains available if local storage is full. */ }
   // The deadline is fixed. Timer ticks require no storage writes; answers,
   // navigation, flags and save status are persisted immediately for refresh.
-  }, [recoveryKey, identityRecoveryKey, currentActorRef, isQuebec, sessionId, sessionToken, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
+  }, [recoveryKey, identityRecoveryKey, currentActorRef, isQuebec, municipalGrade, sessionId, sessionToken, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
 
   useEffect(() => {
     if (!activityRestored || !activityTracking || trackingActorKey !== activityActorKey || authLoading) return;
@@ -1042,7 +1064,7 @@ function MockExamWorkspace({
                 {badge}
               </div>
               <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
-              {region === "MO" ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
+              {municipal ? gradeChoice("intro") : region === "MO" ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
                 The topic counts follow the WPI outline for your Missouri grade.
                 Use the three-hour timer and 70% target for practice. Check your exam instructions for official requirements.
               </p> : localPractice ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
@@ -1096,7 +1118,7 @@ function MockExamWorkspace({
                   { icon: "📝", label: t("mock.intro.statQuestions"),  value: t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
                   { icon: "🎯", label: t("mock.intro.statPassMark"),  value: `${Math.round(passThreshold * 100)}% (${Math.round(passThreshold * scoredQuestions)}/${scoredQuestions})` },
-                  locale === "en" && !moduleCount && !Object.keys(moduleTargets).length
+                  locale === "en" && (municipal || (!moduleCount && !Object.keys(moduleTargets).length))
                     ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
                     : { icon: "📊", label: t("mock.intro.statModules"), value: t("mock.intro.statModulesValue", { count: localPractice ? Object.keys(moduleTargets).length : moduleCount ?? Object.keys(moduleTargets).length }) },
                 ].map(({ icon, label, value }) => (
@@ -1209,6 +1231,7 @@ function MockExamWorkspace({
             </div>
           </div>
 
+          {gradeChoice("results")}
           {/* What next: shown once the result is saved, so a mock exam just finished is counted */}
           {saveStatus === "saved" && resolveCourseKey(productKey)?.courseKey && (
             <NextStepCard courseKey={resolveCourseKey(productKey)!.courseKey} className="mb-5" />
@@ -1426,6 +1449,7 @@ function MockExamWorkspace({
         </div>
       </div>
 
+      {gradeChoice("active")}
       {activitySaveError && <p role="status" style={{ maxWidth: 1100, margin: "12px auto", padding: "0 20px", color: "#92400E", fontSize: 12 }}>
         {t("mock.activity.activeError")} <button onClick={() => void retryActivity()}>{t("mock.activity.retry")}</button>
       </p>}

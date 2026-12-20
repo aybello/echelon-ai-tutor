@@ -1,4 +1,5 @@
 import type { SQL } from "drizzle-orm";
+import { readFileSync } from "node:fs";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -125,6 +126,13 @@ function fixture(courseKey: string, targets?: number[], blueprintVersion = 1, la
       cognitiveLevel: i < 16 ? "recall" : "application", isCalc: i >= 16 && i < 26 ? "yes" : "no",
     };
   }));
+  // Short municipal forms require real, reviewed item identities, not just
+  // a module name. Model the DB's serialized options from the local release.
+  if (courseKey === "fl-wastewater-treatment" || courseKey === "in-wastewater-treatment") {
+    const source: Array<Omit<(typeof rows)[number], "options"> & { options: string[] }> = JSON.parse(
+      readFileSync(`content/us-banks/${courseKey}/questions/bank-250.json`, "utf8"));
+    rows.splice(0, rows.length, ...source.map(row => ({ ...row, bankKey, options: JSON.stringify(row.options) })));
+  }
   const meta = {
     bankKey, modules: JSON.stringify(modules), blueprintVersion,
     moduleTargets: targets ? JSON.stringify(Object.fromEntries(modules.map((m, i) => [m, targets[i]]))) : null,
@@ -168,6 +176,57 @@ function checkScoredBlueprint(bankKey: string, version: number, draw: ReturnType
 }
 
 describe("regional water and wastewater mock issuance and submission", () => {
+  it.each([
+    ["fl-wastewater-treatment", "D", 7200],
+    ["in-wastewater-treatment", "I-SP", 10800],
+  ] as const)("binds %s %s to 50 questions, its own deadline and a 35/50 pass", async (courseKey, municipalGrade, duration) => {
+    const { exam, results, attempts, rows } = fixture(courseKey);
+    const owner = mockOwner({ userId: null, studentEmail });
+    const regular = await exam.startMock({ courseKey });
+    expect(regular.duration).toBe(10800);
+    expect(regular.questions).toHaveLength(100);
+    const answersById = new Map(rows.map(row => [row.questionNum, row.correctIndex]));
+    for (const score of [34, 35]) {
+      const active = await exam.startMock({ courseKey, municipalGrade });
+      expect(active.municipalGrade).toBe(municipalGrade);
+      expect(active.duration).toBe(duration);
+      expect(active.questions).toHaveLength(50);
+      expect(active.questions.some(q => "correctIndex" in q || "explanation" in q)).toBe(false);
+      const manifest = verifyMockSession(active.token, owner);
+      expect(manifest.municipalGrade).toBe(municipalGrade);
+      expect(active.deadline - manifest.startedAt).toBe(duration * 1000);
+      expect(new Set(scoredMockQuestionNums(manifest)).size).toBe(50);
+      const answers = active.questions.map(({ id }, i) => ({
+        questionNum: id, selectedIndex: i < score ? answersById.get(id)! : null,
+      }));
+      const submission = { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey, examType: active.examType, answers };
+      await expect(exam.submitMock({ ...submission, answers: answers.slice(1) })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      const result = await exam.submitMock(submission);
+      expect(result).toMatchObject({ score, total: 50, pct: score * 2, passed: score === 35, persisted: true, unavailableCount: 0 });
+      expect(result.review.every(q => q.scored && q.correctIndex === answersById.get(q.questionNum))).toBe(true);
+      expect(verifyMockReviewContext(active.token, result.reviewToken!, owner).municipalGrade).toBe(municipalGrade);
+      expect((await exam.submitMock(submission)).score).toBe(score);
+    }
+    expect(results.map(r => r.total)).toEqual([50, 50]);
+    expect(attempts).toHaveLength(100);
+    expect(scoredMockQuestionNums(verifyMockSession(regular.token, owner))).toHaveLength(100);
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+    await expect(exam.startMock({ courseKey, municipalGrade })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("rejects foreign grades, conflicting state hints and incomplete municipal pools", async () => {
+    const courseKey = "fl-wastewater-treatment";
+    const { exam, rows } = fixture(courseKey);
+    for (const request of [
+      { courseKey, municipalGrade: "I-SP" },
+      { courseKey, municipalGrade: "D", studyState: "AZ" },
+      { courseKey: "fl-water-distribution-l3", municipalGrade: "D" },
+      { courseKey: "in-wastewater-treatment", municipalGrade: "D" },
+    ] as const) await expect(exam.startMock(request)).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    rows.splice(30);
+    await expect(exam.startMock({ courseKey, municipalGrade: "D" })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+  });
+
   const cases = editions.flatMap(([state, courseKey, quotas]) =>
     [69, 70].map(score => ({ state, courseKey, quotas, score })));
   it.each(cases)("scores $state $courseKey at $score/100 with 10 hidden pretests", async ({ state, courseKey, quotas, score }) => {
