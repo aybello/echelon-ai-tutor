@@ -1,4 +1,4 @@
-import { createHash, randomInt, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomInt, randomUUID } from 'node:crypto';
 import { TRPCError } from '@trpc/server';
 import { errors, jwtVerify, SignJWT, type JWTPayload } from 'jose';
 import { z } from 'zod';
@@ -13,18 +13,22 @@ type GradedPrompt = SuitePrompt & { key: number; explanation: string; steps: rea
 // The caller supplies an allowlisted prompt serializer, never the grading row.
 export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>({
   version: VERSION, areas: AREAS, questions: MOCK, poolSize, seconds: DURATION, passPercent: PASS_PERCENT,
-  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0, portablePractice, selectFromShuffled,
+  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0, portablePractice, selectFromShuffled, unscored = 0,
 }: {
   version: string; areas: readonly string[]; questions: number; poolSize: number; seconds: number;
   passPercent: number; issuer: string; type: string; guaranteed?: number;
   data: () => { mock: readonly R[] }; prompt: (row: R) => P;
-  /** Optional server-side outline sampler. The signed order always indexes the original pool. */
+  /** Included in questions. Only an outline sampler can add unscored items. */
+  unscored?: number;
+  /** Select the scored items. The signed order always indexes the original pool. */
   selectFromShuffled?: (order: readonly number[]) => number[];
   /** Only for unlimited-retake practice with no official result. A signed attempt can
    * survive a process change, but there is no cross-instance submission lock. */
   portablePractice?: (verifiedOwner: string) => boolean;
 }) {
-  if (guaranteed > MOCK || MOCK > poolSize) throw new Error('Inconsistent mock settings');
+  const scored = MOCK - unscored;
+  if (!Number.isInteger(unscored) || unscored < 0 || scored <= 0 || guaranteed > scored || MOCK > poolSize ||
+      (unscored && !selectFromShuffled)) throw new Error('Inconsistent mock settings');
   const answerList = z.array(z.number().int().nonnegative().nullable()).length(MOCK);
   type Picks = z.infer<typeof answerList>;
 
@@ -105,26 +109,52 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     const { mock } = data();
     return { status: 'active' as const, ticket, issuedAt: c.iat * 1000, deadline: c.deadline * 1000, serverNow: Date.now(), items: c.order.map(i => prompt(mock[i]!)) };
   }
-  async function startMock(owner: string, source?: string) {
-    data();
-    const iat = now();
-    const order = Array.from({ length: poolSize }, (_, i) => i);
+  // Attempt JWTs are readable. Never put the mask or a scored-first ordering
+  // in them. Recreate the same private ranking on every worker and on review.
+  function pretestPositions(jti: string) {
+    if (!unscored) return new Set<number>();
+    const key = signingKey();
+    const positions = Array.from({ length: MOCK }, (_, index) => ({
+      index,
+      rank: createHmac('sha256', key)
+        .update(JSON.stringify(['echelon:mock:pretest:v1', ISSUER, VERSION, jti, index])).digest(),
+    }));
+    positions.sort((a, b) => a.rank.compare(b.rank));
+    return new Set(positions.slice(0, unscored).map(p => p.index));
+  }
+  function shuffle(order: number[]) {
     for (let i = order.length - 1; i > 0; i--) {
       const j = randomInt(i + 1);
       [order[i], order[j]] = [order[j]!, order[i]!];
     }
+    return order;
+  }
+  function sample(order: number[], jti: string) {
     // Select from a larger pool after shuffling, keeping any guaranteed
     // prefix (the local chapter) represented on each attempt.
     if (selectFromShuffled) {
-      const selected = orderSchema.parse(selectFromShuffled(order));
-      order.splice(0, order.length, ...selected);
+      const selected = selectFromShuffled(order);
+      if (!unscored) return orderSchema.parse(selected);
+      const chosen = new Set(selected);
+      if (selected.length !== scored || chosen.size !== scored) throw new Error('Incomplete scored outline');
+      const remaining = shuffle(order.filter(i => !chosen.has(i)));
+      const positions = pretestPositions(jti);
+      let next = 0;
+      return orderSchema.parse(Array.from({ length: MOCK }, (_, n) =>
+        positions.has(n) ? remaining.pop() : selected[next++]));
     } else if (poolSize > MOCK) {
       let omit = poolSize - MOCK;
       for (let i = order.length - 1; i >= 0 && omit > 0; i--) {
         if (order[i]! >= guaranteed) { order.splice(i, 1); omit--; }
       }
     }
-    const c = { sub: owner, iat, deadline: iat + DURATION, jti: randomUUID(), order };
+    return order;
+  }
+  async function startMock(owner: string, source?: string) {
+    data();
+    const iat = now(), jti = randomUUID();
+    const order = sample(shuffle(Array.from({ length: poolSize }, (_, i) => i)), jti);
+    const c = { sub: owner, iat, deadline: iat + DURATION, jti, order };
     const ticket = await sign('attempt', c);
     // Paid practice drafts require no worker affinity. Allocate a bounded
     // local lock only at submission so abandoned drafts cannot fill the map.
@@ -145,20 +175,25 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
       if (a !== null && (typeof a !== 'number' || !Number.isInteger(a) || a < 0 || a >= mock[order[i]!]!.options.length)) throw invalidChoice();
     }
   }
-  function report(ticket: string, order: number[], answers: Picks) {
+  function report(ticket: string, { order, jti }: Fields, answers: Picks) {
     const { mock } = data();
+    const pretest = pretestPositions(jti);
     const breakdown = AREAS.map(a => ({ area: a, correct: 0, total: 0 }));
     let correct = 0, unanswered = 0;
     const items = order.map((i, n) => {
       const q = mock[i]!;
       const selected = answers[n] ?? null;
-      const part = breakdown.find(p => p.area === q.area)!;
-      part.total++;
-      if (selected === q.key) { correct++; part.correct++; }
-      if (selected === null) unanswered++;
-      return { ...prompt(q), selected, key: q.key, explanation: q.explanation, steps: [...q.steps] };
+      const trial = pretest.has(n);
+      if (!trial) {
+        const part = breakdown.find(p => p.area === q.area)!;
+        part.total++;
+        if (selected === q.key) { correct++; part.correct++; }
+        if (selected === null) unanswered++;
+      }
+      return { ...prompt(q), selected, key: q.key, explanation: q.explanation, steps: [...q.steps],
+        ...(trial ? { unscored: true as const } : {}) };
     });
-    return { status: 'submitted' as const, ticket, items, correct, total: MOCK, unanswered, passed: correct / MOCK >= PASS_PERCENT / 100, breakdown };
+    return { status: 'submitted' as const, ticket, items, correct, total: scored, unanswered, passed: correct / scored >= PASS_PERCENT / 100, breakdown };
   }
   async function finishMock(owner: string, ticket: string, answers: Picks) {
     const c = await verify('attempt', owner, ticket);
@@ -173,7 +208,7 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     if (entry.lock && entry.lock.digest !== digest) throw new TRPCError({ code: 'CONFLICT', message: 'Submission already finalized with other selections.' });
     entry.lock ??= { digest, accepted };
     const receipt = await sign('receipt', c, { answers, accepted: entry.lock.accepted });
-    return report(receipt, c.order, answers);
+    return report(receipt, c, answers);
   }
   async function readReview(owner: string, ticket: string) {
     // Separate audience: only an immutable receipt created by an in-time finish
@@ -181,7 +216,7 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     const c = await verify('receipt', owner, ticket);
     if (!c.answers || c.accepted === undefined || c.accepted < c.iat || c.accepted >= c.deadline || c.accepted > now() || now() >= c.exp) throw invalidTicket();
     checkPicks(c.order, c.answers);
-    return report(ticket, c.order, c.answers);
+    return report(ticket, c, c.answers);
   }
   return { answerList, startMock, resumeMock, finishMock, readReview };
 }

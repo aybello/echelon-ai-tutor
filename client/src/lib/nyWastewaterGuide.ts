@@ -17,6 +17,12 @@ export type Practice = {
   solution: string;
 };
 
+// The state program gives the total sitting length. The WPI outlines below
+// describe the 100 scored questions, independent of additional trial items.
+const examFormat = {
+  [treatment]: "https://nywea.org/wp-content/uploads/2025/03/CertificationManual_Update_12.17.2024-revised-forms-and-website-links-3.12.2025.pdf#page=9",
+  [collection]: "https://nywea.org/operator-certification/voluntary-collections/",
+};
 const pdf = "https://www.gowpi.org/wp-content/uploads/";
 const groups = [
   {
@@ -116,6 +122,7 @@ export function nyGradeGroups(stream: NYWastewaterStream) {
     label: group.label,
     grades: group.examples.map((practice, i) => ({
       outline: group.outline(i),
+      examFormat: examFormat[stream],
       ...nyExamProfile(stream, String(i + 1) + group.suffix)!,
       practice,
     })),

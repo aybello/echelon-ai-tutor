@@ -4,7 +4,9 @@ import { CourseHeading, CourseTabs, type CourseStat } from '@/components/Machini
 import { CourseSuiteTutorProvider, type SuiteTutorSend } from './CourseSuiteTutor';
 import { FlashcardDeck, MatchGame, StudyNotes, type FlashcardProgress, type MatchProgress } from './StudyTools';
 
-export type AssessmentProps<A, P> = { authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true; notice?: ReactNode };
+/** Grade-specific presentation after the base course metadata has been verified. */
+export type MockFormat = { questions: number; unscored: number };
+export type AssessmentProps<A, P> = { mockFormat?: MockFormat; authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true; notice?: ReactNode };
 /** Bind an existing assessment engine once, keeping its own attempt/progress contract. */
 export interface AssessmentDriver<A, P> {
   family: CourseSuiteDefinition['family'];
@@ -41,7 +43,8 @@ export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
   return { course, owner: adapter.owner, authority: adapter.assessment, tutor: adapter.tutor, study, driver };
 }
 
-export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, renderVisual, persistProgress }: {
+export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, renderVisual, persistProgress, mockFormat }: {
+  mockFormat?: MockFormat;
   persistProgress?: boolean;
   binding: BoundCourseSuite<A, P>; session: P; page: SuitePage; onPage: (page: SuitePage) => void; answered: number;
   flashcards?: FlashcardProgress; game?: MatchProgress; onFlashcards: (s: FlashcardProgress) => void; onGame: (s: MatchProgress) => void; notice?: ReactNode; toolPrefix?: string;
@@ -51,6 +54,9 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
 }) {
   const { course, study, driver: { Practice, Mock } } = binding;
   const { exam } = course;
+  const mockIntro = mockFormat
+    ? `The selected grade has ${mockFormat.questions} questions in its timed mock (${durationLabel(exam.durationMinutes)}).`
+    : `The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} questions.`;
   const tabs = courseSuiteTabs(course.locale);
   const selected = tabs.find(t => t.id === page);
   if (!selected) throw new Error('Course suite: unregistered study page');
@@ -63,12 +69,12 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   // the selected element mounts; switching tabs cannot start or resume a mock.
   const views: Record<SuitePage, { stats: CourseStat[]; view: ReactNode }> = {
     practice: { stats: [done, sections], view: <Practice {...assessment} notice={notice} /> },
-    mock: { stats: [{ value: exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }], view: <Mock {...assessment} /> },
+    mock: { stats: [{ value: mockFormat?.questions ?? exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }], view: <Mock {...assessment} mockFormat={mockFormat} /> },
     flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck persistProgress={persistProgress} deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
     games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
     home: { stats: [sections, done], view: <StudyNotes lessons={study.lessons} total={study.practice.length} answered={answered} testId={`${toolPrefix}-notes`}
       practiceCounts={practiceCounts} onPracticeSection={onPracticeSection} renderVisual={renderVisual}
-      intro={`${study.lessons.length} sections. Open one to study its key facts, formulas and a worked example, then practise its questions. The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} questions.`} /> },
+      intro={`${study.lessons.length} sections. Open one to study its key facts, formulas and a worked example, then practise its questions. ${mockIntro}`} /> },
   };
   const { stats, view } = views[selected.id];
   return <CourseSuiteTutorProvider key={JSON.stringify([course.key, course.version, binding.owner])} binding={binding}>

@@ -112,11 +112,12 @@ function Study({ api, scope, book, deny, learner, profile }: Verified & {
 
 // A grade owns only its tab-local timed draft and receipt. Switching grades
 // cannot overwrite a general mock or reset shared study progress.
-function GradeDraft({ slot, book, deny, children }: {
+function GradeDraft({ slot, book, deny, questions, children }: {
+  questions: number;
   slot: string; book: Book; deny: () => void;
   children: (session: SignedSession, warning: string) => ReactNode;
 }) {
-  const { session, warning } = useSignedSession(slot, book, book.suite.exam.questions, deny, { mode: "review" });
+  const { session, warning } = useSignedSession(slot, book, questions, deny, { mode: "review" });
   return children(session, warning);
 }
 
@@ -166,7 +167,7 @@ function Workspace({ binding, book, deny, learner, profile }: {
     changePage("practice");
   } : undefined;
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
-    <CourseSuiteHost binding={binding} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
+    <CourseSuiteHost binding={binding} mockFormat={profile} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
       renderVisual={area => area === "1"
         ? <aside className="ww-benchmark" aria-label="Local guidance">
             <strong>Independent exam guidance and field practice</strong>
@@ -209,8 +210,8 @@ function Workspace({ binding, book, deny, learner, profile }: {
             </select>
           </label> : null}
           {page === "mock" && profile && <>
-            <p><strong>Grade {profile.grade} · {profile.math} calculations in 100 questions</strong></p>
-            <p>These original questions follow the topic counts in the WPI study outline linked by NYWEA.
+            <p><strong>Grade {profile.grade} · {profile.math} calculations in 100 {profile.unscored ? "scored " : ""}questions</strong></p>
+            <p>The scored questions follow the topic counts in the WPI study outline linked by NYWEA.
               {path.stream === "collection" ? " Collection certification is voluntary." : " Keep the A suffix for activated sludge."}
               {" "}Your actual exam may differ. Three hours and 70% are practice settings.</p>
             <details><summary>See topic counts</summary>
@@ -226,7 +227,7 @@ function Workspace({ binding, book, deny, learner, profile }: {
         </p>}
         {(page === "home" || (page === "mock" && !profile)) && <div className="ww-benchmark">
           <strong>Independent operator preparation</strong>
-          <p>Technical chapters are shared across states. The local chapter covers credential scope. Echelon’s 100 questions, three hours and 70% target are study settings. Check the issuer’s rules for your exam.</p>
+          <p>Technical chapters are shared across states. The local chapter covers credential scope. Echelon’s general mock has 100 questions, a three-hour timer and a 70% target. Check the issuer’s rules for your exam.</p>
           {learner && <p>Practice, cards and game progress stay in this browser until you sign out or clear site data. Keep this tab open for your timed mock and its review.</p>}
           {page === "home" && <details><summary>Chapter references</summary>
             {book.references.map(r => <section key={r.area}>
@@ -238,7 +239,7 @@ function Workspace({ binding, book, deny, learner, profile }: {
     />;
   const gradeSlot = profile && page === "mock" ? [slot, nyMockVersion, profile.grade].join(":") : undefined;
   return <CourseFrame><section className="practice-screen-main">
-    {gradeSlot ? <GradeDraft key={gradeSlot} slot={gradeSlot} book={book} deny={deny}>{renderTools}</GradeDraft> : renderTools(session)}
+    {gradeSlot && profile ? <GradeDraft questions={profile.questions} key={gradeSlot} slot={gradeSlot} book={book} deny={deny}>{renderTools}</GradeDraft> : renderTools(session)}
   </section></CourseFrame>;
 }
 

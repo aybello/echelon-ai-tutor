@@ -38,6 +38,7 @@ beforeAll(async () => {
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: `
         const empty = {useQuery: () => ({data: null})};
         const products = ["ny-water-treatment", "ny-water-distribution"].map(key => ({ key, questionCount: 250 }));
+        if (window.listWastewater) products.push({ key: 'us-ww-treatment', questionCount: 370 }, { key: 'us-ww-collection', questionCount: 354 });
         export const useAuth = () => ({user: null, isAuthenticated: false});
         export const usePageMeta = () => {};
         const utils = { client: { nyGrade: {} } };
@@ -60,8 +61,9 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function offlinePage(stream: string, grade: string) {
+async function offlinePage(stream: string, grade: string, listWastewater = false) {
   const page = await browser.newPage({ viewport: { width: 360, height: 820 }, reducedMotion: "reduce" });
+  if (listWastewater) await page.addInitScript(() => Object.assign(window, { listWastewater: true }));
   page.on("pageerror", e => console.error(e.message));
   page.setDefaultTimeout(5000);
   await page.route("**/*", request => request.request().resourceType() === "document"
@@ -80,6 +82,20 @@ const programs = [
   { stream: "wastewater-treatment", guides: [...nonactivated, ...activated], count: 8 },
   { stream: "wastewater-collection", guides: collection, count: 4 },
 ];
+
+it.each([
+  ["treatment", "3A", 110], ["treatment", "4A", 100], ["collection", "4", 110],
+] as const)("shows mobile grade and purchase details for the listed %s Grade %s mock", async (stream, grade, total) => {
+  const page = await offlinePage("wastewater-" + stream, grade, true);
+  try {
+    const offer = page.locator(".ny-pass-link");
+    expect(await offer.innerText()).toContain(`Grade ${grade} mock exam with ${total} Echelon questions`);
+    expect(await offer.innerText()).toContain(total === 110 ? "10 unscored questions at random" : "All 100 questions count toward your score");
+    expect(await offer.getByRole("link", { name: `Open Grade ${grade} mock` }).getAttribute("href")).toContain(`tab=mock&grade=${grade}`);
+    expect(await page.locator("[data-us-purchase]").innerText()).toContain("Three-hour grade mocks scored out of 100");
+    await checkWidth(page);
+  } finally { await page.close(); }
+});
 
 it.each(programs)("loads each $stream grade by URL on mobile with only the two NY water products listed", async ({ stream, guides, count }) => {
   expect(new Set(guides.map(g => g.grade)).size).toBe(count);

@@ -28,3 +28,14 @@
     align-items: center !important;
   }
 }
+
+/* The longest topic and review status must fit inside a phone-width panel. */
+.signed-mock-navigation label,
+.signed-mock-navigation select {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.signed-mock-navigation select { text-overflow: ellipsis; }

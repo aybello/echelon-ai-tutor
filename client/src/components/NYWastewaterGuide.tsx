@@ -73,12 +73,15 @@ export default function NYWastewaterGuide({ stream, requested, onSelect }: Props
       <aside className="us-card guide-outline" aria-label={`Grade ${item.grade} study outline`}>
         <span className="ny-eyebrow"><FileText aria-hidden size={17} /> Grade {item.grade} · Study outline</span>
         <h3>Where to focus</h3>
-        <p>Questions per 100 in the WPI outline linked by NYWEA. Your exam may differ.</p>
+        <p><a className="font-semibold text-blue-800 underline" href={item.examFormat} target="_blank" rel="noopener noreferrer">NYWEA</a>{" "}
+          lists {item.questions} questions in three hours for Grade {item.grade}.
+          {item.unscored > 0 && <> Of those, {item.unscored} are unscored.</>} Check your exam notice for the current format.</p>
+        <p>The WPI study outline groups the 100 scored questions by topic.</p>
         <ul>{item.topics.map(({ area, count }) => <li key={area}>
           <span>{area}</span><strong>{count}</strong>
           <span className="guide-topic-bar" aria-hidden="true"><span style={{ width: count + "%" }} /></span>
         </li>)}</ul>
-        <p>{item.math} of the 100 reference questions involve calculations.</p>
+        <p>{item.math} of the 100 scored questions involve calculations.</p>
         <a className="us-action" href="#ny-grade-plan">Study Grade {item.grade} and try 12 questions</a>
         <a className="us-text-link" href={item.outline} target="_blank" rel="noopener noreferrer">
           Open Grade {item.grade} outline (PDF) <ArrowUpRight aria-hidden size={16} />

@@ -2,7 +2,7 @@
 
 **Review status on December 20, 2026** — All 3,184 source questions in this candidate set carry the upstream `unreviewed` flag. Independent technical review and release approval remain outstanding. The index has no effect on course access or purchasing.
 
-The [NYWEA voluntary collection route](https://nywea.org/operator-certification/voluntary-collections/) has four grades. The [collection reference notes](NY-COLLECTION-PREP.md) explain the linked WPI outlines, the distinction from treatment operator certification and the role of the separate 100-question mock. This material provides independent practice. It carries no NYWEA endorsement or training credit.
+The [NYWEA voluntary collection route](https://nywea.org/operator-certification/voluntary-collections/) has four grades. The [collection reference notes](NY-COLLECTION-PREP.md) explain the linked WPI outlines, the distinction from treatment operator certification and the separate mock with 100 scored and ten unscored questions. This material provides independent practice. It carries no NYWEA endorsement or training credit.
 
 ## What each grade covers
 

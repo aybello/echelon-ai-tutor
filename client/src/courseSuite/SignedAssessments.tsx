@@ -9,7 +9,7 @@ import { shuffle } from '@/lib/utils';
 import { PracticeHeader, PracticeQuestion, PracticeFeedback, PracticeActions } from '@/components/PracticeQuiz';
 import { QuestionOptions } from '@/components/MachinistCoursePresentation';
 import { suiteItemId, type CourseSuiteDefinition, type SuitePrompt } from '@shared/courseSuite';
-import type { AssessmentDriver, AssessmentProps } from './CourseSuiteHost';
+import type { AssessmentDriver, AssessmentProps, MockFormat } from './CourseSuiteHost';
 import { CourseSuiteTutor } from './CourseSuiteTutor';
 import './SignedPractice.css';
 
@@ -21,7 +21,7 @@ export function Button({ className = '', ...props }: ButtonHTMLAttributes<HTMLBu
 }
 
 type Active = { status: 'active'; ticket: string; deadline: number; serverNow: number; items: readonly SuitePrompt[] };
-type ReviewItem = SuitePrompt & { selected: number | null; key: number; explanation: string; steps: readonly string[] };
+type ReviewItem = SuitePrompt & { unscored?: boolean; selected: number | null; key: number; explanation: string; steps: readonly string[] };
 type Report = { status: 'submitted'; ticket: string; items: readonly ReviewItem[]; correct: number; total: number; passed: boolean; unanswered: number; breakdown: readonly { area: string; correct: number; total: number }[] };
 type Reply = Active | Report | { status: 'expired' } | { status: 'sealed' };
 // The standalone administrator operation does not issue practice tutor receipts.
@@ -55,29 +55,47 @@ function validTicket(value: unknown) {
 function validPrompt(q: SuitePrompt) {
   return q && suiteItemId.safeParse(q.id).success && typeof q.stem === 'string' && !!q.stem.trim() && typeof q.area === 'string' && !!q.area.trim() && (q.topic === undefined || typeof q.topic === 'string') && (q.task === undefined || typeof q.task === 'string' || typeof q.task === 'number' && Number.isFinite(q.task)) && Array.isArray(q.options) && q.options.length === 4 && q.options.every((s: unknown) => typeof s === 'string' && s.trim());
 }
-function checkActive(p: Active, count: number, durationMinutes: number) {
+export function validateActiveMock(p: Active, count: number, durationMinutes: number) {
   const invalid = () => new InvalidCourseReply('The course service returned an inconsistent mock packet. It cannot be opened for editing.');
   if (p?.status !== 'active' || !validTicket(p.ticket) || !Number.isSafeInteger(p.deadline) || p.deadline <= 0 || !Number.isSafeInteger(p.serverNow) || p.serverNow < 0 || p.deadline - p.serverNow > durationMinutes * 60000 || !Array.isArray(p.items) || p.items.length !== count) throw invalid();
   const ids = new Set<string>();
   for (const q of p.items) {
-    if (!validPrompt(q) || ids.has(q.id)) throw invalid();
+    // The learner must get the same prompt shape for every active item.
+    if (!validPrompt(q) || ids.has(q.id) || 'unscored' in q) throw invalid();
     ids.add(q.id);
   }
 }
-function checkReport(p: Report, count: number, passPercent: number) {
+export function validateSubmittedMock(p: Report, count: number, passPercent: number, unscored = 0) {
   const invalid = () => new InvalidCourseReply('The course service returned an inconsistent submitted report. Your saved submission has not been replaced. Retry to reopen the verified result.');
   const integer = (n: number, max: number) => Number.isInteger(n) && n >= 0 && n <= max;
-  if (p?.status !== 'submitted' || !validTicket(p.ticket) || !Array.isArray(p.items) || p.items.length !== count || p.total !== count || !integer(p.correct, count) || !integer(p.unanswered, count) || p.correct + p.unanswered > count || p.passed !== (p.correct * 100 >= count * passPercent) || !Array.isArray(p.breakdown)) throw invalid();
+  const scored = count - unscored;
+  if (!integer(unscored, count - 1) || p?.status !== 'submitted' || !validTicket(p.ticket)
+      || !Array.isArray(p.items) || p.items.length !== count || p.total !== scored
+      || !integer(p.correct, scored) || !integer(p.unanswered, scored) || p.correct + p.unanswered > scored
+      || p.passed !== (p.correct * 100 >= scored * passPercent) || !Array.isArray(p.breakdown)) throw invalid();
   const ids = new Set<string>();
   const sections = new Map<string, { correct: number; total: number }>();
+  let excluded = 0, correct = 0, unanswered = 0;
   for (const q of p.items) {
-    if (!validPrompt(q) || ids.has(q.id) || !integer(q.key, 3) || q.selected !== null && !integer(q.selected, 3) || typeof q.explanation !== 'string' || !q.explanation.trim() || !Array.isArray(q.steps) || !q.steps.every((s: unknown) => typeof s === 'string' && s.trim())) throw invalid();
+    if (!validPrompt(q) || ids.has(q.id) || !integer(q.key, 3)
+        || (q.selected !== null && !integer(q.selected, 3))
+        || typeof q.explanation !== 'string' || !q.explanation.trim()
+        || !Array.isArray(q.steps) || !q.steps.every((s: unknown) => typeof s === 'string' && s.trim())) throw invalid();
     ids.add(q.id);
+    // Every item gets a full, verified review. Only the scored subset
+    // contributes to the outcome, topic totals and practice suggestion.
+    if ('unscored' in q) {
+      if (q.unscored !== true) throw invalid();
+      excluded++;
+      continue;
+    }
     const section = sections.get(q.area) ?? { correct: 0, total: 0 };
-    section.total++; if (q.selected === q.key) section.correct++;
+    section.total++;
+    if (q.selected === q.key) { section.correct++; correct++; }
+    if (q.selected === null) unanswered++;
     sections.set(q.area, section);
   }
-  if (p.items.filter(q => q.selected === null).length !== p.unanswered || p.items.filter(q => q.selected === q.key).length !== p.correct) throw invalid();
+  if (excluded !== unscored || unanswered !== p.unanswered || correct !== p.correct) throw invalid();
   for (const part of p.breakdown) {
     const section = part && sections.get(part.area);
     if (!section || part.correct !== section.correct || part.total !== section.total) throw invalid();
@@ -117,7 +135,7 @@ function Notice({ busy, error }: { busy: boolean; error: string }) {
   return <>{busy && <p role='status'>Contacting course service…</p>}{error && <p className='font-semibold text-red-800' role='alert'>{error}</p>}</>;
 }
 export function Jump({ at, labels, go, disabled = false }: { at: number; labels: string[]; go: (i: number) => void; disabled?: boolean }) {
-  return <nav aria-label='Question navigation' className='space-y-2'>
+  return <nav aria-label='Question navigation' className='signed-mock-navigation space-y-2'>
     <label className='block'>Jump to item<select className={select} value={at} disabled={disabled} onChange={e => go(Number(e.target.value))}>
       {labels.map((label, i) => <option key={i} value={i}>{i + 1}. {label}</option>)}
     </select></label>
@@ -321,8 +339,11 @@ function durationName(minutes: number) {
   const hours = minutes / 60;
   return Number.isInteger(hours) ? `${['', 'one', 'two', 'three', 'four', 'five', 'six'][hours] ?? hours}-hour` : `${minutes}-minute`;
 }
-export function Mock({ session: b, authority, course, inSuite = false }: { session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
-  const d = b.saved.mock, N = course.exam.questions, duration = durationName(course.exam.durationMinutes);
+export function Mock({ session: b, authority, course, mockFormat, inSuite = false }: { mockFormat?: MockFormat; session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
+  const d = b.saved.mock, duration = durationName(course.exam.durationMinutes);
+  const N = (mockFormat ?? course.exam).questions;
+  const unscored = mockFormat?.unscored ?? 0;
+  const scored = N - unscored;
   const starting = b.saved.startOperation?.pending === true;
   const { busy, error, run } = useCall(b);
   const [packet, setPacket] = useState<Active | Report | null>(null);
@@ -342,11 +363,11 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
       return;
     }
     if (p.status === 'active') {
-      checkActive(p, N, course.exam.durationMinutes);
+      validateActiveMock(p, N, course.exam.durationMinutes);
       if (d?.kind !== 'open' || d.ticket !== p.ticket) throw new InvalidCourseReply('The course service returned an inconsistent mock packet for this saved attempt. Your selections have not been replaced.');
       if (b.save({ mock: d })) showActive(p, started);
     } else {
-      checkReport(p, N, course.exam.passPercent);
+      validateSubmittedMock(p, N, course.exam.passPercent, unscored);
       if (d?.kind === 'submitted' && p.ticket !== d.ticket) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for this saved receipt. Your saved submission has not been replaced. Retry to reopen the verified result.');
       b.save({ mock: { kind: 'submitted', ticket: p.ticket, attempt: attempt ?? p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
       setEnd(null); setPacket(p);
@@ -358,7 +379,7 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
       if (!operation) return null;
       try {
         const p = await authority.start();
-        checkActive(p, N, course.exam.durationMinutes);
+        validateActiveMock(p, N, course.exam.durationMinutes);
         const retained = b.retainStart(operation, { kind: 'open', pos: 0, ticket: p.ticket, answers: Array<number | null>(N).fill(null) });
         return retained ? p : null;
       } catch (e) { b.retainStart(operation, null); throw e; }
@@ -377,7 +398,7 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
     void run(async () => {
       const reply = await authority.finish(d.ticket, [...answers]);
       if (reply.status === 'submitted') {
-        checkReport(reply, N, course.exam.passPercent);
+        validateSubmittedMock(reply, N, course.exam.passPercent, unscored);
         if (reply.items.some((item, index) => item.selected !== answers[index])) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for these final selections. Your saved submission has not been replaced. Retry the locked selections.');
         b.retainReceipt(d.ticket, reply.ticket);
       }
@@ -407,7 +428,12 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
   }
   return <section className={`${card} ${inSuite ? 'machinist-panel' : ''}`}>
     <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : `${duration[0]!.toUpperCase()}${duration.slice(1)} ${inSuite ? 'mock exam' : 'private mock'}`}</h2>
-    <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {course.exam.passPercent}% of all {N}; unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>
+    {unscored > 0 ? <>
+      <p className="font-semibold">{N} questions · {scored} scored · {unscored} unscored</p>
+      {!result && <p>Answer every question. The unscored questions are mixed in and identified only after submission.
+        Your practice target is {course.exam.passPercent}% of the {scored} scored questions.
+        Unanswered scored questions count as incorrect. The timer keeps running if you leave.</p>}
+    </> : <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {course.exam.passPercent}% of all {N}. Unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>}
     <Notice busy={busy} error={error} />
     {(!d || d.kind === 'expired') && <div className='space-y-2'>
       {d?.kind === 'expired' && <p role='status'>The server deadline passed. This attempt has no score or review. Start a new mock when ready.</p>}
@@ -419,7 +445,11 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
     {live && <p className='font-semibold'>Time remaining: <span className='tabular-nums'>{clock(seconds)}</span> · {N - gaps} / {N} answered</p>}
     {timeout && <div className='space-y-2'><p role='alert'>Time has elapsed. Editing is closed. Check server status to confirm expiry.</p><Button disabled={busy} onClick={resume}>Check server status</Button></div>}
     {result && <div className='space-y-2 rounded-md bg-blue-50 p-3'>
-      <p className='text-lg font-bold'>{result.correct} / {result.total} · {result.passed ? 'Pass' : 'Below pass threshold'}</p><p>{result.unanswered} unanswered</p>
+      <p className='text-lg font-bold'>{result.correct} / {result.total} · {result.passed ? 'Pass' : 'Below pass threshold'}</p>
+      {unscored > 0 ? <>
+        <p>{result.unanswered} unanswered among the {result.total} scored questions.</p>
+        <p>{unscored} unscored questions are marked in the review.</p>
+      </> : <p>{result.unanswered} unanswered</p>}
       <ul aria-label='Correct by section' className={b.practiceArea ? 'grid gap-2 sm:grid-cols-2' : 'grid grid-cols-2 gap-1 sm:grid-cols-4'}>{result.breakdown.map(x => <li key={x.area}>{x.area}: {x.correct}/{x.total}</li>)}</ul>
       {priority && <div className="space-y-2">
         <p>You missed the most questions in {priority.area}. Try this topic with a different set of questions.</p>
@@ -429,8 +459,13 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
     {q && items && !timeout && <>
       <Jump at={at} disabled={busy || confirm !== null} labels={items.map((x, i) => {
         const r = result?.items[i];
-        return `${x.area} · ${r ? r.selected === null ? 'unanswered' : r.selected === r.key ? 'correct' : 'incorrect' : picks[i] == null ? 'unanswered' : 'answered'}`;
+        const status = r ? r.selected === null ? 'unanswered' : r.selected === r.key ? 'correct' : 'incorrect'
+          : picks[i] == null ? 'unanswered' : 'answered';
+        return `${r?.unscored ? 'Unscored · ' : ''}${x.area} · ${status}`;
       })} go={i => { if (d && 'pos' in d) b.save({ mock: { ...d, pos: i } }); }} />
+      {detail?.unscored && <p className="rounded-lg border border-slate-300 bg-slate-50 p-3 text-slate-800">
+        <strong>Unscored question</strong> · This question did not affect your score.
+      </p>}
       <p>Section {q.area}{q.task != null && <> · Task {q.task}</>}{q.topic && <> · {q.topic}</>}</p>
       {inSuite ? <QuestionOptions q={q} value={detail ? detail.selected : picks[at] ?? null} answerKey={detail?.key} choose={choose} locked={!live || busy || confirm !== null} /> : <Options q={q} value={detail ? detail.selected : picks[at] ?? null} choose={choose} locked={!live || busy || confirm !== null} />}
       {detail && <div className='space-y-2 rounded-md bg-blue-50 p-3'>
@@ -440,7 +475,9 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
         {inSuite && result && <CourseSuiteTutor reference={{ kind: 'review', id: detail.id, receipt: result.ticket }} />}
       </div>}
       {live && confirm !== 'finish' && <div className={row}><Button disabled={busy || !!confirm || picks[at] == null} onClick={() => choose(null)}>Clear selection</Button><Button disabled={busy || !!confirm} onClick={() => setConfirm('finish')}>Finish mock…</Button></div>}
-      {live && confirm === 'finish' && <div className='space-y-2 rounded-md border border-blue-900 p-3'><p>Submit these final selections? {gaps} unanswered will count wrong. You cannot change this submission.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep working</Button><Button disabled={busy} onClick={finish}>Submit final answers</Button></div></div>}
+      {live && confirm === 'finish' && <div className='space-y-2 rounded-md border border-blue-900 p-3'><p>Submit these final selections? {unscored > 0
+        ? <>{gaps} of {N} unanswered. Any unanswered scored question counts as incorrect.</>
+        : <>{gaps} unanswered will count wrong.</>} You cannot change this submission.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep working</Button><Button disabled={busy} onClick={finish}>Submit final answers</Button></div></div>}
     </>}
     <div className={row}><Button disabled={busy} onClick={() => b.save({ page: 'home' })}>Exit to overview</Button>
       {(starting || d && d.kind !== 'expired') && confirm !== 'discard' && <Button onClick={() => { if (confirm !== 'finish' || timeout) setConfirm('discard'); }} disabled={busy || confirm === 'finish' && !timeout}>Discard saved mock…</Button>}

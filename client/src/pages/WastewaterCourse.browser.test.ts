@@ -4,6 +4,7 @@ import { build } from "esbuild";
 import type { TrpcContext } from "../../../server/_core/context";
 import { wastewaterCourseRouter } from "../../../server/routers/wastewaterCourseRouter";
 import { banks } from "../../../server/wastewaterCourses/banks";
+import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
 import { wastewaterPaths, wastewaterReviewRoot, wastewaterStudyHref, wastewaterStreams } from "@shared/wastewaterPaths";
 
 let browser: Browser, script: string, css: string;
@@ -147,11 +148,17 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
   }, 35000);
 }
 
-async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void>, state: {
+type Caller = ReturnType<typeof wastewaterCourseRouter.createCaller>;
+type Attempt = Awaited<ReturnType<Caller["start"]>>;
+type Report = Awaited<ReturnType<Caller["review"]>>;
+type LearnerState = {
   studentEmail: string | null; calls: string[]; offline: boolean;
-}) => Promise<void>) {
+  attempts: Attempt[]; reports: Report[]; answers?: (number | null)[];
+};
+
+async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void>, state: LearnerState) => Promise<void>) {
   grants = [];
-  const state = { studentEmail: null as string | null, calls: [] as string[], offline: false };
+  const state: LearnerState = { studentEmail: null, calls: [], offline: false, attempts: [], reports: [] };
   const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
   page.setDefaultTimeout(6000);
   const errors: string[] = [];
@@ -161,8 +168,15 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
     if (state.offline) throw new Error("test offline");
     if (!["identity", "open", "practiceAnswer", "start", "resume", "finish", "review"].includes(method)) throw new Error("Unexpected service");
     const rpc = wastewaterCourseRouter.createCaller({ studentEmail: state.studentEmail, res: { setHeader() {} } } as unknown as TrpcContext);
-    try { return await (rpc[method as keyof typeof rpc] as (arg: unknown) => Promise<unknown>)(input); }
-    catch (error) { return { failure: (error as { code?: string }).code }; }
+    try {
+      // Keep a test-side record of the real packets crossing the RPC bridge.
+      // The page receives only the reply authorized for the current operation.
+      const reply = await (rpc[method as keyof typeof rpc] as (arg: unknown) => Promise<unknown>)(input);
+      if (method === "start" || method === "resume") state.attempts.push(reply as Attempt);
+      if (method === "finish") state.answers = (input as Parameters<Caller["finish"]>[0]).answers;
+      if (method === "finish" || method === "review") state.reports.push(reply as Report);
+      return reply;
+    } catch (error) { return { failure: (error as { code?: string }).code }; }
   });
   const origin = "https://course.example.test";
   await page.route("**/*", r => r.request().isNavigationRequest() && r.request().url().startsWith(origin + "/us/wastewater/")
@@ -327,11 +341,77 @@ it("opens the correct paid lesson book and state references on mobile for every 
   });
 }, 45000);
 
+const jumpTo = (page: Page) => page.getByRole("navigation", { name: "Question navigation" })
+  .getByRole("combobox", { name: "Jump to item" });
+
+async function checkActive(page: Page, state: LearnerState, profile: NYExamProfile, answered = 0) {
+  const jump = jumpTo(page);
+  await jump.waitFor();
+  const active = state.attempts.at(-1)!;
+  expect(active.status).toBe("active");
+  expect(active.deadline - active.issuedAt).toBe(3 * 60 * 60 * 1000);
+  expect(active.items).toHaveLength(profile.questions);
+  expect(new Set(active.items.map(q => q.id)).size).toBe(profile.questions);
+  expect(active.items.every(q => !("unscored" in q || "key" in q || "explanation" in q))).toBe(true);
+  const labels = await jump.locator("option").allTextContents();
+  expect(labels).toHaveLength(profile.questions);
+  expect(labels.join(" ")).not.toMatch(/unscored|correct/i);
+  expect(await page.getByText("Unscored question", { exact: true }).count()).toBe(0);
+  expect(await page.getByText(/^Time remaining:/).innerText()).toContain(answered + " / " + profile.questions + " answered");
+  return active;
+}
+
+async function checkReview(page: Page, state: LearnerState, profile: NYExamProfile, started: Attempt) {
+  const results = page.getByRole("list", { name: "Correct by section" });
+  await results.waitFor();
+  const report = state.reports.at(-1)!;
+  expect(report.status).toBe("submitted");
+  expect(report.items.map(q => q.id)).toEqual(started.items.map(q => q.id));
+  expect(report.items.map(q => q.selected)).toEqual(state.answers);
+  const scored = report.items.filter(q => !("unscored" in q));
+  expect(scored).toHaveLength(100);
+  expect(report.total).toBe(100);
+  expect(report.correct).toBe(scored.filter(q => q.selected === q.key).length);
+  expect(report.unanswered).toBe(scored.filter(q => q.selected === null).length);
+  expect(await results.getByRole("listitem").allTextContents()).toEqual(profile.topics.map(({ area, count }) => {
+    const correct = scored.filter(q => q.area === area && q.selected === q.key).length;
+    return area + ": " + correct + "/" + count;
+  }));
+  await page.getByText(report.correct + " / 100 · Below pass threshold", { exact: true }).waitFor();
+
+  const jump = jumpTo(page);
+  const labels = await jump.locator("option").allTextContents();
+  expect(labels).toHaveLength(profile.questions);
+  const marked = labels.flatMap((label, index) => label.includes(". Unscored · ") ? [index] : []);
+  expect(marked).toHaveLength(profile.unscored);
+  expect(marked).toEqual(report.items.flatMap((q, i) => "unscored" in q && q.unscored === true ? [i] : []));
+  const badge = page.getByText("Unscored question", { exact: true });
+  if (profile.unscored) {
+    await page.getByText(report.unanswered + " unanswered among the 100 scored questions.", { exact: true }).waitFor();
+    await page.getByText("10 unscored questions are marked in the review.", { exact: true }).waitFor();
+    await jump.selectOption(String(marked[0]));
+    await badge.waitFor();
+    await page.getByText(/This question did not affect your score/).waitFor();
+    await jump.selectOption(String(report.items.indexOf(scored[0])));
+  }
+  expect(await badge.count()).toBe(0);
+  expect(await page.getByRole("radio").first().isDisabled()).toBe(true);
+  expect(await page.getByText(/^Time remaining:/).count()).toBe(0);
+  return report;
+}
+
 it("keeps the exact New York grade through sign-in and isolates the timed forms and their results", async () => {
   await learnerFixture(async (page, open, state) => {
     const root = wastewaterStudyHref("treatment", "NY") + "&tab=mock";
     const grade = page.getByRole("combobox", { name: "New York practice exam" });
     const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const profile = nyExamProfile("wastewater-treatment", "3A")!;
+    const other = nyExamProfile("wastewater-treatment", "3")!;
+    expect(profile).toMatchObject({ questions: 110, unscored: 10, math: 14 });
+    expect(profile.topics).toEqual(expect.arrayContaining([
+      expect.objectContaining({ area: "Process control", count: 40 }),
+      expect.objectContaining({ area: "Lab analysis", count: 15 }),
+    ]));
     await open(root + "&grade=3a&token=private");
     expect(await page.getByRole("link", { name: "Sign in", exact: true }).getAttribute("href"))
       .toBe("/account?next=" + encodeURIComponent(root + "&grade=3A"));
@@ -339,35 +419,91 @@ it("keeps the exact New York grade through sign-in and isolates the timed forms 
     state.studentEmail = "operator@example.test";
     await open(root + "&grade=3A");
     expect(await grade.inputValue()).toBe("3A");
-    await page.getByText("Grade 3A · 14 calculations in 100 questions").waitFor();
+    await page.getByText("Grade 3A · 14 calculations in 100 scored questions").waitFor();
+    await page.getByText("110 questions · 100 scored · 10 unscored", { exact: true }).waitFor();
     await button("Start three-hour mock now").click();
+    const started = await checkActive(page, state, profile);
     await page.getByRole("radio").first().check();
+    const jump = jumpTo(page);
+    await jump.selectOption("109");
+    await page.getByText("Item 110 of 110", { exact: true }).waitFor();
+    await page.getByRole("radio").nth(2).check();
+    expect(await page.getByRole("navigation", { name: "Question navigation" }).getByRole("button", { name: "Next" }).isDisabled()).toBe(true);
     await grade.selectOption("3");
     await page.getByText("Grade 3 · 15 calculations in 100 questions").waitFor();
     expect(await page.getByRole("radio").count()).toBe(0);
     await button("Start three-hour mock now").click();
+    const otherStart = await checkActive(page, state, other);
+    expect(otherStart.ticket).not.toBe(started.ticket);
     await page.getByRole("radio").last().check();
     await grade.selectOption("3A");
     await button("Resume existing attempt").click();
+    const resumed = await checkActive(page, state, profile, 2);
+    expect(resumed.ticket).toBe(started.ticket);
+    expect(resumed.deadline).toBe(started.deadline);
+    expect(resumed.items).toEqual(started.items);
+    expect(await jump.inputValue()).toBe("109");
+    expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
+    await jump.selectOption("0");
     expect(await page.getByRole("radio").first().isChecked()).toBe(true);
     await button("Finish mock…").click();
+    await page.getByText(/108 of 110 unanswered/).waitFor();
     await button("Submit final answers").click();
-    const results = page.getByRole("list", { name: "Correct by section" });
-    expect(await results.innerText()).toMatch(/Process control: [01]\/40/);
-    expect(await results.innerText()).toMatch(/Lab analysis: [01]\/15/);
+    const report = await checkReview(page, state, profile, started);
+    expect(state.answers).toEqual([0, ...Array(108).fill(null), 2]);
+    expect(report.ticket).not.toBe(started.ticket);
+    const receipt = await page.evaluate(suffix => {
+      const slot = Object.keys(sessionStorage).find(key => key.endsWith(suffix));
+      return slot && JSON.parse(sessionStorage.getItem(slot)!).mock;
+    }, ":" + nyMockVersion + ":3A");
+    expect(receipt).toMatchObject({ kind: "submitted", attempt: started.ticket, ticket: report.ticket });
+    expect(receipt).not.toHaveProperty("answers");
+    expect(receipt).not.toHaveProperty("items");
     await button("Practice Process control").click();
     const focus = page.getByRole("combobox", { name: "Practice focus" });
     expect(await focus.locator("option:checked").textContent()).toContain("Process control");
     await button("Mock Exam").click();
+    await button("Open submitted review").waitFor();
+    // Reload the whole page so the review must come from the tab's receipt.
+    await open(root + "&grade=3A");
     await button("Open submitted review").click();
-    expect(await results.innerText()).toMatch(/Process control: [01]\/40/);
+    const reopened = await checkReview(page, state, profile, started);
+    expect(reopened).toEqual(report);
+    expect(state.calls.filter(method => method === "finish")).toHaveLength(1);
+    expect(state.calls.filter(method => method === "review")).toHaveLength(1);
     await grade.selectOption("3");
     await button("Resume existing attempt").click();
+    const otherResume = await checkActive(page, state, other, 1);
+    expect(otherResume.deadline).toBe(otherStart.deadline);
+    expect(otherResume.ticket).toBe(otherStart.ticket);
     expect(await page.getByRole("radio").last().isChecked()).toBe(true);
     expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toMatch(/answers|attempt|ticket|explanation/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
-}, 25000);
+}, 35000);
+
+for (const [stream, grade, count] of [["collection", "4", 110], ["treatment", "4A", 100]] as const) {
+  it(`uses ${count} items and exactly 100 scored results for NY ${stream} grade ${grade}`, async () => {
+    await learnerFixture(async (page, open, state) => {
+      state.studentEmail = "operator@example.test";
+      grants = ["us-ww-" + stream];
+      const profile = nyExamProfile("wastewater-" + stream, grade)!;
+      expect(profile).toMatchObject({ questions: count, unscored: count - 100 });
+      await open(wastewaterStudyHref(stream, "NY") + "&tab=mock&grade=" + grade);
+      const button = (name: string) => page.getByRole("button", { name, exact: true });
+      await button("Start three-hour mock now").click();
+      const started = await checkActive(page, state, profile);
+      await jumpTo(page).selectOption(String(count - 1));
+      await page.getByText("Item " + count + " of " + count, { exact: true }).waitFor();
+      await page.getByRole("radio").last().check();
+      await button("Finish mock…").click();
+      await button("Submit final answers").click();
+      await checkReview(page, state, profile, started);
+      expect(state.answers).toEqual([...Array(count - 1).fill(null), 3]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    });
+  }, 20000);
+}
 
 it("filters verified practice by grade, topic and calculations without mixing in reserved items", async () => {
   await learnerFixture(async (page, open, state) => {

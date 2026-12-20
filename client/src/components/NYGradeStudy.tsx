@@ -92,7 +92,11 @@ function Overview({ guide, selection, hasOffer, waterPractice }: Props & { guide
       <p>{guide.eligibility}</p>
       <GuideSources guide={guide} />
       {profile && hasOffer && <div className="ny-pass-link">
-        <p>The optional pass includes a 100-question Grade {grade} practice exam based on the linked topic counts. It uses Echelon questions. Your exam may differ.</p>
+        <p>The optional pass includes a three-hour Grade {grade} mock exam with {profile.questions} Echelon questions.
+          {profile.unscored > 0
+            ? <> Answer all {profile.questions}. We mix in {profile.unscored} unscored questions at random and identify them only in your review.</>
+            : <> All {profile.questions} questions count toward your score.</>}
+          {" "}The practice target is 70% (70 of 100 scored questions).</p>
         <div className="us-actions">
           <Link className="us-action" href={wastewaterStudyHref(track, "NY") + "&tab=mock&grade=" + grade}>Open Grade {grade} mock</Link>
           <a className="us-text-link" href="#course-prices">View pass details</a>

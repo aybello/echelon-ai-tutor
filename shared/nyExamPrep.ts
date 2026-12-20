@@ -1,5 +1,5 @@
 /** Study outlines linked by NYWEA. These describe reference materials, not a state exam crosswalk. */
-export const nyMockVersion = "ny-outline-2026-12-v1";
+export const nyMockVersion = "ny-outline-2026-12-v2";
 export type NYTrack = "nonactivated" | "activated" | "collection";
 export const nyWaterGrades = {
   "water-treatment": ["C", "IIB", "IB", "IIA", "IA"],
@@ -50,6 +50,10 @@ export function nyExamProfile(stream: string, requested?: string | null) {
   const topics = areas.map((area, index) => ({
     area, count: weights[level-1][index], math: math[level-1][index],
   }));
-  return { stream, grade, track, level, topics, math: topics.reduce((sum, item) => sum + item.math, 0) };
+  // NYWEA specifies ten pretest items for voluntary collections and 1A–3A.
+  // Grade 4A, like Grades 1–4, has only the 100 scored items.
+  const unscored = collection || (track === "activated" && level < 4) ? 10 : 0;
+  return { stream, grade, track, level, topics, math: topics.reduce((sum, item) => sum + item.math, 0),
+    questions: 100 + unscored, unscored };
 }
 export type NYExamProfile = NonNullable<ReturnType<typeof nyExamProfile>>;

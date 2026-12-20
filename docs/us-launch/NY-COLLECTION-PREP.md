@@ -26,7 +26,9 @@ NYWEA labels its links effective September 15, 2025. The [exam profiles](../../s
 | [3](https://www.gowpi.org/wp-content/uploads/2025/06/Collection-%E2%80%93-Class-3.pdf) | 23 / 1 | 24 / 3 | 18 / 4 | 18 / 4 | 17 / 0 | 100 / 12 |
 | [4](https://www.gowpi.org/wp-content/uploads/2025/06/Collection-%E2%80%93-Class-4.pdf) | 23 / 3 | 23 / 5 | 16 / 1 | 20 / 0 | 18 / 7 | 100 / 16 |
 
-NYWEA’s FAQ describes three hours for 110 multiple-choice questions including ten unscored. A formula sheet is provided. Bring a non-programmable calculator and check the acceptance letter for instructions. Echelon draws 100 scored questions without adding unidentified trial items. The practice material uses US customary units. WPI describes parallel US and metric units in its standardized exam.
+[NYWEA’s voluntary collection FAQ](https://nywea.org/operator-certification/voluntary-collections/) describes three hours for 110 multiple-choice questions including ten unscored. A formula sheet is provided. Bring a non-programmable calculator and check the acceptance letter for instructions.
+
+Echelon gives all four grades three hours for 110 questions. The 100 scored questions follow the table above. Ten additional questions are mixed in at random and identified as unscored only in the submitted review. The 70% practice target means 70 of the 100 scored answers correct. The FAQ does not specify a passing score. The practice material uses US customary units. WPI describes parallel US and metric units in its standardized exam.
 
 WPI cautions on page 2 that certifying bodies can administer different editions or customized forms. NYWEA identifies ABC exams and supplies grade-specific study references. Confirm the particular exam assignment with NYWEA. Neither an exam edition guarantee nor a verified WPI class equivalence follows from a study link.
 
@@ -45,7 +47,7 @@ The [public study plans](../../client/src/lib/nyPrep/collection.ts) include five
 
 The [server-only supplement](../../server/wastewaterCourses/nyCollectionExtra.ts) adds 57 original reserved items, including ten calculations, to the existing 100 technical mock questions. Counts by domain in table order are 18, 15, 11, 7 and 6, including 3, 3, 2, 0 and 2 calculations. The [selector](../../server/wastewaterCourses/nyMock.ts) draws from the same 157 technical questions across grades. Learners can encounter repeats across attempts. Application and renewal rules stay in the free study material.
 
-Local checks compared new stems with one another and the existing New York collection practice and mock rows, recomputed all ten new keyed calculations with rational arithmetic, and verified 100 seeded draws for each grade. All 400 draws contained 100 unique items and matched every domain and calculation quota. These are authoring and functional checks. Independent technical review, release approval and live verification remain separate.
+Before the ten additional questions were introduced, local checks compared new stems with one another and the existing New York collection practice and mock rows, recomputed all ten new keyed calculations with rational arithmetic, and verified 100 seeded draws for each grade. All 400 draws contained 100 unique items and matched every domain and calculation quota. These are authoring and functional checks. Independent technical review, release approval and live verification remain separate.
 
 ## Local references and boundaries
 

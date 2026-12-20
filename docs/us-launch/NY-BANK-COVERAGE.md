@@ -1,14 +1,26 @@
 # New York wastewater question coverage
 
-Reviewed December 20, 2026 against the repository and NYWEA-linked reference outlines. The grade selector covers eight wastewater treatment routes and four voluntary collection routes. It builds a 100-question practice exam from a server-side reserve. The [ordinary wastewater edition](WASTEWATER-COURSES.md) still offers its general mock and state chapter. A grade selection grants no additional access.
+Reviewed December 20, 2026 against the repository and NYWEA-linked reference outlines. The grade selector covers eight wastewater treatment routes and four voluntary collection routes. It draws 100 scored questions per mock from a server-side reserve. Seven of the twelve grades add ten unscored questions. The [ordinary wastewater edition](WASTEWATER-COURSES.md) still offers its general mock and state chapter. A grade selection grants no additional access.
 
 **Status.** These are original independent study questions. The coverage review checks domain assignment, arithmetic and selection. It does not establish official exam equivalence, approved training hours, licensed operator signoff, psychometric validity or a production release. Verify the applicable exam notice before quoting an actual seat time, raw question count or score policy.
+
+## Timed mock format
+
+All twelve grade mocks allow three hours. A score of 70 out of 100 meets Echelon’s 70% practice target. Only the scored questions count toward the topic and calculation totals in this review.
+
+| Grade selection | Questions presented | Scored | Unscored |
+| --- | ---: | ---: | ---: |
+| Treatment 1, 2, 3, 4 and 4A | 100 | 100 | 0 |
+| Treatment 1A, 2A and 3A | 110 | 100 | 10 |
+| Voluntary collection 1 through 4 | 110 | 100 | 10 |
+
+The totals follow [NYWEA’s March 2025 certification manual, printed page 6](https://nywea.org/wp-content/uploads/2025/03/CertificationManual_Update_12.17.2024-revised-forms-and-website-links-3.12.2025.pdf#page=9) and [NYWEA’s voluntary collection FAQ](https://nywea.org/operator-certification/voluntary-collections/). On 110-question forms, the ten additional items appear in random positions. Learners see which items were unscored only in the submitted review. The treatment manual gives a 70% passing grade. The voluntary collection FAQ does not specify a passing score.
 
 ## How the profile is selected
 
 - [NYWEA treatment](https://nywea.org/operator-certification/certification/) links Grades 1–4 and Grades 1A–4A to different WPI resources. [NYWEA collections](https://nywea.org/operator-certification/voluntary-collections/) describes a separate voluntary program. The [grade guide](../../client/src/lib/nyWastewaterGuide.ts) links the original outlines. The [numeric profiles](../../shared/nyExamPrep.ts) drive selection. See the [A-grade review](NY-ACTIVATED-PREP.md), [non-A review](NY-NONACTIVATED-PREP.md) and [collection review](NY-COLLECTION-PREP.md) for the source tables and discrepancies.
-- The [Ontario precedent](../../shared/ontarioWastewaterMock.ts) assigns questions to specific content areas and the [Ontario sampler tests](../../server/ontarioWastewaterMock.test.ts) reject shortages. New York uses its own source links and grade tables. For example, 3A draws 30 equipment, 40 process, 15 laboratory and 15 safety or administrative questions. Its 14 calculation questions are part of those counts.
-- Grades 1, 2, 3 and 4 use the 2022 five-area references. The resources specify 10, 12, 15 and 18 calculation questions respectively. Echelon assigns those totals within domains for balanced practice. For the A grades and collection, the linked 2025 resources also specify calculations within each domain. The selector does not model unscored pretest items or reproduce a test publisher's difficulty model.
+- The [Ontario precedent](../../shared/ontarioWastewaterMock.ts) assigns questions to specific content areas and the [Ontario sampler tests](../../server/ontarioWastewaterMock.test.ts) reject shortages. New York uses its own source links and grade tables. For example, the scored portion of 3A draws 30 equipment, 40 process, 15 laboratory and 15 safety or administrative questions. Its 14 calculation questions are part of those counts.
+- Grades 1, 2, 3 and 4 use the 2022 five-area references. The resources specify 10, 12, 15 and 18 calculation questions respectively. Echelon assigns those totals within domains for balanced practice. For the A grades and collection, the linked 2025 resources also specify calculations within each domain. The selector uses Echelon’s own difficulty estimates.
 - The [server crosswalk](../../server/wastewaterCourses/nyDomains.ts) assigns each shared item by full New York question ID and pool. A checksum covers all authored question tuples in each stream. Editing or reordering those items invalidates the affected mapping. Reassess the classifications and rerun the shortage checks before updating the checksum. The [selector](../../server/wastewaterCourses/nyMock.ts) rejects an underfilled domain instead of drawing from another one.
 
 ## Existing technical inventory
@@ -39,7 +51,7 @@ The [shared treatment addition](../../server/wastewaterCourses/nyTreatmentExtra.
 
 **374 distinct reserved prompts** are available across these profiles. The two treatment tracks share 151 items. The collection reserve is separate. The 84 distinct calculations include those in the base reserves. Repeated exams can reuse items, particularly in small calculation pools. Prioritize additional collection station and administration calculations. Collection Grade 2 draws five of the seven available lift-station calculations. Collection Grade 4 draws seven of ten safety and administration calculations.
 
-A development check generated 75 shuffled forms per grade, 900 in all, and checked 100 unique item IDs on each form, exact domain sizes and the corresponding calculation counts. A separate check evaluated all 84 arithmetic expressions using rational numbers before rounding to the displayed precision. The keys matched. Before publication, a qualified reviewer should independently check safety-sensitive wording, calculation assumptions, local terminology and the range of difficulty by grade. Preserve the [wastewater release process](WASTEWATER-COURSES.md#release-and-rollback-for-manus).
+Before the ten additional questions were introduced, a development check generated 75 shuffled forms per grade, 900 in all, and checked 100 unique item IDs on each form, exact domain sizes and the corresponding calculation counts. A separate check evaluated all 84 arithmetic expressions using rational numbers before rounding to the displayed precision. The keys matched. Before publication, a qualified reviewer should independently check safety-sensitive wording, calculation assumptions, local terminology and the range of difficulty by grade. Preserve the [wastewater release process](WASTEWATER-COURSES.md#release-and-rollback-for-manus).
 
 ## Reference material for the shared additions
 
