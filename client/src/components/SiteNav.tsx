@@ -9,12 +9,11 @@ import {
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath } from "@/lib/courseNavigation";
+import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
-import { regionalWpiStudySearch } from "@/pages/accountAccess";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
 import { hasNeweaPractice, neweaGrade } from "@/lib/newea";

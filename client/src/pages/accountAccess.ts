@@ -1,7 +1,8 @@
-import { getCourseByKey, type CourseEntry } from "@shared/courseRegistry";
+import { regionalWpiStudySearch } from "@/lib/courseNavigation";
+import { getCourseByKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
-import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
+import { withUSStudyContext } from "@shared/usStudyContext";
 
 /** Keep sign-in destinations inside this application, including after URL decoding. */
 export function sanitizeAccountNext(raw: string): string {
@@ -17,16 +18,6 @@ export function sanitizeAccountNext(raw: string): string {
 
 export function otpSuccessDestination(next: string, isManager: boolean): string {
   return sanitizeAccountNext(next) || (isManager ? "/team" : "/account");
-}
-
-/** Only carry an explicit regional wastewater selection to a matching course.
- * The query is advisory and never selects the pass or grants access. */
-export function regionalWpiStudySearch(course: CourseEntry | undefined, search: string) {
-  if (course?.examFamily !== "western" || !course.track.startsWith("wastewater-")) return;
-  const params = new URLSearchParams(search);
-  if (params.getAll("country").length !== 1 || params.getAll("state").length !== 1 || params.has("province")) return;
-  const state = readUSStudyContext(search).state?.code;
-  if ((state === "OR" || state === "NV") && usCourseHref(course, "mock", state)) return `country=US&state=${state}`;
 }
 
 /** Restore US study links only for WPI courses listed on the US site. */

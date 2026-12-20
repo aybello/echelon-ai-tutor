@@ -5,6 +5,16 @@ import { usCourseHref } from "@shared/usExamRouting";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
+/** Only carry an explicit regional wastewater selection to a matching course.
+ * The query is advisory and never selects the pass or grants access. */
+export function regionalWpiStudySearch(course: CourseEntry | undefined, search: string) {
+  if (course?.examFamily !== "western" || !course.track.startsWith("wastewater-")) return;
+  const params = new URLSearchParams(search);
+  if (params.getAll("country").length !== 1 || params.getAll("state").length !== 1 || params.has("province")) return;
+  const state = readUSStudyContext(search).state?.code;
+  if ((state === "OR" || state === "NV") && usCourseHref(course, "mock", state)) return `country=US&state=${state}`;
+}
+
 /** Use the quiz's registry key, never a derived label or path, for the activity surface. */
 export function getCourseInteractiveHref(courseKey: string | undefined, search: string): string | undefined {
   const course = resolveCourseKey(courseKey ?? "");

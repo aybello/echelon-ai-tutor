@@ -13,7 +13,7 @@ import { dashboardExamResult, safeCurrentDestination, signInHref } from "@shared
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
 import { withUSStudyContext } from "@shared/usStudyContext";
-import { regionalWpiStudySearch } from "./accountAccess";
+import { regionalWpiStudySearch } from "@/lib/courseNavigation";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
