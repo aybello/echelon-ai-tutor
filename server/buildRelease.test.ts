@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   cpSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   statSync,
   symlinkSync,
@@ -21,6 +23,7 @@ import {
 import { computeSourceFingerprint } from "../scripts/sourceFingerprint";
 import { computeInteractiveArtifactFingerprint } from "../scripts/interactiveArtifactFingerprint";
 import { assertProductionRelease } from "./release";
+import nyInventory from "../content/ny-grade-practice/inventory.json";
 const sha = "a".repeat(40);
 const fingerprint = "c".repeat(64);
 const archive = () => {
@@ -493,6 +496,7 @@ describe("build release provenance", () => {
         put(checkout, path, bytes);
       for (const path of [
         "scripts/buildServer.ts",
+        "scripts/ny-grade/compile.ts",
         "scripts/sourceFingerprint.ts",
         "scripts/interactiveArtifactFingerprint.ts",
         "scripts/echelonsix-legal-screen.mjs",
@@ -501,8 +505,23 @@ describe("build release provenance", () => {
       ]) {
         put(checkout, path, readFileSync(path, "utf8"));
       }
-      // Exercise the real compiler and frozen release, not a stubbed build path.
-      for (const path of ["shared", "scripts/content-engine", "server/interactiveContent", "server/deepGames", "content/game-content"]) {
+      // Rebuild both private releases from source, including the question banks
+      // referenced by the New York indexes and the reviewed corrections.
+      for (const path of [
+        "shared",
+        "scripts/content-engine",
+        "server/interactiveContent",
+        "server/deepGames",
+        "content/game-content",
+        "server/nyGrade",
+        "server/wastewaterCourses",
+        "content/ny-grade-practice",
+        "content/ny-operator-review-2026-12",
+        "content/question-review-2026-12/corrections.json",
+        "content/us-banks",
+        "content/exam-bank-expansion",
+        "content/exam-bank-gap-1000",
+      ]) {
         cpSync(path, join(checkout, path), { recursive: true });
       }
       git(["init", "--quiet"]);
@@ -571,6 +590,14 @@ describe("build release provenance", () => {
         release: expected,
         releaseKind: "source-sha256",
       });
+      const grades = join(exported, "dist/ny-grade-practice");
+      expect(readdirSync(grades).sort()).toEqual(
+        Object.keys(nyInventory.byGrade).map(id => id + ".json").sort()
+      );
+      for (const [id, pin] of Object.entries(nyInventory.byGrade)) {
+        const body = readFileSync(join(grades, id + ".json"));
+        expect(createHash("sha256").update(body).digest("hex"), id).toBe(pin.sha256);
+      }
       const manifestPath = join(exported, "dist/interactive-content-build-manifest.json");
       const privateManifest = JSON.parse(readFileSync(manifestPath, "utf8"));
       expect(privateManifest).toEqual({
@@ -584,5 +611,5 @@ describe("build release provenance", () => {
       for (const path of [checkout, exported])
         rmSync(path, { recursive: true, force: true });
     }
-  });
+  }, 120_000);
 });
