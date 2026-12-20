@@ -1,5 +1,4 @@
-import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
-import { getAllCourses, resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
+import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type CourseEntry } from "@shared/courseRegistry";
 import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
