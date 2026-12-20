@@ -1,4 +1,5 @@
 import "./MockExamShell.css";
+import "./MockExamScoring.css";
 // MockExamShell — unified mock exam UI shared by all Ontario and WPI exam pages.
 // Full feature parity: ScoreHistory, usePageMeta, stats grid, weakest-first module sort,
 // timer colour changes, province selector, report modal, flag/review system.

@@ -1,0 +1,15 @@
+.mes-scoring-note {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #edf7fa;
+  color: #305064;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mes-scoring-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #075e71;
+}
