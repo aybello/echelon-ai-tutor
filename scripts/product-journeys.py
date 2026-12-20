@@ -600,7 +600,7 @@ class Audit:
         await expect(target).to_be_visible()
         await target.click()
         await expect(page).to_have_url(re.compile(r"/blog(?:[?#]|$)"))
-        await expect(page.get_by_role("heading", name="Operator Certification, Careers & Workforce Readiness", exact=True)).to_be_visible()
+        await expect(page.get_by_role("heading", name="The operator journal.", level=1, exact=True)).to_be_visible()
         await self.goto(page, "/")
         await finder.locator("select").nth(0).select_option("on")
         await finder.locator("select").nth(1).select_option("water-treatment")
