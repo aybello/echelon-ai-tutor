@@ -1,3 +1,5 @@
+import { nyWaterGrade, nyWaterGrades } from "@shared/nyExamPrep";
+import NYGradeStudy from "@/components/NYGradeStudy";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { lazy, Suspense, useEffect } from "react";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
@@ -79,6 +81,8 @@ function CourseCatalogue() {
     const study = wastewaterStudy(state.code, item.key, usCatalogueCourses(state, item.key).length > 0);
     return study ? [{ label: item.label, href: study.href }] : [];
   }) : [];
+  const waterGuide = !invalidFilter && state?.code === "NY"
+    && (stream?.key === "water-treatment" || stream?.key === "water-distribution") ? stream.key : undefined;
   const requestedGrade = query.getAll("grade").length > 1 ? "" : query.get("grade");
   const regional = !invalidFilter && hasNeweaPractice(state?.code, stream?.key);
   // Keep the independent course cards in NH and VT available. When someone
@@ -86,7 +90,7 @@ function CourseCatalogue() {
   const selected = query.getAll("usProduct").length === 1
     ? selectedUSCatalogueCourse(choices, query.get("usProduct")) : undefined;
   const showPractice = regional && (!choices.length || (query.has("grade") && !selected));
-  const grade = guideStream ? nyGrade(guideStream, requestedGrade)?.grade
+  const grade = waterGuide ? nyWaterGrade(waterGuide, requestedGrade) : guideStream ? nyGrade(guideStream, requestedGrade)?.grade
     : showPractice ? neweaGrade(requestedGrade ?? "I") : undefined;
   const details = new URLSearchParams();
   if (stream) details.set("stream", stream.key);
@@ -126,7 +130,7 @@ function CourseCatalogue() {
   return <USPageLayout>
     <USHero title="US operator exam courses">
       {localGuide ? <p>Check the certification path for {state?.name} and try a short practice set. No account or payment is needed.</p>
-        : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade to see the topics and try a calculation.</p>
+        : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade for a study plan, a worked case and a practice quiz.</p>
         : regional && !choices.length ? <p>Explore free wastewater collection practice for New England.</p>
         : <p>{state ? `Review the courses listed for ${state.name}. Check your local class or grade before choosing a pass.` : "Choose your state and certification stream to find the courses available for your exam."} Independent practice banks are listed separately from confirmed program matches.</p>}
       <div className="us-filters">
@@ -169,12 +173,29 @@ function CourseCatalogue() {
         <h2>Free study guides for {state?.name}</h2>
         <div className="us-actions">{guideLinks.map(link => <Link key={link.href} className="us-action us-action-secondary" href={link.href}>{link.label}</Link>)}</div>
       </div>}
-      {(localGuide || showPractice || guideStream) && state && <div id="free-study" tabIndex={-1}>
+      {(localGuide || showPractice || guideStream || waterGuide) && state && <div id="free-study" tabIndex={-1}>
         <span className="us-kicker">Free study guide · {state.name}</span>
+        {waterGuide && <section className="ny-picker" aria-label="New York water study">
+          <div>
+            <h2>Choose your New York water grade</h2>
+            <p>{waterGuide === "water-treatment" ? "Check the treatment process and design capacity on your approval. The A and B grades cover different systems."
+              : "Grade C includes small-system responsibilities. Check whether your system requires a Grade D distribution operator."}</p>
+            <p>Use the free lessons and questions for your grade. The course bank covers the full stream. NYSDOH determines eligibility and exam requirements.</p>
+          </div>
+          <div className="ny-groups">
+            <fieldset><legend>Grade on your approval</legend><div>
+              {nyWaterGrades[waterGuide].map(g => <button key={g} type="button" aria-label={"Grade " + g}
+                aria-pressed={g === grade} onClick={() => select("grade", g)}>{g}</button>)}
+            </div></fieldset>
+            {requestedGrade !== null && !grade && <p role="alert">Choose a valid grade for this water system.</p>}
+          </div>
+        </section>}
         {localGuide && <WastewaterGuide key={state.code + localGuide.stream} guide={localGuide} stateName={state.name} />}
         {showPractice && <NeweaPractice key={state.code} grade={neweaGrade(grade ?? null)} onSelect={value => select("grade", value)} />}
         {guideStream && <NYWastewaterGuide stream={guideStream} requested={requestedGrade}
           onSelect={value => select("grade", value)} />}
+        {(guideStream || waterGuide) && grade && stream &&
+          <NYGradeStudy key={stream.key + "-" + grade} stream={stream.key} grade={grade} hasOffer={!!expandedPass} />}
       </div>}
       {regional && !showPractice && state && <Link className="us-text-link" href={neweaHref(state.code)}>
         Try free NEWEA practice

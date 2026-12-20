@@ -1,0 +1,46 @@
+#ny-grade-plan { scroll-margin-top: 110px; margin: 30px 0; }
+.ny-plan { min-width: 0; background: #fff; border: 1px solid var(--us-line); border-radius: 20px; box-shadow: 0 10px 36px #1b436408; }
+.ny-plan > header, .ny-plan-work, .ny-plan > footer { padding: clamp(18px, 3.5vw, 34px); }
+.ny-plan > header { background: linear-gradient(120deg,#eff7ff,#e7f9f6); border-radius: 19px 19px 0 0; }
+.us-page .ny-plan header h2 { margin-block: 9px 14px; max-width: 35ch; }
+.ny-plan-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+.ny-plan-nav button, .ny-plan-lessons button[aria-pressed] {
+  display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 10px 15px; border-radius: 12px;
+  background: white; border: 1px solid #b2c7de; font: 700 .98rem/1.3 var(--us-display); cursor: pointer; color: #12355d; text-align: left;
+}
+.ny-plan-nav button[aria-pressed=true] { color: white; background: var(--us-blue); border-color: var(--us-blue); }
+.ny-plan button[aria-pressed=false]:hover { border-color: var(--us-blue); background: #f8fbff; }
+.ny-plan-work { scroll-margin-top: 115px; min-width: 0; }
+.ny-plan-work:focus-visible { outline: 3px solid #1379a1; outline-offset: -3px; }
+.ny-plan-work .water-model { max-width: 540px; margin-inline: auto; }
+.ny-plan-lessons { display: grid; grid-template-columns: minmax(240px, 32%) minmax(0,1fr); align-items: start; gap: clamp(20px,4vw,50px); }
+.ny-plan-lessons > div { display: grid; gap: 8px; }
+.ny-plan-lessons button[aria-pressed] { font-family: inherit; width: 100%; line-height: 1.4; border-color: var(--us-line); }
+.ny-plan-lessons button[aria-pressed=true] { background: var(--us-pale); border-color: #1757b8; color: #0f499a; }
+.ny-plan-lessons button[aria-pressed] span { display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; width: 26px; height: 26px; color: #18476c; background: #e6eff7; }
+.ny-plan-lessons button[aria-pressed=true] span { color: white; background: var(--us-blue); }
+.us-page .ny-plan-lessons h3 { margin-block: 10px; font-size: clamp(1.24rem,2.3vw,1.6rem); }
+.ny-plan article { font-size: 1.075rem; line-height: 1.6; }
+.ny-plan .ny-field { margin: 17px 0; border-left: 4px solid #057b73; border-radius: 3px 12px 12px 3px; background: #eef9f6; padding: 14px 18px; }
+.us-page .ny-plan button.us-text-link { font: inherit; font-weight: 700; cursor: pointer; border: none; background: transparent; padding: 10px 0; text-align: left; }
+.ny-case, .ny-check { max-width: 820px; margin: auto; }
+.ny-plan .ny-case ol, .ny-plan footer ul { list-style: decimal; margin: 14px 0 20px; padding-inline-start: 1.5rem; }
+.ny-plan li + li { margin-top: 8px; }
+.ny-plan li::marker { font-weight: 700; color: #096d72; }
+.ny-plan > footer { border-top: 1px solid var(--us-line); }
+.ny-plan footer summary { color: var(--us-blue); font-weight: 700; cursor: pointer; padding-block: 10px; }
+.ny-plan footer a:not(.us-action) { color: var(--us-blue); text-decoration: underline; text-underline-offset: 3px; }
+.ny-plan .ny-pass-link { margin-top: 14px; }
+.ny-report { margin-block: 18px; }
+.ny-report > div:not(.us-actions) { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--us-line); }
+.ny-report strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.us-page .ny-groups fieldset > div:has(button:nth-child(5)) { grid-template-columns: repeat(5,1fr); }
+.us-page .ny-picker .ny-groups button { padding-inline: 3px; }
+.us-page .ny-guide .guide-outline > .us-action { margin-block: 10px; }
+@media (max-width: 750px) {
+  .ny-plan-lessons { grid-template-columns: minmax(0, 1fr); }
+  .ny-plan-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ny-plan-nav button { justify-content: center; padding: 8px 4px; font-size: .87rem; }
+  .ny-plan-nav button svg { display: none; }
+  .ny-plan-work:has(.ny-check:not([hidden])) { padding-inline: 9px; }
+}

@@ -78,6 +78,8 @@ export default function NYWastewaterGuide({ stream, requested, onSelect }: Props
           <span>{area}</span><strong>{count}</strong>
           <span className="guide-topic-bar" aria-hidden="true"><span style={{ width: count + "%" }} /></span>
         </li>)}</ul>
+        <p>{item.math} of the 100 reference questions involve calculations.</p>
+        <a className="us-action" href="#ny-grade-plan">Study Grade {item.grade} and try 12 questions</a>
         <a className="us-text-link" href={item.outline} target="_blank" rel="noopener noreferrer">
           Open Grade {item.grade} outline (PDF) <ArrowUpRight aria-hidden size={16} />
         </a>

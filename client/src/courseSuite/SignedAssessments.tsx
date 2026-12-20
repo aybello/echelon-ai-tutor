@@ -32,6 +32,8 @@ export interface SignedAuthority {
 type Selections = { pos: number; ticket: string; answers: (number | null)[] };
 export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 'submitted'; pos: number; ticket: string; attempt: string } | { kind: 'expired'; attempt?: string };
 export type SignedSession = {
+  /** An optional course-specific practice filter. The source book and scoring stay unchanged. */
+  practiceFocus?: ReadonlySet<string>;
   saved: { practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
   // A refused sending patch must not be followed by a finish POST.
   save: (patch: { pid?: string; seen?: string[]; grades?: Record<string, boolean>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
@@ -126,7 +128,7 @@ function Options({ q, value, choose, locked = false }: { q: SuitePrompt; value: 
 }
 function Practice({ study, session: b, authority, course, notice }: Props) {
   const { saved: s, save } = b;
-  const list = study.practice.filter(q => s.practiceModule === 'all' || q.area === s.practiceModule);
+  const list = study.practice.filter(q => b.practiceFocus ? b.practiceFocus.has(q.id) : s.practiceModule === 'all' || q.area === s.practiceModule);
   const at = Math.max(0, list.findIndex(q => q.id === s.pid));
   const q = list[at];
   const questionRef = useRef<HTMLParagraphElement>(null);
@@ -144,7 +146,7 @@ function Practice({ study, session: b, authority, course, notice }: Props) {
   // Existing saved sessions may only record completion. Never infer that a missing grade was a wrong answer.
   const correctCount = answered.every(item => typeof s.grades?.[item.id] === 'boolean')
     ? answered.filter(item => s.grades?.[item.id]).length : undefined;
-  const controls = (
+  const controls = b.practiceFocus ? undefined : (
     <PracticeOptions modules={study.lessons.map(l => ({ name: l.area }))}
       moduleLabels={Object.fromEntries(study.lessons.map(l => [l.area, l.title]))}
       selectedModule={s.practiceModule === 'all' ? null : s.practiceModule}

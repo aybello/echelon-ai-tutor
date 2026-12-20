@@ -1,0 +1,155 @@
+import { readFileSync } from "node:fs";
+import { chromium, type Browser, type Page } from "@playwright/test";
+import { build } from "esbuild";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import activated from "@/lib/nyPrep/activated";
+import nonactivated from "@/lib/nyPrep/nonactivated";
+import collection from "@/lib/nyPrep/collection";
+import treatment from "@/lib/nyPrep/treatment";
+import distribution from "@/lib/nyPrep/distribution";
+
+const origin = "https://echelonpass.com";
+const route = (stream: string, grade: string) => `${origin}/us/courses?state=NY&stream=${stream}&grade=${grade}`;
+let browser: Browser;
+let html: string;
+
+beforeAll(async () => {
+  const bundle = await build({
+    bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "ny-prep.js",
+    define: { "process.env.NODE_ENV": '"production"' },
+    alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
+    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import { createRoot } from "react-dom/client";
+      import USCourses from "./client/src/pages/USCourses";
+      createRoot(document.getElementById("root")).render(<USCourses />);
+    ` },
+    plugins: [{ name: "offline-ny-study", setup(builder) {
+      builder.onResolve({ filter: /(?:lib\/trpc|_core\/hooks\/useAuth|hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: `
+        const empty = {useQuery: () => ({data: null})};
+        const products = ["ny-water-treatment", "ny-water-distribution"].map(key => ({ key, questionCount: 250 }));
+        export const useAuth = () => ({user: null, isAuthenticated: false});
+        export const usePageMeta = () => {};
+        export const trpc = {dashboardAuth: {me: empty}, auth: {me: empty}, stripe: {
+          getCommercialAvailability: {useQuery: () => ({data: {products}})},
+          checkAccess: {useQuery: () => ({data: {hasAccess: false}})},
+          createCheckoutSession: {useMutation: () => ({mutate: () => { throw Error("Unexpected checkout"); }})}
+        }};
+      ` }));
+    } }],
+  });
+  const base = readFileSync("client/src/index.css", "utf8").replace(/^@import.*$/gm, "");
+  const script = bundle.outputFiles.find(file => file.path.endsWith(".js"))!.text;
+  const styles = bundle.outputFiles.find(file => file.path.endsWith(".css"))!.text;
+  html = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}body{margin:0}${base}\n${styles}</style><div id="root"></div><script>${script}</script>`;
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
+}, 30000);
+afterAll(async () => { await browser?.close(); });
+
+async function offlinePage(stream: string, grade: string) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 820 }, reducedMotion: "reduce" });
+  page.setDefaultTimeout(5000);
+  await page.route("**/*", request => request.request().resourceType() === "document"
+    ? request.fulfill({ contentType: "text/html", body: html }) : request.abort());
+  await page.goto(route(stream, grade));
+  return page;
+}
+
+async function checkWidth(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), page.url()).toBe(true);
+}
+
+const programs = [
+  { stream: "water-treatment", guides: treatment, count: 5 },
+  { stream: "water-distribution", guides: distribution, count: 2 },
+  { stream: "wastewater-treatment", guides: [...nonactivated, ...activated], count: 8 },
+  { stream: "wastewater-collection", guides: collection, count: 4 },
+];
+
+it.each(programs)("loads each $stream grade by URL on mobile with only the two NY water products listed", async ({ stream, guides, count }) => {
+  expect(new Set(guides.map(g => g.grade)).size).toBe(count);
+  const page = await offlinePage(stream, guides[0].grade);
+  try {
+    for (const guide of guides) {
+      const url = route(stream, guide.grade);
+      if (page.url() !== url) await page.evaluate(href => history.replaceState({}, "", href), url);
+      const plan = page.locator(`[data-grade-plan="${guide.grade}"]`);
+      expect(await plan.locator("h2").textContent()).toBe(guide.title);
+      expect(await plan.getByRole("group", { name: "Study topics" }).getByRole("button").count()).toBe(guide.sections.length);
+      expect(await plan.locator("article h3").textContent()).toBe(guide.sections[0].title);
+      expect(await plan.locator("footer").textContent()).toContain(guide.eligibility);
+      expect(await plan.locator("footer details a").count()).toBe(guide.sources.length);
+      expect(await page.locator("[data-grade-plan]").count()).toBe(1);
+      if (stream.startsWith("wastewater-")) {
+        expect(await page.locator('[data-us-purchase], [data-wastewater-offer], a[href*="tab=mock"]').count()).toBe(0);
+        expect(await page.locator("[data-ny-grade]").getAttribute("data-ny-grade")).toBe(guide.grade);
+      } else {
+        expect(await page.locator("[data-us-purchase]").getAttribute("data-us-purchase")).toBe("ny-" + stream);
+      }
+      await checkWidth(page);
+    }
+  } finally { await page.close(); }
+}, 25000);
+
+it("works through Grade 3A, recommends the highest-weight missed topic, retries all misses and clears progress when the grade changes", async () => {
+  const page = await offlinePage("wastewater-treatment", "3A");
+  try {
+    const source = activated.find(g => g.grade === "3A")!;
+    const plan = page.locator('[data-grade-plan="3A"]');
+    const activity = (name: string) => plan.getByRole("group", { name: "Study activity" }).getByRole("button", { name, exact: true }).click();
+    await activity("Worked case");
+    expect(await plan.locator("article").textContent()).toContain(source.worked.problem);
+    expect(await plan.locator("article li").count()).toBe(source.worked.steps.length);
+    await checkWidth(page);
+    await activity("Equipment");
+    const figure = plan.getByRole("figure");
+    expect(await figure.locator("figcaption").textContent()).toContain("nitrogen");
+    await figure.getByRole("button", { name: "Next diagram label" }).click();
+    expect(await figure.locator('[aria-live="polite"]').textContent()).toContain("Anoxic Zone");
+    await checkWidth(page);
+    await activity("Practice");
+    const quiz = plan.locator("[data-study-questions]");
+    for (const question of source.questions) {
+      expect(await quiz.textContent()).toContain(question.prompt);
+      await quiz.getByRole("radio").nth((question.correct + 1) % 4).check();
+      await quiz.getByRole("button").click();
+      expect(await quiz.locator('[data-correct="false"]').textContent()).toContain(question.explanation);
+      await quiz.getByRole("button").click();
+    }
+    expect(await quiz.locator("h3").textContent()).toBe("0 of 12 correct");
+    const report = quiz.getByRole("region", { name: "Your topic results" });
+    expect(await report.locator("strong").count()).toBe(4);
+    await checkWidth(page);
+    // Process control is 40 of 100 in the linked Grade 3A outline.
+    const topic = source.sections[1];
+    await report.getByRole("button", { name: "Review " + topic.title }).click();
+    expect(await plan.locator("article h3").textContent()).toBe(topic.title);
+    await activity("Practice");
+    await report.getByRole("button", { name: "Retry missed questions (12)" }).click();
+    expect(await quiz.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
+    expect(await quiz.textContent()).toContain(source.questions[0].prompt);
+    await quiz.getByRole("radio").nth(source.questions[0].correct).check();
+    await quiz.getByRole("button").click();
+    await quiz.locator('[data-correct="true"]').waitFor();
+    expect(await quiz.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("1");
+    await page.getByRole("button", { name: "Grade 2A", exact: true }).click();
+    await page.locator('[data-grade-plan="2A"]').waitFor();
+    expect(new URL(page.url()).searchParams.get("grade")).toBe("2A");
+    await page.getByRole("button", { name: "Grade 3A", exact: true }).click();
+    await activity("Practice");
+    expect(await quiz.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
+    expect(await quiz.locator("[data-correct], input:checked").count()).toBe(0);
+  } finally { await page.close(); }
+}, 30000);
+
+it("does not substitute a grade for an activated-sludge selection on the collection route", async () => {
+  const page = await offlinePage("wastewater-collection", "3A");
+  try {
+    await page.getByRole("alert").waitFor();
+    expect(await page.locator("[data-grade-plan], [data-ny-grade], [data-us-purchase]").count()).toBe(0);
+    await page.getByRole("button", { name: "Grade 3", exact: true }).click();
+    await page.locator('[data-grade-plan="3"]').waitFor();
+    expect(new URL(page.url()).searchParams.get("grade")).toBe("3");
+    expect(await page.getByRole("alert").count()).toBe(0);
+  } finally { await page.close(); }
+}, 15000);

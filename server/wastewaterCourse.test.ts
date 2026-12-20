@@ -1,3 +1,5 @@
+import { nyExamProfile, nyMockVersion } from "../shared/nyExamPrep";
+import { nyMockPool } from "./wastewaterCourses/nyMock";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { wastewaterPaths } from "../shared/wastewaterPaths";
 import { courseSuiteRegistry, prepareCourseStudy } from "../shared/courseSuite";
@@ -124,6 +126,44 @@ describe("US independent wastewater courses", () => {
     const next = await rpc.start(scope);
     vi.setSystemTime(next.deadline);
     expect(await rpc.finish({ ...scope, ticket: next.ticket, answers: blank() })).toEqual({ status: "expired" });
+  });
+
+  it("binds New York mock starts, submissions, reviews and tutoring to one authorized grade", async () => {
+    const { rpc } = caller();
+    const ny = { ...scope, key: "us-ww-ny-treatment" };
+    const graded = { ...ny, nyMock: { grade: "3A", version: nyMockVersion } } as const;
+    const nonA = { ...ny, nyMock: { ...graded.nyMock, grade: "3" } };
+    const collection = { ...nonA, key: "us-ww-ny-collection" };
+    expect((await rpc.open(ny)).nyMockVersion).toBe(nyMockVersion);
+    expect((await rpc.open(scope)).nyMockVersion).toBeUndefined();
+    await expect(caller(4, null).rpc.start(graded)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller(6).rpc.start(graded)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    for (const key of [scope.key, collection.key]) {
+      await expect(rpc.start({ ...graded, key })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    }
+    const form = await rpc.start(graded);
+    expect(form.items.every(q => Object.keys(q).sort().join() === "area,id,options,stem,topic")).toBe(true);
+    expect((await rpc.resume({ ...graded, ticket: form.ticket }))).toMatchObject({ items: form.items });
+    for (const input of [ny, nonA, collection]) {
+      await expect(rpc.resume({ ...input, ticket: form.ticket })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      await expect(rpc.finish({ ...input, ticket: form.ticket, answers: blank() })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    }
+    const profile = nyExamProfile("wastewater-treatment", "3A")!;
+    const pool = nyMockPool(banks[ny.key]!, profile);
+    const answers = form.items.map(q => pool.find(row => row.id === q.id)!.key);
+    const gradedForm = await rpc.finish({ ...graded, ticket: form.ticket, answers });
+    if (gradedForm.status !== "submitted") throw new Error("Expected submission");
+    expect(gradedForm.correct).toBe(100);
+    const ticket = gradedForm.ticket;
+    const reference = { kind: "review" as const, id: form.items[0]!.id, receipt: ticket };
+    expect(await rpc.review({ ...graded, ticket })).toEqual(gradedForm);
+    await expect(rpc.tutor({ ...graded, reference, messages })).resolves.toMatchObject({ reply: "Teaching example" });
+    for (const input of [ny, nonA, collection]) {
+      await expect(rpc.review({ ...input, ticket })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      await expect(rpc.tutor({ ...input, reference, messages })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    }
+    await expect(caller(6).rpc.review({ ...graded, owner: "6", ticket })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    expect((await rpc.start(collection)).items).toHaveLength(100);
   });
 
   it("blocks an invalid key and duplicated questions before publication", () => {

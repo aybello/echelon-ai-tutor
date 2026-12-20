@@ -13,11 +13,13 @@ type GradedPrompt = SuitePrompt & { key: number; explanation: string; steps: rea
 // The caller supplies an allowlisted prompt serializer, never the grading row.
 export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>({
   version: VERSION, areas: AREAS, questions: MOCK, poolSize, seconds: DURATION, passPercent: PASS_PERCENT,
-  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0, portablePractice,
+  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0, portablePractice, selectFromShuffled,
 }: {
   version: string; areas: readonly string[]; questions: number; poolSize: number; seconds: number;
   passPercent: number; issuer: string; type: string; guaranteed?: number;
   data: () => { mock: readonly R[] }; prompt: (row: R) => P;
+  /** Optional server-side outline sampler. The signed order always indexes the original pool. */
+  selectFromShuffled?: (order: readonly number[]) => number[];
   /** Only for unlimited-retake practice with no official result. A signed attempt can
    * survive a process change, but there is no cross-instance submission lock. */
   portablePractice?: (verifiedOwner: string) => boolean;
@@ -113,7 +115,10 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     }
     // Select from a larger pool after shuffling, keeping any guaranteed
     // prefix (the local chapter) represented on each attempt.
-    if (poolSize > MOCK) {
+    if (selectFromShuffled) {
+      const selected = orderSchema.parse(selectFromShuffled(order));
+      order.splice(0, order.length, ...selected);
+    } else if (poolSize > MOCK) {
       let omit = poolSize - MOCK;
       for (let i = order.length - 1; i >= 0 && omit > 0; i--) {
         if (order[i]! >= guaranteed) { order.splice(i, 1); omit--; }

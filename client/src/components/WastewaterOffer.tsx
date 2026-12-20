@@ -9,8 +9,8 @@ import "./WastewaterOffer.css";
 
 function localScope(path: WastewaterPath) {
   if (path.code === "NY") return path.stream === "treatment"
-    ? "Check your NYWEA treatment grade, including the A suffix for activated sludge, then work through a plant classification example."
-    : "Compare NYWEA’s four voluntary collection grades. Practice lift station and sewer decisions for the grade you’re studying.";
+    ? "Choose Grades 1–4 or 1A–4A for activated sludge. Practice by topic and take a 100-question mock using your grade’s study outline."
+    : "Choose one of NYWEA’s four voluntary collection grades. Practice lift station and sewer decisions, then take a 100-question mock for your grade.";
   const guide = wastewaterGuide(path.code, "wastewater-" + path.stream);
   if (!guide) return "Explore voluntary NEWEA regional certification and check which credential your employer accepts.";
   if (guide.status === "future") return "Study collection operations and compare Michigan’s voluntary credential with the pending EGLE program. No future exam coverage is promised.";

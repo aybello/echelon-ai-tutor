@@ -1,3 +1,4 @@
+import { nyExamProfile, nyWaterGrade } from "./nyExamPrep";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
@@ -203,6 +204,9 @@ export function safeCurrentDestination(destination: string): string {
     if (edition) params.set("state", edition.code);
     const tab = query.get("tab");
     if (tab && query.getAll("tab").length === 1 && ["practice", "mock", "flashcards", "games", "notes", "home"].includes(tab)) params.set("tab", tab);
+    const grade = edition && edition.code === "NY" && query.getAll("grade").length === 1
+      ? nyExamProfile("wastewater-" + wastewater, query.get("grade"))?.grade : undefined;
+    if (grade) params.set("grade", grade);
     return url.pathname + (params.size ? "?" + params : "");
   }
   // The state picker also works without country=US. Rebuild the selection from
@@ -224,6 +228,11 @@ export function safeCurrentDestination(destination: string): string {
       const pass = wastewaterStreamForProduct(product);
       if (pass && stream === "wastewater-" + pass && (!state || wastewaterEdition(pass, state.code))) params.set("usProduct", product);
       else if (selected) params.set("usProduct", selected.courseKey);
+    }
+    if (state?.code === "NY" && stream && !query.has("province") && !query.has("lesson")
+        && ["state", "stream", "grade"].every(key => query.getAll(key).length === 1)) {
+      const grade = nyExamProfile(stream, query.get("grade"))?.grade ?? nyWaterGrade(stream, query.get("grade"));
+      if (grade) params.set("grade", grade);
     }
     const hash = url.hash === "#course-prices" || url.hash === "#courses" ? url.hash : "";
     return `${url.pathname}${params.size ? `?${params}` : ""}${hash}`;

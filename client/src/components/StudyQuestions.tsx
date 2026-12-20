@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { StudyQuestion } from "@/lib/wastewaterGuides/types";
 import "./StudyWorkspace.css";
 import "./PracticeWorkspace.css";
@@ -7,11 +7,13 @@ import { PracticeActions, PracticeFeedback, PracticeHeader, PracticeQuestion } f
 import "./StudyGuide.css";
 
 /** Embedded public examples. Scoring stays local and never changes course or exam progress. */
-export default function StudyQuestions({ pool, topics, title, retry }: {
+export default function StudyQuestions({ pool, topics, title, retry, renderReview, onRestart }: {
   pool: readonly StudyQuestion[];
   topics?: readonly string[];
   title: string;
   retry: string;
+  renderReview?: (answers: readonly number[]) => ReactNode;
+  onRestart?: () => void;
 }) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [picked, setPicked] = useState<number | null>(null);
@@ -59,6 +61,7 @@ export default function StudyQuestions({ pool, topics, title, retry }: {
       <span className="us-kicker">{title} · Practice complete</span>
       <h3 ref={resultRef} tabIndex={-1}>{correct} of {pool.length} correct</h3>
       <p>{correct < pool.length ? "Review the explanations for the questions you missed." : "You answered every question correctly."} This short set does not predict your exam result.</p>
+      {renderReview?.(answers)}
       {pool.map((item, i) => answers[i] !== item.correct && <details key={i}>
         <summary>{topics?.[i] ?? `Question ${i + 1}`}</summary>
         <p>{item.prompt}</p>
@@ -66,7 +69,7 @@ export default function StudyQuestions({ pool, topics, title, retry }: {
         <p><strong>Correct answer</strong> · {item.choices[item.correct]}</p>
         <p>{item.explanation}</p>
       </details>)}
-      <button className="us-action" type="button" onClick={() => setAnswers([])}>{retry}</button>
+      <button className="us-action" type="button" onClick={() => { setAnswers([]); onRestart?.(); }}>{retry}</button>
     </div>}
   </div>;
 }

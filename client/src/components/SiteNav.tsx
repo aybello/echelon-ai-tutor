@@ -1,3 +1,4 @@
+import { nyWaterGrade } from "@shared/nyExamPrep";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { LanguageSwitch, useSiteLanguage } from "@/lib/siteLanguage";
@@ -139,6 +140,7 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
     if (product) context.set("usProduct", product.courseKey);
     else if (rawGrade) {
       const grade = hasNYGuide(state.code, stream) ? nyGrade(stream, rawGrade)?.grade
+        : state.code === "NY" ? nyWaterGrade(stream, rawGrade)
         : hasNeweaPractice(state.code, stream) ? neweaGrade(rawGrade) : undefined;
       if (grade) context.set("grade", grade);
     }

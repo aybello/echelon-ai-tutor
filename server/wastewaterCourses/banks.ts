@@ -14,7 +14,7 @@ type Pool = "practice" | "mock";
 type Row = ReturnType<typeof makeRow>;
 const normalize = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 
-function makeRow(item: Item, area: string, topic: string, pool: Pool, id: string) {
+export function makeRow(item: Item, area: string, topic: string, pool: Pool, id: string) {
   const [stem, correct, other1, other2, other3, explanation, difficulty, calculation] = item;
   // Reproducible across hosts and attempts within this release. No answer is
   // inferred from row number. Changing answer order requires a version bump.

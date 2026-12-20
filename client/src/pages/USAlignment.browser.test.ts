@@ -41,7 +41,11 @@ beforeAll(async () => {
   for (const file of result.outputFiles) {
     if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
   }
-  css = readFileSync("client/src/index.css", "utf8") + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
+  // Split builds can emit a lazy lesson's stylesheet before the entry sheet.
+  // Pair the landing page and finder styles with the /stdin.js document below.
+  const entryStyles = result.outputFiles.find(file => file.path.endsWith("/stdin.css"));
+  if (!entryStyles) throw new Error("Missing US alignment fixture entry stylesheet");
+  css = readFileSync("client/src/index.css", "utf8") + entryStyles.text;
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox", "--disable-webgl"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });

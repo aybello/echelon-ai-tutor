@@ -6,6 +6,8 @@
 
 ## First priority · US wastewater
 
+**New York grade review · 20 December** · [19 study paths](../us-launch/NY-OPERATOR-PREP.md) cover four streams. Twelve wastewater grades have topic practice and separate timed forms. Verify the [drinking water corrections](../us-launch/NY-WATER-BANK-REVIEW.md) and complete the release checks before promoting. For the next state, confirm local authority evidence, approved grades and credible study outlines before adding weighted forms.
+
 **50-state audit · 20 December** · The [catalogue audit](../us-launch/US-CATALOGUE-AUDIT.md) and [state-by-state review](../us-launch/US-STATE-REVIEW.md) cover 200 selections. Four new independent water guides use existing passes. Follow the state checks before expanding claims. Integrate the wastewater changes first, then verify both new passes before advertising.
 
 **20 December update** · [PR #417](https://github.com/aybello/echelon-ai-tutor/pull/417) adds [two wastewater study passes covering 35 editions](../us-launch/WASTEWATER-COURSES.md). Start release checks with New York treatment and voluntary NYWEA collection. Confirm professional review, the deployed version, both test purchases and learner access before enabling sales or promoting either pass. The separate 500-question New York draft remains under review.

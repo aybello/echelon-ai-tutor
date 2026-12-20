@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { TRPCClientError } from "@trpc/client";
 import { Link, useLocation, useSearch } from "wouter";
 import { hasNeweaPractice, neweaGrade } from "@/lib/newea";
-import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
+import { hasNYGuide, nyGrade, nyGradeGroups } from "@/lib/nyWastewaterGuide";
 import { listedWastewater } from "@/lib/wastewaterOffer";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -71,9 +72,12 @@ function isDenied(error: unknown) {
 
 type Scope = { owner: string; key: string; version: typeof wastewaterVersion };
 type Verified = { scope: Scope; book: Book; deny: () => void };
-function Study({ api, scope, book, deny, learner }: Verified & { api: Client; learner: boolean }) {
+function Study({ api, scope, book, deny, learner, profile }: Verified & {
+  api: Client; learner: boolean; profile?: NYExamProfile;
+}) {
   const result = useMemo(() => {
     const sources = book.suite.sources;
+    const examScope = profile ? { ...scope, nyMock: { version: nyMockVersion, grade: profile.grade } as const } : scope;
     try {
       for (const name of ["practiceAnswer", "start", "resume", "finish", "review", "tutor"] as const) {
         if (typeof api[name]?.mutate !== "function") throw new Error("Incomplete course transport");
@@ -82,13 +86,13 @@ function Study({ api, scope, book, deny, learner }: Verified & { api: Client; le
         owner: scope.owner, key: scope.key, metadata: book.suite,
         assessment: {
           practiceAnswer: (id, choice) => api.practiceAnswer.mutate({ ...scope, id, choice }),
-          start: () => api.start.mutate(scope),
-          resume: ticket => api.resume.mutate({ ...scope, ticket }),
-          review: ticket => api.review.mutate({ ...scope, ticket }),
-          finish: (ticket, answers) => api.finish.mutate({ ...scope, ticket, answers }),
+          start: () => api.start.mutate(examScope),
+          resume: ticket => api.resume.mutate({ ...examScope, ticket }),
+          review: ticket => api.review.mutate({ ...examScope, ticket }),
+          finish: (ticket, answers) => api.finish.mutate({ ...examScope, ticket, answers }),
         },
         tutor: async (reference, messages, signal) => {
-          try { return await api.tutor.mutate({ ...scope, reference, messages }, { signal }); }
+          try { return await api.tutor.mutate({ ...(reference.kind === "review" ? examScope : scope), reference, messages }, { signal }); }
           catch (e) {
             if (isDenied(e)) deny();
             throw e;
@@ -99,12 +103,23 @@ function Study({ api, scope, book, deny, learner }: Verified & { api: Client; le
         cards: { [sources.cards]: book.cards },
       });
     } catch { return null; }
-  }, [api, scope, book, deny]);
+  }, [api, scope, book, deny, profile]);
   if (!result) return <p role="alert">This edition could not be verified. Reload to check its sources.</p>;
-  return <Workspace learner={learner} binding={result} book={book} deny={deny} />;
+  return <Workspace profile={profile} learner={learner} binding={result} book={book} deny={deny} />;
 }
 
-function Workspace({ binding, book, deny, learner }: {
+// A grade owns only its tab-local timed draft and receipt. Switching grades
+// cannot overwrite a general mock or reset shared study progress.
+function GradeDraft({ slot, book, deny, children }: {
+  slot: string; book: Book; deny: () => void;
+  children: (session: SignedSession, warning: string) => ReactNode;
+}) {
+  const { session, warning } = useSignedSession(slot, book, book.suite.exam.questions, deny, { mode: "review" });
+  return children(session, warning);
+}
+
+function Workspace({ binding, book, deny, learner, profile }: {
+  profile?: NYExamProfile;
   learner: boolean;
   binding: BoundCourseSuite<SignedAuthority, SignedSession>;
   book: Book; deny: () => void;
@@ -128,8 +143,22 @@ function Workspace({ binding, book, deny, learner }: {
       navigate(`${wastewaterStudyHref(path.stream)}?${query}`, { replace: true });
     }
   }
-  return <CourseFrame><section className="practice-screen-main">
-    <CourseSuiteHost binding={binding} session={session} page={page} onPage={changePage}
+  const stream = `wastewater-${path.stream}` as const;
+  const ny = path.code === "NY" && book.nyMockVersion === nyMockVersion;
+  const [topic, setTopic] = useState("all");
+  const topics = profile && book.nyPractice?.[profile.track];
+  const focused = topics?.filter(q => topic === "all" || (topic === "math" ? q.math : String(q.section) === topic));
+  const practiceFocus = page === "practice" && focused?.length ? new Set(focused.map(q => q.id)) : undefined;
+  function chooseGrade(grade: string) {
+    setTopic("all");
+    const query = new URLSearchParams();
+    if (learner) query.set("state", "NY");
+    query.set("tab", page);
+    if (grade) query.set("grade", grade);
+    navigate((learner ? wastewaterStudyHref(path.stream) : path.route) + "?" + query);
+  }
+  const renderTools = (current: SignedSession, gradeWarning?: string) =>
+    <CourseSuiteHost binding={binding} session={practiceFocus ? { ...current, practiceFocus } : current} page={page} onPage={changePage}
       renderVisual={area => area === "1"
         ? <aside className="ww-benchmark" aria-label="Local guidance">
             <strong>Independent exam guidance and field practice</strong>
@@ -142,14 +171,51 @@ function Workspace({ binding, book, deny, learner }: {
         : <WastewaterLessonDiagram key={area} area={area} stream={path.stream} />}
       answered={saved.seen.length} toolPrefix="ww-course" persistProgress={learner}
       flashcards={saved.flashcards} game={saved.game} onFlashcards={flashcards => save({ flashcards })}
-      onGame={game => save({ game })} onPracticeSection={area => { session.changeModule(area); changePage("practice"); }}
+      onGame={game => save({ game })} onPracticeSection={area => {
+        session.changeModule(area);
+        if (profile) setTopic("chapters");
+        changePage("practice");
+      }}
       notice={<>
         {warning && <p role="status">{warning}</p>}
+        {gradeWarning && <p role="status">{gradeWarning}</p>}
+        {ny && (page === "mock" || page === "practice") && <section className="ww-benchmark ny-mock" aria-label="New York study settings">
+          <label>{page === "mock" ? "New York practice exam" : "New York practice grade"}
+            <select value={profile?.grade ?? ""} onChange={e => chooseGrade(e.target.value)}>
+              <option value="">General {path.stream} practice</option>
+              {nyGradeGroups(stream).map(group => <optgroup key={group.label} label={group.label}>
+                {group.grades.map(g => <option value={g.grade} key={g.grade}>Grade {g.grade} · {group.label}</option>)}
+              </optgroup>)}
+            </select>
+          </label>
+          {new URLSearchParams(search).has("grade") && !profile && <p role="alert">That grade is unavailable. Choose your approved grade above.</p>}
+          {page === "practice" && topics?.length && profile ? <label>Practice focus
+            <select value={topic} onChange={e => setTopic(e.target.value)}>
+              <option value="all">All grade topics ({topics.length})</option>
+              {profile.topics.map(({ area }, i) => <option value={i} key={area}>
+                {area} ({topics.filter(q => q.section === i).length})
+              </option>)}
+              <option value="math">Calculations only ({topics.filter(q => q.math).length})</option>
+              <option value="chapters">Browse all chapters, including New York rules</option>
+            </select>
+          </label> : null}
+          {page === "mock" && profile && <>
+            <p><strong>Grade {profile.grade} · {profile.math} calculations in 100 questions</strong></p>
+            <p>These original questions follow the topic counts in the WPI study outline linked by NYWEA.
+              {path.stream === "collection" ? " Collection certification is voluntary." : " Keep the A suffix for activated sludge."}
+              {" "}Your actual exam may differ. Three hours and 70% are practice settings.</p>
+            <details><summary>See topic counts</summary>
+              <ul>{profile.topics.map(t => <li key={t.area}>{t.area} · {t.count}</li>)}</ul>
+              <a href={nyGrade(stream, profile.grade)?.outline} target="_blank" rel="noopener noreferrer">Read the Grade {profile.grade} reference (PDF)</a>
+            </details>
+          </>}
+          {page === "mock" && <p>Each grade has a separate attempt in this tab. Switching grades keeps the timer running.</p>}
+        </section>}
         {learner && page === "practice" && !saved.seen.length && <p className="ww-intro">
           Confirm an answer for feedback and AI Tutor.{" "}
           <button type="button" onClick={() => changePage("home")}>Explore {path.state} study notes</button>
         </p>}
-        {(page === "home" || page === "mock") && <div className="ww-benchmark">
+        {(page === "home" || (page === "mock" && !profile)) && <div className="ww-benchmark">
           <strong>Independent operator preparation</strong>
           <p>Technical chapters are shared across states. The local chapter covers credential scope. Echelon’s 100 questions, three hours and 70% target are study settings. Check the issuer’s rules for your exam.</p>
           {learner && <p>Practice, cards and game progress stay in this browser until you sign out or clear site data. Keep this tab open for your timed mock and its review.</p>}
@@ -160,14 +226,20 @@ function Workspace({ binding, book, deny, learner }: {
             </section>)}</details>}
         </div>}
       </>}
-    />
+    />;
+  const gradeSlot = profile && page === "mock" ? [slot, nyMockVersion, profile.grade].join(":") : undefined;
+  return <CourseFrame><section className="practice-screen-main">
+    {gradeSlot ? <GradeDraft key={gradeSlot} slot={gradeSlot} book={book} deny={deny}>{renderTools}</GradeDraft> : renderTools(session)}
   </section></CourseFrame>;
 }
 
 type Failure = "signed-out" | "pass" | "unavailable";
 
 function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Failure; retry: () => void }) {
-  const account = signInHref(openHref(path.stream, path.code, studyTab(useSearch())));
+  const search = useSearch();
+  const grades = new URLSearchParams(search).getAll("grade");
+  const profile = path.code === "NY" && grades.length === 1 ? nyExamProfile("wastewater-" + path.stream, grades[0]) : undefined;
+  const account = signInHref(openHref(path.stream, path.code, studyTab(search)) + (profile ? "&grade=" + profile.grade : ""));
   const inventory = useOperatorInventory();
   const pass = listedWastewater(inventory, path.stream)
     && usCoursePassHref(wastewaterProductKey(path.stream), `country=US&state=${path.code}`);
@@ -189,13 +261,14 @@ function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Fai
 }
 
 function Edition({ path, reviewOwner }: { path: WastewaterPath; reviewOwner?: string }) {
-  // The grade belongs to the public guide only. Never use it to scope a paid bank.
+  // A grade selects study materials within one stream. It never selects an entitlement.
   const search = useSearch();
   const grades = new URLSearchParams(search).getAll("grade");
   const stream = `wastewater-${path.stream}`;
   const grade = grades.length !== 1 ? undefined
     : hasNYGuide(path.code, stream) ? nyGrade(stream, grades[0])?.grade
     : hasNeweaPractice(path.code, stream) ? neweaGrade(grades[0]) : undefined;
+  const profile = useMemo(() => path.code === "NY" ? nyExamProfile(stream, grade) : undefined, [path.code, stream, grade]);
   const guide = new URLSearchParams({ state: path.code, stream });
   if (grade) guide.set("grade", grade);
   const utils = trpc.useUtils();
@@ -259,7 +332,7 @@ function Edition({ path, reviewOwner }: { path: WastewaterPath; reviewOwner?: st
       {reviewOwner ? <span>Private review</span> : <Link href="/account">My account</Link>}
     </nav>
     {!access ? <p className="ww-directory" role="status">Verifying access to {path.title}…</p>
-      : typeof access !== "string" ? <Study key={access.scope.owner} api={api} learner={!reviewOwner} {...access} />
+      : typeof access !== "string" ? <Study key={access.scope.owner} api={api} learner={!reviewOwner} profile={access.book.nyMockVersion === nyMockVersion ? profile : undefined} {...access} />
       : reviewOwner ? <p className="ww-directory" role="alert">Review access could not be verified. Check your account and reload.</p>
       : <AccessHelp path={path} reason={access} retry={() => { setAccess(undefined); setEpoch(n => n + 1); }} />}
   </>;

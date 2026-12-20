@@ -1,3 +1,7 @@
+import { nyTreatmentExtra } from "./wastewaterCourses/nyTreatmentExtra";
+import { nyActivatedExtra } from "./wastewaterCourses/nyActivatedExtra";
+import { nyNonactivatedExtra } from "./wastewaterCourses/nyNonactivatedExtra";
+import { nyCollectionExtra } from "./wastewaterCourses/nyCollectionExtra";
 import { describe, expect, it } from "vitest";
 import { curricula } from "./wastewaterCourses/banks";
 
@@ -60,6 +64,12 @@ const rows = Object.entries(curricula).flatMap(([stream, { core, local }]) =>
       }))
     ))
 );
+for (const [name, groups] of Object.entries({ nyTreatmentExtra, nyActivatedExtra, nyNonactivatedExtra, nyCollectionExtra })) {
+  groups.forEach((group, i) => group.forEach((item, index) => rows.push({
+    stream: name === "nyCollectionExtra" ? "collection" : "treatment", area: name + "-" + i,
+    pool: "mock", index, item, label: [name, i, index + 1].join("."),
+  })));
+}
 
 describe("US wastewater assessment authorship", () => {
   it("respects precedence, rounds once and rejects malformed arithmetic", () => {

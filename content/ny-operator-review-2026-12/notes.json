@@ -1,0 +1,79 @@
+[
+  {
+    "bankKey": "ny-water-treatment",
+    "module": "New York water operator certification rules",
+    "old": "Grade family A covers surface water treatment, such as treatment of water drawn directly from a reservoir. Grade family B covers groundwater treatment, such as treatment of water pumped from drilled wells.",
+    "new": "A covers filtered surface water and filtered groundwater under the direct influence of surface water. B includes eligible groundwater outside direct surface influence and certain filtration-avoidance systems without clarification. Within A or B, I means a design above 2.5 MGD and II means 2.5 MGD or less. Verify the assigned plant grade, including any basic treatment classification.",
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "module": "New York water operator certification rules",
+    "old": "Grade family C applies to distribution and purchased-water systems, including a utility that buys finished water and distributes it. D is the designation for the small-system grade.",
+    "new": "C includes qualifying basic treatment designed for up to 1,000 people and nonpurchasing distribution systems serving 1,000 people or fewer. D applies to distribution systems serving more than 1,000 people and to qualifying purchasing systems responsible only for distribution.",
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "module": "New York water operator certification rules",
+    "old": "Identify what the system does: surface water treatment points to A, groundwater treatment to B, and distribution of purchased finished water to C.",
+    "new": "Check source classification and treatment process together. Verify the design flow for an A or B plant and review the basic treatment row for a small facility.",
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "module": "New York water operator certification rules",
+    "old": "Recall D for the small-system designation, and use type and size when asked what determines a system’s grade.",
+    "new": "For distribution, check the purchasing definition first. Grade D applies to qualifying purchasing systems. For other distribution systems the population split is C through 1,000 people and D above 1,000.",
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "module": "Monitoring, regulations and reporting",
+    "old": "The New York State Department of Health administers drinking water operator certification under the State Sanitary Code. For a surface water position tied to the plant's assigned grade, the operator needs an A-grade certificate that meets or exceeds that grade.",
+    "new": "NYSDOH administers drinking water operator certification under the State Sanitary Code. For responsible charge of a plant classified IA or IIA, verify a valid applicable A-grade certificate meeting the plant requirement. Check the process and assigned grade before assuming a surface supply uses the A pathway.",
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "module": "New York water operator certification rules",
+    "old": "The A family applies to surface water treatment, and the B family applies to groundwater treatment. In a designation such as IA, the letter identifies the treatment family and the Roman numeral identifies the size grade within it.",
+    "new": "The A pathway covers filtered surface water and filtered groundwater under direct surface influence. B covers qualifying groundwater outside direct surface influence and certain filtration-avoidance systems without clarification. Roman numerals in these plant grades identify the design-capacity band. Distribution grades C and D use separate criteria.",
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "module": "New York water operator certification rules",
+    "old": "The C family covers distribution, including systems that buy finished drinking water and deliver it to customers. A system does not perform surface water treatment merely because it distributes water treated by its supplier.",
+    "new": "Grade D applies to qualifying distribution-only purchasing systems. Check the purchasing definition in § 5-4.1(s). The supplier’s treatment process does not determine the operator grade for the receiving system.",
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "module": "New York water operator certification rules",
+    "old": "New York uses the D designation for its small-system operator grade. The applicable grade depends on the type and size of the public water system, not its staffing or equipment.",
+    "new": "For nonpurchasing distribution systems, C applies at 1,000 people or fewer and D above 1,000. C also covers qualifying basic treatment plants designed for 1,000 people or fewer. Confirm the applicable role and system classification with NYSDOH.",
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "module": "New York water operator certification rules",
+    "old": "Distinguish treating water from the system's own wells (B) from distributing purchased finished water (C).",
+    "new": "Check whether the system qualifies as purchasing before applying a population test. Distribution-only purchasing systems fall under D. Keep the supplier’s treatment credential separate.",
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "module": "Sampling, corrosion and regulations",
+    "old": "The New York State Department of Health administers drinking water operator certification under the State Sanitary Code. A distribution operator's certificate grade must meet or exceed the grade required for the system; an exact match is not necessary.",
+    "new": "The New York State Department of Health administers drinking water operator certification. For distribution, verify the C or D credential applicable under § 5-4.2(a)(5). The minimum-grade rule for responsible charge does not make a treatment certificate a distribution credential.",
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). Apply the listed system and operator classifications to the assigned role."
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "module": "Sampling, corrosion and regulations",
+    "old": "Read the system's required certificate grade as a minimum, not an exact match.",
+    "new": "Read the general minimum-grade rule together with the C and D distribution assignments. Neither distribution grade has numbered levels.",
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). Apply the listed system and operator classifications to the assigned role."
+  }
+]

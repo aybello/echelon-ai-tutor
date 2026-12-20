@@ -326,3 +326,68 @@ it("opens the correct paid lesson book and state references on mobile for every 
     expect(state.calls).not.toContain("start");
   });
 }, 45000);
+
+it("keeps the exact New York grade through sign-in and isolates the timed forms and their results", async () => {
+  await learnerFixture(async (page, open, state) => {
+    const root = wastewaterStudyHref("treatment", "NY") + "&tab=mock";
+    const grade = page.getByRole("combobox", { name: "New York practice exam" });
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    await open(root + "&grade=3a&token=private");
+    expect(await page.getByRole("link", { name: "Sign in", exact: true }).getAttribute("href"))
+      .toBe("/account?next=" + encodeURIComponent(root + "&grade=3A"));
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    await open(root + "&grade=3A");
+    expect(await grade.inputValue()).toBe("3A");
+    await page.getByText("Grade 3A · 14 calculations in 100 questions").waitFor();
+    await button("Start three-hour mock now").click();
+    await page.getByRole("radio").first().check();
+    await grade.selectOption("3");
+    await page.getByText("Grade 3 · 15 calculations in 100 questions").waitFor();
+    expect(await page.getByRole("radio").count()).toBe(0);
+    await button("Start three-hour mock now").click();
+    await page.getByRole("radio").last().check();
+    await grade.selectOption("3A");
+    await button("Resume existing attempt").click();
+    expect(await page.getByRole("radio").first().isChecked()).toBe(true);
+    await button("Finish mock…").click();
+    await button("Submit final answers").click();
+    const results = page.getByRole("list", { name: "Correct by section" });
+    expect(await results.innerText()).toMatch(/Process control: [01]\/40/);
+    expect(await results.innerText()).toMatch(/Lab analysis: [01]\/15/);
+    await grade.selectOption("3");
+    await button("Resume existing attempt").click();
+    expect(await page.getByRole("radio").last().isChecked()).toBe(true);
+    expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toMatch(/answers|attempt|ticket|explanation/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}, 25000);
+
+it("filters verified practice by grade, topic and calculations without mixing in reserved items", async () => {
+  await learnerFixture(async (page, open, state) => {
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-treatment"];
+    await open(wastewaterStudyHref("treatment", "NY") + "&tab=practice&grade=3A");
+    const grade = page.getByRole("combobox", { name: "New York practice grade" });
+    const focus = page.getByRole("combobox", { name: "Practice focus" });
+    expect(await focus.locator("option").first().textContent()).toContain("(150)");
+    await focus.selectOption("1");
+    expect(await focus.locator("option:checked").textContent()).toContain("Process control");
+    await focus.selectOption("math");
+    const pool = banks["us-ww-ny-treatment"]!.practice;
+    const calculation = pool.find(q => q.calculation && q.area !== "1")!;
+    await page.getByText(calculation.stem, { exact: false }).first().waitFor();
+    await page.getByRole("radio").nth(calculation.key).check();
+    await page.getByRole("button", { name: "Confirm Answer" }).click();
+    await page.getByRole("button", { name: "AI Tutor" }).waitFor();
+    await grade.selectOption("3");
+    expect(await focus.inputValue()).toBe("all");
+    expect(await focus.locator("option").first().textContent()).toContain("(140)");
+    expect(await focus.locator("option").allTextContents()).toContain("Calculations only (42)");
+    await focus.selectOption("chapters");
+    expect(await page.locator("select[aria-label=Module]").count()).toBe(1);
+    await grade.selectOption("");
+    expect(await focus.count()).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}, 20000);
