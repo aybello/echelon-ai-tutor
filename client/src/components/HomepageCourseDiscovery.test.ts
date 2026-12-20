@@ -233,11 +233,20 @@ describe("HomepageCourseDiscovery actual render", () => {
     const page = await render({ width });
     try {
       await page.getByRole("tab", { name: "United States" }).click();
+      // Maryland drinking water still has no course. New York wastewater
+      // has its own grade guide even when live pass inventory is unavailable.
+      await page.getByLabel("1. State").selectOption("MD");
+      await page.getByLabel("2. System").selectOption("water-treatment");
+      const none = page.locator("[data-finder-none]");
+      expect(await none.innerText()).toContain("We do not have a water treatment course for Maryland yet.");
+      expect(await none.getByRole("link").getAttribute("href")).toBe("/us/states/maryland?stream=water-treatment");
+      expect(await page.getByLabel("3. Level").count()).toBe(0);
+      expect(await page.getByRole("link", { name: "Try this course" }).count()).toBe(0);
+      expect(await page.getByRole("link", { name: "View access plans" }).count()).toBe(0);
       await page.getByLabel("1. State").selectOption("NY");
       await page.getByLabel("2. System").selectOption("wastewater-treatment");
-      const none = page.locator("[data-finder-none]");
-      expect(await none.innerText()).toContain("We do not have a wastewater treatment course for New York yet.");
-      expect(await none.getByRole("link").getAttribute("href")).toBe("/us/states/new-york?stream=wastewater-treatment");
+      expect(await none.count()).toBe(0);
+      expect(await page.getByRole("link", { name: "View the full study pass" }).count()).toBe(0);
       const guide = page.getByRole("link", { name: "Open the free grade guide" });
       expect(await guide.getAttribute("href")).toBe("/us/courses?state=NY&stream=wastewater-treatment");
       expect(await page.getByLabel("3. Level").count()).toBe(0);
