@@ -1,4 +1,4 @@
-import { nyExamProfile, nyWaterGrade } from "./nyExamPrep";
+import { nyExamProfile, nyWaterGrade, nyWaterQuizGrade } from "./nyExamPrep";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
@@ -252,6 +252,13 @@ export function safeCurrentDestination(destination: string): string {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);
+    if (state?.code === "NY") {
+      for (const stream of ["water-treatment", "water-distribution"] as const) {
+        if (url.pathname !== resolveCourseKey("ny-" + stream)?.quizPath) continue;
+        const grade = nyWaterQuizGrade(stream, url.searchParams);
+        if (grade) params.set("grade", grade);
+      }
+    }
   }
   if (url.pathname === "/dashboard" && params.has("course")) {
     const result = dashboardExamResult(url.searchParams);

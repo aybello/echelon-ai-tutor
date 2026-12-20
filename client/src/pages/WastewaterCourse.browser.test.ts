@@ -355,6 +355,12 @@ it("keeps the exact New York grade through sign-in and isolates the timed forms 
     const results = page.getByRole("list", { name: "Correct by section" });
     expect(await results.innerText()).toMatch(/Process control: [01]\/40/);
     expect(await results.innerText()).toMatch(/Lab analysis: [01]\/15/);
+    await button("Practice Process control").click();
+    const focus = page.getByRole("combobox", { name: "Practice focus" });
+    expect(await focus.locator("option:checked").textContent()).toContain("Process control");
+    await button("Mock Exam").click();
+    await button("Open submitted review").click();
+    expect(await results.innerText()).toMatch(/Process control: [01]\/40/);
     await grade.selectOption("3");
     await button("Resume existing attempt").click();
     expect(await page.getByRole("radio").last().isChecked()).toBe(true);

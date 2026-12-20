@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
+import { safeCurrentDestination } from "@shared/funnelNavigation";
+import { nyWaterChapters } from "@/components/NYWaterFocus";
 import activated from "@/lib/nyPrep/activated";
 import nonactivated from "@/lib/nyPrep/nonactivated";
 import collection from "@/lib/nyPrep/collection";
@@ -21,7 +23,14 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import { createRoot } from "react-dom/client";
       import USCourses from "./client/src/pages/USCourses";
-      createRoot(document.getElementById("root")).render(<USCourses />);
+      import NYWaterFocus from "./client/src/components/NYWaterFocus";
+      import { useState } from "react";
+      function QuizOptions(){
+        const [current, onModuleChange] = useState(null);
+        return <NYWaterFocus stream="water-treatment" modules={["Filtration", "Disinfection and CT"]}
+          unlocked={!location.search.includes("preview")} current={current} onModuleChange={onModuleChange} />;
+      }
+      createRoot(document.getElementById("root")).render(location.pathname.startsWith("/us/practice/") ? <QuizOptions /> : <USCourses />);
     ` },
     plugins: [{ name: "offline-ny-study", setup(builder) {
       builder.onResolve({ filter: /(?:lib\/trpc|_core\/hooks\/useAuth|hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
@@ -85,6 +94,10 @@ it.each(programs)("loads each $stream grade by URL on mobile with only the two N
         expect(await page.locator("[data-ny-grade]").getAttribute("data-ny-grade")).toBe(guide.grade);
       } else {
         expect(await page.locator("[data-us-purchase]").getAttribute("data-us-purchase")).toBe("ny-" + stream);
+        const quizHref = "/us/practice/ny-" + stream + "?country=US&state=NY&grade=" + guide.grade;
+        expect(await plan.getByRole("link", { name: /Open water .* quiz/ }).getAttribute("href")).toBe(quizHref);
+        expect(safeCurrentDestination(quizHref + "&token=private")).toBe(quizHref);
+        expect(safeCurrentDestination(quizHref + "&grade=C")).not.toContain("grade=");
       }
       await checkWidth(page);
     }
@@ -151,5 +164,46 @@ it("does not substitute a grade for an activated-sludge selection on the collect
     await page.locator('[data-grade-plan="3"]').waitFor();
     expect(new URL(page.url()).searchParams.get("grade")).toBe("3");
     expect(await page.getByRole("alert").count()).toBe(0);
+  } finally { await page.close(); }
+}, 15000);
+
+it("keeps chapter shortcuts inside the stream and outside the water correction set", () => {
+  const edits = JSON.parse(readFileSync("content/ny-operator-review-2026-12/corrections.json", "utf8")) as {bankKey: string; questionNum: number}[];
+  for (const [stream, chapters] of Object.entries(nyWaterChapters)) {
+    const key = "ny-" + stream;
+    const bank = JSON.parse(readFileSync("content/us-banks/" + key + "/questions/bank-250.json", "utf8")) as {questionNum: number; module: string}[];
+    for (const group of Object.values(chapters)) {
+      expect(new Set(group).size).toBe(4);
+      for (const name of group) {
+        const rows = bank.filter(q => q.module === name);
+        expect(rows.length).toBeGreaterThan(0);
+        expect(edits.some(e => e.bankKey === key && rows.some(q => q.questionNum === e.questionNum))).toBe(false);
+      }
+    }
+  }
+});
+
+it("suggests only available water modules and protects the fixed preview", async () => {
+  const page = await offlinePage("water-treatment", "IA");
+  try {
+    const url = origin + "/us/practice/ny-water-treatment?country=US&state=NY&grade=IA";
+    await page.goto(url);
+    const grade = page.getByRole("combobox", { name: "New York study grade" });
+    const filtration = page.getByRole("button", { name: "Filtration" });
+    expect(await grade.inputValue()).toBe("IA");
+    expect(await page.getByRole("button").count()).toBe(2);
+    await filtration.click();
+    expect(await filtration.getAttribute("aria-pressed")).toBe("true");
+    await filtration.click();
+    expect(await filtration.getAttribute("aria-pressed")).toBe("false");
+    await grade.selectOption("C");
+    expect(await filtration.count()).toBe(0);
+    await checkWidth(page);
+    await page.goto(url + "&preview=true");
+    await page.getByText(/fixed sample/).waitFor();
+    expect(await page.getByRole("button").count()).toBe(0);
+    expect(await page.getByRole("link").getAttribute("href")).toBe("/us/courses?state=NY&stream=water-treatment&grade=IA#free-study");
+    await page.goto(url + "&grade=C");
+    expect(await grade.inputValue()).toBe("");
   } finally { await page.close(); }
 }, 15000);

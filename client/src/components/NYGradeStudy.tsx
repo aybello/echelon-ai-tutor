@@ -11,7 +11,7 @@ import "@/pages/USWaterStudy.css";
 import "./NYGradeStudy.css";
 
 const Diagram = lazy(() => import("./WastewaterLessonDiagram"));
-type Props = { stream: USStreamKey; grade: string; hasOffer: boolean };
+type Props = { stream: USStreamKey; grade: string; hasOffer: boolean; waterPractice?: string | null };
 
 // Load only the selected family of public lessons. The protected exams, their
 // answer keys and assessment logic never enter these bundles.
@@ -50,7 +50,7 @@ const pages = [
   ["Study plan", BookOpen], ["Worked case", NotebookPen], ["Equipment", Gauge], ["Practice", ClipboardCheck],
 ] as const;
 
-function Study({ guide, stream, grade, hasOffer }: Props & { guide: GradeGuide }) {
+function Study({ guide, stream, grade, hasOffer, waterPractice }: Props & { guide: GradeGuide }) {
   const [page, setPage] = useState(0);
   const [section, setSection] = useState(0);
   const [drill, setDrill] = useState(guide.questions);
@@ -150,7 +150,14 @@ function Study({ guide, stream, grade, hasOffer }: Props & { guide: GradeGuide }
           Study Grade C {stream === "water-treatment" ? "distribution" : "treatment"} →
         </Link>
       </p>}
-      {!profile && <p className="ny-pass-link">The optional course bank covers the wider stream. These grade exercises carry no training credit. <a className="us-text-link" href="#course-prices">View course details</a></p>}
+      {!profile && <div className="ny-pass-link">
+        <p>The course bank covers the wider stream. These exercises carry no training credit.</p>
+        {waterPractice && <p>Choose Practice options in the quiz to see your grade plan. An active pass unlocks suggested chapters.</p>}
+        <div className="us-actions">
+          {waterPractice && <Link className="us-action" href={waterPractice + "&grade=" + grade}>Open water {stream === "water-treatment" ? "treatment" : "distribution"} quiz</Link>}
+          <a className="us-text-link" href="#course-prices">View course details</a>
+        </div>
+      </div>}
     </footer>
   </section>;
 }

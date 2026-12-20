@@ -157,8 +157,14 @@ function Workspace({ binding, book, deny, learner, profile }: {
     if (grade) query.set("grade", grade);
     navigate((learner ? wastewaterStudyHref(path.stream) : path.route) + "?" + query);
   }
+  const practiceArea = page === "mock" && profile && topics?.length ? (area: string) => {
+    const section = profile.topics.findIndex(t => t.area === area);
+    if (section < 0 || !topics.some(t => t.section === section)) return;
+    setTopic(String(section));
+    changePage("practice");
+  } : undefined;
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
-    <CourseSuiteHost binding={binding} session={practiceFocus ? { ...current, practiceFocus } : current} page={page} onPage={changePage}
+    <CourseSuiteHost binding={binding} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
       renderVisual={area => area === "1"
         ? <aside className="ww-benchmark" aria-label="Local guidance">
             <strong>Independent exam guidance and field practice</strong>

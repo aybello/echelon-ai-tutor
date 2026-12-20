@@ -1,3 +1,4 @@
+import NYWaterFocus from "@/components/NYWaterFocus";
 import { useSearch } from "wouter";
 import { waterPracticeContext, waterPracticeHref } from "@shared/usWaterPractice";
 import QuizGate from "@/components/QuizGate";
@@ -96,6 +97,10 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
       moduleOverviews={dbOverviews ?? undefined}
       headerExtra={
         <>
+          {(courseKey === "ny-water-treatment" || courseKey === "ny-water-distribution") &&
+            <NYWaterFocus key={courseKey} stream={courseKey === "ny-water-treatment" ? "water-treatment" : "water-distribution"}
+              modules={dbModules} unlocked={session.trialUnlocked} current={session.selectedModule}
+              onModuleChange={session.handleModuleChange} />}
           <QuizModeBar
             examType={courseKey}
             currentMode={session.quizMode}

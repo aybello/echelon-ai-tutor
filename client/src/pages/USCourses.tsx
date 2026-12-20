@@ -21,7 +21,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sharedUSCourses, matchedUSCourses, independentUSPracticeCourses, resolveUSProgram } from "@/lib/stateConfig";
-import { usCatalogueCourses, usCourseChoiceLabel, selectedUSCatalogueCourse } from "@shared/usExamRouting";
+import { usCatalogueCourses, usCourseChoiceLabel, usCourseHref, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 
 const USWaterStudy = lazy(() => import("./USWaterStudy"));
@@ -83,6 +83,8 @@ function CourseCatalogue() {
   }) : [];
   const waterGuide = !invalidFilter && state?.code === "NY"
     && (stream?.key === "water-treatment" || stream?.key === "water-distribution") ? stream.key : undefined;
+  const waterBank = waterGuide && inventory.live ? practiceCourses.find(course =>
+    course.courseKey === "ny-" + waterGuide && inventory.countFor(course.courseKey)) : undefined;
   const requestedGrade = query.getAll("grade").length > 1 ? "" : query.get("grade");
   const regional = !invalidFilter && hasNeweaPractice(state?.code, stream?.key);
   // Keep the independent course cards in NH and VT available. When someone
@@ -195,7 +197,8 @@ function CourseCatalogue() {
         {guideStream && <NYWastewaterGuide stream={guideStream} requested={requestedGrade}
           onSelect={value => select("grade", value)} />}
         {(guideStream || waterGuide) && grade && stream &&
-          <NYGradeStudy key={stream.key + "-" + grade} stream={stream.key} grade={grade} hasOffer={!!expandedPass} />}
+          <NYGradeStudy key={stream.key + "-" + grade} stream={stream.key} grade={grade} hasOffer={!!expandedPass}
+            waterPractice={waterBank ? usCourseHref(waterBank, "practice", "NY") : undefined} />}
       </div>}
       {regional && !showPractice && state && <Link className="us-text-link" href={neweaHref(state.code)}>
         Try free NEWEA practice

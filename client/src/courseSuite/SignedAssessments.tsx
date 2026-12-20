@@ -34,6 +34,8 @@ export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 
 export type SignedSession = {
   /** An optional course-specific practice filter. The source book and scoring stay unchanged. */
   practiceFocus?: ReadonlySet<string>;
+  /** Available when a course can map a submitted mock area to a separate practice pool. */
+  practiceArea?: (area: string) => void;
   saved: { practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
   // A refused sending patch must not be followed by a finish POST.
   save: (patch: { pid?: string; seen?: string[]; grades?: Record<string, boolean>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
@@ -307,6 +309,9 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
   const live = d?.kind === 'open' && packet?.status === 'active' && packet.ticket === d.ticket ? packet : null;
   const result = d?.kind === 'submitted' && packet?.status === 'submitted' && packet.ticket === d.ticket ? packet : null;
   const at = d && 'pos' in d ? d.pos : 0;
+  const priority = b.practiceArea && result?.breakdown
+    .filter(row => row.total > row.correct)
+    .sort((a, b) => (b.total - b.correct) - (a.total - a.correct))[0];
   const detail = result?.items[at];
   const items = live?.items ?? result?.items;
   const q = items?.[at];
@@ -332,7 +337,11 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
     {timeout && <div className='space-y-2'><p role='alert'>Time has elapsed. Editing is closed. Check server status to confirm expiry.</p><Button disabled={busy} onClick={resume}>Check server status</Button></div>}
     {result && <div className='space-y-2 rounded-md bg-blue-50 p-3'>
       <p className='text-lg font-bold'>{result.correct} / {result.total} · {result.passed ? 'Pass' : 'Below pass threshold'}</p><p>{result.unanswered} unanswered</p>
-      <ul aria-label='Correct by section' className='grid grid-cols-2 gap-1 sm:grid-cols-4'>{result.breakdown.map(x => <li key={x.area}>{x.area}: {x.correct}/{x.total}</li>)}</ul>
+      <ul aria-label='Correct by section' className={b.practiceArea ? 'grid gap-2 sm:grid-cols-2' : 'grid grid-cols-2 gap-1 sm:grid-cols-4'}>{result.breakdown.map(x => <li key={x.area}>{x.area}: {x.correct}/{x.total}</li>)}</ul>
+      {priority && <div className="space-y-2">
+        <p>You missed the most questions in {priority.area}. Try this topic with a different set of questions.</p>
+        <Button type="button" className="h-auto max-w-full whitespace-normal" onClick={() => b.practiceArea?.(priority.area)}>Practice {priority.area}</Button>
+      </div>}
     </div>}
     {q && items && !timeout && <>
       <Jump at={at} disabled={busy || confirm !== null} labels={items.map((x, i) => {

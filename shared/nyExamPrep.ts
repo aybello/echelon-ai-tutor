@@ -11,6 +11,12 @@ export function nyWaterGrade(stream: string | null | undefined, requested?: stri
   return nyWaterGrades[stream].find(g => g === requested?.trim().toUpperCase());
 }
 
+export function nyWaterQuizGrade(stream: keyof typeof nyWaterGrades, query: URLSearchParams) {
+  if (query.get("country") !== "US" || query.get("state") !== "NY" || query.has("province") ||
+    ["country", "state", "grade"].some(key => query.getAll(key).length !== 1)) return;
+  return nyWaterGrade(stream, query.get("grade"));
+}
+
 const safety = "Safety, security and administration";
 const outlines = {
   nonactivated: {
