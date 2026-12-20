@@ -23,7 +23,7 @@ const subscriptionSuccessSource = readFileSync(
   resolve(__dirname, "../client/src/pages/SubscriptionSuccess.tsx"), "utf8"
 );
 describe("post-purchase continuation", () => {
-  it("uses the Stripe-verified canonical course and continues to activation only after fulfillment", () => {
+  it("opens verified course links after fulfillment and skips the generic setup for wastewater", () => {
     expect(purchaseSuccessSource).toContain(
       "setPurchasedProductKey(data.paid ? data.productKey"
     );
@@ -31,8 +31,13 @@ describe("post-purchase continuation", () => {
     expect(purchaseSuccessSource).toContain(
       "const purchasedCourse = verified && (requiresSignIn || showCurrent)"
     );
+    expect(purchaseSuccessSource).toContain("const wastewater = wastewaterStreamForProduct(purchasedCourse?.courseKey)");
+    expect(purchaseSuccessSource).toContain("purchasedCourseNavigation(purchasedProductKey, window.location.host, checkoutState)");
     expect(purchaseSuccessSource).toMatch(
-      /\{!fulfillmentPending && purchasedCourse && \(\s*<Link href=\{`\/activate\/\$\{encodeURIComponent\(purchasedCourse\.courseKey\)\}`\}>/
+      /\{!fulfillmentPending && <div[\s\S]*?courseLinks\.map\(link =>[\s\S]*?href=\{requiresSignIn \? `\/login\/otp\?next=\$\{encodeURIComponent\(link\.path\)\}` : link\.path\}/
+    );
+    expect(purchaseSuccessSource).toMatch(
+      /\{!fulfillmentPending && purchasedCourse && !wastewater && \(\s*<Link href=\{`\/activate\/\$\{encodeURIComponent\(purchasedCourse\.courseKey\)\}`\}>/
     );
     expect(purchaseSuccessSource).not.toContain("/account?next=");
   });
