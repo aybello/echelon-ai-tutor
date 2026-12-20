@@ -1,3 +1,7 @@
+import { maTreatmentExtra } from "./wastewaterCourses/maTreatmentExtra";
+import { md5aEquipment } from "./wastewaterCourses/md5aEquipment";
+import { md5aProcesses } from "./wastewaterCourses/md5aProcesses";
+import { md5aSolids } from "./wastewaterCourses/md5aSolids";
 import { calculate } from "./nyGrade/arithmetic";
 import { nyTreatmentExtra } from "./wastewaterCourses/nyTreatmentExtra";
 import { nyActivatedExtra } from "./wastewaterCourses/nyActivatedExtra";
@@ -15,7 +19,11 @@ const rows = Object.entries(curricula).flatMap(([stream, { core, local }]) =>
       }))
     ))
 );
-for (const [name, groups] of Object.entries({ nyTreatmentExtra, nyActivatedExtra, nyNonactivatedExtra, nyCollectionExtra })) {
+for (const [name, groups] of Object.entries({
+  nyTreatmentExtra, nyActivatedExtra, nyNonactivatedExtra, nyCollectionExtra,
+  maTreatmentExtra: Object.values(maTreatmentExtra), md5aEquipment: Object.values(md5aEquipment),
+  md5aProcesses: Object.values(md5aProcesses), md5aSolids: Object.values(md5aSolids),
+})) {
   groups.forEach((group, i) => group.forEach((item, index) => rows.push({
     stream: name === "nyCollectionExtra" ? "collection" : "treatment", area: name + "-" + i,
     pool: "mock", index, item, label: [name, i, index + 1].join("."),

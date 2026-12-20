@@ -5,8 +5,8 @@ import { CourseSuiteTutorProvider, type SuiteTutorSend } from './CourseSuiteTuto
 import { FlashcardDeck, MatchGame, StudyNotes, type FlashcardProgress, type MatchProgress } from './StudyTools';
 
 /** Grade-specific presentation after the base course metadata has been verified. */
-export type MockFormat = { questions: number; unscored: number };
-export type AssessmentProps<A, P> = { mockFormat?: MockFormat; authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true; notice?: ReactNode };
+export type MockFormat = { questions: number; unscored?: number; passPercent?: number; durationMinutes?: number };
+export type AssessmentProps<A, P> = { mockFormat?: MockFormat; onExit?: () => void; authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true; notice?: ReactNode };
 /** Bind an existing assessment engine once, keeping its own attempt/progress contract. */
 export interface AssessmentDriver<A, P> {
   family: CourseSuiteDefinition['family'];
@@ -44,7 +44,8 @@ export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
 }
 
 export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, renderVisual, persistProgress, mockFormat }: {
-  mockFormat?: MockFormat;
+  /** Omitted selects the base exam. Null requires a valid choice before opening a mock. */
+  mockFormat?: MockFormat | null;
   persistProgress?: boolean;
   binding: BoundCourseSuite<A, P>; session: P; page: SuitePage; onPage: (page: SuitePage) => void; answered: number;
   flashcards?: FlashcardProgress; game?: MatchProgress; onFlashcards: (s: FlashcardProgress) => void; onGame: (s: MatchProgress) => void; notice?: ReactNode; toolPrefix?: string;
@@ -53,7 +54,7 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   onPracticeSection?: (area: string) => void;
 }) {
   const { course, study, driver: { Practice, Mock } } = binding;
-  const { exam } = course;
+  const exam = mockFormat ? { ...course.exam, ...mockFormat } : course.exam;
   const mockIntro = mockFormat
     ? `The selected grade has ${mockFormat.questions} questions in its timed mock (${durationLabel(exam.durationMinutes)}).`
     : `The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} questions.`;
@@ -69,7 +70,10 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   // the selected element mounts; switching tabs cannot start or resume a mock.
   const views: Record<SuitePage, { stats: CourseStat[]; view: ReactNode }> = {
     practice: { stats: [done, sections], view: <Practice {...assessment} notice={notice} /> },
-    mock: { stats: [{ value: mockFormat?.questions ?? exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }], view: <Mock {...assessment} mockFormat={mockFormat} /> },
+    mock: mockFormat === null ? { stats: [], view: null } : {
+      stats: [{ value: exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }],
+      view: <Mock {...assessment} mockFormat={mockFormat} onExit={exit} />,
+    },
     flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck persistProgress={persistProgress} deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
     games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
     home: { stats: [sections, done], view: <StudyNotes lessons={study.lessons} total={study.practice.length} answered={answered} testId={`${toolPrefix}-notes`}
