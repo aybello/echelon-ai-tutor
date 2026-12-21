@@ -3,6 +3,19 @@ import { getStateByCode, usLocalExamLabel } from "./usExamRouting";
 import { regionalWastewaterOutline, hasLocalWastewaterStudy } from "./usWastewaterRegionalOutline";
 import { usWastewaterOutline } from "./usWastewaterOutline";
 
+// The two Utah banks are dedicated courses. Shared WPI courses require
+// a supported state and grade, except treatment IV which already uses 110.
+export function wastewaterMockFormat(courseKey: string, studyState?: string): {
+  count: 110; scoredCount: 100; pretestState?: "OR" | "NV" | "UT";
+} | undefined {
+  const format = { count: 110, scoredCount: 100 } as const;
+  if (courseKey === "wpi-class4-wastewater") return format;
+  if (courseKey === "ut-wastewater-treatment" || courseKey === "ut-wastewater-collection")
+    return { ...format, pretestState: "UT" as const };
+  if ((studyState === "OR" || studyState === "NV") && usWastewaterMock(courseKey, studyState))
+    return { ...format, pretestState: studyState };
+}
+
 // Exact labels observed in the learner-facing metadata, 19 Dec 2026. These
 // group subject areas for independent practice. They cannot assign cognitive,
 // calculation or objective credits in a governed blueprint.

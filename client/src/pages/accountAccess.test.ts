@@ -125,6 +125,32 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("canonical purchased-course destinations", () => {
+  it.each(["OR", "NV"])("retains %s only on eligible wastewater passes in a mixed US account", code => {
+    window.location.host = "echelonpass.com";
+    state.otp = "learner@example.test";
+    state.search = `country=US&state=${code}&next=%2Fdashboard&token=ignore`;
+    state.courses = ["wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class4-water-coll", "wpi-class2-water"];
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    for (const key of state.courses) {
+      const course = getCourseByKey(key)!;
+      const eligible = key !== "wpi-class2-water" && !(code === "NV" && key === "wpi-class1-wastewater");
+      const context = "country=US" + (eligible ? `&state=${code}` : "");
+      expect(links).toContain(`${course.quizPath}?${context}`);
+      expect(links).toContain(`${course.mockExamPath}?${context}`);
+    }
+  });
+
+  it.each(["state=OR", "country=US&state=NV&state=OR", "country=US&state=OR&province=NS", "country=US&country=CA&state=NV"])(
+    "ignores ambiguous or incomplete regional hints on a US account (%s)", search => {
+      window.location.host = "echelonpass.com";
+      state.otp = "learner@example.test";
+      state.search = search;
+      state.courses = ["wpi-class2-wastewater"];
+      const links = elements(render(Account)).map(item => item.props.href);
+      expect(links).toContain("/wpi-class2-wastewater-mock?country=US");
+    },
+  );
+
   it("restores US tutor context for every shared WPI course on the US account page", () => {
     window.location.host = "www.echelonpass.com";
     state.otp = "learner@example.test";

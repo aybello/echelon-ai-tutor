@@ -1,4 +1,5 @@
 import "./MockExamShell.css";
+import "./MockExamScoring.css";
 // MockExamShell — unified mock exam UI shared by all Ontario and WPI exam pages.
 // Full feature parity: ScoreHistory, usePageMeta, stats grid, weakest-first module sort,
 // timer colour changes, province selector, report modal, flag/review system.
@@ -28,7 +29,7 @@ import { boundTutorHistory } from "@shared/tutorHistory";
 import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
-import { usWastewaterMock } from "@shared/usWastewaterMock";
+import { usWastewaterMock, wastewaterMockFormat } from "@shared/usWastewaterMock";
 import { readUSStudyContext, readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
 import { funnelProvince } from "@shared/funnelNavigation";
 import { getCourseWorkspaceTabs } from "@/lib/courseNavigation";
@@ -400,13 +401,30 @@ const PROVINCE_OPTIONS_DEFAULT: ProvinceOption[] = [
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function MockExamShell({
+export default function MockExamShell(config: MockExamConfig) {
+  const search = useSearch();
+  const state = readUSStudyContext(search).state?.code;
+  const format = wastewaterMockFormat(config.productKey, state);
+  // A shared WPI route can switch between state forms without a page load.
+  // Remount before restoring so an in-flight response cannot cross attempts.
+  const region = (state === "OR" || state === "NV") && format && config.productKey.startsWith("wpi-")
+    ? state : undefined;
+  return <MockExamWorkspace key={config.productKey + ":" + (region ?? "")} {...config}
+    examQuestions={format?.count ?? config.examQuestions}
+    scoredQuestions={format?.scoredCount ?? config.examQuestions}
+    practicePath={withUSStudyContext(config.practicePath, config.productKey, search)}
+    region={region} />;
+}
+
+function MockExamWorkspace({
   title,
   badge,
   metaDescription,
   metaKeywords,
   noindex = false,
   examQuestions: EXAM_QUESTIONS,
+  scoredQuestions,
+  region,
   examDuration: EXAM_DURATION,
   passThreshold,
   moduleTargets: moduleTargetsProp,
@@ -432,7 +450,7 @@ export default function MockExamShell({
   scoreExamType: scoreExamTypeProp,
   streamOptions,
   renderQuestionSupplement,
-}: MockExamConfig) {
+}: MockExamConfig & { scoredQuestions: number; region?: "OR" | "NV" }) {
   const search = useSearch();
   // The study screens follow the course's own language: a Quebec course is in
   // French because its qualification exam is. Never the browser locale, so an
@@ -523,7 +541,7 @@ export default function MockExamShell({
   const finalTimeRef = useRef(EXAM_DURATION);
   const recoveryKey = isQuebec
     ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${qc.proof.owner}` : null
-    : `echelon.mock.v1:${productKeyProp}:${user?.email ?? storedEmailForAccess ?? "guest"}`;
+    : `echelon.mock.v1:${productKeyProp}:${region ? region + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
   const recoveryLoaded = useRef<string | null>(null);
 
   const activityActorKey = isQuebec ? qc.proof?.owner ?? ""
@@ -1021,9 +1039,12 @@ export default function MockExamShell({
                 {localPractice.combinesEquipment && " Equipment evaluation and operation are grouped together."}
                 {localPractice.classFourOverride && " Some Class IV mocks use the 2025 WPI mix. We’ll tell you when you start."}
                 {localPractice.fourHourExam && " South Carolina allows four hours for the Class A exam. This practice timer runs for three hours."}
-                {productKey === "wpi-class4-wastewater" && " This mock also includes 10 unscored questions."}
                 {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
               </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
+              {EXAM_QUESTIONS > scoredQuestions && <p className="mes-scoring-note">
+                <strong>{scoredQuestions} scored questions · {EXAM_QUESTIONS - scoredQuestions} unscored questions</strong>
+                Answer all {EXAM_QUESTIONS}. The unscored questions are mixed in and identified only in your review.
+              </p>}
 
               {/* Province selector */}
               {showProvinceSelector && (
@@ -1062,8 +1083,10 @@ export default function MockExamShell({
                 {[
                   { icon: "📝", label: t("mock.intro.statQuestions"),  value: t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
-                  { icon: "🎯", label: t("mock.intro.statPassMark"),  value: `${Math.round(passThreshold * 100)}% (${Math.round(passThreshold * (productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS))}/${productKey === "wpi-class4-wastewater" ? 100 : EXAM_QUESTIONS})` },
-                  { icon: "📊", label: t("mock.intro.statModules"),    value: t("mock.intro.statModulesValue", { count: localPractice ? Object.keys(moduleTargets).length : moduleCount ?? Object.keys(moduleTargets).length }) },
+                  { icon: "🎯", label: t("mock.intro.statPassMark"),  value: `${Math.round(passThreshold * 100)}% (${Math.round(passThreshold * scoredQuestions)}/${scoredQuestions})` },
+                  EXAM_QUESTIONS > scoredQuestions && !moduleCount && !Object.keys(moduleTargets).length
+                    ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
+                    : { icon: "📊", label: t("mock.intro.statModules"), value: t("mock.intro.statModulesValue", { count: localPractice ? Object.keys(moduleTargets).length : moduleCount ?? Object.keys(moduleTargets).length }) },
                 ].map(({ icon, label, value }) => (
                   <div key={label} style={{ padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
                     <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>

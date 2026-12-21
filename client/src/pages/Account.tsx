@@ -606,7 +606,7 @@ export default function Account() {
                       {wpiPasses.map((examType: string) => {
                         const card = EXAM_META[examType];
                         if (!card) return null;
-                        const meta = { ...card, ...sharedWpiStudyLinks(examType, globalThis.window?.location?.host) };
+                        const meta = { ...card, ...sharedWpiStudyLinks(examType, globalThis.window?.location?.host, search) };
                         return (
                           <div key={examType} className="pass-row">
                             <div className="pass-row-main">

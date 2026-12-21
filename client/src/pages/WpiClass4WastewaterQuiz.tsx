@@ -27,8 +27,8 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass4WastewaterQuiz() {
   usePageMeta({
-    title: "WPI Class 4 Wastewater Treatment Practice Questions",
-    description: "Practice Questions for WPI Class 4 Wastewater Treatment operator certification exam. Practise with questions aligned to Canadian provincial standards.",
+    title: "WPI Class IV Wastewater Treatment Practice Quiz",
+    description: "Study WPI Class IV wastewater treatment by topic. Review answer explanations and take a three-hour mock exam with 100 scored questions.",
     noindex: true
   });
 
@@ -56,9 +56,9 @@ export default function WpiClass4WastewaterQuiz() {
     <QuizShell
       examType="wpi-class4-wastewater"
       currentPath="/wpi-class4-wastewater"
-      courseLabel="WPI Class 4 · Wastewater Treatment"
-      courseTitle="WPI Class 4 Wastewater Practice Quiz"
-      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class IV`}
+      courseLabel="WPI Class IV · Wastewater Treatment"
+      courseTitle="WPI Class IV Wastewater Treatment Practice Quiz"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · WPI Class IV Wastewater Treatment`}
       headerGradient="linear-gradient(135deg, #1D4ED8 0%, #0E7490 100%)"
       headerIcon="👑"
       headerActions={[
@@ -137,10 +137,10 @@ export default function WpiClass4WastewaterQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class4-wastewater"
-          productName="WPI Class 4 Wastewater Practice Pass"
+          productName="WPI Class IV Wastewater Treatment Practice Pass"
           priceLabel="CA$299"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Three-hour mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

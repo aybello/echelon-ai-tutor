@@ -7,6 +7,7 @@ import type { LearningIdentity } from "./_core/learningIdentity";
 import { statePracticeBank, PA_PRACTICE_MOCK } from "../shared/pennsylvaniaBanks";
 import { quebecBank, QC_PRACTICE_MOCK } from "../shared/quebecBanks";
 import { resolveCourseKey } from "../shared/courseRegistry";
+import { wastewaterMockFormat } from "../shared/usWastewaterMock";
 import {
   TEXAS_CLASS_D_WATER_COURSE_KEY,
   TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS,
@@ -17,6 +18,7 @@ const manifestSchema = z.object({
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]), sessionId: z.string().uuid(), owner: z.string(),
   courseKey: z.string(), bankKey: z.string(), examType: z.string(),
   questionNums: z.array(z.number().int().positive()).min(1).max(110),
+  pretestState: z.enum(["OR", "NV", "UT"]).optional(),
   scoring: z.string().optional(),
   issuedSnapshot: z.string().min(1).max(50_000).optional(),
   attribution: z.object({ orgId: z.number().int().positive().nullable(), organizationMemberId: z.number().int().positive().nullable(), flexLicenceId: z.number().int().positive().nullable() }).optional(),
@@ -49,6 +51,12 @@ const issuedMockSnapshotSchema = z.object({
 });
 const MAX_MOCK_SESSION_TOKEN_LENGTH = 64_000;
 const MAX_ISSUED_SNAPSHOT_BYTES = 512_000;
+
+export class MockReviewTooLargeError extends TRPCError {
+  constructor() {
+    super({ code: "PRECONDITION_FAILED", message: "This mock exam is temporarily unavailable because its issued review context is too large." });
+  }
+}
 // A bounded transport grace allows a timer-triggered submission to reach the
 // server. Already persisted results can be retried after this window.
 export const MOCK_SUBMISSION_GRACE_MS = 5 * 60_000;
@@ -60,7 +68,7 @@ function mockRuntimeSettingsForCourseKey(courseKey: string) {
   if (statePracticeBank(courseKey)) return { count: PA_PRACTICE_MOCK.count, scoredCount: PA_PRACTICE_MOCK.count, duration: PA_PRACTICE_MOCK.duration, passThreshold: DEFAULT_MOCK_PASS_THRESHOLD };
   const isTexasClassD = courseKey === TEXAS_CLASS_D_WATER_COURSE_KEY;
   return {
-    count: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : courseKey === "oit-ww" ? 50 : courseKey === "wpi-class4-wastewater" ? 110 : 100,
+    count: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : courseKey === "oit-ww" ? 50 : 100,
     scoredCount: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : courseKey === "oit-ww" ? 50 : 100,
     duration: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS : courseKey === "oit-ww" ? 3600 : courseKey === "electrician-309a" ? 14400 : 10800,
     passThreshold: DEFAULT_MOCK_PASS_THRESHOLD,
@@ -72,13 +80,14 @@ export function mockPassThreshold(courseKey: string): number {
   return mockRuntimeSettingsForCourseKey(courseKey).passThreshold;
 }
 
-export function mockSpecification(courseKey: string) {
+export function mockSpecification(courseKey: string, studyState?: string) {
   const course = resolveCourseKey(courseKey);
   if (!course?.isActive) throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown mock exam course." });
   return {
     courseKey: course.courseKey, bankKey: course.questionBankKey,
     examType: course.courseKey === "class1-water" ? "class1" : course.courseKey,
     ...mockRuntimeSettingsForCourseKey(course.courseKey),
+    ...wastewaterMockFormat(course.courseKey, studyState),
   };
 }
 
@@ -114,7 +123,7 @@ function snapshotKey() {
 function encryptIssuedSnapshot(sessionId: string, questions: IssuedMockQuestion[]) {
   const serialized = Buffer.from(JSON.stringify({ version: 1, questions }));
   if (serialized.length > MAX_ISSUED_SNAPSHOT_BYTES) {
-    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This mock exam is temporarily unavailable because its issued review context is too large." });
+    throw new MockReviewTooLargeError();
   }
   const compressed = brotliCompressSync(serialized, {
     params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 },
@@ -125,7 +134,7 @@ function encryptIssuedSnapshot(sessionId: string, questions: IssuedMockQuestion[
   const ciphertext = Buffer.concat([cipher.update(compressed), cipher.final()]);
   const snapshot = Buffer.concat([iv, cipher.getAuthTag(), ciphertext]).toString("base64url");
   if (snapshot.length > 50_000) {
-    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This mock exam is temporarily unavailable because its issued review context is too large." });
+    throw new MockReviewTooLargeError();
   }
   return snapshot;
 }
@@ -156,9 +165,9 @@ export function mockOwner(identity: Pick<LearningIdentity, "userId" | "studentEm
 export function issueMockSession(input: Omit<MockManifest, "version" | "sessionId" | "startedAt" | "deadline" | "issuedSnapshot"> & { duration: number; unscoredQuestionNums?: number[]; issuedQuestions?: IssuedMockQuestion[] }, now = Date.now()) {
   const { duration, unscoredQuestionNums = [], issuedQuestions, ...rest } = input;
   const manifest = manifestSchema.parse({ ...rest, version: issuedQuestions ? 3 : 2, sessionId: randomUUID(), startedAt: now, deadline: now + duration * 1000 });
-  const spec = mockSpecification(manifest.courseKey);
+  const spec = mockSpecification(manifest.courseKey, manifest.pretestState);
   const required = manifest.preview ? 30 : spec.count;
-  if (manifest.questionNums.length !== required || new Set(manifest.questionNums).size !== required
+  if (manifest.pretestState !== spec.pretestState || manifest.questionNums.length !== required || new Set(manifest.questionNums).size !== required
     || spec.bankKey !== manifest.bankKey || spec.examType !== manifest.examType || duration !== spec.duration
     || (manifest.preview && !["oit", "oit-ww"].includes(manifest.courseKey))) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "A complete, valid exam is required." });
@@ -189,7 +198,7 @@ export function issueMockSession(input: Omit<MockManifest, "version" | "sessionI
   const payload = Buffer.from(JSON.stringify(manifest)).toString("base64url");
   const token = `${payload}.${mac(payload).toString("base64url")}`;
   if (token.length > MAX_MOCK_SESSION_TOKEN_LENGTH) {
-    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This mock exam is temporarily unavailable because its issued review context is too large." });
+    throw new MockReviewTooLargeError();
   }
   return { manifest, token };
 }
@@ -198,7 +207,15 @@ function scoringKey() {
 }
 export function scoredMockQuestionNums(manifest: MockManifest): number[] {
   if (manifest.version === 1) return manifest.questionNums; // Already issued exams retain their scoring.
-  const expected = manifest.courseKey === "wpi-class4-wastewater" && !manifest.preview ? 10 : 0;
+  // The signed form, never a submission parameter or the current URL, determines
+  // the scoring plan. Existing 100-question drafts and receipts have no state.
+  const format = wastewaterMockFormat(manifest.courseKey, manifest.pretestState);
+  if (format?.pretestState === "UT" && !manifest.pretestState && !manifest.scoring && manifest.questionNums.length === 100)
+    return manifest.questionNums;
+  if (manifest.pretestState !== format?.pretestState || (format && manifest.questionNums.length !== format.count)
+    || (!format && manifest.questionNums.length > 100 && manifest.courseKey.startsWith("wpi-")))
+    throw new Error("Invalid scoring plan");
+  const expected = format && !manifest.preview ? format.count - format.scoredCount : 0;
   if (!expected && !manifest.scoring) return manifest.questionNums;
   if (!expected || !manifest.scoring) throw new Error("Invalid scoring plan");
   const data = Buffer.from(manifest.scoring, "base64url");

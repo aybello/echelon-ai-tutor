@@ -1,3 +1,4 @@
+import { regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
@@ -21,13 +22,13 @@ export function otpSuccessDestination(next: string, isManager: boolean): string 
   return sanitizeAccountNext(next) || (isManager ? "/team" : "/account");
 }
 
-/** Restore the US study context only for WPI courses listed on the US site.
- * A receipt or account URL cannot establish the learner's state or course. */
-export function sharedWpiStudyLinks(courseKey: string, authority?: string) {
+/** Restore US study links only for WPI courses listed on the US site. */
+export function sharedWpiStudyLinks(courseKey: string, authority?: string, search = "") {
   if (siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
   const course = sharedUSCourses().find(item => item.examFamily === "western" && item.courseKey === courseKey);
   if (!course) return;
-  const studyPath = (path: string) => withUSStudyContext(path, courseKey, "country=US");
+  const context = regionalWpiStudySearch(course, search) ?? "country=US";
+  const studyPath = (path: string) => withUSStudyContext(path, courseKey, context);
   return {
     quizPath: studyPath(course.quizPath),
     mockPath: studyPath(course.mockExamPath),

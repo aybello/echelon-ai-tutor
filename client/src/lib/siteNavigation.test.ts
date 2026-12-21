@@ -7,6 +7,7 @@ const authState = vi.hoisted(() => ({
   user: null as { role: string } | null,
   isAuthenticated: false,
   email: null as string | null,
+  search: "",
   useAuth: vi.fn(),
 }));
 vi.mock("@/lib/trpc", () => ({
@@ -19,7 +20,7 @@ vi.mock("@/_core/hooks/useAuth", () => ({
   },
 }));
 vi.mock("wouter", () => ({
-  useSearch: () => "",
+  useSearch: () => authState.search,
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) =>
     createElement("a", props, children),
 }));
@@ -40,6 +41,7 @@ beforeEach(() => {
   authState.user = null;
   authState.isAuthenticated = false;
   authState.email = null;
+  authState.search = "";
   authState.useAuth.mockClear();
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -74,6 +76,15 @@ function expectLabelsInOrder(html: string, labels: string[]) {
 }
 
 describe("primary navigation hierarchy", () => {
+  it("returns signed-in learners to their regional wastewater passes with only the validated state context", () => {
+    vi.stubGlobal("window", { location: { host: "echelonpass.com", hash: "" } });
+    authState.isAuthenticated = true;
+    authState.user = { role: "user" };
+    authState.search = "country=US&state=NV&token=ignored";
+    expect(renderNavigation("/wpi-class2-wastewater-mock", "learning")).toContain('href="/account?country=US&amp;state=NV"');
+    expect(renderNavigation("/wpi-class1-wastewater-mock", "learning")).toContain('href="/account"');
+  });
+
   it("uses the approved mobile priority order without duplicating regional course links", () => {
     expect(NAV_LINKS).toEqual([
       { label: "Courses", href: "/#courses" },

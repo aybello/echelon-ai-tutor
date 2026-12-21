@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
-import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath } from "@/lib/courseNavigation";
+import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
@@ -309,7 +309,8 @@ export default function SiteNav({
   const priceAnchor = destinationPath === "/us/courses" && typeof window !== "undefined" &&
     window.location.hash === "#course-prices" ? "#course-prices" : "";
   const destination = `${destinationPath}${search ? `?${search}` : ""}${priceAnchor}`;
-  const accountHref = isSignedIn ? "/account" : signInHref(destination);
+  const accountContext = onUSHost && isSignedIn && regionalWpiStudySearch(course, search);
+  const accountHref = isSignedIn ? (accountContext ? `/account?${accountContext}` : "/account") : signInHref(destination);
   const courseProvince = new URLSearchParams(search).get("province");
   const stateBank = course ? statePracticeBank(course.courseKey) : undefined;
   const stateCourseBadge = stateBank

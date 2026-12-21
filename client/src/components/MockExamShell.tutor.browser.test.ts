@@ -175,18 +175,18 @@ async function toggleAnswers(page: Page) {
 }
 
 it.each([
-  ["wpi-class4-wastewater", "AZ", "Treatment processes: 42"],
-  ["wpi-class1-wastewater", "GA", "Equipment: 50"],
-  ["wpi-class1-water-coll", "NV", "Equipment: 28"],
-  ["wpi-class4-wastewater", "SC", "Treatment processes: 42"],
-  ["wpi-class2-water-coll", "AK", "Lift stations: 18"],
-] as const)("shows the US topic mix and submits the state for %s in %s", async (course, state, target) => {
+  ["wpi-class4-wastewater", "AZ", "Treatment processes: 42", true],
+  ["wpi-class1-wastewater", "GA", "Equipment: 50", false],
+  ["wpi-class1-water-coll", "NV", "Equipment: 28", true],
+  ["wpi-class4-wastewater", "SC", "Treatment processes: 42", true],
+  ["wpi-class2-water-coll", "AK", "Lift stations: 18", false],
+] as const)("shows the US topic mix and submits the state for %s in %s", async (course, state, target, hasUnscored) => {
   const fixture = await setup(true, course, "?country=US&state=" + state);
   try {
     expect(fixture.intro).toContain(target);
     if (state === "SC") expect(fixture.intro).toContain("four hours");
     if (state === "GA" || state === "NV") expect(fixture.intro).toContain("April 2023");
-    expect(fixture.intro.includes("10 unscored questions")).toBe(course === "wpi-class4-wastewater");
+    expect(fixture.intro.includes("10 unscored questions")).toBe(hasUnscored);
     const start = await fixture.page.evaluate(() => (window as any).requests.find((r: any) => r.kind === "start"));
     expect(start.input).toMatchObject({ courseKey: course, studyState: state });
   } finally { await fixture.close(); }

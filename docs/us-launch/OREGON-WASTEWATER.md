@@ -21,7 +21,11 @@ DEQ’s [exam update](https://www.oregon.gov/deq/FilterDocs/fsORwwopcertEXup.pdf
 
 Treatment counts follow equipment, process evaluation and adjustment, laboratory analysis, then safety and administration. Collection counts follow equipment, sewer operation and repair, lift stations, monitoring and adjustment, then safety and administration.
 
-**Score interpretation.** The March 2024 FAQ gives a three-hour limit. Follow the current scheduling notice and use the newer DEQ exam update for scoring. It describes 100 scored questions plus 10 unscored items and a passing scaled score of 70. The raw number correct needed to pass can vary. OAR 340-049-0055(10) permits a contractor-determined threshold. An Echelon practice score does not predict an official scaled score.
+## Full practice exams
+
+Format checked December 20, 2026 UTC. The [DEQ FAQ](https://www.oregon.gov/deq/FilterDocs/faqOpCert.pdf) gives a three-hour limit. Use the newer [DEQ exam update](https://www.oregon.gov/deq/FilterDocs/fsORwwopcertEXup.pdf) for scoring. Each standard exam has 100 scored questions and 10 unscored pretest questions. Oregon requires **70 scaled units** to pass. The raw number correct needed to pass can vary by form. OAR 340-049-0055(10) permits a contractor-determined threshold.
+
+Selecting Oregon for WPI Treatment I–III or Collection I–IV now gives a 110-question full mock. Treatment IV already uses that format. Echelon mixes 10 unscored questions among the 100 scored questions and identifies them only in review. Allow 180 minutes for all 110. The **70% practice target** means 70 correct out of 100 scored. It cannot predict Oregon’s scaled result. The table above describes official subject targets. Check the [practice selection rules](WPI-REGIONAL-OUTLINES.md#practice-and-release-checks) for differences in the mix.
 
 ## Check the qualification path
 

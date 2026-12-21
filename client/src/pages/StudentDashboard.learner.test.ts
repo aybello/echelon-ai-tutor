@@ -5,11 +5,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   search: "course=class1-water", tutorError: false, tutorRows: [] as any[],
+  view: "progress", plan: undefined as unknown,
   topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
 }));
 vi.mock("react", async importOriginal => {
   const actual = await importOriginal<typeof import("react")>();
-  return { ...actual, useState: (initial: unknown) => actual.useState(initial === "study" ? "progress" : initial) };
+  return { ...actual, useState: (initial: unknown) => actual.useState(initial === "study" ? state.view : initial) };
 });
 vi.mock("wouter", () => ({
   Redirect: ({ to }: { to: string }) => createElement("a", { href: to }, "Redirect"),
@@ -19,7 +20,7 @@ vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: null, loading: false, isAuthenticated: false }) }));
 vi.mock("@/_core/hooks/useLogout", () => ({ useLogout: () => ({ logout: vi.fn(), isPending: false }) }));
 vi.mock("@/components/SiteNav", () => ({ default: () => null }));
-vi.mock("@/components/StudyHomeCard", () => ({ default: () => null }));
+vi.mock("@/components/StudyHomeCard", () => ({ default: ({ href }: { href: string }) => createElement("a", { href }, "Next action") }));
 vi.mock("@/components/Quick10Button", () => ({ default: () => null }));
 vi.mock("@/components/GamesCard", () => ({ default: () => null }));
 vi.mock("@/components/TutorGuideMark", () => ({ TutorGuideMark: () => null }));
@@ -44,6 +45,7 @@ vi.mock("@/lib/trpc", () => ({
             }
             if (namespace === "activation" && options?.enabled !== false) state.activationQuery(input);
             if (procedure === "studyFocus") data = { courseKey: state.focus };
+            if (procedure === "studyPlan") data = state.plan;
             if (procedure === "aiSessionHistory") data = state.tutorRows;
             if (["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown"].includes(String(procedure))) data = [];
             return { data, isLoading: false, isError: procedure === "aiSessionHistory" && state.tutorError, refetch: vi.fn() };
@@ -61,6 +63,8 @@ const render = () => renderToStaticMarkup(createElement(StudentDashboard));
 beforeEach(() => {
   vi.stubGlobal("React", React);
   state.search = "course=class1-water";
+  state.view = "progress";
+  state.plan = undefined;
   state.tutorError = false;
   state.tutorRows = [];
   state.topicQuery.mockClear();
@@ -70,6 +74,34 @@ beforeEach(() => {
 });
 
 describe("learner dashboard scoped practice and history", () => {
+  it.each([["OR", "wpi-class1-wastewater"], ["NV", "wpi-class4-water-coll"]])(
+    "preserves %s on dashboard quiz, mock and recommendation links for %s", (code, key) => {
+      state.search = `course=${key}&country=US&state=${code}&token=ignore`;
+      state.plan = {
+        examType: key, hasData: true, totalMissed: 1,
+        recommendations: [{ type: "mock_exam", title: "Mock", action: "Start", actionHref: `/${key}-mock` }],
+      };
+      const query = `country=US&amp;state=${code}`;
+      const progress = render();
+      expect(progress).toContain(`href="/account?${query}"`);
+      expect(progress).toContain(`href="/${key}-mock?${query}"`);
+      expect(progress).toContain(`href="/${key}?topic=Pumps+%26+Flow+%2F+Safety%3F&amp;${query}"`);
+      state.view = "study";
+      const study = render();
+      expect(study).toContain(`href="/${key}-mock?${query}">Next action`);
+      expect(study).toContain(`href="/${key}?mode=missed&amp;${query}"`);
+      expect(study).not.toContain(`href="/${key}-mock"`);
+    },
+  );
+
+  it.each(["", "&country=US", "&country=US&state=NV", "&country=US&state=OR&state=NV"])(
+    "leaves the ordinary Class I treatment mock unchanged without a matching state (%s)", search => {
+      state.search = "course=wpi-class1-wastewater" + search;
+      state.view = "study";
+      expect(render()).toContain('href="/wpi-class1-wastewater-mock"');
+    },
+  );
+
   it.each([
     ["class1-water", "/class1-water", "class1-water"],
     ["class1-wastewater", "/class1-ww", "class1-ww"],

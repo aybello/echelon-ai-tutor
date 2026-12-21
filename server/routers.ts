@@ -12,7 +12,7 @@ import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
 import { examCourseFilter } from "./courseActivityScope";
-import { scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
+import { MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
 import { ontarioWastewaterMockProfile } from "../shared/ontarioWastewaterMock";
 import { selectWastewaterMockQuestions } from "./wastewaterMockAreaResolver";
 import { ELECTRICIAN_309A_MODULES } from "../shared/electrician309aBlueprint";
@@ -446,7 +446,7 @@ export const appRouter = router({
     startMock: publicProcedure
       .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", ...REGIONAL_WASTEWATER_STATES]).optional() }))
       .mutation(async ({ input, ctx }) => {
-        const spec = mockSpecification(input.courseKey);
+        const spec = mockSpecification(input.courseKey, input.studyState);
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
         const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
         const identity = await resolveLearningIdentity(mockContext);
@@ -493,60 +493,73 @@ export const appRouter = router({
           blueprintVersion = metadata?.blueprintVersion ?? 1;
         }
         const count = preview ? 30 : spec.scoredCount;
-        let selected: typeof pool;
-        let generalPractice = false;
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
         const wastewaterProfile = preview ? null : ontarioWastewaterMockProfile(spec.bankKey);
-        if (wastewaterProfile) {
-          try {
-            selected = selectWastewaterMockQuestions(spec.bankKey, pool, wastewaterProfile.targets, count);
-          } catch {
-            throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A balanced mock exam is temporarily unavailable because some exam areas need reviewed question coverage. Practice remains available. Please use practice or contact support for help with mock access." });
-          }
-        } else if (blueprint) {
-          try { selected = selectBlueprintQuestions(pool, blueprint, count); }
-          catch (error) {
-            console.error("[startMock] Class IV blueprint unavailable", error);
-            throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A balanced mock exam is temporarily unavailable. Practice questions remain available while we restore exam coverage." });
-          }
-        } else {
-          const regional = preview ? undefined : wastewaterTopicDraw(spec.courseKey, input.studyState, pool, count);
-          // Keep an existing paid practice mock usable when the local target
-          // mix cannot be drawn and explicitly disclose that to the learner.
-          generalPractice = regional?.selected === null;
-          selected = regional?.selected ?? selectMockQuestions(pool, preview ? {} : targets, count);
-        }
-        if (selected.length !== count) {
-          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable. Please try again shortly." });
-        }
-        const selectedIds = new Set(selected.map(q => q.id));
-        const pretest = selectMockQuestions(pool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
-        if (selected.length + pretest.length !== (preview ? 30 : spec.count)) {
-          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable." });
-        }
-        selected = selectMockQuestions([...selected, ...pretest], {}, selected.length + pretest.length);
         const attribution = preview ? undefined : await resolveAttemptAttribution(identity, spec.courseKey);
-        const issued = issueMockSession({
-          ...spec,
-          attribution,
-          unscoredQuestionNums: pretest.map(q => q.id),
-          owner: mockOwner(identity),
-          preview,
-          questionNums: selected.map(q => q.id),
-          issuedQuestions: selected.map(question => ({
-            questionNum: question.id,
-            module: question.module,
-            topic: question.topic ?? null,
-            difficulty: question.difficulty ?? null,
-            question: question.question,
-            options: question.options,
-            correctIndex: question.correctIndex,
-            explanation: question.explanation ?? null,
-            steps: question.steps ?? null,
-            tip: question.tip ?? null,
-            isCalc: question.isCalc === true,
-          })),
-        });
+        const drawForm = () => {
+          let selected: typeof pool;
+          let generalPractice = false;
+          if (wastewaterProfile) {
+            try {
+              selected = selectWastewaterMockQuestions(spec.bankKey, pool, wastewaterProfile.targets, count);
+            } catch {
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A balanced mock exam is temporarily unavailable because some exam areas need reviewed question coverage. Practice remains available. Please use practice or contact support for help with mock access." });
+            }
+          } else if (blueprint) {
+            try { selected = selectBlueprintQuestions(pool, blueprint, count); }
+            catch (error) {
+              console.error("[startMock] Class IV blueprint unavailable", error);
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A balanced mock exam is temporarily unavailable. Practice questions remain available while we restore exam coverage." });
+            }
+          } else {
+            const regional = preview ? undefined : wastewaterTopicDraw(spec.courseKey, input.studyState, pool, count);
+            // Keep an existing paid practice mock usable when the local target
+            // mix cannot be drawn and explicitly disclose that to the learner.
+            generalPractice = regional?.selected === null;
+            selected = regional?.selected ?? selectMockQuestions(pool, preview ? {} : targets, count);
+          }
+          if (selected.length !== count) {
+            throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable. Please try again shortly." });
+          }
+          const selectedIds = new Set(selected.map(q => q.id));
+          const pretest = selectMockQuestions(pool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
+          if (selected.length + pretest.length !== (preview ? 30 : spec.count)) {
+            throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable." });
+          }
+          selected = selectMockQuestions([...selected, ...pretest], {}, selected.length + pretest.length);
+          const issued = issueMockSession({
+            ...spec,
+            attribution,
+            unscoredQuestionNums: pretest.map(q => q.id),
+            owner: mockOwner(identity),
+            preview,
+            questionNums: selected.map(q => q.id),
+            issuedQuestions: selected.map(question => ({
+              questionNum: question.id,
+              module: question.module,
+              topic: question.topic ?? null,
+              difficulty: question.difficulty ?? null,
+              question: question.question,
+              options: question.options,
+              correctIndex: question.correctIndex,
+              explanation: question.explanation ?? null,
+              steps: question.steps ?? null,
+              tip: question.tip ?? null,
+              isCalc: question.isCalc === true,
+            })),
+          });
+          return { issued, selected, generalPractice };
+        };
+        // A rare combination of long items can exceed the signed review size
+        // limit. Redraw once under the same quotas before starting any tracking.
+        let form: ReturnType<typeof drawForm>;
+        try {
+          form = drawForm();
+        } catch (error) {
+          if (!spec.pretestState || !(error instanceof MockReviewTooLargeError)) throw error;
+          form = drawForm();
+        }
+        const { issued, selected, generalPractice } = form;
         const deliveredQuestions = selected.map(activeMockQuestion);
         // Supplemental observations use only the exact display-safe delivery.
         // No answer keys, worked steps, tips, or scoring classification are disclosed.

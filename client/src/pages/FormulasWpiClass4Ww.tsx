@@ -494,7 +494,7 @@ export default function FormulasWpiClass4Ww() {
               Ready to test your knowledge?
             </div>
             <div style={{ fontSize: 12, color: "#64748B" }}>
-              502-question practice quiz · 100-question timed mock exam
+              Practice quiz · Timed mock with 100 scored questions
             </div>
           </div>
           <div style={{ display: "flex", gap: 8 }}>

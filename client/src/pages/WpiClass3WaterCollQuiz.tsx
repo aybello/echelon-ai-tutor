@@ -27,8 +27,8 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass3WaterCollQuiz() {
   usePageMeta({
-    title: "WPI Class 3 Water Collection Practice Questions",
-    description: "Practice Questions for WPI Class 3 Water Collection operator certification exam. Practise with questions aligned to Canadian provincial standards.",
+    title: "WPI Class III Wastewater Collection Practice Quiz",
+    description: "Study WPI Class III wastewater collection by topic. Review answer explanations and take a three-hour mock exam with 100 scored questions.",
     noindex: true
   });
 
@@ -56,9 +56,9 @@ export default function WpiClass3WaterCollQuiz() {
     <QuizShell
       examType="wpi-class3-water-coll"
       currentPath="/wpi-class3-water-coll"
-      courseLabel="WPI Class 3 · Wastewater Collection"
-      courseTitle="WPI Class 3 Wastewater Collection Quiz"
-      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class III`}
+      courseLabel="WPI Class III · Wastewater Collection"
+      courseTitle="WPI Class III Wastewater Collection Practice Quiz"
+      courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · WPI Class III Wastewater Collection`}
       headerGradient="linear-gradient(135deg, #065F46 0%, #059669 100%)"
       headerIcon="🚧"
       headerActions={[
@@ -137,10 +137,10 @@ export default function WpiClass3WaterCollQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class3-water-coll"
-          productName="WPI Class 3 Wastewater Collection Practice Pass"
+          productName="WPI Class III Wastewater Collection Practice Pass"
           priceLabel="CA$199"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Three-hour mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

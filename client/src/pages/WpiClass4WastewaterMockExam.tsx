@@ -3,8 +3,7 @@ import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-
-
+const MOCK_DESCRIPTION = "Take a three-hour WPI Class IV wastewater treatment mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Equipment Evaluation, Maintenance & Operation": { bg: "#DBEAFE", color: "#1D4ED8" },
   "Treatment Process Evaluation & Adjustment":     { bg: "#DCFCE7", color: "#15803D" },
@@ -14,8 +13,8 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 
 export default function WpiClass4WastewaterMockExam() {
   usePageMeta({
-    title: "WPI Class 4 Wastewater Treatment Mock Exam",
-    description: "Mock Exam for WPI Class 4 Wastewater Treatment operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    title: "WPI Class IV Wastewater Treatment Mock Exam",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -29,7 +28,8 @@ export default function WpiClass4WastewaterMockExam() {
     <MockExamShell
       title="WPI Class IV Wastewater Treatment Mock Exam"
       badge="WPI CLASS IV · WASTEWATER TREATMENT"
-      metaDescription="110-question timed mock exam (100 scored and 10 unscored practice items) for the WPI Class IV Wastewater Treatment certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class IV wastewater treatment mock exam, ABC WPI exam prep, BC EOCP Level IV, Alberta AWWOA Class IV, US wastewater operator exam"
       examQuestions={110}
       examDuration={3 * 60 * 60}
@@ -37,7 +37,7 @@ export default function WpiClass4WastewaterMockExam() {
       moduleTargets={dbModuleTargets ?? {}}
       moduleColors={MODULE_COLORS}
       productKey="wpi-class4-wastewater"
-      productName="WPI Class IV Wastewater Practice Pass"
+      productName="WPI Class IV Wastewater Treatment Practice Pass"
       price={299}
       backPath="/wpi"
       practicePath="/wpi-class4-wastewater"

@@ -688,7 +688,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#FEF2F2",
     border: "#FECACA",
     available: true,
-    features: ["100-question timed mock", tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards", tr("Edition-aware study guidance", "Conseils d’étude adaptés à l’édition")],
+    features: [tr("Timed mock with 100 scored questions", "Examen blanc chronométré de 100 questions notées"), tr("AI Tutor", "Tuteur IA"), tr("Score history", "Historique des résultats"), "Flashcards", tr("Edition-aware study guidance", "Conseils d’étude adaptés à l’édition")],
   },
   {
     key: "us-class1-water",

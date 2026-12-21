@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { appRouter } from "./routers";
+import { mockSpecification, scoredMockQuestionNums, verifyMockSession, mockOwner } from "./mockExamSession";
 import { getDb } from "./db";
 import { questions } from "../drizzle/schema";
 import { ENV } from "./_core/env";
@@ -68,7 +69,18 @@ describe('Independent state practice protected quiz and mock boundaries',()=>{
   it.each(activeBanks)('allows a hypothetical exact owned $courseKey bounded working set only from its own bank',async bank=>{
     owned.add(bank.courseKey);const result=await caller('learner@example.test').quiz.getQuestions({bankKey:bank.courseKey});
     expect(result.locked).toBe(false);expect(result.questions).toHaveLength(Math.min(200,bank.count));expect(result.questions.every(q=>q.question.startsWith(bank.courseKey))).toBe(true);
-    const issued=await caller('learner@example.test').exam.startMock({courseKey:bank.courseKey});expect(issued.questions).toHaveLength(100);expect(issued.token).toBeTruthy();
+    // The regional format tests pin grade lengths. This boundary also checks
+    // that the authorized learner receives exactly the signed form.
+    const email = 'learner@example.test';
+    const issued = await caller(email).exam.startMock({courseKey:bank.courseKey});
+    const spec = mockSpecification(bank.courseKey);
+    const manifest = verifyMockSession(issued.token, mockOwner({userId:null, studentEmail:email}));
+    const ids = issued.questions.map(q => q.id);
+    expect(ids).toHaveLength(spec.count);
+    expect(new Set(ids).size).toBe(spec.count);
+    expect(manifest.courseKey).toBe(bank.courseKey);
+    expect(manifest.questionNums).toEqual(ids);
+    expect(scoredMockQuestionNums(manifest)).toHaveLength(spec.scoredCount);
     expect(issued.questions.every(q=>q.question.startsWith(bank.courseKey)&&!('correctIndex' in q)&&!('explanation' in q))).toBe(true);
   });
   it.each(activeBanks)('rechecks revoked signed $courseKey access and returns only the bounded preview',async bank=>{

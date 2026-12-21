@@ -2,7 +2,8 @@ import MockExamShell from "@/components/MockExamShell";
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
-// WPI Class III Wastewater Collection exam blueprint: 100 questions
+
+const MOCK_DESCRIPTION = "Take a three-hour WPI Class III wastewater collection mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Equipment Operation & Maintenance":         { bg: "#DBEAFE", color: "#1D4ED8" },
   "Collection System Components":              { bg: "#DCFCE7", color: "#15803D" },
@@ -12,8 +13,8 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 };
 export default function WpiClass3WaterCollMockExam() {
   usePageMeta({
-    title: "WPI Class 3 Water Collection Mock Exam",
-    description: "Mock Exam for WPI Class 3 Water Collection operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    title: "WPI Class III Wastewater Collection Mock Exam",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -27,7 +28,8 @@ export default function WpiClass3WaterCollMockExam() {
     <MockExamShell
       title="WPI Class III Wastewater Collection Mock Exam"
       badge="WPI CLASS III · WASTEWATER COLLECTION"
-      metaDescription="100-question timed mock exam for the WPI Class III Wastewater Collection certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class III wastewater collection mock exam, ABC WPI exam prep, BC EOCP Level III, Alberta AWWOA Class III, US wastewater collection operator exam"
       examQuestions={100}
       examDuration={3 * 60 * 60}
@@ -42,7 +44,7 @@ export default function WpiClass3WaterCollMockExam() {
       practiceLabel="Class III Collection Practice"
       showProvinceSelector={false}
       currentPath="/wpi-class3-water-coll-mock"
-      infoLine={`${totalQuestions} questions · Canada & US · ABC/WPI Standard · Class III`}
+      infoLine={`${totalQuestions} practice questions · Class III Collection · Check your exam edition with your certifying authority`}
       stream="wastewater"
       accentColor="#7C3AED"
     />

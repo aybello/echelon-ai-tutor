@@ -21,7 +21,11 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
   const question=(id:string,area:string)=>({id,area,task:1,topic:'Synthetic layout check',stem:'Which synthetic reading is within the specified tolerance?',options:['First reading','Second reading','Third reading','Fourth reading']});
   const lessons=[...'ABCDEFGH'].map(area=>({area,title:'Trade lesson '+area,objectives:['Read the drawing'],lesson:['A synthetic lesson paragraph.'],workedExample:'Compare the specified limits.',takeaway:'Check the datum.'}));
   const practice=Array.from({length:115},(_,i)=>question('p-'+i,'ABCDEFGH'[i%8]));const mock=Array.from({length:135},(_,i)=>question('m-'+i,'ABCDEFGH'[i%8]));let submitted:any=null;
-  const active=()=>({status:'active',ticket:'synthetic-ticket',issuedAt:Date.now(),serverNow:Date.now(),deadline:Date.now()+14400000,items:mock});
+  const active=()=>{
+    // Use one clock reading. A tick between calls would exceed the four-hour limit.
+    const now=Date.now();
+    return {status:'active',ticket:'synthetic-ticket',issuedAt:now,serverNow:now,deadline:now+14400000,items:mock};
+  };
   w.__rpc=async(name:string,input:any)=>{
    if(name==='open')return {owner:'1',version:'429a-2026-12-v1',practice,lessons};
    if(name==='practiceAnswer')return {id:input.id,correct:input.choice===1,key:1,explanation:'The selected reading meets the limit.',steps:['Define the tolerance.','Compare the reading.']};
@@ -41,10 +45,12 @@ describe('private machinist actual React browser',()=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=(name:string,input:any)=>name==='practiceAnswer'?new Promise((_,reject)=>{w.__deny=()=>{const e=new w.__TRPCClientError('denied');e.data={code:'FORBIDDEN'};reject(e);};}):rpc(name,input);});
   await p.getByRole('button',{name:'Open section practice',exact:true}).click();await p.getByRole('radio').first().check();await p.getByRole('button',{name:'Check practice answer',exact:true}).click();await p.getByRole('button',{name:'Overview',exact:true}).click();await p.evaluate(()=>(window as any).__deny());await p.getByRole('button',{name:'Recheck access',exact:true}).waitFor();expect(await p.getByRole('heading',{name:'Review workspace',exact:true}).count()).toBe(0);
  });});
- it('retains an accepted finish receipt across blur without storing the report',async()=>{for(const earlyFocus of [false,true])await fixture(async p=>{
+ it.each([false, true])('retains an accepted finish receipt across blur without storing the report (early focus %s)', async earlyFocus => {
+  await fixture(async p=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{if(name==='finish'){const result=await rpc(name,input);return new Promise(resolve=>{w.__complete=()=>resolve(result);});}if(name==='resume')return {status:'expired'};return rpc(name,input);};});
   await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.getByText('Private review hidden.',{exact:true}).waitFor();if(earlyFocus){await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.getByRole('button',{name:'Retry final submission',exact:true}).waitFor();}await p.evaluate(()=>(window as any).__complete());await p.waitForFunction(()=>Object.values(sessionStorage).join('').includes('synthetic-receipt'));expect(await p.evaluate(()=>Object.values(sessionStorage).join(''))).not.toContain('Synthetic mock review explanation');if(!earlyFocus)await p.evaluate(()=>window.dispatchEvent(new Event('focus')));if(earlyFocus){await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();}await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();expect(await p.evaluate(()=>(window as any).__calls.filter((x:any)=>x.name==='resume').length)).toBe(0);
- });});
+  });
+ }, 20000);
  it('does not grant response transit time to an expired resumed mock',async()=>{await fixture(async p=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{const result=await rpc(name,input);if(name==='resume'){result.deadline=result.serverNow+100;await new Promise(resolve=>setTimeout(resolve,350));w.__resumeDelivered=true;}return result;};});
   await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Overview',exact:true}).click();await p.getByRole('button',{name:'Open mock workspace',exact:true}).click();await p.getByRole('button',{name:'Resume existing attempt',exact:true}).click();await p.waitForFunction(()=>(window as any).__resumeDelivered);await p.getByText('Time has elapsed. Editing is closed. Check server status to confirm expiry.',{exact:true}).waitFor({timeout:300});expect(await p.getByRole('radio').count()).toBe(0);

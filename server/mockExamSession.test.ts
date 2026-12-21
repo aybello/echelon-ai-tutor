@@ -1,6 +1,10 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import * as wastewater from "../shared/usWastewaterMock";
 import { ENV } from "./_core/env";
-import { activeMockQuestion, issueMockSession, mockOwner, mockSpecification, verifyMockSession, validateMockSubmission, selectMockQuestions } from "./mockExamSession";
+import {
+  activeMockQuestion, issuedMockQuestions, issueMockSession, mockOwner, mockSpecification,
+  scoredMockQuestionNums, selectMockQuestions, validateMockSubmission, verifyMockSession,
+} from "./mockExamSession";
 describe("mock session authority", () => {
   beforeEach(() => { ENV.cookieSecret = "test-only-signing-key"; });
   it("does not expose answer keys or explanations in the active-exam projection", () => {
@@ -60,8 +64,7 @@ describe("mock session authority", () => {
 
 describe("Class IV unscored practice items", () => {
   beforeEach(() => { ENV.cookieSecret = "test-only-signing-key"; });
-  it("issues 110 unique items, conceals the scoring plan, and requires all answers", async () => {
-    const { scoredMockQuestionNums } = await import("./mockExamSession");
+  it("issues 110 unique items, conceals the scoring plan, and requires all answers", () => {
     const spec = mockSpecification("wpi-class4-wastewater");
     const ids = Array.from({ length: 110 }, (_, i) => i + 1);
     const owner = mockOwner({ studentEmail: "test@example.invalid", userId: null });
@@ -74,9 +77,99 @@ describe("Class IV unscored practice items", () => {
     expect(() => validateMockSubmission(verified, { sessionId: verified.sessionId, examType: spec.examType, bankKey: spec.courseKey, answers: ids.slice(0, 100).map(questionNum => ({ questionNum })) })).toThrow("exactly once");
     expect(() => issueMockSession({ ...spec, owner, preview: false, questionNums: ids, unscoredQuestionNums: Array(10).fill(101) })).toThrow("scoring");
   });
-  it("keeps scoring of existing v1 100-item mocks", async () => {
-    const { scoredMockQuestionNums } = await import("./mockExamSession");
+  it("keeps scoring of existing v1 100-item mocks", () => {
     const ids = Array.from({ length: 100 }, (_, i) => i + 1);
     expect(scoredMockQuestionNums({ version: 1, courseKey: "wpi-class4-wastewater", questionNums: ids } as any)).toEqual(ids);
+  });
+});
+
+describe("regional wastewater session compatibility", () => {
+  beforeEach(() => { ENV.cookieSecret = "test-only-signing-key"; });
+  const owner = "synthetic-learner";
+  const ids = Array.from({ length: 110 }, (_, i) => i + 1);
+  const hundred = ids.slice(0, 100);
+  const utah = ["ut-wastewater-treatment", "ut-wastewater-collection"];
+
+  it.each(utah)("honors existing 100-item v2 and v3 %s sessions without issuing new ones", courseKey => {
+    const issuedQuestions = hundred.map(questionNum => ({
+      questionNum, module: "Safety", topic: null, difficulty: "easy", question: "Prompt " + questionNum,
+      options: ["A", "B", "C", "D"], correctIndex: questionNum % 4, explanation: "Original explanation",
+      steps: null, tip: null, isCalc: false,
+    }));
+    // Recreate the former Utah format only while issuing the fixtures. Use
+    // the real signing, snapshot, verification and scoring paths throughout.
+    const previous = vi.spyOn(wastewater, "wastewaterMockFormat").mockReturnValue(undefined);
+    const legacy = { courseKey, examType: courseKey, bankKey: courseKey, owner,
+      duration: 10800, preview: false, questionNums: hundred };
+    let sessions: ReturnType<typeof issueMockSession>[];
+    try {
+      sessions = [issueMockSession(legacy), issueMockSession({ ...legacy, issuedQuestions })];
+    } finally {
+      previous.mockRestore();
+    }
+    expect(mockSpecification(courseKey)).toMatchObject({ count: 110, scoredCount: 100, pretestState: "UT" });
+    expect(() => issueMockSession(legacy)).toThrow("complete");
+    sessions.forEach(({ token }, index) => {
+      const verified = verifyMockSession(token, owner);
+      expect(verified.version).toBe(index + 2);
+      expect(verified.pretestState).toBeUndefined();
+      expect(verified.scoring).toBeUndefined();
+      expect(scoredMockQuestionNums(verified)).toEqual(hundred);
+      expect(issuedMockQuestions(verified)).toEqual(index === 0 ? null : issuedQuestions);
+      const scoring = validateMockSubmission(verified, {
+        sessionId: verified.sessionId, examType: courseKey, bankKey: courseKey,
+        answers: hundred.map(questionNum => ({ questionNum })),
+      });
+      expect(scoring.passes(69, 100)).toBe(false);
+      expect(scoring.passes(70, 100)).toBe(true);
+      expect(() => scoredMockQuestionNums({ ...verified, pretestState: "UT" })).toThrow("scoring plan");
+      expect(() => scoredMockQuestionNums({ ...verified, questionNums: ids })).toThrow("scoring plan");
+    });
+  });
+
+  it.each([
+    ["wpi-class1-wastewater", "NV"], ["wpi-class2-wastewater", undefined],
+    ["wpi-class3-wastewater", "AZ"], ["wpi-class4-water-coll", "AK"],
+    ["wpi-class4-water-coll", undefined], ["wpi-class2-water-coll", "GA"],
+    ["wpi-class2-water", "OR"], ["ut-water-treatment", undefined],
+    ["oh-wastewater-treatment", "NV"],
+  ] as const)("keeps %s in %s on its standard 100 scored questions", (courseKey, state) => {
+    const spec = mockSpecification(courseKey, state);
+    expect(spec).toMatchObject({ count: 100, scoredCount: 100, duration: 10800 });
+    expect(spec.pretestState).toBeUndefined();
+    const form = { ...spec, owner, preview: false, questionNums: hundred };
+    const verified = verifyMockSession(issueMockSession(form).token, owner);
+    expect(scoredMockQuestionNums(verified)).toEqual(hundred);
+    expect(() => issueMockSession({ ...form, questionNums: ids, unscoredQuestionNums: ids.slice(100) })).toThrow("complete");
+  });
+
+  it.each([undefined, "OR", "NV", "AZ"])("preserves global WPI treatment IV in %s", state => {
+    const spec = mockSpecification("wpi-class4-wastewater", state);
+    expect(spec).toMatchObject({ count: 110, scoredCount: 100, duration: 10800 });
+    expect(spec.pretestState).toBeUndefined();
+    const issued = issueMockSession({ ...spec, owner, preview: false, questionNums: ids, unscoredQuestionNums: ids.slice(0, 10) });
+    expect(scoredMockQuestionNums(verifyMockSession(issued.token, owner))).toEqual(ids.slice(10));
+  });
+
+  it.each([
+    ["ut-wastewater-treatment", "UT", 100], ["ut-wastewater-collection", undefined, 110],
+    ["ut-wastewater-treatment", "OR", 110], ["wpi-class1-wastewater", "NV", 110],
+    ["wpi-class2-wastewater", "OR", 100], ["wpi-class3-water-coll", "NV", 100],
+    ["wpi-class4-water-coll", "UT", 110], ["wpi-class4-wastewater", "NV", 110],
+    ["wpi-class2-water", "OR", 110],
+  ] as const)("rejects an invalid %s form with marker %s and %i questions", (courseKey, pretestState, count) => {
+    const spec = mockSpecification(courseKey, pretestState);
+    expect(() => issueMockSession({ ...spec, owner, preview: false, pretestState,
+      questionNums: ids.slice(0, count), unscoredQuestionNums: ids.slice(100, count) })).toThrow("complete");
+  });
+
+  it("requires exactly ten distinct in-form pretests for a regional collection mock", () => {
+    const form = { ...mockSpecification("wpi-class2-water-coll", "OR"), owner, preview: false, questionNums: ids };
+    for (const unscoredQuestionNums of [[], ids.slice(101), ids.slice(99), Array(10).fill(1), [...ids.slice(101), 111]]) {
+      expect(() => issueMockSession({ ...form, unscoredQuestionNums })).toThrow("scoring plan");
+    }
+    const { manifest } = issueMockSession({ ...form, unscoredQuestionNums: ids.slice(100) });
+    expect(() => scoredMockQuestionNums({ ...manifest, scoring: undefined })).toThrow("scoring plan");
+    expect(() => scoredMockQuestionNums({ ...manifest, pretestState: undefined })).toThrow("scoring plan");
   });
 });
