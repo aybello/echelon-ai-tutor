@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrpcContext } from "./_core/context";
-import { emailOtpCodes } from "../drizzle/schema";
+import { emailOtpCodes, purchases } from "../drizzle/schema";
 
 type OtpRow = {
   id: number;
@@ -13,7 +13,22 @@ type OtpRow = {
   createdAt: Date;
 };
 
+const receiptEmail = "operator@example.test";
+const assignmentId = "52282847-e904-468d-bb40-dd3d5a85398c";
+function paidOrder() {
+  return {
+    id: 12, email: receiptEmail, productKey: "oit", amountCAD: 12900,
+    stripeSessionId: "cs_test_personal", stripePaymentIntentId: "pi_personal" as string | null,
+    status: "active", accessExpiresAt: new Date(Date.now() - 1000) as Date | null, refundedAt: null as Date | null,
+    createdAt: new Date(Date.now() - 40_000_000_000), currency: "cad",
+  };
+}
+
 const state = vi.hoisted(() => ({
+  purchases: [] as ReturnType<typeof paidOrder>[],
+  invite: false,
+  issueApplicant: vi.fn(),
+  issueToken: vi.fn(async () => "access-token"),
   rows: [] as OtpRow[],
   nextId: 1,
   selectedId: null as number | null,
@@ -75,10 +90,12 @@ function createMockDb() {
       },
     }),
     select: () => ({
-      from: (table: unknown) => table !== emailOtpCodes ? ({
-        // This delivery fixture has no hiring invitations. Applicant behavior
-        // is exercised with real SQL in _core/hiringAuthentication.regression.test.ts.
-        where: () => ({ orderBy: () => ({ limit: async () => [] }), limit: async () => [] }),
+      from: (table: unknown) => table === purchases ? ({
+        // Include non-matching rows to exercise the identity and payment guards.
+        where: async () => state.purchases,
+        leftJoin: () => ({ where: () => ({ orderBy: async () => state.purchases }) }),
+      }) : table !== emailOtpCodes ? ({
+        where: () => ({ orderBy: () => ({ limit: async () => state.invite ? [{ id: assignmentId }] : [] }), limit: async () => [] }),
       }) : ({
         where: () => ({
           orderBy: () => ({
@@ -87,7 +104,8 @@ function createMockDb() {
                 const [latest] = [...state.rows]
                   .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id - a.id);
                 state.selectedId = latest?.id ?? null;
-                return latest ? [latest] : [];
+                // Reads are snapshots. An UPDATE cannot mutate the returned row.
+                return latest ? [{ ...latest }] : [];
               },
             }),
           }),
@@ -122,9 +140,8 @@ vi.mock("./email", () => ({
   sendOtpEmail: state.sendOtpEmail,
 }));
 
-vi.mock("./_core/subscriptionToken", () => ({
-  issueSubscriptionToken: vi.fn(async () => "access-token"),
-}));
+vi.mock("./_core/subscriptionToken", () => ({ issueSubscriptionToken: state.issueToken }));
+vi.mock("./recruitment/service", () => ({ issueApplicantCapabilityForOtp: state.issueApplicant }));
 
 vi.mock("./_core/emailSession", () => ({
   issueVerifiedEmailSessionCookie: state.issueSession,
@@ -147,6 +164,10 @@ function makeCtx(): TrpcContext {
 }
 
 beforeEach(() => {
+  state.purchases = [];
+  state.invite = false;
+  state.issueApplicant.mockReset();
+  state.issueToken.mockClear();
   state.rows = [];
   state.nextId = 1;
   state.selectedId = null;
@@ -229,6 +250,7 @@ describe("emailOtp router delivery and resend safety", () => {
     const result = await caller.verifyOtp({ email: "manager@example.test", code: "222222" });
 
     expect(result).toMatchObject({ valid: true, email: "manager@example.test", isManager: true });
+    expect(result).not.toHaveProperty("personalBilling");
     expect(state.rows[0].usedAt).toBeNull();
     expect(state.rows[1].usedAt).toBeInstanceOf(Date);
     expect(state.issueSession).toHaveBeenCalledOnce();
@@ -243,6 +265,7 @@ describe("emailOtp router delivery and resend safety", () => {
     const sentCode = state.sendOtpEmail.mock.calls[0][0].code;
     const result = await caller.verifyOtp({ email: "lapsed-manager@example.test", code: sentCode });
     expect(result).toMatchObject({ valid: true, isManager: true, examTypes: [], accessToken: "" });
+    expect(result).not.toHaveProperty("personalBilling");
     expect(state.issueSession).toHaveBeenCalledOnce();
   });
 
@@ -253,5 +276,128 @@ describe("emailOtp router delivery and resend safety", () => {
     await expect(caller.requestOtp({ email: "unknown@example.com" })).resolves.toEqual({ sent: true });
     expect(state.sendOtpEmail).not.toHaveBeenCalled();
     expect(state.rows).toHaveLength(0);
+  });
+});
+
+describe("personal receipt recovery", () => {
+  beforeEach(() => {
+    state.hasAccess = false;
+    state.purchases = [paidOrder()];
+  });
+
+  it("keeps billing-only requests out of exam follow-up eligibility", async () => {
+    const { canReceiveEmailOtp } = await import("./auth/emailOtpEligibility");
+    const { getDb } = await import("./db");
+    expect(await canReceiveEmailOtp(await getDb(), receiptEmail, { hasAnyAccess: false, isManager: false })).toBe(false);
+  });
+
+  it("lets a verified past buyer view only their receipts without issuing a course or manager token", async () => {
+    const ctx = makeCtx();
+    const caller = emailOtpRouter.createCaller(ctx);
+    state.purchases.push({ ...paidOrder(), id: 18, email: "another@example.test" });
+    await expect(caller.requestOtp({ email: "Operator@example.test" })).resolves.toEqual({ sent: true });
+    expect(state.sendOtpEmail).toHaveBeenCalledOnce();
+    expect(state.issueSession).not.toHaveBeenCalled();
+    const code = state.sendOtpEmail.mock.calls[0][0].code;
+    const attempt = { email: receiptEmail, code };
+    await expect(caller.verifyOtp({ ...attempt, assignmentId })).resolves.toMatchObject({
+      valid: false, reason: "wrong_code", attemptsRemaining: 4,
+    });
+    expect(state.issueSession).not.toHaveBeenCalled();
+    const result = await caller.verifyOtp(attempt);
+    expect(result).toMatchObject({
+      valid: true, sessionKind: "verified-email", email: receiptEmail, isManager: false, examTypes: [], accessToken: "", personalBilling: true,
+    });
+    expect(state.issueSession).toHaveBeenCalledWith(ctx.res, receiptEmail);
+    expect(state.issueApplicant).not.toHaveBeenCalled();
+    expect(state.issueToken).not.toHaveBeenCalled();
+    await expect(caller.verifyOtp(attempt)).resolves.toEqual({ valid: false, reason: "expired" });
+    expect(state.issueSession).toHaveBeenCalledOnce();
+    const { listOperatorReceipts } = await import("./stripe/operatorReceipt");
+    await expect(listOperatorReceipts(ctx)).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(listOperatorReceipts({ ...ctx, studentEmail: receiptEmail })).resolves.toEqual([
+      expect.objectContaining({ id: 12, status: "paid", amount: 12900 }),
+    ]);
+  });
+
+  it.each([
+    { status: "refunded" }, { status: "disputed" }, { status: "revoked" }, { refundedAt: new Date() },
+    { email: "another@example.test" }, { amountCAD: 0 }, { productKey: "unknown" }, { stripeSessionId: "manual_grant" },
+    { stripePaymentIntentId: "invalid" }, { accessExpiresAt: null }, { accessExpiresAt: new Date(Date.now() + 86400000) },
+  ])("returns neutral success and sends no code for ineligible evidence %j", async details => {
+    state.purchases = [{ ...paidOrder(), ...details }];
+    await expect(emailOtpRouter.createCaller(makeCtx()).requestOtp({ email: receiptEmail })).resolves.toEqual({ sent: true });
+    expect(state.sendOtpEmail).not.toHaveBeenCalled();
+    expect(state.rows).toHaveLength(0);
+  });
+
+  it("never turns a receipt code into a manager or learner token after a change of status", async () => {
+    const caller = emailOtpRouter.createCaller(makeCtx());
+    await caller.requestOtp({ email: receiptEmail });
+    const code = state.sendOtpEmail.mock.calls[0][0].code;
+    state.billingOwner = true;
+    state.hasAccess = true;
+    await expect(caller.verifyOtp({ email: receiptEmail, code })).resolves.toMatchObject({
+      valid: true, isManager: false, examTypes: [], accessToken: "",
+    });
+    expect(state.issueToken).not.toHaveBeenCalled();
+  });
+
+  it("rechecks receipt eligibility after the single-use code is consumed", async () => {
+    const caller = emailOtpRouter.createCaller(makeCtx());
+    await caller.requestOtp({ email: receiptEmail });
+    const code = state.sendOtpEmail.mock.calls[0][0].code;
+    state.purchases[0].status = "refunded";
+    await expect(caller.verifyOtp({ email: receiptEmail, code })).resolves.toEqual({ valid: false, reason: "expired" });
+    expect(state.rows[0].usedAt).toBeInstanceOf(Date);
+    expect(state.issueSession).not.toHaveBeenCalled();
+    expect(state.issueToken).not.toHaveBeenCalled();
+  });
+
+  it("keeps personal receipts outside the assignment and assessment-only recovery paths", async () => {
+    const ctx = makeCtx();
+    const ordinary = emailOtpRouter.createCaller(ctx);
+    const assessment = emailOtpRouter.createCaller({ ...ctx, assessmentOnlySession: {
+      typ: "assessment-only", assignmentId, candidateEmail: receiptEmail, courseKey: "oit", exp: 2_000_000_000,
+    } });
+    await expect(ordinary.requestOtp({ email: receiptEmail, assignmentId })).resolves.toEqual({ sent: true });
+    await expect(assessment.requestOtp({ email: receiptEmail })).resolves.toEqual({ sent: true });
+    expect(state.sendOtpEmail).not.toHaveBeenCalled();
+    await ordinary.requestOtp({ email: receiptEmail });
+    const code = state.sendOtpEmail.mock.calls[0][0].code;
+    await expect(assessment.verifyOtp({ email: receiptEmail, code })).resolves.toMatchObject({ valid: false });
+    expect(state.issueSession).not.toHaveBeenCalled();
+    expect(state.issueToken).not.toHaveBeenCalled();
+  });
+
+  it.each([assignmentId, undefined])("preserves an applicant’s original scope for invitation %s", async id => {
+    state.invite = true;
+    const caller = emailOtpRouter.createCaller(makeCtx());
+    await caller.requestOtp({ email: receiptEmail, assignmentId: id });
+    const code = state.sendOtpEmail.mock.calls[0][0].code;
+    if (id) {
+      await expect(caller.verifyOtp({ email: receiptEmail, code })).resolves.toMatchObject({ valid: false, reason: "wrong_code" });
+      expect(state.issueSession).not.toHaveBeenCalled();
+    }
+    const applicant = await caller.verifyOtp({ email: receiptEmail, code, assignmentId: id });
+    expect(applicant).toMatchObject({
+      valid: true, sessionKind: "assessment-only", accessToken: "", examTypes: [], isManager: false,
+    });
+    expect(applicant).not.toHaveProperty("personalBilling");
+    expect(state.issueApplicant).toHaveBeenCalledWith(expect.objectContaining({ studentEmail: receiptEmail }), id);
+    expect(state.issueSession).not.toHaveBeenCalled();
+    expect(state.issueToken).not.toHaveBeenCalled();
+  });
+
+  it("never falls back to receipt recovery for a revoked unbound invitation", async () => {
+    state.invite = true;
+    const caller = emailOtpRouter.createCaller(makeCtx());
+    await caller.requestOtp({ email: receiptEmail });
+    const code = state.sendOtpEmail.mock.calls[0][0].code;
+    state.invite = false;
+    state.issueApplicant.mockRejectedValueOnce(new Error("Invitation revoked"));
+    await expect(caller.verifyOtp({ email: receiptEmail, code })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(state.issueSession).not.toHaveBeenCalled();
+    expect(state.issueToken).not.toHaveBeenCalled();
   });
 });

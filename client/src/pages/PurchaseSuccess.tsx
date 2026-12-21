@@ -4,6 +4,7 @@
 // Course access remains server-authoritative; browser storage is not an entitlement source.
 
 import { useT } from "@/lib/siteLanguage";
+import { ReceiptDownload } from "@/components/OperatorReceipts";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -40,6 +41,8 @@ export default function PurchaseSuccess() {
   const [checkoutState, setCheckoutState] = useState<string>();
   const [accessExpiresAt, setAccessExpiresAt] = useState<Date | null>(null);
   const [fulfillmentPending, setFulfillmentPending] = useState(false);
+  const [receiptId, setReceiptId] = useState<number>();
+  const [freeOrder, setFreeOrder] = useState(false);
   const [purchaseCurrent, setPurchaseCurrent] = useState<boolean | null>(null);
   const [fulfillmentAttempts, setFulfillmentAttempts] = useState(0);
   const [verificationFailed, setVerificationFailed] = useState(false);
@@ -79,6 +82,8 @@ export default function PurchaseSuccess() {
       setStripeSessionId(sessionId);
       setAccessExpiresAt(data.accessExpiresAt ?? null);
       setFulfillmentPending(data.fulfillmentPending);
+      setReceiptId("receiptPurchaseId" in data ? data.receiptPurchaseId : undefined);
+      setFreeOrder("freeOrder" in data && !!data.freeOrder);
       setPurchaseCurrent(data.purchaseCurrent ?? null);
       if (!data.fulfillmentPending) adsMeasurement()?.recordPurchase(data.adsConversion);
     },
@@ -322,9 +327,19 @@ export default function PurchaseSuccess() {
               </div>
             )}
 
-            <div style={{ fontSize: 12, color: "#94A3B8", lineHeight: 1.6 }}>
-              A receipt has been sent to your email by Stripe.
-              Questions? Email{" "}
+            {!fulfillmentPending && !freeOrder && (receiptId || requiresSignIn) && (
+              <section className="mt-5 mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+                <h3 className="mb-2 font-semibold text-slate-900">{tr("Need a receipt for work?", "Besoin d’un reçu pour votre employeur ?")}</h3>
+                {!requiresSignIn && receiptId && <ReceiptDownload purchaseId={receiptId} />}
+                <Link className="mt-2 inline-block font-medium text-blue-700 underline underline-offset-2" href="/account?billing=personal">
+                  {requiresSignIn
+                    ? tr("Sign in with your checkout email to get your receipt", "Connectez-vous avec le courriel utilisé lors du paiement pour obtenir votre reçu")
+                    : tr("View receipts in My Account", "Voir les reçus dans Mon compte")}
+                </Link>
+              </section>
+            )}
+            <div style={{ fontSize: 12, color: "#475569", lineHeight: 1.6 }}>
+              {tr("Questions? Email", "Des questions ? Écrivez à")}{" "}
               <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8" }}>
                 abello@echeloninstitute.ca
               </a>

@@ -37,7 +37,7 @@ import { sendOtpEmail } from "../email";
 import { trackEvent } from "../analytics";  // server/analytics.ts
 import { hasRecoverableTeamBilling } from "../teams/billingIdentity";
 import { verifyAndConsumeOtp } from "../auth/atomicVerification";
-import { canReceiveEmailOtp } from "../auth/emailOtpEligibility";
+import { canReceiveEmailOtp, hasExpiredPersonalPayment } from "../auth/emailOtpEligibility";
 
 const OTP_EXPIRY_MINUTES = 10;
 
@@ -53,6 +53,13 @@ function hashCode(code: string, assignmentId?: string): string {
   return crypto.createHash("sha256").update(assignmentId ? `recruitment:${assignmentId}:${code}` : code).digest("hex");
 }
 
+// An invitation code can never become a billing sign-in, even if an
+// unbound invitation expires before verification. Keep the same OTP table,
+// resend policy and attempt budget for both purposes.
+function personalBillingHash(code: string): string {
+  return crypto.createHash("sha256").update(`personal-billing:${code}`).digest("hex");
+}
+
 export const emailOtpRouter = router({
   /**
    * Request a 6-digit OTP code for the given email.
@@ -61,22 +68,24 @@ export const emailOtpRouter = router({
    */
   requestOtp: publicProcedure
     .input(z.object({ email: z.string().email(), assignmentId: z.string().uuid().optional(), locale: z.enum(["en", "fr"]).optional() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const email = normalizeEmail(input.email);
 
       // Billing identity survives paid-content expiry, but grants no learner access.
       const entitlements = await resolveEntitlementsByEmail(email);
       const db = await getDb();
-      if (!(await canReceiveEmailOtp(db, email, entitlements, input.assignmentId))) {
+      if (!db) return { sent: true };
+      const ordinary = await canReceiveEmailOtp(db, email, entitlements, input.assignmentId);
+      const personalBilling = !ordinary && !input.assignmentId && !ctx.assessmentOnlySession
+        && await hasExpiredPersonalPayment(db, email);
+      if (!ordinary && !personalBilling) {
         console.log(`[OTP] No entitlements for ${email.replace(/(^.{3}).+@/, "$1***@")}`);
         return { sent: true };
       }
 
-      if (!db) return { sent: true };
-
       // Generate code and store hash
       const code = generateOtpCode();
-      const codeHash = hashCode(code, input.assignmentId);
+      const codeHash = personalBilling ? personalBillingHash(code) : hashCode(code, input.assignmentId);
       const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
 
       // A resend replaces every older unused code. This prevents the verifier
@@ -132,17 +141,27 @@ export const emailOtpRouter = router({
       const db = await getDb();
       if (!db) return { valid: false as const, reason: "server_error" as const };
 
-      const verification = await verifyAndConsumeOtp(db, emailOtpCodes, email, hashCode(input.code, input.assignmentId));
+      const verification = await verifyAndConsumeOtp(
+        db, emailOtpCodes, email, hashCode(input.code, input.assignmentId),
+        input.assignmentId || ctx.assessmentOnlySession ? undefined : personalBillingHash(input.code),
+      );
       if (!verification.valid) return verification;
 
       try {
-        // Resolve live entitlements
-        const entitlements = await resolveEntitlementsByEmail(email);
-        const isManager = entitlements.isManager || await hasRecoverableTeamBilling(email);
+        // A receipt-recovery code only verifies the buyer's email. Recheck the
+        // purchase after claiming the code, without minting any course token.
+        const personalBilling = verification.personalBilling === true;
+        if (personalBilling && !(await hasExpiredPersonalPayment(db, email))) {
+          return { valid: false as const, reason: "expired" as const };
+        }
+        const entitlements = personalBilling
+          ? { hasAnyAccess: false, isManager: false, unlockedExamTypes: [] }
+          : await resolveEntitlementsByEmail(email);
+        const isManager = !personalBilling && (entitlements.isManager || await hasRecoverableTeamBilling(email));
         // Independently entitled learners/managers keep ordinary login (including
         // training-seat links); their verified identity can bootstrap the exact
         // requested applicant invitation on arrival without a capability switch.
-        const applicantOnly = !entitlements.hasAnyAccess && !isManager;
+        const applicantOnly = !personalBilling && !entitlements.hasAnyAccess && !isManager;
         // Consuming this OTP deliberately switches the browser's identity.
         // End the old OAuth session too, or createContext would prefer it and
         // discard the newly issued applicant capability on the next request.
@@ -195,6 +214,8 @@ export const emailOtpRouter = router({
           email,
           examTypes,
           accessToken,
+          // Only successful receipt recovery overrides the usual destination.
+          ...(personalBilling ? { personalBilling: true as const } : {}),
           // This directs billing owners to their team page; course access stays live-only.
           isManager,
         };

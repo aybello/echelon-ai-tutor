@@ -7,6 +7,7 @@ import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { checkoutOrigin, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
+import { getOperatorReceipt, listOperatorReceipts } from "../stripe/operatorReceipt";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
@@ -76,6 +77,17 @@ function assertUSNotEmployerCheckout(req: { headers: { host?: string; origin?: s
 }
 
 export const stripeRouter = router({
+  // Both handlers require a verified checkout identity (email code or OAuth).
+  operatorReceipts: publicProcedure.query(({ ctx }) => {
+    ctx.res.setHeader?.("Cache-Control", "private, no-store");
+    return listOperatorReceipts(ctx);
+  }),
+  operatorReceipt: publicProcedure
+    .input(z.object({ purchaseId: z.number().int().positive() }).strict())
+    .mutation(({ ctx, input }) => {
+      ctx.res.setHeader?.("Cache-Control", "private, no-store");
+      return getOperatorReceipt(ctx, input.purchaseId);
+    }),
   createHiringCheckout: publicProcedure
     .input(z.object({ orgId: z.number().int().positive() }).strict())
     .mutation(async ({ ctx, input }) => { assertUSNotEmployerCheckout(ctx.req); return createHiringCheckout(ctx, input.orgId); }),
@@ -212,6 +224,8 @@ export const stripeRouter = router({
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ["card"],
         mode: "payment",
+        // Carry the same public course title onto Stripe's payment receipt.
+        payment_intent_data: { description: product.name },
         line_items: [
           {
             price_data: {
@@ -313,7 +327,8 @@ export const stripeRouter = router({
         const db = await getDb();
         if (!db) throw new Error("Database unavailable while confirming purchase");
         const existing = await db
-          .select({ id: purchases.id, status: purchases.status, accessExpiresAt: purchases.accessExpiresAt })
+          .select({ id: purchases.id, status: purchases.status, accessExpiresAt: purchases.accessExpiresAt,
+            refundedAt: purchases.refundedAt, email: purchases.email, productKey: purchases.productKey })
           .from(purchases)
           .where(eq(purchases.stripeSessionId, input.sessionId))
           .limit(1);
@@ -330,6 +345,11 @@ export const stripeRouter = router({
         // Stripe's signed paid webhook is the only writer for Individual Exam
         // Passes. Guests prove email ownership separately through OTP.
         return { email: identityMatches ? email : "", productKey, paid: true,
+          ...(checkout.amountPaidCents === 0 ? { freeOrder: true } : {}),
+          ...(identityMatches && fulfilledPurchase?.status === "active" && !fulfilledPurchase.refundedAt
+            && normalizeEmail(fulfilledPurchase.email) === email && fulfilledPurchase.productKey === productKey
+            && checkout.amountPaidCents > 0
+            ? { receiptPurchaseId: fulfilledPurchase.id } : {}),
           requiresSignIn: !identityMatches,
           purchaseCurrent,
           checkoutState: purchaseCurrent && session.metadata?.checkout_site === "US"
