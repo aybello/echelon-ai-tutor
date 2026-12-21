@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ManagerDraft } from "./adoption/ManagerDraft";
 import { flushSync } from "react-dom";
 import { watchIdentityChanges } from "@shared/identityChange";
 import { ChevronDown, Download, ExternalLink, Loader2, ReceiptText } from "lucide-react";
@@ -127,7 +128,8 @@ function ReceiptList({ expanded }: { expanded: boolean }) {
         <ChevronDown className="text-slate-500 group-open:rotate-180" size={20} aria-hidden />
       </summary>
       {history.data.map(row => (
-        <article key={row.id} aria-label={row.course}
+        <div key={row.id}>
+        <article aria-label={row.course}
           className="flex flex-col gap-3 border-t border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="min-w-0 flex-1">
             <h3 className="text-sm font-semibold text-slate-900">{row.course}</h3>
@@ -141,6 +143,8 @@ function ReceiptList({ expanded }: { expanded: boolean }) {
           {row.status === "paid" ? <DownloadButton purchaseId={row.id} /> :
             <span className="text-sm font-semibold text-slate-600">{other[row.status]}</span>}
         </article>
+        {row.status === "paid" && <div className="px-4 pb-3"><ManagerDraft course={row.course} /></div>}
+        </div>
       ))}
     </details>
   );

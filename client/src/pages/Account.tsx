@@ -335,6 +335,10 @@ export default function Account() {
           )}
         </div>
 
+        {isAnyAuthenticated && <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-sm text-blue-900">
+          <strong>{tr("Operator community", "Communauté des opérateurs")}</strong>
+          <span>{tr("Study with coworkers and share Echelon", "Étudier et partager Echelon avec vos collègues")} →</span>
+        </a>}
         {isAnyAuthenticated && <OperatorReceipts key={submittedEmail} expanded={isPersonalBilling || !hasActiveAccess} />}
 
         {/* Operator's own tracked certificates (renders only when some are on file) */}

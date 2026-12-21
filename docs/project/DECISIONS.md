@@ -49,3 +49,7 @@ Manus handles deployment in the current workflow. Hand over the approved revisio
 ## Recording a change
 
 Add the date, scope, decision, reason, supporting code or review, and which earlier choice it replaces. Mark proposals as open in the roadmap until decided. Update this record alongside a change to the corresponding behaviour.
+
+## Operator-led adoption
+
+The [operator community](../operator-community.md) keeps workplace details optional and user-controlled. An employer name is a private survey answer, never a licence or consent to contact anyone. Group study shows participation and keeps individual marks private. Operators choose which invitation or manager draft to send. Financial referral incentives apply only to eligible personal purchases and require separate configuration.

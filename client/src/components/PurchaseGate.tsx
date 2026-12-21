@@ -5,6 +5,7 @@ import { currentSiteLanguage } from "@/lib/siteLanguage";
 
 import { Fragment, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
+import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
@@ -154,16 +155,19 @@ export default function PurchaseGate({
     { bankKey: bankKey ?? "unknown-course" },
     { enabled: Boolean(bankKey), staleTime: 60_000, retry: 1 },
   );
+  const referral = useReferralCheckout(productKey, isQuebec || undefined);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
+    onError: error => referral.onError(error),
     onSuccess: data => {
       if (data.url) window.location.href = data.url;
     },
   });
 
   function handleCheckout() {
-    if (!offer.available) return;
+    if (!offer.available || !referral.ready()) return;
     createCheckout.mutate({
       productKey,
+      ...referral.payload,
       ...missouriCheckoutSelection(productKey, searchString),
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
       locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
@@ -369,7 +373,7 @@ export default function PurchaseGate({
         </h2>
         <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
           {offer.available
-            ? (isQuebec ? `Accès à ce cours pendant 12 mois après paiement, pour ${offer.priceLabel}` : `Get 12 months of course access from successful payment for ${offer.priceLabel}`)
+            ? (isQuebec ? `Accès à ce cours pendant 12 mois après paiement, pour ${referral.price ?? offer.priceLabel}` : `Get 12 months of course access from successful payment for ${referral.price ?? offer.priceLabel}`)
             : (isQuebec ? "Le paiement est temporairement indisponible pour ce cours." : "Checkout is temporarily unavailable for this course.")}
         </p>
 
@@ -398,9 +402,10 @@ export default function PurchaseGate({
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {offer.available ? (
             <>
+            {referral.notice}
             <button
               onClick={handleCheckout}
-              disabled={createCheckout.isPending}
+              disabled={createCheckout.isPending || referral.disabled}
               style={{
                 width: "100%",
                 padding: "13px 0",
@@ -415,7 +420,7 @@ export default function PurchaseGate({
                 letterSpacing: "0.01em",
               }}
             >
-              {createCheckout.isPending ? (isQuebec ? "Ouverture du paiement…" : "Opening checkout…") : isQuebec ? `Acheter le cours - ${offer.priceLabel} →` : `Buy 12-Month Exam Pass - ${offer.priceLabel} →`}
+              {createCheckout.isPending ? (isQuebec ? "Ouverture du paiement…" : "Opening checkout…") : referral.action ?? (isQuebec ? `Acheter le cours - ${referral.price ?? offer.priceLabel} →` : `Buy 12-Month Exam Pass - ${referral.price ?? offer.priceLabel} →`)}
             </button>
           <p style={{ fontSize: 11, color: "#64748B", margin: "0 0 4px", textAlign: "center" }}>
             {isQuebec ? "Paiement unique · Accès de 12 mois après paiement · Sans abonnement" : "One-time payment · 12 months of access from successful payment · No subscription"}

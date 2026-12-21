@@ -1,3 +1,6 @@
+import { employerAdoptionRouter } from "./routers/employerAdoptionRouter";
+import { studyCrewRouter } from "./routers/studyCrewRouter";
+import { referralRouter } from "./routers/referralRouter";
 import { equipmentContext } from "../shared/equipmentContext";
 import { equipmentCourse } from "../shared/equipmentStudy";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "./teams/attemptAttribution";
@@ -193,6 +196,9 @@ export const appRouter = router({
 
   admin: adminRouter,
   stripe: stripeRouter,
+  employerAdoption: employerAdoptionRouter,
+  studyCrew: studyCrewRouter,
+  referral: referralRouter,
   flashcard: flashcardRouter,
   quiz: quizRouter,
   interactive: interactiveRouter,

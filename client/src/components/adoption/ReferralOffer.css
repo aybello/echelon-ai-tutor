@@ -1,0 +1,71 @@
+.referral-banner, .referral-checkout, .referral-dialog {
+  color: #16365c;
+  font: 400 15px/1.45 "Source Sans 3", sans-serif;
+  background: #edf6ff;
+  overflow-wrap: anywhere;
+}
+.referral-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #c7dff4;
+}
+.referral-banner > div:first-of-type { max-width: 600px; }
+.referral-banner :is(p, strong), .referral-dialog p { margin: 0; }
+.referral-banner strong, .referral-dialog h2 { font-family: Manrope, sans-serif; }
+.referral-actions, .referral-checkout > div { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+.referral-checkout {
+  text-align: left;
+  font-size: 14px;
+  margin: 8px 0;
+  padding: 12px 14px 6px;
+  border-radius: 10px;
+  border: 1px solid #c7dff4;
+}
+:is(.referral-banner, .referral-dialog, .referral-checkout) button {
+  border: 0;
+  padding: 8px 0;
+  min-height: 36px;
+  color: #164d96;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+}
+:is(.referral-banner, .referral-dialog) button.referral-primary {
+  border-radius: 10px;
+  min-height: 44px;
+  color: white;
+  padding: 10px 16px;
+  background: var(--echelon-blue, #1757b8);
+  text-decoration: none;
+}
+:is(.referral-banner, .referral-dialog) button.referral-primary:hover { background: #103f88; }
+:is(.referral-banner, .referral-dialog, .referral-checkout) :focus-visible { outline: 3px solid #5287d4; outline-offset: 3px; }
+.referral-dialog {
+  position: fixed;
+  margin: auto;
+  background: white;
+  border: 1px solid #d9e3ef;
+  border-radius: 16px;
+  max-width: 430px;
+  width: calc(100vw - 28px);
+  max-height: calc(100dvh - 36px);
+  padding: clamp(16px, 5vw, 28px);
+  box-sizing: border-box;
+  font-size: 16px;
+}
+.referral-dialog::backdrop { background: #0b1f3a99; }
+.referral-dialog form, .referral-dialog label { display: grid; gap: 12px; min-width: 0; }
+.referral-dialog label { margin: 6px 0; gap: 8px; font-weight: 600; }
+.referral-dialog input { padding: 10px; border: 1px solid #8aa3c2; border-radius: 10px; width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-weight: 400; }
+.referral-dialog h2 { font-size: 22px; font-weight: 800; margin: 0; line-height: 1.2; }
+.referral-dialog [role="alert"] { color: #991b1b; }
+@media (max-width: 560px) {
+  .referral-banner { justify-content: flex-start; }
+  .referral-banner svg { display: none; }
+}

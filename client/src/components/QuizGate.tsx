@@ -3,6 +3,7 @@ import { currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
+import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
@@ -144,11 +145,13 @@ export default function QuizGate({
   });
   const diagnostic = diagnosticAvailable ? buildPreviewDiagnostic(history, questionsAnswered, locale) : null;
 
+  const referral = useReferralCheckout(productKey, locale === "fr");
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
       if (data.url) window.location.href = data.url;
     },
-    onError: () => {
+    onError: error => {
+      referral.onError(error);
       setCheckoutError(t("access.checkoutFailed"));
     },
   });
@@ -195,10 +198,12 @@ export default function QuizGate({
   }, [diagnostic, examType, productKey, trackDiagnostic]);
 
   function handleCheckout() {
-    if (!productKey || !offer.available) return;
+    if (!productKey || !offer.available || !referral.ready()) return;
+    setCheckoutError("");
     const water = waterPracticeContext(searchString, productKey);
     createCheckout.mutate({
       productKey,
+      ...referral.payload,
       ...(water ? { studyState: water.state } : missouriCheckoutSelection(productKey, searchString)),
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
       locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
@@ -330,9 +335,10 @@ export default function QuizGate({
                     </li>
                   ))}
                 </ul>
+                {referral.notice}
                 <button
                     onClick={handleCheckout}
-                    disabled={createCheckout.isPending}
+                    disabled={createCheckout.isPending || referral.disabled}
                     style={{
                       width: "100%",
                       padding: "13px 20px",
@@ -354,7 +360,7 @@ export default function QuizGate({
                         file's source text. Localising it needs that test updated to look
                         for "access.continueWithPass" instead, which is not this file's
                         to change. The French value is ready in the catalogue. */}
-                    {createCheckout.isPending ? t("access.openingCheckout") : t("access.continueWithPass", { price: offer.priceLabel })}
+                    {createCheckout.isPending ? t("access.openingCheckout") : referral.action ?? t("access.continueWithPass", { price: referral.price ?? offer.priceLabel })}
                   </button>
                 {checkoutError && <p role="alert" style={{ color: "#B91C1C", fontSize: 11, marginTop: 8, textAlign: "center" }}>{checkoutError}</p>}
                 <p style={{ fontSize: 11, color: "#64748B", marginTop: 8, textAlign: "center" }}>

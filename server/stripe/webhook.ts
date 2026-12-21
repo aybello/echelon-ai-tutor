@@ -203,7 +203,7 @@ export function registerStripeWebhook(app: Express) {
           // Validate canonical amount/currency before the first fulfilment write.
           const checkoutProduct = getProductByKey(session.metadata?.product_key ?? "");
           const usCheckout = session.metadata?.checkout_site === "US";
-          if (usCheckout || (checkoutProduct && (productCurrency(checkoutProduct) === "usd"
+          if (usCheckout || session.metadata?.individual_offer === "referral-v1" || (checkoutProduct && (productCurrency(checkoutProduct) === "usd"
             || POST_CUTOVER_CAD_ONLY_PRODUCTS.includes(checkoutProduct.key)))) {
             validateOneTimeCheckout(session);
           }
@@ -256,7 +256,8 @@ export function registerStripeWebhook(app: Express) {
               checkoutSite: "US" as const,
               checkoutState: individualCheckoutState(productKey, session.metadata?.checkout_state),
             } : {}),
-          }, paymentIntentId => stripe.paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge"] }));
+          }, paymentIntentId => stripe.paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge"] }),
+          session.metadata?.individual_offer === "referral-v1" ? session : undefined);
           if (fulfilled.state === "blocked") {
             return res.json({ received: true, accessBlocked: fulfilled.reason });
           }

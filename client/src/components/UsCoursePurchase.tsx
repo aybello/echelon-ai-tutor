@@ -3,6 +3,7 @@ import { missouriCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { isPublicUSCheckoutContext } from "@shared/usStudyContext";
 import { useRef, useState } from "react";
+import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
@@ -59,13 +60,14 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   // A signed-in learner who already has this course is sent to it, not asked
   // to pay again. The server answers "no access" for anyone not signed in.
   const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
+  const referral = useReferralCheckout(courseKey);
   const checkout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
       // Leave the guard set while the browser navigates to checkout.
       if (data.url) window.location.assign(data.url);
       else { inFlight.current = false; setError("Checkout could not open. Please try again."); }
     },
-    onError: () => { inFlight.current = false; setError("Checkout could not open. Please try again."); },
+    onError: error => { referral.onError(error); inFlight.current = false; setError("Checkout could not open. Please try again."); },
   });
   if (!product || !course || !practiceHref) return null;
   if (!isNovaScotiaCheckoutAllowed(courseKey, jurisdiction)) {
@@ -86,7 +88,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const status = availability.isLoading ? "loading" : availability.isError ? "error" : !listed ? "unavailable"
     : owned.isError ? "access-error" : accessPending ? "checking-access" : "available";
   const pending = checkout.isPending || inFlight.current;
-  const price = formatProductPrice(product);
+  const price = referral.price ?? formatProductPrice(product);
   // Inclusions come from this course's own registry entry, so they are true for
   // the course on sale rather than copied from another.
   const inclusions = wastewater ? [
@@ -109,10 +111,11 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
     <ul style={{ margin: "0 0 12px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>
       {inclusions.map(item => <li key={item}>{item}</li>)}
     </ul>
-    <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending} aria-busy={pending} aria-describedby={describedBy}
+    {status === "available" && referral.notice}
+    <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending || referral.disabled} aria-busy={pending} aria-describedby={describedBy}
       style={{ maxWidth: "100%", whiteSpace: "normal", opacity: status !== "available" || pending ? 0.6 : 1, cursor: pending ? "wait" : status === "available" ? "pointer" : "not-allowed" }}
       onClick={() => {
-        if (status !== "available" || inFlight.current) return;
+        if (status !== "available" || inFlight.current || !referral.ready()) return;
         inFlight.current = true;
         setError("");
         const campaign = wastewater && stateCode === "NY" ? launchCampaign(wastewater) : undefined;
@@ -124,11 +127,12 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
           ? candidateState : undefined;
         checkout.mutate({
           productKey: courseKey,
+          ...referral.payload,
           ...(campaign ?? { utmSource: source }),
           ...(studyState ? { studyState } : {}),
         });
       }}>
-      {pending ? "Opening checkout…" : `Buy course pass · ${price}`}
+      {pending ? "Opening checkout…" : referral.action ?? `Buy course pass · ${price}`}
     </button>
     {status === "loading" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking course availability…</p>}
     {status === "checking-access" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking existing course access…</p>}

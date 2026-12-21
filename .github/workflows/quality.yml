@@ -396,6 +396,9 @@ jobs:
           server/auth.atomicVerification.integration.test.ts
           server/stripe/paymentInvariant.integration.test.ts
           server/usWastewaterPass.integration.test.ts
+          server/stripe/referrals.integration.test.ts
+          server/studyCrew/studyCrew.mysql.test.ts
+          server/adoption/employerPreferences.mysql.test.ts
           server/teams/auditTeams.integration.test.ts
           server/teams/auditBillingScope.integration.test.ts
           server/partnershipInquiry.integration.test.ts
@@ -408,6 +411,7 @@ jobs:
           JWT_SECRET: test-only-not-for-production
           DATABASE_URL: mysql://root:root@127.0.0.1:3306/echelon_ci
           AUDIT_INTEGRATION_TEST_DB: "1"
+          ECHELON_CREW_MYSQL: "1"
           STRIPE_SECRET_KEY: sk_test_ci_placeholder
           STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
       - name: Database-backed Jobs state, vacancy filters and concurrent ownership
