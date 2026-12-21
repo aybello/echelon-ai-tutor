@@ -432,9 +432,7 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
     <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : `${duration[0]!.toUpperCase()}${duration.slice(1)} ${inSuite ? 'mock exam' : 'private mock'}`}</h2>
     {unscored > 0 ? <>
       <p className="font-semibold">{N} questions · {scored} scored · {unscored} unscored</p>
-      {!result && <p>Answer every question. The unscored questions are mixed in and identified only after submission.
-        Your practice target is {passPercent}% of the {scored} scored questions.
-        Unanswered scored questions count as incorrect. The timer keeps running if you leave.</p>}
+      {!result && !live && <p>Answer every question. The review marks the unscored items. Blank scored answers count as incorrect. Leaving won’t pause your timer.</p>}
     </> : mockFormat?.passPercent !== undefined
       ? !result && <p>All {N} questions count toward your score. Unanswered questions count as incorrect.</p>
       : <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {passPercent}% of all {N}. Unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>}
