@@ -1,5 +1,7 @@
 import { useParams } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
+import { isPaCourse } from "@shared/pennsylvaniaSession";
+import PennsylvaniaSession from "@/components/PennsylvaniaSession";
 import { usMockFormat } from "@shared/usMockFormat";
 import { statePracticeBank, PA_PRACTICE_MOCK, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
 import QuestionBankGames from "@/components/QuestionBankGames";
@@ -18,6 +20,11 @@ export default function UsBankStudyRoute({ tool }: { tool: StudyTool }) {
   const course = getCourseByKey(courseKey);
   if (!bank || !course?.isActive) return <main><h1>Course not found</h1><a href="/us/states">State preparation</a></main>;
   if (tool === "practice") return <UsBankQuiz key={courseKey} courseKey={bank.courseKey} />;
+  if (tool === "mock" && isPaCourse(bank.courseKey)) {
+    return <PennsylvaniaSession course={bank.courseKey} key={bank.courseKey}>
+      <UsBankMock courseKey={bank.courseKey} />
+    </PennsylvaniaSession>;
+  }
   if (tool === "mock") return <UsBankMock key={courseKey} courseKey={bank.courseKey} />;
   if (tool === "games") return <QuestionBankGames key={courseKey} course={course} />;
   return <UsBankFlashcards key={courseKey} courseKey={bank.courseKey} />;

@@ -19,7 +19,7 @@ const manifestSchema = z.object({
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]), sessionId: z.string().uuid(), owner: z.string(),
   courseKey: z.string(), bankKey: z.string(), examType: z.string(),
   questionNums: z.array(z.number().int().positive()).min(1).max(110),
-  pretestState: z.enum(["OR", "NV", "UT", "SD", "AZ", "MO"]).optional(),
+  pretestState: z.enum(["OR", "NV", "UT", "SD", "HI", "AZ", "MO"]).optional(),
   timerState: z.literal("SC").optional(),
   municipalGrade: z.enum(municipalGrades).optional(),
   scoring: z.string().optional(),
@@ -88,7 +88,7 @@ export function mockSpecification(courseKey: string, studyState?: string, now?: 
   if (!course?.isActive) throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown mock exam course." });
   const format = usMockFormat(course.courseKey, studyState, now, grade);
   if (grade && (format?.municipalGrade !== grade || course.courseKey !== courseKey))
-    throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a valid wastewater grade for this course." });
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a valid exam grade for this course." });
   return {
     courseKey: course.courseKey, bankKey: course.questionBankKey,
     examType: course.courseKey === "class1-water" ? "class1" : course.courseKey,

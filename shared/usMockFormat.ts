@@ -8,13 +8,13 @@ const hour = 3600;
 const standardWaterI = new Set(["us-class1-water", "us-class1-water-dist"]);
 const southCarolinaA = new Set(["wpi-class4-water", "wpi-class4-water-dist", "wpi-class4-wastewater"]);
 
-type RegionalMockState = "OR" | "NV" | "SD" | "SC" | "AZ" | "MO";
+type RegionalMockState = "OR" | "NV" | "SD" | "HI" | "SC" | "AZ" | "MO";
 type USMockFormat = {
   count: number;
   scoredCount: number;
   duration: number;
   passThreshold: number;
-  pretestState?: "OR" | "NV" | "UT" | "SD" | "AZ" | "MO";
+  pretestState?: "OR" | "NV" | "UT" | "SD" | "HI" | "AZ" | "MO";
   timerState?: "SC";
   municipalGrade?: MunicipalGrade;
 };
@@ -38,7 +38,7 @@ export function regionalMockState(courseKey: string, state?: string, now?: Date)
   // independent practice passes. The catalogue also resolves the US Class I bank.
   if ((state === "AZ" || state === "MO") && matchedUSCourses(US_STATE_CONFIGS[state], undefined, now).some(course =>
     course.courseKey === courseKey && (course.examFamily === "us-wpi" || course.examFamily === "western"))) return state;
-  if (state === "SD" && standardWaterI.has(courseKey)) return state;
+  if ((state === "SD" || state === "HI") && standardWaterI.has(courseKey)) return state;
   if (state === "SC" && southCarolinaA.has(courseKey)) return state;
   if ((state === "OR" || state === "NV") && courseKey.startsWith("wpi-") && wastewaterMockFormat(courseKey, state))
     return state;
@@ -51,9 +51,10 @@ function scoredOnly(count: number, hours = 3, passThreshold = 0.7): USMockFormat
 /** Overrides for full mocks only. Practice sets, preview limits and access stay course-owned. */
 export function usMockFormat(courseKey: string, state?: string, now?: Date, grade?: MunicipalGrade): USMockFormat | undefined {
   if (grade) {
-    const form = municipalMock(courseKey);
-    if (form?.grade !== grade || (state && state !== form.code)) return;
-    return { ...scoredOnly(50, form.hours), municipalGrade: grade };
+    const profile = municipalMock(courseKey);
+    const form = profile?.choices.find(choice => choice.grade === grade);
+    if (!form || form.written || (state && state !== profile?.code)) return;
+    return { ...scoredOnly(form.count, form.hours), municipalGrade: grade };
   }
   switch (courseKey) {
     case "wi-water-treatment": return scoredOnly(80, 3, 0.75);
@@ -67,7 +68,7 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
   const region = regionalMockState(courseKey, state, now);
   // Existing Arizona treatment IV attempts have no regional marker.
   // All new Missouri forms carry their region, including treatment IV.
-  if (region === "MO" || region === "SD" || (region === "AZ" && courseKey !== "wpi-class4-wastewater"))
+  if (region === "MO" || region === "SD" || region === "HI" || (region === "AZ" && courseKey !== "wpi-class4-wastewater"))
     return { ...scoredOnly(100), count: 110, pretestState: region };
   const wastewater = wastewaterMockFormat(courseKey, state);
   if (region === "SC")

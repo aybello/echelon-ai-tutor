@@ -1,0 +1,44 @@
+import type { IssuedMockQuestion } from "./mockExamSession";
+
+export type ReserveRow = {
+  id: number;
+  module: string;
+  topic: string;
+  difficulty: "easy" | "medium" | "hard";
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  isCalc: boolean;
+  steps?: { l: string; c: string }[];
+};
+
+/** Server-only practice content. The stable ID covers the entire item and key.
+ * Retire changed items and use a fresh ID. Never reuse an old item's number. */
+export function item(
+  id: number, topic: string, difficulty: ReserveRow["difficulty"],
+  question: string, options: [string, string, string, string], correctIndex: 0 | 1 | 2 | 3,
+  explanation: string, ...work: [string, string][]
+): ReserveRow {
+  return {
+    id, module: topic, topic, difficulty, question, options, correctIndex, explanation,
+    isCalc: work.length > 0,
+    ...(work.length && { steps: work.map(([l, c]) => ({ l, c })) }),
+  };
+}
+
+type Identity = Pick<IssuedMockQuestion, "questionNum" | "question" | "module" | "options" | "correctIndex">;
+
+export function reserve(rows: ReserveRow[]) {
+  const byId = new Map(rows.map(row => [row.id, row]));
+  if (byId.size !== rows.length) throw new Error("Duplicate reserve question number");
+  return {
+    questions: () => structuredClone(rows),
+    isCurrent: (issued: Identity) => {
+      const row = byId.get(issued.questionNum);
+      return !!row && row.question === issued.question && row.module === issued.module
+        && row.correctIndex === issued.correctIndex && issued.options.length === row.options.length
+        && issued.options.every((option, index) => option === row.options[index]);
+    },
+  };
+}
