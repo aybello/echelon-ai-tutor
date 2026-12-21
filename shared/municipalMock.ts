@@ -1,7 +1,7 @@
 // Public settings for the existing state-specific mock routes. Written grades
 // use their own signed, self-assessed sessions and cannot enter the MCQ engine.
 export const ncGrades = ["A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Well", "C-Well", "D-Well"] as const;
-export const municipalGrades = ["D", "I-SP", "C", ...ncGrades] as const;
+export const municipalGrades = ["D", "I-SP", "C", "II", "III", "WS3", ...ncGrades] as const;
 export type MunicipalGrade = typeof municipalGrades[number];
 export type GradeChoice = MunicipalGrade | "A" | "B";
 type Choice = { grade: GradeChoice; label: string; description: string } & (
@@ -11,7 +11,36 @@ export type MunicipalProfile = {
   code: string; state: string; standard: string; choices: readonly Choice[];
 };
 const general = "General practice · 100 questions";
+const california = {
+  II: { count: 90, hours: 2.5, statements: 50, points: 150, minimum: 105, mathPoints: 4 },
+  III: { count: 61, hours: 3.5, statements: 25, points: 97, minimum: 68, mathPoints: 2 },
+} as const;
+export function californiaRule(courseKey: string, grade?: string) {
+  if (courseKey === "ca-wastewater-treatment" && (grade === "II" || grade === "III")) return california[grade];
+}
+
+/** Signed position is authoritative even if the learner submits answers in another order. */
+export function mockItemPoints(courseKey: string, grade: string | undefined, index: number) {
+  const rule = californiaRule(courseKey, grade);
+  if (rule) return index < rule.statements ? 1 : index >= rule.count - 10 ? rule.mathPoints : 2;
+  return michiganPoints(courseKey, grade) ? michiganQuestionPoints(index) : 1;
+}
+
 const profiles = new Map<string, MunicipalProfile>([
+  ["ca-wastewater-treatment", {
+    code: "CA", state: "California", standard: general,
+    choices: (["II", "III"] as const).map(grade => {
+      const rule = california[grade];
+      const middle = grade === "II" ? "30 multiple choice" : "20 multiple choice, 6 case-based multiple choice";
+      return { grade, label: "Grade " + grade, count: rule.count, hours: rule.hours,
+        description: `${rule.statements} true or false, ${middle} and 10 math problems. You need ${rule.minimum} of ${rule.points} points overall and at least 5 correct math answers.` };
+    }),
+  }],
+  ["nm-water-treatment", {
+    code: "NM", state: "New Mexico", standard: general,
+    choices: [{ grade: "WS3", label: "Water Supply 3 (WS3)", count: 120, hours: 3,
+      description: "Practise water supply operations, treatment and calculations. Aim for 84 of 120. The topic mix and three-hour timer are practice settings." }],
+  }],
   ["fl-wastewater-treatment", {
     code: "FL", state: "Florida", standard: "Classes A, B and C",
     choices: [{ grade: "D", label: "Class D", count: 50, hours: 2,

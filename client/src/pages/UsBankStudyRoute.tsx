@@ -33,6 +33,11 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
   const { count, duration, passThreshold } = usMockFormat(courseKey) ?? PA_PRACTICE_MOCK;
+  const scope = courseKey === "de-wastewater-treatment"
+    ? "This multiple-choice practice covers wastewater treatment. Delaware also uses true or false questions. "
+    : courseKey === "ok-wastewater-collection" || courseKey === "ok-water-distribution"
+      ? "The technician exam awards two points per question. You need 35 correct answers. The timer is for practice. "
+      : "";
   const { isLoading, dbUnavailable, modules } = useMockExamMetadata(courseKey);
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
@@ -53,7 +58,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
     formulaPath={course.formulaPath ?? undefined}
     formulaLabel={course.formulaPath ? "Formula sheet" : undefined}
     currentPath={course.mockExamPath}
-    infoLine={`Echelon practice uses ${count} questions, a ${duration / 3600}-hour timer and a ${Math.round(passThreshold * 100)}% target. Check your ${bank.stateName} exam notice for current requirements.`}
+    infoLine={`${scope}Echelon practice uses ${count} questions, a ${duration / 3600}-hour timer and a ${Math.round(passThreshold * 100)}% target. Check your ${bank.stateName} exam notice for current requirements.`}
     stream={course.track === "wastewater-collection" || course.track === "wastewater-treatment" ? "wastewater" : "water"}
     showProvinceSelector={false}
     accentColor="#0369A1"

@@ -72,7 +72,7 @@ export function usWastewaterMock(courseKey: string, stateCode?: string) {
     edition: regional?.edition ?? "2025 WPI",
     combinesEquipment: historical && stream === "wastewater-treatment",
     classFourOverride: historical && grade === 4,
-    fourHourExam: stateCode === "SC" && stream === "wastewater-treatment" && grade === 4,
+    fourHourExam: stream === "wastewater-treatment" && (stateCode === "MS" || (stateCode === "SC" && grade === 4)),
     topicFor: (item: { module: string }) => byModule.get(item.module) ?? null,
   } as const;
 }

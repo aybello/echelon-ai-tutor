@@ -15,10 +15,13 @@ describe("issued mock scoring", () => {
     expect(mockPassThreshold(key)).toBe(spec.passThreshold);
   });
 
-  it("uses 75% for the two Wisconsin waterworks mocks and 70% for other non-Quebec courses", () => {
+  it("uses 75% for Wisconsin waterworks and Delaware mocks and 70% for other non-Quebec courses", () => {
     for (const course of getAllCourses().filter(c => c.examFamily !== "qc-state")) {
-      const waterworks = ["wi-water-treatment", "wi-water-distribution"].includes(course.courseKey);
-      expect(mockPassThreshold(course.courseKey), course.courseKey).toBe(waterworks ? 0.75 : 0.7);
+      const requires75 = [
+        "wi-water-treatment", "wi-water-distribution",
+        "de-water-treatment", "de-water-distribution", "de-wastewater-treatment",
+      ].includes(course.courseKey);
+      expect(mockPassThreshold(course.courseKey), course.courseKey).toBe(requires75 ? 0.75 : 0.7);
     }
   });
 
