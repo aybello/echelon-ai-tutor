@@ -17,8 +17,6 @@ import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { purchasedCourseNavigation } from "./accountAccess";
 import { wastewaterEdition, wastewaterPassName, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
-
 export default function PurchaseSuccess() {
   const tr = useT();
   usePageMeta({
@@ -156,12 +154,6 @@ export default function PurchaseSuccess() {
           boxShadow: "0 4px 24px rgba(0,0,0,0.08)",
         }}
       >
-        <img
-          src={LOGO_URL}
-          alt="Echelon Institute"
-          style={{ height: 48, marginBottom: 20, objectFit: "contain" }}
-        />
-
         {verifying ? (
           <>
             <div className="learner-status-glyph" aria-hidden="true">CHECK</div>
@@ -277,6 +269,18 @@ export default function PurchaseSuccess() {
               </div>
             </div>}
 
+            {!fulfillmentPending && !freeOrder && (receiptId || requiresSignIn) && (
+              <section className="mt-5 mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
+                <h3 className="mb-2 font-semibold text-slate-900">{tr("Need a receipt for work?", "Besoin d’un reçu pour votre employeur ?")}</h3>
+                {!requiresSignIn && receiptId && <ReceiptDownload purchaseId={receiptId} />}
+                <Link className="mt-2 inline-block font-medium text-blue-700 underline underline-offset-2" href="/account?billing=personal">
+                  {requiresSignIn
+                    ? tr("Sign in with your checkout email to get your receipt", "Connectez-vous avec le courriel utilisé lors du paiement pour obtenir votre reçu")
+                    : tr("View receipts in My Account", "Voir les reçus dans Mon compte")}
+                </Link>
+              </section>
+            )}
+
             {/* Exam date: lets the reminder engine reach this learner. Only
                 shown once the purchase is recorded, because the date is
                 attached to that record. */}
@@ -327,17 +331,6 @@ export default function PurchaseSuccess() {
               </div>
             )}
 
-            {!fulfillmentPending && !freeOrder && (receiptId || requiresSignIn) && (
-              <section className="mt-5 mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
-                <h3 className="mb-2 font-semibold text-slate-900">{tr("Need a receipt for work?", "Besoin d’un reçu pour votre employeur ?")}</h3>
-                {!requiresSignIn && receiptId && <ReceiptDownload purchaseId={receiptId} />}
-                <Link className="mt-2 inline-block font-medium text-blue-700 underline underline-offset-2" href="/account?billing=personal">
-                  {requiresSignIn
-                    ? tr("Sign in with your checkout email to get your receipt", "Connectez-vous avec le courriel utilisé lors du paiement pour obtenir votre reçu")
-                    : tr("View receipts in My Account", "Voir les reçus dans Mon compte")}
-                </Link>
-              </section>
-            )}
             <div style={{ fontSize: 12, color: "#475569", lineHeight: 1.6 }}>
               {tr("Questions? Email", "Des questions ? Écrivez à")}{" "}
               <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8" }}>

@@ -20,9 +20,6 @@ import { MyCertificates } from "@/components/MyCertificates";
 import { toast } from "sonner";
 import { sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
 
-const LOGO_URL =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
-
 // Resolve labels from the current language on every render, never at module load.
 function accountExamMeta(tr: ReturnType<typeof useT>) {
   // Map each exam type to its display info and links
@@ -314,12 +311,11 @@ export default function Account() {
       <div className="account-page">
 
         {/* Header */}
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <img src={LOGO_URL} alt="Echelon Institute" style={{ height: 52, width: "auto", marginBottom: 20 }} />
+        <div style={{ textAlign: "left", marginBottom: 26 }}>
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
             {isAnyAuthenticated ? (isPersonalBilling ? tr("Individual Billing & Passes", "Facturation & accès individuels") : tr("My Account", "Mon compte")) : tr("Restore Access", "Rétablir l’accès")}
           </h1>
-          <p style={{ fontSize: 15, color: "#64748B", maxWidth: 440, margin: "0 auto", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 15, color: "#475569", maxWidth: 600, margin: 0, lineHeight: 1.6 }}>
             {isPersonalBilling && isAnyAuthenticated
               ? isManager
                 ? tr("Your personal purchases are shown here. Manage team billing and licences in your team dashboard.", "Vos achats personnels sont affichés ici. Gérez la facturation et les licences de l’équipe dans votre tableau de bord d’équipe.")
@@ -431,21 +427,10 @@ export default function Account() {
           <>
             {hasActiveAccess ? (
               <>
-                {/* Success banner */}
-                <div style={{
-                  display: "flex", alignItems: "flex-start", gap: 14,
-                  background: "#F0FDF4", border: "1px solid #BBF7D0",
-                  borderRadius: 16, padding: "18px 22px", marginBottom: 24,
-                }}>
-                  <span style={{ fontSize: 24, flexShrink: 0 }}>✅</span>
-                  <div style={{ flex: 1 }}>
-                    <p style={{ color: "#15803D", fontWeight: 800, fontSize: 14, margin: "0 0 4px" }}>
-                      {unlockedExamTypes.length} pass{unlockedExamTypes.length !== 1 ? "es" : ""} restored for{" "}
-                      <span style={{ color: "#166534" }}>{submittedEmail}</span>
-                    </p>
-                    <p style={{ color: "#4ADE80", fontSize: 12, margin: 0, opacity: 0.9 }}>
-                      {tr("Your access is linked to your email, so you can sign in on any device. This browser keeps you signed in until the session expires or you sign out.", "Votre accès est lié à votre adresse courriel, ce qui vous permet de vous connecter sur n’importe quel appareil. Ce navigateur maintient votre connexion jusqu’à l’expiration de la session ou jusqu’à ce que vous vous déconnectiez.")}
-                    </p>
+                <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 p-4 text-teal-950">
+                  <div className="min-w-0 flex-1 basis-48">
+                    <p className="text-sm font-semibold [overflow-wrap:anywhere]">{submittedEmail}</p>
+                    <p className="text-sm text-teal-900">{tr("Use this email to sign in on any device.", "Utilisez cette adresse pour vous connecter sur tout appareil.")}</p>
                   </div>
                   <button
                     onClick={() => {
@@ -456,7 +441,7 @@ export default function Account() {
                     title={tr("Copy email", "Copier l’adresse courriel")}
                     style={{ background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 8, padding: "4px 10px", fontSize: 11, color: "#15803D", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
                   >
-                    {copiedEmail ? "Copied!" : "📋 Copy email"}
+                    {copiedEmail ? tr("Copied!", "Copié !") : tr("Copy email", "Copier le courriel")}
                   </button>
                 </div>
 
