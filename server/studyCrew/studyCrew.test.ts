@@ -11,10 +11,12 @@ vi.mock("../db", () => ({ getDb: vi.fn() }));
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
 const start = Date.UTC(2030, 0, 7, 12);
 let sql: InstanceType<typeof DatabaseSync>;
+let memberInsertFailure: string | undefined;
 
 // Execute the actual Drizzle predicates in RAM. Only this single-threaded
 // harness drops MySQL row locks. Check locking separately on disposable MySQL.
 beforeEach(() => {
+  memberInsertFailure = undefined;
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(start);
   vi.stubEnv("JWT_SECRET", "test-only-not-for-production");
@@ -27,6 +29,9 @@ beforeEach(() => {
     CREATE TABLE study_crew_members (memberKey TEXT PRIMARY KEY, crewId INTEGER, completedWeek INTEGER, joinedAt INTEGER);
   `);
   const db = drizzle(async (query, params, method) => {
+    if (memberInsertFailure && query.startsWith("insert into `study_crew_members`")) {
+      throw Object.assign(new Error("Synthetic membership write failure"), { code: memberInsertFailure });
+    }
     const statement = query.replace(/ for update$/i, "").replace(/default\)$/i, query.includes("study_crews") ? "0)" : "NULL)").replace(/default/gi, "NULL");
     if (method === "all") return { rows: sql.prepare(statement).all(...params).map(Object.values) };
     try {
@@ -127,6 +132,17 @@ describe("Private study crews", () => {
     for (let i = 2; i < 12; i++) await as("member" + i).change(join);
     await expect(as("thirteenth").change(join)).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     expect(await owner.status()).toMatchObject({ members: 12 });
+  });
+
+  it.each([
+    ["ER_DUP_ENTRY", "CONFLICT"],
+    ["ER_LOCK_DEADLOCK", "CONFLICT"],
+    ["ER_DBACCESS_DENIED_ERROR", "SERVICE_UNAVAILABLE"],
+  ])("rolls back a failed membership write and safely maps %s", async (databaseCode, responseCode) => {
+    memberInsertFailure = databaseCode;
+    await expect(as("owner").change({ action: "create" })).rejects.toMatchObject({ code: responseCode });
+    expect(sql.prepare("SELECT * FROM study_crews").all()).toHaveLength(0);
+    expect(sql.prepare("SELECT * FROM study_crew_members").all()).toHaveLength(0);
   });
 
   it("counts participation once per member, preserves an earned week and resets after a missed week", async () => {

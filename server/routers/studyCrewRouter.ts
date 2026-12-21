@@ -62,7 +62,10 @@ async function addMember(tx: Tx, memberKey: string, id: number) {
     await tx.insert(members).values({ memberKey, crewId: id, joinedAt: Date.now() });
   } catch (error) {
     const cause = error as { code?: string; cause?: { code?: string } };
-    if ((cause.cause?.code ?? cause.code) === "ER_DUP_ENTRY") throw conflict();
+    // Competing crew inserts can deadlock on InnoDB's roster index before
+    // the unique member key reports a duplicate. Both must roll back safely.
+    const code = cause.cause?.code ?? cause.code;
+    if (code === "ER_DUP_ENTRY" || code === "ER_LOCK_DEADLOCK") throw conflict();
     throw error;
   }
 }

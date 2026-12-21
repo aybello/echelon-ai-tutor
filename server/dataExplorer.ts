@@ -55,6 +55,14 @@ export const DATA_EXPLORER_EXCLUDED_TABLES = [
   "managed_desk_feedback",
   // Private product feedback is not a public review or generic analytics row.
   "product_pulse_responses",
+  // Workplace survey answers, private crew membership and participation, and
+  // referral purchase bindings and verification secrets stay in scoped flows.
+  "employer_preferences",
+  "study_crews",
+  "study_crew_members",
+  "referral_links",
+  "referral_claims",
+  "referral_verifications",
 ] as const;
 
 /**
