@@ -1,3 +1,4 @@
+import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { LanguageSwitch, useSiteLanguage } from "@/lib/siteLanguage";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -132,7 +133,7 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
     const productKey = source.getAll("usProduct").length === 1 && !source.has("lesson") ? source.get("usProduct")
       : path === "/us/courses" && source.getAll("lesson").length === 1 && !source.has("usProduct")
         && !source.has("grade") && !source.has("province") && source.getAll("country").every(value => value === "US")
-        && stream?.startsWith("wastewater-") ? source.get("lesson") : null;
+        && (stream?.startsWith("wastewater-") || waterPracticeFromQuery(source)) ? source.get("lesson") : null;
     const product = selectedUSCatalogueCourse(choices, productKey);
     const rawGrade = source.getAll("grade").length === 1 ? source.get("grade") : null;
     if (product) context.set("usProduct", product.courseKey);

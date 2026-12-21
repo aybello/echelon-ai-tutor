@@ -1,3 +1,4 @@
+import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { lazy, Suspense, useEffect } from "react";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
 import { trpc } from "@/lib/trpc";
@@ -21,11 +22,17 @@ import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sha
 import { usCatalogueCourses, usCourseChoiceLabel, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 
+const USWaterStudy = lazy(() => import("./USWaterStudy"));
 const USWastewaterLesson = lazy(() => import("./USWastewaterLesson"));
 
 export default function USCourses() {
   const search = useSearch();
-  if (new URLSearchParams(search).has("lesson")) return <Suspense fallback={<p role="status">Loading study guide…</p>}>
+  const query = new URLSearchParams(search);
+  const water = waterPracticeFromQuery(query);
+  if (water) return <Suspense fallback={<p role="status">Loading water study guide…</p>}>
+    <USWaterStudy key={search} route={water} />
+  </Suspense>;
+  if (query.has("lesson")) return <Suspense fallback={<p role="status">Loading study guide…</p>}>
     <USWastewaterLesson key={search} search={search} />
   </Suspense>;
   return <CourseCatalogue />;

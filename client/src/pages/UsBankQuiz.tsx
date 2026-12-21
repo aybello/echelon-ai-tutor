@@ -1,3 +1,5 @@
+import { useSearch } from "wouter";
+import { waterPracticeContext, waterPracticeHref } from "@shared/usWaterPractice";
 import QuizGate from "@/components/QuizGate";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
 import AITutor from "@/components/AITutor";
@@ -15,6 +17,7 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
   const state = getStateByCode(bank.stateCode);
+  const water = waterPracticeContext(useSearch(), courseKey);
 
   usePageMeta({
     title: `${course.displayName} Practice Questions`,
@@ -131,7 +134,7 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
           history={session.history}
           onUnlocked={() => {}}
           onDismiss={session.resetSession}
-          backPath={state ? `/us/states/${state.slug}` : "/us/courses"}
+          backPath={water ? waterPracticeHref(water) : state ? `/us/states/${state.slug}` : "/us/courses"}
         />
       ) : undefined}
     />

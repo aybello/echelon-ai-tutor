@@ -11,6 +11,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import LandingNav from "@/components/LandingNav";
 import PurchaseExamDatePrompt from "@/components/PurchaseExamDatePrompt";
 import { adsMeasurement } from "@/lib/googleAds";
+import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { purchasedCourseNavigation } from "./accountAccess";
 import { wastewaterEdition, wastewaterPassName, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 
@@ -66,9 +67,9 @@ export default function PurchaseSuccess() {
       }
       setPurchasedProductKey(data.paid ? data.productKey : "");
       const stream = wastewaterStreamForProduct(data.productKey);
-      const hint = params.getAll("studyState");
-      const guestState = stream && data.requiresSignIn && hint.length === 1
-        ? wastewaterEdition(stream, hint[0])?.code : undefined;
+      const hints = params.getAll("studyState");
+      const hint = data.requiresSignIn && hints.length === 1 ? hints[0] : undefined;
+      const guestState = stream ? wastewaterEdition(stream, hint)?.code : waterPracticeForCourse(hint, data.productKey)?.state;
       setCheckoutState(data.checkoutState ?? guestState);
       setVerified(data.paid);
       setRequiresSignIn(data.requiresSignIn);
@@ -329,7 +330,7 @@ export default function PurchaseSuccess() {
 
             <div style={{ marginTop: 24, display: "flex", gap: 12, justifyContent: "center" }}>
               {!fulfillmentPending && purchasedCourse && !wastewater && (
-                <Link href={`/activate/${encodeURIComponent(purchasedCourse.courseKey)}`}>
+                <Link href={purchasedCourse.activationPath}>
                   <button
                     style={{
                       padding: "9px 20px", borderRadius: 8, border: "none",

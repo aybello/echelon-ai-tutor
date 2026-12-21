@@ -37,7 +37,7 @@ describe("post-purchase continuation", () => {
       /\{!fulfillmentPending && <div[\s\S]*?courseLinks\.map\(link =>[\s\S]*?href=\{requiresSignIn \? `\/login\/otp\?next=\$\{encodeURIComponent\(link\.path\)\}` : link\.path\}/
     );
     expect(purchaseSuccessSource).toMatch(
-      /\{!fulfillmentPending && purchasedCourse && !wastewater && \(\s*<Link href=\{`\/activate\/\$\{encodeURIComponent\(purchasedCourse\.courseKey\)\}`\}>/
+      /\{!fulfillmentPending && purchasedCourse && !wastewater && \(\s*<Link href=\{purchasedCourse\.activationPath\}>/
     );
     expect(purchaseSuccessSource).not.toContain("/account?next=");
   });

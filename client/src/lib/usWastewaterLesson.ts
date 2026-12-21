@@ -1,3 +1,4 @@
+import { waterPracticeForCourse, waterPracticeHref } from "@shared/usWaterPractice";
 import { hasLocalWastewaterStudy, type RegionalWastewaterState } from "@shared/usWastewaterRegionalOutline";
 import type { TexasWastewaterGrade } from "./texasWastewaterSupplement";
 import type { CourseEntry } from "@shared/courseRegistry";
@@ -51,6 +52,16 @@ export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
     scope: regional
       ? localScope[code] + " The shared WPI pass is billed in Canadian dollars and includes metric and Canadian examples."
       : "This shared WPI bank includes metric calculations and Canadian examples. Try the US unit exercises below. Your pass is billed in Canadian dollars.",
+  };
+}
+
+export function localStudyLesson(state?: USStateConfig, course?: CourseEntry) {
+  const water = waterPracticeForCourse(state?.code, course?.courseKey);
+  if (!water) return wastewaterLesson(state, course);
+  return {
+    kind: "water" as const, title: water.title, href: waterPracticeHref(water),
+    link: water.title + " · Free lessons and exercises",
+    scope: water.scope + " The optional pass covers shared practice across states and does not match a specific state exam.",
   };
 }
 

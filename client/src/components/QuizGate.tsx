@@ -1,3 +1,4 @@
+import { waterPracticeContext } from "@shared/usWaterPractice";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
@@ -195,8 +196,10 @@ export default function QuizGate({
 
   function handleCheckout() {
     if (!productKey || !offer.available) return;
+    const water = waterPracticeContext(searchString, productKey);
     createCheckout.mutate({
       productKey,
+      ...(water && { studyState: water.state }),
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
       locale: course?.examFamily === "qc-state" ? "fr" : currentSiteLanguage(),
       province: course?.examFamily === "qc-state" ? undefined : jurisdiction,

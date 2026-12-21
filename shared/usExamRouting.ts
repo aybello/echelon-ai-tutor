@@ -1,3 +1,4 @@
+import { waterPracticeForCourse } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterStreamForProduct, wastewaterStudyHref } from "./wastewaterPaths";
 import { getCoursesForFamily, type CourseEntry } from "./courseRegistry";
 import { US_STATE_NAMES, type USStateCode, usStateIdentity } from "./usStateNames";
@@ -209,7 +210,7 @@ export function combinedUSWaterPracticeScope(courseKey: string): string | undefi
 export function independentUSPracticeCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
   return getCoursesForFamily("us-state").filter(course => {
     const bank = statePracticeBank(course.courseKey);
-    if (!bank || (state && bank.stateCode !== state.code)) return false;
+    if (!bank || (state && bank.stateCode !== state.code && !waterPracticeForCourse(state.code, course.courseKey))) return false;
     return !stream || bank.track === stream
       || (stream === "water-distribution" && combinedWaterPractice.has(course.courseKey));
   });

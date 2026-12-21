@@ -9,7 +9,7 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import Purchase from './client/src/components/UsCoursePurchase';
-      function Harness(){React.useEffect(()=>{window.__rendered=true},[]);return <Purchase courseKey={window.__key} />;}
+      function Harness(){React.useEffect(()=>{window.__rendered=true},[]);return <Purchase courseKey={window.__key} stateCode={window.__state} />;}
       createRoot(document.getElementById('root')).render(<Harness />);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "offline-checkout", setup(builder) {
@@ -27,14 +27,17 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function mount(width: number, key = "tx-water-c-distribution", availability: unknown = { products: [{ key: "tx-water-c-distribution" }] }, loading = false, error = false, pending = false, savedNsUrl?: string) {
+async function mount(width: number, key = "tx-water-c-distribution", availability: unknown = { products: [{ key: "tx-water-c-distribution" }] }, loading = false, error = false, pending = false, savedNsUrl?: string, selection?: { state: string; owned?: boolean }) {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
   page.setDefaultTimeout(2500);
   await page.route("**/*", route => route.request().isNavigationRequest()
     ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
   await page.goto(savedNsUrl ?? "https://commerce.echelon.test/us/courses");
   if (savedNsUrl) await page.evaluate(() => localStorage.setItem("echelon_province", "ns"));
-  await page.evaluate(({ key, availability, loading, error, pending }) => { Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending, __calls: [] }); }, { key, availability, loading, error, pending });
+  await page.evaluate(({ key, availability, loading, error, pending, selection }) => {
+    Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending,
+      __state: selection?.state, __owned: selection?.owned, __calls: [] });
+  }, { key, availability, loading, error, pending, selection });
   await page.addScriptTag({ content: script });
   await page.waitForFunction(() => Boolean((window as any).__rendered));
   return page;
@@ -51,6 +54,26 @@ describe("US native purchase control", { timeout: 20000 }, () => {
       if (!available) expect(await page.getByRole("link", { name: "View Nova Scotia courses" }).getAttribute("href")).toBe("/pricing?province=NS");
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
     } finally { await page.close(); }
+  });
+  it.each([
+    ["abc-water-treatment", "MD"], ["abc-water-treatment", "NH"],
+    ["abc-water-distribution", "NH"], ["abc-water-distribution", "VA"],
+  ])("retains %s / %s through purchase and when reopening an owned pass", async (key, state) => {
+    for (const owned of [false, true]) {
+      const page = await mount(390, key, { products: [{ key }] }, false, false, false, undefined, { state, owned });
+      try {
+        if (owned) {
+          expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href")).toBe(`/us/practice/${key}?country=US&state=${state}`);
+          expect(await page.getByRole("button", { name: /Buy course pass/ }).count()).toBe(0);
+          expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+        } else {
+          await page.getByRole("button", { name: "Buy course pass · US$129" }).click();
+          expect(await page.evaluate(() => (window as any).__calls)).toEqual([
+            { productKey: key, studyState: state, utmSource: "us-course-catalogue" },
+          ]);
+        }
+      } finally { await page.close(); }
+    }
   });
   it.each([320, 390, 1280])("shows USD terms and starts only the selected product after a deliberate click at %ipx", async width => {
     const page = await mount(width);
@@ -112,6 +135,7 @@ describe("US native purchase control", { timeout: 20000 }, () => {
   });
 
   it.each([
+    ["abc-water-treatment", "US$129"],
     ["us-class1-water", "US$129"],
     ["us-class1-water-dist", "US$129"],
     ["us-texas-class-d-water", "US$129"],

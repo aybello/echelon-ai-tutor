@@ -32,6 +32,8 @@ Canadian subscription prices above are list prices before tax and volume discoun
 
 Use [jurisdiction research](../../shared/usExamResearch.ts) and current regulator sources to distinguish local exam preparation from general practice. Keep held questions behind [question governance](../../server/questionGovernance.ts). Operator Academy materials remain non-credit unless a written approval covers the course edition, jurisdiction and permitted value. See [Academy review](../operator-academy-review.md).
 
+A [local guide for a shared water bank](../us-launch/US-CATALOGUE-AUDIT.md#four-new-guides) gives learners state context and free exercises. The same existing pass works across the supported guides. Treat the state as study context only. A catalogue placement alone does not establish an exam match.
+
 A training illustration of a facility does not establish an endorsement or a commissioned project. Use documented permission for public partner claims. Keep service examples distinct from commitments to deliver a particular integration.
 
 ## 4. Treat outcomes and communication as separate events

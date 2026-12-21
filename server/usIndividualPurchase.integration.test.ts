@@ -10,6 +10,7 @@ import { getCourseByKey } from "../shared/courseRegistry";
 import { buildPricingHref, readPricingSelection } from "../shared/funnelNavigation";
 import { ALL_PRODUCTS, productCurrency, productUnitAmountCents } from "../shared/products";
 import { SITE_ORIGINS } from "../shared/sitePolicy";
+import { waterPracticeFromQuery } from "../shared/usWaterPractice";
 import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 import { getStateByCode, usCatalogueCourses } from "../shared/usExamRouting";
 import { bankKeyToExamType, resolveEntitlementsByEmail } from "./_core/access";
@@ -74,6 +75,12 @@ const texasWastewater = [
   { key: "tx-wastewater-collection-ii", cents: 12900 },
   { key: "tx-wastewater-collection-iii", cents: 17900 },
 ].map(pass => ({ ...pass, bank: pass.key }));
+const independentWater = [
+  { key: "abc-water-treatment", state: "MD" },
+  { key: "abc-water-treatment", state: "NH" },
+  { key: "abc-water-distribution", state: "NH" },
+  { key: "abc-water-distribution", state: "VA" },
+].map(pass => ({ ...pass, bank: pass.key, cents: 12900, currency: "usd" }));
 const wastewaterCases = [
   ...sharedWastewaterCases.filter(pass => pass.matches),
   ...["ms-wastewater-treatment", "ms-wastewater-collection"].map(key => ({
@@ -131,8 +138,8 @@ function caller(studentEmail: string | null = null, site: string = origin, refer
   } as TrpcContext);
 }
 
-async function checkout(productKey: string, site: string = origin, referer?: string) {
-  await caller(null, site, referer).createCheckoutSession({ productKey });
+async function checkout(productKey: string, site: string = origin, referer?: string, studyState?: string) {
+  await caller(null, site, referer).createCheckoutSession({ productKey, studyState });
   const params = mocks.create.mock.lastCall![0];
   const { currency, unit_amount } = params.line_items[0].price_data;
   const session = {
@@ -231,6 +238,32 @@ describe("Individual passes on echelonpass.com", () => {
     }
   });
 
+  it.each(independentWater)("keeps $state for $key with or without a referrer", async ({ key, state }) => {
+    fixture([key]);
+    const stream = getCourseByKey(key)!.track;
+    const pass = `/us/courses?country=US&state=${state}&stream=${stream}&usProduct=${key}#course-prices`;
+    for (const [referer, hint] of [[origin + pass, undefined], [undefined, state], ["https://example.test/?state=TX", state]]) {
+      const { params } = await checkout(key, origin, referer, hint);
+      expect(params.metadata).toMatchObject({ product_key: key, checkout_site: "US", checkout_state: state });
+      expect(params.cancel_url).toBe(origin + pass);
+      expect(params.success_url).toBe(origin + "/purchase-success?session_id={CHECKOUT_SESSION_ID}&studyState=" + state);
+    }
+  });
+
+  it.each([
+    ["abc-water-treatment", "VA" as const], ["abc-water-distribution", "MD" as const], ["abc-water-treatment", "NY" as const],
+  ])("drops an unrelated state on a shared bank %s / %s", async (key, state) => {
+    const { receipts } = fixture([key]);
+    const { params, session } = await checkout(key, origin, origin + "/us/courses?country=US&state=" + state, state);
+    expect(params.metadata.checkout_state).toBeUndefined();
+    expect(params.cancel_url).not.toContain("state=");
+    expect(params.success_url).not.toContain("studyState=");
+    expect(await deliver({ ...session, metadata: { ...session.metadata, checkout_state: state } })).toBe(200);
+    expect(receipts[0].checkoutState).toBeUndefined();
+    const receipt = renderPurchaseConfirmationEmail({ ...receipts[0], checkoutState: state }, { amountFormatted: "US$129", accessLabel: "12 months" });
+    expect(receipt.text).not.toMatch(/state=|lesson=/);
+  });
+
   it.each(sharedWastewaterCases.filter(pass => !pass.matches))(
     "drops an unverified $state match without substituting a different pass for $key",
     async ({ state, key, bank, cents }) => {
@@ -265,6 +298,7 @@ describe("Individual passes on echelonpass.com", () => {
     { key: "tx-water-a", state: "TX", bank: "tx-water-a", currency: "usd", cents: 22900 },
     { key: "us-class1-water", state: "", bank: "us-class1-water", currency: "usd", cents: 12900 },
     { key: "us-texas-class-d-water", state: "TX", bank: "us-texas-class-d-water", currency: "usd", cents: 12900 },
+    ...independentWater,
     ...wastewaterCases,
   ])("grants $key ($state) only on signed fulfilment and returns the verified learner to the US course", async ({ key, state, bank, currency, cents }) => {
     vi.useFakeTimers({ toFake: ["Date"] });
@@ -332,6 +366,11 @@ describe("Individual passes on echelonpass.com", () => {
       expect(message).toContain(origin + course.quizPath + (currency === "cad" ? "?country=US" : ""));
       expect(message).toContain(origin + course.mockExamPath);
       expect(message).not.toContain(SITE_ORIGINS.CA + "/account");
+    }
+    if (independentWater.some(pass => pass.key === key)) {
+      const lesson = new URL(receipt.text.match(/^.+: (https:\/\/echelonpass\.com\/us\/courses\?\S+)/m)![1]);
+      expect(waterPracticeFromQuery(lesson.searchParams)).toMatchObject({ state, stream: course.track, courseKey: key });
+      expect(receipt.html).toContain(lesson.href.replaceAll("&", "&amp;"));
     }
     // Formula sheets can serve more than one course. Follow the receipt link
     // through the same resolver as the sheet's practice and mock buttons.

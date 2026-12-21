@@ -1,0 +1,38 @@
+.water-study :where([id], [data-water-unit]) { scroll-margin-top: 108px; }
+.water-study .water-intro, .water-study .water-body {
+  display:grid; grid-template-columns:minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap:clamp(20px, 4vw, 52px); margin-top:24px;
+}
+.water-study .water-intro { align-items:center; padding-bottom:36px; border-bottom:1px solid var(--us-line); margin-bottom:36px; }
+.us-page .water-study h1 { margin-top:14px; max-width:18ch; }
+.us-page .water-study .water-intro > div > p:first-of-type { font-size:clamp(1.13rem, 1.65vw, 1.35rem); }
+.water-note { color:var(--us-muted); font-size:.96rem; }
+.water-model, .water-panel, .water-study [data-water-unit] {
+  background:white; min-width:0; margin-bottom:16px; border:1px solid var(--us-line); border-radius:18px;
+  box-shadow:0 5px 18px #183b6507;
+}
+.water-model, .water-panel, .water-unit { padding:clamp(16px, 2vw, 26px); }
+.water-study .water-model { background:linear-gradient(145deg,#e2f7f4,#eff6ff); border-color:#bddcde; margin:0; }
+.us-page .water-study :is(.water-panel, .water-model) h2 { font-size:1.36rem; margin-top:6px; }
+.water-model svg { display:block; width:100%; max-height:176px; margin:auto; }
+.water-model label { display:flex; justify-content:space-between; font-weight:600; }
+.water-model input { display:block; margin:0; width:100%; height:38px; cursor:pointer; accent-color:#056b79; }
+.water-model output { display:block; color:#08476a; font-weight:750; font-variant-numeric:tabular-nums; padding:8px 0 12px; }
+.water-model p { font-size:.93rem; color:#334c64; }
+.water-study summary { cursor:pointer; font-weight:750; padding-block:12px; color:#154e99; }
+.water-study [data-water-unit] > summary { padding:20px; font:750 1.12rem/1.4 var(--us-display); color:#133761; }
+.water-study [data-water-unit] > summary span { color:#086976; margin:0 12px 0 4px; font-variant-numeric:tabular-nums; }
+.water-study [data-water-unit][open] > summary { border-bottom:1px solid var(--us-line); }
+.water-study :is(ol,ul) { padding-inline-start:21px; margin-bottom:16px; }
+.water-study li + li { margin-top:9px; }
+.water-example { background:#edf8f6; border-left:4px solid #138377; border-radius:4px 12px 12px 4px; padding:18px; margin-block:22px; }
+.water-example li::marker { color:#096a61; font-weight:750; }
+.water-panel table { border-collapse:collapse; width:100%; text-align:left; margin:15px 0; font-size:.98rem; }
+.water-panel :is(td,th) { vertical-align:top; padding:9px 7px; border-bottom:1px solid var(--us-line); }
+.water-panel thead { background:#eff6ff; color:#12497e; }
+.water-panel th:first-child { width:32%; }
+@media (max-width: 860px) {
+  .water-study .water-intro, .water-study .water-body { grid-template-columns:minmax(0, 1fr); }
+  .water-study .water-model { width:100%; }
+  .water-study [data-water-unit] > summary { padding:16px; font-size:1rem; }
+}

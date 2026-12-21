@@ -1,3 +1,4 @@
+import { waterPracticeForCourse } from "../shared/usWaterPractice";
 /**
  * Server-resolved US study context.
  *
@@ -47,15 +48,17 @@ export function resolveUSStudyContext(
   if (!shared && course.examFamily !== "us-wpi" && course.examFamily !== "us-state") return null;
   const pa = statePracticeBank(course.courseKey);
   if (!shared && !pa && !US_SUPPORTED_STREAMS.has(course.track)) return null;
-  // An independent state course cannot accept another state, an unknown supplied state, or CA.
-  if (pa && (requestedCountry === "CA" || (requestedState != null && getStateByCode(requestedState)?.code !== pa.stateCode))) return null;
+  // A shared reference bank accepts only its allowlisted local guide contexts.
+  // The tutor remains limited to the general technical core and US units.
+  const water = requestedCountry === "US" && waterPracticeForCourse(requestedState, course.courseKey);
+  if (pa && (requestedCountry === "CA" || (requestedState != null && !water && getStateByCode(requestedState)?.code !== pa.stateCode))) return null;
   const state = getStateByCode(requestedState);
   if (shared && state && !matchedUSCourses(state).some(item => item.courseKey === course.courseKey)) return null;
 
   // An unrecognized state silently becomes "no state", never an error and
   // never a pass-through of attacker-supplied text.
   const identity = requestedState ? usStateIdentity(requestedState) : undefined;
-  const bankState = pa ? getStateByCode(pa.stateCode) : undefined;
+  const bankState = pa ? getStateByCode(water ? water.state : pa.stateCode) : undefined;
 
   return {
     courseKey: course.courseKey,
