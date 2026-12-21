@@ -2,9 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Express, Request, Response } from "express";
 import mysql from "mysql2/promise";
 import { drizzle } from "drizzle-orm/mysql2";
+import { eq } from "drizzle-orm";
 import Stripe from "stripe";
 import { otpSuccessDestination, purchasedCourseNavigation } from "../client/src/pages/accountAccess";
-import { purchaseEmailOutbox, purchases } from "../drizzle/schema";
+import { productAnalyticsEvents, purchaseEmailOutbox, purchases } from "../drizzle/schema";
 import { SITE_ORIGINS } from "../shared/sitePolicy";
 import { wastewaterPassHref, wastewaterPaths, wastewaterVersion } from "../shared/wastewaterPaths";
 import type { TrpcContext } from "./_core/context";
@@ -25,11 +26,14 @@ if (enabled) {
 }
 
 const mocks = vi.hoisted(() => ({
-  db: vi.fn(), create: vi.fn(), session: vi.fn(), intent: vi.fn(), mail: vi.fn(),
+  db: vi.fn(), create: vi.fn(), session: vi.fn(), intent: vi.fn(), mail: vi.fn(), tutor: vi.fn(),
 }));
 vi.mock("./db", () => ({ getDb: mocks.db }));
 vi.mock("./_core/notification", () => ({ notifyOwner: vi.fn(async () => true) }));
-vi.mock("./analytics", () => ({ trackEvent: vi.fn(async () => {}), hashAnalyticsAnonymousId: vi.fn() }));
+vi.mock("./analytics", async original => ({
+  ...await original<typeof import("./analytics")>(), trackEvent: vi.fn(async () => {}),
+}));
+vi.mock("./courseTutorLLM", () => ({ invokeCourseTutorLLM: mocks.tutor }));
 vi.mock("./abandonedCheckout", () => ({ markAbandonedCheckoutRecovered: vi.fn(async () => {}) }));
 vi.mock("./stripe/stripe", async () => {
   const { default: SDK } = await import("stripe");
@@ -49,20 +53,22 @@ const origin = SITE_ORIGINS.US;
 const secret = "whsec_local_wastewater_fixture";
 const paid = Date.parse("2028-02-29T12:34:56Z");
 const expiry = new Date("2029-02-28T12:34:56Z");
-let connection: mysql.Connection | undefined;
+let connection: mysql.Pool | undefined;
 let db: Database;
 
 beforeEach(async () => {
-  // Shadow only this connection's payment tables with the real schema, including
-  // unique indexes and timestamp defaults. Closing it discards every fixture.
-  connection = await mysql.createConnection(url!);
-  for (const table of ["purchases", "purchase_email_outbox", "stripe_event_log"]) {
+  // The tutor quota requires a dedicated connection from the pool. Keep every
+  // operation on the same session so these temporary tables shadow the real
+  // schema, complete with unique indexes and defaults, until the pool closes.
+  connection = mysql.createPool({ uri: url!, connectionLimit: 1 });
+  for (const table of ["purchases", "purchase_email_outbox", "stripe_event_log", "product_analytics_events"]) {
     const [[row]] = await connection.query<mysql.RowDataPacket[]>("SHOW CREATE TABLE ??", [table]);
     await connection.query(row!["Create Table"].replace(/^CREATE TABLE /, "CREATE TEMPORARY TABLE "));
   }
   db = drizzle(connection);
   mocks.db.mockResolvedValue(db);
   mocks.create.mockResolvedValue({ url: "https://checkout.example.test/session" });
+  mocks.tutor.mockResolvedValue({ status: "completed", text: "Synthetic tutor explanation" });
   mocks.intent.mockResolvedValue({ status: "succeeded", latest_charge: { paid: true, created: paid / 1000 } });
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret);
   vi.stubEnv("JWT_SECRET", "synthetic-wastewater-test-signing-secret");
@@ -147,10 +153,15 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     expect(cancel.searchParams.get("state")).toBe("NY");
     expect(cancel.searchParams.get("usProduct")).toBe(productKey);
 
+    // Synthetic tax for one pass exercises the actual paid total without
+    // inferring a tax rate from the learner's study state.
+    const tax = stream === "collection" ? 632 : 0;
     const session = {
       id: "cs_test_ww_" + stream, object: "checkout.session", mode: params.mode, metadata: params.metadata,
       payment_intent: "pi_test_ww_" + stream, payment_status: "paid", currency: "usd",
-      amount_subtotal: 7900, amount_total: 7900, customer_details: { email: buyer.toUpperCase() },
+      amount_subtotal: 7900, amount_total: 7900 + tax, customer_details: { email: buyer.toUpperCase() },
+      automatic_tax: { enabled: true, status: "complete" },
+      total_details: { amount_discount: 0, amount_tax: tax, amount_shipping: 0 },
     };
     mocks.session.mockResolvedValue(session);
     const lookup = { sessionId: session.id };
@@ -199,7 +210,7 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     const receipt = mocks.mail.mock.calls[0]![0];
     expect(receipt.to).toBe(buyer);
     for (const body of [receipt.html, receipt.text]) {
-      expect(body).toContain("US$79.00");
+      expect(body).toContain(tax ? "US$85.32" : "US$79.00");
       expect(body).toContain(origin + "/account");
       expect(body).toContain("2029");
       expect(body).not.toContain("/admin/");
@@ -218,9 +229,33 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     const book = await course.open(ny);
     expect(book.suite.key).toBe(ny.key);
     const question = book.practice[0]!;
-    await expect(course.practiceAnswer({ ...ny, id: question.id, choice: 0 })).resolves.toMatchObject({ id: question.id });
+    const answer = await course.practiceAnswer({ ...ny, id: question.id, choice: 0 });
+    expect(answer.id).toBe(question.id);
+    const messages = [{ role: "user" as const, content: "Explain my answer." }];
+    const practice = { kind: "practice" as const, id: question.id, feedback: answer.tutorReceipt };
+    await expect(course.tutor({ ...ny, reference: practice, messages })).resolves.toMatchObject({ reply: "Synthetic tutor explanation" });
     const packet = await course.start(ny);
     expect(packet.items).toHaveLength(100);
+    await expect(course.resume({ ...ny, ticket: packet.ticket })).resolves.toMatchObject({ items: packet.items });
+    const reference = { kind: "review" as const, id: packet.items[0]!.id, receipt: packet.ticket };
+    await expect(course.tutor({ ...ny, reference, messages })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    const report = await course.finish({ ...ny, ticket: packet.ticket, answers: packet.items.map(() => null) });
+    if (report.status !== "submitted") throw new Error("Paid attempt was not graded");
+    expect(report).toMatchObject({ correct: 0, total: 100, unanswered: 100, passed: false });
+    expect(await course.review({ ...ny, ticket: report.ticket })).toEqual(report);
+    const review = { ...reference, receipt: report.ticket };
+    await expect(course.tutor({ ...ny, reference: review, messages })).resolves.toMatchObject({ reply: "Synthetic tutor explanation" });
+    expect(mocks.tutor).toHaveBeenCalledTimes(2);
+    for (const [request] of mocks.tutor.mock.calls) {
+      expect(request.systemPrompt).toContain("New York");
+      expect(JSON.stringify(request)).not.toContain(buyer);
+    }
+    const events = await db.select().from(productAnalyticsEvents);
+    expect(events).toHaveLength(2);
+    for (const event of events) {
+      expect(event).toMatchObject({ eventName: "ai_tutor_message", productKey, examType: productKey });
+      expect(JSON.parse(event.metadata!)).toMatchObject({ edition: ny.key, freePreview: false, reserved: false });
+    }
     const prompts = new Set(book.practice.map(q => q.stem));
     const others = wastewaterPaths.filter(p => p.stream === stream && p.code !== "NY");
     expect(new Set(others.map(p => p.code)).size).toBe(count - 1);
@@ -232,12 +267,22 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     }
     expect(prompts.size).toBe(distinct);
 
+    // A billing hold must block existing receipts and proofs immediately.
+    const order = eq(purchases.stripeSessionId, session.id);
+    await db.update(purchases).set({ status: "disputed" }).where(order);
+    await expect(course.review({ ...ny, ticket: report.ticket })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(course.tutor({ ...ny, reference: review, messages })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(course.tutor({ ...ny, reference: practice, messages })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(mocks.tutor).toHaveBeenCalledTimes(2);
+    await db.update(purchases).set({ status: "active" }).where(order);
+    expect(await course.review({ ...ny, ticket: report.ticket })).toEqual(report);
+
     vi.setSystemTime(expiry);
     expect(await deliver(session)).toBe(200);
     expect(await stripe.verifySession(lookup)).toMatchObject({ purchaseCurrent: false, unlockedExamTypes: [] });
     await expect(course.open(ny)).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(course.resume({ ...ny, ticket: packet.ticket })).rejects.toMatchObject({ code: "FORBIDDEN" });
-    expect(await db.select().from(purchases)).toMatchObject([{ email: buyer, productKey, amountCAD: 7900, accessExpiresAt: expiry }]);
+    expect(await db.select().from(purchases)).toMatchObject([{ email: buyer, productKey, amountCAD: session.amount_total, accessExpiresAt: expiry }]);
     expect(await db.select().from(purchaseEmailOutbox)).toMatchObject([{ attempts: 1, status: "sent" }]);
     expect(await deliverPurchaseEmails(db, undefined, available, session.id)).toEqual({ sent: 0 });
   }, 20_000);

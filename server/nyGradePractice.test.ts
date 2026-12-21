@@ -45,6 +45,34 @@ it("binds the revision to all grade payloads and keeps nearby grades meaningfull
   }
 });
 
+it("uses only the reviewed feedback changes on 21 shared drinking water calculations", () => {
+  const corrections = JSON.parse(readFileSync("content/us-reference-review-2026-12/corrections.json", "utf8")) as {
+    bankKey: string; questionNum: number; expected: Pick<GradeItem, "question" | "options" | "correctIndex">;
+    set: Pick<GradeItem, "explanation" | "steps">;
+  }[];
+  const edits = new Map(corrections.map(c => ["us:" + c.bankKey + ":" + c.questionNum, c]));
+  const changed = new Set<string>();
+  let placements = 0;
+  for (const p of nyGradePaths) {
+    const ids: string[] = JSON.parse(readFileSync("content/ny-grade-practice/" + p.family + ".json", "utf8"))[p.grade];
+    ids.forEach((key, index) => {
+      const edit = edits.get(key);
+      if (!edit) return;
+      const row = assembled.get(p.id)!.questions[index];
+      expect(row.isCalc).toBe(true);
+      expect(row.question).toBe(usSpelling(edit.expected.question));
+      expect(row.options).toEqual(edit.expected.options.map(usSpelling));
+      expect(row.correctIndex).toBe(edit.expected.correctIndex);
+      expect(row.explanation).toBe(usSpelling(edit.set.explanation));
+      expect(row.steps).toEqual(edit.set.steps.map(({ l, c }) => ({ l: usSpelling(l), c: usSpelling(c) })));
+      changed.add(key);
+      placements++;
+    });
+  }
+  expect(changed.size).toBe(13);
+  expect(placements).toBe(21);
+});
+
 // Federal references and ordinary laboratory units (mg/L, mL, °C) are valid.
 // Check all visible fields, including distractors, for cross-state leakage.
 const jurisdictions = [

@@ -7,6 +7,7 @@ import { loadCorrections as loadNotes, planCorrections as planNotes } from './ap
 import { mapRow } from './lib/pennsylvaniaRelease.mjs';
 import { rawHash, validateRows } from './lib/usStateActivation.mjs';
 import { validateBank } from './lib/usBank.mjs';
+import { compareNotes, compareQuestions } from './ny-grade/review-state.mjs';
 
 const content = path => new URL(`../content/${path}`, import.meta.url);
 const questions = loadQuestions(content('ny-operator-review-2026-12/corrections.json'));
@@ -95,3 +96,73 @@ for (const { bankKey, edits, notesEdits, purchasing, smallSystem } of streams) {
     assert.deepEqual(source, JSON.parse(read('overviews.json')));
   });
 }
+
+test('offline question comparison accepts intact and corrected exports and rejects unsafe rows', () => {
+  const rows = questions.map(({ bankKey, questionNum, expected }) => ({
+    bankKey, questionNum, ...expected, reviewStatus: 'unreviewed',
+    options: JSON.stringify(expected.options), correctIndex: String(expected.correctIndex),
+  }));
+  const corrected = questions.map(({ bankKey, questionNum, expected, set }) => ({
+    bankKey, questionNum: String(questionNum), ...expected, ...set, reviewStatus: 'approved',
+  }));
+  const compare = input => compareQuestions(input, questions);
+  assert.equal(compare(rows).status, 'pending');
+  assert.equal(compare(corrected).status, 'corrected');
+  const partial = compare([corrected[0], ...rows.slice(1)]);
+  assert.equal(partial.status, 'mixed');
+  assert.equal(partial.counts.corrected, 1);
+  assert.equal(partial.counts.pending, 31);
+  assert.equal(compare(rows.slice(1)).counts.missing, 1);
+  assert.equal(compare([...rows, rows[0]]).counts.duplicate, 1);
+  for (const change of [
+    { reviewStatus: undefined }, { reviewStatus: 'rejected' }, { reviewStatus: 'flagged' },
+    { correctIndex: null }, { options: 'private invalid JSON' }, { question: 'private drift' },
+    { questionNum: [rows[0].questionNum] },
+  ]) {
+    const result = compare([{ ...rows[0], ...change }, ...rows.slice(1)]);
+    assert.equal(result.status, 'blocked');
+    assert.equal(result.issues.length, 1);
+    assert.doesNotMatch(JSON.stringify(result), /private/);
+  }
+});
+
+test('offline comparison guards worked steps on the separate shared reference package', () => {
+  const shared = loadQuestions(content('us-reference-review-2026-12/corrections.json'));
+  const rows = shared.map(({ bankKey, questionNum, expected }) => ({
+    bankKey, questionNum, ...expected, steps: JSON.stringify(expected.steps), reviewStatus: 'approved',
+  }));
+  const combined = [...rows, ...questions];
+  assert.equal(compareQuestions(combined, shared).status, 'pending');
+  const row = rows.find(r => r.steps !== 'null');
+  row.steps = '[]';
+  assert.equal(compareQuestions(combined, shared).counts.stale, 1);
+  delete row.steps;
+  assert.equal(compareQuestions(combined, shared).status, 'blocked');
+});
+
+test('offline notes comparison checks complete documents and counts exact partial replacements', () => {
+  const originals = streams.map(({ bankKey }) => ({
+    bankKey, overviewsJson: readFileSync(content('us-banks/' + bankKey + '/overviews.json'), 'utf8'),
+  }));
+  const before = new Map(originals.map(note => [note.bankKey, JSON.parse(note.overviewsJson)]));
+  const projected = edits => {
+    const updated = planNotes(before, edits);
+    return originals.map(note => ({ ...note, overviewsJson: updated.get(note.bankKey) ?? note.overviewsJson }));
+  };
+  assert.equal(compareNotes(originals).status, 'pending');
+  assert.equal(compareNotes(projected(notes)).status, 'corrected');
+  for (const edit of notes) {
+    const result = compareNotes(projected([edit]));
+    assert.equal(result.status, 'mixed');
+    assert.equal(result.counts.corrected, 1);
+    assert.equal(result.counts.pending, 10);
+  }
+  assert.equal(compareNotes(originals.slice(1)).counts.missing, 5);
+  assert.equal(compareNotes([...originals, originals[1]]).counts.duplicate, 6);
+  const drift = projected(notes);
+  drift[0].overviewsJson['unrelated edit'] = 'private note';
+  const result = compareNotes(drift);
+  assert.equal(result.status, 'blocked');
+  assert.equal(result.counts.stale, 5);
+  assert.doesNotMatch(JSON.stringify(result), /private/);
+});

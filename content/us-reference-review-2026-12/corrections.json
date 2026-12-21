@@ -1,0 +1,2099 @@
+[
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 139,
+    "expected": {
+      "question": "A plant switches to a weaker solution of the same treatment chemical. Plant flow and the target dose of active ingredient remain unchanged. How should the operator adjust the solution feed rate in gallons per hour?",
+      "options": [
+        "Increase it by the same percentage that the active ingredient per gallon fell.",
+        "Decrease it by the same percentage that the active ingredient per gallon fell.",
+        "Increase it by the percentage needed to restore the previous active ingredient feed rate.",
+        "Keep it at the previous setting because plant flow and the target dose did not change."
+      ],
+      "correctIndex": 2,
+      "explanation": "The active ingredient feed rate equals gallons per hour times pounds of active ingredient per gallon. Restoring that product requires a larger percentage increase in gallons per hour than the percentage decrease in pounds per gallon.",
+      "steps": null
+    },
+    "set": {
+      "question": "A plant changes to a solution with fewer pounds of active ingredient per gallon. Plant flow and the target dose of active ingredient stay constant. How does the required percentage change in gallons per hour compare with the percentage drop in strength?",
+      "options": [
+        "The feed rate increases by the same percentage.",
+        "The feed rate decreases by the same percentage.",
+        "The feed rate increases by a larger percentage.",
+        "The feed rate increases by a smaller percentage."
+      ],
+      "explanation": "The product of gallons per hour and active mass per gallon stays constant. A drop to 80% of the original strength would require 125% of the original solution feed rate, a 25% increase for a 20% drop."
+    },
+    "reason": "Specify active ingredient per gallon and explain the inverse percentage change."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 213,
+    "expected": {
+      "question": "An operator applies a chlorine dose of 2.6 mg/L. At the end of the contact segment, chlorine demand has consumed 1.1 mg/L of that dose. The effective contact time is 24 minutes. What CT does the segment provide?",
+      "options": [
+        "26.4 mg-min/L",
+        "36.0 mg-min/L",
+        "88.8 mg-min/L",
+        "62.4 mg-min/L"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract chlorine demand from the applied dose, then multiply the outlet residual by the effective contact time.. Substitute the stated values: (2.6-1.1) × 24 = 36.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract chlorine demand from the applied dose, then multiply the outlet residual by the effective contact time."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(2.6-1.1) × 24"
+        },
+        {
+          "l": "Final answer",
+          "c": "36.0 mg-min/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract chlorine demand from the applied dose, then multiply the outlet residual by the effective contact time. Substitute the stated values: (2.6-1.1) × 24 = 36.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract chlorine demand from the applied dose, then multiply the outlet residual by the effective contact time"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(2.6-1.1) × 24"
+        },
+        {
+          "l": "Final answer",
+          "c": "36.0 mg-min/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 214,
+    "expected": {
+      "question": "A plant treats 3.2 MGD at an applied chlorine dose of 2.5 mg/L. Using 8.34 as the pounds-per-day conversion factor, what mass of available chlorine must the feed system deliver per day?",
+      "options": [
+        "8.00 lb/day",
+        "26.69 lb/day",
+        "66.72 lb/day",
+        "6.52 lb/day"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiply the flow in MGD by the dose in mg/L and the pounds-per-day conversion factor.. Substitute the stated values: 3.2 × 2.5 × 8.34 = 66.72 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the flow in MGD by the dose in mg/L and the pounds-per-day conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "3.2 × 2.5 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "66.72 lb/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply the flow in MGD by the dose in mg/L and the pounds-per-day conversion factor. Substitute the stated values: 3.2 × 2.5 × 8.34 = 66.72 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the flow in MGD by the dose in mg/L and the pounds-per-day conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "3.2 × 2.5 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "66.72 lb/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 215,
+    "expected": {
+      "question": "A rectangular contact basin has an interior length of 40 ft, a width of 25 ft, and a water depth of 12 ft. Flow is 1,800 gpm, and the baffling factor is 0.60. Using 7.48 gal per cu ft, what is the effective contact time?",
+      "options": [
+        "49.87 min",
+        "19.95 min",
+        "4.00 min",
+        "29.92 min"
+      ],
+      "correctIndex": 3,
+      "explanation": "Multiply length, width, and water depth to find volume. Convert to gallons, divide by flow, and multiply by the baffling factor.. Substitute the stated values: 40 × 25 × 12 × 7.48 ÷ 1800 × 0.60 = 29.92 min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply length, width, and water depth to find volume. Convert to gallons, divide by flow, and multiply by the baffling factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "40 × 25 × 12 × 7.48 ÷ 1800 × 0.60"
+        },
+        {
+          "l": "Final answer",
+          "c": "29.92 min"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply length, width, and water depth to find volume. Convert to gallons, divide by flow, and multiply by the baffling factor. Substitute the stated values: 40 × 25 × 12 × 7.48 ÷ 1800 × 0.60 = 29.92 min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply length, width, and water depth to find volume. Convert to gallons, divide by flow, and multiply by the baffling factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "40 × 25 × 12 × 7.48 ÷ 1800 × 0.60"
+        },
+        {
+          "l": "Final answer",
+          "c": "29.92 min"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 216,
+    "expected": {
+      "question": "A contact segment has a nominal detention time of 60 minutes and an effective contact time of 32 minutes. The plant's CT target for current conditions is 48 mg-min/L. What outlet residual is required to meet that target?",
+      "options": [
+        "1.50 mg/L",
+        "0.80 mg/L",
+        "0.67 mg/L",
+        "2.81 mg/L"
+      ],
+      "correctIndex": 0,
+      "explanation": "Divide the CT target by the effective contact time.. Substitute the stated values: 48 ÷ 32 = 1.50 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the CT target by the effective contact time."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "48 ÷ 32"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.50 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide the CT target by the effective contact time. Substitute the stated values: 48 ÷ 32 = 1.50 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the CT target by the effective contact time"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "48 ÷ 32"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.50 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 217,
+    "expected": {
+      "question": "A contact basin holds 90,000 gal at its operating water level and has a baffling factor of 0.55. If the outlet residual stays at 1.8 mg/L, what is the highest flow at which the basin can meet a CT target of 45 mg-min/L?",
+      "options": [
+        "3,600 gpm",
+        "1,980 gpm",
+        "611 gpm",
+        "1,100 gpm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multiply the basin volume by the baffling factor and outlet residual, then divide by the CT target.. Substitute the stated values: 90000 × 0.55 × 1.8 ÷ 45 = 1,980 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the basin volume by the baffling factor and outlet residual, then divide by the CT target."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "90000 × 0.55 × 1.8 ÷ 45"
+        },
+        {
+          "l": "Final answer",
+          "c": "1,980 gpm"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply the basin volume by the baffling factor and outlet residual, then divide by the CT target. Substitute the stated values: 90000 × 0.55 × 1.8 ÷ 45 = 1,980 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the basin volume by the baffling factor and outlet residual, then divide by the CT target"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "90000 × 0.55 × 1.8 ÷ 45"
+        },
+        {
+          "l": "Final answer",
+          "c": "1,980 gpm"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 218,
+    "expected": {
+      "question": "A plant treats 2.0 MGD and needs an available chlorine dose of 3.0 mg/L. The hypochlorite solution contains 12.5 percent available chlorine by weight and weighs 10.0 lb per gallon. Using 8.34 as the pounds-per-day conversion factor, what solution feed rate is needed?",
+      "options": [
+        "5.00 gal/day",
+        "400.32 gal/day",
+        "48.00 gal/day",
+        "40.03 gal/day"
+      ],
+      "correctIndex": 3,
+      "explanation": "Calculate pounds of available chlorine needed per day, then divide by pounds of available chlorine per gallon of solution.. Substitute the stated values: 2.0 × 3.0 × 8.34 ÷ (0.125 × 10.0) = 40.03 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Calculate pounds of available chlorine needed per day, then divide by pounds of available chlorine per gallon of solution."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.0 × 3.0 × 8.34 ÷ (0.125 × 10.0)"
+        },
+        {
+          "l": "Final answer",
+          "c": "40.03 gal/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Calculate pounds of available chlorine needed per day, then divide by pounds of available chlorine per gallon of solution. Substitute the stated values: 2.0 × 3.0 × 8.34 ÷ (0.125 × 10.0) = 40.03 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Calculate pounds of available chlorine needed per day, then divide by pounds of available chlorine per gallon of solution"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.0 × 3.0 × 8.34 ÷ (0.125 × 10.0)"
+        },
+        {
+          "l": "Final answer",
+          "c": "40.03 gal/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 219,
+    "expected": {
+      "question": "During a 30-minute feed pump check, a pump draws 0.36 gal of hypochlorite solution. The solution weighs 11.0 lb per gallon and contains 10.0 percent available chlorine by weight. The plant flow is 1.20 MGD. Using 1,440 minutes per day and a pounds-per-day conversion factor of 8.34, what chlorine dose is the pump applying?",
+      "options": [
+        "18.99 mg/L",
+        "0.03 mg/L",
+        "1.90 mg/L",
+        "2.28 mg/L"
+      ],
+      "correctIndex": 2,
+      "explanation": "Convert the measured drawdown to gallons per day and then to pounds of available chlorine per day. Divide by the plant flow in MGD times the conversion factor.. Substitute the stated values: (0.36 ÷ 30) × 1440 × 11.0 × 0.10 ÷ (1.20 × 8.34) = 1.90 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the measured drawdown to gallons per day and then to pounds of available chlorine per day. Divide by the plant flow in MGD times the conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(0.36 ÷ 30) × 1440 × 11.0 × 0.10 ÷ (1.20 × 8.34)"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.90 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Convert the measured drawdown to gallons per day and then to pounds of available chlorine per day. Divide by the plant flow in MGD times the conversion factor. Substitute the stated values: (0.36 ÷ 30) × 1440 × 11.0 × 0.10 ÷ (1.20 × 8.34) = 1.90 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the measured drawdown to gallons per day and then to pounds of available chlorine per day. Divide by the plant flow in MGD times the conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(0.36 ÷ 30) × 1440 × 11.0 × 0.10 ÷ (1.20 × 8.34)"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.90 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 220,
+    "expected": {
+      "question": "An operator evaluates two disinfection segments by adding each segment's ratio of achieved CT to required CT. Segment 1 has a 1.5 mg/L outlet residual, 18 minutes of effective contact time, and a required CT of 45 mg-min/L. Segment 2 has a 0.9 mg/L outlet residual, 20 minutes of effective contact time, and a required CT of 36 mg-min/L. What is the sum of the two ratios?",
+      "options": [
+        "1.10 unitless",
+        "0.56 unitless",
+        "0.86 unitless",
+        "1.43 unitless"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiply outlet residual by effective contact time for each segment. Divide each achieved CT by its required CT, then add the ratios.. Substitute the stated values: (1.5 × 18) ÷ 45+(0.9 × 20) ÷ 36 = 1.10 unitless. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply outlet residual by effective contact time for each segment. Divide each achieved CT by its required CT, then add the ratios."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(1.5 × 18) ÷ 45+(0.9 × 20) ÷ 36"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.10 unitless"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply outlet residual by effective contact time for each segment. Divide each achieved CT by its required CT, then add the ratios. Substitute the stated values: (1.5 × 18) ÷ 45+(0.9 × 20) ÷ 36 = 1.10 unitless. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply outlet residual by effective contact time for each segment. Divide each achieved CT by its required CT, then add the ratios"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(1.5 × 18) ÷ 45+(0.9 × 20) ÷ 36"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.10 unitless"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 221,
+    "expected": {
+      "question": "A circular contact tank has a 32-ft inside diameter and a baffling factor of 0.50. At 1,200 gpm and an outlet residual of 1.5 mg/L, what water depth corresponds to a CT of 36 mg-min/L? Use 7.48 gal per cu ft and a circular area factor of 0.785 times diameter squared.",
+      "options": [
+        "9.58 ft",
+        "4.79 ft",
+        "2.39 ft",
+        "71.66 ft"
+      ],
+      "correctIndex": 0,
+      "explanation": "Divide the CT target by the outlet residual, then divide by the baffling factor to find nominal detention time. Multiply by flow and divide by gallons per cubic foot and tank area.. Substitute the stated values: (36 ÷ 1.5 ÷ 0.50) × 1200 ÷ (7.48 × 0.785 × 32 × 32) = 9.58 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the CT target by the outlet residual, then divide by the baffling factor to find nominal detention time. Multiply by flow and divide by gallons per cubic foot and tank area."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(36 ÷ 1.5 ÷ 0.50) × 1200 ÷ (7.48 × 0.785 × 32 × 32)"
+        },
+        {
+          "l": "Final answer",
+          "c": "9.58 ft"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide the CT target by the outlet residual, then divide by the baffling factor to find nominal detention time. Multiply by flow and divide by gallons per cubic foot and tank area. Substitute the stated values: (36 ÷ 1.5 ÷ 0.50) × 1200 ÷ (7.48 × 0.785 × 32 × 32) = 9.58 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the CT target by the outlet residual, then divide by the baffling factor to find nominal detention time. Multiply by flow and divide by gallons per cubic foot and tank area"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(36 ÷ 1.5 ÷ 0.50) × 1200 ÷ (7.48 × 0.785 × 32 × 32)"
+        },
+        {
+          "l": "Final answer",
+          "c": "9.58 ft"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 222,
+    "expected": {
+      "question": "At peak flow of 4.32 MGD, a basin contains 120,000 gal of water, has a baffling factor of 0.75, and has an outlet chlorine residual of 1.2 mg/L. Using 1,000,000 gal per million gal and 1,440 minutes per day, what CT is achieved at peak flow?",
+      "options": [
+        "30.0 mg-min/L",
+        "40.0 mg-min/L",
+        "48.0 mg-min/L",
+        "36.0 mg-min/L"
+      ],
+      "correctIndex": 3,
+      "explanation": "Convert peak flow to gallons per minute and divide basin volume by that flow. Multiply by the baffling factor and outlet residual.. Substitute the stated values: 120000 ÷ (4.32 × 1000000 ÷ 1440) × 0.75 × 1.2 = 36.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert peak flow to gallons per minute and divide basin volume by that flow. Multiply by the baffling factor and outlet residual."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "120000 ÷ (4.32 × 1000000 ÷ 1440) × 0.75 × 1.2"
+        },
+        {
+          "l": "Final answer",
+          "c": "36.0 mg-min/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Convert peak flow to gallons per minute and divide basin volume by that flow. Multiply by the baffling factor and outlet residual. Substitute the stated values: 120000 ÷ (4.32 × 1000000 ÷ 1440) × 0.75 × 1.2 = 36.0 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert peak flow to gallons per minute and divide basin volume by that flow. Multiply by the baffling factor and outlet residual"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "120000 ÷ (4.32 × 1000000 ÷ 1440) × 0.75 × 1.2"
+        },
+        {
+          "l": "Final answer",
+          "c": "36.0 mg-min/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 223,
+    "expected": {
+      "question": "A tracer study measured an effective contact time of 18 minutes before a basin modification and 27 minutes afterward at the same flow. The outlet disinfectant residual was 1.3 mg/L in both cases. What was the percent increase in achieved CT?",
+      "options": [
+        "11.7 percent",
+        "33.3 percent",
+        "50.0 percent",
+        "150.0 percent"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subtract the original CT from the new CT, divide by the original CT, and multiply by 100.. Substitute the stated values: (27 × 1.3-18 × 1.3) ÷ (18 × 1.3) × 100 = 50.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the original CT from the new CT, divide by the original CT, and multiply by 100."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(27 × 1.3-18 × 1.3) ÷ (18 × 1.3) × 100"
+        },
+        {
+          "l": "Final answer",
+          "c": "50.0 percent"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the original CT from the new CT, divide by the original CT, and multiply by 100. Substitute the stated values: (27 × 1.3-18 × 1.3) ÷ (18 × 1.3) × 100 = 50.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the original CT from the new CT, divide by the original CT, and multiply by 100"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(27 × 1.3-18 × 1.3) ÷ (18 × 1.3) × 100"
+        },
+        {
+          "l": "Final answer",
+          "c": "50.0 percent"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 224,
+    "expected": {
+      "question": "At 2.5 MGD, a plant applies 2.4 mg/L of chlorine and measures an outlet residual of 0.9 mg/L. Chlorine demand then rises to 2.1 mg/L while flow stays the same. Using 8.34 as the pounds-per-day conversion factor, what additional chlorine feed is needed to maintain the 0.9 mg/L residual?",
+      "options": [
+        "6.26 lb/day",
+        "12.51 lb/day",
+        "18.77 lb/day",
+        "62.55 lb/day"
+      ],
+      "correctIndex": 1,
+      "explanation": "Add the new demand to the target residual and subtract the original dose. Multiply the dose increase by flow in MGD and the pounds-per-day conversion factor.. Substitute the stated values: (2.1+0.9-2.4) × 2.5 × 8.34 = 12.51 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the new demand to the target residual and subtract the original dose. Multiply the dose increase by flow in MGD and the pounds-per-day conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(2.1+0.9-2.4) × 2.5 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "12.51 lb/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Add the new demand to the target residual and subtract the original dose. Multiply the dose increase by flow in MGD and the pounds-per-day conversion factor. Substitute the stated values: (2.1+0.9-2.4) × 2.5 × 8.34 = 12.51 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the new demand to the target residual and subtract the original dose. Multiply the dose increase by flow in MGD and the pounds-per-day conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(2.1+0.9-2.4) × 2.5 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "12.51 lb/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 239,
+    "expected": {
+      "question": "A plant treats 2.4 MGD and targets an active alum dose of 28 mg/L. Using 8.34 as the conversion factor, how many pounds of active alum are needed per day?",
+      "options": [
+        "560 lb/day",
+        "234 lb/day",
+        "56 lb/day",
+        "67 lb/day"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiply plant flow by the active dose and the conversion factor.. Substitute the stated values: 2.4 × 28 × 8.34 = 560 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply plant flow by the active dose and the conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.4 × 28 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "560 lb/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply plant flow by the active dose and the conversion factor. Substitute the stated values: 2.4 × 28 × 8.34 = 560 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply plant flow by the active dose and the conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.4 × 28 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "560 lb/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 240,
+    "expected": {
+      "question": "A plant treats 3.2 MGD and needs an active chemical dose of 1.8 mg/L. The liquid product is 12.5% active by weight and weighs 10.2 lb/gal. Using 8.34 as the conversion factor and 24 hours per day, what continuous pump rate is needed?",
+      "options": [
+        "0.20 gal/hr",
+        "37.68 gal/hr",
+        "1.92 gal/hr",
+        "1.57 gal/hr"
+      ],
+      "correctIndex": 3,
+      "explanation": "Multiply flow by dose and the conversion factor, then divide by the active fraction, product density, and hours per day.. Substitute the stated values: (3.2 × 1.8 × 8.34) ÷ (0.125 × 10.2 × 24) = 1.57 gal/hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply flow by dose and the conversion factor, then divide by the active fraction, product density, and hours per day."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(3.2 × 1.8 × 8.34) ÷ (0.125 × 10.2 × 24)"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.57 gal/hr"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply flow by dose and the conversion factor, then divide by the active fraction, product density, and hours per day. Substitute the stated values: (3.2 × 1.8 × 8.34) ÷ (0.125 × 10.2 × 24) = 1.57 gal/hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply flow by dose and the conversion factor, then divide by the active fraction, product density, and hours per day"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(3.2 × 1.8 × 8.34) ÷ (0.125 × 10.2 × 24)"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.57 gal/hr"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 241,
+    "expected": {
+      "question": "During a dry feeder calibration check, an operator collects 18 oz of product in 45 seconds. There are 16 oz per pound and 3,600 seconds per hour. What feed rate does the sample represent?",
+      "options": [
+        "1.5 lb/hr",
+        "24.0 lb/hr",
+        "67.5 lb/hr",
+        "90.0 lb/hr"
+      ],
+      "correctIndex": 3,
+      "explanation": "Convert the collected mass to pounds and divide by the collection time in hours.. Substitute the stated values: (18 ÷ 16) ÷ (45 ÷ 3600) = 90.0 lb/hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the collected mass to pounds and divide by the collection time in hours."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(18 ÷ 16) ÷ (45 ÷ 3600)"
+        },
+        {
+          "l": "Final answer",
+          "c": "90.0 lb/hr"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Convert the collected mass to pounds and divide by the collection time in hours. Substitute the stated values: (18 ÷ 16) ÷ (45 ÷ 3600) = 90.0 lb/hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the collected mass to pounds and divide by the collection time in hours"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(18 ÷ 16) ÷ (45 ÷ 3600)"
+        },
+        {
+          "l": "Final answer",
+          "c": "90.0 lb/hr"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 242,
+    "expected": {
+      "question": "An operator prepares 360 gal of polymer solution at 0.20% active polymer by weight. The finished solution weighs 8.34 lb/gal, and the commercial concentrate is 40% active by weight. How many pounds of concentrate are needed?",
+      "options": [
+        "0.15 lb",
+        "15.01 lb",
+        "6.00 lb",
+        "1.80 lb"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multiply the finished volume by its density and target active fraction, then divide by the concentrate's active fraction.. Substitute the stated values: 360 × 8.34 × 0.002 ÷ 0.40 = 15.01 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the finished volume by its density and target active fraction, then divide by the concentrate's active fraction."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "360 × 8.34 × 0.002 ÷ 0.40"
+        },
+        {
+          "l": "Final answer",
+          "c": "15.01 lb"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply the finished volume by its density and target active fraction, then divide by the concentrate's active fraction. Substitute the stated values: 360 × 8.34 × 0.002 ÷ 0.40 = 15.01 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the finished volume by its density and target active fraction, then divide by the concentrate's active fraction"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "360 × 8.34 × 0.002 ÷ 0.40"
+        },
+        {
+          "l": "Final answer",
+          "c": "15.01 lb"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 243,
+    "expected": {
+      "question": "A metering pump delivers 22 gal/hr of a liquid coagulant that weighs 11 lb/gal and is 30% active by weight. The plant treats 4.8 MGD. Using 24 hours per day and a conversion factor of 8.34, what active coagulant dose is being applied?",
+      "options": [
+        "145.1 mg/L",
+        "33.0 mg/L",
+        "43.5 mg/L",
+        "1.8 mg/L"
+      ],
+      "correctIndex": 2,
+      "explanation": "Convert hourly product volume to daily active mass, then divide by plant flow times the conversion factor.. Substitute the stated values: (22 × 11 × 0.30 × 24) ÷ (4.8 × 8.34) = 43.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert hourly product volume to daily active mass, then divide by plant flow times the conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(22 × 11 × 0.30 × 24) ÷ (4.8 × 8.34)"
+        },
+        {
+          "l": "Final answer",
+          "c": "43.5 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Convert hourly product volume to daily active mass, then divide by plant flow times the conversion factor. Substitute the stated values: (22 × 11 × 0.30 × 24) ÷ (4.8 × 8.34) = 43.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert hourly product volume to daily active mass, then divide by plant flow times the conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(22 × 11 × 0.30 × 24) ÷ (4.8 × 8.34)"
+        },
+        {
+          "l": "Final answer",
+          "c": "43.5 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 244,
+    "expected": {
+      "question": "In a jar test, an operator adds 3.2 mL of stock solution containing 5 mg of active coagulant per mL to a 2.0 L raw water sample. Use the original sample volume as the dose basis. What active coagulant dose does the jar receive?",
+      "options": [
+        "8.0 mg/L",
+        "1.6 mg/L",
+        "16.0 mg/L",
+        "32.0 mg/L"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiply the stock volume by its active concentration, then divide by the raw water sample volume.. Substitute the stated values: 3.2 × 5 ÷ 2.0 = 8.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the stock volume by its active concentration, then divide by the raw water sample volume."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "3.2 × 5 ÷ 2.0"
+        },
+        {
+          "l": "Final answer",
+          "c": "8.0 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply the stock volume by its active concentration, then divide by the raw water sample volume. Substitute the stated values: 3.2 × 5 ÷ 2.0 = 8.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the stock volume by its active concentration, then divide by the raw water sample volume"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "3.2 × 5 ÷ 2.0"
+        },
+        {
+          "l": "Final answer",
+          "c": "8.0 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 245,
+    "expected": {
+      "question": "A plant treating 1.75 MGD raises its dry soda ash dose from 16 mg/L to 22 mg/L. Using a conversion factor of 8.34, how many additional pounds of soda ash per day will the feeder deliver?",
+      "options": [
+        "321.1 lb/day",
+        "233.5 lb/day",
+        "87.6 lb/day",
+        "14.6 lb/day"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subtract the original dose from the new dose, then multiply the dose increase by flow and the conversion factor.. Substitute the stated values: (22-16) × 1.75 × 8.34 = 87.6 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the original dose from the new dose, then multiply the dose increase by flow and the conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(22-16) × 1.75 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "87.6 lb/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the original dose from the new dose, then multiply the dose increase by flow and the conversion factor. Substitute the stated values: (22-16) × 1.75 × 8.34 = 87.6 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the original dose from the new dose, then multiply the dose increase by flow and the conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(22-16) × 1.75 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "87.6 lb/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 246,
+    "expected": {
+      "question": "A chemical day tank contains 520 gal. The plant uses 35 gal/day at a steady rate and reorders when the tank reaches its 100 gal operating reserve. How many days remain before the reorder point?",
+      "options": [
+        "17.7 days",
+        "12.0 days",
+        "2.9 days",
+        "14.9 days"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract the operating reserve from the current volume and divide by daily use.. Substitute the stated values: (520-100) ÷ 35 = 12.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the operating reserve from the current volume and divide by daily use."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(520-100) ÷ 35"
+        },
+        {
+          "l": "Final answer",
+          "c": "12.0 days"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the operating reserve from the current volume and divide by daily use. Substitute the stated values: (520-100) ÷ 35 = 12.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the operating reserve from the current volume and divide by daily use"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(520-100) ÷ 35"
+        },
+        {
+          "l": "Final answer",
+          "c": "12.0 days"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 247,
+    "expected": {
+      "question": "Two treatment trains draw from a shared coagulant tank. Train 1 treats 2.1 MGD at 24 mg/L active dose, and Train 2 treats 1.4 MGD at 36 mg/L active dose. The product is 48% active by weight and weighs 11.1 lb/gal. Using a conversion factor of 8.34, what combined product volume is needed per day?",
+      "options": [
+        "157.8 gal/day",
+        "78.9 gal/day",
+        "164.4 gal/day",
+        "75.7 gal/day"
+      ],
+      "correctIndex": 0,
+      "explanation": "Add the flow times dose for each train, apply the conversion factor, and divide by the product's active fraction and density.. Substitute the stated values: ((2.1 × 24)+(1.4 × 36)) × 8.34 ÷ (0.48 × 11.1) = 157.8 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the flow times dose for each train, apply the conversion factor, and divide by the product's active fraction and density."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "((2.1 × 24)+(1.4 × 36)) × 8.34 ÷ (0.48 × 11.1)"
+        },
+        {
+          "l": "Final answer",
+          "c": "157.8 gal/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Add the flow times dose for each train, apply the conversion factor, and divide by the product's active fraction and density. Substitute the stated values: ((2.1 × 24)+(1.4 × 36)) × 8.34 ÷ (0.48 × 11.1) = 157.8 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the flow times dose for each train, apply the conversion factor, and divide by the product's active fraction and density"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "((2.1 × 24)+(1.4 × 36)) × 8.34 ÷ (0.48 × 11.1)"
+        },
+        {
+          "l": "Final answer",
+          "c": "157.8 gal/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 248,
+    "expected": {
+      "question": "For a CT check, a contact basin holds 120000 gal at a flow of 1400 gpm. Effective contact time is theoretical detention time multiplied by 0.65. The operating CT target is 84 mg-min/L, and chlorine demand to the residual sampling point is 1.2 mg/L. What applied chlorine dose will meet the target?",
+      "options": [
+        "1.84 mg/L",
+        "2.18 mg/L",
+        "1.51 mg/L",
+        "2.71 mg/L"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide basin volume by flow and multiply by the baffling factor, then divide target CT by the effective time and add chlorine demand.. Substitute the stated values: 84 ÷ (120000 ÷ 1400 × 0.65)+1.2 = 2.71 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide basin volume by flow and multiply by the baffling factor, then divide target CT by the effective time and add chlorine demand."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "84 ÷ (120000 ÷ 1400 × 0.65)+1.2"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.71 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide basin volume by flow and multiply by the baffling factor, then divide target CT by the effective time and add chlorine demand. Substitute the stated values: 84 ÷ (120000 ÷ 1400 × 0.65)+1.2 = 2.71 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide basin volume by flow and multiply by the baffling factor, then divide target CT by the effective time and add chlorine demand"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "84 ÷ (120000 ÷ 1400 × 0.65)+1.2"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.71 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 249,
+    "expected": {
+      "question": "An operator filters a raw water sample, evaporates 250 mL of the filtrate in a preweighed dish, and dries the residue to constant mass. The empty dish weighs 52.314 g, and the dish plus dried residue weighs 52.332 g. Using 1,000 mg per gram and 1,000 mL per liter, what is the total dissolved solids concentration?",
+      "options": [
+        "72 mg/L",
+        "18 mg/L",
+        "720 mg/L",
+        "7 mg/L"
+      ],
+      "correctIndex": 0,
+      "explanation": "Subtract the empty dish mass from the dish plus dried residue mass, convert the difference to milligrams, and divide by the filtrate volume in liters.. Substitute the stated values: (52.332-52.314) × 1000 ÷ (250 ÷ 1000) = 72 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the empty dish mass from the dish plus dried residue mass, convert the difference to milligrams, and divide by the filtrate volume in liters."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(52.332-52.314) × 1000 ÷ (250 ÷ 1000)"
+        },
+        {
+          "l": "Final answer",
+          "c": "72 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the empty dish mass from the dish plus dried residue mass, convert the difference to milligrams, and divide by the filtrate volume in liters. Substitute the stated values: (52.332-52.314) × 1000 ÷ (250 ÷ 1000) = 72 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the empty dish mass from the dish plus dried residue mass, convert the difference to milligrams, and divide by the filtrate volume in liters"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(52.332-52.314) × 1000 ÷ (250 ÷ 1000)"
+        },
+        {
+          "l": "Final answer",
+          "c": "72 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-treatment",
+    "questionNum": 250,
+    "expected": {
+      "question": "A 100.0 mL water sample requires 12.6 mL of titrant in a hardness test, and the reagent blank requires 0.4 mL. Each milliliter of titrant is equivalent to 1.00 mg of calcium carbonate. Using 1,000 mL per liter, what is the blank-corrected total hardness?",
+      "options": [
+        "12 mg/L as CaCO3",
+        "130 mg/L as CaCO3",
+        "122 mg/L as CaCO3",
+        "126 mg/L as CaCO3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subtract the blank titrant volume from the sample titrant volume, multiply by the calcium carbonate equivalence, and divide by the sample volume in liters.. Substitute the stated values: (12.6-0.4) × 1.00 ÷ (100.0 ÷ 1000) = 122 mg/L as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the blank titrant volume from the sample titrant volume, multiply by the calcium carbonate equivalence, and divide by the sample volume in liters."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(12.6-0.4) × 1.00 ÷ (100.0 ÷ 1000)"
+        },
+        {
+          "l": "Final answer",
+          "c": "122 mg/L as CaCO3"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the blank titrant volume from the sample titrant volume, multiply by the calcium carbonate equivalence, and divide by the sample volume in liters. Substitute the stated values: (12.6-0.4) × 1.00 ÷ (100.0 ÷ 1000) = 122 mg/L as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the blank titrant volume from the sample titrant volume, multiply by the calcium carbonate equivalence, and divide by the sample volume in liters"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(12.6-0.4) × 1.00 ÷ (100.0 ÷ 1000)"
+        },
+        {
+          "l": "Final answer",
+          "c": "122 mg/L as CaCO3"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 13,
+    "expected": {
+      "question": "A training catalog treats backflow and cross-connection control as a fifth core WPI/ABC operator certification program. Which revision best fits the framework?",
+      "options": [
+        "List it as a topic within Wastewater Collection",
+        "List it as a topic within Water Distribution",
+        "List it as a grade within Water Treatment",
+        "List it as a grade within Wastewater Treatment"
+      ],
+      "correctIndex": 1,
+      "explanation": "Backflow and cross-connection control are distribution topics, not a separate core program in the WPI/ABC framework.",
+      "steps": null
+    },
+    "set": {
+      "question": "A study plan covers four operator streams. In which stream should a learner look for material on preventing backflow at customer service connections?",
+      "explanation": "Cross-connection control protects a distribution system against backflow. A separate specialty certification may also be available in the learner’s jurisdiction."
+    },
+    "reason": "Limit the comparison to operator study streams while allowing separate specialty certification."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 183,
+    "expected": {
+      "question": "In a corrosion investigation, an unfiltered portion of a well-mixed tap sample is analyzed for total lead, and a filtered portion is analyzed for dissolved lead. The total lead concentration is much higher than the dissolved lead concentration. Which conclusion is supported by this comparison?",
+      "options": [
+        "The dissolved lead result shows that corrosion control was ineffective.",
+        "Most of the lead was in the fraction that passed through the filter.",
+        "The lead associated with particles came from the service line.",
+        "Most of the lead was associated with particles retained by the filter."
+      ],
+      "correctIndex": 3,
+      "explanation": "The dissolved result measures lead that passed through the filter, so the much higher total result indicates that most of the lead was associated with retained particles. The comparison does not identify the lead source or establish whether corrosion control was effective.",
+      "steps": null
+    },
+    "set": {
+      "question": "In a corrosion investigation, an unfiltered portion of a well-mixed tap sample is analyzed for total lead, and a filtered portion is analyzed for dissolved lead. The total lead concentration is three times the dissolved lead concentration. Which conclusion is supported by this comparison?",
+      "explanation": "One third of the total lead passed through the filter. The remaining two thirds were associated with retained particles. The comparison does not identify the lead source or establish whether corrosion control was effective."
+    },
+    "reason": "Specify a measurable total-to-dissolved ratio and remove unsupported source inferences."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 208,
+    "expected": {
+      "question": "A flowmeter reads 450 gallons per minute through a main with a 10-inch inside diameter. What is the average water velocity? Use 0.785 times diameter squared for circular area, 12 inches per foot, 7.48 gallons per cubic foot, and 60 seconds per minute.",
+      "options": [
+        "1.84 ft/s",
+        "1.00 ft/s",
+        "13.76 ft/s",
+        "0.46 ft/s"
+      ],
+      "correctIndex": 0,
+      "explanation": "Convert the flow to cubic feet per second and divide by the pipe cross-sectional area in square feet. Substitute the stated values: (450 ÷ 7.48 ÷ 60) ÷ (0.785 × (10 ÷ 12) × (10 ÷ 12)) = 1.84 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the flow to cubic feet per second and divide by the pipe cross-sectional area in square feet"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(450 ÷ 7.48 ÷ 60) ÷ (0.785 × (10 ÷ 12) × (10 ÷ 12))"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.84 ft/s"
+        }
+      ]
+    },
+    "set": {
+      "question": "Water in a full main with an 8-inch inside diameter has an average velocity of 3 ft/s. What is the flow to the nearest gallon per minute? Use 0.785 times diameter squared for circular area, 12 inches per foot, 7.48 gallons per cubic foot and 60 seconds per minute.",
+      "options": [
+        "470 gpm",
+        "8 gpm",
+        "1,879 gpm",
+        "705 gpm"
+      ],
+      "explanation": "Convert the diameter to feet, multiply cross-sectional area by velocity and convert cubic feet per second to gallons per minute. Substitute the stated values: 0.785 × (8 ÷ 12) × (8 ÷ 12) × 3 × 7.48 × 60 = 470 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the diameter to feet, multiply cross-sectional area by velocity and convert cubic feet per second to gallons per minute"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "0.785 × (8 ÷ 12) × (8 ÷ 12) × 3 × 7.48 × 60"
+        },
+        {
+          "l": "Final answer",
+          "c": "470 gpm"
+        }
+      ]
+    },
+    "reason": "Replace the repeated velocity problem with a reverse flow calculation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 219,
+    "expected": {
+      "question": "A vertical cylindrical tank has an inside diameter of 60 ft, a wall height of 25 ft, and a water depth of 22 ft. How many gallons are in the tank? Use 0.785 times diameter squared for the floor area and 7.48 gal per cu ft.",
+      "options": [
+        "62,172 gal",
+        "528,462 gal",
+        "116,262 gal",
+        "465,047 gal"
+      ],
+      "correctIndex": 3,
+      "explanation": "Multiply the circular floor area by the water depth and convert cubic feet to gallons.. Substitute the stated values: 0.785 × 60 × 60 × 22 × 7.48 = 465,047 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the circular floor area by the water depth and convert cubic feet to gallons."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "0.785 × 60 × 60 × 22 × 7.48"
+        },
+        {
+          "l": "Final answer",
+          "c": "465,047 gal"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply the circular floor area by the water depth and convert cubic feet to gallons. Substitute the stated values: 0.785 × 60 × 60 × 22 × 7.48 = 465,047 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the circular floor area by the water depth and convert cubic feet to gallons"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "0.785 × 60 × 60 × 22 × 7.48"
+        },
+        {
+          "l": "Final answer",
+          "c": "465,047 gal"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 220,
+    "expected": {
+      "question": "A rectangular clearwell is 80 ft long and 50 ft wide inside. Its operating water depth ranges from 6 ft to 18 ft. How many gallons are available between those levels? Use 7.48 gal per cu ft.",
+      "options": [
+        "179,520 gal",
+        "48,000 gal",
+        "359,040 gal",
+        "538,560 gal"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiply the floor area by the difference between the operating depths and convert cubic feet to gallons.. Substitute the stated values: 80 × 50 × (18-6) × 7.48 = 359,040 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the floor area by the difference between the operating depths and convert cubic feet to gallons."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "80 × 50 × (18-6) × 7.48"
+        },
+        {
+          "l": "Final answer",
+          "c": "359,040 gal"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply the floor area by the difference between the operating depths and convert cubic feet to gallons. Substitute the stated values: 80 × 50 × (18-6) × 7.48 = 359,040 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply the floor area by the difference between the operating depths and convert cubic feet to gallons"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "80 × 50 × (18-6) × 7.48"
+        },
+        {
+          "l": "Final answer",
+          "c": "359,040 gal"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 221,
+    "expected": {
+      "question": "A storage tank holds 1,500 gal per inch of water depth over its operating range. With no inflow, the depth drops from 16.2 ft to 14.4 ft in 45 minutes. What is the average outflow? Use 12 inches per foot.",
+      "options": [
+        "8,640 gpm",
+        "720 gpm",
+        "60 gpm",
+        "540 gpm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Convert the depth drop to inches, multiply by gallons per inch, and divide by the elapsed minutes.. Substitute the stated values: (16.2-14.4) × 12 × 1500 ÷ 45 = 720 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the depth drop to inches, multiply by gallons per inch, and divide by the elapsed minutes."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(16.2-14.4) × 12 × 1500 ÷ 45"
+        },
+        {
+          "l": "Final answer",
+          "c": "720 gpm"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Convert the depth drop to inches, multiply by gallons per inch, and divide by the elapsed minutes. Substitute the stated values: (16.2-14.4) × 12 × 1500 ÷ 45 = 720 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Convert the depth drop to inches, multiply by gallons per inch, and divide by the elapsed minutes"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(16.2-14.4) × 12 × 1500 ÷ 45"
+        },
+        {
+          "l": "Final answer",
+          "c": "720 gpm"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 222,
+    "expected": {
+      "question": "An operator needs to add 144,000 gal to a tank while it continues supplying the system. Inflow is 850 gpm and outflow is 450 gpm, both constant. How many hours will it take to add that volume? Use 60 minutes per hour.",
+      "options": [
+        "2.82 hr",
+        "1.85 hr",
+        "6.00 hr",
+        "5.33 hr"
+      ],
+      "correctIndex": 2,
+      "explanation": "Divide the required volume by inflow minus outflow, then convert minutes to hours.. Substitute the stated values: 144000 ÷ (850-450) ÷ 60 = 6.00 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the required volume by inflow minus outflow, then convert minutes to hours."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "144000 ÷ (850-450) ÷ 60"
+        },
+        {
+          "l": "Final answer",
+          "c": "6.00 hr"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide the required volume by inflow minus outflow, then convert minutes to hours. Substitute the stated values: 144000 ÷ (850-450) ÷ 60 = 6.00 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the required volume by inflow minus outflow, then convert minutes to hours"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "144000 ÷ (850-450) ÷ 60"
+        },
+        {
+          "l": "Final answer",
+          "c": "6.00 hr"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 223,
+    "expected": {
+      "question": "A reservoir has an 840,000-gal capacity but contains 630,000 gal at its normal operating level. It passes 420,000 gal per day at steady flow. What is the nominal detention time at the normal operating level?",
+      "options": [
+        "1.50 days",
+        "2.00 days",
+        "36.00 days",
+        "0.67 days"
+      ],
+      "correctIndex": 0,
+      "explanation": "Divide the water volume at the normal operating level by the daily flow.. Substitute the stated values: 630000 ÷ 420000 = 1.50 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the water volume at the normal operating level by the daily flow."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "630000 ÷ 420000"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.50 days"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide the water volume at the normal operating level by the daily flow. Substitute the stated values: 630000 ÷ 420000 = 1.50 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the water volume at the normal operating level by the daily flow"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "630000 ÷ 420000"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.50 days"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 224,
+    "expected": {
+      "question": "A tank contains 520,000 gal at its normal operating level. If 195,000 gal is withdrawn and replaced in one day, what percentage of the normal stored volume does that daily exchange represent?",
+      "options": [
+        "62.5 %",
+        "266.7 %",
+        "27.3 %",
+        "37.5 %"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide the daily exchanged volume by the normal stored volume and multiply by one hundred.. Substitute the stated values: 195000 ÷ 520000 × 100 = 37.5 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the daily exchanged volume by the normal stored volume and multiply by one hundred."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "195000 ÷ 520000 × 100"
+        },
+        {
+          "l": "Final answer",
+          "c": "37.5 %"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide the daily exchanged volume by the normal stored volume and multiply by one hundred. Substitute the stated values: 195000 ÷ 520000 × 100 = 37.5 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the daily exchanged volume by the normal stored volume and multiply by one hundred"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "195000 ÷ 520000 × 100"
+        },
+        {
+          "l": "Final answer",
+          "c": "37.5 %"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 225,
+    "expected": {
+      "question": "A tank's current water surface elevation is 812.4 ft, and its full water surface elevation is 825.8 ft. A connected gauge is at elevation 706.2 ft. Under static conditions, what pressure should the gauge read at the current level? Use 2.31 ft of water head per psi.",
+      "options": [
+        "46.0 psi",
+        "106.2 psi",
+        "51.8 psi",
+        "245.3 psi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Subtract the gauge elevation from the current water surface elevation and divide by feet of head per psi.. Substitute the stated values: (812.4-706.2) ÷ 2.31 = 46.0 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the gauge elevation from the current water surface elevation and divide by feet of head per psi."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(812.4-706.2) ÷ 2.31"
+        },
+        {
+          "l": "Final answer",
+          "c": "46.0 psi"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the gauge elevation from the current water surface elevation and divide by feet of head per psi. Substitute the stated values: (812.4-706.2) ÷ 2.31 = 46.0 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the gauge elevation from the current water surface elevation and divide by feet of head per psi"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(812.4-706.2) ÷ 2.31"
+        },
+        {
+          "l": "Final answer",
+          "c": "46.0 psi"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 226,
+    "expected": {
+      "question": "A tank contains 380,000 gal, including a 140,000-gal reserve that must remain in storage. If outflow is 1,200 gpm and inflow is 400 gpm, how many hours can these rates continue before the tank reaches the reserve? Use 60 minutes per hour.",
+      "options": [
+        "7.9 hr",
+        "5.0 hr",
+        "3.3 hr",
+        "2.5 hr"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract the reserve from the current volume, divide by net outflow, and convert minutes to hours.. Substitute the stated values: (380000-140000) ÷ (1200-400) ÷ 60 = 5.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the reserve from the current volume, divide by net outflow, and convert minutes to hours."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(380000-140000) ÷ (1200-400) ÷ 60"
+        },
+        {
+          "l": "Final answer",
+          "c": "5.0 hr"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the reserve from the current volume, divide by net outflow, and convert minutes to hours. Substitute the stated values: (380000-140000) ÷ (1200-400) ÷ 60 = 5.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the reserve from the current volume, divide by net outflow, and convert minutes to hours"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(380000-140000) ÷ (1200-400) ÷ 60"
+        },
+        {
+          "l": "Final answer",
+          "c": "5.0 hr"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 227,
+    "expected": {
+      "question": "A tank has a 40-ft inside diameter from its floor to a depth of 10 ft and a 60-ft inside diameter above that point. How many gallons are released as the depth drops from 15 ft to 7 ft? Use 0.785 times diameter squared for area and 7.48 gal per cu ft.",
+      "options": [
+        "75,159 gal",
+        "169,108 gal",
+        "133,877 gal",
+        "105,692 gal"
+      ],
+      "correctIndex": 2,
+      "explanation": "Calculate the volume lost in each diameter section, add the two volumes, and convert cubic feet to gallons.. Substitute the stated values: (0.785 × 60 × 60 × (15-10)+0.785 × 40 × 40 × (10-7)) × 7.48 = 133,877 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Calculate the volume lost in each diameter section, add the two volumes, and convert cubic feet to gallons."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(0.785 × 60 × 60 × (15-10)+0.785 × 40 × 40 × (10-7)) × 7.48"
+        },
+        {
+          "l": "Final answer",
+          "c": "133,877 gal"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Calculate the volume lost in each diameter section, add the two volumes, and convert cubic feet to gallons. Substitute the stated values: (0.785 × 60 × 60 × (15-10)+0.785 × 40 × 40 × (10-7)) × 7.48 = 133,877 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Calculate the volume lost in each diameter section, add the two volumes, and convert cubic feet to gallons"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(0.785 × 60 × 60 × (15-10)+0.785 × 40 × 40 × (10-7)) × 7.48"
+        },
+        {
+          "l": "Final answer",
+          "c": "133,877 gal"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 228,
+    "expected": {
+      "question": "A tank starts full and receives 600 gpm throughout three consecutive periods. System demand is 900 gpm for 2 hr, 300 gpm for 1 hr, then 800 gpm for 3 hr. How many gallons below its starting volume is the tank at the end? Use 60 minutes per hour.",
+      "options": [
+        "18,000 gal",
+        "36,000 gal",
+        "72,000 gal",
+        "54,000 gal"
+      ],
+      "correctIndex": 3,
+      "explanation": "Add the two net withdrawals and subtract the volume regained during the middle period.. Substitute the stated values: (900-600) × 2 × 60-(600-300) × 1 × 60+(800-600) × 3 × 60 = 54,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the two net withdrawals and subtract the volume regained during the middle period."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(900-600) × 2 × 60-(600-300) × 1 × 60+(800-600) × 3 × 60"
+        },
+        {
+          "l": "Final answer",
+          "c": "54,000 gal"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Add the two net withdrawals and subtract the volume regained during the middle period. Substitute the stated values: (900-600) × 2 × 60-(600-300) × 1 × 60+(800-600) × 3 × 60 = 54,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the two net withdrawals and subtract the volume regained during the middle period"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(900-600) × 2 × 60-(600-300) × 1 × 60+(800-600) × 3 × 60"
+        },
+        {
+          "l": "Final answer",
+          "c": "54,000 gal"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 243,
+    "expected": {
+      "question": "In a distribution-system bench test, the operator applies a chlorine dose of 2.80 mg/L to a water sample. After the specified contact period, the chlorine residual is 0.65 mg/L. What chlorine demand was exerted during that period?",
+      "options": [
+        "2.15 mg/L",
+        "2.80 mg/L",
+        "3.45 mg/L",
+        "0.65 mg/L"
+      ],
+      "correctIndex": 0,
+      "explanation": "Subtract the measured chlorine residual from the applied chlorine dose.. Substitute the stated values: 2.80-0.65 = 2.15 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the measured chlorine residual from the applied chlorine dose."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.80-0.65"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.15 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the measured chlorine residual from the applied chlorine dose. Substitute the stated values: 2.80-0.65 = 2.15 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the measured chlorine residual from the applied chlorine dose"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.80-0.65"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.15 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 244,
+    "expected": {
+      "question": "A booster station treats 1.60 MGD at an applied chlorine dose of 2.50 mg/L. Using 8.34 as the conversion factor for MGD and mg/L, how many pounds of available chlorine does the station apply per day?",
+      "options": [
+        "3.34 lb/day",
+        "33.36 lb/day",
+        "20.85 lb/day",
+        "13.34 lb/day"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multiply flow in MGD by the applied chlorine dose and by the conversion factor.. Substitute the stated values: 1.60 × 2.50 × 8.34 = 33.36 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply flow in MGD by the applied chlorine dose and by the conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "1.60 × 2.50 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "33.36 lb/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply flow in MGD by the applied chlorine dose and by the conversion factor. Substitute the stated values: 1.60 × 2.50 × 8.34 = 33.36 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply flow in MGD by the applied chlorine dose and by the conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "1.60 × 2.50 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "33.36 lb/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 245,
+    "expected": {
+      "question": "A chlorine contact tank contains 180,000 gal at an operating flow of 750 gpm. Its baffling factor is 0.65. If effective contact time is nominal detention time multiplied by the baffling factor, what is the effective contact time?",
+      "options": [
+        "369 min",
+        "84 min",
+        "240 min",
+        "156 min"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide the operating volume by the flow, then multiply by the baffling factor.. Substitute the stated values: 180000 ÷ 750 × 0.65 = 156 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the operating volume by the flow, then multiply by the baffling factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "180000 ÷ 750 × 0.65"
+        },
+        {
+          "l": "Final answer",
+          "c": "156 min"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide the operating volume by the flow, then multiply by the baffling factor. Substitute the stated values: 180000 ÷ 750 × 0.65 = 156 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the operating volume by the flow, then multiply by the baffling factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "180000 ÷ 750 × 0.65"
+        },
+        {
+          "l": "Final answer",
+          "c": "156 min"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 246,
+    "expected": {
+      "question": "For a main disinfection planning estimate, a 2,400-ft main with a 1.00-ft inside diameter is full of water. How many pounds of available chlorine correspond to a 25.0 mg/L dose? Ignore demand. Use 0.785 for the circular area factor, 7.48 gal per cu ft, and 8.34 lb per million gal per mg/L.",
+      "options": [
+        "2.94 lb",
+        "0.73 lb",
+        "0.39 lb",
+        "11.75 lb"
+      ],
+      "correctIndex": 0,
+      "explanation": "Find the pipe volume from its cross-sectional area and length, convert to million gallons, then multiply by the dose and the chlorine mass conversion factor.. Substitute the stated values: 0.785 × 1.00 × 1.00 × 2400 × 7.48 ÷ 1000000 × 25.0 × 8.34 = 2.94 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Find the pipe volume from its cross-sectional area and length, convert to million gallons, then multiply by the dose and the chlorine mass conversion factor."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "0.785 × 1.00 × 1.00 × 2400 × 7.48 ÷ 1000000 × 25.0 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.94 lb"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Find the pipe volume from its cross-sectional area and length, convert to million gallons, then multiply by the dose and the chlorine mass conversion factor. Substitute the stated values: 0.785 × 1.00 × 1.00 × 2400 × 7.48 ÷ 1000000 × 25.0 × 8.34 = 2.94 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Find the pipe volume from its cross-sectional area and length, convert to million gallons, then multiply by the dose and the chlorine mass conversion factor"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "0.785 × 1.00 × 1.00 × 2400 × 7.48 ÷ 1000000 × 25.0 × 8.34"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.94 lb"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 247,
+    "expected": {
+      "question": "At a junction, one main delivers 240 gpm with a free chlorine residual of 0.40 mg/L, and another delivers 360 gpm with a residual of 1.40 mg/L. Assuming full mixing and negligible chlorine loss at the junction, what is the blended residual?",
+      "options": [
+        "0.90 mg/L",
+        "0.80 mg/L",
+        "1.00 mg/L",
+        "1.80 mg/L"
+      ],
+      "correctIndex": 2,
+      "explanation": "Add the products of flow and residual for the two streams, then divide by the total flow.. Substitute the stated values: (240 × 0.40+360 × 1.40) ÷ (240+360) = 1.00 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the products of flow and residual for the two streams, then divide by the total flow."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(240 × 0.40+360 × 1.40) ÷ (240+360)"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.00 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Add the products of flow and residual for the two streams, then divide by the total flow. Substitute the stated values: (240 × 0.40+360 × 1.40) ÷ (240+360) = 1.00 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Add the products of flow and residual for the two streams, then divide by the total flow"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(240 × 0.40+360 × 1.40) ÷ (240+360)"
+        },
+        {
+          "l": "Final answer",
+          "c": "1.00 mg/L"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 248,
+    "expected": {
+      "question": "An operator measures a free chlorine residual of 1.25 mg/L at the entrance to a pressure zone and 0.85 mg/L at a downstream sampling point. What is the percent decrease relative to the entrance reading?",
+      "options": [
+        "40.0 percent",
+        "32.0 percent",
+        "47.1 percent",
+        "68.0 percent"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract the downstream residual from the entrance residual, divide by the entrance residual, and multiply by one hundred.. Substitute the stated values: (1.25-0.85) ÷ 1.25 × 100 = 32.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the downstream residual from the entrance residual, divide by the entrance residual, and multiply by one hundred."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(1.25-0.85) ÷ 1.25 × 100"
+        },
+        {
+          "l": "Final answer",
+          "c": "32.0 percent"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Subtract the downstream residual from the entrance residual, divide by the entrance residual, and multiply by one hundred. Substitute the stated values: (1.25-0.85) ÷ 1.25 × 100 = 32.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the downstream residual from the entrance residual, divide by the entrance residual, and multiply by one hundred"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(1.25-0.85) ÷ 1.25 × 100"
+        },
+        {
+          "l": "Final answer",
+          "c": "32.0 percent"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 249,
+    "expected": {
+      "question": "A storage tank holds a steady operating volume of 315,000 gal. An average of 105,000 gal leaves each day and is replaced by the same volume of incoming water. Based on average outflow, what is the nominal time to exchange one operating volume?",
+      "options": [
+        "72.0 days",
+        "1.5 days",
+        "3.0 days",
+        "0.3 days"
+      ],
+      "correctIndex": 2,
+      "explanation": "Divide the operating volume by the average daily outflow.. Substitute the stated values: 315000 ÷ 105000 = 3.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the operating volume by the average daily outflow."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "315000 ÷ 105000"
+        },
+        {
+          "l": "Final answer",
+          "c": "3.0 days"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Divide the operating volume by the average daily outflow. Substitute the stated values: 315000 ÷ 105000 = 3.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Divide the operating volume by the average daily outflow"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "315000 ÷ 105000"
+        },
+        {
+          "l": "Final answer",
+          "c": "3.0 days"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  },
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 250,
+    "expected": {
+      "question": "A booster station applies 1.80 mg/L of available chlorine to 0.72 MGD. Its hypochlorite solution weighs 10.2 lb/gal and contains 12.5% available chlorine by weight. Using 8.34 to convert the flow and dose to lb/day of available chlorine, how many gallons of solution are needed per day?",
+      "options": [
+        "8.48 gal/day",
+        "86.47 gal/day",
+        "1.06 gal/day",
+        "8.65 gal/day"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiply flow by dose and the mass conversion factor, then divide by the product of solution density and the available chlorine mass fraction.. Substitute the stated values: 0.72 × 1.80 × 8.34 ÷ (10.2 × 0.125) = 8.48 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply flow by dose and the mass conversion factor, then divide by the product of solution density and the available chlorine mass fraction."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "0.72 × 1.80 × 8.34 ÷ (10.2 × 0.125)"
+        },
+        {
+          "l": "Final answer",
+          "c": "8.48 gal/day"
+        }
+      ]
+    },
+    "set": {
+      "explanation": "Multiply flow by dose and the mass conversion factor, then divide by the product of solution density and the available chlorine mass fraction. Substitute the stated values: 0.72 × 1.80 × 8.34 ÷ (10.2 × 0.125) = 8.48 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Multiply flow by dose and the mass conversion factor, then divide by the product of solution density and the available chlorine mass fraction"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "0.72 × 1.80 × 8.34 ÷ (10.2 × 0.125)"
+        },
+        {
+          "l": "Final answer",
+          "c": "8.48 gal/day"
+        }
+      ]
+    },
+    "reason": "Remove duplicated punctuation from the worked calculation and explanation."
+  }
+]
