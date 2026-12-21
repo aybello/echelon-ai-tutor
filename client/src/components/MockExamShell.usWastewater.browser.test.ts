@@ -76,7 +76,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-type Start = { courseKey: string; studyState?: string };
+type Start = { courseKey: string; studyState?: string; municipalGrade?: string };
 type Submit = { bankKey: string; sessionToken: string; answers: { questionNum: number; selectedIndex: number | null }[] };
 const trials = [1, 7, 17, 29, 38, 55, 70, 82, 99, 110];
 const origin = "https://mock.echelon.test";
@@ -106,6 +106,7 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
       const token = "ticket-" + id;
       sessions.set(token, spec);
       return { sessionId: "mock-" + id, token, examType: input.courseKey, preview: false,
+        municipalGrade: input.municipalGrade,
         duration, deadline: now + duration * 1000,
         questions: Array.from({ length: spec.count }, (_, i) => ({
           id: 7001 + i, module: "Operations", question: "Practice item " + (i + 1),
@@ -154,6 +155,57 @@ async function start(page: Page, { count, hours, percent, scored }: Format) {
 }
 
 const wpi = (grade: number, course: string) => "wpi-class" + grade + "-" + course;
+it.each([
+  ["FL", "fl-wastewater-treatment", "D", 2, "Florida"],
+  ["IN", "in-wastewater-treatment", "I-SP", 3, "Indiana"],
+] as const)("keeps %s municipal drafts and deadlines separate on both grade forms", async (state, key, grade, hours, name) => {
+  await fixture(input => input.municipalGrade === grade ? format(50, hours) : format(100), async (page, starts) => {
+    const now = Date.now();
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto(url(key, state));
+    const picker = page.getByLabel(name + " practice exam");
+    await picker.selectOption(grade);
+    await page.getByText("70% (35/50)", { exact: true }).waitFor();
+    expect(new URL(page.url()).searchParams.get("grade")).toBe(grade);
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const space = await picker.evaluate(select => select.getBoundingClientRect().top - select.previousElementSibling!.getBoundingClientRect().bottom);
+      expect(space).toBeGreaterThanOrEqual(8);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await start(page, format(50, hours));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(now + 60_000));
+    await page.getByRole("link", { name: /Switch to Classes/ }).click();
+    await start(page, format(100));
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    await page.clock.setFixedTime(new Date(now + 120_000));
+    await page.getByRole("link", { name: "Switch to Class " + grade, exact: true }).click();
+    for (const [path, answer, time] of [
+      [url(key, state) + "&grade=" + grade, /Alpha/, (hours - 1) + ":58:00"],
+      [url(key, state), /Bravo/, "2:59:00"],
+    ] as const) {
+      await page.goto(path);
+      await page.getByText("Practice item 1", { exact: true }).waitFor();
+      expect(await page.getByRole("button", { name: answer }).getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".mes-active-header-right").innerText()).toContain(time);
+    }
+    expect(starts).toEqual([{ courseKey: key, municipalGrade: grade }, { courseKey: key }]);
+  });
+}, 25000);
+
+it("never starts an ambiguous or foreign municipal grade", async () => {
+  await fixture(() => format(100), async (page, starts) => {
+    for (const search of ["grade=D&grade=D", "state=IN&grade=D", "grade=I-SP", "grade=A-SO"]) {
+      await page.goto(url("fl-wastewater-treatment") + "?" + search);
+      await page.getByRole("link", { name: "Choose a grade" }).waitFor();
+      expect(await page.locator(".mes-start-button").count()).toBe(0);
+    }
+    expect(starts).toHaveLength(0);
+  });
+}, 15000);
+
 const formats: [state: string | undefined, key: string, count: number, forwarded?: string, hours?: number, percent?: number][] = [
   ...[1, 2, 3, 4].flatMap<[string, string, number, string | undefined]>(level => [
     ["AZ", level === 1 ? "us-class1-water" : wpi(level, "water"), 110, "AZ"],
@@ -356,11 +408,22 @@ it.each([
   ["WI", "wi-water-distribution", 29, "NOT YET", format(40, 3, 75)],
   ["WI", "wi-water-distribution", 30, "PASSED", format(40, 3, 75)],
 ] as const)("reviews %s / %s with %i correct at the local pass threshold", async (state, key, score, verdict, spec) => {
+  await reviewThreshold(state, key, score, verdict, spec);
+}, 25000);
+
+it.each([
+  ["FL", "fl-wastewater-treatment", 35, "PASSED", format(50, 2), "D"],
+  ["IN", "in-wastewater-treatment", 34, "NOT YET", format(50), "I-SP"],
+] as const)("reviews the %s municipal grade with a 50-question denominator", async (state, key, score, verdict, spec, grade) => {
+  await reviewThreshold(state, key, score, verdict, spec, grade);
+}, 25000);
+
+async function reviewThreshold(state: string | undefined, key: string, score: number, verdict: string, spec: Format, grade?: string) {
   const { count, scored, percent } = spec;
   const unscored = count > scored ? trials : [];
   await fixture(() => spec, async (page, _, submits) => {
     if (state === "MO") await page.clock.setFixedTime(new Date(missouriSwitch));
-    await page.goto(url(key, state));
+    await page.goto(url(key, state) + (grade ? "&grade=" + grade : ""));
     await start(page, spec);
     // Mix one correct, one wrong and eight skipped unscored answers among
     // scored answers just at/below the threshold. IDs are not display numbers.
@@ -409,7 +472,7 @@ it.each([
     expect(await notes.evaluateAll(nodes => nodes.map(n =>
       Number(n.parentElement!.innerText.match(/Q(\d+)\. Practice item/)?.[1])))).toEqual(unscored);
   });
-}, 25000);
+}
 
 it.each([
   ["OR", "wpi-class2-wastewater", 100],

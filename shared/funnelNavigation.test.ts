@@ -15,6 +15,14 @@ const live = new Set(ALL_PRODUCTS.map(product => product.key));
 const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !quebecBank(product.key));
 
 describe("canonical individual funnel context", () => {
+  it.each([["FL", "D"], ["IN", "I-SP"]])("returns to the selected %s municipal mock after sign-in", (state, grade) => {
+    const root = "/us/mock/" + state.toLowerCase() + "-wastewater-treatment";
+    const path = root + "?country=US&state=" + state + "&grade=" + grade;
+    expect(signInHref(path + "&token=secret")).toBe("/account?next=" + encodeURIComponent(path));
+    for (const query of ["grade=5A", "state=MA&grade=" + grade, "grade=" + grade + "&grade=" + grade, "province=NS&grade=" + grade]) {
+      expect(safeCurrentDestination(root + "?" + query)).not.toContain("grade=");
+    }
+  });
   it("keeps state bank study tabs in their own state and drops conflicting selections", () => {
     const path = "/us/formula/tx-wastewater-d";
     expect(courseProvinceHref(path, "tx-wastewater-d", null, "country=US&state=TX")).toBe(path + "?country=US&state=TX");

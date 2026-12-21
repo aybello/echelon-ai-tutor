@@ -57,3 +57,23 @@ Append `?country=US&state=AZ` to every path below. The eight drinking water sele
 2. Compare the shared Class IV mocks in Arizona and South Carolina. Confirm 180 minutes for Arizona and 240 for South Carolina’s three state Class A selections. Check that switching states keeps each attempt separate.
 3. On each 110-question form, confirm the ten unscored questions are mixed in, identified only in review and excluded from the denominator. A score of 70/100 meets the target even if all ten unscored answers are wrong.
 4. For Wisconsin waterworks, verify 59/80 and 29/40 fall short while 60/80 and 30/40 meet the target. Previously issued 100-question waterworks attempts retain 70%. Verify a resumed attempt keeps its original deadline and scoring even after the URL changes.
+
+## Municipal wastewater treatment forms
+
+Select a class in Mock Exam, or open the short form directly. The same links without the grade select the existing 100-question, three-hour practice exam. All questions on these four forms count toward the score.
+
+| State | Full-length classes | Short form | Questions | Time | Practice target |
+| --- | --- | --- | ---: | ---: | ---: |
+| Florida | A, B and C | [D](/us/mock/fl-wastewater-treatment?country=US&state=FL&grade=D) | 50 | 2 hours | 35/50 |
+| Indiana | I through IV | [I-SP](/us/mock/in-wastewater-treatment?country=US&state=IN&grade=I-SP) | 50 | 3 hours | 35/50 |
+
+- The [Florida DEP outline](https://floridadep.gov/sites/default/files/operator-exam-content-area_1.pdf) gives the lengths, times and subject areas. The 70% target and topic counts are practice settings. Package plant skills are covered through aeration, clarification, controls and disinfection.
+- [Indiana IDEM](https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/wastewater-certification-information) specifies the lengths, time and 70% threshold. The [I-SP study guide](https://www.in.gov/dA/3b4ed79861/wastewater_cert_study_guide_isp.pdf?language_id=1) informs the stabilization pond mix. The industrial A-SO credential is outside this municipal course.
+- Before release, check the approved bank against the versioned question selections in `server/municipalGradePool.ts`. A full match gives 65 Florida and 63 Indiana candidates. Confirm that both short forms can draw from every topic in the deployment database. A shortage blocks the form. Review changed questions before updating their fingerprints.
+
+## Before adding another jurisdiction
+
+1. List each credential, grade, stream and effective date from the issuing authority. Map each one to its actual course link and question bank. Record unsupported grades and future transitions explicitly.
+2. Record total questions, unscored questions, time, exact passing rule and any subject quotas with a source. Identify practice assumptions in the same entry. A shared course can require several different formats.
+3. Test the expected numbers independently of the implementation. Exercise the last failing score, first passing score, insufficient inventory and wrong-grade requests. Check that the server binds the form and deadline to the attempt.
+4. Test the learner path through sign-in, mobile selection, resume, grade changes and review. Preserve old attempts and verify what learners see when there is no grade in the link. Confirm the deployed bank and routes again before announcing availability.

@@ -11,6 +11,8 @@ import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
 import { regionalWaterPool, compactWaterPool } from "./regionalWaterMock";
 import { missouriWaterTargets } from "../shared/missouriWaterMock";
+import { municipalGrades } from "../shared/municipalMock";
+import { selectMunicipalGradeQuestions } from "./municipalGradePool";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
@@ -447,9 +449,13 @@ export const appRouter = router({
     }),
 
     startMock: publicProcedure
-      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", "SD", "MO", ...REGIONAL_WASTEWATER_STATES]).optional() }))
+      .input(z.object({
+        courseKey: z.string().min(1).max(64), accessToken: z.string().optional(),
+        studyState: z.enum(["AZ", "AK", "SD", "MO", ...REGIONAL_WASTEWATER_STATES]).optional(),
+        municipalGrade: z.enum(municipalGrades).optional(),
+      }))
       .mutation(async ({ input, ctx }) => {
-        const spec = mockSpecification(input.courseKey, input.studyState);
+        const spec = mockSpecification(input.courseKey, input.studyState, undefined, input.municipalGrade);
         if (input.studyState === "MO" && spec.pretestState !== "MO") {
           throw new TRPCError({ code: "BAD_REQUEST", message: "This Missouri grade is unavailable. Refresh the course list and check the exam date." });
         }
@@ -527,7 +533,9 @@ export const appRouter = router({
         const drawForm = () => {
           let selected: typeof pool;
           let generalPractice = false;
-          if (wastewaterProfile) {
+          if (spec.municipalGrade) {
+            selected = selectMunicipalGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
+          } else if (wastewaterProfile) {
             try {
               selected = selectWastewaterMockQuestions(spec.bankKey, pool, wastewaterProfile.targets, count);
             } catch {
@@ -606,6 +614,7 @@ export const appRouter = router({
           sessionId: issued.manifest.sessionId, token: issued.token,
           deadline: issued.manifest.deadline, duration: spec.duration,
           examType: spec.examType, preview,
+          ...(spec.municipalGrade && { municipalGrade: spec.municipalGrade }),
           questions: deliveredQuestions, activityTracking,
           ...(generalPractice ? { generalPractice: true } : {}),
           ...(blueprint && usWastewaterMock(spec.courseKey, input.studyState)?.classFourOverride
