@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocationProperty } from "wouter/use-browser-location";
 import { ArrowRight, Building2, ArrowLeft, Box, UsersRound, Timer } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import TeamsWaterworks from "@/components/TeamsWaterworks";
@@ -15,9 +16,9 @@ import "@/styles/TeamsRedesign.css";
 import "@/styles/Community.css";
 
 const pending = "echelon.community.join";
-function invitation() {
+function invitation(recoverPending = false) {
   const direct = /^#crew=([\w-]{43})$/.exec(window.location.hash)?.[1];
-  if (direct) return direct;
+  if (direct || window.location.hash || !recoverPending) return direct;
   try {
     const value = sessionStorage.getItem(pending) ?? "";
     const [at, token] = value.split(".");
@@ -28,7 +29,13 @@ function invitation() {
 
 function Community() {
   const t = useT();
-  const [invite] = useState(invitation);
+  const location = useLocationProperty(() => window.location.href);
+  const [invitationState, setInvitationState] = useState(() => ({ location, invite: invitation(true) }));
+  // Recover a sign-in handoff only on mount; later navigation uses the current fragment.
+  if (invitationState.location !== location) {
+    setInvitationState({ location, invite: invitation() });
+  }
+  const invite = invitationState.invite;
   const [pump, setPump] = useState(false);
   const account = trpc.access.auditMyEntitlements.useQuery(undefined, {
     retry: false, gcTime: 0, staleTime: 0, refetchOnMount: "always", refetchOnWindowFocus: false,

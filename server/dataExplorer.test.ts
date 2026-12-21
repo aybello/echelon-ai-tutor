@@ -66,6 +66,8 @@ describe("admin Data Explorer catalog", () => {
     "managed_desk_accounts", "managed_desk_plans", "managed_desk_tasks",
     "managed_desk_briefs", "managed_desk_revisions", "managed_desk_feedback",
     "product_pulse_responses",
+    "employer_preferences", "study_crews", "study_crew_members",
+    "referral_links", "referral_claims", "referral_verifications",
   ])("keeps private %s explicitly excluded from generic admin browsing", async tableName => {
     expect(DATA_EXPLORER_EXCLUDED_TABLES).toContain(tableName);
     expect(DATA_EXPLORER_DATASETS.some(dataset => dataset.tableName === tableName)).toBe(false);

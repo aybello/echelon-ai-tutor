@@ -26,15 +26,14 @@ beforeAll(async () => {
       createRoot(document.getElementById('root')).render(<Quiz />); window.__rendered=true;` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "offline", setup(builder) {
-      builder.onResolve({ filter: /^@\/lib\/trpc$|^wouter$/ }, args => ({ path: args.path, namespace: "fixture" }));
-      builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => args.path === "wouter"
-        ? { loader: "tsx", resolveDir: process.cwd(), contents: `import React from 'react'; export const Link=({href,children,...props})=><a href={href} {...props}>{children}</a>;` }
-        : { loader: "js", contents: `
+      // Bundle the real router so language hooks observe the fixture's URL.
+      builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", contents: `
         export const trpc={stripe:{
           checkAccess:{useQuery:()=>({data:{hasAccess:Boolean(window.__owned)}})},
           getCommercialAvailability:{useQuery:()=>({data:{products:[{key:window.__key}]},isLoading:false,isError:false,refetch(){}})},
           createCheckoutSession:{useMutation:(options)=>({isPending:false,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
-        }};` });
+        }};` }));
     } }],
   });
   script = result.outputFiles[0].text;
