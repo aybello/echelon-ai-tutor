@@ -11,6 +11,8 @@ Each pass covers all listed states within its stream. A learner who changes stat
 
 ## Start with New York
 
+See the [New York grade review](NY-OPERATOR-PREP.md) for the 12 wastewater grade profiles, topic filters and separate signed mock attempts. Each grade has a free study plan and 12 original practice questions.
+
 - The treatment page at `/us/courses?state=NY&stream=wastewater-treatment` opens the grade guide, including activated sludge suffixes. Study the grade approval and plant classification examples in `/us/wastewater/treatment?state=NY`.
 - The collection page at `/us/courses?state=NY&stream=wastewater-collection` explains the four voluntary NYWEA grades. Study the published exam weights and station calculations in `/us/wastewater/collection?state=NY`.
 - The separate [500-question New York draft](../../content/us-banks-v2/ny-wastewater-treatment/BUILD-NOTES.md) remains outside these passes. These changes neither import it nor approve it.
@@ -18,9 +20,9 @@ Each pass covers all listed states within its stream. A learner who changes stat
 
 ## Curriculum and limitations
 
-Each edition has one local chapter, ten technical chapters, 156 practice questions, 104 reserved questions, 86 cards, matching games, illustrated notes and AI Tutor. A mock draws four local questions and 96 technical questions. Its 180-minute timer and 70% practice benchmark belong to Echelon. Check the issuer’s own timing, format and scoring.
+Each edition has one local chapter, ten technical chapters, 156 practice questions, 104 reserved questions, 86 cards, matching games, illustrated notes and AI Tutor. The general mock draws four local questions and 96 technical questions. [New York grade mocks](NY-BANK-COVERAGE.md#timed-mock-format) score 100 technical questions according to the selected outline. Treatment Grades 1A–3A and collection Grades 1–4 also include ten unscored questions. Echelon allows 180 minutes and sets a 70% practice target. Check the issuer’s own timing, format and scoring.
 
-The [technical review](TECHNICAL-REVIEW.md) covers both 250-question cores. Each edition adds six local practice and four local mock items. Four New England collection chapters share five regional questions in the same pools. Counting every prompt once gives 501 practice and 334 reserved questions. The catalogue reports only distinct practice prompts per pass. Avoid multiplying per-edition counts by the number of states.
+The [technical review](TECHNICAL-REVIEW.md) covers both 250-question cores. Each edition adds six local practice and four local mock items. Four New England collection chapters share five regional questions in the same pools. The original editions have 501 distinct practice and 334 distinct reserved questions. The [New York supplement](NY-BANK-COVERAGE.md) adds 174 reserved questions, bringing the protected reserve to 508. The catalogue reports only distinct practice prompts per pass. Avoid multiplying per-edition counts by the number of states.
 
 See the [treatment review](LOCAL-TREATMENT-REVIEW.md) and [collection review](LOCAL-COLLECTION-REVIEW.md) for the state-by-state evidence and limits. The software and editorial checks do not establish professional signoff, an official exam match, training credit or eligibility. The 35 chapters include 19 state programs and ten voluntary credentials. Delaware, Hawaii, Montana, Nebraska and Virginia collection are operations practice only. Michigan separates the voluntary route from the pending state exam. Keep those distinctions on the sales surface. In the December 20 follow-up, Arkansas, Florida and Indiana collection exercises moved to documented operating decisions. Current association classes, availability and prerequisites remain unconfirmed. The New Jersey treatment and collection reviews use published copies of N.J.A.C. 7:10A and Rutgers training descriptions. Confirm current requirements directly with NJDEP before relying on them for an application.
 

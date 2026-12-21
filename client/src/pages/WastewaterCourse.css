@@ -48,3 +48,9 @@
   .ww-review-links { font-size: .9rem; gap: 4px 10px; padding-inline: 3%; }
   .ww-directory { margin-block: 24px; }
 }
+.ny-mock label { display: grid; gap: 8px; font-weight: 700; }
+.ny-mock select { width: 100%; max-width: 35rem; min-height: 46px; padding: 10px; border: 1px solid #6d8faf; border-radius: 10px; background: white; color: #142f50; font: inherit; }
+.ny-mock p { margin: 10px 0 0; }
+.ny-mock ul { padding: 10px 0 0 20px; list-style: disc; }
+.ny-mock label + label { margin-top: 14px; }
+.ny-mock label, .ny-mock select { min-width: 0; }

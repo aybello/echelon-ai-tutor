@@ -168,6 +168,17 @@ export interface QuizShellProps {
   /** Extra study content under a note topic; `closeNotes` closes the notes panel. */
   renderModuleSupplement?: (moduleName: string, actions: { closeNotes: () => void }) => ReactNode;
 
+  // Source-bound sessions can use the standard question, feedback and results
+  // without recording local item numbers against an unrelated SQL question bank.
+  studySession?: {
+    missed: number;
+    notesKey?: string;
+    utilities: ReactNode;
+    results: ReactNode;
+    navigation: ReactNode;
+    nextLabel?: string;
+  };
+
   // Optional: extra content rendered inside the header (below stats/pills row)
   headerExtra?: ReactNode;
   // Optional: timed mode — seconds per question (0 = disabled)
@@ -282,6 +293,7 @@ export default function QuizShell({
   renderQuestionSupplement,
   renderModuleSupplement,
   headerExtra,
+  studySession,
   timedSeconds = 0,
   onTimeUp,
   gate,
@@ -368,7 +380,7 @@ export default function QuizShell({
     { examType: examType ?? "", limit: 50 },
     { enabled: Boolean(examType), refetchOnWindowFocus: false },
   );
-  const missedCount = missedForShortcut.data?.total ?? 0;
+  const missedCount = studySession?.missed ?? missedForShortcut.data?.total ?? 0;
   const bookmarkReadGeneration = useRef(0);
   const [bookmarkRead, setBookmarkRead] = useState<{
     scopeKey: string | null;
@@ -387,12 +399,12 @@ export default function QuizShell({
   const bookmarked = ownsBookmarkRead && bookmarkRead.status === "ready" && isQuestionBookmarked(bookmarkRead.bookmarks, current?.id);
 
   const openStudyNotes = useCallback((practiceModule: string | null) => {
-    const courseKey = examType ?? currentPath.slice(1);
+    const courseKey = studySession?.notesKey ?? examType ?? currentPath.slice(1);
     const resolution = resolveStudyNotesTopics(courseKey, practiceModule, Object.keys(moduleOverviews ?? {}));
     setStudyNotesPracticeModule(practiceModule);
     setStudyNotesModule(resolution.initialTopic);
     setStudyNotesOpen(true);
-  }, [currentPath, examType, moduleOverviews]);
+  }, [currentPath, examType, moduleOverviews, studySession?.notesKey]);
 
   const dismissTutor = useCallback(() => {
     onTutorClose();
@@ -496,6 +508,8 @@ export default function QuizShell({
 
   // ── Timed mode countdown ───────────────────────────────────────────────────
   const [timeLeft, setTimeLeft] = useState(timedSeconds > 0 ? timedSeconds : 0);
+  const timeUp = useRef(onTimeUp);
+  timeUp.current = onTimeUp;
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   // While the course offer is open over a timed question, the clock holds
   // still, so reading the offer never costs the learner their answer time.
@@ -520,7 +534,7 @@ export default function QuizShell({
       if (remaining <= 0 && !fired) {
         fired = true;
         if (timerRef.current) clearInterval(timerRef.current);
-        onTimeUp?.();
+        timeUp.current?.();
         toast.warning(t("timer.timeUp"), { description: t("timer.timeUpDetail"), duration: 3000 });
       }
     }, 1000);
@@ -599,7 +613,7 @@ export default function QuizShell({
   // Delivery failures and genuinely empty selections are separate from a
   // completed quiz session. Normal loading stays in the quiz workspace.
   if (shouldShowPracticeQuestionStatus(questionStatus)) {
-    return <StudyLocaleProvider locale={locale}><SiteNav currentPath={currentPath} /><PracticeSaveStatus courseKey={examType} /><main className="mx-auto max-w-3xl p-6 text-slate-900">
+    return <StudyLocaleProvider locale={locale}><SiteNav currentPath={currentPath} />{!studySession && <PracticeSaveStatus courseKey={examType} />}<main className="mx-auto max-w-3xl p-6 text-slate-900">
       <h1 className="text-xl font-bold">{courseTitle}</h1>
       {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
       <PracticeQuestionStatus status={questionStatus} error={questionError} answerCount={history.length}
@@ -616,7 +630,7 @@ export default function QuizShell({
     return (
       <StudyLocaleProvider locale={locale}>
       <div className="practice-page learning-redesign" style={{ minHeight: "100vh", background: "#F4F7FB", fontFamily: "'Sora', sans-serif" }}>
-        <SiteNav currentPath={currentPath} /><PracticeSaveStatus courseKey={examType} />
+        <SiteNav currentPath={currentPath} />{!studySession && <PracticeSaveStatus courseKey={examType} />}
         {showSessionFeedback && examType && (
           <FeedbackModal
             examType={examType}
@@ -630,13 +644,14 @@ export default function QuizShell({
           onRestart={onResetSession}
           mockHref={mockExamHref ? withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
           onFeedback={examType && history.length >= FEEDBACK_MIN_QUESTIONS ? () => setShowSessionFeedback(true) : undefined}>
+            {studySession?.results}
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
             {localStudy && <Link className="practice-interactive-link" href={localStudy.href}>{localStudy.link}</Link>}
-            {timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
-            {timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
+            {!studySession && timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
+            {!studySession && timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
         {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
             {/* Every learner can share an honest review, independent of quiz score. */}
-            {shouldShowReviewPrompt() && (
+            {!studySession && shouldShowReviewPrompt() && (
               <a
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
@@ -776,6 +791,7 @@ export default function QuizShell({
 
       <div className="practice-screen-main">
 
+      {studySession?.navigation}
       {labPlan && <Link href={labPlan} className="inline-flex min-h-11 items-center px-4 text-sm font-semibold text-teal-800 underline">← Back to my study plan</Link>}
       <PracticeHeader position={position} total={sessionTotal} answered={history.length} correctCount={correctCount}
         subtitle={displaySubtitle} options={
@@ -817,7 +833,7 @@ export default function QuizShell({
             starters ever reach the hard paywall, so the offer has to arrive
             while the learner is still here. Rendered once centrally so every
             course behaves identically. */}
-        {!gate && (
+        {!gate && !studySession && (
           <PreviewStudyPlanPrompt
             examType={examType}
             history={history as Array<{ module?: string; correct?: boolean }>}
@@ -899,14 +915,15 @@ export default function QuizShell({
               </div>
             </PracticeFeedback>
           )}
-          <PracticeActions selected={selected} confirmed={confirmed} disabled={isQuestionLoading}
+          <PracticeActions selected={selected} confirmed={confirmed} disabled={isQuestionLoading} nextLabel={studySession?.nextLabel}
             onConfirm={onConfirm} onNext={onNext} onBack={canGoBack ? onGoBack : undefined}
             confidence={confidence} onConfidenceChange={onConfidenceChange} accent={headerGradient} />
           </div>
         </div>
 
         <div inert={isQuestionLoading}>
-          {confirmed && <div className="practice-utilities">
+          {confirmed && studySession?.utilities}
+          {confirmed && !studySession && <div className="practice-utilities">
               <button type="button" onClick={() => setReportModalOpen(true)}>
                 <Flag size={14} />{t("practice.reportError")}
               </button>
@@ -932,7 +949,7 @@ export default function QuizShell({
         </div>
         {/* Close the !gate fragment */}
         </>)}
-        <PracticeSaveStatus courseKey={examType} />
+        {!studySession && <PracticeSaveStatus courseKey={examType} />}
       </div>
 
       </div>
@@ -998,7 +1015,7 @@ export default function QuizShell({
             </div>
 
             <StudyNotesTopics
-              courseKey={examType ?? currentPath.slice(1)}
+              courseKey={studySession?.notesKey ?? examType ?? currentPath.slice(1)}
               practiceModule={studyNotesPracticeModule}
               selectedTopic={studyNotesModule}
               overviews={moduleOverviews}

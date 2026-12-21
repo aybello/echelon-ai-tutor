@@ -2,7 +2,8 @@ import { useId } from "react";
 import { ExternalLink } from "lucide-react";
 import type { WastewaterGuide as Guide } from "@/lib/wastewaterGuides/types";
 import CollectionLiftStation from "./CollectionLiftStation";
-import StudyQuestions from "./StudyQuestions";
+import { Link } from "wouter";
+import { guidePracticeHref } from "@shared/usGuidePractice";
 import "./WastewaterGuide.css";
 
 const statusLabels = {
@@ -66,7 +67,12 @@ export default function WastewaterGuide({ guide, stateName }: { guide: Guide; st
     <h2 id="ww-guide-title">{topic}</h2>
     <p>Try three original questions with worked explanations. These exercises are independent practice. Confirm your exam and grade with the issuing organization.</p>
     <div className="guide-practice-layout">
-      <StudyQuestions pool={guide.questions} title={stateName} retry="Try again" />
+      <div className="us-card">
+        <span className="us-kicker">Free practice · {stateName}</span>
+        <h3>{topic}</h3>
+        <p>Check each answer, review the explanation and retry any questions you missed.</p>
+        <Link className="us-action" href={guidePracticeHref("state=" + guide.state + "&stream=" + guide.stream)}>Practice 3 questions</Link>
+      </div>
       <aside className="us-card ww-path" aria-label={`${stateName} certification guidance`}>
         <span className="ww-status">{statusLabels[guide.status]}</span>
         <h3>{guide.credential}</h3>

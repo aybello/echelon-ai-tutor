@@ -2,11 +2,16 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref, type But
 import { SectionQuickNotes } from './SectionNotes';
 import { TRPCClientError } from '@trpc/client';
 import PracticeOptions from '@/components/PracticeOptions';
+import PracticeSessionRail from '@/components/PracticeSessionRail';
+import { PracticeResults } from '@/components/PracticeResults';
+import QuizModeBar, { type QuizMode } from '@/components/QuizModeBar';
+import { shuffle } from '@/lib/utils';
 import { PracticeHeader, PracticeQuestion, PracticeFeedback, PracticeActions } from '@/components/PracticeQuiz';
 import { QuestionOptions } from '@/components/MachinistCoursePresentation';
 import { suiteItemId, type CourseSuiteDefinition, type SuitePrompt } from '@shared/courseSuite';
-import type { AssessmentDriver, AssessmentProps } from './CourseSuiteHost';
+import type { AssessmentDriver, AssessmentProps, MockFormat } from './CourseSuiteHost';
 import { CourseSuiteTutor } from './CourseSuiteTutor';
+import './SignedPractice.css';
 
 export const card = 'min-w-0 space-y-4 rounded-xl border border-slate-300 bg-white p-4 shadow-sm sm:p-6';
 export const select = 'block min-h-11 w-full max-w-full rounded-md border border-slate-500 bg-white p-2 text-slate-950';
@@ -16,7 +21,7 @@ export function Button({ className = '', ...props }: ButtonHTMLAttributes<HTMLBu
 }
 
 type Active = { status: 'active'; ticket: string; deadline: number; serverNow: number; items: readonly SuitePrompt[] };
-type ReviewItem = SuitePrompt & { selected: number | null; key: number; explanation: string; steps: readonly string[] };
+type ReviewItem = SuitePrompt & { unscored?: boolean; selected: number | null; key: number; explanation: string; steps: readonly string[] };
 type Report = { status: 'submitted'; ticket: string; items: readonly ReviewItem[]; correct: number; total: number; passed: boolean; unanswered: number; breakdown: readonly { area: string; correct: number; total: number }[] };
 type Reply = Active | Report | { status: 'expired' } | { status: 'sealed' };
 // The standalone administrator operation does not issue practice tutor receipts.
@@ -32,6 +37,10 @@ export interface SignedAuthority {
 type Selections = { pos: number; ticket: string; answers: (number | null)[] };
 export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 'submitted'; pos: number; ticket: string; attempt: string } | { kind: 'expired'; attempt?: string };
 export type SignedSession = {
+  /** An optional course-specific practice filter. The source book and scoring stay unchanged. */
+  practiceFocus?: ReadonlySet<string>;
+  /** Available when a course can map a submitted mock area to a separate practice pool. */
+  practiceArea?: (area: string) => void;
   saved: { practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
   // A refused sending patch must not be followed by a finish POST.
   save: (patch: { pid?: string; seen?: string[]; grades?: Record<string, boolean>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
@@ -46,29 +55,47 @@ function validTicket(value: unknown) {
 function validPrompt(q: SuitePrompt) {
   return q && suiteItemId.safeParse(q.id).success && typeof q.stem === 'string' && !!q.stem.trim() && typeof q.area === 'string' && !!q.area.trim() && (q.topic === undefined || typeof q.topic === 'string') && (q.task === undefined || typeof q.task === 'string' || typeof q.task === 'number' && Number.isFinite(q.task)) && Array.isArray(q.options) && q.options.length === 4 && q.options.every((s: unknown) => typeof s === 'string' && s.trim());
 }
-function checkActive(p: Active, count: number, durationMinutes: number) {
+export function validateActiveMock(p: Active, count: number, durationMinutes: number) {
   const invalid = () => new InvalidCourseReply('The course service returned an inconsistent mock packet. It cannot be opened for editing.');
   if (p?.status !== 'active' || !validTicket(p.ticket) || !Number.isSafeInteger(p.deadline) || p.deadline <= 0 || !Number.isSafeInteger(p.serverNow) || p.serverNow < 0 || p.deadline - p.serverNow > durationMinutes * 60000 || !Array.isArray(p.items) || p.items.length !== count) throw invalid();
   const ids = new Set<string>();
   for (const q of p.items) {
-    if (!validPrompt(q) || ids.has(q.id)) throw invalid();
+    // The learner must get the same prompt shape for every active item.
+    if (!validPrompt(q) || ids.has(q.id) || 'unscored' in q) throw invalid();
     ids.add(q.id);
   }
 }
-function checkReport(p: Report, count: number, passPercent: number) {
+export function validateSubmittedMock(p: Report, count: number, passPercent: number, unscored = 0) {
   const invalid = () => new InvalidCourseReply('The course service returned an inconsistent submitted report. Your saved submission has not been replaced. Retry to reopen the verified result.');
   const integer = (n: number, max: number) => Number.isInteger(n) && n >= 0 && n <= max;
-  if (p?.status !== 'submitted' || !validTicket(p.ticket) || !Array.isArray(p.items) || p.items.length !== count || p.total !== count || !integer(p.correct, count) || !integer(p.unanswered, count) || p.correct + p.unanswered > count || p.passed !== (p.correct * 100 >= count * passPercent) || !Array.isArray(p.breakdown)) throw invalid();
+  const scored = count - unscored;
+  if (!integer(unscored, count - 1) || p?.status !== 'submitted' || !validTicket(p.ticket)
+      || !Array.isArray(p.items) || p.items.length !== count || p.total !== scored
+      || !integer(p.correct, scored) || !integer(p.unanswered, scored) || p.correct + p.unanswered > scored
+      || p.passed !== (p.correct * 100 >= scored * passPercent) || !Array.isArray(p.breakdown)) throw invalid();
   const ids = new Set<string>();
   const sections = new Map<string, { correct: number; total: number }>();
+  let excluded = 0, correct = 0, unanswered = 0;
   for (const q of p.items) {
-    if (!validPrompt(q) || ids.has(q.id) || !integer(q.key, 3) || q.selected !== null && !integer(q.selected, 3) || typeof q.explanation !== 'string' || !q.explanation.trim() || !Array.isArray(q.steps) || !q.steps.every((s: unknown) => typeof s === 'string' && s.trim())) throw invalid();
+    if (!validPrompt(q) || ids.has(q.id) || !integer(q.key, 3)
+        || (q.selected !== null && !integer(q.selected, 3))
+        || typeof q.explanation !== 'string' || !q.explanation.trim()
+        || !Array.isArray(q.steps) || !q.steps.every((s: unknown) => typeof s === 'string' && s.trim())) throw invalid();
     ids.add(q.id);
+    // Every item gets a full, verified review. Only the scored subset
+    // contributes to the outcome, topic totals and practice suggestion.
+    if ('unscored' in q) {
+      if (q.unscored !== true) throw invalid();
+      excluded++;
+      continue;
+    }
     const section = sections.get(q.area) ?? { correct: 0, total: 0 };
-    section.total++; if (q.selected === q.key) section.correct++;
+    section.total++;
+    if (q.selected === q.key) { section.correct++; correct++; }
+    if (q.selected === null) unanswered++;
     sections.set(q.area, section);
   }
-  if (p.items.filter(q => q.selected === null).length !== p.unanswered || p.items.filter(q => q.selected === q.key).length !== p.correct) throw invalid();
+  if (excluded !== unscored || unanswered !== p.unanswered || correct !== p.correct) throw invalid();
   for (const part of p.breakdown) {
     const section = part && sections.get(part.area);
     if (!section || part.correct !== section.correct || part.total !== section.total) throw invalid();
@@ -108,7 +135,7 @@ function Notice({ busy, error }: { busy: boolean; error: string }) {
   return <>{busy && <p role='status'>Contacting course service…</p>}{error && <p className='font-semibold text-red-800' role='alert'>{error}</p>}</>;
 }
 export function Jump({ at, labels, go, disabled = false }: { at: number; labels: string[]; go: (i: number) => void; disabled?: boolean }) {
-  return <nav aria-label='Question navigation' className='space-y-2'>
+  return <nav aria-label='Question navigation' className='signed-mock-navigation space-y-2'>
     <label className='block'>Jump to item<select className={select} value={at} disabled={disabled} onChange={e => go(Number(e.target.value))}>
       {labels.map((label, i) => <option key={i} value={i}>{i + 1}. {label}</option>)}
     </select></label>
@@ -124,49 +151,125 @@ function Options({ q, value, choose, locked = false }: { q: SuitePrompt; value: 
     </label>)}
   </fieldset>;
 }
-function Practice({ study, session: b, authority, course, notice }: Props) {
+type Mode = Extract<QuizMode, 'standard' | 'quick10' | 'missed'>;
+type Mark = Pick<PracticeFeedback, 'correct' | 'key' | 'explanation'>;
+type Round = {
+  mode: Mode;
+  questions: readonly SuitePrompt[];
+  cursor: number;
+  marks: Map<string, Mark>;
+  revision: number;
+};
+
+function Practice(props: Props) {
+  const { practiceFocus, saved } = props.session;
+  const pool = props.study.practice.filter(q => practiceFocus
+    ? practiceFocus.has(q.id) : saved.practiceModule === 'all' || q.area === saved.practiceModule);
+  if (!pool.length) return <p role="alert">The saved section is unavailable. Choose another practice section.</p>;
+  // A grade or chapter change replaces even a short round that shared its first question.
+  const scope = practiceFocus ? ['focus', ...pool.map(q => q.id)] : ['chapter', saved.practiceModule];
+  return <PracticeRound key={JSON.stringify(scope)} {...props} pool={pool} />;
+}
+
+function PracticeRound({ pool, study, session: b, authority, course, notice }: Props & { pool: SuitePrompt[] }) {
   const { saved: s, save } = b;
-  const list = study.practice.filter(q => s.practiceModule === 'all' || q.area === s.practiceModule);
-  const at = Math.max(0, list.findIndex(q => q.id === s.pid));
-  const q = list[at];
+  const [round, setRound] = useState<Round>({ mode: 'standard', questions: pool, cursor: 0, marks: new Map(), revision: 0 });
+  const { mode, questions, marks, revision } = round;
+  const standard = mode === 'standard';
+  const at = standard ? Math.max(0, questions.findIndex(item => item.id === s.pid)) : round.cursor;
+  const q = questions[at];
   const questionRef = useRef<HTMLParagraphElement>(null);
-  const lastQuestion = useRef(q?.id);
+  const itemKey = revision + ':' + q?.id;
+  const lastQuestion = useRef(itemKey);
   useEffect(() => {
-    if (lastQuestion.current === q?.id) return;
-    lastQuestion.current = q?.id;
+    if (lastQuestion.current === itemKey) return;
+    lastQuestion.current = itemKey;
     questionRef.current?.focus({ preventScroll: true });
     questionRef.current?.scrollIntoView({ block: 'nearest' });
-  }, [q?.id]);
-  if (!q) return <p role="alert">The saved section is unavailable. Choose another practice section.</p>;
-  const lesson = study.lessons.find(l => l.area === q.area)!;
+  }, [itemKey]);
+
+  const labels = Object.fromEntries(study.lessons.map(lesson => [lesson.area, lesson.title]));
   const seen = new Set(s.seen);
-  const answered = list.filter(item => seen.has(item.id));
-  // Existing saved sessions may only record completion. Never infer that a missing grade was a wrong answer.
-  const correctCount = answered.every(item => typeof s.grades?.[item.id] === 'boolean')
-    ? answered.filter(item => s.grades?.[item.id]).length : undefined;
-  const controls = (
-    <PracticeOptions modules={study.lessons.map(l => ({ name: l.area }))}
-      moduleLabels={Object.fromEntries(study.lessons.map(l => [l.area, l.title]))}
-      selectedModule={s.practiceModule === 'all' ? null : s.practiceModule}
-      onModuleChange={b.changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}} />
-  );
-  return <section className="practice-screen learning-redesign focused-practice suite-practice">
-    <PracticeHeader headingAs="h2" position={at + 1} total={list.length} answered={answered.length}
-      correctCount={correctCount} options={controls} subtitle={`${course.displayName} · ${course.access.label}`} />
-    <div className="practice-content" role="region" aria-label="Practice question and explanation">
-      {notice}
-      <PracticeItem key={q.id} b={b} authority={authority} q={q} inSuite module={lesson.title}
-        questionRef={questionRef} onBack={at > 0 ? () => save({ pid: list[at - 1]!.id }) : undefined}
-        onNext={() => save({ pid: list[(at + 1) % list.length]!.id })}
-        nextLabel={at + 1 === list.length ? 'Start again' : 'Next Question'} />
-      <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
+  const missed = pool.filter(item => seen.has(item.id) && s.grades?.[item.id] === false);
+  // Preserve the standard course position during quick and retry rounds.
+  // Retain only verified marks in memory. Never store tutor receipts in review data.
+  function begin(next: QuizMode, retry = missed) {
+    if (next !== 'standard' && next !== 'quick10' && next !== 'missed') return;
+    if ((next === 'quick10' && pool.length < 10) || (next === 'missed' && !retry.length)) return;
+    setRound({
+      mode: next, questions: next === 'quick10' ? shuffle(pool).slice(0, 10) : next === 'missed' ? retry : pool,
+      cursor: 0, marks: new Map(), revision: revision + 1,
+    });
+  }
+  function move(cursor: number) {
+    if (!standard) {
+      setRound(prev => ({ ...prev, cursor }));
+      return;
+    }
+    save({ pid: questions[cursor % questions.length]!.id });
+    // A one-question section still needs to unlock when the learner restarts.
+    if (cursor === questions.length) begin('standard');
+  }
+  const history = questions.flatMap(item => {
+    const mark = marks.get(item.id);
+    return mark ? [{ module: labels[item.area], correct: mark.correct,
+      questionObj: { question: item.stem, options: item.options, correctIndex: mark.key, explanation: mark.explanation } }] : [];
+  });
+  const mistakes = questions.filter(item => marks.get(item.id)?.correct === false);
+  const title = course.displayName + ' · ' + course.access.label;
+  const subtitle = standard ? title : title + (mode === 'quick10' ? ' · Quick 10' : ' · Retry mistakes');
+  if (!q) return <PracticeResults history={history} correctCount={history.length - mistakes.length}
+    wrongCount={mistakes.length} courseLabel={subtitle} onRestart={() => begin(mode === 'missed' && !mistakes.length ? 'standard' : mode, mistakes)}>
+    <div className="practice-result-actions">
+      {mistakes.length > 0 && <button type="button" onClick={() => begin('missed', mistakes)}>Retry mistakes ({mistakes.length})</button>}
+      <button type="button" onClick={() => begin('standard')}>Return to course practice</button>
     </div>
+    {notice}
+  </PracticeResults>;
+
+  const lesson = study.lessons.find(l => l.area === q.area)!;
+  const answered = standard ? pool.filter(item => seen.has(item.id)) : questions.filter(item => marks.has(item.id));
+  // Legacy sessions recorded completion alone. A missing grade is never a wrong answer.
+  const correctCount = standard
+    ? answered.every(item => typeof s.grades?.[item.id] === 'boolean')
+      ? answered.filter(item => s.grades?.[item.id]).length : undefined
+    : history.length - mistakes.length;
+  const controls = <PracticeOptions key={revision} modules={b.practiceFocus ? [] : study.lessons.map(l => ({ name: l.area }))}
+    moduleLabels={labels} selectedModule={b.practiceFocus || s.practiceModule === 'all' ? null : s.practiceModule}
+    onModuleChange={b.changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}}>
+    {pool.length >= 10
+      ? <QuizModeBar examType={course.key} currentMode={mode} missedCount={missed.length} onModeChange={begin}
+          standardDescription="Continue the selected questions in course order" />
+      : missed.length > 0 && <div className="practice-quick-links">
+          <button type="button" onClick={() => begin('missed')}>Retry {missed.length} missed {missed.length === 1 ? 'question' : 'questions'}</button>
+        </div>}
+  </PracticeOptions>;
+  const last = at + 1 === questions.length;
+  return <section className={'practice-page practice-screen focused-practice learning-redesign suite-practice' + (history.length ? ' has-session-rail' : '')}>
+    <div className="practice-screen-main">
+      <PracticeHeader headingAs="h2" position={at + 1} total={questions.length} answered={answered.length}
+        correctCount={correctCount} options={b.practiceFocus && pool.length < 10 && !missed.length ? undefined : controls} subtitle={subtitle} />
+      <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
+        {notice}
+        <PracticeItem key={itemKey} b={b} authority={authority} q={q} inSuite module={lesson.title}
+          questionRef={questionRef} onBack={at > 0 ? () => move(at - 1) : undefined}
+          onGraded={mark => setRound(prev => ({ ...prev, marks: new Map(prev.marks).set(q.id, mark) }))}
+          onNext={() => move(at + 1)} nextLabel={last ? standard ? 'Start again' : 'See results' : 'Next Question'} />
+        <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
+        <div className="practice-quick-links" aria-label="Practice shortcuts">
+          {mode !== 'quick10' && pool.length >= 10 && <button type="button" onClick={() => begin('quick10')}>Quick 10</button>}
+          {mode !== 'missed' && missed.length > 0 && <button type="button" onClick={() => begin('missed')}>Retry mistakes ({missed.length})</button>}
+          {!standard && <button type="button" onClick={() => begin('standard')}>Return to course practice</button>}
+        </div>
+      </div>
+    </div>
+    {history.length > 0 && <PracticeSessionRail history={history} missedCount={mistakes.length} />}
   </section>;
 }
 
-export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef }: {
+export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef, onGraded }: {
   b: SignedSession; authority: SignedAuthority; q: SuitePrompt; inSuite?: boolean; module: string;
-  onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>;
+  onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>; onGraded?: (mark: Mark) => void;
 }) {
   const [confidence, setConfidence] = useState<number | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
@@ -184,6 +287,7 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
     void run(() => authority.practiceAnswer(q.id, pick), value => {
       if (!value || value.id !== q.id || typeof value.correct !== 'boolean' || !Number.isInteger(value.key) || value.key < 0 || value.key >= q.options.length || value.correct !== (pick === value.key) || typeof value.explanation !== 'string' || !value.explanation.trim() || !Array.isArray(value.steps) || !value.steps.every((step: unknown) => typeof step === 'string' && step.trim()) || inSuite && !validTicket(value.tutorReceipt)) throw new InvalidCourseReply('Practice feedback could not be verified. Please check the answer again.');
       setFeedback(value);
+      onGraded?.({ correct: value.correct, key: value.key, explanation: value.explanation });
       // Keep only completion and the latest outcome in the existing owner-scoped tab store.
       // An answer refresh or a second attempt cannot inflate the question count.
       const { seen, grades } = b.saved;
@@ -211,12 +315,13 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
         <div className="practice-study-tools">
           <CourseSuiteTutor reference={{ kind: 'practice', id: q.id, feedback: fb.tutorReceipt! }} />
         </div>
-        <div className="practice-refresh"><button type="button" disabled={busy} onClick={answer} title="Renew access if your tutor session has expired">Refresh answer confirmation</button></div>
+        <div className="practice-resource-actions practice-refresh"><button type="button" disabled={busy} onClick={answer} title="Renew access if your tutor session has expired">Refresh answer confirmation</button></div>
       </>}
     </PracticeFeedback>}
     <PracticeActions selected={pick} confirmed={!!fb} disabled={busy} onConfirm={answer}
       onNext={onNext} onBack={onBack} nextLabel={nextLabel} confirmLabel={inSuite ? undefined : 'Check practice answer'}
-      confidence={confidence} onConfidenceChange={inSuite ? setConfidence : undefined} />
+      confidence={confidence} onConfidenceChange={inSuite ? setConfidence : undefined}
+      accent={inSuite ? 'linear-gradient(135deg, #0369A1 0%, #0E7490 100%)' : undefined} />
   </div>;
 }
 
@@ -234,8 +339,11 @@ function durationName(minutes: number) {
   const hours = minutes / 60;
   return Number.isInteger(hours) ? `${['', 'one', 'two', 'three', 'four', 'five', 'six'][hours] ?? hours}-hour` : `${minutes}-minute`;
 }
-export function Mock({ session: b, authority, course, inSuite = false }: { session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
-  const d = b.saved.mock, N = course.exam.questions, duration = durationName(course.exam.durationMinutes);
+export function Mock({ session: b, authority, course, mockFormat, inSuite = false }: { mockFormat?: MockFormat; session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
+  const d = b.saved.mock, duration = durationName(course.exam.durationMinutes);
+  const N = (mockFormat ?? course.exam).questions;
+  const unscored = mockFormat?.unscored ?? 0;
+  const scored = N - unscored;
   const starting = b.saved.startOperation?.pending === true;
   const { busy, error, run } = useCall(b);
   const [packet, setPacket] = useState<Active | Report | null>(null);
@@ -255,11 +363,11 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
       return;
     }
     if (p.status === 'active') {
-      checkActive(p, N, course.exam.durationMinutes);
+      validateActiveMock(p, N, course.exam.durationMinutes);
       if (d?.kind !== 'open' || d.ticket !== p.ticket) throw new InvalidCourseReply('The course service returned an inconsistent mock packet for this saved attempt. Your selections have not been replaced.');
       if (b.save({ mock: d })) showActive(p, started);
     } else {
-      checkReport(p, N, course.exam.passPercent);
+      validateSubmittedMock(p, N, course.exam.passPercent, unscored);
       if (d?.kind === 'submitted' && p.ticket !== d.ticket) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for this saved receipt. Your saved submission has not been replaced. Retry to reopen the verified result.');
       b.save({ mock: { kind: 'submitted', ticket: p.ticket, attempt: attempt ?? p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
       setEnd(null); setPacket(p);
@@ -271,7 +379,7 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
       if (!operation) return null;
       try {
         const p = await authority.start();
-        checkActive(p, N, course.exam.durationMinutes);
+        validateActiveMock(p, N, course.exam.durationMinutes);
         const retained = b.retainStart(operation, { kind: 'open', pos: 0, ticket: p.ticket, answers: Array<number | null>(N).fill(null) });
         return retained ? p : null;
       } catch (e) { b.retainStart(operation, null); throw e; }
@@ -290,7 +398,7 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
     void run(async () => {
       const reply = await authority.finish(d.ticket, [...answers]);
       if (reply.status === 'submitted') {
-        checkReport(reply, N, course.exam.passPercent);
+        validateSubmittedMock(reply, N, course.exam.passPercent, unscored);
         if (reply.items.some((item, index) => item.selected !== answers[index])) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for these final selections. Your saved submission has not been replaced. Retry the locked selections.');
         b.retainReceipt(d.ticket, reply.ticket);
       }
@@ -305,6 +413,9 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
   const live = d?.kind === 'open' && packet?.status === 'active' && packet.ticket === d.ticket ? packet : null;
   const result = d?.kind === 'submitted' && packet?.status === 'submitted' && packet.ticket === d.ticket ? packet : null;
   const at = d && 'pos' in d ? d.pos : 0;
+  const priority = b.practiceArea && result?.breakdown
+    .filter(row => row.total > row.correct)
+    .sort((a, b) => (b.total - b.correct) - (a.total - a.correct))[0];
   const detail = result?.items[at];
   const items = live?.items ?? result?.items;
   const q = items?.[at];
@@ -317,7 +428,12 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
   }
   return <section className={`${card} ${inSuite ? 'machinist-panel' : ''}`}>
     <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : `${duration[0]!.toUpperCase()}${duration.slice(1)} ${inSuite ? 'mock exam' : 'private mock'}`}</h2>
-    <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {course.exam.passPercent}% of all {N}; unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>
+    {unscored > 0 ? <>
+      <p className="font-semibold">{N} questions · {scored} scored · {unscored} unscored</p>
+      {!result && <p>Answer every question. The unscored questions are mixed in and identified only after submission.
+        Your practice target is {course.exam.passPercent}% of the {scored} scored questions.
+        Unanswered scored questions count as incorrect. The timer keeps running if you leave.</p>}
+    </> : <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {course.exam.passPercent}% of all {N}. Unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>}
     <Notice busy={busy} error={error} />
     {(!d || d.kind === 'expired') && <div className='space-y-2'>
       {d?.kind === 'expired' && <p role='status'>The server deadline passed. This attempt has no score or review. Start a new mock when ready.</p>}
@@ -329,14 +445,27 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
     {live && <p className='font-semibold'>Time remaining: <span className='tabular-nums'>{clock(seconds)}</span> · {N - gaps} / {N} answered</p>}
     {timeout && <div className='space-y-2'><p role='alert'>Time has elapsed. Editing is closed. Check server status to confirm expiry.</p><Button disabled={busy} onClick={resume}>Check server status</Button></div>}
     {result && <div className='space-y-2 rounded-md bg-blue-50 p-3'>
-      <p className='text-lg font-bold'>{result.correct} / {result.total} · {result.passed ? 'Pass' : 'Below pass threshold'}</p><p>{result.unanswered} unanswered</p>
-      <ul aria-label='Correct by section' className='grid grid-cols-2 gap-1 sm:grid-cols-4'>{result.breakdown.map(x => <li key={x.area}>{x.area}: {x.correct}/{x.total}</li>)}</ul>
+      <p className='text-lg font-bold'>{result.correct} / {result.total} · {result.passed ? 'Pass' : 'Below pass threshold'}</p>
+      {unscored > 0 ? <>
+        <p>{result.unanswered} unanswered among the {result.total} scored questions.</p>
+        <p>{unscored} unscored questions are marked in the review.</p>
+      </> : <p>{result.unanswered} unanswered</p>}
+      <ul aria-label='Correct by section' className={b.practiceArea ? 'grid gap-2 sm:grid-cols-2' : 'grid grid-cols-2 gap-1 sm:grid-cols-4'}>{result.breakdown.map(x => <li key={x.area}>{x.area}: {x.correct}/{x.total}</li>)}</ul>
+      {priority && <div className="space-y-2">
+        <p>You missed the most questions in {priority.area}. Try this topic with a different set of questions.</p>
+        <Button type="button" className="h-auto max-w-full whitespace-normal" onClick={() => b.practiceArea?.(priority.area)}>Practice {priority.area}</Button>
+      </div>}
     </div>}
     {q && items && !timeout && <>
       <Jump at={at} disabled={busy || confirm !== null} labels={items.map((x, i) => {
         const r = result?.items[i];
-        return `${x.area} · ${r ? r.selected === null ? 'unanswered' : r.selected === r.key ? 'correct' : 'incorrect' : picks[i] == null ? 'unanswered' : 'answered'}`;
+        const status = r ? r.selected === null ? 'unanswered' : r.selected === r.key ? 'correct' : 'incorrect'
+          : picks[i] == null ? 'unanswered' : 'answered';
+        return `${r?.unscored ? 'Unscored · ' : ''}${x.area} · ${status}`;
       })} go={i => { if (d && 'pos' in d) b.save({ mock: { ...d, pos: i } }); }} />
+      {detail?.unscored && <p className="rounded-lg border border-slate-300 bg-slate-50 p-3 text-slate-800">
+        <strong>Unscored question</strong> · This question did not affect your score.
+      </p>}
       <p>Section {q.area}{q.task != null && <> · Task {q.task}</>}{q.topic && <> · {q.topic}</>}</p>
       {inSuite ? <QuestionOptions q={q} value={detail ? detail.selected : picks[at] ?? null} answerKey={detail?.key} choose={choose} locked={!live || busy || confirm !== null} /> : <Options q={q} value={detail ? detail.selected : picks[at] ?? null} choose={choose} locked={!live || busy || confirm !== null} />}
       {detail && <div className='space-y-2 rounded-md bg-blue-50 p-3'>
@@ -346,7 +475,9 @@ export function Mock({ session: b, authority, course, inSuite = false }: { sessi
         {inSuite && result && <CourseSuiteTutor reference={{ kind: 'review', id: detail.id, receipt: result.ticket }} />}
       </div>}
       {live && confirm !== 'finish' && <div className={row}><Button disabled={busy || !!confirm || picks[at] == null} onClick={() => choose(null)}>Clear selection</Button><Button disabled={busy || !!confirm} onClick={() => setConfirm('finish')}>Finish mock…</Button></div>}
-      {live && confirm === 'finish' && <div className='space-y-2 rounded-md border border-blue-900 p-3'><p>Submit these final selections? {gaps} unanswered will count wrong. You cannot change this submission.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep working</Button><Button disabled={busy} onClick={finish}>Submit final answers</Button></div></div>}
+      {live && confirm === 'finish' && <div className='space-y-2 rounded-md border border-blue-900 p-3'><p>Submit these final selections? {unscored > 0
+        ? <>{gaps} of {N} unanswered. Any unanswered scored question counts as incorrect.</>
+        : <>{gaps} unanswered will count wrong.</>} You cannot change this submission.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep working</Button><Button disabled={busy} onClick={finish}>Submit final answers</Button></div></div>}
     </>}
     <div className={row}><Button disabled={busy} onClick={() => b.save({ page: 'home' })}>Exit to overview</Button>
       {(starting || d && d.kind !== 'expired') && confirm !== 'discard' && <Button onClick={() => { if (confirm !== 'finish' || timeout) setConfirm('discard'); }} disabled={busy || confirm === 'finish' && !timeout}>Discard saved mock…</Button>}

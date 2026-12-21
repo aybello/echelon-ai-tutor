@@ -89,7 +89,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   // the course on sale rather than copied from another.
   const inclusions = wastewater ? [
     "156 practice questions per edition",
-    "100-question timed mock from a separate pool of 104",
+    stateCode === "NY" ? "Three-hour grade mocks scored out of 100" : "100-question timed mock from a separate pool of 104",
     "86 flashcards, matching games and AI Tutor",
   ] : [
     !availability.isError && listed?.questionCount

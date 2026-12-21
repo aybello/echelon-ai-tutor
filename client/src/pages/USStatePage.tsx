@@ -1,3 +1,4 @@
+import { nyWaterGrade } from "@shared/nyExamPrep";
 import { listedEdition } from "@/lib/wastewaterOffer";
 import { wastewaterPassHref } from "@shared/wastewaterPaths";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
@@ -53,6 +54,9 @@ export default function USStatePage() {
   if (chosen) returnQuery.set("usProduct", chosen.courseKey);
   const study = wastewaterStudy(state.code, selected?.key, available);
   const guide = !available && selected && hasNYGuide(state.code, selected.key) ? selected.key : undefined;
+  const waterGrade = state.code === "NY" && query.getAll("grade").length === 1
+    ? nyWaterGrade(selected?.key, query.get("grade")) : undefined;
+  if (waterGrade) returnQuery.set("grade", waterGrade);
   const grade = guide && query.getAll("grade").length === 1 ? nyGrade(guide, query.get("grade"))?.grade : undefined;
   const selectedNewea = hasNeweaPractice(state.code, selected?.key);
   const practiceGrade = selectedNewea && query.getAll("grade").length === 1 ? neweaGrade(query.get("grade")) : undefined;
@@ -71,7 +75,7 @@ export default function USStatePage() {
       : guide ? <Link className="us-action" href={`/us/courses?state=NY&stream=${guide}${grade ? `&grade=${grade}` : ""}`}>
         {grade ? `Return to Grade ${grade} study guide` : "Open the free grade guide"}
       </Link> : <Link href={`/us/courses?${returnQuery}`} className="us-action">
-        {chosen ? `Return to ${chosen.displayName}` : selected ? available ? `View ${selected.label} courses` : `Browse other ${state.name} courses` : "View courses and practice"}
+        {waterGrade ? `Return to Grade ${waterGrade} study guide` : chosen ? `Return to ${chosen.displayName}` : selected ? available ? `View ${selected.label} courses` : `Browse other ${state.name} courses` : "View courses and practice"}
       </Link>}
       {selectedNewea && available && <p><Link className="us-text-link" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link></p>}
     </USHero>

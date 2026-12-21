@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import { practice as regionalPractice } from "@/lib/neweaPractice";
 import { readFileSync } from "node:fs";
 
 let browser: Browser;
@@ -9,7 +10,8 @@ let css: string;
 
 beforeAll(async () => {
   const result = await build({
-    absWorkingDir: process.cwd(), bundle: true, write: false, format: "esm", jsx: "automatic", splitting: true, outdir: "/us-alignment-fixture",
+    absWorkingDir: process.cwd(), loader: { ".woff2": "empty", ".woff": "empty", ".ttf": "empty" },
+    bundle: true, write: false, format: "esm", jsx: "automatic", splitting: true, outdir: "/us-alignment-fixture",
     define: { "process.env.NODE_ENV": '"production"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
@@ -30,7 +32,8 @@ beforeAll(async () => {
       builder.onResolve({ filter: /(?:lib\/trpc|_core\/hooks\/useAuth)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", contents: args.path.endsWith("useAuth")
         ? "export const useAuth=()=>({user:null,isAuthenticated:false});"
-        : `export const trpc = new Proxy({}, {get:()=>new Proxy({}, {get:()=>({
+        : `const utils = {client:{nyGrade:{}}};
+          export const trpc = new Proxy({}, {get:(_, key)=>key === 'useUtils' ? () => utils : new Proxy({}, {get:()=>({
           useQuery:()=>({data:{products:[],email:null},isLoading:false,isError:false}),
           useMutation:()=>({mutate:()=>{throw new Error('Unexpected write in read-only UI test')},isPending:false})
         })})});` }));
@@ -41,7 +44,11 @@ beforeAll(async () => {
   for (const file of result.outputFiles) {
     if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
   }
-  css = readFileSync("client/src/index.css", "utf8") + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
+  // Split builds can emit a lazy lesson's stylesheet before the entry sheet.
+  // Pair the landing page and finder styles with the /stdin.js document below.
+  const entryStyles = result.outputFiles.find(file => file.path.endsWith("/stdin.css"));
+  if (!entryStyles) throw new Error("Missing US alignment fixture entry stylesheet");
+  css = readFileSync("client/src/index.css", "utf8") + entryStyles.text;
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox", "--disable-webgl"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
@@ -58,7 +65,9 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
   await context.route("**/*", route => {
     const request = route.request();
     const script = scripts.get(new URL(request.url()).pathname);
-    if (script && request.resourceType() === "script") return route.fulfill({ contentType: "text/javascript", body: script });
+    // Shared CSS-only imports may emit an empty JavaScript module. Serving
+    // that module lets the lazy guide and quiz chunks finish loading.
+    if (script !== undefined && request.resourceType() === "script") return route.fulfill({ contentType: "text/javascript", body: script });
     return request.resourceType() === "document"
     ? route.fulfill({ contentType: "text/html", body: `<html><head><script id="initial-page-schema" type="application/ld+json">{"@type":"WebPage","name":"Initial document"}</script><style>body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script type="module" src="/stdin.js"></script></body></html>` })
     : route.abort();
@@ -69,6 +78,9 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
     await check(page);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  } catch (error) {
+    if (errors.length) throw new Error(errors.join("\n"), { cause: error });
+    throw error;
   } finally { await context.close(); }
 }
 
@@ -93,11 +105,22 @@ it.each([
     expect(await lesson.locator("output").innerText()).toContain(value);
     await lesson.getByRole("slider", { name: label }).press("ArrowRight");
     expect(await lesson.locator("output").innerText()).not.toContain(value);
-    const quiz = lesson.locator("[data-study-questions]");
-    await quiz.getByRole("radio").first().check();
-    await quiz.getByRole("button", { name: /check answer|confirm answer/i }).click();
+    expect(await page.locator(".quiz-reading-page header h1").innerText()).not.toBe("");
+    const lessonPath = '/us/courses?state=' + state + '&stream=' + stream + '&lesson=' + key;
+    await lesson.getByRole("link", { name: "Start free practice" }).click();
+    const quiz = page.locator(".practice-screen:has([data-testid=practice-question])");
+    await quiz.waitFor();
+    expect(page.url()).toContain(lessonPath + "&practice=guide-1");
+    expect(await lesson.count()).toBe(0);
+    expect(await quiz.locator("button.qs-option").count()).toBe(4);
+    await quiz.locator("button.qs-option").first().click();
+    await quiz.getByRole("button", { name: "Confirm Answer" }).click();
     await quiz.getByRole("button", { name: /next question/i }).waitFor();
+    expect(await quiz.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("1");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await quiz.getByRole("link", { name: "← Return to lesson" }).click();
+    await lesson.waitFor();
+    expect(page.url()).toContain(lessonPath + "#free-exercises");
     await lesson.getByRole("link", { name: "View this course pass" }).click();
     await selected.locator(`[data-us-purchase="${key}"]`).waitFor();
     expect(new URL(page.url()).searchParams.get("state")).toBe(state);
@@ -107,11 +130,17 @@ it.each([
 it("keeps Alaska pond study free, with no commercial fallback on an ambiguous link", async () => {
   await fixture("/us/courses?state=AK&stream=wastewater-treatment", 390, async page => {
     await page.getByRole("link", { name: /open the free WWSP guide/i }).click();
-    await page.locator('[data-lesson="wwsp"] [data-study-questions]').waitFor();
+    const lesson = page.locator('[data-lesson="wwsp"]');
+    await lesson.getByRole("link", { name: "Start free practice" }).click();
+    await page.getByTestId("practice-question").waitFor();
     expect(await page.locator("[data-us-purchase]").count()).toBe(0);
-    await page.goto(page.url() + "&usProduct=wpi-class1-wastewater");
+    await page.getByRole("link", { name: "← Return to lesson" }).click();
+    await lesson.waitFor();
+    const ambiguous = new URL(page.url());
+    ambiguous.searchParams.set("usProduct", "wpi-class1-wastewater");
+    await page.goto(ambiguous.href);
     await page.locator("main [role=alert]").waitFor();
-    expect(await page.locator("[data-us-purchase], [data-study-questions]").count()).toBe(0);
+    expect(await page.locator("[data-us-purchase], [data-lesson], [data-testid=practice-question]").count()).toBe(0);
   });
 }, 15000);
 
@@ -387,7 +416,21 @@ for (const width of [390, 1280]) it(`takes guide-only learners to free study wit
       expect(await link.getAttribute("href")).toBe("/us/courses?" + query + "#free-study");
       await link.click();
       await page.waitForURL(url => url.hash === "#free-study", { waitUntil: "commit" });
-      await page.locator("#free-study " + selector + " .qs-question-card [data-testid=practice-question]").waitFor();
+      const guide = page.locator("#free-study " + selector);
+      await guide.waitFor();
+      if (query.startsWith("state=NY")) {
+        await guide.getByTestId("practice-question").waitFor();
+      } else {
+        const count = query.startsWith("state=WA") ? 3 : 5;
+        const launch = guide.getByRole("link", { name: "Practice " + count + " questions" });
+        expect(await launch.getAttribute("href")).toBe("/us/courses?" + query + "&practice=guide-1");
+        await launch.click();
+        await page.getByTestId("practice-question").waitFor();
+        expect(await page.getByRole("progressbar").getAttribute("aria-valuemax")).toBe(String(count));
+        await page.getByRole("link", { name: "← Study guide" }).click();
+        await guide.waitFor();
+        expect(page.url()).toContain("/us/courses?" + query + "#free-study");
+      }
       expect(await page.locator("[data-us-purchase], #course-prices").count()).toBe(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     });
@@ -513,38 +556,57 @@ it("never suggests drinking water study links for a wastewater-only selection", 
 for (const width of [320, 1280]) it(`completes a free NEWEA set and clears stale results at ${width}px`, async () => {
   await fixture("/us/courses?state=MA&stream=wastewater-collection&grade=I", width, async page => {
     const panel = page.locator("#newea-practice");
-    const radios = panel.getByRole("radio");
-    const choose = panel.getByRole("button", { name: "Choose an answer" });
-    const feedback = panel.locator(".practice-explanation");
-    const progress = panel.getByRole("progressbar");
+    const launch = panel.getByRole("link", { name: "Practice 5 questions" });
+    await launch.click();
+    const quiz = page.locator(".practice-screen:has([data-testid=practice-question])");
+    const choices = quiz.locator("button.qs-option");
+    const choose = quiz.getByRole("button", { name: "Choose an answer" });
+    const feedback = quiz.locator(".practice-explanation");
+    const progress = quiz.getByRole("progressbar");
+    await quiz.waitFor();
+    expect(await panel.count()).toBe(0);
     expect(await page.getByRole("heading", { level: 1 }).count()).toBe(1);
     for (let i = 0; i < 5; i++) {
       expect(await choose.isDisabled()).toBe(true);
       expect(await progress.getAttribute("aria-valuenow")).toBe(String(i));
-      expect(await panel.getByRole("heading", { level: 3, name: `Question ${i + 1} of 5` }).count()).toBe(1);
+      expect(await quiz.getByRole("heading", { level: 1, name: `Question ${i + 1} of 5` }).count()).toBe(1);
       expect(await feedback.count()).toBe(0);
-      expect(await panel.locator("label.qs-option").evaluateAll(options =>
+      expect(await choices.evaluateAll(options =>
         options.length === 4 && options.every(option => option.getBoundingClientRect().height >= 44))).toBe(true);
-      await radios.nth([0, 3, 0, 2, 1][i]).check();
-      expect(await panel.locator("[data-result]").count()).toBe(0);
-      await panel.getByRole("button", { name: "Confirm Answer" }).click();
-      expect(await radios.first().isDisabled()).toBe(true);
+      const selected = choices.nth([0, 3, 0, 2, 1][i]);
+      await selected.click();
+      expect(await quiz.locator("[data-result]").count()).toBe(0);
+      await quiz.getByRole("button", { name: "Confirm Answer" }).click();
+      expect(await choices.first().isDisabled()).toBe(true);
+      expect(await selected.getAttribute("data-result")).toBe(i === 0 ? "wrong" : "correct");
       expect(await feedback.getAttribute("data-correct")).toBe(String(i !== 0));
       expect(await feedback.innerText()).toContain(i === 0 ? "Correct answer · B" : "Correct");
       expect(await progress.getAttribute("aria-valuenow")).toBe(String(i + 1));
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      await panel.getByRole("button", { name: i === 4 ? "See results" : "Next Question" }).click();
+      await quiz.getByRole("button", { name: i === 4 ? "See results" : "Next Question" }).click();
     }
-    await panel.getByText("4 of 5 correct").waitFor();
-    expect(await panel.locator("details").count()).toBe(1);
-    await panel.locator("summary").click();
-    await panel.getByText("You chose", { exact: false }).waitFor();
-    await panel.getByRole("button", { name: "Try Grade I again" }).click();
+    const results = page.locator(".practice-results");
+    await results.getByText("4 of 5 correct").waitFor();
+    expect(await results.locator(".practice-misses li").count()).toBe(1);
+    await results.locator(".practice-misses summary").click();
+    const missed = regionalPractice.I[0];
+    const review = await results.locator(".practice-misses li").innerText();
+    expect(review).toContain(missed.prompt);
+    expect(review).toContain(missed.choices[missed.correct]);
+    expect(review).toContain(missed.explanation);
+    await results.getByRole("button", { name: "Retry missed questions (1)" }).click();
+    expect(await progress.getAttribute("aria-valuemax")).toBe("1");
+    expect(await quiz.getByTestId("practice-question").textContent()).toBe(missed.prompt);
     expect(await choose.isDisabled()).toBe(true);
-    await radios.first().check();
+    await choices.first().click();
+    await quiz.getByRole("link", { name: "← Study guide" }).click();
     await panel.getByRole("button", { name: "Grade III", exact: true }).click();
     await panel.locator('[data-newea-grade="III"]').waitFor();
+    await launch.click();
     expect(await choose.isDisabled()).toBe(true);
+    expect(await progress.getAttribute("aria-valuenow")).toBe("0");
+    expect(await quiz.getByTestId("practice-question").textContent()).toBe(regionalPractice.III[0].prompt);
+    await quiz.getByRole("link", { name: "← Study guide" }).click();
     await page.getByRole("link", { name: "View Massachusetts exam details" }).click();
     await page.getByRole("link", { name: "Return to Grade III NEWEA practice" }).first().click();
     await panel.locator('[data-newea-grade="III"]').waitFor();
@@ -563,29 +625,36 @@ for (const width of [320, 1280]) it(`keeps free study distinct from course acces
     await section.waitFor();
     expect(await section.innerText()).toContain("Voluntary certification");
     expect(await page.locator("[data-us-purchase], #course-prices").count()).toBe(0);
-    const focusedPrompt = section.locator('[data-testid="practice-question"]:focus');
-    expect(await section.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
+    await section.getByRole("link", { name: "Practice 3 questions" }).click();
+    const quiz = page.locator(".practice-screen:has([data-testid=practice-question])");
+    const focusedPrompt = quiz.locator('[data-testid="practice-question"]:focus');
+    expect(await quiz.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
     for (let i = 0; i < 3; i++) {
-      const first = section.getByRole("radio").first();
+      const first = quiz.locator("button.qs-option").first();
       await first.focus();
       await first.press("Space");
-      await section.getByRole("button", { name: "Confirm Answer" }).press("Enter");
-      const feedback = section.locator(".practice-explanation:focus");
+      await quiz.getByRole("button", { name: "Confirm Answer" }).press("Enter");
+      const feedback = quiz.locator(".practice-explanation:focus");
       await feedback.waitFor();
       expect(await feedback.innerText()).toMatch(/Correct|Incorrect/);
-      expect(await section.locator(".practice-explanation-content").innerText()).not.toBe("");
-      expect(await section.locator(".qs-option[data-result=correct]").count()).toBe(1);
-      await section.getByRole("button", { name: i === 2 ? "See results" : "Next Question" }).click();
+      expect(await quiz.locator(".practice-explanation-content").innerText()).not.toBe("");
+      expect(await quiz.locator(".qs-option[data-result=correct]").count()).toBe(1);
+      await quiz.getByRole("button", { name: i === 2 ? "See results" : "Next Question" }).click();
       if (i < 2) await focusedPrompt.waitFor();
     }
-    await section.locator("[data-study-questions] h3:focus").waitFor();
-    await section.getByRole("button", { name: "Try again" }).click();
+    await page.locator(".practice-results h1:focus").waitFor();
+    await page.getByRole("button", { name: "New Session" }).click();
     await focusedPrompt.waitFor();
-    await section.getByRole("radio").last().check();
+    await quiz.locator("button.qs-option").last().click();
+    await quiz.getByRole("link", { name: "← Study guide" }).click();
     await page.getByRole("combobox", { name: "State", exact: true }).selectOption("MI");
     expect(await section.count()).toBe(0);
-    expect(await page.locator('[data-study-guide="MI"]').innerText()).toContain("State exams pending");
-    expect(await page.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
+    const michigan = page.locator('[data-study-guide="MI"]');
+    expect(await michigan.innerText()).toContain("State exams pending");
+    await michigan.getByRole("link", { name: "Practice 3 questions" }).click();
+    expect(await quiz.getByRole("button", { name: "Choose an answer" }).isDisabled()).toBe(true);
+    expect(await quiz.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
+    await quiz.getByRole("link", { name: "← Study guide" }).click();
     await page.getByRole("link", { name: "View Michigan exam details" }).click();
     await page.getByRole("link", { name: "Open guide and practice" }).click();
     await page.locator('[data-study-guide="MI"]').waitFor();

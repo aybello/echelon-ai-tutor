@@ -3793,8 +3793,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "New York State Department of Health (NYSDOH), Bureau of Water Supply Protection",
         "authorityUrl": "https://www.health.ny.gov/environmental/water/drinking/operate/operate.htm",
         "examSystem": "unverified",
-        "localLevels": "New York Grade C is the practical entry treatment credential; grades IA, IIA, IB and IIB are separate local treatment paths.",
-        "note": "New York requires grade-specific validated examinations and state-specific courses, experience and local credential grades. Current NYSDOH sources do not identify a WPI standardized Class I treatment form or a WPI crosswalk, so shared routing remains off.",
+        "localLevels": "Grade C covers qualifying small systems with basic treatment. Grades IIB, IB, IIA and IA depend on treatment processes and design capacity.",
+        "note": "Check your grade with NYSDOH before choosing an exam. New York requires a validated examination for your grade. The free study plans cover individual grades. The course question bank covers the wider treatment stream.",
         "sources": [
           {
             "url": "https://www.health.ny.gov/environmental/water/drinking/operate/operate.htm",
@@ -3814,8 +3814,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "New York State Department of Health (NYSDOH), Bureau of Water Supply Protection",
         "authorityUrl": "https://www.health.ny.gov/environmental/water/drinking/operate/operate.htm",
         "examSystem": "unverified",
-        "localLevels": "New York Grade C and Grade D are local distribution credentials depending on system scope.",
-        "note": "New York requires grade-specific validated examinations and state-specific courses, experience and local credential grades. Current NYSDOH sources do not identify a WPI standardized Class I distribution form or a WPI crosswalk, so shared routing remains off.",
+        "localLevels": "Grade C covers qualifying small systems. Grade D applies to distribution serving over 1,000 people and to qualifying purchasing systems responsible for distribution only.",
+        "note": "Check your grade with NYSDOH before choosing an exam. New York requires a validated examination for your grade. The free study plans cover individual grades. The course question bank covers the wider distribution stream.",
         "sources": [
           {
             "url": "https://www.health.ny.gov/environmental/water/drinking/operate/operate.htm",

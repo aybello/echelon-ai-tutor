@@ -1,3 +1,4 @@
+import { nyExamProfile } from "@shared/nyExamPrep";
 // NYWEA's grade-labelled resources, checked 2026-12-18. These are study
 // references only. They never select a course, product, or shared WPI level.
 export const treatment = "wastewater-treatment";
@@ -6,11 +7,6 @@ export type NYWastewaterStream = typeof treatment | typeof collection;
 export function hasNYGuide(state: string | undefined, stream: string | undefined): stream is NYWastewaterStream {
   return state === "NY" && (stream === treatment || stream === collection);
 }
-
-const safety = "Safety, security and administration";
-const operations = ["Equipment upkeep", "Equipment operation", "Process control", "Lab analysis", safety];
-const activated = ["Equipment operation and upkeep", "Process control", "Lab analysis", safety];
-const sewers = ["Equipment", "Sewer operation and repair", "Lift stations", "System monitoring", safety];
 
 export type Practice = {
   topic: string;
@@ -21,11 +17,16 @@ export type Practice = {
   solution: string;
 };
 
+// The state program gives the total sitting length. The WPI outlines below
+// describe the 100 scored questions, independent of additional trial items.
+const examFormat = {
+  [treatment]: "https://nywea.org/wp-content/uploads/2025/03/CertificationManual_Update_12.17.2024-revised-forms-and-website-links-3.12.2025.pdf#page=9",
+  [collection]: "https://nywea.org/operator-certification/voluntary-collections/",
+};
 const pdf = "https://www.gowpi.org/wp-content/uploads/";
 const groups = [
   {
-    stream: treatment, suffix: "", label: "Other treatment processes", areas: operations,
-    weights: [[25, 25, 30, 10, 10], [20, 25, 30, 15, 10], [20, 25, 30, 15, 10], [15, 20, 35, 20, 10]],
+    stream: treatment, suffix: "", label: "Other treatment processes",
     outline: (i: number) => pdf + `2022/09/22-WPI-017_NTK_WastewaterTREATMENTOperatorClass${["I", "II", "III", "IV"][i]}_9.15.22_JC.pdf`,
     examples: [
       {
@@ -55,8 +56,7 @@ const groups = [
     ],
   },
   {
-    stream: treatment, suffix: "A", label: "Activated sludge", areas: activated,
-    weights: [[39, 38, 10, 13], [37, 40, 10, 13], [30, 40, 15, 15], [28, 42, 15, 15]],
+    stream: treatment, suffix: "A", label: "Activated sludge",
     outline: (i: number) => pdf + `2025/06/WastewaterTreatment-%E2%80%93-Class-${i + 1}.pdf`,
     examples: [
       {
@@ -86,8 +86,7 @@ const groups = [
     ],
   },
   {
-    stream: collection, suffix: "", label: "Voluntary collection system certification", areas: sewers,
-    weights: [[27, 27, 18, 14, 14], [25, 25, 18, 16, 16], [23, 24, 18, 18, 17], [23, 23, 16, 20, 18]],
+    stream: collection, suffix: "", label: "Voluntary collection system certification",
     outline: (i: number) => pdf + `2025/06/Collection-%E2%80%93-Class-${i + 1}.pdf`,
     examples: [
       {
@@ -122,9 +121,9 @@ export function nyGradeGroups(stream: NYWastewaterStream) {
   return groups.filter(group => group.stream === stream).map(group => ({
     label: group.label,
     grades: group.examples.map((practice, i) => ({
-      grade: String(i + 1) + group.suffix,
       outline: group.outline(i),
-      topics: group.areas.map((area, j) => ({ area, count: group.weights[i][j] })),
+      examFormat: examFormat[stream],
+      ...nyExamProfile(stream, String(i + 1) + group.suffix)!,
       practice,
     })),
   }));

@@ -1,0 +1,806 @@
+[
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 2,
+    "expected": {
+      "question": "A plant treats water drawn directly from a reservoir. Which letter identifies the certification grade family for this treatment work?",
+      "options": [
+        "The D grade family",
+        "The C grade family",
+        "The A grade family",
+        "The B grade family"
+      ],
+      "correctIndex": 2,
+      "explanation": "A identifies the surface water treatment grade family, which applies to a plant treating reservoir water."
+    },
+    "set": {
+      "question": "A 3.0 MGD New York plant clarifies and filters water drawn directly from a reservoir. Which letter identifies its treatment grade family?",
+      "explanation": "The A rows apply to filtered surface water and filtered groundwater under the direct influence of surface water. The 3.0 MGD design falls in IA."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. A reservoir alone does not establish the treatment classification.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 3,
+    "expected": {
+      "question": "A facility treats water pumped from drilled wells. Which letter identifies the groundwater treatment grade family?",
+      "options": [
+        "The A grade family",
+        "The C grade family",
+        "The D grade family",
+        "The B grade family"
+      ],
+      "correctIndex": 3,
+      "explanation": "B identifies the groundwater treatment grade family, which applies to water drawn from wells."
+    },
+    "set": {
+      "question": "A municipal plant designed for 1.8 MGD disinfects well water for 5,000 people. The wells are outside direct surface influence and the plant has no clarification. Which treatment grade family applies?",
+      "explanation": "Ordinary groundwater outside direct surface influence fits the B pathway here. At 1.8 MGD the qualifying plant falls in IIB."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Drilled wells can have different approved source classifications.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 4,
+    "expected": {
+      "question": "A utility buys finished drinking water and operates the distribution network. Which letter identifies the distribution and purchased-water grade family?",
+      "options": [
+        "The C grade family",
+        "The D grade family",
+        "The B grade family",
+        "The A grade family"
+      ],
+      "correctIndex": 0,
+      "explanation": "C identifies the grade family for distribution and purchased-water systems."
+    },
+    "set": {
+      "question": "A town serves 4,000 people. It buys finished water, distributes it without further treatment and sells none to other systems. Which New York distribution grade applies?",
+      "options": [
+        "Grade D",
+        "Grade C",
+        "Grade IIB",
+        "Grade IIA"
+      ],
+      "explanation": "A qualifying purchasing system with distribution-only responsibility requires Grade D. The supplier’s treatment grade is a separate matter."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). The original assigns purchased-water distribution to C.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 5,
+    "expected": {
+      "question": "A supervisor is updating a reference card for New York operator certificates. Which letter identifies the small-system grade?",
+      "options": [
+        "The C designation",
+        "The A designation",
+        "The B designation",
+        "The D designation"
+      ],
+      "correctIndex": 3,
+      "explanation": "D is the designation used for the small-system grade."
+    },
+    "set": {
+      "question": "A community system is approved under New York’s basic treatment row and is designed for 750 residents. It uses its own well and purchases no water. Which minimum grade is listed?",
+      "options": [
+        "Grade D",
+        "Grade IIA",
+        "Grade IIB",
+        "Grade C"
+      ],
+      "explanation": "The Grade C row includes approved basic treatment designed for 1,000 people or fewer. Check both design population and treatment complexity."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Grade D is not a general small-system credential.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 8,
+    "expected": {
+      "question": "An applicant for a New York drinking water operator certificate has completed the required DOH-approved training. What additional assessment is required for certification?",
+      "options": [
+        "A written certification examination",
+        "A plant operations demonstration",
+        "An oral certification interview",
+        "A laboratory proficiency exercise"
+      ],
+      "correctIndex": 0,
+      "explanation": "DOH-approved training and a written exam are required for drinking water operator certification."
+    },
+    "set": {
+      "question": "An applicant meets the education, experience and training criteria for initial treatment certification. What examination requirement remains?",
+      "options": [
+        "A validated exam for the applicable grade",
+        "An annual employer performance appraisal",
+        "An operator’s renewal course exit quiz",
+        "A supplier’s equipment acceptance test"
+      ],
+      "explanation": "Applicants must pass the applicable validated examination. Section 5-4.5 allows written, oral or practical skills assessment, alone or in combination."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR §§ 5-4.3–5-4.5. The rule permits several forms of validated examination.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 9,
+    "expected": {
+      "question": "An applicant is comparing courses described as preparation for the drinking water operator exam. What should the applicant verify before counting a course toward required pre-certification training?",
+      "options": [
+        "Utility endorsement of the course",
+        "Instructor licensing for the course",
+        "DOH approval of the course",
+        "College acceptance of the course"
+      ],
+      "correctIndex": 2,
+      "explanation": "The required pre-certification training must come from DOH-approved courses. Other endorsements do not establish DOH approval."
+    },
+    "set": {
+      "question": "A candidate wants to count a course directly toward New York’s prescribed pre-certification training without requesting an equivalency. What should the candidate verify?",
+      "explanation": "For a course claimed as an approved training course, check NYSDOH approval. The department separately evaluates equivalent qualifications or permitted substitutions."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR §§ 5-4.3–5-4.5. Distinguish accepted equivalent training from an ordinary course claim.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 10,
+    "expected": {
+      "question": "A staffing audit finds that an operator's current certificate is a grade below the grade assigned to the operator's system. What does that finding mean for the grade requirement?",
+      "options": [
+        "The certificate matches the required grade in practice",
+        "The certificate qualifies under a lower-grade allowance",
+        "The certificate reduces the system's required grade",
+        "The certificate falls below the required grade"
+      ],
+      "correctIndex": 3,
+      "explanation": "An operator must hold a certificate at or above the system's assigned grade. A lower grade does not meet that requirement."
+    },
+    "set": {
+      "question": "An applicant for responsible charge at a Grade IA plant holds only Grade IIA. How does the certificate compare with the responsible-charge grade requirement?",
+      "explanation": "The operator in responsible charge needs a valid applicable certificate at least equal to the listed plant requirement. A separate assistant grade cannot satisfy that role."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). The operator in responsible charge and an assistant may need different grades.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 13,
+    "expected": {
+      "question": "A wastewater operator earned a New York credential through the national ABC examination and now wants drinking water certification. Which program should the operator contact for the new credential?",
+      "options": [
+        "NYSDEC wastewater operator certification",
+        "ABC wastewater examination registration",
+        "NYSDOH drinking water operator certification",
+        "NYWEA wastewater operator certification"
+      ],
+      "correctIndex": 2,
+      "explanation": "NYSDOH administers drinking water operator certification separately from the New York wastewater certification pathway that uses the national ABC examination."
+    },
+    "set": {
+      "question": "A certified New York wastewater operator is now applying for a drinking water treatment credential. Which program should the operator contact?",
+      "explanation": "NYSDOH handles drinking water operator certification. A wastewater certificate does not by itself establish a New York drinking water grade."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR §§ 5-4.3–5-4.5. Avoid an unsupported assumption about the wastewater exam provider or version.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 14,
+    "expected": {
+      "question": "A town buys finished water from a supplier that treats river water. The town operates its own mains but does not treat the river water. Which grade family describes the town's purchased-water and distribution role?",
+      "options": [
+        "D, for small-system operation",
+        "A, for surface water treatment",
+        "B, for groundwater treatment",
+        "C, for purchased-water distribution"
+      ],
+      "correctIndex": 3,
+      "explanation": "C describes the town's purchased-water and distribution role. The supplier's treatment of river water does not turn the town into a surface water treatment operator."
+    },
+    "set": {
+      "question": "A town qualifies as a purchasing water system under § 5-4.1(s). Its supplier filters river water. The town operates only its own distribution network. Which grade describes the town’s responsibility?",
+      "options": [
+        "C, for a basic treatment plant",
+        "IA, for large filtered supplies",
+        "IIB, for a qualifying well plant",
+        "D, for purchased-water distribution"
+      ],
+      "explanation": "Grade D applies to the town’s qualifying purchasing and distribution role. The source and treatment used by the supplier do not determine the town’s treatment grade."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). Grade C does not describe a purchasing distribution system.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 15,
+    "expected": {
+      "question": "A supervisor sees IIA on a certificate and needs to explain the designation without assigning a size threshold. What do its two parts indicate?",
+      "options": [
+        "II is the size designation and A is the treatment family",
+        "II is the treatment family and A is the size designation",
+        "II is the training level and A is the examination series",
+        "II is the examination series and A is the training level"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Roman numeral identifies the size designation, while A identifies the surface water treatment family."
+    },
+    "set": {
+      "explanation": "In IIA, II identifies the design-capacity band up to and including 2.5 MGD. The A pathway covers surface water or groundwater under direct surface influence with filtration."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. The A designation also includes qualifying groundwater under direct surface influence.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 16,
+    "expected": {
+      "question": "A groundwater system has grown since its certification grade was assigned, but it still treats water from the same wells. What should the manager conclude about the assigned grade?",
+      "options": [
+        "Set the grade using the number of licensed staff",
+        "Review the grade because system size is a factor",
+        "Change the family because the system has grown",
+        "Retain the grade because the wells are unchanged"
+      ],
+      "correctIndex": 1,
+      "explanation": "The system's type and size both matter. Continued use of the same wells does not resolve whether the current size affects the assigned grade."
+    },
+    "set": {
+      "question": "An IIB well plant proposes to expand its approved design from 2.0 to 3.0 MGD with unchanged source and treatment type. What should the manager do about the operator grade?",
+      "explanation": "The approved design capacity determines the split between IIB and IB. A proposed expansion crossing 2.5 MGD warrants a classification and staffing review with the department."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Higher daily withdrawal does not by itself change the plant design capacity.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 17,
+    "expected": {
+      "question": "A utility plans to stop buying finished water and begin treating raw lake water at its new plant. Which change should the manager anticipate when reviewing the grade family for the treatment operation?",
+      "options": [
+        "From purchased-water C to the same distribution grade",
+        "From purchased-water C to surface treatment A",
+        "From purchased-water C to small-system grade D",
+        "From purchased-water C to groundwater treatment B"
+      ],
+      "correctIndex": 1,
+      "explanation": "C describes the purchased-water role, but direct treatment of raw lake water falls in the surface water treatment family, A."
+    },
+    "set": {
+      "question": "A town operating only a qualifying purchased-water distribution system plans a new conventional lake-water filtration plant designed for 3.5 MGD. Which grades identify the original distribution role and the new treatment role respectively?",
+      "options": [
+        "D and IIA",
+        "D and IA",
+        "C and IB",
+        "C and IIB"
+      ],
+      "explanation": "Grade D applies to the original purchasing distribution role. The new 3.5 MGD filtered surface water plant requires IA for responsible charge. Verify the separate distribution assignment as well."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. The initial assignment is D. Specify the new filtration process and keep grade assignments separate.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 19,
+    "expected": {
+      "question": "A surface water plant needs to fill a vacancy. Based on the credentials listed, which applicant has documented that they meet the plant's certification grade requirement?",
+      "options": [
+        "An applicant holding the plant's assigned New York drinking water grade",
+        "An applicant holding a surface water certificate one grade below the plant",
+        "An applicant with DOH-approved training and a passing written exam score",
+        "An applicant holding a New York wastewater certificate earned by examination"
+      ],
+      "correctIndex": 0,
+      "explanation": "The requirement is to hold a drinking water certificate at or above the plant's assigned grade. Training and exam results do not by themselves document that a certificate is held."
+    },
+    "set": {
+      "question": "A filtered surface water plant classified IA needs an operator in responsible charge. Which document establishes the required operator grade?",
+      "options": [
+        "A current New York IA drinking water certificate",
+        "A current New York IIA drinking water certificate",
+        "A passing examination score with a pending application",
+        "An active New York Grade 4A wastewater certificate"
+      ],
+      "explanation": "A current IA certificate satisfies the IA responsible-charge grade requirement. IIA is the listed assistant minimum at this plant. Training records alone do not show an issued certificate."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). Distinguish current certification from training records and assistant status.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 20,
+    "expected": {
+      "question": "A supervisor thinks a groundwater certificate with the same Roman numeral as a surface water plant's assigned grade is a direct match. Which interpretation identifies the flaw in that reasoning?",
+      "options": [
+        "The numeral identifies source type, while the letters describe different system sizes",
+        "The numeral identifies exam level, while the letters show different certification agencies",
+        "The numeral describes size, while the letters distinguish different treatment families",
+        "The numeral establishes grade equivalence, while the letters identify different training providers"
+      ],
+      "correctIndex": 2,
+      "explanation": "A shared numeral does not establish a grade match across treatment families. A identifies surface water treatment and B identifies groundwater treatment."
+    },
+    "set": {
+      "question": "An IB operator applies for responsible charge at an IA filtration plant. What is wrong with assuming that the same Roman numeral makes the credentials interchangeable?",
+      "explanation": "The numeral gives a capacity band within a treatment pathway. A B-grade certificate with the same numeral as an A plant does not establish that the operator has its assigned A grade."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. A and B are distinct plant pathways with exceptions to source-only shortcuts.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 151,
+    "expected": {
+      "question": "A New York water system is hiring an operator for a position that requires a certificate at or above the plant's assigned surface water treatment grade. Which credential meets that requirement?",
+      "options": [
+        "A B-grade certificate with a matching size number",
+        "An A-grade certificate one level below the assigned grade",
+        "A C-grade certificate with a matching size number",
+        "An A-grade certificate at or above the assigned grade"
+      ],
+      "correctIndex": 3,
+      "explanation": "New York uses A grades for surface water treatment, and the operator's certificate must meet or exceed the system's assigned grade."
+    },
+    "set": {
+      "question": "Which New York certificate meets the minimum for responsible charge at a filtered surface water plant classified IIA?",
+      "options": [
+        "A current IIB certificate",
+        "A current Grade D certificate",
+        "A current IB certificate",
+        "A current IA certificate"
+      ],
+      "explanation": "An IIA filtration plant lists IIA for responsible charge. A valid higher certificate in that same A pathway meets the minimum. The matching numeral in IIB does not."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Avoid assuming every surface supply is in A or implying that C has numbered grades.",
+    "source": "content/us-banks/ny-water-treatment/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 3,
+    "expected": {
+      "question": "A trainee reads the designation IA on a New York operator certificate. What does the letter A indicate?",
+      "options": [
+        "A groundwater treatment grade",
+        "A purchased water distribution grade",
+        "A small-system operator grade",
+        "A surface water treatment grade"
+      ],
+      "correctIndex": 3,
+      "explanation": "The A family covers surface water treatment. The Roman numeral identifies the size grade within that family."
+    },
+    "set": {
+      "question": "A trainee sees IA on a New York drinking water certificate. What does its A indicate?",
+      "options": [
+        "A distribution-only purchasing system",
+        "A qualifying B plant without clarification",
+        "A small basic treatment assignment",
+        "A qualifying filtration treatment plant"
+      ],
+      "explanation": "IA denotes a plant with filtration of surface water or groundwater under direct surface influence, designed to treat more than 2.5 MGD. The A letter identifies the treatment pathway."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. A includes filtered groundwater under direct surface influence.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 4,
+    "expected": {
+      "question": "A utility draws water from its own wells and treats it before distribution. Which New York grade family corresponds to the groundwater treatment function?",
+      "options": [
+        "The B grade family",
+        "The D grade family",
+        "The A grade family",
+        "The C grade family"
+      ],
+      "correctIndex": 0,
+      "explanation": "Groundwater treatment uses the B grade family. The size of the system helps determine the specific grade."
+    },
+    "set": {
+      "question": "A 4 MGD treatment facility disinfects groundwater outside direct surface influence, uses no clarification and serves 12,000 people. Which letter describes the treatment pathway?",
+      "explanation": "The B pathway includes groundwater outside direct surface influence. A qualifying 4 MGD plant in that pathway falls in IB. Confirm any separate distribution assignment."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. A well by itself cannot establish a B assignment.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 5,
+    "expected": {
+      "question": "A town buys finished drinking water and operates the distribution network that delivers it. Which grade family is associated with purchased-water distribution?",
+      "options": [
+        "The D grade family",
+        "The B grade family",
+        "The A grade family",
+        "The C grade family"
+      ],
+      "correctIndex": 3,
+      "explanation": "The C family covers distribution and purchased-water operations. Receiving finished water does not make the town a surface water treatment operator."
+    },
+    "set": {
+      "question": "A town qualifies as a purchasing water system under the New York definition. It distributes the finished water without providing additional treatment. Which operator grade applies?",
+      "options": [
+        "Grade IIA",
+        "Grade IIB",
+        "Grade C",
+        "Grade D"
+      ],
+      "explanation": "A New York purchasing system with responsibility only for distribution is assigned D under § 5-4.2(a)(5). The size of the supplier’s plant does not confer a treatment credential on the town."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). The initial key assigns purchasing systems to the wrong grade.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 6,
+    "expected": {
+      "question": "A training coordinator is preparing a chart of New York operator grade families. Which designation should appear beside the small-system category?",
+      "options": [
+        "Grade D designation",
+        "Grade A designation",
+        "Grade B designation",
+        "Grade C designation"
+      ],
+      "correctIndex": 0,
+      "explanation": "New York uses the D designation for its small-system operator grade."
+    },
+    "set": {
+      "question": "A nonpurchasing New York distribution system serves exactly 1,000 people. Which distribution grade does § 5-4.2(a)(5) identify?",
+      "options": [
+        "Grade C",
+        "Grade IA",
+        "Grade IIB",
+        "Grade D"
+      ],
+      "explanation": "Section 5-4.2(a)(5) assigns Grade C to a qualifying distribution system serving 1,000 people or fewer. Check the separate purchasing-system rule before applying this threshold."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. The original small-system label reverses C and D.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 7,
+    "expected": {
+      "question": "A supervisor is explaining why two public water systems may require different operator grades. Which pair of system characteristics determines the grade?",
+      "options": [
+        "System age and system ownership",
+        "System pressure and pipe material",
+        "System type and system size",
+        "System staffing and shift schedule"
+      ],
+      "correctIndex": 2,
+      "explanation": "The grade is set by the public water system's type and size, rather than its staffing or equipment characteristics."
+    },
+    "set": {
+      "explanation": "Start with the system type and size. For distribution, check the population served and whether the system meets the purchasing definition. For treatment, also examine process complexity and design capacity."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. Plant equipment and treatment complexity can matter within a system type.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 8,
+    "expected": {
+      "question": "An applicant has scheduled the written drinking water operator exam and is comparing courses. Which training should the applicant choose to meet the pre-certification requirement?",
+      "options": [
+        "A pre-certification course endorsed by the employer",
+        "A pre-certification course approved by NYSDOH",
+        "A pre-certification course offered by a municipality",
+        "A pre-certification course developed by a vendor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pre-certification training must be through a DOH-approved course. Who offers or endorses the course does not by itself establish DOH approval."
+    },
+    "set": {
+      "question": "A New York Grade D applicant plans to take the prescribed training course without seeking an equivalency. Which course meets the approval requirement?",
+      "explanation": "Verify NYSDOH approval for a course claimed as prescribed training. An employer endorsement alone does not establish approval. The department evaluates any alternate qualifications."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR §§ 5-4.3–5-4.5. Use the ordinary approved-course pathway without presuming an examination format.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 9,
+    "expected": {
+      "question": "An employee finished the DOH-approved pre-certification course but has not taken an exam. Which requirement is still outstanding?",
+      "options": [
+        "A documented field proficiency demonstration",
+        "The written operator certification exam",
+        "An employer's written competency review",
+        "A supervisor's oral certification interview"
+      ],
+      "correctIndex": 1,
+      "explanation": "New York requires a written exam in addition to DOH-approved pre-certification training."
+    },
+    "set": {
+      "question": "An applicant for initial Grade D certification has met the education, experience and course requirements. Which assessment remains?",
+      "options": [
+        "An in-house permit renewal interview",
+        "The validated Grade D examination",
+        "A vendor’s valve operation checklist",
+        "A workplace orientation skills test"
+      ],
+      "explanation": "An applicant must pass the relevant validated examination. Section 5-4.5 permits written, oral or practical skills formats, alone or together."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR §§ 5-4.3–5-4.5. A written-only requirement is too narrow.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 11,
+    "expected": {
+      "question": "Two applicants hold certificates in the appropriate distribution grade family. One is below the system's required grade and the other is above it. Whose certificate meets the grade requirement?",
+      "options": [
+        "The applicant with the lower grade certificate",
+        "The applicant whose certificate was issued first",
+        "Each applicant with a distribution certificate",
+        "The applicant with the higher grade certificate"
+      ],
+      "correctIndex": 3,
+      "explanation": "The certificate must be at or above the system's required grade. Being in the right family does not make a lower grade sufficient."
+    },
+    "set": {
+      "question": "A New York distribution system serves 6,000 people. Which document demonstrates the listed distribution credential for responsible charge?",
+      "options": [
+        "A Grade C course completion record",
+        "A current IA treatment certificate",
+        "A passing D score pending certification",
+        "A current Grade D certificate"
+      ],
+      "explanation": "Table 5-4.2 and § 5-4.2(a)(5) assign D for this distribution scope. A plant treatment certificate or a pending exam result alone does not establish D certification."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). The old example implies a hierarchy of numbered distribution certificates.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 12,
+    "expected": {
+      "question": "An operator moves from one purchased-water distribution system to another of a different size. Which grade should the new employer use as the minimum when evaluating the operator's current certificate?",
+      "options": [
+        "The grade required for the receiving system",
+        "The grade covered by the operator's last course",
+        "The grade required for the former system",
+        "The grade held by the departing operator"
+      ],
+      "correctIndex": 0,
+      "explanation": "New York sets the required grade by system type and size. The operator's certificate must meet or exceed the grade required for the receiving system."
+    },
+    "set": {
+      "question": "A distribution operator moves from a large purchasing system to a smaller one. Both qualify under § 5-4.1(s). Which grade requirement should the new employer check?",
+      "explanation": "Verify the new system’s assignment and the operator’s current credential. A change in the size of a qualifying purchasing system alone does not create a numbered distribution grade."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). Use the defined purchasing role, without inventing size levels within the D assignment.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 14,
+    "expected": {
+      "question": "A trainee compares two surface water treatment grade designations that have different Roman numerals but the same letter A. What distinction do the numerals show?",
+      "options": [
+        "Different source types within the same size grade",
+        "Different training routes within the same treatment family",
+        "Different exam formats within the same size grade",
+        "Different size grades within the same treatment family"
+      ],
+      "correctIndex": 3,
+      "explanation": "The letter identifies the source or system type family, and the numeral distinguishes size grades within that family."
+    },
+    "set": {
+      "question": "Two New York filtered surface water plants have grades IA and IIA. What distinction do their Roman numerals show?",
+      "explanation": "The numeral distinguishes design-capacity bands in a treatment pathway. Within A, I applies above 2.5 MGD and II applies at or below 2.5 MGD."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. A and B depend on the process and source. The numeral is a design-capacity distinction.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 15,
+    "expected": {
+      "question": "A town buys finished water from a regional plant that treats river water. The town operates its distribution system but does not operate the plant, and its system does not qualify for small-system Grade D. Which New York grade families apply to the town and the plant, respectively?",
+      "options": [
+        "A for the town and C for the plant",
+        "C for the town and A for the plant",
+        "B for the town and A for the plant",
+        "C for the town and B for the plant"
+      ],
+      "correctIndex": 1,
+      "explanation": "The town distributes purchased water and does not qualify for Grade D, so it falls in the C family. The plant treats river water, a surface water source, so it falls in the A family."
+    },
+    "set": {
+      "question": "A town qualifies as a distribution-only purchasing water system. The supplier operates a conventional river filtration plant designed for 5 MGD. What minimum operator grades apply to the town’s distribution system and the supplier’s plant respectively?",
+      "options": [
+        "C and IA",
+        "D and IA",
+        "D and IIB",
+        "C and IIA"
+      ],
+      "explanation": "The town’s distribution responsibility requires D. The supplier’s conventional river filtration plant falls in IA because its 5 MGD design exceeds 2.5 MGD."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a), Table 5-4.2. A qualifying purchasing system is D. Specify filtration before assigning A to its supplier.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 16,
+    "expected": {
+      "question": "A candidate for drinking water operator certification asks whether to use the NYSDEC and NYWEA national ABC exam route described by a wastewater coworker. Which response is accurate?",
+      "options": [
+        "That route is for wastewater; drinking water certification is through NYSDOH",
+        "That route is for distribution; treatment certification is through NYSDOH",
+        "That route is for surface water; groundwater certification is through NYSDOH",
+        "That route is for small systems; larger system certification is through NYSDOH"
+      ],
+      "correctIndex": 0,
+      "explanation": "The NYSDEC and NYWEA route described is for wastewater. NYSDOH administers drinking water operator certification, including distribution grades."
+    },
+    "set": {
+      "question": "A wastewater coworker recommends the NYSDEC and NYWEA pathway for a New York Grade D drinking water credential. Which response is accurate?",
+      "options": [
+        "Apply for drinking water certification through NYSDOH",
+        "Request a distribution certificate from NYWEA",
+        "Apply for a wastewater treatment grade through NYSDEC",
+        "Request a transfer based on the wastewater exam alone"
+      ],
+      "explanation": "New York drinking water distribution certification is administered by NYSDOH. The wastewater path is separate."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR §§ 5-4.3–5-4.5. Keep the drinking water requirement independent of wastewater provider assumptions.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 18,
+    "expected": {
+      "question": "An applicant passes the written exam after taking an employer's course. The course is confirmed not to be DOH-approved. Which requirement has the applicant yet to meet?",
+      "options": [
+        "Completion of an employer-administered practical examination",
+        "Completion of DOH-approved pre-certification training",
+        "Completion of the written certification examination",
+        "Completion of a national ABC wastewater examination"
+      ],
+      "correctIndex": 1,
+      "explanation": "Passing the written exam does not replace DOH-approved pre-certification training. Both are required."
+    },
+    "set": {
+      "question": "A Grade D applicant passed the validated exam. The employer’s course lacked approval and the department has accepted no equivalent training or substitution. What is still required?",
+      "explanation": "Passing an exam does not establish the required training. With no equivalency or substitution accepted, complete the prescribed approved course."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR §§ 5-4.3–5-4.5. Equivalency requests require departmental review and the validated exam can take several forms.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 19,
+    "expected": {
+      "question": "A hiring file lists an applicant's New York drinking water course completion and written exam result. What should the manager verify to establish that the applicant meets the system's certification grade requirement?",
+      "options": [
+        "A transcript listing training for the system's grade",
+        "A personnel record listing prior operator duties",
+        "An exam score above the passing mark",
+        "A certificate at or above the system's grade"
+      ],
+      "correctIndex": 3,
+      "explanation": "Course and exam records show progress through the certification process. The grade requirement is met by holding the appropriate certificate at or above the system's grade."
+    },
+    "set": {
+      "question": "Which record establishes the applicable New York distribution credential for an operator assigned to a system serving 2,500 people?",
+      "options": [
+        "A transcript from a Grade D training course",
+        "A record of three years of service on the crew",
+        "A passing score on a validated Grade D exam",
+        "A current Grade D distribution certificate"
+      ],
+      "explanation": "Check a current distribution certificate for the applicable § 5-4.2(a)(5) assignment. Neither course completion nor an exam result on its own establishes certification."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). Avoid an inference that any higher treatment grade authorizes distribution.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 21,
+    "expected": {
+      "question": "A utility has confirmed its purchased-water system's required C grade. It is comparing a current operator below that grade, an applicant who passed the exam but has not been issued a certificate, and an applicant certified above the required C grade. Which staffing recommendation is supported?",
+      "options": [
+        "Select the current operator with a lower C grade",
+        "Select the applicant who passed the written exam",
+        "Treat the two C-grade certificate holders as equivalent",
+        "Select the applicant certified above the required C grade"
+      ],
+      "correctIndex": 3,
+      "explanation": "A higher applicable C certificate meets the requirement. A lower C certificate falls short, and an exam result does not establish that the applicant holds a certificate."
+    },
+    "set": {
+      "question": "A nonpurchasing distribution system serving 850 people is filling the responsible-charge role. Which applicant has documented the Grade C credential shown for that assignment?",
+      "options": [
+        "An employee with six months of experience only",
+        "A candidate with a passing C score awaiting issuance",
+        "A trainee with an approved Grade C course certificate only",
+        "An operator holding a valid NYSDOH Grade C certificate"
+      ],
+      "explanation": "For a nonpurchasing distribution system serving 850 people, § 5-4.2(a)(5) identifies C. An employee awaiting certificate issuance cannot use an exam result as a substitute."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). C has no numbered grade ladder. The original describes a fictitious higher C certificate and misclassifies purchasing systems.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 22,
+    "expected": {
+      "question": "A town stops treating its own river water and begins buying finished water. Its system size is unchanged, and it does not qualify for small-system Grade D. How should the town determine its new operator certification grade?",
+      "options": [
+        "Use the B family and determine the grade from the current system size",
+        "Use the C family and carry over the numeral from the former A grade",
+        "Use the C family and determine the grade from the current system size",
+        "Retain the A family and keep the former grade because the size is unchanged"
+      ],
+      "correctIndex": 2,
+      "explanation": "Purchased water puts this system in the C family because Grade D does not apply. The specific grade must be determined using the size criteria for the C family rather than carrying over the former A-grade numeral."
+    },
+    "set": {
+      "question": "A town retires its conventional river filtration plant and becomes a qualifying purchasing system. It now only distributes finished water. What grade should it verify for responsible charge of that distribution system?",
+      "options": [
+        "Keep the former A treatment grade",
+        "Select a B plant grade by design flow",
+        "Verify the Grade D distribution credential",
+        "Assign Grade C based on the previous plant size"
+      ],
+      "explanation": "A distribution-only system meeting § 5-4.1(s) falls under Grade D. A former treatment plant’s Roman numeral does not transfer to a distribution credential."
+    },
+    "keyChanged": true,
+    "reason": "10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5). D is the purchasing route. C does not carry numbered size levels.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  },
+  {
+    "bankKey": "ny-water-distribution",
+    "questionNum": 172,
+    "expected": {
+      "question": "A New York utility is hiring a certified operator for its distribution system. How must the operator's certificate grade compare with the system's required grade?",
+      "options": [
+        "It may be one grade below the system grade",
+        "It must meet or exceed the required system grade",
+        "It must match the required system grade exactly",
+        "It must exceed the required system grade"
+      ],
+      "correctIndex": 1,
+      "explanation": "New York requires a certificate at or above the grade required for the system. An exact match is acceptable but is not required."
+    },
+    "set": {
+      "question": "Under New York’s general responsible-charge rule, how must a valid certificate applicable to the particular system compare with its required grade?",
+      "explanation": "Section 5-4.2(a)(2) specifies a certificate equal to or greater than the requirement. For distribution, § 5-4.2(a)(5) restricts applicable credentials to the stated C and D assignments. A treatment grade alone does not demonstrate distribution authority."
+    },
+    "keyChanged": false,
+    "reason": "10 NYCRR § 5-4.2(a)(2)–(5). The minimum-grade rule must be read together with the distribution-only classification limits.",
+    "source": "content/us-banks/ny-water-distribution/questions/bank-250.json"
+  }
+]

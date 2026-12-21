@@ -1,0 +1,120 @@
+{
+  "revision": "ny-5b76a5a77ce5d2e2",
+  "unique": 13878,
+  "byGrade": {
+    "ny-wastewater-treatment-1": {
+      "sha256": "079407e7281c0ad4cf4c5a7e36f35515f25da3b1b02a460ffc7d318953186fed",
+      "count": 1000,
+      "calculations": 100,
+      "modules": 5
+    },
+    "ny-wastewater-treatment-2": {
+      "sha256": "e10732471a0097023e9a803a29d5c34ec3ae4aaf54479284b67d159475d472b5",
+      "count": 1000,
+      "calculations": 120,
+      "modules": 5
+    },
+    "ny-wastewater-treatment-3": {
+      "sha256": "3923f72ef82913ac33e8adce515b055bc9696f62a152759958358678bd2e80a1",
+      "count": 1000,
+      "calculations": 150,
+      "modules": 5
+    },
+    "ny-wastewater-treatment-4": {
+      "sha256": "2c81886b80bd1f64a65ae02c7762b4d2bf1b838ef25282c5dbefa2863ea7356b",
+      "count": 1000,
+      "calculations": 180,
+      "modules": 5
+    },
+    "ny-wastewater-treatment-1a": {
+      "sha256": "c9e453fce5977d33c36bde77561a45a3b860f3c28c088544810943d49cca91dd",
+      "count": 1000,
+      "calculations": 100,
+      "modules": 4
+    },
+    "ny-wastewater-treatment-2a": {
+      "sha256": "d8adc48f9aabdeee930757562b0f49c46ffbcb3fa7cb55cd0f1acb758f0df4dc",
+      "count": 1000,
+      "calculations": 120,
+      "modules": 4
+    },
+    "ny-wastewater-treatment-3a": {
+      "sha256": "5d477b9a6b1624c60b4ffd309d763bcda1426472c7f5e9dba4f9bbccd6e15eee",
+      "count": 1000,
+      "calculations": 140,
+      "modules": 4
+    },
+    "ny-wastewater-treatment-4a": {
+      "sha256": "f9cd2f837a948ae6716da3cb85dcbeca045ff42605b84ca980ba5ad6c640a66e",
+      "count": 1000,
+      "calculations": 160,
+      "modules": 4
+    },
+    "ny-wastewater-collection-1": {
+      "sha256": "b190add42813148593373d8a0758ea88fdbd44b0dd837b75aedce9f6f2d43959",
+      "count": 1000,
+      "calculations": 100,
+      "modules": 5
+    },
+    "ny-wastewater-collection-2": {
+      "sha256": "1c81852dc3c8f8d57e0a7017c4dd59c56db47e752d49c0a5fbfd12104ee84214",
+      "count": 1000,
+      "calculations": 100,
+      "modules": 5
+    },
+    "ny-wastewater-collection-3": {
+      "sha256": "29112575b14a693979c5ee1ede0a92f48dd3552a68b92a58c59ef6f12b68f4a0",
+      "count": 1000,
+      "calculations": 120,
+      "modules": 5
+    },
+    "ny-wastewater-collection-4": {
+      "sha256": "91f4b55489a7e09c05f7e21033fea3da9051827ab9bf13574a3d121a7271936c",
+      "count": 1000,
+      "calculations": 160,
+      "modules": 5
+    },
+    "ny-water-treatment-c": {
+      "sha256": "3b1d2393dc75bd8e034f0027185b3f927ebc01eab90ad717bb2e689e0ea905d1",
+      "count": 1000,
+      "calculations": 120,
+      "modules": 10
+    },
+    "ny-water-treatment-iib": {
+      "sha256": "82cab8690f02ae8f00979982b4214e7bd76ef7498d28d2003c20fe044aa96a94",
+      "count": 1000,
+      "calculations": 150,
+      "modules": 11
+    },
+    "ny-water-treatment-ib": {
+      "sha256": "0d90d656be6100c01f7e36a8d31d380c92be23f9ac8971dfb317e6ba565271aa",
+      "count": 1000,
+      "calculations": 170,
+      "modules": 11
+    },
+    "ny-water-treatment-iia": {
+      "sha256": "81a90fde4035c4e47608e16f43689952c562d218b34d2bcead648b56cee514ed",
+      "count": 1000,
+      "calculations": 150,
+      "modules": 12
+    },
+    "ny-water-treatment-ia": {
+      "sha256": "8a4e0c4ed3c8673cba8742f184353ed77cd77fbdbb6a26fae528b9924b637fbc",
+      "count": 1000,
+      "calculations": 180,
+      "modules": 12
+    },
+    "ny-water-distribution-c": {
+      "sha256": "1d5eb2c65d1b3c93b493dc18659b1b89e21689e80255b763e9ec3d79d1ca3684",
+      "count": 1000,
+      "calculations": 100,
+      "modules": 11
+    },
+    "ny-water-distribution-d": {
+      "sha256": "74138c58aa91803ccb2e4bdc624d71bb3a6c65e7161d8acca386bf1f4f696041",
+      "count": 1000,
+      "calculations": 150,
+      "modules": 11
+    }
+  }
+}

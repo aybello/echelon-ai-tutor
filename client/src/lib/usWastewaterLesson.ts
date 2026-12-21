@@ -56,6 +56,17 @@ export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
 }
 
 export function localStudyLesson(state?: USStateConfig, course?: CourseEntry) {
+  if (state?.code === "NY" && course && (course.courseKey === "ny-water-treatment" || course.courseKey === "ny-water-distribution")) {
+    const distribution = course.track === "water-distribution";
+    return {
+      kind: "water" as const,
+      title: "New York water " + (distribution ? "distribution" : "treatment"),
+      href: "/us/courses?state=NY&stream=" + course.track + "#free-study",
+      link: "New York grade plans and free practice",
+      scope: "Choose Grade " + (distribution ? "C or D" : "C, IIB, IB, IIA or IA") +
+        " for the free study plan. The optional pass covers this whole stream. Check your approved exam with NYSDOH.",
+    };
+  }
   const water = waterPracticeForCourse(state?.code, course?.courseKey);
   if (!water) return wastewaterLesson(state, course);
   return {

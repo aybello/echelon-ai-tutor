@@ -1,3 +1,7 @@
+import { nyStudyPageHref, readNYStudyPage } from "./nyStudyPages";
+import { readGuidePractice, guidePracticeHref } from "./usGuidePractice";
+import { nyPracticeHref, nyPracticeQuery } from "./nyGradePractice";
+import { nyExamProfile, nyWaterGrade, nyWaterQuizGrade } from "./nyExamPrep";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
@@ -203,6 +207,9 @@ export function safeCurrentDestination(destination: string): string {
     if (edition) params.set("state", edition.code);
     const tab = query.get("tab");
     if (tab && query.getAll("tab").length === 1 && ["practice", "mock", "flashcards", "games", "notes", "home"].includes(tab)) params.set("tab", tab);
+    const grade = edition && edition.code === "NY" && query.getAll("grade").length === 1
+      ? nyExamProfile("wastewater-" + wastewater, query.get("grade"))?.grade : undefined;
+    if (grade) params.set("grade", grade);
     return url.pathname + (params.size ? "?" + params : "");
   }
   // The state picker also works without country=US. Rebuild the selection from
@@ -210,8 +217,18 @@ export function safeCurrentDestination(destination: string): string {
   if (url.pathname === "/us/courses" || url.pathname === "/us/courses/") {
     const query = url.searchParams;
     if (hasNovaScotiaProvince(query)) return "/pricing?province=NS";
+    const practice = nyPracticeQuery(query);
+    if (practice) return nyPracticeHref(practice.selection, practice.sample ? "sample" : "course");
+    const reading = readNYStudyPage(query);
+    if (reading) return nyStudyPageHref(reading.selection, reading.activity, {
+      section: query.has("section") ? Number(query.get("section")) : undefined,
+      from: query.get("from") === "course" ? "course" : undefined,
+    });
     const water = waterPracticeFromQuery(query);
-    if (water) return waterPracticeHref(water);
+    if (water) {
+      const unit = readGuidePractice(url.search);
+      return unit ? guidePracticeHref(url.search, unit) : waterPracticeHref(water);
+    }
     const state = getStateByCode(query.get("state"));
     const stream = US_STREAMS.find(item => item.key === query.get("stream"))?.key;
     if (query.get("country") === "US") params.set("country", "US");
@@ -224,6 +241,11 @@ export function safeCurrentDestination(destination: string): string {
       const pass = wastewaterStreamForProduct(product);
       if (pass && stream === "wastewater-" + pass && (!state || wastewaterEdition(pass, state.code))) params.set("usProduct", product);
       else if (selected) params.set("usProduct", selected.courseKey);
+    }
+    if (state?.code === "NY" && stream && !query.has("province") && !query.has("lesson")
+        && ["state", "stream", "grade"].every(key => query.getAll(key).length === 1)) {
+      const grade = nyExamProfile(stream, query.get("grade"))?.grade ?? nyWaterGrade(stream, query.get("grade"));
+      if (grade) params.set("grade", grade);
     }
     const hash = url.hash === "#course-prices" || url.hash === "#courses" ? url.hash : "";
     return `${url.pathname}${params.size ? `?${params}` : ""}${hash}`;
@@ -243,6 +265,13 @@ export function safeCurrentDestination(destination: string): string {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);
+    if (state?.code === "NY") {
+      for (const stream of ["water-treatment", "water-distribution"] as const) {
+        if (url.pathname !== resolveCourseKey("ny-" + stream)?.quizPath) continue;
+        const grade = nyWaterQuizGrade(stream, url.searchParams);
+        if (grade) params.set("grade", grade);
+      }
+    }
   }
   if (url.pathname === "/dashboard" && params.has("course")) {
     const result = dashboardExamResult(url.searchParams);

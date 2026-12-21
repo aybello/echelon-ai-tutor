@@ -1,0 +1,41 @@
+.quiz-reading-page .practice-header-inner {
+  width: 100%;
+  margin-inline: auto;
+}
+.quiz-reading-page .practice-title-row {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.quiz-reading-page .quiz-reading-content.us-page {
+  background: transparent;
+  min-height: 0;
+  width: 100%;
+  margin-inline: auto;
+  padding: 0;
+}
+.quiz-reading-content.us-page .us-main {
+  padding: 0;
+  width: 100%;
+  margin: 0;
+}
+.quiz-reading-page .quiz-reading-content .water-study .water-intro,
+.quiz-reading-page .quiz-reading-content .water-study .water-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+.quiz-reading-page .water-model { max-width: 560px; }
+.quiz-reading-content .us-action { white-space: normal; }
+.quiz-reading-content :is(h2, h3, p, summary, a, li) { overflow-wrap: anywhere; }
+.quiz-reading-page.practice-screen.learning-redesign.focused-practice .practice-header-inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.practice-screen.quiz-reading-page:has(.echelon-course-bar) .practice-title-row {
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+}
+.quiz-reading-page #course-page-heading:focus { outline: none; }
+.quiz-reading-page.practice-screen .practice-title-row .workspace-eyebrow { display: block; }

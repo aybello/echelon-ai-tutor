@@ -1,3 +1,9 @@
+import { readGuidePractice } from "@shared/usGuidePractice";
+import { readNYStudyPage } from "@shared/nyStudyPages";
+import { practice as regionalPractice, topics as regionalTopics } from "@/lib/neweaPractice";
+import { nyPracticeQuery } from "@shared/nyGradePractice";
+import { nyWaterGrade, nyWaterGrades } from "@shared/nyExamPrep";
+import NYGradeStudy from "@/components/NYGradeStudy";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { lazy, Suspense, useEffect } from "react";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
@@ -19,15 +25,26 @@ import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { getStateByCode, US_STATE_CONFIGS, US_STREAMS, getUSProgramCoverage, sharedUSCourses, matchedUSCourses, independentUSPracticeCourses, resolveUSProgram } from "@/lib/stateConfig";
-import { usCatalogueCourses, usCourseChoiceLabel, selectedUSCatalogueCourse } from "@shared/usExamRouting";
+import { usCatalogueCourses, usCourseChoiceLabel, usCourseHref, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 
+const FreeQuiz = lazy(() => import("./USGuideQuiz"));
+const GradeStudyPage = lazy(() => import("./NYGradeStudyPage"));
+const GradePractice = lazy(() => import("./NYGradeQuiz"));
 const USWaterStudy = lazy(() => import("./USWaterStudy"));
 const USWastewaterLesson = lazy(() => import("./USWastewaterLesson"));
 
 export default function USCourses() {
   const search = useSearch();
   const query = new URLSearchParams(search);
+  const activity = readNYStudyPage(query);
+  if (activity) return <Suspense fallback={<p role="status">Loading study page…</p>}>
+    <GradeStudyPage key={search} {...activity} />
+  </Suspense>;
+  const gradeQuiz = nyPracticeQuery(query);
+  if (gradeQuiz) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
+    <GradePractice key={search} {...gradeQuiz} />
+  </Suspense>;
   const water = waterPracticeFromQuery(query);
   if (water) return <Suspense fallback={<p role="status">Loading water study guide…</p>}>
     <USWaterStudy key={search} route={water} />
@@ -59,8 +76,8 @@ function CourseCatalogue() {
   const expandedPass = chosenPass ?? (!query.has("usProduct") && state && stream ? passes[0] : undefined);
   const passMismatch = state && stream && passes.length > 0 && query.has("usProduct") && !chosenPass;
   useEffect(() => {
-    if (window.location.hash !== "#free-study") return;
-    const target = document.getElementById("free-study");
+    if (!["#free-study", "#ny-grade-plan"].includes(window.location.hash)) return;
+    const target = document.getElementById(window.location.hash.slice(1));
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: "start" });
   }, [search, expandedPass]);
@@ -79,6 +96,10 @@ function CourseCatalogue() {
     const study = wastewaterStudy(state.code, item.key, usCatalogueCourses(state, item.key).length > 0);
     return study ? [{ label: item.label, href: study.href }] : [];
   }) : [];
+  const waterGuide = !invalidFilter && state?.code === "NY"
+    && (stream?.key === "water-treatment" || stream?.key === "water-distribution") ? stream.key : undefined;
+  const waterBank = waterGuide && inventory.live ? practiceCourses.find(course =>
+    course.courseKey === "ny-" + waterGuide && inventory.countFor(course.courseKey)) : undefined;
   const requestedGrade = query.getAll("grade").length > 1 ? "" : query.get("grade");
   const regional = !invalidFilter && hasNeweaPractice(state?.code, stream?.key);
   // Keep the independent course cards in NH and VT available. When someone
@@ -86,7 +107,7 @@ function CourseCatalogue() {
   const selected = query.getAll("usProduct").length === 1
     ? selectedUSCatalogueCourse(choices, query.get("usProduct")) : undefined;
   const showPractice = regional && (!choices.length || (query.has("grade") && !selected));
-  const grade = guideStream ? nyGrade(guideStream, requestedGrade)?.grade
+  const grade = waterGuide ? nyWaterGrade(waterGuide, requestedGrade) : guideStream ? nyGrade(guideStream, requestedGrade)?.grade
     : showPractice ? neweaGrade(requestedGrade ?? "I") : undefined;
   const details = new URLSearchParams();
   if (stream) details.set("stream", stream.key);
@@ -114,8 +135,19 @@ function CourseCatalogue() {
   const mixedPrograms = coveragePrograms.filter(item => item.coverage.kind === "state-with-wpi-component");
   const withoutSharedCourses = coveragePrograms.filter(item => !item.coverage.hasSharedCourse);
   usePageMeta({ title: "US Operator Exam Courses | Echelon Institute", description: "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation for other streams and class levels." });
+  if (state && readGuidePractice(search) === 1) {
+    const regionGrade = showPractice && neweaGrade(grade ?? null);
+    if (regionGrade) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
+      <FreeQuiz key={search} pool={regionalPractice[regionGrade]} topics={regionalTopics}
+        title={state.name + " · NEWEA collection · Grade " + regionGrade} />
+    </Suspense>;
+    if (localGuide && stream && !query.has("grade")) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
+      <FreeQuiz key={search} pool={localGuide.questions} title={state.name + " · " + stream.label} />
+    </Suspense>;
+  }
   const select = (key: "state" | "stream" | "usProduct" | "grade", value: string) => {
     const next = new URLSearchParams(search);
+    next.delete("practice");
     if (value) next.set(key, value); else next.delete(key);
     // A changed filter makes the old selection stale; drop it rather than risk
     // presenting a course from a different state or stream as the choice.
@@ -126,7 +158,7 @@ function CourseCatalogue() {
   return <USPageLayout>
     <USHero title="US operator exam courses">
       {localGuide ? <p>Check the certification path for {state?.name} and try a short practice set. No account or payment is needed.</p>
-        : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade to see the topics and try a calculation.</p>
+        : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade for a study plan, a worked case and a practice quiz.</p>
         : regional && !choices.length ? <p>Explore free wastewater collection practice for New England.</p>
         : <p>{state ? `Review the courses listed for ${state.name}. Check your local class or grade before choosing a pass.` : "Choose your state and certification stream to find the courses available for your exam."} Independent practice banks are listed separately from confirmed program matches.</p>}
       <div className="us-filters">
@@ -169,12 +201,30 @@ function CourseCatalogue() {
         <h2>Free study guides for {state?.name}</h2>
         <div className="us-actions">{guideLinks.map(link => <Link key={link.href} className="us-action us-action-secondary" href={link.href}>{link.label}</Link>)}</div>
       </div>}
-      {(localGuide || showPractice || guideStream) && state && <div id="free-study" tabIndex={-1}>
+      {(localGuide || showPractice || guideStream || waterGuide) && state && <div id="free-study" tabIndex={-1}>
         <span className="us-kicker">Free study guide · {state.name}</span>
+        {waterGuide && <section className="ny-picker" aria-label="New York water study">
+          <div>
+            <h2>Choose your New York water grade</h2>
+            <p>{waterGuide === "water-treatment" ? "Check the treatment process and design capacity on your approval. The A and B grades cover different systems."
+              : "Grade C includes small-system responsibilities. Check whether your system requires a Grade D distribution operator."}</p>
+            <p>Use the free lessons and questions for your grade. The course bank covers the full stream. NYSDOH determines eligibility and exam requirements.</p>
+          </div>
+          <div className="ny-groups">
+            <fieldset><legend>Grade on your approval</legend><div>
+              {nyWaterGrades[waterGuide].map(g => <button key={g} type="button" aria-label={"Grade " + g}
+                aria-pressed={g === grade} onClick={() => select("grade", g)}>{g}</button>)}
+            </div></fieldset>
+            {requestedGrade !== null && !grade && <p role="alert">Choose a valid grade for this water system.</p>}
+          </div>
+        </section>}
         {localGuide && <WastewaterGuide key={state.code + localGuide.stream} guide={localGuide} stateName={state.name} />}
         {showPractice && <NeweaPractice key={state.code} grade={neweaGrade(grade ?? null)} onSelect={value => select("grade", value)} />}
         {guideStream && <NYWastewaterGuide stream={guideStream} requested={requestedGrade}
           onSelect={value => select("grade", value)} />}
+        {(guideStream || waterGuide) && grade && stream &&
+          <NYGradeStudy key={stream.key + "-" + grade} stream={stream.key} grade={grade} hasOffer={!!expandedPass}
+            waterPractice={waterBank ? usCourseHref(waterBank, "practice", "NY") : undefined} />}
       </div>}
       {regional && !showPractice && state && <Link className="us-text-link" href={neweaHref(state.code)}>
         Try free NEWEA practice

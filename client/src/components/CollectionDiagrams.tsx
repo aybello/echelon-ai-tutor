@@ -52,7 +52,7 @@ export function SourcesDiagram({ active, onClick, color }: DiagramProps) {
     { id: "backwater_valve",x: 530, y: 195, text: "Backwater Valve" },
   ];
   return (
-    <svg viewBox="0 0 640 230" width="100%" height="auto">
+    <svg viewBox="0 0 640 230" width="100%">
       {/* House */}
       <polygon points="30,80 80,45 130,80" fill="#FCA5A5" stroke="#EF4444" strokeWidth={2} />
       <rect x={35} y={80} width={90} height={60} rx={2} fill="#FEE2E2" stroke="#EF4444" strokeWidth={2} />
@@ -100,7 +100,7 @@ export function LateralDiagram({ active, onClick, color }: DiagramProps) {
     { id: "cleanout",    x: 460, y: 195, text: "Cleanout" },
   ];
   return (
-    <svg viewBox="0 0 640 230" width="100%" height="auto">
+    <svg viewBox="0 0 640 230" width="100%">
       {/* Ground line */}
       <line x1={20} y1={100} x2={620} y2={100} stroke="#D1D5DB" strokeWidth={1} strokeDasharray="6 4" />
       {/* Sewer main (horizontal at bottom) */}
@@ -144,7 +144,7 @@ export function GravitySewerDiagram({ active, onClick, color }: DiagramProps) {
     { id: "manhole_conn",  x: 420, y: 195, text: "Manhole Connection" },
   ];
   return (
-    <svg viewBox="0 0 640 230" width="100%" height="auto">
+    <svg viewBox="0 0 640 230" width="100%">
       {/* Ground line */}
       <line x1={20} y1={80} x2={620} y2={80} stroke="#D1D5DB" strokeWidth={1} strokeDasharray="6 4" />
       <text x={30} y={74} fontSize={8} fill="#9CA3AF">GROUND LEVEL</text>
@@ -188,7 +188,7 @@ export function ManholeDiagram({ active, onClick, color }: DiagramProps) {
     { id: "drop_conn",   x: 530, y: 195, text: "Drop Connection" },
   ];
   return (
-    <svg viewBox="0 0 640 230" width="100%" height="auto">
+    <svg viewBox="0 0 640 230" width="100%">
       {/* Ground line */}
       <line x1={20} y1={55} x2={620} y2={55} stroke="#D1D5DB" strokeWidth={1} strokeDasharray="6 4" />
       {/* Manhole cross-section */}
@@ -241,7 +241,7 @@ export function LiftStationDiagram({ active, onClick, color }: DiagramProps) {
     { id: "generator",     x: 590, y: 195, text: "Generator" },
   ];
   return (
-    <svg viewBox="0 0 640 230" width="100%" height="auto">
+    <svg viewBox="0 0 640 230" width="100%">
       {/* Ground line */}
       <line x1={20} y1={65} x2={620} y2={65} stroke="#D1D5DB" strokeWidth={1} strokeDasharray="6 4" />
       {/* Wet well structure */}
@@ -301,7 +301,7 @@ export function ForceMainDiagram({ active, onClick, color }: DiagramProps) {
     { id: "fm_isolation", x: 430, y: 195, text: "Isolation Valve" },
   ];
   return (
-    <svg viewBox="0 0 640 230" width="100%" height="auto">
+    <svg viewBox="0 0 640 230" width="100%">
       {/* Terrain profile */}
       <path d="M 20 140 Q 150 80 280 70 Q 400 60 520 120 L 620 120 L 620 200 L 20 200 Z"
         fill="#E2E8F0" stroke="#CBD5E1" strokeWidth={1} opacity={0.5} />
@@ -346,7 +346,7 @@ export function CSODiagram({ active, onClick, color }: DiagramProps) {
     { id: "rtc",       x: 460, y: 195, text: "Real-Time Control" },
   ];
   return (
-    <svg viewBox="0 0 640 230" width="100%" height="auto">
+    <svg viewBox="0 0 640 230" width="100%">
       {/* Combined sewer (incoming) */}
       <rect x={20} y={85} width={120} height={22} rx={6} fill="#FEE2E2" opacity={0.5} />
       <line x1={20} y1={96} x2={140} y2={96} stroke="#DC2626" strokeWidth={3}

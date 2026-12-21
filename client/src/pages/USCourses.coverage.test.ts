@@ -152,7 +152,9 @@ describe("Course availability by state and stream", () => {
           expect(html).not.toContain("Other streams available");
         } else if (!keys.length && stream.key.startsWith("wastewater-")) {
           expect(html, query).toContain(`data-study-guide="${state.code}"`);
-          expect(html).toContain("Question 1 of 3");
+          expect(html).toContain("Practice 3 questions");
+          expect(html).toContain(`href="/us/courses?state=${state.code}&amp;stream=${stream.key}&amp;practice=guide-1"`);
+          expect(html).not.toContain('data-testid="practice-question"');
           expect(html).not.toContain("Course prices and access");
           expect(html).not.toContain("Other streams available");
         } else if (!keys.length) {
@@ -275,6 +277,18 @@ it("forwards only valid public grades to private review links", () => {
 });
 
 describe("Independent wastewater pass discovery", () => {
+  it.each([
+    ["treatment", "1A", 110], ["treatment", "2A", 110], ["treatment", "3A", 110],
+    ["treatment", "4A", 100], ["treatment", "3", 100], ["collection", "4", 110],
+  ] as const)("shows the NY %s Grade %s mock format with the pass", (stream, grade, questions) => {
+    signedPasses = true;
+    const html = renderCourses(`state=NY&stream=wastewater-${stream}&grade=${grade}`);
+    expect(html).toContain(`lists ${questions} questions in three hours for Grade ${grade}.`);
+    expect(html).toContain("10 unscored");
+    expect(html.includes("Of those, 10 are unscored.")).toBe(questions === 110);
+    expect(html).not.toContain("take a 100-question mock");
+  });
+
   it.each(wastewaterPaths)("keeps the free guide and sells only the corresponding stream for $key", path => {
     const key = wastewaterProductKey(path.stream);
     const selection = `state=${path.code}&stream=wastewater-${path.stream}`;

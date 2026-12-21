@@ -1,4 +1,6 @@
+import { nyWaterGrade } from "@shared/nyExamPrep";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
+import { usPracticeNavigation } from "@/lib/usPracticeNavigation";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { LanguageSwitch, useSiteLanguage } from "@/lib/siteLanguage";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -97,6 +99,9 @@ const PUBLIC_RESOURCE_LINKS = [
 
 const tabIcons = {
   practice: BookOpen,
+  plan: NotebookTabs,
+  case: FileCheck2,
+  equipment: Gauge,
   mock: FileCheck2,
   flashcards: GraduationCap,
   games: Gamepad2,
@@ -139,6 +144,7 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
     if (product) context.set("usProduct", product.courseKey);
     else if (rawGrade) {
       const grade = hasNYGuide(state.code, stream) ? nyGrade(stream, rawGrade)?.grade
+        : state.code === "NY" ? nyWaterGrade(stream, rawGrade)
         : hasNeweaPractice(state.code, stream) ? neweaGrade(rawGrade) : undefined;
       if (grade) context.set("grade", grade);
     }
@@ -256,9 +262,21 @@ export default function SiteNav({
   const fr = language === "fr" || course?.examFamily === "qc-state";
   const t = (text: string) => fr ? NAV_FR[text] ?? text : text;
   const tl = <T extends { label: string; description?: string }>(items: readonly T[]): T[] => items.map(item => ({ ...item, label: t(item.label), ...(item.description ? { description: t(item.description) } : {}) }));
-  const learningMode = variant === "learning" || (variant === "auto" && !!course);
+  const study = !course && variant !== "marketing"
+    ? usPracticeNavigation(currentPath, search, typeof window === "undefined" ? "" : window.location.hash)
+    : undefined;
+  const learningMode = variant === "learning" || (variant === "auto" && !!(course || study));
   const hostname = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host);
-  const regionalUS = marketingRegion(hostname, currentPath) === "US";
+  const usContext = readUSStudyContext(search);
+  // Course Pass claiming is employer-funded access, not an individual plan sale.
+  // Personal account, activation and normal course routes retain their own navigation.
+  // A dedicated US course is always a US context. A shared WPI course only
+  // counts as US when the learner actually carries US study context, so a
+  // Canadian learner never sees US framing.
+  const isDedicatedUSCourse = course?.examFamily === "us-wpi" || course?.examFamily === "us-state";
+  const isSharedUSCourse = course?.examFamily === "western" && usContext.isUS;
+  const isUSCourse = isDedicatedUSCourse || isSharedUSCourse;
+  const regionalUS = isUSCourse || marketingRegion(hostname, currentPath) === "US";
   const isEmployerRoute = isEmployerPath(currentPath);
   const teamsHref = regionalUS ? "/us/teams" : "/teams";
   // Use the same discovery links throughout the Canadian site. Employer
@@ -266,7 +284,7 @@ export default function SiteNav({
   const standardMenu = !regionalUS && !isEmployerRoute;
   const onUSHost = siteForHostname(hostname)?.region === "US";
   const catalogue = usCatalogueDestination(currentPath, search, hostname);
-  const regionalCoursesHref = catalogue?.href ?? (regionalUS ? usCatalogueHref(readUSStudyContext(search).state?.code) : undefined);
+  const regionalCoursesHref = catalogue?.href ?? (regionalUS ? usCatalogueHref(usContext.state?.code) : undefined);
   const regionalCourseLinks = regionalCoursesHref ? [
     { label: "US courses", href: regionalCoursesHref, description: "Browse US operator courses" },
     { label: "State finder", href: "/us/states", description: "Find courses by state" },
@@ -293,15 +311,6 @@ export default function SiteNav({
   const destination = `${destinationPath}${search ? `?${search}` : ""}${priceAnchor}`;
   const accountHref = isSignedIn ? "/account" : signInHref(destination);
   const courseProvince = new URLSearchParams(search).get("province");
-  const usContext = readUSStudyContext(search);
-  // Course Pass claiming is employer-funded access, not an individual plan sale.
-  // Personal account, activation and normal course routes retain their own navigation.
-  // A dedicated US course is always a US context. A shared WPI course only
-  // counts as US when the learner actually carries US study context, so a
-  // Canadian learner never sees US framing.
-  const isDedicatedUSCourse = course?.examFamily === "us-wpi" || course?.examFamily === "us-state";
-  const isSharedUSCourse = course?.examFamily === "western" && usContext.isUS;
-  const isUSCourse = isDedicatedUSCourse || isSharedUSCourse;
   const stateBank = course ? statePracticeBank(course.courseKey) : undefined;
   const stateCourseBadge = stateBank
     ? stateBank.label.startsWith(stateBank.stateName + " ")
@@ -319,13 +328,17 @@ export default function SiteNav({
   const courseMenuLinks = fr ? [...QUEBEC_COURSE_LINKS, ...tl(COURSE_LINKS)] : regionalCourseLinks;
   const PricingLink = !course && regionalCoursesHref ? "a" : Link;
   const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, label: t(tab.label), href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
-  const { primaryTabs: mobilePrimaryTabs, secondaryTabs: mobileSecondaryTabs } = getMobileWorkspaceTabs(workspaceTabs);
-  const activeTab = course ? getActiveWorkspaceTab(currentPath, course, search) : null;
+  const tabs = study?.tabs ?? workspaceTabs;
+  const tabTitle = study ? study.shortName + " · " + study.subtitle : course?.displayName;
+  const { primaryTabs: mobilePrimaryTabs, secondaryTabs: mobileSecondaryTabs } = study
+    ? { primaryTabs: study.tabs.slice(0, 2), secondaryTabs: study.tabs.slice(2) }
+    : getMobileWorkspaceTabs(workspaceTabs);
+  const activeTab = course ? getActiveWorkspaceTab(currentPath, course, search) : study?.active;
 
   useEffect(() => {
     setMenuOpen(false);
     setMobileToolsOpen(false);
-  }, [currentPath]);
+  }, [currentPath, search]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -381,19 +394,19 @@ export default function SiteNav({
         </div>
       </nav>
 
-      {course && (
+      {(course || study) && (
         <div className="echelon-course-bar">
           <div className="echelon-course-identity">
-            {course.courseKey === "electrician-309a" ? <Zap size={16} aria-hidden="true" /> : <FlaskConical size={16} aria-hidden="true" />}
-            <span>{course.shortName}</span>
-            <small>{isDedicatedUSCourse
-              ? course.examFamily === "us-state" ? stateCourseBadge : `${usContext.state?.name ?? "United States"} / US Class I`
+            {course?.courseKey === "electrician-309a" ? <Zap size={16} aria-hidden="true" /> : <FlaskConical size={16} aria-hidden="true" />}
+            <span>{study?.shortName ?? course?.shortName}</span>
+            <small>{study ? study.subtitle : isDedicatedUSCourse
+              ? course?.examFamily === "us-state" ? stateCourseBadge : `${usContext.state?.name ?? "United States"} / US Class I`
               : isSharedUSCourse
                 ? `${usContext.state?.name ?? "US"} / Shared WPI`
-                : course.examFamily === "qc-state" ? "Québec" : course.examFamily === "western" ? "WPI / Western Canada" : "Ontario"}</small>
+                : course?.examFamily === "qc-state" ? "Québec" : course?.examFamily === "western" ? "WPI / Western Canada" : "Ontario"}</small>
           </div>
-          <nav className="echelon-course-tabs echelon-course-tabs-desktop" aria-label={`${course.displayName} study tools`}>
-            {workspaceTabs.map((tab) => {
+          <nav className="echelon-course-tabs echelon-course-tabs-desktop" aria-label={`${tabTitle} study tools`}>
+            {tabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (
                 <a key={tab.kind} href={tab.href} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined}>
@@ -403,7 +416,7 @@ export default function SiteNav({
               );
             })}
           </nav>
-          <nav className="echelon-course-tabs-mobile" aria-label={`${course.displayName} mobile study tools`}>
+          <nav className="echelon-course-tabs-mobile" aria-label={`${tabTitle} mobile study tools`}>
             {mobilePrimaryTabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (

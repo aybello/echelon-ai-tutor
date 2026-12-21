@@ -209,7 +209,7 @@ export default defineConfig(({ command }) => ({
     ],
     fs: {
       strict: true,
-      deny: ["**/.*"],
+      deny: ["**/.*", "**/ny-grade-practice/**", "**/content/us-banks/**", "**/content/exam-bank-*/**"],
     },
   },
 }));
