@@ -14,3 +14,14 @@ it.each(["MA&grade=5A", "MA&grade=1&grade=2", "MD&grade=1", "MD&state=MA&grade=5
       expect(safeCurrentDestination(path + stream + "?tab=mock&state=" + query)).not.toContain("grade=");
     }
   });
+
+it.each(["collection", "treatment"])("retains only the South Dakota %s choices through sign-in", stream => {
+  const root = "/us/wastewater/" + stream + "?state=SD&tab=mock";
+  for (const grade of ["all", "I", "II", "III", "IV", "general", ...(stream === "treatment" ? ["SP"] : [])]) {
+    const path = root + "&grade=" + grade;
+    expect(signInHref(path + "&token=private&next=other")).toBe("/account?next=" + encodeURIComponent(path));
+  }
+  for (const grade of ["1", "5A", "I&grade=II", "I&state=NY", ...(stream === "collection" ? ["SP"] : [])]) {
+    expect(safeCurrentDestination(root + "&grade=" + grade)).not.toContain("grade=");
+  }
+});

@@ -2,6 +2,7 @@ import NYPracticeLink from "@/components/NYPracticeLink";
 import { nySelection } from "@shared/nyGradePractice";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
 import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion, type TreatmentMockProfile } from "@shared/treatmentGradeMock";
+import { sdExamGuide, sdGeneral, sdMockProfile, sdMockProfiles, sdMockVersion, type SDMockProfile } from "@shared/sdWastewaterMock";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { TRPCClientError } from "@trpc/client";
@@ -75,13 +76,22 @@ function isDenied(error: unknown) {
 
 type Scope = { owner: string; key: string; version: typeof wastewaterVersion };
 type Verified = { scope: Scope; book: Book; deny: () => void };
-type GradeSelection = { profile?: NYExamProfile; treatment?: TreatmentMockProfile };
+type GradeSelection = { profile?: NYExamProfile; treatment?: TreatmentMockProfile; sd?: SDMockProfile };
 function Study({ api, scope, book, deny, learner, profile, treatment }: Verified & GradeSelection & {
   api: Client; learner: boolean;
 }) {
+  const slot = [learner ? "echelon.study" : "echelon:review", scope.key, scope.version, encodeURIComponent(scope.owner)].join(":");
+  const base = useSignedSession(slot, book, book.suite.exam.questions, deny, { mode: learner ? "paid" : "review" });
+  const grades = new URLSearchParams(useSearch()).getAll("grade");
+  // On an ungraded South Dakota link, preserve a legacy draft or receipt in
+  // this tab. Otherwise offer the full exam. Explicit choices always win.
+  const legacy = base.saved.mock || base.saved.startOperation?.pending;
+  const sd = book.sdMockVersion !== sdMockVersion ? undefined
+    : sdMockProfile(scope.key, grades.length === 1 ? grades[0] : !grades.length && !legacy ? "all" : undefined);
   const result = useMemo(() => {
     const sources = book.suite.sources;
     const examScope = profile ? { ...scope, nyMock: { version: nyMockVersion, grade: profile.grade } as const }
+      : sd ? { ...scope, sdMock: { version: sdMockVersion, grade: sd.grade } as const }
       : treatment ? { ...scope, treatmentMock: { version: treatmentMockVersion, grade: treatment.grade } as const }
       : scope;
     try {
@@ -109,9 +119,10 @@ function Study({ api, scope, book, deny, learner, profile, treatment }: Verified
         cards: { [sources.cards]: book.cards },
       });
     } catch { return null; }
-  }, [api, scope, book, deny, profile, treatment]);
+  }, [api, scope, book, deny, profile, treatment, sd]);
   if (!result) return <p role="alert">This edition could not be verified. Reload to check its sources.</p>;
-  return <Workspace profile={profile} treatment={treatment} learner={learner} binding={result} book={book} deny={deny} />;
+  return <Workspace profile={profile} treatment={treatment} sd={sd} slot={slot} base={base}
+    learner={learner} binding={result} book={book} deny={deny} />;
 }
 
 // A grade owns only its tab-local timed draft and receipt. Switching grades
@@ -125,51 +136,68 @@ function GradeDraft({ slot, book, deny, questions, children }: {
   return children(session, warning);
 }
 
-function TreatmentSettings({ path, selected, choose, invalid, ready }: {
-  path: WastewaterPath; selected?: TreatmentMockProfile; choose: (grade: string) => void;
+function RegionalSettings({ path, selected, choose, invalid, ready }: {
+  path: WastewaterPath; selected?: TreatmentMockProfile | SDMockProfile; choose: (grade: string) => void;
   invalid: boolean; ready: boolean;
 }) {
-  const options = treatmentMockProfiles(path.key);
+  const sd = path.code === "SD";
+  const options = sd ? sdMockProfiles(path.key) : treatmentMockProfiles(path.key);
+  const general = sd ? "general" : "";
+  const scored = selected && selected.questions - ("unscored" in selected ? selected.unscored : 0);
+  const classI = sd && path.stream === "treatment" && (selected?.grade === "I" || selected?.grade === "all");
+  const gradeHelp = !ready ? "Grade exams are unavailable in this course version. Reload or choose general practice."
+    : invalid ? "This grade is unavailable. Choose an exam above."
+    : path.code === "MA" ? "Grades 1–4 cover municipal treatment. Grades 5C and 6C include industrial treatment."
+    : path.code === "MD" ? "Choose Class 5A if it matches your approval. For other classes, choose general practice."
+    : !selected ? "Original practice form. Choose a class for the full exam."
+    : selected.grade === "SP" ? "Ponds only. Use this for the Small Wastewater System exam."
+    : classI ? "DANR lists two lengths for Class I treatment. Check your exam notice."
+    : "Each exam saves separately in this tab.";
   return <section className="ww-benchmark ww-mock-settings" aria-label={path.state + " study settings"}>
     <label>{path.state} practice exam
-      <select value={invalid ? "unavailable" : selected?.grade ?? ""} onChange={e => choose(e.target.value)}
+      <select value={invalid ? "unavailable" : selected?.grade ?? general} onChange={e => choose(e.target.value)}
         aria-invalid={invalid} aria-describedby="ww-treatment-guidance">
         {invalid && <option disabled value="unavailable">Choose an exam</option>}
-        <option value="">General practice</option>
+        {!sd && <option value="">General practice</option>}
         {ready && options.map(p => <option key={p.grade} value={p.grade}>{p.label}</option>)}
+        {sd && <option value={general}>General practice · 100 scored</option>}
       </select>
     </label>
     <p id="ww-treatment-guidance" role={invalid ? "alert" : undefined}>
-      {!ready ? "Grade exams are unavailable in this course version. Reload or choose general practice."
-        : invalid ? "This grade is unavailable. Choose an exam above."
-        : path.code === "MA" ? "Grades 1–4 cover municipal treatment. Grades 5C and 6C include industrial treatment."
-        : "Choose Class 5A if it matches your approval. For other classes, choose general practice."}
+      {gradeHelp}
     </p>
-    {selected && <p><strong>Pass mark {selected.passPercent}% · At least {Math.ceil(selected.questions * selected.passPercent / 100)} correct out of {selected.questions}</strong></p>}
-    {!invalid && <p>Keep this tab open. Each exam saves separately and the timer keeps running when you switch.</p>}
+    {selected && scored && <p><strong>{sd ? "Pass with" : "Pass mark " + selected.passPercent + "% · At least"} {Math.ceil(scored * selected.passPercent / 100)} correct out of {scored}</strong></p>}
+    {!invalid && !sd && <p>Keep this tab open. Each exam saves separately and the timer keeps running when you switch.</p>}
     {selected &&
-      <details><summary>See practice topic counts</summary>
+      <details><summary>{sd ? "Timing and scored topics" : "See practice topic counts"}</summary>
+        {sd && <>
+          <p>Keep this tab open. Each mock has its own timer. DANR allows three hours for the entire session, even if you take more than one exam.</p>
+          {classI && <p>Question 18 lists 100 questions for Class I treatment. This mock follows question 6 with 100 scored and 10 hidden trial questions. General practice offers 100 questions without trial items.</p>}
+          <a href={sdExamGuide} target="_blank" rel="noopener noreferrer">Read the South Dakota certification guide (PDF)</a>
+          <p>Echelon’s practice mix</p>
+        </>}
         <ul>{selected.topics.map(t => <li key={t.area}>{t.area} · {t.count}</li>)}</ul>
       </details>}
   </section>;
 }
 
-function Workspace({ binding, book, deny, learner, profile, treatment }: GradeSelection & {
+function Workspace({ binding, book, deny, learner, profile, treatment, sd, base, slot }: GradeSelection & {
   learner: boolean;
+  slot: string; base: ReturnType<typeof useSignedSession>;
   binding: BoundCourseSuite<SignedAuthority, SignedSession>;
   book: Book; deny: () => void;
 }) {
-  const { course, owner } = binding;
+  const { course } = binding;
   const path = wastewaterPaths.find(p => p.key === course.key)!;
-  const slot = [learner ? "echelon.study" : "echelon:review", course.key, course.version, encodeURIComponent(owner)].join(":");
-  const { saved, session, save, warning } = useSignedSession(slot, book, course.exam.questions, deny, { mode: learner ? "paid" : "review" });
+  const { saved, session, save, warning } = base;
   const [, navigate] = useLocation();
   const search = useSearch();
-  const hasTreatmentGrades = treatmentMockProfiles(path.key).length > 0;
-  const requested = hasTreatmentGrades && new URLSearchParams(search).has("grade");
-  const invalid = requested && !treatment;
-  const mockFormat = invalid ? null : treatment ?? profile;
-  const tab = (learner || hasTreatmentGrades ? studyTab(search) : undefined) ?? (requested ? "mock" : undefined);
+  const hasGrades = path.code === "SD" || treatmentMockProfiles(path.key).length > 0;
+  const grades = new URLSearchParams(search).getAll("grade");
+  const requested = hasGrades && grades.length > 0;
+  const invalid = requested && !treatment && !sd && !(grades.length === 1 && sdGeneral(path.key, grades[0]));
+  const mockFormat = invalid ? null : sd ?? treatment ?? profile;
+  const tab = (learner || hasGrades ? studyTab(search) : undefined) ?? (requested ? "mock" : undefined);
   const page = tab ?? saved.page;
   useEffect(() => {
     if (tab && tab !== saved.page) save({ page: tab });
@@ -201,6 +229,12 @@ function Workspace({ binding, book, deny, learner, profile, treatment }: GradeSe
     if (section < 0 || !topics.some(t => t.section === section)) return;
     setTopic(String(section));
     changePage("practice");
+  } : page === "mock" && sd && sd.grade !== "SP" ? (area: string) => {
+    const unit = sd.topics.find(t => t.area === area)?.unit;
+    const chapter = unit && book.practice.find(q => q.id.startsWith(path.key + "." + unit + ".practice."))?.area;
+    if (!chapter) return;
+    session.changeModule(chapter);
+    changePage("practice");
   } : undefined;
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
     <CourseSuiteHost binding={binding} mockFormat={mockFormat} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
@@ -224,8 +258,8 @@ function Workspace({ binding, book, deny, learner, profile, treatment }: GradeSe
       notice={<>
         {warning && <p role="status">{warning}</p>}
         {gradeWarning && <p role="status">{gradeWarning}</p>}
-        {hasTreatmentGrades && page === "mock" && <TreatmentSettings path={path} selected={treatment}
-          choose={chooseGrade} invalid={invalid} ready={book.treatmentMockVersion === treatmentMockVersion} />}
+        {hasGrades && page === "mock" && <RegionalSettings path={path} selected={sd ?? treatment}
+          choose={chooseGrade} invalid={invalid} ready={path.code === "SD" ? book.sdMockVersion === sdMockVersion : book.treatmentMockVersion === treatmentMockVersion} />}
         {ny && (page === "mock" || page === "practice") && <section className="ww-benchmark ww-mock-settings" aria-label="New York study settings">
           <label>{page === "mock" ? "New York practice exam" : "New York practice grade"}
             <select value={profile?.grade ?? ""} onChange={e => chooseGrade(e.target.value)}>
@@ -263,7 +297,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment }: GradeSe
           Confirm an answer for feedback and AI Tutor.{" "}
           <button type="button" onClick={() => changePage("home")}>Explore {path.state} study notes</button>
         </p>}
-        {(page === "home" || (page === "mock" && !hasTreatmentGrades && !profile)) && <div className="ww-benchmark">
+        {(page === "home" || (page === "mock" && !hasGrades && !profile)) && <div className="ww-benchmark">
           <strong>Independent operator preparation</strong>
           <p>Technical chapters are shared across states. The local chapter covers credential scope.{" "}
             {mockFormat === undefined && "Echelon’s general mock has 100 questions, a three-hour timer and a 70% target. "}
@@ -278,7 +312,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment }: GradeSe
       </>}
     />;
   const gradeSlot = mockFormat && page === "mock"
-    ? [slot, treatment ? treatmentMockVersion : nyMockVersion, mockFormat.grade].join(":") : undefined;
+    ? [slot, sd ? sdMockVersion : treatment ? treatmentMockVersion : nyMockVersion, mockFormat.grade].join(":") : undefined;
   return <CourseFrame><section className="practice-screen-main">
     {gradeSlot && mockFormat ? <GradeDraft questions={mockFormat.questions} key={gradeSlot} slot={gradeSlot} book={book} deny={deny}>{renderTools}</GradeDraft> : renderTools(session)}
   </section></CourseFrame>;
@@ -291,9 +325,11 @@ function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Fai
   const grades = new URLSearchParams(search).getAll("grade");
   const profile = path.code === "NY" && grades.length === 1 ? nyExamProfile("wastewater-" + path.stream, grades[0]) : undefined;
   const treatment = grades.length === 1 ? treatmentMockProfile(path.key, grades[0]) : undefined;
-  const requested = profile ?? treatment;
-  const tab = studyTab(search) ?? (treatment ? "mock" : undefined);
-  const account = signInHref(openHref(path.stream, path.code, tab) + (requested ? "&grade=" + requested.grade : ""));
+  const sd = grades.length === 1 ? sdMockProfile(path.key, grades[0]) : undefined;
+  const general = grades.length === 1 && sdGeneral(path.key, grades[0]);
+  const requested = profile ?? treatment ?? sd;
+  const tab = studyTab(search) ?? (treatment || sd || general ? "mock" : undefined);
+  const account = signInHref(openHref(path.stream, path.code, tab) + (requested ? "&grade=" + requested.grade : general ? "&grade=general" : ""));
   const inventory = useOperatorInventory();
   const pass = listedWastewater(inventory, path.stream)
     && usCoursePassHref(wastewaterProductKey(path.stream), `country=US&state=${path.code}`);
@@ -306,8 +342,8 @@ function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Fai
       : reason === "pass"
       ? `We couldn’t verify an active wastewater ${path.stream} pass. Check that you’re using your checkout email. If you’re signed in to another account, sign out first. Expired or refunded passes no longer give access.`
       : "Check your connection and try again. You can still use the free study guide."}</p>
-    {treatment && pass && reason !== "unavailable" && <p>Buying a pass? Open Mock Exam after checkout and choose {treatment.label}.</p>}
-    {grades.length > 0 && !treatment && treatmentMockProfiles(path.key).length > 0 &&
+    {(treatment || sd) && pass && reason !== "unavailable" && <p>Buying a pass? Open Mock Exam after checkout and choose {treatment?.label ?? sd?.label}.</p>}
+    {grades.length > 0 && !requested && !general && (path.code === "SD" || treatmentMockProfiles(path.key).length > 0) &&
       <p>This grade link is unavailable. Choose your exam in the Mock Exam tab after signing in.</p>}
     <div className="ww-actions">
       {reason !== "unavailable" && <Link href={account}>{reason === "signed-out" ? "Sign in" : "Check my account"}</Link>}
@@ -362,7 +398,11 @@ function Edition({ path, reviewOwner }: { path: WastewaterPath; reviewOwner?: st
         const scope: Scope = { key: path.key, owner, version: wastewaterVersion };
         const book = await api.open.mutate(scope, { signal });
         if (signal.aborted) return;
-        if (book.owner !== owner || book.version !== scope.version || book.suite.key !== path.key) {
+        // The base session restores a saved draft before grade binding. Only
+        // read that slot for a complete edition with the original form size.
+        if (book.owner !== owner || book.version !== scope.version || book.suite.key !== path.key
+          || book.suite.exam?.questions !== courseSuiteRegistry.byKey(path.key).exam.questions
+          || !Array.isArray(book.lessons) || !book.lessons[0] || !Array.isArray(book.practice) || !book.practice.length) {
           setAccess("unavailable");
           return;
         }

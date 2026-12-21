@@ -52,16 +52,21 @@ export function treatmentGradePool(bank: WastewaterBank, profile: TreatmentMockP
     maryland[index + 1].map((item, i) => makeRow(item, area, area, "mock", `md.5a.${index+1}.mock.${i+1}`)));
 }
 
-/** The signed engine shuffles the whole pool once. Keep that order across
- * categories, including calculations, while enforcing every section count. */
-export function selectTreatmentGradeMock(profile: TreatmentMockProfile, pool: readonly Row[], shuffled: readonly number[]) {
+/** Return the scored outline in shuffled order. The signed engine alone mixes
+ * hidden items from the remaining eligible questions into their positions. */
+export function selectScoredByTopic(profile: TreatmentMockProfile & { unscored?: number }, pool: readonly Row[], shuffled: readonly number[]) {
+  const scored = profile.questions - (profile.unscored ?? 0);
   const remaining = new Map(profile.topics.map(({ area, count }) => [area, count]));
+  if (pool.length < profile.questions || remaining.size !== profile.topics.length
+    || shuffled.length !== pool.length || new Set(shuffled).size !== pool.length
+    || shuffled.some(index => !Number.isInteger(index) || index < 0 || index >= pool.length))
+    throw new Error("Incomplete grade reserve or invalid draw order");
   const unique = new Set<string>();
   const ids = new Set<string>();
   for (const row of pool) {
     const stem = row.stem.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
     if (!stem || unique.has(stem) || ids.has(row.id) || row.pool !== "mock" || !remaining.has(row.area))
-      throw new Error("Invalid treatment grade reserve");
+      throw new Error("Invalid wastewater grade reserve");
     unique.add(stem);
     ids.add(row.id);
   }
@@ -72,7 +77,7 @@ export function selectTreatmentGradeMock(profile: TreatmentMockProfile, pool: re
     remaining.set(area, left - 1);
     return true;
   });
-  if (selected.length !== profile.questions || new Set(selected).size !== profile.questions
-    || [...remaining.values()].some(left => left !== 0)) throw new Error("Incomplete treatment grade coverage");
+  if (selected.length !== scored || new Set(selected).size !== scored
+    || [...remaining.values()].some(left => left !== 0)) throw new Error("Incomplete wastewater grade coverage");
   return selected;
 }

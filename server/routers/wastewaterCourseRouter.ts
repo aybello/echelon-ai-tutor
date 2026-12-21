@@ -1,5 +1,7 @@
 import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion, type TreatmentMockProfile } from "../../shared/treatmentGradeMock";
-import { treatmentGradePool, selectTreatmentGradeMock } from "../wastewaterCourses/treatmentGradeMock";
+import { treatmentGradePool, selectScoredByTopic } from "../wastewaterCourses/treatmentGradeMock";
+import { sdMockProfile, sdMockProfiles, sdMockVersion, type SDMockProfile } from "../../shared/sdWastewaterMock";
+import { sdGradePool } from "../wastewaterCourses/sdWastewaterMock";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "../../shared/nyExamPrep";
 import { nyMockPool, nyPracticeTopics, selectNYMock } from "../wastewaterCourses/nyMock";
 import { createHmac } from "node:crypto";
@@ -21,6 +23,7 @@ const legacyVersion = "ny-outline-2026-12-v1";
 const nyVersions = z.enum([nyMockVersion, legacyVersion]);
 
 type GradePlan = { kind: "ny"; profile: NYExamProfile; version: z.infer<typeof nyVersions> }
+  | { kind: "sd"; profile: SDMockProfile; version: typeof sdMockVersion }
   | { kind: "treatment"; profile: TreatmentMockProfile; version: typeof treatmentMockVersion };
 
 function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
@@ -29,19 +32,22 @@ function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
   const exam = bank.metadata.exam;
   const profile = plan?.profile;
   const issuer = "echelon:private:" + key + (plan ? ":" + plan.version + ":" + plan.profile.grade : "");
-  const treatment = plan?.kind === "treatment" ? plan.profile : undefined;
+  const regional = plan && plan.kind !== "ny" ? plan.profile : undefined;
   const ny = plan?.kind === "ny" ? plan.profile : undefined;
   const format = plan?.version === nyMockVersion ? ny : undefined;
-  const pool = treatment ? treatmentGradePool(bank, treatment) : ny ? nyMockPool(bank, ny) : bank.mock;
-  const gradeLabel = treatment?.label ?? (ny ? "Grade " + ny.grade : undefined);
+  const pool = plan?.kind === "sd" ? sdGradePool(bank, plan.profile)
+    : plan?.kind === "treatment" ? treatmentGradePool(bank, plan.profile)
+    : ny ? nyMockPool(bank, ny) : bank.mock;
+  const gradeLabel = regional?.label ?? (ny ? "Grade " + ny.grade : undefined);
   const mock = createSignedMock({
     version: VERSION, issuer, type: "echelon-wastewater+jwt", poolSize: pool.length,
-    questions: treatment?.questions ?? format?.questions ?? exam.questions, unscored: format?.unscored,
-    guaranteed: profile ? 0 : 4, seconds: (treatment?.durationMinutes ?? exam.durationMinutes) * 60,
-    passPercent: treatment?.passPercent ?? exam.passPercent,
+    questions: regional?.questions ?? format?.questions ?? exam.questions,
+    unscored: plan?.kind === "sd" ? plan.profile.unscored : format?.unscored,
+    guaranteed: profile ? 0 : 4, seconds: (regional?.durationMinutes ?? exam.durationMinutes) * 60,
+    passPercent: regional?.passPercent ?? exam.passPercent,
     areas: profile ? profile.topics.map(t => t.area) : bank.lessons.map(l => l.area),
     data: () => ({ mock: pool }), prompt,
-    selectFromShuffled: treatment ? order => selectTreatmentGradeMock(treatment, pool, order)
+    selectFromShuffled: regional ? order => selectScoredByTopic(regional, pool, order)
       : ny ? order => selectNYMock(ny, pool, order) : undefined,
     portablePractice: owner => owner.startsWith(learnerPrefix),
   });
@@ -78,13 +84,17 @@ const courses = new Map(Object.entries(banks).map(([key, bank]) => [key, authori
 // inside the existing stream pass. The general and NY v1 issuers stay intact.
 const gradeAuthorities = new Map<string, ReturnType<typeof authority>>();
 function gradeAuthority(key: string, bank: WastewaterBank, { grade, version }: {
-  grade: string; version: z.infer<typeof nyVersions> | typeof treatmentMockVersion;
+  grade: string; version: GradePlan["version"];
 }) {
   const id = key + ":" + version + ":" + grade;
   const cached = gradeAuthorities.get(id);
   if (cached) return cached;
   let plan: GradePlan;
-  if (version === treatmentMockVersion) {
+  if (version === sdMockVersion) {
+    const profile = sdMockProfile(key, grade);
+    if (!profile) throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid South Dakota grade for this course." });
+    plan = { kind: "sd", profile, version };
+  } else if (version === treatmentMockVersion) {
     const profile = treatmentMockProfile(key, grade);
     if (!profile) throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid treatment grade for this course." });
     plan = { kind: "treatment", profile, version };
@@ -118,6 +128,7 @@ const authenticated = publicProcedure.use(({ ctx, next }) => {
 });
 
 const scoped = authenticated.input(z.object({
+  sdMock: z.object({ grade: z.string().min(1).max(3), version: z.literal(sdMockVersion) }).strict().optional(),
   treatmentMock: z.object({ grade: z.string().min(1).max(2), version: z.literal(treatmentMockVersion) }).strict().optional(),
   nyMock: z.object({ grade: z.string().max(2), version: nyVersions }).strict().optional(),
   key: z.string().min(1).max(64), owner: z.string().min(1).max(128), version: z.literal(VERSION),
@@ -130,9 +141,9 @@ const scoped = authenticated.input(z.object({
   // and tutoring. A team seat, another stream or a signed ticket cannot grant it.
   if (!ctx.reviewer && !(await hasWastewaterPass(ctx.identity, course.productKey)))
     throw new TRPCError({ code: "FORBIDDEN", message: "An active Exam Pass for this stream is required." });
-  if (input.nyMock && input.treatmentMock)
+  if ([input.nyMock, input.treatmentMock, input.sdMock].filter(Boolean).length > 1)
     throw new TRPCError({ code: "BAD_REQUEST", message: "Select one mock format." });
-  const format = input.treatmentMock ?? input.nyMock;
+  const format = input.sdMock ?? input.treatmentMock ?? input.nyMock;
   const selected = format ? gradeAuthority(input.key, course.bank, format) : course;
   return next({ ctx: { course: selected } });
 });
@@ -144,6 +155,7 @@ export const wastewaterCourseRouter = router({
     const ny = metadata.key === "us-ww-ny-treatment" || metadata.key === "us-ww-ny-collection";
     const treatment = treatmentMockProfiles(metadata.key).length > 0;
     return { owner: ctx.owner, version: VERSION, ...(treatment ? { treatmentMockVersion } : {}),
+      ...(sdMockProfiles(metadata.key).length ? { sdMockVersion } : {}),
       ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(prompt), cards, lessons, references };
   }),
   practiceAnswer: scoped.input(z.object({ id: z.string().min(1).max(128), choice: z.number().int().min(0).max(3) }))
