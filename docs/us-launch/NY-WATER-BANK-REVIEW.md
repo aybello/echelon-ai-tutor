@@ -48,6 +48,35 @@ env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety
 - The initial bank review checked 500 distinct stems and independently recalculated all 108 arithmetic expressions with rational arithmetic and final rounding. All agreed with their keyed values. Subject-matter confirmation of assumptions and wording remains due.
 - A disposable MySQL 8.4.13 instance loaded the repository schema, 500 mapped local rows and compact JSON for both notes. In each direction the two existing tools passed a dry run, refused an incorrect plan digest without changing records, committed the reviewed batch with private receipts and refused a replay. A second connection verified the changes and restoration of all mapped fields and both compact notes. This exercise used no production connection or production export.
 
+## Check the built grade package
+
+The [inventory](../../content/ny-grade-practice/inventory.json) revision `ny-940dcdf3042abed1` includes corrected explanations and worked steps for 13 shared [ABC reference questions](../../content/us-reference-review-2026-12/corrections.json) in 21 New York water placements. The change preserves all 19,000 prompt positions, options and answer keys. These projections do not update the ordinary database courses.
+
+Run the [offline verifier](../../scripts/ny-grade/verify-release.py) against the private output of the same build. It requires Python 3 and GNU grep.
+
+```sh
+env -i PATH="$PATH" HOME=/tmp PYTHONDONTWRITEBYTECODE=1 python3 scripts/ny-grade/verify-release.py --dist dist
+```
+
+Expect 19 grade files, 19,000 placements, 13,878 distinct normalized prompts, 2,570 independently recalculated worked answers and zero private prompt matches. The check compares the server revision and per-grade hashes, then searches uncompressed public text assets for literal prompts. Inspect the deployment routes and access controls separately. **Keep `NY_GRADE_PRACTICE_RELEASE` unset** pending qualified review and the [release checks](NY-OPERATOR-PREP.md#review-and-deployment). An older revision cannot enable this build.
+
+## Compare the existing records offline
+
+Before planning writes, use a read-only export from the verified target. Keep two JSON arrays outside the checkout in a private directory. Include only these course columns, without learner or account data.
+
+- `questions.json` contains `bankKey`, `questionNum`, `question`, `options`, `correctIndex`, `explanation`, `steps` and `reviewStatus` for each of the 32 NY targets and, optionally, the 46 shared ABC targets.
+- `notes.json` contains `bankKey` and the complete `overviewsJson` from `module_overviews` for `ny-water-treatment` and `ny-water-distribution`. JSON columns can be strings or decoded values.
+
+Set `PRIVATE` to that directory. This [comparison](../../scripts/ny-grade/review-state.mjs) runs without credentials. Omit the last argument pair for an NY-only export.
+
+```sh
+env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs scripts/ny-grade/review-state.mjs \
+  --questions "${PRIVATE:?}/questions.json" --notes "${PRIVATE:?}/notes.json" \
+  --additional-plan content/us-reference-review-2026-12/corrections.json
+```
+
+The report separates NY questions and notes from the ABC package. `pending` means every target matches the original. `corrected` means the reviewed edits are present, so skip that package’s writes. **Stop** on `mixed`, `blocked` or any nonzero exit. Look for missing, duplicate or stale rows, partially applied changes, unrelated note edits or a missing or withheld question status. Only `approved` and `unreviewed` pass the status check. The comparison cannot establish technical approval or the origin of an export.
+
 ## Handoff for the existing course records
 
 1. Obtain a qualified review of wording, grade scope and references. Confirm which database serves the deployed build and which notes source the learner, preview and tutor actually use. Inspect permissions and the revision before access. Keep all evidence in a private directory outside this checkout. Use a fresh directory and receipt names for each run.
@@ -57,7 +86,7 @@ env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety
 env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx scripts/ny-grade/verify-water-corrections.mjs --prepare-rollback "${PRIVATE:?}/undo"
 ```
 
-3. In the authorized release environment, run the guarded [question](../../scripts/apply-question-corrections.mjs) and [note](../../scripts/apply-notes-corrections.mjs) tools without apply flags. Both select the application's active database. Each writes a private local receipt containing prior values and rolls back the transaction. Protect the receipts and inspect the target independently before proceeding.
+3. For a fully `pending` NY package, in the authorized release environment run the guarded [question](../../scripts/apply-question-corrections.mjs) and [note](../../scripts/apply-notes-corrections.mjs) tools without apply flags. Both select the application's active database. Each writes a private local receipt containing prior values and rolls back the transaction. Protect the receipts and inspect the target independently before proceeding.
 
 ```sh
 REVIEW=content/ny-operator-review-2026-12

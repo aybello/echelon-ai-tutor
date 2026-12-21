@@ -18,6 +18,21 @@ type Reference = { bankKey: string; questionNum: number };
 function read<T>(path: string): T {
   return JSON.parse(readFileSync(join("content", path), "utf8"));
 }
+// Three ABC questions stay excluded below. Selected ABC calculations can
+// receive feedback corrections only when their complete source still matches.
+type Feedback = Reference & {
+  expected: Pick<Source, "question" | "options" | "correctIndex" | "explanation"> & { steps: GradeItem["steps"] | null };
+  set: { explanation: string; steps?: GradeItem["steps"] };
+};
+function projectFeedback(q: Source, edit: Feedback, key: string): Source {
+  const { expected, set } = edit;
+  if (q.isCalc !== "yes" || !set.steps || !set.explanation || Object.keys(set).some(k => k !== "steps" && k !== "explanation")
+    || q.question !== expected.question || q.correctIndex !== expected.correctIndex || q.explanation !== expected.explanation
+    || JSON.stringify(q.options) !== JSON.stringify(expected.options)
+    || JSON.stringify(JSON.parse(q.steps ?? "null")) !== JSON.stringify(expected.steps))
+    throw new Error("Unexpected NY reference correction at " + key);
+  return { ...q, explanation: set.explanation, steps: JSON.stringify(set.steps) };
+}
 function exclusions() {
   const held = new Set(["us:abc-water-treatment:139", "us:abc-water-distribution:183", "us:abc-water-distribution:208"]);
   for (const q of read<{ withheld: Reference[] }>("exam-bank-expansion/release-exclusions.json").withheld)
@@ -61,6 +76,9 @@ function verifyMath(q: Source, key: string) {
 export function nyAssembler() {
   const sources = new Map<string, ReturnType<typeof rows>>();
   const held = exclusions();
+  const plan = read<Feedback[]>("us-reference-review-2026-12/corrections.json");
+  const edits = new Map(plan.map(edit => ["us:" + edit.bankKey + ":" + edit.questionNum, edit]));
+  if (edits.size !== plan.length) throw new Error("Duplicate ABC reference correction");
   return function assemble(path: NYSelection): GradeBank {
     if (!nyGradePaths.some(p => p.id === path.id && p.family === path.family && p.grade === path.grade && p.stream === path.stream))
       throw new Error("NY selection unavailable");
@@ -84,7 +102,9 @@ export function nyAssembler() {
       const [, pkg, folder, num] = match;
       const src = pkg + ":" + folder;
       if (!sources.has(src)) sources.set(src, rows(pkg as keyof typeof directories, folder));
-      const q = sources.get(src)!.get(Number(num));
+      const source = sources.get(src)!.get(Number(num));
+      const edit = edits.get(key);
+      const q = source && edit ? projectFeedback(source, edit, key) : source;
       const category = topics[key];
       const module = profile ? typeof category === "number" && profile.topics[category]?.area
         : typeof category === "string" && category.trim();
