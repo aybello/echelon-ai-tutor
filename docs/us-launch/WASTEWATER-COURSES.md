@@ -20,6 +20,8 @@ See the [New York grade review](NY-OPERATOR-PREP.md) for the 12 wastewater grade
 
 ## Curriculum and limitations
 
+The counts below describe the original editions. See the [Massachusetts and Maryland treatment forms](TREATMENT-GRADE-MOCKS.md) and [South Dakota wastewater forms](SOUTH-DAKOTA-WASTEWATER.md) for additional grade choices and separate exam reserves. In South Dakota the full practice form has 110 questions, and the separate pond form has 50.
+
 Each edition has one local chapter, ten technical chapters, 156 practice questions, 104 reserved questions, 86 cards, matching games, illustrated notes and AI Tutor. The general mock draws four local questions and 96 technical questions. [New York grade mocks](NY-BANK-COVERAGE.md#timed-mock-format) score 100 technical questions according to the selected outline. Treatment Grades 1A–3A and collection Grades 1–4 also include ten unscored questions. Echelon allows 180 minutes and sets a 70% practice target. Check the issuer’s own timing, format and scoring.
 
 The [technical review](TECHNICAL-REVIEW.md) covers both 250-question cores. Each edition adds six local practice and four local mock items. Four New England collection chapters share five regional questions in the same pools. The original editions have 501 distinct practice and 334 distinct reserved questions. The [New York supplement](NY-BANK-COVERAGE.md) adds 174 reserved questions, bringing the protected reserve to 508. The catalogue reports only distinct practice prompts per pass. Avoid multiplying per-edition counts by the number of states.

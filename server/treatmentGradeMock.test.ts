@@ -8,7 +8,7 @@ import { wastewaterCourseRouter } from "./routers/wastewaterCourseRouter";
 import { executeTutorTurn } from "./tutorTurn";
 import * as access from "./wastewaterCourses/access";
 import { banks, prompt, validateWastewaterGrades, VERSION } from "./wastewaterCourses/banks";
-import { selectTreatmentGradeMock, treatmentGradePool } from "./wastewaterCourses/treatmentGradeMock";
+import { selectScoredByTopic, treatmentGradePool } from "./wastewaterCourses/treatmentGradeMock";
 
 vi.mock("./tutorTurn", () => ({ executeTutorTurn: vi.fn(async () => ({ reply: "Teaching example" })) }));
 
@@ -81,7 +81,7 @@ describe("Massachusetts and Maryland treatment outlines", () => {
     const variants = new Set<string>();
     for (const offset of [0, 1, 7, 12, 27]) {
       const order = pool.map((_, i) => (i + offset) % pool.length);
-      const indices = selectTreatmentGradeMock(profile, pool, order);
+      const indices = selectScoredByTopic(profile, pool, order);
       expect(new Set(indices).size).toBe(questions);
       const form = indices.map(i => pool[i]!);
       for (const { area, count } of profile.topics) expect(form.filter(q => q.area === area)).toHaveLength(count);
@@ -95,11 +95,11 @@ describe("Massachusetts and Maryland treatment outlines", () => {
     const profile = treatmentMockProfile(md, "5A")!;
     expect(() => treatmentGradePool(banks[ma]!, profile)).toThrow();
     const pool = treatmentGradePool(banks[md]!, profile);
-    const select = (rows: typeof pool) => selectTreatmentGradeMock(profile, rows, rows.map((_, i) => i));
+    const select = (rows: typeof pool) => selectScoredByTopic(profile, rows, rows.map((_, i) => i));
     expect(() => select(pool.filter(q => q.area !== profile.topics[0]!.area))).toThrow();
     expect(() => select([...pool, { ...pool[0]!, id: "copy", stem: " " + pool[0]!.stem.toUpperCase() }])).toThrow();
     expect(() => select([{ ...pool[0]!, pool: "practice" }, ...pool.slice(1)])).toThrow();
-    expect(() => selectTreatmentGradeMock(profile, pool, pool.map(() => 0))).toThrow();
+    expect(() => selectScoredByTopic(profile, pool, pool.map(() => 0))).toThrow();
   });
 
   it("pins the reserve order, keys and outlines used by signed drafts and reviews", () => {

@@ -5,6 +5,7 @@ import type { TrpcContext } from "../../../server/_core/context";
 import { wastewaterCourseRouter } from "../../../server/routers/wastewaterCourseRouter";
 import { banks } from "../../../server/wastewaterCourses/banks";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
+import { sdMockProfile, sdMockVersion, type SDMockProfile } from "@shared/sdWastewaterMock";
 import { treatmentMockVersion } from "@shared/treatmentGradeMock";
 import { wastewaterPaths, wastewaterReviewRoot, wastewaterStudyHref, wastewaterStreams } from "@shared/wastewaterPaths";
 
@@ -156,7 +157,7 @@ type LearnerState = {
   studentEmail: string | null; calls: string[]; offline: boolean;
   attempts: Attempt[]; reports: Report[]; answers?: (number | null)[];
   tutor?: Parameters<Caller["tutor"]>[0];
-  oldRelease?: boolean;
+  oldRelease?: boolean; missingLessons?: boolean;
 };
 
 async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void>, state: LearnerState) => Promise<void>) {
@@ -180,7 +181,8 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
       // Keep a test-side record of the real packets crossing the RPC bridge.
       // The page receives only the reply authorized for the current operation.
       const reply = await (rpc[method as keyof typeof rpc] as (arg: unknown) => Promise<unknown>)(input);
-      if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined };
+      if (method === "open" && state.missingLessons) return { ...(reply as object), lessons: [] };
+      if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined, sdMockVersion: undefined };
       if (method === "start" || method === "resume") state.attempts.push(reply as Attempt);
       if (method === "finish") state.answers = (input as Parameters<Caller["finish"]>[0]).answers;
       if (method === "finish" || method === "review") state.reports.push(reply as Report);
@@ -370,7 +372,7 @@ async function checkActive(page: Page, state: LearnerState, profile: { questions
   return active;
 }
 
-async function checkReview(page: Page, state: LearnerState, profile: NYExamProfile, started: Attempt) {
+async function checkReview(page: Page, state: LearnerState, profile: NYExamProfile | SDMockProfile, started: Attempt) {
   const results = page.getByRole("list", { name: "Correct by section" });
   await results.waitFor();
   const report = state.reports.at(-1)!;
@@ -378,15 +380,16 @@ async function checkReview(page: Page, state: LearnerState, profile: NYExamProfi
   expect(report.items.map(q => q.id)).toEqual(started.items.map(q => q.id));
   expect(report.items.map(q => q.selected)).toEqual(state.answers);
   const scored = report.items.filter(q => !("unscored" in q));
-  expect(scored).toHaveLength(100);
-  expect(report.total).toBe(100);
+  const total = profile.questions - profile.unscored;
+  expect(scored).toHaveLength(total);
+  expect(report.total).toBe(total);
   expect(report.correct).toBe(scored.filter(q => q.selected === q.key).length);
   expect(report.unanswered).toBe(scored.filter(q => q.selected === null).length);
   expect(await results.getByRole("listitem").allTextContents()).toEqual(profile.topics.map(({ area, count }) => {
     const correct = scored.filter(q => q.area === area && q.selected === q.key).length;
     return area + ": " + correct + "/" + count;
   }));
-  await page.getByText(report.correct + " / 100 · Below pass threshold", { exact: true }).waitFor();
+  await page.getByText(report.correct + " / " + total + " · Below pass threshold", { exact: true }).waitFor();
 
   const jump = jumpTo(page);
   const labels = await jump.locator("option").allTextContents();
@@ -408,6 +411,127 @@ async function checkReview(page: Page, state: LearnerState, profile: NYExamProfi
   expect(await page.getByText(/^Time remaining:/).count()).toBe(0);
   return report;
 }
+
+it.each(["treatment", "collection"] as const)("runs the South Dakota %s full exam and keeps its prior general draft", async stream => {
+  await learnerFixture(async (page, open, state) => {
+    const root = wastewaterStudyHref(stream, "SD") + "&tab=mock";
+    const key = "us-ww-sd-" + stream;
+    const choose = page.getByRole("combobox", { name: "South Dakota practice exam" });
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const route = root + "&grade=IV";
+    await open(route + "&token=private");
+    expect(await page.getByRole("link", { name: "Sign in", exact: true }).getAttribute("href"))
+      .toBe("/account?next=" + encodeURIComponent(route));
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-" + stream];
+    await open(root);
+    expect(await choose.inputValue()).toBe("all");
+    await page.getByText("110 questions · 100 scored · 10 unscored", { exact: true }).waitFor();
+    await button("Start three-hour mock now").click();
+    const started = await checkActive(page, state, { questions: 110 });
+    await page.getByRole("radio").first().check();
+    await choose.selectOption("general");
+    await button("Start three-hour mock now").click();
+    const previous = await checkActive(page, state, { questions: 100 });
+    await page.getByRole("radio").nth(2).check();
+    await open(root);
+    expect(await choose.inputValue()).toBe("general");
+    await button("Resume existing attempt").click();
+    expect((await checkActive(page, state, { questions: 100 }, 1)).ticket).toBe(previous.ticket);
+    expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
+    for (const grade of ["I", "II", "III", "IV"]) {
+      await choose.selectOption(grade);
+      await page.getByText("Pass with 70 correct out of 100").waitFor();
+      if (stream === "treatment" && grade === "I") await page.getByText(/DANR lists two lengths/).waitFor();
+      await button("Start three-hour mock now").waitFor();
+      expect(new URL(page.url()).searchParams.get("grade")).toBe(grade);
+    }
+    await button("Start three-hour mock now").click();
+    const gradeStart = await checkActive(page, state, { questions: 110 });
+    expect(gradeStart.ticket).not.toBe(started.ticket);
+    await choose.selectOption("all");
+    await button("Resume existing attempt").click();
+    const resumed = await checkActive(page, state, { questions: 110 }, 1);
+    expect(resumed.ticket).toBe(started.ticket);
+    expect(resumed.deadline).toBe(started.deadline);
+    await button("Finish mock…").click();
+    await button("Submit final answers").click();
+    const report = await checkReview(page, state, sdMockProfile(key, "all")!, started);
+    await open(root + "&grade=all");
+    await button("Open submitted review").click();
+    expect(await checkReview(page, state, sdMockProfile(key, "all")!, started)).toEqual(report);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.getByRole("button", { name: /^Practice / }).filter({ hasNotText: "Practice Quiz" }).first().click();
+    await page.getByRole("heading", { name: "Question 1 of 15" }).waitFor();
+    await button("Mock Exam").click();
+    await button("Open submitted review").waitFor();
+  });
+}, 35000);
+
+it("offers a separate pond-only South Dakota treatment mock with a 35/50 cutoff", async () => {
+  await learnerFixture(async (page, open, state) => {
+    const route = "/us/wastewater/treatment?state=SD&tab=mock&grade=SP";
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    await open(route);
+    expect(await page.getByRole("link", { name: "Sign in", exact: true }).getAttribute("href"))
+      .toBe("/account?next=" + encodeURIComponent(route));
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    await page.setViewportSize({ width: 320, height: 800 });
+    await button("Try again").click();
+    const picker = page.getByRole("combobox", { name: "South Dakota practice exam" });
+    expect(await picker.inputValue()).toBe("SP");
+    await page.getByText("Pass with 35 correct out of 50").waitFor();
+    await page.getByText(/Ponds only/).waitFor();
+    await page.getByText("Timing and scored topics").click();
+    expect(await page.locator(".ww-mock-settings li").count()).toBe(5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await button("Start three-hour mock now").click();
+    const started = await checkActive(page, state, { questions: 50 });
+    expect(started.items.every(q => q.id.startsWith("sd.pond."))).toBe(true);
+    await jumpTo(page).selectOption("49");
+    await page.getByRole("radio").last().check();
+    await button("Finish mock…").click();
+    await button("Submit final answers").click();
+    const report = await checkReview(page, state, sdMockProfile("us-ww-sd-treatment", "SP")!, started);
+    expect(report.unanswered).toBe(49);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await button("AI Tutor").click();
+    const message = page.locator(".ai-tutor-composer input");
+    await message.fill("How does this work in a pond?");
+    await message.press("Enter");
+    await page.getByText("Practice review received.").waitFor();
+    expect(state.tutor).toMatchObject({ sdMock: { version: sdMockVersion, grade: "SP" },
+      reference: { kind: "review", receipt: report.ticket } });
+  });
+}, 25000);
+
+it("requires a fresh choice for a pond link in collection, duplicate grades or unavailable SD versions", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-collection"];
+    state.studentEmail = "operator@example.test";
+    for (const grade of ["SP", "I&grade=II", "II"]) {
+      state.oldRelease = grade === "II";
+      await open("/us/wastewater/collection?state=SD&tab=mock&grade=" + grade);
+      await page.getByRole("alert").waitFor();
+      expect(await page.getByRole("button", { name: /Start .*mock/ }).count()).toBe(0);
+      expect(await page.getByRole("option", { name: /Stabilization Pond/ }).count()).toBe(0);
+    }
+    expect(state.calls).not.toContain("start");
+  });
+}, 25000);
+
+it("keeps an incomplete South Dakota edition out of tab storage", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    state.missingLessons = true;
+    await open("/us/wastewater/treatment?state=SD&tab=mock");
+    await page.getByText(/Check your connection and try again/).waitFor();
+    expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+    expect(state.calls).toEqual(["identity", "open"]);
+  });
+}, 15000);
 
 const treatmentCases = [
   ["MA", "1", "Municipal Grade 1", 50, 66, 33],
