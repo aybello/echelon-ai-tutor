@@ -339,8 +339,10 @@ function durationName(minutes: number) {
   const hours = minutes / 60;
   return Number.isInteger(hours) ? `${['', 'one', 'two', 'three', 'four', 'five', 'six'][hours] ?? hours}-hour` : `${minutes}-minute`;
 }
-export function Mock({ session: b, authority, course, mockFormat, inSuite = false }: { mockFormat?: MockFormat; session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
-  const d = b.saved.mock, duration = durationName(course.exam.durationMinutes);
+export function Mock({ session: b, authority, course, mockFormat, onExit, inSuite = false }: { mockFormat?: MockFormat; onExit?: () => void; session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
+  const durationMinutes = mockFormat?.durationMinutes ?? course.exam.durationMinutes;
+  const passPercent = mockFormat?.passPercent ?? course.exam.passPercent;
+  const d = b.saved.mock, duration = durationName(durationMinutes);
   const N = (mockFormat ?? course.exam).questions;
   const unscored = mockFormat?.unscored ?? 0;
   const scored = N - unscored;
@@ -363,11 +365,11 @@ export function Mock({ session: b, authority, course, mockFormat, inSuite = fals
       return;
     }
     if (p.status === 'active') {
-      validateActiveMock(p, N, course.exam.durationMinutes);
+      validateActiveMock(p, N, durationMinutes);
       if (d?.kind !== 'open' || d.ticket !== p.ticket) throw new InvalidCourseReply('The course service returned an inconsistent mock packet for this saved attempt. Your selections have not been replaced.');
       if (b.save({ mock: d })) showActive(p, started);
     } else {
-      validateSubmittedMock(p, N, course.exam.passPercent, unscored);
+      validateSubmittedMock(p, N, passPercent, unscored);
       if (d?.kind === 'submitted' && p.ticket !== d.ticket) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for this saved receipt. Your saved submission has not been replaced. Retry to reopen the verified result.');
       b.save({ mock: { kind: 'submitted', ticket: p.ticket, attempt: attempt ?? p.ticket, pos: d?.kind === 'submitted' && d.ticket === p.ticket ? d.pos : 0 } });
       setEnd(null); setPacket(p);
@@ -379,7 +381,7 @@ export function Mock({ session: b, authority, course, mockFormat, inSuite = fals
       if (!operation) return null;
       try {
         const p = await authority.start();
-        validateActiveMock(p, N, course.exam.durationMinutes);
+        validateActiveMock(p, N, durationMinutes);
         const retained = b.retainStart(operation, { kind: 'open', pos: 0, ticket: p.ticket, answers: Array<number | null>(N).fill(null) });
         return retained ? p : null;
       } catch (e) { b.retainStart(operation, null); throw e; }
@@ -398,7 +400,7 @@ export function Mock({ session: b, authority, course, mockFormat, inSuite = fals
     void run(async () => {
       const reply = await authority.finish(d.ticket, [...answers]);
       if (reply.status === 'submitted') {
-        validateSubmittedMock(reply, N, course.exam.passPercent, unscored);
+        validateSubmittedMock(reply, N, passPercent, unscored);
         if (reply.items.some((item, index) => item.selected !== answers[index])) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for these final selections. Your saved submission has not been replaced. Retry the locked selections.');
         b.retainReceipt(d.ticket, reply.ticket);
       }
@@ -431,12 +433,14 @@ export function Mock({ session: b, authority, course, mockFormat, inSuite = fals
     {unscored > 0 ? <>
       <p className="font-semibold">{N} questions · {scored} scored · {unscored} unscored</p>
       {!result && <p>Answer every question. The unscored questions are mixed in and identified only after submission.
-        Your practice target is {course.exam.passPercent}% of the {scored} scored questions.
+        Your practice target is {passPercent}% of the {scored} scored questions.
         Unanswered scored questions count as incorrect. The timer keeps running if you leave.</p>}
-    </> : <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {course.exam.passPercent}% of all {N}. Unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>}
+    </> : mockFormat?.passPercent !== undefined
+      ? !result && <p>All {N} questions count toward your score. Unanswered questions count as incorrect.</p>
+      : <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {passPercent}% of all {N}. Unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>}
     <Notice busy={busy} error={error} />
     {(!d || d.kind === 'expired') && <div className='space-y-2'>
-      {d?.kind === 'expired' && <p role='status'>The server deadline passed. This attempt has no score or review. Start a new mock when ready.</p>}
+      {d?.kind === 'expired' && <p role='status'>{mockFormat?.passPercent !== undefined ? 'Time ran out.' : 'The server deadline passed.'} This attempt has no score or review. Start a new mock when ready.</p>}
       {starting ? <p role='status'>Waiting for the mock start. If delivery was interrupted, discard this request before starting again.</p> : <Button disabled={busy} onClick={start}>{d ? `Start a new ${duration} mock` : `Start ${duration} mock now`}</Button>}
     </div>}
     {d?.kind === 'sending' && <div className='space-y-2'><p>The final answer set is locked. If delivery was interrupted, retry these same selections before the deadline.</p><Button disabled={busy} onClick={finish}>Retry final submission</Button></div>}
@@ -479,7 +483,7 @@ export function Mock({ session: b, authority, course, mockFormat, inSuite = fals
         ? <>{gaps} of {N} unanswered. Any unanswered scored question counts as incorrect.</>
         : <>{gaps} unanswered will count wrong.</>} You cannot change this submission.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep working</Button><Button disabled={busy} onClick={finish}>Submit final answers</Button></div></div>}
     </>}
-    <div className={row}><Button disabled={busy} onClick={() => b.save({ page: 'home' })}>Exit to overview</Button>
+    <div className={`${row} signed-mock-actions`}><Button disabled={busy} onClick={onExit ?? (() => b.save({ page: 'home' }))}>Exit to overview</Button>
       {(starting || d && d.kind !== 'expired') && confirm !== 'discard' && <Button onClick={() => { if (confirm !== 'finish' || timeout) setConfirm('discard'); }} disabled={busy || confirm === 'finish' && !timeout}>Discard saved mock…</Button>}
     </div>
     {confirm === 'discard' && <div className='space-y-2'><p>Remove this tab’s saved attempt or receipt? No new timer will start.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep saved mock</Button><Button disabled={busy} onClick={discard}>Discard from tab</Button></div></div>}

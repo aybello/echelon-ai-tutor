@@ -2,6 +2,7 @@ import { nyStudyPageHref, readNYStudyPage } from "./nyStudyPages";
 import { readGuidePractice, guidePracticeHref } from "./usGuidePractice";
 import { nyPracticeHref, nyPracticeQuery } from "./nyGradePractice";
 import { nyExamProfile, nyWaterGrade, nyWaterQuizGrade } from "./nyExamPrep";
+import { treatmentMockProfile } from "./treatmentGradeMock";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
@@ -232,9 +233,12 @@ export function safeCurrentDestination(destination: string): string {
     if (edition) params.set("state", edition.code);
     const tab = query.get("tab");
     if (tab && query.getAll("tab").length === 1 && ["practice", "mock", "flashcards", "games", "notes", "home"].includes(tab)) params.set("tab", tab);
-    const grade = edition && edition.code === "NY" && query.getAll("grade").length === 1
-      ? nyExamProfile("wastewater-" + wastewater, query.get("grade"))?.grade : undefined;
-    if (grade) params.set("grade", grade);
+    if (edition && query.getAll("grade").length === 1) {
+      const requested = query.get("grade");
+      const grade = edition.code === "NY" ? nyExamProfile("wastewater-" + wastewater, requested)?.grade
+        : treatmentMockProfile(edition.key, requested)?.grade;
+      if (grade) params.set("grade", grade);
+    }
     return url.pathname + (params.size ? "?" + params : "");
   }
   // The state picker also works without country=US. Rebuild the selection from
