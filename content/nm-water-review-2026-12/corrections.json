@@ -1,0 +1,24 @@
+[
+  {
+    "bankKey": "nm-water-treatment",
+    "questionNum": 18,
+    "expected": {
+      "question": "An operator holds WS1 and WS3 but has no other separately issued credentials. A utility needs coverage for a WS2 treatment shift and a DS2 distribution shift. Which conclusion is supported by those credentials?",
+      "options": [
+        "WS2 is covered; DS2 is not covered",
+        "DS2 is covered; WS2 is not covered",
+        "WS2 is covered; DS2 is also covered",
+        "Separate credentials are needed for WS2 and DS2"
+      ],
+      "correctIndex": 0,
+      "explanation": "WS3 covers WS2 within Water Supply. WS1 includes DS1, but neither credential establishes DS2 coverage.",
+      "steps": null
+    },
+    "set": {
+      "correctIndex": 2,
+      "explanation": "WS3 alone qualifies the operator for both shifts. Under 20.7.4.14(E) NMAC, WS3 explicitly includes the duties requiring WS2 and DS2 certification. WS1 alone would cover DS1, but the operator also holds WS3."
+    },
+    "keyChanged": true,
+    "reason": "20.7.4.14(E) NMAC includes both WS2 and DS2 under WS3. Subsection C limits WS1 distribution coverage to DS1. See https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-20.7.4.14"
+  }
+]

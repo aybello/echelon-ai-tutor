@@ -1,6 +1,6 @@
 import { usesStateMockAccess } from "@shared/stateMockAccess";
 import "./MockExamShell.css";
-import { michiganPoints, michiganQuestionPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
+import { californiaRule, michiganPoints, mockItemPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
 import MunicipalMockPicker from "./MunicipalMockPicker";
 import "./MockExamScoring.css";
 // MockExamShell — unified mock exam UI shared by all Ontario and WPI exam pages.
@@ -10,6 +10,8 @@ import "./MockExamScoring.css";
 import { class1OptionOrder } from "@/lib/class1OptionOrder";
 import { lazy, Suspense, useState, useEffect, useCallback, useRef, useMemo, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
+import { navigate } from "wouter/use-browser-location";
+import { extendedStateFor, type ExtendedState } from "@shared/extendedMock";
 import { toast } from "sonner";
 import SiteNav from "@/components/SiteNav";
 import PurchaseGate from "@/components/PurchaseGate";
@@ -416,7 +418,7 @@ export default function MockExamShell(config: MockExamConfig) {
   const municipalGrade = municipalSelection(config.productKey, new URLSearchParams(search));
   if (municipalGrade === "invalid") {
     return <main className="mx-auto max-w-xl p-6">
-      <h1 className="text-xl font-bold">Check your {config.productKey === "nc-water-treatment" ? "water" : "wastewater"} exam selection</h1>
+      <h1 className="text-xl font-bold">Check your {config.productKey.endsWith("-water-treatment") ? "water" : "wastewater"} exam selection</h1>
       <p className="my-4">This link has a conflicting state or grade. Your saved exams are still available.</p>
       <Link className="underline" href={config.currentPath}>Choose a grade</Link>
     </main>;
@@ -432,12 +434,16 @@ export default function MockExamShell(config: MockExamConfig) {
       </Suspense>
     </PurchaseGate>;
   }
-  const format = usMockFormat(config.productKey, state, now, municipalGrade);
+  const params = new URLSearchParams(search);
+  const extendedChoice = !params.has("grade") ? extendedStateFor(config.productKey, state) : undefined;
+  const extended = !!extendedChoice && params.getAll("mode").length === 1 && params.get("mode") === "extended";
+  const format = usMockFormat(config.productKey, state, now, municipalGrade, extended);
   // A shared WPI route can switch between state forms without a page load.
   // Remount before restoring so an in-flight response cannot cross attempts.
   const region = regionalMockState(config.productKey, state, now);
   const grade = region === "MO" ? missouriMockGrade(config.productKey, search, now) : undefined;
-  return <MockExamWorkspace key={config.productKey + ":" + (region ?? municipalGrade ?? "")} {...config} municipalGrade={municipalGrade}
+  return <MockExamWorkspace key={config.productKey + ":" + (extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? "")}
+    {...config} municipalGrade={municipalGrade} extendedChoice={extendedChoice} extended={extended}
     title={grade ? `Missouri ${grade} Mock Exam` : region === "HI"
       ? `Hawaii ${config.productKey.endsWith("-dist") ? "DSO" : "WTPO"} Grade 1 Mock Exam` : config.title}
     moduleTargets={grade ? missouriWaterTargets(config.productKey) ?? config.moduleTargets : config.moduleTargets}
@@ -458,6 +464,8 @@ function MockExamWorkspace({
   examQuestions: EXAM_QUESTIONS,
   scoredQuestions,
   region,
+  extendedChoice,
+  extended,
   municipalGrade,
   examDuration: EXAM_DURATION,
   passThreshold,
@@ -484,7 +492,8 @@ function MockExamWorkspace({
   scoreExamType: scoreExamTypeProp,
   streamOptions,
   renderQuestionSupplement,
-}: MockExamConfig & { scoredQuestions: number; region?: ReturnType<typeof regionalMockState>; municipalGrade?: MunicipalGrade }) {
+}: MockExamConfig & { scoredQuestions: number; region?: ReturnType<typeof regionalMockState>; municipalGrade?: MunicipalGrade;
+  extendedChoice?: ExtendedState; extended: boolean }) {
   const search = useSearch();
   // The study screens follow the course's own language: a Quebec course is in
   // French because its qualification exam is. Never the browser locale, so an
@@ -573,16 +582,29 @@ function MockExamWorkspace({
   const [reviewToken, setReviewToken] = useState<string | undefined>();
   const [previewSession, setPreviewSession] = useState(false);
   const [legacyDraft, setLegacyDraft] = useState(false);
+  // Display only. Server grading reads the marker from the signed session.
+  const [delawareThreshold, setDelawareThreshold] = useState<0.75>();
   const [saveError, setSaveError] = useState("");
   const startMock = trpc.exam.startMock.useMutation();
   const startingRef = useMemo(() => ({ current: false }), [qc.proof]);
   const finalTimeRef = useRef(EXAM_DURATION);
   const municipal = municipalMock(productKeyProp);
-  const weighted = michiganPoints(productKeyProp, municipalGrade);
+  const california = californiaRule(productKeyProp, municipalGrade);
+  const weighted = !!california || michiganPoints(productKeyProp, municipalGrade);
+  const pointsLabel = (index: number) => {
+    const value = mockItemPoints(productKeyProp, municipalGrade, index);
+    return value === 1 ? "1 point" : value + " points";
+  };
   const gradeChoice = (mode: "intro" | "active" | "results") => municipal &&
     <MunicipalMockPicker mode={mode} profile={municipal} grade={municipalGrade} path={currentPath}
       disabled={startMock.isPending || (mode === "results" && saveStatus === "saving")} />;
-  const recoveryForm = region ?? municipalGrade;
+  const lengthHref = (long: boolean) => currentPath + "?country=US&state=" + extendedChoice + (long ? "&mode=extended" : "");
+  const lengthSwitch = (active: boolean) => extendedChoice && <div className="mes-grade-switch">
+    <strong>{EXAM_QUESTIONS} questions · {scoredQuestions} scored</strong>
+    {(active || saveStatus !== "saving") && <Link href={lengthHref(!extended)}>Switch to {extended ? 100 : 110} questions</Link>}
+    {active && <span>Your timer keeps running if you switch exams.</span>}
+  </div>;
+  const recoveryForm = extended ? "extended-" + extendedChoice : region ?? municipalGrade;
   const recoveryKey = verifiedRecovery
     ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${qc.proof.owner}` : null
     : `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
@@ -614,7 +636,7 @@ function MockExamWorkspace({
     && (!qc.proof || trackingActorKey !== qc.proof.owner || recoveryLoaded.current !== identityRecoveryKey)
     ? "intro" : draftExamState;
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
-  const attemptThreshold = issuedPracticeThreshold(productKey, questions.length, passThreshold);
+  const attemptThreshold = issuedPracticeThreshold(productKey, questions.length, passThreshold, { delawareThreshold });
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<ExamAnswer[]>([]);
   const [timeLeft, setTimeLeft] = useState(EXAM_DURATION);
@@ -684,9 +706,12 @@ function MockExamWorkspace({
       const issued = await startMock.mutateAsync({
         courseKey: productKey, accessToken: storedAccessTokenForAccess,
         ...(municipalGrade && { municipalGrade }),
-        ...(region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
+        ...(extended && extendedChoice ? { studyState: extendedChoice, extendedPractice: true as const }
+          : region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
       });
       if (currentActorRef.current !== activityActorKey) return;
+      if (extended && (issued.questions.length !== EXAM_QUESTIONS || issued.duration !== EXAM_DURATION || issued.preview))
+        throw new Error("The extended practice exam is unavailable. Return to the standard practice exam or try again.");
       if (municipalGrade && (issued.municipalGrade !== municipalGrade || issued.questions.length !== EXAM_QUESTIONS
           || issued.duration !== EXAM_DURATION || issued.preview)) {
         throw new Error("This exam did not match your selected grade. Refresh the page and try again.");
@@ -701,6 +726,7 @@ function MockExamWorkspace({
       }
       setSessionId(issued.sessionId);
       setSessionToken(issued.token);
+      setDelawareThreshold(usMockFormat(productKey)?.delawareThreshold);
       setSessionExamType(issued.examType);
       setActivityTracking(issued.activityTracking?.tracking ? issued.activityTracking : null);
       setTrackingActorKey(activityActorKey);
@@ -730,7 +756,7 @@ function MockExamWorkspace({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; }
-  }, [productKey, region, municipalGrade, EXAM_QUESTIONS, EXAM_DURATION, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [productKey, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   const handleSubmit = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -756,6 +782,7 @@ function MockExamWorkspace({
       setAnswers([]);
       setScoredResult(null);
       setSessionToken("");
+      setDelawareThreshold(undefined);
       setExamState(streamOptions?.length ? "stream-select" : "intro");
       if (verifiedRecovery) {
         startMock.reset();
@@ -818,6 +845,7 @@ function MockExamWorkspace({
         return;
       }
       const saved = JSON.parse(raw);
+      if (extended && (saved.version !== 2 || saved.questions?.length !== EXAM_QUESTIONS)) return;
       if (municipalMock(productKeyProp) && (saved.municipalGrade !== municipalGrade || saved.questions?.length !== EXAM_QUESTIONS)) return;
       if (![1, 2].includes(saved.version) || Date.now() - saved.updatedAt > 86400000
         || !Array.isArray(saved.questions) || !saved.questions.length || saved.questions.length > 200
@@ -826,7 +854,7 @@ function MockExamWorkspace({
         || typeof saved.sessionId !== "string"
         || !saved.questions.every((q: ExamQuestion) => Number.isInteger(q.id) && Array.isArray(q.options))
         || !saved.answers.every((a: ExamAnswer, i: number) => a.questionIndex === i
-          && (a.selected === null || (Number.isInteger(a.selected) && a.selected >= 0 && a.selected < 4)))) return;
+          && (a.selected === null || (Number.isInteger(a.selected) && a.selected >= 0 && a.selected < saved.questions[i].options.length)))) return;
       const restoredStream = streamOptions?.find(option => option.productKey === saved.streamKey) ?? null;
       if (streamOptions?.length && !restoredStream) return;
       const legacy = saved.version === 1;
@@ -848,6 +876,7 @@ function MockExamWorkspace({
       setActivityCompleted(saved.activityCompleted === true);
       setLegacyDraft(legacy);
       setSessionToken(saved.sessionToken ?? "");
+      setDelawareThreshold(!legacy && saved.delawareThreshold === 0.75 ? 0.75 : undefined);
       setSessionExamType(saved.sessionExamType ?? "");
       setReviewToken(typeof saved.reviewToken === "string" ? saved.reviewToken : undefined);
       setPreviewSession(saved.previewSession === true);
@@ -867,7 +896,7 @@ function MockExamWorkspace({
       setSaveStatus(legacy ? "guest" : "idle");
       toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
     } catch { /* Storage may be unavailable or an old draft invalid. */ }
-  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, startMock.reset, submitMock.reset, region, user?.email, storedEmailForAccess]);
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, extended, startMock.reset, submitMock.reset, region, user?.email, storedEmailForAccess]);
 
   useEffect(() => {
     if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
@@ -875,7 +904,7 @@ function MockExamWorkspace({
       || !["active", "results"].includes(examState) || !questions.length) return;
     try {
       sessionStorage.setItem(recoveryKey, JSON.stringify({
-        version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
+        version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
         activityTracking, trackingActorKey, trackingBankKey, activityCompleted,
         examState, municipalGrade, timeLeft: finalTimeRef.current, deadline: deadlineRef.current, streamKey: selectedStream?.productKey,
         saved: saveStatus === "saved",
@@ -883,7 +912,7 @@ function MockExamWorkspace({
     } catch { /* Saving to the server remains available if local storage is full. */ }
   // The deadline is fixed. Timer ticks require no storage writes; answers,
   // navigation, flags and save status are persisted immediately for refresh.
-  }, [recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
+  }, [recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
 
   useEffect(() => {
     if (!activityRestored || !activityTracking || trackingActorKey !== activityActorKey || authLoading) return;
@@ -1126,9 +1155,21 @@ function MockExamWorkspace({
                 {localPractice.name} · Independent practice. The targets below follow the {localPractice.edition} outline for 100 scored questions.
                 {localPractice.combinesEquipment && " Equipment evaluation and operation are grouped together."}
                 {localPractice.classFourOverride && " Some Class IV mocks use the 2025 WPI mix. We’ll tell you when you start."}
-                {localPractice.fourHourExam && " South Carolina allows four hours for the Class A exam. This practice timer follows that limit."}
+                {localPractice.fourHourExam && (localPractice.stateCode === "MS"
+                  ? " Mississippi allows four hours for this treatment exam. This practice timer follows that limit."
+                  : " South Carolina allows four hours for the Class A exam. This practice timer follows that limit.")}
                 {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
               </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
+              {extendedChoice && <div className="mes-grade-choice">
+                <label htmlFor="mes-length">Practice length</label>
+                <select id="mes-length" disabled={startMock.isPending} value={extended ? "110" : "100"}
+                  onChange={event => navigate(lengthHref(event.currentTarget.value === "110"))}>
+                  <option value="100">100 questions · All scored</option>
+                  <option value="110">110 questions · 10 unscored</option>
+                </select>
+                <p>Some exams include up to 10 trial questions. Choose the longer session to practise pacing.
+                  Both versions score 100 questions and save your progress separately. Check your exam notice for the format and time limit.</p>
+              </div>}
               {EXAM_QUESTIONS > scoredQuestions && <p className="mes-scoring-note">
                 <strong>{scoredQuestions} scored questions · {EXAM_QUESTIONS - scoredQuestions} unscored questions</strong>
                 {region === "AZ" && "Arizona exams can include up to 110 questions. This mock uses the full length. "}
@@ -1170,9 +1211,10 @@ function MockExamWorkspace({
               {/* Stats grid */}
               <div className="mes-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
                 {[
-                  { icon: "📝", label: t("mock.intro.statQuestions"),  value: t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
-                  { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
-                  { icon: "🎯", label: t("mock.intro.statPassMark"), value: weighted ? "70/100 points"
+                  { icon: "📝", label: t("mock.intro.statQuestions"), value: california ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
+                  { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h ${EXAM_DURATION % 3600 / 60} min`
+                    : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
+                  { icon: "🎯", label: t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + 5/10 math` : weighted ? "70/100 points"
                     : `${Math.round(passThreshold * 100)}% (${Math.ceil(Math.round(passThreshold * 100) * scoredQuestions / 100)}/${scoredQuestions})` },
                   locale === "en" && (municipal || (!moduleCount && !Object.keys(moduleTargets).length))
                     ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
@@ -1231,6 +1273,8 @@ function MockExamWorkspace({
   // ── RESULTS SCREEN ──────────────────────────────────────────────────────────
   if (examState === "results" && results) {
     const { correct, pct, passed, sortedModules } = results;
+    const mathCorrect = california && questions.filter((q, i) =>
+      i >= california.count - 10 && q.correct != null && answers[i]?.selected === q.correct).length;
     const correctItems = weighted
       ? questions.filter((q, i) => q.correct !== undefined && answers[i]?.selected === q.correct).length
       : correct;
@@ -1244,7 +1288,7 @@ function MockExamWorkspace({
         <SiteNav currentPath={currentPath} />
         <div style={{ maxWidth: 700, margin: "0 auto", padding: "32px 20px 80px" }}>
             {!!scoredResult?.unavailableCount && <p role="status" className="mb-3 rounded bg-amber-50 p-3 text-amber-900">
-              {weighted ? `${scoredResult.unavailableCount} points are unavailable. The exam remains out of 100 points.`
+              {weighted ? `${scoredResult.unavailableCount} points are unavailable. The exam remains out of ${scoredTotal} points.`
                 : t("mock.results.unavailable", { count: scoredResult.unavailableCount, total: scoredResult.total })}
             </p>}
           <div role="status" aria-live="polite" style={{ marginBottom: 16 }}>
@@ -1269,7 +1313,11 @@ function MockExamWorkspace({
             <div style={{ fontSize: 48, fontWeight: 900, marginBottom: 4 }}>{pct}%</div>
             <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>{previewSession ? t("mock.results.previewComplete") : passed ? t("mock.results.passed") : t("mock.results.notYet")}</div>
             <div style={{ fontSize: 14, opacity: 0.85, marginBottom: 24 }}>
-              {weighted ? `${correct} / ${scoredTotal} points · 70 points to pass` : t("mock.results.scoreSummary", {
+              {california ? <>
+                {correct} / {scoredTotal} points · {california.minimum} required
+                <br />Math · {mathCorrect} / 10 correct · 5 required
+                <br />You need both scores to pass.
+              </> : weighted ? `${correct} / ${scoredTotal} points · 70 points to pass` : t("mock.results.scoreSummary", {
                 correct,
                 total: scoredTotal,
                 detail: previewSession
@@ -1301,6 +1349,7 @@ function MockExamWorkspace({
           </div>
 
           {gradeChoice("results")}
+          {lengthSwitch(false)}
           {/* What next: shown once the result is saved, so a mock exam just finished is counted */}
           {saveStatus === "saved" && resolveCourseKey(productKey)?.courseKey && (
             <NextStepCard courseKey={resolveCourseKey(productKey)!.courseKey} className="mb-5" />
@@ -1365,7 +1414,7 @@ function MockExamWorkspace({
                       <span style={{ fontSize: 16, flexShrink: 0 }}>{!reviewAvailable ? "ℹ️" : wasSkipped ? "⏭️" : isCorrect ? "✅" : "❌"}</span>
                       <div style={{ fontSize: 13, fontWeight: 600, color: "#0F172A", lineHeight: 1.5 }}>Q{i + 1}. {q.question}</div>
                     </div>
-                    {weighted && <p className="mb-2 text-xs text-slate-600">{michiganQuestionPoints(i) === 1 ? "1 point" : "2 points"}</p>}
+                    {weighted && <p className="mb-2 text-xs text-slate-600">{pointsLabel(i)}</p>}
                     {q.scored === false && <p className="mb-2 text-xs text-slate-600">{t("mock.review.unscoredItem")}</p>}
                     {!reviewAvailable ? <div style={{ fontSize: 12, color: "#64748B" }}>{t("mock.review.unavailable")}</div> : <>
                     {!wasSkipped && !isCorrect && (
@@ -1520,6 +1569,7 @@ function MockExamWorkspace({
       </div>
 
       {gradeChoice("active")}
+      {lengthSwitch(true)}
       {activitySaveError && <p role="status" style={{ maxWidth: 1100, margin: "12px auto", padding: "0 20px", color: "#92400E", fontSize: 12 }}>
         {t("mock.activity.activeError")} <button onClick={() => void retryActivity()}>{t("mock.activity.retry")}</button>
       </p>}
@@ -1528,7 +1578,7 @@ function MockExamWorkspace({
         <div className="mes-question-card" style={{ background: "#fff", borderRadius: 16, padding: "28px 28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
           {/* Module badge */}
           <div style={{ display: "inline-block", padding: "3px 10px", borderRadius: 20, background: moduleColors[currentQ.module]?.bg ?? "#E0F2FE", color: moduleColors[currentQ.module]?.color ?? accentColor, fontSize: 11, fontWeight: 700, marginBottom: 16 }}>
-            {currentQ.module}{weighted && (michiganQuestionPoints(currentIdx) === 1 ? " · 1 point" : " · 2 points")}
+            {currentQ.module}{weighted && " · " + pointsLabel(currentIdx)}
           </div>
           {/* Question text */}
           {renderQuestionSupplement?.(currentQ)}

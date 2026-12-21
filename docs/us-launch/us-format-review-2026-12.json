@@ -1,0 +1,4298 @@
+[
+  {
+    "id": 1,
+    "state": "AL",
+    "key": "wpi-class1-water-coll",
+    "path": "/wpi-class1-water-coll-mock?country=US&state=AL",
+    "scope": "Wastewater Grade I (C) / 1C · collection",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://adem.alabama.gov/sites/default/files/2025-08/NTK%20WWIC.pdf",
+    "status": "variable",
+    "evidence": "ADEM outline p. 4 permits 100 scored plus up to 10 unscored. ADEM exam resources and Rule 335-10-1-.07(3) support 70%.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 scored. Verify time and actual trial count with PSI."
+  },
+  {
+    "id": 2,
+    "state": "AL",
+    "key": "wpi-class1-wastewater",
+    "path": "/wpi-class1-wastewater-mock?country=US&state=AL",
+    "scope": "Wastewater Grade I · treatment",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://adem.alabama.gov/sites/default/files/2025-08/NTK%20WWT1.pdf",
+    "status": "variable",
+    "evidence": "ADEM outline p. 4 permits 100 scored plus up to 10 unscored. ADEM exam resources and Rule 335-10-1-.07(3) support 70%.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 scored. Verify time and actual trial count with PSI."
+  },
+  {
+    "id": 3,
+    "state": "AL",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=AL",
+    "scope": "Water Grade I · distribution",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://adem.alabama.gov/sites/default/files/2025-08/NTK%20WT1.pdf",
+    "status": "variable",
+    "evidence": "ADEM outline p. 4 permits 100 scored plus up to 10 unscored. ADEM exam resources and Rule 335-10-1-.07(3) support 70%.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 scored. Verify time and actual trial count with PSI."
+  },
+  {
+    "id": 4,
+    "state": "AL",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=AL",
+    "scope": "Water Grade II · treatment / WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Water-Treatment-Class-1_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI outline p. 4 permits 100 scored plus up to 10 unscored. ADEM exam resources and Rule 335-10-1-.07(3) support 70%.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Recheck the prior ADEM portal grade mapping, timer and trial count. The current portal returned an app shell."
+  },
+  {
+    "id": 5,
+    "state": "AL",
+    "key": "wpi-class2-water",
+    "path": "/wpi-class2-water-mock?country=US&state=AL",
+    "scope": "Water Grade III · treatment / WPI II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Water-Treatment-Class-2_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI outline p. 4 permits 100 scored plus up to 10 unscored. ADEM exam resources and Rule 335-10-1-.07(3) support 70%.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Recheck the prior ADEM portal grade mapping, timer and trial count. The current portal returned an app shell."
+  },
+  {
+    "id": 6,
+    "state": "AK",
+    "key": "wpi-class1-water-coll",
+    "path": "/wpi-class1-water-coll-mock?country=US&state=AK",
+    "scope": "Wastewater collection · Provisional / 1 / WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-1_final.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 10 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 7,
+    "state": "AK",
+    "key": "wpi-class2-water-coll",
+    "path": "/wpi-class2-water-coll-mock?country=US&state=AK",
+    "scope": "Wastewater collection · 2 / WPI II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-2_final.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 10 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 8,
+    "state": "AK",
+    "key": "wpi-class3-water-coll",
+    "path": "/wpi-class3-water-coll-mock?country=US&state=AK",
+    "scope": "Wastewater collection · 3 / WPI III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-3_final.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 12 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 9,
+    "state": "AK",
+    "key": "wpi-class4-water-coll",
+    "path": "/wpi-class4-water-coll-mock?country=US&state=AK",
+    "scope": "Wastewater collection · 4 / WPI IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-4_final.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 16 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 10,
+    "state": "AK",
+    "key": "wpi-class1-wastewater",
+    "path": "/wpi-class1-wastewater-mock?country=US&state=AK",
+    "scope": "Wastewater treatment · Provisional / 1 / WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WastewaterTreatment-%E2%80%93-Class-1_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 10 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form. Exclude the separate stabilization pond exam."
+  },
+  {
+    "id": 11,
+    "state": "AK",
+    "key": "wpi-class2-wastewater",
+    "path": "/wpi-class2-wastewater-mock?country=US&state=AK",
+    "scope": "Wastewater treatment · 2 / WPI II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WastewaterTreatment-%E2%80%93-Class-2_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 12 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 12,
+    "state": "AK",
+    "key": "wpi-class3-wastewater",
+    "path": "/wpi-class3-wastewater-mock?country=US&state=AK",
+    "scope": "Wastewater treatment · 3 / WPI III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WastewaterTreatment-%E2%80%93-Class-3_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 14 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 13,
+    "state": "AK",
+    "key": "wpi-class4-wastewater",
+    "path": "/wpi-class4-wastewater-mock?country=US&state=AK",
+    "scope": "Wastewater treatment · 4 / WPI IV",
+    "practice": {
+      "count": 110,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WastewaterTreatment-%E2%80%93-Class-4_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 16 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Label 110 as maximum-length pacing. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 14,
+    "state": "AK",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=AK",
+    "scope": "Water distribution · Provisional / 1 / WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WaterDistribution-%E2%80%93-Class-1_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 9 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 15,
+    "state": "AK",
+    "key": "wpi-class2-water-dist",
+    "path": "/wpi-class2-water-dist-mock?country=US&state=AK",
+    "scope": "Water distribution · 2 / WPI II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WaterDistribution-%E2%80%93-Class-2_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 11 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 16,
+    "state": "AK",
+    "key": "wpi-class3-water-dist",
+    "path": "/wpi-class3-water-dist-mock?country=US&state=AK",
+    "scope": "Water distribution · 3 / WPI III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WaterDistribution-%E2%80%93-Class-3_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 12 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 17,
+    "state": "AK",
+    "key": "wpi-class4-water-dist",
+    "path": "/wpi-class4-water-dist-mock?country=US&state=AK",
+    "scope": "Water distribution · 4 / WPI IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WaterDistribution-%E2%80%93-Class-4_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 16 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 18,
+    "state": "AK",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=AK",
+    "scope": "Water treatment · Provisional / 1 / WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Water-Treatment-Class-1_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 10 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form. Exclude the separate small-system exams."
+  },
+  {
+    "id": 19,
+    "state": "AK",
+    "key": "wpi-class2-water",
+    "path": "/wpi-class2-water-mock?country=US&state=AK",
+    "scope": "Water treatment · 2 / WPI II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Water-Treatment-Class-2_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 10 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 20,
+    "state": "AK",
+    "key": "wpi-class3-water",
+    "path": "/wpi-class3-water-mock?country=US&state=AK",
+    "scope": "Water treatment · 3 / WPI III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Water-Treatment-Class-3_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 12 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 21,
+    "state": "AK",
+    "key": "wpi-class4-water",
+    "path": "/wpi-class4-water-mock?country=US&state=AK",
+    "scope": "Water treatment · 4 / WPI IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Water-Treatment-Class-4_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "WPI 2025 p. 4 has 100 scored including 15 calculations and allows up to 10 unscored. The recorded DEC adoption page returned 403. 18 AAC 74.040 sets no numeric cutoff.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored core. Confirm DEC timing, pass mark and current form."
+  },
+  {
+    "id": 22,
+    "state": "AR",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=AR&tab=mock",
+    "scope": "Voluntary AWEA collection study",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://awea-ar.org/certification/",
+    "status": "practice",
+    "evidence": "8 CAR §22-103 concerns wastewater plant licensing. AWEA’s certification page returned no readable exam specification.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep independent collection practice. Verify classes, availability and testing rules directly with AWEA."
+  },
+  {
+    "id": 23,
+    "state": "AR",
+    "key": "ar-wastewater-treatment",
+    "path": "/us/mock/ar-wastewater-treatment?country=US&state=AR",
+    "scope": "Municipal I–IV and Industrial Basic/Advanced treatment",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://adeq.state.ar.us/regs/files/car/8CARpt.22.pdf",
+    "status": "partial",
+    "evidence": "8 CAR §22-601(b)(4)(A) sets a 70% minimum. The 2026 DEQ schedule lists start times without a test duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep the 70% target. Confirm length, timing and scoring breakdown by license."
+  },
+  {
+    "id": 24,
+    "state": "AR",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=AR",
+    "scope": "Grade I water distribution",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://healthy.arkansas.gov/wp-content/uploads/WATER_OPERATOR_LICENSING.pdf",
+    "status": "partial",
+    "evidence": "ADH licensing rule IX.D–E requires at least 100 written questions for Grades I–IV. Very small systems have a separate minimum of 50.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Treat 100 as a minimum. Confirm the current exam version, pilots, clock and pass mark."
+  },
+  {
+    "id": 25,
+    "state": "AR",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=AR",
+    "scope": "Grade I water treatment",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://healthy.arkansas.gov/wp-content/uploads/WATER_OPERATOR_LICENSING.pdf",
+    "status": "partial",
+    "evidence": "ADH licensing rule IX.D–E requires at least 100 written questions for Grades I–IV. Very small systems have a separate minimum of 50.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Treat 100 as a minimum. Confirm the current exam version, pilots, clock and pass mark."
+  },
+  {
+    "id": 26,
+    "state": "CA",
+    "key": "ca-wastewater-collection-csm1",
+    "path": "/us/mock/ca-wastewater-collection-csm1?country=US&state=CA",
+    "scope": "CWEA Collection System Maintenance Grade 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.cwea.org/certification/collection-systems-maintenance-certification/",
+    "status": "practice",
+    "evidence": "CWEA CSM, Grade 1 and Candidate Handbook for exams starting July 1, 2025. The credential is voluntary. The handbook download was unavailable during this check.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep six-domain practice. Verify the current handbook table and scaled scoring before specifying a test format."
+  },
+  {
+    "id": 27,
+    "state": "CA",
+    "key": "ca-wastewater-treatment",
+    "path": "/us/mock/ca-wastewater-treatment?country=US&state=CA",
+    "scope": "California wastewater treatment Grades II and III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/exams.html",
+    "status": "change",
+    "evidence": "State Water Board, Examinations, Grade II and Grade III information sheets p. 1 each. II has 50 true/false, 30 multiple choice and 10 math in 150 minutes. III has 25 true/false, 20 multiple choice, 6 multiple-choice essays and 10 math in 210 minutes.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "II ≥105/150 and ≥20/40 math. III ≥68/97 and ≥10/20 math."
+    },
+    "action": "Keep the mixed practice form. Offer Grade II with 90 questions in 150 minutes and Grade III with 61 questions in 210 minutes. Require both point thresholds."
+  },
+  {
+    "id": 28,
+    "state": "CA",
+    "key": "ca-water-distribution-d1",
+    "path": "/us/mock/ca-water-distribution-d1?country=US&state=CA",
+    "scope": "California water distribution D1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/2016/dist_range_of_know.pdf",
+    "status": "partial",
+    "evidence": "State Water Board, Expected Range of Knowledge p. 1, D1 column. The six content categories total 100 (15 + 20 + 20 + 15 + 20 + 10).",
+    "observed": {
+      "items": 100,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Use published categories. Verify time, score reporting and any additional items before claiming a match."
+  },
+  {
+    "id": 29,
+    "state": "CO",
+    "key": "co-wastewater-collection",
+    "path": "/us/mock/co-wastewater-collection?country=US&state=CO",
+    "scope": "Colorado wastewater collection 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/colorado/5-CCR-1003-2-100.14",
+    "status": "partial",
+    "evidence": "5 CCR 1003-2, §100.14.5(c) and (f) require 70% on a validated category and level exam and identify sequential classes. The CCWP study resource page could not be retrieved.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep multi-level practice separate from small systems S/T. Verify each class and adopted edition before setting exam length."
+  },
+  {
+    "id": 30,
+    "state": "CO",
+    "key": "co-wastewater-treatment",
+    "path": "/us/mock/co-wastewater-treatment?country=US&state=CO",
+    "scope": "Colorado domestic wastewater treatment D–A",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/colorado/5-CCR-1003-2-100.14",
+    "status": "partial",
+    "evidence": "5 CCR 1003-2, §100.14.5(c) and (f) require 70% on a validated category and level exam and identify sequential classes. The CCWP study resource page could not be retrieved.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep multi-level practice separate from small systems S/T. Verify each class and adopted edition before setting exam length."
+  },
+  {
+    "id": 31,
+    "state": "CO",
+    "key": "co-water-distribution",
+    "path": "/us/mock/co-water-distribution?country=US&state=CO",
+    "scope": "Colorado water distribution 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/colorado/5-CCR-1003-2-100.14",
+    "status": "partial",
+    "evidence": "5 CCR 1003-2, §100.14.5(c) and (f) require 70% on a validated category and level exam and identify sequential classes. The CCWP study resource page could not be retrieved.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep multi-level practice separate from small systems S/T. Verify each class and adopted edition before setting exam length."
+  },
+  {
+    "id": 32,
+    "state": "CO",
+    "key": "co-water-treatment",
+    "path": "/us/mock/co-water-treatment?country=US&state=CO",
+    "scope": "Colorado water treatment D–A",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/colorado/5-CCR-1003-2-100.14",
+    "status": "partial",
+    "evidence": "5 CCR 1003-2, §100.14.5(c) and (f) require 70% on a validated category and level exam and identify sequential classes. The CCWP study resource page could not be retrieved.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep multi-level practice separate from small systems S/T. Verify each class and adopted edition before setting exam length."
+  },
+  {
+    "id": 33,
+    "state": "CT",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=CT&tab=mock",
+    "scope": "Wastewater treatment Classes I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://portal.ct.gov/-/media/deep/water/municipal_wastewater/deep-wastewater-operator-2027-exam-notice.pdf",
+    "status": "practice",
+    "evidence": "DEEP’s 2027 exam notice p. 1 confirms multiple-choice exams for Classes I–IV. It gives no fixed count, time limit or passing score.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Use a general treatment practice exam. Keep the separate collection certification out of this route."
+  },
+  {
+    "id": 34,
+    "state": "DE",
+    "key": "de-wastewater-treatment",
+    "path": "/us/mock/de-wastewater-treatment?country=US&state=DE",
+    "scope": "Wastewater operator Levels I–II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 75
+    },
+    "extended": false,
+    "source": "https://dnrec.delaware.gov/water/commercial-government/wastewater-facilities/operators/",
+    "status": "change",
+    "evidence": "DNREC’s License Exam section specifies a separate written exam for each level, with multiple-choice and true/false items and a minimum score of 75%.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "75%"
+    },
+    "action": "Apply 75% to new sessions. Label the multiple-choice practice format. Preserve the previous threshold for existing attempts."
+  },
+  {
+    "id": 35,
+    "state": "DE",
+    "key": "de-water-distribution",
+    "path": "/us/mock/de-water-distribution?country=US&state=DE",
+    "scope": "Water distribution license and distribution endorsement",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 75
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/delaware/16-Del-Admin-Code-SS-4463-7.0",
+    "status": "change",
+    "evidence": "16 Del. Admin. Code 4463 §§6.1 and 7.1–7.1.1 establish local licenses and require 75% for each written license exam. Section 7.1.3 allows exceptional recorded exams.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "75%"
+    },
+    "action": "Apply 75% to new sessions. Retain practice timing and the original threshold for existing attempts."
+  },
+  {
+    "id": 36,
+    "state": "DE",
+    "key": "de-water-treatment",
+    "path": "/us/mock/de-water-treatment?country=US&state=DE",
+    "scope": "Water supply base license and applicable treatment endorsements",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 75
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/delaware/16-Del-Admin-Code-SS-4463-7.0",
+    "status": "change",
+    "evidence": "16 Del. Admin. Code 4463 §§6.1 and 7.1–7.1.1 establish local licenses and require 75% for each written license exam. Section 7.1.3 allows exceptional recorded exams.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "75%"
+    },
+    "action": "Apply 75% to new sessions. Retain practice timing and the original threshold for existing attempts."
+  },
+  {
+    "id": 37,
+    "state": "FL",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=FL&tab=mock",
+    "scope": "Voluntary FW&PCOA wastewater collection study",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://floridadep.gov/water/certification-restoration/content/water-and-domestic-wastewater-operator-certification",
+    "status": "practice",
+    "evidence": "DEP’s operator program covers water and domestic wastewater treatment and water distribution. Historical FW&PCOA collection listings returned 404.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep independent collection practice until the association confirms its current levels and exam format."
+  },
+  {
+    "id": 38,
+    "state": "FL",
+    "key": "fl-water-treatment-c",
+    "path": "/us/mock/fl-water-treatment-c?country=US&state=FL",
+    "scope": "Drinking water treatment Class C",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://floridadep.gov/sites/default/files/operator-exam-content-area_1.pdf",
+    "status": "partial",
+    "evidence": "DEP Examination Content Areas p. 1 gives Class C 100 multiple-choice questions in three hours. Class D has its own shorter format.",
+    "observed": {
+      "items": 100,
+      "scored": null,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Keep 100 in 180 minutes. Confirm any unscored items and the certification threshold."
+  },
+  {
+    "id": 39,
+    "state": "GA",
+    "key": "wpi-class1-wastewater",
+    "path": "/wpi-class1-wastewater-mock?country=US&state=GA",
+    "scope": "Biological wastewater III → ABC treatment I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.gowpi.org/download/1147/?tmstv=1683650086",
+    "status": "variable",
+    "evidence": "Georgia Board links Biological III to the ABC Class I guide. Its exam table p. 3 lists 100 scored (10 calculations) and up to 10 additional unscored items.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored practice items. Verify the edition, clock and passing score with the Board."
+  },
+  {
+    "id": 40,
+    "state": "GA",
+    "key": "wpi-class3-wastewater",
+    "path": "/wpi-class3-wastewater-mock?country=US&state=GA",
+    "scope": "Biological wastewater II → ABC treatment III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.gowpi.org/download/1153/?tmstv=1683650140",
+    "status": "variable",
+    "evidence": "Georgia Board links Biological II to the ABC Class III guide. Its exam table p. 3 lists 100 scored (15 calculations) and up to 10 additional unscored items.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the 100 scored practice items. Verify the edition, clock and passing score with the Board."
+  },
+  {
+    "id": 41,
+    "state": "GA",
+    "key": "wpi-class4-wastewater",
+    "path": "/wpi-class4-wastewater-mock?country=US&state=GA",
+    "scope": "Biological wastewater I → ABC treatment IV",
+    "practice": {
+      "count": 110,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.gowpi.org/download/1156/?tmstv=1683650160",
+    "status": "variable",
+    "evidence": "Georgia Board links Biological I to the ABC Class IV guide. Its exam table p. 3 lists 100 scored (18 calculations) and up to 10 additional unscored items.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Describe 110 as the maximum practice length. Verify the edition, clock and passing score with the Board."
+  },
+  {
+    "id": 42,
+    "state": "HI",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=HI&tab=mock",
+    "scope": "Wastewater treatment Grades I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://health.hawaii.gov/opppd/files/2015/06/11-611.pdf",
+    "status": "partial",
+    "evidence": "HAR §11-61-5(b)(1) requires at least 70% on the wastewater examination. The drinking water FAQ addresses a different program.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Use 70%. Obtain a wastewater-specific grade outline, item policy and duration."
+  },
+  {
+    "id": 43,
+    "state": "ID",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=ID&tab=mock",
+    "scope": "Idaho wastewater collections I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://adminrules.idaho.gov/rules/current/24/240501.pdf",
+    "status": "practice",
+    "evidence": "IDAPA 24.05.01.100.01–02, Licensure table and Examination Requirement, identify the discipline and classification. DOPL links PSI but no class-specific test table was verified.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the standard license scope separate from restricted, trainee and specialty credentials. Verify the PSI bulletin and class before specifying totals."
+  },
+  {
+    "id": 44,
+    "state": "ID",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=ID&tab=mock",
+    "scope": "Idaho wastewater treatment I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://adminrules.idaho.gov/rules/current/24/240501.pdf",
+    "status": "practice",
+    "evidence": "IDAPA 24.05.01.100.01–02, Licensure table and Examination Requirement, identify the discipline and classification. DOPL links PSI but no class-specific test table was verified.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the standard license scope separate from restricted, trainee and specialty credentials. Verify the PSI bulletin and class before specifying totals."
+  },
+  {
+    "id": 45,
+    "state": "ID",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=ID",
+    "scope": "Idaho drinking water distribution I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://adminrules.idaho.gov/rules/current/24/240501.pdf",
+    "status": "practice",
+    "evidence": "IDAPA 24.05.01.100.01–02, Licensure table and Examination Requirement, identify the discipline and classification. DOPL links PSI but no class-specific test table was verified.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the standard license scope separate from restricted, trainee and specialty credentials. Verify the PSI bulletin and class before specifying totals."
+  },
+  {
+    "id": 46,
+    "state": "ID",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=ID",
+    "scope": "Idaho drinking water treatment I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://adminrules.idaho.gov/rules/current/24/240501.pdf",
+    "status": "practice",
+    "evidence": "IDAPA 24.05.01.100.01–02, Licensure table and Examination Requirement, identify the discipline and classification. DOPL links PSI but no class-specific test table was verified.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the standard license scope separate from restricted, trainee and specialty credentials. Verify the PSI bulletin and class before specifying totals."
+  },
+  {
+    "id": 47,
+    "state": "IL",
+    "key": "il-wastewater-collection",
+    "path": "/us/mock/il-wastewater-collection?country=US&state=IL",
+    "scope": "Voluntary Collection Systems",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/water-quality/wastewater-operator-certification/documents/wastewater-operator-certification-guide-11012024.pdf",
+    "status": "confirmed",
+    "evidence": "Illinois EPA certification guide p. 6 Q16 and pp. 15–17 specify a 100-question multiple-choice exam, three hours and 70% to pass. The guide describes one exam score and no separate pilot section.",
+    "observed": {
+      "items": 100,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 questions, three hours and 70%. Exclude the distinct industrial K and R exams."
+  },
+  {
+    "id": 48,
+    "state": "IL",
+    "key": "il-wastewater-treatment",
+    "path": "/us/mock/il-wastewater-treatment?country=US&state=IL",
+    "scope": "Municipal wastewater treatment Classes 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/water-quality/wastewater-operator-certification/documents/wastewater-operator-certification-guide-11012024.pdf",
+    "status": "confirmed",
+    "evidence": "Illinois EPA certification guide p. 6 Q16 and pp. 15–17 specify a 100-question multiple-choice exam, three hours and 70% to pass. The guide describes one exam score and no separate pilot section.",
+    "observed": {
+      "items": 100,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 questions, three hours and 70%. Exclude the distinct industrial K and R exams."
+  },
+  {
+    "id": 49,
+    "state": "IL",
+    "key": "il-water-supply",
+    "path": "/us/mock/il-water-supply?country=US&state=IL",
+    "scope": "Public Water Supply Classes A–D including distribution",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://epa.illinois.gov/topics/drinking-water/operator-certification/faqs.html",
+    "status": "partial",
+    "evidence": "Illinois EPA operator FAQ on qualifying at each level requires 70% on the corresponding examination. The wastewater exam guide covers a separate program.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 70% and verify length, pilot treatment and time against the water exam admission notice."
+  },
+  {
+    "id": 50,
+    "state": "IN",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=IN&tab=mock",
+    "scope": "Voluntary IWEA collection Classes I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://indianawea.org/wp-content/uploads/2021/11/Certification-Program-Info.pdf",
+    "status": "partial",
+    "evidence": "IWEA program guide p. 5, Examination Grading, specifies a 70% minimum. IWEA identifies standardized ABC testing but does not give a current class-by-class form mapping.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Label as voluntary IWEA collection practice. Check each form before specifying a pilot count or time."
+  },
+  {
+    "id": 51,
+    "state": "IN",
+    "key": "in-water-distribution",
+    "path": "/us/mock/in-water-distribution?country=US&state=IN",
+    "scope": "Drinking water distribution DSS, DSM and DSL",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/indiana/327-IAC-8-12-4",
+    "status": "partial",
+    "evidence": "327 IAC 8-12-4(e)(1) requires a minimum of 70% for the drinking-water certification examination. The rule does not specify a common length or duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 70%. Confirm timing and item counts for the selected IDEM drinking-water grade independently of wastewater."
+  },
+  {
+    "id": 52,
+    "state": "IN",
+    "key": "in-water-treatment",
+    "path": "/us/mock/in-water-treatment?country=US&state=IN",
+    "scope": "Drinking water treatment WT1–WT5",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/indiana/327-IAC-8-12-4",
+    "status": "partial",
+    "evidence": "327 IAC 8-12-4(e)(1) requires a minimum of 70% for the drinking-water certification examination. The rule does not specify a common length or duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 70%. Confirm timing and item counts for the selected IDEM drinking-water grade independently of wastewater."
+  },
+  {
+    "id": 53,
+    "state": "IA",
+    "key": "ia-wastewater-collection",
+    "path": "/us/mock/ia-wastewater-collection?country=US&state=IA",
+    "scope": "Voluntary IAWEA collection Grades 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.iawea.org/collection-systems-2/",
+    "status": "practice",
+    "evidence": "IAWEA’s Collection Systems certification information links an ABC study guide. Its topic weights do not establish current grade equivalence, timing or scoring.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Label as voluntary collection practice and confirm the current IAWEA paper exam format."
+  },
+  {
+    "id": 54,
+    "state": "IA",
+    "key": "ia-wastewater-treatment",
+    "path": "/us/mock/ia-wastewater-treatment?country=US&state=IA",
+    "scope": "Wastewater treatment Grades W, IL and I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.legis.iowa.gov/docs/iac/chapter/12-09-2026.567.81.pdf",
+    "status": "practice",
+    "evidence": "Iowa DNR rules 567–81.8 and 81.9(1), p. 8, require the appropriate exam. The rules do not specify a universal length, duration or pass mark.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Verify the grade-specific DNR exam instructions. Use the scheduling window only for booking."
+  },
+  {
+    "id": 55,
+    "state": "IA",
+    "key": "ia-water-distribution",
+    "path": "/us/mock/ia-water-distribution?country=US&state=IA",
+    "scope": "Water distribution Grades I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.legis.iowa.gov/docs/iac/chapter/12-09-2026.567.81.pdf",
+    "status": "practice",
+    "evidence": "Iowa DNR rules 567–81.8 and 81.9(1), p. 8, require the appropriate exam. The rules do not specify a universal length, duration or pass mark.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Verify the grade-specific DNR exam instructions. Use the scheduling window only for booking."
+  },
+  {
+    "id": 56,
+    "state": "IA",
+    "key": "ia-water-treatment",
+    "path": "/us/mock/ia-water-treatment?country=US&state=IA",
+    "scope": "Water treatment Grades I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.legis.iowa.gov/docs/iac/chapter/12-09-2026.567.81.pdf",
+    "status": "practice",
+    "evidence": "Iowa DNR rules 567–81.8 and 81.9(1), p. 8, require the appropriate exam. The rules do not specify a universal length, duration or pass mark.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Verify the grade-specific DNR exam instructions. Use the scheduling window only for booking."
+  },
+  {
+    "id": 57,
+    "state": "KS",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=KS&tab=mock",
+    "scope": "Kansas voluntary KWEA collection systems I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.kwea.net/training/water-wastewater-certification.html",
+    "status": "practice",
+    "evidence": "KWEA Water & Wastewater Certification describes written voluntary certification. Its Certification Requirements table gives Classes I–IV experience and point requirements, which are eligibility criteria.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Confirm KWEA test specifications separately from mandatory KDHE operator exams."
+  },
+  {
+    "id": 58,
+    "state": "KS",
+    "key": "ks-wastewater-treatment",
+    "path": "/us/mock/ks-wastewater-treatment?country=US&state=KS",
+    "scope": "Kansas wastewater small systems and I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.kdhe.ks.gov/DocumentCenter/View/5199/Operator-Certification-Amended-Regulations---Effective-8-31-01-PDF",
+    "status": "partial",
+    "evidence": "KDHE regulations K.A.R. 28-16-32(a) specify 70% or higher on a written examination. The KDHE wastewater study guide supplies study topics, without a common timed format across credentials.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Retain 70%. Verify each classification separately, especially small systems."
+  },
+  {
+    "id": 59,
+    "state": "KS",
+    "key": "ks-water-supply",
+    "path": "/us/mock/ks-water-supply?country=US&state=KS",
+    "scope": "Kansas water supply small systems and I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.kdhe.ks.gov/DocumentCenter/View/5199/Operator-Certification-Amended-Regulations---Effective-8-31-01-PDF",
+    "status": "partial",
+    "evidence": "KDHE regulations K.A.R. 28-16-32(a) specify 70% or higher on a written examination. The KDHE water supply study guide supplies study topics, without a common timed format across credentials.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Retain 70%. Verify each classification separately, especially small systems."
+  },
+  {
+    "id": 60,
+    "state": "KY",
+    "key": "ky-wastewater-collection",
+    "path": "/us/mock/ky-wastewater-collection?country=US&state=KY",
+    "scope": "Wastewater collection I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.legislature.ky.gov/law/kar/titles/401/011/050/",
+    "status": "partial",
+    "evidence": "401 KAR 11:050 §1(1)(b) requires at least 70% on the Cabinet exam. 401 KAR 11:030 §1 sets the local classifications.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep the Limited school route separate. Confirm the item breakdown and time by class."
+  },
+  {
+    "id": 61,
+    "state": "KY",
+    "key": "ky-wastewater-treatment",
+    "path": "/us/mock/ky-wastewater-treatment?country=US&state=KY",
+    "scope": "Wastewater treatment I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.legislature.ky.gov/law/kar/titles/401/011/050/",
+    "status": "partial",
+    "evidence": "401 KAR 11:050 §1(1)(b) requires at least 70% on the Cabinet exam. 401 KAR 11:030 §1 sets the local classifications.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep the Limited credential separate. Confirm the item breakdown and time by class."
+  },
+  {
+    "id": 62,
+    "state": "KY",
+    "key": "ky-water-distribution",
+    "path": "/us/mock/ky-water-distribution?country=US&state=KY",
+    "scope": "Water distribution ID, IID and IIID",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.legislature.ky.gov/law/kar/titles/401/011/050/",
+    "status": "partial",
+    "evidence": "401 KAR 11:050 §1(1)(b) requires at least 70% on the Cabinet exam. 401 KAR 11:040 §1 sets the local classifications.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "IVD lies outside this offering. Confirm the item breakdown and time by class."
+  },
+  {
+    "id": 63,
+    "state": "KY",
+    "key": "ky-water-treatment-groundwater",
+    "path": "/us/mock/ky-water-treatment-groundwater?country=US&state=KY",
+    "scope": "Groundwater treatment IB-D, IIB-D and IIIB",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.legislature.ky.gov/law/kar/titles/401/011/050/",
+    "status": "partial",
+    "evidence": "401 KAR 11:050 §1(1)(b) requires at least 70% on the Cabinet exam. 401 KAR 11:040 §1 sets the local classifications.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Check 401 KAR 8:030 §2(4)(c). Groundwater under surface influence or using gravity filtration is A. IVB lies outside this offering. Confirm the item breakdown and time by class."
+  },
+  {
+    "id": 64,
+    "state": "KY",
+    "key": "ky-water-treatment-surface",
+    "path": "/us/mock/ky-water-treatment-surface?country=US&state=KY",
+    "scope": "Surface water treatment IA-D, IIA and IIIA",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.legislature.ky.gov/law/kar/titles/401/011/050/",
+    "status": "partial",
+    "evidence": "401 KAR 11:050 §1(1)(b) requires at least 70% on the Cabinet exam. 401 KAR 11:040 §1 sets the local classifications.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Use the facility subclass. IVA lies outside this offering. Confirm the item breakdown and time by class."
+  },
+  {
+    "id": 65,
+    "state": "LA",
+    "key": "la-wastewater-collection",
+    "path": "/us/mock/la-wastewater-collection?country=US&state=LA",
+    "scope": "Wastewater collection Classes 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.doa.la.gov/media/nddmoi1p/48v2.docx",
+    "status": "partial",
+    "evidence": "Louisiana Administrative Code 48:I §§7321.A and 7323.D,F require validated exams in sequence for each category and a 70% minimum.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Verify count, pilots and duration for each wastewater collection class."
+  },
+  {
+    "id": 66,
+    "state": "LA",
+    "key": "la-wastewater-treatment",
+    "path": "/us/mock/la-wastewater-treatment?country=US&state=LA",
+    "scope": "Wastewater treatment Classes 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.doa.la.gov/media/nddmoi1p/48v2.docx",
+    "status": "partial",
+    "evidence": "Louisiana Administrative Code 48:I §§7321.A and 7323.D,F require validated exams in sequence for each category and a 70% minimum.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Verify count, pilots and duration for each wastewater treatment class."
+  },
+  {
+    "id": 67,
+    "state": "LA",
+    "key": "la-water-distribution",
+    "path": "/us/mock/la-water-distribution?country=US&state=LA",
+    "scope": "Water distribution Classes 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.doa.la.gov/media/nddmoi1p/48v2.docx",
+    "status": "partial",
+    "evidence": "Louisiana Administrative Code 48:I §§7321.A and 7323.D,F require validated exams in sequence for each category and a 70% minimum.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Verify count, pilots and duration for each water distribution class. Keep water production separate."
+  },
+  {
+    "id": 68,
+    "state": "LA",
+    "key": "la-water-treatment",
+    "path": "/us/mock/la-water-treatment?country=US&state=LA",
+    "scope": "Water treatment Classes 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.doa.la.gov/media/nddmoi1p/48v2.docx",
+    "status": "partial",
+    "evidence": "Louisiana Administrative Code 48:I §§7321.A and 7323.D,F require validated exams in sequence for each category and a 70% minimum.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Verify count, pilots and duration for each water treatment class. Keep water production separate."
+  },
+  {
+    "id": 69,
+    "state": "ME",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=ME&tab=mock",
+    "scope": "Biological Grades 1–5, physical/chemical 1–2 and spray irrigation 1–2",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://neiwpcc.org/maine/wastewater-certification/exams/",
+    "status": "practice",
+    "evidence": "NEIWPCC’s Step 2 and Types of Certification sections describe computerized biological and physical/chemical testing and separate paper spray irrigation exams. WPI study links do not fix a uniform format.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Differentiate the local exam tracks and retain general treatment practice."
+  },
+  {
+    "id": 70,
+    "state": "ME",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=ME",
+    "scope": "Distribution Class I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/maine/90-429-C-M-R-ch-1-SS-5",
+    "status": "partial",
+    "evidence": "Maine Board rule 90-429 ch. 1 §5(D) requires a class- and discipline-specific approved exam. The state’s previously recorded standardized ABC route does not identify the current edition.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain Class I technical practice. Check the current Board bulletin for the edition, length, time and cut score."
+  },
+  {
+    "id": 71,
+    "state": "ME",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=ME",
+    "scope": "Treatment Class I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/maine/90-429-C-M-R-ch-1-SS-5",
+    "status": "partial",
+    "evidence": "Maine Board rule 90-429 ch. 1 §5(D) requires a class- and discipline-specific approved exam. The state’s previously recorded standardized ABC route does not identify the current edition.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain Class I technical practice. Check the current Board bulletin for the edition, length, time and cut score."
+  },
+  {
+    "id": 72,
+    "state": "MD",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=MD&tab=mock",
+    "scope": "Collection C2 on the exam application",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/COMAR%2026.06.01_WWSO_Board_Regulations.pdf",
+    "status": "partial",
+    "evidence": "COMAR 26.06.01.10(C), Board regulations p. 17, sets a minimum of 69.5%. With 100 equally weighted questions this requires 70 correct. The regulation does not establish 100 items.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "69.5%"
+    },
+    "action": "Use 69.5% when explaining the official rule. Distinguish the C1 license classification from the available C2 examination."
+  },
+  {
+    "id": 73,
+    "state": "MD",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=MD",
+    "scope": "Distribution D1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/COMAR%2026.06.01_WWSO_Board_Regulations.pdf",
+    "status": "partial",
+    "evidence": "COMAR 26.06.01.10(C), Board regulations p. 17, sets a minimum of 69.5%. With 100 equally weighted questions this requires 70 correct. The regulation does not establish 100 items.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "69.5%"
+    },
+    "action": "Use 69.5% when explaining the official rule. Avoid assuming an exact WPI form from the D1 designation."
+  },
+  {
+    "id": 74,
+    "state": "MD",
+    "key": "abc-water-treatment",
+    "path": "/us/mock/abc-water-treatment?country=US&state=MD",
+    "scope": "Water treatment T1–T4 reference",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/COMAR%2026.06.01_WWSO_Board_Regulations.pdf",
+    "status": "partial",
+    "evidence": "COMAR 26.06.01.10(C), Board regulations p. 17, sets a minimum of 69.5%. With 100 equally weighted questions this requires 70 correct. The regulation does not establish 100 items.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "69.5%"
+    },
+    "action": "Use 69.5% when explaining the official rule. Preserve process-based class selection and distinguish specialist categories."
+  },
+  {
+    "id": 75,
+    "state": "MA",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=MA",
+    "scope": "Distribution D1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/WaterDistribution-%E2%80%93-Class-1_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "The Massachusetts Board FAQ directs exams after December 31, 2025 to the 2025 WPI criteria. The Class I outline p. 4 specifies 100 scored plus up to 10 unscored pretest items.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep 100 scored. Describe any 110-item option as maximum-length practice. Verify timing and passing policy with the Board."
+  },
+  {
+    "id": 76,
+    "state": "MA",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=MA",
+    "scope": "Treatment T1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Water-Treatment-Class-1_mh-fin.pdf",
+    "status": "variable",
+    "evidence": "The Massachusetts Board FAQ directs exams after December 31, 2025 to the 2025 WPI criteria. The Class I outline p. 4 specifies 100 scored plus up to 10 unscored pretest items.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep 100 scored. Describe any 110-item option as maximum-length practice. Verify timing and passing policy with the Board."
+  },
+  {
+    "id": 77,
+    "state": "MI",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=MI&tab=mock",
+    "scope": "Voluntary MWEA/CWEA collection maintenance Grades 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.michigan.gov/egle/about/organization/water-resources/wastewater/operator-certification/municipal/collection-system-rtb-certs",
+    "status": "practice",
+    "evidence": "EGLE’s collection certification update anticipates initial state exams no earlier than mid-to-late 2028. The MWEA technical certification uses the separate voluntary CWEA program.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the voluntary path distinct from state licensure. Verify the applicable CWEA handbook before stating a format."
+  },
+  {
+    "id": 78,
+    "state": "MI",
+    "key": "mi-water-distribution",
+    "path": "/us/mock/mi-water-distribution?country=US&state=MI",
+    "scope": "Community distribution S1–S4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.michigan.gov/egle/-/media/Project/Websites/egle/Documents/Programs/DWEHD/Operator-Certification/operator-certification-requirements-for-certification.pdf?rev=005c4845172841dca028b965df454052",
+    "status": "partial",
+    "evidence": "EGLE Requirements for Certification pp. 4–5 specify multiple choice and 70%. The 8:30 a.m. to 4 p.m. window accommodates up to three exams.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Use a practice timer distinct from the shared sitting. Check S5 separately."
+  },
+  {
+    "id": 79,
+    "state": "MI",
+    "key": "mi-water-treatment",
+    "path": "/us/mock/mi-water-treatment?country=US&state=MI",
+    "scope": "Community complete and limited treatment F1–F4 and D1–D4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.michigan.gov/egle/-/media/Project/Websites/egle/Documents/Programs/DWEHD/Operator-Certification/operator-certification-requirements-for-certification.pdf?rev=005c4845172841dca028b965df454052",
+    "status": "partial",
+    "evidence": "EGLE Requirements for Certification pp. 4–5 specify multiple choice and 70%. The 8:30 a.m. to 4 p.m. window accommodates up to three exams.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Use a practice timer distinct from the shared sitting. Flag any required lab examination and check F5 and D5 separately."
+  },
+  {
+    "id": 80,
+    "state": "MN",
+    "key": "mn-wastewater-collection",
+    "path": "/us/mock/mn-wastewater-collection?country=US&state=MN",
+    "scope": "Type S collection S-A through S-D",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.revisor.mn.gov/rules/9400.1000/",
+    "status": "partial",
+    "evidence": "Minnesota Rule 9400.1000 requires closed-book examinations and sets 70% in subpart 5. MDH’s water-supply FAQ covers a different exam.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 70% and confirm MPCA question counts and timing by class."
+  },
+  {
+    "id": 81,
+    "state": "MN",
+    "key": "mn-wastewater-treatment",
+    "path": "/us/mock/mn-wastewater-treatment?country=US&state=MN",
+    "scope": "Wastewater facilities A–D",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.revisor.mn.gov/rules/9400.1000/",
+    "status": "partial",
+    "evidence": "Minnesota Rule 9400.1000 requires closed-book examinations and sets 70% in subpart 5. MDH’s water-supply FAQ covers a different exam.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 70% and confirm MPCA question counts and timing by class."
+  },
+  {
+    "id": 82,
+    "state": "MN",
+    "key": "mn-water-supply",
+    "path": "/us/mock/mn-water-supply?country=US&state=MN",
+    "scope": "Combined water supply Classes A–E",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.health.state.mn.us/communities/environment/water/wateroperator/dwopfaqs.html",
+    "status": "confirmed",
+    "evidence": "MDH Drinking Water Operator Certification FAQ, recorded October 29, 2026, gives 100 multiple-choice questions, three hours, closed book and 70/100. Rule 9400.1000 subp. 5 confirms 70%.",
+    "observed": {
+      "items": 100,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep the combined 100-question format. Recheck the FAQ when accessible for any revised class instructions."
+  },
+  {
+    "id": 83,
+    "state": "MS",
+    "key": "ms-wastewater-collection",
+    "path": "/us/mock/ms-wastewater-collection?country=US&state=MS",
+    "scope": "Voluntary wastewater collection I-C and II-C",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 240,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://test-takers.psiexams.com/api/content/bulletin/7764",
+    "status": "change",
+    "evidence": "PSI Mississippi DEQ bulletin p. 1, Exam Offerings, lists four hours for both WPI collection exams. MDEQ rule 11 Miss. Admin. Code Pt. 6 Ch. 3 distinguishes the two local classes.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 240,
+      "threshold": null
+    },
+    "action": "Allow 240 minutes on new attempts. Preserve existing deadlines. The scored count and target remain practice settings."
+  },
+  {
+    "id": 84,
+    "state": "MS",
+    "key": "ms-water-distribution",
+    "path": "/us/mock/ms-water-distribution?country=US&state=MS",
+    "scope": "Water Class E distribution",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://msdh.ms.gov/resources/media/20537.pdf",
+    "status": "practice",
+    "evidence": "MSDH Classification of Public Water Systems, Class E, covers purchased water without additional treatment or distribution-only operator duties and requires a Bureau written exam. The water handbook’s Timed Examination section describes the clock only.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Confirm the class-specific item count, duration and passing score with MSDH. The MDEQ four-hour wastewater bulletin is separate."
+  },
+  {
+    "id": 85,
+    "state": "MS",
+    "key": "ms-water-treatment",
+    "path": "/us/mock/ms-water-treatment?country=US&state=MS",
+    "scope": "Water Class D treatment",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://msdh.ms.gov/resources/media/20537.pdf",
+    "status": "practice",
+    "evidence": "MSDH Classification of Public Water Systems, Class D, covers chlorination, fluoridation or direct chemical feed and requires a Bureau written exam. The water handbook’s Timed Examination section describes the clock only.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Confirm the class-specific item count, duration and passing score with MSDH. The MDEQ four-hour wastewater bulletin is separate."
+  },
+  {
+    "id": 86,
+    "state": "MT",
+    "key": "wpi-class2-wastewater",
+    "path": "/wpi-class2-wastewater-mock?country=US&state=MT",
+    "scope": "Montana 1C, WPI wastewater treatment Class II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://deq.mt.gov/water/Programs/operator",
+    "status": "variable",
+    "evidence": "Montana DEQ, 1C Need-to-Know Criteria links to the WPI Class II treatment guide. Its Pre-Test Questions section and content table specify 100 scored and up to 10 extra unscored questions.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Model 100 scored. Describe extra questions as optional. Verify state timing and passing standard separately from 3C."
+  },
+  {
+    "id": 87,
+    "state": "NE",
+    "key": "ne-wastewater-treatment",
+    "path": "/us/mock/ne-wastewater-treatment?country=US&state=NE",
+    "scope": "Nebraska wastewater treatment Class L and I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://dwee.nebraska.gov/sites/default/files/titles/Title%20197%20Effective%2004-06-2020.pdf",
+    "status": "partial",
+    "evidence": "Title 197, ch. 4 §002.02 requires at least seventy percent. The DEE exam calendar lists sessions without establishing a uniform test length.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep the industrial series separate. Confirm current class-specific timing and item counts."
+  },
+  {
+    "id": 88,
+    "state": "NE",
+    "key": "ne-water-operator-grade-iv",
+    "path": "/us/mock/ne-water-operator-grade-iv?country=US&state=NE",
+    "scope": "Nebraska Grade IV public water operator",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://dwee.nebraska.gov/sites/default/files/titles/Title%20179%20Effective%2003-18-2025.pdf",
+    "status": "practice",
+    "evidence": "Title 179, ch. 10 §10-005.01(3) describes public water system operator credentials and validated exams. It does not establish a separate national distribution or treatment test with common counts.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Identify the Nebraska credential when presenting this topic practice. Verify the applicable grade bulletin."
+  },
+  {
+    "id": 89,
+    "state": "NE",
+    "key": "ne-water-treatment",
+    "path": "/us/mock/ne-water-treatment?country=US&state=NE",
+    "scope": "Nebraska public water operator, treatment study",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://dwee.nebraska.gov/sites/default/files/titles/Title%20179%20Effective%2003-18-2025.pdf",
+    "status": "practice",
+    "evidence": "Title 179, ch. 10 §10-005.01(3) describes public water system operator credentials and validated exams. It does not establish a separate national distribution or treatment test with common counts.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Identify the Nebraska credential when presenting this topic practice. Verify the applicable grade bulletin."
+  },
+  {
+    "id": 90,
+    "state": "NV",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=NV",
+    "scope": "Nevada drinking water distribution Grade 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://ndep.nv.gov/water/operator-certification/drinking-water",
+    "status": "practice",
+    "evidence": "NDEP Drinking Water Operator Certification, computerized exams and WPI study resources. The June 2019 summary is historical. NAC 445A.632(1) defers the passing score to the testing company.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Obtain the current provider table for Grade 1. Keep times and percentages identified as study targets."
+  },
+  {
+    "id": 91,
+    "state": "NV",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=NV",
+    "scope": "Nevada drinking water treatment Grade 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://ndep.nv.gov/water/operator-certification/drinking-water",
+    "status": "practice",
+    "evidence": "NDEP Drinking Water Operator Certification, computerized exams and WPI study resources. The June 2019 summary is historical. NAC 445A.632(1) defers the passing score to the testing company.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Obtain the current provider table for Grade 1. Keep times and percentages identified as study targets."
+  },
+  {
+    "id": 92,
+    "state": "NH",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=NH&tab=mock",
+    "scope": "Wastewater treatment Grades I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://gc.nh.gov/rules/state_agencies/env-wq300.html",
+    "status": "partial",
+    "evidence": "Env-Wq 304.12(a)–(c) requires a written exam and 70% correct. NHDES grade guidance includes matching and math word problems, with essays for Grades III and IV.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 70% and label multiple-choice practice clearly. Identify the additional question formats by grade."
+  },
+  {
+    "id": 93,
+    "state": "NH",
+    "key": "abc-water-distribution",
+    "path": "/us/mock/abc-water-distribution?country=US&state=NH",
+    "scope": "Distribution Grades I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://gc.nh.gov/rules/state_agencies/env-dw500.html",
+    "status": "practice",
+    "evidence": "Env-Dw 502.07 requires written examinations. The 80% provision elsewhere in 502 is a specific Grade I-A substitution condition. Neither it nor the wastewater pass rule establishes the ordinary drinking-water cutoff.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep this as a multi-state study reference. Verify the NHDES grade and written exam instructions."
+  },
+  {
+    "id": 94,
+    "state": "NH",
+    "key": "abc-water-treatment",
+    "path": "/us/mock/abc-water-treatment?country=US&state=NH",
+    "scope": "Treatment Grades I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://gc.nh.gov/rules/state_agencies/env-dw500.html",
+    "status": "practice",
+    "evidence": "Env-Dw 502.07 requires written examinations. The 80% provision elsewhere in 502 is a specific Grade I-A substitution condition. Neither it nor the wastewater pass rule establishes the ordinary drinking-water cutoff.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep this as a multi-state study reference. Verify the NHDES grade and written exam instructions."
+  },
+  {
+    "id": 95,
+    "state": "NJ",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=NJ&tab=mock",
+    "scope": "Wastewater collection C1–C4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-4",
+    "status": "practice",
+    "evidence": "N.J.A.C. 7:10A-1.4(b) permits written, oral or combined questions. The license number alone does not establish a corresponding standardized WPI form.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Use general collection practice and verify each C-grade form."
+  },
+  {
+    "id": 96,
+    "state": "NJ",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=NJ&tab=mock",
+    "scope": "Public wastewater treatment S1–S4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-4",
+    "status": "practice",
+    "evidence": "N.J.A.C. 7:10A-1.4(b) permits written, oral or combined questions. The license number alone does not establish a corresponding standardized WPI form.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Separate the industrial N series and verify each S-grade form."
+  },
+  {
+    "id": 97,
+    "state": "NJ",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=NJ",
+    "scope": "Public water distribution W1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-4",
+    "status": "partial",
+    "evidence": "N.J.A.C. 7:10A-1.4(b) permits written, oral or combined questions. ABC/PSI administration alone does not establish the exam edition or pretest count.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain entry-level study practice and check the W1 edition with NJDEP."
+  },
+  {
+    "id": 98,
+    "state": "NJ",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=NJ",
+    "scope": "Public water treatment T1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-4",
+    "status": "partial",
+    "evidence": "N.J.A.C. 7:10A-1.4(b) permits written, oral or combined questions. ABC/PSI administration alone does not establish the exam edition or pretest count.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain entry-level study practice and check the T1 edition with NJDEP."
+  },
+  {
+    "id": 99,
+    "state": "NM",
+    "key": "nm-cs1-wastewater-collection",
+    "path": "/us/mock/nm-cs1-wastewater-collection?country=US&state=NM",
+    "scope": "New Mexico wastewater collection Level 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.env.nm.gov/drinking_water/certification-renewal-requirements/",
+    "status": "partial",
+    "evidence": "NMED, March 2026 CS1 Operator Guidebook with Need-to-Know Criteria, exam overview. Prior review recorded 100 multiple-choice items, 70% and seven domains. The state index was verified again but the PDF redirect was unavailable.",
+    "observed": {
+      "items": 100,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Retain the grade and size. Recheck scoring split, time limit and guidebook revision."
+  },
+  {
+    "id": 100,
+    "state": "NM",
+    "key": "nm-wastewater-treatment",
+    "path": "/us/mock/nm-wastewater-treatment?country=US&state=NM",
+    "scope": "New Mexico public wastewater WW1–WW4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.env.nm.gov/drinking_water/certification-renewal-requirements/",
+    "status": "variable",
+    "evidence": "NMED links separate March 2026 Public Wastewater Facility guidebooks. Prior WW2 overview review records 100 multiple-choice items and 70%. Direct PDF redirects were unavailable for recheck.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep mixed practice. Verify the other three forms separately before extending WW2 totals to them."
+  },
+  {
+    "id": 101,
+    "state": "NM",
+    "key": "nm-water-distribution-ds1",
+    "path": "/us/mock/nm-water-distribution-ds1?country=US&state=NM",
+    "scope": "New Mexico water distribution Level 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.env.nm.gov/drinking_water/certification-renewal-requirements/",
+    "status": "partial",
+    "evidence": "NMED, March 2026 DS1 Operator Guidebook with Need-to-Know Criteria, exam overview. Prior review recorded 100 multiple-choice items, 70% and ten domains. The state index was verified again but the PDF redirect was unavailable.",
+    "observed": {
+      "items": 100,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Retain the grade and size. Recheck scoring split, time limit and guidebook revision."
+  },
+  {
+    "id": 102,
+    "state": "NM",
+    "key": "nm-water-treatment",
+    "path": "/us/mock/nm-water-treatment?country=US&state=NM",
+    "scope": "New Mexico water supply WS1–WS4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.env.nm.gov/drinking_water/certification-renewal-requirements/",
+    "status": "variable",
+    "evidence": "NMED links separate March 2026 Water Supply guidebooks. Prior WS3 overview review records 120 multiple-choice items across 20 domains, 84 correct to pass. Direct PDF redirects were unavailable for recheck.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep mixed water supply practice and add WS3 with 120 scored questions and an 84-answer target. Timing and topic weights are practice settings."
+  },
+  {
+    "id": 103,
+    "state": "NY",
+    "key": "ny-water-distribution",
+    "path": "/us/mock/ny-water-distribution?country=US&state=NY",
+    "scope": "Distribution Grade D and eligible small-system Grade C",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.5",
+    "status": "practice",
+    "evidence": "10 NYCRR 5-4.5 permits written, oral and practical elements of a validated exam. The rule does not establish a common item count, clock or passing percentage.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Check the selected NYSDOH water grade. Keep NYWEA wastewater timing and scoring separate."
+  },
+  {
+    "id": 104,
+    "state": "NY",
+    "key": "ny-water-treatment",
+    "path": "/us/mock/ny-water-treatment?country=US&state=NY",
+    "scope": "Treatment Grades C, IIB, IB, IIA and IA",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.5",
+    "status": "practice",
+    "evidence": "10 NYCRR 5-4.5 permits written, oral and practical elements of a validated exam. The rule does not establish a common item count, clock or passing percentage.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Check the selected NYSDOH water grade. Keep NYWEA wastewater timing and scoring separate."
+  },
+  {
+    "id": 105,
+    "state": "NC",
+    "key": "nc-wastewater-collection",
+    "path": "/us/mock/nc-wastewater-collection?country=US&state=NC",
+    "scope": "Wastewater collection CS-1 to CS-4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator/ww-and-aw-operator-exam-information",
+    "status": "partial",
+    "evidence": "NC DEQ WW/AW Operator Exam Information, Exam Pass Rates, sets the passing score at 70. Scheduled start times do not establish duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70 points"
+    },
+    "action": "Use collection-specific criteria. Confirm total, scored items, score scale and test duration."
+  },
+  {
+    "id": 106,
+    "state": "NC",
+    "key": "nc-wastewater-treatment",
+    "path": "/us/mock/nc-wastewater-treatment?country=US&state=NC",
+    "scope": "Biological wastewater WW-1 to WW-4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator/ww-and-aw-operator-exam-information",
+    "status": "partial",
+    "evidence": "NC DEQ WW/AW Operator Exam Information, Exam Pass Rates, sets the passing score at 70. Scheduled start times do not establish duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70 points"
+    },
+    "action": "Keep physical/chemical exams separate. Confirm total, scored items, score scale and test duration."
+  },
+  {
+    "id": 107,
+    "state": "NC",
+    "key": "nc-water-distribution",
+    "path": "/us/mock/nc-water-distribution?country=US&state=NC",
+    "scope": "Water distribution D through A",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/drinking-water-operator-certification/dw-operator-certification-exams",
+    "status": "partial",
+    "evidence": "NC DEQ Drinking Water Certification Exams allows three hours. The linked distribution study guide covers A, B and C skills without a fixed item count.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Keep 180 minutes. Verify D coverage and each distribution grade’s question and scoring rules."
+  },
+  {
+    "id": 108,
+    "state": "ND",
+    "key": "nd-wastewater-collection",
+    "path": "/us/mock/nd-wastewater-collection?country=US&state=ND",
+    "scope": "North Dakota wastewater collection and transfer",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf",
+    "status": "practice",
+    "evidence": "NDAC §33.1-19-01-05(1)–(3) allows written, oral or electronic exams and requires separate tests by classification.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Confirm grade-specific items, timing and pass score. Annual pass rates measure candidate performance."
+  },
+  {
+    "id": 109,
+    "state": "ND",
+    "key": "nd-wastewater-treatment",
+    "path": "/us/mock/nd-wastewater-treatment?country=US&state=ND",
+    "scope": "North Dakota wastewater treatment",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf",
+    "status": "practice",
+    "evidence": "NDAC §33.1-19-01-05(1)–(3) allows written, oral or electronic exams and requires separate tests by classification.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Confirm grade-specific items, timing and pass score. Annual pass rates measure candidate performance."
+  },
+  {
+    "id": 110,
+    "state": "ND",
+    "key": "nd-water-distribution",
+    "path": "/us/mock/nd-water-distribution?country=US&state=ND",
+    "scope": "North Dakota water distribution 1A–II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf",
+    "status": "practice",
+    "evidence": "NDAC §33.1-19-01-05(1)–(3) allows written, oral or electronic exams and requires separate tests by classification. DEQ 2026 program report p. 13 describes a 70% open-book alternative for restricted 1A.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Separate restricted 1A from general exams. Obtain grade-specific requirements."
+  },
+  {
+    "id": 111,
+    "state": "ND",
+    "key": "nd-water-treatment",
+    "path": "/us/mock/nd-water-treatment?country=US&state=ND",
+    "scope": "North Dakota water treatment",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf",
+    "status": "practice",
+    "evidence": "NDAC §33.1-19-01-05(1)–(3) allows written, oral or electronic exams and requires separate tests by classification.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Confirm grade-specific items, timing and pass score. Annual pass rates measure candidate performance."
+  },
+  {
+    "id": 112,
+    "state": "OH",
+    "key": "oh-wastewater-collection",
+    "path": "/us/mock/oh-wastewater-collection?country=US&state=OH",
+    "scope": "Wastewater collection Classes I–II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/ABC-EEC.pdf",
+    "status": "variable",
+    "evidence": "Ohio EPA’s equivalency chart maps I to WPI collection 2 and II to 3. Ohio Admin. Code 3745-7-19(E) permits up to 20% unscored trial questions in agency exams.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain the mapped grades. Verify actual trial count, test edition and timing separately for each grade."
+  },
+  {
+    "id": 113,
+    "state": "OH",
+    "key": "oh-wastewater-treatment",
+    "path": "/us/mock/oh-wastewater-treatment?country=US&state=OH",
+    "scope": "Water reclamation Classes A and I–III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/ABC-EEC.pdf",
+    "status": "variable",
+    "evidence": "Ohio EPA maps A to small wastewater A and I–III to WPI 1–3. State-hosted Class I and III outlines p. 4 allow 100 scored plus up to ten trials. This does not establish one format for all classes.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Separate small-system A and the separate Class IV route. Avoid promising ten trials on any form."
+  },
+  {
+    "id": 114,
+    "state": "OK",
+    "key": "ok-wastewater-collection",
+    "path": "/us/mock/ok-wastewater-collection?country=US&state=OK",
+    "scope": "Oklahoma wastewater collection technician T",
+    "practice": {
+      "count": 50,
+      "scored": 50,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/distribution-collection_study_guide.pdf",
+    "status": "change",
+    "evidence": "DEQ Distribution/Collection Study Guide, Oklahoma Operator Certification Exam Information, gives 50 technician questions worth two points each. OAC 252:710-3-32 distinguishes technician T from the 100-item operator exam.",
+    "observed": {
+      "items": 50,
+      "scored": 50,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Offer 50 questions with 35 correct required. Use a practice timer. The oral alternative is separate."
+  },
+  {
+    "id": 115,
+    "state": "OK",
+    "key": "ok-wastewater-treatment",
+    "path": "/us/mock/ok-wastewater-treatment?country=US&state=OK",
+    "scope": "Oklahoma wastewater works treatment A–D",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/New-DEQ-Wastewater-Study-Guide.pdf",
+    "status": "partial",
+    "evidence": "DEQ Wastewater Study Guide, Oklahoma Operator Certification Exam Information, gives 100 multiple-choice items at one point each and 70% minimum. See OAC 252:710-1-6.",
+    "observed": {
+      "items": 100,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 scored and 70%. Confirm timing separately from technician forms."
+  },
+  {
+    "id": 116,
+    "state": "OK",
+    "key": "ok-water-distribution",
+    "path": "/us/mock/ok-water-distribution?country=US&state=OK",
+    "scope": "Oklahoma water distribution technician T",
+    "practice": {
+      "count": 50,
+      "scored": 50,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/distribution-collection_study_guide.pdf",
+    "status": "change",
+    "evidence": "DEQ Distribution/Collection Study Guide, Oklahoma Operator Certification Exam Information, gives 50 technician questions worth two points each. OAC 252:710-3-32 distinguishes technician T from the 100-item operator exam.",
+    "observed": {
+      "items": 50,
+      "scored": 50,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Offer 50 questions with 35 correct required. Use a practice timer. The oral alternative is separate."
+  },
+  {
+    "id": 117,
+    "state": "OK",
+    "key": "ok-water-treatment",
+    "path": "/us/mock/ok-water-treatment?country=US&state=OK",
+    "scope": "Oklahoma waterworks treatment A–D",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/completewatersystemsstudyguide7_08-1.pdf",
+    "status": "partial",
+    "evidence": "DEQ Complete Water Systems Study Guide, PDF p. 7, Oklahoma Operator Certification Exam Information, gives 100 multiple-choice items at one point each and 70% minimum. See OAC 252:710-1-6.",
+    "observed": {
+      "items": 100,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 scored and 70%. Confirm timing separately from technician forms."
+  },
+  {
+    "id": 118,
+    "state": "OR",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=OR",
+    "scope": "Oregon drinking water distribution Level 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.oregon.gov/oha/ph/healthyenvironments/drinkingwater/operatorcertification/levels1-4/pages/exams.aspx",
+    "status": "variable",
+    "evidence": "OHA New Certification and OAR 333-061-0250(2) give 70%. The linked 2017 ABC distribution Class I guide p. 2 lists 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 scored. Verify the edition, actual additional items and timing before advertising an exact total."
+  },
+  {
+    "id": 119,
+    "state": "OR",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=OR",
+    "scope": "Oregon drinking water treatment Level 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.oregon.gov/oha/ph/healthyenvironments/drinkingwater/operatorcertification/levels1-4/pages/exams.aspx",
+    "status": "variable",
+    "evidence": "OHA New Certification and OAR 333-061-0250(2) give 70%. The linked 2017 ABC treatment Class I guide p. 2 lists 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 100 scored. Verify the edition, actual additional items and timing before advertising an exact total."
+  },
+  {
+    "id": 120,
+    "state": "RI",
+    "key": "ri-wastewater-treatment",
+    "path": "/us/mock/ri-wastewater-treatment?country=US&state=RI",
+    "scope": "Wastewater treatment Grades 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/rhode-island/250-RICR-150-10-5.10",
+    "status": "partial",
+    "evidence": "250-RICR-150-10-5.10(A)–(D) specifies written exams subject to Board exceptions, a minimum of 70% and no scaling.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep 70%. Confirm duration and item totals in the Board notice for each grade."
+  },
+  {
+    "id": 121,
+    "state": "RI",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=RI",
+    "scope": "Distribution 1D",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/rhode-island/216-RICR-50-05-5.11",
+    "status": "partial",
+    "evidence": "216-RICR-50-05-5.11(A) specifies an ABC-prepared exam with the Board setting the passing score. Prior RIDOH guidance identifies the 2017 series. The rule does not specify a fixed pretest count.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Recheck current RIDOH instructions and the applicable Class I outline before quoting item counts, timing or passing score."
+  },
+  {
+    "id": 122,
+    "state": "RI",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=RI",
+    "scope": "Treatment 1T",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/rhode-island/216-RICR-50-05-5.11",
+    "status": "partial",
+    "evidence": "216-RICR-50-05-5.11(A) specifies an ABC-prepared exam with the Board setting the passing score. Prior RIDOH guidance identifies the 2017 series. The rule does not specify a fixed pretest count.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Recheck current RIDOH instructions and the applicable Class I outline before quoting item counts, timing or passing score."
+  },
+  {
+    "id": 123,
+    "state": "SC",
+    "key": "wpi-class1-water-coll",
+    "path": "/wpi-class1-water-coll-mock?country=US&state=SC",
+    "scope": "Voluntary WEASC D → WPI collection I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-1_final.pdf",
+    "status": "variable",
+    "evidence": "2025 WPI Collection I p. 4 has 100 scored (10 calculations) and up to 10 unscored. The prior WEASC D pairing could not be rechecked because the association returned 403.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Reconfirm this pairing, timing and scoring with WEASC. LLR’s licensing clock and pass mark apply to separate exams."
+  },
+  {
+    "id": 124,
+    "state": "SC",
+    "key": "wpi-class2-water-coll",
+    "path": "/wpi-class2-water-coll-mock?country=US&state=SC",
+    "scope": "Voluntary WEASC C → WPI collection II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-2_final.pdf",
+    "status": "variable",
+    "evidence": "2025 WPI Collection II p. 4 has 100 scored (10 calculations) and up to 10 unscored. The prior WEASC C pairing could not be rechecked because the association returned 403.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Reconfirm this pairing, timing and scoring with WEASC. LLR’s licensing clock and pass mark apply to separate exams."
+  },
+  {
+    "id": 125,
+    "state": "SC",
+    "key": "wpi-class3-water-coll",
+    "path": "/wpi-class3-water-coll-mock?country=US&state=SC",
+    "scope": "Voluntary WEASC B → WPI collection III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-3_final.pdf",
+    "status": "variable",
+    "evidence": "2025 WPI Collection III p. 4 has 100 scored (12 calculations) and up to 10 unscored. The prior WEASC B pairing could not be rechecked because the association returned 403.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Reconfirm this pairing, timing and scoring with WEASC. LLR’s licensing clock and pass mark apply to separate exams."
+  },
+  {
+    "id": 126,
+    "state": "SC",
+    "key": "wpi-class4-water-coll",
+    "path": "/wpi-class4-water-coll-mock?country=US&state=SC",
+    "scope": "Voluntary WEASC A → WPI collection IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-4_final.pdf",
+    "status": "variable",
+    "evidence": "2025 WPI Collection IV p. 4 has 100 scored (16 calculations) and up to 10 unscored. The prior WEASC A pairing could not be rechecked because the association returned 403.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Reconfirm this pairing, timing and scoring with WEASC. LLR’s licensing clock and pass mark apply to separate exams."
+  },
+  {
+    "id": 127,
+    "state": "SC",
+    "key": "wpi-class1-wastewater",
+    "path": "/wpi-class1-wastewater-mock?country=US&state=SC",
+    "scope": "Biological wastewater treatment D → WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://llr.sc.gov/env/examinfo.aspx",
+    "status": "variable",
+    "evidence": "LLR Fee Information and Study Materials map D to Class I and three hours. Board Updates specify 70%. WPI wastewater treatment I p. 4 has 100 scored (10 calculations) and up to 10 pilots.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. The total may vary."
+  },
+  {
+    "id": 128,
+    "state": "SC",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=SC",
+    "scope": "Water distribution D → WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://llr.sc.gov/env/examinfo.aspx",
+    "status": "variable",
+    "evidence": "LLR Fee Information and Study Materials map D to Class I and three hours. Board Updates specify 70%. WPI water distribution I p. 4 has 100 scored (9 calculations) and up to 10 pilots.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. The total may vary."
+  },
+  {
+    "id": 129,
+    "state": "SC",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=SC",
+    "scope": "Water treatment D → WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://llr.sc.gov/env/examinfo.aspx",
+    "status": "variable",
+    "evidence": "LLR Fee Information and Study Materials map D to Class I and three hours. Board Updates specify 70%. WPI water treatment I p. 4 has 100 scored (10 calculations) and up to 10 pilots.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. The total may vary. The entry E test is separate."
+  },
+  {
+    "id": 130,
+    "state": "TN",
+    "key": "wpi-class2-water-coll",
+    "path": "/wpi-class2-water-coll-mock?country=US&state=TN",
+    "scope": "Wastewater collection Grade II → WPI II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://publications.tnsosfiles.com/rules/0400/0400-49/0400-49-01.20210711.pdf",
+    "status": "variable",
+    "evidence": "Tennessee Rule 0400-49-01-.02(4) sets 70%. The previously linked grade matches the WPI Collection II guide, p. 4, with 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Reconfirm TDEC’s current edition and timing. Keep the unscored count variable."
+  },
+  {
+    "id": 131,
+    "state": "TN",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=TN&tab=mock",
+    "scope": "Numbered wastewater treatment Grades I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://publications.tnsosfiles.com/rules/0400/0400-49/0400-49-01.20210711.pdf",
+    "status": "partial",
+    "evidence": "Tennessee Rule 0400-49-01-.02(3)–(4) permits several question types and requires 70%. Biological/Natural System has a separate outline.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Confirm each numbered grade’s WPI class, count and timing before claiming a match."
+  },
+  {
+    "id": 132,
+    "state": "TN",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=TN",
+    "scope": "Water distribution Grade I → WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.tn.gov/content/dam/tn/environment/water/ftc/references/ntk/tdec_ftc_wpi-ntk-ds1.pdf",
+    "status": "variable",
+    "evidence": "Tennessee Rule 0400-49-01-.02(4) sets 70%. TDEC’s WPI Water Distribution I guide, p. 4, with 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Confirm the local time limit. Keep the unscored count variable."
+  },
+  {
+    "id": 133,
+    "state": "TN",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=TN",
+    "scope": "Water treatment Grade I → WPI I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://publications.tnsosfiles.com/rules/0400/0400-49/0400-49-01.20210711.pdf",
+    "status": "variable",
+    "evidence": "Tennessee Rule 0400-49-01-.02(4) sets 70%. The previously linked grade matches the WPI Water Treatment I guide, p. 4, with 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Reconfirm TDEC’s current edition and timing. Keep the unscored count variable."
+  },
+  {
+    "id": 134,
+    "state": "TX",
+    "key": "tx-wastewater-collection-i",
+    "path": "/us/mock/tx-wastewater-collection-i?country=US&state=TX",
+    "scope": "Wastewater collection Class I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 135,
+    "state": "TX",
+    "key": "tx-wastewater-collection-ii",
+    "path": "/us/mock/tx-wastewater-collection-ii?country=US&state=TX",
+    "scope": "Wastewater collection Class II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 136,
+    "state": "TX",
+    "key": "tx-wastewater-collection-iii",
+    "path": "/us/mock/tx-wastewater-collection-iii?country=US&state=TX",
+    "scope": "Wastewater collection Class III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 137,
+    "state": "TX",
+    "key": "tx-wastewater-b",
+    "path": "/us/mock/tx-wastewater-b?country=US&state=TX",
+    "scope": "Wastewater treatment Class B",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 138,
+    "state": "TX",
+    "key": "tx-wastewater-d",
+    "path": "/us/mock/tx-wastewater-d?country=US&state=TX",
+    "scope": "Wastewater treatment Class D",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 139,
+    "state": "TX",
+    "key": "tx-wastewater-treatment-c",
+    "path": "/us/mock/tx-wastewater-treatment-c?country=US&state=TX",
+    "scope": "Wastewater treatment Class C",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 140,
+    "state": "TX",
+    "key": "tx-water-b-distribution",
+    "path": "/us/mock/tx-water-b-distribution?country=US&state=TX",
+    "scope": "Class B Water Distribution",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 141,
+    "state": "TX",
+    "key": "tx-water-c-distribution",
+    "path": "/us/mock/tx-water-c-distribution?country=US&state=TX",
+    "scope": "Class C Water Distribution",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 142,
+    "state": "TX",
+    "key": "tx-water-b",
+    "path": "/us/mock/tx-water-b?country=US&state=TX",
+    "scope": "Water Class B · general study",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/licenses/waterworksntk",
+    "status": "practice",
+    "evidence": "TCEQ lists separate Class B groundwater, surface water and distribution exams. It lists no single general Class B exam.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep this as mixed practice. Direct candidates to the specialty on their approval letter."
+  },
+  {
+    "id": 143,
+    "state": "TX",
+    "key": "tx-water-b-groundwater",
+    "path": "/us/mock/tx-water-b-groundwater?country=US&state=TX",
+    "scope": "Class B Groundwater Operator",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 144,
+    "state": "TX",
+    "key": "tx-water-b-surface",
+    "path": "/us/mock/tx-water-b-surface?country=US&state=TX",
+    "scope": "Class B Surface Water Operator",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 145,
+    "state": "TX",
+    "key": "tx-water-c",
+    "path": "/us/mock/tx-water-c?country=US&state=TX",
+    "scope": "Water Class C · general study",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/licenses/waterworksntk",
+    "status": "practice",
+    "evidence": "TCEQ lists separate Class C groundwater, surface water and distribution exams. It lists no single general Class C exam.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep this as mixed practice. Direct candidates to the specialty on their approval letter."
+  },
+  {
+    "id": 146,
+    "state": "TX",
+    "key": "tx-water-c-groundwater",
+    "path": "/us/mock/tx-water-c-groundwater?country=US&state=TX",
+    "scope": "Class C Groundwater Operator",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 147,
+    "state": "TX",
+    "key": "tx-water-c-surface",
+    "path": "/us/mock/tx-water-c-surface?country=US&state=TX",
+    "scope": "Class C Surface Water Operator",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
+    "status": "partial",
+    "evidence": "TCEQ computer testing table lists this exam under the three-hour default. 30 TAC §30.20(b) sets 70%. No official item count or trial split was found.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Keep 180 minutes and 70%. Present 100 scored as practice pending a TCEQ item-count notice."
+  },
+  {
+    "id": 148,
+    "state": "UT",
+    "key": "ut-water-distribution-d1",
+    "path": "/us/mock/ut-water-distribution-d1?country=US&state=UT",
+    "scope": "Utah drinking water distribution D1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://deq.utah.gov/ddw/become-certified",
+    "status": "partial",
+    "evidence": "Utah DDW Become Certified, About the Exam specifies 100 multiple-choice items, six categories, three hours and 70%. Study Help lists grade-specific category weights.",
+    "observed": {
+      "items": 100,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Use published size, time and pass mark. The page does not separately state the scored split."
+  },
+  {
+    "id": 149,
+    "state": "UT",
+    "key": "ut-water-treatment",
+    "path": "/us/mock/ut-water-treatment?country=US&state=UT",
+    "scope": "Utah drinking water treatment I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://deq.utah.gov/ddw/become-certified",
+    "status": "partial",
+    "evidence": "Utah DDW Become Certified, About the Exam specifies 100 multiple-choice items, six categories, three hours and 70%. Study Help lists grade-specific category weights.",
+    "observed": {
+      "items": 100,
+      "scored": null,
+      "minutes": 180,
+      "threshold": "70%"
+    },
+    "action": "Use published size, time and pass mark. The page does not separately state the scored split."
+  },
+  {
+    "id": 150,
+    "state": "VT",
+    "key": "vt-wastewater-treatment",
+    "path": "/us/mock/vt-wastewater-treatment?country=US&state=VT",
+    "scope": "Domestic I–V and industrial paper, dairy and metal I, II and IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://outside.vermont.gov/dept/sos/office_professional_regulation/professions/pollution_abatement_facility_operator/pollution_abatement_facility_operator_administrative_rules.pdf",
+    "status": "practice",
+    "evidence": "The OPR administrative rules map domestic and industrial license grades to examination grades. Prior program research documents PSI administration. The rules PDF was unavailable for a fresh format check.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Verify OPR instructions by grade. Keep Domestic V distinct from WPI Class IV."
+  },
+  {
+    "id": 151,
+    "state": "VT",
+    "key": "vt-water-distribution",
+    "path": "/us/mock/vt-water-distribution?country=US&state=VT",
+    "scope": "Water distribution Class D",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/vermont/12-003-Code-Vt-R-12-030-003-X",
+    "status": "practice",
+    "evidence": "Vermont Water Supply Rule §12.3.1(c) requires a passing grade on an approved Class D examination. A fixed item count, timer and passing percentage are unspecified.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep the Vermont Class D designation. Verify the current exam instructions separately."
+  },
+  {
+    "id": 152,
+    "state": "VT",
+    "key": "vt-water-treatment",
+    "path": "/us/mock/vt-water-treatment?country=US&state=VT",
+    "scope": "Treatment Classes 2–4 with Class 1A/1B registration only",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.law.cornell.edu/regulations/vermont/12-003-Code-Vt-R-12-030-003-X",
+    "status": "practice",
+    "evidence": "Vermont Water Supply Rule §12.3.1(c) requires exams for Classes 2, 3 and 4. Class 1 requires registration only.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Offer Class 1A and 1B study material without implying a required exam. Confirm the separate formats for Classes 2–4."
+  },
+  {
+    "id": 153,
+    "state": "VA",
+    "key": "wpi-class1-wastewater",
+    "path": "/wpi-class1-wastewater-mock?country=US&state=VA",
+    "scope": "Wastewater Works 4 → ABC wastewater treatment I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Wastewater Works 4 as ABC wastewater treatment I. The WPI I outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain 100 scored. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 154,
+    "state": "VA",
+    "key": "wpi-class2-wastewater",
+    "path": "/wpi-class2-wastewater-mock?country=US&state=VA",
+    "scope": "Wastewater Works 3 → ABC wastewater treatment II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Wastewater Works 3 as ABC wastewater treatment II. The WPI II outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain 100 scored. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 155,
+    "state": "VA",
+    "key": "wpi-class3-wastewater",
+    "path": "/wpi-class3-wastewater-mock?country=US&state=VA",
+    "scope": "Wastewater Works 2 → ABC wastewater treatment III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Wastewater Works 2 as ABC wastewater treatment III. The WPI III outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain 100 scored. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 156,
+    "state": "VA",
+    "key": "wpi-class4-wastewater",
+    "path": "/wpi-class4-wastewater-mock?country=US&state=VA",
+    "scope": "Wastewater Works 1 → ABC wastewater treatment IV",
+    "practice": {
+      "count": 110,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Wastewater Works 1 as ABC wastewater treatment IV. The WPI IV outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Describe 110 as the upper bound. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 157,
+    "state": "VA",
+    "key": "abc-water-distribution",
+    "path": "/us/mock/abc-water-distribution?country=US&state=VA",
+    "scope": "Water distribution multi-state reference",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://law.lis.virginia.gov/admincodefull/title18/agency160/chapter30/",
+    "status": "practice",
+    "evidence": "18VAC160-30-95 through -110 allow distribution experience for waterworks Classes 5 and 6. DPOR’s Classes 4–1 crosswalk addresses treatment.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep independent distribution practice. A separate Virginia distribution exam match is unverified."
+  },
+  {
+    "id": 158,
+    "state": "VA",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=VA",
+    "scope": "Waterworks 4 → ABC water treatment I",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Waterworks 4 as ABC water treatment I. The WPI I outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain 100 scored. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 159,
+    "state": "VA",
+    "key": "wpi-class2-water",
+    "path": "/wpi-class2-water-mock?country=US&state=VA",
+    "scope": "Waterworks 3 → ABC water treatment II",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Waterworks 3 as ABC water treatment II. The WPI II outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain 100 scored. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 160,
+    "state": "VA",
+    "key": "wpi-class3-water",
+    "path": "/wpi-class3-water-mock?country=US&state=VA",
+    "scope": "Waterworks 2 → ABC water treatment III",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Waterworks 2 as ABC water treatment III. The WPI III outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain 100 scored. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 161,
+    "state": "VA",
+    "key": "wpi-class4-water",
+    "path": "/wpi-class4-water-mock?country=US&state=VA",
+    "scope": "Waterworks 1 → ABC water treatment IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
+    "status": "variable",
+    "evidence": "DPOR Candidate Information Bulletin conversion lists Virginia Waterworks 1 as ABC water treatment IV. The WPI IV outline, p. 4, permits 100 scored plus up to 10 unscored.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Retain 100 scored. Confirm the state edition, time limit and passing score."
+  },
+  {
+    "id": 162,
+    "state": "WA",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=WA&tab=mock",
+    "scope": "Voluntary WWCPA Specialist in Training and I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://www.wastewatercpa.com/application.html",
+    "status": "practice",
+    "evidence": "WWCPA application Tables 1–2 require 70 per module on cumulative tests. The bylaws §7.5 require a Specialist IV oral exam. No single aggregate cutoff applies.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Explain voluntary certification, module minimums and the Specialist IV oral requirement on the course page. Report a combined practice score only."
+  },
+  {
+    "id": 163,
+    "state": "WA",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=WA&tab=mock",
+    "scope": "Wastewater treatment Groups I–IV and OIT",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://app.leg.wa.gov/WAC/default.aspx?cite=173-230-270",
+    "status": "partial",
+    "evidence": "WAC 173-230-250, -260 and -270 list full and OIT levels and require a state-approved passing score. The rule gives no numeric cutoff, duration or form length. Ecology page returned 403.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep this general practice. Confirm the group, current exam edition and scoring with Ecology."
+  },
+  {
+    "id": 164,
+    "state": "WA",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=WA",
+    "scope": "Water Distribution Manager 1 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterDistOpClass-I_1.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count. Distribution Specialist has a separate two-hour exam."
+  },
+  {
+    "id": 165,
+    "state": "WA",
+    "key": "wpi-class2-water-dist",
+    "path": "/wpi-class2-water-dist-mock?country=US&state=WA",
+    "scope": "Water Distribution Manager 2 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterDistOpClass-II_0.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count. Distribution Specialist has a separate two-hour exam."
+  },
+  {
+    "id": 166,
+    "state": "WA",
+    "key": "wpi-class3-water-dist",
+    "path": "/wpi-class3-water-dist-mock?country=US&state=WA",
+    "scope": "Water Distribution Manager 3 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterDistOpClass-III_0.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count. Distribution Specialist has a separate two-hour exam."
+  },
+  {
+    "id": 167,
+    "state": "WA",
+    "key": "wpi-class4-water-dist",
+    "path": "/wpi-class4-water-dist-mock?country=US&state=WA",
+    "scope": "Water Distribution Manager 4 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterDistOpClass-IIV.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count. Distribution Specialist has a separate two-hour exam."
+  },
+  {
+    "id": 168,
+    "state": "WA",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=WA",
+    "scope": "Water Treatment Plant Operator 1 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterTreatmentClass-I.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count."
+  },
+  {
+    "id": 169,
+    "state": "WA",
+    "key": "wpi-class2-water",
+    "path": "/wpi-class2-water-mock?country=US&state=WA",
+    "scope": "Water Treatment Plant Operator 2 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterTreatmentClass-II.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count."
+  },
+  {
+    "id": 170,
+    "state": "WA",
+    "key": "wpi-class3-water",
+    "path": "/wpi-class3-water-mock?country=US&state=WA",
+    "scope": "Water Treatment Plant Operator 3 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterTreatmentClass-III.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count."
+  },
+  {
+    "id": 171,
+    "state": "WA",
+    "key": "wpi-class4-water",
+    "path": "/wpi-class4-water-mock?country=US&state=WA",
+    "scope": "Water Treatment Plant Operator 4 including In-Training",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://doh.wa.gov/sites/default/files/2025-06/WPI-StandardizedWaterTreatmentClass-IV.pdf",
+    "status": "variable",
+    "evidence": "DOH 331-424 p. 2 allows three hours. DOH’s WPI outline p. 4 has 100 scored plus up to 10 unscored. WAC 246-292-075 concerns reciprocity.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": 180,
+      "threshold": null
+    },
+    "action": "Confirm the standard exam cutoff and actual trial count."
+  },
+  {
+    "id": 172,
+    "state": "WV",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=WV&tab=mock",
+    "scope": "Class C wastewater collection",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=57052&Format=PDF",
+    "status": "partial",
+    "evidence": "West Virginia 64CSR5 §9.5, p. 9, requires 70% or higher. The rule does not specify a fixed item count, pilot policy or duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep Class C separate from treatment. Verify the testing instructions for length and scoring."
+  },
+  {
+    "id": 173,
+    "state": "WV",
+    "key": "wv-wastewater-treatment",
+    "path": "/us/mock/wv-wastewater-treatment?country=US&state=WV",
+    "scope": "Wastewater treatment H, S and I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=57052&Format=PDF",
+    "status": "partial",
+    "evidence": "West Virginia 64CSR5 §9.5, p. 9, requires 70% or higher. The rule does not specify a fixed item count, pilot policy or duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "HR uses the Class H exam with restricted operation. Verify the testing instructions for length and scoring."
+  },
+  {
+    "id": 174,
+    "state": "WV",
+    "key": "wv-water-distribution",
+    "path": "/us/mock/wv-water-distribution?country=US&state=WV",
+    "scope": "Water distribution WDS",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=57051&Format=PDF",
+    "status": "partial",
+    "evidence": "West Virginia 64CSR4 §9.5, p. 10, requires 70% or higher. The rule does not specify a fixed item count, pilot policy or duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Use the WDS track. Verify the testing instructions for length and scoring."
+  },
+  {
+    "id": 175,
+    "state": "WV",
+    "key": "wv-water-treatment",
+    "path": "/us/mock/wv-water-treatment?country=US&state=WV",
+    "scope": "Water treatment I–IV",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=57051&Format=PDF",
+    "status": "partial",
+    "evidence": "West Virginia 64CSR4 §9.5, p. 10, requires 70% or higher. The rule does not specify a fixed item count, pilot policy or duration.",
+    "observed": {
+      "items": null,
+      "scored": null,
+      "minutes": null,
+      "threshold": "70%"
+    },
+    "action": "Keep operator-in-training eligibility distinct. Verify the testing instructions for length and scoring."
+  },
+  {
+    "id": 176,
+    "state": "WY",
+    "key": "us-ww-collection",
+    "path": "/us/wastewater/collection?state=WY&tab=mock",
+    "scope": "Wyoming wastewater collection 1–2",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://deq.wyoming.gov/water-quality/water-wastewater/operator-certification/exams/study-materials/collection-system-exams/",
+    "status": "variable",
+    "evidence": "Wyoming DEQ study materials link to WPI Class I and II criteria. Each applicable Pre-Test Questions section and content table states 100 scored with up to 10 extra unscored. Candidate Handbook §7 describes timed testing.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep 100 scored. Verify the session clock and pass requirement. Do not guarantee a fixed number of trial questions."
+  },
+  {
+    "id": 177,
+    "state": "WY",
+    "key": "us-ww-treatment",
+    "path": "/us/wastewater/treatment?state=WY&tab=mock",
+    "scope": "Wyoming wastewater treatment 1–4",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": false,
+    "source": "https://deq.wyoming.gov/water-quality/water-wastewater/operator-certification/exams/study-materials/wastewater-treatment-exams/",
+    "status": "variable",
+    "evidence": "Wyoming DEQ study materials link to WPI Class I–IV criteria. Each applicable Pre-Test Questions section and content table states 100 scored with up to 10 extra unscored. Candidate Handbook §7 describes timed testing.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep 100 scored. Verify the session clock and pass requirement. Do not guarantee a fixed number of trial questions."
+  },
+  {
+    "id": 178,
+    "state": "WY",
+    "key": "us-class1-water-dist",
+    "path": "/us-class1-water-dist-mock?country=US&state=WY",
+    "scope": "Wyoming water distribution 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://deq.wyoming.gov/water-quality/water-wastewater/operator-certification/exams/study-materials/distribution-system-exams/",
+    "status": "variable",
+    "evidence": "Wyoming DEQ study materials link to WPI Class I criteria. Each applicable Pre-Test Questions section and content table states 100 scored with up to 10 extra unscored. Candidate Handbook §7 describes timed testing.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep 100 scored. Verify the session clock and pass requirement. Do not guarantee a fixed number of trial questions."
+  },
+  {
+    "id": 179,
+    "state": "WY",
+    "key": "us-class1-water",
+    "path": "/us-class1-water-mock?country=US&state=WY",
+    "scope": "Wyoming water treatment 1",
+    "practice": {
+      "count": 100,
+      "scored": 100,
+      "minutes": 180,
+      "percent": 70
+    },
+    "extended": true,
+    "source": "https://deq.wyoming.gov/water-quality/water-wastewater/operator-certification/exams/study-materials/water-treatment-exams/",
+    "status": "variable",
+    "evidence": "Wyoming DEQ study materials link to WPI Class I criteria. Each applicable Pre-Test Questions section and content table states 100 scored with up to 10 extra unscored. Candidate Handbook §7 describes timed testing.",
+    "observed": {
+      "items": null,
+      "scored": 100,
+      "minutes": null,
+      "threshold": null
+    },
+    "action": "Keep 100 scored. Verify the session clock and pass requirement. Do not guarantee a fixed number of trial questions."
+  }
+]
