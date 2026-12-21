@@ -7,7 +7,7 @@ type OtpTable = typeof emailOtpCodes | typeof dashboardOtps;
 
 export const OTP_MAX_ATTEMPTS = 5;
 export type OtpVerificationResult =
-  | { valid: true }
+  | { valid: true; personalBilling?: true }
   | { valid: false; reason: "expired" | "too_many_attempts" }
   | { valid: false; reason: "wrong_code"; attemptsRemaining: number };
 
@@ -24,6 +24,7 @@ export async function verifyAndConsumeOtp(
   table: OtpTable,
   email: string,
   incomingHash: string,
+  personalBillingHash?: string,
 ): Promise<OtpVerificationResult> {
   return db.transaction(async (tx) => {
     const [row] = await tx.select().from(table)
@@ -45,7 +46,11 @@ export async function verifyAndConsumeOtp(
       gt(table.expiresAt, now),
       lt(table.attempts, OTP_MAX_ATTEMPTS),
     );
-    if (row.codeHash !== incomingHash) {
+    // Match the separate personal-receipt purpose under the same lock. One
+    // submitted code consumes at most one attempt, whichever purpose it has.
+    const personalBilling = table === emailOtpCodes && personalBillingHash !== undefined
+      && row.codeHash === personalBillingHash;
+    if (!personalBilling && row.codeHash !== incomingHash) {
       const [result] = await tx.update(table)
         .set({ attempts: sql`${table.attempts} + 1` })
         .where(claimable);
@@ -58,10 +63,9 @@ export async function verifyAndConsumeOtp(
     }
 
     const [result] = await tx.update(table).set({ usedAt: now })
-      .where(and(claimable, eq(table.codeHash, incomingHash)));
-    return result.affectedRows === 1
-      ? { valid: true }
-      : { valid: false, reason: "expired" };
+      .where(and(claimable, eq(table.codeHash, row.codeHash)));
+    if (result.affectedRows !== 1) return { valid: false, reason: "expired" };
+    return personalBilling ? { valid: true, personalBilling: true } : { valid: true };
   });
 }
 

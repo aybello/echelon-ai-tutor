@@ -44,7 +44,7 @@ export default function OtpLogin() {
   const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [errorMsg, setErrorMsg] = useState("");
   const [attemptsLeft, setAttemptsLeft] = useState(5);
-  const [isManager, setIsManager] = useState(false);
+  const [success, setSuccess] = useState({ destination: "/account", isManager: false, personalBilling: false });
   const [resendCooldown, setResendCooldown] = useState(0);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const cooldownRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -87,10 +87,10 @@ export default function OtpLogin() {
   const verifyOtp = trpc.emailOtp.verifyOtp.useMutation({
     onSuccess: async (data) => {
       if (data.valid) {
-        if (data.sessionKind === "assessment-only") {
-          // The HttpOnly invitation cookie is the applicant's entire access.
-          // Do not relabel a previous learner's token, products or cached data
-          // as this applicant's identity on a shared browser.
+        const personalBilling = data.sessionKind === "verified-email" && data.personalBilling === true;
+        if (data.sessionKind === "assessment-only" || personalBilling) {
+          // These sign-ins use their HttpOnly cookie. Clear previous learners'
+          // credentials and drafts without writing a local trial unlock.
           try { await clearBrowserIdentity(queryClient); } catch { /* best effort; server guards remain authoritative */ }
         } else {
           try {
@@ -109,9 +109,9 @@ export default function OtpLogin() {
           } catch { /* session cookie remains valid without local storage */ }
         }
         notifyIdentityChange();
-        setIsManager(!!data.isManager);
+        const finalPath = personalBilling ? "/account?billing=personal" : otpSuccessDestination(nextParam, !!data.isManager);
+        setSuccess({ destination: finalPath, isManager: !!data.isManager, personalBilling });
         setStep("success");
-        const finalPath = otpSuccessDestination(nextParam, !!data.isManager);
         // A hard navigation makes the newly issued HttpOnly session cookie the
         // source of truth for the next page. A client-side route transition can
         // reuse an earlier anonymous dashboardAuth.me result and incorrectly
@@ -192,12 +192,20 @@ export default function OtpLogin() {
     verifyOtp.mutate({ email: normalizedEmail, code: fullCode, ...invitationScope });
   }
 
-  const successDestination = otpSuccessDestination(nextParam, isManager);
-  const successLabel = successDestination.startsWith("/team")
-    ? tr("Go to Team Dashboard →", "Accéder au tableau de bord de l’équipe →")
-    : successDestination.startsWith("/account")
-      ? tr("Go to My Account →", "Accéder à mon compte →")
-      : tr("Continue →", "Continuer →");
+  const successLabel = success.personalBilling
+    ? tr("View my receipts →", "Voir mes reçus →")
+    : success.destination.startsWith("/team")
+      ? tr("Go to Team Dashboard →", "Accéder au tableau de bord de l’équipe →")
+      : success.destination.startsWith("/account")
+        ? tr("Go to My Account →", "Accéder à mon compte →")
+        : tr("Continue →", "Continuer →");
+  const successMessage = success.personalBilling
+    ? tr("Opening your personal receipts", "Ouverture de vos reçus personnels")
+    : nextParam
+      ? tr("Continuing to your requested page", "Redirection vers la page demandée")
+      : success.isManager
+        ? tr("Opening your team dashboard", "Ouverture du tableau de bord de votre équipe")
+        : tr("Opening your account and current course access", "Ouverture de votre compte et de vos accès aux cours en vigueur");
 
   const cardStyle: React.CSSProperties = {
     background: "#fff",
@@ -460,9 +468,9 @@ export default function OtpLogin() {
               {tr("You're signed in!", "Vous êtes connecté!")}
             </h1>
             <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
-              {tr("Welcome back,", "Bon retour,")} <strong>{email}</strong>. {nextParam ? tr("Continuing to your requested page", "Redirection vers la page demandée") : isManager ? tr("Opening your team dashboard", "Ouverture du tableau de bord de votre équipe") : tr("Opening your account and current course access", "Ouverture de votre compte et de vos accès aux cours en vigueur")}…
+              {tr("Welcome back,", "Bon retour,")} <strong>{email}</strong>. {successMessage}…
             </p>
-            <a href={successDestination} style={{ ...btnStyle, textDecoration: "none", boxSizing: "border-box" }}>
+            <a href={success.destination} style={{ ...btnStyle, textDecoration: "none", boxSizing: "border-box" }}>
               {successLabel}
             </a>
           </div>

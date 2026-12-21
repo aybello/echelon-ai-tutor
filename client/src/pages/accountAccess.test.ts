@@ -62,6 +62,9 @@ vi.mock("@/lib/trpc", () => ({
       if (namespace === "dashboardAuth") data = { email: state.otp };
       if (namespace === "access") data = { isManager: state.manager, accessibleCourses: state.courses.map(courseKey => ({ courseKey })), purchasedProductKeys: state.courses };
       if (namespace === "stripe" && procedure === "getMyPurchases") data = { purchases: [], unlockedExamTypes: state.courses };
+      if (namespace === "stripe" && procedure === "operatorReceipts") data = [{
+        id: 1, course: "Archived practice pass", createdAt: new Date("2025-06-01"), status: "paid", amount: 4900, currency: "cad",
+      }];
       if (namespace === "stripe" && String(procedure).includes("getMySubscriptions")) data = { subscriptions: state.subscriptions, unlockedExamTypes: [] };
       if (namespace === "flashcard") data = { progress: {} };
       return { data, isFetching: false };
@@ -125,6 +128,37 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("canonical purchased-course destinations", () => {
+  it("shows a paid receipt after expiry without granting access or routing the learner to Teams", () => {
+    state.search = "billing=personal";
+    state.otp = "buyer@example.test";
+    const result = html(Account);
+    expect(result).toContain("Archived practice pass");
+    expect(result).toContain("Download PDF");
+    expect(result).toContain("No active individual passes");
+    expect(result).not.toContain("Return to team dashboard");
+    expect(result).not.toContain("learner@example.test");
+  });
+  it("keeps receipts hidden until the buyer signs in", () => {
+    state.search = "billing=personal";
+    const result = html(Account);
+    expect(result).not.toContain("Archived practice pass");
+    expect(result).not.toContain("Download PDF");
+  });
+  it.each([true, false])("allows a verified buyer to get payment evidence independent of current access (%s)", current => {
+    const result = verifiedPurchase({ requiresSignIn: false, purchaseCurrent: current, receiptPurchaseId: 24 });
+    expect(result).toContain("Download PDF");
+    expect(result).toContain("/account?billing=personal");
+  });
+  it("routes a guest through sign-in without providing a download", () => {
+    const result = verifiedPurchase({ email: "", requiresSignIn: true });
+    expect(result).toContain("Sign in with your checkout email to get your receipt");
+    expect(result).not.toContain("Download PDF");
+  });
+  it.each([{ freeOrder: true }, { fulfillmentPending: true }, { requiresSignIn: false, purchaseCurrent: false }])(
+    "does not advertise a receipt on a free, pending or reversed confirmation", overrides => {
+      expect(verifiedPurchase(overrides)).not.toContain("Need a receipt for work?");
+    },
+  );
   it.each([
     ["AZ", matchedUSCourses(US_STATE_CONFIGS.AZ).map(course => course.courseKey)],
     ["SD", ["us-class1-water", "us-class1-water-dist"]],
