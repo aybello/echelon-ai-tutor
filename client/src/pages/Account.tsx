@@ -318,7 +318,7 @@ export default function Account() {
           <p style={{ fontSize: 15, color: "#475569", maxWidth: 600, margin: 0, lineHeight: 1.6 }}>
             {isPersonalBilling && isAnyAuthenticated
               ? isManager
-                ? tr("Your personal purchases are shown here. Manage team billing and licences in your team dashboard.", "Vos achats personnels sont affichés ici. Gérez la facturation et les licences de l’équipe dans votre tableau de bord d’équipe.")
+                ? tr("Personal and team purchases stay separate. When you view this page, nothing is transferred to your team.", "Les achats personnels et ceux de l’équipe restent séparés. Consulter cette page ne transfère rien à votre équipe.")
                 : tr("Download receipts for your individual exam passes, even after they expire.", "Téléchargez les reçus de vos accès individuels aux examens, même après leur expiration.")
               : isAuthenticated
               ? tr("View your receipts, passes, subscriptions and team seats.", "Consultez vos reçus, vos accès, vos abonnements et vos places d’équipe.")
