@@ -1,20 +1,22 @@
 import { randomBytes } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { abandonedCheckouts } from "../drizzle/schema";
+import { INDIVIDUAL_PRODUCTS, productCurrency } from "../shared/products";
 import { isSyntheticCustomerEmail } from "../shared/revenueReporting";
 
 /**
  * Recording of abandoned individual checkouts.
  *
- * A learner who reaches the Stripe payment page has already chosen a course and
- * a price. Until now, when that session expired the person disappeared, because
- * the email is typed on Stripe's page rather than ours. Stripe hands back both
- * the consented email and a link that reopens the same cart, so the warmest
- * buyer we ever see becomes one polite follow-up instead of nothing.
+ * Only regular Canadian individual carts can use the current recovery email.
+ * Filter before any checkout address is copied to the follow-up queue.
  *
  * This module only records. Sending is the job's decision, made later, so a
  * webhook never blocks on SMTP and a replayed webhook never sends twice.
  */
+
+export const CANADIAN_RECOVERY_PRODUCTS = INDIVIDUAL_PRODUCTS
+  .filter(product => productCurrency(product) === "cad")
+  .map(product => product.key);
 
 export interface AbandonedCheckoutRecord {
   stripeSessionId: string;
@@ -54,7 +56,14 @@ export function extractAbandonedCheckout(
 
   const productKey =
     typeof metadata.product_key === "string" ? metadata.product_key.trim() : "";
-  if (!productKey) return null;
+  // A referral OTP verifies checkout eligibility only. Never move that
+  // address to a follow-up queue, even if Stripe supplies a recovery link.
+  // Shared WPI purchases on the US site can be billed in Canadian dollars.
+  if (metadata.individual_offer || metadata.checkout_site === "US" || metadata.checkout_state) return null;
+  if (!CANADIAN_RECOVERY_PRODUCTS.includes(productKey)) return null;
+  if ([s.currency, metadata.currency].some(value =>
+    value != null && (typeof value !== "string" || value.trim().toLowerCase() !== "cad")
+  )) return null;
 
   const rawEmail =
     (typeof s.customer_details?.email === "string" && s.customer_details.email) ||
@@ -75,11 +84,6 @@ export function extractAbandonedCheckout(
       ? Math.max(0, Math.round(s.amount_total))
       : 0;
 
-  const currency =
-    typeof s.currency === "string" && s.currency.trim()
-      ? s.currency.trim().toLowerCase().slice(0, 8)
-      : "cad";
-
   const recoveryRaw = s.after_expiration?.recovery?.url;
   const recoveryUrl =
     typeof recoveryRaw === "string" && recoveryRaw.startsWith("https://")
@@ -92,7 +96,7 @@ export function extractAbandonedCheckout(
     productKey: productKey.slice(0, 64),
     productName,
     amountCents,
-    currency,
+    currency: "cad",
     recoveryUrl,
   };
 }

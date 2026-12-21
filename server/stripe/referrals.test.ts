@@ -214,6 +214,16 @@ describe("bonus transaction", () => {
     await applyReferralReward(replay.tx, session, date);
     expect(replay.writes).toHaveLength(0);
   });
+  it("uses the same reward marker for expanded and unexpanded payment intents", async () => {
+    const ordinary = fixture([claim], [eligible], []);
+    const expanded = fixture([claim], [eligible], []);
+    await applyReferralReward(ordinary.tx, session, date);
+    await applyReferralReward(expanded.tx, {
+      ...session, payment_intent: { id: "pi_buyer" } as Stripe.PaymentIntent,
+    }, date);
+    expect(expanded.writes[2].args).toContain("awarded");
+    expect(expanded.writes[1].args[0]).toBe(ordinary.writes[1].args[0]);
+  });
   it("leaves ordinary checkout alone and rejects a mismatched discount or buyer", async () => {
     const normal = fixture();
     await applyReferralReward(normal.tx, { ...session, metadata: {} }, date);
