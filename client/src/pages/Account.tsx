@@ -1,5 +1,5 @@
 import { useT } from "@/lib/siteLanguage";
-import { formatPurchaseAmount } from "@shared/purchaseCurrency";
+import { OperatorReceipts } from "@/components/OperatorReceipts";
 import { getAllCourses } from "@shared/courseRegistry";
 import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 // Account.tsx — Restore Access / My Passes
@@ -19,9 +19,6 @@ import ExamDateTracker from "@/components/ExamDateTracker";
 import { MyCertificates } from "@/components/MyCertificates";
 import { toast } from "sonner";
 import { sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
-
-const LOGO_URL =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
 // Resolve labels from the current language on every render, never at module load.
 function accountExamMeta(tr: ReturnType<typeof useT>) {
@@ -104,11 +101,6 @@ function restoreLocalStorage(email: string, productKeys: string[]) {
   } catch { /* ignore */ }
 }
 
-/** Format timestamp to readable date */
-function formatDate(ts: Date | string | number) {
-  return new Date(ts).toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
-}
-
 /** Access on another device section — only shown to OAuth users who may need OTP on mobile */
 function OtpAccessSection({ email }: { email: string }) {
   const tr = useT();
@@ -155,24 +147,19 @@ export default function Account() {
       return localStorage.getItem("echelon_subscription_email") ?? localStorage.getItem("echelon_trial_email") ?? "";
     } catch { return ""; }
   });
-  const [submittedEmail] = useState<string | null>(() => {
-    try {
-      return localStorage.getItem("echelon_subscription_email") ?? localStorage.getItem("echelon_trial_email") ?? null;
-    } catch { return null; }
-  });
   const [emailError, setEmailError] = useState("");
-  const [restored, setRestored] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [portalLoading, setPortalLoading] = useState(false);
 
   const search = useSearch();
   const managerDestination = managerAccountDestination(search);
   const isPersonalBilling = managerDestination === null;
-  const { isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
 
   // FIX 3: Detect verified email session (OTP/magic-link users who are not OAuth-authenticated)
   const emailSessionQuery = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
   const emailSession: string | null = emailSessionQuery.data?.email ?? null;
+  const submittedEmail = isAuthenticated ? user?.email ?? null : emailSession;
   // Combined auth: either OAuth or email session
   const isAnyAuthenticated = isAuthenticated || !!emailSession;
 
@@ -248,7 +235,6 @@ export default function Account() {
         ...(getPurchases.data?.unlockedExamTypes ?? []),
         ...(getSubscriptions.data?.unlockedExamTypes ?? []),
       ].filter((v, i, a) => a.indexOf(v) === i);
-  const purchases = getPurchases.data?.purchases ?? [];
   const hasActiveAccess = unlockedExamTypes.length > 0;
 
   const getFlashcardProgress = trpc.flashcard.getAllProgress.useQuery(
@@ -260,16 +246,14 @@ export default function Account() {
   );
   const flashcardMastery = getFlashcardProgress.data?.progress ?? {};
 
-  // Restore authenticated user's purchases to localStorage on load
+  // Old receipts remain available after access ends. Only current entitlements
+  // may populate the legacy course shortcuts on this device.
   useEffect(() => {
-    const data = getPurchases.data;
-    if (data && data.purchases.length > 0 && !restored) {
-      const keys = data.purchases.map((p) => p.productKey);
-      const email = data.purchases[0] ? (submittedEmail ?? "") : "";
-      if (email) restoreLocalStorage(email, keys);
-      setRestored(true);
+    const keys = entitlementsQuery.data?.purchasedProductKeys;
+    if (submittedEmail && keys?.length && !entitlementsQuery.isFetching && !entitlementsQuery.isError) {
+      restoreLocalStorage(submittedEmail, keys);
     }
-  }, [getPurchases.data, submittedEmail, restored]);
+  }, [submittedEmail, entitlementsQuery.data, entitlementsQuery.isFetching, entitlementsQuery.isError]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -313,14 +297,11 @@ export default function Account() {
         .pass-row:last-child { border-bottom: none; }
         .pass-actions { display: flex; gap: 8px; flex-shrink: 0; }
         .pass-btn { padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; white-space: nowrap; }
-        .purchase-history-row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #F1F5F9; }
-        .purchase-history-row:last-child { border-bottom: none; }
         .step-badge { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
         @media (max-width: 600px) {
           .account-page { padding: 32px 16px 120px; }
           .pass-row { flex-direction: column; align-items: flex-start; gap: 10px; }
           .pass-actions { flex-wrap: wrap; }
-          .purchase-history-row { grid-template-columns: 1fr; gap: 4px; }
           .restore-form-row { flex-direction: column !important; }
           .restore-form-row input { width: 100% !important; }
           .restore-form-row button { width: 100% !important; min-height: 48px !important; }
@@ -330,32 +311,37 @@ export default function Account() {
       <div className="account-page">
 
         {/* Header */}
-        <div style={{ textAlign: "center", marginBottom: 40 }}>
-          <img src={LOGO_URL} alt="Echelon Institute" style={{ height: 52, width: "auto", marginBottom: 20 }} />
+        <div style={{ textAlign: "left", marginBottom: 26 }}>
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
             {isAnyAuthenticated ? (isPersonalBilling ? tr("Individual Billing & Passes", "Facturation & accès individuels") : tr("My Account", "Mon compte")) : tr("Restore Access", "Rétablir l’accès")}
           </h1>
-          <p style={{ fontSize: 15, color: "#64748B", maxWidth: 440, margin: "0 auto", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 15, color: "#475569", maxWidth: 600, margin: 0, lineHeight: 1.6 }}>
             {isPersonalBilling && isAnyAuthenticated
-              ? tr("Manage your separate individual subscription and practice passes here. Team billing and licences stay in your team dashboard; nothing is transferred.", "Gérez ici votre abonnement individuel et vos accès aux exercices, séparément de ceux de votre équipe. La facturation et les licences de l’équipe restent dans votre tableau de bord d’équipe; rien n’est transféré.")
+              ? isManager
+                ? tr("Personal and team purchases stay separate. When you view this page, nothing is transferred to your team.", "Les achats personnels et ceux de l’équipe restent séparés. Consulter cette page ne transfère rien à votre équipe.")
+                : tr("Download receipts for your individual exam passes, even after they expire.", "Téléchargez les reçus de vos accès individuels aux examens, même après leur expiration.")
               : isAuthenticated
-              ? tr("View your active passes, subscriptions, and team seats. Manage your account below.", "Consultez vos accès, vos abonnements et vos places d’équipe actifs. Gérez votre compte ci-dessous.")
+              ? tr("View your receipts, passes, subscriptions and team seats.", "Consultez vos reçus, vos accès, vos abonnements et vos places d’équipe.")
               : emailSession
-              ? `Signed in as ${emailSession}. Your active passes are shown below.`
+              ? tr(`Signed in as ${emailSession}. Your receipts and active passes are shown below.`, `Connexion avec ${emailSession}. Vos reçus et vos accès actifs figurent ci-dessous.`)
+              : isPersonalBilling
+              ? tr("Sign in with the email you used at checkout to view your receipts.", "Connectez-vous avec l’adresse courriel utilisée lors du paiement pour consulter vos reçus.")
               : tr("Sign in with your checkout or team-invitation email. Enter the six-digit code sent to that inbox to view your current access. The code verifies inbox ownership before showing paid course access.", "Connectez-vous avec l’adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe. Saisissez le code à six chiffres envoyé à cette adresse pour consulter vos accès actuels. Le code confirme que la boîte de réception vous appartient avant d’afficher vos accès aux cours payants.")}
           </p>
-          {isPersonalBilling && isAnyAuthenticated && (
+          {isPersonalBilling && isManager && (
             <Link href="/team" style={{ display: "inline-block", marginTop: 12, color: "#1D4ED8", fontSize: 13, fontWeight: 700 }}>
               {tr("Return to team dashboard →", "Retour au tableau de bord de l’équipe →")}
             </Link>
           )}
         </div>
 
+        {isAnyAuthenticated && <OperatorReceipts key={submittedEmail} expanded={isPersonalBilling || !hasActiveAccess} />}
+
         {/* Operator's own tracked certificates (renders only when some are on file) */}
         {isAnyAuthenticated && <MyCertificates />}
 
         {/* How it works */}
-        {!submittedEmail && (
+        {!isAnyAuthenticated && (
           <div style={{ display: "flex", gap: 16, marginBottom: 32, justifyContent: "center", flexWrap: "wrap" }}>
             {[
               { step: "1", label: tr("Enter your purchase email", "Saisissez l’adresse courriel utilisée pour l’achat"), icon: "✉️" },
@@ -441,21 +427,10 @@ export default function Account() {
           <>
             {hasActiveAccess ? (
               <>
-                {/* Success banner */}
-                <div style={{
-                  display: "flex", alignItems: "flex-start", gap: 14,
-                  background: "#F0FDF4", border: "1px solid #BBF7D0",
-                  borderRadius: 16, padding: "18px 22px", marginBottom: 24,
-                }}>
-                  <span style={{ fontSize: 24, flexShrink: 0 }}>✅</span>
-                  <div style={{ flex: 1 }}>
-                    <p style={{ color: "#15803D", fontWeight: 800, fontSize: 14, margin: "0 0 4px" }}>
-                      {unlockedExamTypes.length} pass{unlockedExamTypes.length !== 1 ? "es" : ""} restored for{" "}
-                      <span style={{ color: "#166534" }}>{submittedEmail}</span>
-                    </p>
-                    <p style={{ color: "#4ADE80", fontSize: 12, margin: 0, opacity: 0.9 }}>
-                      {tr("Your access is linked to your email, so you can sign in on any device. This browser keeps you signed in until the session expires or you sign out.", "Votre accès est lié à votre adresse courriel, ce qui vous permet de vous connecter sur n’importe quel appareil. Ce navigateur maintient votre connexion jusqu’à l’expiration de la session ou jusqu’à ce que vous vous déconnectiez.")}
-                    </p>
+                <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 p-4 text-teal-950">
+                  <div className="min-w-0 flex-1 basis-48">
+                    <p className="text-sm font-semibold [overflow-wrap:anywhere]">{submittedEmail}</p>
+                    <p className="text-sm text-teal-900">{tr("Use this email to sign in on any device.", "Utilisez cette adresse pour vous connecter sur tout appareil.")}</p>
                   </div>
                   <button
                     onClick={() => {
@@ -466,7 +441,7 @@ export default function Account() {
                     title={tr("Copy email", "Copier l’adresse courriel")}
                     style={{ background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 8, padding: "4px 10px", fontSize: 11, color: "#15803D", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
                   >
-                    {copiedEmail ? "Copied!" : "📋 Copy email"}
+                    {copiedEmail ? tr("Copied!", "Copié !") : tr("Copy email", "Copier le courriel")}
                   </button>
                 </div>
 
@@ -745,35 +720,6 @@ export default function Account() {
                   </div>
                 )}
 
-                {/* Purchase history */}
-                {purchases.length > 0 && (
-                  <div style={{ marginBottom: 24 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
-                      {tr("🧾 Purchase History", "🧾 Historique des achats")}
-                    </div>
-                    <div className="account-card" style={{ overflow: "hidden" }}>
-                      <div style={{ padding: "10px 20px 6px", display: "grid", gridTemplateColumns: "1fr auto auto", gap: 12 }}>
-                        <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>{tr("Product", "Produit")}</span>
-                        <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>Date</span>
-                        <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>{tr("Amount", "Montant")}</span>
-                      </div>
-                      {purchases.map((p, i) => {
-                        const meta = EXAM_META[p.productKey];
-                        return (
-                          <div key={i} className="purchase-history-row">
-                            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                              <span style={{ fontSize: 14 }}>{meta?.icon ?? "📋"}</span>
-                              <span style={{ fontSize: 12, color: "#334155", fontWeight: 600 }}>{meta?.label ?? p.productKey}</span>
-                            </div>
-                            <span style={{ fontSize: 11, color: "#94A3B8", whiteSpace: "nowrap" }}>{formatDate(p.createdAt)}</span>
-                            <span style={{ fontSize: 12, color: "#15803D", fontWeight: 700, whiteSpace: "nowrap" }}>{formatPurchaseAmount(p.productKey, p.amountCAD, p.paymentCurrency)}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
                 {/* Device note */}
                 <div style={{ textAlign: "center", padding: "16px 20px", background: "#FFFFFF", borderRadius: 12, border: "1px solid #E2E8F0" }}>
                   <p style={{ fontSize: 12, color: "#94A3B8", margin: "0 0 6px" }}>
@@ -797,7 +743,7 @@ export default function Account() {
                   <span style={{ color: "#334155", fontWeight: 700 }}>{submittedEmail}</span>.
                 </p>
                 <p style={{ color: "#94A3B8", fontSize: 12, margin: "0 0 28px", lineHeight: 1.6 }}>
-                  {isPersonalBilling
+                  {isPersonalBilling && isManager
                     ? tr("Team licences and billing are separate and remain in your team dashboard. Check the email on your individual receipt if you expected a personal purchase.", "Les licences et la facturation de l’équipe sont distinctes et restent dans votre tableau de bord d’équipe. Si vous vous attendiez à voir un achat personnel, vérifiez l’adresse courriel sur votre reçu individuel.")
                     : tr("Access may have expired or become inactive. Check your Stripe receipt or team invitation to confirm the email address used.", "Votre accès a peut-être expiré ou est devenu inactif. Vérifiez votre reçu Stripe ou votre invitation à rejoindre une équipe pour confirmer l’adresse courriel utilisée.")}
                 </p>
@@ -837,7 +783,7 @@ export default function Account() {
         )}
 
         {/* First-time visitor prompt */}
-        {!submittedEmail && (
+        {!isAnyAuthenticated && (
           <div style={{ textAlign: "center", marginTop: 8 }}>
             <p style={{ color: "#94A3B8", fontSize: 13 }}>
               Don't have a pass yet?{" "}

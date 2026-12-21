@@ -231,6 +231,7 @@ describe("stripe.createCheckoutSession", () => {
       line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency, unit_amount: price }) })],
     }));
     const params = mockCreateCheckoutSession.mock.calls[0][0];
+    expect(params.payment_intent_data).toEqual({ description: params.line_items[0].price_data.product_data.name });
     if (currency === "usd" || key === "qc-opa" || key === "qc-ord") expect(params.after_expiration).toBeUndefined();
     else expect(params.after_expiration).toEqual({ recovery: { enabled: true, allow_promotion_codes: true } });
   });
@@ -310,7 +311,10 @@ describe("stripe.verifySession", () => {
       const row = record(null);
       row.status = status;
       row.accessExpiresAt = ms === null ? null : new Date(t + ms);
-      await expect(read(owner)).resolves.toMatchObject({ paid: true, fulfillmentPending: false, email: owner,
+      const confirmation = await read(owner);
+      if (status === 'active') expect(confirmation).toHaveProperty('receiptPurchaseId', row.id);
+      else expect(confirmation).not.toHaveProperty('receiptPurchaseId');
+      expect(confirmation).toMatchObject({ paid: true, fulfillmentPending: false, email: owner,
         requiresSignIn: false, purchaseCurrent: current, accessExpiresAt: row.accessExpiresAt,
         unlockedExamTypes: current ? ['oit'] : [], accessToken: null });
     });

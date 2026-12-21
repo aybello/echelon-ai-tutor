@@ -41,6 +41,7 @@ beforeAll(async () => {
             'dashboardAuth.me': {email:'learner@echelon.test'},
             'access.auditMyEntitlements': {isManager:false,accessibleCourses:[{courseKey:'class1-water'}],purchasedProductKeys:['class1-water']},
             'stripe.getMyPurchases': {purchases:[],unlockedExamTypes:['class1-water']},
+            'stripe.operatorReceipts': [],
             'stripe.getMySubscriptions': {subscriptions:[],unlockedExamTypes:[]},
             'stripe.getMySubscriptionsForEmailSession': {subscriptions:[]},
             'flashcard.getAllProgress': {progress:{}},

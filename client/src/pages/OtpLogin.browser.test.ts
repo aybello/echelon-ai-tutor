@@ -68,7 +68,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-type Result = { valid: boolean; sessionKind?: string; email?: string; examTypes?: string[]; accessToken?: string; isManager?: boolean; reason?: string; attemptsRemaining?: number };
+type Result = { valid: boolean; personalBilling?: boolean; sessionKind?: string; email?: string; examTypes?: string[]; accessToken?: string; isManager?: boolean; reason?: string; attemptsRemaining?: number };
 function applicant(): Result {
   return { valid: true, sessionKind: "assessment-only", email: APPLICANT, examTypes: [], accessToken: "", isManager: false };
 }
@@ -92,7 +92,7 @@ async function fixture(result: Result, run: (page: Page) => Promise<void>, share
       state.__otpResult = result; state.__requestInputs = []; state.__verifyInputs = []; state.__questionInputs = [];
       const timeout = window.setTimeout.bind(window);
       window.setTimeout = ((fn: TimerHandler, delay?: number, ...args: unknown[]) => {
-        if (delay === 2500) { state.__redirectPending = true; return 0; }
+        if (delay === 2500) { state.__redirectPending = true; state.__runRedirect = fn; return 0; }
         return timeout(fn,delay,...args);
       }) as typeof window.setTimeout;
     }, { result, initial: shared ? oldLearnerState : {} });
@@ -159,6 +159,42 @@ describe("OTP browser session-kind isolation", () => {
       expect(JSON.parse(local.echelon_subscription_exam_types)).toEqual(["oit"]); expect(JSON.parse(local.echelon_purchased_products)).toEqual(["oit"]);
       expect(await page.getByRole("link", {name:"Go to My Account"}).getAttribute("href")).toBe("/account");
     }, true, "");
+  });
+
+  it.each(["", "/quiz", "/team", "/team/billing", "/account?next=%2Fquiz"])(
+    "opens only personal receipts for a past buyer regardless of next=%s", async next => {
+      const email = "past-buyer@example.test";
+      await fixture({ valid: true, sessionKind: "verified-email", personalBilling: true, email,
+        accessToken: "", examTypes: [], isManager: false }, async page => {
+        await verify(page);
+        await page.getByText("Opening your personal receipts", { exact: false }).waitFor();
+        const link = page.getByRole("link", { name: "View my receipts" });
+        expect(await link.getAttribute("href")).toBe("/account?billing=personal");
+        expect(await page.locator("body").innerText()).not.toMatch(/requested page|current course access|team dashboard/i);
+        const state = await snapshot(page);
+        expect(state.requests).toEqual([{ email, locale: "en" }]);
+        expect(state.verifications).toEqual([{ email, code: "314159" }]);
+        for (const key of Object.keys(oldLearnerState).filter(key => key !== "theme")) {
+          expect(state.local[key]).toBeUndefined();
+        }
+        expect(state.session.echelon_purchased_products).toBeUndefined();
+        expect(state.privateQuery).toBeNull();
+        expect(state.local.theme).toBe("dark");
+        const destination = page.waitForURL("https://otp.fixture.invalid/account?billing=personal");
+        if (next === "/team") await link.click();
+        else await page.evaluate(() => (window as any).__runRedirect());
+        await destination;
+      }, true, next, email);
+    },
+  );
+
+  it("keeps the requested page for regular sign-in without a receipt recovery marker", async () => {
+    const email = "operator@example.test";
+    await fixture({ valid: true, sessionKind: "verified-email", email, accessToken: "", examTypes: [], isManager: false }, async page => {
+      await verify(page);
+      await page.getByText("Continuing to your requested page", { exact: false }).waitFor();
+      expect(await page.getByRole("link", { name: "Continue" }).getAttribute("href")).toBe("/quiz");
+    }, false, "/quiz", email);
   });
 
   it("keeps ordinary manager/billing recovery identity but removes a previous learner's access", async () => {

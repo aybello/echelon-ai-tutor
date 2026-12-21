@@ -18,11 +18,11 @@ const modules: Record<string, string> = {
   "@/lib/reviewFunnel": "export const shouldShowReviewPrompt=()=>false;",
   "@/hooks/useLearningActivitySession": "export const useLearningActivitySession=()=>{};",
   "@/hooks/useAssessmentActivity": "const observe=()=>{},retry=async()=>{};export const useAssessmentActivity=()=>({observe,retry});",
-  "@/_core/hooks/useAuth": "export const useAuth=()=>({user:{id:1,email:'learner@example.test'},loading:false});",
+  "@/_core/hooks/useAuth": "export const useAuth=()=>({user:localStorage.getItem('fixture-auth')==='otp'?null:{id:1,email:localStorage.getItem('fixture-email')||'learner@example.test'},loading:false});",
   "@/lib/trpc": `
     const reset=()=>{};
     export const trpc={
-      useUtils:()=>({client:{}}),
+      useUtils:()=>({client:{exam:{recoverMock:{query:input=>window.recover(input)}},stripe:{checkAccess:{query:async()=>({hasAccess:true,recoveryOwner:'a'.repeat(64)})}},pennsylvaniaSession:{available:{mutate:async()=>({owner:'a'.repeat(64),tests:['water','filtration']})}}}}),
       stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
       exam:{
         startMock:{useMutation:()=>({reset,mutateAsync:input=>window.start(input,Date.now())})},
@@ -90,10 +90,14 @@ const format = (count: number, hours = 3, percent = 70) => ({ count, hours, perc
 type Format = ReturnType<typeof format> & {
   california?: { statements: number; mathPoints: number; minimum: number; points: number };
 };
-async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[]) => Promise<void>) {
+type RecoveryReceipt = { owner: string | null; sessionId: string; examType: string; courseKey: string;
+  municipalGrade?: string; region?: string; extended?: boolean; deadline: number; preview?: boolean;
+  questionNums: number[]; questions?: unknown[] | null };
+async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[], receipts: Map<string, RecoveryReceipt>) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const errors: string[] = [], starts: Start[] = [], submits: Submit[] = [];
   const sessions = new Map<string, Format>();
+  const receipts = new Map<string, RecoveryReceipt>();
   page.setDefaultTimeout(4000);
   page.on("pageerror", e => errors.push(e.message));
   page.on("dialog", dialog => dialog.accept());
@@ -101,12 +105,24 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
     await page.clock.setFixedTime(new Date());
     await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(origin + "/")
       ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
-    await page.exposeFunction("start", (input: Start, now: number) => {
+    await page.exposeFunction("recover", async (input: { sessionToken: string; courseKey: string; legacyAnonymous?: true }) => {
+      const receipt = receipts.get(input.sessionToken);
+      const email = await page.evaluate(() => localStorage.getItem("fixture-email") || "learner@example.test");
+      if (!receipt || receipt.courseKey !== input.courseKey || (receipt.owner && receipt.owner !== email)) throw new Error("Invalid owner");
+      if (!receipt.owner && !input.legacyAnonymous) return { mode: "anonymous" };
+      return { ...receipt, mode: receipt.owner ? "owned" : "anonymous", extended: receipt.extended === true,
+        preview: receipt.preview === true, questions: receipt.questions ?? null };
+    });
+    await page.exposeFunction("start", async (input: Start, now: number) => {
       const id = starts.push(input);
       const spec = settings(input);
       const duration = spec.hours * 3600;
       const token = "ticket-" + id;
       sessions.set(token, spec);
+      receipts.set(token, { owner: await page.evaluate(() => localStorage.getItem("fixture-email") || "learner@example.test"),
+        sessionId: "mock-" + id, examType: input.courseKey, courseKey: input.courseKey, municipalGrade: input.municipalGrade,
+        region: input.studyState, extended: input.extendedPractice, deadline: now + duration * 1000,
+        questionNums: Array.from({ length: spec.count }, (_, i) => 7001 + i) });
       return { sessionId: "mock-" + id, token, examType: input.courseKey, preview: false,
         municipalGrade: input.municipalGrade,
         duration, deadline: now + duration * 1000,
@@ -134,7 +150,7 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
       return { score, total, pct: Math.round(score / total * 100), passed, persisted: true,
         unavailableCount: 0, moduleBreakdown: { Operations: { correct: score, total } }, reviewToken: "receipt", review };
     });
-    await run(page, starts, submits);
+    await run(page, starts, submits, receipts);
     expect(errors).toEqual([]);
   } finally { await page.close(); }
 }
@@ -558,10 +574,13 @@ it.each([
   ["SC", "wpi-class4-water", 100],
   ["SC", "wpi-class4-wastewater", 110],
 ] as const)("explicitly recovers the released %s / %s draft without replacing its %i-item attempt", async (state, key, count) => {
-  await fixture(() => format(110), async (page, starts) => {
+  await fixture(() => format(110), async (page, starts, _submits, receipts) => {
     const instant = Date.now();
     const oldKey = "echelon.mock.v1:" + key + ":learner@example.test";
     const regionalKey = "echelon.mock.v1:" + key + ":" + state + ":learner@example.test";
+    receipts.set("original-signed-token", { owner: "learner@example.test", sessionId: "released-original",
+      examType: key, courseKey: key, deadline: instant + 600000,
+      questionNums: Array.from({ length: count }, (_, i) => 9001 + i) });
     await page.clock.setFixedTime(new Date(instant));
     await page.goto(url(key, state));
     await page.evaluate(({ oldKey, count, instant, key }) => {
@@ -791,3 +810,103 @@ it.each([
     expect(starts).toEqual([{ courseKey }]);
   });
 }, 20000);
+
+// Upgrade shape traced directly from exact main 77f39c480b554cf95af32e86920f04c88705096e:
+// version 2, guest/email slot, local:<hint> actor, signed token and fixed deadline.
+it.each([
+  ["FL", "fl-wastewater-treatment", "D", 2],
+  ["IN", "in-wastewater-treatment", "I-SP", 3],
+] as const)("recovers %s short-form OTP→OAuth only for the same verified email", async (state, key, grade, hours) => {
+  await fixture(() => format(50, hours), async (page, starts) => {
+    const now = Date.now();
+    const href = url(key, state) + "&grade=" + grade;
+    await page.goto(href);
+    await page.evaluate(() => {
+      localStorage.setItem("fixture-auth", "otp");
+      localStorage.setItem("echelon_trial_email", "learner@example.test");
+    });
+    await page.reload();
+    await page.clock.setFixedTime(new Date(now));
+    await start(page, format(50, hours));
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    const before = await page.evaluate(() => Object.fromEntries(Object.keys(sessionStorage).map(key => [key, sessionStorage.getItem(key)])));
+    await page.evaluate(() => {
+      localStorage.setItem("fixture-auth", "oauth");
+      localStorage.setItem("fixture-email", "other@example.test");
+    });
+    await page.reload();
+    await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+    expect(await page.getByText("Practice item 1", { exact: true }).count()).toBe(0);
+    expect(await page.getByRole("button", { name: "Continue legacy anonymous attempt" }).count()).toBe(0);
+    await page.evaluate(() => localStorage.removeItem("fixture-email"));
+    await page.clock.setFixedTime(new Date(now + 60000));
+    await page.reload();
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(await page.locator(".mes-active-header-right").innerText()).toContain((hours - 1) + ":59:00");
+    expect(starts).toHaveLength(1);
+    const after = await page.evaluate(() => JSON.parse(sessionStorage.getItem(Object.keys(sessionStorage).find(key => key.endsWith(":learner@example.test"))!)!));
+    const original = JSON.parse(Object.values(before)[0]!);
+    expect(after).toMatchObject({ sessionId: original.sessionId, sessionToken: original.sessionToken, deadline: original.deadline });
+    expect(after.activityTracking).toBeNull();
+  });
+}, 20000);
+
+it.each([
+  ["MI", "mi-wastewater-treatment", undefined],
+  ["NC", "nc-water-treatment", undefined],
+  ["HI", "us-class1-water", undefined],
+  ["HI", "us-class1-water-dist", "HI"],
+  ["PA", "pa-water-treatment", undefined],
+  ["FL", "fl-wastewater-treatment", undefined],
+  ["IN", "in-wastewater-treatment", undefined],
+] as const)("upgrades exact-main %s generic/regional guest and hinted slots without regrading", async (state, key, oldRegion) => {
+  for (const legacyOwner of ["otp-no-hint", "hinted", "guest"] as const) {
+    await fixture(() => format(110), async (page, starts, _submits, receipts) => {
+      const now = Date.now();
+      const token = "main-signed-" + legacyOwner;
+      const count = oldRegion ? 110 : 100;
+      const deadline = now + 600000;
+      const slot = "echelon.mock.v1:" + key + ":" + (oldRegion ? oldRegion + ":" : "")
+        + (legacyOwner === "hinted" ? "learner@example.test" : "guest");
+      receipts.set(token, { owner: legacyOwner === "guest" ? null : "learner@example.test", sessionId: "main-attempt",
+        courseKey: key, examType: key, region: oldRegion, deadline,
+        questionNums: Array.from({ length: count }, (_, i) => 9001 + i) });
+      await page.goto(url(key));
+      await page.evaluate(({ slot, token, now, deadline, key, count, legacyOwner }) => {
+        if (legacyOwner === "hinted") localStorage.setItem("echelon_trial_email", "learner@example.test");
+        else localStorage.removeItem("echelon_trial_email");
+        sessionStorage.setItem(slot, JSON.stringify({ version: 2, updatedAt: now, sessionId: "main-attempt",
+          sessionToken: token, sessionExamType: key, previewSession: false,
+          trackingActorKey: "local:" + (legacyOwner === "hinted" ? "learner@example.test" : "guest"),
+          questions: Array.from({ length: count }, (_, i) => ({ id: 9001 + i, module: "Operations",
+            question: "Main item " + (i + 1), options: ["Alpha", "Bravo", "Charlie", "Delta"] })),
+          answers: Array.from({ length: count }, (_, i) => ({ questionIndex: i, selected: i === 1 ? 1 : null })),
+          currentIdx: 1, flagged: [1], examState: "active", deadline, timeLeft: 600 }));
+      }, { slot, token, now, deadline, key, count, legacyOwner });
+      await page.clock.setFixedTime(new Date(now + 60000));
+      // Open a newly regional route first: a generic receipt must lead back
+      // to its generic route, never silently become Hawaii's graded form.
+      const regional = state === "HI";
+      await page.goto(url(key, state));
+      if (state === "PA") await page.getByRole("button", { name: "Open 100-question practice or resume an older mock" }).click();
+      if (regional && !oldRegion) {
+        await page.getByRole("link", { name: "Recover previous attempt" }).click();
+        expect(new URL(page.url()).searchParams.has("state")).toBe(false);
+      }
+      if (legacyOwner === "guest") {
+        const explicit = page.getByRole("button", { name: "Continue legacy anonymous attempt" });
+        await explicit.waitFor();
+        expect(await page.getByText("Main item 2", { exact: true }).count()).toBe(0);
+        await explicit.click();
+      }
+      await page.getByText("Main item 2", { exact: true }).waitFor();
+      expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".mes-active-header-right").innerText()).toContain("9:00");
+      expect(await page.locator(".mes-navigator > div > button").count()).toBe(count);
+      expect(starts).toHaveLength(0);
+      const drafts = await page.evaluate(() => Object.keys(sessionStorage).map(key => JSON.parse(sessionStorage.getItem(key)!)));
+      expect(drafts.some(saved => saved.sessionToken === token && saved.deadline === deadline && saved.legacyAnonymousSession === (legacyOwner === "guest"))).toBe(true);
+    });
+  }
+}, 45000);

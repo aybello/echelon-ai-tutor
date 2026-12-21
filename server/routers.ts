@@ -140,6 +140,10 @@ async function mockLearnerContext(ctx: TrpcContext, key: string, token?: string,
   return (await practiceIdentity(ctx, token)).context;
 }
 
+function usesOwnerMockRecovery(key: string) {
+  return usesStateMockAccess(key) || key === "fl-wastewater-treatment" || key === "in-wastewater-treatment";
+}
+
 export const appRouter = router({
   michiganWritten: michiganWrittenRouter,
   pennsylvaniaSession: pennsylvaniaSessionRouter,
@@ -475,6 +479,38 @@ export const appRouter = router({
       throw new TRPCError({ code: "BAD_REQUEST", message: "Please refresh and start a new mock exam. Browser-calculated results are no longer accepted." });
     }),
 
+    // Storage keys and typed email hints locate drafts; neither proves ownership.
+    // Revalidate the original receipt before moving a draft across login methods.
+    recoverMock: publicProcedure
+      .input(z.object({ courseKey: z.string().min(1).max(64), sessionToken: z.string().min(1).max(64000),
+        accessToken: z.string().optional(), legacyAnonymous: z.literal(true).optional() }))
+      .query(async ({ input, ctx }) => {
+        if (!usesOwnerMockRecovery(input.courseKey)) throw new TRPCError({ code: "BAD_REQUEST" });
+        if (!await resolveAccessForRequest(ctx, input.courseKey, { accessToken: input.accessToken })) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to recover this mock exam." });
+        }
+        const identity = await resolveLearningIdentity((await practiceIdentity(ctx, input.accessToken)).context);
+        let manifest;
+        let anonymous = false;
+        try {
+          manifest = verifyMockSession(input.sessionToken, mockOwner(identity));
+          anonymous = !identity.userId && !identity.studentEmail;
+        } catch {
+          // A valid guest receipt may be continued deliberately, never adopted
+          // by the current buyer. Another verified owner's receipt still fails.
+          manifest = verifyMockSession(input.sessionToken, mockOwner({ userId: null, studentEmail: null }));
+          anonymous = true;
+        }
+        if (manifest.courseKey !== input.courseKey) throw new TRPCError({ code: "BAD_REQUEST" });
+        if (anonymous && !input.legacyAnonymous) return { mode: "anonymous" as const };
+        const snapshot = issuedMockQuestions(manifest);
+        return { mode: anonymous ? "anonymous" as const : "owned" as const,
+          sessionId: manifest.sessionId, examType: manifest.examType, courseKey: manifest.courseKey,
+          municipalGrade: manifest.municipalGrade, region: manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
+          extended: !!manifest.extendedState, deadline: manifest.deadline, preview: manifest.preview,
+          questionNums: manifest.questionNums, questions: snapshot?.map(q => activeMockQuestion({ ...q, id: q.questionNum })) ?? null };
+      }),
+
     startMock: publicProcedure
       .input(z.object({
         courseKey: z.string().min(1).max(64), accessToken: z.string().optional(),
@@ -715,6 +751,7 @@ export const appRouter = router({
         examType: z.string().min(1).max(64),
         bankKey: z.string().min(1).max(64),
         accessToken: z.string().optional(),
+        legacyAnonymous: z.literal(true).optional(),
         timeTakenSeconds: z.number().int().nonnegative().optional(),
         stream: z.enum(["water", "wastewater"]).optional(),
         calcOnly: z.boolean().optional(),
@@ -728,10 +765,26 @@ export const appRouter = router({
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
 
         const qcCourse = resolveCourseKey(input.bankKey)?.examFamily === "qc-state";
-        const mockContext = await mockLearnerContext(ctx, input.bankKey, input.accessToken, input.sessionToken);
+        // Fail with FORBIDDEN even when an expired token can no longer resolve
+        // its receipt owner. Do not promote a token to OTP before checking scope.
+        if (usesOwnerMockRecovery(input.bankKey) && !ctx.user && !ctx.studentEmail && input.accessToken
+          && !await resolveAccessForRequest(ctx, input.bankKey, { accessToken: input.accessToken })) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to submit this mock exam." });
+        }
+        const mockContext = input.legacyAnonymous && usesOwnerMockRecovery(input.bankKey)
+          ? { ...ctx, user: null, studentEmail: null }
+          : await mockLearnerContext(ctx, input.bankKey, input.accessToken, input.sessionToken);
         const identity = await resolveLearningIdentity(mockContext);
         const manifest = verifyMockSession(input.sessionToken, mockOwner(identity));
         const scoring = validateMockSubmission(manifest, input);
+        // The original request, not the token-derived identity, must authorize
+        // the signed course before any new result/attempt write or paid review.
+        // Committed retries remain idempotent after the exam deadline, but need
+        // current course access too; revoked access never releases review keys.
+        if (usesOwnerMockRecovery(manifest.courseKey) && !manifest.preview
+          && !await resolveAccessForRequest(ctx, manifest.courseKey, { accessToken: input.accessToken })) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to submit this mock exam." });
+        }
         const storageBankKey = qcCourse ? manifest.bankKey : manifest.courseKey;
         const hasVerifiedIdentity = Boolean(identity.userId || identity.studentEmail) && !manifest.preview;
         // Read a previously committed result before deadline/content checks, so

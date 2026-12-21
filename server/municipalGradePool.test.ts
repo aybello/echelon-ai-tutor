@@ -11,6 +11,7 @@ function bank(course: string) {
   const source: {
     questionNum: number; module: string; question: string; options: string[];
     correctIndex: number; correctAnswer: string; isCalc: "yes" | "no"; steps?: string;
+    explanation?: string | null; tip?: string | null;
   }[] = JSON.parse(readFileSync(`content/us-banks/${course}/questions/bank-250.json`, "utf8"));
   return source.map(row => ({
     ...row, id: row.questionNum, isCalc: row.isCalc === "yes",
@@ -87,5 +88,42 @@ describe("grade-specific municipal wastewater pools", () => {
       const changed = pool.map(row => row.id === 222 ? { ...row, ...edit } : row);
       expect(() => selectMunicipalGradeQuestions(florida, "D", changed)).toThrow(unavailable);
     }
+  });
+
+  describe.each([
+    { course: florida, grade: "D", source: fl, id: 222, reserves: [226, 227], candidates: 65 },
+    { course: indiana, grade: "I-SP", source: ind, id: 217, reserves: [222], candidates: 63 },
+  ])("reviewed solutions for $grade", ({ course, grade, source, id, reserves, candidates }) => {
+    it("admits the unchanged reviewed row even with no spare topic capacity", () => {
+      const pool = source.filter(row => !reserves.includes(row.id));
+      const selected = selectMunicipalGradeQuestions(course, grade, pool, () => 0.5);
+      expect(selected).toHaveLength(50);
+      expect(selected.find(row => row.id === id)).toBe(source.find(row => row.id === id));
+    });
+
+    it("normalizes absent solution fields and worked-step object key order", () => {
+      const pool = source.map(row => ({
+        ...row,
+        explanation: row.explanation ?? null,
+        steps: row.steps == null ? null
+          : (row.steps as { l: string; c: string }[]).map(({ l, c }) => ({ c, l })),
+        tip: row.tip ?? null,
+      }));
+      draws(course, grade, pool, candidates);
+    });
+
+    it.each([
+      { field: "explanation", edit: { explanation: "Unreviewed replacement explanation" } },
+      { field: "valid worked steps", edit: { steps: [{ l: "Final answer", c: "Unreviewed incorrect solution" }] } },
+      { field: "tip", edit: { tip: "Unreviewed replacement tip" } },
+    ])("excludes changed $field and fails closed without spare coverage", ({ edit }) => {
+      const changed = source.map(row => row.id === id ? { ...row, ...edit } : row);
+      for (const run of draws(course, grade, changed, candidates - 1)) {
+        expect(run.some(row => row.id === id)).toBe(false);
+      }
+      expect(() => selectMunicipalGradeQuestions(
+        course, grade, changed.filter(row => !reserves.includes(row.id)),
+      )).toThrow(unavailable);
+    });
   });
 });
