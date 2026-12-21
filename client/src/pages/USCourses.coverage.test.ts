@@ -52,6 +52,27 @@ function renderDetails(stateSlug: string, query: string) {
 }
 
 describe("U.S. catalogue source-backed coverage notes", () => {
+  it("shows the new Missouri mock instructions only on the eleven scheduled grade cards", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T05:59:59.999Z"));
+      expect(renderCourses("state=MO")).not.toContain("Practice all 110 questions");
+      vi.setSystemTime(new Date("2027-01-01T06:00:00.000Z"));
+      const html = renderCourses("state=MO");
+      expect(html.match(/Practice all 110 questions/g)).toHaveLength(11);
+      for (const grade of ["Drinking Water D", "Wastewater A", "Distribution System 1"]) {
+        expect(html).toContain("Missouri · " + grade);
+        expect(html).toContain("Practice all 110 questions for " + grade);
+      }
+      expect(html).toContain('href="/wpi-class2-water-dist-mock?country=US&amp;state=MO"');
+      expect(html).not.toContain('href="/us-class1-water-dist-mock?');
+      expect(renderCourses("state=MO&stream=wastewater-collection")).not.toContain("Practice all 110 questions");
+      expect(renderDetails("missouri", "")).toContain("Distribution Systems 1, 2 and 3 use WPI Classes II, III and IV");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("keeps price-section copy accurate for free cards and empty results", () => {
     for (const query of ["state=invalid&stream=wastewater-collection", "state=invalid"]) {
       const html = renderCourses(query);

@@ -1,18 +1,19 @@
 import { wastewaterMockFormat } from "./usWastewaterMock";
-import { matchedUSCourses, US_STATE_CONFIGS } from "./usExamRouting";
+import { matchedUSCourses, US_STATE_CONFIGS, usLocalExamLabel } from "./usExamRouting";
+import { getCourseByKey } from "./courseRegistry";
 import { readUSStudyContext } from "./usStudyContext";
 
 const hour = 3600;
 const standardWaterI = new Set(["us-class1-water", "us-class1-water-dist"]);
 const southCarolinaA = new Set(["wpi-class4-water", "wpi-class4-water-dist", "wpi-class4-wastewater"]);
 
-type RegionalMockState = "OR" | "NV" | "SD" | "SC" | "AZ";
+type RegionalMockState = "OR" | "NV" | "SD" | "SC" | "AZ" | "MO";
 type USMockFormat = {
   count: number;
   scoredCount: number;
   duration: number;
   passThreshold: number;
-  pretestState?: "OR" | "NV" | "UT" | "SD" | "AZ";
+  pretestState?: "OR" | "NV" | "UT" | "SD" | "AZ" | "MO";
   timerState?: "SC";
 };
 
@@ -23,11 +24,17 @@ export function mockStudyState(search: string) {
   return readUSStudyContext(search).state?.code;
 }
 
+/** Use the same dated grade on the practice page and the timed mock. */
+export function missouriMockGrade(courseKey: string, search: string, now?: Date) {
+  if (mockStudyState(search) !== "MO") return;
+  return usLocalExamLabel(US_STATE_CONFIGS.MO, getCourseByKey(courseKey), now);
+}
+
 /** Only shared courses need state context to select their form and save a draft. */
-export function regionalMockState(courseKey: string, state?: string): RegionalMockState | undefined {
-  // Arizona uses the US Class I drinking-water banks and shared WPI banks
-  // for the other grades. Match the exact catalogue course, not just a level.
-  if (state === "AZ" && matchedUSCourses(US_STATE_CONFIGS.AZ).some(course =>
+export function regionalMockState(courseKey: string, state?: string, now?: Date): RegionalMockState | undefined {
+  // Missouri's dated crosswalk excludes collection, distribution I and the
+  // independent practice passes. The catalogue also resolves the US Class I bank.
+  if ((state === "AZ" || state === "MO") && matchedUSCourses(US_STATE_CONFIGS[state], undefined, now).some(course =>
     course.courseKey === courseKey && (course.examFamily === "us-wpi" || course.examFamily === "western"))) return state;
   if (state === "SD" && standardWaterI.has(courseKey)) return state;
   if (state === "SC" && southCarolinaA.has(courseKey)) return state;
@@ -40,7 +47,7 @@ function scoredOnly(count: number, hours = 3, passThreshold = 0.7): USMockFormat
 }
 
 /** Overrides for full mocks only. Practice sets, preview limits and access stay course-owned. */
-export function usMockFormat(courseKey: string, state?: string): USMockFormat | undefined {
+export function usMockFormat(courseKey: string, state?: string, now?: Date): USMockFormat | undefined {
   switch (courseKey) {
     case "wi-water-treatment": return scoredOnly(80, 3, 0.75);
     case "wi-water-distribution": return scoredOnly(40, 3, 0.75);
@@ -50,10 +57,10 @@ export function usMockFormat(courseKey: string, state?: string): USMockFormat | 
     case "tx-water-a":
     case "tx-wastewater-a": return scoredOnly(100, 6);
   }
-  const region = regionalMockState(courseKey, state);
-  // Treatment IV already uses 100 scored plus ten hidden items everywhere.
-  // Its existing signed attempts carry no regional scoring marker.
-  if (region === "SD" || (region === "AZ" && courseKey !== "wpi-class4-wastewater"))
+  const region = regionalMockState(courseKey, state, now);
+  // Existing Arizona treatment IV attempts have no regional marker.
+  // All new Missouri forms carry their region, including treatment IV.
+  if (region === "MO" || region === "SD" || (region === "AZ" && courseKey !== "wpi-class4-wastewater"))
     return { ...scoredOnly(100), count: 110, pretestState: region };
   const wastewater = wastewaterMockFormat(courseKey, state);
   if (region === "SC")

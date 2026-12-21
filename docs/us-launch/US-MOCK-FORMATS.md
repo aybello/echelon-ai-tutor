@@ -1,5 +1,7 @@
 # US full mock release checks
 
+[Missouri’s 11 standardized mocks](MISSOURI-MOCKS.md) start on January 1, 2027 at midnight Central. The existing independent Missouri courses keep their own practice formats.
+
 The first 13 changes in the exam backlog cover **eight dedicated courses and five regional selections**. The [Arizona review](#arizona-full-length-practice) adds 15 changes and checks one existing 110-question mock. The [course registry](../../shared/courseRegistry.ts) defines the paths. Use the [format rules](../../shared/usMockFormat.ts) and [signed sessions](../../server/mockExamSession.ts) to check new full attempts. Counts and targets below describe Echelon practice. The issuer notes identify the confirmed exam rules.
 
 ## Dedicated courses

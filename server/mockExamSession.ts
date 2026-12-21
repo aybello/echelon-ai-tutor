@@ -18,7 +18,7 @@ const manifestSchema = z.object({
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]), sessionId: z.string().uuid(), owner: z.string(),
   courseKey: z.string(), bankKey: z.string(), examType: z.string(),
   questionNums: z.array(z.number().int().positive()).min(1).max(110),
-  pretestState: z.enum(["OR", "NV", "UT", "SD", "AZ"]).optional(),
+  pretestState: z.enum(["OR", "NV", "UT", "SD", "AZ", "MO"]).optional(),
   timerState: z.literal("SC").optional(),
   scoring: z.string().optional(),
   issuedSnapshot: z.string().min(1).max(50_000).optional(),
@@ -81,14 +81,14 @@ export function mockPassThreshold(courseKey: string): number {
   return usMockFormat(courseKey)?.passThreshold ?? mockRuntimeSettingsForCourseKey(courseKey).passThreshold;
 }
 
-export function mockSpecification(courseKey: string, studyState?: string) {
+export function mockSpecification(courseKey: string, studyState?: string, now?: Date) {
   const course = resolveCourseKey(courseKey);
   if (!course?.isActive) throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown mock exam course." });
   return {
     courseKey: course.courseKey, bankKey: course.questionBankKey,
     examType: course.courseKey === "class1-water" ? "class1" : course.courseKey,
     ...mockRuntimeSettingsForCourseKey(course.courseKey),
-    ...usMockFormat(course.courseKey, studyState),
+    ...usMockFormat(course.courseKey, studyState, now),
   };
 }
 
@@ -166,7 +166,7 @@ export function mockOwner(identity: Pick<LearningIdentity, "userId" | "studentEm
 export function issueMockSession(input: Omit<MockManifest, "version" | "sessionId" | "startedAt" | "deadline" | "issuedSnapshot"> & { duration: number; unscoredQuestionNums?: number[]; issuedQuestions?: IssuedMockQuestion[] }, now = Date.now()) {
   const { duration, unscoredQuestionNums = [], issuedQuestions, ...rest } = input;
   const manifest = manifestSchema.parse({ ...rest, version: issuedQuestions ? 3 : 2, sessionId: randomUUID(), startedAt: now, deadline: now + duration * 1000 });
-  const spec = mockSpecification(manifest.courseKey, manifest.pretestState ?? manifest.timerState);
+  const spec = mockSpecification(manifest.courseKey, manifest.pretestState ?? manifest.timerState, new Date(now));
   const required = manifest.preview ? 30 : spec.count;
   if (manifest.pretestState !== spec.pretestState || manifest.timerState !== spec.timerState
     || manifest.questionNums.length !== required || new Set(manifest.questionNums).size !== required
@@ -211,7 +211,7 @@ export function scoredMockQuestionNums(manifest: MockManifest): number[] {
   if (manifest.version === 1) return manifest.questionNums; // Already issued exams retain their scoring.
   // The signed form, never a submission parameter or the current URL, determines
   // the scoring plan. Existing 100-question drafts and receipts have no state.
-  const format = usMockFormat(manifest.courseKey, manifest.pretestState ?? manifest.timerState);
+  const format = usMockFormat(manifest.courseKey, manifest.pretestState ?? manifest.timerState, new Date(manifest.startedAt));
   if (format && (format.pretestState === "UT" || format.count < 100)
     && !manifest.pretestState && !manifest.timerState && !manifest.scoring && manifest.questionNums.length === 100)
     return manifest.questionNums;

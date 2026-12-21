@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { getAllCourses, getCourseByKey } from "./courseRegistry";
 import { classifyAppRoute } from "./appRoutes";
 import { US_STATE_NAMES } from "./usStateNames";
@@ -176,7 +176,7 @@ describe("Combined public water supply practice", () => {
 
 describe("Missouri's announced January 1, 2027 WPI switch", () => {
   const missouri = getStateBySlug("missouri")!;
-  const before = new Date("2026-12-31T23:59:00-06:00");
+  const before = new Date("2026-12-31T23:59:59.999-06:00");
   const after = new Date("2027-01-01T00:00:00-06:00");
   const levels = (stream: string, now: Date) => matchedUSCourses(missouri, stream, now).map(course => `${course.track}:${course.classLevel}`).sort();
 
@@ -189,12 +189,39 @@ describe("Missouri's announced January 1, 2027 WPI switch", () => {
   });
 
   it("links only the crosswalked WPI classes from midnight Central time", () => {
-    expect(levels("water-treatment", after)).toEqual(["water-treatment:1"]);
-    expect(levels("water-distribution", after)).toEqual(["water-distribution:2"]);
+    expect(levels("water-treatment", after)).toEqual(["water-treatment:1", "water-treatment:2", "water-treatment:3", "water-treatment:4"]);
+    expect(levels("water-distribution", after)).toEqual(["water-distribution:2", "water-distribution:3", "water-distribution:4"]);
     expect(levels("wastewater-treatment", after)).toEqual(["wastewater-treatment:1", "wastewater-treatment:2", "wastewater-treatment:3", "wastewater-treatment:4"]);
     expect(matchedUSCourses(missouri, "wastewater-collection", after)).toHaveLength(0);
     const raw = missouri.programs.find(item => item.stream === "water-treatment")!;
     expect(getUSProgramCoverage(raw, after)).toMatchObject({ kind: "wpi-direct", hasSharedCourse: true });
+  });
+
+  it("enables exactly eleven Missouri practice and mock links while keeping the four independent courses", () => {
+    const matched = matchedUSCourses(missouri, undefined, after);
+    const independent = ["mo-water-treatment", "mo-water-distribution", "mo-wastewater-treatment", "mo-wastewater-collection"].sort();
+    expect(matched).toHaveLength(11);
+    expect(usCatalogueCourses(missouri, undefined, before).map(c => c.courseKey).sort()).toEqual(independent);
+    expect(usCatalogueCourses(missouri, undefined, after).map(c => c.courseKey).sort())
+      .toEqual([...independent, ...matched.map(c => c.courseKey)].sort());
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(before);
+      for (const course of matched) {
+        expect(usCourseHref(course, "practice", "MO")).toBeNull();
+        expect(usCourseHref(course, "mock", "MO")).toBeNull();
+      }
+      vi.setSystemTime(after);
+      for (const course of matched) {
+        expect(usCourseHref(course, "practice", "MO")).toBe(course.quizPath + "?country=US&state=MO");
+        expect(usCourseHref(course, "mock", "MO")).toBe(course.mockExamPath + "?country=US&state=MO");
+      }
+      for (const key of ["us-class1-water-dist", "wpi-class1-water", "wpi-class1-water-coll"]) {
+        expect(usCourseHref(getCourseByKey(key)!, "mock", "MO")).toBeNull();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("ignores a scheduled change with an unreadable date", () => {

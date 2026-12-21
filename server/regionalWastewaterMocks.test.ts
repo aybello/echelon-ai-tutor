@@ -39,6 +39,7 @@ beforeEach(() => {
   vi.mocked(resolveAccessForRequest).mockResolvedValue(true);
 });
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   ENV.cookieSecret = oldSecret;
 });
@@ -50,7 +51,16 @@ const treatment = ["Equipment Evaluation, Maintenance & Operation", "Treatment P
 const collection = ["Equipment Operation, Evaluation & Maintenance", "Collection System O&M & Restoration",
   "Lift Station Operation & Maintenance", "Collection System Monitoring, Evaluation & Adjustment",
   "Security, Safety & Administrative Procedures"];
-type State = "OR" | "NV" | "UT" | "AZ";
+type State = "OR" | "NV" | "UT" | "AZ" | "MO";
+const switchTime = Date.parse("2027-01-01T00:00:00-06:00");
+function atMissouriTime(offset = 0) {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(switchTime + offset);
+}
+const treatmentWater = ["Treatment Process", "Laboratory Analysis", "Equipment O&M", "Source Water", "Safety & Admin"];
+const distributionWater = ["Distribution System Components", "Equipment Installation, O&M & Repair",
+  "Water Quality Monitoring & Lab", "Security, Safety, Admin & Public Interactions"];
+const missouriWaterModules = (key: string) => key.endsWith("-dist") ? distributionWater : treatmentWater;
 const waterWeights = [37, 29, 21, 13];
 const editions: [State, string, number[]][] = [
   ["OR", "wpi-class1-wastewater", [39,38,10,13]],
@@ -84,13 +94,25 @@ const editions: [State, string, number[]][] = [
   ["AZ", "wpi-class2-water-coll", [25,25,18,16,16]],
   ["AZ", "wpi-class3-water-coll", [23,24,18,18,17]],
   ["AZ", "wpi-class4-water-coll", [23,23,16,20,18]],
+  // Missouri DNR links the 2025 outlines. Distribution System 1 starts at II.
+  ["MO", "us-class1-water", [31,16,26,15,12]],
+  ["MO", "wpi-class2-water", [32,16,24,15,13]],
+  ["MO", "wpi-class3-water", [33,16,23,15,13]],
+  ["MO", "wpi-class4-water", [35,17,20,14,14]],
+  ["MO", "wpi-class2-water-dist", [32,28,20,20]],
+  ["MO", "wpi-class3-water-dist", [23,25,25,27]],
+  ["MO", "wpi-class4-water-dist", [23,21,30,26]],
+  ["MO", "wpi-class1-wastewater", [39,38,10,13]],
+  ["MO", "wpi-class2-wastewater", [37,40,10,13]],
+  ["MO", "wpi-class3-wastewater", [30,40,15,15]],
+  ["MO", "wpi-class4-wastewater", [28,42,15,15]],
 ];
 const drinkingWater = (courseKey: string) => /-water(-dist)?$/.test(courseKey);
 
-function fixture(courseKey: string, targets?: number[], blueprintVersion = 1) {
+function fixture(courseKey: string, targets?: number[], blueprintVersion = 1, labels?: string[]) {
   // Collection has a different canonical course and question-bank key.
   const bankKey = courseKey.replace("-water-coll", "-wastewater-coll");
-  const modules = mockBlueprintForBank(bankKey, blueprintVersion)?.map(area => area.module)
+  const modules = mockBlueprintForBank(bankKey, blueprintVersion)?.map(area => area.module) ?? labels
     ?? (courseKey.startsWith("ut-") ? ["Local operations", "Field checks"]
       : drinkingWater(courseKey) ? ["Water operations", "Equipment", "Water quality", "Safety"]
       : courseKey.endsWith("-water-coll") ? collection : treatment);
@@ -151,8 +173,10 @@ describe("regional water and wastewater mock issuance and submission", () => {
   it.each(cases)("scores $state $courseKey at $score/100 with 10 hidden pretests", async ({ state, courseKey, quotas, score }) => {
     const water = drinkingWater(courseKey);
     const targets = state === "UT" || (water && courseKey.startsWith("wpi-")) ? quotas : undefined;
-    const version = state === "AZ" ? 2025 : 1;
-    const { bankKey, rows, modules, results, attempts, exam } = fixture(courseKey, targets, version);
+    const version = state === "AZ" || state === "MO" ? 2025 : 1;
+    if (state === "MO") atMissouriTime();
+    const labels = state === "MO" && water ? missouriWaterModules(courseKey) : undefined;
+    const { bankKey, rows, modules, results, attempts, exam } = fixture(courseKey, labels ? undefined : targets, version, labels);
     const studyState = state === "UT" ? undefined : state;
     const spec = mockSpecification(courseKey, studyState);
     expect(spec).toMatchObject({ courseKey, bankKey, count: 110, scoredCount: 100, duration: 10800, passThreshold: 0.7 });
@@ -172,13 +196,13 @@ describe("regional water and wastewater mock issuance and submission", () => {
     const owner = mockOwner({ userId: null, studentEmail });
     const manifest = verifyMockSession(active.token, owner);
     expect(manifest).toMatchObject({ sessionId: active.sessionId, courseKey, bankKey, questionNums: ids });
-    expect(manifest.pretestState).toBe(courseKey === "wpi-class4-wastewater" ? undefined : state);
+    expect(manifest.pretestState).toBe(courseKey === "wpi-class4-wastewater" && state !== "MO" ? undefined : state);
     expect(active.deadline - manifest.startedAt).toBe(10800 * 1000);
     // Only the server can read this set. Make every pretest answer correct
     // at 69 and leave all ten blank at 70 to detect either grading error.
     const scored = new Set(scoredMockQuestionNums(manifest));
     expect(scored.size).toBe(100);
-    if (state === "AZ" && (courseKey.startsWith("us-class1-")
+    if ((state === "AZ" || state === "MO") && (courseKey.startsWith("us-class1-")
       || courseKey === "wpi-class4-wastewater" || courseKey === "wpi-class4-water-coll")) {
       checkScoredBlueprint(bankKey, version, rows.filter(q => scored.has(q.questionNum)));
     }
@@ -220,6 +244,62 @@ describe("regional water and wastewater mock issuance and submission", () => {
     expect(trackEvent).toHaveBeenCalledWith("mock_exam_completed", expect.objectContaining({
       extra: { passed: score === 70, totalQuestions: 100 },
     }));
+  });
+
+  it("keeps the old form valid across midnight and rejects early Missouri requests even with an advanced client clock", async () => {
+    atMissouriTime(-1);
+    const courseKey = "wpi-class2-water";
+    const { exam } = fixture(courseKey, undefined, 1, treatmentWater);
+    await expect(exam.startMock({ courseKey, studyState: "MO" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    expect(getDb).not.toHaveBeenCalled();
+    const existing = await exam.startMock({ courseKey });
+    vi.setSystemTime(switchTime);
+    const active = await exam.startMock({ courseKey, studyState: "MO" });
+    const owner = mockOwner({ userId: null, studentEmail });
+    const old = verifyMockSession(existing.token, owner);
+    expect(old.questionNums).toHaveLength(100);
+    expect(scoredMockQuestionNums(old)).toEqual(old.questionNums);
+    expect(active.questions).toHaveLength(110);
+    const issued = verifyMockSession(active.token, owner);
+    expect(issued.pretestState).toBe("MO");
+    expect(scoredMockQuestionNums(issued)).toHaveLength(100);
+    expect(() => scoredMockQuestionNums({ ...issued, startedAt: switchTime - 1 })).toThrow("Invalid scoring plan");
+  });
+
+  it.each(["us-class1-water-dist", "wpi-class1-water", "wpi-class4-water-coll", "mo-water-treatment", "mo-wastewater-collection"])(
+    "rejects an explicit Missouri grade request on %s", async courseKey => {
+      atMissouriTime();
+      const { exam } = fixture(courseKey);
+      await expect(exam.startMock({ courseKey, studyState: "MO" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      expect(getDb).not.toHaveBeenCalled();
+    });
+
+  it("requires the Missouri pass and keeps every sample item within a mapped subject on retry", async () => {
+    atMissouriTime();
+    const courseKey = "wpi-class4-water-dist";
+    const { exam, rows } = fixture(courseKey, [25, 25, 25, 25], 1, distributionWater);
+    const request = { courseKey, studyState: "MO" as const };
+    vi.mocked(resolveAccessForRequest).mockResolvedValueOnce(false);
+    await expect(exam.startMock(request)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(getDb).not.toHaveBeenCalled();
+    const issue = vi.spyOn(session, "issueMockSession").mockImplementationOnce(() => {
+      throw new session.MockReviewTooLargeError();
+    });
+    const counts = [23, 21, 30, 26];
+    for (const [i, row] of rows.entries()) {
+      const area = Math.floor(i / 60);
+      if (i % 60 >= counts[area] + (area === 2 ? 10 : 0)) row.module = "General";
+      else if (area === 2) row.module = "Water Quality Monitoring & Laboratory Analysis";
+    }
+    const active = await exam.startMock(request);
+    expect(issue).toHaveBeenCalledTimes(2);
+    expect(active.questions).toHaveLength(110);
+    expect(active.questions.every(item => distributionWater.includes(item.module))).toBe(true);
+    const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+    const scored = new Set(scoredMockQuestionNums(manifest));
+    expect(distributionWater.map(area => active.questions.filter(q => scored.has(q.id) && q.module === area).length)).toEqual(counts);
+    rows[0].module = "General";
+    await expect(exam.startMock(request)).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   });
 
   it.each(["wpi-class1-water", "wpi-class1-water-dist"])("does not extend the Arizona format to the Canadian %s bank", async courseKey => {

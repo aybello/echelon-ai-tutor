@@ -2933,18 +2933,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "MO",
     "dedicatedCourseNeeds": [
-      "For pre-January-2027 drinking-water treatment, retain Missouri grade-specific D/C/B/A outline alignment using MoDNR's existing exam descriptions; do not substitute the future standardized crosswalk.",
-      "For pre-January-2027 distribution, retain separate Missouri Distribution System 1/2/3 outline alignment; the local numbering is not WPI Class 1/2/3 equivalence.",
-      "For pre-January-2027 wastewater treatment, retain Missouri D/C/B/A outline alignment using the separately listed wastewater exam descriptions; verify legacy exam construction before choosing a shared course.",
-      "For voluntary MWEA collection certification, use its own Wastewater Collections: A Need-to-Know outline, including collection basics, mathematics, pumping/piping, hazards and spill reporting. Confirm the current A-D level-specific blueprint and exam construction before shared routing."
+      "For exams before January 1, 2027, use the Missouri DNR exam description for your grade. The new WPI outlines apply only from that date.",
+      "Check the separate MWEA study guide if you are preparing for voluntary wastewater collection certification."
     ],
     "limits": [
-      "Research uses live official authority/program documents accessed October 4, 2026 for the October 3, 2026 cutoff; an archived cutoff-date snapshot was not obtained.",
-      "The January 1, 2027 WPI standardized rollout and crosswalk are explicit, but future adoption is not evidence of standardized exams at the requested cutoff. All current verifiedSharedLevels therefore remain empty.",
-      "PSI delivery and MoDNR's WPI contract do not establish the construction of the existing exams; legacy customized-WPI versus state-specific status remains unverified.",
-      "The current MWEA resources page's DOCX exam application was not readable through extraction and direct downloads returned HTTP 403. A separate MWEA application PDF establishes voluntary A-D grades, but its agreement with the latest revision remains unverified.",
-      "No Missouri-regulation-specific exam content was verified, so no regulations module is asserted as an established exam requirement.",
-      "October 11, 2026 update: Missouri treatment is intentionally held until the announced January 1, 2027 WPI transition. Missouri distribution System 1 maps to WPI Class II, not the existing Class I course."
+      "Confirm your eligibility and assigned exam with Missouri DNR. The standardized exams exclude concentrated animal feeding operation (CAFO) credentials.",
+      "Confirm the current collection grade and exam format with MWEA. Its voluntary grades A through D have no verified WPI class match."
     ],
     "name": "Missouri",
     "streams": [
@@ -2952,13 +2946,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
         "authorityUrl": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator",
         "examSystem": "mixed",
-        "localLevels": "Drinking Water D is the local entry treatment credential. It maps to WPI Water Treatment Class I only after Missouri's January 1, 2027 transition.",
-        "note": "Missouri DNR has announced WPI standardized computer-based exams starting January 1, 2027. Its official crosswalk maps Drinking Water D to WPI Water Treatment Class I. The current state exam remains in force until that transition, so shared routing is intentionally inactive today.",
+        "localLevels": "Drinking Water D, C, B and A",
+        "note": "Use the Missouri DNR outline for your drinking water grade until the WPI exams begin on January 1, 2027.",
         "sources": [
           {
             "url": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator/exams",
-            "title": "Missouri DNR - Operator exams",
-            "evidence": "Announces the January 1, 2027 WPI standardized exam transition and current exam availability."
+            "title": "Missouri DNR operator exams and 2027 WPI classes",
+            "evidence": "The January 1, 2027 table pairs Drinking Water D, C, B and A with WPI Water Treatment Classes I, II, III and IV. Each exam has 100 scored questions and 10 unscored sample questions."
           },
           {
             "url": "https://dnr.mo.gov/document-search/drinking-water-treatment-operator-certification-pub2185/pub2185",
@@ -2968,19 +2962,35 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "water-treatment",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's official crosswalk maps Drinking Water D to WPI Water Treatment Class I, so the Class I course is linked. Other Missouri drinking water grades are not yet mapped here.", "localLabelsByWpiClass": {"1": "Drinking Water D"}}
+        "scheduledChange": {
+          "effectiveFrom": "2027-01-01T06:00:00Z",
+          "examSystem": "wpi-standardized",
+          "verifiedSharedLevels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "note": "From January 1, 2027, Drinking Water D, C, B and A correspond to WPI Water Treatment Classes I, II, III and IV, respectively. The exam includes 100 scored questions and 10 unscored sample questions.",
+          "localLabelsByWpiClass": {
+            "1": "Drinking Water D",
+            "2": "Drinking Water C",
+            "3": "Drinking Water B",
+            "4": "Drinking Water A"
+          }
+        }
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
         "authorityUrl": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator",
         "examSystem": "mixed",
-        "localLevels": "Distribution System 1 is the local entry distribution credential. Missouri maps it to WPI Water Distribution Class II, not Class I.",
-        "note": "Missouri DNR has announced WPI standardized computer-based exams starting January 1, 2027. The local Distribution System 1 credential maps to WPI Class II, so the existing Class I distribution course is not a Missouri match.",
+        "localLevels": "Distribution System 1, 2 and 3",
+        "note": "Use the Missouri DNR outline for your distribution exam until January 1, 2027. The new WPI exams start at Class II for Distribution System 1.",
         "sources": [
           {
             "url": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator/exams",
-            "title": "Missouri DNR - Operator exams",
-            "evidence": "Announces the January 1, 2027 WPI standardized exam transition."
+            "title": "Missouri DNR operator exams and 2027 WPI classes",
+            "evidence": "The January 1, 2027 table pairs Distribution System 1, 2 and 3 with WPI Water Distribution Classes II, III and IV. Each exam has 100 scored questions and 10 unscored sample questions."
           },
           {
             "url": "https://dnr.mo.gov/print/document-search/pub2184",
@@ -2990,24 +3000,54 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         ],
         "stream": "water-distribution",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [2], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR maps Distribution System 1 to WPI Water Distribution Class II (not Class I), so the Class II course is linked. Other Missouri distribution levels are not yet mapped here.", "localLabelsByWpiClass": {"2": "Distribution System 1"}}
+        "scheduledChange": {
+          "effectiveFrom": "2027-01-01T06:00:00Z",
+          "examSystem": "wpi-standardized",
+          "verifiedSharedLevels": [
+            2,
+            3,
+            4
+          ],
+          "note": "From January 1, 2027, choose WPI Water Distribution Class II for System 1, Class III for System 2 and Class IV for System 3. The exam includes 100 scored questions and 10 unscored sample questions.",
+          "localLabelsByWpiClass": {
+            "2": "Distribution System 1",
+            "3": "Distribution System 2",
+            "4": "Distribution System 3"
+          }
+        }
       },
       {
         "authorityName": "Missouri Department of Natural Resources (MoDNR), Operator Certification Unit",
         "authorityUrl": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator",
         "examSystem": "unverified",
-        "localLevels": "Wastewater D; Wastewater C; Wastewater B; Wastewater A",
-        "note": "Wastewater is independently documented, not inferred from drinking water. Existing exams remain until the January 1, 2027 standardized transition; their customized-WPI versus state-developed construction is unverified. The future D→1, C→2, B→3, A→4 crosswalk is not current shared-level evidence.",
+        "localLevels": "Wastewater D, C, B and A",
+        "note": "Use the Missouri DNR outline for your wastewater grade until the WPI exams begin on January 1, 2027. CAFO and voluntary collection exams are separate.",
         "sources": [
           {
-            "evidence": "Separately lists Wastewater A, B, C and D exam descriptions. Its January 2027 standardized-exam table maps those grades to Wastewater Treatment Classes 4, 3, 2 and 1.",
-            "title": "Operator Certification Exams  -  MoDNR",
+            "evidence": "The January 1, 2027 table pairs Wastewater D, C, B and A with WPI Wastewater Treatment Classes I, II, III and IV. Each exam has 100 scored questions and 10 unscored sample questions. CAFO exams are excluded.",
+            "title": "Missouri DNR operator exams and 2027 WPI classes",
             "url": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator/exams"
           }
         ],
         "stream": "wastewater-treatment",
         "verifiedSharedLevels": [],
-        "scheduledChange": {"effectiveFrom": "2027-01-01T06:00:00Z", "examSystem": "wpi-standardized", "verifiedSharedLevels": [1, 2, 3, 4], "note": "From January 1, 2027 Missouri uses WPI standardized computer-based exams. MoDNR's table maps Wastewater D, C, B and A to WPI Wastewater Treatment Classes 1, 2, 3 and 4, so those courses are linked.", "localLabelsByWpiClass": {"1": "Wastewater D", "2": "Wastewater C", "3": "Wastewater B", "4": "Wastewater A"}}
+        "scheduledChange": {
+          "effectiveFrom": "2027-01-01T06:00:00Z",
+          "examSystem": "wpi-standardized",
+          "verifiedSharedLevels": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "note": "From January 1, 2027, Wastewater D, C, B and A correspond to WPI Wastewater Treatment Classes I, II, III and IV, respectively. CAFO and voluntary collection exams are separate. The exam includes 100 scored questions and 10 unscored sample questions.",
+          "localLabelsByWpiClass": {
+            "1": "Wastewater D",
+            "2": "Wastewater C",
+            "3": "Wastewater B",
+            "4": "Wastewater A"
+          }
+        }
       },
       {
         "authorityName": "Missouri Water Environment Association (MWEA), Collection Systems Committee  -  voluntary certification",
