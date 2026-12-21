@@ -9,7 +9,8 @@
   font-size: 14px;
 }
 .mes-grade-choice label { display: block; font-weight: 700; margin-bottom: 10px; }
-.mes-grade-choice select {
+.mes-grade-choice select,
+.mes-grade-switch select {
   width: 100%;
   min-width: 0;
   min-height: 46px;
@@ -20,7 +21,9 @@
   font-size: 15px;
   color: inherit;
 }
-.mes-grade-choice select:focus-visible { outline: 3px solid #00748b; outline-offset: 3px; }
+.mes-grade-switch select { max-width: 270px; }
+.mes-grade-choice select:focus-visible,
+.mes-grade-switch select:focus-visible { outline: 3px solid #00748b; outline-offset: 3px; }
 .mes-grade-choice p { margin: 12px 0 0; color: #455e73; font-size: 13px; line-height: 1.55; }
 .mes-grade-switch {
   display: flex;

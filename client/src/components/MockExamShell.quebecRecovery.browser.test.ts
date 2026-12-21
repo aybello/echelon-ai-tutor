@@ -57,7 +57,24 @@ async function start(page: Page) {
   await button.click();
   await page.getByText("Question privée restore-a", { exact: true }).waitFor();
 }
-describe("Quebec verified-owner paid mock draft recovery", { timeout: 15000 }, () => {
+describe("Verified-owner paid mock draft recovery", { timeout: 15000 }, () => {
+  it("keeps a restored Hawaii pass separate from both anonymous and other pass owners", async () => {
+    const { page, errors } = await mount("us-class1-water");
+    try {
+      await page.goto("https://mock-owner.echelon.test/us-class1-water-mock?country=US&state=HI");
+      await page.addScriptTag({ content: script });
+      await start(page);
+      await page.waitForFunction(() => !!sessionStorage.getItem("echelon.mock.v1:us-class1-water:HI:" + "a".repeat(64)));
+      expect(await page.evaluate(() => Object.keys(sessionStorage).some(key => key.endsWith(":guest")))).toBe(false);
+      await page.reload();
+      await page.addScriptTag({ content: script });
+      await page.getByText("Question privée restore-a", { exact: true }).waitFor();
+      await page.evaluate(() => localStorage.setItem("echelon_access_token", "restore-b"));
+      await expect.poll(() => page.getByText("Question privée restore-a", { exact: true }).count()).toBe(0);
+      expect(errors).toEqual([]);
+    } finally { await page.close(); }
+  });
+
   it.each(["qc-opa", "qc-ord"])("restores %s only for the same verified token owner across refresh", async course => {
     const { page, errors } = await mount(course);
     try {

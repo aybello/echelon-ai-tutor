@@ -1,0 +1,108 @@
+.miw { min-height: 100vh; }
+.miw main {
+  --mi-ink: #122b47;
+  --mi-blue: var(--lr-teal, #1757b8);
+  --mi-muted: #445e78;
+  --mi-line: var(--lr-line, #d9e3ef);
+  color: var(--mi-ink); line-height: 1.55; overflow-wrap: anywhere;
+}
+.miw main :is(h1, h2), .miw main :where(p) { margin: 0; }
+.miw main .mes-grade-choice p { margin: 12px 0 0; }
+.miw main :is(h1, h2) { color: var(--mi-ink); font-weight: 800; line-height: 1.4; }
+.miw main h1 { font-size: 24px; scroll-margin-top: 140px; }
+.miw main h2 { font-size: 16px; }
+.miw main :is(button, textarea, input, summary, a):focus-visible {
+  outline: 3px solid var(--mi-blue); outline-offset: 3px;
+}
+.miw main :is(.mes-intro-card, .mes-question-card, .mes-navigator) {
+  background: white; border: 1px solid var(--mi-line); border-radius: 14px;
+  box-shadow: 0 6px 18px rgb(16 37 63 / 6%);
+}
+.miw-intro { max-width: 630px; margin: 0 auto; padding: 48px 20px 80px; }
+.miw-intro .mes-intro-card { text-align: center; padding: 36px; }
+.miw-intro .mes-intro-card > p { margin: 16px 0; text-align: left; color: var(--mi-muted); }
+.miw-intro a { display: block; margin-top: 22px; color: var(--mi-blue); text-decoration: underline; text-underline-offset: 3px; }
+.miw-icon {
+  margin: 0 auto 16px; width: 64px; height: 64px; border-radius: 14px; display: grid;
+  place-items: center; background: linear-gradient(135deg, #087aa2, var(--mi-blue)); color: white;
+}
+.miw-badge {
+  display: inline-flex; border-radius: 99px; padding: 4px 12px; background: #e8f4fb; color: #075e86;
+  font-size: 12px; font-weight: 700; letter-spacing: .025em;
+}
+.miw-intro .miw-badge { margin-bottom: 12px; text-transform: uppercase; }
+.miw-summary, .miw-part {
+  display: grid; gap: 6px; text-align: left; color: var(--mi-muted);
+  font-size: 14px; border-radius: 10px; padding: 16px;
+}
+.miw-summary { background: var(--lr-teal-soft, #eaf2fc); }
+.miw-summary strong { font-size: 17px; color: #144987; }
+.miw-part { margin-top: 12px; border: 1px solid var(--mi-line); grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.miw-part strong { display: block; color: var(--mi-ink); margin-top: 4px; }
+.miw-actions { display: grid; gap: 10px; }
+.miw .miw-action, .miw .miw-number {
+  background: white; color: var(--mi-ink); border: 1px solid #b5c9dc; border-radius: 8px;
+  font-family: inherit; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center;
+  justify-content: center; gap: 6px; padding: 9px 15px; min-height: 44px; cursor: pointer; line-height: 1.25;
+}
+.miw .miw-action:is(.miw-primary,.mes-start-button), .miw .mes-active-header-right .miw-action {
+  color: white; background: var(--mi-blue); border-color: var(--mi-blue);
+}
+.miw .miw-action:hover:enabled { filter: brightness(.93); }
+.miw .miw-action:disabled { opacity: .55; cursor: default; }
+.miw .miw-action[aria-pressed=true], .miw main .miw-alert {
+  background: #fff5df; color: #844405; border-color: #c98b22;
+}
+.miw main .miw-limit { color: #844405; font-size: 14px; font-weight: 700; margin-top: 10px; }
+.miw main .miw-alert, .miw main .miw-review { padding: 12px; margin-bottom: 14px; border-radius: 8px; font-weight: 600; }
+.miw main .miw-review { background: #eaf2fc; color: #144987; }
+.miw-top { position: sticky; top: 0; z-index: 60; background: white; border-bottom: 1px solid var(--mi-line); }
+.miw .mes-active-header, .miw .mes-active-header-right, .miw-meta, .miw-nav {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+}
+.miw .mes-active-header { max-width: 1100px; margin: 0 auto; padding: 10px 20px; font-size: 14px; }
+.miw .mes-active-header-right { margin-left: auto; gap: 16px; }
+.miw [role=timer] { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 17px; }
+.miw [role=timer].miw-low { color: #aa2424; }
+.miw .mes-active-grid {
+  max-width: 1100px; padding: 24px 20px 80px; margin: 0 auto; display: grid;
+  grid-template-columns: minmax(0,1fr) 260px; gap: 20px; align-items: start;
+}
+.miw .mes-question-card { padding: 28px; }
+.miw .mes-question-card h1 { font-size: 18px; margin: 18px 0 23px; white-space: pre-wrap; }
+.miw-meta { justify-content: space-between; gap: 4px 8px; color: var(--mi-muted); font-size: 13px; }
+.miw-label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.miw textarea {
+  background: #fbfdff; resize: vertical; display: block; width: 100%; padding: 12px 14px; border: 1px solid #84a0bc;
+  border-radius: 9px; font: inherit; font-size: 16px; color: var(--mi-ink); margin-bottom: 9px; scroll-margin: 150px 0;
+}
+.miw .mes-navigator { padding: 12px 18px 16px; position: sticky; top: 88px; min-width: 0; }
+.miw .mes-navigator > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(39px,1fr)); gap: 7px; }
+.miw .mes-navigator .miw-number { padding: 3px; gap: 2px; }
+.miw .miw-number[data-done=true] { background: #e6f6f0; color: #0b6449; border-color: #73b399; }
+.miw .miw-number[data-blank=true] { background: #eef2f6; color: var(--mi-muted); }
+.miw .miw-number[data-flagged=true] svg { color: #98540a; fill: #ffe5a0; }
+.miw .miw-number[aria-current=step] { background: var(--mi-blue); color: white; border-color: var(--mi-blue); }
+.miw .miw-number[aria-current=step] svg { color: #ffe5a0; }
+.miw .mes-navigator small { display: block; margin-top: 10px; color: var(--mi-muted); }
+.miw-nav { margin-top: 24px; }
+.miw-nav .miw-primary { margin-left: auto; min-width: 106px; }
+.miw-response { padding: 16px; border-radius: 10px; margin-bottom: 14px; background: #f3f6fa; }
+.miw-response.miw-model { background: #edf8f4; }
+.miw main .miw-response p { margin-top: 8px; white-space: pre-wrap; }
+.miw-criteria { border: 0; padding: 0; min-width: 0; margin: 22px 0 0; }
+.miw-criteria legend { font-weight: 800; }
+.miw main .miw-criteria p { margin: 5px 0 12px; color: var(--mi-muted); font-size: 14px; }
+.miw-criteria label { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px 0; border-top: 1px solid var(--mi-line); }
+.miw-criteria input { flex-shrink: 0; width: 19px; height: 19px; margin: 3px 0 0 3px; accent-color: var(--mi-blue); }
+@media (max-width: 640px) {
+  .miw-intro { padding: 22px 12px 60px; }
+  .miw-intro .mes-intro-card { padding: 24px 18px; }
+  .miw-part { grid-template-columns: minmax(0,1fr); }
+  .miw .mes-active-header { padding: 8px 14px; gap: 6px 10px; justify-content: space-between; }
+  .miw .mes-active-header-right { width: 100%; justify-content: space-between; }
+  .miw .miw-action { padding: 8px 10px; }
+  .miw .mes-question-card h1 { font-size: 16px; }
+  .miw-nav { gap: 8px; }
+  .miw-nav .miw-action { flex: 1 1 auto; }
+}

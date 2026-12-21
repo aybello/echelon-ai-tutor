@@ -9,9 +9,13 @@ import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExam
 import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
 import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
-import { regionalWaterPool, compactWaterPool } from "./regionalWaterMock";
+import { regionalWaterPool, compactWaterPool, compactClassifiedPool } from "./regionalWaterMock";
 import { missouriWaterTargets } from "../shared/missouriWaterMock";
-import { municipalGrades } from "../shared/municipalMock";
+import { michiganPoints, michiganQuestionPoints, municipalGrades } from "../shared/municipalMock";
+import { michiganWrittenRouter } from "./routers/michiganWrittenRouter";
+import { pennsylvaniaSessionRouter } from "./routers/pennsylvaniaSessionRouter";
+import { selectStateGradeQuestions } from "./stateGradePool";
+import { supplementalReviewStatus } from "./stateGradeAvailability";
 import { selectMunicipalGradeQuestions } from "./municipalGradePool";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
@@ -55,6 +59,8 @@ import { stripeRouter } from "./routers/stripeRouter";
 import { flashcardRouter } from "./routers/flashcardRouter";
 import { learnerQuestionColumns, parseLearnerQuestions, quebecPreviewRows, quizRouter } from "./routers/quizRouter";
 import { practiceIdentity } from "./practiceQuestionReceipt";
+import { usesStateMockAccess } from "../shared/stateMockAccess";
+import type { TrpcContext } from "./_core/context";
 import { dashboardRouter } from "./routers/dashboardRouter";
 import { quick10Router } from "./routers/quick10Router";
 import { magicLinkRouter } from "./routers/magicLinkRouter";
@@ -115,7 +121,25 @@ export const studyPlanCaptureInput = z.object({
   stage: z.enum(["in_preview", "preview_complete"]).default("preview_complete"),
 });
 
+// An older pass-only mock can be signed as a guest. Never attach that result
+// to a paying learner, or let a pass replace an OAuth or OTP identity.
+async function mockLearnerContext(ctx: TrpcContext, key: string, token?: string, receipt?: string) {
+  if (resolveCourseKey(key)?.examFamily === "qc-state") return (await practiceIdentity(ctx, token)).context;
+  if (!usesStateMockAccess(key) || ctx.user || ctx.studentEmail || !token) return ctx;
+  if (receipt) {
+    try {
+      verifyMockSession(receipt, mockOwner({ userId: null, studentEmail: null }));
+      return ctx;
+    } catch {
+      // Submission and tutor review still require a valid signature for the owner below.
+    }
+  }
+  return (await practiceIdentity(ctx, token)).context;
+}
+
 export const appRouter = router({
+  michiganWritten: michiganWrittenRouter,
+  pennsylvaniaSession: pennsylvaniaSessionRouter,
   featureRequests: featureRequestsRouter,
   productPulse: productPulseRouter,
   recruitment: recruitmentRouter,
@@ -451,7 +475,7 @@ export const appRouter = router({
     startMock: publicProcedure
       .input(z.object({
         courseKey: z.string().min(1).max(64), accessToken: z.string().optional(),
-        studyState: z.enum(["AZ", "AK", "SD", "MO", ...REGIONAL_WASTEWATER_STATES]).optional(),
+        studyState: z.enum(["AZ", "AK", "SD", "HI", "MO", ...REGIONAL_WASTEWATER_STATES]).optional(),
         municipalGrade: z.enum(municipalGrades).optional(),
       }))
       .mutation(async ({ input, ctx }) => {
@@ -460,7 +484,7 @@ export const appRouter = router({
           throw new TRPCError({ code: "BAD_REQUEST", message: "This Missouri grade is unavailable. Refresh the course list and check the exam date." });
         }
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
-        const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+        const mockContext = await mockLearnerContext(ctx, spec.courseKey, input.accessToken);
         const identity = await resolveLearningIdentity(mockContext);
         let targets: Record<string, number> = {};
         let preview = false;
@@ -507,6 +531,9 @@ export const appRouter = router({
         const count = preview ? 30 : spec.scoredCount;
         if (!preview && count < 100 && statePracticeBank(spec.courseKey)) targets = shortenMockTargets(targets, count);
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
+        if (spec.pretestState === "HI" && !blueprint) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The Hawaii Grade 1 topic outline is unavailable. You can still use practice mode." });
+        }
         const missouriWater = spec.pretestState === "MO" ? missouriWaterTargets(spec.courseKey) : undefined;
         if (missouriWater) targets = missouriWater;
         const regionalWater = (spec.pretestState === "AZ" || spec.pretestState === "MO")
@@ -533,7 +560,9 @@ export const appRouter = router({
         const drawForm = () => {
           let selected: typeof pool;
           let generalPractice = false;
-          if (spec.municipalGrade) {
+          if (spec.municipalGrade && (spec.courseKey === "mi-wastewater-treatment" || spec.courseKey === "nc-water-treatment")) {
+            selected = selectStateGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
+          } else if (spec.municipalGrade) {
             selected = selectMunicipalGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
           } else if (wastewaterProfile) {
             try {
@@ -562,7 +591,10 @@ export const appRouter = router({
           if (selected.length + pretest.length !== (preview ? 30 : spec.count)) {
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable." });
           }
-          selected = selectMockQuestions([...selected, ...pretest], {}, selected.length + pretest.length);
+          // Michigan assigns points by position. The selector shuffles each
+          // block separately so its two-point questions stay in slots 51–75.
+          if (!michiganPoints(spec.courseKey, spec.municipalGrade))
+            selected = selectMockQuestions([...selected, ...pretest], {}, selected.length + pretest.length);
           const issued = issueMockSession({
             ...spec,
             attribution,
@@ -594,6 +626,8 @@ export const appRouter = router({
         } catch (error) {
           if (!spec.pretestState || !(error instanceof MockReviewTooLargeError)) throw error;
           if (regionalWater) pool = compactWaterPool(pool, targets, spec.count);
+          if (spec.pretestState === "HI" && blueprint)
+            pool = compactClassifiedPool(pool, selectBlueprintQuestions(pool, blueprint, count), spec.count);
           form = drawForm();
         }
         const { issued, selected, generalPractice } = form;
@@ -686,7 +720,7 @@ export const appRouter = router({
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
 
         const qcCourse = resolveCourseKey(input.bankKey)?.examFamily === "qc-state";
-        const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+        const mockContext = await mockLearnerContext(ctx, input.bankKey, input.accessToken, input.sessionToken);
         const identity = await resolveLearningIdentity(mockContext);
         const manifest = verifyMockSession(input.sessionToken, mockOwner(identity));
         const scoring = validateMockSubmission(manifest, input);
@@ -744,6 +778,11 @@ export const appRouter = router({
           ));
 
         const availableQuestionNums = new Set(availableRows.map(q => q.questionNum));
+        for (const row of issuedQuestions ?? []) {
+          const status = supplementalReviewStatus(manifest, row);
+          if (status === true) availableQuestionNums.add(row.questionNum);
+          if (status === false) availableQuestionNums.delete(row.questionNum);
+        }
         const questionMap = new Map((issuedQuestions ?? availableRows).map(q => [q.questionNum, q]));
         // The answer key becomes available only after the server has scored the
         // complete, signed attempt. Retired questions remain visibly unavailable
@@ -780,18 +819,23 @@ export const appRouter = router({
           throw new TRPCError({ code: "BAD_REQUEST", message: "The exam submission window has expired. Your local answers remain available for review; start a new exam to save a result." });
         }
         const attribution = await validateIssuedAttribution(identity, manifest.courseKey, manifest.attribution);
-        const unavailableCount = [...scoredIds].filter(id => !availableQuestionNums.has(id)).length;
         let correct = 0;
         const moduleBreakdown: Record<string, { correct: number; total: number }> = {};
         const scoredAnswers = input.answers.filter(answer => scoredIds.has(answer.questionNum));
+        const weighted = michiganPoints(manifest.courseKey, manifest.municipalGrade);
+        // The signed order determines the value even when the request is reordered.
+        const weights = new Map(manifest.questionNums.map((id, index) => [id, weighted ? michiganQuestionPoints(index) : 1]));
+        let total = 0;
         const attempts = scoredAnswers.map(answer => {
           const q = availableQuestionNums.has(answer.questionNum) ? questionMap.get(answer.questionNum) : undefined;
           const isCorrect = answer.selectedIndex !== null && answer.selectedIndex === q?.correctIndex;
-          if (isCorrect) correct++;
+          const points = weights.get(answer.questionNum)!;
+          total += points;
+          if (isCorrect) correct += points;
           const mod = q ? q.module : UNAVAILABLE_MOCK_MODULE;
           moduleBreakdown[mod] ??= { correct: 0, total: 0 };
-          moduleBreakdown[mod].total++;
-          if (isCorrect) moduleBreakdown[mod].correct++;
+          moduleBreakdown[mod].total += points;
+          if (isCorrect) moduleBreakdown[mod].correct += points;
           return {
             userId: identity.userId, studentEmail: identity.studentEmail,
             examType: input.examType, topic: q?.topic?.trim() || mod, questionId: answer.questionNum,
@@ -802,9 +846,8 @@ export const appRouter = router({
             orgId: attribution.orgId, organizationMemberId: attribution.organizationMemberId,
           };
         });
-        const total = scoredAnswers.length;
         const pct = Math.round((correct / total) * 100);
-        const passed = scoring.passes(correct, scoredIds.size);
+        const passed = scoring.passes(correct, total);
         if (hasVerifiedIdentity) {
           try {
             await db.transaction(async tx => {
@@ -828,7 +871,7 @@ export const appRouter = router({
           if (!input.calcOnly) {
             await trackEvent("mock_exam_completed", {
               userId: identity.userId?.toString() ?? null, email: identity.studentEmail,
-              examType: input.examType, orgId: attribution.orgId, extra: { passed, totalQuestions: total },
+              examType: input.examType, orgId: attribution.orgId, extra: { passed, totalQuestions: scoredAnswers.length },
             }).catch(error => console.error("[submitMock] Analytics failed after save", error));
           }
         }
@@ -840,7 +883,7 @@ export const appRouter = router({
           total,
           pct,
           passed,
-          unavailableCount,
+          unavailableCount: moduleBreakdown[UNAVAILABLE_MOCK_MODULE]?.total ?? 0,
           moduleBreakdown,
           review,
           reviewToken: manifest.version === 3 ? issueMockReviewToken(manifest) : undefined,
@@ -1135,7 +1178,7 @@ export const appRouter = router({
             }
           }
           if (input.mockSessionToken && input.mockReviewToken) {
-            const reviewContext = course.examFamily === "qc-state" ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+            const reviewContext = await mockLearnerContext(ctx, course.courseKey, input.accessToken, input.mockSessionToken);
             const mockIdentity = await resolveLearningIdentity(reviewContext);
             const manifest = verifyMockReviewContext(input.mockSessionToken, input.mockReviewToken, mockOwner(mockIdentity));
             if (manifest.courseKey !== course.courseKey) {
@@ -1165,10 +1208,11 @@ export const appRouter = router({
                   learnerVisibleQuestionFilter(),
                 ))
                 .limit(1);
-            if (!available) {
+            const issued = issuedMockQuestions(manifest)?.find(question => question.questionNum === input.questionNum);
+            const supplemental = issued ? supplementalReviewStatus(manifest, issued) : undefined;
+            if (!(supplemental ?? !!available)) {
               throw new TRPCError({ code: "BAD_REQUEST", message: "The selected course question could not be verified." });
             }
-            const issued = issuedMockQuestions(manifest)?.find(question => question.questionNum === input.questionNum);
             if (!issued) {
               throw new TRPCError({ code: "BAD_REQUEST", message: "The selected issued question could not be verified." });
             }
