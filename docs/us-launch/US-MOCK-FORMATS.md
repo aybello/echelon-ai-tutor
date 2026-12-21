@@ -31,6 +31,8 @@ Use the full query shown. These exceptions depend on both the course and the sel
 | --- | ---: | ---: | ---: | ---: |
 | SD Water treatment I · `/us-class1-water-mock?country=US&state=SD` | 110 | 100 | 180 | 70% |
 | SD Water distribution I · `/us-class1-water-dist-mock?country=US&state=SD` | 110 | 100 | 180 | 70% |
+| HI Water treatment 1 · `/us-class1-water-mock?country=US&state=HI` | 110 | 100 | 180 | 70% |
+| HI Water distribution 1 · `/us-class1-water-dist-mock?country=US&state=HI` | 110 | 100 | 180 | 70% |
 | SC Water treatment A · `/wpi-class4-water-mock?country=US&state=SC` | 100 | 100 | 240 | 70% |
 | SC Water distribution A · `/wpi-class4-water-dist-mock?country=US&state=SC` | 100 | 100 | 240 | 70% |
 | SC Biological wastewater A · `/wpi-class4-wastewater-mock?country=US&state=SC` | 110 | 100 | 240 | 70% |
@@ -70,6 +72,41 @@ Select a class in Mock Exam, or open the short form directly. The same links wit
 - The [Florida DEP outline](https://floridadep.gov/sites/default/files/operator-exam-content-area_1.pdf) gives the lengths, times and subject areas. The 70% target and topic counts are practice settings. Package plant skills are covered through aeration, clarification, controls and disinfection.
 - [Indiana IDEM](https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/wastewater-certification-information) specifies the lengths, time and 70% threshold. The [I-SP study guide](https://www.in.gov/dA/3b4ed79861/wastewater_cert_study_guide_isp.pdf?language_id=1) informs the stabilization pond mix. The industrial A-SO credential is outside this municipal course.
 - Before release, check the approved bank against the versioned question selections in `server/municipalGradePool.ts`. A full match gives 65 Florida and 63 Indiana candidates. Confirm that both short forms can draw from every topic in the deployment database. A shortage blocks the form. Review changed questions before updating their fingerprints.
+
+## Michigan, North Carolina, Hawaii and Pennsylvania
+
+Checked December 21, 2026. Select a grade inside Mock Exam. The Michigan and North Carolina links without a grade still open the existing 100-question practice option. The grade changes neither the course pass nor its price.
+
+| Course and grade | Total | Time | Target |
+| --- | ---: | --- | --- |
+| Michigan municipal wastewater [A](/us/mock/mi-wastewater-treatment?country=US&state=MI&grade=A) or [B](/us/mock/mi-wastewater-treatment?country=US&state=MI&grade=B) | 14 + 18 written | 150 + 300 min | 70 of 100 points |
+| Michigan municipal wastewater [C](/us/mock/mi-wastewater-treatment?country=US&state=MI&grade=C) or [D](/us/mock/mi-wastewater-treatment?country=US&state=MI&grade=D) | 75 | 300 min | 70 of 100 points |
+| North Carolina [A-Surface](/us/mock/nc-water-treatment?country=US&state=NC&grade=A-Surface) or [A-Well](/us/mock/nc-water-treatment?country=US&state=NC&grade=A-Well) | 70 including 15 calculations | 180 min | 49 correct |
+| North Carolina B-Surface, C-Surface, B-Well, C-Well or [D-Well](/us/mock/nc-water-treatment?country=US&state=NC&grade=D-Well) | 45 including 10 calculations | 180 min | 32 correct |
+
+### Michigan
+
+The [EGLE Class A](https://www.michigan.gov/egle/-/media/Project/Websites/egle/Documents/Programs/WRD/Operator-Certification/wastewater-Class-A-study-guide.pdf) and [Class B](https://www.michigan.gov/egle/-/media/Project/Websites/egle/Documents/Programs/WRD/Operator-Certification/wastewater-Class-B-study-guide.pdf) guides give the times and point weights. Each grade has one fixed original practice set across two separately timed parts worth 40 and 60 points. The prompt counts and marking criteria are Echelon's. Model answers and self-marking checklists unlock after submission. Drafts and self-assessed marks stay in the learner's tab and do not enter scored exam history. A late review is marked as overtime.
+
+The [C and D guide](https://www.michigan.gov/egle/-/media/Project/Websites/egle/Documents/Programs/WRD/Operator-Certification/wastewater-Class-C-and-D-study-guide.pdf) gives 50 one-point and 25 two-point items. The signed position fixes the value. The [Michigan rules, R 299.2923(1)](https://ars.apps.lara.state.mi.us/AdminCode/DownloadAdminCodeFile?FileName=R%20299.2901%20to%20R%20299.2974.pdf) give the passing mark. A score of 70 points can be achieved with fewer than 70 correct responses.
+
+### North Carolina
+
+The [DEQ exam page](https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/drinking-water-operator-certification/dw-operator-certification-exams) links the [well and surface outlines](https://www.deq.nc.gov/water-quality/operator-certification-files/dw-files/needs-knows-2021-well-and-surfacepdf/download?attachment). Use the grade's topic and calculation counts. The 70% target is a practice setting. There is no D-Surface choice.
+
+### Hawaii
+
+The [DOH exam FAQ, questions 4–5](https://health.hawaii.gov/sdwb/files/2026/08/Exam-FAQs.pdf) gives 110 questions and three hours. [HAR §11-25-7(a)](https://health.hawaii.gov/opppd/files/2018/08/11-25-003.pdf) requires 70%. Echelon applies the [WPI practice model](https://gowpi.org/services/2025-need-to-know-criteria/) with 100 scored and ten hidden trial questions. The FAQ does not specify that split. Use the two Grade 1 links in Regional selections. Other states sharing those banks keep their own settings.
+
+### Pennsylvania
+
+See [Pennsylvania timed practice](PENNSYLVANIA-SESSIONS.md) for the four course links and five supported tests, each with a separate raw cutoff under one shared four-hour clock. The lengths and cutoffs are based on the handbook that DEP links. Confirm the current exam notice before claiming a match.
+
+### Release checks
+
+1. Verify deployed bank versions and grade quotas with test accounts. The local eligible counts for Michigan C and D are 165 and 178. North Carolina Surface A through C have 216, 202 and 163. Well A through D have 185, 179, 134 and 92. Review changed items before updating the identities in `server/stateGradePlans.ts`. Keep question numbers 50001–59999 in NC and 60001–60999 in MI reserved for supplemental content.
+2. Recheck the two classified Hawaii inventories, including calculation and cognitive-level quotas. Run an exam through review and retry with the same signed attempt. Check that the ten trial answers never change the result.
+3. Have an operator review the original prompts and worked solutions. Check grade-specific sign-in, resume and scoring on a phone, including a two-point question, the written rubrics and a multi-course Pennsylvania sitting. Test the previous 100-question drafts.
 
 ## Before adding another jurisdiction
 

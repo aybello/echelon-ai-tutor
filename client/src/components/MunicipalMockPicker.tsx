@@ -1,34 +1,44 @@
 import { Link } from "wouter";
 import { navigate } from "wouter/use-browser-location";
-import type { municipalMock, MunicipalGrade } from "@shared/municipalMock";
+import type { MunicipalProfile, GradeChoice } from "@shared/municipalMock";
 import "./MunicipalMockPicker.css";
 
 type Props = {
-  profile: NonNullable<ReturnType<typeof municipalMock>>;
+  profile: MunicipalProfile;
   path: string;
-  grade?: MunicipalGrade;
+  grade?: GradeChoice;
   disabled: boolean;
   mode: "intro" | "active" | "results";
 };
 
 export default function MunicipalMockPicker({ profile, path, grade, disabled, mode }: Props) {
   const base = path + "?country=US&state=" + profile.code;
-  const short = base + "&grade=" + profile.grade;
+  const url = (value: string) => base + (value ? "&grade=" + encodeURIComponent(value) : "");
+  const selected = profile.choices.find(form => form.grade === grade);
   if (mode !== "intro") {
+    const single = profile.choices.length === 1;
+    const first = profile.choices[0];
     return <div className="mes-grade-switch">
-      <strong>{profile.state} · {grade ? profile.label : profile.standard}</strong>
-      {!disabled && <Link href={grade ? base : short}>Switch to {grade ? profile.standard : profile.label}</Link>}
+      <strong>{profile.state} · {selected?.label ?? profile.standard}</strong>
+      {!disabled && (single
+        ? <Link href={grade ? base : url(first.grade)}>Switch to {grade ? profile.standard : first.label}</Link>
+        : <select aria-label="Switch practice exam" value={grade ?? ""} onChange={event => navigate(url(event.currentTarget.value))}>
+            <option value="">{profile.standard}</option>
+            {profile.choices.map(item => <option key={item.grade} value={item.grade}>{item.label}</option>)}
+          </select>)}
       {mode === "active" && <span>Your timer keeps running if you switch exams.</span>}
     </div>;
   }
   return <div className="mes-grade-choice">
     <label htmlFor="mes-municipal-grade">{profile.state} practice exam</label>
     <select id="mes-municipal-grade" value={grade ?? ""} disabled={disabled}
-      onChange={event => navigate(event.currentTarget.value ? short : base)}>
+      onChange={event => navigate(url(event.currentTarget.value))}>
       <option value="">{profile.standard}</option>
-      <option value={profile.grade}>{profile.label}</option>
+      {profile.choices.map(item => <option key={item.grade} value={item.grade}>{item.label}</option>)}
     </select>
-    <p>{grade ? profile.description : "The full-length form uses a mix of municipal wastewater topics across these classes."}
+    <p>{selected?.description ?? (profile.choices.length === 1
+      ? "The full-length form uses a mix of municipal wastewater topics across these classes."
+      : "Choose your exam grade for the corresponding format, or use general practice to review a mix of topics.")}
       {" "}Each exam keeps its own answers and timer.</p>
   </div>;
 }

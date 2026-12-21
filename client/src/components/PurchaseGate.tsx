@@ -14,6 +14,7 @@ import { isPreviewModeActive } from "@/lib/previewMode";
 import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { resolvePurchaseGateOffer } from "@shared/checkoutOffer";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { usesStateMockAccess } from "@shared/stateMockAccess";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
 import { missouriCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { getStoredAccessToken, useQcAccess, type QcStudyScope } from "@/hooks/useQcAccess";
@@ -190,17 +191,26 @@ export default function PurchaseGate({
   };
 
   // Quebec requires current verified owner proof, including token-only buyers.
-  const { data: accessData, isLoading } = trpc.stripe.checkAccess.useQuery(
+  const statePass = usesStateMockAccess(examType);
+  const { data: accessData, isLoading, isFetching, isError, refetch } = trpc.stripe.checkAccess.useQuery(
     { examType, email: email || undefined, accessToken },
     {
-      enabled: !isQuebec && !bypass && (!!isAuthenticated || !!email),
-      staleTime: 5 * 60 * 1000,
+      enabled: !isQuebec && !bypass && (statePass || !!isAuthenticated || !!email),
+      staleTime: statePass ? 0 : 5 * 60 * 1000,
       retry: false,
     }
   );
 
   // Access is granted ONLY if the server confirms it — localStorage cannot bypass this.
   if (bypass) return <>{children}</>;
+  if (statePass && (isLoading || isFetching)) {
+    return <div className="p-8 text-center" role="status">Checking your course access…</div>;
+  }
+  if (statePass && isError) {
+    return <div className="p-8 text-center" role="alert">We couldn’t verify your course access.{" "}
+      <button className="underline" onClick={() => void refetch()}>Try again</button>
+    </div>;
+  }
   if (isQuebec && qc.proof && qc.studyScope) {
     return <Fragment key={qc.studyScope.key}>{renderVerifiedQc ? renderVerifiedQc(qc.studyScope) : children}</Fragment>;
   }

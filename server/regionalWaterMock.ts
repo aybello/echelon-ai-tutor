@@ -14,6 +14,33 @@ const distributionLabels = [
 
 type WaterItem = { module: string; question: string; options: string[]; steps?: unknown };
 
+// For a blueprint with overlapping quotas, trimming by module alone can
+// remove its last recall calculation. Retain enough of every classification
+// for a known valid scored mix, then fill the remaining slots with the
+// shortest complete reviews. The normal sampler still decides what counts.
+export function compactClassifiedPool<T extends WaterItem & {
+  cognitiveLevel?: string | null; isCalc?: boolean;
+}>(rows: readonly T[], validDraw: readonly T[], count: number): T[] {
+  const bucket = (item: T) => JSON.stringify([item.module, item.cognitiveLevel, item.isCalc]);
+  const needed = new Map<string, number>();
+  for (const item of validDraw) {
+    const key = bucket(item);
+    needed.set(key, (needed.get(key) ?? 0) + 1);
+  }
+  const ordered = rows.map(row => ({ row, size: Buffer.byteLength(JSON.stringify(row)) }))
+    .sort((a, b) => a.size - b.size);
+  const held: T[] = [], spare: T[] = [];
+  for (const { row } of ordered) {
+    const key = bucket(row);
+    const remaining = needed.get(key) ?? 0;
+    if (remaining > 0) {
+      held.push(row);
+      needed.set(key, remaining - 1);
+    } else spare.push(row);
+  }
+  return [...held, ...spare.slice(0, Math.max(0, count - held.length))];
+}
+
 /** Applies only to the shared Class II–IV drinking-water mocks in Arizona and Missouri.
  * The two Class I banks use their own governed selectors. */
 export function regionalWaterPool<T extends WaterItem>(

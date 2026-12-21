@@ -120,8 +120,10 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
         questionNum, correctIndex: 0, explanation: "Explanation for " + questionNum,
         scored: spec.count === spec.scored || !trials.includes(questionNum - 7000),
       }));
-      const total = review.filter(item => item.scored).length;
-      const score = review.filter((item, i) => item.scored && item.correctIndex === input.answers[i].selectedIndex).length;
+      const weight = (index: number) => spec.count === 75 && index >= 50 ? 2 : 1;
+      const total = review.reduce((sum, item, i) => sum + (item.scored ? weight(i) : 0), 0);
+      const score = review.reduce((sum, item, i) => sum +
+        (item.scored && item.correctIndex === input.answers[i].selectedIndex ? weight(i) : 0), 0);
       return { score, total, pct: Math.round(score / total * 100), passed: score / total >= spec.percent / 100, persisted: true,
         unavailableCount: 0, moduleBreakdown: { Operations: { correct: score, total } }, reviewToken: "receipt", review };
     });
@@ -138,7 +140,8 @@ async function start(page: Page, { count, hours, percent, scored }: Format) {
     expect(intro).toMatch(/up to 110\b/i);
   expect(intro).toContain(count + " MCQ");
   expect(intro).toContain(hours + " Hours");
-  expect(intro).toContain(percent + "% (" + Math.ceil(scored * percent / 100) + "/" + scored + ")");
+  if (count === 75) expect(intro).toContain("70/100 points");
+  else expect(intro).toContain(percent + "% (" + Math.ceil(scored * percent / 100) + "/" + scored + ")");
   if (hours !== 3) expect(intro).not.toMatch(/(?:three|3)[ -]hours?/i);
   if (percent !== 70) expect(intro).not.toContain("70%");
   if (count === 110) {
@@ -230,6 +233,8 @@ const formats: [state: string | undefined, key: string, count: number, forwarded
   ["GA", "wpi-class3-wastewater", 100, "GA"],
   ["SD", "us-class1-water", 110, "SD"],
   ["SD", "us-class1-water-dist", 110, "SD"],
+  ["HI", "us-class1-water", 110, "HI"],
+  ["HI", "us-class1-water-dist", 110, "HI"],
   ["SC", "wpi-class4-water", 100, "SC", 4],
   ["SC", "wpi-class4-water-dist", 100, "SC", 4],
   ["SC", "wpi-class4-wastewater", 110, "SC", 4],
@@ -374,6 +379,7 @@ it.each([
 
 it.each([
   ["SD", "us-class1-water", 110, 3, 100],
+  ["HI", "us-class1-water-dist", 110, 3, 100],
   ["SC", "wpi-class4-water-dist", 100, 4, 100],
   ["SC", "wpi-class4-wastewater", 110, 4, 110],
 ] as const)("restores the %s draft and deadline independently of generic %s", async (state, key, count, hours, genericCount) => {
@@ -405,6 +411,7 @@ it.each([
   ["OR", "wpi-class3-wastewater", 70, "PASSED", format(110)],
   [undefined, "ut-wastewater-collection", 69, "NOT YET", format(110)],
   ["SD", "us-class1-water-dist", 70, "PASSED", format(110)],
+  ["HI", "us-class1-water", 69, "NOT YET", format(110)],
   ["WI", "wi-water-distribution", 29, "NOT YET", format(40, 3, 75)],
   ["WI", "wi-water-distribution", 30, "PASSED", format(40, 3, 75)],
 ] as const)("reviews %s / %s with %i correct at the local pass threshold", async (state, key, score, verdict, spec) => {
@@ -417,6 +424,40 @@ it.each([
 ] as const)("reviews the %s municipal grade with a 50-question denominator", async (state, key, score, verdict, spec, grade) => {
   await reviewThreshold(state, key, score, verdict, spec, grade);
 }, 25000);
+
+it.each([
+  ["C", 60, "PASSED"], ["D", 59, "NOT YET"],
+] as const)("distinguishes Michigan %s question totals from points through review", async (grade, correct, verdict) => {
+  await reviewThreshold("MI", "mi-wastewater-treatment", correct, verdict, format(75, 5), grade);
+}, 25000);
+
+it.each([
+  ["A-Surface", 49, 70], ["D-Well", 32, 45],
+] as const)("reviews North Carolina %s with the correct denominator", async (grade, correct, count) => {
+  await reviewThreshold("NC", "nc-water-treatment", correct, "PASSED", format(count), grade);
+}, 25000);
+
+it("presents all seven North Carolina choices and restores the right draft", async () => {
+  await fixture(input => format(input.municipalGrade?.startsWith("A-") ? 70 : 45), async (page, starts) => {
+    const key = "nc-water-treatment";
+    const href = url(key, "NC");
+    await page.goto(href);
+    const picker = page.getByLabel("North Carolina practice exam");
+    await picker.waitFor();
+    expect(await picker.locator("option").evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value)))
+      .toEqual(["", "A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Well", "C-Well", "D-Well"]);
+    await picker.selectOption("B-Well");
+    await start(page, format(45));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.getByLabel("Switch practice exam").selectOption("A-Surface");
+    await start(page, format(70));
+    await page.goto(href + "&grade=B-Well");
+    const selected = page.getByRole("button", { name: /Alpha/ });
+    await selected.waitFor();
+    expect(await selected.getAttribute("aria-pressed")).toBe("true");
+    expect(starts).toEqual([{ courseKey: key, municipalGrade: "B-Well" }, { courseKey: key, municipalGrade: "A-Surface" }]);
+  });
+}, 20000);
 
 async function reviewThreshold(state: string | undefined, key: string, score: number, verdict: string, spec: Format, grade?: string) {
   const { count, scored, percent } = spec;
@@ -455,18 +496,26 @@ async function reviewThreshold(state: string | undefined, key: string, score: nu
     expect(submits[0].answers).toEqual(answers.map((selectedIndex, i) => ({ questionNum: 7001 + i, selectedIndex })));
     expect(await hero.getByText(verdict, { exact: true }).isVisible()).toBe(true);
     const detail = verdict === "PASSED" ? "You met the " + percent + "% pass threshold" : percent + "% required to pass";
-    expect(await hero.innerText()).toContain(score + " / " + scored + " scored questions correct · " + detail);
+    const points = count === 75 ? score + (score - 50) : score;
+    const possible = count === 75 ? 100 : scored;
+    expect(await hero.innerText()).toContain(count === 75
+      ? points + " / 100 points · 70 points to pass"
+      : score + " / " + scored + " scored questions correct · " + detail);
     if (unscored.length) expect(await hero.innerText()).toContain("10 unscored practice items are excluded from your result and readiness history.");
     else expect(await hero.innerText()).not.toContain("unscored");
     expect(await page.locator(".mes-stats-4 > div").allTextContents()).toEqual([
       score + "Correct", "1Incorrect", (scored - 1 - score) + "Skipped", "0Flagged",
     ]);
-    const moduleScore = score + "/" + scored + " (" + Math.round(score / scored * 100) + "%)";
+    const moduleScore = points + "/" + possible + " (" + Math.round(points / possible * 100) + "%)";
     expect(await page.getByText(moduleScore, { exact: true }).isVisible()).toBe(true);
     const practice = (standalone(key) ? "/" : "/us/practice/") + key;
     expect(await hero.getByRole("link").getAttribute("href")).toBe(practice + (state ? "?country=US&state=" + state : ""));
     await page.getByRole("button", { name: "Review Answers", exact: true }).click();
     await page.getByText("Question Review", { exact: true }).waitFor();
+    if (count === 75) {
+      expect(await page.getByText("1 point", { exact: true }).count()).toBe(50);
+      expect(await page.getByText("2 points", { exact: true }).count()).toBe(25);
+    }
     expect(await page.getByText(/^Q\d+\. Practice item \d+$/).count()).toBe(count);
     const notes = page.getByText("Unscored practice item — excluded from your score and readiness.", { exact: true });
     expect(await notes.evaluateAll(nodes => nodes.map(n =>
@@ -479,6 +528,8 @@ it.each([
   ["NV", "wpi-class3-wastewater", 100],
   ["AZ", "us-class1-water", 100],
   ["SD", "us-class1-water-dist", 100],
+  ["HI", "us-class1-water", 100],
+  ["HI", "us-class1-water-dist", 100],
   ["SC", "wpi-class4-water", 100],
   ["SC", "wpi-class4-wastewater", 110],
 ] as const)("explicitly recovers the released %s / %s draft without replacing its %i-item attempt", async (state, key, count) => {

@@ -15,8 +15,11 @@ const live = new Set(ALL_PRODUCTS.map(product => product.key));
 const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !quebecBank(product.key));
 
 describe("canonical individual funnel context", () => {
-  it.each([["FL", "D"], ["IN", "I-SP"]])("returns to the selected %s municipal mock after sign-in", (state, grade) => {
-    const root = "/us/mock/" + state.toLowerCase() + "-wastewater-treatment";
+  it.each([
+    ["FL", "D"], ["IN", "I-SP"], ...["A", "B", "C", "D"].map(grade => ["MI", grade]),
+    ...["A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Well", "C-Well", "D-Well"].map(grade => ["NC", grade]),
+  ])("returns to the selected %s %s mock after sign-in", (state, grade) => {
+    const root = state === "NC" ? "/us/mock/nc-water-treatment" : "/us/mock/" + state.toLowerCase() + "-wastewater-treatment";
     const path = root + "?country=US&state=" + state + "&grade=" + grade;
     expect(signInHref(path + "&token=secret")).toBe("/account?next=" + encodeURIComponent(path));
     for (const query of ["grade=5A", "state=MA&grade=" + grade, "grade=" + grade + "&grade=" + grade, "province=NS&grade=" + grade]) {
