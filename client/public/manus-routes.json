@@ -595,6 +595,12 @@
       "path": "/teams"
     },
     {
+      "path": "/community"
+    },
+    {
+      "path": "/crew-challenge"
+    },
+    {
       "path": "/team/login"
     },
     {

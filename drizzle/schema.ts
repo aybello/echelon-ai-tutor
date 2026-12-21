@@ -2011,3 +2011,7 @@ export type HiringPayment = typeof hiringPayments.$inferSelect;
 
 // Additive FREE-first managed service records; independent of seats and billing.
 export * from "./managedDeskSchema";
+
+export * from "./employerAdoptionSchema";
+export * from "./studyCrewSchema";
+export * from "./referralsSchema";

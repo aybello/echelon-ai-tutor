@@ -1,5 +1,6 @@
 import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useLogout } from "@/_core/hooks/useLogout";
+import { PassedExamShare } from "@/components/adoption/PassedExamShare";
 /**
  * Student Performance Dashboard
  * Surfaces study progress, accuracy trends, topic strengths/weaknesses, and streak data
@@ -145,7 +146,7 @@ export default function StudentDashboard() {
   const [inlineDateSaving, setInlineDateSaving] = useState(false);
   const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed">(requestedResult ?? "passed");
   const [editedOutcomeDate, setEditedOutcomeDate] = useState<string>();
-  const [outcomeSaved, setOutcomeSaved] = useState(false);
+  const [savedOutcome, setSavedOutcome] = useState<{ courseKey: string; result: "passed" | "failed" }>();
   const [editingOutcome, setEditingOutcome] = useState(false);
   const [prepRating, setPrepRating] = useState<number | undefined>();
   const [outcomeComment, setOutcomeComment] = useState("");
@@ -216,14 +217,18 @@ export default function StudentDashboard() {
   const recommendedResources = trpc.dashboard.recommendedResources.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
   const readinessScore = trpc.dashboard.readinessScore.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
   const outcomeCourseKey = dashboardCourseKey ?? "oit";
+  const outcomeSaved = savedOutcome?.courseKey === outcomeCourseKey;
   const myExamOutcome = trpc.dashboard.myExamOutcome.useQuery(
     { courseKey: outcomeCourseKey },
     { enabled: hasAccess, retry: false },
   );
+  const canSharePass = outcomeSaved
+    ? savedOutcome?.result === "passed"
+    : !editingOutcome && !myExamOutcome.isFetching && !myExamOutcome.isError && myExamOutcome.data?.result === "passed";
   const reportExamOutcome = trpc.dashboard.reportExamOutcome.useMutation({
-    onSuccess: () => {
-      setOutcomeSaved(true);
-      utils.dashboard.myExamOutcome.invalidate({ courseKey: outcomeCourseKey });
+    onSuccess: (_, { courseKey, result }) => {
+      setSavedOutcome({ courseKey, result });
+      utils.dashboard.myExamOutcome.invalidate({ courseKey });
       utils.dashboard.pendingExamResult.invalidate();
     },
   });
@@ -251,7 +256,7 @@ export default function StudentDashboard() {
     setEditedOutcomeDate(undefined);
     setPrepRating(undefined);
     setOutcomeComment("");
-    setOutcomeSaved(false);
+    setSavedOutcome(undefined);
     setEditingOutcome(Boolean(requestedResult));
     setOutcomeResult(requestedResult ?? "passed");
   }, [learnerEmail, outcomeCourseKey, requestedResult]);
@@ -497,6 +502,10 @@ export default function StudentDashboard() {
             <a className="inline-flex min-h-11 items-center rounded-lg bg-teal-800 px-4 text-sm font-bold text-white hover:bg-teal-900" href={withUSStudyContext(lesson.href, studyPlan.data?.examType, dashboardSearch)}>Open 3D lesson →</a>
           </section>
         )}
+        <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-blue-900">
+          <strong>{tr("Weekly crew challenge", "Défi de la semaine en équipe")}</strong>
+          <span className="text-sm">{tr("Invite coworkers or recommend Teams", "Inviter des collègues ou recommander Teams")} →</span>
+        </a>
         {hasAccess && <GamesCard courseKey={focusCourse?.courseKey} courseName={focusCourse?.shortName} />}
         {(studyPlan.isError || activation.isError) && <p role="alert" style={{ color: "#9a3412", fontSize: 14 }}>{tr("Your personalized plan could not load. Your course is still available.", "Impossible de charger votre plan personnalisé. Votre cours est toujours accessible.")} <button type="button" className="workspace-text-link" onClick={() => { void studyPlan.refetch(); void activation.refetch(); }}>{tr("Retry plan", "Réessayer de charger le plan")}</button></p>}
         <nav className="workspace-view-tabs" aria-label={tr("Dashboard views", "Vues du tableau de bord")}>
@@ -746,6 +755,7 @@ export default function StudentDashboard() {
               {reportExamOutcome.error && <span style={{ color: "#B91C1C", fontSize: 11 }}>{reportExamOutcome.error.message}</span>}
             </div>
           )}
+          {canSharePass && <PassedExamShare />}
         </div>
 
         </>}

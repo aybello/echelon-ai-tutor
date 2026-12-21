@@ -4,6 +4,9 @@
 // Course access remains server-authoritative; browser storage is not an entitlement source.
 
 import { useT } from "@/lib/siteLanguage";
+import { ManagerDraft } from "@/components/adoption/ManagerDraft";
+import { EmployerProfile } from "@/components/adoption/EmployerProfile";
+import { SessionBoundary } from "@/components/adoption/SessionBoundary";
 import { ReceiptDownload } from "@/components/OperatorReceipts";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -278,6 +281,7 @@ export default function PurchaseSuccess() {
                     ? tr("Sign in with your checkout email to get your receipt", "Connectez-vous avec le courriel utilisé lors du paiement pour obtenir votre reçu")
                     : tr("View receipts in My Account", "Voir les reçus dans Mon compte")}
                 </Link>
+                {!requiresSignIn && receiptId && <SessionBoundary><ManagerDraft /></SessionBoundary>}
               </section>
             )}
 
@@ -285,6 +289,8 @@ export default function PurchaseSuccess() {
                 shown once the purchase is recorded, because the date is
                 attached to that record. */}
             {!wastewater && !fulfillmentPending && (requiresSignIn || showCurrent) && stripeSessionId && <PurchaseExamDatePrompt sessionId={stripeSessionId} />}
+
+            {showCurrent && email && !fulfillmentPending && <div className="my-4 text-left"><EmployerProfile key={email} compact /></div>}
 
             {/* How did you hear about us */}
             {!referralSubmitted ? (

@@ -172,6 +172,7 @@ export interface QuizShellProps {
   // Source-bound sessions can use the standard question, feedback and results
   // without recording local item numbers against an unrelated SQL question bank.
   studySession?: {
+    publicLocale?: 'en' | 'fr';
     missed: number;
     notesKey?: string;
     utilities: ReactNode;
@@ -309,7 +310,7 @@ export default function QuizShell({
   // French because its exam is. Never the browser locale, so an Ontario course
   // cannot be flipped into French and a Quebec course cannot quietly appear in
   // English because of a device setting.
-  const locale = localeForCourse(canonicalCourse);
+  const locale = canonicalCourse ? localeForCourse(canonicalCourse) : studySession?.publicLocale ?? localeForCourse(canonicalCourse);
 
   const t = useCallback(
     (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),

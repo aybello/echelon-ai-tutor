@@ -1,3 +1,4 @@
+import { OFFER_PROOF_COOKIE } from "../shared/referral";
 import { describe, expect, it } from "vitest";
 import { appRouter } from "./routers";
 import { ECHELON_SESSION_COOKIE } from "./_core/emailSession";
@@ -55,8 +56,9 @@ describe("auth.logout", () => {
     const result = await caller[route].logout();
 
     expect(result).toEqual({ success: true });
-    expect(clearedCookies).toHaveLength(3);
-    expect(clearedCookies.map(c => c.name)).toEqual([COOKIE_NAME, ECHELON_SESSION_COOKIE, ASSESSMENT_ONLY_COOKIE]);
+    expect(clearedCookies).toHaveLength(4);
+    expect(clearedCookies[3]).toEqual({ name: OFFER_PROOF_COOKIE, options: { path: "/api/trpc" } });
+    expect(clearedCookies.map(c => c.name)).toEqual([COOKIE_NAME, ECHELON_SESSION_COOKIE, ASSESSMENT_ONLY_COOKIE, OFFER_PROOF_COOKIE]);
     expect(clearedCookies[0]?.options).toMatchObject({
       secure: true,
       sameSite: "lax",

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { drizzle } from "drizzle-orm/mysql-proxy";
 import { extractAbandonedCheckout } from "./abandonedCheckout";
 import {
   buildAbandonedCheckoutCopy,
@@ -9,7 +10,11 @@ import {
   RECOVERY_DELAY_MS,
   isDueForRecovery,
   resolveRecoveryTarget,
+  runAbandonedCheckoutRecovery,
 } from "./jobs/abandonedCheckoutRecovery";
+
+const getDatabase = vi.hoisted(() => vi.fn());
+vi.mock("./db", () => ({ getDb: getDatabase }));
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -42,6 +47,48 @@ describe("abandoned checkout extraction", () => {
     expect(record!.recoveryUrl).toBe(
       "https://checkout.stripe.com/c/pay/recover_abc"
     );
+  });
+
+  it.each([null, { email: "buyer@example.org" }])("keeps checkout-only referral addresses out of follow-up (%j)", details => {
+    const metadata = {
+      product_key: "class4-water", customer_email: "buyer@example.org", individual_offer: "referral-v1",
+    };
+    for (const after_expiration of [undefined, expiredSession().after_expiration]) {
+      expect(extractAbandonedCheckout(expiredSession({ metadata, customer_details: details, after_expiration }))).toBeNull();
+    }
+  });
+
+  it.each([
+    { currency: "USD", metadata: { product_key: "wpi-class1-water" } },
+    { currency: "cad", metadata: { product_key: "wpi-class1-water", checkout_site: "US" } },
+    { currency: "cad", metadata: { product_key: "wpi-class1-water", checkout_state: "AK" } },
+    { currency: undefined, metadata: { product_key: "us-ww-treatment" } },
+    { currency: undefined, metadata: { product_key: "wpi-class1-water", currency: "usd" } },
+  ])("does not send US cart %j through Canadian recovery", cart => {
+    expect(extractAbandonedCheckout(expiredSession(cart))).toBeNull();
+  });
+
+  it("preserves a Canadian WPI checkout even when Stripe did not supply a link", () => {
+    const record = extractAbandonedCheckout(expiredSession({
+      metadata: { product_key: "wpi-class1-water", currency: "cad" }, after_expiration: null,
+    }));
+    expect(record).toMatchObject({ productKey: "wpi-class1-water", currency: "cad", recoveryUrl: null });
+  });
+
+  it("excludes legacy USD and US-only queue entries before selecting addresses", async () => {
+    const query = vi.fn(async (_sql: string, _args: unknown[]) => ({ rows: [] }));
+    getDatabase.mockResolvedValueOnce(drizzle(query));
+    const send = vi.fn();
+    await runAbandonedCheckoutRecovery(send);
+    expect(send).not.toHaveBeenCalled();
+    expect(query).toHaveBeenCalledOnce();
+    const [sql, args] = query.mock.calls[0]!;
+    expect(sql).toContain("`currency` = ?");
+    expect(sql).toContain("`productKey` in (");
+    expect(args).toContain("cad");
+    expect(args).toContain("wpi-class1-water");
+    expect(args).not.toContain("us-ww-treatment");
+    expect(args).not.toContain("tx-water-a");
   });
 
   it("never duplicates the team recovery path", () => {

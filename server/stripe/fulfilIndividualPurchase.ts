@@ -1,3 +1,5 @@
+import type Stripe from "stripe";
+import { applyReferralReward } from "./referralRewards";
 import { eq } from "drizzle-orm";
 import { purchases } from "../../drizzle/schema";
 import { recordPurchaseWithConfirmation } from "../purchaseEmailOutbox";
@@ -19,6 +21,7 @@ export type IndividualFulfilmentResult =
  */
 export async function fulfilIndividualPurchase(
   db: Database, purchase: PurchaseInput, retrievePaymentIntent: RetrievePaymentIntent,
+  offerSession?: Stripe.Checkout.Session,
 ): Promise<IndividualFulfilmentResult> {
   const paymentIntentId = normalizePaymentIntentId(purchase.stripePaymentIntentId);
   return withPaymentState(db, paymentIntentId, async (tx, current) => {
@@ -46,6 +49,7 @@ export async function fulfilIndividualPurchase(
       ...purchase, stripePaymentIntentId: paymentIntentId,
       accessExpiresAt: getIndividualExamPassExpiry(accessGrantedAt),
     });
+    if (offerSession?.id === purchase.stripeSessionId) await applyReferralReward(tx, offerSession, accessGrantedAt);
     return { state: "created" };
   });
 }

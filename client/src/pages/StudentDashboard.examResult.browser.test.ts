@@ -23,6 +23,7 @@ beforeAll(async () => {
         "dashboard.dailyActivity": [], "dashboard.recentSessions": [], "dashboard.aiSessionHistory": [],
         "dashboard.difficultyBreakdown": [], "dashboard.courseBreakdown": [],
         "dashboard.pendingExamResult": JSON.parse(sessionStorage.pending || "null"),
+        "dashboard.myExamOutcome": JSON.parse(sessionStorage.saved || "null"),
       };
       const branch = path => new Proxy({}, {get: (_,key) => {
         if (key === "useUtils") return () => branch("");
@@ -42,7 +43,7 @@ beforeAll(async () => {
           }
           if (path !== "dashboard.reportExamOutcome") throw new Error("Unexpected mutation "+path);
           sessionStorage.saves = JSON.stringify([...JSON.parse(sessionStorage.saves || "[]"),input]);
-          options.onSuccess({success:true});
+          options.onSuccess({success:true},input);
         }});
         return branch(path ? path+"."+key : key);
       }});
@@ -113,6 +114,7 @@ it("returns a signed-out learner to their selected result and requires a date an
     expect(await saves(page)).toEqual([]);
     await save.click();
     expect(await saves(page)).toEqual([{courseKey:"class1-water", result:"failed", examDate:"2025-01-31"}]);
+    expect(await page.getByText("Share your success").count()).toBe(0);
   });
 }, 20_000);
 
@@ -156,9 +158,14 @@ it("prefills an older booking only on an explicit result link and respects the l
     await date.fill("2099-12-01");
     expect(await save.isDisabled()).toBe(true);
     await date.fill("2025-02-02");
+    expect(await page.getByText("Share your success").count()).toBe(0);
     expect(await saves(page)).toEqual([]);
     await save.click();
     expect(await saves(page)).toEqual([{courseKey:"class1-water", result:"passed", examDate:"2025-02-02"}]);
+    await page.getByText("Share your success").click();
+    const mail = new URL((await page.getByRole("link", {name:"Email", exact:true}).getAttribute("href"))!);
+    expect(mail.searchParams.get("body")).toBe("I passed my exam! If you’re studying for yours, here’s where I practised.\nhttps://echeloninstitute.ca/");
+    expect(await saves(page)).toHaveLength(1);
   });
 }, 15_000);
 
@@ -175,6 +182,40 @@ it.each([
     await page.waitForFunction(() => Boolean(sessionStorage.lookups));
     expect(await page.getByLabel("Official exam date").inputValue()).toBe("");
     expect(await page.getByRole("button", {name:"Save Result"}).isDisabled()).toBe(true);
+    expect(await saves(page)).toEqual([]);
+  });
+}, 15_000);
+
+
+it("lets a learner preview, copy or share a saved pass without sending anything on load", async () => {
+  await fixture(async page => {
+    await page.addInitScript(() => {
+      sessionStorage.verified = "yes";
+      sessionStorage.saved = JSON.stringify({result:"passed",examDate:"2025-01-31",readinessScoreAtOutcome:89});
+      Object.defineProperty(navigator, "share", { value: async (data: ShareData) => { sessionStorage.nativeShare = JSON.stringify(data); } });
+      Object.defineProperty(navigator, "clipboard", { value: { writeText: async () => { throw new Error("denied"); } } });
+      window.open = (...args) => { sessionStorage.external = JSON.stringify(args); return null; };
+    });
+    await page.goto(origin + "/dashboard?course=class1-water");
+    await page.getByRole("button", {name:"Quiz progress and tutor history", exact:true}).click();
+    await page.getByText("Share your success").click();
+    expect(await page.evaluate(() => sessionStorage.nativeShare || sessionStorage.external)).toBeUndefined();
+    await page.getByRole("button", {name:"QR code"}).click();
+    const qr = page.getByRole("img", {name:"I passed my exam!"});
+    expect(await qr.locator("path").count()).toBeGreaterThan(0);
+    expect(await qr.locator("image").count()).toBe(0);
+    await page.getByRole("button", {name:"Copy message"}).click();
+    const body = "I passed my exam! If you’re studying for yours, here’s where I practised.\nhttps://echeloninstitute.ca/";
+    expect(await page.getByRole("textbox", {name:"Copy message"}).inputValue()).toBe(body);
+    await page.getByRole("button", {name:"Share",exact:true}).click();
+    expect(await page.evaluate(() => JSON.parse(sessionStorage.nativeShare))).toEqual({
+      title:"I passed my exam!", text:body.split("\n")[0], url:"https://echeloninstitute.ca/",
+    });
+    await page.getByRole("button", {name:"WhatsApp"}).click();
+    const [href,target,features] = await page.evaluate(() => JSON.parse(sessionStorage.external));
+    expect([new URL(href).origin,new URL(href).searchParams.get("text"),target,features]).toEqual(["https://wa.me",body,"_blank","noopener,noreferrer"]);
+    await page.getByRole("button", {name:"Update",exact:true}).click();
+    expect(await page.getByText("Share your success").count()).toBe(0);
     expect(await saves(page)).toEqual([]);
   });
 }, 15_000);
