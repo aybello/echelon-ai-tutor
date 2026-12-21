@@ -1,6 +1,7 @@
 import type { IssuedMockQuestion, MockManifest } from "./mockExamSession";
 import { isCurrentMiSupplement } from "./miMockSupplement";
 import { isCurrentNcSupplement } from "./ncMockSupplement";
+import { isStateMockReserve } from "./stateMockReserve";
 
 // Undefined leaves the existing live database visibility check in charge.
 // Reserved numbers on a grade form must match the reviewed server bank even
@@ -9,9 +10,6 @@ export function supplementalReviewStatus(
   form: Pick<MockManifest, "courseKey" | "municipalGrade">,
   row: IssuedMockQuestion,
 ): boolean | undefined {
-  if (!form.municipalGrade) return;
-  if (form.courseKey === "nc-water-treatment" && row.questionNum >= 50001 && row.questionNum <= 59999)
-    return isCurrentNcSupplement(row);
-  if (form.courseKey === "mi-wastewater-treatment" && row.questionNum >= 60001 && row.questionNum <= 60999)
-    return isCurrentMiSupplement(row);
+  if (!form.municipalGrade || !isStateMockReserve(form.courseKey, row.questionNum)) return;
+  return form.courseKey === "nc-water-treatment" ? isCurrentNcSupplement(row) : isCurrentMiSupplement(row);
 }

@@ -2,6 +2,7 @@ import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseL
 import { issueAssessmentActivity } from "../assessmentActivity";
 import type { AssessmentActivityIssue } from "../../shared/assessmentActivity";
 import { latestPracticeAttemptValue } from "../practiceReviewEligibility";
+import { isStateMockReserve } from "../stateMockReserve";
 import { practiceOperationHash, savePracticeAttempt } from "../practiceAttemptStore";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "../teams/attemptAttribution";
 import { practiceIdentity, issuePracticeReceipt, permitsPracticeAttempt, practiceReceiptAttribution } from "../practiceQuestionReceipt";
@@ -735,6 +736,7 @@ export const quizRouter = router({
         // Only include questions where the most recent attempt was wrong
         const uniqueIds: number[] = [];
         for (const [questionId, correct] of Array.from(latestByQuestion.entries())) {
+          if (isStateMockReserve(input.examType, questionId)) continue;
           if (correct === "no") {
             uniqueIds.push(questionId);
             if (uniqueIds.length >= input.limit) break;

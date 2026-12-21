@@ -1,3 +1,4 @@
+import { usesStateMockAccess } from "@shared/stateMockAccess";
 import "./MockExamShell.css";
 import { michiganPoints, michiganQuestionPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
 import MunicipalMockPicker from "./MunicipalMockPicker";
@@ -499,7 +500,6 @@ function MockExamWorkspace({
   );
   const { user, loading: authLoading } = useAuth();
   const isQuebec = canonicalCourse?.examFamily === "qc-state";
-  const qc = useQcAccess(productKeyProp, isQuebec, user?.id, authLoading, reconcileQcMockCredential);
   const [navigatorOpen, setNavigatorOpen] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 769px)").matches);
   useEffect(() => {
     const media = window.matchMedia("(min-width: 769px)");
@@ -515,7 +515,12 @@ function MockExamWorkspace({
     } catch { return undefined; }
   });
   const [initialAccessToken] = useState(getStoredAccessToken);
-  const storedAccessTokenForAccess = isQuebec ? qc.accessToken : initialAccessToken;
+  // A signed pass or OTP cookie can be the only identity available on a
+  // device. These attempts must never share the anonymous draft slot.
+  const verifiedRecovery = isQuebec || (!user && (!storedEmailForAccess || !!initialAccessToken)
+    && usesStateMockAccess(productKeyProp));
+  const qc = useQcAccess(productKeyProp, verifiedRecovery, user?.id, authLoading, isQuebec ? reconcileQcMockCredential : undefined);
+  const storedAccessTokenForAccess = verifiedRecovery ? qc.accessToken : initialAccessToken;
   const { data: accessData } = trpc.stripe.checkAccess.useQuery(
     {
       examType: productKeyProp,
@@ -523,13 +528,13 @@ function MockExamWorkspace({
       accessToken: storedAccessTokenForAccess,
     },
     {
-      enabled: !isQuebec && freeQuestionLimit !== undefined,
+      enabled: !verifiedRecovery && freeQuestionLimit !== undefined,
       staleTime: 5 * 60 * 1000,
       retry: false,
       refetchOnWindowFocus: false,
     },
   );
-  const hasPaidAccess = isQuebec ? !!qc.proof : freeAccess || accessData?.hasAccess === true;
+  const hasPaidAccess = verifiedRecovery ? !!qc.proof : freeAccess || accessData?.hasAccess === true;
 
   usePageMeta({
     title,
@@ -578,17 +583,17 @@ function MockExamWorkspace({
     <MunicipalMockPicker mode={mode} profile={municipal} grade={municipalGrade} path={currentPath}
       disabled={startMock.isPending || (mode === "results" && saveStatus === "saving")} />;
   const recoveryForm = region ?? municipalGrade;
-  const recoveryKey = isQuebec
-    ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${qc.proof.owner}` : null
+  const recoveryKey = verifiedRecovery
+    ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${qc.proof.owner}` : null
     : `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
   const recoveryLoaded = useRef<string | null>(null);
   const [previousAttemptHref, setPreviousAttemptHref] = useState<string>();
 
-  const activityActorKey = isQuebec ? qc.proof?.owner ?? ""
+  const activityActorKey = verifiedRecovery ? qc.proof?.owner ?? ""
     : user ? `user:${user.id}` : `local:${storedEmailForAccess ?? "guest"}`;
   const legacyActorRef = useRef(activityActorKey);
   legacyActorRef.current = activityActorKey;
-  const currentActorRef = isQuebec ? qc.actorRef : legacyActorRef;
+  const currentActorRef = verifiedRecovery ? qc.actorRef : legacyActorRef;
   const identityRecoveryKey = recoveryKey && `${recoveryKey}:${activityActorKey}${qc.proof ? `:${qc.proof.id}` : ""}`;
   const [activityTracking, setActivityTracking] = useState<AssessmentActivityCapability | null>(null);
   const [trackingActorKey, setTrackingActorKey] = useState("");
@@ -605,7 +610,7 @@ function MockExamWorkspace({
   const [draftExamState, setExamState] = useState<ExamState>(
     streamOptions && streamOptions.length > 0 ? "stream-select" : "intro"
   );
-  const examState = isQuebec && (draftExamState === "active" || draftExamState === "results")
+  const examState = verifiedRecovery && (draftExamState === "active" || draftExamState === "results")
     && (!qc.proof || trackingActorKey !== qc.proof.owner || recoveryLoaded.current !== identityRecoveryKey)
     ? "intro" : draftExamState;
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
@@ -736,14 +741,14 @@ function MockExamWorkspace({
   // Prune on a verdict, not on loss of proof while a refresh is in flight.
   // This also runs on a fresh denied mount, where no previous key is known.
   useEffect(() => {
-    if (qc.studyScope?.isCurrent()) pruneQcMockDrafts(productKeyProp, recoveryKey);
-  }, [productKeyProp, qc.studyScope, recoveryKey]);
+    if (isQuebec && qc.studyScope?.isCurrent()) pruneQcMockDrafts(productKeyProp, recoveryKey);
+  }, [isQuebec, productKeyProp, qc.studyScope, recoveryKey]);
 
   // Restore only this tab's exam for the same course and learner. No new
   // questions are selected and the wall-clock deadline survives a refresh.
   useEffect(() => {
-    if (isQuebec && recoveryKey && currentActorRef.current !== activityActorKey) return;
-    if ((!isQuebec && authLoading) || recoveryLoaded.current === identityRecoveryKey) return;
+    if (verifiedRecovery && recoveryKey && currentActorRef.current !== activityActorKey) return;
+    if ((!verifiedRecovery && authLoading) || recoveryLoaded.current === identityRecoveryKey) return;
     if (recoveryLoaded.current !== null) {
       // Never carry an in-memory exam or pending activity into another actor.
       setActivityTracking(null);
@@ -752,7 +757,7 @@ function MockExamWorkspace({
       setScoredResult(null);
       setSessionToken("");
       setExamState(streamOptions?.length ? "stream-select" : "intro");
-      if (isQuebec) {
+      if (verifiedRecovery) {
         startMock.reset();
         submitMock.reset();
         setTrackingActorKey("");
@@ -787,7 +792,7 @@ function MockExamWorkspace({
         // Never copy or reinterpret one as a new regional form. Let its owner
         // deliberately open the original generic route, whose existing restore
         // path retains the issued questions, signed token, answers and deadline.
-        if (region && !isQuebec) {
+        if (region && !verifiedRecovery) {
           const previousKey = `echelon.mock.v1:${productKeyProp}:${user?.email ?? storedEmailForAccess ?? "guest"}`;
           const previousRaw = sessionStorage.getItem(previousKey);
           if (previousRaw) {
@@ -825,7 +830,7 @@ function MockExamWorkspace({
       const restoredStream = streamOptions?.find(option => option.productKey === saved.streamKey) ?? null;
       if (streamOptions?.length && !restoredStream) return;
       const legacy = saved.version === 1;
-      if (isQuebec && (legacy || saved.trackingActorKey !== activityActorKey)) return;
+      if (verifiedRecovery && (legacy || saved.trackingActorKey !== activityActorKey)) return;
       if (!legacy && (typeof saved.sessionToken !== "string" || !saved.sessionToken || typeof saved.sessionExamType !== "string")) return;
       if (saved.trackingActorKey && saved.trackingActorKey !== activityActorKey) return;
       // Old drafts have no observation history. Do not issue a replacement or
@@ -862,11 +867,11 @@ function MockExamWorkspace({
       setSaveStatus(legacy ? "guest" : "idle");
       toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
     } catch { /* Storage may be unavailable or an old draft invalid. */ }
-  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, isQuebec, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, startMock.reset, submitMock.reset, region, user?.email, storedEmailForAccess]);
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, startMock.reset, submitMock.reset, region, user?.email, storedEmailForAccess]);
 
   useEffect(() => {
     if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
-      || (isQuebec && currentActorRef.current !== activityActorKey) || trackingActorKey !== activityActorKey
+      || (verifiedRecovery && currentActorRef.current !== activityActorKey) || trackingActorKey !== activityActorKey
       || !["active", "results"].includes(examState) || !questions.length) return;
     try {
       sessionStorage.setItem(recoveryKey, JSON.stringify({
@@ -878,7 +883,7 @@ function MockExamWorkspace({
     } catch { /* Saving to the server remains available if local storage is full. */ }
   // The deadline is fixed. Timer ticks require no storage writes; answers,
   // navigation, flags and save status are persisted immediately for refresh.
-  }, [recoveryKey, identityRecoveryKey, currentActorRef, isQuebec, municipalGrade, sessionId, sessionToken, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
+  }, [recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
 
   useEffect(() => {
     if (!activityRestored || !activityTracking || trackingActorKey !== activityActorKey || authLoading) return;
@@ -966,7 +971,7 @@ function MockExamWorkspace({
   });
 
   const saveResult = () => {
-    if (isQuebec && (!trackingActorKey || trackingActorKey !== currentActorRef.current)) return;
+    if (verifiedRecovery && (!trackingActorKey || trackingActorKey !== currentActorRef.current)) return;
     if (submitMock.isPending || !sessionToken || legacyDraft) return;
     setSaveStatus("saving");
     submitMock.mutate({

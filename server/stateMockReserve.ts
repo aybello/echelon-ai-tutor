@@ -1,5 +1,11 @@
 import type { IssuedMockQuestion } from "./mockExamSession";
 
+// These numbers exist in signed mock review, never in the regular quiz bank.
+export function isStateMockReserve(course: string, id: number) {
+  return (course === "mi-wastewater-treatment" && id >= 60001 && id <= 60999)
+    || (course === "nc-water-treatment" && id >= 50001 && id <= 59999);
+}
+
 export type ReserveRow = {
   id: number;
   module: string;

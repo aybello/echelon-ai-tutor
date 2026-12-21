@@ -24,6 +24,21 @@ beforeEach(() => {
     return null;
   });
 });
+describe("US mock recovery without a local email hint", () => {
+  it.each(["mi-wastewater-treatment", "nc-water-treatment", "us-class1-water-dist", "pa-water-treatment"])(
+    "checks the %s pass before returning an owner for a restored token or verified cookie", async examType => {
+      const email = "a@example.test";
+      paid.add(email + ":" + examType);
+      m.verify.mockResolvedValue({ email, examTypes: [examType] });
+      const expected = { hasAccess: true, isOwner: false, recoveryOwner: hash("email:" + email) };
+      expect(await caller().checkAccess({ examType, accessToken: "restore-a" })).toStrictEqual(expected);
+      expect(await caller(null, email).checkAccess({ examType })).toStrictEqual(expected);
+      expect(await caller().checkAccess({ examType, email })).toStrictEqual({ hasAccess: false, isOwner: false });
+      paid.clear();
+      expect(await caller().checkAccess({ examType, accessToken: "restore-a" })).toStrictEqual({ hasAccess: false, isOwner: false });
+    });
+});
+
 describe("Quebec paid mock recovery owner proof", () => {
   it.each(["qc-opa", "qc-ord"])("returns the exact owner used by signed %s mocks for a rechecked restore token", async examType => {
     const result = await caller().checkAccess({ examType, accessToken: "restore-a", email: "wrong@example.test" });

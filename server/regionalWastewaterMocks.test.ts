@@ -9,6 +9,7 @@ import {
 import { resolveAccessForRequest } from "./_core/accessService";
 import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
+import { issueSubscriptionToken } from "./_core/subscriptionToken";
 import { trackEvent } from "./analytics";
 import { getDb } from "./db";
 import { mockBlueprintForBank } from "./mockBlueprint";
@@ -176,6 +177,50 @@ function checkScoredBlueprint(bankKey: string, version: number, draw: ReturnType
 }
 
 describe("regional water and wastewater mock issuance and submission", () => {
+  it.each(["mi-wastewater-treatment", "nc-water-treatment", "us-class1-water"])(
+    "saves %s against a verified restored pass and rejects a different owner", async courseKey => {
+      const { results } = fixture(courseKey, undefined, 2025);
+      const exam = appRouter.createCaller({ ...context, studentEmail: null }).exam;
+      const accessToken = await issueSubscriptionToken({ email: studentEmail, examTypes: [courseKey] });
+      const other = await issueSubscriptionToken({ email: "other@example.test", examTypes: [courseKey] });
+      const choice = courseKey === "us-class1-water" ? { studyState: "HI" as const }
+        : { municipalGrade: courseKey === "mi-wastewater-treatment" ? "C" as const : "D-Well" as const };
+      const active = await exam.startMock({ courseKey, accessToken, ...choice });
+      const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+      const input = {
+        sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey, examType: active.examType,
+        answers: manifest.questionNums.map(questionNum => ({ questionNum, selectedIndex: null })),
+      };
+      await expect(exam.submitMock({ ...input, accessToken: other })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      await expect(exam.submitMock({ ...input, accessToken })).resolves.toMatchObject({ persisted: true });
+      expect(results).toHaveLength(1);
+      expect(results[0].studentEmail).toBe(studentEmail);
+    });
+
+  it("does not attach an older anonymous attempt to a restored pass", async () => {
+    const courseKey = "mi-wastewater-treatment";
+    const { results } = fixture(courseKey);
+    const exam = appRouter.createCaller({ ...context, studentEmail: null }).exam;
+    const accessToken = await issueSubscriptionToken({ email: studentEmail, examTypes: [courseKey] });
+    const active = await exam.startMock({ courseKey });
+    const result = await exam.submitMock({ sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey,
+      examType: active.examType, accessToken, answers: active.questions.map(q => ({ questionNum: q.id, selectedIndex: null })) });
+    expect(result.persisted).toBe(false);
+    expect(results).toHaveLength(0);
+  });
+
+  it.each([["mi-wastewater-treatment", 60001], ["nc-water-treatment", 50001]] as const)(
+    "omits private %s mock-only items from the missed practice list", async (examType, questionId) => {
+      const rows = [{ questionId, correct: "no" }, { questionId: 19, correct: "no" }];
+      const db = { select: () => ({ from: () => ({ where: () => ({ orderBy: () => ({ limit: async () => rows }) }) }) }) };
+      vi.mocked(getDb).mockResolvedValue(db as unknown as NonNullable<Awaited<ReturnType<typeof getDb>>>);
+      const { quiz } = appRouter.createCaller(context);
+      expect(await quiz.getMissedQuestions({ examType, limit: 1 })).toEqual({ questionIds: [19], total: 1 });
+      rows.pop();
+      expect(await quiz.getMissedQuestions({ examType })).toEqual({ questionIds: [], total: 0 });
+      expect(await quiz.getMissedQuestions({ examType: "other" })).toEqual({ questionIds: [questionId], total: 1 });
+    });
+
   it("keeps the same unavailable point total when a double-value item retires before submission", async () => {
     const courseKey = "mi-wastewater-treatment";
     const { exam, rows } = fixture(courseKey);

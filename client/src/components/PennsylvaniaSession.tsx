@@ -89,6 +89,8 @@ function Workspace({ course, onLegacy }: { course: PaCourse; onLegacy: () => voi
       const check = await api.available.mutate({ course, accessToken });
       if (!active) return;
       setAccess(check);
+      // A pass may lapse during setup. Drop hidden tests without resetting the other choices.
+      setSelected(current => current.filter(test => check.tests.includes(test)));
       let raw: string | null;
       try { raw = sessionStorage.getItem(storage(course, check.owner)); } catch { return; }
       if (!raw) return;

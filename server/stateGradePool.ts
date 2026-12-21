@@ -4,7 +4,7 @@ import { canSnapshotMockSteps, selectMappedMockQuestions } from "./mockExamSessi
 import { miMockSupplement } from "./miMockSupplement";
 import { ncMockSupplement } from "./ncMockSupplement";
 import { michigan, miVersions, northCarolina, ncVersions } from "./stateGradePlans";
-import type { ReserveRow } from "./stateMockReserve";
+import { isStateMockReserve, type ReserveRow } from "./stateMockReserve";
 
 type Candidate = {
   id: number;
@@ -36,11 +36,10 @@ export function selectStateGradeQuestions<T extends Candidate>(
   }
   try {
     const versions = mi ? miVersions : ncVersions;
-    const reserved = (id: number) => mi ? id >= 60001 && id <= 60999 : id >= 50001 && id <= 59999;
     const seen = new Set<number>();
     const eligible: (T | ReserveRow)[] = [];
     for (const row of pool) {
-      if (!Number.isSafeInteger(row.id) || row.id < 1 || seen.has(row.id) || reserved(row.id)) {
+      if (!Number.isSafeInteger(row.id) || row.id < 1 || seen.has(row.id) || isStateMockReserve(courseKey, row.id)) {
         throw new Error("Duplicate, invalid or reserved question number");
       }
       seen.add(row.id);

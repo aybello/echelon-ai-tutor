@@ -32,6 +32,7 @@ import { eq, and, gt, count, isNull } from "drizzle-orm";
 import { ENV } from "../_core/env";
 import { notifyOwner } from "../_core/notification";
 import { resolveAccessForRequest, verifyAccessTokenAndRecheckDb } from "../_core/accessService";
+import { usesStateMockAccess } from "../../shared/stateMockAccess";
 import { practiceIdentity } from "../practiceQuestionReceipt";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { validateOneTimeCheckout } from "../stripe/validateOneTimeCheckout";
@@ -577,6 +578,10 @@ export const stripeRouter = router({
       }
       // The legacy email input is not proof of identity. Token access above is
       // resolved from the signed token itself and rechecked against live entitlements.
+      if (hasAccess && usesStateMockAccess(input.examType)) {
+        const { owner, context } = await practiceIdentity(ctx, input.accessToken);
+        if (context.user || normalizeEmail(context.studentEmail)) return { hasAccess, isOwner, recoveryOwner: owner };
+      }
       return { hasAccess, isOwner };
     }),
 

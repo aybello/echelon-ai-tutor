@@ -25,6 +25,29 @@ beforeAll(async () => {
   browser = await chromium.launch({ executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined, headless: true, args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
+describe("US paid courses without a local email", () => {
+  it.each([
+    ["mi-wastewater-treatment", true, false],
+    ["pa-water-treatment", false, false],
+    ["nc-water-treatment", true, true],
+    ["us-class1-water", false, true],
+  ] as const)("checks server access for %s with no email hint", async (course, token, pending) => {
+    const page = await browser.newPage();
+    await page.route("**/*", route => route.request().isNavigationRequest()
+      ? route.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+    try {
+      await page.goto("https://paid-gate.echelon.test/us");
+      await page.evaluate(({ course, token, pending }) => {
+        Object.assign(window, { course, allowed: true, pending, calls: [] });
+        if (token) localStorage.setItem("echelon_access_token", "synthetic-signed-restore");
+      }, { course, token, pending });
+      await page.addScriptTag({ content: script });
+      await page.getByText(pending ? "Checking your course access…" : "Contenu payé vérifié", { exact: true }).waitFor({ timeout: 4000 });
+      expect(await page.getByText("Contenu payé vérifié", { exact: true }).count()).toBe(pending ? 0 : 1);
+    } finally { await page.close(); }
+  });
+});
+
 describe("Quebec token-only paid gate", () => {
   for (const course of ["qc-opa", "qc-ord"]) {
     it.each([

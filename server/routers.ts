@@ -59,6 +59,8 @@ import { stripeRouter } from "./routers/stripeRouter";
 import { flashcardRouter } from "./routers/flashcardRouter";
 import { learnerQuestionColumns, parseLearnerQuestions, quebecPreviewRows, quizRouter } from "./routers/quizRouter";
 import { practiceIdentity } from "./practiceQuestionReceipt";
+import { usesStateMockAccess } from "../shared/stateMockAccess";
+import type { TrpcContext } from "./_core/context";
 import { dashboardRouter } from "./routers/dashboardRouter";
 import { quick10Router } from "./routers/quick10Router";
 import { magicLinkRouter } from "./routers/magicLinkRouter";
@@ -117,6 +119,22 @@ export const studyPlanCaptureInput = z.object({
    */
   stage: z.enum(["in_preview", "preview_complete"]).default("preview_complete"),
 });
+
+// An older pass-only mock can be signed as a guest. Never attach that result
+// to a paying learner, or let a pass replace an OAuth or OTP identity.
+async function mockLearnerContext(ctx: TrpcContext, key: string, token?: string, receipt?: string) {
+  if (resolveCourseKey(key)?.examFamily === "qc-state") return (await practiceIdentity(ctx, token)).context;
+  if (!usesStateMockAccess(key) || ctx.user || ctx.studentEmail || !token) return ctx;
+  if (receipt) {
+    try {
+      verifyMockSession(receipt, mockOwner({ userId: null, studentEmail: null }));
+      return ctx;
+    } catch {
+      // Submission and tutor review still require a valid signature for the owner below.
+    }
+  }
+  return (await practiceIdentity(ctx, token)).context;
+}
 
 export const appRouter = router({
   michiganWritten: michiganWrittenRouter,
@@ -464,7 +482,7 @@ export const appRouter = router({
           throw new TRPCError({ code: "BAD_REQUEST", message: "This Missouri grade is unavailable. Refresh the course list and check the exam date." });
         }
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
-        const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+        const mockContext = await mockLearnerContext(ctx, spec.courseKey, input.accessToken);
         const identity = await resolveLearningIdentity(mockContext);
         let targets: Record<string, number> = {};
         let preview = false;
@@ -700,7 +718,7 @@ export const appRouter = router({
         if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
 
         const qcCourse = resolveCourseKey(input.bankKey)?.examFamily === "qc-state";
-        const mockContext = qcCourse ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+        const mockContext = await mockLearnerContext(ctx, input.bankKey, input.accessToken, input.sessionToken);
         const identity = await resolveLearningIdentity(mockContext);
         const manifest = verifyMockSession(input.sessionToken, mockOwner(identity));
         const scoring = validateMockSubmission(manifest, input);
@@ -1158,7 +1176,7 @@ export const appRouter = router({
             }
           }
           if (input.mockSessionToken && input.mockReviewToken) {
-            const reviewContext = course.examFamily === "qc-state" ? (await practiceIdentity(ctx, input.accessToken)).context : ctx;
+            const reviewContext = await mockLearnerContext(ctx, course.courseKey, input.accessToken, input.mockSessionToken);
             const mockIdentity = await resolveLearningIdentity(reviewContext);
             const manifest = verifyMockReviewContext(input.mockSessionToken, input.mockReviewToken, mockOwner(mockIdentity));
             if (manifest.courseKey !== course.courseKey) {

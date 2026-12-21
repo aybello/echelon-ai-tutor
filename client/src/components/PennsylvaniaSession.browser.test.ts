@@ -22,9 +22,12 @@ beforeAll(async () => {
           sections:tests.map(test=>({test,questions:Array.from({length:paForms[test].count},
             (_,i)=>({question:test+' scenario '+(i+1),options:['Alpha','Bravo','Charlie','Delta']}))}))};
       }
+      const available = course => Object.keys(paForms).filter(key => paForms[key].course === course ||
+        (key === 'distribution' && sessionStorage.getItem('distributionPass') === 'active'));
       const client={pennsylvaniaSession:{
-        available:{mutate:async ({accessToken,course}) => ({owner:accessToken||'first', tests: Object.keys(paForms).filter(key=>paForms[key].course===course)})},
-        start:{mutate:async ({tests}) => {
+        available:{mutate:async ({accessToken,course}) => ({owner:accessToken||'first', tests:available(course)})},
+        start:{mutate:async ({course,tests}) => {
+          if (tests.some(test => !available(course).includes(test))) throw new Error('Check your access to each selected course.');
           sessionStorage.setItem('deadline',String(Date.now()+14400000));
           sessionStorage.setItem('issued',JSON.stringify(tests));
           return form(tests);
@@ -114,6 +117,26 @@ it("uses one clock for both water exams, restores flags and answers, and reports
   expect(saved.map((a: unknown[]) => a[0])).toEqual([1,2]);
   await button(/Review answers/).first().click();
   await page.getByText("Review available").waitFor();
+}), 20000);
+
+it("drops an expired pass on retry and keeps the learner's other choices", async () => fixture(async page => {
+  await page.addInitScript(() => sessionStorage.setItem("distributionPass", "active"));
+  await page.goto(path(0));
+  const filtration = page.getByRole("checkbox", { name: /Conventional filtration/ });
+  const distribution = page.getByRole("checkbox", { name: /Water distribution/ });
+  const start = page.getByRole("button", { name: /Start timed session/ });
+  await filtration.uncheck();
+  await distribution.check();
+  await page.getByText("2 tests · 83 questions · 4 hours").waitFor();
+  await page.evaluate(() => sessionStorage.removeItem("distributionPass"));
+  await start.click();
+  await page.getByRole("button", { name: "Try again" }).click();
+  await page.getByText("1 test · 34 questions · 4 hours").waitFor();
+  expect(await distribution.count()).toBe(0);
+  expect(await filtration.isChecked()).toBe(false);
+  await start.click();
+  await page.getByText("water scenario 1", { exact: true }).waitFor();
+  expect(await page.evaluate(() => sessionStorage.getItem("issued"))).toBe(JSON.stringify(["water"]));
 }), 20000);
 
 it("checks all four entry courses, account changes and the older independent practice route", async () => fixture(async page => {
