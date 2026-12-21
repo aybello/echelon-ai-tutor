@@ -37,6 +37,14 @@ def load():
         (CONTENT / 'ny-operator-review-2026-12/corrections.json').read_text())}
     rows = {}
     blocked = exclusions()
+    for edit in json.loads((CONTENT / "us-reference-review-2026-12/corrections.json").read_text()):
+        bank, num = edit["bankKey"], edit["questionNum"]
+        if set(edit["set"]) != {"explanation", "steps"}:
+            blocked.add(f"us:{bank}:{num}")
+            continue
+        # ABC stores steps as compact JSON. Rank items by the same feedback
+        # the grade assembler displays, using only the reviewed source.
+        edits["us", bank, num] = edit
     for package, pattern in [
         ("us", 'us-banks/*/questions/bank-*.json'),
         ("exp", 'exam-bank-expansion/wpi*/additions.json'),
@@ -48,9 +56,12 @@ def load():
                 num = row['questionNum']
                 edit = edits.pop((package, folder, num), None)
                 if edit:
-                    if not all(row[k] == v for k, v in edit["expected"].items()):
+                    if not all((json.loads(row[k]) if k == "steps" else row[k]) == v
+                               for k, v in edit["expected"].items()):
                         raise ValueError(f"Unexpected NY revision {folder} {num}")
                     row.update(edit["set"])
+                    if "steps" in edit["set"]:
+                        row["steps"] = json.dumps(row["steps"], ensure_ascii=False, separators=(",", ":"))
                     row.update(zip(("optionA", "optionB", "optionC", "optionD"), row["options"]))
                     row["correctAnswer"] = row["options"][row["correctIndex"]]
                 key = f"{package}:{folder}:{num}"

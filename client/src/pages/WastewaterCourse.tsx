@@ -302,6 +302,11 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
           <p>Technical chapters are shared across states. The local chapter covers credential scope.{" "}
             {mockFormat === undefined && "Echelon’s general mock has 100 questions, a three-hour timer and a 70% target. "}
             Check the issuer’s rules for your exam.</p>
+          {path.code === "WA" && path.stream === "collection" && <p>
+            Washington’s voluntary WWCPA collection program requires at least 70% on each required module.
+            Specialist IV also includes an oral exam. Your combined practice score does not assess those requirements.{" "}
+            <a href="https://www.wastewatercpa.com/application.html" target="_blank" rel="noopener noreferrer">Check the WWCPA requirements ↗</a>
+          </p>}
           {learner && <p>Practice, cards and game progress stay in this browser until you sign out or clear site data. Keep this tab open for your timed mock and its review.</p>}
           {page === "home" && <details><summary>Chapter references</summary>
             {book.references.map(r => <section key={r.area}>

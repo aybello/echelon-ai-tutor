@@ -1,5 +1,19 @@
 # Shared drinking-water question review
 
+## December release candidate
+
+The [46-row correction plan](../../content/us-reference-review-2026-12/corrections.json) addresses the findings below. It clarifies T139 and D183, specifies the application in D013, reconciles the rounded flow and reverse check in D208 and cleans up 42 worked solutions. It preserves all answer positions. The original approved inputs remain pinned. Only the New York grade inventory projects these changes automatically. The ordinary ABC courses still use the database.
+
+Run the [offline verifier](../../scripts/verify-us-reference-corrections.mjs) from a clean checkout. The optional rollback directory must be new and outside the repository. Keep the output private.
+
+```sh
+env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs scripts/verify-us-reference-corrections.mjs --prepare-rollback "$PRIVATE/abc-undo"
+```
+
+The verifier checks both release files, all 500 questions, the 25 treatment and 21 distribution edits, the D208 calculation, rejection of drift and exact restoration of reviewed fields. The [NY release procedure](NY-WATER-BANK-REVIEW.md) explains how to compare private exports with the proposed changes using `--additional-plan`. Compare ABC as its own batch. A mismatch, incomplete export or withheld item blocks publication. If already corrected, skip the write. If pending, a qualified reviewer must approve the wording and the live target before an authorized operator uses the question correction planner. Use a separate dry run, digest, backup, transaction and receipt for this file. Verify it independently of the NY questions and notes. Compare a fresh export and check the four study surfaces before promotion. Roll back only a confirmed matching batch with a newly reviewed inverse plan.
+
+## Original findings
+
 Reviewed the repository snapshot at `e3a31c345` on 2026-12-20. The two banks support **independent technical practice**. The review found no clear safety-critical keyed error. Two items need tighter wording before reuse in scored assessments. There is no basis here for promising a particular state exam, class, score, continuing education credit or operating procedure.
 
 ## What the four routes can teach
