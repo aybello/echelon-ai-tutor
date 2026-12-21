@@ -1,0 +1,40 @@
+.mes-grade-choice {
+  margin: 18px 0 22px;
+  padding: 16px;
+  border: 1px solid #c9e4ee;
+  background: #f1f9fc;
+  border-radius: 14px;
+  text-align: left;
+  color: #153555;
+  font-size: 14px;
+}
+.mes-grade-choice label { display: block; font-weight: 700; margin-bottom: 10px; }
+.mes-grade-choice select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border-radius: 9px;
+  border: 1px solid #7aa5b6;
+  padding-inline: 10px;
+  background: white;
+  font-size: 15px;
+  color: inherit;
+}
+.mes-grade-choice select:focus-visible { outline: 3px solid #00748b; outline-offset: 3px; }
+.mes-grade-choice p { margin: 12px 0 0; color: #455e73; font-size: 13px; line-height: 1.55; }
+.mes-grade-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 12px auto;
+  padding: 0 20px;
+  max-width: 1100px;
+  font-size: 13px;
+  color: #34516a;
+}
+.mes-grade-switch a { color: #035e81; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .mes-grade-choice { padding: 12px; }
+  .mes-grade-choice select { font-size: 14px; padding-inline: 5px; }
+}

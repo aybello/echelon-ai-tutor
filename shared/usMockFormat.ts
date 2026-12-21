@@ -2,6 +2,7 @@ import { wastewaterMockFormat } from "./usWastewaterMock";
 import { matchedUSCourses, US_STATE_CONFIGS, usLocalExamLabel } from "./usExamRouting";
 import { getCourseByKey } from "./courseRegistry";
 import { readUSStudyContext } from "./usStudyContext";
+import { municipalMock, type MunicipalGrade } from "./municipalMock";
 
 const hour = 3600;
 const standardWaterI = new Set(["us-class1-water", "us-class1-water-dist"]);
@@ -15,6 +16,7 @@ type USMockFormat = {
   passThreshold: number;
   pretestState?: "OR" | "NV" | "UT" | "SD" | "AZ" | "MO";
   timerState?: "SC";
+  municipalGrade?: MunicipalGrade;
 };
 
 /** Never use a conflicting URL to choose a clock, scoring plan or saved attempt. */
@@ -47,7 +49,12 @@ function scoredOnly(count: number, hours = 3, passThreshold = 0.7): USMockFormat
 }
 
 /** Overrides for full mocks only. Practice sets, preview limits and access stay course-owned. */
-export function usMockFormat(courseKey: string, state?: string, now?: Date): USMockFormat | undefined {
+export function usMockFormat(courseKey: string, state?: string, now?: Date, grade?: MunicipalGrade): USMockFormat | undefined {
+  if (grade) {
+    const form = municipalMock(courseKey);
+    if (form?.grade !== grade || (state && state !== form.code)) return;
+    return { ...scoredOnly(50, form.hours), municipalGrade: grade };
+  }
   switch (courseKey) {
     case "wi-water-treatment": return scoredOnly(80, 3, 0.75);
     case "wi-water-distribution": return scoredOnly(40, 3, 0.75);

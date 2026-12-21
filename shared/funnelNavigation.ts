@@ -15,6 +15,7 @@ import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { getReleasedUSProduct } from "./usCommercialRelease";
 import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
+import { municipalSelection } from "./municipalMock";
 
 export const FUNNEL_PROVINCES = ["ON", "BC", "AB", "SK", "MB", "NS"] as const;
 export type FunnelProvince = typeof FUNNEL_PROVINCES[number];
@@ -301,6 +302,11 @@ export function safeCurrentDestination(destination: string): string {
         if (grade) params.set("grade", grade);
       }
     }
+  }
+  const dedicatedMock = /^\/us\/mock\/([a-z0-9-]+)$/.exec(url.pathname);
+  if (dedicatedMock) {
+    const grade = municipalSelection(dedicatedMock[1], url.searchParams);
+    if (grade && grade !== "invalid") params.set("grade", grade);
   }
   if (url.pathname === "/dashboard" && params.has("course")) {
     const result = dashboardExamResult(url.searchParams);

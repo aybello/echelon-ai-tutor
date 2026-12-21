@@ -161,7 +161,7 @@ describe("mock exam terminal results recovery action", () => {
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       // These are lexical dependencies of the real component callback, not handler logic.
-      region: stateCode, localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
+      region: stateCode, municipalGrade: undefined, localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: "user:5" }, activityActorKey: "user:5", showProvinceSelector: false, selectedProvince: "Ontario",
       resolveCourseKey: () => ({ questionBankKey: "class1-water" }), deadlineRef: { current: null }, finalTimeRef: { current: 0 },
       submitMock: { reset: vi.fn() }, resultSavedRef: { current: true }, setExamState, toast: { error },
@@ -177,9 +177,16 @@ describe("mock exam terminal results recovery action", () => {
     expect(setExamState).toHaveBeenCalledWith("active");
     expect(startingRef.current).toBe(false);
   });
-  it.each(["failed issue", "actor changed"])("preserves the current draft when %s prevents a new exam", async reason => {
+  it.each(["failed issue", "actor changed", "wrong grade", "wrong count", "wrong clock", "preview"])("preserves the current draft when %s prevents a new exam", async reason => {
+    const municipalGrade = reason === "failed issue" || reason === "actor changed" ? undefined : "D";
+    const productKey = municipalGrade ? "fl-wastewater-treatment" : "class1-water";
     const mutateAsync = vi.fn(async () => {
       if (reason === "failed issue") throw new Error("New exam unavailable");
+      if (municipalGrade) return {
+        sessionId: "mismatched-exam", municipalGrade: reason === "wrong grade" ? "I-SP" : "D",
+        questions: Array.from({ length: reason === "wrong count" ? 100 : 50 }, cachedQuestion),
+        duration: reason === "wrong clock" ? 10800 : 7200, preview: reason === "preview",
+      };
       return { sessionId: "other-actor-exam" };
     });
     const startingRef = { current: false };
@@ -193,7 +200,8 @@ describe("mock exam terminal results recovery action", () => {
     const deadlineRef = { current: 123 };
     const resultSavedRef = { current: true };
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
-      ...setters, startingRef, startMock: { mutateAsync }, productKey: "class1-water", storedAccessTokenForAccess: undefined,
+      ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
+      municipalGrade, EXAM_QUESTIONS: 50, EXAM_DURATION: 7200,
       region: undefined, localPractice: undefined, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: reason === "actor changed" ? "user:6" : "user:5" }, activityActorKey: "user:5",
       showProvinceSelector: false, selectedProvince: "Ontario", resolveCourseKey: () => ({ questionBankKey: "class1-water" }),
@@ -201,13 +209,16 @@ describe("mock exam terminal results recovery action", () => {
     });
     await callback();
     expect(mutateAsync).toHaveBeenCalledTimes(1);
-    expect(mutateAsync).toHaveBeenCalledWith({ courseKey: "class1-water", accessToken: undefined });
+    expect(mutateAsync).toHaveBeenCalledWith({
+      courseKey: productKey, accessToken: undefined, ...(municipalGrade && { municipalGrade }),
+    });
     for (const setter of Object.values(setters)) expect(setter).not.toHaveBeenCalled();
     expect(reset).not.toHaveBeenCalled();
     expect(deadlineRef.current).toBe(123);
     expect(resultSavedRef.current).toBe(true);
     expect(startingRef.current).toBe(false);
     if (reason === "failed issue") expect(error).toHaveBeenCalledWith("New exam unavailable");
+    else if (municipalGrade) expect(error).toHaveBeenCalledWith("This exam did not match your selected grade. Refresh the page and try again.");
     else expect(error).not.toHaveBeenCalled();
   });
 });
