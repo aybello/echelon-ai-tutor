@@ -509,6 +509,9 @@ function MockExamWorkspace({
   );
   const { user, loading: authLoading } = useAuth();
   const isQuebec = canonicalCourse?.examFamily === "qc-state";
+  const ownerRecovery = usesStateMockAccess(productKeyProp)
+    || productKeyProp === "fl-wastewater-treatment" || productKeyProp === "in-wastewater-treatment";
+  const rpcClient = trpc.useUtils().client;
   const [navigatorOpen, setNavigatorOpen] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 769px)").matches);
   useEffect(() => {
     const media = window.matchMedia("(min-width: 769px)");
@@ -582,6 +585,9 @@ function MockExamWorkspace({
   const [reviewToken, setReviewToken] = useState<string | undefined>();
   const [previewSession, setPreviewSession] = useState(false);
   const [legacyDraft, setLegacyDraft] = useState(false);
+  const [legacyAnonymousSession, setLegacyAnonymousSession] = useState(false);
+  const [anonymousDraftKey, setAnonymousDraftKey] = useState<string>();
+  const [selectedAnonymousKey, setSelectedAnonymousKey] = useState<string>();
   // Display only. Server grading reads the marker from the signed session.
   const [delawareThreshold, setDelawareThreshold] = useState<0.75>();
   const [saveError, setSaveError] = useState("");
@@ -736,6 +742,8 @@ function MockExamWorkspace({
       setReviewToken(undefined);
       setPreviewSession(issued.preview);
       setLegacyDraft(false);
+      setLegacyAnonymousSession(false);
+      setAnonymousDraftKey(undefined);
       deadlineRef.current = issued.deadline;
       finalTimeRef.current = issued.duration;
       setSaveStatus("idle");
@@ -773,6 +781,7 @@ function MockExamWorkspace({
   // Restore only this tab's exam for the same course and learner. No new
   // questions are selected and the wall-clock deadline survives a refresh.
   useEffect(() => {
+    let cancelled = false;
     if (verifiedRecovery && recoveryKey && currentActorRef.current !== activityActorKey) return;
     if ((!verifiedRecovery && authLoading) || recoveryLoaded.current === identityRecoveryKey) return;
     if (recoveryLoaded.current !== null) {
@@ -812,8 +821,73 @@ function MockExamWorkspace({
     recoveryLoaded.current = identityRecoveryKey;
     if (!recoveryKey) return;
     setPreviousAttemptHref(undefined);
-    try {
-      const raw = sessionStorage.getItem(recoveryKey);
+    setAnonymousDraftKey(undefined);
+    const restore = async () => { try {
+      let raw = sessionStorage.getItem(recoveryKey);
+      let serverVerified = false;
+      let anonymous = false;
+      if (ownerRecovery) {
+        // Exact-main used guest/email slots and local:<hint> actors. Search
+        // only this form (and a separate generic fallback), never another grade.
+        const prefix = `echelon.mock.v1:${productKeyProp}:`;
+        const suffix = recoveryForm ? recoveryForm + ":" : "";
+        const sameForm = (key: string) => {
+          const tail = key.slice(prefix.length);
+          return key.startsWith(prefix) && (suffix ? tail.startsWith(suffix) : !tail.includes(":"));
+        };
+        const keys = [...new Set([selectedAnonymousKey, recoveryKey, ...Object.keys(sessionStorage).filter(sameForm),
+          ...(region ? Object.keys(sessionStorage).filter(key => key.startsWith(prefix) && !key.slice(prefix.length).includes(":")) : [])]
+          .filter((key): key is string => !!key))];
+        raw = null;
+        for (const key of keys) {
+          const candidateRaw = sessionStorage.getItem(key);
+          if (!candidateRaw) continue;
+          try {
+            const saved = JSON.parse(candidateRaw);
+            if (saved.version !== 2 || !Number.isFinite(saved.updatedAt) || Date.now() - saved.updatedAt > 86400000
+              || typeof saved.sessionToken !== "string" || !saved.sessionToken) continue;
+            const result = await rpcClient.exam.recoverMock.query({ courseKey: productKeyProp,
+              sessionToken: saved.sessionToken, accessToken: storedAccessTokenForAccess,
+              ...((selectedAnonymousKey === key || saved.legacyAnonymousSession === true) && { legacyAnonymous: true as const }) });
+            if (cancelled || currentActorRef.current !== activityActorKey) return;
+            if (!("sessionId" in result)) {
+              if (sameForm(key)) setAnonymousDraftKey(key);
+              else if (region) {
+                const href = new URL(window.location.href); href.searchParams.delete("state");
+                setPreviousAttemptHref(`${href.pathname}${href.search}${href.hash}`);
+              }
+              continue;
+            }
+            // Receipt, not the URL or saved client metadata, defines the form.
+            if (result.municipalGrade !== municipalGrade || result.region !== (extended ? extendedChoice : region)
+              || result.extended !== extended) {
+              if (region && !result.region && !result.municipalGrade) {
+                const href = new URL(window.location.href); href.searchParams.delete("state");
+                setPreviousAttemptHref(`${href.pathname}${href.search}${href.hash}`);
+              }
+              continue;
+            }
+            if (saved.sessionId !== result.sessionId || saved.sessionExamType !== result.examType
+              || !Array.isArray(saved.questions) || !Array.isArray(saved.answers)
+              || saved.questions.length !== result.questionNums.length
+              || saved.questions.some((q: ExamQuestion, i: number) => q.id !== result.questionNums[i])) continue;
+            // Discard supplemental capabilities from the former login method.
+            // Never replay prior answers as new activity or reuse saved keys.
+            saved.questions = result.questions ?? saved.questions.map((q: ExamQuestion) => ({
+              id: q.id, module: q.module, question: q.question, options: q.options,
+            }));
+            saved.deadline = result.deadline;
+            saved.previewSession = result.preview;
+            saved.activityTracking = null;
+            saved.reviewToken = undefined;
+            saved.trackingActorKey = activityActorKey;
+            anonymous = result.mode === "anonymous";
+            serverVerified = true;
+            raw = JSON.stringify(saved);
+            break;
+          } catch { /* Wrong owner, invalid receipt or denied access: leave the slot untouched. */ }
+        }
+      }
       if (!raw) {
         // Released shared-route drafts did not record a reliable study state.
         // Never copy or reinterpret one as a new regional form. Let its owner
@@ -858,7 +932,7 @@ function MockExamWorkspace({
       const restoredStream = streamOptions?.find(option => option.productKey === saved.streamKey) ?? null;
       if (streamOptions?.length && !restoredStream) return;
       const legacy = saved.version === 1;
-      if (verifiedRecovery && (legacy || saved.trackingActorKey !== activityActorKey)) return;
+      if (verifiedRecovery && (legacy || (!serverVerified && saved.trackingActorKey !== activityActorKey))) return;
       if (!legacy && (typeof saved.sessionToken !== "string" || !saved.sessionToken || typeof saved.sessionExamType !== "string")) return;
       if (saved.trackingActorKey && saved.trackingActorKey !== activityActorKey) return;
       // Old drafts have no observation history. Do not issue a replacement or
@@ -875,6 +949,8 @@ function MockExamWorkspace({
       setActivityRestored(canRestoreTracking && saved.activityCompleted !== true);
       setActivityCompleted(saved.activityCompleted === true);
       setLegacyDraft(legacy);
+      setLegacyAnonymousSession(anonymous);
+      setAnonymousDraftKey(undefined);
       setSessionToken(saved.sessionToken ?? "");
       setDelawareThreshold(!legacy && saved.delawareThreshold === 0.75 ? 0.75 : undefined);
       setSessionExamType(saved.sessionExamType ?? "");
@@ -895,8 +971,10 @@ function MockExamWorkspace({
       resultSavedRef.current = false;
       setSaveStatus(legacy ? "guest" : "idle");
       toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
-    } catch { /* Storage may be unavailable or an old draft invalid. */ }
-  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, extended, startMock.reset, submitMock.reset, region, user?.email, storedEmailForAccess]);
+    } catch { /* Storage may be unavailable or an old draft invalid. */ } };
+    void restore();
+    return () => { cancelled = true; };
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, extended, region, user?.email, storedEmailForAccess, selectedAnonymousKey]);
 
   useEffect(() => {
     if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
@@ -905,6 +983,7 @@ function MockExamWorkspace({
     try {
       sessionStorage.setItem(recoveryKey, JSON.stringify({
         version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
+        legacyAnonymousSession,
         activityTracking, trackingActorKey, trackingBankKey, activityCompleted,
         examState, municipalGrade, timeLeft: finalTimeRef.current, deadline: deadlineRef.current, streamKey: selectedStream?.productKey,
         saved: saveStatus === "saved",
@@ -912,7 +991,7 @@ function MockExamWorkspace({
     } catch { /* Saving to the server remains available if local storage is full. */ }
   // The deadline is fixed. Timer ticks require no storage writes; answers,
   // navigation, flags and save status are persisted immediately for refresh.
-  }, [recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, legacyDraft, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
+  }, [recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, legacyDraft, legacyAnonymousSession, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
 
   useEffect(() => {
     if (!activityRestored || !activityTracking || trackingActorKey !== activityActorKey || authLoading) return;
@@ -988,6 +1067,7 @@ function MockExamWorkspace({
   // `scoredResult` supplies the authoritative Class IV 100-question total.
   const recordMockActivity =
     !legacyDraft &&
+    !legacyAnonymousSession &&
     !showPreviewGate &&
     (examState === "active" || (examState === "results" && !scoredResult));
   useLearningActivitySession({
@@ -1006,6 +1086,7 @@ function MockExamWorkspace({
     submitMock.mutate({
       sessionId, sessionToken, examType: sessionExamType, bankKey: productKey,
       accessToken: storedAccessTokenForAccess,
+      ...(legacyAnonymousSession && { legacyAnonymous: true as const }),
       // The server uses the original signed deadline to calculate time spent, even on older drafts.
       ...(stream ? { stream } : {}),
       // Every selected question is submitted, including unanswered questions.
@@ -1249,6 +1330,13 @@ function MockExamWorkspace({
                   Recover previous attempt
                 </Link>
               </div>}
+              {anonymousDraftKey && <div style={{ marginBottom: 20, padding: 14, border: "1px solid #CBD5E1", borderRadius: 12 }}>
+                <p>This earlier attempt was anonymous. Continue its original questions, answers and timer without adding it to your personal history.</p>
+                <button onClick={() => {
+                  recoveryLoaded.current = null;
+                  setSelectedAnonymousKey(anonymousDraftKey);
+                }}>Continue legacy anonymous attempt</button>
+              </div>}
               <button
                 className="mes-start-button"
                 disabled={startMock.isPending || !activityActorKey}
@@ -1371,7 +1459,7 @@ function MockExamWorkspace({
           </div>
 
           {/* Score history */}
-          <ScoreHistory sessionId={sessionId} examType={scoreExamType ?? productKey} stream={stream} />
+          {!legacyAnonymousSession && <ScoreHistory sessionId={sessionId} examType={scoreExamType ?? productKey} stream={stream} />}
 
           {/* Module breakdown — weakest first */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>

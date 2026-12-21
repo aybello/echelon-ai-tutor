@@ -2,13 +2,13 @@ import { chromium, type Browser } from "@playwright/test";
 import { build } from "esbuild";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { PDFDocument } from "pdf-lib";
+import { decodePDFRawStream, PDFDocument, PDFRawStream } from "pdf-lib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 let browser: Browser;
 let script: string;
 let css: string;
-const original = "https://pay.stripe.com/receipts/payment/synthetic";
+const original = "https://pay.stripe.com/receipts/payment/synthetic?s=ap";
 type Harness = typeof window & {
   calls: { purchaseId: number }[];
   finish: (success: boolean) => void;
@@ -154,6 +154,17 @@ describe("operator reimbursement receipts", { timeout: 15000 }, () => {
         expect(pdf.getPageCount()).toBe(1);
         expect(pdf.getTitle()).toContain(fr ? "Reçu de paiement" : "Payment receipt");
         expect(pdf.getPage(0).getSize()).toEqual({ width: 612, height: 792 });
+        // Inspect metadata and decompressed streams, including hex-encoded text;
+        // a compressed-byte search alone would miss a printed private URL.
+        const contents = pdf.context.enumerateIndirectObjects().map(([, object]) =>
+          object.toString() + (object instanceof PDFRawStream
+            ? Buffer.from(decodePDFRawStream(object).decode()).toString("latin1") : "")
+        ).join("\n").replace(/<([0-9a-f\s]+)>/gi, (_, hex: string) =>
+          Buffer.from(hex.replace(/\s/g, ""), "hex").toString("latin1"));
+        expect(contents).toContain("operator@example.test");
+        expect(contents).not.toContain(original);
+        expect(contents).not.toContain("pay.stripe.com");
+        expect(contents).not.toContain("synthetic?s=ap");
         expect(await page.evaluate(() => (window as Harness).resets)).toBe(2);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 

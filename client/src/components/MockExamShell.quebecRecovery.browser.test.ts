@@ -19,7 +19,12 @@ const modules: Record<string, string> = {
   "@/_core/hooks/useAuth": "export const useAuth=()=>({user:null,loading:false});",
   "@/lib/trpc": `
     import {useState,useCallback} from 'react';
-    export const trpc={useUtils:()=>({client:{stripe:{checkAccess:{query:async input=>{const token=input.accessToken;const allowed=token==='restore-a'||token==='restore-b';window.accessCalls.push({input});return {hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):undefined};}}}}}),stripe:{checkAccess:{useQuery:(input,options)=>{
+    export const trpc={useUtils:()=>({client:{exam:{recoverMock:{query:async input=>{
+      if(input.sessionToken!=='signed-'+input.accessToken)throw Error('Wrong owner');
+      const saved=JSON.parse(sessionStorage.getItem(Object.keys(sessionStorage).find(key=>key.startsWith('echelon.mock.v1:'))));
+      return {mode:'owned',sessionId:saved.sessionId,examType:window.course,courseKey:window.course,region:'HI',extended:false,
+        deadline:saved.deadline,preview:false,questionNums:[71],questions:null};
+    }}},stripe:{checkAccess:{query:async input=>{const token=input.accessToken;const allowed=token==='restore-a'||token==='restore-b';window.accessCalls.push({input});return {hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):undefined};}}}}}),stripe:{checkAccess:{useQuery:(input,options)=>{
       const token=input.accessToken;const allowed=options.enabled&&(token==='restore-a'||token==='restore-b');
 
       return {data:options.enabled?{hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):null}:undefined,isLoading:false,isFetching:false,isSuccess:!!options.enabled,isError:false,refetch:async()=>{}};

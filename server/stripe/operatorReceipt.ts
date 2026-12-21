@@ -101,9 +101,20 @@ export async function listOperatorReceipts(ctx: TrpcContext) {
 }
 
 function safeStripeUrl(url: string | null) {
-  if (!url || url.length > 2048 || /\/(cs_|pi_)/.test(url)
-    || !/^https:\/\/pay\.stripe\.com\/receipts\/(?:payment\/)?[A-Za-z0-9_-]+$/.test(url)) return null;
-  return url;
+  if (!url || url.length > 2048 || /\/(cs_|pi_)/.test(url)) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.origin !== "https://pay.stripe.com" || parsed.username || parsed.password
+      || !/^\/receipts\/(?:payment\/)?[A-Za-z0-9_-]+$/.test(parsed.pathname)
+      // Retain Stripe's receipt display parameter, not arbitrary redirect queries.
+      || (parsed.search !== "" && parsed.search !== "?s=ap")) return null;
+    // Parsing normalizes traversal, backslashes and whitespace. Require the
+    // original shape too, excluding those aliases and fragments (even empty).
+    if (url !== parsed.origin + parsed.pathname + parsed.search) return null;
+    return url;
+  } catch {
+    return null;
+  }
 }
 
 /** Reconcile the amount actually paid, independent of today's course price. */

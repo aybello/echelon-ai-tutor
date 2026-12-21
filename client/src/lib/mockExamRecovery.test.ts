@@ -165,6 +165,7 @@ describe("mock exam terminal results recovery action", () => {
     const setters = Object.fromEntries([
       "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
+      "setLegacyAnonymousSession", "setAnonymousDraftKey",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview",
     ].map(name => [name, vi.fn()]));
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {

@@ -145,6 +145,15 @@ describe("Read-only Stripe receipt verification", () => {
   });
 
   it.each([
+    "https://pay.stripe.com/receipts/payment/fixture?s=ap",
+    "https://pay.stripe.com/receipts/fixture?s=ap",
+  ])("preserves the exact verified provider-style receipt URL (%s)", async receipt_url => {
+    const latest_charge = { ...charge, receipt_url };
+    mocks.retrieve.mockResolvedValue({ ...session, payment_intent: { ...intent, latest_charge } });
+    expect(await getOperatorReceipt(otp, row.id)).toMatchObject({ stripeReceiptUrl: receipt_url });
+  });
+
+  it.each([
     ["wpi-class2-water", "usd", 14900],
     ["us-class1-water", "cad", 14900],
     ["oit", "cad", 4500],
@@ -193,6 +202,22 @@ describe("Read-only Stripe receipt verification", () => {
   it.each(["https://pay.stripe.com.invalid/receipts/payment/fixture", "http://pay.stripe.com/receipts/other",
     "https://pay.stripe.com@other.example.test/receipts/foo", "https://pay.stripe.com/receipts/../other",
     "https://pay.stripe.com/receipts/payment/fixture?next=other", "https://pay.stripe.com/receipts/payment/pi_private",
+    "https://other.example.test/receipts/payment/fixture?s=ap",
+    Object.assign(new URL("https://pay.stripe.com/receipts/payment/fixture?s=ap"), { username: "fixture", password: "fixture" }).href,
+    "https://pay.stripe.com/receipts/payment/ignored/../fixture?s=ap",
+    "https://pay.stripe.com/receipts/payment/ignored/%2e%2e/fixture?s=ap",
+    "https://pay.stripe.com/receipts/payment/ignored\\..\\fixture?s=ap",
+    "https://pay.stripe.com/receipts/payment/cs_private?s=ap",
+    "https://pay.stripe.com/receipts/payment/pi_private?s=ap",
+    "https://pay.stripe.com/receipts/payment/fixture?s=ap&next=https%3A%2F%2Fother.example.test",
+    "https://pay.stripe.com/receipts/payment/fixture?s=ap&s=ap",
+    "https://pay.stripe.com/receipts/payment/fixture?s=other",
+    "https://pay.stripe.com/receipts/payment/fixture?s=ap#other",
+    "https://pay.stripe.com/receipts/payment/fixture?s=ap#",
+    "https://pay.stripe.com/receipts/payment/fixture?s=%61p",
+    "https://pay.stripe.com/receipts/payment/fixture?",
+    "https://pay.stripe.com/receipts/payment/fixture\n?s=ap",
+    "https://pay.stripe.com:444/receipts/payment/fixture?s=ap",
   ])("suppresses non-receipt URLs and internal references (%s)", async receipt_url => {
     const latest_charge = { ...charge, receipt_url, receipt_number: "pi_private" };
     mocks.retrieve.mockResolvedValue({ ...session, payment_intent: { ...intent, latest_charge } });
