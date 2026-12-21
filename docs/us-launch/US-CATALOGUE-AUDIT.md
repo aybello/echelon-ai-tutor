@@ -1,5 +1,7 @@
 # US course catalogue audit · 20 December 2026
 
+> **December 21 update** · All 200 state and subject selections now have at least one listed product. The two wastewater passes cover all 35 editions previously absent. The December 20 figures below remain a historical snapshot. Follow the [release check](RELEASE-CHECK.md) for current inventory, checkout, learner access and review requirements.
+
 The [50-state review](US-STATE-REVIEW.md) gives the local scope and next check for each state. This audit covers four operator subjects in 50 states, with one row per state and subject. A row can contain several courses, a single pass can appear in multiple rows, and a match can cover just one grade.
 
 **165 of 200 selections point to a product in the public inventory.** The other 35 have free guides and proposed paid wastewater editions. The two wastewater passes were absent from the inventory. The four new drinking-water connections are branch changes awaiting integration. Their underlying products already appear in the public feed.

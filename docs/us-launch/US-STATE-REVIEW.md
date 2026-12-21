@@ -1,5 +1,7 @@
 # U.S. operator course review by state
 
+> **December 21 update** · All 200 state and subject selections now have at least one listed product. The two wastewater passes cover all 35 editions previously absent. The December 20 figures below remain a historical snapshot. Follow the [release check](RELEASE-CHECK.md) for current inventory, checkout, learner access and review requirements.
+
 Editorial review of all 50 states and four streams on December 20, 2026 UTC. Each state links to its [research record](../../shared/usExamResearch.ts), including issuer URLs, observations and limits. The findings compare those records with the [catalogue rules](../../shared/usExamRouting.ts), [regional exam outlines](WPI-REGIONAL-OUTLINES.md), [local treatment review](LOCAL-TREATMENT-REVIEW.md) and [local collection review](LOCAL-COLLECTION-REVIEW.md). This is a review of existing evidence. It includes no fresh regulator confirmations, professional signoff or live purchase tests.
 
 ## Reading the table
