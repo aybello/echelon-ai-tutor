@@ -111,7 +111,7 @@ export function validateOneTimeCheckout(
     currency,
     amountPaidCents: session.amount_total ?? 0,
     paymentIntentId:
-      typeof session.payment_intent === "string" ? session.payment_intent : null,
+      typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
     customerName:
       session.customer_details?.name ?? session.metadata?.customer_name ?? null,
     phone:

@@ -28,7 +28,7 @@ export default function Privacy() {
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
             Privacy & Security
           </h1>
-          <p style={{ fontSize: 14, color: "#94A3B8", margin: 0 }}>Last updated: October 14, 2026</p>
+          <p style={{ fontSize: 14, color: "#94A3B8", margin: 0 }}>Last updated December 21, 2026</p>
         </div>
 
         <LegalSection title="1. Who We Are">
@@ -78,6 +78,15 @@ export default function Privacy() {
           <p>If an employer or utility provides your access, authorized managers can see course activation, practice activity, platform-recorded study time, session dates and durations, readiness indicators, weak-topic summaries, exam dates you enter, and exam outcomes recorded in the platform. A manager or ORO may sign an immutable training-record snapshot, which remains available to the operator. Managers do not receive the text of private AI Tutor conversations or individual answer content. Some records may need to be retained for contractual, training-record, security, legal, or aggregate reporting purposes after a deletion request.</p>
         </LegalSection>
 
+        <LegalSection title="6a. Optional community features">
+          <div id="community-privacy" style={{ scrollMarginTop: 96 }}>
+            <p><strong>Work profile.</strong> You can save your employment status, employer, region, interest in Teams and ambassador choice. We use a code derived from your verified email to link these choices to your account. For training planning, we compare workplace names with active Teams subscriptions and count current individual buyers. The internal employer report hides groups and counts below three. Saving a profile does not contact your employer or give them access to your records. You can skip the question or <a href="/community#employer" style={{ color: "#3B82F6" }}>edit or remove your profile</a>.</p>
+            <p><strong>Study crews.</strong> We record coded membership, invitation status, join times and weekly participation. We check your answers to confirm completion. Other members see group size, progress and streaks without names, answers or scores. In small groups, others may infer who participated. Share invitations only with people you trust. You can leave a crew in Community.</p>
+            <p><strong>Referral offers.</strong> Where available, we use your verified email, codes, verification attempts, purchase references and payment status to check eligibility, prevent duplicate claims and apply or reverse rewards. Referrers see reward totals without buyer names or email addresses.</p>
+            <p><strong>Sharing.</strong> You decide whether to share an invitation, an exam success message or a request for reimbursement or team training. Review the text and any receipt before sharing. Your chosen app and recipients receive the information you send.</p>
+          </div>
+        </LegalSection>
+
         <LegalSection title="7. Your Rights">
           <ul>
             <li><strong>Access:</strong> Request a copy of the data we hold about you.</li>
@@ -90,6 +99,7 @@ export default function Privacy() {
 
         <LegalSection title="8. Cookies and Analytics Storage">
           <p>Authorized Echelon administrators can review recorded learning activity and successful sign-in dates and methods to support learners and operate the service. New internal sign-in reporting stores a server-derived account ID or one-way verified-email hash, method and timestamp, not passwords, codes, tokens, IP addresses, browsing history or tutor conversation text. It respects existing measurement refusals, Do Not Track and Global Privacy Control. Historical sign-ins may be incomplete; recorded study time is not total time online. This reporting is not sent to advertising or public analytics services.</p>
+          <p>We may keep a crew invitation or referral code in your browser tab’s session storage to carry it through sign-in or checkout. If you verify your email for a referral offer, a signed cookie containing your email and the offer code can confirm that verification for up to 30 minutes.</p>
           <p>Echelon uses cookies to maintain your session after signing in. First-party product reporting also stores a persistent pseudonymous browser identifier in local storage; the server hashes this identifier before storing events. Acquisition categories are stored for the browser session. You can clear cookies and local storage from your browser settings; the <a href="/account" style={{ color: "#3B82F6" }}>Account page</a> also provides sign-out controls.</p>
           <p>Our existing public analytics receives only allowlisted page paths and categories, with dynamic values replaced by route templates. It does not receive query strings, fragments, referrers, personal page titles or arbitrary event fields. Authentication, invitation, claim, activation, purchase-confirmation and private learner pages are excluded from page reporting.</p>
           <p>Google Ads measurement starts automatically on approved public pages and for verified purchases, without an on-page permission prompt. It measures which ads lead to visits and purchases. Our Google consent defaults permit advertising cookies and ad-click attribution in Canada except Quebec, and in the United States. All other regions, including the EEA, UK and Switzerland, and Quebec retain denied advertising-storage and advertising-user-data defaults. Google may send limited cookieless signals in those regions; no cookie permission is inferred from browsing or from this page's measurement switch.</p>

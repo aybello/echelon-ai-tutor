@@ -1,4 +1,5 @@
 import { createAppTrpcLinks } from "@/lib/trpcLinks";
+import { captureReferral } from "@/lib/referralOffer";
 import { startPrivacyAnalytics } from "@/lib/privacyAnalytics";
 import { enableFontStylesheet } from "@/lib/fontStylesheet";
 import { watchOtherTabLogout } from "@/lib/logout";
@@ -17,6 +18,7 @@ import "./index.css";
 import "./mobile-layout-repairs.css";
 
 installChunkLoadRecovery(window);
+captureReferral();
 startPrivacyAnalytics(window, document);
 enableFontStylesheet(document);
 

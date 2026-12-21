@@ -44,6 +44,8 @@ function isProcedure(procedure: string, namespace: string): boolean {
 export function getTrpcRateLimitPolicy(rawUrl: string): TrpcRateLimitPolicy {
   const procedures = extractProcedures(rawUrl);
 
+  if (procedures.includes("referral.requestCode")) return "contact";
+
   if (procedures.some(procedure =>
     procedure === "incidentCommand.debrief" ||
     procedure === "incidentCommand.evaluateJudgment"
@@ -57,6 +59,7 @@ export function getTrpcRateLimitPolicy(rawUrl: string): TrpcRateLimitPolicy {
 
   if (procedures.some(procedure =>
     procedure === "auth.login" ||
+    procedure === "referral.verifyCode" ||
     procedure === "dashboardAuth.sendOtp" ||
     procedure === "dashboardAuth.verifyOtp" ||
     isProcedure(procedure, "magicLink") ||

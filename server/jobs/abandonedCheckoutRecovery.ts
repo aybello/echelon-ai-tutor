@@ -1,6 +1,7 @@
 import { and, eq, gt, inArray, isNull, lt } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
 import { getDb } from "../db";
+import { CANADIAN_RECOVERY_PRODUCTS } from "../abandonedCheckout";
 import { abandonedCheckouts, purchases } from "../../drizzle/schema";
 import { isSyntheticCustomerEmail } from "../../shared/revenueReporting";
 import { resolveQuizGateOffer } from "../../shared/checkoutOffer";
@@ -118,6 +119,10 @@ export async function runAbandonedCheckoutRecovery(
     .from(abandonedCheckouts)
     .where(
       and(
+        // Older queue rows predate the regional check during extraction.
+        // Exclude USD and US-only products before selecting addresses.
+        eq(abandonedCheckouts.currency, "cad"),
+        inArray(abandonedCheckouts.productKey, CANADIAN_RECOVERY_PRODUCTS),
         eq(abandonedCheckouts.optOut, false),
         isNull(abandonedCheckouts.recoveryEmailSentAt),
         isNull(abandonedCheckouts.recoveredAt),

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getActiveIndividualProductByKey, formatProductPrice } from "@shared/products";
 import { getCourseByKey } from "@shared/courseRegistry";
@@ -22,12 +23,13 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
   });
   // A signed-in learner who already has the course is sent to it, not asked to pay again.
   const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
+  const referral = useReferralCheckout(courseKey, true);
   const checkout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
       if (data.url) window.location.assign(data.url);
       else { inFlight.current = false; setError("Le paiement n'a pas pu s'ouvrir. Veuillez réessayer."); }
     },
-    onError: () => { inFlight.current = false; setError("Le paiement n'a pas pu s'ouvrir. Veuillez réessayer."); },
+    onError: error => { referral.onError(error); inFlight.current = false; setError("Le paiement n'a pas pu s'ouvrir. Veuillez réessayer."); },
   });
   if (!product) return null;
   const course = getCourseByKey(courseKey);
@@ -43,17 +45,18 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
   const status = availability.isLoading ? "loading" : availability.isError ? "error"
     : availability.data?.products.some(item => item.key === product.key) === true ? "available" : "unavailable";
   const pending = checkout.isPending || inFlight.current;
-  const price = formatProductPrice(product);
+  const price = referral.price ?? formatProductPrice(product);
   return <div className="qc-purchase mt-5" data-qc-purchase={courseKey} data-purchase-status={status}>
     <p><strong>{price}</strong> · Paiement unique · Accès de 12 mois à ce cours</p>
-    <button type="button" className={`${buttonClass} mt-3`} disabled={status !== "available" || pending} aria-busy={pending}
+    {status === "available" && referral.notice}
+    <button type="button" className={`${buttonClass} mt-3`} disabled={status !== "available" || pending || referral.disabled} aria-busy={pending}
       onClick={() => {
-        if (status !== "available" || inFlight.current) return;
+        if (status !== "available" || inFlight.current || !referral.ready()) return;
         inFlight.current = true;
         setError("");
-        checkout.mutate({ productKey: product.key, utmSource: source, locale: "fr" });
+        checkout.mutate({ productKey: product.key, utmSource: source, locale: "fr", ...referral.payload });
       }}>
-      {pending ? "Ouverture du paiement…" : `Acheter le cours · ${price}`}
+      {pending ? "Ouverture du paiement…" : referral.action ?? `Acheter le cours · ${price}`}
     </button>
     {status === "loading" && <p role="status" className="mt-2 text-sm">Vérification de la disponibilité…</p>}
     {status === "unavailable" && <p role="status" className="mt-2 text-sm">Le paiement est temporairement indisponible. Veuillez réessayer sous peu.</p>}

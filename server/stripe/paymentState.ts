@@ -1,3 +1,4 @@
+import { reverseReferralReward } from "./referralRewards";
 import { createHash } from "node:crypto";
 import { and, eq, inArray } from "drizzle-orm";
 import { productAnalyticsEvents, purchaseEmailOutbox, purchases, stripeEventLog } from "../../drizzle/schema";
@@ -92,6 +93,7 @@ export async function revokeIndividualPurchases(
     changed ??= purchase;
   }
   if (rows.length) {
+    await reverseReferralReward(tx, paymentIntentId);
     await tx.update(purchaseEmailOutbox).set({ status: "failed", leaseToken: null })
       // Sent confirmations are retained. Pending confirmations must not claim new access.
       .where(and(

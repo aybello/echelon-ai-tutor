@@ -290,6 +290,15 @@ describe("forward-only migration safety", () => {
         standaloneApply: { tables: ["product_pulse_responses"] },
         verifierAllowMissingTables: ["product_pulse_responses"],
       }),
+      expect.objectContaining({
+        version: 92,
+        tag: "0092_operator_community",
+        file: "drizzle/0092_operator_community.sql",
+        sha256: "a657e8ffa62a46f18ee0ca1fc157d0a4d418d4472b4831c7b602a439300f42ef",
+        proposedOnly: true,
+        standaloneApply: { tables: ["employer_preferences", "study_crews", "study_crew_members", "referral_links", "referral_claims", "referral_verifications"] },
+        verifierAllowMissingTables: ["employer_preferences", "study_crews", "study_crew_members", "referral_links", "referral_claims", "referral_verifications"],
+      }),
     ]);
     const baseline = await loadSchemaContract(manifest.baseline.contract);
     const baselineRaw = await readFile(
@@ -1040,7 +1049,7 @@ describe("forward-only migration safety", () => {
 
     expect(
       planForwardMigrations(manifest, rows).map(migration => migration.version)
-    ).toEqual([59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91]);
+    ).toEqual([59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]);
   });
 });
 

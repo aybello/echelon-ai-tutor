@@ -8,6 +8,7 @@ import PurchaseEmailDelivery from "@/components/PurchaseEmailDelivery";
 
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { EmployerInsights } from "@/components/adoption/EmployerInsights";
 import { trpc } from "@/lib/trpc";
 import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
@@ -1958,6 +1959,7 @@ export default function Admin() {
         {activeTab === "managedDesk" && <ManagedDeskAdmin />}
 
         {/* -- ORGANIZATIONS TAB -- */}
+        {activeTab === "orgs" && <EmployerInsights />}
         {activeTab === "orgs" && (
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>

@@ -1,3 +1,6 @@
+import type Stripe from "stripe";
+import { REFERRAL_CODE_PATTERN, REFERRAL_DISCOUNT_CENTS } from "../../shared/referral";
+import { createOfferCheckout, verifiedOfferEmail } from "../stripe/referralCheckout";
 import { waterPracticeForCourse } from "../../shared/usWaterPractice";
 import { wastewaterStreamForProduct } from "../../shared/wastewaterPaths";
 import { hasWastewaterPass } from "../wastewaterCourses/access";
@@ -122,6 +125,7 @@ export const stripeRouter = router({
   createCheckoutSession: publicProcedure
     .input(z.object({
       productKey: z.string(),
+      referralCode: z.string().regex(REFERRAL_CODE_PATTERN).optional(),
       // Optional catalogue context when the browser suppresses Referer.
       studyState: z.string().regex(/^[A-Z]{2}$/).optional(),
       email: z.string().email().optional(),
@@ -222,7 +226,8 @@ export const stripeRouter = router({
       const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
       const guestState = publicStudyState(checkoutState);
 
-      const session = await stripe.checkout.sessions.create({
+      if (input.referralCode) userEmail = await verifiedOfferEmail(ctx, input.referralCode, input.email);
+      const checkoutParams: Stripe.Checkout.SessionCreateParams = {
         payment_method_types: ["card"],
         mode: "payment",
         // Carry the same public course title onto Stripe's payment receipt.
@@ -284,7 +289,10 @@ export const stripeRouter = router({
         // receipt endpoint disclosing any private metadata before sign-in.
         success_url: `${appBaseUrl}/purchase-success?session_id={CHECKOUT_SESSION_ID}${guestState ? "&studyState=" + guestState : ""}`,
         cancel_url: cancelUrl.href,
-      });
+      };
+      const session = input.referralCode
+        ? await createOfferCheckout(db, stripe, checkoutParams, input.referralCode, userEmail!, ctx.user?.id, currency, unitAmount)
+        : await stripe.checkout.sessions.create(checkoutParams);
 
       const checkoutAnalytics = {
         userId: ctx.user?.id?.toString() ?? null,
@@ -294,7 +302,7 @@ export const stripeRouter = router({
         anonymousId: input.visitorId ?? null,
         extra: {
           currency,
-          amountCents: unitAmount,
+          amountCents: input.referralCode ? unitAmount - REFERRAL_DISCOUNT_CENTS : unitAmount,
           source: input.analyticsContext?.source ?? "unknown",
           device: input.analyticsContext?.device ?? "unknown",
           province: input.analyticsContext?.province ?? "unknown",

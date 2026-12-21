@@ -13,6 +13,7 @@ import { useAuth } from "./_core/hooks/useAuth";
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "@shared/novaScotiaPreparation";
 import { studyRouteJurisdiction } from "@/lib/checkoutJurisdiction";
+import { ReferralOffer } from "@/components/adoption/ReferralOffer";
 import { findEquipment } from "@shared/equipmentRegistry";
 import { useProvince } from "@/hooks/useProvince";
 import Landing from "./pages/Landing";
@@ -50,6 +51,8 @@ const WastewaterCollectionGuide = lazy(() => import("./pages/WastewaterCollectio
 
 // Admin / account
 const Admin = lazy(() => import("./pages/Admin"));
+const OperatorCommunity = lazy(() => import("./pages/OperatorCommunity"));
+const CrewChallenge = lazy(() => import("./pages/CrewChallenge"));
 const Account = lazy(() => import("./pages/Account"));
 const Login = lazy(() => import("./pages/Login"));
 const StudentDashboard = lazy(() => import("./pages/StudentDashboard"));
@@ -504,6 +507,8 @@ function Router() {
         <Route path={"/continuing-education"} component={ContinuingEducation} />
         <Route path={"/purchase-success"} component={PurchaseSuccess} />
         <Route path={"/subscription-success"} component={SubscriptionSuccess} />
+        <Route path={"/community"} component={OperatorCommunity} />
+        <Route path={"/crew-challenge"} component={CrewChallenge} />
         <Route path={"/account"} component={Account} />
         <Route path={"/login"}>{() => { window.location.replace("/account"); return null; }}</Route>
         <Route path={"/auth/magic"} component={MagicLinkConsume} />
@@ -602,7 +607,7 @@ function App() {
           <div className="echelon-system-shell page-enter">
             {/* <main> landmark for accessibility — required by WCAG 2.1 */}
             <main>
-              <NovaScotiaCourseGuard />
+              <ReferralOffer><NovaScotiaCourseGuard /></ReferralOffer>
             </main>
           </div>
           <PhoneGate />

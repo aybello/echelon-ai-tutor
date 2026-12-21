@@ -8,6 +8,7 @@ import { BarChart3, BookOpen, Building2, Gift, LibraryBig, Lightbulb, PencilLine
 import SiteFooter from "@/components/SiteFooter";
 import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { Link, useSearch, useLocation } from "wouter";
+import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
@@ -759,6 +760,7 @@ function CheckoutButton({
   usPricingSearch?: string;
 }) {
   const tr = useT();
+  const referral = useReferralCheckout(productKey);
   const trackProductSelection = trpc.funnelAnalytics.track.useMutation();
   const access = trpc.stripe.checkAccess.useQuery({ examType: productKey }, {
     enabled: Boolean(usCourseHref), retry: 1, staleTime: 30_000,
@@ -774,7 +776,7 @@ function CheckoutButton({
       if (data.url) window.location.href = data.url;
       else checkoutFailed();
     },
-    onError: checkoutFailed,
+    onError: error => { referral.onError(error); checkoutFailed(); },
   });
 
   if (usCourseHref && access.data?.hasAccess) {
@@ -791,7 +793,7 @@ function CheckoutButton({
   }
 
   function handleClick() {
-    if (disabled || createSession.isPending || inFlight.current) return;
+    if (disabled || createSession.isPending || inFlight.current || !referral.ready()) return;
     inFlight.current = true;
     setFailed(false);
     const attribution = {
@@ -806,6 +808,7 @@ function CheckoutButton({
     });
     createSession.mutate({
       productKey,
+      ...referral.payload,
       ...missouriCheckoutSelection(productKey, usPricingSearch),
       locale: currentSiteLanguage(),
       province: jurisdiction,
@@ -820,10 +823,11 @@ function CheckoutButton({
   const busy = createSession.isPending || inFlight.current;
   return (
     <>
+      {!disabled && referral.notice}
       <button
         type="button"
         onClick={handleClick}
-        disabled={disabled || busy}
+        disabled={disabled || busy || referral.disabled}
         aria-busy={busy}
         style={{
           padding: "11px 0",
@@ -845,7 +849,7 @@ function CheckoutButton({
           ...style,
         }}
       >
-        {busy ? tr("Opening secure checkout…", "Ouverture de la page de paiement sécurisé…") : disabled ? tr("Coming Soon", "Bientôt disponible") : label}
+        {busy ? tr("Opening secure checkout…", "Ouverture de la page de paiement sécurisé…") : disabled ? tr("Coming Soon", "Bientôt disponible") : referral.action ?? label}
       </button>
       {failed && <p role="alert">{tr("Checkout could not open. Please try again.", "Impossible d’ouvrir le paiement. Veuillez réessayer.")}</p>}
     </>
@@ -2104,7 +2108,8 @@ function ProductCard({
   const isUSPreparation = Boolean(usPricingSearch) && product.key.startsWith("wpi-");
   const pricingState = usPricingSearch ? getStateByCode(readUSStudyContext(usPricingSearch).state?.code) : undefined;
   const grade = usLocalExamLabel(pricingState, resolveCourseKey(product.key));
-  const price = priceLabel(product.key, product.priceCAD);
+  const referral = useReferralCheckout(product.available ? product.key : undefined);
+  const price = referral.price ?? priceLabel(product.key, product.priceCAD);
   const quizPath = PRODUCT_STUDY_PATHS[product.key]?.quizPath;
   const quizHref = quizPath && courseProvinceHref(quizPath, product.key, new URLSearchParams(searchString).get("province"), searchString);
   const displayName = isWpi && wpiLabel ? wpiLabel.shortName : product.shortName;

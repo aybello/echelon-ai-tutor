@@ -109,6 +109,7 @@
     "nodemailer": "^10.2.1",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.3.289",
+    "qrcode.react": "4.2.0",
     "react": "^19.3.0",
     "react-chartjs-2": "^5.3.1",
     "react-day-picker": "^9.11.1",
