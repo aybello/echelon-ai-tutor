@@ -41,7 +41,7 @@ export function compactClassifiedPool<T extends WaterItem & {
   return [...held, ...spare.slice(0, Math.max(0, count - held.length))];
 }
 
-/** Applies only to the shared Class II–IV drinking-water mocks in Arizona and Missouri.
+/** Shared Class II–IV drinking-water mocks in Arizona, Missouri and extended practice.
  * The two Class I banks use their own governed selectors. */
 export function regionalWaterPool<T extends WaterItem>(
   courseKey: string, rows: T[], targets: Record<string, number>, count: number,

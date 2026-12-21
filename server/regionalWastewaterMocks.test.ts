@@ -18,6 +18,7 @@ import {
   mockOwner, mockSpecification, scoredMockQuestionNums, verifyMockReviewContext, verifyMockSession,
 } from "./mockExamSession";
 import { appRouter } from "./routers";
+import { extendedStateFor, extendedStates } from "../shared/extendedMock";
 
 vi.mock("./db", () => ({ getDb: vi.fn() }));
 vi.mock("./_core/accessService", async original => ({
@@ -129,7 +130,9 @@ function fixture(courseKey: string, targets?: number[], blueprintVersion = 1, la
   }));
   // Short municipal forms require real, reviewed item identities, not just
   // a module name. Model the DB's serialized options from the local release.
-  if (["fl-wastewater-treatment", "in-wastewater-treatment", "mi-wastewater-treatment", "nc-water-treatment"].includes(courseKey)) {
+  if (["fl-wastewater-treatment", "in-wastewater-treatment", "mi-wastewater-treatment", "nc-water-treatment",
+    "ca-wastewater-treatment", "nm-water-treatment", "ok-water-distribution", "ok-wastewater-collection",
+    "de-water-distribution", "de-water-treatment", "de-wastewater-treatment", "ms-wastewater-collection"].includes(courseKey)) {
     const source: Array<Omit<(typeof rows)[number], "options"> & { options: string[] }> = JSON.parse(
       readFileSync(`content/us-banks/${courseKey}/questions/bank-250.json`, "utf8"));
     rows.splice(0, rows.length, ...source.map(row => ({ ...row, bankKey, options: JSON.stringify(row.options) })));
@@ -177,6 +180,100 @@ function checkScoredBlueprint(bankKey: string, version: number, draw: ReturnType
 }
 
 describe("regional water and wastewater mock issuance and submission", () => {
+  const longerForms = extendedStates.flatMap(studyState =>
+    [...new Set(editions.map(([, key]) => key))].filter(key => extendedStateFor(key, studyState))
+      .map(courseKey => ({ studyState, courseKey })));
+
+  it("keeps the variable-length practice option on its reviewed courses", async () => {
+    expect(longerForms).toHaveLength(54);
+    const { exam } = fixture("wpi-class2-water");
+    for (const studyState of ["MO", "AZ", "SC", undefined] as const) {
+      await expect(exam.startMock({ courseKey: "wpi-class2-water", studyState, extendedPractice: true }))
+        .rejects.toMatchObject({ code: "BAD_REQUEST" });
+    }
+  });
+
+  it.each(longerForms)("preserves the 100-item $studyState $courseKey default and signs a separate 110",
+    async ({ courseKey, studyState }) => {
+      const { exam, results, attempts } = fixture(courseKey, undefined, 2025);
+      const owner = mockOwner({ userId: null, studentEmail });
+      const standard = await exam.startMock({ courseKey, studyState });
+      expect(standard.questions).toHaveLength(100);
+      const active = await exam.startMock({ courseKey, studyState, extendedPractice: true });
+      const manifest = verifyMockSession(active.token, owner);
+      expect(manifest.extendedState).toBe(studyState);
+      expect(new Set(manifest.questionNums).size).toBe(110);
+      expect(active.questions.every(q => !("scored" in q || "correctIndex" in q))).toBe(true);
+      const scored = new Set(scoredMockQuestionNums(manifest));
+      expect(scored.size).toBe(100);
+      let answered = 0;
+      const answers = session.issuedMockQuestions(manifest)!.map(({ questionNum, correctIndex }) => ({
+        questionNum, selectedIndex: !scored.has(questionNum) || answered++ < 69 ? correctIndex : null,
+      }));
+      const result = await exam.submitMock({ sessionId: active.sessionId, sessionToken: active.token,
+        bankKey: courseKey, examType: active.examType, answers });
+      expect(result).toMatchObject({ score: 69, total: 100, passed: false, persisted: true });
+      expect(result.review.filter(q => !q.scored)).toHaveLength(10);
+      expect(attempts).toHaveLength(100);
+      expect(results).toHaveLength(1);
+      expect(scoredMockQuestionNums(verifyMockSession(standard.token, owner))).toHaveLength(100);
+    });
+
+  it.each([
+    ["ok-water-distribution", 50, 35, 10800], ["ok-wastewater-collection", 50, 35, 10800],
+    ["de-water-distribution", 100, 75, 10800], ["de-water-treatment", 100, 75, 10800],
+    ["de-wastewater-treatment", 100, 75, 10800], ["ms-wastewater-collection", 100, 70, 14400],
+  ] as const)("enforces the signed %s pass mark and duration", async (courseKey, total, threshold, duration) => {
+    const { exam } = fixture(courseKey);
+    for (const score of [threshold - 1, threshold]) {
+      const active = await exam.startMock({ courseKey });
+      expect(active.duration).toBe(duration);
+      const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+      const rows = session.issuedMockQuestions(manifest)!;
+      expect(rows).toHaveLength(total);
+      const answers = rows.map(({ questionNum, correctIndex }, index) => ({
+        questionNum, selectedIndex: index < score ? correctIndex : null,
+      }));
+      expect(await exam.submitMock({ sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey,
+        examType: active.examType, answers })).toMatchObject({ score, total, passed: score >= threshold, unavailableCount: 0 });
+    }
+  });
+
+  it.each([
+    ["II", 90, 9000, 50, 105, 150, 4],
+    ["III", 61, 12600, 25, 68, 97, 2],
+  ] as const)("requires both California grade %s thresholds even when answers are reordered",
+    async (municipalGrade, count, duration, binary, minimum, total, mathPoints) => {
+      const courseKey = "ca-wastewater-treatment";
+      const { exam, results, attempts } = fixture(courseKey);
+      const owner = mockOwner({ userId: null, studentEmail });
+      expect((await exam.startMock({ courseKey })).questions).toHaveLength(100);
+      for (const [score, math, passed] of [[minimum - 1, 5, false], [minimum, 4, false], [minimum, 5, true]] as const) {
+        const active = await exam.startMock({ courseKey, municipalGrade });
+        const manifest = verifyMockSession(active.token, owner);
+        expect(active.duration).toBe(duration);
+        expect(active.questions).toHaveLength(count);
+        expect(active.questions.every((q, i) => q.options.length === (i < binary ? 2 : 4)
+          && !("correctIndex" in q || "explanation" in q))).toBe(true);
+        const issued = session.issuedMockQuestions(manifest)!;
+        expect(issued.filter(row => row.isCalc)).toHaveLength(10);
+        const single = score - math * mathPoints - 2 * (count - binary - 10);
+        const answers = issued.map(({ questionNum, correctIndex }, i) => ({
+          questionNum, selectedIndex: i < single || (i >= binary && i < count - 10 + math) ? correctIndex : null,
+        })).reverse();
+        const submission = { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey, examType: active.examType, answers };
+        await expect(exam.submitMock({ ...submission, answers: answers.map(a => a.questionNum === issued[0].questionNum
+          ? { ...a, selectedIndex: 2 } : a) })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+        const result = await exam.submitMock(submission);
+        expect(result).toMatchObject({ score, total, passed, persisted: true, unavailableCount: 0 });
+        expect(result.review.every(row => row.scored && row.correctIndex !== null)).toBe(true);
+        expect(verifyMockReviewContext(active.token, result.reviewToken!, owner).municipalGrade).toBe(municipalGrade);
+        expect(await exam.submitMock(submission)).toEqual(result);
+      }
+      expect(attempts).toHaveLength(3 * count);
+      expect(results.map(row => row.passed)).toEqual(["no", "no", "yes"]);
+    });
+
   it.each(["mi-wastewater-treatment", "nc-water-treatment", "us-class1-water"])(
     "saves %s against a verified restored pass and rejects a different owner", async courseKey => {
       const { results } = fixture(courseKey, undefined, 2025);
@@ -246,6 +343,7 @@ describe("regional water and wastewater mock issuance and submission", () => {
     ["nc-water-treatment", "B-Well", 45, 10800, 32],
     ["nc-water-treatment", "C-Well", 45, 10800, 32],
     ["nc-water-treatment", "D-Well", 45, 10800, 32],
+    ["nm-water-treatment", "WS3", 120, 10800, 84],
   ] as const)("scores %s %s using signed positions and current supplemental content", async (courseKey, municipalGrade, count, duration, minimum) => {
     const { exam, results, attempts } = fixture(courseKey);
     const owner = mockOwner({ userId: null, studentEmail });

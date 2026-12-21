@@ -76,7 +76,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-type Start = { courseKey: string; studyState?: string; municipalGrade?: string };
+type Start = { courseKey: string; studyState?: string; municipalGrade?: string; extendedPractice?: boolean };
 type Submit = { bankKey: string; sessionToken: string; answers: { questionNum: number; selectedIndex: number | null }[] };
 const trials = [1, 7, 17, 29, 38, 55, 70, 82, 99, 110];
 const origin = "https://mock.echelon.test";
@@ -87,7 +87,9 @@ const url = (key: string, state?: string) => origin + (standalone(key) ? "/" + k
 // Expectations are independent of the production format resolver. Only 110-item
 // forms in this matrix include trial questions.
 const format = (count: number, hours = 3, percent = 70) => ({ count, hours, percent, scored: count === 110 ? 100 : count });
-type Format = ReturnType<typeof format>;
+type Format = ReturnType<typeof format> & {
+  california?: { statements: number; mathPoints: number; minimum: number; points: number };
+};
 async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[]) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const errors: string[] = [], starts: Start[] = [], submits: Submit[] = [];
@@ -110,7 +112,7 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
         duration, deadline: now + duration * 1000,
         questions: Array.from({ length: spec.count }, (_, i) => ({
           id: 7001 + i, module: "Operations", question: "Practice item " + (i + 1),
-          options: ["Alpha", "Bravo", "Charlie", "Delta"],
+          options: i < (spec.california?.statements ?? 0) ? ["True", "False"] : ["Alpha", "Bravo", "Charlie", "Delta"],
         })) };
     });
     await page.exposeFunction("submit", (input: Submit) => {
@@ -120,11 +122,16 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
         questionNum, correctIndex: 0, explanation: "Explanation for " + questionNum,
         scored: spec.count === spec.scored || !trials.includes(questionNum - 7000),
       }));
-      const weight = (index: number) => spec.count === 75 && index >= 50 ? 2 : 1;
+      const ca = spec.california;
+      const weight = (index: number) => ca
+        ? (index < ca.statements ? 1 : index >= spec.count - 10 ? ca.mathPoints : 2)
+        : spec.count === 75 && index >= 50 ? 2 : 1;
       const total = review.reduce((sum, item, i) => sum + (item.scored ? weight(i) : 0), 0);
       const score = review.reduce((sum, item, i) => sum +
         (item.scored && item.correctIndex === input.answers[i].selectedIndex ? weight(i) : 0), 0);
-      return { score, total, pct: Math.round(score / total * 100), passed: score / total >= spec.percent / 100, persisted: true,
+      const passed = ca ? score >= ca.minimum && input.answers.slice(-10).filter(a => a.selectedIndex === 0).length >= 5
+        : score / total >= spec.percent / 100;
+      return { score, total, pct: Math.round(score / total * 100), passed, persisted: true,
         unavailableCount: 0, moduleBreakdown: { Operations: { correct: score, total } }, reviewToken: "receipt", review };
     });
     await run(page, starts, submits);
@@ -132,26 +139,38 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
   } finally { await page.close(); }
 }
 
-async function start(page: Page, { count, hours, percent, scored }: Format) {
+async function start(page: Page, { count, hours, percent, scored, california }: Format) {
   const button = page.getByRole("button", { name: /Start Exam/ });
   await button.waitFor();
   const intro = await page.locator(".mes-intro-card").innerText();
   if (count === 110 && new URL(page.url()).searchParams.get("state") === "AZ")
     expect(intro).toMatch(/up to 110\b/i);
-  expect(intro).toContain(count + " MCQ");
-  expect(intro).toContain(hours + " Hours");
-  if (count === 75) expect(intro).toContain("70/100 points");
-  else expect(intro).toContain(percent + "% (" + Math.ceil(scored * percent / 100) + "/" + scored + ")");
-  if (hours !== 3) expect(intro).not.toMatch(/(?:three|3)[ -]hours?/i);
+  if (california) {
+    expect(intro).toContain(california.statements + " true or false");
+    expect(intro).toContain(Math.floor(hours) + " h 30 min");
+    expect(intro).toContain(california.minimum + "/" + california.points + " + 5/10 math");
+    if (count === 61) expect(intro).toContain("6 case-based multiple choice");
+  } else {
+    expect(intro).toContain(count + " MCQ");
+    expect(intro).toContain(hours + " Hours");
+    if (count === 75) expect(intro).toContain("70/100 points");
+    else expect(intro).toContain(percent + "% (" + Math.ceil(scored * percent / 100) + "/" + scored + ")");
+    if (hours !== 3) expect(intro).not.toMatch(/(?:three|3)[ -]hours?/i);
+  }
   if (percent !== 70) expect(intro).not.toContain("70%");
   if (count === 110) {
     expect(intro).toContain("100 scored questions");
     expect(intro).toContain("10 unscored questions");
+  } else if (await page.getByLabel("Practice length").count()) {
+    // The other option mentions trial items. The selected form scores all 100.
+    expect(await page.getByLabel("Practice length").inputValue()).toBe("100");
+    expect(await page.locator(".mes-scoring-note").count()).toBe(0);
+    expect(intro).not.toMatch(/110 MCQ|up to 110/i);
   } else expect(intro).not.toMatch(/unscored|110 MCQ|up to 110/i);
   await button.click();
   await page.getByText("Practice item 1", { exact: true }).waitFor();
   expect(await page.locator(".mes-active-header").innerText()).toContain("Q1 / " + count);
-  expect(await page.locator(".mes-active-header-right").innerText()).toContain(hours + ":00:00");
+  expect(await page.locator(".mes-active-header-right").innerText()).toContain(Math.floor(hours) + (california ? ":30:00" : ":00:00"));
   const labels = await page.locator(".mes-navigator > div > button").evaluateAll(nodes => nodes.map(n => n.getAttribute("aria-label")));
   expect(labels).toEqual(Array.from({ length: count }, (_, i) => "Question " + (i + 1) + ", unanswered"));
   expect(await page.locator("body").innerText()).not.toMatch(/unscored|excluded from|explanation for/i);
@@ -459,12 +478,12 @@ it("presents all seven North Carolina choices and restores the right draft", asy
   });
 }, 20000);
 
-async function reviewThreshold(state: string | undefined, key: string, score: number, verdict: string, spec: Format, grade?: string) {
+async function reviewThreshold(state: string | undefined, key: string, score: number, verdict: string, spec: Format, grade?: string, extendedPractice = false) {
   const { count, scored, percent } = spec;
   const unscored = count > scored ? trials : [];
   await fixture(() => spec, async (page, _, submits) => {
     if (state === "MO") await page.clock.setFixedTime(new Date(missouriSwitch));
-    await page.goto(url(key, state) + (grade ? "&grade=" + grade : ""));
+    await page.goto(url(key, state) + (grade ? "&grade=" + grade : "") + (extendedPractice ? "&mode=extended" : ""));
     await start(page, spec);
     // Mix one correct, one wrong and eight skipped unscored answers among
     // scored answers just at/below the threshold. IDs are not display numbers.
@@ -520,6 +539,12 @@ async function reviewThreshold(state: string | undefined, key: string, score: nu
     const notes = page.getByText("Unscored practice item — excluded from your score and readiness.", { exact: true });
     expect(await notes.evaluateAll(nodes => nodes.map(n =>
       Number(n.parentElement!.innerText.match(/Q(\d+)\. Practice item/)?.[1])))).toEqual(unscored);
+    if (extendedPractice) {
+      await page.getByRole("link", { name: "Switch to 100 questions" }).click();
+      await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+      expect(page.url()).toBe(url(key, state));
+      expect(await page.getByLabel("Practice length").inputValue()).toBe("100");
+    }
   });
 }
 
@@ -570,5 +595,199 @@ it.each([
     expect(starts).toEqual([{ courseKey: key, studyState: state }]);
     expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, oldKey)).toBe("original-signed-token");
     expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, regionalKey)).toBe("ticket-1");
+  });
+}, 20000);
+
+it.each([
+  ["de-wastewater-treatment", 70],
+  ["de-water-treatment", 75],
+  ["de-water-distribution", 75],
+] as const)("restores the issued %s target of %i%% on a 70/100 attempt", async (key, issuedPercent) => {
+  await fixture(() => format(100, 3, issuedPercent), async (page, starts, submits) => {
+    await page.goto(url(key, "DE"));
+    await start(page, format(100, 3, 75));
+    const marker = await page.evaluate(({ key, issuedPercent }) => {
+      const storageKey = "echelon.mock.v1:" + key + ":learner@example.test";
+      const saved = JSON.parse(sessionStorage.getItem(storageKey)!);
+      const current = saved.delawareThreshold;
+      // Drafts from before the increase have no threshold marker.
+      if (issuedPercent === 70) delete saved.delawareThreshold;
+      saved.answers.forEach((answer: { selected: number }, i: number) => { answer.selected = i < 70 ? 0 : 1; });
+      saved.currentIdx = 99;
+      sessionStorage.setItem(storageKey, JSON.stringify(saved));
+      return current;
+    }, { key, issuedPercent });
+    expect(marker).toBe(0.75);
+    await page.reload();
+    await page.getByText("Practice item 100", { exact: true }).waitFor();
+    await page.locator(".mes-question-card").getByRole("button", { name: "Submit Exam ✓", exact: true }).click();
+    const hero = page.locator(".mes-results-hero");
+    await hero.waitFor();
+    expect(await hero.innerText()).toContain(issuedPercent === 70
+      ? "You met the 70% pass threshold" : "75% required to pass");
+    expect(starts).toHaveLength(1);
+    expect(submits).toHaveLength(1);
+  });
+}, 15000);
+
+const californiaForms = {
+  II: { ...format(90, 2.5), california: { statements: 50, mathPoints: 4, minimum: 105, points: 150 } },
+  III: { ...format(61, 3.5), california: { statements: 25, mathPoints: 2, minimum: 68, points: 97 } },
+};
+
+it.each([
+  // Grade, correct statements, multiple choice, math, weighted score, verdict.
+  ["II", 45, 20, 5, 105, "PASSED"],
+  ["II", 45, 22, 4, 105, "NOT YET"],
+  ["II", 44, 20, 5, 104, "NOT YET"],
+  ["III", 18, 20, 5, 68, "PASSED"],
+  ["III", 18, 21, 4, 68, "NOT YET"],
+  ["III", 17, 20, 5, 67, "NOT YET"],
+] as const)("applies both California %s requirements with %i statements, %i choices and %i math correct", async (grade, tf, mc, math, score, verdict) => {
+  const spec = californiaForms[grade];
+  const { statements, points, minimum } = spec.california;
+  const courseKey = "ca-wastewater-treatment";
+  await fixture(() => spec, async (page, starts, submits) => {
+    await page.goto(url(courseKey, "CA"));
+    await page.getByLabel("California practice exam").selectOption(grade);
+    await start(page, spec);
+    expect(starts).toEqual([{ courseKey, municipalGrade: grade }]);
+    // Exercise every displayed slot, including the switch to math at the end.
+    await page.evaluate(async ({ count, statements, mathPoints, tf, mc, math }) => {
+      for (let i = 0; i < count; i++) {
+        const card = document.querySelector<HTMLElement>(".mes-question-card")!;
+        const choices = card.querySelectorAll<HTMLButtonElement>(".mes-option-btn");
+        const binary = i < statements, calculation = i >= count - 10;
+        const expected = binary ? ["True", "False"] : ["Alpha", "Bravo", "Charlie", "Delta"];
+        if (choices.length !== expected.length || !expected.every((text, j) => choices[j].textContent?.includes(text)))
+          throw new Error("Unexpected options at question " + (i + 1));
+        if (!card.innerText.includes(binary ? "1 point" : (calculation ? mathPoints : 2) + " points"))
+          throw new Error("Unexpected weight at question " + (i + 1));
+        const correct = binary ? i < tf : calculation ? i < count - 10 + math : i < statements + mc;
+        choices[correct ? 0 : 1].click();
+        if (i + 1 < count) Array.from(card.querySelectorAll("button")).find(b => b.textContent === "Next →")!.click();
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      }
+    }, { count: spec.count, statements, mathPoints: spec.california.mathPoints, tf, mc, math });
+    await page.locator(".mes-question-card").getByRole("button", { name: "Submit Exam ✓", exact: true }).click();
+    const hero = page.locator(".mes-results-hero");
+    await hero.waitFor();
+    expect(submits[0].answers).toHaveLength(spec.count);
+    expect(await hero.getByText(verdict, { exact: true }).isVisible()).toBe(true);
+    expect(await hero.innerText()).toContain(score + " / " + points + " points · " + minimum + " required");
+    expect(await hero.innerText()).toContain("Math · " + math + " / 10 correct · 5 required");
+    expect(await page.locator(".mes-stats-4 > div").allTextContents()).toEqual([
+      tf + mc + math + "Correct", spec.count - tf - mc - math + "Incorrect", "0Skipped", "0Flagged",
+    ]);
+    await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+    await page.getByText("Question Review", { exact: true }).waitFor();
+    expect(await page.getByText("1 point", { exact: true }).count()).toBe(statements);
+    expect(await page.getByText("2 points", { exact: true }).count()).toBe(grade === "II" ? 30 : 36);
+    expect(await page.getByText("4 points", { exact: true }).count()).toBe(grade === "II" ? 10 : 0);
+  });
+}, 30000);
+
+it.each([[84, "PASSED"], [83, "NOT YET"]] as const)(
+  "scores New Mexico WS3 at %i out of 120", async (correct, verdict) => {
+    await reviewThreshold("NM", "nm-water-treatment", correct, verdict, format(120), "WS3");
+  }, 30000,
+);
+
+it.each([
+  ["CA", "ca-wastewater-treatment", "II", californiaForms.II, "2:29:00"],
+  ["CA", "ca-wastewater-treatment", "III", californiaForms.III, "3:29:00"],
+  ["NM", "nm-water-treatment", "WS3", format(120), "2:59:00"],
+] as const)("preserves the general %s / %s draft separately from %s", async (state, courseKey, grade, graded, remaining) => {
+  const generic = format(100);
+  await fixture(input => input.municipalGrade ? graded : generic, async (page, starts) => {
+    const instant = Date.now();
+    const href = url(courseKey, state);
+    const gradedHref = href + "&grade=" + grade;
+    await page.clock.setFixedTime(new Date(instant));
+    await page.goto(href);
+    await start(page, generic);
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(instant + 60000));
+    await page.goto(gradedHref);
+    await start(page, graded);
+    const option = state === "CA" ? /False/ : /Bravo/;
+    await page.getByRole("button", { name: option }).click();
+    await page.clock.setFixedTime(new Date(instant + 120000));
+    for (const [link, choice, timer, count] of [[href, /Alpha/, "2:58:00", 100], [gradedHref, option, remaining, graded.count]] as const) {
+      await page.goto(link);
+      const selected = page.getByRole("button", { name: choice });
+      await selected.waitFor();
+      expect(await selected.getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".mes-active-header-right").innerText()).toContain(timer);
+      expect(await page.locator(".mes-navigator > div > button").count()).toBe(count);
+    }
+    expect(starts).toEqual([{ courseKey }, { courseKey, municipalGrade: grade }]);
+  });
+}, 30000);
+
+it.each([
+  ["AK", "wpi-class3-wastewater"],
+  ["MA", "us-class1-water-dist"],
+  ["VA", "wpi-class2-water"],
+  ["WA", "wpi-class2-water-dist"],
+  ["AL", "wpi-class1-water-coll"],
+] as const)("keeps optional extended practice separate from the 100-question %s / %s attempt", async (state, courseKey) => {
+  await fixture(input => format(input.extendedPractice ? 110 : 100), async (page, starts) => {
+    const instant = Date.now();
+    const standard = url(courseKey, state);
+    const extended = standard + "&mode=extended";
+    await page.clock.setFixedTime(new Date(instant));
+    await page.goto(standard);
+    const length = page.getByLabel("Practice length");
+    expect(await length.inputValue()).toBe("100");
+    await length.selectOption("110");
+    expect(page.url()).toBe(extended);
+    expect(await length.inputValue()).toBe("110");
+    await length.selectOption("100");
+    expect(page.url()).toBe(standard);
+    await length.selectOption("110");
+    await start(page, format(110));
+    expect(starts).toEqual([{ courseKey, studyState: state, extendedPractice: true }]);
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    await page.clock.setFixedTime(new Date(instant + 60000));
+    await page.getByRole("link", { name: "Switch to 100 questions" }).click();
+    expect(page.url()).toBe(standard);
+    expect(await length.inputValue()).toBe("100");
+    await start(page, format(100));
+    expect(starts[1]).not.toHaveProperty("extendedPractice");
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(instant + 120000));
+    for (const [href, choice, timer, count] of [[extended, /Bravo/, "2:58:00", 110], [standard, /Alpha/, "2:59:00", 100]] as const) {
+      await page.getByRole("link", { name: "Switch to " + count + " questions" }).click();
+      await page.waitForURL(href);
+      if (count === 110) await page.reload();
+      const selected = page.getByRole("button", { name: choice });
+      await selected.waitFor();
+      expect(await selected.getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".mes-active-header-right").innerText()).toContain(timer);
+      expect(await page.locator(".mes-navigator > div > button").count()).toBe(count);
+    }
+    expect(starts).toHaveLength(2);
+  });
+}, 30000);
+
+it("scores optional extended practice on 100 items and offers the regular length after review", async () => {
+  await reviewThreshold("VA", "wpi-class2-water", 70, "PASSED", format(110), undefined, true);
+}, 30000);
+
+it.each([
+  ["wpi-class2-water", "country=CA&province=ON", 3],
+  ["wpi-class2-water", "country=US&state=TX", 3],
+  ["tx-water-a", "country=US&state=TX", 6],
+] as const)("keeps optional extended practice off %s for %s", async (courseKey, query, hours) => {
+  const standard = format(100, hours);
+  await fixture(() => standard, async (page, starts) => {
+    const href = url(courseKey) + "?" + query;
+    await page.goto(href);
+    await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+    expect(await page.getByLabel("Practice length").count()).toBe(0);
+    await page.goto(href + "&mode=extended");
+    await start(page, standard);
+    expect(starts).toEqual([{ courseKey }]);
   });
 }, 20000);

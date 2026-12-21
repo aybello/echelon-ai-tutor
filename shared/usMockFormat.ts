@@ -3,20 +3,23 @@ import { matchedUSCourses, US_STATE_CONFIGS, usLocalExamLabel } from "./usExamRo
 import { getCourseByKey } from "./courseRegistry";
 import { readUSStudyContext } from "./usStudyContext";
 import { municipalMock, type MunicipalGrade } from "./municipalMock";
+import { extendedStateFor, type ExtendedState } from "./extendedMock";
 
 const hour = 3600;
 const standardWaterI = new Set(["us-class1-water", "us-class1-water-dist"]);
 const southCarolinaA = new Set(["wpi-class4-water", "wpi-class4-water-dist", "wpi-class4-wastewater"]);
 
-type RegionalMockState = "OR" | "NV" | "SD" | "HI" | "SC" | "AZ" | "MO";
+type RegionalMockState = "OR" | "NV" | "SD" | "HI" | "SC" | "AZ" | "MO" | "MS";
 type USMockFormat = {
   count: number;
   scoredCount: number;
   duration: number;
   passThreshold: number;
   pretestState?: "OR" | "NV" | "UT" | "SD" | "HI" | "AZ" | "MO";
-  timerState?: "SC";
+  timerState?: "SC" | "MS";
+  delawareThreshold?: 0.75;
   municipalGrade?: MunicipalGrade;
+  extendedState?: ExtendedState;
 };
 
 /** Never use a conflicting URL to choose a clock, scoring plan or saved attempt. */
@@ -40,6 +43,8 @@ export function regionalMockState(courseKey: string, state?: string, now?: Date)
     course.courseKey === courseKey && (course.examFamily === "us-wpi" || course.examFamily === "western"))) return state;
   if ((state === "SD" || state === "HI") && standardWaterI.has(courseKey)) return state;
   if (state === "SC" && southCarolinaA.has(courseKey)) return state;
+  if (state === "MS" && courseKey.startsWith("wpi-")
+    && matchedUSCourses(US_STATE_CONFIGS.MS, "wastewater-treatment", now).some(course => course.courseKey === courseKey)) return state;
   if ((state === "OR" || state === "NV") && courseKey.startsWith("wpi-") && wastewaterMockFormat(courseKey, state))
     return state;
 }
@@ -49,7 +54,12 @@ function scoredOnly(count: number, hours = 3, passThreshold = 0.7): USMockFormat
 }
 
 /** Overrides for full mocks only. Practice sets, preview limits and access stay course-owned. */
-export function usMockFormat(courseKey: string, state?: string, now?: Date, grade?: MunicipalGrade): USMockFormat | undefined {
+export function usMockFormat(courseKey: string, state?: string, now?: Date, grade?: MunicipalGrade, extendedPractice = false): USMockFormat | undefined {
+  if (extendedPractice) {
+    const extendedState = extendedStateFor(courseKey, state);
+    if (!grade && extendedState) return { ...scoredOnly(100), count: 110, extendedState };
+    return;
+  }
   if (grade) {
     const profile = municipalMock(courseKey);
     const form = profile?.choices.find(choice => choice.grade === grade);
@@ -57,11 +67,23 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
     return { ...scoredOnly(form.count, form.hours), municipalGrade: grade };
   }
   switch (courseKey) {
+    case "ok-wastewater-collection":
+    case "ok-water-distribution": return scoredOnly(50);
+    // DNREC's License Exam guidance and 16 Del. Admin. Code 4463 §7.1.1
+    // set the cut score. Count and clock remain Echelon practice settings.
+    case "de-wastewater-treatment":
+    case "de-water-treatment":
+    case "de-water-distribution":
+      return { ...scoredOnly(100, 3, 0.75), delawareThreshold: 0.75 };
     case "wi-water-treatment": return scoredOnly(80, 3, 0.75);
     case "wi-water-distribution": return scoredOnly(40, 3, 0.75);
     case "wi-wastewater-general":
     case "wi-wastewater-ss-basic": return scoredOnly(50);
     case "fl-water-distribution-l3": return scoredOnly(50, 2);
+    // PSI bulletin 7764, p. 1 gives MDEQ treatment I–IV and collection I–II
+    // four hours. These dedicated banks keep their existing scoring plan.
+    case "ms-wastewater-treatment":
+    case "ms-wastewater-collection": return scoredOnly(100, 4);
     case "tx-water-a":
     case "tx-wastewater-a": return scoredOnly(100, 6);
   }
@@ -71,13 +93,14 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
   if (region === "MO" || region === "SD" || region === "HI" || (region === "AZ" && courseKey !== "wpi-class4-wastewater"))
     return { ...scoredOnly(100), count: 110, pretestState: region };
   const wastewater = wastewaterMockFormat(courseKey, state);
-  if (region === "SC")
+  if (region === "SC" || region === "MS")
     return { ...scoredOnly(100, 4), ...wastewater, timerState: region };
   if (wastewater) return { ...scoredOnly(100), ...wastewater };
 }
 
-/** Existing 100-item Wisconsin water attempts were issued with the former 70% target. */
-export function issuedPracticeThreshold(courseKey: string, count: number, threshold: number) {
+/** Wisconsin changed the item count. Delaware kept 100, so its issued target is signed. */
+export function issuedPracticeThreshold(courseKey: string, count: number, threshold: number, issued?: { delawareThreshold?: 0.75 }) {
+  if (issued && threshold === 0.75 && usMockFormat(courseKey)?.delawareThreshold) return issued.delawareThreshold ?? 0.7;
   return count === 100 && (courseKey === "wi-water-treatment" || courseKey === "wi-water-distribution")
     ? 0.7 : threshold;
 }

@@ -3,6 +3,8 @@ import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
 import { studyText } from "@shared/studyLocale";
+import { extendedStateFor } from "@shared/extendedMock";
+import { usMockFormat } from "@shared/usMockFormat";
 import { usWastewaterMock } from "@shared/usWastewaterMock";
 
 // Execute the component's real callbacks, following mockAssessmentTracking.test.ts.
@@ -144,8 +146,15 @@ describe("mock exam terminal results recovery action", () => {
     expect(disabled?.getText(ast)).toContain("startMock.isPending");
     expect(studyText("en", "mock.finalizing.startNew")).toBe("Start a new exam");
   });
-  it.each([undefined, "NV", "SD"] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s)", async stateCode => {
-    const productKey = stateCode === "SD" ? "us-class1-water" : stateCode ? "wpi-class2-wastewater" : "class1-water";
+  it.each([
+    [undefined, "class1-water", false],
+    ["NV", "wpi-class2-wastewater", false],
+    ["SD", "us-class1-water", false],
+    ["AL", "us-class1-water", true],
+    ["DE", "de-water-treatment", false],
+  ] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s)", async (stateCode, productKey, extended) => {
+    const extendedChoice = extendedStateFor(productKey, stateCode);
+    const region = stateCode === "SD" || stateCode === "NV" ? stateCode : undefined;
     const localPractice = usWastewaterMock(productKey, stateCode);
     if (stateCode === "NV") expect(localPractice?.stateCode).toBe(stateCode);
     let finish!: (issued: unknown) => void;
@@ -154,14 +163,15 @@ describe("mock exam terminal results recovery action", () => {
     const setExamState = vi.fn();
     const error = vi.fn();
     const setters = Object.fromEntries([
-      "setSessionId", "setSessionToken", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
+      "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview",
     ].map(name => [name, vi.fn()]));
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       // These are lexical dependencies of the real component callback, not handler logic.
-      region: stateCode, municipalGrade: undefined, localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
+      extended, extendedChoice, EXAM_QUESTIONS: 110, EXAM_DURATION: 10800, usMockFormat,
+      region, municipalGrade: undefined, localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: "user:5" }, activityActorKey: "user:5", showProvinceSelector: false, selectedProvince: "Ontario",
       resolveCourseKey: () => ({ questionBankKey: "class1-water" }), deadlineRef: { current: null }, finalTimeRef: { current: 0 },
       submitMock: { reset: vi.fn() }, resultSavedRef: { current: true }, setExamState, toast: { error },
@@ -169,12 +179,17 @@ describe("mock exam terminal results recovery action", () => {
     const first = callback();
     await callback();
     expect(mutateAsync).toHaveBeenCalledTimes(1);
-    expect(mutateAsync).toHaveBeenCalledWith({ courseKey: productKey, accessToken: undefined, ...(stateCode ? { studyState: stateCode } : {}) });
+    expect(mutateAsync).toHaveBeenCalledWith({
+      courseKey: productKey, accessToken: undefined,
+      ...(extended ? { studyState: "AL", extendedPractice: true } : region ? { studyState: region } : {}),
+    });
     expect(startingRef.current).toBe(true);
-    finish({ sessionId: "new-exam", token: "new-token", examType: "class1-water", preview: false, duration: 3600, deadline: Date.now() + 3600000, questions: [cachedQuestion()] });
+    finish({ sessionId: "new-exam", token: "new-token", examType: productKey, preview: false, duration: 10800,
+      deadline: Date.now() + 10800000, questions: Array.from({ length: extended ? 110 : 1 }, cachedQuestion) });
     await first;
     expect(error).not.toHaveBeenCalled();
     expect(setExamState).toHaveBeenCalledWith("active");
+    expect(setters.setDelawareThreshold).toHaveBeenCalledWith(stateCode === "DE" ? 0.75 : undefined);
     expect(startingRef.current).toBe(false);
   });
   it.each(["failed issue", "actor changed", "wrong grade", "wrong count", "wrong clock", "preview"])("preserves the current draft when %s prevents a new exam", async reason => {
@@ -192,7 +207,7 @@ describe("mock exam terminal results recovery action", () => {
     const startingRef = { current: false };
     const error = vi.fn();
     const setters = Object.fromEntries([
-      "setSessionId", "setSessionToken", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
+      "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview", "setExamState",
     ].map(name => [name, vi.fn()]));
@@ -201,6 +216,7 @@ describe("mock exam terminal results recovery action", () => {
     const resultSavedRef = { current: true };
     const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
+      extended: false, extendedChoice: undefined, usMockFormat,
       municipalGrade, EXAM_QUESTIONS: 50, EXAM_DURATION: 7200,
       region: undefined, localPractice: undefined, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: reason === "actor changed" ? "user:6" : "user:5" }, activityActorKey: "user:5",

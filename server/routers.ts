@@ -11,7 +11,10 @@ import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
 import { regionalWaterPool, compactWaterPool, compactClassifiedPool } from "./regionalWaterMock";
 import { missouriWaterTargets } from "../shared/missouriWaterMock";
-import { michiganPoints, michiganQuestionPoints, municipalGrades } from "../shared/municipalMock";
+import { californiaRule, michiganPoints, mockItemPoints, municipalGrades } from "../shared/municipalMock";
+import { selectCaliforniaGradeQuestions } from "./californiaGradePool";
+import { selectWs3Questions } from "./ws3Pool";
+import { extendedStates } from "../shared/extendedMock";
 import { michiganWrittenRouter } from "./routers/michiganWrittenRouter";
 import { pennsylvaniaSessionRouter } from "./routers/pennsylvaniaSessionRouter";
 import { selectStateGradeQuestions } from "./stateGradePool";
@@ -475,11 +478,12 @@ export const appRouter = router({
     startMock: publicProcedure
       .input(z.object({
         courseKey: z.string().min(1).max(64), accessToken: z.string().optional(),
-        studyState: z.enum(["AZ", "AK", "SD", "HI", "MO", ...REGIONAL_WASTEWATER_STATES]).optional(),
+        studyState: z.enum(["AZ", "SD", "HI", "MO", ...REGIONAL_WASTEWATER_STATES, ...extendedStates]).optional(),
+        extendedPractice: z.literal(true).optional(),
         municipalGrade: z.enum(municipalGrades).optional(),
       }))
       .mutation(async ({ input, ctx }) => {
-        const spec = mockSpecification(input.courseKey, input.studyState, undefined, input.municipalGrade);
+        const spec = mockSpecification(input.courseKey, input.studyState, undefined, input.municipalGrade, input.extendedPractice);
         if (input.studyState === "MO" && spec.pretestState !== "MO") {
           throw new TRPCError({ code: "BAD_REQUEST", message: "This Missouri grade is unavailable. Refresh the course list and check the exam date." });
         }
@@ -536,7 +540,7 @@ export const appRouter = router({
         }
         const missouriWater = spec.pretestState === "MO" ? missouriWaterTargets(spec.courseKey) : undefined;
         if (missouriWater) targets = missouriWater;
-        const regionalWater = (spec.pretestState === "AZ" || spec.pretestState === "MO")
+        const regionalWater = (spec.pretestState === "AZ" || spec.pretestState === "MO" || !!spec.extendedState)
           && !blueprint && /^wpi-class[234]-water(-dist)?$/.test(spec.courseKey);
         if (regionalWater) pool = regionalWaterPool(spec.courseKey, pool, targets, spec.count);
         if (spec.pretestState === "MO") {
@@ -560,7 +564,12 @@ export const appRouter = router({
         const drawForm = () => {
           let selected: typeof pool;
           let generalPractice = false;
-          if (spec.municipalGrade && (spec.courseKey === "mi-wastewater-treatment" || spec.courseKey === "nc-water-treatment")) {
+          const grade = spec.municipalGrade;
+          if (grade === "II" || grade === "III") {
+            selected = selectCaliforniaGradeQuestions(spec.courseKey, grade, pool);
+          } else if (grade === "WS3") {
+            selected = selectWs3Questions(pool);
+          } else if (spec.municipalGrade && (spec.courseKey === "mi-wastewater-treatment" || spec.courseKey === "nc-water-treatment")) {
             selected = selectStateGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
           } else if (spec.municipalGrade) {
             selected = selectMunicipalGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
@@ -591,9 +600,8 @@ export const appRouter = router({
           if (selected.length + pretest.length !== (preview ? 30 : spec.count)) {
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable." });
           }
-          // Michigan assigns points by position. The selector shuffles each
-          // block separately so its two-point questions stay in slots 51–75.
-          if (!michiganPoints(spec.courseKey, spec.municipalGrade))
+          // Preserve the independently shuffled, weighted blocks on both forms.
+          if (!michiganPoints(spec.courseKey, grade) && !californiaRule(spec.courseKey, grade))
             selected = selectMockQuestions([...selected, ...pretest], {}, selected.length + pretest.length);
           const issued = issueMockSession({
             ...spec,
@@ -624,9 +632,9 @@ export const appRouter = router({
         try {
           form = drawForm();
         } catch (error) {
-          if (!spec.pretestState || !(error instanceof MockReviewTooLargeError)) throw error;
+          if (!(spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3") || !(error instanceof MockReviewTooLargeError)) throw error;
           if (regionalWater) pool = compactWaterPool(pool, targets, spec.count);
-          if (spec.pretestState === "HI" && blueprint)
+          if ((spec.pretestState === "HI" || spec.extendedState) && blueprint)
             pool = compactClassifiedPool(pool, selectBlueprintQuestions(pool, blueprint, count), spec.count);
           form = drawForm();
         }
@@ -822,9 +830,10 @@ export const appRouter = router({
         let correct = 0;
         const moduleBreakdown: Record<string, { correct: number; total: number }> = {};
         const scoredAnswers = input.answers.filter(answer => scoredIds.has(answer.questionNum));
-        const weighted = michiganPoints(manifest.courseKey, manifest.municipalGrade);
+        const math = new Set(californiaRule(manifest.courseKey, manifest.municipalGrade) ? manifest.questionNums.slice(-10) : []);
+        let mathCorrect = 0;
         // The signed order determines the value even when the request is reordered.
-        const weights = new Map(manifest.questionNums.map((id, index) => [id, weighted ? michiganQuestionPoints(index) : 1]));
+        const weights = new Map(manifest.questionNums.map((id, index) => [id, mockItemPoints(manifest.courseKey, manifest.municipalGrade, index)]));
         let total = 0;
         const attempts = scoredAnswers.map(answer => {
           const q = availableQuestionNums.has(answer.questionNum) ? questionMap.get(answer.questionNum) : undefined;
@@ -832,6 +841,7 @@ export const appRouter = router({
           const points = weights.get(answer.questionNum)!;
           total += points;
           if (isCorrect) correct += points;
+          if (isCorrect && math.has(answer.questionNum)) mathCorrect++;
           const mod = q ? q.module : UNAVAILABLE_MOCK_MODULE;
           moduleBreakdown[mod] ??= { correct: 0, total: 0 };
           moduleBreakdown[mod].total += points;
@@ -847,7 +857,7 @@ export const appRouter = router({
           };
         });
         const pct = Math.round((correct / total) * 100);
-        const passed = scoring.passes(correct, total);
+        const passed = scoring.passes(correct, total, mathCorrect);
         if (hasVerifiedIdentity) {
           try {
             await db.transaction(async tx => {

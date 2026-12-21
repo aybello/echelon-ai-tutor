@@ -8,7 +8,8 @@ import { statePracticeBank, PA_PRACTICE_MOCK } from "../shared/pennsylvaniaBanks
 import { quebecBank, QC_PRACTICE_MOCK } from "../shared/quebecBanks";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { issuedPracticeThreshold, usMockFormat } from "../shared/usMockFormat";
-import { municipalGrades, type MunicipalGrade } from "../shared/municipalMock";
+import { extendedStates } from "../shared/extendedMock";
+import { californiaRule, municipalGrades, type MunicipalGrade } from "../shared/municipalMock";
 import {
   TEXAS_CLASS_D_WATER_COURSE_KEY,
   TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS,
@@ -18,10 +19,12 @@ import {
 const manifestSchema = z.object({
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]), sessionId: z.string().uuid(), owner: z.string(),
   courseKey: z.string(), bankKey: z.string(), examType: z.string(),
-  questionNums: z.array(z.number().int().positive()).min(1).max(110),
+  questionNums: z.array(z.number().int().positive()).min(1).max(120),
   pretestState: z.enum(["OR", "NV", "UT", "SD", "HI", "AZ", "MO"]).optional(),
-  timerState: z.literal("SC").optional(),
+  timerState: z.enum(["SC", "MS"]).optional(),
+  delawareThreshold: z.literal(0.75).optional(),
   municipalGrade: z.enum(municipalGrades).optional(),
+  extendedState: z.enum(extendedStates).optional(),
   scoring: z.string().optional(),
   issuedSnapshot: z.string().min(1).max(50_000).optional(),
   attribution: z.object({ orgId: z.number().int().positive().nullable(), organizationMemberId: z.number().int().positive().nullable(), flexLicenceId: z.number().int().positive().nullable() }).optional(),
@@ -34,7 +37,7 @@ const issuedMockQuestionSchema = z.object({
   topic: z.string().max(128).nullable(),
   difficulty: z.string().max(16).nullable(),
   question: z.string().min(1).max(20_000),
-  options: z.array(z.string().min(1).max(20_000)).length(4),
+  options: z.array(z.string().min(1).max(20_000)).min(2).max(4),
   correctIndex: z.number().int().min(0).max(3),
   explanation: z.string().max(30_000).nullable(),
   steps: z.array(z.object({ l: z.string().max(1_000), c: z.string().max(20_000) })).max(50).nullable(),
@@ -50,8 +53,17 @@ export function canSnapshotMockSteps(steps: unknown): boolean {
 
 const issuedMockSnapshotSchema = z.object({
   version: z.literal(1),
-  questions: z.array(issuedMockQuestionSchema).min(1).max(110),
+  questions: z.array(issuedMockQuestionSchema).min(1).max(120),
 });
+
+function matchesSlot(manifest: MockManifest, q: IssuedMockQuestion, index: number) {
+  const rule = californiaRule(manifest.courseKey, manifest.municipalGrade);
+  if (q.questionNum !== manifest.questionNums[index] || q.correctIndex >= q.options.length) return false;
+  if (rule && q.isCalc !== (index >= rule.count - 10)) return false;
+  if (rule && index < rule.statements)
+    return q.options.length === 2 && q.options[0] === "True" && q.options[1] === "False";
+  return q.options.length === 4;
+}
 const MAX_MOCK_SESSION_TOKEN_LENGTH = 64_000;
 const MAX_ISSUED_SNAPSHOT_BYTES = 512_000;
 
@@ -83,10 +95,12 @@ export function mockPassThreshold(courseKey: string): number {
   return usMockFormat(courseKey)?.passThreshold ?? mockRuntimeSettingsForCourseKey(courseKey).passThreshold;
 }
 
-export function mockSpecification(courseKey: string, studyState?: string, now?: Date, grade?: MunicipalGrade) {
+export function mockSpecification(courseKey: string, studyState?: string, now?: Date, grade?: MunicipalGrade, extendedPractice = false) {
   const course = resolveCourseKey(courseKey);
   if (!course?.isActive) throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown mock exam course." });
-  const format = usMockFormat(course.courseKey, studyState, now, grade);
+  const format = usMockFormat(course.courseKey, studyState, now, grade, extendedPractice);
+  if (extendedPractice && (!format?.extendedState || course.courseKey !== courseKey))
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Extended practice is unavailable for this exam." });
   if (grade && (format?.municipalGrade !== grade || course.courseKey !== courseKey))
     throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a valid exam grade for this course." });
   return {
@@ -156,7 +170,7 @@ function decryptIssuedSnapshot(manifest: MockManifest): IssuedMockQuestion[] {
     maxOutputLength: MAX_ISSUED_SNAPSHOT_BYTES,
   }).toString()));
   if (snapshot.questions.length !== manifest.questionNums.length
-    || snapshot.questions.some((question, index) => question.questionNum !== manifest.questionNums[index])
+    || snapshot.questions.some((question, index) => !matchesSlot(manifest, question, index))
     || new Set(snapshot.questions.map(question => question.questionNum)).size !== snapshot.questions.length) {
     throw new Error("Issued snapshot does not match session");
   }
@@ -171,9 +185,13 @@ export function mockOwner(identity: Pick<LearningIdentity, "userId" | "studentEm
 export function issueMockSession(input: Omit<MockManifest, "version" | "sessionId" | "startedAt" | "deadline" | "issuedSnapshot"> & { duration: number; unscoredQuestionNums?: number[]; issuedQuestions?: IssuedMockQuestion[] }, now = Date.now()) {
   const { duration, unscoredQuestionNums = [], issuedQuestions, ...rest } = input;
   const manifest = manifestSchema.parse({ ...rest, version: issuedQuestions ? 3 : 2, sessionId: randomUUID(), startedAt: now, deadline: now + duration * 1000 });
-  const spec = mockSpecification(manifest.courseKey, manifest.pretestState ?? manifest.timerState, new Date(now), manifest.municipalGrade);
+  const spec = mockSpecification(manifest.courseKey, manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
+    new Date(now), manifest.municipalGrade, !!manifest.extendedState);
+  // Set this from the resolved course even if a caller omitted the marker.
+  if (spec.delawareThreshold) manifest.delawareThreshold = spec.delawareThreshold;
   const required = manifest.preview ? 30 : spec.count;
   if (manifest.pretestState !== spec.pretestState || manifest.timerState !== spec.timerState
+    || manifest.delawareThreshold !== spec.delawareThreshold
     || manifest.questionNums.length !== required || new Set(manifest.questionNums).size !== required
     || spec.bankKey !== manifest.bankKey || spec.examType !== manifest.examType || duration !== spec.duration
     || (manifest.preview && !["oit", "oit-ww"].includes(manifest.courseKey))) {
@@ -196,7 +214,7 @@ export function issueMockSession(input: Omit<MockManifest, "version" | "sessionI
   if (issuedQuestions) {
     const parsedQuestions = issuedMockSnapshotSchema.parse({ version: 1, questions: issuedQuestions }).questions;
     if (parsedQuestions.length !== manifest.questionNums.length
-      || parsedQuestions.some((question, index) => question.questionNum !== manifest.questionNums[index])
+      || parsedQuestions.some((question, index) => !matchesSlot(manifest, question, index))
       || new Set(parsedQuestions.map(question => question.questionNum)).size !== parsedQuestions.length) {
       throw new TRPCError({ code: "BAD_REQUEST", message: "Issued question context does not match the exam." });
     }
@@ -213,10 +231,15 @@ function scoringKey() {
   return createHash("sha256").update("echelon-mock-scoring-v2:" + signingKey()).digest();
 }
 export function scoredMockQuestionNums(manifest: MockManifest): number[] {
+  if (manifest.questionNums.length > 110 && (manifest.courseKey !== "nm-water-treatment"
+    || manifest.municipalGrade !== "WS3" || manifest.version === 1)) throw new Error("Invalid exam length");
   if (manifest.version === 1) return manifest.questionNums; // Already issued exams retain their scoring.
   // The signed form, never a submission parameter or the current URL, determines
   // the scoring plan. Existing 100-question drafts and receipts have no state.
-  const format = usMockFormat(manifest.courseKey, manifest.pretestState ?? manifest.timerState, new Date(manifest.startedAt), manifest.municipalGrade);
+  const format = usMockFormat(manifest.courseKey, manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
+    new Date(manifest.startedAt), manifest.municipalGrade, !!manifest.extendedState);
+  if (manifest.extendedState && (format?.extendedState !== manifest.extendedState || manifest.preview
+    || manifest.deadline - manifest.startedAt !== format.duration * 1000)) throw new Error("Invalid extended practice");
   if (manifest.municipalGrade && (format?.municipalGrade !== manifest.municipalGrade || manifest.preview
     || manifest.questionNums.length !== format.count || manifest.deadline - manifest.startedAt !== format.duration * 1000))
     throw new Error("Invalid municipal grade");
@@ -286,20 +309,28 @@ export function verifyMockSession(token: string, owner: string): MockManifest {
 }
 export function validateMockSubmission(manifest: MockManifest, input: {
   sessionId: string; examType: string; bankKey: string; calcOnly?: boolean;
-  answers: { questionNum: number }[];
+  answers: { questionNum: number; selectedIndex?: number | null }[];
 }) {
   if (input.sessionId !== manifest.sessionId || input.examType !== manifest.examType
     || input.bankKey !== manifest.courseKey || input.calcOnly) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "The submission does not match the issued exam." });
   }
   const ids = input.answers.map(a => a.questionNum);
+  const rule = californiaRule(manifest.courseKey, manifest.municipalGrade);
+  if (rule) {
+    const binary = new Set(manifest.questionNums.slice(0, rule.statements));
+    if (input.answers.some(a => binary.has(a.questionNum) && (a.selectedIndex ?? 0) > 1))
+      throw new TRPCError({ code: "BAD_REQUEST", message: "Choose true or false for each statement." });
+  }
   if (new Set(ids).size !== ids.length || ids.length !== manifest.questionNums.length
     || ids.some(id => !manifest.questionNums.includes(id))) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Every issued exam question must appear exactly once, including unanswered questions." });
   }
-  const threshold = issuedPracticeThreshold(manifest.courseKey, manifest.questionNums.length, mockPassThreshold(manifest.courseKey));
+  const threshold = issuedPracticeThreshold(manifest.courseKey, manifest.questionNums.length, mockPassThreshold(manifest.courseKey), manifest);
   return {
-    passes: (correct: number, scoredCount: number) => !manifest.preview && correct / scoredCount >= threshold,
+    passes: (correct: number, scoredCount: number, mathCorrect = 0) =>
+      !manifest.preview && (rule ? scoredCount === rule.points && correct >= rule.minimum && mathCorrect >= 5
+        : correct / scoredCount >= threshold),
   };
 }
 
