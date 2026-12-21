@@ -100,12 +100,13 @@ describe("rendered funnel navigation", () => {
     expect(html).not.toMatch(/2,999|1,000\+ practice questions/);
   });
 
-  it("keeps US question totals separate from mock exam lengths and omits stale feature counts", () => {
-    state.search = "product=us-class1-water&province=BC&country=US";
-    state.products = [{ key: "us-class1-water", questionCount: 487 }];
+  it.each(["us-class1-water", "us-class1-water-dist"])("separates the %s bank size from the mock’s scored count", key => {
+    state.search = `product=${key}&province=BC&country=US`;
+    state.products = [{ key, questionCount: 487 }];
     const html = selectedPricingArea();
     expect(html).toContain("487 verified practice questions");
-    expect(html).toContain("100-question timed mock");
+    expect(html).toContain("Timed mock with 100 scored questions");
+    expect(html).not.toContain("100-question timed mock");
     expect(html).not.toContain("200 original practice questions");
   });
 

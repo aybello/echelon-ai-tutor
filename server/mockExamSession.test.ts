@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as wastewater from "../shared/usWastewaterMock";
+import * as usFormats from "../shared/usMockFormat";
 import { ENV } from "./_core/env";
 import {
   activeMockQuestion, issuedMockQuestions, issueMockSession, mockOwner, mockSpecification,
@@ -90,6 +91,36 @@ describe("regional wastewater session compatibility", () => {
   const hundred = ids.slice(0, 100);
   const utah = ["ut-wastewater-treatment", "ut-wastewater-collection"];
 
+  it.each(["wi-water-treatment", "wi-water-distribution", "wi-wastewater-general", "wi-wastewater-ss-basic", "fl-water-distribution-l3"])(
+    "honors the original clock and 70%% target for existing 100-item %s attempts", courseKey => {
+      const previous = vi.spyOn(usFormats, "usMockFormat").mockReturnValue(undefined);
+      let token: string;
+      try {
+        token = issueMockSession({ ...mockSpecification(courseKey), questionNums: hundred, owner, preview: false }, 1000).token;
+      } finally {
+        previous.mockRestore();
+      }
+      const manifest = verifyMockSession(token, owner);
+      expect(manifest.deadline).toBe(10801000);
+      expect(scoredMockQuestionNums(manifest)).toEqual(hundred);
+      const scoring = validateMockSubmission(manifest, {
+        sessionId: manifest.sessionId, bankKey: courseKey, examType: courseKey,
+        answers: hundred.map(questionNum => ({ questionNum })),
+      });
+      expect(scoring.passes(70, 100)).toBe(true);
+      expect(scoring.passes(69, 100)).toBe(false);
+      expect(() => issueMockSession({ ...mockSpecification(courseKey), owner, preview: false, questionNums: hundred })).toThrow("complete");
+    },
+  );
+
+  it("binds the South Carolina timer to its specific grade and rejects mismatched marks", () => {
+    const form = { ...mockSpecification("wpi-class4-water", "SC"), questionNums: hundred, owner, preview: false };
+    expect(() => issueMockSession({ ...form, duration: 10800 })).toThrow("complete");
+    expect(() => issueMockSession({ ...form, timerState: undefined })).toThrow("complete");
+    expect(() => issueMockSession({ ...form, pretestState: "SD" })).toThrow("complete");
+    expect(() => issueMockSession({ ...form, ...mockSpecification("wpi-class3-water") })).toThrow("complete");
+  });
+
   it.each(utah)("honors existing 100-item v2 and v3 %s sessions without issuing new ones", courseKey => {
     const issuedQuestions = hundred.map(questionNum => ({
       questionNum, module: "Safety", topic: null, difficulty: "easy", question: "Prompt " + questionNum,
@@ -129,7 +160,8 @@ describe("regional wastewater session compatibility", () => {
 
   it.each([
     ["wpi-class1-wastewater", "NV"], ["wpi-class2-wastewater", undefined],
-    ["wpi-class3-wastewater", "AZ"], ["wpi-class4-water-coll", "AK"],
+    ["wpi-class3-wastewater", "AK"], ["wpi-class4-water-coll", "AK"],
+    ["wpi-class1-water", "AZ"], ["wpi-class1-water-dist", "AZ"],
     ["wpi-class4-water-coll", undefined], ["wpi-class2-water-coll", "GA"],
     ["wpi-class2-water", "OR"], ["ut-water-treatment", undefined],
     ["oh-wastewater-treatment", "NV"],
@@ -156,7 +188,9 @@ describe("regional wastewater session compatibility", () => {
     ["ut-wastewater-treatment", "OR", 110], ["wpi-class1-wastewater", "NV", 110],
     ["wpi-class2-wastewater", "OR", 100], ["wpi-class3-water-coll", "NV", 100],
     ["wpi-class4-water-coll", "UT", 110], ["wpi-class4-wastewater", "NV", 110],
-    ["wpi-class2-water", "OR", 110],
+    ["wpi-class2-water", "OR", 110], ["wpi-class1-water", "AZ", 110],
+    ["us-class1-water-dist", "AZ", 100], ["wpi-class4-water-coll", "AZ", 100],
+    ["wpi-class4-wastewater", "AZ", 110], ["tx-water-a", "AZ", 110],
   ] as const)("rejects an invalid %s form with marker %s and %i questions", (courseKey, pretestState, count) => {
     const spec = mockSpecification(courseKey, pretestState);
     expect(() => issueMockSession({ ...spec, owner, preview: false, pretestState,

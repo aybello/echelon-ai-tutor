@@ -3,7 +3,7 @@ import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-
+const MOCK_DESCRIPTION = "Take a timed WPI Class II water treatment mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Treatment Process":    { bg: "#DBEAFE", color: "#1D4ED8" },
@@ -15,8 +15,8 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 
 export default function WpiClass2WaterMockExam() {
   usePageMeta({
-    title: "WPI Class 2 Water Treatment Mock Exam",
-    description: "Mock Exam for WPI Class 2 Water Treatment operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    title: "WPI Class II Water Treatment Mock Exam",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -30,7 +30,8 @@ export default function WpiClass2WaterMockExam() {
     <MockExamShell
       title="WPI Class II Water Treatment Mock Exam"
       badge="WPI CLASS II · WATER TREATMENT"
-      metaDescription="100-question timed mock exam for the WPI Class II Water Treatment certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class II water treatment mock exam, ABC WPI exam prep, BC EOCP Level II, Alberta AWWOA Class II, US water operator exam"
       examQuestions={100}
       examDuration={3 * 60 * 60}
@@ -45,7 +46,7 @@ export default function WpiClass2WaterMockExam() {
       practiceLabel="Class II Water Practice"
       showProvinceSelector={false}
       currentPath="/wpi-class2-water-mock"
-      infoLine={`${totalQuestions} questions · Canada & US · ABC/WPI Standard · Class II`}
+      infoLine={`${totalQuestions} practice questions · Canada & US · ABC/WPI Standard · Class II`}
       stream="water"
       accentColor="#0F766E"
     />

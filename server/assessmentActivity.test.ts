@@ -64,6 +64,15 @@ describe("assessment activity privacy and identity", () => {
 
 describe("assessment activity capabilities", () => {
   it("accepts a valid self-only capability", () => expect(security.verify(token(), ctx())).not.toBeNull());
+  it.each(["tx-water-a", "tx-wastewater-a"])("keeps %s mock activity available through the submission grace only", courseKey => {
+    const now = Date.now();
+    const expires = now + (360 + 5) * 60000;
+    const verify = (override = {}) => security.verify(token(ctx(), { courseKey, mode: "mock", expires, ...override }), ctx(), now);
+    expect(verify()).not.toBeNull();
+    expect(verify({ expires: expires + 1 })).toBeNull();
+    expect(verify({ mode: "practice" })).toBeNull();
+    expect(verify({ courseKey: "us-texas-class-d-water" })).toBeNull();
+  });
   it("rejects cross-account and cross-auth-method use", () => {
     const cap = token();
     expect(security.verify(cap, ctx("user", 8))).toBeNull();

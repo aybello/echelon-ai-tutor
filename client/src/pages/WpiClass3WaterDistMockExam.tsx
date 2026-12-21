@@ -3,8 +3,8 @@ import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
+const MOCK_DESCRIPTION = "Take a timed WPI Class III water distribution mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 
-// WPI Class III Water Distribution exam blueprint: 100 questions
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Distribution System Components":                { bg: "#DBEAFE", color: "#1D4ED8" },
   "Equipment Installation, O&M & Repair":          { bg: "#DCFCE7", color: "#15803D" },
@@ -14,8 +14,8 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 
 export default function WpiClass3WaterDistMockExam() {
   usePageMeta({
-    title: "WPI Class 3 Water Distribution Mock Exam",
-    description: "Mock Exam for WPI Class 3 Water Distribution operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    title: "WPI Class III Water Distribution Mock Exam",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -29,7 +29,8 @@ export default function WpiClass3WaterDistMockExam() {
     <MockExamShell
       title="WPI Class III Water Distribution Mock Exam"
       badge="WPI CLASS III · WATER DISTRIBUTION"
-      metaDescription="100-question timed mock exam for the WPI Class III Water Distribution certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class III water distribution mock exam, ABC WPI exam prep, BC EOCP Level III, Alberta AWWOA Class III, US water distribution operator exam"
       examQuestions={100}
       examDuration={3 * 60 * 60}
@@ -44,7 +45,7 @@ export default function WpiClass3WaterDistMockExam() {
       practiceLabel="Class III Distribution Practice"
       showProvinceSelector={false}
       currentPath="/wpi-class3-water-dist-mock"
-      infoLine={`${totalQuestions} questions · Canada & US · ABC/WPI Standard · Class III`}
+      infoLine={`${totalQuestions} practice questions · Canada & US · ABC/WPI Standard · Class III`}
       stream="water"
       accentColor="#0369A1"
     />

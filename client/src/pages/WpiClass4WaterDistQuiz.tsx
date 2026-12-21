@@ -1,4 +1,4 @@
-// WPI Class 4 Water Distribution Quiz — Unified via useQuizSession hook
+// WPI Class IV Water Distribution Practice Quiz — Unified via useQuizSession hook
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
 import AITutor from "@/components/AITutor";
 import QuizGate from "@/components/QuizGate";
@@ -27,8 +27,8 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass4WaterDistQuiz() {
   usePageMeta({
-    title: "WPI Class 4 Water Distribution Practice Questions",
-    description: "Practice Questions for WPI Class 4 Water Distribution operator certification exam. Practise with questions aligned to Canadian provincial standards.",
+    title: "WPI Class IV Water Distribution Practice Quiz",
+    description: "Study WPI Class IV water distribution by topic. Review answer explanations and take a timed mock exam with 100 scored questions.",
     noindex: true
   });
 
@@ -56,8 +56,8 @@ export default function WpiClass4WaterDistQuiz() {
     <QuizShell
       examType="wpi-class4-water-dist"
       currentPath="/wpi-class4-water-dist"
-      courseLabel="WPI Class 4 · Water Distribution"
-      courseTitle="WPI Class 4 Water Distribution Quiz"
+      courseLabel="WPI Class IV · Water Distribution"
+      courseTitle="WPI Class IV Water Distribution Practice Quiz"
       courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class IV`}
       headerGradient="linear-gradient(135deg, #0369A1 0%, #0E7490 100%)"
       headerIcon="🚰"
@@ -137,10 +137,10 @@ export default function WpiClass4WaterDistQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class4-water-dist"
-          productName="WPI Class 4 Water Distribution Practice Pass"
+          productName="WPI Class IV Water Distribution Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

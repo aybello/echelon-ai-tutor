@@ -3,7 +3,7 @@ import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-
+const MOCK_DESCRIPTION = "Take a timed WPI Class IV water treatment mock exam. Aim for 70% on 100 scored questions and review your answers after submission.";
 
 const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
   "Treatment Process":    { bg: "#DBEAFE", color: "#1D4ED8" },
@@ -15,8 +15,8 @@ const MODULE_COLORS: Record<string, { bg: string; color: string }> = {
 
 export default function WpiClass4WaterMockExam() {
   usePageMeta({
-    title: "WPI Class 4 Water Treatment Mock Exam",
-    description: "Mock Exam for WPI Class 4 Water Treatment operator certification exam. Practice with hundreds of questions aligned to Canadian provincial standards.",
+    title: "WPI Class IV Water Treatment Mock Exam",
+    description: MOCK_DESCRIPTION,
     noindex: true
   });
 
@@ -30,7 +30,8 @@ export default function WpiClass4WaterMockExam() {
     <MockExamShell
       title="WPI Class IV Water Treatment Mock Exam"
       badge="WPI CLASS IV · WATER TREATMENT"
-      metaDescription="100-question timed mock exam for the WPI Class IV Water Treatment certification. 3-hour timer, 70% pass threshold."
+      metaDescription={MOCK_DESCRIPTION}
+      noindex
       metaKeywords="WPI Class IV water treatment mock exam, ABC WPI exam prep, BC EOCP Level IV, Alberta AWWOA Class IV, US water operator exam"
       examQuestions={100}
       examDuration={3 * 60 * 60}
@@ -45,7 +46,7 @@ export default function WpiClass4WaterMockExam() {
       practiceLabel="Class IV Water Practice"
       showProvinceSelector={false}
       currentPath="/wpi-class4-water-mock"
-      infoLine={`${totalQuestions} questions · Canada & US · ABC/WPI Standard · Class IV`}
+      infoLine={`${totalQuestions} practice questions · Canada & US · ABC/WPI Standard · Class IV`}
       stream="water"
       accentColor="#0F766E"
     />

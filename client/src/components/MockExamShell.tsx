@@ -29,8 +29,9 @@ import { boundTutorHistory } from "@shared/tutorHistory";
 import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
-import { usWastewaterMock, wastewaterMockFormat } from "@shared/usWastewaterMock";
-import { readUSStudyContext, readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
+import { usWastewaterMock } from "@shared/usWastewaterMock";
+import { issuedPracticeThreshold, mockStudyState, regionalMockState, usMockFormat } from "@shared/usMockFormat";
+import { readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
 import { funnelProvince } from "@shared/funnelNavigation";
 import { getCourseWorkspaceTabs } from "@/lib/courseNavigation";
 import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
@@ -403,15 +404,16 @@ const PROVINCE_OPTIONS_DEFAULT: ProvinceOption[] = [
 
 export default function MockExamShell(config: MockExamConfig) {
   const search = useSearch();
-  const state = readUSStudyContext(search).state?.code;
-  const format = wastewaterMockFormat(config.productKey, state);
+  const state = mockStudyState(search);
+  const format = usMockFormat(config.productKey, state);
   // A shared WPI route can switch between state forms without a page load.
   // Remount before restoring so an in-flight response cannot cross attempts.
-  const region = (state === "OR" || state === "NV") && format && config.productKey.startsWith("wpi-")
-    ? state : undefined;
+  const region = regionalMockState(config.productKey, state);
   return <MockExamWorkspace key={config.productKey + ":" + (region ?? "")} {...config}
     examQuestions={format?.count ?? config.examQuestions}
     scoredQuestions={format?.scoredCount ?? config.examQuestions}
+    examDuration={format?.duration ?? config.examDuration}
+    passThreshold={format?.passThreshold ?? config.passThreshold}
     practicePath={withUSStudyContext(config.practicePath, config.productKey, search)}
     region={region} />;
 }
@@ -450,7 +452,7 @@ function MockExamWorkspace({
   scoreExamType: scoreExamTypeProp,
   streamOptions,
   renderQuestionSupplement,
-}: MockExamConfig & { scoredQuestions: number; region?: "OR" | "NV" }) {
+}: MockExamConfig & { scoredQuestions: number; region?: ReturnType<typeof regionalMockState> }) {
   const search = useSearch();
   // The study screens follow the course's own language: a Quebec course is in
   // French because its qualification exam is. Never the browser locale, so an
@@ -519,7 +521,7 @@ function MockExamWorkspace({
   const productKey     = selectedStream?.productKey     ?? productKeyProp;
   const productName    = selectedStream?.productName    ?? productNameProp;
   const price          = selectedStream?.price          ?? priceProp;
-  const localPractice = useMemo(() => usWastewaterMock(productKey, readUSStudyContext(search).state?.code), [productKey, search]);
+  const localPractice = useMemo(() => usWastewaterMock(productKey, mockStudyState(search)), [productKey, search]);
   const moduleTargets = localPractice?.targets ?? selectedStream?.moduleTargets ?? moduleTargetsProp;
   const moduleColors   = selectedStream?.moduleColors   ?? moduleColorsProp;
   const stream         = selectedStream?.stream         ?? streamProp;
@@ -569,6 +571,7 @@ function MockExamWorkspace({
     && (!qc.proof || trackingActorKey !== qc.proof.owner || recoveryLoaded.current !== identityRecoveryKey)
     ? "intro" : draftExamState;
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+  const attemptThreshold = issuedPracticeThreshold(productKey, questions.length, passThreshold);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<ExamAnswer[]>([]);
   const [timeLeft, setTimeLeft] = useState(EXAM_DURATION);
@@ -637,7 +640,7 @@ function MockExamWorkspace({
     try {
       const issued = await startMock.mutateAsync({
         courseKey: productKey, accessToken: storedAccessTokenForAccess,
-        ...(localPractice ? { studyState: localPractice.stateCode } : {}),
+        ...(region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
       });
       if (currentActorRef.current !== activityActorKey) return;
       if (issued.uses2025Blueprint) {
@@ -679,7 +682,7 @@ function MockExamWorkspace({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; }
-  }, [productKey, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [productKey, region, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   const handleSubmit = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -855,13 +858,13 @@ function MockExamWorkspace({
     });
     const score = correct / questions.length;
     const pct = Math.round(score * 100);
-    const passed = !previewSession && score >= passThreshold; // compare raw floats to avoid rounding artifacts (e.g. 69.5% rounding to 70% and passing a 70% threshold)
+    const passed = !previewSession && score >= attemptThreshold; // compare raw floats to avoid rounding artifacts (e.g. 69.5% rounding to 70% and passing a 70% threshold)
     // Sort modules weakest first
     const sortedModules = Object.entries(moduleBreakdown)
       .filter(([, bd]) => bd.total > 0)
       .sort(([, a], [, b]) => (a.correct / a.total) - (b.correct / b.total));
     return { correct, score, pct, passed, moduleBreakdown, sortedModules };
-  }, [examState, questions, answers, EXAM_QUESTIONS, passThreshold, previewSession, scoredResult, legacyDraft]);
+  }, [examState, questions, answers, attemptThreshold, previewSession, scoredResult, legacyDraft]);
   const resultStats = useMemo(() => {
     if (!results) return null;
     return calculateMockResultStats({
@@ -895,7 +898,7 @@ function MockExamWorkspace({
     submitMock.mutate({
       sessionId, sessionToken, examType: sessionExamType, bankKey: productKey,
       accessToken: storedAccessTokenForAccess,
-      timeTakenSeconds: EXAM_DURATION - timeLeft,
+      // The server uses the original signed deadline to calculate time spent, even on older drafts.
       ...(stream ? { stream } : {}),
       // Every selected question is submitted, including unanswered questions.
       answers: questions.map((q, i) => ({ questionNum: q.id, selectedIndex: answers[i]?.selected ?? null })),
@@ -1038,11 +1041,12 @@ function MockExamWorkspace({
                 {localPractice.name} · Independent practice. The targets below follow the {localPractice.edition} outline for 100 scored questions.
                 {localPractice.combinesEquipment && " Equipment evaluation and operation are grouped together."}
                 {localPractice.classFourOverride && " Some Class IV mocks use the 2025 WPI mix. We’ll tell you when you start."}
-                {localPractice.fourHourExam && " South Carolina allows four hours for the Class A exam. This practice timer runs for three hours."}
+                {localPractice.fourHourExam && " South Carolina allows four hours for the Class A exam. This practice timer follows that limit."}
                 {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
               </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
               {EXAM_QUESTIONS > scoredQuestions && <p className="mes-scoring-note">
                 <strong>{scoredQuestions} scored questions · {EXAM_QUESTIONS - scoredQuestions} unscored questions</strong>
+                {region === "AZ" && "Arizona exams can include up to 110 questions. This mock uses the full length. "}
                 Answer all {EXAM_QUESTIONS}. The unscored questions are mixed in and identified only in your review.
               </p>}
 
@@ -1084,7 +1088,7 @@ function MockExamWorkspace({
                   { icon: "📝", label: t("mock.intro.statQuestions"),  value: t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
                   { icon: "🎯", label: t("mock.intro.statPassMark"),  value: `${Math.round(passThreshold * 100)}% (${Math.round(passThreshold * scoredQuestions)}/${scoredQuestions})` },
-                  EXAM_QUESTIONS > scoredQuestions && !moduleCount && !Object.keys(moduleTargets).length
+                  locale === "en" && !moduleCount && !Object.keys(moduleTargets).length
                     ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
                     : { icon: "📊", label: t("mock.intro.statModules"), value: t("mock.intro.statModulesValue", { count: localPractice ? Object.keys(moduleTargets).length : moduleCount ?? Object.keys(moduleTargets).length }) },
                 ].map(({ icon, label, value }) => (
@@ -1171,7 +1175,7 @@ function MockExamWorkspace({
                 total: scoredTotal,
                 detail: previewSession
                   ? t("mock.results.previewDetail")
-                  : t(passed ? "mock.results.passedDetail" : "mock.results.requiredDetail", { percent: Math.round(passThreshold * 100) }),
+                  : t(passed ? "mock.results.passedDetail" : "mock.results.requiredDetail", { percent: Math.round(attemptThreshold * 100) }),
               })}
             </div>
             {scoredResult && questions.length > scoredResult.total && <p>{t("mock.results.unscoredExcluded", { count: questions.length - scoredResult.total })}</p>}
@@ -1225,7 +1229,7 @@ function MockExamWorkspace({
             <div style={{ fontSize: 13, fontWeight: 800, color: "#0F172A", marginBottom: 16 }}>{t("mock.results.moduleBreakdown")}</div>
             {sortedModules.map(([module, bd]) => {
               const modPct = bd.total > 0 ? bd.correct / bd.total : 0;
-              const barColor = modPct >= 0.7 ? "#22C55E" : modPct >= 0.5 ? "#F59E0B" : "#EF4444";
+              const barColor = modPct >= attemptThreshold ? "#22C55E" : modPct >= 0.5 ? "#F59E0B" : "#EF4444";
               const ms = moduleColors[module] ?? { bg: "#F1F5F9", color: "#475569" };
               return (
                 <div key={module} style={{ marginBottom: 14 }}>

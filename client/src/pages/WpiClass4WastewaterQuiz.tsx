@@ -28,7 +28,7 @@ const MODULE_ICONS: Record<string, string> = {
 export default function WpiClass4WastewaterQuiz() {
   usePageMeta({
     title: "WPI Class IV Wastewater Treatment Practice Quiz",
-    description: "Study WPI Class IV wastewater treatment by topic. Review answer explanations and take a three-hour mock exam with 100 scored questions.",
+    description: "Study WPI Class IV wastewater treatment by topic. Review answer explanations and take a timed mock exam with 100 scored questions.",
     noindex: true
   });
 
@@ -140,7 +140,7 @@ export default function WpiClass4WastewaterQuiz() {
           productName="WPI Class IV Wastewater Treatment Practice Pass"
           priceLabel="CA$299"
           paidFeatures={[
-            "Three-hour mock exam with 100 scored questions",
+            "Timed mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

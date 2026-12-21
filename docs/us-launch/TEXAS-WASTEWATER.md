@@ -2,6 +2,8 @@
 
 Checked 19 December 2026 UTC. Texas has **four treatment and three collection practice courses**. Each course now has a free [class supplement](../../client/src/lib/texasWastewaterSupplement.ts) with five original worked scenarios. These 35 exercises are separate from the 2,156 questions in the [seven reviewed banks](TEXAS-BANK-CHECKS.md).
 
+The [TCEQ computer testing table](https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html) allows six hours for Class A wastewater treatment and three hours for treatment B–D and collection I–III. Verify the [Class A mock](US-MOCK-FORMATS.md#dedicated-courses) runs for 360 minutes. Its 100 questions are a practice setting.
+
 ## Choosing a class
 
 Start with the [TCEQ licensing requirements](https://www.tceq.texas.gov/licensing/licenses/wwlic). A candidate needs the approved training for the license and TCEQ application approval before scheduling the exam. Provisional Wastewater D is a licensing route for applicants without a high school diploma or GED. TCEQ lists one Class D treatment exam outline. The existing Class D **drinking water** course serves another program.

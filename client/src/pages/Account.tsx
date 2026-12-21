@@ -669,8 +669,9 @@ export default function Account() {
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {usPasses.map((examType: string) => {
-                        const meta = EXAM_META[examType];
-                        if (!meta) return null;
+                        const card = EXAM_META[examType];
+                        if (!card) return null;
+                        const meta = { ...card, ...sharedWpiStudyLinks(examType, globalThis.window?.location?.host, search) };
                         const pass = wastewaterStreamForProduct(examType);
                         return (
                           <div key={examType} className="pass-row">

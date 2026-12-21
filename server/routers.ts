@@ -9,10 +9,12 @@ import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExam
 import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
 import { usWastewaterMock } from "../shared/usWastewaterMock";
 import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
+import { arizonaWaterPool, compactWaterPool } from "./arizonaWaterMock";
+import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
 import { examCourseFilter } from "./courseActivityScope";
-import { MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
+import { MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, shortenMockTargets, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
 import { ontarioWastewaterMockProfile } from "../shared/ontarioWastewaterMock";
 import { selectWastewaterMockQuestions } from "./wastewaterMockAreaResolver";
 import { ELECTRICIAN_309A_MODULES } from "../shared/electrician309aBlueprint";
@@ -444,7 +446,7 @@ export const appRouter = router({
     }),
 
     startMock: publicProcedure
-      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", ...REGIONAL_WASTEWATER_STATES]).optional() }))
+      .input(z.object({ courseKey: z.string().min(1).max(64), accessToken: z.string().optional(), studyState: z.enum(["AZ", "AK", "SD", ...REGIONAL_WASTEWATER_STATES]).optional() }))
       .mutation(async ({ input, ctx }) => {
         const spec = mockSpecification(input.courseKey, input.studyState);
         const qcCourse = resolveCourseKey(spec.courseKey)?.examFamily === "qc-state";
@@ -493,7 +495,10 @@ export const appRouter = router({
           blueprintVersion = metadata?.blueprintVersion ?? 1;
         }
         const count = preview ? 30 : spec.scoredCount;
+        if (!preview && count < 100 && statePracticeBank(spec.courseKey)) targets = shortenMockTargets(targets, count);
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
+        const arizonaWater = spec.pretestState === "AZ" && !blueprint && /^wpi-class[234]-water(-dist)?$/.test(spec.courseKey);
+        if (arizonaWater) pool = arizonaWaterPool(spec.courseKey, pool, targets, spec.count);
         const wastewaterProfile = preview ? null : ontarioWastewaterMockProfile(spec.bankKey);
         const attribution = preview ? undefined : await resolveAttemptAttribution(identity, spec.courseKey);
         const drawForm = () => {
@@ -557,6 +562,7 @@ export const appRouter = router({
           form = drawForm();
         } catch (error) {
           if (!spec.pretestState || !(error instanceof MockReviewTooLargeError)) throw error;
+          if (arizonaWater) pool = compactWaterPool(pool, targets, spec.count);
           form = drawForm();
         }
         const { issued, selected, generalPractice } = form;

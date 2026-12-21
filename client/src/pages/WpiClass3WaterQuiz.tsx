@@ -1,4 +1,4 @@
-// WPI Class 3 Water Practice Quiz — Unified via useQuizSession hook
+// WPI Class III Water Treatment Practice Quiz — Unified via useQuizSession hook
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
@@ -27,10 +27,10 @@ const MODULE_ICONS: Record<string, string> = {
 
 export default function WpiClass3WaterQuiz() {
   usePageMeta({
-    title: "WPI Class 3 Water Treatment Practice Quiz",
-    description: "Practice for the WPI Class 3 Water Treatment operator exam with explanations and calculation practice.",
+    title: "WPI Class III Water Treatment Practice Quiz",
+    description: "Study WPI Class III water treatment by topic. Review answer explanations and take a timed mock exam with 100 scored questions.",
     path: "/wpi-class3-water",
-    keywords: "WPI Class 3 water treatment, operator exam prep",
+    keywords: "WPI Class III water treatment, operator exam prep",
     noindex: true
   });
 
@@ -58,8 +58,8 @@ export default function WpiClass3WaterQuiz() {
     <QuizShell
       examType="wpi-class3-water"
       currentPath="/wpi-class3-water"
-      courseLabel="WPI Class 3 · Water Treatment"
-      courseTitle="WPI Class 3 Water Practice Quiz"
+      courseLabel="WPI Class III · Water Treatment"
+      courseTitle="WPI Class III Water Treatment Practice Quiz"
       courseSubtitle={`${formatQuestionBankCount(totalQuestions)} · Canada & US · ABC/WPI Standard · Class III`}
       headerGradient="linear-gradient(135deg, #1D4ED8 0%, #0E7490 100%)"
       headerIcon="🏭"
@@ -139,10 +139,10 @@ export default function WpiClass3WaterQuiz() {
           questionsAnswered={session.history.length}
           history={session.history}
           productKey="wpi-class3-water"
-          productName="WPI Class 3 Water Treatment Practice Pass"
+          productName="WPI Class III Water Treatment Practice Pass"
           priceLabel="CA$199"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam with 100 scored questions",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

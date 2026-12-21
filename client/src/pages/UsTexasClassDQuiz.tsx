@@ -10,6 +10,7 @@ import QuizSkeleton from "@/components/QuizSkeleton";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import {
   TEXAS_CLASS_D_WATER_MATH_QUESTIONS_PER_MOCK,
+  TEXAS_CLASS_D_WATER_MOCK_DURATION_HOURS,
   TEXAS_CLASS_D_WATER_MOCK_QUESTIONS,
   TEXAS_CLASS_D_WATER_TOTAL_QUESTIONS,
 } from "@shared/texasClassD";
@@ -129,7 +130,7 @@ export default function UsTexasClassDQuiz() {
         productKey="us-texas-class-d-water"
         paidFeatures={[
           `${TEXAS_CLASS_D_WATER_TOTAL_QUESTIONS} original Texas Class D Water practice questions`,
-          `${TEXAS_CLASS_D_WATER_MOCK_QUESTIONS}-question timed mock exam with an ${TEXAS_CLASS_D_WATER_MATH_QUESTIONS_PER_MOCK}-question math set`,
+          `${TEXAS_CLASS_D_WATER_MOCK_DURATION_HOURS}-hour mock exam with ${TEXAS_CLASS_D_WATER_MOCK_QUESTIONS} questions, including ${TEXAS_CLASS_D_WATER_MATH_QUESTIONS_PER_MOCK} math problems`,
           "Worked steps on every calculation",
           "AI Tutor explanations and module performance tracking",
         ]}

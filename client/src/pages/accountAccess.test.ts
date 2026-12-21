@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAllCourses, getCourseByKey } from "@shared/courseRegistry";
-import { sharedUSCourses } from "@shared/usExamRouting";
+import { matchedUSCourses, sharedUSCourses, US_STATE_CONFIGS } from "@shared/usExamRouting";
 import { readTutorStudyLocale } from "@shared/usStudyContext";
 import { getFormulaStudyLinks } from "@/lib/courseNavigation";
 import { managerAccountDestination } from "@/lib/managerAccountRoute";
@@ -125,6 +125,50 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("canonical purchased-course destinations", () => {
+  it.each([
+    ["AZ", matchedUSCourses(US_STATE_CONFIGS.AZ).map(course => course.courseKey)],
+    ["SD", ["us-class1-water", "us-class1-water-dist"]],
+    ["SC", ["wpi-class4-water", "wpi-class4-water-dist", "wpi-class4-wastewater"]],
+  ] as const)("keeps the %s format through the US account and shared formula sheet", (code, eligible) => {
+    window.location.host = "echelonpass.com";
+    state.otp = "learner@example.test";
+    state.search = `country=US&state=${code}&token=ignore`;
+    if (code === "AZ") expect(eligible).toHaveLength(16);
+    state.courses = [...eligible, "wpi-class1-water", "wpi-class1-water-dist", "us-texas-class-d-water"];
+    if (code !== "AZ") state.courses.push("wpi-class4-water-coll");
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    for (const key of eligible) {
+      const course = getCourseByKey(key)!;
+      const context = `country=US&state=${code}`;
+      const formula = `course=${key}&${context}`;
+      expect(links).toContain(`${course.quizPath}?${context}`);
+      expect(links).toContain(`${course.mockExamPath}?${context}`);
+      expect(links).toContain(`${course.flashcardPath}?${context}`);
+      expect(links).toContain(`${course.formulaPath}?${formula}`);
+      const study = getFormulaStudyLinks(course.formulaPath!, formula);
+      expect(study.practiceHref).toBe(`${course.quizPath}?${context}`);
+      expect(study.mockHref).toBe(`${course.mockExamPath}?${context}`);
+    }
+    if (code !== "AZ") expect(links).toContain("/wpi-class4-water-coll-mock?country=US");
+    expect(links).toContain("/wpi-class1-water-mock");
+    expect(links).toContain("/wpi-class1-water-dist-mock");
+    expect(links).toContain("/us-texas-class-d-water-mock");
+  });
+
+  it.each(["", "country=US", "country=US&state=SC", "country=US&state=SD&state=SC"])(
+    "keeps Class I water links unchanged without a matching regional selection (%s)", search => {
+      window.location.host = "echelonpass.com";
+      state.otp = "learner@example.test";
+      state.search = search;
+      state.courses = ["us-class1-water", "us-class1-water-dist"];
+      const links = elements(render(Account)).map(item => item.props.href);
+      for (const key of state.courses) {
+        expect(links).toContain(`/${key}`);
+        expect(links).toContain(`/${key}-mock`);
+      }
+    },
+  );
+
   it.each(["OR", "NV"])("retains %s only on eligible wastewater passes in a mixed US account", code => {
     window.location.host = "echelonpass.com";
     state.otp = "learner@example.test";
@@ -185,7 +229,7 @@ describe("canonical purchased-course destinations", () => {
   it.each(["echeloninstitute.ca", "echelonpass.com.invalid", "echelonpass.com:8080"])(
     "ignores US URL hints on %s for account and purchase links", host => {
       window.location.host = host;
-      state.search = "country=US&state=TX";
+      state.search = "country=US&state=AZ";
       window.location.search = "?session_id=cs_fixture&" + state.search;
       const productKey = "wpi-class2-water";
       state.otp = "learner@example.test";
