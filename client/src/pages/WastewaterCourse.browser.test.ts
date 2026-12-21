@@ -5,6 +5,7 @@ import type { TrpcContext } from "../../../server/_core/context";
 import { wastewaterCourseRouter } from "../../../server/routers/wastewaterCourseRouter";
 import { banks } from "../../../server/wastewaterCourses/banks";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
+import { treatmentMockVersion } from "@shared/treatmentGradeMock";
 import { wastewaterPaths, wastewaterReviewRoot, wastewaterStudyHref, wastewaterStreams } from "@shared/wastewaterPaths";
 
 let browser: Browser, script: string, css: string;
@@ -74,7 +75,7 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
       : r.abort());
     const button = (name: string) => page.getByRole("button", { name, exact: true });
     const load = async () => {
-      await page.goto(preview + "/" + key + "?grade=III");
+      await page.goto(preview + "/" + key + (stream === "collection" ? "?grade=III" : ""));
       await page.addStyleTag({ content: "body{margin:0}*{box-sizing:border-box}" + css });
       await page.addScriptTag({ content: script });
     };
@@ -154,6 +155,8 @@ type Report = Awaited<ReturnType<Caller["review"]>>;
 type LearnerState = {
   studentEmail: string | null; calls: string[]; offline: boolean;
   attempts: Attempt[]; reports: Report[]; answers?: (number | null)[];
+  tutor?: Parameters<Caller["tutor"]>[0];
+  oldRelease?: boolean;
 };
 
 async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void>, state: LearnerState) => Promise<void>) {
@@ -166,12 +169,18 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
   await page.exposeFunction("reviewRpc", async (method: string, input: unknown) => {
     state.calls.push(method);
     if (state.offline) throw new Error("test offline");
+    // Verify which signed review is sent, without invoking a tutor provider.
+    if (method === "tutor") {
+      state.tutor = input as Parameters<Caller["tutor"]>[0];
+      return { reply: "Practice review received." };
+    }
     if (!["identity", "open", "practiceAnswer", "start", "resume", "finish", "review"].includes(method)) throw new Error("Unexpected service");
     const rpc = wastewaterCourseRouter.createCaller({ studentEmail: state.studentEmail, res: { setHeader() {} } } as unknown as TrpcContext);
     try {
       // Keep a test-side record of the real packets crossing the RPC bridge.
       // The page receives only the reply authorized for the current operation.
       const reply = await (rpc[method as keyof typeof rpc] as (arg: unknown) => Promise<unknown>)(input);
+      if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined };
       if (method === "start" || method === "resume") state.attempts.push(reply as Attempt);
       if (method === "finish") state.answers = (input as Parameters<Caller["finish"]>[0]).answers;
       if (method === "finish" || method === "review") state.reports.push(reply as Report);
@@ -344,7 +353,7 @@ it("opens the correct paid lesson book and state references on mobile for every 
 const jumpTo = (page: Page) => page.getByRole("navigation", { name: "Question navigation" })
   .getByRole("combobox", { name: "Jump to item" });
 
-async function checkActive(page: Page, state: LearnerState, profile: NYExamProfile, answered = 0) {
+async function checkActive(page: Page, state: LearnerState, profile: { questions: number }, answered = 0) {
   const jump = jumpTo(page);
   await jump.waitFor();
   const active = state.attempts.at(-1)!;
@@ -399,6 +408,129 @@ async function checkReview(page: Page, state: LearnerState, profile: NYExamProfi
   expect(await page.getByText(/^Time remaining:/).count()).toBe(0);
   return report;
 }
+
+const treatmentCases = [
+  ["MA", "1", "Municipal Grade 1", 50, 66, 33],
+  ["MA", "2", "Municipal Grade 2", 50, 66, 33],
+  ["MA", "3", "Municipal Grade 3", 100, 65, 65],
+  ["MA", "4", "Municipal Grade 4", 100, 65, 65],
+  ["MA", "5C", "Combined Grade 5C", 100, 65, 65],
+  ["MA", "6C", "Combined Grade 6C", 100, 70, 70],
+  ["MD", "5A", "Class 5A", 125, 69.5, 87],
+] as const;
+
+it.each(treatmentCases)("opens %s treatment grade %s with the correct scored form", async (code, grade, label, questions, percent, target) => {
+  await learnerFixture(async (page, open, state) => {
+    const root = wastewaterStudyHref("treatment", code) + "&tab=mock";
+    const route = root + "&grade=" + grade;
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const picker = page.getByRole("combobox", { name: /practice exam/ });
+    await open(route + "&token=private");
+    expect(await page.getByRole("link", { name: "Sign in", exact: true }).getAttribute("href"))
+      .toBe("/account?next=" + encodeURIComponent(route));
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    await button("Try again").click();
+    expect(await picker.inputValue()).toBe(grade);
+    expect(await picker.locator("option:checked").innerText()).toContain(label);
+    expect(await page.locator(".practice-session-stats strong").allInnerTexts())
+      .toEqual([String(questions), "3 hr", percent + "%"]);
+    await page.getByText("Pass mark " + percent + "% · At least " + target + " correct out of " + questions).waitFor();
+    const start = (await button("Start three-hour mock now").boundingBox())!;
+    const exit = (await button("Exit to overview").boundingBox())!;
+    expect(exit.y - start.y - start.height).toBeGreaterThanOrEqual(10);
+    await page.getByText("See practice topic counts").click();
+    const topics = await page.locator(".ww-mock-settings li").allInnerTexts();
+    if (code === "MD") expect(topics).toHaveLength(24);
+    expect(topics.reduce((n, text) => n + Number(text.split(" · ").pop()), 0)).toBe(questions);
+    expect(await picker.evaluate(select => {
+      const label = select.closest("label")!;
+      const range = document.createRange();
+      range.selectNode(label.firstChild!);
+      return select.getBoundingClientRect().top - range.getBoundingClientRect().bottom >= 5
+        && document.documentElement.scrollWidth <= innerWidth + 1;
+    })).toBe(true);
+    await button("Start three-hour mock now").click();
+    const started = await checkActive(page, state, { questions });
+    expect(await button("AI Tutor").count()).toBe(0);
+    await jumpTo(page).selectOption(String(questions - 1));
+    await page.getByRole("radio").nth(2).check();
+    await button("Finish mock…").click();
+    await button("Submit final answers").click();
+    await button("AI Tutor").waitFor();
+    const report = state.reports.at(-1)!;
+    expect(report).toMatchObject({ total: questions, unanswered: questions - 1, passed: false });
+    expect(report.items.map(q => q.id)).toEqual(started.items.map(q => q.id));
+    expect(report.items.at(-1)?.selected).toBe(2);
+    expect(report.breakdown.map(part => part.area + " · " + part.total)).toEqual(topics);
+    await page.getByText(report.correct + " / " + questions + " · Below pass threshold", { exact: true }).waitFor();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (code === "MD") {
+      await open(route);
+      await button("Open submitted review").click();
+      await button("AI Tutor").click();
+      const message = page.locator(".ai-tutor-composer input");
+      await message.fill("How should I approach this calculation?");
+      await message.press("Enter");
+      await page.getByText("Practice review received.").waitFor();
+      expect(state.tutor).toMatchObject({
+        treatmentMock: { version: treatmentMockVersion, grade },
+        reference: { kind: "review", receipt: report.ticket, id: report.items[0].id },
+      });
+    }
+  });
+}, 25000);
+
+it("keeps Massachusetts treatment drafts, deadlines and the original general mock separate", async () => {
+  await learnerFixture(async (page, open, state) => {
+    const root = wastewaterStudyHref("treatment", "MA") + "&tab=mock";
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    await open(root);
+    const picker = page.getByRole("combobox", { name: "Massachusetts practice exam" });
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const forms = [["", 100], ["1", 50], ["2", 50], ["6C", 100]] as const;
+    for (const [i, [grade, questions]] of forms.entries()) {
+      if (grade) await picker.selectOption(grade);
+      await button("Start three-hour mock now").click();
+      await checkActive(page, state, { questions });
+      expect(page.url()).toBe("https://course.example.test" + root + (grade ? "&grade=" + grade : ""));
+      await page.getByRole("radio").nth(i).check();
+    }
+    await button("Exit to overview").click();
+    await page.getByTestId("ww-course-notes").waitFor();
+    await button("Mock Exam").click();
+    expect(await picker.inputValue()).toBe("6C");
+    for (const [i, [grade, questions]] of forms.entries()) {
+      await picker.selectOption(grade);
+      await button("Resume existing attempt").click();
+      const resumed = await checkActive(page, state, { questions }, 1);
+      expect(resumed.ticket).toBe(state.attempts[i].ticket);
+      expect(resumed.deadline).toBe(state.attempts[i].deadline);
+      expect(await page.getByRole("radio").nth(i).isChecked()).toBe(true);
+    }
+    expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toMatch(/answers|attempt|ticket|explanation/);
+  });
+}, 35000);
+
+it("requires an explicit choice for unsupported, ambiguous or stale treatment grade links", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    const root = wastewaterStudyHref("treatment", "MD");
+    for (const grade of ["1", "5A&grade=5A", "", "5A"]) {
+      state.oldRelease = grade === "5A";
+      await open(root + "&grade=" + grade);
+      await page.getByRole("alert").waitFor();
+      expect(await page.getByRole("button", { name: /Start .*mock/ }).count()).toBe(0);
+      expect(await page.locator(".practice-session-stats").count()).toBe(0);
+    }
+    await page.getByRole("combobox", { name: "Maryland practice exam" }).selectOption("");
+    await page.getByRole("button", { name: "Start three-hour mock now" }).waitFor();
+    expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+    expect(state.calls).not.toContain("start");
+  });
+}, 25000);
 
 it("keeps the exact New York grade through sign-in and isolates the timed forms and their results", async () => {
   await learnerFixture(async (page, open, state) => {

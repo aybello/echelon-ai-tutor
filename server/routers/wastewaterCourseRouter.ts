@@ -1,3 +1,5 @@
+import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion, type TreatmentMockProfile } from "../../shared/treatmentGradeMock";
+import { treatmentGradePool, selectTreatmentGradeMock } from "../wastewaterCourses/treatmentGradeMock";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "../../shared/nyExamPrep";
 import { nyMockPool, nyPracticeTopics, selectNYMock } from "../wastewaterCourses/nyMock";
 import { createHmac } from "node:crypto";
@@ -18,20 +20,29 @@ const learnerPrefix = "ww-";
 const legacyVersion = "ny-outline-2026-12-v1";
 const nyVersions = z.enum([nyMockVersion, legacyVersion]);
 
-function authority(key: string, bank: WastewaterBank, profile?: NYExamProfile, version: z.infer<typeof nyVersions> = nyMockVersion) {
+type GradePlan = { kind: "ny"; profile: NYExamProfile; version: z.infer<typeof nyVersions> }
+  | { kind: "treatment"; profile: TreatmentMockProfile; version: typeof treatmentMockVersion };
+
+function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
   const path = wastewaterPaths.find(p => p.key === key);
   if (!path) throw new Error("Unregistered wastewater edition " + key);
   const exam = bank.metadata.exam;
-  const issuer = "echelon:private:" + key + (profile ? ":" + version + ":" + profile.grade : "");
-  const format = version === nyMockVersion ? profile : undefined;
-  const pool = profile ? nyMockPool(bank, profile) : bank.mock;
+  const profile = plan?.profile;
+  const issuer = "echelon:private:" + key + (plan ? ":" + plan.version + ":" + plan.profile.grade : "");
+  const treatment = plan?.kind === "treatment" ? plan.profile : undefined;
+  const ny = plan?.kind === "ny" ? plan.profile : undefined;
+  const format = plan?.version === nyMockVersion ? ny : undefined;
+  const pool = treatment ? treatmentGradePool(bank, treatment) : ny ? nyMockPool(bank, ny) : bank.mock;
+  const gradeLabel = treatment?.label ?? (ny ? "Grade " + ny.grade : undefined);
   const mock = createSignedMock({
     version: VERSION, issuer, type: "echelon-wastewater+jwt", poolSize: pool.length,
-    questions: format?.questions ?? exam.questions, unscored: format?.unscored,
-    guaranteed: profile ? 0 : 4, seconds: exam.durationMinutes * 60, passPercent: exam.passPercent,
+    questions: treatment?.questions ?? format?.questions ?? exam.questions, unscored: format?.unscored,
+    guaranteed: profile ? 0 : 4, seconds: (treatment?.durationMinutes ?? exam.durationMinutes) * 60,
+    passPercent: treatment?.passPercent ?? exam.passPercent,
     areas: profile ? profile.topics.map(t => t.area) : bank.lessons.map(l => l.area),
     data: () => ({ mock: pool }), prompt,
-    selectFromShuffled: profile ? order => selectNYMock(profile, pool, order) : undefined,
+    selectFromShuffled: treatment ? order => selectTreatmentGradeMock(treatment, pool, order)
+      : ny ? order => selectNYMock(ny, pool, order) : undefined,
     portablePractice: owner => owner.startsWith(learnerPrefix),
   });
   const proofs = practiceProofs("echelon:private:" + key + ":practice", "echelon-ww-practice+jwt", VERSION);
@@ -41,7 +52,7 @@ function authority(key: string, bank: WastewaterBank, profile?: NYExamProfile, v
     return item;
   }
   const tutor: CourseTutorAuthority = {
-    courseKey: key, version: VERSION, courseName: profile ? path.title + " · Grade " + profile.grade + " practice" : path.title, examFamily: "us-state", subject: "water_operator",
+    courseKey: key, version: VERSION, courseName: gradeLabel ? path.title + " · " + gradeLabel + " practice" : path.title, examFamily: "us-state", subject: "water_operator",
     usContext: { stateName: path.state, unitConvention: "us-customary" },
     async resolve(owner, ref) {
       const context = ref.kind === "practice"
@@ -63,16 +74,29 @@ function authority(key: string, bank: WastewaterBank, profile?: NYExamProfile, v
 }
 
 const courses = new Map(Object.entries(banks).map(([key, bank]) => [key, authority(key, bank)]));
-// Keep the twelve versions independent. A grade selects a mock blueprint
-// inside an existing authorized NY pass. It can never grant another course.
+// The course, grade and version bind attempts and receipts to one blueprint
+// inside the existing stream pass. The general and NY v1 issuers stay intact.
 const gradeAuthorities = new Map<string, ReturnType<typeof authority>>();
-function gradeAuthority(key: string, bank: WastewaterBank, { grade, version }: { grade: string; version: z.infer<typeof nyVersions> }) {
-  const path = wastewaterPaths.find(p => p.key === key && p.code === "NY");
-  const profile = path && nyExamProfile("wastewater-" + path.stream, grade);
-  if (!profile || grade !== profile.grade) throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid New York grade." });
+function gradeAuthority(key: string, bank: WastewaterBank, { grade, version }: {
+  grade: string; version: z.infer<typeof nyVersions> | typeof treatmentMockVersion;
+}) {
   const id = key + ":" + version + ":" + grade;
-  if (!gradeAuthorities.has(id)) gradeAuthorities.set(id, authority(key, bank, profile, version));
-  return gradeAuthorities.get(id)!;
+  const cached = gradeAuthorities.get(id);
+  if (cached) return cached;
+  let plan: GradePlan;
+  if (version === treatmentMockVersion) {
+    const profile = treatmentMockProfile(key, grade);
+    if (!profile) throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid treatment grade for this course." });
+    plan = { kind: "treatment", profile, version };
+  } else {
+    const path = wastewaterPaths.find(p => p.key === key && p.code === "NY");
+    const profile = path && nyExamProfile("wastewater-" + path.stream, grade);
+    if (!profile || grade !== profile.grade) throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid New York grade." });
+    plan = { kind: "ny", profile, version };
+  }
+  const selected = authority(key, bank, plan);
+  gradeAuthorities.set(id, selected);
+  return selected;
 }
 const ticket = z.string().min(1).max(16384);
 
@@ -94,6 +118,7 @@ const authenticated = publicProcedure.use(({ ctx, next }) => {
 });
 
 const scoped = authenticated.input(z.object({
+  treatmentMock: z.object({ grade: z.string().min(1).max(2), version: z.literal(treatmentMockVersion) }).strict().optional(),
   nyMock: z.object({ grade: z.string().max(2), version: nyVersions }).strict().optional(),
   key: z.string().min(1).max(64), owner: z.string().min(1).max(128), version: z.literal(VERSION),
 })).use(async ({ ctx, input, next }) => {
@@ -105,7 +130,10 @@ const scoped = authenticated.input(z.object({
   // and tutoring. A team seat, another stream or a signed ticket cannot grant it.
   if (!ctx.reviewer && !(await hasWastewaterPass(ctx.identity, course.productKey)))
     throw new TRPCError({ code: "FORBIDDEN", message: "An active Exam Pass for this stream is required." });
-  const selected = input.nyMock ? gradeAuthority(input.key, course.bank, input.nyMock) : course;
+  if (input.nyMock && input.treatmentMock)
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Select one mock format." });
+  const format = input.treatmentMock ?? input.nyMock;
+  const selected = format ? gradeAuthority(input.key, course.bank, format) : course;
   return next({ ctx: { course: selected } });
 });
 
@@ -114,7 +142,9 @@ export const wastewaterCourseRouter = router({
   open: scoped.mutation(({ ctx }) => {
     const { metadata, practice, cards, lessons, references } = ctx.course.bank;
     const ny = metadata.key === "us-ww-ny-treatment" || metadata.key === "us-ww-ny-collection";
-    return { owner: ctx.owner, version: VERSION, ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(prompt), cards, lessons, references };
+    const treatment = treatmentMockProfiles(metadata.key).length > 0;
+    return { owner: ctx.owner, version: VERSION, ...(treatment ? { treatmentMockVersion } : {}),
+      ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(prompt), cards, lessons, references };
   }),
   practiceAnswer: scoped.input(z.object({ id: z.string().min(1).max(128), choice: z.number().int().min(0).max(3) }))
     .mutation(async ({ ctx, input }) => {
@@ -129,7 +159,7 @@ export const wastewaterCourseRouter = router({
   }),
   resume: scoped.input(z.object({ ticket })).mutation(({ ctx, input }) => ctx.course.mock.resumeMock(ctx.owner, input.ticket)),
   // The verified course authority checks the exact length for this grade.
-  finish: scoped.input(z.object({ ticket, answers: z.array(z.number().int().min(0).max(3).nullable()).min(100).max(110) }))
+  finish: scoped.input(z.object({ ticket, answers: z.array(z.number().int().min(0).max(3).nullable()).min(50).max(125) }))
     .mutation(({ ctx, input }) => ctx.course.mock.finishMock(ctx.owner, input.ticket, input.answers)),
   review: scoped.input(z.object({ ticket })).mutation(({ ctx, input }) => ctx.course.mock.readReview(ctx.owner, input.ticket)),
   tutor: scoped.input(z.object(courseTutorInput.shape))
