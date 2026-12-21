@@ -80,6 +80,7 @@ describe("US individual course access and study content", () => {
     const shortForms: Record<string, number> = {
       "wi-water-treatment": 80, "wi-water-distribution": 40, "wi-wastewater-general": 50,
       "wi-wastewater-ss-basic": 50, "fl-water-distribution-l3": 50,
+      "ok-water-distribution": 50, "ok-wastewater-collection": 50,
     };
     expect(mock.count).toBe(utahWastewater ? 110 : shortForms[key] ?? 100);
     expect(mock.scoredCount).toBe(shortForms[key] ?? 100);
