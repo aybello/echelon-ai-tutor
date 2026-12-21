@@ -1,6 +1,24 @@
-import { usStateIdentity, type USStateCode } from "./usStateNames";
+import { US_STATE_NAMES, usStateIdentity, type USStateCode } from "./usStateNames";
 import { resolveCourseKey } from "./courseRegistry";
 import { hasNovaScotiaProvince } from "./novaScotiaPreparation";
+
+/** Validate public checkout context before trusting a component or request hint.
+ * State-page paths win over one stale state value, never over duplicates or an
+ * explicit non-US country. BC is only the legacy WPI tab on US /pricing links. */
+export function isPublicUSCheckoutContext(url: Pick<URL, "pathname" | "searchParams">, studyState?: string): boolean {
+  const query = url.searchParams;
+  const countries = query.getAll("country");
+  const states = query.getAll("state");
+  if (countries.length > 1 || (countries.length === 1 && countries[0] !== "US") || states.length > 1) return false;
+  if (query.has("province") && (url.pathname !== "/pricing" || countries[0] !== "US"
+    || query.getAll("province").length !== 1 || query.get("province") !== "BC")) return false;
+  const slug = /^\/us\/states\/([a-z-]+)\/?$/.exec(url.pathname)?.[1];
+  const pathState = US_STATE_NAMES.find(state => state.slug === slug)?.code;
+  if (!countries.length && !/^\/us\/courses\/?$/.test(url.pathname) && !pathState) return false;
+  const publicState = pathState ?? states[0];
+  return !studyState || publicState === undefined || publicState === studyState;
+}
+
 export function readUSStudyContext(search: string) {
   const query = new URLSearchParams(search);
   const identity = usStateIdentity(query.get("state"));

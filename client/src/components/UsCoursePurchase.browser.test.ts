@@ -27,12 +27,13 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function mount(width: number, key = "tx-water-c-distribution", availability: unknown = { products: [{ key: "tx-water-c-distribution" }] }, loading = false, error = false, pending = false, savedNsUrl?: string, selection?: { state: string; owned?: boolean }) {
+async function mount(width: number, key = "tx-water-c-distribution", availability: unknown = { products: [{ key: "tx-water-c-distribution" }] }, loading = false, error = false, pending = false, savedNsUrl?: string, selection?: { state: string; owned?: boolean; at?: string }) {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
   page.setDefaultTimeout(2500);
   await page.route("**/*", route => route.request().isNavigationRequest()
     ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
   await page.goto(savedNsUrl ?? "https://commerce.echelon.test/us/courses");
+  if (selection?.at) await page.clock.setFixedTime(new Date(selection.at));
   if (savedNsUrl) await page.evaluate(() => localStorage.setItem("echelon_province", "ns"));
   await page.evaluate(({ key, availability, loading, error, pending, selection }) => {
     Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending,
@@ -75,6 +76,20 @@ describe("US native purchase control", { timeout: 20000 }, () => {
       } finally { await page.close(); }
     }
   });
+  it.each(["us-class1-water", "wpi-class2-water-dist", "wpi-class2-wastewater"])(
+    "sends just the active public Missouri context when choosing %s without a referrer", async key => {
+      const page = await mount(390, key, { products: [{ key }] }, false, false, false,
+        "https://echelonpass.com/us/courses?country=US&state=MO&token=private",
+        { state: "MO", at: "2027-01-01T06:00:00Z" });
+      try {
+        await page.getByRole("button", { name: /Buy course pass/ }).click();
+        expect(await page.evaluate(() => (window as any).__calls)).toEqual([
+          { productKey: key, studyState: "MO", utmSource: "us-course-catalogue" },
+        ]);
+      } finally { await page.close(); }
+    },
+  );
+
   it.each([320, 390, 1280])("shows USD terms and starts only the selected product after a deliberate click at %ipx", async width => {
     const page = await mount(width);
     try {

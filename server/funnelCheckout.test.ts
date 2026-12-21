@@ -4,6 +4,7 @@ import { teamFlexRouter } from "./routers/teamFlexRouter";
 import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
 import { ALL_PRODUCTS } from "../shared/products";
+import { matchedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting";
 
 const mocks = vi.hoisted(() => ({ create: vi.fn(), priceList: vi.fn(), priceCreate: vi.fn(), getDb: vi.fn(), availability: vi.fn(), track: vi.fn(), paymentSchemaReady: vi.fn() }));
 vi.mock("./stripe/stripe", () => ({ stripe: { prices: { list: mocks.priceList, create: mocks.priceCreate }, checkout: { sessions: { create: mocks.create } } } }));
@@ -34,6 +35,158 @@ beforeEach(() => {
 });
 
 describe("individual checkout funnel cancellation", () => {
+  it("returns every active Missouri WPI buyer to their own course even with no referrer", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      const courses = matchedUSCourses(US_STATE_CONFIGS.MO);
+      expect(courses.length).toBeGreaterThan(0);
+      const host = "www.echelonpass.com";
+      for (const { productKey } of courses) {
+        const product = ALL_PRODUCTS.find(item => item.key === productKey)!;
+        for (const [referer, studyState] of [
+          [undefined, "MO"],
+          ["https://outside.example.test/?state=TN", "MO"],
+          [`https://${host}/us/states/missouri?token=private`, undefined],
+        ]) {
+          await caller(referer, null, host).createCheckoutSession({ productKey, studyState });
+          const session = mocks.create.mock.lastCall![0];
+          expect(session.metadata).toMatchObject({ product_key: productKey, checkout_site: "US", checkout_state: "MO" });
+          expect(session.cancel_url).toBe(`https://${host}/pricing?product=${productKey}&country=US&state=MO`);
+          expect(session.success_url).toBe(`https://${host}/purchase-success?session_id={CHECKOUT_SESSION_ID}&studyState=MO`);
+          expect(session.line_items[0].price_data).toMatchObject({
+            currency: product.currency ?? "cad",
+            unit_amount: product.currency === "usd" ? product.priceUSD : product.priceCAD,
+          });
+        }
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
+  it.each([
+    "country=CA&state=MO",
+    "country=CA&country=US&state=MO",
+    "country=US&country=CA&state=MO",
+    "country=US&country=US&state=MO",
+    "country=US&state=MO&state=MO",
+    "country=US&state=MO&state=AZ",
+    "country=US&state=MO&province=BC",
+    "country=US&state=MO&province=AB",
+  ])("does not let an explicit MO hint override trusted catalogue context: %s", async search => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      const productKey = "wpi-class2-water-dist";
+      const host = "echelonpass.com";
+      for (const studyState of [undefined, "MO"]) {
+        await caller(`https://${host}/us/courses?${search}&usProduct=${productKey}`, null, host)
+          .createCheckoutSession({ productKey, studyState });
+        const session = mocks.create.mock.lastCall![0];
+        expect(session.metadata.checkout_state).toBeUndefined();
+        expect(session.success_url).not.toContain("studyState=");
+        expect(session.cancel_url).not.toContain("state=MO");
+        expect(session.metadata.product_key).toBe(productKey);
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
+  it.each(["country=CA", "country=CA&country=US", "state=MO&state=MO"])(
+    "rejects conflicting state-page context before path normalization: %s", async search => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      try {
+        vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+        for (const studyState of [undefined, "MO"]) {
+          await caller(`https://echelonpass.com/us/states/missouri?${search}`, null, "echelonpass.com")
+            .createCheckoutSession({ productKey: "wpi-class2-water-dist", studyState });
+          const session = mocks.create.mock.lastCall![0];
+          expect(session.metadata.checkout_state).toBeUndefined();
+          expect(session.success_url).not.toContain("studyState=");
+          expect(session.cancel_url).not.toContain("state=MO");
+        }
+      } finally { vi.useRealTimers(); }
+    },
+  );
+
+  it.each(["country=CA&state=MO", "country=CA&country=US&state=MO"])(
+    "keeps the client-filtered no-referrer checkout free of MO context: %s", async _publicSearch => {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      try {
+        vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+        // The server cannot see a suppressed public URL. The browser regression
+        // proves these URLs omit studyState; exercise exactly that wire payload.
+        await caller(undefined, null, "echelonpass.com")
+          .createCheckoutSession({ productKey: "wpi-class2-water-dist" });
+        const session = mocks.create.mock.lastCall![0];
+        expect(session.metadata.checkout_state).toBeUndefined();
+        expect(session.success_url).not.toContain("studyState=");
+        expect(session.cancel_url).not.toContain("state=MO");
+      } finally { vi.useRealTimers(); }
+    },
+  );
+
+  it.each([
+    "/us/courses?state=MO",
+    "/us/courses",
+    "/us/states/missouri",
+    "/us/states/missouri?state=AZ",
+    "/pricing?country=US&state=MO&province=BC",
+  ])("retains an explicit MO hint for compatible trusted public context: %s", async path => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      const productKey = "wpi-class2-water-dist";
+      await caller(`https://echelonpass.com${path}`, null, "echelonpass.com")
+        .createCheckoutSession({ productKey, studyState: "MO", ...(path.startsWith("/pricing") ? { province: "BC" as const } : {}) });
+      const session = mocks.create.mock.lastCall![0];
+      expect(session.metadata.checkout_state).toBe("MO");
+      expect(session.cancel_url).toBe(`https://echelonpass.com/pricing?product=${productKey}&country=US&state=MO`);
+      expect(session.success_url).toContain("&studyState=MO");
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("keeps Missouri on the legacy BC pricing tab with or without a referrer", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      const productKey = "wpi-class2-water-dist";
+      const host = "echelonpass.com";
+      const pricing = `https://${host}/pricing?product=${productKey}&country=US&state=MO`;
+      for (const [referrer, studyState] of [[undefined, "MO"], [pricing + "&province=BC", undefined]]) {
+        await caller(referrer, null, host).createCheckoutSession({ productKey, province: "BC", studyState });
+        const session = mocks.create.mock.lastCall![0];
+        expect(session.cancel_url).toBe(pricing);
+        expect(session.success_url).toBe(`https://${host}/purchase-success?session_id={CHECKOUT_SESSION_ID}&studyState=MO`);
+        expect(session.metadata.checkout_state).toBe("MO");
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("rejects early, mismatched, ambiguous and Canadian Missouri WPI hints", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const host = "echelonpass.com";
+      const key = "wpi-class2-water-dist";
+      vi.setSystemTime(new Date("2027-01-01T05:59:59.999Z"));
+      await caller(`https://${host}/us/states/missouri`, null, host).createCheckoutSession({ productKey: key, studyState: "MO" });
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      await caller().createCheckoutSession({ productKey: key, studyState: "MO" });
+      for (const productKey of ["us-class1-water-dist", "wpi-class2-water-coll", "wpi-class1-water", "class3-water"]) {
+        await caller(undefined, null, host).createCheckoutSession({ productKey, studyState: "MO" });
+      }
+      for (const search of ["state=MO&state=AZ", "state=MO&country=US&country=CA"]) {
+        await caller(`https://${host}/us/courses?${search}`, null, host).createCheckoutSession({ productKey: key });
+      }
+      for (const path of ["pricing?province=AB", "pricing?province=NS", "pricing?province=BC&province=BC", "wpi-class2-water-dist?province=BC"]) {
+        await caller(`https://${host}/${path}&country=US&state=MO`, null, host).createCheckoutSession({ productKey: key });
+      }
+      for (const [session] of mocks.create.mock.calls) {
+        expect(session.metadata.checkout_state).toBeUndefined();
+        expect(session.success_url).not.toContain("studyState=");
+        expect(session.cancel_url).not.toContain("state=MO");
+      }
+    } finally { vi.useRealTimers(); }
+  });
+
   it("adds automatic exclusive tax to every individual catalogue pass without changing its base price", async () => {
     for (const product of ALL_PRODUCTS) {
       await caller().createCheckoutSession({ productKey: product.key });

@@ -11,6 +11,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import LandingNav from "@/components/LandingNav";
 import PurchaseExamDatePrompt from "@/components/PurchaseExamDatePrompt";
 import { adsMeasurement } from "@/lib/googleAds";
+import { missouriCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { purchasedCourseNavigation } from "./accountAccess";
 import { wastewaterEdition, wastewaterPassName, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
@@ -69,7 +70,8 @@ export default function PurchaseSuccess() {
       const stream = wastewaterStreamForProduct(data.productKey);
       const hints = params.getAll("studyState");
       const hint = data.requiresSignIn && hints.length === 1 ? hints[0] : undefined;
-      const guestState = stream ? wastewaterEdition(stream, hint)?.code : waterPracticeForCourse(hint, data.productKey)?.state;
+      const guestState = stream ? wastewaterEdition(stream, hint)?.code : waterPracticeForCourse(hint, data.productKey)?.state
+        ?? missouriCheckoutState(data.productKey, hint, window.location.host);
       setCheckoutState(data.checkoutState ?? guestState);
       setVerified(data.paid);
       setRequiresSignIn(data.requiresSignIn);
