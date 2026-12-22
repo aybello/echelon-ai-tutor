@@ -281,11 +281,19 @@ suite("October 3 team boundary regressions (isolated synthetic database)", () =>
       expect(order.managerEmail).toBe(email); expect(order.purchaserUserId).toBe(identity.user?.id ?? null);
     }
   });
-  it("attributes paid email/OAuth practice and mocks at issuance, excluding legacy, personal and other licences", async () => {
-    const [lic] = await db.insert(teamFlexLicences).values({ organizationId: orgId, orderItemId: 999002, courseKey: course, termMonths: 3, invitedEmail: paidEmail, operatorUserId: 801, status: "active", activatedAt: past, startsAt: past, accessEndsAt: future, activationDeadline: future });
+  it("attributes unlinked email then linked OAuth practice and mocks, excluding stale email, wrong IDs and unrelated licences", async () => {
+    const [lic] = await db.insert(teamFlexLicences).values({ organizationId: orgId, orderItemId: 999002, courseKey: course, termMonths: 3, invitedEmail: paidEmail, operatorUserId: null, status: "active", activatedAt: past, startsAt: past, accessEndsAt: future, activationDeadline: future });
     const paidLicenceId = Number(lic.insertId);
     await db.insert(questions).values(Array.from({ length: 125 }, (_, i) => ({ bankKey: course, questionNum: 990001 + i, module: syntheticModule, topic: "Synthetic paid topic", question: "Synthetic question", options: '["A","B","C","D"]', correctIndex: 0, explanation: "Synthetic explanation", reviewStatus: "approved" as const })));
     for (const actor of [ctx(paidEmail), ctx(paidEmail, 801)]) {
+      if (actor.user) {
+        await db.update(teamFlexLicences).set({ operatorUserId: actor.user.id }).where(eq(teamFlexLicences.id, paidLicenceId));
+        for (const rejected of [ctx(paidEmail), ctx(paidEmail, 802)]) {
+          const denied = appRouter.createCaller(rejected);
+          expect((await denied.quiz.getRandomQuestions({ bankKey: course, limit: 1 })).locked).toBe(true);
+          expect((await denied.access.auditMyEntitlements()).unlockedExamTypes).not.toContain(course);
+        }
+      }
       const caller = appRouter.createCaller(actor);
       const issued = await caller.quiz.getRandomQuestions({ bankKey: course, limit: 1 });
       expect(issued.locked).toBe(false);
@@ -294,7 +302,7 @@ suite("October 3 team boundary regressions (isolated synthetic database)", () =>
       const [attempt] = await db.select().from(questionAttempts).where(eq(questionAttempts.sessionId, sessionId));
       expect(attempt).toMatchObject({ orgId, organizationMemberId: null, flexLicenceId: paidLicenceId, studentEmail: paidEmail });
     }
-    const caller = appRouter.createCaller(ctx(paidEmail));
+    const caller = appRouter.createCaller(ctx(paidEmail, 801));
     const issuedMock = await caller.exam.startMock({ courseKey: course });
     const mockInput = { sessionId: issuedMock.sessionId, sessionToken: issuedMock.token, examType: issuedMock.examType, bankKey: course, answers: issuedMock.questions.map(q => ({ questionNum: q.id, selectedIndex: 0 })) };
     await caller.exam.submitMock(mockInput);

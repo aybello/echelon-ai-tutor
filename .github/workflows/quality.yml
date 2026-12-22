@@ -437,7 +437,7 @@ jobs:
           env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
           ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
           DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci
-          ECHELON_REHEARSE_PINNED=1
+          AUDIT_INTEGRATION_TEST_DB=1 ECHELON_REHEARSE_PINNED=1
           node --require ./scripts/test-safety.cjs --import tsx --test scripts/us-launch/reviewed-run.test.mjs
       - name: Database-backed Jobs state, vacancy filters and concurrent ownership
         run: node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1 server/jobBoardReliability.integration.test.ts
