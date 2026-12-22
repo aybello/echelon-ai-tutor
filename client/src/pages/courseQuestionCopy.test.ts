@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { META_MAP } from "../../../server/pageSsr";
 import { operatorInventory } from "../../../shared/operatorInventory";
 import { BUNDLES, INDIVIDUAL_PRODUCTS } from "../../../shared/products";
 import { quebecBank } from "../../../shared/quebecBanks";
@@ -87,10 +88,13 @@ describe("released standard-course question copy", () => {
   });
 
   it("preserves separate 309A inventory and mock length and OIT flashcard and mock counts", () => {
-    const ssr = read("server/pageSsr.ts");
-    expect(ssr).toContain("500 original practice questions");
-    expect(ssr).toContain("400+ flashcards");
-    expect(ssr).toContain("a timed 100-question mock exam");
+    const electrician = META_MAP.get("/electrician-309a");
+    const oit = META_MAP.get("/oit")?.bodyHtml;
+    expect(electrician?.description).toContain("500 original practice questions");
+    expect(electrician?.bodyHtml).toContain("100-question timed mock exam");
+    expect(oit).toContain("400+ flashcards");
+    expect(oit).toContain("Water mock: 100 questions · 3 hours");
+    expect(oit).toContain("Wastewater mock: 50 questions · 1 hour");
     expect(read("client/src/pages/OitHub.tsx")).toContain("400+ concept flashcards");
   });
 
