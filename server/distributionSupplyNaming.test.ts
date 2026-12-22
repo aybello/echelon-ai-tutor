@@ -38,7 +38,7 @@ describe("Ontario Water Distribution and Supply display naming", () => {
       expect(getTeamCourseOptions("ontario").find(course => course.key === key)?.label).toBe(label);
       expect(getCourseSeoPage(key)).toMatchObject({
         path: `/courses/${key}`, displayName: label, trackLabel: "Water Distribution and Supply",
-        heading: `${label} Exam Prep`, priceCAD,
+        heading: `Ontario ${label} Exam Prep`, priceCAD,
       });
       const publicPage = STATIC_PAGE_META.find(page => page.path === `/courses/${key}`);
       expect(publicPage?.title).toContain(label);
