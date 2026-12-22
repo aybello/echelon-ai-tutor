@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { TRPCError } from "@trpc/server";
 import { ALL_PRODUCTS } from "./products";
 import { normalizeEmail } from "../_core/access";
+import { productForPaidSession } from "./individualPricing";
 import { LEGACY_CAD_TRANSITION_PRICES, legacyUsdSubtotalForProduct } from "./legacyUsdCheckout";
 
 export type ValidatedOneTimeCheckout = {
@@ -42,7 +43,8 @@ export function validateOneTimeCheckout(
     });
   }
 
-  const product = ALL_PRODUCTS.find((item) => item.key === productKey);
+  const catalogueProduct = ALL_PRODUCTS.find((item) => item.key === productKey);
+  const product = catalogueProduct && productForPaidSession(catalogueProduct, session.metadata);
   if (!product) {
     throw new TRPCError({
       code: "BAD_REQUEST",
@@ -58,14 +60,14 @@ export function validateOneTimeCheckout(
     });
   }
 
-  // A product sold natively in USD must be paid in USD; a native-CAD product in
-  // CAD (a historical USD session for one is handled by the legacy allowlist).
+  // Check the versioned offer before applying any historical exceptions.
   const nativeCurrency = product.currency ?? "cad";
   const historicalCadSubtotal = currency === "cad" ? LEGACY_CAD_TRANSITION_PRICES[productKey] : undefined;
   // Sessions created on the current US site must never use historic
   // conversion prices, including the former USD prices of shared WPI passes.
   const currentUSCheckout = session.metadata?.checkout_site === "US";
-  if ((currentUSCheckout && currency !== nativeCurrency) ||
+  if ((session.metadata?.individual_pricing && session.metadata.currency !== currency) ||
+      (currentUSCheckout && currency !== nativeCurrency) ||
       (nativeCurrency === "usd" && currency !== "usd" && historicalCadSubtotal == null)) {
     throw new TRPCError({
       code: "BAD_REQUEST",

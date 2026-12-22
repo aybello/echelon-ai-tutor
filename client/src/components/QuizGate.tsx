@@ -3,6 +3,7 @@ import { currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
+import { checkoutMarket } from "@/lib/checkoutMarket";
 import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
@@ -114,7 +115,8 @@ export default function QuizGate({
     };
   }, []);
 
-  const offer = resolveQuizGateOffer(productKey);
+  const { us, otherSite } = checkoutMarket(productKey, searchString);
+  const offer = resolveQuizGateOffer(productKey, us);
   const course = productKey ? resolveCourseKey(productKey) : undefined;
   const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily, course?.courseKey);
   // The gate is reached from both the product key and the bank key, so either
@@ -145,7 +147,7 @@ export default function QuizGate({
   });
   const diagnostic = diagnosticAvailable ? buildPreviewDiagnostic(history, questionsAnswered, locale) : null;
 
-  const referral = useReferralCheckout(productKey, locale === "fr");
+  const referral = useReferralCheckout(otherSite ? undefined : productKey, locale === "fr", us);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
       if (data.url) window.location.href = data.url;
@@ -335,6 +337,11 @@ export default function QuizGate({
                     </li>
                   ))}
                 </ul>
+                {otherSite ? (
+                  <a className="block rounded-xl bg-blue-700 px-4 py-3 text-center font-bold text-white" href={otherSite}>
+                    {t("access.continueWithPass", { price: offer.priceLabel })}
+                  </a>
+                ) : <>
                 {referral.notice}
                 <button
                     onClick={handleCheckout}
@@ -362,6 +369,7 @@ export default function QuizGate({
                         to change. The French value is ready in the catalogue. */}
                     {createCheckout.isPending ? t("access.openingCheckout") : referral.action ?? t("access.continueWithPass", { price: referral.price ?? offer.priceLabel })}
                   </button>
+                </>}
                 {checkoutError && <p role="alert" style={{ color: "#B91C1C", fontSize: 11, marginTop: 8, textAlign: "center" }}>{checkoutError}</p>}
                 <p style={{ fontSize: 11, color: "#64748B", marginTop: 8, textAlign: "center" }}>
                   {t("access.paymentTerms")}

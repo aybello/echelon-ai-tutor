@@ -42,7 +42,7 @@ Public checks on December 19, 2026 at 08:00 UTC returned 8,107 listed questions 
 
 Run the [read-only release audit](WPI-WASTEWATER-CHECKS.md#read-only-release-check-for-nine-states) against the verified active release. It covers eight shared WPI banks, seven Texas banks and two independent Mississippi banks. For the six states on this page, inspect the 33 entries in `regionalDraws` across the eight WPI rows. Confirm seven in NV, six in SC, four in GA, eight in OR, four in MS and four in VA. Each reports the applicable practice mix, whether a draw completed and any missing topic areas. An active governed Class IV draw takes precedence and reports 2025 WPI. Reconcile it with both strict flags and the current exam notice.
 
-Before recommending sales, resolve flagged content and coverage issues, verify the current edition with each authority and confirm the voluntary WEASC program details. Exercise checkout in Stripe test mode with the expected Canadian currency, tax, exact course, receipt and subsequent sign-in on the integrated release. US team orders remain inquiry-only.
+Before recommending sales, resolve flagged content and coverage issues, verify the current edition with each authority and confirm the voluntary WEASC program details. Exercise checkout in Stripe test mode with the expected [US dollar price](RELEASE-CHECK.md), tax, exact course, receipt and subsequent sign-in on the integrated release. US team orders remain inquiry-only.
 
 ## Nine-state release checks
 
@@ -54,5 +54,5 @@ In a disposable database, 58 synthetic purchases exercised the real checkout han
 
 1. Run the read-only audit on the verified active release. Reconcile the 17 bank rows, all regional counts, visible unreviewed rows, the nine correction records and both Class IV selectors. Record aggregate evidence only.
 2. Confirm the applicable exam edition for each stream. Do not present a generic pass as a grade match or a preparation course as approved operator training.
-3. Use an isolated Stripe test environment to verify tax, receipts, sign-in and access on both the USD and CAD paths. Recheck state and course selection at cancellation and successful return.
+3. Use an isolated Stripe test environment to verify tax, receipts, sign-in and access on the US site in USD and the Canadian site in CAD. Recheck state and course selection at cancellation and successful return.
 4. After an authorized deployment, confirm the build identity and repeat the public course and job checks. Do not substitute a development or test report for production evidence.

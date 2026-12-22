@@ -26,6 +26,7 @@ function fixture() {
       entitlement_type: "individual_exam_pass",
       product_key: "us-ww-treatment",
       checkout_site: "US",
+      individual_pricing: "us-usd-v1",
       checkout_state: "NY",
     },
   };
@@ -68,7 +69,8 @@ function fixture() {
     paymentIntents: {
       async retrieve(id, options) {
         assert.deepEqual(options, { expand: ["latest_charge"] });
-        const currency = id === pass.payment_intent ? "usd" : "cad";
+        const currency =
+          id === pass.payment_intent ? pass.currency : team.currency;
         return {
           id,
           currency,
@@ -268,6 +270,27 @@ test("mixed live/test data, ambiguous events, a wrong database or failed rollbac
     throw Error("closed");
   };
   await assert.rejects(reconcile(db, "fixture", window));
+});
+
+test("old US orders can settle later but a new US order requires the USD pricing policy", async () => {
+  for (const kind of ["cad", "missing-policy", "both"]) {
+    const { stripe, pass } = fixture();
+    if (kind !== "missing-policy") pass.currency = "cad";
+    if (kind !== "cad") delete pass.metadata.individual_pricing;
+    const window = await paymentWindow(stripe, end);
+    for (const cutoff of [pass.created, pass.created + 1]) {
+      const rows = fixtureDb(window);
+      rows.pass.currency = pass.currency;
+      const report = await reconcile(rows.db, "fixture", window, cutoff);
+      assert.equal(report.verifiedUsIndividual, 1);
+      assert.equal(report.verifiedUsSinceDeploy, 0);
+      assert.equal(
+        report.usPricingMismatchesSinceDeploy,
+        cutoff === pass.created ? 1 : 0
+      );
+      assert(report.hold);
+    }
+  }
 });
 
 test("only a checkout started after the verified deployment counts for this release", async () => {

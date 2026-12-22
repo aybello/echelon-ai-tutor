@@ -19,11 +19,13 @@ beforeAll(async () => {
       import {ReferralOffer} from "@/components/adoption/ReferralOffer";
       import UsCoursePurchase from "@/components/UsCoursePurchase";
       import QcCoursePurchase from "@/components/QcCoursePurchase";
+      const query = new URLSearchParams(location.search);
+      window.key = query.get("usProduct") ?? "us-ww-treatment";
       captureReferral();
       createRoot(document.getElementById("root")).render(
         <SiteLanguageProvider initial={window.fr?"fr":"en"}>
           <ReferralOffer>
-            {window.fr ? <QcCoursePurchase courseKey="qc-opa"/> : <UsCoursePurchase courseKey="us-ww-treatment" stateCode="NY"/>}
+            {window.fr ? <QcCoursePurchase courseKey="qc-opa"/> : <UsCoursePurchase courseKey={window.key} stateCode={query.get("state") ?? "NY"}/>}
           </ReferralOffer>
         </SiteLanguageProvider>);` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
@@ -43,7 +45,7 @@ beforeAll(async () => {
             dismiss: method(() => window.events.push(['dismiss'])),
           },
           stripe:{
-            getCommercialAvailability:{useQuery:()=>({data:{products:[{key:window.fr?'qc-opa':'us-ww-treatment'}]}})},
+            getCommercialAvailability:{useQuery:()=>({data:{products:[{key:window.fr?'qc-opa':window.key}]}})},
             checkAccess:{useQuery:()=>({data:{hasAccess:false}})},
             createCheckoutSession:{useMutation: opts=>({isPending:false,mutate:input=>{
               window.events.push(['checkout',input]);
@@ -78,6 +80,16 @@ const link = "#ref=" + code;
 const standard = {productKey:"us-ww-treatment",studyState:"NY",utmSource:"us-course-catalogue"};
 
 describe("referral handoff", {timeout: 20_000}, () => {
+  it("takes the discount from the US tier of a shared course and sends only its key and code", async () => {
+    const key = "wpi-class3-water-coll";
+    const page = await mount("/us/courses?country=US&state=OR&usProduct=" + key + link, "available");
+    try {
+      await page.getByRole("button", {name:"Buy course pass · US$169"}).click();
+      expect(await page.locator("body").innerText()).not.toContain("CA$");
+      expect(await events(page)).toContainEqual(["checkout", { productKey: key, referralCode: code, utmSource: "us-course-catalogue" }]);
+    } finally { await page.close(); }
+  });
+
   it("strips the fragment before analytics, retains study context and verifies without starting a payment", async () => {
     const page = await mount(ny + link, "sign_in");
     try {

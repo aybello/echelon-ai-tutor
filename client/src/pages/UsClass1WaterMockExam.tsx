@@ -40,7 +40,6 @@ export default function UsClass1WaterMockExam() {
       moduleColors={MODULE_COLORS}
       productKey="us-class1-water"
       productName="US Class I Water Treatment Practice Pass"
-      price={149}
       backPath="/us"
       practicePath="/us-class1-water"
       practiceLabel="US Class I Treatment Practice"

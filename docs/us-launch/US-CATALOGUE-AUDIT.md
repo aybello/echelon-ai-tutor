@@ -37,7 +37,7 @@ curl --fail --silent --show-error https://echelonpass.com/api/trpc/stripe.getCom
 node --import tsx scripts/audit-us-catalogue.ts "$audit_dir/inventory.json" > "$audit_dir/coverage.json"
 ```
 
-The [audit](../../scripts/audit-us-catalogue.ts) checks the state programme evidence, finder choices, products, native prices, selected course and checkout state, practice, mock, flashcard and applicable formula links. The edition workspaces have integrated notes. Run without a file for an offline audit with unknown inventory. The script never contacts a payment service. Re-run after a release or a dated routing change such as Missouri's January 1, 2027 transition.
+The [audit](../../scripts/audit-us-catalogue.ts) checks the state programme evidence, finder choices, products, US dollar prices, selected course and checkout state, practice, mock, flashcard and applicable formula links. The edition workspaces have integrated notes. Run without a file for an offline audit with unknown inventory. The script never contacts a payment service. Re-run after a release or a dated routing change such as Missouri's January 1, 2027 transition.
 
 At 15:42:24 UTC on December 20, the feed included all 131 distinct products in 257 existing-product placements and excluded both proposed passes. This compares the branch to a public product count. It does not verify production routes, item text, payment fulfilment or regulator approval. The [state review](US-STATE-REVIEW.md) examines existing programme records and highlights gaps. The three linked water reviews include additional primary-source checks.
 

@@ -5,6 +5,7 @@ import { currentSiteLanguage } from "@/lib/siteLanguage";
 
 import { Fragment, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
+import { checkoutMarket } from "@/lib/checkoutMarket";
 import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
@@ -145,7 +146,8 @@ export default function PurchaseGate({
   const searchString = useSearch();
   const { isAuthenticated, user, loading: authLoading } = useAuth();
   const { isUS: geoUS } = useGeoRegion();
-  const offer = resolvePurchaseGateOffer({ productKey, productName, price });
+  const { us, otherSite } = checkoutMarket(productKey, searchString);
+  const offer = resolvePurchaseGateOffer({ productKey, productName, price, us });
   const course = resolveCourseKey(productKey);
   const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily, course?.courseKey);
   const isQuebec = course?.examFamily === "qc-state";
@@ -156,7 +158,7 @@ export default function PurchaseGate({
     { bankKey: bankKey ?? "unknown-course" },
     { enabled: Boolean(bankKey), staleTime: 60_000, retry: 1 },
   );
-  const referral = useReferralCheckout(productKey, isQuebec || undefined);
+  const referral = useReferralCheckout(otherSite ? undefined : productKey, isQuebec || undefined, us);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onError: error => referral.onError(error),
     onSuccess: data => {
@@ -410,7 +412,11 @@ export default function PurchaseGate({
 
         {/* CTAs */}
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {offer.available ? (
+          {offer.available && otherSite ? (
+            <a className="rounded-xl bg-blue-700 px-4 py-3 text-center font-bold text-white" href={otherSite}>
+              {isQuebec ? "Continuer sur le site canadien" : us ? "Continue on the US site" : "Continue on the Canadian site"} →
+            </a>
+          ) : offer.available ? (
             <>
             {referral.notice}
             <button

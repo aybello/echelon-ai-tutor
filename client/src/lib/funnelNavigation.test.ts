@@ -62,23 +62,12 @@ describe("rendered funnel navigation", () => {
   // Quebec uses its French landing and exact direct purchase control, not the
   // Ontario/Western pricing selector. Native USD offers have their own tests.
   it.each(ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !product.key.startsWith("qc-")))("renders the canonical preview and CAD price for $key", product => {
-    // Each product is exercised in its own jurisdiction context. US courses are
-    // reached through country=US, never through a province code, and they are
-    // still priced in CAD like every other course.
-    const isUSCourse = product.key.startsWith("us-");
-    const province = product.key.startsWith("wpi-") || isUSCourse ? "BC" : "ON";
-    state.search = isUSCourse
-      ? `product=${product.key}&province=${province}&country=US`
-      : `product=${product.key}&province=${province}`;
+    const province = product.key.startsWith("wpi-") ? "BC" : "ON";
+    state.search = `product=${product.key}&province=${province}`;
     (window.location as any).search = `?${state.search}`;
     const html = selectedPricingArea();
     expect(html).toContain(`<option value="${product.key}" selected="">`);
-    // A dedicated US course links with its US context, not a province code.
-    expect(html).toContain(
-      isUSCourse
-        ? `href="${PRODUCT_STUDY_PATHS[product.key].quizPath}?country=US"`
-        : `href="${PRODUCT_STUDY_PATHS[product.key].quizPath}?province=${province}"`,
-    );
+    expect(html).toContain(`href="${PRODUCT_STUDY_PATHS[product.key].quizPath}?province=${province}"`);
     expect(html).toContain(`CA$${product.priceCAD / 100}`);
     expect(html.includes("One-time payment · 12 months access")).toBe(true);
     expect(render(Pricing).includes("12 months of access from successful payment")).toBe(true);

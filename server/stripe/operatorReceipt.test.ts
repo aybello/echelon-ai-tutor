@@ -85,6 +85,18 @@ describe("Individual course payment history", () => {
     });
   });
 
+  it("reconciles a shared US WPI pass in USD including the real discount and tax", async () => {
+    const key = "wpi-class1-wastewater";
+    orders = [{ ...row, productKey: key }];
+    const metadata = { ...session.metadata, product_key: key, currency: "usd", individual_pricing: "us-usd-v1" };
+    mocks.retrieve.mockResolvedValue({ ...session, metadata });
+    expect(await getOperatorReceipt(otp, row.id)).toMatchObject({
+      currency: "usd", subtotal: 7900, discount: 790, tax: 567, total: 7677,
+    });
+    mocks.retrieve.mockResolvedValue({ ...session, metadata: { ...metadata, checkout_site: undefined } });
+    await expect(getOperatorReceipt(otp, row.id)).rejects.toMatchObject(missing);
+  });
+
   it("defers an ambiguous historical currency to the verified receipt", async () => {
     orders = [{ ...row, productKey: "oit", receiptCurrency: null }];
     expect(await listOperatorReceipts(otp)).toMatchObject([{ currency: null }]);

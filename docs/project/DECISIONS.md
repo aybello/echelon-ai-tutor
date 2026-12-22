@@ -10,7 +10,7 @@ A utility may need several different exams on a single order. Another may need o
 
 | Offer | Access | Billing |
 | --- | --- | --- |
-| Individual Exam Pass | One selected course, 12 calendar months from successful payment | One payment in the product currency. No automatic renewal. |
+| Individual Exam Pass | One selected course, 12 calendar months from successful payment | One payment in the storefront currency. No automatic renewal. |
 | Canadian Teams Flex | One named operator and one eligible course per pass. Different courses can share an order. Six months from activation. | One payment. Price varies by course. No automatic renewal. |
 | Canadian Teams, six months | All Streams | CA$329 per seat every six months until cancelled. |
 | Canadian Teams, annual | One stream or All Streams | CA$449 or CA$549 per seat respectively, renewing annually until cancelled. |
@@ -21,10 +21,10 @@ Canadian subscription prices above are list prices before tax and volume discoun
 
 ## 2. Verify what the buyer will receive
 
-- The [site policy](../../shared/sitePolicy.ts) separates Canadian and US hosts and learner and employer journeys. Keep course, grade and study context across navigation. Use the product's currency and amount from [shared products](../../shared/products.ts).
+- The [site policy](../../shared/sitePolicy.ts) separates Canadian and US hosts and learner and employer journeys. Keep course, grade and study context across navigation. Use the regional offer from [shared products](../../shared/products.ts).
 - A course can be visible for study before it can be sold. [Server availability](../../server/commercialAvailability.ts) checks an explicit release list, active course and current inventory. At this revision the minimum is 100 learner-visible questions per bank. A volume threshold alone cannot verify exam alignment. When counting questions across products, count each bank once.
 - The [multi-state wastewater offer](../us-launch/WASTEWATER-COURSES.md) groups 35 editions into two individual passes because the ten technical chapters repeat across states. Price each stream at US$79 plus applicable tax for 12 months, paid once. A learner can switch between included states at no extra charge. Verify one active pass per stream on each request. Keep paid learner access independent of the setting for accepting new orders.
-- Dedicated US individual offers use USD. [Shared WPI passes](../../client/src/lib/usCoursePass.ts) keep their Canadian product and CAD price even when a US student chooses them. US Teams remains inquiry-only while `US_TEAM_COMMERCE_ENABLED` is false. A stored price or an existing route cannot establish that assignment and fulfilment work.
+- Individual exam passes on echelonpass.com use USD. This replaces the CAD exception for [shared WPI passes](../../client/src/lib/usCoursePass.ts). Classes I–IV use the existing US tiers of US$79, US$129, US$179 and US$229. Keep the same course keys and Canadian prices on echeloninstitute.ca. The server selects the offer by validated origin and turns off adaptive currency conversion for individual passes. Reconcile historical payments using the original checkout metadata and receipt currency. US Teams remains inquiry-only while `US_TEAM_COMMERCE_ENABLED` is false. A stored price or an existing route cannot establish that assignment and fulfilment work.
 - The server validates [individual and team checkout](../../server/routers/stripeRouter.ts) and [Flex checkout](../../server/routers/teamFlexRouter.ts). Signed payment events govern fulfilment. Preserve existing purchases, named-seat limits and [delegated manager permissions](../delegated-managers.md).
 - Keep a crew member’s assessment separate from an external applicant’s invitation. Check the organisation, permitted role and applicable term in [assessment access](../../server/recruitment/access.ts) and [Hiring](../../server/hiring/service.ts) before offering an action. A manager dashboard link alone confers no access.
 

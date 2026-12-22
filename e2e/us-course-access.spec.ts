@@ -9,6 +9,7 @@ const CHECKOUT_URL = "https://checkout.example.test/synthetic-session";
 
 type Server = {
   available?: boolean;
+  course?: string;
   availabilityFails?: number;
   owned?: boolean;
   checkoutCalls: Array<Record<string, unknown>>;
@@ -30,7 +31,7 @@ async function serve(page: Page, server: Server) {
       switch (name) {
         case "stripe.getCommercialAvailability":
           if ((server.availabilityFails ?? 0) > 0) { server.availabilityFails!--; return { error: { json: { message: "Synthetic outage", code: -32603, data: { code: "INTERNAL_SERVER_ERROR", httpStatus: 500 } } } }; }
-          return { result: { data: { json: { products: server.available === false ? [] : [{ key: COURSE, questionCount: 500 }] } } } };
+          return { result: { data: { json: { products: server.available === false ? [] : [{ key: server.course ?? COURSE, questionCount: 500 }] } } } };
         case "stripe.checkAccess":
           return { result: { data: { json: { hasAccess: server.owned === true, isOwner: false } } } };
         case "stripe.createCheckoutSession":
@@ -68,6 +69,22 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 
     expect(server.checkoutCalls).toEqual([]);
   });
 }
+
+test("Arizona offers shared Class II collection at US$129 with the original course key", async ({ page }) => {
+  const course = "wpi-class2-water-coll";
+  const server: Server = { course, checkoutCalls: [] };
+  await serve(page, server);
+  await page.goto(`/us/courses?country=US&state=AZ&stream=wastewater-collection&usProduct=${course}#course-prices`);
+  await expect(selectedCard(page)).toContainText("US$129");
+  await expect(buyButton(page)).toContainText("US$129");
+  await expect(page.locator("body")).not.toContainText(/CA\$|\bCAD\b|Canadian dollars/i);
+  await buyButton(page).click();
+  await page.waitForURL(CHECKOUT_URL);
+  expect(server.checkoutCalls).toHaveLength(1);
+  expect(server.checkoutCalls[0].productKey).toBe(course);
+  expect(server.checkoutCalls[0]).not.toHaveProperty("currency");
+  expect(server.checkoutCalls[0]).not.toHaveProperty("unitAmount");
+});
 
 test("fits a 320px screen without sideways scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });

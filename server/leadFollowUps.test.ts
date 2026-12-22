@@ -1,3 +1,5 @@
+import { leadCourseSource } from "./leadCourse";
+import { US_SHARED_WPI_PRICES } from "../shared/products";
 import { describe, expect, it } from "vitest";
 import { dueStage, resolveLeadCourse } from "./jobs/leadFollowUps";
 import { buildLeadFollowUpCopy } from "./leadFollowUpEmail";
@@ -94,6 +96,18 @@ describe("lead follow-up copy", () => {
 });
 
 describe("lead course resolution", () => {
+  it.each(Object.keys(US_SHARED_WPI_PRICES))("keeps %s pricing and links in the original storefront", key => {
+    const source = leadCourseSource(key, true);
+    expect(source.length).toBeLessThanOrEqual(32);
+    const us = resolveLeadCourse(source);
+    expect(us.offerUrl).toContain("https://echelonpass.com/pricing?product=" + key + "&country=US");
+    expect(us.courseUrl).toMatch(/^https:\/\/echelonpass\.com\/.*country=US/);
+    expect(us.priceLabel).toBe("US$" + US_SHARED_WPI_PRICES[key]! / 100);
+    const ca = resolveLeadCourse(leadCourseSource(key, false));
+    expect(ca.priceLabel).toMatch(/^CA\$/);
+    expect(ca.offerUrl).toContain("https://echeloninstitute.ca/pricing");
+  });
+
   it("resolves a real product key to its course label, link and price", () => {
     const resolved = resolveLeadCourse("oit");
     expect(resolved.courseLabel.toLowerCase()).toContain("oit");

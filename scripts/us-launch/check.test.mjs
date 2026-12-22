@@ -25,15 +25,31 @@ test("catalogue covers the full selection and the Missouri change on both sides 
   });
   const before = sourceCatalogue();
   assert.equal(before.summary.links, 292);
+  assert.deepEqual(before.summary.currencies, { usd: 133, cad: 0 });
   assert.equal(before.summary.distinctMockLinks, 288);
   assert.equal(before.summary.missouriGradeLinks, 0);
   t.mock.timers.tick(1000);
   const after = sourceCatalogue();
   assert.equal(after.summary.links, 303);
+  assert.deepEqual(after.summary.currencies, { usd: 133, cad: 0 });
   assert.equal(after.summary.missouriGradeLinks, 11);
   assert.equal(after.summary.stateSubjects, 200);
   assert.equal(after.summary.editions, 35);
   assert.equal(after.summary.optionalExtended, 54);
+});
+
+test("every shared WPI placement shows the US tier for its class", () => {
+  const { rows } = sourceCatalogue();
+  const shared = rows.flatMap(row =>
+    row.products.filter(p => p.key.startsWith("wpi-"))
+  );
+  assert.equal(new Set(shared.map(p => p.key)).size, 14);
+  const prices = ["US$79", "US$129", "US$179", "US$229"];
+  for (const { key, price } of shared) {
+    const grade = /^wpi-class([1-4])-/.exec(key)?.[1];
+    assert(grade, key);
+    assert.equal(price, prices[Number(grade) - 1], key);
+  }
 });
 
 test("a listed selection can hide a missing grade, a short mock pool or count drift", () => {

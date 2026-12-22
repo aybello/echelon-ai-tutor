@@ -110,12 +110,25 @@ afterEach(() => {
 });
 
 describe("course-detail pricing navigation", () => {
+  it("renders a matching USD price in the shared US course page and search offer", () => {
+    window.location.host = "echelonpass.com";
+    state.courseKey = "wpi-class4-wastewater";
+    const html = render(SeoLandingPage);
+    expect(html).toContain("US$229");
+    expect(html).not.toContain("CA$");
+    expect(state.structuredData[0]["@graph"][0].offers).toMatchObject({
+      priceCurrency: "USD", price: "229",
+      url: "https://echelonpass.com/pricing?product=wpi-class4-wastewater&country=US",
+    });
+  });
+
   it.each([
     ["class1-water", "", "ON", false, undefined],
     ["class4-ww", "province=AB&country=US&state=TX", "ON", false, undefined],
     ["wpi-class1-water", "", "BC", false, undefined],
     ["wpi-class2-wastewater", "province=AB", "AB", false, undefined],
-    ["wpi-class1-water", "country=US&state=FL", "BC", true, "FL"],
+    ["wpi-class1-water", "country=US&state=FL", "BC", false, undefined],
+    ["wpi-class2-wastewater", "country=US&state=WA", "BC", true, "WA"],
     ["us-class1-water", "", "BC", true, undefined],
     ["us-class1-water-dist", "state=TX", "BC", true, "TX"],
     ["us-class1-water", "country=US&state=FL&email=private&next=bad", "BC", true, "FL"],
@@ -126,14 +139,14 @@ describe("course-detail pricing navigation", () => {
     const offerUrl = new URL(courseNode.offers.url);
     const href = `${offerUrl.pathname}${offerUrl.search}`;
     expect(html).toContain(`href="${href.replaceAll("&", "&amp;")}"`);
-    expect(offerUrl.origin).toBe(SITE_URL);
+    expect(offerUrl.origin).toBe(isUS ? "https://echelonpass.com" : SITE_URL);
     expect(readPricingSelection(offerUrl.search)).toEqual({ province, requestedProductKey: key });
     expect(offerUrl.searchParams.get("country")).toBe(isUS ? "US" : null);
     expect(offerUrl.searchParams.get("state")).toBe(usState ?? null);
     expect(offerUrl.searchParams.has("email")).toBe(false);
     expect(offerUrl.searchParams.has("next")).toBe(false);
-    expect(courseNode.offers.price).toBe((getCourseSeoPage(key as string)!.priceCAD / 100).toFixed(0));
-    expect(courseNode.offers.priceCurrency).toBe("CAD");
+    expect(courseNode.offers.price).toBe(isUS ? "129" : (getCourseSeoPage(key as string)!.priceCAD / 100).toFixed(0));
+    expect(courseNode.offers.priceCurrency).toBe(isUS ? "USD" : "CAD");
   });
 });
 

@@ -1,3 +1,4 @@
+import { US_SHARED_WPI_PRICES } from "../shared/products";
 import { describe, expect, it, vi } from "vitest";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { purchases, subscriptions, teamFlexOrders } from "../drizzle/schema";
@@ -34,7 +35,7 @@ describe("admin native currency totals", () => {
     const usd = dialect.sqlToQuery(query.fields.totalUSD);
     expect(cad.sql).toContain("THEN 0 ELSE `purchases`.`amountCAD` END");
     expect(usd.sql).toContain("THEN `purchases`.`amountCAD` ELSE 0 END");
-    expect(cad.params).toEqual(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", ...USD_NATIVE_PURCHASE_KEYS]);
+    expect(cad.params).toEqual(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", ...Object.keys(US_SHARED_WPI_PRICES), ...USD_NATIVE_PURCHASE_KEYS]);
     expect(usd.params).toEqual(cad.params);
     expect(usd.sql).toContain("JSON_EXTRACT");
     expect(usd.sql).toContain("purchase_email_outbox");

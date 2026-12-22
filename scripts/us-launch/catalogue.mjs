@@ -10,6 +10,7 @@ import {
   getAllUnlockedExamTypes,
   productCurrency,
   productUnitAmountCents,
+  usPricedProduct,
 } from "../../shared/products.ts";
 import { municipalMock } from "../../shared/municipalMock.ts";
 import { usMockFormat } from "../../shared/usMockFormat.ts";
@@ -57,15 +58,17 @@ export function sourceCatalogue() {
   let moGrades = 0;
   for (const { code, products: offers } of rows) {
     assert(offers.length);
-    for (const { key } of offers) {
+    for (const { key, price } of offers) {
       links++;
       const course = getCourseByKey(key);
       const bank = course.questionBankKey;
-      const product = ALL_PRODUCTS.find(p => p.key === key);
+      const product = usPricedProduct(ALL_PRODUCTS.find(p => p.key === key));
+      assert(product, `Missing US price for ${code}/${key}`);
       const currency = productCurrency(product);
-      assert.equal(currency, key.startsWith("wpi-") ? "cad" : "usd");
-      if (wastewaterInventory.has(key))
-        assert.equal(productUnitAmountCents(product), 7900);
+      assert.equal(currency, "usd", key);
+      const cents = productUnitAmountCents(product);
+      assert.equal(price, `US$${cents / 100}`, `${code}/${key}`);
+      if (wastewaterInventory.has(key)) assert.equal(cents, 7900);
       assert.deepEqual(getAllUnlockedExamTypes([key]), [key]);
       const linksFromAccount = purchasedCourseNavigation(
         key,
@@ -115,7 +118,7 @@ export function sourceCatalogue() {
   assert.equal(moGrades, Date.now() >= transition ? 11 : 0);
   assert.equal(links, 292 + moGrades);
   assert.equal(products.size, 133);
-  assert.deepEqual(currencies, { usd: 119, cad: 14 });
+  assert.deepEqual(currencies, { usd: 133, cad: 0 });
   assert.equal(
     selectCommercialAvailability(
       [...products.values()],

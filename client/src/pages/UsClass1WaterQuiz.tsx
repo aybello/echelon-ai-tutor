@@ -136,7 +136,6 @@ export default function UsClass1WaterQuiz() {
           history={session.history}
           productKey="us-class1-water"
           productName="US Class I Water Treatment Practice Pass"
-          priceLabel="CA$149"
           paidFeatures={[
             "Original US Class I Water Treatment questions with cited sources",
             "Timed mock exam with 100 scored questions",

@@ -12,6 +12,7 @@ import {
   INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
   usesTwelveMonthIndividualExamPassPolicy,
 } from "../../server/stripe/individualExamPass.ts";
+import { US_INDIVIDUAL_PRICING } from "../../server/stripe/individualPricing.ts";
 import { requireActiveTarget } from "./private-audit.mjs";
 
 const completed = "checkout.session.completed";
@@ -94,6 +95,7 @@ export async function paymentWindow(stripe, until) {
         payment.owner = hash(email);
         payment.product = m.product_key;
         payment.us = m.checkout_site === "US";
+        payment.usPricing = m.individual_pricing === US_INDIVIDUAL_PRICING;
         assert(
           Number.isSafeInteger(s.created) &&
             s.created > 0 &&
@@ -274,6 +276,7 @@ export async function reconcile(db, database, window, deployedAt) {
     missingSendEvidence: 0,
     verifiedUsIndividual: 0,
     verifiedUsSinceDeploy: 0,
+    usPricingMismatchesSinceDeploy: 0,
   };
   try {
     await db.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ");
@@ -283,6 +286,16 @@ export async function reconcile(db, database, window, deployedAt) {
       database && target.length === 1 && target[0].selectedSchema === database
     );
     for (const p of orders) {
+      // A pre-release CAD session can settle later. Check when the session
+      // started, even if a delayed webhook or payment arrives after rollout.
+      const newUsCheckout =
+        p.individual &&
+        p.us &&
+        deployedAt !== undefined &&
+        p.created >= deployedAt;
+      const correctPricing = p.usPricing && p.currency === "usd";
+      if (newUsCheckout && !correctPricing)
+        report.usPricingMismatchesSinceDeploy++;
       // Never recommend restoring a disputed, refunded or otherwise unclear payment.
       if (!p.clear) {
         report.chargeReview++;
@@ -300,8 +313,7 @@ export async function reconcile(db, database, window, deployedAt) {
       if (!sent) report.missingSendEvidence++;
       else if (p.individual && p.us) {
         report.verifiedUsIndividual++;
-        if (deployedAt !== undefined && p.created >= deployedAt)
-          report.verifiedUsSinceDeploy++;
+        if (newUsCheckout && correctPricing) report.verifiedUsSinceDeploy++;
       }
     }
   } finally {
@@ -315,6 +327,7 @@ export async function reconcile(db, database, window, deployedAt) {
         outstandingEvents ||
         otherPaid ||
         report.unmatchedAccess ||
+        report.usPricingMismatchesSinceDeploy ||
         report.chargeReview ||
         report.missingSendEvidence
       ),

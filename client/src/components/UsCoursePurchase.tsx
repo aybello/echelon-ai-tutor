@@ -3,6 +3,7 @@ import { missouriCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { isPublicUSCheckoutContext } from "@shared/usStudyContext";
 import { useRef, useState } from "react";
+import { checkoutMarket } from "@/lib/checkoutMarket";
 import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { formatProductPrice } from "@shared/products";
@@ -60,7 +61,13 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   // A signed-in learner who already has this course is sent to it, not asked
   // to pay again. The server answers "no access" for anyone not signed in.
   const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
-  const referral = useReferralCheckout(courseKey);
+  const selection = new URLSearchParams({ country: "US" });
+  if (stateCode) selection.set("state", stateCode);
+  if (new URLSearchParams(globalThis.window?.location?.search).get("stream") === "water-distribution") {
+    selection.set("stream", "water-distribution");
+  }
+  const { otherSite } = checkoutMarket(courseKey, selection.toString(), true);
+  const referral = useReferralCheckout(otherSite ? undefined : courseKey, undefined, true);
   const checkout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
       // Leave the guard set while the browser navigates to checkout.
@@ -80,6 +87,12 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
       <a className="us-action us-purchase-button" href={!stateCode && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water" ? course.quizPath : practiceHref}>Open {course.displayName}</a>
     </div>;
   }
+
+  if (otherSite) return <div data-us-purchase={courseKey} data-purchase-status="us-site" style={{ marginTop: 18 }}>
+    <a className="us-action us-purchase-button" href={otherSite} aria-describedby={describedBy}>
+      View pass on the US site · {formatProductPrice(product)}
+    </a>
+  </div>;
 
   const listed = availability.data?.products.find(item => item.key === courseKey);
   // Inventory can resolve before identity. Do not briefly sell an already-owned

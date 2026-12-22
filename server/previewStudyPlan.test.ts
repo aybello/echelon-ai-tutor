@@ -114,7 +114,7 @@ describe("preview study plan keeps unconverted learners reachable", () => {
       routers.indexOf("studyPlan: publicProcedure"),
       routers.indexOf("studyPlan: publicProcedure") + 2600
     );
-    expect(endpoint).toContain("source: input.productKey");
+    expect(endpoint).toContain("leadCourseSource(input.productKey");
   });
 
   it("places the capture after the offer so it never competes with the sale", () => {

@@ -1,17 +1,17 @@
 import type { CourseEntry } from "@shared/courseRegistry";
-import { getActiveIndividualProductByKey, US_WASTEWATER_PRODUCTS } from "@shared/products";
+import { getActiveIndividualProductByKey, usPricedProduct, US_WASTEWATER_PRODUCTS } from "@shared/products";
 import { getReleasedUSProduct } from "@shared/usCommercialRelease";
 import { sharedUSCourses, type USStateConfig } from "@shared/usExamRouting";
 
-// Shared WPI courses keep their existing product and currency. State practice
+// The US offer keeps the shared course key and uses its USD tier. State practice
 // banks still require a separately approved commercial release.
 export function usCatalogueProduct(course: CourseEntry) {
   if (!course.isActive) return undefined;
   if (course.courseKey === "us-texas-class-d-water"
     || sharedUSCourses().some(item => item.courseKey === course.courseKey)) {
-    return getActiveIndividualProductByKey(course.courseKey);
+    return usPricedProduct(getActiveIndividualProductByKey(course.courseKey));
   }
-  return US_WASTEWATER_PRODUCTS.find(item => item.key === course.courseKey) ?? getReleasedUSProduct(course.courseKey);
+  return usPricedProduct(US_WASTEWATER_PRODUCTS.find(item => item.key === course.courseKey) ?? getReleasedUSProduct(course.courseKey));
 }
 
 // The caller has already resolved this course against the selected state and

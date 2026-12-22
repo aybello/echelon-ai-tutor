@@ -15,6 +15,7 @@ import type { Database } from "./eventLedger";
 import { INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE } from "./individualExamPass";
 import { LEGACY_CAD_TRANSITION_PRICES, legacyUsdSubtotalForProduct } from "./legacyUsdCheckout";
 import { readPaymentState } from "./paymentState";
+import { productForPaidSession } from "./individualPricing";
 
 const courses = new Map(ALL_PRODUCTS.map(product => [product.key, product]));
 const cents = (value: unknown): value is number =>
@@ -129,8 +130,8 @@ function verifiedReceipt(row: Order, session: Stripe.Checkout.Session) {
     || (metadata.entitlement_type && metadata.entitlement_type !== INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE)) return null;
 
   const { currency, amount_subtotal: subtotal, amount_total: total, total_details: details } = session;
-  const product = courses.get(row.productKey)!;
-  if ((currency !== "usd" && currency !== "cad")
+  const product = productForPaidSession(courses.get(row.productKey)!, metadata);
+  if (!product || (currency !== "usd" && currency !== "cad")
     || (row.receiptCurrency != null && row.receiptCurrency !== currency)
     || (metadata.currency && metadata.currency !== currency)
     || !details || !cents(subtotal) || !cents(total) || total !== row.amountCAD

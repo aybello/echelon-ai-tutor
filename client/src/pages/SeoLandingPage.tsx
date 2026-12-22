@@ -14,7 +14,10 @@ import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { resolveCourseKey } from "@shared/courseRegistry";
-import { buildPricingHref } from "@shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref } from "@shared/funnelNavigation";
+import { checkoutMarket } from "@/lib/checkoutMarket";
+import { formatProductPrice, getActiveIndividualProductByKey, productCurrency, productUnitAmountCents, usPricedProduct } from "@shared/products";
+import { hostnameFromAuthority, siteForHostname, SITE_ORIGINS } from "@shared/sitePolicy";
 import {
   SITE_URL,
   formatCad,
@@ -61,6 +64,11 @@ function Breadcrumbs({
   );
 }
 
+function canadianPageHref(path: string) {
+  return siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US"
+    ? SITE_ORIGINS.CA + path : path;
+}
+
 function CourseCard({ course, inventory }: { course: CourseSeoPage; inventory: OperatorInventory }) {
   return (
     <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -88,12 +96,12 @@ function CourseCard({ course, inventory }: { course: CourseSeoPage; inventory: O
         <span className="font-bold text-slate-900">
           {formatCad(course.priceCAD)} · 12 months from successful payment
         </span>
-        <Link
-          href={course.path}
+        <a
+          href={canadianPageHref(course.path)}
           className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
         >
           Course details <ArrowRight size={15} />
-        </Link>
+        </a>
       </div>
     </article>
   );
@@ -181,12 +189,12 @@ function RegionPage({ page }: { page: RegionSeoPage }) {
             >
               Browse courses <ArrowRight size={17} />
             </a>
-            <Link
-              href="/pricing"
+            <a
+              href={canadianPageHref("/pricing")}
               className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-bold text-white"
             >
               View pricing
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -248,9 +256,15 @@ function RegionPage({ page }: { page: RegionSeoPage }) {
 
 function CoursePage({ course }: { course: CourseSeoPage }) {
   const inventory = useOperatorInventory();
-  const pricingContext = new URLSearchParams(useSearch());
+  const search = useSearch();
+  const pricingContext = new URLSearchParams(search);
   const family = resolveCourseKey(course.courseKey)?.examFamily;
-  if (family === "us-wpi" || family === "us-state") pricingContext.set("country", "US");
+  const { us, otherSite } = checkoutMarket(course.courseKey, search);
+  const base = getActiveIndividualProductByKey(course.courseKey);
+  const product = us ? usPricedProduct(base) : base;
+  const siteUrl = us ? SITE_ORIGINS.US : SITE_URL;
+  if (us) pricingContext.set("country", "US");
+  else pricingContext.delete("country");
   const pricingHref = buildPricingHref(
     course.courseKey,
     family === "ontario" ? "ON" : pricingContext.get("province"),
@@ -260,16 +274,17 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
     title: course.title,
     description: course.description,
     path: course.path,
+    usOnly: us,
   });
   useStructuredData(
     graph([
       {
         "@type": "Course",
-        "@id": `${SITE_URL}${course.path}#course`,
+        "@id": `${siteUrl}${course.path}#course`,
         name: course.displayName,
         description: course.description,
-        url: `${SITE_URL}${course.path}`,
-        inLanguage: "en-CA",
+        url: `${siteUrl}${course.path}`,
+        inLanguage: us ? "en-US" : "en-CA",
         educationalLevel: course.levelLabel,
         about: [
           course.trackLabel,
@@ -285,29 +300,29 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
           "@type": "CourseInstance",
           courseMode: "online",
         },
-        offers: {
+        offers: product && {
           "@type": "Offer",
-          price: (course.priceCAD / 100).toFixed(0),
-          priceCurrency: "CAD",
+          price: (productUnitAmountCents(product) / 100).toFixed(0),
+          priceCurrency: productCurrency(product).toUpperCase(),
           availability: "https://schema.org/InStock",
-          url: `${SITE_URL}${pricingHref}`,
+          url: `${siteUrl}${pricingHref}`,
         },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
           {
             "@type": "ListItem",
             position: 2,
             name: "Courses",
-            item: `${SITE_URL}/#courses`,
+            item: `${siteUrl}/#courses`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: course.displayName,
-            item: `${SITE_URL}${course.path}`,
+            item: `${siteUrl}${course.path}`,
           },
         ],
       },
@@ -363,17 +378,17 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href={course.quizPath}
+                  href={us ? courseProvinceHref(course.quizPath, course.courseKey, null, pricingContext.toString()) : course.quizPath}
                   className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 font-bold text-white shadow-sm hover:bg-blue-800"
                 >
                   Start the free preview <ArrowRight size={17} />
                 </Link>
-                <Link
-                  href={pricingHref}
+                <a
+                  href={otherSite ?? pricingHref}
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-900"
                 >
                   View Exam Pass pricing
-                </Link>
+                </a>
               </div>
             </div>
             <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
@@ -381,7 +396,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                 Individual Exam Pass
               </p>
               <p className="mt-2 text-3xl font-black">
-                {formatCad(course.priceCAD)}
+                {product && formatProductPrice(product)}
               </p>
               <p className="mt-1 text-sm text-slate-600">
                 One course · 12 months from successful payment · one-time payment
@@ -453,6 +468,12 @@ export default function SeoLandingPage() {
 
   if (courseMatch) {
     const course = getCourseSeoPage(courseParams.courseKey);
+    // The two Canadian Class I water banks have separate US courses. Never
+    // substitute a different bank or show a Canadian offer on its US URL.
+    if (course && course.courseKey.startsWith("wpi-") && siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US"
+      && !usPricedProduct(getActiveIndividualProductByKey(course.courseKey))) {
+      return <Redirect to="/us/courses" />;
+    }
     return course ? <CoursePage course={course} /> : <Redirect to="/404" />;
   }
   if (regionMatch) {

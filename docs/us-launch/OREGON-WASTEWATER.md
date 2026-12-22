@@ -40,4 +40,4 @@ Use the [DEQ qualification tables](https://www.oregon.gov/deq/wq/Documents/Opcer
 
 The [Oregon plans](../../client/src/lib/oregonWastewater.ts) supply 16 field notes and 24 original practice questions in addition to the shared US unit exercises. These examples do not add to paid inventory or count toward DEQ education requirements. The [focused tests](../../client/src/lib/oregonWastewater.test.ts) check all eight course identities, labels, sources, topic counts and worked answers.
 
-Before advertising, verify the [shared WPI banks](WPI-WASTEWATER-CHECKS.md), including Class IV content and mock selection. Check Canadian currency disclosure, test checkout, receipt, sign-in and return to the correct Oregon stream and grade. Keep the separate Small Wastewater System exam outside these recommendations.
+Before advertising, verify the [shared WPI banks](WPI-WASTEWATER-CHECKS.md), including Class IV content and mock selection. Check the US dollar price, test checkout, receipt, sign-in and return to the correct Oregon stream and grade. Keep the separate Small Wastewater System exam outside these recommendations.

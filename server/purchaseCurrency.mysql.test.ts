@@ -1,3 +1,4 @@
+import { US_SHARED_WPI_PRICES } from "../shared/products";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import mysql from "mysql2/promise";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
@@ -22,7 +23,7 @@ afterAll(async () => { await connection?.end(); });
 describe.skipIf(!enabled)("real MySQL receipt currency projection", () => {
   it("separates old CAD, new USD, missing and malformed receipts without reclassifying history", async () => {
     const fixtures: Array<{ key: string; session: string; cents: number; currency: "cad" | "usd"; payload?: string }> = [];
-    for (const key of Object.keys(LEGACY_CAD_TRANSITION_PRICES)) {
+    for (const key of [...Object.keys(LEGACY_CAD_TRANSITION_PRICES), ...Object.keys(US_SHARED_WPI_PRICES)]) {
       fixtures.push(
         { key, session: `${key}-old`, cents: 14900, currency: "cad" },
         { key, session: `${key}-new`, cents: 12900, currency: "usd", payload: JSON.stringify({ paymentCurrency: "usd" }) },

@@ -39,7 +39,6 @@ export default function UsClass1WaterDistMockExam() {
       moduleColors={MODULE_COLORS}
       productKey="us-class1-water-dist"
       productName="US Class I Water Distribution Practice Pass"
-      price={149}
       backPath="/us"
       practicePath="/us-class1-water-dist"
       practiceLabel="US Class I Distribution Practice"

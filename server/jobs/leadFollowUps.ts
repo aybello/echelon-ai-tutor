@@ -3,8 +3,8 @@ import { randomBytes } from "node:crypto";
 import { getDb } from "../db";
 import { purchases, trialEmails } from "../../drizzle/schema";
 import { isSyntheticCustomerEmail } from "../../shared/revenueReporting";
-import { resolveCourseKey } from "../../shared/courseRegistry";
-import { resolveQuizGateOffer } from "../../shared/checkoutOffer";
+import { resolveLeadCourse } from "../leadCourse";
+export { resolveLeadCourse };
 import { sendLeadFollowUpEmail } from "../leadFollowUpEmail";
 
 /**
@@ -62,32 +62,6 @@ export function dueStage(lead: {
   if (lead.followUpStage === 0 && age >= STAGE1_AGE_MS) return 1;
   if (lead.followUpStage === 1 && age >= STAGE2_AGE_MS) return 2;
   return null;
-}
-
-/** Resolve the course label, link and offer for the lead's capture source. */
-export function resolveLeadCourse(source: string): {
-  courseLabel: string;
-  courseUrl?: string;
-  offerUrl: string;
-  priceLabel?: string;
-} {
-  const site = "https://echeloninstitute.ca";
-  const course = resolveCourseKey(source);
-  const offer = resolveQuizGateOffer(source);
-  const courseLabel =
-    course?.displayName ??
-    (offer.available ? offer.productName : "your operator exam");
-  // Keep purchase offers separate from practice. Unrecognized capture sources
-  // such as "paywall_browse" can only link to course access options.
-  const offerUrl = offer.available || course
-    ? `${site}/pricing?course=${encodeURIComponent(source)}`
-    : `${site}/pricing`;
-  return {
-    courseLabel,
-    courseUrl: course ? `${site}${course.quizPath}` : undefined,
-    offerUrl,
-    priceLabel: offer.available ? offer.priceLabel : undefined,
-  };
 }
 
 export async function runLeadFollowUps(

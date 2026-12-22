@@ -1,4 +1,5 @@
 /** Factual, registry-backed JSON-LD for the public landing page. */
+import { SITE_ORIGINS } from "@shared/sitePolicy";
 import { COURSE_SEO_PAGES, SITE_URL } from "@shared/seoCatalog";
 import { operatorCountAnswer, operatorInventory } from "@shared/operatorInventory";
 
@@ -70,16 +71,16 @@ export const courseCatalogSchema = {
       "@type": "Course",
       name: course.displayName,
       description: course.description,
-      url: `${SITE_URL}${course.path}`,
-      inLanguage: "en-CA",
+      url: `${course.currency === "usd" ? SITE_ORIGINS.US : SITE_URL}${course.path}`,
+      inLanguage: course.currency === "usd" ? "en-US" : "en-CA",
       educationalLevel: course.levelLabel,
       provider: { "@id": `${SITE_URL}/#organization` },
       offers: {
         "@type": "Offer",
         price: (course.priceCAD / 100).toFixed(0),
-        priceCurrency: "CAD",
+        priceCurrency: course.currency.toUpperCase(),
         availability: "https://schema.org/InStock",
-        url: `${SITE_URL}/pricing`,
+        url: course.currency === "usd" ? `${SITE_ORIGINS.US}/pricing?product=${course.courseKey}&country=US` : `${SITE_URL}/pricing`,
       },
     },
   })),

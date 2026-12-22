@@ -381,11 +381,11 @@ it('keeps matched courses visible and invalid filters honestly empty', async () 
 
 
 it.each([
-  ["OR", "wastewater-collection", "wpi-class3-water-coll", "CA$249"],
-  ["VA", "wastewater-treatment", "wpi-class1-wastewater", "CA$149"],
-  ["MS", "wastewater-treatment", "wpi-class4-wastewater", "CA$299"],
+  ["OR", "wastewater-collection", "wpi-class3-water-coll", "US$179"],
+  ["VA", "wastewater-treatment", "wpi-class1-wastewater", "US$79"],
+  ["MS", "wastewater-treatment", "wpi-class4-wastewater", "US$229"],
   ["TX", "water-distribution", "us-texas-class-d-water", "US$129"],
-  ["AK", "water-treatment", "wpi-class2-water", "CA$199"],
+  ["AK", "water-treatment", "wpi-class2-water", "US$129"],
   ["AK", "water-treatment", "us-class1-water", "US$129"],
 ])("keeps %s / %s / %s selected from finder to pass", async (state, stream, key, price) => {
   await fixture(`/us?state=${state}&stream=${stream}&usProduct=${key}`, 320, async page => {

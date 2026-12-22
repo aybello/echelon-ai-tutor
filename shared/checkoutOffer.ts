@@ -2,6 +2,7 @@ import {
   formatProductPrice,
   getActiveIndividualProductByKey,
   getProductByKey,
+  usPricedProduct,
 } from "./products";
 import { getReleasedUSProduct } from "./usCommercialRelease";
 
@@ -9,6 +10,11 @@ export interface CheckoutOffer {
   available: boolean;
   productName: string;
   priceLabel?: string;
+}
+
+function gateProduct(key: string, us: boolean) {
+  const product = getActiveIndividualProductByKey(key) ?? getReleasedUSProduct(key);
+  return us ? usPricedProduct(product) : product;
 }
 
 /**
@@ -21,8 +27,9 @@ export function resolvePurchaseGateOffer(input: {
   productKey: string;
   productName?: string;
   price?: number;
+  us?: boolean;
 }): CheckoutOffer {
-  const product = getActiveIndividualProductByKey(input.productKey) ?? getReleasedUSProduct(input.productKey);
+  const product = gateProduct(input.productKey, input.us === true);
   if (product) {
     return {
       available: true,
@@ -32,7 +39,7 @@ export function resolvePurchaseGateOffer(input: {
   }
 
   const fallbackName = input.productName?.trim() || undefined;
-  if (getProductByKey(input.productKey)) {
+  if (input.us || getProductByKey(input.productKey)) {
     return { available: false, productName: fallbackName ?? "this course" };
   }
 
@@ -56,10 +63,9 @@ export function resolvePurchaseGateOffer(input: {
 /** Quiz Gate accepts checkout only for a current individual catalogue product. */
 export function resolveQuizGateOffer(
   productKey: string | undefined,
+  us = false,
 ): CheckoutOffer {
-  const product = productKey
-    ? getActiveIndividualProductByKey(productKey) ?? getReleasedUSProduct(productKey)
-    : undefined;
+  const product = productKey ? gateProduct(productKey, us) : undefined;
   if (!product) return { available: false, productName: "this course" };
 
   return {
