@@ -25,6 +25,9 @@
       "path": "/plant-tours"
     },
     {
+      "path": "/plant-tours/:slug"
+    },
+    {
       "path": "/career"
     },
     {

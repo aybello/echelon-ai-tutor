@@ -1,10 +1,10 @@
-// OIT MOCK EXAM — migrated onto MockExamShell (2025-06)
-// 100 questions · 3-hour timer · 70% pass threshold
-// productKey="oit" (Stripe gate + saved examType)
+import { OIT_MOCK, oitMockDescription } from "@shared/ontarioOit";
 import MockExamShell from "@/components/MockExamShell";
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { Link } from "wouter";
+
+const mock = OIT_MOCK["oit"];
 
 const MODULE_TARGETS: Record<string, number> = {
   "Disinfection": 11,
@@ -48,10 +48,10 @@ export default function OITMockExam() {
     <MockExamShell
       title="Ontario OIT Water Mock Exam"
       badge="ONTARIO OPERATOR-IN-TRAINING · WATER"
-      metaDescription="100-question timed mock exam for Ontario Operator-in-Training (OIT) Water preparation. 3-hour timer, 70% pass threshold, and full module breakdown on results."
+      metaDescription={`Ontario OIT preparation. Echelon ${oitMockDescription("oit")}. Review your results by module.`}
       metaKeywords="Ontario OIT Water mock exam, Ontario operator in training exam, water operator practice test, OWWCO OIT, MECP OIT, timed exam prep"
-      examQuestions={100}
-      examDuration={3 * 60 * 60}
+      examQuestions={mock.count}
+      examDuration={mock.duration}
       passThreshold={0.7}
       moduleTargets={MODULE_TARGETS}
       moduleColors={MODULE_COLORS}
@@ -61,7 +61,7 @@ export default function OITMockExam() {
       freeQuestionLimit={30}
       features={[
         `${totalQuestions.toLocaleString()} OIT Water questions — unlimited attempts`,
-        "Complete 100-question timed mock exams",
+        `Complete ${mock.count}-question timed mock exams`,
         "Full flashcard deck and saved progress",
         "Module-by-module performance tracking",
       ]}

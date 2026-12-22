@@ -19,6 +19,7 @@ export type AnalyticsEventName =
   | "restore_access_requested"
   | "restore_access_completed"
   | "pricing_viewed"
+  | "plant_tour_engagement"
   | "marketing_page_viewed"
   | "buyer_path_selected"
   /**

@@ -1,6 +1,14 @@
 [
   {
     "id": "kennedy",
+    "uploaded": "2026-12-19T10:28:02Z",
+    "practice": {
+      "equipment": "ozone-generator",
+      "question": "How does ozonation help the microbes on the carbon filter?",
+      "answer": "Ozone breaks some large organic molecules into smaller fragments that the microbes can consume.",
+      "questionFr": "Comment l’ozonation aide-t-elle les microbes du filtre à charbon?",
+      "answerFr": "L’ozone fragmente certaines grosses molécules organiques. Les microbes sur les grains de charbon peuvent ensuite consommer ces fragments."
+    },
     "province": "ON",
     "city": "Mississauga",
     "name": "Arthur P. Kennedy Water Treatment Plant",
@@ -130,6 +138,14 @@
   },
   {
     "id": "calgary-reuse",
+    "uploaded": "2026-12-19T10:28:00Z",
+    "practice": {
+      "equipment": "aeration-basin",
+      "question": "Why does the cooling tower need a continuing supply of reclaimed water?",
+      "answer": "Some water evaporates as the tower rejects heat. Reclaimed water makes up for that loss.",
+      "questionFr": "Pourquoi la tour de refroidissement a-t-elle besoin d’un apport continu d’eau récupérée?",
+      "answerFr": "Une partie de l’eau s’évapore pendant que la tour dissipe la chaleur. L’eau récupérée compense cette perte."
+    },
     "province": "AB",
     "city": "Calgary",
     "name": "Bonnybrook Wastewater Treatment Plant",
@@ -253,6 +269,14 @@
   },
   {
     "id": "seymour",
+    "uploaded": "2026-12-19T10:28:06Z",
+    "practice": {
+      "equipment": "rapid-gravity-filter",
+      "question": "After storm runoff reaches a reservoir, why remove particles before UV disinfection?",
+      "answer": "Particles can shield microorganisms from the light. Filtration reduces that shielding.",
+      "questionFr": "Après une pluie intense, pourquoi éliminer les particules avant la désinfection aux UV?",
+      "answerFr": "Les particules peuvent protéger les microorganismes des rayons UV. La filtration réduit cet effet."
+    },
     "province": "BC",
     "city": "North Vancouver",
     "name": "Seymour–Capilano Filtration Plant",
@@ -384,6 +408,14 @@
   },
   {
     "id": "quebec-gas",
+    "uploaded": "2026-12-19T10:28:04Z",
+    "practice": {
+      "equipment": "anaerobic-digester",
+      "question": "Which two materials feed the digesters, and where do their nutrients go?",
+      "answer": "Food pulp and wastewater sludge feed the digesters. Some carbon becomes methane while nutrients remain in the digestate.",
+      "questionFr": "Quelles matières alimentent les digesteurs et où vont leurs nutriments?",
+      "answerFr": "La pulpe de résidus alimentaires et les boues d’épuration alimentent les digesteurs. Une partie du carbone devient du méthane et les nutriments restent dans le digestat."
+    },
     "province": "QC",
     "city": "Québec City",
     "name": "Centre de biométhanisation de la matière organique",
@@ -513,6 +545,14 @@
   },
   {
     "id": "saskatoon-water",
+    "uploaded": "2026-12-19T10:28:06Z",
+    "practice": {
+      "equipment": "uv-reactor",
+      "question": "What continues to protect the water once it leaves the UV chamber?",
+      "answer": "Chloramines provide a disinfectant residual in the distribution system. UV acts only as water passes through the chamber.",
+      "questionFr": "Qu’est-ce qui continue à protéger l’eau à la sortie du réacteur UV?",
+      "answerFr": "Les chloramines assurent un résiduel de désinfectant dans le réseau de distribution. Les UV agissent uniquement dans le réacteur."
+    },
     "province": "SK",
     "city": "Saskatoon",
     "name": "Saskatoon Water Treatment Plant",
@@ -634,6 +674,14 @@
   },
   {
     "id": "booth",
+    "uploaded": "2026-12-19T10:28:00Z",
+    "practice": {
+      "equipment": "belt-filter-press",
+      "question": "Why remove water mechanically before heating sludge in the fluidized bed?",
+      "answer": "The drier the cake, the less water the process must evaporate and the less energy it takes to do so.",
+      "questionFr": "Pourquoi retirer l’eau mécaniquement avant de chauffer les boues dans le lit fluidisé?",
+      "answerFr": "Plus le gâteau est sec, moins il reste d’eau à évaporer et moins il faut d’énergie pour le faire."
+    },
     "province": "ON",
     "city": "Mississauga",
     "name": "G.E. Booth Water Resource Recovery Facility",
@@ -763,6 +811,14 @@
   },
   {
     "id": "vercheres",
+    "uploaded": "2026-12-19T10:28:07Z",
+    "practice": {
+      "equipment": "membrane-filtration",
+      "question": "What drives water through the hollow fibre wall, and what stays behind?",
+      "answer": "The pressure difference across the membrane drives the flow. Particles too large for its pores stay on the feed side.",
+      "questionFr": "Qu’est-ce qui fait traverser la paroi des fibres creuses à l’eau et que retient la membrane?",
+      "answerFr": "La différence de pression de part et d’autre de la membrane fait circuler l’eau. Les particules trop grosses pour les pores restent du côté de l’alimentation."
+    },
     "province": "QC",
     "city": "Verchères",
     "name": "Usine de filtration de Verchères",
@@ -894,6 +950,14 @@
   },
   {
     "id": "aerotech",
+    "uploaded": "2026-12-19T10:27:59Z",
+    "practice": {
+      "equipment": "membrane-filtration",
+      "question": "The effluent looks clear. Why still test for indicator bacteria?",
+      "answer": "Clarity tells you about visible particles. Only a microbiological test can establish the indicator result.",
+      "questionFr": "L’effluent semble limpide. Pourquoi rechercher encore des bactéries indicatrices?",
+      "answerFr": "La limpidité renseigne sur les particules visibles. Une analyse microbiologique permet de mesurer les bactéries indicatrices."
+    },
     "province": "NS",
     "city": "Goffs",
     "name": "Aerotech Wastewater Treatment Facility",
@@ -1031,6 +1095,14 @@
   },
   {
     "id": "winnipeg-water",
+    "uploaded": "2026-12-19T10:28:07Z",
+    "practice": {
+      "equipment": "ozone-generator",
+      "question": "How can removing organic matter before chlorination reduce byproduct formation?",
+      "answer": "Less organic matter is available to react with chlorine and form disinfection byproducts.",
+      "questionFr": "Pourquoi éliminer la matière organique avant la chloration?",
+      "answerFr": "Il reste alors moins de matière organique susceptible de réagir avec le chlore et de former des sous-produits de désinfection."
+    },
     "province": "MB",
     "city": "Winnipeg",
     "name": "Winnipeg Water Treatment Plant",
@@ -1160,6 +1232,14 @@
   },
   {
     "id": "saskatoon-recovery",
+    "uploaded": "2026-12-19T10:28:05Z",
+    "practice": {
+      "equipment": "sludge-thickener",
+      "question": "What makes struvite useful in a recovery reactor and troublesome in a pipe?",
+      "answer": "Magnesium, ammonium and phosphate form crystals. In a pipe they can obstruct flow. Controlled growth in the reactor produces granules that can be harvested for fertilizer.",
+      "questionFr": "Pourquoi la struvite est-elle utile dans un réacteur de récupération et gênante dans une conduite?",
+      "answerFr": "Le magnésium, l’ammonium et le phosphate forment des cristaux qui peuvent bloquer une conduite. Dans le réacteur, une croissance contrôlée produit des granules utilisables comme engrais."
+    },
     "province": "SK",
     "city": "Saskatoon",
     "name": "Nutrient Recovery Facility",
@@ -1283,6 +1363,14 @@
   },
   {
     "id": "edmonton-water",
+    "uploaded": "2026-12-19T10:28:01Z",
+    "practice": {
+      "equipment": "rapid-gravity-filter",
+      "question": "How does flow through the filter change during backwashing?",
+      "answer": "During filtration water moves downward. Backwashing reverses the flow to lift trapped material out of the bed.",
+      "questionFr": "Comment le sens d’écoulement change-t-il pendant le lavage du filtre?",
+      "answerFr": "Lors de la filtration, l’eau descend. Le lavage à contre-courant inverse l’écoulement pour déloger les matières retenues dans le lit."
+    },
     "province": "AB",
     "city": "Edmonton",
     "name": "E.L. Smith Water Treatment Plant",
@@ -1408,6 +1496,14 @@
   },
   {
     "id": "gold-bar",
+    "uploaded": "2026-12-19T10:28:02Z",
+    "practice": {
+      "equipment": "membrane-filtration",
+      "question": "Which stream receives ultrafiltration before industrial reuse?",
+      "answer": "The portion of treated effluent destined for the refinery passes through the membrane system.",
+      "questionFr": "Quel débit passe par l’ultrafiltration avant la réutilisation industrielle?",
+      "answerFr": "La fraction de l’effluent traité destinée à la raffinerie traverse le système membranaire."
+    },
     "province": "AB",
     "city": "Edmonton",
     "name": "Gold Bar Wastewater Treatment Plant",
@@ -1535,6 +1631,14 @@
   },
   {
     "id": "kline",
+    "uploaded": "2026-12-19T10:28:03Z",
+    "practice": {
+      "equipment": "rapid-gravity-filter",
+      "question": "Where do newly formed flocs go in a direct filtration process?",
+      "answer": "They flow directly to the filter bed, where the media capture them. This route skips a separate settling basin.",
+      "questionFr": "Où vont les flocs qui viennent de se former en filtration directe?",
+      "answerFr": "Ils vont directement dans le lit filtrant, qui les retient. Ce procédé se passe d’un bassin de décantation distinct."
+    },
     "province": "NS",
     "city": "Halifax",
     "name": "J. Douglas Kline Water Supply Plant",
@@ -1662,6 +1766,14 @@
   },
   {
     "id": "transaqua",
+    "uploaded": "2026-12-19T10:28:07Z",
+    "practice": {
+      "equipment": "belt-filter-press",
+      "question": "How does dewatering change the load a truck takes to the compost site?",
+      "answer": "Separating liquid from the sludge lowers the mass transported for the same amount of dry solids.",
+      "questionFr": "Quel effet la déshydratation a-t-elle sur la charge transportée au site de compostage?",
+      "answerFr": "Retirer une partie de l’eau des boues réduit la masse à transporter pour la même quantité de matières sèches."
+    },
     "province": "NB",
     "city": "Riverview",
     "name": "TransAqua Wastewater Treatment Facility",
@@ -1789,6 +1901,14 @@
   },
   {
     "id": "charlottetown-water",
+    "uploaded": "2026-12-19T10:28:01Z",
+    "practice": {
+      "equipment": "centrifugal-pump",
+      "question": "How does the role of a well pump differ from that of a booster pump?",
+      "answer": "The well pump lifts groundwater to the surface. A booster pump adds pressure farther along the supply route.",
+      "questionFr": "Qu’est-ce qui distingue une pompe de puits d’une pompe de surpression?",
+      "answerFr": "La pompe de puits remonte l’eau souterraine à la surface. Une pompe de surpression augmente la pression plus loin sur le parcours."
+    },
     "province": "PE",
     "city": "Charlottetown",
     "name": "Charlottetown Wellfields",
@@ -1928,6 +2048,14 @@
   },
   {
     "id": "mcloughlin",
+    "uploaded": "2026-12-19T10:28:03Z",
+    "practice": {
+      "equipment": "aeration-basin",
+      "question": "What problem does biological treatment address after primary settling?",
+      "answer": "Microbes break down remaining biodegradable material, reducing the oxygen demand of the effluent.",
+      "questionFr": "Quel problème le traitement biologique règle-t-il après la décantation primaire?",
+      "answerFr": "Les microbes dégradent la matière biodégradable restante et réduisent ainsi la demande en oxygène de l’effluent."
+    },
     "province": "BC",
     "city": "Esquimalt",
     "name": "McLoughlin Point Wastewater Treatment Plant",
@@ -2057,6 +2185,14 @@
   },
   {
     "id": "petty-harbour",
+    "uploaded": "2026-12-19T10:28:04Z",
+    "practice": {
+      "equipment": "uv-reactor",
+      "question": "How can a city meet a short peak in demand above its treatment rate?",
+      "answer": "Stored treated water can supply the difference during the peak. The system replenishes that storage when demand falls.",
+      "questionFr": "Comment une ville peut-elle répondre à une pointe de demande supérieure au débit de traitement?",
+      "answerFr": "L’eau traitée en réserve peut combler l’écart pendant la pointe. Le réseau reconstitue cette réserve lorsque la demande baisse."
+    },
     "province": "NL",
     "city": "St. John’s",
     "name": "Petty Harbour Long Pond Water Treatment Facility",
@@ -2184,6 +2320,14 @@
   },
   {
     "id": "hartland",
+    "uploaded": "2026-12-19T10:28:02Z",
+    "practice": {
+      "equipment": "anaerobic-digester",
+      "question": "How do the gas and solids leaving the digester meet again at the dryer?",
+      "answer": "Biogas recovered from digestion supplies heat for drying the dewatered solids.",
+      "questionFr": "Comment le gaz et les solides sortant du digesteur se retrouvent-ils au séchoir?",
+      "answerFr": "Le biogaz récupéré lors de la digestion fournit la chaleur nécessaire au séchage des boues déshydratées."
+    },
     "province": "BC",
     "city": "Saanich",
     "name": "Hartland Residuals Treatment Facility",
@@ -2319,6 +2463,14 @@
   },
   {
     "id": "turtle-creek",
+    "uploaded": "2026-12-19T10:28:07Z",
+    "practice": {
+      "equipment": "rapid-gravity-filter",
+      "question": "Why can water look clear and still have a noticeable tint?",
+      "answer": "Dissolved substances can impart colour even when few suspended particles are present.",
+      "questionFr": "Pourquoi une eau limpide peut-elle avoir une teinte visible?",
+      "answerFr": "Les substances dissoutes peuvent colorer l’eau même si elle contient peu de particules en suspension."
+    },
     "province": "NB",
     "city": "Greater Moncton",
     "name": "Turtle Creek Water Supply",
@@ -2448,6 +2600,14 @@
   },
   {
     "id": "charlottetown-wastewater",
+    "uploaded": "2026-12-19T10:28:00Z",
+    "practice": {
+      "equipment": "aeration-basin",
+      "question": "How does supplying air at the plant help protect oxygen in the receiving water?",
+      "answer": "Aeration supports microbes that break down organic matter at the plant. Less remains to consume oxygen after discharge.",
+      "questionFr": "Comment l’aération à la station aide-t-elle à préserver l’oxygène dans le milieu récepteur?",
+      "answerFr": "L’aération aide les microbes à dégrader la matière organique à la station. Il reste moins de matière susceptible de consommer de l’oxygène après le rejet."
+    },
     "province": "PE",
     "city": "Charlottetown",
     "name": "Riverside Drive Treatment Plant",
@@ -2577,6 +2737,14 @@
   },
   {
     "id": "north-end",
+    "uploaded": "2026-12-19T10:28:04Z",
+    "practice": {
+      "equipment": "grit-chamber",
+      "question": "Why include a grit chamber after screening?",
+      "answer": "Dense particles small enough to pass the screen can still abrade pumps and downstream equipment. Grit removal captures them.",
+      "questionFr": "Pourquoi installer un dessableur après le dégrillage?",
+      "answerFr": "Des particules denses assez petites pour traverser la grille peuvent user les pompes et les équipements en aval. Le dessableur les retire."
+    },
     "province": "MB",
     "city": "Winnipeg",
     "name": "North End Wastewater Treatment Plant",
@@ -2704,6 +2872,14 @@
   },
   {
     "id": "riverhead",
+    "uploaded": "2026-12-19T10:28:05Z",
+    "practice": {
+      "equipment": "bar-screen",
+      "question": "Why can organic matter remain after screens and primary settling?",
+      "answer": "Screens capture large objects and gravity removes settleable solids. Dissolved organic matter can pass through both stages.",
+      "questionFr": "Pourquoi reste-t-il de la matière organique après le dégrillage et la décantation primaire?",
+      "answerFr": "Les grilles retiennent les gros objets et la gravité sépare les matières décantables. La matière organique dissoute peut traverser ces deux étapes."
+    },
     "province": "NL",
     "city": "St. John’s",
     "name": "Riverhead Wastewater Treatment Facility",

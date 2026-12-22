@@ -1,3 +1,4 @@
+import { OIT_FORMAT, oitMockDescription, OWWCO_OIT_URL } from "@shared/ontarioOit";
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Link } from "wouter";
@@ -12,7 +13,7 @@ const streams = [
     practiceHref: "/quiz",
     mockHref: "/oit-mock",
     flashcardsHref: "/oit-water-flashcards",
-    mockDescription: "Water mock: 100 questions · 3 hours",
+    mockDescription: oitMockDescription("oit"),
     gamesHref: "/courses/oit/interactive",
   },
   {
@@ -22,7 +23,7 @@ const streams = [
     practiceHref: "/oit-ww",
     mockHref: "/oit-ww-mock",
     flashcardsHref: "/oit-ww-flashcards",
-    mockDescription: "Wastewater mock: 50 questions · 1 hour",
+    mockDescription: oitMockDescription("oit-ww"),
     gamesHref: "/courses/oit-ww/interactive",
   },
 ] as const;
@@ -141,11 +142,10 @@ export default function OitHub() {
 
       <section className="mx-auto max-w-5xl px-5 pb-14 sm:px-8">
         <p className="text-sm leading-6 text-slate-500">
-          OWWCO sets eligibility, registration, permitted references, and exam
-          requirements. Confirm the current rules on the{" "}
+          {OIT_FORMAT.en.official} Confirm the current rules on the{" "}
           <a
             className="font-semibold text-blue-700 underline underline-offset-2"
-            href="https://owwco.ca"
+            href={OWWCO_OIT_URL}
             rel="noopener noreferrer"
             target="_blank"
           >

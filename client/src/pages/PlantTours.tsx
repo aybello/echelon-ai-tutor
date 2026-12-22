@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { useLocation, useSearch } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
+import { tourPath } from "@shared/plantTourRoutes";
 import {
   ArrowDownToLine,
   Box,
@@ -298,6 +299,11 @@ export default function PlantTours() {
                       </span>
                     </span>
                   </button>
+                  <Link className="pt-study-link" href={tourPath(tour.id)}>
+                    {t("Chapters and practice", "Chapitres et exercice")}
+                    <span className="sr-only"> · {t(tour.title, tour.titleFr)}</span>
+                    <ChevronRight size={17} />
+                  </Link>
                 </article>
               ))}
             </div>

@@ -223,3 +223,27 @@ it("preserves the selected stream on general pricing links and each course's str
     expect(prices.filter(href => href !== selected).sort()).toEqual(products.sort());
   }
 });
+
+describe("regional AI reference documents", () => {
+  it.each(["/llms.txt", "/llms-full.txt"])("routes %s behind the same proxy as public HTML", async path => {
+    const get = await setup();
+    const full = path.includes("full");
+    const us = await get("internal", path, "echeloninstitute.ca", "www.echelonpass.com");
+    const ca = await get("echeloninstitute.ca", path, "echelonpass.com");
+    expect(us.status).toBe(200);
+    expect(us.html).toContain("Texas Class D Water");
+    expect(us.html).toContain("US$");
+    expect(us.html).not.toMatch(/echeloninstitute\.ca|CA\$|not yet offered/);
+    expect(us.html.match(/https:\/\/echelonpass.com\/us\/states\//g) ?? []).toHaveLength(full ? 50 : 0);
+    expect(ca.status).toBe(200);
+    expect(ca.html).toContain("CA$");
+    expect(ca.html).not.toMatch(/echelonpass\.com|US\$|echeloninstitute\.ca\/(us\/|courses\/us-)/);
+    expect(ca.html.match(/https:\/\/echeloninstitute.ca\/plant-tours\//g) ?? []).toHaveLength(full ? 22 : 0);
+    for (const course of COURSE_SEO_PAGES) {
+      const canonical = course.currency === "usd" ? us.html : ca.html;
+      expect(canonical).toContain(course.path + ")");
+    }
+    expect(us.html).toContain("https://echelonpass.com/courses/wpi-class2-water-coll");
+    expect(us.html).not.toContain("https://echelonpass.com/courses/wpi-class1-water)");
+  });
+});

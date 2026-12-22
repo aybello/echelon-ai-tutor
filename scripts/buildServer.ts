@@ -191,6 +191,8 @@ if (
       define: {
         __BUILD_RELEASE_ID__: JSON.stringify(identity.release),
         __BUILD_RELEASE_KIND__: JSON.stringify(identity.releaseKind),
+        // Match the Vite build, including the explicit interactive-only override.
+        __PLANT_FILM_BASE__: JSON.stringify(process.env.VITE_PLANT_FILM_BASE ?? "/manus-storage/public/plant-tours/films-v1"),
       },
       logLevel: "info",
     });

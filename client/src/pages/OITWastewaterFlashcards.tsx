@@ -8,7 +8,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 export default function OITWastewaterFlashcards() {
   usePageMeta({
     title: "OIT Wastewater Flashcards",
-    description: "Flashcards for Ontario OIT (Operator-in-Training) Wastewater certification exam. Free access, no account required.",
+    description: "Flashcards for Ontario OIT (Operator-in-Training) Wastewater certification exam. Try 50 flashcards without an account. Full access requires a course pass or assigned team licence.",
     noindex: true
   });
 

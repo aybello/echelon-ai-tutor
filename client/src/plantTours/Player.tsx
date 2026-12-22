@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useT } from "@/lib/siteLanguage";
 import { supportsWebGL2 } from "@/lib/webglSupport";
-import { fallback, filmUrl, formatTime, narration, readTime, type Edition, type PlantTour } from "./library";
+import { fallback, filmUrl, formatTime, narration, poster, readTime, type Edition, type PlantTour } from "./library";
 import Modes, { type ModeProps } from "./Modes";
 
 type View = ReturnType<(typeof import("./scene"))["mountModel"]>;
@@ -138,19 +138,24 @@ export default function Player({
   close,
   autoplay,
   downloads,
+  initialTime = 0,
+  onStarted,
   edition,
   onEdition,
 }: ModeProps & {
   tour: PlantTour;
-  close: () => void;
+  close?: () => void;
+  initialTime?: number;
+  onStarted?: () => void;
   autoplay: boolean;
   downloads: string;
 }) {
   const t = useT();
   const dialog = useRef<HTMLDialogElement>(null);
+  const windowRef = useRef<HTMLDivElement>(null);
   const media = useRef<HTMLMediaElement | null>(null);
-  const playhead = useRef({ at: 0, resume: autoplay, volume: 1 });
-  const [time, setTime] = useState(0);
+  const playhead = useRef({ at: initialTime, resume: autoplay, volume: 1 });
+  const [time, setTime] = useState(initialTime);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [cc, setCc] = useState(true);
@@ -163,17 +168,20 @@ export default function Player({
 
   // Keep one modal open across editions so focus and scroll stay in the same lesson.
   useEffect(() => {
-    const modal = dialog.current!;
+    const modal = dialog.current;
     const oldOverflow = document.body.style.overflow;
     const previousFocus = document.activeElement;
-    document.body.style.overflow = "hidden";
-    modal.showModal();
+    if (modal) {
+      document.body.style.overflow = "hidden";
+      modal.showModal();
+    }
     const pauseHidden = () => {
       if (document.hidden) media.current?.pause();
     };
     document.addEventListener("visibilitychange", pauseHidden);
     return () => {
       document.removeEventListener("visibilitychange", pauseHidden);
+      if (!modal) return;
       modal.close();
       document.body.style.overflow = oldOverflow;
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
@@ -211,6 +219,7 @@ export default function Player({
     ref: (el: HTMLMediaElement | null) => { media.current = el; },
     muted,
     onPlay: () => setPlaying(true),
+    onPlaying: onStarted,
     onPause: () => setPlaying(false),
     onVolumeChange: () => setMuted(media.current?.muted ?? false),
     onError: () => {
@@ -256,32 +265,21 @@ export default function Player({
       : atEnd
         ? t("Replay", "Revoir")
         : t("Play", "Lecture");
-  return (
-    <dialog
-      ref={dialog}
-      className={interactive ? "pt-dialog" : "pt-dialog pt-cinema"}
-      aria-labelledby="tour-heading"
-      onCancel={event => {
-        event.preventDefault();
-        close();
-      }}
-      onClick={event => {
-        if (event.target === event.currentTarget) close();
-      }}
-    >
-      <div className="pt-window">
+  const Heading = close ? "h2" : "h1";
+  const content = (
+      <div className="pt-window" ref={windowRef}>
         <header className="pt-window-head">
           <div>
             <div className="pt-overline">
               {tour.city} · {tour.province} &nbsp; / &nbsp; {t("English audio", "Audio en anglais")}
             </div>
-            <h2 id="tour-heading">{t(tour.title, tour.titleFr)}</h2>
+            <Heading id="tour-heading">{t(tour.title, tour.titleFr)}</Heading>
             <p>{tour.name}</p>
           </div>
           <Modes edition={edition} onEdition={changeEdition} />
-          <button className="pt-close" onClick={close} aria-label={t("Close tour", "Fermer la visite")}>
+          {close && <button className="pt-close" onClick={close} aria-label={t("Close tour", "Fermer la visite")}>
             <X />
-          </button>
+          </button>}
         </header>
         {interactive ? (
           <>
@@ -365,6 +363,7 @@ export default function Player({
               {...mediaProps}
               controls
               playsInline
+              poster={poster(tour.id, edition)}
               preload="metadata"
               aria-label={t(tour.title, tour.titleFr)}
             />
@@ -404,7 +403,8 @@ export default function Player({
                 <button
                   onClick={() => {
                     seek(s.start);
-                    dialog.current?.scrollTo(0, 0);
+                    if (dialog.current) dialog.current.scrollTo(0, 0);
+                    else windowRef.current?.scrollIntoView({ block: "start" });
                   }}
                 >
                   <CirclePlay size={16} />
@@ -439,6 +439,22 @@ export default function Player({
           </p>
         </footer>
       </div>
+  );
+  if (!close) return <section className={interactive ? "pt-inline" : "pt-inline pt-cinema"} aria-labelledby="tour-heading">{content}</section>;
+  return (
+    <dialog
+      ref={dialog}
+      className={interactive ? "pt-dialog" : "pt-dialog pt-cinema"}
+      aria-labelledby="tour-heading"
+      onCancel={event => {
+        event.preventDefault();
+        close();
+      }}
+      onClick={event => {
+        if (event.target === event.currentTarget) close();
+      }}
+    >
+      {content}
     </dialog>
   );
 }
