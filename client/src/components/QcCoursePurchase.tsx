@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { checkoutMarket } from "@/lib/checkoutMarket";
 import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getActiveIndividualProductByKey, formatProductPrice } from "@shared/products";
@@ -41,6 +42,9 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
       {course && <a href={course.quizPath} className={`${buttonClass} mt-3`}>Ouvrir le cours</a>}
     </div>;
   }
+
+  const { otherSite } = checkoutMarket(courseKey, "", false);
+  if (otherSite) return <a className={buttonClass} href={otherSite}>Continuer sur le site canadien →</a>;
 
   const status = availability.isLoading ? "loading" : availability.isError ? "error"
     : availability.data?.products.some(item => item.key === product.key) === true ? "available" : "unavailable";

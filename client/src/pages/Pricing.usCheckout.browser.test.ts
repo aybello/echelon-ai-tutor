@@ -111,7 +111,7 @@ describe("US individual pricing checkout", {timeout: 20_000}, () => {
 
   it.each([
     ["https://echelonpass.com/pricing?state=TX", "us-texas-class-d-water", "US$129", "TX"],
-    ["https://echeloninstitute.ca/pricing?country=US&state=WA", "wpi-class3-water", "CA$249", "WA"],
+    ["https://echelonpass.com/pricing?country=US&state=WA", "wpi-class3-water", "US$179", "WA"],
   ])("opens checkout only for the chosen course at %s", async (url, productKey, price, state) => {
     const page = await browser.newPage({viewport: {width: 390, height: 844}});
     try {
@@ -139,6 +139,24 @@ describe("US individual pricing checkout", {timeout: 20_000}, () => {
       expect(query.get("country")).toBe("US");
       expect(query.get("state")).toBe(state);
       expect(query.has("product")).toBe(false);
+    } finally { await page.close(); }
+  });
+
+  it.each([
+    ["https://echeloninstitute.ca/pricing?country=US&state=WA&product=wpi-class3-water", "https://echelonpass.com/pricing?product=wpi-class3-water&country=US&state=WA", "US$179"],
+    ["https://echelonpass.com/pricing?province=AB&product=wpi-class3-water", "https://echeloninstitute.ca/pricing?product=wpi-class3-water&province=AB", "CA$249"],
+    ["https://echeloninstitute.ca/pricing?country=US&state=TX&product=us-texas-class-d-water", "https://echelonpass.com/pricing?product=us-texas-class-d-water&country=US&state=TX", "US$129"],
+  ])("uses a clean link when the selected offer belongs on another site at %s", async (url, expected, price) => {
+    const page = await browser.newPage();
+    try {
+      await mount(page, url + "&token=private&next=private");
+      expect(await page.locator("#individual-course-picker option:checked").innerText()).toContain(price);
+      const link = page.getByRole("link", { name: /Continue on the .* site/ });
+      expect(await link.getAttribute("href")).toBe(expected);
+      expect(await page.getByRole("button", {name: /Buy course pass/}).count()).toBe(0);
+      expect(await calls(page)).toEqual([]);
+      await link.click();
+      await page.waitForURL(expected);
     } finally { await page.close(); }
   });
 

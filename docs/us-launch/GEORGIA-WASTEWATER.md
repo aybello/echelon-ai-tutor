@@ -1,6 +1,6 @@
 # Georgia wastewater exam preparation
 
-Reviewed December 19, 2026. The [Georgia Board FAQ](https://sos.ga.gov/page/georgia-board-examiners-certification-water-wastewater-treatment-plant-operators-and) links each Georgia exam to a specific study guide. The [catalogue](../../shared/usExamRouting.ts) offers three biological treatment paths and one collection path. Each uses an existing shared course and its existing price in Canadian dollars.
+Reviewed December 19, 2026. The [Georgia Board FAQ](https://sos.ga.gov/page/georgia-board-examiners-certification-water-wastewater-treatment-plant-operators-and) links each Georgia exam to a specific study guide. The [catalogue](../../shared/usExamRouting.ts) offers three biological treatment paths and one collection path. Each uses a shared course with [US dollar pricing](RELEASE-CHECK.md) on the US site.
 
 ## Board study guides
 

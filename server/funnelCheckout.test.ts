@@ -3,7 +3,7 @@ import { stripeRouter } from "./routers/stripeRouter";
 import { teamFlexRouter } from "./routers/teamFlexRouter";
 import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
-import { ALL_PRODUCTS } from "../shared/products";
+import { ALL_PRODUCTS, usPricedProduct } from "../shared/products";
 import { matchedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting";
 
 const mocks = vi.hoisted(() => ({ create: vi.fn(), priceList: vi.fn(), priceCreate: vi.fn(), getDb: vi.fn(), availability: vi.fn(), track: vi.fn(), paymentSchemaReady: vi.fn() }));
@@ -43,7 +43,7 @@ describe("individual checkout funnel cancellation", () => {
       expect(courses.length).toBeGreaterThan(0);
       const host = "www.echelonpass.com";
       for (const { productKey } of courses) {
-        const product = ALL_PRODUCTS.find(item => item.key === productKey)!;
+        const product = usPricedProduct(ALL_PRODUCTS.find(item => item.key === productKey))!;
         for (const [referer, studyState] of [
           [undefined, "MO"],
           ["https://outside.example.test/?state=TN", "MO"],
@@ -55,8 +55,8 @@ describe("individual checkout funnel cancellation", () => {
           expect(session.cancel_url).toBe(`https://${host}/pricing?product=${productKey}&country=US&state=MO`);
           expect(session.success_url).toBe(`https://${host}/purchase-success?session_id={CHECKOUT_SESSION_ID}&studyState=MO`);
           expect(session.line_items[0].price_data).toMatchObject({
-            currency: product.currency ?? "cad",
-            unit_amount: product.currency === "usd" ? product.priceUSD : product.priceCAD,
+            currency: "usd",
+            unit_amount: product.priceUSD,
           });
         }
       }
@@ -170,7 +170,7 @@ describe("individual checkout funnel cancellation", () => {
       await caller(`https://${host}/us/states/missouri`, null, host).createCheckoutSession({ productKey: key, studyState: "MO" });
       vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
       await caller().createCheckoutSession({ productKey: key, studyState: "MO" });
-      for (const productKey of ["us-class1-water-dist", "wpi-class2-water-coll", "wpi-class1-water", "class3-water"]) {
+      for (const productKey of ["us-class1-water-dist", "wpi-class2-water-coll"]) {
         await caller(undefined, null, host).createCheckoutSession({ productKey, studyState: "MO" });
       }
       for (const search of ["state=MO&state=AZ", "state=MO&country=US&country=CA"]) {
@@ -187,9 +187,27 @@ describe("individual checkout funnel cancellation", () => {
     } finally { vi.useRealTimers(); }
   });
 
+  it.each([
+    ["echelonpass.com", "class3-water"],
+    ["www.echelonpass.com", "wpi-class1-water"],
+    ["echeloninstitute.ca", "us-class1-water-dist"],
+    ["www.echeloninstitute.ca", "us-ww-treatment"],
+  ])("blocks a pass outside its storefront before Stripe (%s, %s)", async (host, productKey) => {
+    await expect(caller(undefined, null, host).createCheckoutSession({ productKey, studyState: "MO" }))
+      .rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("blocks stale US offers viewed on a Canadian origin before opening a CAD cart", async () => {
+    await expect(caller("https://echeloninstitute.ca/us/courses?country=US").createCheckoutSession({
+      productKey: "wpi-class2-water-coll",
+    })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
   it("adds automatic exclusive tax to every individual catalogue pass without changing its base price", async () => {
     for (const product of ALL_PRODUCTS) {
-      await caller().createCheckoutSession({ productKey: product.key });
+      await caller(undefined, null, product.currency === "usd" ? "echelonpass.com" : "echeloninstitute.ca").createCheckoutSession({ productKey: product.key });
       const params = mocks.create.mock.lastCall![0];
       expect(params).toMatchObject({
         automatic_tax: { enabled: true },
@@ -292,7 +310,11 @@ describe("individual checkout funnel cancellation", () => {
 
 for (const host of ["echeloninstitute.ca", "www.echeloninstitute.ca", "echelonpass.com", "www.echelonpass.com"]) {
   it(`returns individual checkout to its exact host ${host}`, async () => {
-    await caller(`https://${host}/wpi-class3-water?country=US&state=TX`, null, host).createCheckoutSession({ productKey: "wpi-class3-water" });
+    await caller(`https://${host}/wpi-class3-water`, null, host).createCheckoutSession({ productKey: "wpi-class3-water", currency: "cad" });
+    const us = host.endsWith(".com");
+    expect(mocks.create.mock.calls[0][0].line_items[0].price_data).toMatchObject({
+      currency: us ? "usd" : "cad", unit_amount: us ? 17900 : 24900,
+    });
     expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({ success_url: `https://${host}/purchase-success?session_id={CHECKOUT_SESSION_ID}`, cancel_url: expect.stringMatching(new RegExp(`^https://${host.replaceAll(".", "\\.")}/pricing`)) }));
   });
 }
@@ -339,7 +361,7 @@ it("accepts configured development loopback authority before Flex business valid
 
 // Amount and currency are explicit expectations, not copied from the catalogue.
 it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("creates %s only at US$129 even when the legacy client sends CAD", async productKey => {
-  await caller().createCheckoutSession({ productKey, currency: "cad" });
+  await caller(undefined, null, "echelonpass.com").createCheckoutSession({ productKey, currency: "cad" });
   expect(mocks.create).toHaveBeenCalledOnce();
   expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({
     line_items: [expect.objectContaining({ price_data: expect.objectContaining({ currency: "usd", unit_amount: 12900 }) })],

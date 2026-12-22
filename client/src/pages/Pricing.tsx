@@ -8,6 +8,7 @@ import { BarChart3, BookOpen, Building2, Gift, LibraryBig, Lightbulb, PencilLine
 import SiteFooter from "@/components/SiteFooter";
 import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { Link, useSearch, useLocation } from "wouter";
+import { checkoutMarket } from "@/lib/checkoutMarket";
 import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
@@ -21,7 +22,7 @@ import LandingNav from "@/components/LandingNav";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { operatorInventory } from "@shared/operatorInventory";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
-import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice } from "@shared/products";
+import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice, usPricedProduct } from "@shared/products";
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
@@ -47,14 +48,11 @@ function sharedPrice(key: string): number {
   return SHARED_PRODUCTS.find(p => p.key === key)?.priceCAD ?? 0;
 }
 
-/**
- * Currency-aware price label from the shared catalogue (e.g. "US$129" for the
- * US products, "CA$149" otherwise). Falls back to CAD formatting of the card's
- * own price if the key is not in the shared catalogue.
- */
-function priceLabel(key: string, fallbackCents: number): string {
-  const shared = SHARED_PRODUCTS.find(p => p.key === key);
-  return shared ? formatProductPrice(shared) : `CA$${(fallbackCents / 100).toFixed(0)}`;
+/** The same selected offer drives the picker, price card and checkout CTA. */
+function priceLabel(key: string, us: boolean): string | undefined {
+  const product = SHARED_PRODUCTS.find(item => item.key === key);
+  const offer = us ? usPricedProduct(product) : product;
+  return offer && formatProductPrice(offer);
 }
 
 type SubscriptionTier = "class1" | "class2" | "class3" | "class4" | "all-access";
@@ -760,7 +758,7 @@ function CheckoutButton({
   usPricingSearch?: string;
 }) {
   const tr = useT();
-  const referral = useReferralCheckout(productKey);
+  const referral = useReferralCheckout(productKey, undefined, Boolean(usPricingSearch));
   const trackProductSelection = trpc.funnelAnalytics.track.useMutation();
   const access = trpc.stripe.checkAccess.useQuery({ examType: productKey }, {
     enabled: Boolean(usCourseHref), retry: 1, staleTime: 30_000,
@@ -1303,8 +1301,9 @@ export default function Pricing() {
   };
   usePageMeta({
     title: tr("Pricing — Echelon Institute", "Tarifs — Echelon Institute"),
+    path: isUSPreparation ? "/us/courses" : "/pricing",
     description: isUSPreparation
-      ? tr("Choose a US Class I or Texas Class D pass in USD, or shared WPI preparation in CAD. Check your state’s exam requirements before buying.", "Choisissez un cours de classe I aux États-Unis ou de classe D au Texas en USD, ou un cours WPI commun en CAD. Vérifiez les exigences de votre État avant l’achat.")
+      ? tr("Choose a US exam pass in USD, including shared WPI courses. Check your state’s exam requirements before buying.", "Choisissez un cours de préparation aux examens américains en USD, y compris les cours WPI communs. Vérifiez les exigences de votre État avant l’achat.")
       : isUS
       ? tr("Affordable Practice Passes for US water and wastewater operators. WPI Class I–IV, all 4 streams. Start free.", "Accès abordables à la pratique pour les opérateurs en eau potable et en eaux usées aux États-Unis. WPI de classe I–IV, les 4 filières. Commencez gratuitement.")
       : tr("Affordable Practice Passes for every Canadian water and wastewater operator certification level. OIT, Class 1–4 Water, Class 1–4 Wastewater, and WQA.", "Accès abordables à la pratique pour tous les niveaux de certification des opérateurs en eau potable et en eaux usées au Canada. OIT, eau potable de classe 1–4, eaux usées de classe 1–4 et WQA."),
@@ -1363,7 +1362,7 @@ export default function Pricing() {
     [commercialAvailability.data?.products, commercialAvailability.isError],
   );
   const liveProductKeys = useMemo(() => new Set(liveQuestionCounts.keys()), [liveQuestionCounts]);
-  // The study region governs visibility. The selected product governs currency.
+  // Offer only courses with a price in the selected catalogue.
   const offeredInContext = (key: string) => {
     if (isUSPreparation) {
       const course = resolveCourseKey(key);
@@ -1433,7 +1432,7 @@ export default function Pricing() {
               <strong>{usStudyContext.state ? tr(`Study context: ${usStudyContext.state.name}`, `État sélectionné : ${usStudyContext.state.name}`) : tr("US study context: no valid state selected", "Contexte d’étude aux États-Unis : aucun État valide sélectionné")}</strong>
               {invalidUSState && <div role="alert">{tr("State not recognized. No state exam match is confirmed.", "État non reconnu. Aucune correspondance avec un examen de cet État n’est confirmée.")}</div>}
               <div>{tr("Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope. US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. State context does not confirm exam fit.", "Texas Class D Water est un cours distinct propre à cet État, fondé sur les sujets d’examen publiés par la TCEQ. Les cours américains de classe I et les cours communs de WPI vous préparent au contenu des examens normalisés, et non aux règles locales d’un État en particulier. Avant l’achat, confirmez votre examen local, votre filière, votre classe, l’édition de l’examen et votre admissibilité auprès de votre organisme de certification. L’indication de votre État ne confirme pas que la préparation convient à votre examen.")}</div>
-              <div style={{ marginTop: 8 }}><strong>{tr("US Class I and Texas Class D passes are billed in US dollars (USD). Shared WPI passes are billed in Canadian dollars (CAD).", "Les cours de classe I aux États-Unis et de classe D au Texas sont facturés en dollars américains (USD). Les cours WPI communs sont facturés en dollars canadiens (CAD).")}</strong></div>
+              <div style={{ marginTop: 8 }}><strong>{tr("All US exam passes, including shared WPI courses, are billed in US dollars (USD).", "Tous les cours de préparation aux examens américains, y compris les cours WPI communs, sont facturés en dollars américains (USD).")}</strong></div>
               <Link href={`/us/courses${usStudyContext.state ? `?state=${usStudyContext.state.code}` : ""}#course-prices`} style={{ display: "inline-block", marginTop: 10, color: "#BAE6FD" }}>
                 {tr("Browse state courses and prices →", "Voir les cours et les tarifs par État →")}
               </Link>
@@ -1477,7 +1476,15 @@ export default function Pricing() {
         </div>
         )}
         <div style={{ marginTop: 16, fontSize: 13 }}>
-          {isUSPreparation ? <Link href="/pricing?province=ON" style={{ color: "#BAE6FD" }}>{tr("Looking for Canadian preparation?", "Vous cherchez une préparation aux examens canadiens?")}</Link> : <Link href="/pricing?country=US&state=TX&product=us-texas-class-d-water" style={{ color: "#BAE6FD" }}>{tr("US preparation, including Texas Class D Water →", "Préparation aux examens américains, y compris Texas Class D Water →")}</Link>}
+          {isUSPreparation ? (
+            <a href={(siteForHostname(host)?.region === "US" ? SITE_ORIGINS.CA : "") + "/pricing?province=ON"} style={{ color: "#BAE6FD" }}>
+              {tr("Looking for Canadian preparation?", "Vous cherchez une préparation aux examens canadiens?")}
+            </a>
+          ) : (
+            <a href={(siteForHostname(host)?.region === "CA" ? SITE_ORIGINS.US : "") + "/pricing?country=US&state=TX&product=us-texas-class-d-water"} style={{ color: "#BAE6FD" }}>
+              {tr("US preparation, including Texas Class D Water →", "Préparation aux examens américains, y compris Texas Class D Water →")}
+            </a>
+          )}
           {isUSPreparation && <p>{tr("Texas is currently an individual Exam Pass only. It cannot be assigned through Teams.", "Le cours du Texas est offert uniquement à titre individuel. On ne peut pas l’attribuer par Teams.")} <Link href="/us/states" style={{ color: "#BAE6FD" }}>{tr("Check your state’s exam route", "Vérifiez le parcours d’examen de votre État")}</Link>.</p>}
         </div>
       </div>
@@ -1745,7 +1752,7 @@ export default function Pricing() {
                   <option value="">{tr("Choose your Course Pass…", "Choisissez votre accès au cours…")}</option>
                   {relevantIndividualProducts.map(product => {
                     const grade = localGrade(product.key);
-                    return <option key={product.key} value={product.key}>{grade && `${grade} · `}{product.shortName} — {priceLabel(product.key, product.priceCAD)}</option>;
+                    return <option key={product.key} value={product.key}>{grade && `${grade} · `}{product.shortName} — {priceLabel(product.key, isUSPreparation)}</option>;
                   })}
                 </select>
                 <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. {tr("Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.", "L'accès choisi comprend les questions de pratique, les examens blancs, les cartes mémoire, les ressources d'étude et le Tuteur IA pour ce cours.")}</p>
@@ -2108,8 +2115,10 @@ function ProductCard({
   const isUSPreparation = Boolean(usPricingSearch) && product.key.startsWith("wpi-");
   const pricingState = usPricingSearch ? getStateByCode(readUSStudyContext(usPricingSearch).state?.code) : undefined;
   const grade = usLocalExamLabel(pricingState, resolveCourseKey(product.key));
-  const referral = useReferralCheckout(product.available ? product.key : undefined);
-  const price = referral.price ?? priceLabel(product.key, product.priceCAD);
+  const { us, otherSite } = checkoutMarket(product.key, searchString, Boolean(usPricingSearch));
+  const referral = useReferralCheckout(product.available && !otherSite ? product.key : undefined, undefined, us);
+  const price = referral.price ?? priceLabel(product.key, us);
+  if (!price) return null;
   const quizPath = PRODUCT_STUDY_PATHS[product.key]?.quizPath;
   const quizHref = quizPath && courseProvinceHref(quizPath, product.key, new URLSearchParams(searchString).get("province"), searchString);
   const displayName = isWpi && wpiLabel ? wpiLabel.shortName : product.shortName;
@@ -2238,7 +2247,11 @@ function ProductCard({
 
       {/* CTA footer */}
       <div style={{ padding: "0 16px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
-        <CheckoutButton
+        {otherSite && product.available ? (
+          <a href={otherSite} className="block rounded-xl bg-blue-700 px-4 py-3 text-center font-bold text-white">
+            {us ? tr("Continue on the US site", "Continuer sur le site américain") : tr("Continue on the Canadian site", "Continuer sur le site canadien")} →
+          </a>
+        ) : <CheckoutButton
           productKey={product.key}
           label={usPricingSearch ? tr(`Buy course pass · ${price}`, `Acheter le cours · ${price}`) : `Get ${product.shortName} Pass →`}
           usCourseHref={usPricingSearch ? quizHref : undefined}
@@ -2246,7 +2259,7 @@ function ProductCard({
           disabled={!product.available}
           province={usPricingSearch || isUS ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : "ontario"}
           jurisdiction={jurisdiction}
-        />
+        />}
         {product.available && quizHref && (
           <Link href={quizHref} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#64748B", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
             {tr("Try Free →", "Essayer gratuitement →")}

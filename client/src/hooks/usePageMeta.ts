@@ -10,6 +10,7 @@ interface PageMetaOptions {
   description: string;
   keywords?: string;
   path?: string;
+  usOnly?: boolean;
   noindex?: boolean;
   /**
    * Language of this page's own content. A Quebec course is French, so the
@@ -29,7 +30,7 @@ function setMeta(name: string, content: string, property = false) {
   el.setAttribute("content", content);
 }
 
-export function usePageMeta({ title, description, keywords, path, noindex, locale: pageLocale }: PageMetaOptions) {
+export function usePageMeta({ title, description, keywords, path, usOnly, noindex, locale: pageLocale }: PageMetaOptions) {
   const [location] = useLocation();
   // A page whose content has a fixed language (a Quebec course) says so; every
   // other page follows the visitor's chosen site language.
@@ -43,7 +44,7 @@ export function usePageMeta({ title, description, keywords, path, noindex, local
     // While staged, the landing page keeps its Canadian canonical and noindex, follow.
     const stagedQuebecLanding = route.kind === "public" && route.path === "/quebec" && noindex === true;
     const foreignQuebecLanding = route.path === "/quebec" && ["echelonpass.com", "www.echelonpass.com"].includes(window.location.hostname);
-    const canonical = canonicalPage(hostnameFromAuthority(window.location.host), { indexable: !blocked || stagedQuebecLanding, path: path ?? route.path });
+    const canonical = canonicalPage(hostnameFromAuthority(window.location.host), { indexable: !blocked || stagedQuebecLanding, path: path ?? route.path, usOnly });
     document.title = fullTitle;
     document.documentElement.lang = HTML_LANG[locale];
     setMeta("description", description);
@@ -71,5 +72,5 @@ export function usePageMeta({ title, description, keywords, path, noindex, local
         const el = document.createElement("link"); el.rel = "alternate"; el.hreflang = alternate.language; el.href = alternate.href; document.head.appendChild(el);
       }
     }
-  }, [title, description, keywords, path, noindex, locale, location]);
+  }, [title, description, keywords, path, usOnly, noindex, locale, location]);
 }

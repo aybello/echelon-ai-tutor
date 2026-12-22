@@ -385,7 +385,7 @@ function Router() {
         <Route path={"/formulas-us-class1"} component={FormulasUsClass1} />
         <Route path={"/wpi-class2-water"} component={WpiClass2WaterQuiz} />
         <Route path={"/wpi-class2-water-mock"} component={WpiClass2WaterMockExam} />
-        <Route path={"/wpi"} component={WpiLanding} />
+        <Route path={"/wpi"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USCourses : WpiLanding} />
         <Route path={"/formulas-wpi-class2"} component={FormulasWpiClass2} />
         <Route path={"/wpi-class3-water"} component={WpiClass3WaterQuiz} />
         <Route path={"/wpi-class3-water-mock"} component={WpiClass3WaterMockExam} />

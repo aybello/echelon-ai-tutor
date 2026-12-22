@@ -6,7 +6,7 @@ import { getUSFinderCourses } from "../client/src/lib/courseFinder";
 import { usCataloguePassHref, usCatalogueProduct } from "../client/src/lib/usCoursePass";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { individualCheckoutState } from "../shared/funnelNavigation";
-import { formatProductPrice, productUnitAmountCents } from "../shared/products";
+import { formatProductPrice, productCurrency, productUnitAmountCents } from "../shared/products";
 import {
   matchedUSCourses, resolveUSProgram, selectedUSCatalogueCourse, US_STATE_CONFIGS,
   US_STREAMS, usCatalogueCourses, usCourseHref,
@@ -43,6 +43,7 @@ export function auditUSCatalogue(inventory?: ReadonlyMap<string, number>) {
       assert(course?.isActive, id + " has an inactive course");
       const product = usCatalogueProduct(course);
       assert(product && product.key === course.productKey && productUnitAmountCents(product) > 0, id + " product mismatch");
+      assert.equal(productCurrency(product), "usd", id + " non-USD offer for " + product.key);
       assert.equal(individualCheckoutState(product.key, code), code, id + " checkout lost state");
       const href = edition ? wastewaterPassHref(edition.stream, code) : usCataloguePassHref(course, state, key);
       const query = new URL(href, "https://echelonpass.com").searchParams;

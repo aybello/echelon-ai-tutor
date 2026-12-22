@@ -42,4 +42,4 @@ All six routed 2025 WPI outlines were checked on page 4. Treatment topic counts 
 | [Collection III](https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-3_final.pdf#page=4) | 23, 24, 18, 18, 17 | 12 |
 | [Collection IV](https://gowpi.org/wp-content/uploads/2026/04/Collection-%E2%80%93-Class-4_final.pdf#page=4) | 23, 23, 16, 20, 18 | 16 |
 
-[Local tests](../../client/src/lib/southCarolinaWastewater.test.ts) check the six labels, original prompts, citations, calculations and timing distinction. Run the [shared bank review](WPI-WASTEWATER-CHECKS.md) and verify the deployed checkout, CAD price, fulfillment and access before promoting an offer. Keep the distinction between free local exercises and shared WPI inventory visible through checkout.
+[Local tests](../../client/src/lib/southCarolinaWastewater.test.ts) check the six labels, original prompts, citations, calculations and timing distinction. Run the [shared bank review](WPI-WASTEWATER-CHECKS.md) and verify the deployed checkout, USD price, fulfillment and access before promoting an offer. Keep the distinction between free local exercises and shared WPI inventory visible through checkout.

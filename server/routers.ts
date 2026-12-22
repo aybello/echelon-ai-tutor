@@ -95,7 +95,9 @@ import { assessmentActivityRouter } from "./routers/assessmentActivityRouter";
 import { sendContactEmail } from "./email";
 import { trackEvent } from "./analytics";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import { resolveQuizGateOffer } from "../shared/checkoutOffer";
+import { leadCourseSource, resolveLeadCourse } from "./leadCourse";
+import { checkoutOrigin, hostnameFromAuthority, siteForHostname } from "../shared/sitePolicy";
+import { ENV } from "./_core/env";
 import { sendPreviewStudyPlanEmail } from "./previewStudyPlanEmail";
 import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
@@ -417,10 +419,13 @@ export const appRouter = router({
      */
     studyPlan: publicProcedure
       .input(studyPlanCaptureInput)
-      .mutation(async ({ input }) => {
+      .mutation(async ({ input, ctx }) => {
         const db = await getDb();
         if (!db) throw new Error("Database unavailable");
 
+        const { host, origin } = ctx.req.headers;
+        const storefront = checkoutOrigin(hostnameFromAuthority(host), host, origin, undefined, ENV.isProduction ? ENV.appBaseUrl : undefined);
+        const source = leadCourseSource(input.productKey, !!storefront && siteForHostname(new URL(storefront).hostname)?.region === "US");
         const email = input.email.trim().toLowerCase();
         const existing = await db
           .select()
@@ -441,7 +446,7 @@ export const appRouter = router({
             email,
             phone: input.phone?.trim() || null,
             // Records which course earned the lead, so follow-up is targeted.
-            source: input.productKey.slice(0, 32),
+            source,
           });
           await notifyOwner({
             title: "Preview study plan requested",
@@ -453,21 +458,15 @@ export const appRouter = router({
 
         // Delivery must never fail the capture. The lead is already saved.
         try {
-          const course = resolveCourseKey(input.productKey);
-          const offer = resolveQuizGateOffer(input.productKey);
-          const courseLabel = course?.displayName ?? offer.productName ?? "your course";
-          const site = "https://echeloninstitute.ca";
-          const courseUrl = course ? `${site}${course.quizPath}` : undefined;
+          const course = resolveLeadCourse(source);
           await sendPreviewStudyPlanEmail({
             email,
-            courseLabel,
+            ...course,
+            priceLabel: course.priceLabel ?? "available on the pricing page",
             score: input.score,
             correct: input.correct,
             total: input.total,
             weakTopics: input.weakTopics,
-            courseUrl,
-            offerUrl: course?.examFamily === "qc-state" ? `${site}/quebec#qc-certificats` : `${site}/pricing?course=${encodeURIComponent(input.productKey)}`,
-            priceLabel: offer.priceLabel ?? "available on the pricing page",
             stage: input.stage,
           });
         } catch (error) {

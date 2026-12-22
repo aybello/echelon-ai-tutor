@@ -8,7 +8,7 @@ import { getFormulaStudyLinks } from "../client/src/lib/courseNavigation";
 import { otpSuccessDestination, purchasedCourseNavigation } from "../client/src/pages/accountAccess";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { buildPricingHref, readPricingSelection } from "../shared/funnelNavigation";
-import { ALL_PRODUCTS, productCurrency, productUnitAmountCents } from "../shared/products";
+import { ALL_PRODUCTS, productCurrency, US_SHARED_WPI_PRICES } from "../shared/products";
 import { SITE_ORIGINS } from "../shared/sitePolicy";
 import { waterPracticeFromQuery } from "../shared/usWaterPractice";
 import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
@@ -48,7 +48,7 @@ const banks = courses.map(p => getCourseByKey(p.key)!.questionBankKey);
 
 // These expectations are independent of the catalogue. In particular, a WPI
 // Collection pass and its question bank have different canonical keys.
-const sharedWastewater = [14900, 19900, 24900, 29900].flatMap((cents, i) => [
+const sharedWastewater = [7900, 12900, 17900, 22900].flatMap((cents, i) => [
   { key: `wpi-class${i + 1}-wastewater`, bank: `wpi-class${i + 1}-wastewater`, cents, level: i + 1, stream: "treatment" as const },
   { key: `wpi-class${i + 1}-water-coll`, bank: `wpi-class${i + 1}-wastewater-coll`, cents, level: i + 1, stream: "collection" as const },
 ]);
@@ -64,7 +64,7 @@ const sharedWastewaterCases = [
   { state: "VA", treatment: [1, 2, 3, 4], collection: [] },
   { state: "MS", treatment: [1, 2, 3, 4], collection: [] },
 ].flatMap(row => sharedWastewater.map(pass => ({
-  ...pass, state: row.state, currency: "cad", matches: row[pass.stream].includes(pass.level),
+  ...pass, state: row.state, currency: "usd", matches: row[pass.stream].includes(pass.level),
 })));
 const texasWastewater = [
   { key: "tx-wastewater-d", cents: 7900 },
@@ -175,21 +175,34 @@ afterEach(() => {
 });
 
 describe("Individual passes on echelonpass.com", () => {
-  it("creates every released US and shared WPI cart in its native currency with course-specific returns", async () => {
+  it("creates every released US and shared WPI cart in USD with course-specific returns", async () => {
     fixture();
     const live = await caller().getCommercialAvailability();
     expect(live.products.map(p => p.key).sort()).toEqual(courses.map(p => p.key).sort());
-    const cad = await caller().getProducts();
+    const cad = await caller(null, SITE_ORIGINS.CA).getProducts();
     expect(cad.some(p => released.has(p.key))).toBe(false);
+    const us = await caller().getProducts();
+    expect(us.map(p => p.key).sort()).toEqual(courses.map(p => p.key).filter(key => !["wpi-class1-water", "wpi-class1-water-dist"].includes(key)).sort());
+    expect(us.every(p => "priceUSD" in p && !("priceCAD" in p))).toBe(true);
     expect(courses.filter(p => productCurrency(p) === "usd")).toHaveLength(released.size);
+    expect(Object.keys(US_SHARED_WPI_PRICES)).toHaveLength(14);
     for (const product of courses) {
+      if (product.key === "wpi-class1-water" || product.key === "wpi-class1-water-dist") {
+        await expect(checkout(product.key)).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+        continue;
+      }
+      const level = /^wpi-class([1-4])-/.exec(product.key)?.[1];
+      const usd = level ? [7900, 12900, 17900, 22900][Number(level) - 1] : product.priceUSD;
       const { params } = await checkout(product.key);
+      expect(us.find(p => p.key === product.key)).toMatchObject({ currency: "usd", priceUSD: usd });
       expect(product.examTypes).toEqual([bankKeyToExamType(getCourseByKey(product.key)!.questionBankKey)]);
       expect(params.line_items[0]).toMatchObject({
-        quantity: 1, price_data: { currency: productCurrency(product), unit_amount: productUnitAmountCents(product), tax_behavior: "exclusive" },
+        quantity: 1, price_data: { currency: "usd", unit_amount: usd, tax_behavior: "exclusive" },
       });
       expect(params.automatic_tax).toEqual({ enabled: true });
-      expect(params.metadata).toMatchObject({ product_key: product.key, checkout_site: "US" });
+      expect(params.adaptive_pricing).toEqual({ enabled: false });
+      expect(params.after_expiration).toBeUndefined();
+      expect(params.metadata).toMatchObject({ product_key: product.key, checkout_site: "US", individual_pricing: "us-usd-v1", currency: "usd" });
       expect(params.success_url).toBe(origin + "/purchase-success?session_id={CHECKOUT_SESSION_ID}");
       const cancel = new URL(params.cancel_url);
       expect(cancel.origin).toBe(origin);
@@ -208,18 +221,18 @@ describe("Individual passes on echelonpass.com", () => {
 
   it("preserves only trusted state context in shared WPI cancellations and keeps Canadian buyers in Canada", async () => {
     const { receipts } = fixture();
-    const key = "wpi-class1-water";
+    const key = "wpi-class1-wastewater";
     const www = "https://www.echelonpass.com";
     const target = www + "/pricing?product=" + key + "&country=US";
-    const query = "/pricing?country=US&state=NY&token=secret";
-    expect((await checkout(key, www, www + query)).params.cancel_url).toBe(target + "&state=NY");
+    const query = "/pricing?country=US&state=AZ&token=secret";
+    expect((await checkout(key, www, www + query)).params.cancel_url).toBe(target + "&state=AZ");
     expect((await checkout(key, www, SITE_ORIGINS.CA + query)).params.cancel_url).toBe(target);
     const { session, params } = await checkout(key, SITE_ORIGINS.CA);
     expect(params.cancel_url).toBe(SITE_ORIGINS.CA + "/pricing?product=" + key + "&province=BC");
     expect(session.metadata.checkout_site).toBeUndefined();
     expect(await deliver(session)).toBe(200);
     const receipt = renderPurchaseConfirmationEmail(receipts[0], { amountFormatted: "CA$149", accessLabel: "12 months" });
-    expect(receipt.text).toContain(SITE_ORIGINS.CA + "/wpi-class1-water");
+    expect(receipt.text).toContain(SITE_ORIGINS.CA + "/wpi-class1-wastewater");
     expect(receipt.text).not.toContain(origin);
   });
 
@@ -274,7 +287,7 @@ describe("Individual passes on echelonpass.com", () => {
       const { session, params } = await checkout(key, origin, origin + pricing);
       expect(params.metadata.checkout_state).toBeUndefined();
       expect(params.cancel_url).toBe(origin + "/pricing?product=" + key + "&country=US");
-      expect(session).toMatchObject({ amount_subtotal: cents, currency: "cad", metadata: { product_key: key } });
+      expect(session).toMatchObject({ amount_subtotal: cents, currency: "usd", metadata: { product_key: key } });
       // A stale state on an existing session must also be rechecked during
       // fulfilment and return to study, independently of checkout creation.
       const stale = { ...session, metadata: { ...session.metadata, checkout_state: state } };
@@ -286,7 +299,7 @@ describe("Individual passes on echelonpass.com", () => {
       expect(receipts).toHaveLength(1);
       expect(receipts[0].checkoutState).toBeUndefined();
       const receipt = renderPurchaseConfirmationEmail(receipts[0], {
-        amountFormatted: formatPurchasePaymentAmount(cents, "cad"), accessLabel: "12 months",
+        amountFormatted: formatPurchasePaymentAmount(cents, "usd"), accessLabel: "12 months",
       });
       expect(receipt.text).toContain(origin + getCourseByKey(key)!.quizPath + "?country=US");
       expect(receipt.text).not.toContain("state=");
@@ -363,7 +376,7 @@ describe("Individual passes on echelonpass.com", () => {
     for (const message of [receipt.text, receipt.html]) {
       expect(message).toContain(`${currency === "cad" ? "CA" : "US"}$${(cents / 100).toFixed(2)}`);
       expect(message).toContain(origin + "/account");
-      expect(message).toContain(origin + course.quizPath + (currency === "cad" ? "?country=US" : ""));
+      expect(message).toContain(origin + course.quizPath + (key.startsWith("wpi-") ? "?country=US" : ""));
       expect(message).toContain(origin + course.mockExamPath);
       expect(message).not.toContain(SITE_ORIGINS.CA + "/account");
     }
@@ -455,14 +468,31 @@ describe("Individual passes on echelonpass.com", () => {
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
+  it("honours an existing US-site CAD cart without reclassifying the payment or access", async () => {
+    const { orders, receipts } = fixture();
+    const { session } = await checkout("wpi-class2-water-coll");
+    const legacy = { ...session, currency: "cad", amount_subtotal: 19900, amount_total: 19900,
+      metadata: { ...session.metadata, currency: "cad", individual_pricing: undefined } };
+    expect(await deliver(legacy)).toBe(200);
+    expect(orders).toHaveLength(1);
+    expect(receipts[0]).toMatchObject({ productKey: "wpi-class2-water-coll", checkoutSite: "US", paymentCurrency: "cad", amountCAD: 19900 });
+    mocks.retrieve.mockResolvedValue(legacy);
+    expect(await caller(buyer).verifySession({ sessionId: session.id })).toMatchObject({
+      purchaseCurrent: true, unlockedExamTypes: ["wpi-class2-water-coll"],
+    });
+  });
+
   it("does not grant on an unsigned, pending, underpriced, or legacy-priced new US order", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
     const { orders, receipts } = fixture();
-    const { session } = await checkout("wpi-class1-water");
+    const { session } = await checkout("wpi-class1-wastewater");
     expect(await deliver(session, "whsec_wrong")).toBe(400);
     expect(await deliver({ ...session, payment_status: "unpaid" })).toBe(200);
     expect(await deliver({ ...session, amount_subtotal: 1 })).toBe(503);
+    expect(await deliver({ ...session, currency: "cad", metadata: { ...session.metadata, currency: "cad" }, amount_subtotal: 14900, amount_total: 14900 })).toBe(503);
+    expect(await deliver({ ...session, metadata: { ...session.metadata, checkout_site: undefined } })).toBe(503);
+    expect(await deliver({ ...session, metadata: { ...session.metadata, individual_pricing: "unknown" } })).toBe(503);
     expect(await deliver({ ...session, currency: "usd", amount_subtotal: 10900, amount_total: 10900 })).toBe(503);
     const dedicated = await checkout("us-class1-water");
     expect(await deliver({ ...dedicated.session, currency: "cad", amount_subtotal: 14900, amount_total: 14900 })).toBe(503);

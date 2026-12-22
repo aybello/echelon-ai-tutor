@@ -82,7 +82,8 @@ describe("U.S. catalogue source-backed coverage notes", () => {
       expect(html).not.toContain("each course card below");
     }
     const texas = renderCourses("state=TX&stream=water-distribution");
-    expect(texas).toContain("US dollars (US$) or Canadian dollars (CA$)");
+    expect(texas).toContain("All passes are billed in US dollars (US$)");
+    expect(texas).not.toContain("Canadian dollars");
     expect(texas).toContain("Try 15 questions free");
     expect(texas).not.toContain("If no courses are listed");
   });
@@ -206,7 +207,8 @@ describe("Course availability by state and stream", () => {
     expect(first).toContain("state=TX&amp;stream=water-treatment&amp;usProduct=us-texas-class-d-water#course-prices");
     expect(renderCourses("stream=water-distribution")).toContain("state=TX&amp;stream=water-distribution&amp;usProduct=us-texas-class-d-water#course-prices");
     expect(renderCourses("stream=wastewater-treatment")).not.toContain("us-texas-class-d-water");
-    expect(first).toContain("View course pass · CA$199");
+    expect(first).not.toContain("CA$");
+    expect(first).toContain("View course pass · US$179");
     expect(first).toContain("View course pass · US$129");
     const requested = renderCourses("country=US&stream=water-treatment&usProduct=us-class1-water");
     expect(requested.match(/data-us-purchase=/g)).toHaveLength(1);

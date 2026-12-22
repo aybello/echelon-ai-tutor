@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import { resolveQuizGateOffer } from "../shared/checkoutOffer";
+import { leadCourseSource } from "./leadCourse";
 
 const mail = vi.hoisted(() => ({
   sendMail: vi.fn(async (_message: { text: string; html: string }) => ({})),
@@ -40,11 +40,11 @@ const expectLink = (html: string, url: string, label: string) => {
 // Execute only the existing caller's pure payload-construction block. Importing
 // the full router would pull unrelated services into this bounded regression.
 const routers = source("server/routers.ts");
-const callerStart = routers.indexOf("const course = resolveCourseKey(input.productKey)");
+const callerStart = routers.indexOf("const course = resolveLeadCourse(source)");
 const callerEnd = routers.indexOf("} catch (error)", callerStart);
 if (callerStart < 0 || callerEnd < 0) throw new Error("Study-plan caller block not found");
 const constructStudyPlan = new Function(
-  "input", "resolveCourseKey", "resolveQuizGateOffer", "sendPreviewStudyPlanEmail",
+  "input", "source", "resolveLeadCourse", "sendPreviewStudyPlanEmail",
   `return (async () => { const email = input.email; ${routers.slice(callerStart, callerEnd)} })();`,
 );
 
@@ -90,12 +90,12 @@ describe("practice links stay separate from purchase offers", () => {
       await constructStudyPlan({
         productKey, score: 60, correct: 9, total: 15, weakTopics: ["Hydraulics"],
         email: "learner@example.test", stage: "preview_complete",
-      }, resolveCourseKey, resolveQuizGateOffer, capture);
+      }, leadCourseSource(productKey, false), resolveLeadCourse, capture);
       expect(capture).toHaveBeenCalledTimes(1);
       const payload = capture.mock.calls[0][0];
       const course = resolveCourseKey(productKey);
       expect(payload.courseUrl).toBe(course ? `${site}${course.quizPath}` : undefined);
-      expect(payload.offerUrl).toBe(`${site}/pricing?course=${encodeURIComponent(productKey)}`);
+      expect(payload.offerUrl).toBe(course ? `${site}/pricing?course=${encodeURIComponent(productKey)}` : `${site}/pricing`);
       await sendPreviewStudyPlanEmail(payload);
       const message = lastMessage();
       const label = course ? "Keep practising" : "View course access";

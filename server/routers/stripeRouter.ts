@@ -43,6 +43,8 @@ import { resolveCourseKey } from "../../shared/courseRegistry";
 import { validateOneTimeCheckout } from "../stripe/validateOneTimeCheckout";
 import { individualExamPassCheckoutMetadata } from "../stripe/individualExamPass";
 import { individualCheckoutRecoveryOptions } from "../stripe/individualCheckoutRecovery";
+import { US_INDIVIDUAL_PRICING } from "../stripe/individualPricing";
+import { usPricedProduct } from "../../shared/products";
 import { googleAdsPurchaseConversion } from "../stripe/googleAdsPurchase";
 import { assertIndividualPaymentSchemaReady } from "../stripe/paymentSchemaReadiness";
 import { hashAnalyticsAnonymousId, trackEvent } from "../analytics";
@@ -95,12 +97,21 @@ export const stripeRouter = router({
   createHiringCheckout: publicProcedure
     .input(z.object({ orgId: z.number().int().positive() }).strict())
     .mutation(async ({ ctx, input }) => { assertUSNotEmployerCheckout(ctx.req); return createHiringCheckout(ctx, input.orgId); }),
-  /**
-   * Return the publicly offered CAD catalogue for the Pricing page. US state
-   * banks (sold in USD) are deliberately excluded here — they are not part of
-   * the public CAD offer set and are surfaced only once released.
-   */
-  getProducts: publicProcedure.query(() => {
+  /** Preserve the Canadian API and expose only released USD offers on the US host. */
+  getProducts: publicProcedure.query(async ({ ctx }) => {
+    const origin = requestCheckoutOrigin(ctx.req);
+    if (siteForHostname(new URL(origin).hostname)?.region === "US") {
+      const db = await getDb();
+      if (!db) return [];
+      const available = await getCommercialAvailability(db, ALL_PRODUCTS);
+      const keys = new Set(available.map(p => p.key));
+      return ALL_PRODUCTS.flatMap(item => {
+        const product = keys.has(item.key) && usPricedProduct(item);
+        if (!product) return [];
+        const { key, name, description, examTypes } = product;
+        return [{ key, name, description, examTypes, currency: "usd" as const, priceUSD: productUnitAmountCents(product) }];
+      });
+    }
     return INDIVIDUAL_PRODUCTS.filter(p => productCurrency(p) === "cad").map(p => ({
       key: p.key,
       name: p.name,
@@ -147,13 +158,21 @@ export const stripeRouter = router({
       }).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
-      const product = ALL_PRODUCTS.find(p => p.key === input.productKey);
-      if (!product) throw new Error("Product not found");
+      const catalogueProduct = ALL_PRODUCTS.find(p => p.key === input.productKey);
+      if (!catalogueProduct) throw new Error("Product not found");
       const appBaseUrl = requestCheckoutOrigin(ctx.req);
       let referrerProvince: string | undefined;
       let trustedReferrer: URL | undefined;
       const site = new URL(appBaseUrl);
-      const usSite = siteForHostname(site.hostname)?.region === "US";
+      const region = siteForHostname(site.hostname)?.region;
+      const usSite = region === "US";
+      const product = usSite ? usPricedProduct(catalogueProduct) : catalogueProduct;
+      if (!product || (region === "CA" && productCurrency(product) !== "cad")) {
+        throw new TRPCError({
+          code: "PRECONDITION_FAILED",
+          message: "This course is unavailable on this site. Choose a course from your regional catalogue.",
+        });
+      }
       let usCheckout = productCurrency(product) === "usd" || usSite;
       try {
         const referrer = ctx.req.headers.referer && new URL(ctx.req.headers.referer);
@@ -164,6 +183,10 @@ export const stripeRouter = router({
           usCheckout ||= marketingRegion(referrer.hostname, referrer.pathname) === "US" || params.has("country", "US");
         }
       } catch { /* Untrusted or malformed referrers cannot influence eligibility. */ }
+      // A stale US page on the Canadian host must never open an unexpected CAD cart.
+      if (!usSite && usCheckout && productCurrency(product) === "cad") {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Open the US course catalogue at echelonpass.com to purchase this pass in USD." });
+      }
       const signedInProvince = ctx.user?.province?.toUpperCase();
       // A US page or a province in its URL cannot lift a signed-in NS
       // restriction. Canadian checkouts retain their province picker.
@@ -208,8 +231,7 @@ export const stripeRouter = router({
           throw new TRPCError({ code: "CONFLICT", message: "You already have this study pass. Open your course to continue." });
         }
       }
-      // Charge currency is governed by the product's native currency (the CAD
-      // catalogue stays CAD; US state banks are USD), never by client input.
+      // Only the validated checkout origin selects a regional price.
       const currency = productCurrency(product);
       const unitAmount = productUnitAmountCents(product);
       // The cancel path already strips foreign referrers and private query
@@ -230,6 +252,8 @@ export const stripeRouter = router({
       const checkoutParams: Stripe.Checkout.SessionCreateParams = {
         payment_method_types: ["card"],
         mode: "payment",
+        // Keep the amount shown on the course page through Stripe Checkout.
+        adaptive_pricing: { enabled: false },
         // Carry the same public course title onto Stripe's payment receipt.
         payment_intent_data: { description: product.name },
         line_items: [
@@ -268,9 +292,7 @@ export const stripeRouter = router({
           analytics_surface: input.analyticsContext?.surface ?? "unknown",
           checkout_province: requestedProvince ?? "",
           site_locale: input.locale ?? "en",
-          // Only the validated site can select the receipt region. A shared
-          // WPI product has the same key and native price on both sites.
-          ...(usSite ? { checkout_site: "US" } : {}),
+          ...(usSite ? { checkout_site: "US", individual_pricing: US_INDIVIDUAL_PRICING } : {}),
           ...(checkoutState ? { checkout_state: checkoutState } : {}),
           ...individualExamPassCheckoutMetadata(),
         },

@@ -8,7 +8,8 @@
  * Prices:
  *   priceCAD — Canadian dollars, in cents (e.g. 4900 = CA$49.00)
  *
- * Canadian individual products charge CAD. Released state-bank products charge USD.
+ * Canadian individual products charge CAD. US offers use usPricedProduct,
+ * including the shared WPI courses that retain the same entitlement in Canada.
  * Historical pre-cutover USD sessions for older CAD keys retain their compatibility allowlist.
  */
 
@@ -558,6 +559,33 @@ export const US_STATE_BUNDLES: EchelonBundle[] = US_PATH_BUNDLE_DEFS.map((def) =
     badge: "Save 25%",
   } satisfies EchelonBundle;
 });
+
+// Explicit keys keep a new Canadian course out of US checkout until it has
+// an approved tier. Class I drinking-water courses have dedicated US keys.
+export const US_SHARED_WPI_PRICES: Readonly<Partial<Record<string, number>>> = {
+  "wpi-class1-wastewater": US_STATE_USD_TIERS.entry,
+  "wpi-class1-water-coll": US_STATE_USD_TIERS.entry,
+  "wpi-class2-water": US_STATE_USD_TIERS.standard,
+  "wpi-class2-water-dist": US_STATE_USD_TIERS.standard,
+  "wpi-class2-wastewater": US_STATE_USD_TIERS.standard,
+  "wpi-class2-water-coll": US_STATE_USD_TIERS.standard,
+  "wpi-class3-water": US_STATE_USD_TIERS.advanced,
+  "wpi-class3-water-dist": US_STATE_USD_TIERS.advanced,
+  "wpi-class3-wastewater": US_STATE_USD_TIERS.advanced,
+  "wpi-class3-water-coll": US_STATE_USD_TIERS.advanced,
+  "wpi-class4-water": US_STATE_USD_TIERS.top,
+  "wpi-class4-water-dist": US_STATE_USD_TIERS.top,
+  "wpi-class4-wastewater": US_STATE_USD_TIERS.top,
+  "wpi-class4-water-coll": US_STATE_USD_TIERS.top,
+};
+
+/** Price the existing pass without changing its key, availability or Canadian catalogue entry. */
+export function usPricedProduct(product: EchelonProduct | undefined): EchelonProduct | undefined {
+  if (!product) return undefined;
+  const priceUSD = product.currency === "usd" ? product.priceUSD : US_SHARED_WPI_PRICES[product.key];
+  if (priceUSD == null || !Number.isSafeInteger(priceUSD) || priceUSD <= 0) return undefined;
+  return product.currency === "usd" ? product : { ...product, currency: "usd", priceUSD };
+}
 
 /** Native sale currency for a product; the Canadian catalogue defaults to CAD. */
 export function productCurrency(product: Pick<EchelonProduct, "currency">): "cad" | "usd" {

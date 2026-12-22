@@ -134,7 +134,7 @@ function CourseCatalogue() {
   const directPrograms = coveragePrograms.filter(item => item.coverage.kind === "wpi-direct");
   const mixedPrograms = coveragePrograms.filter(item => item.coverage.kind === "state-with-wpi-component");
   const withoutSharedCourses = coveragePrograms.filter(item => !item.coverage.hasSharedCourse);
-  usePageMeta({ title: "US Operator Exam Courses | Echelon Institute", description: "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation for other streams and class levels." });
+  usePageMeta({ path: "/us/courses", title: "US Operator Exam Courses | Echelon Institute", description: "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation for other streams and class levels." });
   if (state && readGuidePractice(search) === 1) {
     const regionGrade = showPractice && neweaGrade(grade ?? null);
     if (regionGrade) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
@@ -232,7 +232,7 @@ function CourseCatalogue() {
       {!localGuide && !guideStream && (!regional || choices.length > 0) && <section id={expandedPass ? "other-course-prices" : "course-prices"} className="us-course-section" aria-labelledby="us-prices-title">
           <h2 id="us-prices-title">Course prices and access</h2>
           {!choices.length && <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>}
-          {choices.length > 0 && <p>Try 15 questions free. Each pass covers one course for 12 months. Prices are in US dollars (US$) or Canadian dollars (CA$). Applicable taxes appear at checkout.</p>}
+          {choices.length > 0 && <p>Try 15 questions free. Each pass covers one course for 12 months. All passes are billed in US dollars (US$). Applicable taxes appear at checkout.</p>}
           {state?.code === "NV" && !invalidFilter && statePrograms.some(program => program.stream.startsWith("wastewater-")) &&
             <p className="us-coverage-note">
               {stream?.key === "wastewater-collection"

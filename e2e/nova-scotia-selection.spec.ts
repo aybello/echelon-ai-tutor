@@ -29,6 +29,7 @@ test("Nova Scotia finder preserves its course through pricing, reload and Back",
   await finder.getByRole("link", { name: "View access plans" }).click();
   await expect(page).toHaveURL(/product=wpi-class1-water&province=NS/);
   await expect(page.locator("#individual-course-picker")).toHaveValue("wpi-class1-water");
+  await expect(page.locator('#individual-course-picker option[value="wpi-class2-water-coll"]')).toContainText("CA$199");
   await expect(page.locator('#individual-course-picker option[value="oit"]')).toHaveCount(0);
   await expect(page.locator('#individual-course-picker option[value="wpi-class4-water-dist"]')).toHaveCount(0);
   await page.reload();

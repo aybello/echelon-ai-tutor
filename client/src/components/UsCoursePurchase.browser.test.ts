@@ -154,8 +154,8 @@ describe("US native purchase control", { timeout: 20000 }, () => {
     ["us-class1-water", "US$129"],
     ["us-class1-water-dist", "US$129"],
     ["us-texas-class-d-water", "US$129"],
-    ["wpi-class2-water", "CA$199"],
-  ])("uses the exact native product for %s without sending client prices", async (key, price) => {
+    ["wpi-class2-water", "US$129"],
+  ])("uses the exact US offer for %s without sending client prices", async (key, price) => {
     const page = await mount(320, key, { products: [{ key }] });
     try {
       const buy = page.getByRole("button", { name: `Buy course pass · ${price}`, exact: true });

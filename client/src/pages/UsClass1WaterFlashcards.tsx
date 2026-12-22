@@ -22,7 +22,6 @@ export default function UsClass1WaterFlashcards() {
         examType="us-class1-water"
         productKey="us-class1-water"
         productName="US Class I Water Treatment Practice Pass"
-        price={149}
       >
         <FlashcardShell
           questions={questions as unknown as FlashcardQuestion[]}

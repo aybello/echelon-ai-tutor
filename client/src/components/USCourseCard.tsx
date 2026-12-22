@@ -78,7 +78,7 @@ export default function USCourseCard(props: CourseCardProps) {
       <CoursePracticeCount inventory={props.inventory} courseKey={course.courseKey} />
       {state?.code === "MO" && localGrade
         ? <p>Practice all 110 questions for {localGrade}. Only 100 count toward your score. Review identifies the 10 unscored questions.
-          {course.examFamily === "western" && " This shared WPI course includes Canadian examples and is priced in Canadian dollars."}</p>
+          {course.examFamily === "western" && " This shared WPI course includes Canadian examples and is billed in US dollars."}</p>
         : <p>{lesson?.scope ?? description}</p>}
       {lesson && <div>
         <Link className="us-text-link" aria-describedby={titleId} href={lesson.href}>{lesson.link}</Link>

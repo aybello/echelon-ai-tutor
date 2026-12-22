@@ -50,8 +50,8 @@ export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
     kind: "wpi" as const, grade, href, title: state.name + " " + label,
     link: regional ? "Study plan and free local practice" : "Exam outline and US calculation practice",
     scope: regional
-      ? localScope[code] + " The shared WPI pass is billed in Canadian dollars and includes metric and Canadian examples."
-      : "This shared WPI bank includes metric calculations and Canadian examples. Try the US unit exercises below. Your pass is billed in Canadian dollars.",
+      ? localScope[code] + " The shared WPI pass is billed in US dollars and includes metric and Canadian examples."
+      : "This shared WPI bank includes metric calculations and Canadian examples. Try the US unit exercises below. Your pass is billed in US dollars.",
   };
 }
 

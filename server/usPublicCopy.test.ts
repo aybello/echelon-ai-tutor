@@ -6,11 +6,14 @@ import { US_STATE_NAMES } from "../shared/usStateNames";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { formatProductPrice } from "../shared/products";
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
-import { injectSeoIntoTemplate, STATIC_PAGE_META } from "./pageSsr";
+import { injectSeoIntoTemplate, META_MAP, regionalPageMeta, STATIC_PAGE_META } from "./pageSsr";
 
 // Raw body templates still contain CA-origin links; regional canonicals are US-owned.
 const SITE_URL = "https://echeloninstitute.ca";
 const US_SITE_URL = "https://echelonpass.com";
+const sharedCourses = COURSE_SEO_PAGES.filter(course => course.regionPath === "/wpi"
+  && !["wpi-class1-water", "wpi-class1-water-dist"].includes(course.courseKey));
+const dollarsByLevel = [0, 79, 129, 179, 229] as const;
 const US_INDEX_PATHS = ["/us", "/us/courses", "/us/states"] as const;
 const landing = readFileSync(resolve(process.cwd(), "client/src/pages/USLanding.tsx"), "utf8");
 const discovery = readFileSync(resolve(process.cwd(), "client/src/components/HomepageCourseDiscovery.tsx"), "utf8");
@@ -64,11 +67,11 @@ describe("US public index copy", () => {
     expect(body).toContain(path === "/us/courses" ? 'id="course-prices"' : 'href="/us/courses#course-prices"');
   });
 
-  it("describes native-currency pricing without relabelling US state banks as CAD", () => {
+  it("publishes one currency across all US course offers", () => {
     for (const path of ["/us", "/us/courses"] as const) {
       const body = pageFor(path).bodyHtml!;
-      expect(body).toContain("US state-bank prices are in USD");
-      expect(body).toMatch(/shared[- ]courses? (?:prices )?retain their displayed (?:native )?currency/i);
+      expect(body).toContain("All US courses, including shared WPI passes, are billed in US dollars (USD)");
+      expect(body).not.toMatch(/CA\$|\bCAD\b|Canadian dollars/);
       expect(body).toContain("Applicable taxes are shown at checkout");
     }
   });
@@ -88,18 +91,40 @@ describe("US public index copy", () => {
 
   it("renders all shared WPI course links and prices directly from the public catalogue", () => {
     const body = pageFor("/us/courses").bodyHtml!;
-    const sharedCourses = COURSE_SEO_PAGES.filter(course => course.regionPath === "/wpi");
-    expect(sharedCourses).toHaveLength(16);
+    expect(sharedCourses).toHaveLength(14);
     const linkedCourses = [...body.matchAll(/href="https:\/\/echeloninstitute\.ca(\/wpi-[^"?]+)\?country=US"/g)]
       .map(match => match[1]);
     expect(linkedCourses).toEqual(sharedCourses.map(course => course.quizPath));
     for (const course of sharedCourses) {
-      expect(body).toContain(`href="${SITE_URL}${course.quizPath}?country=US"`);
-      expect(body).toContain(formatCad(course.priceCAD));
+      const price = dollarsByLevel[getCourseByKey(course.courseKey)!.classLevel];
+      expect(body).toContain(`href="${SITE_URL}${course.quizPath}?country=US">${course.displayName}</a>: US$${price} `);
     }
     expect(body).toContain("one named learner and one selected course");
     expect(body).toContain("12 months of access from successful payment");
-    expect(body).toContain("shared courses retain their displayed native currency");
+  });
+
+  it.each(["echelonpass.com", "www.echelonpass.com"])("keeps shared course offers in USD on %s and CAD in Canada", host => {
+    for (const path of ["/pricing", "/wpi", "/courses/wpi-class1-water", "/courses/wpi-class1-water-dist"]) {
+      const html = injectSeoIntoTemplate(template, regionalPageMeta(META_MAP.get(path)!, host));
+      expect(html).toContain("US$129");
+      expect(html).not.toMatch(/CA\$|\bCAD\b|Canadian dollars/);
+      expect(html).toContain(`rel="canonical" href="${US_SITE_URL}/us/courses"`);
+    }
+    for (const course of sharedCourses) {
+      const price = dollarsByLevel[getCourseByKey(course.courseKey)!.classLevel];
+      const meta = META_MAP.get(course.path)!;
+      const html = injectSeoIntoTemplate(template, regionalPageMeta(meta, host));
+      expect(html).toContain(`US$${price} USD`);
+      expect(html).not.toMatch(/CA\$|\bCAD\b/);
+      expect(html).toContain(`rel="canonical" href="${US_SITE_URL}${course.path}"`);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+      expect(schema.offers).toMatchObject({
+        price: String(price), priceCurrency: "USD", url: `${US_SITE_URL}/pricing?product=${course.courseKey}&country=US`,
+      });
+      const canada = regionalPageMeta(meta, "echeloninstitute.ca");
+      expect(canada.bodyHtml).toContain(`${formatCad(course.priceCAD)} CAD`);
+      expect(JSON.parse(canada.jsonLd!).offers).toMatchObject({ price: String(course.priceCAD / 100), priceCurrency: "CAD" });
+    }
   });
 
   it("renders released state-bank prices in their actual native USD currency", () => {

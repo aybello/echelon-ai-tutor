@@ -1,7 +1,7 @@
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { inventoryDate, operatorCountAnswer, operatorInventory } from "../shared/operatorInventory";
-import { formatProductPrice, PRODUCT_STUDY_PATHS } from "../shared/products";
+import { formatProductPrice, getActiveIndividualProductByKey, productUnitAmountCents, PRODUCT_STUDY_PATHS, usPricedProduct, type EchelonProduct } from "../shared/products";
 import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS, US_TEAM_ALIASES } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
@@ -80,6 +80,7 @@ const PUBLISHER_LOGO =
 export interface PageMeta {
   path: string;
   hostname?: string;
+  usOnly?: boolean;
   requestPath?: string;
   title: string;
   description: string;
@@ -124,6 +125,13 @@ function buildWebPageJsonLd(meta: PageMeta): string {
 const inventory = operatorInventory();
 const inventoryAnswer = operatorCountAnswer(inventory, "en");
 const usInventory = `As of ${inventoryDate("en")}, US operator banks contained ${inventory.us.toLocaleString("en-US")} practice questions. The shared WPI banks are counted separately.`;
+
+// Only publish shared courses with a US price. Class I drinking water has
+// dedicated US courses in place of the corresponding Canadian WPI products.
+const sharedUSOffers = COURSE_SEO_PAGES.filter(course => course.regionPath === "/wpi").flatMap(course => {
+  const product = usPricedProduct(getActiveIndividualProductByKey(course.courseKey));
+  return product ? [{ course, product }] : [];
+});
 
 function bankSize(key: string, language: "en" | "fr" = "en"): string {
   const count = inventory.countFor(key);
@@ -761,7 +769,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Use topic-based practice and explanations, flashcards, formula references, timed mock exams, and progress tracking. Active course-pass holders can use the AI Tutor for concepts and calculations. Practice scores and mock exams are study tools, not a guarantee of an exam result or an exact copy of your state's test.</p>
 
       <h2>Free Preview and Individual Exam Passes</h2>
-      <p>Review the selected course's free preview and access details before purchasing. An Individual Exam Pass is for one named learner, one selected course, and 12 months of access from successful payment. US state-bank prices are in USD; shared-course prices retain their displayed currency. Applicable taxes are shown at checkout. <a href="/us/courses#course-prices">Review current course prices</a>.</p>
+      <p>Review the selected course's free preview and access details before purchasing. An Individual Exam Pass is for one named learner, one selected course, and 12 months of access from successful payment. All US courses, including shared WPI passes, are billed in US dollars (USD). Applicable taxes are shown at checkout. <a href="/us/courses#course-prices">Review current course prices</a>.</p>
 
       <h2>Independent Preparation</h2>
       <p>Echelon Institute is independent and is not affiliated with or endorsed by ABC, WPI, or any state certifying authority. The authority's current documents control. Confirm your exam version, passing score, and registration rules with that authority.</p>
@@ -795,13 +803,13 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Four Streams at Class I to IV</h2>
       <p>Our shared WPI catalogue covers Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection. Course names describe the WPI study level, not an automatic match to a state's classification.</p>
-      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/wpi").map(course => `<li><a href="${SITE_URL}${course.quizPath}?country=US">${escapeHtml(course.displayName)}</a>: ${formatCad(course.priceCAD)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
+      <ul>${sharedUSOffers.map(({ course, product }) => `<li><a href="${SITE_URL}${course.quizPath}?country=US">${escapeHtml(course.displayName)}</a>: ${formatProductPrice(product)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
 
       <h2>Review the Course Before Purchasing</h2>
       <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support, with a free preview on every course and full access for course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
 
       <h2 id="course-prices">Individual Access and Course Pricing</h2>
-      <p>Each Individual Exam Pass is for one named learner and one selected course. US state-bank prices are in USD; shared courses retain their displayed native currency. Applicable taxes are shown at checkout. Course passes provide 12 months of access from successful payment. Review the selected course preview and current checkout availability before purchasing.</p>
+      <p>Each Individual Exam Pass is for one named learner and one selected course. All US courses, including shared WPI passes, are billed in US dollars (USD). Applicable taxes are shown at checkout. Course passes provide 12 months of access from successful payment. Review the selected course preview and current checkout availability before purchasing.</p>
       <h3>Released US practice-bank prices</h3>
       <ul>${US_COMMERCIAL_RELEASE_KEYS.map(key => { const product = getReleasedUSProduct(key); const course = getCourseByKey(key); return product && course ? `<li><a href="${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatProductPrice(product)}.</li>` : ""; }).join("")}</ul>
       <p>Shared WPI and dedicated Class I prices are listed with their courses above.</p>
@@ -892,13 +900,20 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
   };
 }
 
-function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
+function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): PageMeta {
+  const cents = usOffer ? productUnitAmountCents(usOffer) : course.priceCAD;
+  const currency = usOffer ? "USD" : courseCurrencyCode(course);
+  const label = usOffer ? formatProductPrice(usOffer) : formatCoursePrice(course);
+  const pricingLink = currency === "USD"
+    ? `${SITE_ORIGINS.US}/pricing?product=${course.courseKey}&country=US`
+    : `${SITE_URL}/pricing`;
   const count = inventory.countFor(course.courseKey);
   const fullBank = count
     ? `As of ${inventoryDate("en")}, the full bank included ${count.toLocaleString("en-CA")} practice questions. `
     : "";
   return {
     path: course.path,
+    usOnly: currency === "USD",
     title: `${course.title} | Echelon Institute`,
     description: course.description,
     h1: course.heading,
@@ -909,8 +924,8 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       "@type": "Course",
       name: course.displayName,
       description: course.description,
-      url: `${SITE_URL}${course.path}`,
-      inLanguage: "en-CA",
+      url: `${currency === "USD" ? SITE_ORIGINS.US : SITE_URL}${course.path}`,
+      inLanguage: currency === "USD" ? "en-US" : "en-CA",
       educationalLevel: course.levelLabel,
       provider: {
         "@type": "EducationalOrganization",
@@ -919,10 +934,10 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       },
       offers: {
         "@type": "Offer",
-        price: (course.priceCAD / 100).toFixed(0),
-        priceCurrency: courseCurrencyCode(course),
+        price: (cents / 100).toFixed(0),
+        priceCurrency: currency,
         availability: "https://schema.org/InStock",
-        url: `${SITE_URL}/pricing`,
+        url: pricingLink,
       },
     }),
     bodyHtml: `
@@ -930,7 +945,7 @@ function buildCoursePageMeta(course: CourseSeoPage): PageMeta {
       <h2>What Is Included</h2>
       <p>Start with a free 15-question preview. ${fullBank}Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
-      <p>${formatCoursePrice(course)} ${courseCurrencyCode(course)} for one course with 12 months of access from successful payment through a one-time payment. <a href="${SITE_URL}/pricing">View current pricing</a>.</p>
+      <p>${label} ${currency} for one course with 12 months of access from successful payment through a one-time payment. <a href="${escapeHtml(pricingLink)}">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
       <p><a href="${SITE_URL}${course.quizPath}">Try the first 15 questions</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>
@@ -1126,7 +1141,7 @@ export const STATIC_PAGE_META: PageMeta[] = [
     `,
   },
   ...REGION_SEO_PAGES.map(buildRegionPageMeta),
-  ...COURSE_SEO_PAGES.map(buildCoursePageMeta),
+  ...COURSE_SEO_PAGES.map(course => buildCoursePageMeta(course)),
   ...Object.values(US_STATE_CONFIGS).map(buildUSStatePageMeta),
 ];
 
@@ -1138,6 +1153,11 @@ STATIC_PAGE_META.push(
 
 export function regionalPageMeta(meta: PageMeta, hostname?: string): PageMeta {
   const usHost = siteForHostname(hostname)?.region === "US";
+  if (usHost && (meta.path === "/pricing" || meta.path === "/wpi" || meta.path.startsWith("/courses/wpi-"))) {
+    const offer = sharedUSOffers.find(({ course }) => course.path === meta.path);
+    // US pricing, WPI discovery and Canadian-only WPI links open the US catalogue.
+    meta = offer ? buildCoursePageMeta(offer.course, offer.product) : META_MAP.get("/us/courses")!;
+  }
   const selected = usHost && meta.path === "/" ? STATIC_PAGE_META.find(item => item.path === "/us")!
     : usHost && US_TEAM_ALIASES.includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
   const copy = { ...selected, path: meta.path, hostname };
@@ -1187,7 +1207,7 @@ function buildHreflangTags(path: string): string {
 }
 
 function buildSeoHead(meta: PageMeta): string {
-  const canonical = canonicalPage(meta.hostname, { indexable: true, path: meta.path })!;
+  const canonical = canonicalPage(meta.hostname, { indexable: true, path: meta.path, usOnly: meta.usOnly })!;
   const canonicalUrl = canonical.href;
   const titleEsc = escapeHtml(meta.title);
   const descEsc = escapeHtml(meta.description);

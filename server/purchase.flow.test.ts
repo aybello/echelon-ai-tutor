@@ -181,11 +181,12 @@ vi.mock("./stripe/stripe", () => ({
 
 // ── Context helpers ───────────────────────────────────────────────────────────
 
-function makeCtx(): TrpcContext {
+function makeCtx(currency: "cad" | "usd" = "cad"): TrpcContext {
+  const host = currency === "usd" ? "echelonpass.com" : "echeloninstitute.ca";
   return {
     user: null,
     studentEmail: null,
-    req: { protocol: "https", headers: { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca" } } as TrpcContext["req"],
+    req: { protocol: "https", headers: { host, origin: "https://" + host } } as TrpcContext["req"],
     res: { clearCookie: vi.fn(), cookie: vi.fn() } as unknown as TrpcContext["res"],
   };
 }
@@ -224,7 +225,7 @@ describe("stripe.createCheckoutSession", () => {
   // Availability is mocked here to exercise charge construction, not to release products.
   it.each(ALL_PRODUCTS.map(product => [product.key, productUnitAmountCents(product), productCurrency(product)] as const))("requires Stripe phone collection for %s at its canonical amount and currency", async (key, price, currency) => {
     mockGetCommercialAvailability.mockResolvedValueOnce([{ key, questionCount: 400 }]);
-    await appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey: key });
+    await appRouter.createCaller(makeCtx(currency)).stripe.createCheckoutSession({ productKey: key });
     expect(mockCreateCheckoutSession).toHaveBeenCalledWith(expect.objectContaining({
       phone_number_collection: { enabled: true },
       mode: "payment",
@@ -239,10 +240,10 @@ describe("stripe.createCheckoutSession", () => {
   it("rechecks US availability on every new checkout instead of supplying an unguarded recovery link", async () => {
     const productKey = "tx-water-c-distribution";
     mockGetCommercialAvailability.mockResolvedValueOnce([{ key: productKey, questionCount: 250 }]);
-    await appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey });
+    await appRouter.createCaller(makeCtx("usd")).stripe.createCheckoutSession({ productKey });
     expect(mockCreateCheckoutSession.mock.calls[0][0].after_expiration).toBeUndefined();
     mockGetCommercialAvailability.mockResolvedValueOnce([]);
-    await expect(appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey }))
+    await expect(appRouter.createCaller(makeCtx("usd")).stripe.createCheckoutSession({ productKey }))
       .rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
     expect(mockCreateCheckoutSession).toHaveBeenCalledTimes(1);
   });

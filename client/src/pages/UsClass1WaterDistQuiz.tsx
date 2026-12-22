@@ -134,7 +134,6 @@ export default function UsClass1WaterDistQuiz() {
           history={session.history}
           productKey="us-class1-water-dist"
           productName="US Class I Water Distribution Practice Pass"
-          priceLabel="CA$149"
           paidFeatures={[
             "Original US Class I Water Distribution questions with cited sources",
             "Timed mock exam with 100 scored questions",

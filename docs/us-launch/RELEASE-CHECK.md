@@ -22,7 +22,8 @@ The [checker](../../scripts/us-launch/check.mjs) makes no network requests. It v
 
 | Scope | Expected for this release |
 | --- | --- |
-| Catalogue | 50 states × 4 subjects, 119 USD and 14 CAD products |
+| Catalogue | 50 states × 4 subjects, 133 distinct products, all priced in USD on the US site |
+| Shared WPI | 14 of the 133 products share a Canadian course key. US Classes I–IV cost US$79, US$129, US$179 and US$229 respectively. |
 | Purchase placements | 292 before [Missouri’s transition](MISSOURI-MOCKS.md), 303 from January 1, 2027 at 06:00 UTC |
 | US mocks | 288 distinct mock links before the transition. Four subjects reuse an existing mock in the same state. The [179-route review](US-FORMAT-REVIEW.md) includes 54 optional extended forms. |
 | Wastewater | 13 treatment and 22 collection editions in 24 states. US$79 per stream. Each pass uses its own distinct question count. |
@@ -90,7 +91,8 @@ Ask the qualified reviewer to assess [both technical cores](TECHNICAL-REVIEW.md)
 
 Confirm that CI actually ran `server/usWastewaterPass.integration.test.ts` on its disposable MySQL target. Its default skip is insufficient evidence. Separately exercise the following in a confirmed isolated Stripe test environment with disposable accounts, captured mail and the test webhook.
 
-- Purchase a dedicated USD course, a shared CAD course, both guided ABC subjects and each wastewater pass. Verify the actual line item, tax, currency and state on checkout, cancellation and return.
+- Check a dedicated course, a shared WPI course, both guided ABC subjects and each wastewater pass on the US site. Compare the displayed USD price with the Stripe line item, tax, receipt and course access. Confirm the selected state on cancellation and return.
+- Compare the same shared course on both sites using separate test buyers. For example, Arizona Class II wastewater collection costs US$129 on the US site and the same course costs CA$199 in Nova Scotia on the Canadian site. Replay an earlier CAD order and verify the original amount, currency and access.
 - Repeat the payment callback. Verify one entitlement, a single confirmation, sign-in and receipt access. For reimbursement receipts, include both languages and verify another account cannot retrieve the document.
 - Check authorized and wrong-stream access, practice, a scored mock, recovery, tutor review, expiry, refund and dispute. Visit all 35 editions through their two passes. Check the four guided routes in Maryland, New Hampshire and Virginia.
 - Review the live webhook destinations for ownership and event deduplication. Confirm applicable US tax obligations separately. Keep any changes to settings, registrations, owner approvals and deployments outside the checker.
@@ -107,7 +109,7 @@ Supply the verified deployment time in whole seconds in UTC, with a trailing `Z`
 
 - `outstandingEvents` counts events where Stripe reports at least one unacknowledged destination. Compare individual attempts in [Stripe Workbench](https://dashboard.stripe.com/workbench/webhooks) with private logs on the expected deployment. For signed checkout requests, the application logs the first 16 hex characters of the SHA-256 digest of the Stripe event ID, the final HTTP status and elapsed time, or an interrupted response. A local finish cannot prove Stripe received the response. Confirm which destination failed and who owns it before changing any configuration.
 - `verifiedIndividual` checks the account email match, order identity, product, total, active status and exact twelve-month expiry. `verifiedFlex` checks order identity, currency, amount, tax, manager access, quantities, terms and usable licences by course. `missingSendEvidence` concerns recorded receipt or onboarding state. A send record cannot establish inbox delivery. A mismatched or missing order requires private review. Never recreate access from the count alone.
-- `verifiedUsSinceDeploy` requires a real US-site checkout started after the supplied time with a corresponding successful charge, individual pass and matching receipt record. A historic or Canadian checkout cannot satisfy this requirement. With no qualifying order, keep this evidence open. Do not create a charge to clear it. Verify learner sign-in separately.
+- `verifiedUsSinceDeploy` requires a US-site checkout created on or after the supplied deployment time with `individual_pricing=us-usd-v1`, a successful USD charge, individual pass and matching receipt record. Any new US order with a different pricing policy or currency increments `usPricingMismatchesSinceDeploy` and keeps the release on hold. Earlier CAD sessions can settle later and still count toward historical reconciliation. A historic or Canadian checkout cannot satisfy this requirement. With no qualifying order, keep this evidence open. Do not create a charge to clear it. Verify learner sign-in separately.
 - Exit 1 indicates a hold, including refunds, disputes, other paid products outside this scope or missing evidence. Exit 2 indicates a failed check. A zero exit covers only the specified window and evidence. The payment check does not certify every product, private content release, destination ownership or tax treatment.
 
 ## 4. Compare the authorized deployment

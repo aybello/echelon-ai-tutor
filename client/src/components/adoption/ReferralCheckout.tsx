@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 import { useSiteLanguage } from "@/lib/siteLanguage";
-import { ALL_PRODUCTS, productCurrency, productUnitAmountCents } from "@shared/products";
+import { ALL_PRODUCTS, productCurrency, productUnitAmountCents, usPricedProduct } from "@shared/products";
 import { REFERRAL_BONUS_DAYS, REFERRAL_DISCOUNT_CENTS } from "@shared/referral";
 
 export type OfferStatus = "checking" | "available" | "sign_in" | "ineligible" | "unavailable" | "failed" | "pending" | "cookies";
@@ -37,13 +37,14 @@ export function offerDisclosure(fr: boolean) {
 
 /** Only individual pass checkout controls use this hook. Send a code, never a
  * client-calculated price. Stripe and the server recheck the offer at the tap. */
-export function useReferralCheckout(productKey?: string, french?: boolean) {
+export function useReferralCheckout(productKey?: string, french?: boolean, us = false) {
   const offer = useContext(ReferralContext);
   const { language } = useSiteLanguage();
   const fr = french ?? language === "fr";
-  const product = offer && productKey
+  const entry = offer && productKey
     ? ALL_PRODUCTS.find(item => item.key === productKey)
     : undefined;
+  const product = us ? usPricedProduct(entry) : entry;
   const current = product && productUnitAmountCents(product) > REFERRAL_DISCOUNT_CENTS ? offer : null;
   const status = current?.status;
   const available = status === "available";

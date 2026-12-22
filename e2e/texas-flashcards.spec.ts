@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { formatPriceCAD, getActiveIndividualProductByKey } from "../shared/products";
+import { getActiveIndividualProductByKey } from "../shared/products";
 
 const COURSE_KEY = "us-texas-class-d-water";
 const FLASHCARD_PATH = `/${COURSE_KEY}-flashcards`;
 const product = getActiveIndividualProductByKey(COURSE_KEY)!;
-const priceLabel = formatPriceCAD(product.priceCAD);
+const priceLabel = "US$129";
 const reviewed = JSON.parse(readFileSync(new URL(
   "../content/us-texas-class-d-water/texas-class-d-reviewed-package.json",
   import.meta.url,
@@ -106,9 +106,10 @@ test("signed-out Texas flashcards show the existing catalogue purchase gate, not
   expect(calls.filter(call => call.name === "quiz.getQuestions").map(call => call.input.bankKey)).toEqual([COURSE_KEY]);
   await checkout.click();
   await expect.poll(() => calls.filter(call => call.name === "stripe.createCheckoutSession").length).toBe(1);
-  expect(calls.find(call => call.name === "stripe.createCheckoutSession")!.input).toMatchObject({
-    productKey: COURSE_KEY, currency: "cad", utmSource: "purchase-gate",
-  });
+  const input = calls.find(call => call.name === "stripe.createCheckoutSession")!.input;
+  expect(input).toMatchObject({ productKey: COURSE_KEY, utmSource: "purchase-gate" });
+  expect(input).not.toHaveProperty("currency");
+  expect(input).not.toHaveProperty("unitAmount");
   expect(pageErrors).toEqual([]);
 });
 
