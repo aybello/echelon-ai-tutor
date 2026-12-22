@@ -58,6 +58,8 @@ export function getTrpcRateLimitPolicy(rawUrl: string): TrpcRateLimitPolicy {
   if (procedures.some(procedure => isProcedure(procedure, "contact") || isProcedure(procedure, "municipal"))) return "contact";
 
   if (procedures.some(procedure =>
+    procedure === "usTeam.requestCode" ||
+    procedure === "usTeam.verifyCode" ||
     procedure === "auth.login" ||
     procedure === "referral.verifyCode" ||
     procedure === "dashboardAuth.sendOtp" ||

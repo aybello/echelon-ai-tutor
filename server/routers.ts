@@ -62,6 +62,7 @@ import {
 import { AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT, AI_TUTOR_MAX_ASSISTANT_MESSAGE_CHARS, AI_TUTOR_MAX_HISTORY_MESSAGES, AI_TUTOR_MAX_USER_MESSAGE_CHARS, boundTutorHistory, buildTutorSystemPrompt, enforceAiTutorDailyQuota } from "./_core/aiTutorPolicy";
 import { executeTutorTurn, legacyTutorInvoker } from "./tutorTurn";
 import { resolveUSStudyContext } from "./usStudyContextServer";
+import { usTeamRouter } from "./routers/usTeamRouter";
 import { stripeRouter } from "./routers/stripeRouter";
 import { flashcardRouter } from "./routers/flashcardRouter";
 import { learnerQuestionColumns, parseLearnerQuestions, quebecPreviewRows, quizRouter } from "./routers/quizRouter";
@@ -232,6 +233,7 @@ export const appRouter = router({
 
   admin: adminRouter,
   stripe: stripeRouter,
+  usTeam: usTeamRouter,
   employerAdoption: employerAdoptionRouter,
   studyCrew: studyCrewRouter,
   referral: referralRouter,

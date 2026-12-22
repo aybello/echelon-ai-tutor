@@ -1,6 +1,8 @@
 import { and, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { organizationMembers, organizations, purchases, subscriptions, teamFlexLicences } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { US_TEAM_LIBRARY } from "../../shared/usTeamLibrary";
+import { usSeatKeys } from "./usTeamAccess";
 import { normalizeEmail } from "../_core/access";
 import { flexAccessActive, ownsFlexLicence } from "./flexEligibility";
 import { flexOwnership } from "./flexOwnership";
@@ -19,7 +21,10 @@ type AttributionReadDb = Pick<NonNullable<Awaited<ReturnType<typeof getDb>>>, "s
  * personal entitlement. The signed issuance receipt carries this decision. */
 export async function resolveAttemptAttribution(identity: Identity, key: string, now = new Date(), readDb?: AttributionReadDb): Promise<AttemptAttribution> {
   const course = resolveCourseKey(key);
-  if (!course?.teamAssignable || (!identity.userId && !identity.studentEmail)) return { ...PERSONAL_ATTRIBUTION };
+  // US-only courses are deliberately absent from the Canadian assignment and
+  // Flex catalogue. Only the explicit, released US library can attribute them.
+  if (!course || (!course.teamAssignable && !US_TEAM_LIBRARY["all-access"].includes(course.courseKey)) ||
+      (!identity.userId && !identity.studentEmail)) return { ...PERSONAL_ATTRIBUTION };
   const db = readDb ?? await getDb();
   if (!db) return { ...PERSONAL_ATTRIBUTION };
   const email = normalizeEmail(identity.studentEmail);
@@ -35,10 +40,19 @@ export async function resolveAttemptAttribution(identity: Identity, key: string,
     const annual = await db.select({ member: organizationMembers, organization: organizations }).from(organizationMembers)
       .innerJoin(organizations, eq(organizationMembers.orgId, organizations.id))
       .where(and(eq(organizationMembers.email, email), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned"), inArray(organizations.status, ["active", "past_due"]), gt(organizations.termEnd, now)));
-    for (const row of annual) if (assignedAnnualCourseKeys(row.member.courseKey, row.member.courseKeys).includes(course.courseKey)) candidates.push({ orgId: row.organization.id, organizationMemberId: row.member.id, flexLicenceId: null });
+    for (const { member, organization } of annual) {
+      const us = organization.province === "united-states" || organization.billingType === "stripe-us-12m";
+      if (!us && !course.teamAssignable) continue;
+      const keys = us
+        ? await usSeatKeys(db, organization, member, email, now)
+        : assignedAnnualCourseKeys(member.courseKey, member.courseKeys);
+      if (keys.includes(course.courseKey)) candidates.push({ orgId: organization.id, organizationMemberId: member.id, flexLicenceId: null });
+    }
   }
   const operator = { email, userId: identity.userId };
-  const flex = await db.select().from(teamFlexLicences).where(and(eq(teamFlexLicences.status, "active"), flexOwnership(operator)));
+  const flex = course.teamAssignable
+    ? await db.select().from(teamFlexLicences).where(and(eq(teamFlexLicences.status, "active"), flexOwnership(operator)))
+    : [];
   for (const licence of flex) {
     if (resolveCourseKey(licence.courseKey)?.courseKey !== course.courseKey || !licence.activatedAt ||
         !ownsFlexLicence(licence, operator) || !flexAccessActive(licence, now)) continue;

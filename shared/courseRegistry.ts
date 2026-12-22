@@ -3003,9 +3003,17 @@ export function courseKeyToLabel(courseKey: string, _province?: string): string 
  * Drop-in replacement for the legacy getTeamCourseOptions from products.ts.
  * Province values: "ontario" | "western" (or any string — unknown maps to ontario).
  */
+import { US_TEAM_LIBRARY } from "./usTeamLibrary";
+
 export function getTeamCourseOptions(
   province: string,
 ): { key: string; label: string }[] {
+  if (province === "united-states") {
+    return US_TEAM_LIBRARY["all-access"].flatMap(key => {
+      const course = getCourseByKey(key);
+      return course?.isActive ? [{ key, label: course.displayName }] : [];
+    });
+  }
   const family: ExamFamily = province === "western" || province === "nova-scotia" ? "western" : "ontario";
   return getTeamAssignableCourses(family).filter((e) =>
     province !== "nova-scotia" || e.classLevel < 4 ||

@@ -1,3 +1,4 @@
+import { isUsTeamOrganization } from "./usTeamContract";
 import type { TeamRegion } from "../../shared/teamPricing";
 import { and, eq } from "drizzle-orm";
 import { organizations, subscriptions, stripeEventLog } from "../../drizzle/schema";
@@ -62,6 +63,9 @@ export async function provisionOrgFromWebhook(
   input: ProvisionOrgInput,
   dependencies: ProvisionOrgDependencies = productionProvisionOrgDependencies,
 ): Promise<ProvisionOrgResult> {
+  // This legacy path can run before payment. US grants and renewals are
+  // written exclusively by processPaidUsTeamInvoice.
+  if (input.province === "united-states") return { state: "ignored", reason: "US Teams require a paid invoice" };
   const claim = await claimStripeEvent(db, {
     stripeEventId: input.stripeEventId,
     eventType: input.eventType,
@@ -111,6 +115,7 @@ export async function provisionOrgFromWebhook(
           .where(eq(organizations.stripeSubscriptionId, input.stripeSubscriptionId))
           .limit(1).for("update");
 
+        if (isUsTeamOrganization(existing[0])) throw new Error("Cannot replace a US Teams contract");
         let organization: typeof organizations.$inferSelect;
 
         if (existing.length === 0) {

@@ -51,6 +51,23 @@ const constructStudyPlan = new Function(
 beforeEach(() => vi.clearAllMocks());
 
 describe("enrollment communication matches implemented manager reporting", () => {
+  it("keeps US enrollment on the US site and names only the assigned courses", async () => {
+    const loginUrl = "https://echelonpass.com/login";
+    await sendTeamEnrollmentEmail({
+      email: "learner@example.test", orgName: "Fixture Utility", managerEmail: "manager@example.test",
+      courseName: "New York Water Treatment", loginUrl,
+    });
+    const message = lastMessage();
+    for (const body of [message.text, message.html]) {
+      expect(body).toContain("US operator exam preparation");
+      expect(body).toContain("New York Water Treatment");
+      expect(body).toContain(loginUrl);
+      expect(body).toContain("Authorized managers at Fixture Utility");
+      expect(body).not.toMatch(/Canada|All-Access|https:\/\/echeloninstitute\.ca/);
+    }
+    expect(message.html).toContain('<html lang="en-US">');
+  });
+
   it("discloses authorized manager session visibility in both formats without exposing answer content", async () => {
     await sendTeamEnrollmentEmail({
       email: "learner@example.test", orgName: "Fixture Utility",

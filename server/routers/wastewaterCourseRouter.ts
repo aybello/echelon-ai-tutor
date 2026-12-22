@@ -137,8 +137,8 @@ const scoped = authenticated.input(z.object({
     throw new TRPCError({ code: "FORBIDDEN", message: "Course identity changed." });
   const course = courses.get(input.key);
   if (!course) throw new TRPCError({ code: "NOT_FOUND", message: "Course unavailable." });
-  // Recheck the exact individual pass on every operation, including review
-  // and tutoring. A team seat, another stream or a signed ticket cannot grant it.
+  // Recheck an exact personal pass or a current named US seat on every
+  // operation. A signed ticket or another stream alone never grants access.
   if (!ctx.reviewer && !(await hasWastewaterPass(ctx.identity, course.productKey)))
     throw new TRPCError({ code: "FORBIDDEN", message: "An active Exam Pass for this stream is required." });
   if ([input.nyMock, input.treatmentMock, input.sdMock].filter(Boolean).length > 1)

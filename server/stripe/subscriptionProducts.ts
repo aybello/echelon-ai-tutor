@@ -49,7 +49,9 @@ export type SubscriptionTier = (typeof SUBSCRIPTION_TIER_VALUES)[number];
  * Course keys allowed per stream tier per province.
  * Used for entitlement enforcement in grantSeat and OrgDashboard course picker.
  */
+import { US_TEAM_LIBRARY } from "../../shared/usTeamLibrary";
 export const STREAM_COURSE_KEYS: Record<string, Record<TeamStreamTier, string[]>> = {
+  "united-states": US_TEAM_LIBRARY,
   ontario: {
     "stream-water":           ["oit", "class1-water", "class2-water", "class3-water", "class4-water"],
     "stream-wastewater":      ["oit-ww", "class1-ww", "class2-ww", "class3-ww", "class4-ww"],
@@ -106,7 +108,8 @@ export function allowedCourseKeysForOrg(tier: string, province: string): string[
   const streamKeys = STREAM_COURSE_KEYS[province];
   if (!streamKeys) return [];
   // New stream tiers
-  if (tier in streamKeys) return streamKeys[tier as TeamStreamTier];
+  if (Object.hasOwn(streamKeys, tier)) return streamKeys[tier as TeamStreamTier];
+  if (province === "united-states") return [];
   // Legacy class-level tiers: treat as all-access (backwards compatible)
   if (["class1","class2","class3","class4","all-access"].includes(tier)) {
     return streamKeys["all-access"];
@@ -147,6 +150,9 @@ export function validateOrgCourseKeys(
   if (courseKeys.length === 0) return [];
 
   const allowed = allowedCourseKeysForOrg(tier, province);
+  if (province === "united-states" && (!allowed.length || role !== "operator")) {
+    throw new Error("Only a named operator on a supported US plan can receive courses.");
+  }
   const allRegionalKeys = STREAM_COURSE_KEYS[province]
     ? Object.values(STREAM_COURSE_KEYS[province]).flat()
     : [];
@@ -156,7 +162,7 @@ export function validateOrgCourseKeys(
     // Rule 2: must be a valid key for this province
     if (!allRegionalKeys.includes(normalized)) {
       const regionName =
-        province === "western"
+        province === "united-states" ? "United States" : province === "western"
           ? "Western Canada (WPI)"
           : province === "nova-scotia"
             ? "Nova Scotia"

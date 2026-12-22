@@ -1,3 +1,4 @@
+import { isUsTeamOrganization, isUsTeamSubscription, stripeObjectId } from "./usTeamContract";
 import { createHash } from "node:crypto";
 import { individualCheckoutState } from "../../shared/funnelNavigation";
 import { validateOneTimeCheckout } from "./validateOneTimeCheckout";
@@ -335,6 +336,21 @@ export function registerStripeWebhook(app: Express) {
           return res.status(503).json({ error: "Could not retrieve live Stripe subscription" });
         }
 
+        // Active or incomplete US subscriptions never provision on their own.
+        if (isUsTeamSubscription(liveSubscription)) {
+          if (liveSubscription.status !== "active" || liveSubscription.pause_collection) {
+            try {
+              const db = await getDb();
+              if (!db) throw new Error("Database unavailable");
+              const { syncUsTeamStatus } = await import("./usTeamFulfilment");
+              await syncUsTeamStatus(db, eventSubscription.id, liveSubscription.metadata?.us_team_order);
+            } catch {
+              return res.status(503).json({ error: "US Teams status processing failed" });
+            }
+          }
+          return res.json({ received: true });
+        }
+
         // ── Org (team) subscription branch ────────────────────────────────
         if (liveSubscription.metadata?.type === "org") {
           const managerEmail = normalizeEmail(liveSubscription.metadata?.manager_email ?? "");
@@ -422,6 +438,12 @@ export function registerStripeWebhook(app: Express) {
           const db = await getDb();
           if (!db) throw new Error("Database unavailable");
 
+          if (isUsTeamSubscription(sub)) {
+            const { syncUsTeamStatus } = await import("./usTeamFulfilment");
+            await syncUsTeamStatus(db, sub.id, sub.metadata?.us_team_order);
+            return res.json({ received: true });
+          }
+
           // Org cancellation: expire all org-managed seats
           if (sub.metadata?.type === "org") {
             const orgRow = await db
@@ -500,10 +522,16 @@ export function registerStripeWebhook(app: Express) {
             const isOrgSubscription = liveSub.metadata?.type === "org";
 
             const orgRow = await db
-              .select({ id: organizations.id, name: organizations.name, managerEmail: organizations.managerEmail, tier: organizations.tier, seatsTotal: organizations.seatsTotal, status: organizations.status })
+              .select({ id: organizations.id, name: organizations.name, managerEmail: organizations.managerEmail, tier: organizations.tier, province: organizations.province, billingType: organizations.billingType, seatsTotal: organizations.seatsTotal, status: organizations.status })
               .from(organizations)
               .where(eq(organizations.stripeSubscriptionId, stripeSubscriptionId))
               .limit(1);
+
+            if (isUsTeamSubscription(liveSub) || isUsTeamOrganization(orgRow[0])) {
+              const { processPaidUsTeamInvoice } = await import("./usTeamFulfilment");
+              await processPaidUsTeamInvoice(db, event.id, invoice.id, stripeSubscriptionId, liveSub.metadata?.us_team_order);
+              return res.json({ received: true });
+            }
 
             const invoiceRoute = classifyInvoiceSubscription({
               isOrganizationSubscription: isOrgSubscription,
@@ -527,6 +555,7 @@ export function registerStripeWebhook(app: Express) {
                 termMonths,
                 stripeSubscriptionId,
                 amountPaid: invoice.amount_paid ?? 0,
+                currency: invoice.currency,
                 billingReason: invoice.billing_reason ?? null,
                 hostedInvoiceUrl: invoice.hosted_invoice_url ?? null,
                 invoicePdfUrl: invoice.invoice_pdf ?? null,
@@ -627,10 +656,17 @@ export function registerStripeWebhook(app: Express) {
 
             // ── Org (team) payment failure branch ─────────────────────────
             const orgRows = await db
-              .select({ id: organizations.id, name: organizations.name, managerEmail: organizations.managerEmail })
+              .select({ id: organizations.id, name: organizations.name, managerEmail: organizations.managerEmail, province: organizations.province, billingType: organizations.billingType })
               .from(organizations)
               .where(eq(organizations.stripeSubscriptionId, stripeSubscriptionId))
               .limit(1);
+
+            const orderId = invoice.parent?.subscription_details?.metadata?.us_team_order;
+            if (isUsTeamOrganization(orgRows[0]) || orderId) {
+              const { syncUsTeamStatus } = await import("./usTeamFulfilment");
+              await syncUsTeamStatus(db, stripeSubscriptionId, orderId, invoice.id);
+              return res.json({ received: true });
+            }
 
             if (orgRows.length > 0) {
               const organization = orgRows[0];
@@ -714,6 +750,8 @@ export function registerStripeWebhook(app: Express) {
 
             const db = await getDb();
             if (!db) return res.status(503).json({ error: "Database unavailable" });
+            const { holdUsTeamPayment } = await import("./usTeamFulfilment");
+            if (await holdUsTeamPayment(db, pi, charge.id)) return res.json({ received: true, reviewRequired: true });
             const result = await processRefund(db, {
               stripeEventId: event.id,
               stripePaymentIntentId: pi,
@@ -769,6 +807,10 @@ export function registerStripeWebhook(app: Express) {
             }
             const db = await getDb();
             if (!db) return res.status(503).json({ error: "Database unavailable" });
+            const { holdUsTeamPayment } = await import("./usTeamFulfilment");
+            if (await holdUsTeamPayment(db, pi, stripeObjectId(dispute.charge))) {
+              return res.json({ received: true, reviewRequired: true });
+            }
             await processIndividualDispute(db, pi);
             await notifyOwner({ title: "⚠️ Dispute opened", content: `Chargeback for PI ${pi}. Review in Stripe.` });
           } catch (err: any) {

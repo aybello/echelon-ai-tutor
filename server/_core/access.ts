@@ -11,6 +11,7 @@ import {
 import { ENV } from "./env";
 import { flexAccessActive, flexOnboardingOpen, ownsFlexLicence, type FlexWindow } from "../teams/flexEligibility";
 import { flexAccessColumns, flexOwnership } from "../teams/flexOwnership";
+import { usSeatKeys } from "../teams/usTeamAccess";
 import { resolveTeamAccess } from "../teams/resolveTeamAccess";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { selectCurrentManagerOrganization } from "../teams/managerOrganization";
@@ -102,6 +103,7 @@ export type ResolvedEntitlements = {
   hasAnyAccess: boolean;
   unlockedExamTypes: string[];
   purchasedProductKeys: string[];
+  usTeamProductKeys?: string[];
   activeSubscriptionRows: Array<{
     tier: string;
     province: string;
@@ -262,6 +264,7 @@ export async function resolveEntitlementsByEmail(
   // 3. Org seat entitlements — operator is a member of an active org
   // -------------------------------------------------------------------------
   let orgSeatExamTypes: string[] = [];
+  const usTeamProductKeys = new Set<string>();
   // A Nova Scotia organization keeps region "nova-scotia", but its seat rows are
   // written into the subscriptions table as "western" because the subscriptions
   // enum has no nova-scotia value. The western Class IV tier unlocks four exam
@@ -275,6 +278,14 @@ export async function resolveEntitlementsByEmail(
         courseKey: organizationMembers.courseKey,
         courseKeys: organizationMembers.courseKeys,
         memberRole: organizationMembers.role,
+        memberEmail: organizationMembers.email,
+        memberStatus: organizationMembers.status,
+        revokedAt: organizationMembers.revokedAt,
+        termStart: organizations.termStart,
+        billingType: organizations.billingType,
+        stripeCustomerId: organizations.stripeCustomerId,
+        stripeSubscriptionId: organizations.stripeSubscriptionId,
+        seatsTotal: organizations.seatsTotal,
         orgProvince: organizations.province,
         orgTier: organizations.tier,
         orgTermEnd: organizations.termEnd,
@@ -293,6 +304,16 @@ export async function resolveEntitlementsByEmail(
       // Even malformed manager-only rows must never provide learner entitlements.
       if (seat.memberRole === DELEGATED_MANAGER_ROLE) continue;
       if (!ORG_ACCESS_STATUSES.has(seat.orgStatus ?? "active")) continue;
+      if (seat.orgProvince === "united-states" || seat.billingType === "stripe-us-12m") {
+        const keys = await usSeatKeys(db, {
+          ...seat, province: seat.orgProvince, tier: seat.orgTier, termEnd: seat.orgTermEnd, status: seat.orgStatus,
+        }, {
+          ...seat, email: seat.memberEmail, role: seat.memberRole, status: seat.memberStatus,
+        }, normalised, now);
+        for (const key of keys) usTeamProductKeys.add(key);
+        orgSeatExamTypes.push(...keys);
+        continue;
+      }
       if (seat.orgProvince === "nova-scotia") belongsToNovaScotiaOrg = true;
       // Multi-course seat: courseKeys JSON array takes precedence
       if (seat.courseKeys) {
@@ -409,6 +430,7 @@ export async function resolveEntitlementsByEmail(
     hasAnyAccess: entitledExamTypes.length > 0 || isManager || hasFlexIdentity,
     unlockedExamTypes: entitledExamTypes,
     purchasedProductKeys: activePurchaseKeys,
+    ...(usTeamProductKeys.size ? { usTeamProductKeys: [...usTeamProductKeys] } : {}),
     activeSubscriptionRows,
     isManager,
     sources,

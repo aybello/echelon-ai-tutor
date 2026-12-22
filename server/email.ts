@@ -1,5 +1,5 @@
 import type { USStateCode } from "../shared/usStateNames";
-import { courseEmailOrigin } from "../shared/sitePolicy";
+import { courseEmailOrigin, SITE_ORIGINS } from "../shared/sitePolicy";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter, type SendMailOptions } from "nodemailer";
@@ -785,7 +785,8 @@ export async function sendTeamEnrollmentEmail(
   payload: TeamEnrollmentEmailPayload
 ): Promise<void> {
   const { email, orgName, managerEmail, loginUrl, courseName, unsubscribeUrl } = payload;
-  const courseLabel = courseName ?? "All-Access (all certification levels)";
+  const us = loginUrl === SITE_ORIGINS.US + "/login";
+  const courseLabel = courseName ?? (us ? "Your assigned courses" : "All-Access (all certification levels)");
   const privacyNote = `Authorized managers at ${orgName} can review your assigned-course activity, platform-recorded study time, and session dates, activities, topics, and durations. Managers do not receive the text of private AI Tutor conversations or individual answer content.`;
 
   let transporter: Transporter;
@@ -804,8 +805,6 @@ export async function sendTeamEnrollmentEmail(
     throw new Error("Email service not configured");
   }
 
-  const siteUrl = "https://echeloninstitute.ca";
-
   const mail = {
     from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
     to: email,
@@ -813,11 +812,14 @@ export async function sendTeamEnrollmentEmail(
     text: [
       `Hi there,`,
       ``,
-      `${orgName} has enrolled you in Echelon Institute — Canada's AI-powered exam prep platform for water and wastewater operators.`,
+      us ? `${orgName} has enrolled you in Echelon Institute for US operator exam preparation.`
+        : `${orgName} has enrolled you in Echelon Institute — Canada's AI-powered exam prep platform for water and wastewater operators.`,
       ``,
-      `Your subscription is active and ready to use. You have been enrolled in: ${courseLabel}.`,
+      us ? `Your team plan gives you access to ${courseLabel}.`
+        : `Your subscription is active and ready to use. You have been enrolled in: ${courseLabel}.`,
       ``,
-      `You have full access to practice questions, mock exams, flashcards, study guides, and the AI Tutor for your assigned course.`,
+      us ? `Open your dashboard to see the study tools available for your assigned courses.`
+        : `You have full access to practice questions, mock exams, flashcards, study guides, and the AI Tutor for your assigned course.`,
       ``,
       `To get started, sign in here:`,
       `  ${loginUrl}`,
@@ -832,18 +834,19 @@ export async function sendTeamEnrollmentEmail(
       `— The Echelon Institute Team`,
     ].join("\n"),
     html: renderEchelonEmail({
+      lang: us ? "en-US" : "en-CA",
       headingHtml: `You've been enrolled!`,
       beforeHeadingHtml: `
 <div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🎓</div>
 `,
       bodyHtml: `
-<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${orgName} has given you full access to Echelon Institute.</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${escapeHtml(orgName)} ${us ? "has enrolled you in Echelon Institute for US operator exam preparation." : "has given you full access to Echelon Institute."}</p>
 
 <!-- Enrollment summary -->
 <div style="padding:18px 22px;margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
 <p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Enrollment Confirmed</p>
-<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${courseLabel}</p>
-<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Enrolled by: ${orgName}</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${escapeHtml(courseLabel)}</p>
+<p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Enrolled by: ${escapeHtml(orgName)}</p>
 <p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Your access covers the course(s) listed above for the duration of your team plan.</p>
 </div>
 <!-- CTA -->
@@ -853,7 +856,7 @@ export async function sendTeamEnrollmentEmail(
               </a>
 <p style="margin:12px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Use <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${email}</strong> to sign in — no password needed, just a one-time code.</p>
 </div>
-<!-- What's included -->
+${us ? "" : `<!-- What's included -->
 <p style="margin:0 0 12px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">What's included in your subscription:</p>
 <table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">
 <tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
@@ -875,10 +878,11 @@ export async function sendTeamEnrollmentEmail(
 </td>
 </tr>
 </table>
+`}
 <!-- Privacy note -->
 <div style="padding:14px 18px;margin-bottom:28px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
 <p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-<strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Your privacy:</strong> ${privacyNote}
+<strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Your privacy:</strong> ${escapeHtml(privacyNote)}
               </p>
 </div>
 <!-- Footer -->
@@ -886,7 +890,7 @@ export async function sendTeamEnrollmentEmail(
       footerHtml: `
 <p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Questions? Reply to this email or reach us at</p>
 <p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="mailto:abello@echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">abello@echeloninstitute.ca</a></p>
-<p style="margin:12px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators</p>
+<p style="margin:12px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · ${us ? "US water and wastewater operator exam preparation" : "Canada's AI-powered exam prep for water &amp; wastewater operators"}</p>
               ${unsubscribeUrl ? `<p style="margin:10px 0 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="${unsubscribeUrl}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Unsubscribe from reminder emails</a></p>` : ""}
 
 `,
@@ -1200,6 +1204,7 @@ export async function sendManagerOnboardingEmail(payload: ManagerOnboardingEmail
       `-- The Echelon Institute Team`,
     ].join("\n"),
     html: renderEchelonEmail({
+      lang: dashboardUrl.startsWith("https://echelonpass.com/") ? "en-US" : "en-CA",
       headingHtml: `Your team plan is ready`,
       beforeHeadingHtml: ``,
       bodyHtml: `<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${orgName}</p><div style="padding:18px 22px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;"><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">Plan Summary</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${orgName}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${tierLabel} · ${seats} operator licence${seats === 1 ? "" : "s"}</p><p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Your manager account does not consume an operator licence.</p></div><ol style="margin:0 0 24px;padding-left:20px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Use <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${managerEmail}</strong> to sign in.</li><li style="margin-bottom:8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon will send you a six-digit verification code. No password needed.</li><li style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">From the Team Dashboard, invite operators and assign courses.</li></ol><div style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><a href="${dashboardUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Open Team Dashboard</a></div>`,
@@ -1273,7 +1278,8 @@ export interface OrgPaymentConfirmationEmailPayload {
   export async function sendOrgPaymentConfirmationEmail(payload: OrgPaymentConfirmationEmailPayload): Promise<void> {
   const { managerEmail, orgName, seats, tierLabel, amountFormatted, periodEnd, hostedInvoiceUrl, invoicePdfUrl, billingReason } = payload;
   const transporter = await getTransporter();
-  const periodEndStr = periodEnd.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
+  const locale = amountFormatted.startsWith("US$") ? "en-US" : "en-CA";
+  const periodEndStr = periodEnd.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
   const copy = buildOrgPaymentEmailCopy(billingReason, orgName);
   await transporter.sendMail({
     from: `"Echelon Institute" <${ENV.smtpUser ?? "noreply@echeloninstitute.ca"}>`,
@@ -1297,6 +1303,7 @@ export interface OrgPaymentConfirmationEmailPayload {
       `-- The Echelon Institute Team`,
     ].filter((line): line is string => line !== null).join("\n"),
     html: renderEchelonEmail({
+      lang: locale,
       headingHtml: `Payment confirmed`,
       beforeHeadingHtml: ``,
       bodyHtml: `<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${copy.headline} — ${orgName}</p><div style="padding:18px 22px;margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;"><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${copy.summaryLabel}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${orgName}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${tierLabel} · ${seats} operator licence${seats === 1 ? "" : "s"}</p><p style="margin:0 0 4px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Amount: <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${amountFormatted}</strong></p><p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${copy.periodLabel}: ${periodEndStr}</p></div><p style="margin:0 0 18px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Stripe is sending the payment receipt to <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${managerEmail}</strong>. Your paid invoice is available below.</p>${hostedInvoiceUrl || invoicePdfUrl ? `<div style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${hostedInvoiceUrl ? `<a href="${hostedInvoiceUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">View Paid Invoice</a>` : ""}${invoicePdfUrl ? `<a href="${invoicePdfUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Download Invoice PDF</a>` : ""}</div>` : `<p style="margin-bottom:24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">The invoice link will also be available in your Stripe billing email.</p>`}`,

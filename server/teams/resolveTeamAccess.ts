@@ -6,6 +6,7 @@
 import { eq, and } from "drizzle-orm";
 import { flexAccessActive, ownsFlexLicence, validFlexEmail, validFlexUserId } from "./flexEligibility";
 import { flexAccessColumns, flexOwnership } from "./flexOwnership";
+import { usSeatKeys } from "./usTeamAccess";
 import { getDb } from "../db";
 import { teamFlexLicences, organizationMembers, organizations } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
@@ -96,6 +97,8 @@ export async function resolveTeamAccess(
       courseKeys: organizationMembers.courseKeys,
       status: organizationMembers.status,
       role: organizationMembers.role,
+      email: organizationMembers.email,
+      revokedAt: organizationMembers.revokedAt,
     })
     .from(organizationMembers)
     .where(and(
@@ -109,7 +112,12 @@ export async function resolveTeamAccess(
     // resolution as training records, including multi-course and legacy seats.
     if (member.status === "assigned" && assignedAnnualCourseKeys(member.courseKey, member.courseKeys).includes(requestedCourseKey)) {
       const [org] = await db
-        .select({ name: organizations.name, termEnd: organizations.termEnd, status: organizations.status })
+        .select({
+          name: organizations.name, termStart: organizations.termStart, termEnd: organizations.termEnd,
+          status: organizations.status, province: organizations.province, tier: organizations.tier,
+          billingType: organizations.billingType, stripeCustomerId: organizations.stripeCustomerId,
+          stripeSubscriptionId: organizations.stripeSubscriptionId, seatsTotal: organizations.seatsTotal,
+        })
         .from(organizations)
         .where(and(
           eq(organizations.id, member.orgId),
@@ -117,6 +125,10 @@ export async function resolveTeamAccess(
         .limit(1);
 
       if (org && ["active", "past_due"].includes(org.status) && org.termEnd && org.termEnd > now) {
+        if (org.province === "united-states" || org.billingType === "stripe-us-12m") {
+          const keys = await usSeatKeys(db, org, member, emailNormalized, now);
+          if (!keys.includes(requestedCourseKey)) continue;
+        }
         grants.push({
           source: "annual",
           orgId: member.orgId,

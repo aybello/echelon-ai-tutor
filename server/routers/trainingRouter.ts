@@ -6,6 +6,7 @@ import { learningActivitySessions, organizationMembers, organizations, teamFlexL
 import { courseKeyToLabel, getCourseByKey, resolveCourseKey } from "../../shared/courseRegistry";
 import { normalizeEmail } from "../_core/access";
 import { assertAccess, identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
+import { resolveAttemptAttribution } from "../teams/attemptAttribution";
 import { flexAccessActive, ownsFlexLicence } from "../teams/flexEligibility";
 import { flexAccessColumns, flexOwnership } from "../teams/flexOwnership";
 import { getDb } from "../db";
@@ -49,9 +50,19 @@ async function resolveTrainingOwnership(email: string, userId: number | null, co
   const db = await getDb();
   if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
   const now = new Date();
-  const annualRows = await db.select({ memberId: organizationMembers.id, orgId: organizationMembers.orgId, courseKey: organizationMembers.courseKey, courseKeys: organizationMembers.courseKeys })
+  const annualRows = await db.select({
+    memberId: organizationMembers.id, orgId: organizationMembers.orgId,
+    courseKey: organizationMembers.courseKey, courseKeys: organizationMembers.courseKeys,
+    province: organizations.province, billingType: organizations.billingType,
+  })
     .from(organizationMembers).innerJoin(organizations, eq(organizations.id, organizationMembers.orgId))
     .where(and(eq(organizationMembers.email, email), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned"), or(eq(organizations.status, "active"), eq(organizations.status, "past_due")), gt(organizations.termEnd, now))).limit(10);
+  // A separate purchase can authorize study while the team is on hold.
+  // Attribute US training only to a single, currently eligible employer.
+  if (annualRows.some(row => row.province === "united-states" || row.billingType === "stripe-us-12m")) {
+    const owner = await resolveAttemptAttribution({ userId, studentEmail: email }, courseKey, now, db);
+    return { orgId: owner.orgId, organizationMemberId: owner.organizationMemberId, teamFlexLicenceId: owner.flexLicenceId };
+  }
   for (const row of annualRows) {
     if (assignedAnnualCourseKeys(row.courseKey, row.courseKeys).includes(courseKey)) return { orgId: row.orgId, organizationMemberId: row.memberId, teamFlexLicenceId: null };
   }
