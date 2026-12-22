@@ -1439,7 +1439,7 @@ export function registerPageSsrRoutes(
 
         try {
           const template = getIndexHtml(isDev);
-          res.vary("X-Forwarded-Host");
+          res.vary("X-Original-Host").vary("X-Forwarded-Host");
           let renderMeta = { ...regionalPageMeta(meta, publicDocumentHost(req), req.originalUrl.split("?")[1]), requestPath: req.originalUrl };
           let blogUnavailable = false;
           if (pagePath === "/blog") {

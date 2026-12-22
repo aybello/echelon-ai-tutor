@@ -251,7 +251,7 @@ export function registerBlogSsrRoutes(app: Express, isDev: boolean) {
       }
 
       const template = getIndexHtml(isDev);
-      res.vary("X-Forwarded-Host").set("Cache-Control", "no-store");
+      res.vary("X-Original-Host").vary("X-Forwarded-Host").set("Cache-Control", "no-store");
       const html = injectBlogPostMeta(template, post, publicDocumentHost(req), req.originalUrl.split("?")[1]);
       res.status(200).set({ "Content-Type": "text/html" }).end(html);
     } catch (err) {

@@ -25,8 +25,8 @@ async function setup() {
   const server = app.listen(0, "127.0.0.1"); servers.push(server);
   await new Promise<void>(resolve => server.once("listening", resolve));
   const port = (server.address() as { port: number }).port;
-  return (host: string, path: string, forwardedHost?: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
-    const req = request({ host: "127.0.0.1", port, path, headers: { host, ...(forwardedHost ? { "x-forwarded-host": forwardedHost } : {}) } }, res => {
+  return (host: string, path: string, forwardedHost?: string, originalHost?: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
+    const req = request({ host: "127.0.0.1", port, path, headers: { host, ...(forwardedHost ? { "x-forwarded-host": forwardedHost } : {}), ...(originalHost !== undefined ? { "x-original-host": originalHost } : {}) } }, res => {
       let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html }));
     }); req.on("error", reject); req.end();
   });
@@ -74,6 +74,30 @@ describe("regional initial HTML", () => {
       expect((await get("internal-service:3000", "/", bad)).html).toContain('rel="canonical" href="https://echeloninstitute.ca/"');
     }
     expect((await get("echeloninstitute.ca", "/robots.txt", "echelonpass.com")).html).toContain("Sitemap: https://echeloninstitute.ca/");
+  });
+
+  it("uses the published gateway's original host when downstream proxies rewrite both other hosts", async () => {
+    const get = await setup();
+    const reports = await verifyRegionalSeo(async url => {
+      const { hostname, pathname } = new URL(url);
+      const response = await get("internal-service:3000", pathname, "downstream-service:3000", hostname);
+      expect(response.status).toBe(200);
+      return response.html;
+    });
+    expect(reports.map(report => report.sharedOffers)).toEqual([14, 14]);
+    const { html } = await get("echeloninstitute.ca", "/", "echeloninstitute.ca", "WWW.ECHELONPASS.COM:443");
+    expect(html).toContain('rel="canonical" href="https://echelonpass.com/"');
+  });
+
+  it("rejects an invalid original authority without falling back to another header", () => {
+    const resolve = (original: string | string[], trustProxy = 1) => publicDocumentHost({
+      headers: { host: "echelonpass.com", "x-forwarded-host": "echelonpass.com", "x-original-host": original },
+      app: { get: () => trustProxy },
+    } as unknown as Parameters<typeof publicDocumentHost>[0]);
+    for (const invalid of ["", "echelonpass.com.evil.test", "echelonpass.com:8080", "echelonpass.com, unknown", "https://echelonpass.com", " echelonpass.com ", ["echelonpass.com", "echeloninstitute.ca"]]) {
+      expect(resolve(invalid), String(invalid)).toBeUndefined();
+    }
+    expect(resolve("echeloninstitute.ca", 0)).toBe("echelonpass.com");
   });
 
   it("keeps explicit study markets aligned on older cross-site links", async () => {
