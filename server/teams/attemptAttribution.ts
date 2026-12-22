@@ -2,6 +2,8 @@ import { and, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { organizationMembers, organizations, purchases, subscriptions, teamFlexLicences } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { normalizeEmail } from "../_core/access";
+import { flexAccessActive, ownsFlexLicence } from "./flexEligibility";
+import { flexOwnership } from "./flexOwnership";
 import { getDb } from "../db";
 import { getAllUnlockedExamTypes } from "../stripe/products";
 import { getAllSubscriptionExamTypes } from "../stripe/subscriptionProducts";
@@ -35,9 +37,11 @@ export async function resolveAttemptAttribution(identity: Identity, key: string,
       .where(and(eq(organizationMembers.email, email), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned"), inArray(organizations.status, ["active", "past_due"]), gt(organizations.termEnd, now)));
     for (const row of annual) if (assignedAnnualCourseKeys(row.member.courseKey, row.member.courseKeys).includes(course.courseKey)) candidates.push({ orgId: row.organization.id, organizationMemberId: row.member.id, flexLicenceId: null });
   }
-  const flex = await db.select().from(teamFlexLicences).where(and(eq(teamFlexLicences.status, "active"), or(identity.userId ? eq(teamFlexLicences.operatorUserId, identity.userId) : undefined, email ? eq(teamFlexLicences.invitedEmail, email) : undefined)));
+  const operator = { email, userId: identity.userId };
+  const flex = await db.select().from(teamFlexLicences).where(and(eq(teamFlexLicences.status, "active"), flexOwnership(operator)));
   for (const licence of flex) {
-    if (resolveCourseKey(licence.courseKey)?.courseKey !== course.courseKey || !licence.activatedAt || !licence.startsAt || licence.startsAt > now || !licence.accessEndsAt || licence.accessEndsAt <= now) continue;
+    if (resolveCourseKey(licence.courseKey)?.courseKey !== course.courseKey || !licence.activatedAt ||
+        !ownsFlexLicence(licence, operator) || !flexAccessActive(licence, now)) continue;
     candidates.push({ orgId: licence.organizationId, organizationMemberId: null, flexLicenceId: licence.id });
   }
   return candidates.length === 1 ? candidates[0] : { ...PERSONAL_ATTRIBUTION };

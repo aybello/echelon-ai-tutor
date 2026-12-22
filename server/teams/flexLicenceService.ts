@@ -2,7 +2,9 @@
  * Teams Flex Licence Inventory Service
  * Handles: invite, cancel invitation, claim (operator signs in), assign, activate
  */
-import { eq, and, or, isNull } from "drizzle-orm";
+import { eq, and, gt, isNull } from "drizzle-orm";
+import { flexAccessActive, flexOnboardingOpen, ownsFlexLicence } from "./flexEligibility";
+import { flexOwnership } from "./flexOwnership";
 import { getDb } from "../db";
 import { organizations, teamFlexLicences } from "../../drizzle/schema";
 import { TRPCError } from "@trpc/server";
@@ -250,12 +252,12 @@ export async function claimFlexLicence(
     throw new TRPCError({ code: "NOT_FOUND", message: "Invalid or expired invitation" });
   }
 
-  if (licence.invitedEmail !== normalizedEmail) {
+  if (licence.operatorUserId !== null || !ownsFlexLicence(licence, { email: normalizedEmail, userId: null })) {
     throw new TRPCError({ code: "FORBIDDEN", message: "Sign in with the email address that received this invitation." });
   }
 
-  // Check activation deadline hasn't passed
-  if (new Date() > licence.activationDeadline) {
+  const claimedAt = new Date();
+  if (!flexOnboardingOpen(licence, claimedAt)) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "This licence has expired. Contact your manager." });
   }
 
@@ -264,12 +266,16 @@ export async function claimFlexLicence(
       status: "assigned",
       operatorUserId,
       invitationToken: null, // consumed
-      assignedAt: new Date(),
+      assignedAt: claimedAt,
     })
     .where(and(
       eq(teamFlexLicences.id, licence.id),
       eq(teamFlexLicences.status, "invited"),
       eq(teamFlexLicences.invitationToken, invitationTokenHash),
+      flexOwnership({ email: normalizedEmail, userId: null }),
+      isNull(teamFlexLicences.suspendedAt),
+      isNull(teamFlexLicences.revokedAt),
+      gt(teamFlexLicences.activationDeadline, claimedAt),
     ));
 
   if (affectedRows(claimResult) !== 1) {
@@ -441,12 +447,8 @@ export async function activateFlexLicence(
   if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
 
   const normalizedEmail = operatorEmail.toLowerCase().trim();
-  const identityMatch = operatorUserId
-    ? or(
-        eq(teamFlexLicences.operatorUserId, operatorUserId),
-        eq(teamFlexLicences.invitedEmail, normalizedEmail),
-      )
-    : eq(teamFlexLicences.invitedEmail, normalizedEmail);
+  const operator = { userId: operatorUserId, email: normalizedEmail };
+  const identityMatch = flexOwnership(operator);
 
   const [licence] = await db
     .select()
@@ -457,12 +459,12 @@ export async function activateFlexLicence(
     ))
     .limit(1);
 
-  if (!licence) {
+  if (!licence || !ownsFlexLicence(licence, operator)) {
     throw new TRPCError({ code: "NOT_FOUND", message: "Course Pass not found or not assigned to you" });
   }
 
   // First-write-wins: if already activated, return existing dates
-  if (licence.status === "active" && licence.activatedAt && licence.startsAt && licence.accessEndsAt && licence.reportingEndsAt) {
+  if (flexAccessActive(licence, new Date()) && licence.activatedAt && licence.startsAt && licence.accessEndsAt && licence.reportingEndsAt) {
     return {
       licenceId: licence.id,
       courseKey: licence.courseKey,
@@ -476,8 +478,8 @@ export async function activateFlexLicence(
     throw new TRPCError({ code: "BAD_REQUEST", message: `This Course Pass cannot be activated while it is ${licence.status}.` });
   }
 
-  if (new Date() > licence.activationDeadline) {
-    throw new TRPCError({ code: "BAD_REQUEST", message: "This Course Pass passed its activation deadline. Contact your manager." });
+  if (!flexOnboardingOpen(licence, new Date())) {
+    throw new TRPCError({ code: "BAD_REQUEST", message: "This Course Pass is unavailable for activation. Contact your manager." });
   }
 
   // TIMESTAMP(0) rounds fractional seconds. Floor before writing so an
@@ -501,6 +503,10 @@ export async function activateFlexLicence(
     .where(and(
       eq(teamFlexLicences.id, licenceId),
       eq(teamFlexLicences.status, "assigned"), // CAS guard: first-write-wins
+      identityMatch,
+      isNull(teamFlexLicences.suspendedAt),
+      isNull(teamFlexLicences.revokedAt),
+      gt(teamFlexLicences.activationDeadline, now),
     ));
 
   const [activated] = await db
@@ -508,7 +514,8 @@ export async function activateFlexLicence(
     .from(teamFlexLicences)
     .where(and(eq(teamFlexLicences.id, licenceId), identityMatch))
     .limit(1);
-  if (!activated?.startsAt || !activated.accessEndsAt || !activated.reportingEndsAt) {
+  if (!activated?.startsAt || !activated.accessEndsAt || !activated.reportingEndsAt ||
+      !ownsFlexLicence(activated, operator) || !flexAccessActive(activated, new Date())) {
     throw new TRPCError({ code: "CONFLICT", message: "Course activation did not complete. Please try again." });
   }
 
@@ -568,15 +575,11 @@ export async function listOperatorFlexLicences(operatorEmail: string, operatorUs
   const db = await getDb();
   if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
   const normalizedEmail = operatorEmail.toLowerCase().trim();
-  const identityMatch = operatorUserId
-    ? or(
-        eq(teamFlexLicences.operatorUserId, operatorUserId),
-        eq(teamFlexLicences.invitedEmail, normalizedEmail),
-      )
-    : eq(teamFlexLicences.invitedEmail, normalizedEmail);
+  const operator = { userId: operatorUserId, email: normalizedEmail };
+  const identityMatch = flexOwnership(operator);
 
   const rows = await db.select().from(teamFlexLicences).where(identityMatch);
-  return rows.map((licence) => {
+  return rows.filter(licence => ownsFlexLicence(licence, operator)).map((licence) => {
     const course = resolveCourseKey(licence.courseKey);
     return {
       ...licence,

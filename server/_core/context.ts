@@ -48,7 +48,7 @@ export async function createContext(
   // access. Manager-only access also does not authorize learner state.
   const assessmentOnlyHasLearnerAccess = assessmentOnlySession
     ? !!verifiedEmail && normalizeEmail(verifiedEmail) === assessmentOnlySession.candidateEmail
-      && (await resolveEntitlementsByEmail(verifiedEmail)).unlockedExamTypes.length > 0
+      && (await resolveEntitlementsByEmail(verifiedEmail, user?.id)).unlockedExamTypes.length > 0
     : undefined;
 
   return {

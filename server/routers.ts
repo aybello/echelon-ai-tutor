@@ -50,9 +50,9 @@ import { featureRequestsRouter } from "./routers/featureRequestsRouter";
 import { productPulseRouter } from "./routers/productPulseRouter";
 import { recruitmentRouter } from "./routers/recruitmentRouter";
 import { hiringRouter } from "./routers/hiringRouter";
-import { resolveEntitlementsByEmail } from "./_core/access";
 import {
   getAccessibleCoursesForIdentity,
+  getEntitlementsForIdentity,
   identityEmail,
   resolveVerifiedIdentity,
   resolveAccessForRequest,
@@ -197,7 +197,7 @@ export const appRouter = router({
         };
       }
 
-      const entitlements = await resolveEntitlementsByEmail(email);
+      const entitlements = await getEntitlementsForIdentity(identity);
       const accessibleCourses = await getAccessibleCoursesForIdentity(identity);
 
       return {

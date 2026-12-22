@@ -9,6 +9,8 @@ import {
   type SubscriptionProvince,
 } from "../stripe/subscriptionProducts";
 import { ENV } from "./env";
+import { flexAccessActive, flexOnboardingOpen, ownsFlexLicence, type FlexWindow } from "../teams/flexEligibility";
+import { flexAccessColumns, flexOwnership } from "../teams/flexOwnership";
 import { resolveTeamAccess } from "../teams/resolveTeamAccess";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { selectCurrentManagerOrganization } from "../teams/managerOrganization";
@@ -119,34 +121,17 @@ const PURCHASE_ACCESS_STATUSES = new Set(["active"]);
 const SUBSCRIPTION_ACCESS_STATUSES = new Set(["active", "past_due"]);
 const ORG_ACCESS_STATUSES = new Set(["active", "past_due"]);
 
+// Pass only rows owned by the verified operator. An invitation may receive
+// a login code without granting any course content.
 export function resolveFlexEmailState(
-  rows: Array<{
-    courseKey: string;
-    status: string;
-    activationDeadline: Date;
-    startsAt: Date | null;
-    accessEndsAt: Date | null;
-  }>,
+  rows: Array<FlexWindow & { courseKey: string; activationDeadline: Date }>,
   now: Date,
 ): { identityEligible: boolean; activeCourseKeys: string[] } {
-  const identityEligible = rows.some((row) => {
-    if (row.status === "invited" || row.status === "assigned") {
-      return row.activationDeadline >= now;
-    }
-    if (row.status === "active") {
-      return !!row.startsAt && row.startsAt <= now && !!row.accessEndsAt && row.accessEndsAt >= now;
-    }
-    return false;
-  });
-
   const activeCourseKeys = rows
-    .filter((row) =>
-      row.status === "active" &&
-      !!row.startsAt && row.startsAt <= now &&
-      !!row.accessEndsAt && row.accessEndsAt >= now,
-    )
-    .map((row) => resolveCourseKey(row.courseKey)?.courseKey ?? row.courseKey);
-
+    .filter(row => flexAccessActive(row, now))
+    .flatMap(row => resolveCourseKey(row.courseKey)?.courseKey ?? []);
+  const identityEligible = activeCourseKeys.length > 0 ||
+    rows.some(row => row.status !== "unused" && flexOnboardingOpen(row, now));
   return { identityEligible, activeCourseKeys };
 }
 
@@ -164,6 +149,7 @@ export function resolveFlexEmailState(
  */
 export async function resolveEntitlementsByEmail(
   email: string | null | undefined,
+  verifiedUserId: number | null = null,
 ): Promise<ResolvedEntitlements> {
   const normalised = normalizeEmail(email);
 
@@ -340,18 +326,18 @@ export async function resolveEntitlementsByEmail(
   let flexExamTypes: string[] = [];
   let hasFlexIdentity = false;
   try {
+    const operator = { email: normalised, userId: verifiedUserId };
     const flexRows = await db
       .select({
-        courseKey: teamFlexLicences.courseKey,
-        status: teamFlexLicences.status,
+        ...flexAccessColumns(),
         activationDeadline: teamFlexLicences.activationDeadline,
-        startsAt: teamFlexLicences.startsAt,
-        accessEndsAt: teamFlexLicences.accessEndsAt,
       })
       .from(teamFlexLicences)
-      .where(eq(teamFlexLicences.invitedEmail, normalised));
+      .where(flexOwnership(operator));
 
-    const flexState = resolveFlexEmailState(Array.isArray(flexRows) ? flexRows : [], now);
+    const flexState = resolveFlexEmailState(
+      flexRows.filter(row => ownsFlexLicence(row, operator)), now,
+    );
     hasFlexIdentity = flexState.identityEligible;
     flexExamTypes = getAllUnlockedExamTypes(flexState.activeCourseKeys);
     if (flexExamTypes.length > 0) sources.push("team_flex");
@@ -445,7 +431,7 @@ export async function resolveAccessByEmail(
   if (FREE_EXAM_TYPES.has(examType)) return { hasAccess: true };
 
   const entitlements = await resolveEntitlementsByEmail(email);
-  return { hasAccess: entitlements.unlockedExamTypes.includes(examType) };
+  return { hasAccess: entitlements.unlockedExamTypes.includes(resolveCourseKey(examType)?.courseKey ?? examType) };
 }
 
 export async function resolveAccess(
@@ -463,11 +449,11 @@ export async function resolveAccess(
   // Admin role has full access
   if (user.role === "admin") return { hasAccess: true, isOwner: false };
 
-  const entitlements = await resolveEntitlementsByEmail(user.email);
-  if (entitlements.unlockedExamTypes.includes(examType)) {
+  const entitlements = await resolveEntitlementsByEmail(user.email, user.id);
+  if (entitlements.unlockedExamTypes.includes(resolveCourseKey(examType)?.courseKey ?? examType)) {
     return { hasAccess: true, isOwner: false };
   }
-  // Check Flex licence grants (by userId)
+  // Check federated grants, including direct assignments without an email
   try {
     const flexGrant = await resolveTeamAccess(user.id, user.email ?? "", examType);
     if (flexGrant.hasAccess) return { hasAccess: true, isOwner: false };

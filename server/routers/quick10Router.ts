@@ -74,8 +74,8 @@ export const quick10Router = router({
       // The course: the one asked for, or else the one the learner studied most recently.
       let requested = input?.courseKey;
       if (!requested) {
-        const email = ctx.user?.email ?? ctx.studentEmail ?? null;
-        const entitlements = email ? await resolveEntitlementsByEmail(email) : null;
+        const email = ctx.user ? ctx.user.email : ctx.studentEmail;
+        const entitlements = email ? await resolveEntitlementsByEmail(email, ctx.user?.id) : null;
         requested = (await resolvePrimaryStudyFocus({ email, unlockedExamTypes: entitlements?.unlockedExamTypes ?? [] })).courseKey ?? undefined;
       }
       if (!requested || !resolveCourseKey(requested)) {

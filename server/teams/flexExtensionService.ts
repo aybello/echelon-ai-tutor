@@ -1,5 +1,7 @@
-import { and, eq, or, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
+import { ownsFlexLicence, type FlexOperatorIdentity } from "./flexEligibility";
+import { flexOwnership } from "./flexOwnership";
 import { getDb } from "../db";
 import { teamFlexExtensions, teamFlexLicences } from "../../drizzle/schema";
 import { getCourseKeyPricingBand, getRetakeExtensionPrice } from "./teamFlexPricing";
@@ -11,7 +13,7 @@ import { ALL_PRODUCTS } from "../stripe/products";
 export const EXTENSION_DAYS = 90;
 export const REPORTING_WINDOW_DAYS = 30;
 
-export type FlexOperatorIdentity = { email: string; userId: number | null };
+export type { FlexOperatorIdentity } from "./flexEligibility";
 
 export interface ExtensionEligibility {
   eligible: boolean;
@@ -73,14 +75,10 @@ export async function checkExtensionEligibility(
 ): Promise<ExtensionEligibility> {
   const db = await getDb();
   if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
-  const email = normalizedEmail(identity.email);
-  const ownership = identity.userId
-    ? or(eq(teamFlexLicences.operatorUserId, identity.userId), eq(teamFlexLicences.invitedEmail, email))
-    : eq(teamFlexLicences.invitedEmail, email);
   const [licence] = await db.select().from(teamFlexLicences)
-    .where(and(eq(teamFlexLicences.id, licenceId), ownership))
+    .where(and(eq(teamFlexLicences.id, licenceId), flexOwnership(identity)))
     .limit(1);
-  if (!licence) return { eligible: false, reason: "Course Pass not found", priceCents: 0, licenceId, courseKey: "" };
+  if (!licence || !ownsFlexLicence(licence, identity)) return { eligible: false, reason: "Course Pass not found", priceCents: 0, licenceId, courseKey: "" };
 
   const [extension] = await db.select().from(teamFlexExtensions)
     .where(eq(teamFlexExtensions.licenceId, licence.id)).limit(1);
@@ -117,11 +115,7 @@ export async function createRetakeExtensionCheckout(
   await db.transaction(async (tx) => {
     await tx.execute(sql`SELECT id FROM team_flex_licences WHERE id = ${licenceId} FOR UPDATE`);
     const [licence] = await tx.select().from(teamFlexLicences).where(eq(teamFlexLicences.id, licenceId)).limit(1);
-    const ownsLicence = Boolean(licence) && (
-      (identity.userId !== null && licence!.operatorUserId === identity.userId) ||
-      licence!.invitedEmail?.toLowerCase() === email
-    );
-    if (!licence || !ownsLicence) throw new TRPCError({ code: "FORBIDDEN", message: "This Course Pass is not assigned to your verified email." });
+    if (!licence || !ownsFlexLicence(licence, identity)) throw new TRPCError({ code: "FORBIDDEN", message: "This Course Pass is not assigned to your verified email." });
 
     const [existing] = await tx.select().from(teamFlexExtensions)
       .where(eq(teamFlexExtensions.licenceId, licenceId)).limit(1);

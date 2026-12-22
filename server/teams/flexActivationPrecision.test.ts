@@ -26,6 +26,8 @@ function activationDatabase(termMonths = 12) {
     operatorUserId: null,
     status: "assigned",
     termMonths,
+    revokedAt: null,
+    suspendedAt: null,
     activationDeadline: new Date("2027-10-02T00:00:00Z"),
   };
   const set = vi.fn((values: Record<string, any>) => ({

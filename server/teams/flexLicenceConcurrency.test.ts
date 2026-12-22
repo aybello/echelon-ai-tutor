@@ -21,8 +21,11 @@ function invitationFixture() {
     organizationId: 7,
     courseKey: "class4-ww",
     status: "invited",
+    operatorUserId: null,
     invitedEmail: "operator@example.test",
     invitationToken: TOKEN_HASH,
+    revokedAt: null,
+    suspendedAt: null,
     activationDeadline: new Date("2027-10-02T00:00:00Z"),
   };
 }
@@ -60,7 +63,8 @@ describe("Team Flex competing assignment transitions", () => {
     expect(predicate.sql).toContain("`team_flex_licences`.`id` = ?");
     expect(predicate.sql).toContain("`team_flex_licences`.`status` = ?");
     expect(predicate.sql).toContain("`team_flex_licences`.`invitationToken` = ?");
-    expect(predicate.params).toEqual([42, "invited", TOKEN_HASH]);
+    expect(predicate.params).toEqual([42, "invited", TOKEN_HASH, "operator@example.test", expect.any(String)]);
+    expect(predicate.sql).toContain("`team_flex_licences`.`operatorUserId` is null");
     expect(trackEvent).not.toHaveBeenCalled();
   });
 

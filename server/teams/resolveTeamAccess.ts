@@ -3,7 +3,9 @@
  * Checks both Flex licences and Annual memberships to determine if an operator
  * has access to a given course. Returns ALL grants — neither source can revoke the other.
  */
-import { eq, and, sql, lte, gte } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
+import { flexAccessActive, ownsFlexLicence, validFlexEmail, validFlexUserId } from "./flexEligibility";
+import { flexAccessColumns, flexOwnership } from "./flexOwnership";
 import { getDb } from "../db";
 import { teamFlexLicences, organizationMembers, organizations } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
@@ -48,27 +50,23 @@ export async function resolveTeamAccess(
   const now = new Date();
   const requestedCourseKey = resolveCourseKey(courseKey)?.courseKey ?? courseKey;
 
-  // 1. Check Flex licences (by userId only for claimed licences)
-  if (operatorUserId) {
+  // 1. Use only the authenticated session's ID and/or verified email.
+  const operator = { userId: operatorUserId, email: operatorEmail };
+  if (validFlexUserId(operatorUserId) || validFlexEmail(operatorEmail)) {
     const flexLicences = await db
       .select({
+        ...flexAccessColumns(),
         id: teamFlexLicences.id,
         organizationId: teamFlexLicences.organizationId,
-        courseKey: teamFlexLicences.courseKey,
-        accessEndsAt: teamFlexLicences.accessEndsAt,
         reportingEndsAt: teamFlexLicences.reportingEndsAt,
       })
       .from(teamFlexLicences)
-      .where(and(
-        eq(teamFlexLicences.operatorUserId, operatorUserId),
-        eq(teamFlexLicences.status, "active"),
-        lte(teamFlexLicences.startsAt, now),
-        gte(teamFlexLicences.accessEndsAt, now),
-      ));
+      .where(and(flexOwnership(operator), eq(teamFlexLicences.status, "active")));
 
     for (const lic of flexLicences) {
-      const licenceCourseKey = resolveCourseKey(lic.courseKey)?.courseKey ?? lic.courseKey;
-      if (licenceCourseKey !== requestedCourseKey) continue;
+      if (!ownsFlexLicence(lic, operator) || !flexAccessActive(lic, now)) continue;
+      const licenceCourseKey = resolveCourseKey(lic.courseKey)?.courseKey;
+      if (!licenceCourseKey || licenceCourseKey !== requestedCourseKey) continue;
       // Look up org name
       const [org] = await db
         .select({ name: organizations.name })

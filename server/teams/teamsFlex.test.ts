@@ -126,6 +126,7 @@ describe("Teams Flex licence lifecycle", () => {
     const result = resolveFlexEmailState([{
       courseKey: "wpi-class1-water-coll",
       status: "invited",
+      revokedAt: null, suspendedAt: null,
       activationDeadline: new Date("2027-08-10T12:00:00Z"),
       startsAt: null,
       accessEndsAt: null,
@@ -141,6 +142,7 @@ describe("Teams Flex licence lifecycle", () => {
       {
         courseKey: "wpi-class1-water-coll",
         status: "active",
+        revokedAt: null, suspendedAt: null,
         activationDeadline: new Date("2027-08-10T12:00:00Z"),
         startsAt: new Date("2026-08-10T11:59:00Z"),
         accessEndsAt: new Date("2026-11-10T12:00:00Z"),
@@ -148,6 +150,7 @@ describe("Teams Flex licence lifecycle", () => {
       {
         courseKey: "wpi-class2-water-coll",
         status: "active",
+        revokedAt: null, suspendedAt: null,
         activationDeadline: new Date("2027-01-01T00:00:00Z"),
         startsAt: new Date("2026-01-01T00:00:00Z"),
         accessEndsAt: new Date("2026-08-09T00:00:00Z"),

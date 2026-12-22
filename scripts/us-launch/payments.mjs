@@ -13,6 +13,12 @@ import {
   usesTwelveMonthIndividualExamPassPolicy,
 } from "../../server/stripe/individualExamPass.ts";
 import { US_INDIVIDUAL_PRICING } from "../../server/stripe/individualPricing.ts";
+import {
+  flexAccessActive,
+  flexOnboardingOpen,
+  validFlexEmail,
+  validFlexUserId,
+} from "../../server/teams/flexEligibility.ts";
 import { requireActiveTarget } from "./private-audit.mjs";
 
 const completed = "checkout.session.completed";
@@ -21,6 +27,26 @@ const idOf = value => (typeof value === "string" ? value : value?.id);
 const hash = email =>
   createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
 
+// Read the page envelope explicitly. A stream that stops after a partial
+// response is not proof of complete event coverage.
+async function* checkoutEvents(stripe, type, since, until) {
+  let cursor;
+  for (;;) {
+    const page = await stripe.events.list({
+      type,
+      created: { gte: since, lt: until },
+      limit: 100,
+      ...(cursor ? { starting_after: cursor } : {}),
+    });
+    assert(Array.isArray(page.data) && page.data.length <= 100);
+    assert(typeof page.has_more === "boolean");
+    assert(page.data.length > 0 || (!cursor && !page.has_more));
+    yield* page.data;
+    if (!page.has_more) return;
+    cursor = page.data.at(-1).id;
+  }
+}
+
 // Stripe can emit both a completion and a later success for the same session.
 // Count outstanding deliveries per event, but check access once per paid session.
 export async function paymentWindow(stripe, until) {
@@ -28,22 +54,25 @@ export async function paymentWindow(stripe, until) {
   assert(Number.isSafeInteger(until) && since > 0);
   const events = new Set(),
     orders = new Map(),
-    intents = new Set();
+    intents = new Set(),
+    flexOrders = new Set();
   let outstandingEvents = 0,
     otherPaid = 0;
   for (const type of [completed, delayed]) {
-    for await (const event of stripe.events.list({
-      type,
-      created: { gte: since, lt: until },
-      limit: 100,
-    })) {
+    for await (const event of checkoutEvents(stripe, type, since, until)) {
       const s = event.data.object;
       assert(
         event.type === type && event.livemode === true && s.livemode === true
       );
-      assert(event.id && !events.has(event.id) && events.size < 2000);
       assert(
-        event.created >= since &&
+        typeof event.id === "string" &&
+          event.id &&
+          !events.has(event.id) &&
+          events.size < 2000
+      );
+      assert(
+        Number.isSafeInteger(event.created) &&
+          event.created >= since &&
           event.created < until &&
           Number.isSafeInteger(event.pending_webhooks) &&
           event.pending_webhooks >= 0
@@ -111,13 +140,19 @@ export async function paymentWindow(stripe, until) {
         payment.orderId = Number(m.teamFlexOrderId);
         assert(Number.isSafeInteger(payment.orderId) && payment.orderId > 0);
         payment.subtotal = s.amount_subtotal;
-        payment.tax = s.total_details?.amount_tax ?? 0;
+        payment.tax = s.total_details?.amount_tax;
+        assert(Number.isSafeInteger(payment.subtotal) && payment.subtotal > 0);
+        assert(Number.isSafeInteger(payment.tax) && payment.tax >= 0);
       }
       if (orders.has(s.id)) {
         assert.deepEqual(orders.get(s.id), payment);
         continue;
       }
       assert(!intents.has(pi));
+      if (!individual) {
+        assert(!flexOrders.has(payment.orderId));
+        flexOrders.add(payment.orderId);
+      }
       intents.add(pi);
       orders.set(s.id, payment);
     }
@@ -207,13 +242,32 @@ const flexSQL = `SELECT o.id, o.stripeCheckoutSessionId, o.stripePaymentIntentId
     AND m.revokedAt IS NULL AND m.email=LOWER(TRIM(o.managerEmail))) AS manager
   FROM team_flex_orders o JOIN organizations g ON g.id=o.organizationId
   WHERE o.stripeCheckoutSessionId=? OR o.stripePaymentIntentId=? OR o.id=?`;
-const licenceSQL = `SELECT i.id, i.courseKey, i.quantity, l.courseKey AS course,
-  l.organizationId=o.organizationId AND l.termMonths=i.termMonths
-    AND l.revokedAt IS NULL AND l.suspendedAt IS NULL AND
-    ((l.status IN ('unused','invited','assigned') AND l.activationDeadline>CURRENT_TIMESTAMP)
-    OR (l.status='active' AND l.accessEndsAt>CURRENT_TIMESTAMP AND l.operatorUserId IS NOT NULL)) AS usable
+const licenceSQL = `SELECT i.id, i.courseKey, i.quantity, l.id AS licenceId, l.courseKey AS course,
+  l.organizationId=o.organizationId AND l.termMonths=i.termMonths AS matchesItem,
+  l.status, l.startsAt, l.accessEndsAt, l.revokedAt, l.suspendedAt, l.activationDeadline,
+  l.invitedEmail, l.operatorUserId, u.id IS NOT NULL AS linkedUserExists,
+  CURRENT_TIMESTAMP AS checkedAt
   FROM team_flex_orders o JOIN team_flex_order_items i ON i.orderId=o.id
-  LEFT JOIN team_flex_licences l ON l.orderItemId=i.id WHERE o.id=?`;
+  LEFT JOIN team_flex_licences l ON l.orderItemId=i.id
+  LEFT JOIN users u ON u.id=l.operatorUserId WHERE o.id=?`;
+
+// An eligible record proves that the associated identity could access the
+// course. It cannot prove a successful login. Never emit identity details.
+function flexStage(row) {
+  const email = !!validFlexEmail(row.invitedEmail);
+  const unlinked = row.operatorUserId === null;
+  const owner = unlinked
+    ? email
+    : validFlexUserId(row.operatorUserId) && row.linkedUserExists === 1;
+  if (flexAccessActive(row, row.checkedAt) && owner)
+    return unlinked ? "activeByEmail" : "activeById";
+  if (!flexOnboardingOpen(row, row.checkedAt)) return "blocked";
+  if (row.status === "unused" && unlinked && row.invitedEmail === null)
+    return "unused";
+  if (row.status === "invited" && unlinked && email) return "invited";
+  if (row.status === "assigned" && owner) return "assigned";
+  return "blocked";
+}
 
 async function flexCheck(db, p) {
   const [rows] = await db.execute(flexSQL, [p.session, p.pi, p.orderId]);
@@ -225,6 +279,7 @@ async function flexCheck(db, p) {
     r.id === p.orderId &&
     r.status === "paid" &&
     r.paid === 1 &&
+    Number.isSafeInteger(r.totalLicences) &&
     r.totalLicences > 0 &&
     r.manager === 1 &&
     r.currency === p.currency &&
@@ -234,20 +289,41 @@ async function flexCheck(db, p) {
   if (!paid) return { access: false, sent: false };
   const [licences] = await db.execute(licenceSQL, [p.orderId]);
   const remaining = new Map();
+  const seen = new Set();
+  const stages = {
+    unused: 0,
+    invited: 0,
+    assigned: 0,
+    activeByEmail: 0,
+    activeById: 0,
+    blocked: 0,
+  };
   for (const l of licences) {
+    const course = resolveCourseKey(l.courseKey)?.courseKey;
+    if (
+      !Number.isSafeInteger(l.id) ||
+      l.id <= 0 ||
+      !Number.isSafeInteger(l.licenceId) ||
+      l.licenceId <= 0 ||
+      seen.has(l.licenceId) ||
+      !Number.isSafeInteger(l.quantity) ||
+      l.quantity <= 0 ||
+      l.matchesItem !== 1 ||
+      !course ||
+      resolveCourseKey(l.course)?.courseKey !== course
+    )
+      return { access: false, sent: false };
+    seen.add(l.licenceId);
     if (!remaining.has(l.id)) remaining.set(l.id, l.quantity);
     remaining.set(l.id, remaining.get(l.id) - 1);
+    stages[flexStage(l)]++;
   }
-  const access =
-    licences.length === r.totalLicences &&
-    licences.every(
-      l =>
-        l.usable === 1 &&
-        l.course &&
-        resolveCourseKey(l.courseKey)?.courseKey === l.course
-    ) &&
-    [...remaining.values()].every(n => n === 0);
-  return { access, sent: access && r.onboarding === 1 };
+  if (
+    licences.length !== r.totalLicences ||
+    [...remaining.values()].some(n => n !== 0)
+  )
+    return { access: false, sent: false };
+  return { access: stages.blocked === 0, sent: r.onboarding === 1, stages };
 }
 
 export async function reconcile(db, database, window, deployedAt) {
@@ -273,6 +349,18 @@ export async function reconcile(db, database, window, deployedAt) {
     unmatchedAccess: 0,
     verifiedIndividual: 0,
     verifiedFlex: 0,
+    flexPaidInventory: 0,
+    flexPendingOnboarding: 0,
+    flexActiveLicences: 0,
+    flexFullyActivatedOrders: 0,
+    flexLicences: {
+      unused: 0,
+      invited: 0,
+      assigned: 0,
+      activeByEmail: 0,
+      activeById: 0,
+      blocked: 0,
+    },
     missingSendEvidence: 0,
     verifiedUsIndividual: 0,
     verifiedUsSinceDeploy: 0,
@@ -301,9 +389,19 @@ export async function reconcile(db, database, window, deployedAt) {
         report.chargeReview++;
         continue;
       }
-      const { access, sent } = p.individual
+      const { access, sent, stages } = p.individual
         ? await individualCheck(db, p)
         : await flexCheck(db, p);
+      if (stages) {
+        const active = stages.activeByEmail + stages.activeById;
+        const pending = stages.unused + stages.invited + stages.assigned;
+        for (const [name, count] of Object.entries(stages))
+          report.flexLicences[name] += count;
+        report.flexPaidInventory += active + pending + stages.blocked;
+        report.flexActiveLicences += active;
+        report.flexPendingOnboarding += pending;
+        if (access && pending === 0) report.flexFullyActivatedOrders++;
+      }
       if (!access) {
         report.unmatchedAccess++;
         continue;
@@ -334,6 +432,25 @@ export async function reconcile(db, database, window, deployedAt) {
   };
 }
 
+export function requirePaymentTarget(env) {
+  requireActiveTarget(env);
+  assert(/^([sr]k)_live_[a-zA-Z0-9]+$/.test(env.STRIPE_SECRET_KEY ?? ""));
+  assert(env.NODE_TLS_REJECT_UNAUTHORIZED !== "0");
+}
+
+export function requirePaymentDatabase(options) {
+  assert(
+    options.ssl?.rejectUnauthorized === true &&
+      options.ssl.verifyIdentity === true
+  );
+  assert(
+    options.database &&
+      !/^(echelon_(upgrade_|standalone_)?ci|exam_dates_test_.*)$/i.test(
+        options.database
+      )
+  );
+}
+
 async function main() {
   const args = process.argv.slice(2);
   let deployedAt;
@@ -353,22 +470,15 @@ async function main() {
     realpathSync(process.cwd()),
     realpathSync(fileURLToPath(new URL("../../", import.meta.url)))
   );
-  requireActiveTarget(process.env);
-  assert(/^([sr]k)_live_/.test(process.env.STRIPE_SECRET_KEY ?? ""));
-  const { activeDatabaseSettings } = await import("../../server/db.ts");
-  const { databasePoolOptions } =
+  requirePaymentTarget(process.env);
+  const { activeDatabaseSettings, databasePoolOptions } =
     await import("../../server/_core/databaseTls.ts");
   const { stripe } = await import("../../server/stripe/stripe.ts");
   const { default: mysql } = await import("mysql2/promise");
   const settings = activeDatabaseSettings();
   const { connectionLimit, queueLimit, waitForConnections, ...options } =
     databasePoolOptions(settings.connectionString, settings);
-  assert(
-    options.database &&
-      !/^(echelon_(upgrade_|standalone_)?ci|exam_dates_test_.*)$/i.test(
-        options.database
-      )
-  );
+  requirePaymentDatabase(options);
   const window = await paymentWindow(stripe, Math.floor(Date.now() / 1000));
   const db = await mysql.createConnection({
     ...options,
@@ -389,7 +499,7 @@ if (
 ) {
   main().catch(() => {
     console.error(
-      "HOLD. Payment reconciliation incomplete. Verify the protected project, live read permissions, event coverage and active database."
+      "BLOCKED. Payment reconciliation incomplete. Verify the protected project, live read permissions, event coverage and active database."
     );
     process.exitCode = 2;
   });

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
+import { teamFlexLicences } from "../../drizzle/schema";
 import { getDb } from "../db";
 import { resolveTeamAccess } from "./resolveTeamAccess";
 
@@ -15,7 +16,8 @@ describe("annual team assignment access", () => {
     org = { name: "Test utility", status: "active", termEnd: future };
     predicates = [];
     let calls = 0;
-    vi.mocked(getDb).mockResolvedValue({ select: () => ({ from: () => ({ where: (condition: any) => {
+    vi.mocked(getDb).mockResolvedValue({ select: () => ({ from: (table: unknown) => ({ where: (condition: any) => {
+      if (table === teamFlexLicences) return Promise.resolve([]);
       predicates.push(new MySqlDialect().sqlToQuery(condition).params);
       return calls++ === 0 ? Promise.resolve([member]) : { limit: async () => [org] };
     } }) }) } as any);
