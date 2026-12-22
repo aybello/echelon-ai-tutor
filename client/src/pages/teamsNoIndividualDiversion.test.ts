@@ -24,6 +24,7 @@ import { describe, expect, it } from "vitest";
 const EMPLOYER_SURFACE_FILES = [
   "client/src/pages/Teams.tsx",
   "client/src/pages/USTeams.tsx",
+  "client/src/components/USTeamOrder.tsx",
   "client/src/components/SiteFooter.tsx",
   "client/src/components/FlexOrderBuilder.tsx",
   "client/src/components/TeamsHiring.tsx",
