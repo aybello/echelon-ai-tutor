@@ -52,8 +52,12 @@ export async function permitsPracticeAttempt(token: string | undefined, bankKey:
 }
 
 /** Read only server-signed context; old valid receipts intentionally have none. */
-export async function practiceReceiptAttribution(token: string): Promise<AttemptAttribution | null> {
+export async function practiceReceiptDetails(token: string) {
   const { payload } = await jwtVerify(token, secret(), { algorithms: ["HS256"], audience: "echelon-practice" });
   const parsed = z.object({ orgId: z.number().int().positive().nullable(), organizationMemberId: z.number().int().positive().nullable(), flexLicenceId: z.number().int().positive().nullable() }).safeParse(payload.attribution);
-  return parsed.success ? parsed.data : null;
+  return { preview: payload.preview !== false, attribution: parsed.success ? parsed.data : null };
+}
+
+export async function practiceReceiptAttribution(token: string): Promise<AttemptAttribution | null> {
+  return (await practiceReceiptDetails(token)).attribution;
 }

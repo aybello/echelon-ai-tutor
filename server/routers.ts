@@ -1,3 +1,4 @@
+import { observePaidCourse } from "./paidCourseActivation";
 import { employerAdoptionRouter } from "./routers/employerAdoptionRouter";
 import { studyCrewRouter } from "./routers/studyCrewRouter";
 import { referralRouter } from "./routers/referralRouter";
@@ -545,6 +546,7 @@ export const appRouter = router({
         } else {
           const caller = quizRouter.createCaller(ctx);
           const hasAccess = await resolveAccessForRequest(ctx, spec.courseKey, { accessToken: input.accessToken });
+          void observePaidCourse(mockContext, spec.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
           preview = !hasAccess;
           if (preview && !["oit", "oit-ww"].includes(spec.courseKey)) {
             throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to start this mock exam." });
@@ -940,6 +942,9 @@ export const appRouter = router({
             const saved = await readExisting();
             if (saved) return existingResponse(saved);
             throw error;
+          }
+          if (!attribution.orgId && !attribution.flexLicenceId && attempts.some(answer => answer.selectedIndex !== null)) {
+            void observePaidCourse(mockContext, manifest.courseKey, "paid_course_answered");
           }
           if (!input.calcOnly) {
             await trackEvent("mock_exam_completed", {

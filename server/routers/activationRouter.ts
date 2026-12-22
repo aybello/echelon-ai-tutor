@@ -1,3 +1,4 @@
+import { observePaidCourse } from "../paidCourseActivation";
 import { parseExamCalendarDate, upsertExamDate, removeExamDate } from "../examDateRecords";
 import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
@@ -354,6 +355,7 @@ export const activationRouter = router({
 
       // Course mastery is derived from the committed, course-attributed ledger.
       // Do not merge this diagnostic into the identity-only legacy profile.
+      if (!identity.orgId) void observePaidCourse(ctx, course.courseKey, "paid_course_answered");
       await trackEvent("diagnostic_completed", {
         userId: identity.userId?.toString() ?? null,
         email: identity.studentEmail,

@@ -73,6 +73,21 @@ async function mount(page: Page, url: string, statusFlag = "", owned = "") {
 const calls = (page: Page) => page.evaluate(() => (window as any).calls);
 
 describe("US individual pricing checkout", {timeout: 20_000}, () => {
+  it("offers the local study path beside the unmatched New York pass on mobile", async () => {
+    const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+    try {
+      await mount(page, "https://echelonpass.com/pricing?country=US&state=NY&product=wpi-class3-water");
+      const fit = page.locator('[data-course-fit="unconfirmed"]');
+      await fit.waitFor();
+      expect(await fit.textContent()).toContain("No confirmed exam match for this pass in New York.");
+      expect(await fit.evaluate(el => el.getBoundingClientRect().right <= window.innerWidth)).toBe(true);
+      expect(await page.getByRole("button", { name: "Buy course pass · US$179" }).isEnabled()).toBe(true);
+      expect(await calls(page)).toEqual([]);
+      await page.getByRole("link", { name: "Check New York study options" }).click();
+      await page.waitForURL("https://echelonpass.com/us/courses?state=NY&stream=water-treatment&usProduct=ny-water-treatment#course-prices");
+    } finally { await page.close(); }
+  });
+
   it.each([
     ["us-class1-water", ""],
     ["wpi-class2-water-dist", "&province=BC"],

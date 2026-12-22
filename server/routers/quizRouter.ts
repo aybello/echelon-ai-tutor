@@ -1,3 +1,4 @@
+import { observePaidCourse } from "../paidCourseActivation";
 import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
 import { issueAssessmentActivity } from "../assessmentActivity";
 import type { AssessmentActivityIssue } from "../../shared/assessmentActivity";
@@ -5,7 +6,7 @@ import { latestPracticeAttemptValue } from "../practiceReviewEligibility";
 import { isStateMockReserve } from "../stateMockReserve";
 import { practiceOperationHash, savePracticeAttempt } from "../practiceAttemptStore";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "../teams/attemptAttribution";
-import { practiceIdentity, issuePracticeReceipt, permitsPracticeAttempt, practiceReceiptAttribution } from "../practiceQuestionReceipt";
+import { practiceIdentity, issuePracticeReceipt, permitsPracticeAttempt, practiceReceiptDetails } from "../practiceQuestionReceipt";
 import { normalizeWpiClass4Module, wpiClass4StoredModuleNames, WPI_CLASS4_BANK } from "../mockBlueprint";
 /**
  * Quiz Router — Handles question attempt logging and missed questions
@@ -317,6 +318,7 @@ async function questionWorkingSet({ input, ctx }: {
   const parsed = parseLearnerQuestions(visible);
 
   const actor = await practiceIdentity(ctx, input.accessToken);
+  if (!privilegedInteractiveAccess) void observePaidCourse(actor.context, course.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
   const issuedIdentity = await resolveLearningIdentity(actor.context);
   const attribution = hasAccess ? await resolveAttemptAttribution(issuedIdentity, course.courseKey) : undefined;
   const attemptToken = await issuePracticeReceipt(course.questionBankKey, parsed.map(q => q.id), actor.owner, !hasAccess, attribution);
@@ -363,6 +365,7 @@ export const quizRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
       const { course, keys } = courseActivityScope(input.bankKey, { requireActive: true });
       const hasAccess = await resolveAccessForRequest(ctx, course.courseKey, { accessToken: input.accessToken });
+      void observePaidCourse(ctx, course.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
       const identity = await resolveLearningIdentity(ctx);
       const identified = Boolean(identity.userId || identity.studentEmail);
       if (input.reviewMode !== "standard" && !identified) {
@@ -653,8 +656,8 @@ export const quizRouter = router({
 
         const identity = await resolveLearningIdentity(actor.context);
         const { userId, studentEmail } = identity;
-        const { orgId, organizationMemberId, flexLicenceId } = await validateIssuedAttribution(identity, course.courseKey,
-          await practiceReceiptAttribution(input.attemptToken!));
+        const receipt = await practiceReceiptDetails(input.attemptToken!);
+        const { orgId, organizationMemberId, flexLicenceId } = await validateIssuedAttribution(identity, course.courseKey, receipt.attribution);
 
         // Guest previews are scored but never become unowned history or mastery.
         if (!userId && !studentEmail) return { success: true, correct };
@@ -680,7 +683,9 @@ export const quizRouter = router({
           orgId,
           organizationMemberId,
           flexLicenceId,
-        });
+        }, hasAccess && !receipt.preview && !orgId && !flexLicenceId
+          ? () => void observePaidCourse(actor.context, course.courseKey, "paid_course_answered")
+          : undefined);
 
       } catch (err) {
         console.error("[quizRouter.logAttempt] Error:", err);

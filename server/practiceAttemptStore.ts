@@ -29,7 +29,7 @@ function duplicateKey(error: unknown): boolean {
 }
 
 /** Call only AFTER current receipt, access, question governance and attribution checks. */
-export async function savePracticeAttempt(db: Database, attempt: InsertQuestionAttempt): Promise<{ success: boolean; correct?: boolean }> {
+export async function savePracticeAttempt(db: Database, attempt: InsertQuestionAttempt, afterInsert?: () => void | Promise<void>): Promise<{ success: boolean; correct?: boolean }> {
   const savedOperation = async () => {
     if (!attempt.operationId) return null;
     const [saved] = await db.select({ operationPayloadHash: questionAttempts.operationPayloadHash, correct: questionAttempts.correct })
@@ -42,13 +42,12 @@ export async function savePracticeAttempt(db: Database, attempt: InsertQuestionA
   const existing = await savedOperation();
   if (existing) return existing;
   try {
-    return await db.transaction(async tx => {
+    await db.transaction(async tx => {
       // A plain unique insert is intentional: concurrent duplicates wait for the
       // winner, then roll back their entire transaction before reading its ack.
       await tx.insert(questionAttempts).values(attempt);
       await updateStudentProfile(tx, attempt.userId ?? null, attempt.studentEmail ?? null,
         attempt.examType, attempt.topic, attempt.correct === "yes");
-      return { success: true, correct: attempt.correct === "yes" };
     });
   } catch (error) {
     // Drizzle wraps mysql2's duplicate errors in cause. Never acknowledge a
@@ -59,6 +58,10 @@ export async function savePracticeAttempt(db: Database, attempt: InsertQuestionA
     }
     throw error;
   }
+  // Replayed operations and rollbacks must never count as a new paid start.
+  // A reporting failure after commit must never change the acknowledgement.
+  try { void Promise.resolve(afterInsert?.()).catch(() => {}); } catch { /* best effort */ }
+  return { success: true, correct: attempt.correct === "yes" };
 }
 
 async function updateStudentProfile(tx: Transaction, userId: number | null, studentEmail: string | null,
