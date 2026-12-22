@@ -36,7 +36,7 @@ const labels: Record<"wastewater-treatment" | "wastewater-collection", Record<st
   },
 };
 
-export function usWastewaterMock(courseKey: string, stateCode?: string) {
+export function usWastewaterMock(courseKey: string, stateCode?: string, now?: Date) {
   if (stateCode !== "AK" && stateCode !== "AZ" && stateCode !== "MO" && !hasLocalWastewaterStudy(stateCode)) return;
   const course = getCourseByKey(courseKey);
   if (!course) return;
@@ -45,7 +45,7 @@ export function usWastewaterMock(courseKey: string, stateCode?: string) {
   const grade = course.classLevel;
   if (grade !== 1 && grade !== 2 && grade !== 3 && grade !== 4) return;
   const state = getStateByCode(stateCode);
-  const level = usLocalExamLabel(state, course);
+  const level = usLocalExamLabel(state, course, now);
   if (!state || !level) return;
   const historical = stateCode === "NV" || stateCode === "GA";
   const regional = historical ? regionalWastewaterOutline(stateCode, courseKey) : undefined;

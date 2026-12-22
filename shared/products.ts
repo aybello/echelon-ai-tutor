@@ -763,6 +763,8 @@ export const TEAM_COURSES_WESTERN: TeamCourseOption[] = [
 
 /** Get course options for a given province */
 export function getTeamCourseOptions(province: string): TeamCourseOption[] {
+  // This legacy personal-subscription adapter has no US province or tiers.
+  if (province === "united-states") return [];
   if (province === "western") return TEAM_COURSES_WESTERN;
   if (province === "nova-scotia") {
     // Nova Scotia uses WPI exams but does not certify every WPI level. Defer to

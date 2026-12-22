@@ -3,7 +3,10 @@
  * Checks both Flex licences and Annual memberships to determine if an operator
  * has access to a given course. Returns ALL grants — neither source can revoke the other.
  */
-import { eq, and, sql, lte, gte } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
+import { flexAccessActive, ownsFlexLicence, validFlexEmail, validFlexUserId } from "./flexEligibility";
+import { flexAccessColumns, flexOwnership } from "./flexOwnership";
+import { usSeatKeys } from "./usTeamAccess";
 import { getDb } from "../db";
 import { teamFlexLicences, organizationMembers, organizations } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
@@ -48,27 +51,23 @@ export async function resolveTeamAccess(
   const now = new Date();
   const requestedCourseKey = resolveCourseKey(courseKey)?.courseKey ?? courseKey;
 
-  // 1. Check Flex licences (by userId only for claimed licences)
-  if (operatorUserId) {
+  // 1. Use only the authenticated session's ID and/or verified email.
+  const operator = { userId: operatorUserId, email: operatorEmail };
+  if (validFlexUserId(operatorUserId) || validFlexEmail(operatorEmail)) {
     const flexLicences = await db
       .select({
+        ...flexAccessColumns(),
         id: teamFlexLicences.id,
         organizationId: teamFlexLicences.organizationId,
-        courseKey: teamFlexLicences.courseKey,
-        accessEndsAt: teamFlexLicences.accessEndsAt,
         reportingEndsAt: teamFlexLicences.reportingEndsAt,
       })
       .from(teamFlexLicences)
-      .where(and(
-        eq(teamFlexLicences.operatorUserId, operatorUserId),
-        eq(teamFlexLicences.status, "active"),
-        lte(teamFlexLicences.startsAt, now),
-        gte(teamFlexLicences.accessEndsAt, now),
-      ));
+      .where(and(flexOwnership(operator), eq(teamFlexLicences.status, "active")));
 
     for (const lic of flexLicences) {
-      const licenceCourseKey = resolveCourseKey(lic.courseKey)?.courseKey ?? lic.courseKey;
-      if (licenceCourseKey !== requestedCourseKey) continue;
+      if (!ownsFlexLicence(lic, operator) || !flexAccessActive(lic, now)) continue;
+      const licenceCourseKey = resolveCourseKey(lic.courseKey)?.courseKey;
+      if (!licenceCourseKey || licenceCourseKey !== requestedCourseKey) continue;
       // Look up org name
       const [org] = await db
         .select({ name: organizations.name })
@@ -98,6 +97,8 @@ export async function resolveTeamAccess(
       courseKeys: organizationMembers.courseKeys,
       status: organizationMembers.status,
       role: organizationMembers.role,
+      email: organizationMembers.email,
+      revokedAt: organizationMembers.revokedAt,
     })
     .from(organizationMembers)
     .where(and(
@@ -111,7 +112,12 @@ export async function resolveTeamAccess(
     // resolution as training records, including multi-course and legacy seats.
     if (member.status === "assigned" && assignedAnnualCourseKeys(member.courseKey, member.courseKeys).includes(requestedCourseKey)) {
       const [org] = await db
-        .select({ name: organizations.name, termEnd: organizations.termEnd, status: organizations.status })
+        .select({
+          name: organizations.name, termStart: organizations.termStart, termEnd: organizations.termEnd,
+          status: organizations.status, province: organizations.province, tier: organizations.tier,
+          billingType: organizations.billingType, stripeCustomerId: organizations.stripeCustomerId,
+          stripeSubscriptionId: organizations.stripeSubscriptionId, seatsTotal: organizations.seatsTotal,
+        })
         .from(organizations)
         .where(and(
           eq(organizations.id, member.orgId),
@@ -119,6 +125,10 @@ export async function resolveTeamAccess(
         .limit(1);
 
       if (org && ["active", "past_due"].includes(org.status) && org.termEnd && org.termEnd > now) {
+        if (org.province === "united-states" || org.billingType === "stripe-us-12m") {
+          const keys = await usSeatKeys(db, org, member, emailNormalized, now);
+          if (!keys.includes(requestedCourseKey)) continue;
+        }
         grants.push({
           source: "annual",
           orgId: member.orgId,

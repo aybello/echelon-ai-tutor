@@ -3,6 +3,41 @@ import type { PoolOptions } from "mysql2";
 const TLS_MODES = new Set(["REQUIRED", "VERIFY_CA", "VERIFY_IDENTITY", "TRUE", "1"]);
 const LOCAL_DATABASE_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
 
+// Keep the application and read-only tools on the same selected database.
+// This module has no startup checks for unrelated application credentials.
+const EXTERNAL_CUTOVER_TARGET_ENV = "DATABASE_CUTOVER_USE_EXTERNAL_TARGET";
+const EXTERNAL_CUTOVER_DATABASE_ENV = "DATABASE_CUTOVER_TARGET_DATABASE";
+const DATABASE_NAME = /^[A-Za-z0-9_]+$/;
+
+export function activeDatabaseSettings(environment = process.env) {
+  const externalTarget = environment[EXTERNAL_CUTOVER_TARGET_ENV] === "true";
+  let connectionString = externalTarget
+    ? environment.EXTERNAL_DATABASE_URL
+    : environment.DATABASE_URL;
+  const caCertificate = externalTarget
+    ? environment.EXTERNAL_DATABASE_CA
+    : environment.DATABASE_SSL_CA;
+
+  if (externalTarget && (!connectionString || !caCertificate)) {
+    throw new Error("External database cutover requires the protected URL and CA certificate.");
+  }
+  if (externalTarget) {
+    const finalDatabaseName = environment[EXTERNAL_CUTOVER_DATABASE_ENV];
+    if (!finalDatabaseName || !DATABASE_NAME.test(finalDatabaseName)) {
+      throw new Error("External database cutover requires a safe designated final database name.");
+    }
+    const externalUrl = new URL(connectionString!);
+    externalUrl.pathname = `/${finalDatabaseName}`;
+    connectionString = externalUrl.toString();
+  }
+  return {
+    connectionString,
+    caCertificate,
+    requireTls: externalTarget || environment.DATABASE_REQUIRE_TLS === "true",
+    label: externalTarget ? "external MySQL" : "current database",
+  };
+}
+
 export function normalizePem(value: string): string {
   return value.replace(/\\n/g, "\n").replace(/\r\n/g, "\n").trimEnd() + "\n";
 }

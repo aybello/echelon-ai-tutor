@@ -6,11 +6,12 @@
  * orgId selects among owned organizations; it never grants ownership.
  *
  * Seat lifecycle (Decision 2 from spec):
- *   Assign: insert organization_members row + upsert subscriptions row (orgId set,
+ *   US seats exist only as named memberships with an explicit course list.
+ *   Canadian assignments also upsert subscriptions (orgId set,
  *           deterministic synthetic stripeSubscriptionId, tier = assigned course tier, province = org province).
  *   Revoke: set member status = 'revoked' + set subscription status = 'expired'.
  *   Access flows through the existing resolveAccess / resolveAccessByEmail stack
- *   with zero changes to access.ts, quizRouter, or any PurchaseGate.
+ *   with a live paid-term and inventory check for US operators.
  */
 
 import { z } from "zod";
@@ -35,6 +36,9 @@ import {
   diagnosticSessions,
 } from "../../drizzle/schema";
 import { organizationTermUsage } from "../../drizzle/schema";
+import type { Organization } from "../../drizzle/schema";
+import { paidUsTeam } from "../teams/usTeamAccess";
+import { currentUsTeamKeys } from "../commercialAvailability";
 import { normalizeEmail } from "../_core/access";
 import { sendTeamEnrollmentEmail, sendOperatorStudyReminderEmail, type TeamEnrollmentEmailPayload } from "../email";
 import { courseKeyToTierStrict, isValidCourseKey } from "../../shared/products";
@@ -161,9 +165,19 @@ const teamProcedure = publicProcedure
   .use(({ ctx, input, next }) => next({ ctx: { ...ctx, selectedOrganizationId: input?.orgId } }));
 
 /** Dashboard/reporting eligibility must never authorize Annual learner writes. */
-function requireCurrentAnnualTerm(org: { status: string; termEnd: Date | null }) {
+function requireCurrentAnnualTerm(org: Partial<Organization> & { status: string; termEnd: Date | null }) {
+  if ((org.province === "united-states" || org.billingType === "stripe-us-12m") && !paidUsTeam(org, new Date())) {
+    throw new TRPCError({ code: "FORBIDDEN", message: "A paid, current US term is required." });
+  }
   if (!["active", "past_due"].includes(org.status) || !org.termEnd || org.termEnd <= new Date()) {
     throw new TRPCError({ code: "FORBIDDEN", message: "The team contract has ended or is inactive. Renew before assigning or changing learner access." });
+  }
+}
+
+async function checkUsCourses(db: Parameters<typeof currentUsTeamKeys>[1], tier: string, keys: string[]) {
+  const available = await currentUsTeamKeys(tier, db);
+  if (!keys.length || keys.length > 10 || new Set(keys).size !== keys.length || keys.some(key => !available.includes(key))) {
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Choose available courses included in this plan." });
   }
 }
 
@@ -172,7 +186,7 @@ function enrollmentPayload(org: { name: string; province: string }, email: strin
   return {
     email, orgName: org.name,
     managerEmail: managerEmail ?? process.env.SUPPORT_EMAIL ?? "abello@echeloninstitute.ca",
-    loginUrl: `${process.env.FRONTEND_URL ?? "https://echeloninstitute.ca"}/login`,
+    loginUrl: org.province === "united-states" ? "https://echelonpass.com/login" : `${process.env.FRONTEND_URL ?? "https://echeloninstitute.ca"}/login`,
     courseName: keys.length ? keys.map(k => courseKeyToLabel(k, org.province)).join(" & ") : undefined,
   };
 }
@@ -209,6 +223,7 @@ async function grantSeat(
   name?: string,
   courseKey?: string,
   courseKeys?: string[],
+  checkedBatch?: readonly string[],
 ) {
   if (!db) throw new Error("Database unavailable");
   if (role === "operator") requireCurrentAnnualTerm({ ...org, status: org.status ?? "" });
@@ -220,17 +235,26 @@ async function grantSeat(
 
   // Shared entitlement validator — enforces: non-empty for operators, province validity, stream tier
   const validatedKeys = validateOrgCourseKeys(resolvedKeys, org.tier, org.province, role);
+  const us = org.province === "united-states";
+  if (us) {
+    requireCurrentAnnualTerm({ ...org, status: org.status ?? "" });
+    if (role === "operator" && !(checkedBatch && checkedBatch.length === validatedKeys.length &&
+        checkedBatch.every((key, i) => key === validatedKeys[i]))) await checkUsCourses(db, org.tier, validatedKeys);
+  }
 
   // Primary course key for backward-compat fields
   const primaryCourseKey = validatedKeys[0] ?? null;
 
   // Upsert member row — if previously revoked, re-activate
   const existingMember = await db
-    .select({ id: organizationMembers.id, status: organizationMembers.status })
+    .select({ id: organizationMembers.id, status: organizationMembers.status, role: organizationMembers.role })
     .from(organizationMembers)
     .where(and(eq(organizationMembers.orgId, org.id), eq(organizationMembers.email, email)))
     .limit(1);
 
+  if (us && existingMember.length && existingMember[0].role !== role) {
+    throw new TRPCError({ code: "CONFLICT", message: "Use a separate email for the named operator." });
+  }
   const isNewMember = existingMember.length === 0;
   const wasRevoked = existingMember.length > 0 && existingMember[0].status === "revoked";
 
@@ -261,13 +285,12 @@ async function grantSeat(
 
   // Upsert one subscription row per course key.
   // No empty-course fallback: operators must have at least one validated course key.
-  const coursesToUpsert = validatedKeys.length > 0 ? validatedKeys : [];
-  if (coursesToUpsert.length === 0 && role === "operator") {
+  const coursesToUpsert = us ? [] : validatedKeys;
+  if (validatedKeys.length === 0 && role === "operator") {
     throw new Error("Select at least one course included in your team plan.");
   }
-  const subscriptionProvince = subscriptionProvinceForOrg(org.province);
-
   for (const ck of coursesToUpsert) {
+    const subscriptionProvince = subscriptionProvinceForOrg(org.province);
     const tier = courseKeyToTierStrict(ck, org.province);
     if (!isSubscriptionTier(tier)) {
       throw new Error(`Could not resolve a valid subscription tier for ${ck}.`);
@@ -370,7 +393,7 @@ async function revokeSeat(
  */
 async function consumeOrReuseAnnualLicence(
   tx: any,
-  org: { id: number; seatsTotal: number; termStart: Date | null; termEnd: Date },
+  org: { id: number; seatsTotal: number; termStart: Date | null; termEnd: Date; province?: string; tier?: string },
   rawEmail: string,
 ): Promise<{ alreadyCounted: boolean; used: number; remaining: number }> {
   const email = normalizeEmail(rawEmail);
@@ -386,6 +409,15 @@ async function consumeOrReuseAnnualLicence(
 
   // Pessimistic lock: serialize licence allocation for this organization
   await tx.execute(sql`SELECT id FROM organizations WHERE id = ${org.id} FOR UPDATE`);
+
+  if (org.province === "united-states") {
+    const [current] = await tx.select().from(organizations).where(eq(organizations.id, org.id)).for("update");
+    if (!current || !paidUsTeam(current, new Date()) || current.tier !== org.tier ||
+        current.seatsTotal !== org.seatsTotal || current.termStart?.getTime() !== termStart.getTime() ||
+        current.termEnd.getTime() !== org.termEnd.getTime()) {
+      throw new TRPCError({ code: "CONFLICT", message: "The paid team term changed. Refresh before assigning seats." });
+    }
+  }
 
   // A manager-only identity must not become a course-bearing row through an
   // ordinary single/bulk assignment. Check before any ledger/subscription write.
@@ -451,7 +483,7 @@ async function consumeOrReuseAnnualLicence(
 export const orgRouter = router({
   listManagedOrganizations: publicProcedure.query(async ({ ctx }) =>
     (await listManagedOrganizations(ctx)).map(org => ({
-      id: org.id, name: org.name, status: org.status, termEnd: org.termEnd,
+      id: org.id, name: org.name, status: org.status, termEnd: org.termEnd, province: org.province,
     }))),
   listDelegatedManagers: teamProcedure.query(async ({ ctx }) => {
     const org = await resolveManagedOrganization(ctx, { orgId: ctx.selectedOrganizationId, ownerOnly: true });
@@ -494,6 +526,9 @@ export const orgRouter = router({
       .then(r => r[0]);
     if (!org) throw new TRPCError({ code: "NOT_FOUND", message: "Organization not found" });
 
+    const allowedCourseKeys = org.province === "united-states"
+      ? (paidUsTeam(org, new Date()) ? await currentUsTeamKeys(org.tier, db) : [])
+      : allowedCourseKeysForOrg(org.tier, org.province);
     // Active operator members
     const activeMembers = await db
       .select({ id: organizationMembers.id, email: organizationMembers.email })
@@ -535,7 +570,7 @@ export const orgRouter = router({
         onTrackCount: 0,
         province: org.province,
         tier: org.tier,
-        allowedCourseKeys: allowedCourseKeysForOrg(org.tier, org.province),
+        allowedCourseKeys,
         termStart: resolveTermStart(org),
         termEnd: org.termEnd,
         status: org.status,
@@ -626,7 +661,7 @@ export const orgRouter = router({
       onTrackCount,
       province: org.province,
       tier: org.tier,
-      allowedCourseKeys: allowedCourseKeysForOrg(org.tier, org.province),
+      allowedCourseKeys,
       termStart: resolveTermStart(org),
       termEnd: org.termEnd,
       status: org.status,
@@ -1078,6 +1113,25 @@ export const orgRouter = router({
 
       const primaryCourseKey = validatedKeys[0] ?? null;
       const courseKeysJson = validatedKeys.length > 0 ? JSON.stringify(validatedKeys) : null;
+      if (org.province === "united-states") {
+        await db.transaction(async tx => {
+          const [locked] = await tx.select().from(organizations).where(eq(organizations.id, orgId)).for("update");
+          if (!locked || !paidUsTeam(locked, new Date()) || locked.tier !== org.tier) {
+            throw new TRPCError({ code: "FORBIDDEN", message: "The US team plan has changed." });
+          }
+          await checkUsCourses(tx, locked.tier, validatedKeys);
+          const [seat] = await tx.select().from(organizationMembers).where(and(
+            eq(organizationMembers.id, member.id), eq(organizationMembers.orgId, orgId),
+            eq(organizationMembers.email, email), eq(organizationMembers.role, "operator"),
+          )).for("update");
+          if (!seat || seat.status !== "assigned" || seat.revokedAt) {
+            throw new TRPCError({ code: "CONFLICT", message: "The named seat is no longer assigned." });
+          }
+          await tx.update(organizationMembers).set({ courseKey: primaryCourseKey, courseKeys: courseKeysJson })
+            .where(eq(organizationMembers.id, seat.id));
+        });
+        return { success: true };
+      }
       const subscriptionProvince = subscriptionProvinceForOrg(org.province);
 
       // Build tier map for subscription upserts (all keys validated above)
@@ -1193,11 +1247,13 @@ export const orgRouter = router({
       // consumeOrReuseAnnualLicence handles reactivation vs new-operator logic with a pessimistic lock.
       const pending: Array<{ email: string; payload: TeamEnrollmentEmailPayload | null }> = [];
       await db.transaction(async (tx) => {
+        const checkedBatch = org.province === "united-states" ? validatedCourseKeys : undefined;
+        if (checkedBatch) await checkUsCourses(tx, org.tier, checkedBatch);
         for (const email of uniqueEmails) {
           // consumeOrReuseAnnualLicence throws if a new licence is needed but cap is reached.
           // It allows reactivation even at full capacity.
           await consumeOrReuseAnnualLicence(tx, org, email);
-          const payload = await grantSeat(tx as any, org, email, "operator", managerEmail, undefined, undefined, validatedCourseKeys);
+          const payload = await grantSeat(tx as any, org, email, "operator", managerEmail, undefined, undefined, validatedCourseKeys, checkedBatch);
           pending.push({ email, payload });
         }
       });
@@ -1232,6 +1288,10 @@ export const orgRouter = router({
         catch { throw new TRPCError({ code: "BAD_REQUEST", message: "Assigned courses are invalid. Update the operator courses before resending." }); }
       }
       const validatedKeys = validateOrgCourseKeys(keys, org.tier, org.province, "operator");
+      if (org.province === "united-states") {
+        if (member.revokedAt) throw new TRPCError({ code: "FORBIDDEN" });
+        await checkUsCourses(db, org.tier, validatedKeys);
+      }
       return { email, enrollment: await deliverEnrollment(enrollmentPayload(org, email, managerEmail, validatedKeys)) };
     }),
 
@@ -1947,7 +2007,7 @@ export const orgIntelRouter = router({
 
       const courseLabel = member.courseKey ? courseKeyToLabel(member.courseKey, org.province) : "All Courses";
       // FIX 13: Use dedicated reminder email instead of reusing enrollment email
-      await sendOperatorStudyReminderEmail({ email, orgName: org.name, managerEmail, loginUrl: "https://echeloninstitute.ca/login", courseName: courseLabel, unsubscribeUrl });
+      await sendOperatorStudyReminderEmail({ email, orgName: org.name, managerEmail, loginUrl: org.province === "united-states" ? "https://echelonpass.com/login" : "https://echeloninstitute.ca/login", courseName: courseLabel, unsubscribeUrl });
 
       // FIX 4: Stamp lastRemindedAt and persist unsubscribeToken
       await db.update(organizationMembers)
@@ -1990,7 +2050,7 @@ export const orgIntelRouter = router({
         const unsubscribeUrl = `https://echeloninstitute.ca/api/unsubscribe-reminder?token=${unsubscribeToken}`;
         const courseLabel = m.courseKey ? courseKeyToLabel(m.courseKey, org.province) : "All Courses";
         // FIX 13: Use dedicated reminder email instead of reusing enrollment email
-        await sendOperatorStudyReminderEmail({ email: m.email, orgName: org.name, managerEmail, loginUrl: "https://echeloninstitute.ca/login", courseName: courseLabel, unsubscribeUrl });
+        await sendOperatorStudyReminderEmail({ email: m.email, orgName: org.name, managerEmail, loginUrl: org.province === "united-states" ? "https://echelonpass.com/login" : "https://echeloninstitute.ca/login", courseName: courseLabel, unsubscribeUrl });
         // FIX 4: Stamp lastRemindedAt and persist unsubscribeToken
         await db.update(organizationMembers)
           .set({ lastRemindedAt: new Date(), unsubscribeToken })

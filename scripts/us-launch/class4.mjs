@@ -62,7 +62,7 @@ export function saveSnapshot(path, snapshot) {
   }
 }
 
-export function loadSnapshot(path, original) {
+export function loadPrivateSnapshot(path, original) {
   privateParent(path);
   const fd = openSync(
     path,
@@ -78,11 +78,17 @@ export function loadSnapshot(path, original) {
         info.size < 1024 * 1024
     );
     const snapshot = JSON.parse(readFileSync(fd, "utf8"));
-    assert(snapshot.action === "upgrade" && digest(snapshot) === original);
+    assert(digest(snapshot) === original);
     return { snapshot, original };
   } finally {
     closeSync(fd);
   }
+}
+
+export function loadSnapshot(path, original) {
+  const restore = loadPrivateSnapshot(path, original);
+  assert(restore.snapshot.action === "upgrade");
+  return restore;
 }
 
 export function class4Args(args, env) {
@@ -108,10 +114,15 @@ export function class4Args(args, env) {
   if (apply) {
     const action = restore ? "rollback" : "upgrade";
     assert(env.ECHELON_CLASS4_APPROVAL === `approved-${action}-${apply}`);
+    // A metadata preimage cannot replace the operator's verified recovery point.
+    assert(env.ECHELON_CLASS4_BACKUP_REFERENCE?.trim());
   }
   return {
     apply,
     backup,
+    backupReference: apply
+      ? env.ECHELON_CLASS4_BACKUP_REFERENCE.trim()
+      : undefined,
     restore: restore ? loadSnapshot(restore, original) : undefined,
   };
 }
@@ -133,9 +144,15 @@ export function class4Target(options) {
   return digest({ host, port, database });
 }
 
-export async function runClass4(db, options, { apply, backup, restore } = {}) {
+export async function runClass4(
+  db,
+  options,
+  { apply, backup, restore, backupReference } = {}
+) {
   const target = class4Target(options);
   const lock = apply ? " FOR UPDATE" : "";
+  if (apply) assert(backupReference?.trim());
+  let committing = false;
   await db.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ");
   await db.query(
     apply
@@ -189,8 +206,9 @@ export async function runClass4(db, options, { apply, backup, restore } = {}) {
     assert.deepEqual(actual, snapshot.after);
     const [unchanged] = await db.execute(questionsSQL + lock, banks);
     assert(digest(unchanged) === snapshot.questions);
+    committing = true;
     await db.commit();
-    return {
+    const receipt = {
       action: report.action,
       committed: true,
       plan: report.plan,
@@ -200,8 +218,14 @@ export async function runClass4(db, options, { apply, backup, restore } = {}) {
         contentVersion: m.contentVersion,
       })),
     };
+    saveSnapshot(backup + ".committed.json", {
+      ...receipt,
+      backupReference,
+      checkedUtc: new Date().toISOString(),
+    });
+    return receipt;
   } catch (error) {
-    await db.rollback();
+    if (!committing) await db.rollback();
     throw error;
   }
 }

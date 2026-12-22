@@ -1,7 +1,13 @@
 import safety from "../test-safety.cjs";
 import { test } from "node:test";
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { paymentWindow, reconcile } from "./payments.mjs";
+import {
+  paymentWindow,
+  reconcile,
+  requirePaymentTarget,
+  requirePaymentDatabase,
+} from "./payments.mjs";
 
 safety.assertPreloaded();
 
@@ -61,9 +67,12 @@ function fixture() {
   };
   const stripe = {
     events: {
-      async *list(options) {
+      async list(options) {
         assert.deepEqual(options.created, { gte: end - 29 * 86400, lt: end });
-        for (const e of events) if (e.type === options.type) yield e;
+        return {
+          data: events.filter(e => e.type === options.type),
+          has_more: false,
+        };
       },
     },
     paymentIntents: {
@@ -125,7 +134,18 @@ function fixtureDb(window) {
     quantity: 1,
     course: "class1-water",
     courseKey: "class1-water",
-    usable: 1,
+    licenceId: 100 + id,
+    matchesItem: 1,
+    invitedEmail: "operator@example.invalid",
+    operatorUserId: null,
+    linkedUserExists: 0,
+    status: "active",
+    revokedAt: null,
+    suspendedAt: null,
+    startsAt: new Date(created * 1000),
+    accessEndsAt: new Date((end + 60) * 1000),
+    activationDeadline: new Date((end + 60) * 1000),
+    checkedAt: new Date(end * 1000),
   }));
   const responses = [[{ selectedSchema: "fixture" }], [pass], [team], licences];
   const db = {
@@ -232,7 +252,9 @@ test("wrong identity, duplicate payment, stale access, missing manager and misma
     x => x.responses[1].pop(),
     x => (x.team.manager = 0),
     x => x.team.taxCents++,
-    x => (x.licences[0].usable = 0),
+    x => (x.licences[0].matchesItem = 0),
+    x => (x.licences[0].licenceId = x.licences[1].licenceId),
+    x => (x.licences[0].quantity = 2),
     x => (x.licences[0].course = "other"),
     x => (x.licences[0].id = 2),
     x => x.licences.pop(),
@@ -307,4 +329,185 @@ test("only a checkout started after the verified deployment counts for this rele
     assert(report.hold);
   }
   await assert.rejects(reconcile(fixtureDb(window).db, "fixture", window, end));
+});
+
+test("a mixed Flex order verifies inventory, not activation for every operator", async () => {
+  const window = await paymentWindow(fixture().stripe, end);
+  const rows = fixtureDb(window);
+  const invited = rows.licences[1];
+  Object.assign(invited, {
+    status: "invited",
+    startsAt: null,
+    accessEndsAt: null,
+  });
+  const r = await reconcile(rows.db, "fixture", window, created - 60);
+  assert.equal(r.hold, false);
+  assert.equal(r.verifiedFlex, 1);
+  assert.equal(r.flexPaidInventory, 2);
+  assert.equal(r.flexFullyActivatedOrders, 0);
+  assert.equal(r.flexPendingOnboarding, 1);
+  assert.equal(r.flexActiveLicences, 1);
+  assert.deepEqual(r.flexLicences, {
+    unused: 0,
+    invited: 1,
+    assigned: 0,
+    activeByEmail: 1,
+    activeById: 0,
+    blocked: 0,
+  });
+  assert.doesNotMatch(JSON.stringify(r), /@|operator|fixture/);
+  invited.status = "assigned";
+  rows.team.onboarding = 0;
+  const assigned = await reconcile(rows.db, "fixture", window, created - 60);
+  assert.equal(assigned.flexLicences.assigned, 1);
+  assert.equal(assigned.missingSendEvidence, 1);
+  assert.equal(assigned.hold, true);
+  Object.assign(invited, { status: "unused", invitedEmail: null });
+  const unused = await reconcile(rows.db, "fixture", window, created - 60);
+  assert.equal(unused.flexLicences.unused, 1);
+  assert.equal(unused.flexActiveLicences, 1);
+});
+
+test("a linked user is authoritative, with canonical course aliases on both sides", async () => {
+  const window = await paymentWindow(fixture().stripe, end);
+  const rows = fixtureDb(window);
+  Object.assign(rows.licences[1], {
+    courseKey: "wpi-class4-water-coll",
+    course: "wpi-class4-wastewater-coll",
+    operatorUserId: 7,
+    linkedUserExists: 1,
+    invitedEmail: null,
+  });
+  const r = await reconcile(rows.db, "fixture", window, created - 60);
+  assert.equal(r.hold, false);
+  assert.equal(r.flexFullyActivatedOrders, 1);
+  assert.equal(r.flexActiveLicences, 2);
+  assert.equal(r.flexLicences.activeByEmail, 1);
+  assert.equal(r.flexLicences.activeById, 1);
+});
+
+test("orphaned, unavailable and invalid licences never pass the reconciliation", async () => {
+  const window = await paymentWindow(fixture().stripe, end);
+  const now = new Date(end * 1000);
+  for (const change of [
+    { operatorUserId: 7, linkedUserExists: 0 },
+    { operatorUserId: -1, linkedUserExists: 1 },
+    { invitedEmail: " " },
+    { invitedEmail: null },
+    { invitedEmail: "invalid" },
+    { startsAt: null },
+    { startsAt: new Date(now.getTime() + 1) },
+    { accessEndsAt: null },
+    { accessEndsAt: now },
+    { suspendedAt: now },
+    { revokedAt: now },
+    { status: "assigned", suspendedAt: now },
+    { status: "assigned", invitedEmail: null },
+    { status: "invited", activationDeadline: now },
+    { status: "invited", invitedEmail: null },
+    { status: "unused", invitedEmail: null, revokedAt: now },
+  ]) {
+    const rows = fixtureDb(window);
+    Object.assign(rows.licences[0], change);
+    const r = await reconcile(rows.db, "fixture", window, created - 60);
+    assert.equal(r.hold, true);
+    assert.equal(r.verifiedFlex, 0);
+    assert.equal(r.flexPaidInventory, 2);
+    assert.equal(r.flexLicences.blocked, 1);
+    assert.equal(r.flexActiveLicences, 1);
+    assert.equal(r.unmatchedAccess, 1);
+  }
+});
+
+test("production checks require a live key, unambiguous target and verified TLS", () => {
+  const target = {
+    NODE_ENV: "production",
+    STRIPE_SECRET_KEY: ["rk", "live", "fixture"].join("_"),
+  };
+  requirePaymentTarget(target);
+  for (const extra of [
+    { STRIPE_SECRET_KEY: undefined },
+    { STRIPE_SECRET_KEY: "sk_test_ci_placeholder" },
+    { STRIPE_SECRET_KEY: "rk_test_fixture" },
+    { NODE_ENV: "test" },
+    { DEPLOYMENT_ENV: "sandbox" },
+    { NODE_TLS_REJECT_UNAUTHORIZED: "0" },
+    { DATABASE_CUTOVER_USE_EXTERNAL_TARGET: "maybe" },
+    { CI: "true" },
+  ])
+    assert.throws(() => requirePaymentTarget({ ...target, ...extra }));
+  const ssl = { rejectUnauthorized: true, verifyIdentity: true };
+  requirePaymentDatabase({ database: "fixture", ssl });
+  for (const options of [
+    { database: "echelon_ci", ssl },
+    { database: "fixture" },
+    { database: "fixture", ssl: { ...ssl, rejectUnauthorized: false } },
+    { database: "fixture", ssl: { ...ssl, verifyIdentity: false } },
+  ])
+    assert.throws(() => requirePaymentDatabase(options));
+});
+
+test("both event types must finish pagination before a snapshot is possible", async () => {
+  for (const finalPage of [
+    { data: [], has_more: true },
+    { data: [], has_more: false },
+    { data: [] },
+    null,
+    "repeat",
+    "success",
+  ]) {
+    const { stripe, events } = fixture();
+    let pages = 0;
+    stripe.events.list = async options => {
+      if (options.type === delayed) return { data: [], has_more: false };
+      if (pages++ === 0) return { data: [events[0]], has_more: true };
+      assert.equal(options.starting_after, events[0].id);
+      if (finalPage === null) throw new Error("network unavailable");
+      if (finalPage === "repeat") return { data: [events[0]], has_more: true };
+      if (finalPage === "success")
+        return { data: [events[1]], has_more: false };
+      return finalPage;
+    };
+    if (finalPage === "success") {
+      assert.equal((await paymentWindow(stripe, end)).orders.length, 2);
+    } else await assert.rejects(paymentWindow(stripe, end));
+    assert.equal(pages, 2);
+  }
+});
+
+test("a Flex order with two paid checkout sessions is ambiguous", async () => {
+  const { stripe, events, event, team } = fixture();
+  events.push(
+    event({ ...team, id: "cs_another", payment_intent: "pi_another" }, 4)
+  );
+  await assert.rejects(paymentWindow(stripe, end));
+});
+
+test("a non-live command exits blocked without printing a partial report or secret", () => {
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--require",
+      "./scripts/test-safety.cjs",
+      "--import",
+      "tsx",
+      "scripts/us-launch/payments.mjs",
+      "--active",
+      "--deployed-utc",
+      "2026-12-22T17:29:35Z",
+    ],
+    {
+      env: {
+        PATH: process.env.PATH,
+        HOME: process.env.HOME,
+        NODE_ENV: "production",
+        STRIPE_SECRET_KEY: "sk_test_ci_placeholder",
+      },
+      encoding: "utf8",
+    }
+  );
+  assert.equal(result.status, 2, result.stderr);
+  assert.equal(result.stdout, "");
+  assert.match(result.stderr, /^BLOCKED\./);
+  assert.doesNotMatch(result.stderr, /sk_test|HOLD|PASS/);
 });

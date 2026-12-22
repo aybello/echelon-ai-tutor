@@ -3,7 +3,8 @@ import { drizzle, MySql2Database } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import { InsertUser, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
-import { databasePoolOptions } from "./_core/databaseTls";
+import { activeDatabaseSettings, databasePoolOptions } from "./_core/databaseTls";
+export { activeDatabaseSettings };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let _db: MySql2Database<Record<string, never>> | null = null;
@@ -17,39 +18,6 @@ let _pool: mysql.Pool | null = null;
  */
 let _lastFailedAt = 0;
 const COOLDOWN_MS = 15_000; // Don't retry for 15s after a failure (matches TiDB cold-start time)
-const EXTERNAL_CUTOVER_TARGET_ENV = "DATABASE_CUTOVER_USE_EXTERNAL_TARGET";
-const EXTERNAL_CUTOVER_DATABASE_ENV = "DATABASE_CUTOVER_TARGET_DATABASE";
-const DATABASE_NAME = /^[A-Za-z0-9_]+$/;
-
-export function activeDatabaseSettings(environment = process.env) {
-  const externalTarget = environment[EXTERNAL_CUTOVER_TARGET_ENV] === "true";
-  let connectionString = externalTarget
-    ? environment.EXTERNAL_DATABASE_URL
-    : environment.DATABASE_URL;
-  const caCertificate = externalTarget
-    ? environment.EXTERNAL_DATABASE_CA
-    : environment.DATABASE_SSL_CA;
-
-  if (externalTarget && (!connectionString || !caCertificate)) {
-    throw new Error("External database cutover requires the protected URL and CA certificate.");
-  }
-  if (externalTarget) {
-    const finalDatabaseName = environment[EXTERNAL_CUTOVER_DATABASE_ENV];
-    if (!finalDatabaseName || !DATABASE_NAME.test(finalDatabaseName)) {
-      throw new Error("External database cutover requires a safe designated final database name.");
-    }
-    const externalUrl = new URL(connectionString!);
-    externalUrl.pathname = `/${finalDatabaseName}`;
-    connectionString = externalUrl.toString();
-  }
-  return {
-    connectionString,
-    caCertificate,
-    requireTls: externalTarget || environment.DATABASE_REQUIRE_TLS === "true",
-    label: externalTarget ? "external MySQL" : "current database",
-  };
-}
-
 /**
  * Create a mysql2 connection pool with TiDB-friendly settings.
  */

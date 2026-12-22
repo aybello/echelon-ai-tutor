@@ -33,7 +33,12 @@ beforeAll(async () => {
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", contents: args.path.endsWith("useAuth")
         ? "export const useAuth=()=>({user:null,isAuthenticated:false});"
         : `const utils = {client:{nyGrade:{}}};
-          export const trpc = new Proxy({}, {get:(_, key)=>key === 'useUtils' ? () => utils : new Proxy({}, {get:()=>({
+          export const trpc = new Proxy({}, {get:(_, key)=>key === 'useUtils' ? () => utils :
+          key === "usTeam" && location.hostname === "offer.example.test" ? {
+            offer:{useQuery:()=>({data:{tiers:["stream-water","stream-wastewater","all-access"],manager:null}})},
+            requestCode:{useMutation:()=>({mutateAsync:async()=>({sent:true})})},
+            verifyCode:{useMutation:()=>({mutateAsync:async()=>({proof:"fixture"})})},
+          } : new Proxy({}, {get:()=>({
           useQuery:()=>({data:{products:[],email:null},isLoading:false,isError:false}),
           useMutation:()=>({mutate:()=>{throw new Error('Unexpected write in read-only UI test')},isPending:false})
         })})});` }));
@@ -333,6 +338,24 @@ for (const width of [390, 1440]) it(`retains state and stream through Resources 
     expect(await page.getByRole("link", {name:"State formula and exam references"}).getAttribute("href")).toBe("/us/states/texas?stream=water-distribution");
   }, "echelonpass.com");
 });
+for (const width of [320, 390, 1440]) it(`shows only employer terms and verifies the manager at ${width}px`, async () => {
+  await fixture("/us/teams", width, async page => {
+    expect(await page.locator("a[href*='/pricing'], a[href*='/us/courses'], a[href*='/course-pass']").count()).toBe(0);
+    expect(await page.locator("#team-order").innerText()).toContain("US$898 per year");
+    await page.getByRole("radio", { name: /All Streams/ }).check();
+    await page.getByLabel("Named operators", { exact: true }).fill("10");
+    expect(await page.locator(".us-order-price").innerText()).toContain("US$7,415.10");
+    await page.getByLabel("Organization", { exact: true }).fill("Example Water");
+    await page.getByLabel("Manager email", { exact: true }).fill("buyer@example.test");
+    await page.getByRole("button", { name: "Email me a code" }).click();
+    await page.getByLabel("Six-digit email code").fill("123456");
+    await page.getByRole("button", { name: "Verify email" }).click();
+    await page.getByRole("button", { name: "Continue to secure checkout" }).waitFor();
+    await page.getByLabel("Manager email", { exact: true }).fill("changed@example.test");
+    expect(await page.getByRole("button", { name: "Email me a code" }).count()).toBe(1);
+  }, "offer.example.test");
+}, 30000);
+
 it("keeps US employer dashboard actions in the manager workspace", async () => {
   await fixture("/us/teams", 390, async page => {
     expect(await page.locator('.echelon-dashboard-link').getAttribute("href")).toBe("/team");

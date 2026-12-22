@@ -24,7 +24,8 @@ import { selectStateGradeQuestions } from "./stateGradePool";
 import { supplementalReviewStatus } from "./stateGradeAvailability";
 import { selectMunicipalGradeQuestions } from "./municipalGradePool";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
-import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
+import { selectBlueprintQuestions, mockBlueprintForBank, WPI_COLLECTION_BLUEPRINT } from "./mockBlueprint";
+import { collectionMockPool } from "./collectionMockPool";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
 import { examCourseFilter } from "./courseActivityScope";
 import { MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, shortenMockTargets, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
@@ -50,9 +51,9 @@ import { featureRequestsRouter } from "./routers/featureRequestsRouter";
 import { productPulseRouter } from "./routers/productPulseRouter";
 import { recruitmentRouter } from "./routers/recruitmentRouter";
 import { hiringRouter } from "./routers/hiringRouter";
-import { resolveEntitlementsByEmail } from "./_core/access";
 import {
   getAccessibleCoursesForIdentity,
+  getEntitlementsForIdentity,
   identityEmail,
   resolveVerifiedIdentity,
   resolveAccessForRequest,
@@ -61,6 +62,7 @@ import {
 import { AI_TUTOR_FREE_PREVIEW_MESSAGE_LIMIT, AI_TUTOR_MAX_ASSISTANT_MESSAGE_CHARS, AI_TUTOR_MAX_HISTORY_MESSAGES, AI_TUTOR_MAX_USER_MESSAGE_CHARS, boundTutorHistory, buildTutorSystemPrompt, enforceAiTutorDailyQuota } from "./_core/aiTutorPolicy";
 import { executeTutorTurn, legacyTutorInvoker } from "./tutorTurn";
 import { resolveUSStudyContext } from "./usStudyContextServer";
+import { usTeamRouter } from "./routers/usTeamRouter";
 import { stripeRouter } from "./routers/stripeRouter";
 import { flashcardRouter } from "./routers/flashcardRouter";
 import { learnerQuestionColumns, parseLearnerQuestions, quebecPreviewRows, quizRouter } from "./routers/quizRouter";
@@ -197,7 +199,7 @@ export const appRouter = router({
         };
       }
 
-      const entitlements = await resolveEntitlementsByEmail(email);
+      const entitlements = await getEntitlementsForIdentity(identity);
       const accessibleCourses = await getAccessibleCoursesForIdentity(identity);
 
       return {
@@ -231,6 +233,7 @@ export const appRouter = router({
 
   admin: adminRouter,
   stripe: stripeRouter,
+  usTeam: usTeamRouter,
   employerAdoption: employerAdoptionRouter,
   studyCrew: studyCrewRouter,
   referral: referralRouter,
@@ -576,6 +579,8 @@ export const appRouter = router({
         const count = preview ? 30 : spec.scoredCount;
         if (!preview && count < 100 && statePracticeBank(spec.courseKey)) targets = shortenMockTargets(targets, count);
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
+        // Keep practice modules and previously signed attempts intact. Missouri filters this pool next.
+        if (blueprint === WPI_COLLECTION_BLUEPRINT) pool = collectionMockPool(pool);
         if (spec.pretestState === "HI" && !blueprint) {
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The Hawaii Grade 1 topic outline is unavailable. You can still use practice mode." });
         }

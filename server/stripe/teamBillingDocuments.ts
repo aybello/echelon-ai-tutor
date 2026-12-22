@@ -1,3 +1,10 @@
+export function formatTeamPayment(currency: string, amount: number): string {
+  if ((currency !== "cad" && currency !== "usd") || !Number.isSafeInteger(amount) || amount < 0) {
+    throw new Error("Invalid team invoice payment");
+  }
+  return (currency === "usd" ? "US$" : "CA$") + (amount / 100).toFixed(2);
+}
+
 const INVOICE_ORGANIZATION_NAME_LIMIT = 140;
 
 export function buildTeamSubscriptionBillingDocumentOptions() {

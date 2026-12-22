@@ -1,8 +1,9 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { appRouter } from "./routers";
 import { getDb } from "./db";
 import { questions } from "../drizzle/schema";
-import { verifyMockSession, mockOwner, scoredMockQuestionNums } from "./mockExamSession";
+import { verifyMockSession, mockOwner, scoredMockQuestionNums, issuedMockQuestions } from "./mockExamSession";
 import { ENV } from "./_core/env";
 import { WPI_CLASS4_BANK, WPI_CLASS4_BLUEPRINT, WPI_COLLECTION_BANK, WPI_COLLECTION_BLUEPRINT } from "./mockBlueprint";
 vi.mock("./db", async importOriginal => ({ ...await importOriginal<typeof import("./db")>(), getDb: vi.fn() }));
@@ -89,6 +90,7 @@ describe("issued Collection mock blueprint wiring", () => {
 });
 
 describe("US WPI practice on shared banks", () => {
+  afterEach(() => { vi.useRealTimers(); });
   it("uses the regional topic counts and keeps the ten unscored questions separate", async () => {
     version = 2;
     const issued = await caller.exam.startMock({ courseKey: WPI_CLASS4_BANK, studyState: "AZ" });
@@ -112,6 +114,21 @@ describe("US WPI practice on shared banks", () => {
     expect(regional.questions.filter(q => scored.has(q.id) && q.module === "Laboratory Analysis")).toHaveLength(20);
   });
 
+  it("checks the filtered Missouri Treatment IV pool before selecting the 100 scored and ten pretests", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-01-01T00:00:00-06:00"));
+    const input = { courseKey: WPI_CLASS4_BANK, studyState: "MO" as const };
+    rows.push(...Array.from({ length: 20 }, (_, i) => ({ ...rows[0], questionNum: 2000 + i, module: "Additional practice" })));
+    const issued = await caller.exam.startMock(input);
+    expect(issued.questions).toHaveLength(110);
+    expect(issued.questions.every(q => q.module !== "Additional practice")).toBe(true);
+    const verified = verifyMockSession(issued.token, mockOwner({ userId: null, studentEmail: "mock@example.test" }));
+    expect(verified.pretestState).toBe("MO");
+    expect(scoredMockQuestionNums(verified)).toHaveLength(100);
+    rows = rows.filter(q => q.module !== "Laboratory Analysis");
+    await expect(caller.exam.startMock(input)).rejects.toThrow("too few questions");
+  });
+
   it("flags a general practice draw and never downgrades an active strict profile", async () => {
     version = 2;
     rows = rows.filter(q => q.module !== "Laboratory Analysis");
@@ -120,5 +137,52 @@ describe("US WPI practice on shared banks", () => {
     expect((await caller.exam.startMock({ courseKey: WPI_CLASS4_BANK })).generalPractice).toBeUndefined();
     version = 2025;
     await expect(caller.exam.startMock(input)).rejects.toThrow("balanced mock exam");
+  });
+});
+
+describe("reviewed Class IV Collection expansion items", () => {
+  const courseKey = "wpi-class4-water-coll";
+  const owner = () => mockOwner({ userId: null, studentEmail: "mock@example.test" });
+  beforeEach(() => {
+    rows = ["exam-bank-expansion", "exam-bank-gap-1000"].flatMap(folder =>
+      JSON.parse(readFileSync(new URL(`../content/${folder}/wpi-class4-water-coll/additions.json`, import.meta.url), "utf8"))
+    ).map(q => ({ ...q, id: q.questionNum + 30000, bankKey: WPI_COLLECTION_BANK, options: JSON.stringify(q.options) }));
+  });
+
+  it.each([
+    [undefined, undefined, 100], ["AK", undefined, 100], ["OR", undefined, 110],
+    ["AK", true, 110], ["SC", true, 110], ["AZ", undefined, 110],
+  ] as const)("signs the correct strict form for %s with extended practice %s", async (studyState, extendedPractice, count) => {
+    const issued = await caller.exam.startMock({ courseKey, studyState, extendedPractice });
+    const session = verifyMockSession(issued.token, owner());
+    const scored = new Set(scoredMockQuestionNums(session));
+    expect(issued.questions).toHaveLength(count);
+    expect(scored.size).toEqual(100);
+    expect(new Set(issued.questions.map(q => q.id)).size).toBe(count);
+    const snapshot = issuedMockQuestions(session)!;
+    expect(snapshot.every(q => WPI_COLLECTION_BLUEPRINT.some(a => a.module === q.module))).toBe(true);
+    const byId = new Map(rows.map(row => [row.questionNum, row]));
+    for (const area of WPI_COLLECTION_BLUEPRINT) {
+      const group = snapshot.filter(q => scored.has(q.questionNum) && q.module === area.module);
+      expect(group).toHaveLength(area.total);
+      expect(group.filter(q => q.isCalc)).toHaveLength(area.calculations);
+      expect(group.filter(q => byId.get(q.questionNum).cognitiveLevel === "recall")).toHaveLength(area.recall);
+    }
+    expect(issued.questions.every(q => !("correctIndex" in q) && !("steps" in q))).toBe(true);
+  });
+
+  it("keeps the unsupported Missouri Collection route closed", async () => {
+    await expect(caller.exam.startMock({ courseKey, studyState: "MO" })).rejects.toThrow("Missouri grade is unavailable");
+  });
+
+  it("keeps an existing signed practice snapshot intact and blocks changed strict items", async () => {
+    version = 2;
+    const issued = await caller.exam.startMock({ courseKey });
+    const old = issuedMockQuestions(verifyMockSession(issued.token, owner()))!;
+    expect(old.every(q => rows.some(r => q.questionNum === r.questionNum && q.module === r.module))).toBe(true);
+    version = 2025;
+    rows = rows.map(q => q.isCalc === "yes" ? { ...q, explanation: "Edited after review" } : q);
+    await expect(caller.exam.startMock({ courseKey })).rejects.toThrow("balanced mock exam");
+    expect(issuedMockQuestions(verifyMockSession(issued.token, owner()))).toEqual(old);
   });
 });

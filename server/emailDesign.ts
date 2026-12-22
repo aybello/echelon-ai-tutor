@@ -13,7 +13,7 @@ interface EmailParts {
   /** Only for an existing HTML document title, not the mail Subject field. */
   titleHtml?: string;
   /** Language of the email, for screen readers and mail clients. */
-  lang?: "en-CA" | "fr-CA";
+  lang?: "en-CA" | "fr-CA" | "en-US";
 }
 
 export function renderEchelonEmail({ headingHtml, bodyHtml, footerHtml, beforeHeadingHtml = '', titleHtml = 'Echelon Institute', lang = 'en-CA' }: EmailParts): string {
@@ -44,7 +44,7 @@ export function renderEchelonEmail({ headingHtml, bodyHtml, footerHtml, beforeHe
             <td class="inset" align="left" bgcolor="#FFFFFF" style="padding:12px 6.25%;background-color:#FFFFFF;color:#0F172A;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#0F172A;">
                 <tr>
-                  <td valign="middle" bgcolor="#FFFFFF" style="padding:0;background-color:#FFFFFF;color:#0F172A;"><img src="https://echeloninstitute.ca/manus-storage/public/echelon-logo_fc908199.png" alt="" width="40" height="38" style="display:block;width:40px;height:38px;border:0;background-color:#FFFFFF;"></td>
+                  <td valign="middle" bgcolor="#FFFFFF" style="padding:0;background-color:#FFFFFF;color:#0F172A;"><img src="https://${lang === "en-US" ? "echelonpass.com" : "echeloninstitute.ca"}/manus-storage/public/echelon-logo_fc908199.png" alt="" width="40" height="38" style="display:block;width:40px;height:38px;border:0;background-color:#FFFFFF;"></td>
                   <td valign="middle" bgcolor="#FFFFFF" style="padding:0 0 0 12px;background-color:#FFFFFF;color:#0F172A;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-0.2px;">Echelon Institute</td>
                 </tr>
               </table>

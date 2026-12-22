@@ -175,8 +175,22 @@ describe("manager product terms and existing server contracts", () => {
     expect(keys.every(key => key.startsWith("wpi-"))).toBe(true);
     expect(getTeamCourseOptions("ontario").map(item => item.key)).toContain("class1-water");
     expect(getTeamCourseOptions("western").map(item => item.key)).toContain("wpi-class4-water-dist");
-    const manager = source("./OrgDashboard.tsx");
-    expect(manager.match(/overview\.allowedCourseKeys\.includes\(opt\.key\)/g)).toHaveLength(2);
+    state.renderDialogs = true;
+    const html = renderManager();
+    const renderedKeys = [...html.matchAll(/id="assign-course-([^"]+)"/g)].map(match => match[1]);
+    expect(renderedKeys).toEqual(["wpi-class1-water"]);
+    expect(html).not.toContain('id="assign-course-wpi-class4-water-dist"');
+    expect(html).not.toContain('id="assign-course-wpi-class4-water-coll"');
+  });
+  it.each([
+    ["wpi-class1-water", "wpi-class4-water"],
+    ["wpi-class4-water-dist", "wpi-class4-water-coll"],
+  ])("renders only supported purchased Nova Scotia assignment courses (%j)", (...allowedCourseKeys) => {
+    state.renderDialogs = true;
+    state.overview = { ...state.overview, allowedCourseKeys };
+    const html = renderManager();
+    const renderedKeys = [...html.matchAll(/id="assign-course-([^"]+)"/g)].map(match => match[1]);
+    expect(renderedKeys).toEqual(allowedCourseKeys.filter(key => key === "wpi-class1-water" || key === "wpi-class4-water"));
   });
   it("shows six-month billing to a manager with All Streams and Flex", () => {
     state.overview = { ...state.overview, billingType: "stripe-6m" };

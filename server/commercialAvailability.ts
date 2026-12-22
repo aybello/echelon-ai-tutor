@@ -4,6 +4,8 @@ import { questions } from "../drizzle/schema";
 import { getCourseByKey } from "../shared/courseRegistry";
 import type { EchelonProduct } from "../shared/products";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
+import { US_TEAM_LIBRARY } from "../shared/usTeamLibrary";
+import type { TeamStreamTier } from "../shared/teamPricing";
 import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 
 /** Courses that may be learner-visible but cannot enter individual checkout. */
@@ -79,12 +81,24 @@ export const ORGANIZATION_COMMERCE_HOLD_MESSAGE =
   "Team checkout is temporarily unavailable. Please contact abello@echeloninstitute.ca for help.";
 
 /**
- * US team checkout is held until the US state banks are activated and the
- * US-team fulfilment (stream → US course assignment) is in place. The USD
- * pricing, region and checkout plumbing exist, but a US-region team order is
- * refused while this is false, keeping the US catalogue non-purchasable.
+ * Separate approvals for US employer terms and tax treatment. These controls
+ * never disable individual sales or deny a previously paid term.
  */
 export const US_TEAM_COMMERCE_ENABLED = false;
+export const US_TEAM_TAX_POLICY: "stripe-automatic" | null = null;
+
+export async function currentUsTeamKeys(tier: string, db: Parameters<typeof getCommercialAvailability>[0]) {
+  if (!Object.hasOwn(US_TEAM_LIBRARY, tier)) return [];
+  const keys = US_TEAM_LIBRARY[tier as TeamStreamTier];
+  return (await getCommercialAvailability(db, keys.map(key => ({ key })))).map(row => row.key);
+}
+
+// Recheck the entire advertised stream at checkout, even after a quote.
+export async function canSellUsTeamTier(tier: string, db: Parameters<typeof getCommercialAvailability>[0]) {
+  if (!ORGANIZATION_COMMERCE_ENABLED || !US_TEAM_COMMERCE_ENABLED || US_TEAM_TAX_POLICY !== "stripe-automatic") return false;
+  const keys = await currentUsTeamKeys(tier, db);
+  return keys.length > 0 && keys.length === US_TEAM_LIBRARY[tier as TeamStreamTier].length;
+}
 export const US_TEAM_COMMERCE_HOLD_MESSAGE =
   "US team plans are not open for purchase yet. Contact abello@echeloninstitute.ca to be notified.";
 
@@ -121,14 +135,13 @@ export async function getCommercialAvailability(
   },
   products: readonly ProductWithKey[],
 ): Promise<CommercialAvailability[]> {
+  const requested = new Set(products.map(p => p.key));
   const candidateCourses = COMMERCIAL_RELEASE_PRODUCT_KEYS
-    .filter(key => !wastewaterStreamForProduct(key))
+    .filter(key => requested.has(key) && !wastewaterStreamForProduct(key))
     .map((productKey) => getCourseByKey(productKey))
     .filter((course): course is NonNullable<typeof course> => Boolean(course?.isActive));
   const bankKeys = candidateCourses.map((course) => course.questionBankKey);
-  if (bankKeys.length === 0) return [];
-
-  const rows = await db
+  const rows = bankKeys.length === 0 ? [] : await db
     .select({ bankKey: questions.bankKey, questionCount: count() })
     .from(questions)
     .where(and(inArray(questions.bankKey, bankKeys), learnerVisibleQuestionFilter()))

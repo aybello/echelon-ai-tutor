@@ -254,6 +254,10 @@ export default function OrgDashboard() {
     </Select></div>
   ) : null;
 
+  const [courseSearch, setCourseSearch] = useState("");
+  const [editSearch, setEditSearch] = useState("");
+  useEffect(() => { setCourseSearch(""); setEditSearch(""); }, [assignOpen, editCourseTarget, selectedOrgId]);
+
   // Queries
   // P2b fix: when arriving post-purchase, retry up to 6 times (every 3s = 18s window)
   // to give the Stripe webhook time to provision the org before showing an error.
@@ -274,6 +278,10 @@ export default function OrgDashboard() {
   });
   const [deskDeniedIdentity, setDeskDeniedIdentity] = useState("");
   const deskIdentity = JSON.stringify([overviewQuery.data?.orgId, overviewQuery.data?.managerEmail]);
+  useEffect(() => {
+    if (overviewQuery.data?.province === "united-states" && managerView === "recruitment") setManagerView("operators");
+  }, [overviewQuery.data?.province, managerView]);
+
   const deskAvailable = overviewQuery.isSuccess && !overviewQuery.isError && Boolean(overviewQuery.data?.managerEmail)
     && deskDeniedIdentity !== deskIdentity
     && deskStatus.isSuccess && deskStatus.isFetchedAfterMount && !deskStatus.isError
@@ -520,7 +528,7 @@ export default function OrgDashboard() {
             : msg}
         </p>
         {orgChooser}
-        {!isUnauth && billingOrgId && <div className="w-full max-w-3xl text-left"><HiringManagerPanel key={billingOrgId} orgId={billingOrgId} /></div>}
+        {!isUnauth && billingOrgId && organizationQuery.data?.find(row => row.id === billingOrgId)?.province !== "united-states" && <div className="w-full max-w-3xl text-left"><HiringManagerPanel key={billingOrgId} orgId={billingOrgId} /></div>}
         {!isUnauth && <Button className="bg-blue-600 text-white" onClick={() => billingPortal.mutate({ ...orgInput, scope: "team" })} disabled={billingPortal.isPending}>Manage team billing</Button>}
         {!isUnauth && <a href="mailto:abello@echeloninstitute.ca" className="text-sm text-blue-700 underline">Contact team support</a>}
         <Link href={`/account?next=${encodeURIComponent(`/team${search ? `?${search}` : ""}`)}`}>
@@ -542,9 +550,16 @@ export default function OrgDashboard() {
   const overview = overviewQuery.data!;
   const members = membersQuery.data ?? [];
   const attention = attentionQuery.data ?? { atRisk: [], stalled: [] };
+  const usTeam = overview.province === "united-states";
+  const availableOptions = getTeamCourseOptions(overview.province).filter(opt =>
+    usTeam ? overview.allowedCourseKeys?.includes(opt.key) : !overview.allowedCourseKeys?.length || overview.allowedCourseKeys.includes(opt.key)
+  );
+  const optionsFor = (search: string) => availableOptions.filter(option =>
+    !usTeam || (option.label + " " + option.key).toLowerCase().includes(search.trim().toLowerCase()));
   const hasAnnualContract = overview.tier !== "course-pass" && overview.billingType !== "course-pass";
   const hasActiveAnnualLearnerAccess = hasAnnualContract
-    && (overview.status === "active" || overview.status === "past_due")
+    && (usTeam ? overview.status === "active" && overview.billingType === "stripe-us-12m" &&
+        !!overview.termStart && !!overview.allowedCourseKeys?.length : overview.status === "active" || overview.status === "past_due")
     && (!overview.termStart || new Date(overview.termStart).getTime() <= Date.now())
     && !!overview.termEnd
     && new Date(overview.termEnd).getTime() > Date.now();
@@ -784,11 +799,11 @@ export default function OrgDashboard() {
               </Button>
             )}
             {/* Bug fix: Manage Billing button calls createBillingPortalSession */}
-            {hasStripe && (
+            {(hasStripe || overview.billingType === "stripe-us-12m") && (
               <Button
                 variant="outline"
                 size="sm"
-                className="text-slate-600 border-slate-200 hover:bg-slate-50 hidden sm:flex"
+                className="text-slate-600 border-slate-200 hover:bg-slate-50 flex"
                 onClick={() => billingPortal.mutate({ scope: "team", orgId: overview.orgId })}
                 disabled={billingPortal.isPending}
               >
@@ -865,7 +880,7 @@ export default function OrgDashboard() {
         <nav className={`workspace-view-tabs${managerView === "desk" ? " workspace-view-tabs--desk" : ""}`} aria-label="Manager dashboard views" style={managerView === "desk" ? { marginBottom: 0 } : undefined}>
           <button type="button" aria-pressed={managerView === "operators"} onClick={() => setManagerView("operators")}>Operators and access</button>
           <button type="button" aria-pressed={managerView === "reports"} onClick={() => setManagerView("reports")}>Reports and outcomes</button>
-          <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment assessments</button>
+          {!usTeam && <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment assessments</button>}
           <button type="button" aria-pressed={managerView === "desk"} onClick={() => setManagerView("desk")}>Training Desk {deskAvailable && <FeatureAnnouncementNewLabel />}</button>
         </nav>
         {managerView === "desk" && (deskAvailable
@@ -895,7 +910,7 @@ export default function OrgDashboard() {
             </div>
           </details>
         )}
-        {managerView === "recruitment" && (hasAnnualContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
+        {!usTeam && managerView === "recruitment" && (hasAnnualContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
         {managerView === "operators" && <section aria-label="Operator management" className="manager-operators">
         {hasAnnualContract && <>
         {/* Pass rate summary: same definition as the Exam results panel on the Reports tab */}
@@ -1070,11 +1085,13 @@ export default function OrgDashboard() {
                         <td className="px-4 py-3" data-label="Course">
                           {editCourseTarget === m.email ? (
                             <div className="space-y-1.5">
+                              {usTeam && <Input type="search" aria-label="Find an assigned course" placeholder="Search courses" value={editSearch} onChange={event => setEditSearch(event.target.value)} />}
                               <div className="border border-slate-200 rounded-lg p-2 space-y-1 max-h-40 overflow-y-auto w-52">
-                                {getTeamCourseOptions(overview.province).filter(opt => !overview.allowedCourseKeys || overview.allowedCourseKeys.length === 0 || overview.allowedCourseKeys.includes(opt.key)).map(opt => (
+                                {optionsFor(editSearch).map(opt => (
                                   <label key={opt.key} className="flex items-center gap-2 cursor-pointer hover:bg-slate-50 rounded px-1 py-0.5">
                                     <Checkbox
                                       checked={editCourseKeys.includes(opt.key)}
+                      disabled={usTeam && editCourseKeys.length >= 10 && !editCourseKeys.includes(opt.key)}
                                       onCheckedChange={(checked) => {
                                         setEditCourseKeys(prev =>
                                           checked ? [...prev, opt.key] : prev.filter(k => k !== opt.key)
@@ -1278,7 +1295,7 @@ export default function OrgDashboard() {
 
         {/* ── Flex Licences ─────────────────────────────────────────── */}
         {!hasAnnualContract && <p className="text-sm text-slate-600">Teams Flex Course Passes are a one-time purchase. Each licence has its own activate-by date, study term and reporting window, shown below.</p>}
-        {overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} />}
+        {!usTeam && overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} />}
 
         {/* ── Licence Expiry Tracking ────────────────────────────────── */}
         {overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} /></div>}
@@ -1288,8 +1305,8 @@ export default function OrgDashboard() {
         {/* ── Phase 5: Team Intelligence Sections ─────────────────────────── */}
 
         <section className="team-outcomes-report" data-view-active={managerView === "reports"}>
-        {overview.orgId && <FlexProgressDashboard orgId={overview.orgId} />}
-        {overview.orgId && <FlexLearnerDrilldowns key={overview.orgId} orgId={overview.orgId} />}
+        {!usTeam && overview.orgId && <FlexProgressDashboard orgId={overview.orgId} />}
+        {!usTeam && overview.orgId && <FlexLearnerDrilldowns key={overview.orgId} orgId={overview.orgId} />}
         {assessmentMember?.orgId === overview.orgId && <div className="mt-4">
           <h3 className="font-semibold text-slate-800">Recorded learner activity · {assessmentMember.label}</h3>
           <button type="button" className="workspace-text-link text-sm" onClick={() => setAssessmentMember(null)}>Close learner details</button>
@@ -1886,12 +1903,15 @@ export default function OrgDashboard() {
             {/* Shared course picker — required for both single and bulk mode */}
             <div className="space-y-1.5">
               <Label className="text-slate-700">Courses <span className="text-red-400 font-normal">*</span></Label>
+              {usTeam && <Input type="search" aria-label="Search team courses" placeholder="Search by state or course" value={courseSearch} onChange={event => setCourseSearch(event.target.value)} />}
               <div className="border border-slate-200 rounded-lg p-3 space-y-2 max-h-48 overflow-y-auto">
-                {getTeamCourseOptions(overview.province).filter(opt => !overview.allowedCourseKeys || overview.allowedCourseKeys.length === 0 || overview.allowedCourseKeys.includes(opt.key)).map(opt => (
+                {usTeam && !optionsFor(courseSearch).length && <p role="status">No matching courses available.</p>}
+                {optionsFor(courseSearch).map(opt => (
                   <label key={opt.key} className="flex items-center gap-2.5 cursor-pointer hover:bg-slate-50 rounded px-1 py-0.5">
                     <Checkbox
                       id={`assign-course-${opt.key}`}
                       checked={assignCourseKeys.includes(opt.key)}
+                      disabled={usTeam && assignCourseKeys.length >= 10 && !assignCourseKeys.includes(opt.key)}
                       onCheckedChange={(checked) => {
                         setAssignCourseKeys(prev =>
                           checked ? [...prev, opt.key] : prev.filter(k => k !== opt.key)

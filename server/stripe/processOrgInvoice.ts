@@ -1,3 +1,5 @@
+import { formatTeamPayment } from "./teamBillingDocuments";
+import { isUsTeamOrganization, isUsTeamSubscription } from "./usTeamContract";
 import { and, eq } from "drizzle-orm";
 import { organizations, subscriptions, stripeEventLog } from "../../drizzle/schema";
 import { sendOrgPaymentConfirmationEmail } from "../email";
@@ -21,6 +23,7 @@ export interface ProcessOrgInvoiceInput {
   stripeSubscriptionId: string;
   termMonths?: 6 | 12;
   amountPaid: number;
+  currency?: string;
   billingReason: string | null;
   hostedInvoiceUrl: string | null;
   invoicePdfUrl: string | null;
@@ -56,6 +59,9 @@ export async function processOrgInvoice(db: Database, input: ProcessOrgInvoiceIn
       const subData = await dependencies.retrieveSubscription(input.stripeSubscriptionId);
       const [stored] = await db.select().from(organizations).where(eq(organizations.id, input.organization.id)).limit(1);
       if (!stored || stored.stripeSubscriptionId !== input.stripeSubscriptionId) throw new Error("Invoice organization ownership mismatch");
+      if (isUsTeamOrganization(stored) || isUsTeamSubscription(subData)) {
+        throw new Error("US Teams invoices require paid annual fulfilment");
+      }
       const sixMonth = isSixMonthContract(subData, stored.billingType) || input.termMonths === 6;
       if (sixMonth && subData.id !== input.stripeSubscriptionId) throw new Error("Six-month subscription ownership mismatch");
       const paid = sixMonth ? await getPaidSixMonthContract(subData,
@@ -78,6 +84,7 @@ export async function processOrgInvoice(db: Database, input: ProcessOrgInvoiceIn
         const [organization] = await tx.select().from(organizations)
           .where(eq(organizations.id, input.organization.id)).limit(1).for("update");
         if (!organization || organization.stripeSubscriptionId !== input.stripeSubscriptionId) throw new Error("Invoice organization ownership changed");
+        if (isUsTeamOrganization(organization)) throw new Error("Incorrect US Teams invoice route");
         if (organization.status === "cancelled") ignored = "Organization contract is cancelled";
         else if (organization.termEnd && organization.termEnd > currentPeriodEnd!) ignored = "Older invoice cannot move the paid term backwards";
         if (!ignored) {
@@ -91,11 +98,13 @@ export async function processOrgInvoice(db: Database, input: ProcessOrgInvoiceIn
             eq(subscriptions.orgId, organization.id), eq(subscriptions.status, "active"),
           ));
         }
-        await tx.update(stripeEventLog).set({ dbProcessed: true, status: "db_completed_email_pending", lastError: null })
+        // Keep the lease through delivery, just as for manager onboarding.
+        await tx.update(stripeEventLog).set({ dbProcessed: true, lastError: null })
           .where(and(eq(stripeEventLog.stripeEventId, input.stripeEventId), eq(stripeEventLog.processingToken, token)));
       });
     } else {
       const [organization] = await db.select().from(organizations).where(eq(organizations.id, input.organization.id)).limit(1);
+      if (isUsTeamOrganization(organization)) throw new Error("Incorrect US Teams invoice route");
       currentPeriodEnd = organization?.termEnd ?? null;
       if (organization?.status === "cancelled") ignored = "Organization contract is cancelled";
     }
@@ -107,7 +116,7 @@ export async function processOrgInvoice(db: Database, input: ProcessOrgInvoiceIn
     await dependencies.sendPaymentEmail({
       managerEmail: input.organization.managerEmail, orgName: input.organization.name, seats: input.organization.seatsTotal,
       tierLabel: getOrganizationTierLabel(input.organization.tier, input.organization.province) + (input.termMonths === 6 ? " · billed every 6 months" : ""),
-      amountFormatted: `CA$${(input.amountPaid / 100).toFixed(2)}`, periodEnd: currentPeriodEnd,
+      amountFormatted: formatTeamPayment(input.currency ?? "cad", input.amountPaid), periodEnd: currentPeriodEnd,
       hostedInvoiceUrl: input.hostedInvoiceUrl, invoicePdfUrl: input.invoicePdfUrl, billingReason: input.billingReason ?? "",
     });
     await markStripeEventCompleted(db, input.stripeEventId, token);

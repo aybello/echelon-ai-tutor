@@ -263,7 +263,13 @@ test("read-only plan, exclusive durable backup, two locked updates and exact mon
   assert.match(db.calls[1], /READ ONLY/);
   assert(!db.calls.some(s => s.includes("UPDATE")));
   const backup = file("before.json");
-  const upgraded = await runClass4(db, config, { apply: dry.plan, backup });
+  const backupReference = "synthetic-recovery-point";
+  await assert.rejects(runClass4(db, config, { apply: dry.plan, backup }));
+  const upgraded = await runClass4(db, config, {
+    apply: dry.plan,
+    backup,
+    backupReference,
+  });
   assert(upgraded.committed);
   assert.deepEqual(
     upgraded.banks.map(b => b.contentVersion),
@@ -278,6 +284,14 @@ test("read-only plan, exclusive durable backup, two locked updates and exact mon
   );
   assert.throws(() => saveSnapshot(backup, {}));
   assert.throws(() => loadSnapshot(backup, "0".repeat(64)));
+  const committed = JSON.parse(
+    readFileSync(backup + ".committed.json", "utf8")
+  );
+  assert(
+    committed.committed &&
+      committed.plan === dry.plan &&
+      committed.backupReference === backupReference
+  );
   const restore = loadSnapshot(backup, dry.plan);
   const next = await runClass4(db, config, { restore });
   assert.notEqual(next.plan, dry.plan);
@@ -285,6 +299,7 @@ test("read-only plan, exclusive durable backup, two locked updates and exact mon
   const reverted = await runClass4(db, config, {
     apply: next.plan,
     backup: file("after.json"),
+    backupReference,
     restore,
   });
   assert.deepEqual(
@@ -313,7 +328,11 @@ test("rejects stale plan, nontransactional tables, wrong target, post-write drif
     const apply = class4Plan(target, metadata, rows).report.plan;
     if (failure === "stale") db.rows[0].tip = "other";
     await assert.rejects(
-      runClass4(db, config, { apply, backup: file(failure) })
+      runClass4(db, config, {
+        apply,
+        backup: file(failure),
+        backupReference: "fixture",
+      })
     );
     assert.equal(db.calls.at(-1), "rollback");
     assert(!db.calls.includes("commit"));
@@ -337,9 +356,16 @@ test("strict production CLI, explicit action approval, verified TLS and private 
       ECHELON_CLASS4_APPROVAL: "approved-rollback-" + plan,
     })
   );
+  assert.throws(() =>
+    class4Args(args, {
+      ...env,
+      ECHELON_CLASS4_APPROVAL: "approved-upgrade-" + plan,
+    })
+  );
   assert.equal(
     class4Args(args, {
       ...env,
+      ECHELON_CLASS4_BACKUP_REFERENCE: "synthetic-recovery-point",
       ECHELON_CLASS4_APPROVAL: "approved-upgrade-" + plan,
     }).apply,
     plan
@@ -352,4 +378,232 @@ test("strict production CLI, explicit action approval, verified TLS and private 
   assert.throws(() => loadSnapshot(file("link"), plan));
   chmodSync(path, 0o644);
   assert.throws(() => loadSnapshot(path, plan));
+});
+
+// Use the actual reviewed expansion packages. The 503 historical items below
+// reproduce only the reported aggregate shortfall, never production evidence.
+function expansionFixture(staged = false) {
+  const { metadata, rows } = fixture();
+  const bankKey = banks[1];
+  const reviewed = corrections.filter(e => e.bankKey === bankKey);
+  const original = rows.filter(q => q.bankKey === banks[0]);
+  const template = rows.find(q => q.bankKey === bankKey && q.questionNum === 1);
+  const legacy = [];
+  const areas = mockBlueprintForBank(bankKey, 2025);
+  for (const [i, count] of [45, 207, 45, 87, 119].entries()) {
+    for (let n = 0; n < count; n++) {
+      legacy.push({
+        ...template,
+        id: 10001 + legacy.length,
+        questionNum: legacy.length + 1,
+        module: areas[i].module,
+        cognitiveLevel: null,
+        isCalc: n < [0, 7, 2, 0, 0][i] ? "yes" : "no",
+      });
+    }
+  }
+  const expansion = ["exam-bank-expansion", "exam-bank-gap-1000"].flatMap(
+    folder => {
+      const file = new URL(
+        `../../content/${folder}/wpi-class4-water-coll/additions.json`,
+        import.meta.url
+      );
+      return JSON.parse(readFileSync(file, "utf8"));
+    }
+  );
+  assert.equal(expansion.length, 497);
+  return {
+    metadata,
+    rows: [
+      ...original,
+      ...legacy,
+      ...expansion.map(q => {
+        const edit = reviewed.find(e => e.questionNum === q.questionNum);
+        const content = edit
+          ? { ...edit.expected, ...(staged ? {} : edit.set) }
+          : q;
+        return {
+          id: 20000 + q.questionNum,
+          bankKey,
+          questionNum: q.questionNum,
+          question: content.question,
+          options: JSON.stringify(content.options),
+          correctIndex: content.correctIndex,
+          explanation: content.explanation,
+          steps: q.steps ?? null,
+          tip: null,
+          topic: q.topic,
+          module: q.module,
+          cognitiveLevel: q.cognitiveLevel,
+          isCalc: q.isCalc,
+          difficulty: q.difficulty,
+          reviewStatus: "approved",
+        };
+      }),
+    ],
+  };
+}
+
+test("the two Collection upgrades remain independently required before joint activation", async () => {
+  const { metadata, rows } = expansionFixture(true);
+  const { wastewaterPlans } = await import("./plans.mjs");
+  const staged = wastewaterPlans().upgrades.filter(q => q.bankKey === banks[1]);
+  assert.equal(staged.length, 2);
+  for (const edit of staged) {
+    const row = rows.find(
+      r => r.bankKey === banks[1] && r.questionNum === edit.questionNum
+    );
+    Object.assign(row, edit.expected, {
+      options: JSON.stringify(edit.expected.options),
+    });
+  }
+  const { report } = class4Plan(target, metadata, rows);
+  assert.equal(report.banks[1].corrections.staged, 2);
+  assert.equal(report.plan, null);
+});
+
+test("strict Collection uses exact reviewed content without reassigning the 503 legacy items", () => {
+  const { metadata, rows } = expansionFixture();
+  const before = structuredClone(rows);
+  const run = () => class4Plan(target, metadata, rows);
+  const { report, snapshot } = run();
+  const collection = report.banks[1];
+  assert.deepEqual(collection.review, {
+    expected: 152,
+    matched: 152,
+    missing: 0,
+    changed: 0,
+  });
+  assert.deepEqual(
+    collection.storedAreas.map(a => [
+      a.available,
+      a.recall,
+      a.application,
+      a.calculations,
+    ]),
+    [
+      [45, 0, 0, 0],
+      [207, 0, 0, 7],
+      [45, 0, 0, 2],
+      [87, 0, 0, 0],
+      [119, 0, 0, 0],
+    ]
+  );
+  assert.deepEqual(
+    collection.areas.map(a => [a.recall, a.application, a.calculations]),
+    [
+      [7, 26, 7],
+      [6, 23, 7],
+      [4, 20, 4],
+      [8, 22, 0],
+      [5, 31, 13],
+    ]
+  );
+  assert(
+    report.eligible && report.banks.every(b => b.forms && b.projectedBankChecks)
+  );
+  const modules = JSON.parse(snapshot.after[1].modules);
+  assert(
+    rows
+      .filter(q => q.bankKey === banks[1])
+      .every(q => modules.includes(q.module))
+  );
+  assert.deepEqual(rows, before);
+  const pump = rows.find(q => q.bankKey === banks[1] && q.questionNum === 2396);
+  for (const [field, value] of Object.entries({
+    question: "Changed",
+    options: '["1","2","3","4"]',
+    explanation: "New",
+    steps: null,
+    cognitiveLevel: "recall",
+    isCalc: "no",
+    topic: "Other",
+    module: "Other",
+    questionNum: 99999,
+    reviewStatus: "rejected",
+  })) {
+    const prior = pump[field];
+    pump[field] = value;
+    if (field === "reviewStatus") assert.throws(run);
+    else assert.equal(run().report.plan, null, field);
+    pump[field] = prior;
+  }
+});
+
+test("every projected calculation matches independently recomputed values and final steps", async () => {
+  const { rows } = expansionFixture();
+  const { parseLearnerQuestions } =
+    await import("../../server/routers/quizRouter.ts");
+  const { collectionMockPool } =
+    await import("../../server/collectionMockPool.ts");
+  const pool = collectionMockPool(
+    parseLearnerQuestions(rows.filter(q => q.bankKey === banks[1]))
+  );
+  const review = JSON.parse(
+    readFileSync(
+      new URL("../../server/collectionMockReview.json", import.meta.url),
+      "utf8"
+    )
+  );
+  const tasks = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../content/wpi-class4-collection/review/task-map.json",
+        import.meta.url
+      ),
+      "utf8"
+    )
+  );
+  const source = new Map(
+    rows.filter(q => q.bankKey === banks[1]).map(q => [q.questionNum, q])
+  );
+  for (const [id, [task, level]] of Object.entries(review)) {
+    assert(tasks.groups.some(g => g.key === task));
+    assert.equal(source.get(Number(id)).cognitiveLevel, level);
+  }
+  const answers = {
+    2344: 240 / 15,
+    2392: (100 * 28) / 32,
+    2396: 14400 / 18,
+    2542: (0.6 * 18000) / 540,
+    2546: (6300 / 15 + 14 * 12) / 60,
+    2592: 7300 / 25,
+    2600: 14700 / 28,
+    2341: 14 * 68,
+    2347: (30 * 7200) / 1000,
+    2544: 90 - 12 - 45 - 18,
+    2548: Math.round((3.1416 * 0.36 * 85 + 24) * 100) / 100,
+    2645: 7200 / 1.44,
+    2741: (140 * 1500) / 1000 - 65,
+    2745: 300 + 180 - 310,
+    2498: (396 + 180) / 1800,
+    2596: Number((8 * 30 * 0.04 - 6.4).toFixed(1)),
+    2649: (100 * 45) / 450,
+    2696: 412.5 * 30 * 0.16,
+    2342: 850 * 310,
+    2349: 272000 + 52000,
+    2395: 1.8 * 850000,
+    2449: 12600 * 4.5,
+    2450: 27200 + 7200,
+    2541: 310000 / 620,
+    2545: 12 * 485000,
+    2549: 380 * (1450 - 890) - 30800,
+    2599: 1385100 * 0.65,
+    2648: 1180000 / 295,
+    2738: 480000 - 306000 - 94000,
+    2742: 340000 / 850,
+    2746: 667000 + 66700 - 133700,
+  };
+  assert.equal(pool.length, 152);
+  for (const q of pool.filter(q => q.isCalc)) {
+    const key = q.options[q.correctIndex];
+    assert.equal(q.steps.at(-1).c, key);
+    assert.equal(
+      parseFloat(key.replace("$", "")),
+      answers[q.id],
+      "Check Calculation " + q.id
+    );
+    delete answers[q.id];
+  }
+  assert.deepEqual(answers, {});
 });

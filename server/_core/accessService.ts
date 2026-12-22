@@ -106,7 +106,9 @@ export async function getEntitlementsForIdentity(
   identity: VerifiedIdentity,
 ): Promise<ResolvedEntitlements> {
   const email = identityEmail(identity);
-  return resolveEntitlementsByEmail(email);
+  return identity.type === "oauth"
+    ? resolveEntitlementsByEmail(email, identity.userId)
+    : resolveEntitlementsByEmail(email);
 }
 
 /**

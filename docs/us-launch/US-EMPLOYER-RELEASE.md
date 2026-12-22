@@ -1,0 +1,37 @@
+# US employer release review
+
+Individual US course checkout stays open. This candidate leaves employer checkout closed. No migration, licence backfill or sales activation is included. The manager can reach the enquiry page and existing sign-in even if the offer query is unavailable.
+
+## Decisions before opening
+
+The owner must confirm the entire annual USD offer first. A named operator has one stream for US$449 or All Streams for US$749. The manager does not consume a seat. The minimum is two, the maximum is 500. Revoking a seat does not free a place for another person that year. All plans renew annually until canceled. There is no US six-month, Flex or hiring offer.
+
+| Seat numbers | Discount on those seats |
+| --- | ---: |
+| 1–9 | 0% |
+| 10–24 | 10% |
+| 25–49 | 15% |
+| 50–99 | 20% |
+| 100–249 | 25% |
+| 250–500 | 30% |
+
+Two single-stream seats total US$898 before tax. Ten All Streams seats total US$7,415.10 before tax. Canadian offers retain their five-seat minimum and existing terms.
+
+The proposed integration uses Stripe automatic tax on tax-exclusive USD amounts. This is a pending policy choice. Confirm the applicable product tax code, tax registrations, seller location, address collection and Stripe Tax settings with the responsible owner before any activation. Do not infer a tax obligation or exemption from local tests. A different policy needs another reviewed change. The controls in [commercial availability](../../server/commercialAvailability.ts) stay false and null until both approvals have been recorded in a separate release.
+
+## Payment and access checks
+
+1. Compare [the explicit library](../../shared/usTeamLibrary.ts) against live inventory on the serving release. It contains 133 distinct product keys. Four water supply courses are deliberately offered in both water streams. A stream is available for a new order only if every listed key is active, released and meeting inventory. Two wastewater passes also require the existing reviewed edition. No change to the NY additional practice selector is required.
+2. Verify the US origin and the manager’s identity. The checkout code is scoped to this purchase flow, expires after ten minutes and can be used once. The resulting 15-minute proof cannot sign a user in. An authenticated manager uses the existing verified account.
+3. Check the USD graduated price, intervals, subscription quantity and pending order together. The server reserves a keyed order in the Stripe event log before creating a payable checkout. A lost response uses the same Stripe idempotency key. A confirmed expired session can be replaced. Hold ambiguous outcomes older than 20 hours, changes to an outstanding checkout, cancellations and disputed orders for support review. Never work around a hold by changing the organization name or clearing a ledger entry.
+4. Confirm the production destination in Stripe Workbench receives `invoice.payment_succeeded`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`, `charge.refunded` and `charge.dispute.created`. Review existing delivery attempts on each destination independently. Do not resend. Verify the billing portal allows payment management and cancellation without plan, quantity or price changes.
+5. The paid-invoice handler checks the current subscription, checkout, manager, customer, annual price, seat count, tax, invoice lines, period, invoice payment, succeeded intent and captured charge. It binds the payment to its term and writes the organization and manager in a transaction. A return URL, open session, subscription update or unverified invoice cannot create learner access. A subsequent paid term uses the existing renewal ledger. Cancellation, failed payment with delinquent subscription, refund and dispute are tested separately. Ambiguous or reversed payments need private review.
+6. Verify the manager’s email-code login, assigned and revoked seats, payment confirmation, hosted invoice, progress attribution, USD amounts and dates. US assignments write named memberships and annual usage only. Enrollment mail follows commit. A verified learner must have an assigned operator membership for the requested course, the correct stream, live inventory and a current paid term. The wastewater adapter also checks the exact grant source. A separate personal purchase stays independent.
+
+## Rehearsal and rollback
+
+Follow [test isolation](../test-safety.md). Use a disposable local CI database with the application schema, the safety preload first and synthetic Stripe and mail adapters. Exercise `server/stripe/usTeamBilling.integration.test.ts`, `server/teams/usTeamAccess.integration.test.ts` and `server/webhook.integration.test.ts` serially. Include the US offer, contract, attribution and pricing tests and the US alignment browser suite. The synthetic activation exists only in tests.
+
+Obtain code review for the exact candidate and confirm the deployed source fingerprint on both hosts before the production checks. Follow [payment verification](RELEASE-CHECK.md), [content transactions](REVIEWED-CORRECTIONS.md) and [joint Class IV review](CLASS4-ROLLOUT.md) independently. No real payment, email, webhook replay, data change or sales activation is part of the rehearsal.
+
+Before sales, Manus can revert the employer commits independently. After sales, close new checkout first and preserve paid access, signed webhook fulfilment and billing support. A rollback that removes the paid-term reader or restores a Canadian fallback needs a separate continuity plan. Keep existing payment evidence, memberships, usage records and learner history intact.

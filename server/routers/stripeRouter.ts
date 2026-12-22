@@ -7,7 +7,7 @@ import { hasWastewaterPass } from "../wastewaterCourses/access";
 import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
 import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
-import { checkoutOrigin, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
+import { checkoutOrigin, hostnameFromAuthority, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
 import { getOperatorReceipt, listOperatorReceipts } from "../stripe/operatorReceipt";
@@ -60,6 +60,8 @@ import {
   ORGANIZATION_COMMERCE_ENABLED,
   ORGANIZATION_COMMERCE_HOLD_MESSAGE,
   US_TEAM_COMMERCE_ENABLED,
+  US_TEAM_TAX_POLICY,
+  canSellUsTeamTier,
   US_TEAM_COMMERCE_HOLD_MESSAGE,
 } from "../commercialAvailability";
 
@@ -583,6 +585,11 @@ export const stripeRouter = router({
       });
       let stripeCustomerId: string | null | undefined;
       if (managerOrg) {
+        if ((managerOrg.province === "united-states" || managerOrg.billingType === "stripe-us-12m") &&
+            (siteForHostname(new URL(appBaseUrl).hostname)?.region !== "US" ||
+             !checkoutIdentityMatches(ctx, managerOrg.managerEmail))) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Use the US team owner's account on echelonpass.com." });
+        }
         stripeCustomerId = managerOrg.stripeCustomerId;
         if (managerOrg.billingType === "invoice" || !stripeCustomerId) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This organization uses invoice billing or has no billing customer. Contact support to recover team billing." });
       } else {
@@ -737,6 +744,7 @@ export const stripeRouter = router({
       // minimum, enforced in the handler below.
       seats: z.number().int().min(2).max(500),
       managerEmail: z.string().email(),
+      managerProof: z.string().max(2048).optional(),
       analyticsContext: z.object({
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
         device: z.enum(["desktop", "mobile", "tablet"]),
@@ -745,23 +753,41 @@ export const stripeRouter = router({
       }).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
-      const appBaseUrl = assertUSNotEmployerCheckout(ctx.req);
+      const usTeam = input.province === "united-states";
+      const appBaseUrl = usTeam ? requestCheckoutOrigin(ctx.req) : assertUSNotEmployerCheckout(ctx.req);
       if (!ORGANIZATION_COMMERCE_ENABLED) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
           message: ORGANIZATION_COMMERCE_HOLD_MESSAGE,
         });
       }
-      // US team plans are priced and plumbed but held until the US banks are
-      // activated and US-team fulfilment is in place.
-      if (input.province === "united-states" && !US_TEAM_COMMERCE_ENABLED) {
-        throw new TRPCError({
-          code: "PRECONDITION_FAILED",
-          message: US_TEAM_COMMERCE_HOLD_MESSAGE,
-        });
+      if (usTeam) {
+        if (!US_TEAM_COMMERCE_ENABLED || US_TEAM_TAX_POLICY !== "stripe-automatic" ||
+            siteForHostname(hostnameFromAuthority(ctx.req.headers.host))?.region !== "US" ||
+            ctx.req.headers.origin !== appBaseUrl || input.termMonths !== 12) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: US_TEAM_COMMERCE_HOLD_MESSAGE });
+        }
+        const { verifiedUsTeamBuyer } = await import("../teams/usTeamBuyer");
+        const managerEmail = normalizeEmail(input.managerEmail);
+        if (!managerEmail || !await verifiedUsTeamBuyer(ctx, input.managerEmail, input.managerProof)) {
+          throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in with the email that will manage this team." });
+        }
+        if (/[<>\x00-\x1f]/.test(input.orgName)) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Enter a valid organization name." });
+        }
+        const db = await getDb();
+        if (!db || !await canSellUsTeamTier(input.tier, db)) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: US_TEAM_COMMERCE_HOLD_MESSAGE });
+        }
+        const priceId = await getOrCreateTeamPrice(input.tier,
+          getTeamBasePriceCents(input.province, input.tier, 12), "usd", teamBandsForRegion(input.province), 12);
+        const { createUsTeamCheckout } = await import("../stripe/usTeamCheckout");
+        return createUsTeamCheckout(db, {
+          managerEmail, orgName: input.orgName, seats: input.seats, tier: input.tier, priceId,
+        }, stripe.checkout.sessions);
       }
       // Canadian regions keep the 5-seat minimum; only US micro-teams go to 2.
-      if (input.province !== "united-states" && input.seats < 5) {
+      if (input.seats < 5) {
         throw new TRPCError({
           code: "BAD_REQUEST",
           message: "Teams subscriptions require 5 to 500 operator licences.",
@@ -770,8 +796,7 @@ export const stripeRouter = router({
       if (!supportsTeamTerm(input.province, input.tier, input.termMonths)) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Six-month subscriptions require All Streams in Canada." });
       }
-      // Charge currency and volume bands follow the team region (USD + deeper
-      // enterprise bands for US; CAD + national bands otherwise).
+      // Preserve the existing Canadian subscription flow.
       const teamCurrency = teamRegionCurrency(input.province);
       // Graduated volume pricing: Stripe applies the band arithmetic itself
       const priceId = await getOrCreateTeamPrice(
@@ -860,6 +885,12 @@ export const stripeRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
 
       const org = await resolveManagedOrganization(ctx, { orgId: input.orgId, ownerOnly: true });
+
+      // US seats are fixed for the paid annual term. An unpaid proration
+      // must never increase a US team's capacity.
+      if (org?.province === "united-states" || org?.billingType === "stripe-us-12m") {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Contact support to change your annual US team order." });
+      }
 
       // Paid Flex reporting can admit a manager after the subscription term ends.
       // Match orgRouter's Annual write policy before any billing side effect.

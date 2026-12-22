@@ -1,0 +1,44 @@
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { getCourseByKey } from "../../shared/courseRegistry";
+import { US_TEAM_LIBRARY } from "../../shared/usTeamLibrary";
+import { wastewaterVersion } from "../../shared/wastewaterPaths";
+import { currentUsTeamKeys, MINIMUM_LIVE_QUESTION_COUNT } from "../commercialAvailability";
+import { usTeamRouter } from "../routers/usTeamRouter";
+import type { TrpcContext } from "../_core/context";
+
+const database = vi.hoisted(() => ({ rows: vi.fn() }));
+vi.mock("../db", () => ({
+  getDb: async () => ({
+    select: () => ({ from: () => ({ where: () => ({ groupBy: database.rows }) }) }),
+  }),
+}));
+vi.mock("../commercialAvailability", async original => ({
+  ...await original<typeof import("../commercialAvailability")>(),
+  US_TEAM_COMMERCE_ENABLED: true,
+  US_TEAM_TAX_POLICY: "stripe-automatic",
+}));
+
+afterEach(() => { vi.unstubAllEnvs(); });
+
+describe("US employer inventory", () => {
+  it("advertises only complete streams and rechecks live inventory on the assigned key", async () => {
+    const counts = US_TEAM_LIBRARY["all-access"].map(key => ({
+      bankKey: getCourseByKey(key)!.questionBankKey, questionCount: MINIMUM_LIVE_QUESTION_COUNT,
+    }));
+    database.rows.mockResolvedValue(counts);
+    vi.stubEnv("US_WASTEWATER_RELEASE", wastewaterVersion);
+    const ctx = { user: null, studentEmail: null, req: { headers: { host: "echelonpass.com" } },
+      res: { setHeader: vi.fn() } } as unknown as TrpcContext;
+    const buyer = usTeamRouter.createCaller(ctx);
+    expect((await buyer.offer())?.tiers).toEqual(Object.keys(US_TEAM_LIBRARY));
+    const db = (await (await import("../db")).getDb())!;
+    const ny = "ny-water-treatment";
+    expect(await currentUsTeamKeys("stream-water", db)).toContain(ny);
+    counts.find(c => c.bankKey === getCourseByKey(ny)!.questionBankKey)!.questionCount--;
+    expect(await currentUsTeamKeys("stream-water", db)).not.toContain(ny);
+    expect((await buyer.offer())?.tiers).toEqual(["stream-wastewater", "stream-water-dist", "stream-wastewater-coll"]);
+    vi.stubEnv("US_WASTEWATER_RELEASE", "unapproved");
+    expect((await buyer.offer())?.tiers).toEqual(["stream-water-dist"]);
+    expect(await currentUsTeamKeys("class1", db)).toEqual([]);
+  });
+});

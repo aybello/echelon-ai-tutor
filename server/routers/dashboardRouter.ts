@@ -540,7 +540,7 @@ export const dashboardRouter = router({
     let examType = input?.courseKey ?? "oit";
     // Resolve current primary study focus (avoids stale stored examType — same pattern as triggerEngine)
     if (!input?.courseKey) try {
-      const entitlements = await resolveEntitlementsByEmail(email ?? "");
+      const entitlements = await resolveEntitlementsByEmail(email ?? "", userId);
       if (entitlements.unlockedExamTypes.length > 0) {
         const focus = await resolvePrimaryStudyFocus({
           email: email ?? null,
@@ -678,7 +678,7 @@ export const dashboardRouter = router({
       // This keeps readinessScore and studyPlan scoped to the same course.
       let examTypeFilter = input?.examType ?? null;
       if (!examTypeFilter && email) {
-        const entitlements = await resolveEntitlementsByEmail(email);
+        const entitlements = await resolveEntitlementsByEmail(email, userId);
         const focus = await resolvePrimaryStudyFocus({ email, unlockedExamTypes: entitlements.unlockedExamTypes });
         examTypeFilter = focus.examType;
       }
@@ -716,7 +716,7 @@ export const dashboardRouter = router({
     // Resolve primary focus if no explicit examType is provided
     let examTypeFilter: string | null = input?.examType ?? null;
     if (!examTypeFilter && email) {
-      const entitlements = await resolveEntitlementsByEmail(email);
+      const entitlements = await resolveEntitlementsByEmail(email, userId);
       const focus = await resolvePrimaryStudyFocus({ email, unlockedExamTypes: entitlements.unlockedExamTypes });
       examTypeFilter = focus.examType;
     }
@@ -998,7 +998,7 @@ export const dashboardRouter = router({
     }
 
     // Resolve live entitlements to get the list of unlocked exam types
-    const entitlements = email ? await resolveEntitlementsByEmail(email) : null;
+    const entitlements = email ? await resolveEntitlementsByEmail(email, ctx.user?.id) : null;
     const unlockedExamTypes = entitlements?.unlockedExamTypes ?? [];
 
     const focus = await resolvePrimaryStudyFocus({ email, unlockedExamTypes });
@@ -1031,7 +1031,7 @@ export const dashboardRouter = router({
     }).optional())
     .query(async ({ ctx, input }) => {
       const identity = resolveDashboardIdentity(ctx);
-      const entitlements = identity.email ? await resolveEntitlementsByEmail(identity.email) : null;
+      const entitlements = identity.email ? await resolveEntitlementsByEmail(identity.email, identity.userId) : null;
       const requested = input?.courseKey
         ?? (await resolvePrimaryStudyFocus({ email: identity.email, unlockedExamTypes: entitlements?.unlockedExamTypes ?? [] })).courseKey;
       const course = requested ? resolveCourseKey(requested) : null;

@@ -8,7 +8,8 @@ import { verifyWastewaterPlan } from "./us-launch/plans.mjs";
 import inventory from "../shared/operatorQuestionCounts.json" with { type: "json" };
 import { matchedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting.ts";
 import { usWastewaterOutline } from "../shared/usWastewaterOutline.ts";
-import { mockBlueprintForBank } from "../server/mockBlueprint.ts";
+import { mockBlueprintForBank, selectBlueprintQuestions, WPI_COLLECTION_BANK } from "../server/mockBlueprint.ts";
+import { projectCollection } from "../server/collectionMockPool.ts";
 import { ENV } from "../server/_core/env.ts";
 import {
   activeMockQuestion, issueMockSession, mockSpecification, scoredMockQuestionNums,
@@ -111,11 +112,23 @@ for (const stream of ["wastewater-treatment", "wastewater-collection"]) {
       assert.deepEqual(blueprint.map(area => area.total), outline.topics.map(t => t.count));
       assert.equal(blueprint.reduce((n, area) => n + area.calculations, 0), outline.calculations);
     }
+    let reviewedCollection;
+    if (bankKey === WPI_COLLECTION_BANK) {
+      const { projected, review } = projectCollection(pool);
+      assert.equal(review.expected, 152);
+      assert.equal(review.matched, review.expected);
+      assert.equal(review.changed + review.missing, 0);
+      const scored = selectBlueprintQuestions(projected, blueprint, 100, () => 0.5);
+      assert.equal(scored.filter(q => q.isCalc).length, 16);
+      assert.equal(scored.filter(q => q.cognitiveLevel === "recall").length, 20);
+      reviewedCollection = projected.length;
+    }
     const calc = pool.filter(q => q.isCalc);
     report.push({
       courseKey, snapshot: inventory.counts[courseKey], additions: pool.length, calc: calc.length,
       metric: hits(calc, metric), customary: hits(calc, customary), regional: hits(pool, regional),
       withheld: withheld.length, proposals: fixes.length,
+      reviewedCollection: reviewedCollection ?? "n/a",
       matching2025Module: blueprint ? pool.filter(q => blueprint.some(a => a.module === q.module)).length : "n/a",
     });
   }

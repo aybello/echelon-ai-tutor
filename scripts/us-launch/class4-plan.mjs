@@ -2,6 +2,12 @@
 // snapshot. Only "report" is safe to retain as aggregate operator evidence.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import {
+  collectionReviewDigest,
+  projectCollection,
+} from "../../server/collectionMockPool.ts";
+import { extendedStateFor } from "../../shared/extendedMock.ts";
+import { REGIONAL_WASTEWATER_STATES } from "../../shared/usWastewaterRegionalOutline.ts";
 import { auditWastewater } from "../audit-us-wastewater.ts";
 
 import {
@@ -47,8 +53,33 @@ function coverage(pool, outline) {
 // Missouri restricts the entire candidate pool before the strict selector.
 // Exercise both the ordinary form and regional forms with extra questions.
 function checkForms(course, bank, pool, outline) {
-  for (const state of [undefined, "AZ", "NV", "OR", "MO", "MS", "SC"]) {
-    const spec = mockSpecification(course, state);
+  const states = [undefined, "AK", "AZ", ...REGIONAL_WASTEWATER_STATES];
+  if (bank === WPI_CLASS4_BANK) states.push("MO");
+  const forms = states.flatMap(state =>
+    extendedStateFor(course, state)
+      ? [
+          [state, false],
+          [state, true],
+        ]
+      : [[state, false]]
+  );
+  for (const [state, extended] of forms) {
+    // Exercise the January 1 switch even in a pre-transition dry run. Without
+    // an effective date, an ordinary Canadian draw could masquerade as MO.
+    const effective =
+      state === "MO"
+        ? new Date(
+            Math.max(Date.now(), Date.parse("2027-01-01T00:00:00-06:00"))
+          )
+        : undefined;
+    const spec = mockSpecification(
+      course,
+      state,
+      effective,
+      undefined,
+      extended
+    );
+    if (state === "MO" && spec.pretestState !== "MO") return false;
     assert(
       spec.bankKey === bank &&
         spec.scoredCount === 100 &&
@@ -56,7 +87,7 @@ function checkForms(course, bank, pool, outline) {
     );
     let candidates = pool;
     if (spec.pretestState === "MO") {
-      const profile = usWastewaterMock(course, state);
+      const profile = usWastewaterMock(course, state, effective);
       if (!profile) return false;
       candidates = pool.filter(q =>
         Object.hasOwn(profile.targets, profile.topicFor(q))
@@ -142,6 +173,9 @@ export function class4Plan(target, metadata, rows, restore) {
     const outline = mockBlueprintForBank(bank, 2025);
     const source = rows.filter(q => q.bankKey === bank);
     const pool = parseLearnerQuestions(source);
+    const collection =
+      bank === WPI_COLLECTION_BANK ? projectCollection(pool) : undefined;
+    const strictPool = collection?.projected ?? pool;
     const audit = current.find(b => b.courseKey === course);
     const expected = upgrade(meta, pool, outline);
     proposed.push(expected);
@@ -170,14 +204,18 @@ export function class4Plan(target, metadata, rows, restore) {
         "modules",
       ].every(field => metadata[i][field] === expected[field]),
       legacyDraw: audit.mockDraw,
-      forms: checkForms(course, bank, pool, outline),
+      forms: checkForms(course, bank, strictPool, outline),
+      ...(collection && {
+        storedAreas: coverage(pool, outline),
+        review: collection.review,
+      }),
       classificationsValid: source.every(
         q =>
           ["yes", "no"].includes(q.isCalc) &&
           Number.isSafeInteger(q.correctIndex) &&
           Number.isSafeInteger(q.questionNum)
       ),
-      areas: coverage(pool, outline),
+      areas: coverage(strictPool, outline),
     };
   });
   const projected = auditWastewater(rows, proposed);
@@ -192,6 +230,13 @@ export function class4Plan(target, metadata, rows, restore) {
       s.legacyDraw &&
       s.forms &&
       s.classificationsValid &&
+      // Native banks need no expansion. Once the reviewed expansion is
+      // present, every pin has to match even if the quotas could still draw.
+      (!s.review ||
+        (!s.review.changed &&
+          (s.review.matched === s.review.expected ||
+            (s.review.matched === 0 &&
+              s.storedAreas.every(a => a.feasible))))) &&
       s.strict2025Feasible &&
       s.projectedBankChecks &&
       s.areas.every(a => a.feasible)
@@ -205,6 +250,7 @@ export function class4Plan(target, metadata, rows, restore) {
     action: "upgrade",
     target,
     questions: digest(rows),
+    collectionReviewDigest,
     outlines: digest(banks.map(bank => mockBlueprintForBank(bank, 2025))),
     before,
     after: proposed,
