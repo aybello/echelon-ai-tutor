@@ -773,7 +773,7 @@ function MockExamWorkspace({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; }
-  }, [productKey, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [productKey, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   const handleSubmit = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);

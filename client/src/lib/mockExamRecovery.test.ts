@@ -147,12 +147,14 @@ describe("mock exam terminal results recovery action", () => {
     expect(studyText("en", "mock.finalizing.startNew")).toBe("Start a new exam");
   });
   it.each([
-    [undefined, "class1-water", false],
-    ["NV", "wpi-class2-wastewater", false],
-    ["SD", "us-class1-water", false],
-    ["AL", "us-class1-water", true],
-    ["DE", "de-water-treatment", false],
-  ] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s)", async (stateCode, productKey, extended) => {
+    [undefined, "class1-water", false, false],
+    ["NV", "wpi-class2-wastewater", false, false],
+    ["SD", "us-class1-water", false, false],
+    ["AL", "us-class1-water", true, false],
+    ["DE", "de-water-treatment", false, false],
+    ["GA", "wpi-class4-wastewater", false, true],
+    ["NV", "wpi-class4-water-coll", false, true],
+  ] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s, course=%s)", async (stateCode, productKey, extended, governedClassIV) => {
     const extendedChoice = extendedStateFor(productKey, stateCode);
     const region = stateCode === "SD" || stateCode === "NV" ? stateCode : undefined;
     const localPractice = usWastewaterMock(productKey, stateCode);
@@ -162,6 +164,7 @@ describe("mock exam terminal results recovery action", () => {
     const startingRef = { current: false };
     const setExamState = vi.fn();
     const error = vi.fn();
+    const info = vi.fn();
     const setters = Object.fromEntries([
       "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
@@ -172,17 +175,17 @@ describe("mock exam terminal results recovery action", () => {
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       // These are lexical dependencies of the real component callback, not handler logic.
       extended, extendedChoice, EXAM_QUESTIONS: 110, EXAM_DURATION: 10800, usMockFormat,
-      region, municipalGrade: undefined, localPractice, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
+      region, municipalGrade: undefined, localPractice, governedClassIV, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: "user:5" }, activityActorKey: "user:5", showProvinceSelector: false, selectedProvince: "Ontario",
       resolveCourseKey: () => ({ questionBankKey: "class1-water" }), deadlineRef: { current: null }, finalTimeRef: { current: 0 },
-      submitMock: { reset: vi.fn() }, resultSavedRef: { current: true }, setExamState, toast: { error },
+      submitMock: { reset: vi.fn() }, resultSavedRef: { current: true }, setExamState, toast: { error, info },
     });
     const first = callback();
     await callback();
     expect(mutateAsync).toHaveBeenCalledTimes(1);
     expect(mutateAsync).toHaveBeenCalledWith({
       courseKey: productKey, accessToken: undefined,
-      ...(extended ? { studyState: "AL", extendedPractice: true } : region ? { studyState: region } : {}),
+      ...(extended ? { studyState: "AL", extendedPractice: true } : region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
     });
     expect(startingRef.current).toBe(true);
     finish({ sessionId: "new-exam", token: "new-token", examType: productKey, preview: false, duration: 10800,
@@ -192,6 +195,20 @@ describe("mock exam terminal results recovery action", () => {
     expect(setExamState).toHaveBeenCalledWith("active");
     expect(setters.setDelawareThreshold).toHaveBeenCalledWith(stateCode === "DE" ? 0.75 : undefined);
     expect(startingRef.current).toBe(false);
+    if (governedClassIV) {
+      expect(info).toHaveBeenCalledTimes(1);
+      expect(info).toHaveBeenCalledWith(
+        "This mock follows the topic mix in your state’s linked study guide.", { duration: 10000 });
+    } else expect(info).not.toHaveBeenCalled();
+  });
+  it("refreshes the real start callback when Class IV metadata changes", () => {
+    const declaration = findNode((node): node is ts.VariableDeclaration => ts.isVariableDeclaration(node)
+      && node.name.getText(ast) === "startExam");
+    if (!declaration.initializer || !ts.isCallExpression(declaration.initializer)) throw new Error("startExam useCallback missing");
+    const dependencies = declaration.initializer.arguments[1];
+    expect(dependencies && ts.isArrayLiteralExpression(dependencies)).toBe(true);
+    if (!dependencies || !ts.isArrayLiteralExpression(dependencies)) throw new Error("startExam dependencies missing");
+    expect(dependencies.elements.map(element => element.getText(ast))).toContain("governedClassIV");
   });
   it.each(["failed issue", "actor changed", "wrong grade", "wrong count", "wrong clock", "preview"])("preserves the current draft when %s prevents a new exam", async reason => {
     const municipalGrade = reason === "failed issue" || reason === "actor changed" ? undefined : "D";
@@ -219,7 +236,7 @@ describe("mock exam terminal results recovery action", () => {
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       extended: false, extendedChoice: undefined, usMockFormat,
       municipalGrade, EXAM_QUESTIONS: 50, EXAM_DURATION: 7200,
-      region: undefined, localPractice: undefined, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
+      region: undefined, localPractice: undefined, governedClassIV: false, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: reason === "actor changed" ? "user:6" : "user:5" }, activityActorKey: "user:5",
       showProvinceSelector: false, selectedProvince: "Ontario", resolveCourseKey: () => ({ questionBankKey: "class1-water" }),
       deadlineRef, finalTimeRef: { current: 321 }, submitMock: { reset }, resultSavedRef, toast: { error },
