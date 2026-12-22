@@ -1,3 +1,4 @@
+import { reviewedOperatorGuides } from "../content/reviewedOperatorGuides.mjs";
 /**
  * Append internal links and course CTAs to all blog posts.
  * Run: node server/scripts/addInternalLinks.mjs
@@ -23,7 +24,7 @@ const linkMap = {
       { slug: "ontario-water-operator-exam-math-formulas-cheat-sheet", title: "Ontario Water Operator Exam: Essential Math Formulas and Practice Problems" },
     ],
     courseLink: "/quiz",
-    courseName: "OIT Practice (free, 400+ questions)",
+    courseName: "Try Water OIT practice",
   },
   "ontario-class-1-vs-class-2-water-operator-differences": {
     related: [
@@ -38,12 +39,12 @@ const linkMap = {
     related: [
       { slug: "how-to-pass-ontario-oit-water-exam", title: "How to Pass the Ontario OIT Water Exam: A Complete Study Guide" },
       { slug: "ontario-water-operator-exam-math-formulas-cheat-sheet", title: "Ontario Water Operator Exam: Essential Math Formulas and Practice Problems" },
-      { slug: "eocp-wastewater-operator-certification-ontario-guide", title: "EOCP Wastewater Operator Certification in Ontario: Complete Guide" },
+      { slug: "owwco-wastewater-operator-certification-ontario-guide", title: "OWWCO Wastewater Operator Certification in Ontario: Complete Guide" },
     ],
     courseLink: "/quiz",
-    courseName: "OIT Practice (free, 400+ questions)",
+    courseName: "Try Water OIT practice",
   },
-  "eocp-wastewater-operator-certification-ontario-guide": {
+  "owwco-wastewater-operator-certification-ontario-guide": {
     related: [
       { slug: "ontario-class-1-vs-class-2-water-operator-differences", title: "Ontario Class 1 vs Class 2 Water Operator: What Is the Difference?" },
       { slug: "water-treatment-chlorination-guide-ontario-operators", title: "Chlorination in Water Treatment: A Practical Guide for Ontario Operators" },
@@ -69,26 +70,26 @@ const linkMap = {
       { slug: "water-treatment-chlorination-guide-ontario-operators", title: "Chlorination in Water Treatment: A Practical Guide for Ontario Operators" },
     ],
     courseLink: "/wpi",
-    courseName: "WPI Practice (Water & Process Industry)",
+    courseName: "WPI-aligned practice (Water Professionals International)",
   },
   "eocp-exam-study-tips-bc": {
     related: [
-      { slug: "bc-water-operator-certification-guide", title: "BC Water Operator Certification: A Complete Guide (EOCP Classes D-A)" },
+      { slug: "bc-water-operator-certification-guide", title: "BC Water Operator Certification: EOCP levels and requirements" },
       { slug: "ontario-water-operator-exam-math-formulas-cheat-sheet", title: "Ontario Water Operator Exam: Essential Math Formulas and Practice Problems" },
       { slug: "canadian-water-operator-certification-by-province", title: "Canadian Water Operator Certification by Province: Complete Comparison" },
     ],
     courseLink: "/wpi",
-    courseName: "WPI Practice (Water & Process Industry)",
+    courseName: "WPI-aligned practice (Water Professionals International)",
   },
   // Alberta posts
   "alberta-water-operator-certification-guide": {
     related: [
       { slug: "awwoa-level-1-exam-prep-alberta", title: "AWWOA Level 1 Exam Prep: Alberta Water Operator Study Guide" },
       { slug: "canadian-water-operator-certification-by-province", title: "Canadian Water Operator Certification by Province: Complete Comparison" },
-      { slug: "bc-water-operator-certification-guide", title: "BC Water Operator Certification: A Complete Guide (EOCP Classes D-A)" },
+      { slug: "bc-water-operator-certification-guide", title: "BC Water Operator Certification: EOCP levels and requirements" },
     ],
     courseLink: "/wpi",
-    courseName: "WPI Practice (Water & Process Industry)",
+    courseName: "WPI-aligned practice (Water Professionals International)",
   },
   "awwoa-level-1-exam-prep-alberta": {
     related: [
@@ -97,7 +98,7 @@ const linkMap = {
       { slug: "canadian-water-operator-certification-by-province", title: "Canadian Water Operator Certification by Province: Complete Comparison" },
     ],
     courseLink: "/wpi",
-    courseName: "WPI Practice (Water & Process Industry)",
+    courseName: "WPI-aligned practice (Water Professionals International)",
   },
   // Saskatchewan
   "saskatchewan-water-operator-certification-guide": {
@@ -107,7 +108,7 @@ const linkMap = {
       { slug: "manitoba-water-operator-certification-guide", title: "Manitoba Water Operator Certification: ABC Exam Guide" },
     ],
     courseLink: "/wpi",
-    courseName: "WPI Practice (Water & Process Industry)",
+    courseName: "WPI-aligned practice (Water Professionals International)",
   },
   // Manitoba
   "manitoba-water-operator-certification-guide": {
@@ -117,13 +118,13 @@ const linkMap = {
       { slug: "ontario-water-operator-exam-math-formulas-cheat-sheet", title: "Ontario Water Operator Exam: Essential Math Formulas and Practice Problems" },
     ],
     courseLink: "/wpi",
-    courseName: "WPI Practice (Water & Process Industry)",
+    courseName: "WPI-aligned practice (Water Professionals International)",
   },
   // National comparison
   "canadian-water-operator-certification-by-province": {
     related: [
       { slug: "how-to-pass-ontario-oit-water-exam", title: "How to Pass the Ontario OIT Water Exam: A Complete Study Guide" },
-      { slug: "bc-water-operator-certification-guide", title: "BC Water Operator Certification: A Complete Guide (EOCP Classes D-A)" },
+      { slug: "bc-water-operator-certification-guide", title: "BC Water Operator Certification: EOCP levels and requirements" },
       { slug: "alberta-water-operator-certification-guide", title: "Alberta Water Operator Certification: Levels 1-4 Complete Guide" },
     ],
     courseLink: "/pricing",
@@ -132,6 +133,7 @@ const linkMap = {
 };
 
 function buildInternalLinksSection(slug) {
+  if (reviewedOperatorGuides.some(article => article.slug === slug)) return "";
   const info = linkMap[slug];
   if (!info) return "";
 
@@ -148,7 +150,7 @@ ${relatedLinks}
 
 <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:16px 20px;margin-top:24px;">
   <strong>Ready to practise what you just read?</strong><br>
-  Echelon Institute has 15,000+ adaptive practice questions mapped to every Canadian certification exam. The first 15 questions are always free.<br><br>
+  Echelon offers independent practice for selected water and wastewater exams. Confirm the stream, level and exam version with your certifying authority.<br><br>
   <a href="${info.courseLink}" style="background:#2563EB;color:#fff;padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:600;display:inline-block;">${info.courseName} &rarr;</a>
 </div>
 `;

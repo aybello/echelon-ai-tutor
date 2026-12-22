@@ -1,3 +1,4 @@
+import { getRegionSeoPage } from "@shared/seoCatalog";
 // WPI Landing Page - BC / AB / SK / MB water & wastewater operator exam prep
 // Rebuilt: Hero → Province table → Tabbed track selector → FAQ → Footer CTA
 
@@ -18,10 +19,10 @@ import { getMarketingAttribution } from "@/lib/marketingAnalytics";
 // ── Data ──────────────────────────────────────────────────────────────────────
 
 const PROVINCES = [
-  { code: "BC", name: "British Columbia", body: "EOCP",  url: "https://www.eocp.ca" },
-  { code: "AB", name: "Alberta",          body: "Government of Alberta", url: "https://www.alberta.ca/water-and-wastewater-operator-certification" },
-  { code: "SK", name: "Saskatchewan",     body: "Water Security Agency",  url: "https://www.wsask.ca" },
-  { code: "MB", name: "Manitoba",         body: "Government of Manitoba",  url: "https://www.gov.mb.ca/sd" },
+  { code: "BC", name: "British Columbia", body: "EOCP",  url: getRegionSeoPage("british-columbia")!.authorityUrl },
+  { code: "AB", name: "Alberta",          body: "Government of Alberta", url: getRegionSeoPage("alberta")!.authorityUrl },
+  { code: "SK", name: "Saskatchewan",     body: "Operator Certification Board",  url: getRegionSeoPage("saskatchewan")!.authorityUrl },
+  { code: "MB", name: "Manitoba",         body: "Government of Manitoba",  url: getRegionSeoPage("manitoba")!.authorityUrl },
 ];
 
 type ClassEntry = {

@@ -61,7 +61,7 @@ export const REGION_SEO_PAGES: RegionSeoPage[] = [
     shortName: "Alberta",
     authorityName: "Government of Alberta operator certification program",
     authorityUrl:
-      "https://www.alberta.ca/water-and-wastewater-operator-certification",
+      "https://www.alberta.ca/water-wastewater-operator-certification",
     title: "Alberta Water & Wastewater Operator Exam Prep",
     description:
       "WPI-aligned practice for Alberta water treatment, wastewater treatment, distribution, and collection operator certification exams, Class I–IV.",
@@ -77,8 +77,8 @@ export const REGION_SEO_PAGES: RegionSeoPage[] = [
     path: "/canada/saskatchewan",
     name: "Saskatchewan",
     shortName: "Saskatchewan",
-    authorityName: "Water Security Agency",
-    authorityUrl: "https://www.wsask.ca/",
+    authorityName: "Saskatchewan Operator Certification Board",
+    authorityUrl: "https://saskocb.ca/certification-exams/",
     title: "Saskatchewan Water & Wastewater Operator Exam Prep",
     description:
       "WPI-aligned water and wastewater operator exam practice for Saskatchewan treatment, distribution, and collection candidates, Class I–IV.",
@@ -86,7 +86,7 @@ export const REGION_SEO_PAGES: RegionSeoPage[] = [
     summary:
       "Echelon provides WPI-aligned practice for Saskatchewan operators across treatment, distribution, and collection certification streams.",
     frameworkNote:
-      "The Water Security Agency controls Saskatchewan operator certification requirements. Confirm the current exam, classification, and eligibility requirements with the agency before choosing a course.",
+      "The Saskatchewan Operator Certification Board issues operator certificates. Confirm exam arrangements with your test centre and check certification requirements with the Board before choosing a course.",
     courseFamily: "western",
   },
   {
@@ -95,7 +95,7 @@ export const REGION_SEO_PAGES: RegionSeoPage[] = [
     name: "Manitoba",
     shortName: "Manitoba",
     authorityName: "Government of Manitoba operator certification program",
-    authorityUrl: "https://www.gov.mb.ca/sd/",
+    authorityUrl: "https://www.gov.mb.ca/sd/waste_management/wastewater/wastewater_certification_program/index.html",
     title: "Manitoba Water & Wastewater Operator Exam Prep",
     description:
       "WPI-aligned water treatment, wastewater treatment, distribution, and collection operator exam practice for Manitoba candidates, Class I–IV.",
