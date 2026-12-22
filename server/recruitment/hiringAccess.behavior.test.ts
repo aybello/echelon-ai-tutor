@@ -412,7 +412,8 @@ describe("independently authenticated learner boundary", () => {
     else mocks.authenticate.mockResolvedValue({ id: 42, email: " Applicant@Example.TEST " } as User);
     const ctx = await createContext({ req: client.ctx.req, res: client.ctx.res, info: {} } as any);
     expect(ctx.assessmentOnlyHasLearnerAccess).toBe(true); expect(() => assertLearnerStateAllowed(ctx)).not.toThrow();
-    expect(mocks.entitlements).toHaveBeenCalledWith(EMAIL);
+    expect(mocks.entitlements).toHaveBeenCalledOnce();
+    expect(mocks.entitlements).toHaveBeenCalledWith(EMAIL, kind === "oauth" ? 42 : undefined);
   });
 
   it("does not grant learner state for a matching independent manager-only identity", async () => {
@@ -436,7 +437,9 @@ describe("independently authenticated learner boundary", () => {
     mocks.authenticate.mockResolvedValue({ id: 42, email: kind === "oauth A otp B" ? EMAIL : "other@example.test" } as User);
     const ctx = await createContext({ req: client.ctx.req, res: client.ctx.res, info: {} } as any);
     if (kind === "oauth A otp B") {
-      expect(ctx.assessmentOnlyHasLearnerAccess).toBe(true); expect(mocks.entitlements).toHaveBeenCalledWith(EMAIL);
+      expect(ctx.assessmentOnlyHasLearnerAccess).toBe(true);
+      expect(mocks.entitlements).toHaveBeenCalledOnce();
+      expect(mocks.entitlements).toHaveBeenCalledWith(EMAIL, 42);
     } else { expect(ctx.assessmentOnlySession).toBeNull(); expect(mocks.entitlements).not.toHaveBeenCalled(); }
   });
 
