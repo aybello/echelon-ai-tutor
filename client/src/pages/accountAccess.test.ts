@@ -67,7 +67,8 @@ vi.mock("@/lib/trpc", () => ({
       }];
       if (namespace === "stripe" && String(procedure).includes("getMySubscriptions")) data = { subscriptions: state.subscriptions, unlockedExamTypes: [] };
       if (namespace === "flashcard") data = { progress: {} };
-      return { data, isFetching: false };
+      if (namespace === "teamFlex" && procedure === "myLicences") data = [];
+      return { data, isFetching: false, isFetchedAfterMount: true, isError: false };
     },
     useMutation: (options: unknown) => {
       const key = `${String(namespace)}.${String(procedure)}`;

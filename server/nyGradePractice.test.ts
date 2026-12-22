@@ -4,7 +4,7 @@ import inventory from "../content/ny-grade-practice/inventory.json";
 import { nyExamProfile } from "../shared/nyExamPrep";
 import { nyGradePaths } from "../shared/nyGradePractice";
 import { calculate } from "./nyGrade/arithmetic";
-import { nyAssembler } from "./nyGrade/assemble";
+import { nyAssembler, refineNYWastewater } from "./nyGrade/assemble";
 import { digest, normalized, type GradeBank, type GradeItem } from "./nyGrade/contract";
 import { usOverview, usSpelling } from "./nyGrade/usSpelling";
 import { banks } from "./wastewaterCourses/banks";
@@ -73,6 +73,42 @@ it("uses only the reviewed feedback changes on 21 shared drinking water calculat
   expect(placements).toBe(21);
 });
 
+it("applies every pinned NY wastewater edit and avoids conspicuously long choices", () => {
+  const edits = JSON.parse(readFileSync("content/ny-grade-practice/wastewater-distractors.json", "utf8")) as
+    Record<string, Parameters<typeof refineNYWastewater>[2]>;
+  const used = new Set<string>();
+  let placements = 0;
+  for (const p of nyGradePaths.filter(p => p.stream.startsWith("wastewater-"))) {
+    const ids: string[] = JSON.parse(readFileSync("content/ny-grade-practice/" + p.family + ".json", "utf8"))[p.grade];
+    for (const q of assembled.get(p.id)!.questions) {
+      if (q.isCalc) continue;
+      const lengths = q.options.map(s => s.trim().length).sort((a, b) => b - a);
+      if (lengths[0] - lengths[1] >= 20) throw new Error("Review choice lengths at " + p.id + " #" + q.id);
+      const key = ids[q.id - 1];
+      const edit = edits[key];
+      if (!edit) continue;
+      expect(edit.index).not.toBe(q.correctIndex);
+      expect(q.options[edit.index] === edit.choice).toBe(true);
+      used.add(key);
+      placements++;
+    }
+  }
+  expect([...used].sort()).toEqual(Object.keys(edits).sort());
+  expect(used.size).toBe(299);
+  expect(placements).toBe(391);
+});
+
+it("rejects stale or ambiguous editorial changes and protects the key", () => {
+  const q = assembled.get("ny-wastewater-treatment-1")!.questions.find(row => !row.isCalc)!;
+  const source = digest(JSON.stringify([q.question, q.options, q.correctIndex, q.explanation]));
+  const index = (q.correctIndex + 1) % 4;
+  const edit = { source, index, choice: "Example distractor" };
+  expect(() => refineNYWastewater({ ...q, explanation: "" }, "test", edit)).toThrow(/stale/);
+  expect(() => refineNYWastewater(q, "test", { ...edit, index: q.correctIndex })).toThrow(/Invalid/);
+  expect(() => refineNYWastewater(q, "test", { ...edit, choice: q.options[q.correctIndex] })).toThrow(/Duplicate/);
+  expect(() => refineNYWastewater({ ...q, isCalc: true }, "test", edit)).toThrow(/Invalid/);
+});
+
 // Federal references and ordinary laboratory units (mg/L, mL, °C) are valid.
 // Check all visible fields, including distractors, for cross-state leakage.
 const jurisdictions = [
@@ -83,7 +119,7 @@ const jurisdictions = [
   "Texas|Utah|Vermont|Virginia|Washington|Wisconsin|Wyoming",
   "WPDES|TCEQ|NMED|SWRCB|PADEP|FDEP|ADEQ|CDPHE|TDEC|IDEM",
   "Canada|Canadian|Ontario|Qu[eé]bec|British Columbia|Alberta|Saskatchewan|Manitoba|Nova Scotia",
-  "provincial|WHMIS|OWWCO|MECP|DWQMS|imperial gallons?",
+  "WSER|Wastewater Systems Effluent Regulations|provincial|WHMIS|OWWCO|MECP|DWQMS|imperial gallons?",
 ];
 const outsideNY = new RegExp("\\b(?:" + jurisdictions.join("|") + ")\\b", "i");
 const activated = /\b(?:activated[ -]sludge|mixed[ -]liquor|RAS|MLSS|MLVSS|SVI|MCRT)\b/i;

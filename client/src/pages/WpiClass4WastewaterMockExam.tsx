@@ -18,7 +18,7 @@ export default function WpiClass4WastewaterMockExam() {
     noindex: true
   });
 
-  const { moduleTargets: dbModuleTargets, totalQuestions, isLoading: bankLoading, dbUnavailable } = useMockExamMetadata("wpi-class4-wastewater");
+  const { blueprintVersion, moduleTargets: dbModuleTargets, totalQuestions, isLoading: bankLoading, dbUnavailable } = useMockExamMetadata("wpi-class4-wastewater");
   
 
   if (bankLoading) return <QuizSkeleton />;
@@ -34,6 +34,7 @@ export default function WpiClass4WastewaterMockExam() {
       examQuestions={110}
       examDuration={3 * 60 * 60}
       passThreshold={0.7}
+      blueprintVersion={blueprintVersion}
       moduleTargets={dbModuleTargets ?? {}}
       moduleColors={MODULE_COLORS}
       productKey="wpi-class4-wastewater"

@@ -1,0 +1,51 @@
+[
+  {
+    "bankKey": "abc-water-distribution",
+    "questionNum": 243,
+    "expected": {
+      "question": "In a distribution-system bench test, the operator applies a chlorine dose of 2.80 mg/L to a water sample. After the specified contact period, the chlorine residual is 0.65 mg/L. What chlorine demand was exerted during that period?",
+      "options": [
+        "2.15 mg/L",
+        "2.80 mg/L",
+        "3.45 mg/L",
+        "0.65 mg/L"
+      ],
+      "correctIndex": 0,
+      "explanation": "Subtract the measured chlorine residual from the applied chlorine dose. Substitute the stated values: 2.80-0.65 = 2.15 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Subtract the measured chlorine residual from the applied chlorine dose"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.80-0.65"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.15 mg/L"
+        }
+      ]
+    },
+    "set": {
+      "question": "A bench-test sample has no initial chlorine residual. An operator adds a chlorine dose of 2.80 mg/L. At the end of the specified contact period, the total chlorine residual is 0.65 mg/L. What chlorine demand did the sample exert during that period?",
+      "explanation": "With no initial residual, the chlorine demand equals the applied dose minus the total residual at the end of the contact period. Subtracting 0.65 mg/L from 2.80 mg/L gives 2.15 mg/L.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "For zero initial residual, demand = applied dose − final total residual."
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "2.80 mg/L − 0.65 mg/L"
+        },
+        {
+          "l": "Final answer",
+          "c": "2.15 mg/L"
+        }
+      ]
+    },
+    "keyChanged": false,
+    "reason": "State the starting residual and identify total residual so that the measured demand is unambiguous."
+  }
+]

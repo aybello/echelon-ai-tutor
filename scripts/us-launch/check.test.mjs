@@ -6,7 +6,7 @@ import {
   loadCorrections as readNotes,
   planCorrections,
 } from "../apply-notes-corrections.mjs";
-import { loadCorrections } from "../apply-question-corrections.mjs";
+import { releasePlans } from "./plans.mjs";
 import { compareInventory, sourceCatalogue } from "./catalogue.mjs";
 import { compareExports, readOnlyRequest } from "./content.mjs";
 import { healthMatches } from "./check.mjs";
@@ -104,9 +104,7 @@ test("two read-only queries request only the pinned banks", () => {
 });
 
 function reviewedFixtures() {
-  const edits = ["ny-operator", "us-reference", "nm-water"].flatMap(name =>
-    loadCorrections("content/" + name + "-review-2026-12/corrections.json")
-  );
+  const edits = releasePlans().flatMap(({ edits }) => edits);
   const questions = edits.map(({ bankKey, questionNum, expected }) => ({
     bankKey,
     questionNum,

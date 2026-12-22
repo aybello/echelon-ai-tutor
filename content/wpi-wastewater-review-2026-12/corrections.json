@@ -1,0 +1,398 @@
+[
+  {
+    "bankKey": "wpi-class1-wastewater",
+    "questionNum": 2328,
+    "expected": {
+      "question": "A plant saves money by running its blowers far longer and harder than the process needs, keeping dissolved oxygen well above target at all times. Besides wasted energy, what process harm can chronic over aeration cause?",
+      "options": [
+        "The microorganisms multiply until the tank overflows",
+        "The wastewater becomes disinfected and needs no clarifier",
+        "The floc can be sheared apart, producing fine particles that settle poorly",
+        "The grit chamber stops removing sand and gravel"
+      ],
+      "correctIndex": 2,
+      "explanation": "Excess turbulence can break floc into fine pin floc that carries over the clarifier weirs. Aeration should match demand, not run at maximum by default.",
+      "steps": null
+    },
+    "set": {
+      "question": "An activated sludge basin has much more air mixing than it needs. The turbulence is strong enough to shear the biological floc. What would the operator expect to see in the secondary clarifier?",
+      "options": [
+        "A compact blanket because the floc has grown denser",
+        "Larger aggregates that settle more quickly",
+        "Fine particles that settle poorly and can leave with the effluent",
+        "Fewer suspended solids because mixing dissolves the floc"
+      ],
+      "explanation": "Intense mixing can break floc into smaller, slower-settling particles. These fines can carry over the clarifier weirs. A high dissolved oxygen reading alone does not establish that shear is occurring."
+    },
+    "keyChanged": true,
+    "reason": "Identify the mechanical effect of excessive mixing separately from oxygen concentration.",
+    "source": "exam-bank-expansion/wpi-class1-wastewater/additions.json"
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "questionNum": 2291,
+    "expected": {
+      "question": "A sewer carries a constant 45 L/s for one full day. What volume passes in that day? Use 86,400 seconds per day and 1,000 L per m3. Round to 0 decimal places.",
+      "options": [
+        "3888 m3/day",
+        "388.8 m3/day",
+        "4500 m3/day",
+        "2700 m3/day"
+      ],
+      "correctIndex": 0,
+      "explanation": "V = Q x 86400 / 1000. Substitute the stated values: 45 x 86400 / 1000 = 3888 m3/day.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "V = Q x 86400 / 1000"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "45*86400/1000"
+        },
+        {
+          "l": "Final answer",
+          "c": "3888 m3/day"
+        }
+      ]
+    },
+    "set": {
+      "question": "A sewer carries 45 L/s for 24 hours. How much water passes during that period, to the nearest cubic metre? Use 86,400 seconds per day and 1,000 L per cubic metre.",
+      "options": [
+        "3,888 m³",
+        "389 m³",
+        "4,500 m³",
+        "2,700 m³"
+      ],
+      "explanation": "Multiply the flow by the elapsed time to obtain 3,888,000 L. Dividing by 1,000 gives a total volume of 3,888 m³.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Volume = flow × elapsed time"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "45 L/s × 86,400 s ÷ 1,000 L/m³"
+        },
+        {
+          "l": "Final answer",
+          "c": "3,888 m³"
+        }
+      ]
+    },
+    "keyChanged": true,
+    "reason": "Use volume units in every choice and in the final worked answer.",
+    "source": "exam-bank-expansion/wpi-class1-water-coll/additions.json"
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "questionNum": 2516,
+    "expected": {
+      "question": "Detergent rich influent after an industrial discharge lowers oxygen transfer in the aeration tank even at full airflow. Which operator response fits?",
+      "options": [
+        "Accept lower dissolved oxygen until the discharge passes through",
+        "Drain the aeration tank and refill it with final effluent",
+        "Increase air supply and watch dissolved oxygen until transfer recovers",
+        "Switch off the mixers so bubbles stay in the water longer"
+      ],
+      "correctIndex": 2,
+      "explanation": "Surfactants reduce transfer efficiency, so more air is supplied while dissolved oxygen is watched until conditions recover. Accepting low oxygen risks process failure, and draining the tank stops treatment.",
+      "steps": null
+    },
+    "set": {
+      "question": "An industrial discharge has reduced oxygen transfer at normal airflow. A second instrument confirms that dissolved oxygen (DO) is falling below the plant target. The blowers have spare capacity and the site upset plan permits air adjustments. Which response best protects treatment?",
+      "options": [
+        "Keep airflow steady and wait for the next routine DO check",
+        "Increase sludge wasting to lower oxygen demand before assessing the discharge",
+        "Follow the upset plan, increase air within approved limits and monitor DO",
+        "Reduce airflow to limit surface foam while DO falls"
+      ],
+      "explanation": "Follow the site’s industrial discharge response and notification procedures. A controlled air increase may offset reduced transfer. Monitor DO and process conditions, and escalate promptly if control cannot be restored within approved limits."
+    },
+    "keyChanged": true,
+    "reason": "Allow only bounded adjustments under the upset plan after verifying the process condition.",
+    "source": "exam-bank-gap-1000/wpi-class2-wastewater/additions.json"
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "questionNum": 2525,
+    "expected": {
+      "question": "A plant sends 4800 m3/day of mixed liquor flow plus 2400 m3/day of return sludge at 2600 mg/L to two identical clarifiers in parallel, each with 300 m2 of surface area. What is the solids loading on each clarifier? Round to 1 decimal place.",
+      "options": [
+        "62.4 kg/m2/day",
+        "31.2 kg/m2/day",
+        "20.8 kg/m2/day",
+        "15.6 kg/m2/day"
+      ],
+      "correctIndex": 1,
+      "explanation": "Solids loading per clarifier = (Q + RAS) x MLSS / 1000 / number of clarifiers / area. Substitution: (4800 + 2400) x 2600 / 1000 / 2 / 300 = 31.2 kg/m2/day. Use the supplied units and assumptions, and round only the final result. This calculation does not establish a field operating limit.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Solids loading per clarifier = (Q + RAS) x MLSS / 1000 / number of clarifiers / area"
+        },
+        {
+          "l": "Substitution",
+          "c": "(4800 + 2400) x 2600 / 1000 / 2 / 300"
+        },
+        {
+          "l": "Result",
+          "c": "31.2 kg/m2/day"
+        }
+      ]
+    },
+    "set": {
+      "question": "An aeration basin receives 4,800 m³/day of wastewater and 2,400 m³/day of return activated sludge. There are no other flows. Mixed liquor leaving the basin contains 2,600 mg/L of suspended solids and splits equally between two secondary clarifiers, each with 300 m² of surface area. What is the solids loading rate on each clarifier to one decimal place?",
+      "options": [
+        "62.4 kg/m²/day",
+        "31.2 kg/m²/day",
+        "20.8 kg/m²/day",
+        "15.6 kg/m²/day"
+      ],
+      "explanation": "Each clarifier receives half of 7,200 m³/day. The mixed liquor contains 2.6 kg/m³ of solids. Each unit therefore receives 9,360 kg/day over 300 m², or 31.2 kg/m²/day.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Solids loading rate = flow to one unit × solids concentration ÷ area of that unit"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(4,800 + 2,400) m³/day ÷ 2 × 2.6 kg/m³ ÷ 300 m²"
+        },
+        {
+          "l": "Final answer",
+          "c": "31.2 kg/m²/day"
+        }
+      ]
+    },
+    "keyChanged": true,
+    "reason": "Locate the MLSS measurement in combined flow to two parallel clarifiers.",
+    "source": "exam-bank-gap-1000/wpi-class2-wastewater/additions.json"
+  },
+  {
+    "bankKey": "wpi-class2-wastewater",
+    "questionNum": 2612,
+    "expected": {
+      "question": "A dose of 18 mg/L is required at a flow of 4200 m3/day. The product is 84 percent pure and the prepared solution has a density of 1.25 kg/L. What volume of solution must be fed each day? Round to 1 decimal place.",
+      "options": [
+        "72.0 L/day",
+        "60.5 L/day",
+        "84.0 L/day",
+        "90.0 L/day"
+      ],
+      "correctIndex": 0,
+      "explanation": "Solution L/day = ((Dose x Q / 1000) / Purity fraction) / Density. Substitution: pure mass is 18 x 4200 / 1000 = 75.6 kg/day, product mass is 75.6 / 0.84 = 90 kg/day, and volume is 90 / 1.25 = 72.0 L/day. Round only the final result to 1 decimal place.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Solution L/day = ((Dose x Q / 1000) / Purity fraction) / Density"
+        },
+        {
+          "l": "Substitution",
+          "c": "((18 x 4200 / 1000) / 0.84) / 1.25"
+        },
+        {
+          "l": "Result",
+          "c": "72.0 L/day"
+        }
+      ]
+    },
+    "set": {
+      "question": "A plant treats 4,200 m³/day. The required dose is 18 mg of active ingredient per litre of water. The undiluted product is 84% active ingredient by mass and has a density of 1.25 kg/L. What daily feed rate of undiluted product is required to one decimal place?",
+      "options": [
+        "72.0 L/day",
+        "60.5 L/day",
+        "84.0 L/day",
+        "90.0 L/day"
+      ],
+      "explanation": "The active mass required is 18 × 4,200 ÷ 1,000 = 75.6 kg/day. Dividing by the active mass fraction gives 90 kg of product per day. Dividing by the product density gives 72.0 L/day.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Product volume per day = daily active mass ÷ active mass fraction ÷ product density"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "75.6 kg/day ÷ 0.84 ÷ 1.25 kg/L"
+        },
+        {
+          "l": "Final answer",
+          "c": "72.0 L/day"
+        }
+      ]
+    },
+    "keyChanged": false,
+    "reason": "Distinguish the active ingredient dose from product mass and volume.",
+    "source": "exam-bank-gap-1000/wpi-class2-wastewater/additions.json"
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "questionNum": 2294,
+    "expected": {
+      "question": "A secondary clarifier receives 6000 m3/day of mixed liquor flow plus 3000 m3/day of return flow at a mixed liquor suspended solids concentration of 3000 mg/L. The clarifier surface area is 600 m2. What is the solids loading rate? Round to 1 decimal place.",
+      "options": [
+        "30.0 kg/m2/day",
+        "45.0 kg/m2/day",
+        "60.0 kg/m2/day",
+        "4.5 kg/m2/day"
+      ],
+      "correctIndex": 1,
+      "explanation": "Solids loading = ((Flow + Return flow) x MLSS) / Area. Substitution: ((6000 + 3000) x 3000 / 1000) / 600 = 27000 / 600 = 45.0 kg/m2/day.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Solids loading = ((Flow + Return flow) x MLSS) / Area"
+        },
+        {
+          "l": "Substitution",
+          "c": "((6000+3000)*3000/1000)/600"
+        },
+        {
+          "l": "Result",
+          "c": "45.0 kg/m2/day"
+        }
+      ]
+    },
+    "set": {
+      "question": "An aeration basin receives 6,000 m³/day of wastewater and 3,000 m³/day of return activated sludge. There are no other flows. The mixed liquor leaving the basin contains 3,000 mg/L of suspended solids. It feeds one secondary clarifier with 600 m² of surface area. What is the solids loading rate to one decimal place?",
+      "options": [
+        "30.0 kg/m²/day",
+        "45.0 kg/m²/day",
+        "60.0 kg/m²/day",
+        "4.5 kg/m²/day"
+      ],
+      "explanation": "The clarifier receives 9,000 m³/day of mixed liquor at 3.0 kg/m³. Dividing the incoming solids mass of 27,000 kg/day by 600 m² gives 45.0 kg/m²/day.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Solids loading rate = mixed liquor flow × solids concentration ÷ surface area"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(6,000 + 3,000) m³/day × 3.0 kg/m³ ÷ 600 m²"
+        },
+        {
+          "l": "Final answer",
+          "c": "45.0 kg/m²/day"
+        }
+      ]
+    },
+    "keyChanged": true,
+    "reason": "Apply solids concentration to the combined aeration basin outlet flow.",
+    "source": "exam-bank-expansion/wpi-class3-wastewater/additions.json"
+  },
+  {
+    "bankKey": "wpi-class3-wastewater",
+    "questionNum": 2298,
+    "expected": {
+      "question": "A treatment plant runs two secondary clarifiers side by side, each with a surface area of 400 m2. Mixed liquor flow to the clarifiers is 8000 m3/day, the return activated sludge flow is set at 0.5 times the mixed liquor flow, and the mixed liquor suspended solids concentration is 2400 mg/L. What is the solids loading rate across the combined clarifier area? Round to 1 decimal place.",
+      "options": [
+        "24.0 kg/m2/day",
+        "72.0 kg/m2/day",
+        "36.0 kg/m2/day",
+        "48.0 kg/m2/day"
+      ],
+      "correctIndex": 2,
+      "explanation": "Solids loading = ((Flow + Return flow) x MLSS) / Total clarifier area. Substitution: ((8000 + 8000 x 0.5) x 2400 / 1000) / (400 + 400) = 28800 / 800 = 36.0 kg/m2/day.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Solids loading = ((Flow + Return flow) x MLSS) / Total clarifier area"
+        },
+        {
+          "l": "Substitution",
+          "c": "((8000+8000*0.5)*2400/1000)/(400+400)"
+        },
+        {
+          "l": "Result",
+          "c": "36.0 kg/m2/day"
+        }
+      ]
+    },
+    "set": {
+      "question": "An aeration basin receives 8,000 m³/day of wastewater plus return activated sludge at 50% of that wastewater flow. There are no other flows. The mixed liquor leaving the basin contains 2,400 mg/L of suspended solids. It feeds two parallel secondary clarifiers, each with 400 m² of surface area. What is the solids loading rate across the combined area to one decimal place?",
+      "options": [
+        "24.0 kg/m²/day",
+        "72.0 kg/m²/day",
+        "36.0 kg/m²/day",
+        "48.0 kg/m²/day"
+      ],
+      "explanation": "The return flow is 4,000 m³/day, so the clarifiers receive 12,000 m³/day at 2.4 kg/m³. Divide the incoming 28,800 kg/day by the combined 800 m² to obtain 36.0 kg/m²/day.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Solids loading rate = total mixed liquor flow × solids concentration ÷ combined area"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "(8,000 + 4,000) m³/day × 2.4 kg/m³ ÷ (2 × 400 m²)"
+        },
+        {
+          "l": "Final answer",
+          "c": "36.0 kg/m²/day"
+        }
+      ]
+    },
+    "keyChanged": true,
+    "reason": "Clarify the return ratio, concentration and combined area.",
+    "source": "exam-bank-expansion/wpi-class3-wastewater/additions.json"
+  },
+  {
+    "bankKey": "wpi-class4-wastewater-coll",
+    "questionNum": 2463,
+    "expected": {
+      "question": "A force main has had three breaks in two years on one reach, all at low points. What should the asset review examine first?",
+      "options": [
+        "Pump motor efficiency, starter age and control panel ventilation rates",
+        "Pressure transients, air accumulation and corrosion at those low points",
+        "Wet well coating condition, ladder safety and hatch gasket materials",
+        "Rainfall records, snowmelt timing and frost depth for the same winters"
+      ],
+      "correctIndex": 1,
+      "explanation": "Repeated breaks clustered at low points point to surge pressures, trapped air and internal corrosion in that reach. Station electrical and surface items do not explain the pattern.",
+      "steps": null
+    },
+    "set": {
+      "question": "Three breaks on the same force main occurred at low points over two years. Which records best help investigate whether hydraulic loads and pipe deterioration contributed to the failures?",
+      "options": [
+        "Pump efficiency tests and control panel temperature logs",
+        "Pipe profile, operating and surge pressure records, and condition reports at the breaks",
+        "Wet well coating inspections and station ventilation checks",
+        "Rainfall totals and annual pump operating hours"
+      ],
+      "explanation": "Compare the elevation profile and pressure history, including transients, with the pressure rating, wall condition and evidence of corrosion at each break. Low elevation can increase static pressure for a given hydraulic grade. The location alone cannot establish the failure mechanism."
+    },
+    "keyChanged": true,
+    "reason": "Require evidence for a failure investigation without assuming the cause from elevation alone.",
+    "source": "exam-bank-gap-1000/wpi-class4-water-coll/additions.json"
+  },
+  {
+    "bankKey": "wpi-class4-wastewater-coll",
+    "questionNum": 2654,
+    "expected": {
+      "question": "A force main inventory is being completed for asset planning. Which component belongs in that inventory for each pressure reach?",
+      "options": [
+        "Gravity manholes spaced along the open channel sections",
+        "Air release and vacuum valves at the high and low points",
+        "Catch basins connected to the roadside storm drainage",
+        "Vent stacks fitted on the nearby gravity sewer reaches"
+      ],
+      "correctIndex": 1,
+      "explanation": "Force mains need air release and vacuum valves at high and low points to manage air and pressure in each reach.",
+      "steps": null
+    },
+    "set": {
+      "question": "An as-built drawing shows a device at a force main crest that releases trapped gas under pressure and admits air when line pressure falls below atmospheric pressure. Which asset should the operator record for this device?",
+      "options": [
+        "A pressure-reducing valve",
+        "A combination air valve",
+        "A swing check valve",
+        "A surge relief valve"
+      ],
+      "explanation": "A combination air valve provides air release under pressure and air/vacuum service, including air admission during a vacuum condition. Verify the actual device, location and service details against site records. Valve selection and placement depend on the hydraulic design."
+    },
+    "keyChanged": true,
+    "reason": "Inventory an identified asset by documented function without prescribing valve placement.",
+    "source": "exam-bank-gap-1000/wpi-class4-water-coll/additions.json"
+  }
+]

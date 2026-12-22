@@ -14,7 +14,7 @@ umask 077
 private_dir=$(mktemp -d)
 safe_node=(env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs)
 us_check=("${safe_node[@]}" --import tsx scripts/us-launch/check.mjs)
-"${safe_node[@]}" --import tsx --test scripts/us-launch/check.test.mjs scripts/audit-us-wastewater.test.mjs
+"${safe_node[@]}" --import tsx --test scripts/us-launch/*.test.mjs scripts/audit-us-wastewater.test.mjs
 "${us_check[@]}" --local
 ```
 
@@ -62,6 +62,10 @@ The reader uses the application's target and TLS settings, checks the selected s
 - `selectors` checks which New York and wastewater revisions the current environment selects. A disabled or different revision puts that release on hold. Identify any existing learners who would be affected before considering a change. Never enable a flag merely to make the check pass.
 - A target mismatch, incomplete read, failed rollback or unavailable comparison exits with code 2 and no positive conclusion. Resolve the cause and retry. Retain only the aggregate report, the deployment identity, UTC time and independent review decisions.
 
+### Repair a mismatch
+
+Use the [reviewed question changes](REVIEWED-CORRECTIONS.md) to select the exact baseline by family. The earlier NY and shared ABC proposals lack the new clarifications. Use the [Class IV procedure](CLASS4-ROLLOUT.md) after resolving the WPI questions. It tests both banks together and includes a reversible metadata change. Preserve the existing exam if either bank lacks coverage. Check the [NY practice revision](NY-OPERATOR-PREP.md) separately. An earlier selector cannot enable the revised package.
+
 ### Offline fallback
 
 If private comparison needs to run separately, use the credential-free shell from step 1. Generate the two SELECT statements from the pinned reviews.
@@ -90,6 +94,21 @@ Confirm that CI actually ran `server/usWastewaterPass.integration.test.ts` on it
 - Repeat the payment callback. Verify one entitlement, a single confirmation, sign-in and receipt access. For reimbursement receipts, include both languages and verify another account cannot retrieve the document.
 - Check authorized and wrong-stream access, practice, a scored mock, recovery, tutor review, expiry, refund and dispute. Visit all 35 editions through their two passes. Check the four guided routes in Maryland, New Hampshire and Virginia.
 - Review the live webhook destinations for ownership and event deduplication. Confirm applicable US tax obligations separately. Keep any changes to settings, registrations, owner approvals and deployments outside the checker.
+
+### Reconcile real payments without creating another order
+
+Inside the protected Echelon deployment, confirm the Stripe account, live environment, active database and UTC time when the build became available. Use an existing live key limited to the required reads when available. The command reads Stripe events and current PaymentIntents with expanded charges. It queries the app database in a single read-only transaction and rolls back. It cannot send mail, replay a webhook, change payment settings, charge a card or grant access.
+
+```sh
+node --import tsx scripts/us-launch/payments.mjs --active --deployed-utc "$DEPLOYED_UTC"
+```
+
+Supply the verified deployment time in whole seconds in UTC, with a trailing `Z`. Without `--deployed-utc` it reports the payment history and holds the deployment check. The [reader](../../scripts/us-launch/payments.mjs) considers the last 29 days of Checkout completions and delayed successes. It reports only aggregate counts. It caps the read at 2,000 events and stops if data is incomplete or inconsistent.
+
+- `outstandingEvents` counts events where Stripe reports at least one unacknowledged destination. Compare individual attempts in [Stripe Workbench](https://dashboard.stripe.com/workbench/webhooks) with private logs on the expected deployment. For signed checkout requests, the application logs the first 16 hex characters of the SHA-256 digest of the Stripe event ID, the final HTTP status and elapsed time, or an interrupted response. A local finish cannot prove Stripe received the response. Confirm which destination failed and who owns it before changing any configuration.
+- `verifiedIndividual` checks the account email match, order identity, product, total, active status and exact twelve-month expiry. `verifiedFlex` checks order identity, currency, amount, tax, manager access, quantities, terms and usable licences by course. `missingSendEvidence` concerns recorded receipt or onboarding state. A send record cannot establish inbox delivery. A mismatched or missing order requires private review. Never recreate access from the count alone.
+- `verifiedUsSinceDeploy` requires a real US-site checkout started after the supplied time with a corresponding successful charge, individual pass and matching receipt record. A historic or Canadian checkout cannot satisfy this requirement. With no qualifying order, keep this evidence open. Do not create a charge to clear it. Verify learner sign-in separately.
+- Exit 1 indicates a hold, including refunds, disputes, other paid products outside this scope or missing evidence. Exit 2 indicates a failed check. A zero exit covers only the specified window and evidence. The payment check does not certify every product, private content release, destination ownership or tax treatment.
 
 ## 4. Compare the authorized deployment
 

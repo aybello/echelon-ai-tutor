@@ -48,6 +48,7 @@ export function useMockExamMetadata(bankKey: string) {
     && resolveQuestionBankTotal(metaQuery.data.totalQuestions) === 0;
 
   return {
+    blueprintVersion: metaQuery.data?.blueprintVersion,
     moduleTargets: metaQuery.data?.moduleTargets ?? null,
     modules: metaQuery.data?.modules ?? [],
     totalQuestions: resolveQuestionBankTotal(metaQuery.data?.totalQuestions),

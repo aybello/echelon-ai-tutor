@@ -119,6 +119,9 @@ def verify(dist):
                     calculations += 1
                 else:
                     require(not q["steps"], "Unexpected calculation")
+                    if key.startswith("ny-wastewater-"):
+                        lengths = sorted(len(option.strip()) for option in q["options"])
+                        require(lengths[-1] - lengths[-2] < 20, "Review choice lengths")
                 placements += 1
             except Exception:
                 raise ValueError(f"Check {key} question {number}") from None

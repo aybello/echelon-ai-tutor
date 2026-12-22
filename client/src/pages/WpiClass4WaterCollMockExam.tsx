@@ -23,7 +23,7 @@ export default function WpiClass4WaterCollMockExam() {
     noindex: true
   });
 
-  const { moduleTargets: dbModuleTargets, totalQuestions, isLoading: bankLoading, dbUnavailable } = useMockExamMetadata("wpi-class4-wastewater-coll");
+  const { blueprintVersion, moduleTargets: dbModuleTargets, totalQuestions, isLoading: bankLoading, dbUnavailable } = useMockExamMetadata("wpi-class4-wastewater-coll");
   
 
   if (bankLoading) return <QuizSkeleton />;
@@ -39,6 +39,7 @@ export default function WpiClass4WaterCollMockExam() {
       examQuestions={100}
       examDuration={3 * 60 * 60}
       passThreshold={0.7}
+      blueprintVersion={blueprintVersion}
       moduleTargets={dbModuleTargets ?? {}}
       moduleColors={MODULE_COLORS}
       productKey="wpi-class4-water-coll"

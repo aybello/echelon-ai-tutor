@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { wastewaterPlans } from "./us-launch/plans.mjs";
 import { auditWastewater, readAudit } from "./audit-us-wastewater.ts";
 import { mockBlueprintForBank } from "../server/mockBlueprint.ts";
 import inventory from "../shared/operatorQuestionCounts.json" with { type: "json" };
-import corrections from "../content/question-review-2026-12/corrections.json" with { type: "json" };
+import corrections from "../content/wpi-wastewater-review-2026-12/corrections.json" with { type: "json" };
 
 const banks = [
   ...[1, 2, 3, 4].flatMap(n => [`wpi-class${n}-wastewater`, `wpi-class${n}-wastewater-coll`]),
@@ -20,7 +21,7 @@ function row(bankKey, i) {
 }
 function revised(edit, apply) {
   const item = apply ? { ...edit.expected, ...edit.set } : edit.expected;
-  return { ...row(edit.bankKey, 0), ...item, questionNum: edit.questionNum, options: JSON.stringify(item.options) };
+  return { ...row(edit.bankKey, 0), ...item, questionNum: edit.questionNum, steps: item.steps && JSON.stringify(item.steps), options: JSON.stringify(item.options) };
 }
 const meta = banks.map(bankKey => ({
   bankKey, moduleTargets: null, blueprintVersion: bankKey.startsWith("wpi-class4") ? 2025 : 1,
@@ -165,4 +166,14 @@ test("the Georgia equipment target can be short even when the 2025 Class I draw 
   assert.equal(report.regionalDraws.find(draw => draw.state === "SC").complete, true);
   assert.deepEqual(report.regionalDraws.find(draw => draw.state === "GA").shortTopics, ["Equipment"]);
   assert.equal(report.passed, false);
+});
+
+test("earlier WPI changes remain on hold and solution drift cannot pass as staged", () => {
+  const rows = wastewaterPlans().upgrades.map(e => revised(e, false));
+  const report = auditWastewater(rows, meta);
+  assert.equal(report.reduce((n, b) => n + b.corrections.staged, 0), 9);
+  assert.equal(report.reduce((n, b) => n + b.corrections.applied, 0), 0);
+  const volume = rows.find(r => r.questionNum === 2291);
+  volume.steps = null;
+  assert.equal(auditWastewater(rows, meta).reduce((n, b) => n + b.corrections.mismatch, 0), 1);
 });
