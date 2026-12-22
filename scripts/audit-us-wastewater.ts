@@ -1,6 +1,6 @@
 // node --import tsx scripts/audit-us-wastewater.ts --active
 // Aggregate content checks only. Never print SQL errors, row fields, hosts or credentials.
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import mysql, { type Connection, type RowDataPacket } from "mysql2/promise";
 import { activeDatabaseSettings } from "../server/db";
@@ -15,7 +15,8 @@ import { wastewaterTopicDraw } from "../server/usWastewaterPracticeDraw";
 import { getActiveIndividualProductByKey } from "../shared/products";
 import { getReleasedUSProduct } from "../shared/usCommercialRelease";
 import inventory from "../shared/operatorQuestionCounts.json";
-import { loadCorrections, reviewedShape } from "./apply-question-corrections.mjs";
+import { wastewaterPlans } from "./us-launch/plans.mjs";
+import { reviewedShape } from "./apply-question-corrections.mjs";
 
 const keys = [
   "wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class3-wastewater", "wpi-class4-wastewater",
@@ -28,13 +29,19 @@ const bankKeys = keys.map(k => k.startsWith("wpi-") ? k.replace("-water-coll", "
 type Row = Parameters<typeof parseLearnerQuestions>[0][number] & { reviewStatus: string };
 type Meta = { bankKey: string; moduleTargets: string | null; blueprintVersion: number };
 type Edit = { bankKey: string; questionNum: number; expected: object; set: object };
-const editFile = fileURLToPath(new URL("../content/question-review-2026-12/corrections.json", import.meta.url));
 
-function correctionCounts(edits: Edit[], bank: string, rows: Map<number, Row>) {
-  const counts = { applied: 0, pending: 0, mismatch: 0 };
+function correctionCounts(edits: Edit[], upgrades: Edit[], bank: string, rows: Map<number, Row>) {
+  const counts = { applied: 0, pending: 0, staged: 0, mismatch: 0 };
   for (const edit of edits.filter(e => e.bankKey === bank)) {
     try {
-      const current = reviewedShape(rows.get(edit.questionNum), "steps" in edit.expected);
+      const row = rows.get(edit.questionNum);
+      if (!row || !Number.isInteger(row.correctIndex) || row.steps === undefined) {
+        counts.mismatch++;
+        continue;
+      }
+      const current = reviewedShape(row, true);
+      const previous = upgrades.find(e => e.bankKey === bank && e.questionNum === edit.questionNum);
+      if (previous && isDeepStrictEqual(current, previous.expected)) { counts.staged++; continue; }
       if (isDeepStrictEqual(current, edit.expected)) { counts.pending++; continue; }
       if (isDeepStrictEqual(current, { ...edit.expected, ...edit.set })) { counts.applied++; continue; }
     } catch { /* Absent or malformed rows require review. */ }
@@ -74,7 +81,8 @@ function checkDraw(key: string, bank: string, pool: ReturnType<typeof parseLearn
 }
 
 export function auditWastewater(rows: Row[], metadata: Meta[]) {
-  const edits: Edit[] = loadCorrections(editFile).filter((e: Edit) => bankKeys.includes(e.bankKey));
+  const plans = wastewaterPlans();
+  const edits: Edit[] = plans.edits.filter((e: Edit) => bankKeys.includes(e.bankKey));
   if (edits.length !== 9) throw new Error("Wastewater correction scope changed");
   return keys.map((courseKey, i) => {
     const bank = bankKeys[i];
@@ -124,13 +132,13 @@ export function auditWastewater(rows: Row[], metadata: Meta[]) {
       }
     }) : [];
     const published = inventory.counts[courseKey];
-    const corrections = correctionCounts(edits, bank, byNumber);
+    const corrections = correctionCounts(edits, plans.upgrades, bank, byNumber);
     const duplicateNumbers = visible.length - byNumber.size;
     const passed = commerciallyEligible && visible.length === published && pool.length === published &&
       !duplicateNumbers && mockDraw && moduleTargetsMet && (!usTopicMix || usTopicMix.usTopicDraw) &&
       regionalDraws.every(draw => draw.complete) &&
       (!strict || (strict.strict2025Enabled && strict.strict2025Feasible)) &&
-      !corrections.pending && !corrections.mismatch;
+      !corrections.pending && !corrections.staged && !corrections.mismatch;
     return {
       courseKey, published, visible: visible.length, usable: pool.length, duplicateNumbers, commerciallyEligible,
       unreviewed: visible.filter(r => r.reviewStatus === "unreviewed").length,

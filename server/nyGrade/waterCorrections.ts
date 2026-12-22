@@ -1,6 +1,7 @@
 // Server-only projection for the New York grade study candidate. Leave the
 // activation inputs, ordinary course reads and database correction tools alone.
 import { createHash } from "node:crypto";
+import clarifications from "../../content/ny-operator-review-2026-12/clarifications.json";
 import questions from "../../content/ny-operator-review-2026-12/corrections.json";
 import notes from "../../content/ny-operator-review-2026-12/notes.json";
 
@@ -11,7 +12,7 @@ const snapshots = {
   "ny-water-treatment": {
     questions: {
       before: "a916ee449a34b3b01813a7f978fe1385077fd2db916f29b240afd417e3d9648d",
-      after: "a578481811c8ab98e7cee0358ac9f07bf58e1714cdac7a7dd05c59740683cbd3",
+      after: "2a4bd91dc41b695c1a091afa5512f377a5084f6c77ed9af31207814cebf85242",
     },
     notes: {
       before: "51ebffd4774c40192152ff04dd15576df51660f2201eab8276acc0dcd531e077",
@@ -72,7 +73,8 @@ export function projectNYWaterQuestions<T extends WaterQuestion>(
   key: NYWaterKey, rows: readonly T[]
 ): T[] {
   return project(key, "questions", [...rows], copy => {
-    for (const edit of questions) {
+    // Each clarification is guarded against the exact prior correction.
+    for (const edit of [...questions, ...clarifications]) {
       if (edit.bankKey !== key) continue;
       const row = copy[edit.questionNum - 1];
       const { expected, set } = edit;

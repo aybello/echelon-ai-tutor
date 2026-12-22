@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import clarifications from "../../content/ny-operator-review-2026-12/clarifications.json";
 import questions from "../../content/ny-operator-review-2026-12/corrections.json";
 import notes from "../../content/ny-operator-review-2026-12/notes.json";
 import { projectNYWaterQuestions, projectNYWaterNotes } from "./waterCorrections";
@@ -35,7 +36,8 @@ describe.each(banks)("$key grade projection", ({ key, purchasing, small, changed
       const old = source[i];
       const edit = edits.get(old.questionNum);
       if (!edit) return expect(row).toEqual(old);
-      const next = { ...old, ...edit };
+      const followUp = clarifications.find(e => e.bankKey === key && e.questionNum === old.questionNum);
+      const next = { ...old, ...edit, ...followUp?.set };
       const [optionA, optionB, optionC, optionD] = next.options;
       expect(row).toEqual({
         ...next, optionA, optionB, optionC, optionD, correctAnswer: next.options[old.correctIndex],

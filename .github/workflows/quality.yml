@@ -231,7 +231,7 @@ jobs:
       # Always require the combined checks on main and on manual release runs.
       - name: US catalogue, release inventory and private review checks
         if: github.base_ref != 'codex/us-operator-release-checks' || hashFiles('docs/us-launch/us-format-review-2026-12.json') != ''
-        run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/us-launch/check.test.mjs
+        run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/us-launch/*.test.mjs
       - name: Deterministic unit and acceptance tests
         run: >-
           node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1

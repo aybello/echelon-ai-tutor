@@ -227,16 +227,16 @@ The NM Utility Operators Certification Advisory Board reviews the Operator Guide
 
 ### 18: New Mexico operator certification rules (hard)
 
-An operator holds WS1 and WS3 but has no other separately issued credentials. A utility needs coverage for a WS2 treatment shift and a DS2 distribution shift. Which conclusion is supported by those credentials?
+A New Mexico utility needs relief coverage on separate days for duties requiring WS2 and duties requiring DS2. An operator holds current WS1 and WS3 certificates. Which assignments fall within the scope of those certificates?
 
-- **A.** WS2 is covered; DS2 is not covered
-- **B.** DS2 is covered; WS2 is not covered
-- **C.** WS2 is covered; DS2 is also covered
-- **D.** Separate credentials are needed for WS2 and DS2
+- **A.** Both the WS2 and DS2 assignments
+- **B.** The DS2 distribution assignment only
+- **C.** The WS2 treatment assignment only
+- **D.** Neither of the two assignments
 
-**Answer: A. WS2 is covered; DS2 is not covered**
+**Answer: A. Both the WS2 and DS2 assignments**
 
-WS3 covers WS2 within Water Supply. WS1 includes DS1, but neither credential establishes DS2 coverage.
+Under 20.7.4.14(E) NMAC, WS3 includes duties requiring WS2 in water supply and DS2 in distribution. WS3 itself provides the authority for both assignments. The additional WS1 certificate does not limit it.
 
 ### 19: New Mexico operator certification rules (hard)
 
@@ -370,16 +370,16 @@ The system has moved from the 25–500 population band to the 501–5,000 band. 
 
 ### 29: New Mexico operator certification rules (hard)
 
-Exam practice: An operator holds WS1 and WS3 but has no other separately issued credentials. A utility needs coverage for a WS2 treatment shift and a DS2 distribution shift. Which conclusion is supported by those credentials?
+A supervisor checks two operators’ credentials for New Mexico distribution duties requiring DS2. One operator holds only a current WS1 certificate. The other holds only a current WS3 certificate. Whose certificate includes those duties?
 
-- **A.** Separate credentials are needed for WS2 and DS2
-- **B.** WS2 is covered; DS2 is also covered
-- **C.** DS2 is covered; WS2 is not covered
-- **D.** WS2 is covered; DS2 is not covered
+- **A.** Neither operator’s certificate
+- **B.** Only the WS1 operator’s certificate
+- **C.** Both operators’ certificates
+- **D.** Only the WS3 operator’s certificate
 
-**Answer: D. WS2 is covered; DS2 is not covered**
+**Answer: D. Only the WS3 operator’s certificate**
 
-WS3 covers WS2 within Water Supply. WS1 includes DS1, but neither credential establishes DS2 coverage.
+Compare the included distribution duties in 20.7.4.14 NMAC. Subsection C gives WS1 holders DS1 coverage. Subsection E includes DS2 duties under WS3. Only the WS3 holder meets this certification requirement.
 
 ### 30: New Mexico operator certification rules (hard)
 

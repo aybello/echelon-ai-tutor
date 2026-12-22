@@ -6,7 +6,7 @@ import { nyExamProfile } from "../../shared/nyExamPrep";
 import { nyGradePaths, type NYSelection } from "../../shared/nyGradePractice";
 import { calculate } from "./arithmetic";
 import { usOverview, usSpelling } from "./usSpelling";
-import { normalized, type GradeBank, type GradeItem, type Overview } from "./contract";
+import { digest, normalized, type GradeBank, type GradeItem, type Overview } from "./contract";
 import { projectNYWaterNotes, projectNYWaterQuestions, type NYWaterKey } from "./waterCorrections";
 
 type Source = Omit<GradeItem, "id" | "isCalc" | "steps"> & {
@@ -14,6 +14,28 @@ type Source = Omit<GradeItem, "id" | "isCalc" | "steps"> & {
   calculationExpression?: string; expression?: string; steps?: string;
   correctAnswer: string; optionA: string; optionB: string; optionC: string; optionD: string;
 };
+type ChoiceEdit = {
+  source: string; index: number; choice: string;
+  question?: string; explanation?: string;
+};
+
+/** Scope these editorial changes to the private NY grade package only. Hash the
+ * learner-facing source before changing a distractor, never the key or its slot. */
+export function refineNYWastewater(item: GradeItem, key: string, edit: ChoiceEdit): GradeItem {
+  const { question, options, correctIndex, explanation } = item;
+  if (item.isCalc || digest(JSON.stringify([question, options, correctIndex, explanation])) !== edit.source ||
+      !Number.isInteger(edit.index) || edit.index < 0 || edit.index >= options.length || edit.index === correctIndex ||
+      !edit.choice.trim() || edit.choice !== edit.choice.trim() || edit.choice === options[edit.index] ||
+      (edit.question != null && !edit.question.trim()) || (edit.explanation != null && !edit.explanation.trim())) {
+    throw new Error("Invalid or stale NY display edit at " + key);
+  }
+  const revised = [...options];
+  revised[edit.index] = edit.choice;
+  if (new Set(revised.map(s => s.trim().toLowerCase())).size !== 4)
+    throw new Error("Duplicate NY display choice at " + key);
+  return { ...item, question: edit.question ?? question, options: revised, explanation: edit.explanation ?? explanation };
+}
+
 type Reference = { bankKey: string; questionNum: number };
 function read<T>(path: string): T {
   return JSON.parse(readFileSync(join("content", path), "utf8"));
@@ -76,6 +98,7 @@ function verifyMath(q: Source, key: string) {
 export function nyAssembler() {
   const sources = new Map<string, ReturnType<typeof rows>>();
   const held = exclusions();
+  const choices = new Map(Object.entries(read<Record<string, ChoiceEdit>>("ny-grade-practice/wastewater-distractors.json")));
   const plan = read<Feedback[]>("us-reference-review-2026-12/corrections.json");
   const edits = new Map(plan.map(edit => ["us:" + edit.bankKey + ":" + edit.questionNum, edit]));
   if (edits.size !== plan.length) throw new Error("Duplicate ABC reference correction");
@@ -122,15 +145,18 @@ export function nyAssembler() {
       if (new Set(options.map(o => o.trim().toLowerCase())).size !== 4 ||
         options[q.correctIndex] !== usSpelling(q.correctAnswer))
         throw new Error("Ambiguous NY choices after US spelling edits at " + key);
-      const stem = normalized(question);
-      if (!stem || seen.has(stem)) throw new Error("Duplicate NY prompt pattern in " + path.id + " at " + key);
-      seen.add(stem);
       const isCalc = q.isCalc === "yes";
       const steps = isCalc ? verifyMath(q, key).map(({ l, c }) => ({
         l: usSpelling(l), c: usSpelling(c),
       })) : [];
-      return { id: i + 1, module, topic: module, question, difficulty: q.difficulty,
+      const sourceItem = { id: i + 1, module, topic: module, question, difficulty: q.difficulty,
         isCalc, options, correctIndex: q.correctIndex, explanation: usSpelling(q.explanation), steps };
+      const choice = profile && choices.get(key);
+      const item = choice ? refineNYWastewater(sourceItem, key, choice) : sourceItem;
+      const stem = normalized(item.question);
+      if (!stem || seen.has(stem)) throw new Error("Duplicate NY prompt pattern in " + path.id + " at " + key);
+      seen.add(stem);
+      return item;
     });
     if (profile && profile.topics.some(t => !questions.some(q => q.module === t.area)))
       throw new Error("Missing practice area for " + path.id);

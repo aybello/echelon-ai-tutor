@@ -111,6 +111,9 @@ export async function auditSnapshot(db, database) {
         !b.duplicateNumbers,
       eligible: b.commerciallyEligible,
       draw: b.mockDraw && b.moduleTargetsMet,
+      blueprintVersion: b.blueprintVersion,
+      strict2025Enabled: b.strict2025Enabled,
+      strict2025Feasible: b.strict2025Feasible,
       strict2025:
         b.strict2025Enabled === undefined
           ? undefined

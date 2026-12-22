@@ -1,0 +1,44 @@
+[
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 4,
+    "expected": {
+      "question": "A town serves 4,000 people. It buys finished water, distributes it without further treatment and sells none to other systems. Which New York distribution grade applies?",
+      "options": [
+        "Grade D",
+        "Grade C",
+        "Grade IIB",
+        "Grade IIA"
+      ],
+      "correctIndex": 0,
+      "explanation": "A qualifying purchasing system with distribution-only responsibility requires Grade D. The supplier’s treatment grade is a separate matter."
+    },
+    "set": {
+      "question": "A town buys all its finished water. Part of its network lies outside the supplier’s normal service area. The town distributes water to 4,000 people, adds no treatment and sells no water to other systems. Which New York grade applies to its distribution system?",
+      "explanation": "Grade D applies on two grounds. The town qualifies as a purchasing system with distribution-only duties, and its distribution system serves more than 1,000 people. Either ground is sufficient under 10 NYCRR § 5-4.2(a)(5)."
+    },
+    "keyChanged": false,
+    "reason": "Specify the purchasing criteria and both independent Grade D grounds under 10 NYCRR §§ 5-4.1(s) and 5-4.2(a)(5)."
+  },
+  {
+    "bankKey": "ny-water-treatment",
+    "questionNum": 14,
+    "expected": {
+      "question": "A town qualifies as a purchasing water system under § 5-4.1(s). Its supplier filters river water. The town operates only its own distribution network. Which grade describes the town’s responsibility?",
+      "options": [
+        "C, for a basic treatment plant",
+        "IA, for large filtered supplies",
+        "IIB, for a qualifying well plant",
+        "D, for purchased-water distribution"
+      ],
+      "correctIndex": 3,
+      "explanation": "Grade D applies to the town’s qualifying purchasing and distribution role. The source and treatment used by the supplier do not determine the town’s treatment grade."
+    },
+    "set": {
+      "question": "A New York town serves 740 people. It buys all its water from a supplier that filters river water. The town’s network extends outside the supplier’s normal service area. The town distributes the water without further treatment and sells none to other systems. Which grade applies to the town’s distribution role?",
+      "explanation": "The town meets the purchasing-system definition in 10 NYCRR § 5-4.1(s). Under § 5-4.2(a)(5), Grade D applies to that distribution-only role even below 1,000 people. The supplier’s filtration plant has a separate classification."
+    },
+    "keyChanged": false,
+    "reason": "Distinguish the purchasing-system rule below the population threshold from a supplier’s treatment classification."
+  }
+]

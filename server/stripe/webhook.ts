@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { individualCheckoutState } from "../../shared/funnelNavigation";
 import { validateOneTimeCheckout } from "./validateOneTimeCheckout";
 import { POST_CUTOVER_CAD_ONLY_PRODUCTS } from "./legacyUsdCheckout";
@@ -92,7 +93,25 @@ export function registerStripeWebhook(app: Express) {
         return res.json({ received: true });
       }
 
-      console.log(`[Stripe Webhook] Event: ${event.type} | ID: ${event.id}`);
+      if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+        // A signed request reaching Express does not mean the response finished.
+        // Match a Workbench event privately without logging its payload or full ID.
+        const ref = createHash("sha256").update(event.id).digest("hex").slice(0, 16);
+        const start = Date.now();
+        let logged = false;
+        const record = (result: "finished" | "interrupted") => {
+          if (logged) return;
+          logged = true;
+          console.info("[Stripe Checkout response]", {
+            ref, result, status: result === "finished" ? res.statusCode : null,
+            elapsedMs: Date.now() - start,
+          });
+        };
+        res.once?.("finish", () => record("finished"));
+        res.once?.("close", () => record("interrupted"));
+      } else {
+        console.log(`[Stripe Webhook] Event: ${event.type} | ID: ${event.id}`);
+      }
       // Hiring owns its event namespace and must short-circuit before legacy handlers.
       try {
         const hiring = await dispatchHiringEvent(event);
