@@ -311,6 +311,8 @@ export interface MockExamConfig {
   examDuration: number;
   /** Pass threshold 0–1, e.g. 0.7 */
   passThreshold: number;
+  /** Bank metadata controls the intro only. The server issues the actual form. */
+  blueprintVersion?: number;
   /** Module name → target question count for proportional sampling */
   moduleTargets: Record<string, number>;
   /** Module name → colour config for badges and progress bars */
@@ -469,6 +471,7 @@ function MockExamWorkspace({
   municipalGrade,
   examDuration: EXAM_DURATION,
   passThreshold,
+  blueprintVersion,
   moduleTargets: moduleTargetsProp,
   moduleColors: moduleColorsProp,
   productKey: productKeyProp,
@@ -570,7 +573,10 @@ function MockExamWorkspace({
   const productName    = selectedStream?.productName    ?? productNameProp;
   const price          = selectedStream?.price          ?? priceProp;
   const localPractice = useMemo(() => usWastewaterMock(productKey, mockStudyState(search)), [productKey, search]);
-  const moduleTargets = localPractice?.targets ?? selectedStream?.moduleTargets ?? moduleTargetsProp;
+  const governedClassIV = blueprintVersion === 2025 && localPractice?.classFourOverride &&
+    (productKey === "wpi-class4-wastewater" || productKey === "wpi-class4-water-coll");
+  const moduleTargets = governedClassIV ? moduleTargetsProp
+    : localPractice?.targets ?? selectedStream?.moduleTargets ?? moduleTargetsProp;
   const moduleColors   = selectedStream?.moduleColors   ?? moduleColorsProp;
   const stream         = selectedStream?.stream         ?? streamProp;
   const scoreExamType  = selectedStream?.scoreExamType  ?? scoreExamTypeProp;
@@ -726,6 +732,9 @@ function MockExamWorkspace({
         toast.info("This Class IV mock uses the 2025 WPI mix. Your state’s linked study guide uses an earlier outline.", { duration: 10000 });
       } else if (issued.generalPractice) {
         toast.info("This mock uses the general course mix. Some topics have too few questions for the study guide mix.", { duration: 10000 });
+      } else if (governedClassIV && !issued.preview) {
+        // The bank can be rolled back while a learner has the intro open.
+        toast.info("This mock follows the topic mix in your state’s linked study guide.", { duration: 10000 });
       }
       if (showProvinceSelector) {
         try { localStorage.setItem("echelon_province", selectedProvince); } catch {}
@@ -1233,9 +1242,12 @@ function MockExamWorkspace({
                 The topic counts follow the WPI outline for your Missouri grade.
                 Use the three-hour timer and 70% target for practice. Check your exam instructions for official requirements.
               </p> : localPractice ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
-                {localPractice.name} · Independent practice. The targets below follow the {localPractice.edition} outline for 100 scored questions.
-                {localPractice.combinesEquipment && " Equipment evaluation and operation are grouped together."}
-                {localPractice.classFourOverride && " Some Class IV mocks use the 2025 WPI mix. We’ll tell you when you start."}
+                {localPractice.name} · Independent practice. {governedClassIV
+                  ? "This mock uses the 2025 WPI outline for 100 scored questions. Your state’s linked study guide uses an earlier outline."
+                  : <>The targets below follow the {localPractice.edition} outline for 100 scored questions.
+                    {localPractice.combinesEquipment && " Equipment evaluation and operation are grouped together."}
+                    {localPractice.classFourOverride && blueprintVersion == null && " Some Class IV mocks use the 2025 WPI mix. We’ll tell you when you start."}
+                  </>}
                 {localPractice.fourHourExam && (localPractice.stateCode === "MS"
                   ? " Mississippi allows four hours for this treatment exam. This practice timer follows that limit."
                   : " South Carolina allows four hours for the Class A exam. This practice timer follows that limit.")}

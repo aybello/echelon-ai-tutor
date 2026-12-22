@@ -1,3 +1,5 @@
+import { EventEmitter } from "node:events";
+import { createHash } from "node:crypto";
 const mockProvisionIndividual = vi.hoisted(() => vi.fn());
 vi.mock("./provisionIndividualSubscription", () => ({ provisionIndividualSubscription: mockProvisionIndividual }));
 const mockRecordPurchase = vi.hoisted(() => vi.fn());
@@ -1204,6 +1206,28 @@ describe("Individual Exam Pass fulfillment", () => {
     expect(mockNotifyOwner).not.toHaveBeenCalled();
     expect(response.statusCode).toBe(200);
     expect(response.body).toEqual({ received: true });
+  });
+
+  it.each([200, 503, null])("records the actual signed checkout response once, including an interrupted connection (%s)", async status => {
+    const id = "evt_fixture_private_reference";
+    mockConstructEvent.mockReturnValue({ id, type: "checkout.session.completed",
+      data: { object: { mode: "payment", payment_status: "unpaid", metadata: {} } } });
+    mockGetDb.mockResolvedValue(status === 503 ? null : dbWithNoOrganization());
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    try {
+      const response = new EventEmitter();
+      const res = makeResponse();
+      res.once = response.once.bind(response);
+      await captureWebhookHandler()(makeRequest(), res);
+      expect(info).not.toHaveBeenCalled();
+      if (status !== null) response.emit("finish");
+      response.emit("close");
+      expect(info).toHaveBeenCalledTimes(1);
+      expect(info).toHaveBeenCalledWith("[Stripe Checkout response]", {
+        ref: createHash("sha256").update(id).digest("hex").slice(0, 16),
+        status, result: status === null ? "interrupted" : "finished", elapsedMs: expect.any(Number),
+      });
+    } finally { info.mockRestore(); }
   });
 
   it("returns a retryable response when the atomic purchase transaction fails", async () => {

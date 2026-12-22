@@ -13,7 +13,7 @@ const modules: Record<string, string> = {
     .map(name => ["@/components/" + name, "export default ()=>null;"])),
   "./UsBankQuiz": "export default ()=>null;",
   "@/components/PurchaseGate": "export default ({children})=>children;",
-  "@/hooks/useQuestionBank": `export const useQuestionBank=()=>({}),useMockExamMetadata=()=>({totalQuestions:250});`,
+  "@/hooks/useQuestionBank": `export const useQuestionBank=()=>({}),useMockExamMetadata=bank=>({totalQuestions:250,...JSON.parse(localStorage.getItem("fixture-meta-"+bank)||"{}")});`,
   "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
   "@/lib/reviewFunnel": "export const shouldShowReviewPrompt=()=>false;",
   "@/hooks/useLearningActivitySession": "export const useLearningActivitySession=()=>{};",
@@ -49,11 +49,13 @@ beforeAll(async () => {
     loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from 'react-dom/client';
+      import {Toaster} from 'sonner';
       import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
       import {Route,Switch} from 'wouter';
       import UsBankStudyRoute from '@/pages/UsBankStudyRoute';
       ${pages.map(({ page }) => `import ${page} from '@/pages/${page}';`).join("\n")}
       createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}>
+        {localStorage.getItem("fixture-toasts") && <Toaster/>}
         <Switch>
           ${pages.map(({ page, path }) => `<Route path="${path}" component={${page}}/>`).join("\n")}
           <Route path="/us/mock/:courseKey"><UsBankStudyRoute tool="mock"/></Route>
@@ -88,6 +90,7 @@ const url = (key: string, state?: string) => origin + (standalone(key) ? "/" + k
 // forms in this matrix include trial questions.
 const format = (count: number, hours = 3, percent = 70) => ({ count, hours, percent, scored: count === 110 ? 100 : count });
 type Format = ReturnType<typeof format> & {
+  uses2025Blueprint?: boolean;
   california?: { statements: number; mathPoints: number; minimum: number; points: number };
 };
 type RecoveryReceipt = { owner: string | null; sessionId: string; examType: string; courseKey: string;
@@ -123,7 +126,7 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
         sessionId: "mock-" + id, examType: input.courseKey, courseKey: input.courseKey, municipalGrade: input.municipalGrade,
         region: input.studyState, extended: input.extendedPractice, deadline: now + duration * 1000,
         questionNums: Array.from({ length: spec.count }, (_, i) => 7001 + i) });
-      return { sessionId: "mock-" + id, token, examType: input.courseKey, preview: false,
+      return { sessionId: "mock-" + id, token, examType: input.courseKey, preview: false, uses2025Blueprint: spec.uses2025Blueprint,
         municipalGrade: input.municipalGrade,
         duration, deadline: now + duration * 1000,
         questions: Array.from({ length: spec.count }, (_, i) => ({
@@ -241,6 +244,35 @@ it("never starts an ambiguous or foreign municipal grade", async () => {
       expect(await page.locator(".mes-start-button").count()).toBe(0);
     }
     expect(starts).toHaveLength(0);
+  });
+}, 15000);
+
+it.each([
+  ["GA", "wpi-class4-wastewater", 2025, "Treatment Process Evaluation & Adjustment: 42", false],
+  ["NV", "wpi-class4-water-coll", 2025, "Lift Station Operation & Maintenance: 16", true],
+  ["NV", "wpi-class4-wastewater", 2, "Treatment processes: 35", true],
+  ["NV", "wpi-class4-water-coll", 2, "Lift stations: 15", false],
+] as const)("Class IV intro uses metadata and respects the issued form in %s for %s version %i", async (state, key, version, expected, strict) => {
+  await fixture(() => ({ ...format(110), uses2025Blueprint: strict }), async (page, starts) => {
+    await page.addInitScript(({ bank, blueprintVersion }) => {
+      const moduleTargets = bank.endsWith("-coll")
+        ? { "Equipment Operation, Evaluation & Maintenance": 23, "Collection System O&M & Restoration": 23,
+          "Lift Station Operation & Maintenance": 16, "Collection System Monitoring, Evaluation & Adjustment": 20,
+          "Security, Safety & Administrative Procedures": 18 }
+        : { "Equipment Evaluation, Maintenance & Operation": 28, "Treatment Process Evaluation & Adjustment": 42,
+          "Laboratory Analysis": 15, "Security, Safety & Administrative Procedures": 15 };
+      localStorage.setItem("fixture-meta-" + bank, JSON.stringify({ blueprintVersion, moduleTargets }));
+      localStorage.setItem("fixture-toasts", "1");
+    }, { bank: key.replace("-water-coll", "-wastewater-coll"), blueprintVersion: version });
+    await page.goto(url(key, state));
+    const intro = await page.locator(".mes-intro-card").innerText();
+    expect(intro).toContain(expected);
+    expect(intro.includes("This mock uses the 2025 WPI outline")).toBe(version === 2025);
+    await start(page, format(110));
+    expect(starts).toEqual([{ courseKey: key, studyState: state }]);
+    if (strict) await page.getByText(/This Class IV mock uses the 2025 WPI mix/).waitFor();
+    else if (version === 2025) await page.getByText(/This mock follows the topic mix/).waitFor();
+    else expect(await page.getByText(/This Class IV mock uses the 2025 WPI mix/).count()).toBe(0);
   });
 }, 15000);
 

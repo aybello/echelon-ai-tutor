@@ -6,6 +6,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { durableJson, loadCorrections, planQuestionCorrections, reviewedShape } from "./apply-question-corrections.mjs";
 import { ROOT, rawHash, validateRows } from "./lib/usStateActivation.mjs";
 import { mapRow } from "./lib/pennsylvaniaRelease.mjs";
+import { correctionBatch } from "./us-launch/plans.mjs";
 import { compareQuestions } from "./ny-grade/review-state.mjs";
 
 safety.assertPreloaded();
@@ -15,7 +16,7 @@ assert(!args.length || (args.length === 2 && args[0] === "--prepare-rollback" &&
 const content = join(ROOT, "content");
 const plan = join(content, "us-reference-review-2026-12", "corrections.json");
 assert.equal(rawHash(readFileSync(plan)), "ec0fa368d9544f2fe0a3b7e0f8370616cc26bd1c1692de4a64f33253f2333ec2");
-const edits = loadCorrections(plan);
+const edits = correctionBatch("us-reference", "original");
 const undo = edits.map(({expected, set, ...meta}) => ({
   ...meta, expected: { ...expected, ...set },
   set: Object.fromEntries(Object.keys(set).map(k => [k, expected[k]])),

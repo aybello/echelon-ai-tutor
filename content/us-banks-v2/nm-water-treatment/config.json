@@ -21,6 +21,10 @@
     "EPACWA": [
       "US EPA Clean Water Act, 40 CFR Part 133 secondary treatment; general wastewater concepts",
       "https://www.epa.gov/npdes"
+    ],
+    "NM20414": [
+      "20.7.4.14(C) and (E) NMAC, Utility Operator Certification, New Mexico Water Quality Control Commission (Cornell LII reproduction)",
+      "https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-20.7.4.14"
     ]
   },
   "startNumber": 1,

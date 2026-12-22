@@ -9,19 +9,39 @@ export function readOnlyRequest() {
   ].join("\n");
 }
 
+// A previously staged family is recognizable only when every row matches.
+// Mixing the two revisions, changed solutions and withheld records stay blocked.
+function compareFamily(questions, edits, upgrades) {
+  const result = compareQuestions(questions, edits);
+  if (
+    upgrades.length &&
+    result.counts.stale === upgrades.length &&
+    result.counts.corrected === edits.length - upgrades.length &&
+    compareQuestions(questions, upgrades).status === "pending"
+  ) {
+    return {
+      status: "staged",
+      counts: { ...result.counts, stale: 0, staged: upgrades.length },
+    };
+  }
+  return result;
+}
+
 export function compareExports(questions, notes) {
   assert(Array.isArray(questions) && questions.length === 79);
   assert(Array.isArray(notes) && notes.length === 2);
   const plans = releasePlans();
-  const checks = plans.map(({ family, edits }) => [
+  const checks = plans.map(({ family, edits, upgrades }) => [
     family,
-    compareQuestions(questions, edits),
+    compareFamily(questions, edits, upgrades),
   ]);
   checks.push(["ny-notes", compareNotes(notes)]);
   const matched = checks.every(([, result]) => result.status === "corrected");
+  const staged = checks.some(([, result]) => result.status === "staged");
+  const ny = checks.find(([name]) => name === "ny-operator")[1].status;
   const conflicts =
     checks.some(([, result]) => ["blocked", "mixed"].includes(result.status)) ||
-    checks.find(([name]) => name === "ny-operator")[1].status !==
+    (ny === "staged" ? "corrected" : ny) !==
       checks.find(([name]) => name === "ny-notes")[1].status;
   return {
     matched,
@@ -29,7 +49,9 @@ export function compareExports(questions, notes) {
       ? "Reviewed fields match"
       : conflicts
         ? "Reconcile conflicting exports"
-        : "Pending approved edits",
+        : staged
+          ? "Review staged corrections before upgrading"
+          : "Pending approved edits",
     checks: Object.fromEntries(
       checks.map(([family, { status, counts }]) => [family, { status, counts }])
     ),

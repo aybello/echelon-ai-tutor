@@ -5,7 +5,8 @@ import { lstatSync, readFileSync, realpathSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual, parseArgs } from "node:util";
-import { loadCorrections as readQuestions, reviewedShape } from "../apply-question-corrections.mjs";
+import { correctionBatch } from "../us-launch/plans.mjs";
+import { reviewedShape } from "../apply-question-corrections.mjs";
 import { loadCorrections as readNotes, planCorrections } from "../apply-notes-corrections.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -111,8 +112,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const additional = values["additional-plan"];
     const referencePlan = resolve(root, "content/us-reference-review-2026-12/corrections.json");
     if (additional !== undefined && resolve(additional) !== referencePlan) throw new Error("Unsupported additional plan");
-    const extra = additional ? readQuestions(referencePlan) : [];
-    const questions = compareQuestions(rows, readQuestions(resolve(review, "corrections.json")));
+    const extra = additional ? correctionBatch("us-reference", "original") : [];
+    const questions = compareQuestions(rows, correctionBatch("ny-operator", "original"));
     const notes = compareNotes(readExport(values.notes));
     const ny = { status: status([questions.status, notes.status]), questions, notes };
     const reference = additional ? compareQuestions(rows, extra) : undefined;

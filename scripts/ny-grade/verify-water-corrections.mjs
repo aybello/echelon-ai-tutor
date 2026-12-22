@@ -6,6 +6,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { durableJson, loadCorrections as readQuestions, planQuestionCorrections } from "../apply-question-corrections.mjs";
 import { loadCorrections as readNotes, planCorrections as planNotes } from "../apply-notes-corrections.mjs";
+import { correctionBatch } from "../us-launch/plans.mjs";
 import { mapRow } from "../lib/pennsylvaniaRelease.mjs";
 import { ROOT, rawHash, validateRows } from "../lib/usStateActivation.mjs";
 import { validateBank } from "../lib/usBank.mjs";
@@ -18,7 +19,7 @@ assert(!args.length || (args.length === 2 && args[0] === "--prepare-rollback" &&
 const path = (...parts) => join(ROOT, "content", ...parts);
 const release = JSON.parse(readFileSync(path("us-state-activation-20261210.json")));
 const review = "ny-operator-review-2026-12";
-const questions = readQuestions(path(review, "corrections.json"));
+const questions = correctionBatch("ny-operator", "original");
 const notes = readNotes(path(review, "notes.json"));
 assert.equal(questions.length, 32);
 assert.equal(notes.length, 11);

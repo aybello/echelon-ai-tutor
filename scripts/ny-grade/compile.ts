@@ -27,6 +27,10 @@ export function buildNYPractice(destination?: string, refresh = false) {
     for (const q of bank.questions) {
       const key = normalized(q.question);
       if (reserved.has(key)) throw new Error("NY practice repeats a reserved question at " + p.id + " #" + q.id);
+      if (!q.isCalc && p.stream.startsWith("wastewater-")) {
+        const lengths = q.options.map(s => s.trim().length).sort((a, b) => b - a);
+        if (lengths[0] - lengths[1] >= 20) throw new Error("Review choice lengths at " + p.id + " #" + q.id);
+      }
       unique.add(key);
     }
     const content = JSON.stringify(bank);

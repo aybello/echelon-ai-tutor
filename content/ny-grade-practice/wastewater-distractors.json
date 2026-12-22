@@ -1,0 +1,1508 @@
+{
+  "exp:wpi-class1-wastewater:2251": {
+    "source": "c8de0ddf201e9c8fd6c33c66d39151e578361e91bcc064b672d2c31023f8969e",
+    "index": 3,
+    "choice": "The amount of dissolved oxygen present at the time the sample was collected"
+  },
+  "exp:wpi-class1-wastewater:2254": {
+    "source": "6bae68a83ae1c603f72910d878a5f481dcdc53ee045f94c3af0d80dc3eef3ec4",
+    "index": 1,
+    "choice": "BOD measures the oxygen already dissolved in the influent and TSS measures the dissolved salts that limit oxygen transfer"
+  },
+  "exp:wpi-class1-wastewater:2256": {
+    "source": "bd3bf778f9a6cd4eb0277fe55009cee0af5ba6325247f0db78e5186020a03a4c",
+    "index": 1,
+    "choice": "To separate floating grease from settled sludge by maintaining a quiet water surface"
+  },
+  "exp:wpi-class1-wastewater:2257": {
+    "source": "ce86c79a4d912e1225dbedb3f8cb86062a2f1b358af27806048f5885aa1452d3",
+    "index": 3,
+    "choice": "A bank of closely spaced inclined plates that directs settling particles into a collection hopper"
+  },
+  "exp:wpi-class1-wastewater:2258": {
+    "source": "c5787abe549325c003a657255d98ec27ecafdf6b3d69346c4a74c99055cfe077",
+    "index": 3,
+    "choice": "The water surface drops as the smaller open area draws water through more quickly"
+  },
+  "exp:wpi-class1-wastewater:2262": {
+    "source": "924071d85cd2c214b72353e214c6f87416cb45a90f252abf51ee94e18545016d",
+    "index": 3,
+    "choice": "To capture the soluble fraction of the waste before it can interfere with primary settling"
+  },
+  "exp:wpi-class1-wastewater:2263": {
+    "source": "d07298115c4f14827ba080b7caa2da4b64e11748bc51eae1a615c4be87550262",
+    "index": 3,
+    "choice": "Air bubbles attach to dense mineral particles and carry the grit up to a surface skimmer"
+  },
+  "exp:wpi-class1-wastewater:2267": {
+    "source": "3d95d846485711fe8d384f87d36f219cea5fe4157cdae159df4ea3970c0f1692",
+    "index": 3,
+    "choice": "Slow flow keeps organic material suspended for transfer to the aeration basin"
+  },
+  "exp:wpi-class1-wastewater:2269": {
+    "source": "bb559e35eedf67ffcef9fc33aa0f2e40825c83b932097a8a8518b993ab6be538",
+    "index": 0,
+    "choice": "Whether the downstream filter backwash trigger matches the new primary effluent solids concentration"
+  },
+  "exp:wpi-class1-wastewater:2273": {
+    "source": "930c3cc7e0b1974b8c7d7020defac8ce9cfff7c8b45e390390999a1c61b5cde2",
+    "index": 3,
+    "choice": "The fraction of suspended matter lost on ignition, excluding fixed solids"
+  },
+  "exp:wpi-class1-wastewater:2275": {
+    "source": "46240027f810c9959e949e964eecb6bc9ac99c827ffd1e2e28ac2737a82ef09b",
+    "index": 3,
+    "choice": "The mass of solids stays constant because the return pump replaces the wasted biomass"
+  },
+  "exp:wpi-class1-wastewater:2284": {
+    "source": "5c17149e0a4377ddf832ed735861cc9e079fe6a5424ded270190b828d6069f0c",
+    "index": 1,
+    "choice": "The blanket thins as the slower rate draws settled solids out more efficiently"
+  },
+  "exp:wpi-class1-wastewater:2288": {
+    "source": "47b8ec045660d6fe9e3394bf35ada22f2befe45a500fe42401ff71a9a660e42a",
+    "index": 2,
+    "choice": "Ultraviolet light disinfects by raising the dissolved oxygen concentration in the effluent"
+  },
+  "exp:wpi-class1-wastewater:2289": {
+    "source": "b9012732aade15c6eac616f0d265c5fb69d31122db4804f3275b274a413cb40e",
+    "index": 3,
+    "choice": "Particles improve mixing in the contact zone so active disinfectant leaves the tank too rapidly"
+  },
+  "exp:wpi-class1-wastewater:2302": {
+    "source": "8a6bd7aecfb84bdbc5bc3ca7be2cad842da817ad30c44e93c8f50e0d862be5d9",
+    "index": 0,
+    "choice": "To separate oversized debris from the flow and convey it to a screenings bin"
+  },
+  "exp:wpi-class1-wastewater:2305": {
+    "source": "974b7dae17efa718d544ed9bc3c1bc3c8fda4d83734d7b95fffccf631ccc3cdc",
+    "index": 0,
+    "choice": "Wastewater trickles through stationary plastic media supporting attached organisms"
+  },
+  "exp:wpi-class1-wastewater:2310": {
+    "source": "d0d50b7d1ba8896f6e3f5c91797e66cde46d01c72651074353dc640bc4fabf70",
+    "index": 0,
+    "choice": "To retain fine suspended particles that would otherwise escape a finer mesh screen"
+  },
+  "exp:wpi-class1-wastewater:2312": {
+    "source": "80dc7e73f8383eb78259d999c9d0716be58240decaa40cd27214a36045d81e6b",
+    "index": 2,
+    "choice": "Thickening, to concentrate the settled solids for transfer to digestion"
+  },
+  "exp:wpi-class1-wastewater:2313": {
+    "source": "560f5615a26c118ccca25b41b704b1655af0f120d97fc29761abc6ada18d32b9",
+    "index": 3,
+    "choice": "It alternates settling and filtration so the discs can capture suspended mineral grit"
+  },
+  "exp:wpi-class1-wastewater:2314": {
+    "source": "4c5b41fc61c133795eb7606eb9309255a9b384fdcbdaf4a7318dbc646a480ad9",
+    "index": 2,
+    "choice": "The hopper of the primary clarifier, where settleable raw solids accumulate"
+  },
+  "exp:wpi-class1-wastewater:2315": {
+    "source": "34832891280632717b2ae04f0f82fdaa5802a83909b1fba8ebbab09c7f437470",
+    "index": 1,
+    "choice": "The primary sludge draw-off line upstream of the gravity thickener"
+  },
+  "exp:wpi-class1-wastewater:2318": {
+    "source": "de19c95616305f31eb6c9075949ff552ceaf21ddbb8435afeee091fae3f11c44",
+    "index": 2,
+    "choice": "Washed into the grit channel and recycled with the liquid from the grit washer"
+  },
+  "exp:wpi-class1-wastewater:2321": {
+    "source": "b9d429ce5018bde6d7f153a8bf76e33e2a25c0f4faedf527cb1f27f2271c9980",
+    "index": 3,
+    "choice": "Flotation, and the released biomass is collected as scum on the rotating discs"
+  },
+  "exp:wpi-class1-wastewater:2322": {
+    "source": "393f28be4ae6788769a88777c71c0bb9a4a3672db37b115492e58bcbee7c83df",
+    "index": 1,
+    "choice": "Increasing flow has reduced the hydraulic loading at the secondary clarifier"
+  },
+  "exp:wpi-class1-wastewater:2323": {
+    "source": "ffedb7f55565d5f989d2e9033fd059d45325e9b468113a4ee55f6eff3b0dc4f9",
+    "index": 0,
+    "choice": "The return flow converts more active solids to dissolved food"
+  },
+  "exp:wpi-class1-wastewater:2324": {
+    "source": "dbef10e6e5e70bf77bffaa26271727dee8ae0918b6b113d23bad28f6a69c9de2",
+    "index": 1,
+    "choice": "Start the holding time when the bottle reaches the laboratory the following morning"
+  },
+  "exp:wpi-class1-wastewater:2327": {
+    "source": "a95a87a83b8d738d20683a37317cbc2b7a4a2f6ca914e4d6333814f6da123931",
+    "index": 3,
+    "choice": "Increase the surface skimming rate while keeping bottom sludge withdrawal unchanged"
+  },
+  "exp:wpi-class1-wastewater:2329": {
+    "source": "191d6c5dcf673e7d7c9a127e1ebf9d90b3d1b817a2c85d88a4899b3eb3656f23",
+    "index": 0,
+    "choice": "The last stage receives most of the food and starves the first stage of nutrients"
+  },
+  "exp:wpi-class1-wastewater:2330": {
+    "source": "c721dd2e8a596d12c2b3129bf328f0fbfa6bc47772238f92cac0976414e8e0e3",
+    "index": 3,
+    "choice": "It raises the volume of new wastewater arriving from the collection system by the same amount"
+  },
+  "exp:wpi-class1-wastewater:2331": {
+    "source": "2f8786ce9030c40f2121135daa503932193621698943e10df88524038b0e947e",
+    "index": 3,
+    "choice": "Extended solids retention time enough to put the biomass into endogenous decay"
+  },
+  "exp:wpi-class1-wastewater:2353": {
+    "source": "ee8cfd649532b8163696a792aa045500cc31673aa5d15648a9edc0a82e590983",
+    "index": 3,
+    "choice": "Increase the overload trip setting and repeat the startup test to identify the blockage"
+  },
+  "exp:wpi-class1-wastewater:2354": {
+    "source": "9a390c37e7179dbad0881c2e62c23c6e77c1f45f544abe9eca3a9683e5ace9ad",
+    "index": 2,
+    "choice": "Warmer water increases oxygen solubility and accelerates aerobic corrosion at the inlet"
+  },
+  "exp:wpi-class1-wastewater:2358": {
+    "source": "462007a7fb5e9bb6d32f546ba95bfbde0074e7139b71d70de15e749a15e9ebf6",
+    "index": 3,
+    "choice": "The deeper blanket increases effective settling volume and lowers effluent suspended solids"
+  },
+  "exp:wpi-class1-wastewater:2360": {
+    "source": "404df0877000ba5b13455e662fb2f85cf8ac936c5deeaa97edd4d2f7472dd405",
+    "index": 2,
+    "choice": "Uniform flow raises the settling velocity of each particle by increasing the effective water depth"
+  },
+  "exp:wpi-class1-wastewater:2361": {
+    "source": "e18cf29deae075fad75909dc84cdf225bff13f448d6b31bad46368582500c79b",
+    "index": 1,
+    "choice": "Check the waste pump and increase sludge removal before checking the air delivery system"
+  },
+  "exp:wpi-class1-wastewater:2363": {
+    "source": "904364213b1a723547a688738f50a7c30b7275999259c7ccdcf726341c753dab",
+    "index": 0,
+    "choice": "The biofilm has become too thin to retain water as it passes through the filter bed"
+  },
+  "exp:wpi-class1-wastewater:2364": {
+    "source": "c23de864c86ff48fb633ad76d0908b3529588d77586f6c65208ae94c41edda0b",
+    "index": 2,
+    "choice": "Rotation provides the centrifugal force needed to separate treated water from settled solids within the contactor"
+  },
+  "exp:wpi-class1-wastewater:2367": {
+    "source": "ccf3f2b8e9cca91a409ea7b343b942c62b5ce5ba3c3c1ebe098c7ad89a794f6d",
+    "index": 2,
+    "choice": "Recalibrate the probe using the tank water as a zero standard and return it to automatic control"
+  },
+  "exp:wpi-class1-wastewater:2368": {
+    "source": "d6b672caeb293e4e169b3e8f73be23d45582fbaed7ed1e8693df078b66494984",
+    "index": 1,
+    "choice": "Oxygen accumulates at the outlet because microorganisms move upstream against the direction of flow"
+  },
+  "exp:wpi-class1-wastewater:2369": {
+    "source": "83f0bf198b7ca9f39bb3b520d0c3628b5aea8a927e08b81ed674ca37c02d9406",
+    "index": 0,
+    "choice": "Cold water holds less oxygen at saturation because biological activity has slowed down"
+  },
+  "exp:wpi-class1-wastewater:2373": {
+    "source": "1b301a236d27e26f4fa546603b8235a1652f22e46b7978c7a17b78923d5d38b1",
+    "index": 2,
+    "choice": "It gives a direct measure of the solids concentration in the tank without accounting for floc compaction"
+  },
+  "exp:wpi-class1-wastewater:2375": {
+    "source": "aa4623de46ff77ca4135cb88c2584cb14377ad0b3e1dc592c6c34de5df3ce3ea",
+    "index": 2,
+    "choice": "Low oxygen suppresses filament growth and causes heavy, compact particles to settle faster"
+  },
+  "exp:wpi-class1-wastewater:2376": {
+    "source": "65841eaf04d24db0777e689b82f6d6b5309edca79d76df403010b497a3667da5",
+    "index": 2,
+    "choice": "To increase the mass of organic solids available for digestion by adding dilution water"
+  },
+  "exp:wpi-class1-wastewater:2378": {
+    "source": "c58287bf3bdb68d355ebf149ef98dd2dbcdb3a8d4c1d8d06a5597ce87c73ab88",
+    "index": 3,
+    "choice": "The additional water raises the volatile solids concentration and leads to excessive gas production"
+  },
+  "exp:wpi-class1-wastewater:2381": {
+    "source": "6aff892c55ed23e7e59948cebf57bd8443530f8c8fe4ea9bde80ddb8f3673939",
+    "index": 2,
+    "choice": "To separate the mineral fraction from the organic solids by differences in settling velocity"
+  },
+  "exp:wpi-class1-wastewater:2387": {
+    "source": "fea9f90d7961387dad7af06c9d398a8a2c8b34c547246114f370cfe1d3e073d7",
+    "index": 3,
+    "choice": "The elevation from the pump base to the highest fitting plus the horizontal length of pipe"
+  },
+  "exp:wpi-class1-wastewater:2411": {
+    "source": "bc4614907669c9e3e8a3c2efac505a45cc353b7e9514bc9ae664abad7700e96a",
+    "index": 3,
+    "choice": "The permit issuer, whose job is to authorize the initial entry"
+  },
+  "exp:wpi-class1-wastewater:2412": {
+    "source": "9ed4380b5bd32da9ab70e7ab5e109265ee5761718146ade7d1ec91fdaca74e94",
+    "index": 3,
+    "choice": "The human nose detects hydrogen sulfide only after it displaces most of the oxygen"
+  },
+  "exp:wpi-class1-wastewater:2415": {
+    "source": "0546a9ada549e0903bbc41ace71819088d8703b3916f7f9e607c2259e62447f0",
+    "index": 2,
+    "choice": "Cover the original entry with correction tape and date the replacement"
+  },
+  "exp:wpi-class1-wastewater:2416": {
+    "source": "45d78cdc843b1052fc684cf873881dd27cce28db7fae2f1e6c8153e75422a5f0",
+    "index": 3,
+    "choice": "Record the noise as routine wear and defer investigation to the next overhaul"
+  },
+  "exp:wpi-class1-wastewater:2425": {
+    "source": "70c8a25d670cc40feb6686c5dc1c5cd05aeef2869bbe8404d4b6a83ccc354d44",
+    "index": 2,
+    "choice": "As disinfected if the measured turbidity stays below the normal secondary effluent target"
+  },
+  "exp:wpi-class1-wastewater:2427": {
+    "source": "ff773b5131efdadc92b58a8e50cfbe6b3fbf56afc03aaf82fe657695c972d35b",
+    "index": 3,
+    "choice": "Rely on the gas monitor reading to decide whether contact is needed"
+  },
+  "exp:wpi-class1-water-coll:2256": {
+    "source": "cf7e42070c821ffee9dc603645b961711d4e8e51c8197551ea943550c9d775de",
+    "index": 3,
+    "choice": "To regulate pressure across a gravity collection network"
+  },
+  "exp:wpi-class1-water-coll:2262": {
+    "source": "c106b46a7f03563da407b2637a4b7a79212f0e30292e0bace560c6912be0a493",
+    "index": 1,
+    "choice": "The discharge head falls to zero and the pump runs at full flow"
+  },
+  "exp:wpi-class1-water-coll:2264": {
+    "source": "112002528605da60a0c5f4fb4cf08ebb915643789c15ac77ec10a3fae472017b",
+    "index": 1,
+    "choice": "Adjust the float elevation to match the observed high water level"
+  },
+  "exp:wpi-class1-water-coll:2303": {
+    "source": "aab479b96fd0583572379d22e200ae510003aedecb3e4a6c5f9f32a5013868fa",
+    "index": 0,
+    "choice": "Use the last clear image to estimate the condition of the pipe beyond the roots and close the survey as complete"
+  },
+  "exp:wpi-class1-water-coll:2304": {
+    "source": "e9c0869342fb62a0ff54a20fa30528af21ca1c355808e2ba7ca5b28e0260c370",
+    "index": 1,
+    "choice": "The repair cost estimate and expected service life of the pipe"
+  },
+  "exp:wpi-class1-water-coll:2353": {
+    "source": "96c217393bc2b07025675d3467af70055f1d3d313352de2ccf28150ee3312dbf",
+    "index": 1,
+    "choice": "It signals that the lead pump has reached its normal starting elevation"
+  },
+  "exp:wpi-class1-water-coll:2354": {
+    "source": "36af0f24d77b7f28a43cc3f5d31f74a84ad0a9c43c81c6ce39b3db7f8dc5735b",
+    "index": 0,
+    "choice": "Acknowledge the call and wait for a high-level alarm to confirm a pump outage"
+  },
+  "exp:wpi-class1-water-coll:2358": {
+    "source": "a436f8c525a4a99732d06071ed023dae5ba3ea1dc5c02aae40dc03544898f7bf",
+    "index": 3,
+    "choice": "Pumping screened effluent from a settling tank to a gravity distribution box"
+  },
+  "exp:wpi-class1-water-coll:2359": {
+    "source": "d051d54332b7eefc3ba72fda04b608319857f9d3eb3ca3e6a0f36f7191f96562",
+    "index": 0,
+    "choice": "Matching models double the available head when the pumps run in parallel"
+  },
+  "exp:wpi-class1-water-coll:2367": {
+    "source": "0ec71b2b666d1f60cff3b520bd45c5e80b5f22a290e8bfc5a0603f4cd6688f8c",
+    "index": 1,
+    "choice": "A seasonal change in household water use unrelated to rainfall"
+  },
+  "exp:wpi-class1-water-coll:2378": {
+    "source": "acaf80d8107fd0b20d870bf6ffe9117720a1dbcf3e5b63eea53bf4183bf381b1",
+    "index": 0,
+    "choice": "The pipe wall shows a continuous crack parallel to the flow"
+  },
+  "exp:wpi-class1-water-coll:2425": {
+    "source": "84fc21872d2ed64c5b9ba6a5c64509f898d9890bc392826ed53c3a2d6e705fd9",
+    "index": 2,
+    "choice": "Record the missing lock on the work order and rely on the local stop button"
+  },
+  "exp:wpi-class1-water:2329": {
+    "source": "e436451270b40e7012a6966b7e7358763d2c6121820a9268250509ed7a01221c",
+    "index": 3,
+    "choice": "Standby capacity raises the duty pump’s flow rate whenever demand increases"
+  },
+  "exp:wpi-class2-wastewater:2254": {
+    "source": "3272401f0eafd79f8d240cbfbe7826852de31ffb59978650285c4077e80f6f60",
+    "index": 2,
+    "choice": "To oxidize the remaining soluble organic load by vigorous mixing"
+  },
+  "exp:wpi-class2-wastewater:2256": {
+    "source": "1890fb306fd5243d1e2ef22b0dc2062049e6d44b59c1f5f6ae1b0c120321721c",
+    "index": 0,
+    "choice": "The time a typical volume of wastewater spends in the aeration basin"
+  },
+  "exp:wpi-class2-wastewater:2258": {
+    "source": "09e9a4232b3ceb0975ea7d0679f85b0bfc7c8be0ac7850e428a546ce3046cea7",
+    "index": 1,
+    "choice": "A shorter sludge age increases the number of nitrifiers competing for available ammonia"
+  },
+  "exp:wpi-class2-wastewater:2259": {
+    "source": "5449cfa5e9f68d3a17907c2db4917a94f626df4de8d59a5658af69716245b3d8",
+    "index": 3,
+    "choice": "Older, with less endogenous decay and a higher net yield of new solids per unit of food removed"
+  },
+  "exp:wpi-class2-wastewater:2265": {
+    "source": "ef402cfb09183345389e80ec3afb09b947391d0e817b6b9c0ba7dfaf35bd2c2c",
+    "index": 1,
+    "choice": "MLVSS represents the mineral solids that provide a surface for biological attachment"
+  },
+  "exp:wpi-class2-wastewater:2267": {
+    "source": "e2f75b7bdce5075de6211c3b64822e1fb441dc81078c526f95725e9f4461b59c",
+    "index": 2,
+    "choice": "A sudden decrease in solids inventory lengthens the sludge age and delays the response to wasting"
+  },
+  "exp:wpi-class2-wastewater:2272": {
+    "source": "44fecace0c31822c75cb53834804120c4528efed48f3fbc8044ce807ea095351",
+    "index": 1,
+    "choice": "Nitrifiers consume nitrate before they can start oxidizing the incoming ammonia"
+  },
+  "exp:wpi-class2-wastewater:2275": {
+    "source": "e500a136bb4e27fb1822a15251ea335767e94eb0a26a2120edd39e7f301f8261",
+    "index": 3,
+    "choice": "Whether cold water has lowered the oxygen demand enough to justify a shorter winter solids retention time"
+  },
+  "exp:wpi-class2-wastewater:2276": {
+    "source": "71d85c2da822647bb7c467af0adbf3c874fcec5604d6b76315528e52a957b2ae",
+    "index": 3,
+    "choice": "Bacteria release dissolved oxygen into the water as they convert ammonia directly to nitrate"
+  },
+  "exp:wpi-class2-wastewater:2280": {
+    "source": "9a3bcc31c82440f8b5fceacf02f741b845d5680df5e2a1fea8385362085a9330",
+    "index": 3,
+    "choice": "Oxygen accelerates nitrification and makes the incoming nitrate less soluble"
+  },
+  "exp:wpi-class2-wastewater:2281": {
+    "source": "6709060822a7af0e5ed1efefad4a48c2ce6180fe550fe353349c69930b434fbf",
+    "index": 1,
+    "choice": "Nitrification is generating a surplus of alkalinity, so the operator should look for excess bicarbonate in the influent"
+  },
+  "exp:wpi-class2-wastewater:2282": {
+    "source": "24af372b3d79b0b9267c3b03cabdb998dcd7f5f16304048548e168d6614f94c0",
+    "index": 2,
+    "choice": "The remaining alkalinity shows how much oxygen is available for converting ammonia to nitrate"
+  },
+  "exp:wpi-class2-wastewater:2288": {
+    "source": "80a9ed352bc76b58ea74f878aef833fae98c0d1bf6eed351146bf0d7488ede55",
+    "index": 1,
+    "choice": "Increasing the air rate toward the outlet to match the accumulated food load"
+  },
+  "exp:wpi-class2-wastewater:2289": {
+    "source": "67bbf5a10ae38452315e75b09d0d2d92fa96f0196dbf16aa142b05b2ae440070",
+    "index": 2,
+    "choice": "Average the two readings and adjust air delivery to meet the target based on that average"
+  },
+  "exp:wpi-class2-wastewater:2290": {
+    "source": "f8d418906a8fd2d95b5e128ff2aeae3ba9593995c5bc96f0f1484a48f2edac4e",
+    "index": 1,
+    "choice": "Whether unusually high oxygen demand in one zone is preventing air from reaching that grid"
+  },
+  "exp:wpi-class2-wastewater:2309": {
+    "source": "f67d74889bd605dda41705864e555ca7fb5b7c4a8310f1f1cf8d2ee946c143d4",
+    "index": 1,
+    "choice": "To remove excess biomass from the treatment system"
+  },
+  "exp:wpi-class2-wastewater:2312": {
+    "source": "1e2fc91408c1450db07b62af7e2fe244742e02014a6d03e828cfbd87885eb4ac",
+    "index": 0,
+    "choice": "High UV transmittance caused by a low concentration of color"
+  },
+  "exp:wpi-class2-wastewater:2315": {
+    "source": "d86e7e77310797d302d0f99e8efac0a29add4450577bd0388bd64ac2f7604970",
+    "index": 3,
+    "choice": "Ammonia accelerates free chlorine formation, allowing a shorter contact time"
+  },
+  "exp:wpi-class2-wastewater:2317": {
+    "source": "bb9947043bde74071d9dc156421dea9e89696fc1a74dee396cc9cb3c645d80fd",
+    "index": 1,
+    "choice": "Volatile acid levels drop as the larger feed increases the hydraulic retention time"
+  },
+  "exp:wpi-class2-wastewater:2319": {
+    "source": "6215381e6508432fe39a3bb853701683f346b08b5143408f39c0c83696efebc7",
+    "index": 2,
+    "choice": "To form separate layers of feed, active solids and digested sludge"
+  },
+  "exp:wpi-class2-wastewater:2327": {
+    "source": "297676ab1d732380eb71f79bb3e76f740e603d09e17cc00e34d0c9b0585a47ee",
+    "index": 2,
+    "choice": "It gives a direct reading of digester pH without an alkalinity measurement"
+  },
+  "exp:wpi-class2-wastewater:2338": {
+    "source": "f0ecac8ee52fd8590fd40ff09bbfa310d8797b0e2537314c8bce3d78e63d181b",
+    "index": 2,
+    "choice": "Viscous bulking"
+  },
+  "exp:wpi-class2-wastewater:2353": {
+    "source": "24e087bbf1f88db08a45d761c54295c9e6370e44f40d940112b67da192b4b061",
+    "index": 0,
+    "choice": "It confirms the tank is uniformly mixed at every depth from one monitoring location"
+  },
+  "exp:wpi-class2-wastewater:2354": {
+    "source": "ab08c9b17cbb36b128baa7d5a26b52d23c2c28dbfb7b1b8cea1a26edf4282ab3",
+    "index": 2,
+    "choice": "The head the installed pipeline requires at different rates of flow"
+  },
+  "exp:wpi-class2-wastewater:2357": {
+    "source": "b1d54f4cf8425b9bac68c1f4334080f89bfd6bad4dec27de80ad07d6c7b64c82",
+    "index": 1,
+    "choice": "Nitrification in the sludge blanket, where oxygen bubbles carry floc to the surface"
+  },
+  "exp:wpi-class2-wastewater:2359": {
+    "source": "532b8798709f0d484dc42304cba269c5a252cf5100732e645af4fee680ca4ba2",
+    "index": 0,
+    "choice": "Combining several grabs preserves the highest concentration reached during the day"
+  },
+  "exp:wpi-class2-wastewater:2360": {
+    "source": "39e3f0d77c16f503a8fa6c73f713574e9943747d55c145059f344f697bc0b98f",
+    "index": 0,
+    "choice": "The sum of all organic and inorganic phosphorus species measured after digesting the whole sample"
+  },
+  "exp:wpi-class2-wastewater:2361": {
+    "source": "88e80a55d2fe2bdd9c9b3052ba54ff12080129bbe3a0e00b786ed64571017236",
+    "index": 3,
+    "choice": "Assume the aeration rate has risen and reduce blower output based on the trend alone"
+  },
+  "exp:wpi-class2-wastewater:2365": {
+    "source": "db0312a1607a6ac3b424b81ab935e3485cf6cb90512a1244fd4b8e5f04bbdca9",
+    "index": 2,
+    "choice": "Entrained air is collecting in the blanket, so reduce wasting to increase the solids inventory"
+  },
+  "exp:wpi-class2-wastewater:2371": {
+    "source": "bffa7492de4f38f385169d9fb202a746fc6098e98e1714ef4cebcb75875d852c",
+    "index": 0,
+    "choice": "Faster wasting increased solids retention time and left too many old cells in the basin"
+  },
+  "exp:wpi-class2-wastewater:2374": {
+    "source": "3bf0465b6c9458574cb25a367ee4100d18d9b4ded18de25e04995afdeb96ad2f",
+    "index": 3,
+    "choice": "Treating the stop signal on the control panel as proof of energy isolation"
+  },
+  "exp:wpi-class2-wastewater:2375": {
+    "source": "01ce192d32fa286afde461b055d72f5e2a36454c39de3d41eba854f4275ddaf2",
+    "index": 1,
+    "choice": "The lower buffer concentration increases oxygen transfer enough to suppress ammonia oxidation"
+  },
+  "exp:wpi-class2-wastewater:2405": {
+    "source": "359f518194ed79bade147dab6c385aab39ef3c9aa5ec2c317e2bafd78c69db97",
+    "index": 3,
+    "choice": "Each diffuser uses an electric motor to force bubbles through the membrane"
+  },
+  "exp:wpi-class2-wastewater:2411": {
+    "source": "a9980e6a4fc21f16c9a9a0d248e3ec1545a66089429ade15bfb47b030b858e90",
+    "index": 3,
+    "choice": "Collect a refrigerated grab sample and measure the residual at the end of the laboratory shift"
+  },
+  "exp:wpi-class2-water-coll:2255": {
+    "source": "82ada2c47183c97a71b95c178ec3db0c2624966388456c979725c4cd6ec80ffa",
+    "index": 2,
+    "choice": "Compare average water use at the development with the treatment plant rating alone"
+  },
+  "exp:wpi-class2-water-coll:2259": {
+    "source": "82f9d3fb5afc6dccc9948ed3ca2eb84fb47c45796a6876df092aa6138e816f5c",
+    "index": 1,
+    "choice": "Installation cost divided by the original design life in years"
+  },
+  "exp:wpi-class2-water-coll:2260": {
+    "source": "a3239e18974d685c6b48bb7c0716305051da2ec5ddad13615fd07f5a8fbd6327",
+    "index": 0,
+    "choice": "To certify that all pipe of the same age has an identical condition rating"
+  },
+  "exp:wpi-class2-water-coll:2276": {
+    "source": "0fc03110461a3e2e4c1af8a0470a488dc299f9a2f722f0dc44b02508fd0c8a94",
+    "index": 1,
+    "choice": "A resin tube expands against the inner wall and cures to form a new structural pipe"
+  },
+  "exp:wpi-class2-water-coll:2282": {
+    "source": "031d17c65c8977b521d53b1218163cd21c1f0e8e9a5edfe5acdaab06e4c9fad9",
+    "index": 3,
+    "choice": "Reduced resistance allows velocity to rise rapidly at nearly constant depth"
+  },
+  "exp:wpi-class2-water-coll:2283": {
+    "source": "82d7b225dc4370ad465dba82cd7d415e926a4dd5b14946a1c0ac8a576f642bfb",
+    "index": 1,
+    "choice": "Infiltration is expected to stop at night, making the remaining flow a measure of peak demand"
+  },
+  "exp:wpi-class2-water-coll:2288": {
+    "source": "010b25e8ff369f98afe6646e1585c7a24641f31ea90bdb51434c1ee53425126d",
+    "index": 3,
+    "choice": "Groundwater is receding, so successive storms encounter more soil storage"
+  },
+  "exp:wpi-class2-water-coll:2308": {
+    "source": "2b897929df4e8539180fae7ac9433422347dc62eda0ca8293fb03e587d355edf",
+    "index": 3,
+    "choice": "To measure pump efficiency from the generator's fuel use per hour"
+  },
+  "exp:wpi-class2-water-coll:2321": {
+    "source": "54e5d35ccf238fe616649a1905417ea57af24b020be2048891996ad7079132e4",
+    "index": 3,
+    "choice": "Aerobic bacteria convert ammonia to nitrate under high oxygen conditions"
+  },
+  "exp:wpi-class2-water-coll:2358": {
+    "source": "111ee9e3abec4b5d5e4137703e0ea12a4865f18dfa693495f9f503c7e1d606f5",
+    "index": 1,
+    "choice": "All excess flow comes from the manhole cover at location 5, so replace it first"
+  },
+  "exp:wpi-class2-water-coll:2360": {
+    "source": "17bd2a672dc4d7c076803d32d141f3fd188543d9dc20d4dc6afc4d3085f16dcd",
+    "index": 0,
+    "choice": "One excavation at the downstream end where total measured flow is highest"
+  },
+  "exp:wpi-class2-water-coll:2366": {
+    "source": "2d1a5409b80d8aface693c57b955f841af05268f0c4b35f6654b05b7c1b1a9fe",
+    "index": 1,
+    "choice": "When joints leak at regular intervals through an entire block"
+  },
+  "exp:wpi-class2-water-coll:2435": {
+    "source": "16ed9d9031d7ffa75d790cab67f4192f244b66f9064847fa1aa3c6ff9f2750a1",
+    "index": 0,
+    "choice": "Reduce the pump start level so the motor starts earlier on each cycle"
+  },
+  "exp:wpi-class3-wastewater:2254": {
+    "source": "53fde4b69a7a7ce6185eae94b58f8cea3b1a77686ac1c6a90a3ffbb15307c858",
+    "index": 2,
+    "choice": "More complete nitrification as younger sludge oxidizes ammonia faster"
+  },
+  "exp:wpi-class3-wastewater:2262": {
+    "source": "4f1c6b00497af7dc7c087f0e12df45a9f0bd6bdf91dea239e0b65922bbdc4bc1",
+    "index": 2,
+    "choice": "Nitrifiers grow faster in cold water, so wasting should increase to reduce their population"
+  },
+  "exp:wpi-class3-wastewater:2264": {
+    "source": "f288aad8e0dac812ec3635d3ee8869e561fd1c111a5bb4f67d01e81e09fe25f3",
+    "index": 1,
+    "choice": "Adequate buffering and a high return sludge rate paired with a solids retention time below the washout threshold"
+  },
+  "exp:wpi-class3-wastewater:2267": {
+    "source": "42ceb48c8041ebca5022e2122b7776200e3b7c0dc2e5e84211925141a92f1ded",
+    "index": 3,
+    "choice": "It supplies the carbon needed for bacteria to reduce nitrate to nitrogen gas"
+  },
+  "exp:wpi-class3-wastewater:2270": {
+    "source": "765c942f67502649154d8733b7b2f7d2c3a12963d9b8ae7419a983713d47e441",
+    "index": 3,
+    "choice": "Aerobic ammonia oxidation releases nitrogen gas directly into the settling floc",
+    "question": "In a secondary clarifier, settled sludge rises in clumps with nitrogen gas bubbles after a long time in the blanket. What is happening?"
+  },
+  "exp:wpi-class3-wastewater:2271": {
+    "source": "0a96e260775be0e3caa2c961b3c6471bd851eb11dcec4f7e95680668b3b9ea9a",
+    "index": 2,
+    "choice": "Formation of a soluble compound that remains in the liquid through clarification"
+  },
+  "exp:wpi-class3-wastewater:2272": {
+    "source": "4a9a4cd07baeded2618ac9a69192a1de095f75afe78f69d72530696284c0549a",
+    "index": 2,
+    "choice": "In the chemical feed solution before it reaches the rapid mixing point"
+  },
+  "exp:wpi-class3-wastewater:2273": {
+    "source": "0a4d51b7c4547ab5040faf51a52b56cfbac42620eefd33f8db72c366436c1534",
+    "index": 2,
+    "choice": "A reduction in basin flow that gives the organisms longer contact with available carbon"
+  },
+  "exp:wpi-class3-wastewater:2277": {
+    "source": "636471c709cf8f74f5768875bb86a2cbb2e3ead03c66f27bd5a353553f44935f",
+    "index": 2,
+    "choice": "It tracks the flow rate"
+  },
+  "exp:wpi-class3-wastewater:2278": {
+    "source": "34b0c16138800dfc00100f633082c22c09a497191dc2059bf69bb365ab756924",
+    "index": 0,
+    "choice": "Reduced endogenous respiration and a greater yield of waste solids per pound of BOD removed"
+  },
+  "exp:wpi-class3-wastewater:2282": {
+    "source": "a268ce9a7564e573942fa4ee9cedd9b0201ec20ef5e12978d4f86dd92d4a544a",
+    "index": 1,
+    "choice": "From the clarifier overflow, where the remaining suspended solids are dilute"
+  },
+  "exp:wpi-class3-wastewater:2283": {
+    "source": "266dbde85bafff93f68053073b40f10ff1708df6d06c1770464a49a9f2435f42",
+    "index": 3,
+    "choice": "Reduce the return rate to make the sludge denser before checking the blanket again",
+    "question": "A rising clarifier blanket and low return flow follow a return pump setting change. Settling is good and the clarifier has hydraulic capacity. What is the best first adjustment?",
+    "explanation": "When the measured return flow is too low, restoring it gradually can move settled solids back to the basin. Track blanket depth and solids loading. Poor settling or an already overloaded clarifier calls for a different response."
+  },
+  "exp:wpi-class3-wastewater:2285": {
+    "source": "99f09e86da95e8f8efe253726247cc8863dbcab508ebcf4edfab22c5f34dc66d",
+    "index": 2,
+    "choice": "Reduce return pumping as flow rises to store more solids in the clarifier"
+  },
+  "exp:wpi-class3-wastewater:2302": {
+    "source": "887dd42ea19d8240684ae5dabf7e5001339fc3d7338ebe0ff7df8a86541067ea",
+    "index": 3,
+    "choice": "To allow dissolved ammonia to settle to the bottom of the contact channel"
+  },
+  "exp:wpi-class3-wastewater:2306": {
+    "source": "91c8ffb391834add31fe40e716961208ef8f1fcc2055821d9fffe6e02c8ac894",
+    "index": 1,
+    "choice": "To separate free water from sludge by gravity thickening"
+  },
+  "exp:wpi-class3-wastewater:2308": {
+    "source": "0d65544260e0a053c0f318898db00e9f92e6a25d390df9c8a791bc8368f8ef24",
+    "index": 3,
+    "choice": "To allow fresh sludge to stratify above the older, digested material"
+  },
+  "exp:wpi-class3-wastewater:2312": {
+    "source": "805ce88295033e6b1566793f65f1e08ec6bd7992b3289c8191de7c574ae17d10",
+    "index": 3,
+    "choice": "Aeration strips the volatile fraction of suspended solids from the sludge as water vapor"
+  },
+  "exp:wpi-class3-wastewater:2313": {
+    "source": "59228583145f6b01962a4b53088514288fe5bbbdb305b5e367ae271c1b56b263",
+    "index": 0,
+    "choice": "Faster digestion as colder water holds more oxygen even at the same air delivery rate"
+  },
+  "exp:wpi-class3-wastewater:2314": {
+    "source": "a9f7ce8542c9529389b9a2d1223bfcf4a93e4478ca1562375e8ef9738ab512ff",
+    "index": 2,
+    "choice": "Peak inflow dilutes the return stream so much that it removes organic loading from the plant"
+  },
+  "exp:wpi-class3-wastewater:2318": {
+    "source": "0399331ecd1837b5ae6b203e252272a8ec1b5c4484bcc253be4ffe20a0855f77",
+    "index": 0,
+    "choice": "A reduction in sludge volume from conversion of dissolved salts to gas in the press"
+  },
+  "exp:wpi-class3-wastewater:2322": {
+    "source": "7fd3a5865c956399c53ad427fde040e0030cc69031d542d44251bd31c88373ce",
+    "index": 0,
+    "choice": "Date, vehicle number, route mileage and unloading time"
+  },
+  "exp:wpi-class3-wastewater:2324": {
+    "source": "db93a0a872f38dde6b9b53b342974e1cf55e1c4aefd9b323656c5d5865ddfd4c",
+    "index": 2,
+    "choice": "Last year's hauling cost divided by this year's expected fuel price",
+    "question": "A plant is forecasting how much biosolids material it will produce next year. Which information is most useful for that forecast?"
+  },
+  "exp:wpi-class3-wastewater:2328": {
+    "source": "6b70e907a60fb227d1b726189ee7bf275ec3df7e16bbd7f2c33ccb17e11aafe9",
+    "index": 1,
+    "choice": "Include the latest results in the monthly summary and postpone process checks",
+    "question": "Effluent ammonia has risen for five straight days and is approaching the permit limit. What is the best senior operator response?"
+  },
+  "exp:wpi-class3-wastewater:2331": {
+    "source": "25945868c2a5757c8a57624643508037cdd71856e8e88f9fe841a830c40a7341",
+    "index": 1,
+    "choice": "Keeping blower output fixed and throttling the basin air valves to control dissolved oxygen"
+  },
+  "exp:wpi-class3-wastewater:2336": {
+    "source": "5b4468b85adc6f596c0d55b91f643b51bf1d2a7189b6364262c672a99d51b078",
+    "index": 1,
+    "choice": "Select a replacement treatment process before setting performance criteria"
+  },
+  "exp:wpi-class3-wastewater:2339": {
+    "source": "a40f694f8ed8f30c11aec2ed0c110495fb4d1ce6f3e3cc3e13a2f2f6e27d4924",
+    "index": 0,
+    "choice": "A general improvement goal for all departments with progress left to the next annual meeting"
+  },
+  "exp:wpi-class3-wastewater:2340": {
+    "source": "7f192d032366e1cf98adbd7f8d17ffa3576c78695e1892696d1a77862c9a5d6e",
+    "index": 1,
+    "choice": "Filing the signed work order and treating the date of completion as evidence of success"
+  },
+  "exp:wpi-class3-wastewater:2355": {
+    "source": "2c3be8bf4926b90af8811cf5fd05f9e87427fffb9ff7fba63b7f4f63720e3bed",
+    "index": 2,
+    "choice": "That the dose holds the return line at the final effluent disinfection residual"
+  },
+  "exp:wpi-class3-wastewater:2358": {
+    "source": "2b18cc4b29b9f6199762299b500aa501404358efbefa0f1ba87e0204d663a049",
+    "index": 0,
+    "choice": "Colder water increases ammonia oxidation rates and accelerates oxygen depletion"
+  },
+  "exp:wpi-class3-wastewater:2368": {
+    "source": "b2fff0704612d97900c5b7fb2f9d48db3b171f24e5929dd9fcb2fdb13560b15a",
+    "index": 2,
+    "choice": "Use the maintenance schedule as evidence of completion for the missing calibration dates"
+  },
+  "exp:wpi-class3-wastewater:2369": {
+    "source": "a59e9161e9ae518e232035d5e020feff3a0a2bb43f0a7f5178d77c2d2363aab4",
+    "index": 1,
+    "choice": "A dedicated chemical transfer hose labeled with the product name"
+  },
+  "exp:wpi-class3-wastewater:2370": {
+    "source": "cc7568471bea89e86a5cbf960c7c44a4557ae26e502e6e6139d87890cf7c72da",
+    "index": 1,
+    "choice": "Record target dates in the shift log and close each finding as soon as a work order is issued"
+  },
+  "exp:wpi-class3-wastewater:2371": {
+    "source": "344b21d1cba3aad2b2838ae8e943d1a05561766cfc1da4030b117ed1df96575b",
+    "index": 2,
+    "choice": "A forecast based on rated blower power in place of measurements of existing energy use"
+  },
+  "exp:wpi-class3-wastewater:2372": {
+    "source": "519087b20a9c4e1897f2b930a666c2b14f97cf0935f11e144715a8053f9f2db1",
+    "index": 2,
+    "choice": "So the results transfer directly to plants with different feed loads"
+  },
+  "exp:wpi-class3-wastewater:2376": {
+    "source": "760551b38af9eca18cc495882828822d347303399e73fa174680aa9bcf161bca",
+    "index": 3,
+    "choice": "Sensitivity to small changes in the method detection limit"
+  },
+  "exp:wpi-class3-wastewater:2380": {
+    "source": "2fb9700bc884d0f82aa50ce7d3bcc8d8bb593d637fc775985cb3d624404d6f41",
+    "index": 3,
+    "choice": "Recalculate the control limits using only the seven most recent points"
+  },
+  "exp:wpi-class3-wastewater:2390": {
+    "source": "3d107208c2e075c22a0ef8245a130ef777b4b0783f703fdb8088542ae2f4f9a7",
+    "index": 3,
+    "choice": "Have each department release its own estimates as soon as staff receive preliminary field information"
+  },
+  "exp:wpi-class3-wastewater:2402": {
+    "source": "c49b6decc0183ff332f5ddf210fb620b85111b21e8248ce995585ecc9e17e050",
+    "index": 2,
+    "choice": "To establish the final purchase price without measuring effluent quality"
+  },
+  "exp:wpi-class3-wastewater:2403": {
+    "source": "db164de58cb5abf7d9749394a5bec0421de432469e2e5b0a31e81d45e09cab26",
+    "index": 0,
+    "choice": "Equipment purchase, freight and installation through the day of commissioning"
+  },
+  "exp:wpi-class3-wastewater:2405": {
+    "source": "bfd8fed1290c7b8344284a628a32e1c1721b9061b69f0ada1ea59429aaa6ccb6",
+    "index": 2,
+    "choice": "Purchasing staff and the vendor, with operators consulted only after selection"
+  },
+  "exp:wpi-class3-wastewater:2406": {
+    "source": "5f277548c7155f57fc44b325fa3bfc6a56061edd1069400a58d9d5728f112d35",
+    "index": 0,
+    "choice": "Routine operating expenses, payroll costs and the monthly supply budget"
+  },
+  "exp:wpi-class3-wastewater:2407": {
+    "source": "50e0c0e4ab84e7f1ffc0fa3d555c63416ba4c5678e65a95ea294d6185a46ecd8",
+    "index": 2,
+    "choice": "An opportunity to bundle procurement even if more critical assets remain at risk"
+  },
+  "exp:wpi-class3-wastewater:2408": {
+    "source": "ea10870c2fcf5bb9379c55f47ab0596f9cf8a7b931b1b81941c174e223fd7b43",
+    "index": 2,
+    "choice": "To reduce the total cost by excluding later phases from the project estimate"
+  },
+  "exp:wpi-class3-wastewater:2410": {
+    "source": "7bd38b1e4daf63717d94ff688b8e3b04da2d30b85ececeb2020551b367cacf3d",
+    "index": 1,
+    "choice": "So that qualification for a grant can replace evaluation of long-term operating expenses"
+  },
+  "exp:wpi-class3-wastewater:2411": {
+    "source": "2344a674517c175d5c38a37fcf185fd29e4e22c568b0ae15a021b70e0b56c748",
+    "index": 3,
+    "choice": "Prioritize the pump with the lower purchase price to reduce initial cost"
+  },
+  "exp:wpi-class3-wastewater:2415": {
+    "source": "7e4ca8fe9f07c7e77e175cd240ddaf38d41eb90581b4357ca314b1003b41ded7",
+    "index": 2,
+    "choice": "Each added repair extends the life of the entire drive by another full service cycle"
+  },
+  "exp:wpi-class3-wastewater:2417": {
+    "source": "1d645e6c0754881acce96ce8e3f21369d6879cb5dde32dad2d3827c50d95f072",
+    "index": 2,
+    "choice": "Check the atmosphere at the hatch only and use that reading for the entire well"
+  },
+  "exp:wpi-class3-wastewater:2418": {
+    "source": "9d5a22f2bc7a97bdc1763d7f6c0100bd05296c742fa31e71c3026c9225ccc793",
+    "index": 0,
+    "choice": "Use average annual lamp life to classify the risk as negligible without a contingency plan"
+  },
+  "exp:wpi-class3-wastewater:2419": {
+    "source": "6e90f835b729fb03ea2a3c180534f187e512f87c02a0a63517ad4d12c41263ae",
+    "index": 0,
+    "choice": "Record the delivery in the shift log and remove the hazard once the supplier departs"
+  },
+  "exp:wpi-class3-wastewater:2423": {
+    "source": "e3fa7a94f7bfe32112ad50c6f008cc09b2b6849bf1f7a1db621b465e73359cb2",
+    "index": 2,
+    "choice": "The influent flow alone, assuming the phosphorus concentration and chemical demand are fixed"
+  },
+  "exp:wpi-class3-wastewater:2424": {
+    "source": "6efd5755f4ab2826d463c5061e97ff705297783181cc61a7aacfd86734cb3311",
+    "index": 0,
+    "choice": "Use a rolling monthly average in place of daily peak tracking for process control"
+  },
+  "exp:wpi-class3-wastewater:2426": {
+    "source": "ecf95f19ba0a2f2f95e5e4b8d4c890aed450ac388459474450c8122b7b1cb315",
+    "index": 3,
+    "choice": "Use the unchanged ammonia concentration to rule out a change in oxygen demand without checking the probe"
+  },
+  "exp:wpi-class3-wastewater:2427": {
+    "source": "7abb17c0339849fce78690af4e2ee73f6919294d545b49d4d13bf99b1f07806b",
+    "index": 3,
+    "choice": "Replace the result with the weekly median before checking the laboratory records"
+  },
+  "exp:wpi-class3-wastewater:2431": {
+    "source": "1c2f97e00fa2a3b37a6f45645095fa382ab1fa9a37591715568963cd7108281b",
+    "index": 3,
+    "choice": "Assign the operator to oversee another entry and postpone the fatigue assessment until the next shift"
+  },
+  "exp:wpi-class3-wastewater:2432": {
+    "source": "46cbdba9b698e27091c80aaaa7f342daa9964dce91c63230989e9fce342677a0",
+    "index": 2,
+    "choice": "Choose the setpoint used by the shift with the lowest average blower power without examining load"
+  },
+  "exp:wpi-class3-wastewater:2433": {
+    "source": "d57170e5f0726cf1af59703cb738f7169c31db0db3eafc588da2845cf587c78b",
+    "index": 1,
+    "choice": "That the trainee has signed the attendance sheet for each of the three demonstrations"
+  },
+  "exp:wpi-class3-wastewater:2434": {
+    "source": "f5c3e99b69fa5a2ad25a3d724814cc7bc64620a5c639f427bcb8095b1ef03bab",
+    "index": 0,
+    "choice": "Address the general issue at the next staff meeting without correcting the observed practice"
+  },
+  "exp:wpi-class3-wastewater:2437": {
+    "source": "1ee9be0acbc94df7c4b940802407d1a96055f75a9f5d3163862ccf88d4a490ce",
+    "index": 2,
+    "choice": "Replace the cleaning schedule with a fixed daily increase in sludge wasting"
+  },
+  "exp:wpi-class3-wastewater:2440": {
+    "source": "7e3e1b19fcfe38f008c733203411a0b60ef381d3ff00ccfffa4083e3b49d7371",
+    "index": 3,
+    "choice": "Choose the higher claimed savings and use the vendor estimate as the baseline"
+  },
+  "exp:wpi-class3-water-coll:2252": {
+    "source": "357e7abe6a4c2f1945a2d7bd8d1eca180c4b336412c29aa1c5c498d538c61d0c",
+    "index": 1,
+    "choice": "To calculate remaining pipe life from original purchase prices and standard depreciation schedules"
+  },
+  "exp:wpi-class3-water-coll:2254": {
+    "source": "4255d367af19fea519cf49b70a3339899910e98e96856ad12389ea0e45b774a9",
+    "index": 1,
+    "choice": "Annual spending on inspection and the number of cleaning shifts scheduled in each basin"
+  },
+  "exp:wpi-class3-water-coll:2259": {
+    "source": "20120ad60661834400fd839e22d40b4496b8115a3e6d838730f3819f805c2e5f",
+    "index": 1,
+    "choice": "To replace field performance measures with a count of written procedures"
+  },
+  "exp:wpi-class3-water-coll:2260": {
+    "source": "13cc03c813da3c19686bd8c7be1cc7afa498104c18edea9cff057e58c860d95e",
+    "index": 0,
+    "choice": "Updating maps after capital projects while tracking repairs and inspections in separate paper archives"
+  },
+  "exp:wpi-class3-water-coll:2269": {
+    "source": "9a9e0448248da9c17220730559b024cbda449c55fe3cacd39c9b2efcd9c84bbb",
+    "index": 3,
+    "choice": "So the rainfall record can replace measurements of the dry weather baseline"
+  },
+  "exp:wpi-class3-water-coll:2271": {
+    "source": "7d3d310a8346f10a3c94dc530f6b2687ca6c1f40ae3b884abf076a6c22d50b40",
+    "index": 1,
+    "choice": "The combined rated flow of all installed pumps exceeds average daily inflow"
+  },
+  "exp:wpi-class3-water-coll:2273": {
+    "source": "e70b6e62cf6791ab6f4bb8365314f6f56892bd23447483bffac98652af47aa1a",
+    "index": 2,
+    "choice": "The original purchase price of the station equipment, adjusted for inflation each year"
+  },
+  "exp:wpi-class3-water-coll:2284": {
+    "source": "0cfea249349dbf50e8f742ed9316d62f6632b99fb033d226ff28614d591a9d11",
+    "index": 2,
+    "choice": "Prioritize the largest gravity mains by annual flow alone, assuming the highest throughput identifies the greatest sulfide exposure in the basin"
+  },
+  "exp:wpi-class3-water-coll:2286": {
+    "source": "de9e2a13d5f7385da842817d6febd9d3c54d381949ac3930f61ea3b7050f6b57",
+    "index": 3,
+    "choice": "Installing screens at the treatment plant to intercept grease after it has passed through the entire network"
+  },
+  "exp:wpi-class3-water-coll:2290": {
+    "source": "d5d6cffbd502e36085233e0879b1fafd8e88d0ad9a3c504249351f304352f117",
+    "index": 1,
+    "choice": "The number of grease trap inspection notices mailed each quarter increases"
+  },
+  "exp:wpi-class3-water-coll:2301": {
+    "source": "b5761d465d7560f532926e2869cde26141d059070b1d155dcd098b213813b28d",
+    "index": 2,
+    "choice": "Group pipes by installation year and specify the same rehabilitation method for each age group"
+  },
+  "exp:wpi-class3-water-coll:2302": {
+    "source": "bff45dc58266be01326e6f00e86395f0732bcc84b0539ba5657e912f7f290c7d",
+    "index": 3,
+    "choice": "To estimate liner thickness from average basin flow without reviewing the structural condition of each pipe"
+  },
+  "exp:wpi-class3-water-coll:2303": {
+    "source": "ce1c03e4addab9ff3f6aa1ee3f257e9306b604ec2ea64f5cea933ced4b437e55",
+    "index": 3,
+    "choice": "The survey checks whether deposits can remain as permanent bedding between the liner and pipe"
+  },
+  "exp:wpi-class3-water-coll:2308": {
+    "source": "22321d28f7dd899d319201363491720ec69cc5cbd90040a2037947d5fdb7cfe1",
+    "index": 3,
+    "choice": "Schedule immediate replacement on that score alone, ahead of any lower-scoring trunk line"
+  },
+  "exp:wpi-class3-water-coll:2309": {
+    "source": "2e30758a96d98269ddd94bfd1c695bf419bd81792c91ec54728ec56376e2d2d2",
+    "index": 1,
+    "choice": "They identify the precise location and type of each defect that caused the flooding"
+  },
+  "exp:wpi-class3-water-coll:2310": {
+    "source": "b913aeb377f1462e1ed40ae130bae6d1c64faf0f9f99eb369365a241a3fe81c9",
+    "index": 1,
+    "choice": "Street names, pavement ages and dates of the next resurfacing contracts"
+  },
+  "exp:wpi-class3-water-coll:2351": {
+    "source": "74f55ec28baa9694551efb7aa29e82567d2a5dcb396aaecdae88c6a7c5f56aad",
+    "index": 1,
+    "choice": "The sum of measured dry-weather flow and peak wet-weather inflow"
+  },
+  "exp:wpi-class3-water-coll:2360": {
+    "source": "f93c55b620305f340a83a32b8168b0fd11f022b2565658f22b5e957c148887da",
+    "index": 3,
+    "choice": "To estimate groundwater elevation directly from rainfall intensity"
+  },
+  "exp:wpi-class3-water-coll:2401": {
+    "source": "a9cf0089082093ada05e19e58e32267c6339f49700d3b829eb86d053fb004def",
+    "index": 3,
+    "choice": "To increase the velocity in gravity mains by routing storm runoff into the sanitary system"
+  },
+  "exp:wpi-class3-water-coll:2405": {
+    "source": "8556aa3906f76823c23a923fc3d3db2924e8fcd0795908ee00123933b939acd2",
+    "index": 3,
+    "choice": "Limit repairs to public main defects and use the reduction in mainline leakage to estimate the private sources removed"
+  },
+  "exp:wpi-class3-water:2357": {
+    "source": "2623d19708ef225c5de7495425c8620834bfb8704ee69095256f1727ebc76527",
+    "index": 3,
+    "choice": "The number of viable organisms leaving the reactor after UV exposure"
+  },
+  "exp:wpi-class4-wastewater:2253": {
+    "source": "b60539e526542856e9df68881601667f52edc47111c37092d707718dc05f586d",
+    "index": 3,
+    "choice": "The mass retained within the system at the end of the period"
+  },
+  "exp:wpi-class4-wastewater:2256": {
+    "source": "5966c34812a06556d16073ae1bc26336337e64b8f94eaadaf3c5d506048902ed",
+    "index": 0,
+    "choice": "They preserve the highest concentration observed during the period",
+    "question": "A discharge permit calls for flow proportional composite samples for effluent BOD. Why use these samples instead of a single grab?",
+    "explanation": "A flow proportional composite gives greater weight to higher flows and captures variations across the sampling period. Follow the permit for each parameter, since some tests require grab samples."
+  },
+  "exp:wpi-class4-wastewater:2263": {
+    "source": "80a58e5d04b13595c3ddeff685174dc87cd99552cb9a7b6a6fc71ed32872e36d",
+    "index": 3,
+    "choice": "The volume of cake produced by the plant since the previous application"
+  },
+  "exp:wpi-class4-wastewater:2265": {
+    "source": "01817f071315a01552a2b7b9ec236028ec61978886a6f2cc4025ae6368f97d41",
+    "index": 3,
+    "choice": "A spreadsheet of yearly averages in place of the underlying monitoring records"
+  },
+  "exp:wpi-class4-wastewater:2267": {
+    "source": "e7ccd2bacafe4bd0a4703a2a3b9cdcac220707757f2448c1262f2a6ec27f758f",
+    "index": 1,
+    "choice": "Compare shift incident counts and close the review after documenting which shift made the most reports",
+    "question": "A utility reviews hydrogen sulfide incidents at its headworks. Which leadership action best addresses the exposure risk?"
+  },
+  "exp:wpi-class4-wastewater:2276": {
+    "source": "8fcfdfa451c965c67d95577f2e1d8281058d7efb86e0316df960ed6b7d6be783",
+    "index": 0,
+    "choice": "Whether the weekend flow reduction has shortened the hydraulic contact time at unchanged basin volume"
+  },
+  "exp:wpi-class4-wastewater:2277": {
+    "source": "4864681c55139852bf08538e612357da71e20770d319c7a0a236612375f2f698",
+    "index": 2,
+    "choice": "The nitrogen removed as gas should be added to the incoming load to make the two sides agree"
+  },
+  "exp:wpi-class4-wastewater:2281": {
+    "source": "1088d78f32b0b4500bddd14626959dc88826e29ce556842534df9b1cc2299862",
+    "index": 2,
+    "choice": "Design for today's average flow and postpone interim measures until the upgraded equipment is commissioned"
+  },
+  "exp:wpi-class4-wastewater:2282": {
+    "source": "f1729d0a3abb8138b4cb91db6a02eefe0d6d02d3eba50675e9fe9cc0a7ce9e77",
+    "index": 1,
+    "choice": "Compare the offered price with today's transport cost and assume the buyer takes all future output"
+  },
+  "exp:wpi-class4-wastewater:2284": {
+    "source": "849c11b177d4bc6b289a53be56531cf0eb92c1c2bac464379243159191860805",
+    "index": 2,
+    "choice": "Use the same internal recycle rate in every season and size the anoxic zone from summertime peak performance"
+  },
+  "exp:wpi-class4-wastewater:2286": {
+    "source": "0b5560b6a1b5d9717a68496b18040b400dcded0a50bdbabb61815826dcfadf9c",
+    "index": 1,
+    "choice": "Calculate savings from annual gas volume and average utility rates without comparing production to hourly demand"
+  },
+  "exp:wpi-class4-wastewater:2289": {
+    "source": "e4d8e2ec7b7329ec1890abe171a350aa438160957814115c900886ba2fd28125",
+    "index": 3,
+    "choice": "Correct the internal spreadsheet but leave submissions unchanged until the regulator requests them"
+  },
+  "exp:wpi-class4-wastewater:2303": {
+    "source": "88f861e022d65d7cc8574e40d51230c2a3780f55ed31056b8c5cbc478d870ba6",
+    "index": 2,
+    "choice": "Choose a savings target from last month's bill before examining loads"
+  },
+  "exp:wpi-class4-wastewater:2304": {
+    "source": "4af57b2818b5099d98cb9ff5cf42292ba911d64e917e466f94993652a219bb81",
+    "index": 2,
+    "choice": "The schedule for replacing the existing unit with the same model"
+  },
+  "exp:wpi-class4-wastewater:2313": {
+    "source": "2edfc347954982083b675a5a7cda8eda98eec909ce1af642cab3a508354b41d3",
+    "index": 2,
+    "choice": "So the first favorable test result can determine which performance measure to use"
+  },
+  "exp:wpi-class4-wastewater:2314": {
+    "source": "0d5cafd9de32bb645cdae90ac3d1261bd047c41aff7575a70fba27a7f7c68de0",
+    "index": 0,
+    "choice": "Initial construction plus financing charges through the commissioning date"
+  },
+  "exp:wpi-class4-wastewater:2318": {
+    "source": "4321f9d691ec5f5eadfa97d5ac8bf140cfc1d4b239bd2a5986bdfc233d8f3065",
+    "index": 1,
+    "choice": "Truck loading time, available storage space and the solids content of land-applied cake"
+  },
+  "exp:wpi-class4-wastewater:2319": {
+    "source": "335387c1524da6cd5c4bfb7b822cc4c78f2c9694de4fb6c84f102fdf489bbf82",
+    "index": 2,
+    "choice": "Concentrating aeration into the highest electricity demand period each day"
+  },
+  "exp:wpi-class4-wastewater:2320": {
+    "source": "2f7d2cedb390c1699cadf03ef7705d842b660c4fbdd0910bbacb338ae2c26007",
+    "index": 3,
+    "choice": "Increased competition among service firms holding identical rights to the design"
+  },
+  "exp:wpi-class4-wastewater:2322": {
+    "source": "9388b632b86e3d1639e9735a94029209cec77d62092ab9d3a8fc603c7ca925c7",
+    "index": 1,
+    "choice": "By annual maintenance spending, ranking the most expensive asset first regardless of consequence"
+  },
+  "exp:wpi-class4-wastewater:2324": {
+    "source": "9ebf9fdd7c2a3548d3a9ed37ec5a400594fa1e4aa5368e0d3bdc6888ef88ec0d",
+    "index": 3,
+    "choice": "Finish the entire investigation before checking the permit for any notification deadlines"
+  },
+  "exp:wpi-class4-wastewater:2333": {
+    "source": "537c53eff9db6f3340f39fd320ee1a1a1d4b4be8524edf4d98df7025f088035b",
+    "index": 1,
+    "choice": "Compare the highest daily gas readings from each unit and use the larger peak as proof of stable digestion"
+  },
+  "exp:wpi-class4-wastewater:2336": {
+    "source": "2c114ee6499122788bec8decbf2745671a2002d73d63f989f2fc81d215b138a3",
+    "index": 0,
+    "choice": "Score the vendor presentations first and decide how much weight to give each factor afterward"
+  },
+  "exp:wpi-class4-wastewater:2352": {
+    "source": "153d89383d476cc95965e14d9f94580270f910ae3ea673b8ec87511698a06df5",
+    "index": 0,
+    "choice": "A copy of last year's inspection letter with the findings highlighted and no closure records"
+  },
+  "exp:wpi-class4-wastewater:2356": {
+    "source": "a9be623a4adac1aa30a0d15de8054659fe91bbe38f2e18b27b785134d36ac293",
+    "index": 2,
+    "choice": "To check recovery of a known amount of analyte added to the wastewater"
+  },
+  "exp:wpi-class4-wastewater:2357": {
+    "source": "0ffd6fec0095a1320208f2ddec4d164fa6da22ffffd05152be323ca39366bcfd",
+    "index": 0,
+    "choice": "Accept whichever replicate agrees more closely with the historical average for the facility"
+  },
+  "exp:wpi-class4-wastewater:2358": {
+    "source": "07a4d2c207ad503d6394da12edbd0619402548eed466558ed16dfe01b8a63ed6",
+    "index": 0,
+    "choice": "To determine how much contamination was introduced by the sample bottles"
+  },
+  "exp:wpi-class4-wastewater:2362": {
+    "source": "c2e0ad210f2e5a6ac208752d1560c8001ae738986ae26a5338b7864f97ea63c7",
+    "index": 0,
+    "choice": "Base the settings on the highest recorded flow from either shift and discourage changes as conditions vary"
+  },
+  "exp:wpi-class4-wastewater:2364": {
+    "source": "6848f55be6affe978285810c6ed7659a854080005ed3fb2223b5728989f24c80",
+    "index": 0,
+    "choice": "Send a general reminder to both shifts about the record policy and assume the issue is resolved unless a report is missed"
+  },
+  "exp:wpi-class4-wastewater:2377": {
+    "source": "1af9e3cf942d49f58ab3d73957b71a9e734b0ddcc7faedaa0bb2290b973ebee4",
+    "index": 2,
+    "choice": "Wait for the process change to finish, then issue a summary of plant operating changes without following up on individual reports"
+  },
+  "exp:wpi-class4-wastewater:2382": {
+    "source": "fa145d92b2e15a0c5d2bf64e4a3e93d3a21eb62b1bfe2ca6ea30fc6ee3d6d603",
+    "index": 0,
+    "choice": "Expressing results per service connection regardless of industrial loading or discharge limits"
+  },
+  "exp:wpi-class4-wastewater:2402": {
+    "source": "3dad7c7d679063252118b98a07bf1c362be84ebcf6cf65866ceff2b3d1b26959",
+    "index": 2,
+    "choice": "Future effluent limits based on changes in annual average flow"
+  },
+  "exp:wpi-class4-wastewater:2405": {
+    "source": "d95ea9d0e57d01f839421c94c9736bce1c3d674444acd774e59e38584a2712d3",
+    "index": 2,
+    "choice": "Whenever the annual budget is underspent, with no review when growth changes the forecast"
+  },
+  "exp:wpi-class4-wastewater:2409": {
+    "source": "5cdf9619b9dd872333f64c50272e3e4f018fac1800713ba915e5dcd76d5907c9",
+    "index": 2,
+    "choice": "It lets the operator size emergency power from the average daily energy bill without allowance for motor starting"
+  },
+  "exp:wpi-class4-wastewater:2412": {
+    "source": "ba5881c95c8d962614debf7864e5c51f5e7abc17bb33b6d2d49e0d09aa3b3560",
+    "index": 2,
+    "choice": "Assign the final submission to a supervisor but leave field records and deadlines to informal shift handovers",
+    "question": "A New York wastewater plant must submit discharge monitoring reports under its SPDES permit. Which leadership practice best supports accurate reporting?"
+  },
+  "exp:wpi-class4-wastewater:2413": {
+    "source": "4dba5df28ef7cac9d4bf332c11bb36a501685fe549a1fb87c856eec18e4e946d",
+    "index": 1,
+    "choice": "A summary of current spending that assumes existing controls satisfy the revised standard"
+  },
+  "exp:wpi-class4-wastewater:2414": {
+    "source": "cbdd8c9f0c4f463d963f96101c2e974557240ad4dc576d236b07c85aca22093c",
+    "index": 3,
+    "choice": "Distribute the revised permit and let each shift design its own response during startup"
+  },
+  "exp:wpi-class4-wastewater:2421": {
+    "source": "a4a21e24058af504b06a68908aa90e21fadabe40649acd16db67cc8b0e88e15f",
+    "index": 3,
+    "choice": "Establish an automatic promotion sequence based on years of service in the department"
+  },
+  "exp:wpi-class4-wastewater:2422": {
+    "source": "16d397c74ad810de26691a802b44e411495dc1267bb09bcc554ad86ffe0a2206",
+    "index": 2,
+    "choice": "Collect written job descriptions and wait until retirement to arrange hands-on training"
+  },
+  "exp:wpi-class4-wastewater:2424": {
+    "source": "40c38e70dbe3cf9b9f3e5537718539247571d694bcda117a04266038f28e1200",
+    "index": 1,
+    "choice": "A scheduling risk that can be removed by putting every deadline on that employee's calendar"
+  },
+  "exp:wpi-class4-wastewater:2425": {
+    "source": "53ae951dccea186b9bf301e9b5d542d9bac789f2cac87a3899ef27b5723d46f5",
+    "index": 1,
+    "choice": "The number of job descriptions filed with human resources in the past year"
+  },
+  "exp:wpi-class4-wastewater:2426": {
+    "source": "41e5fe1d6107d2ea6a8b70cd1f63f3565fc9bad8806e4295defd6bb7133ec5bd",
+    "index": 2,
+    "choice": "The team selects a target for blower energy use and prepares a plan to test new settings"
+  },
+  "exp:wpi-class4-wastewater:2427": {
+    "source": "ebf070fa6ba8236e80cf6427f7a105d5107a13f3aa7890d281877f46de3eb36c",
+    "index": 2,
+    "choice": "Increase polymer feed for all weather conditions based on the last storm alone"
+  },
+  "exp:wpi-class4-wastewater:2428": {
+    "source": "b16554a06cc868162f99897be4851f5cdab3d7a8f10d3162f15c286021a2704f",
+    "index": 0,
+    "choice": "To establish a fixed chemical dose that can be used after the trial regardless of influent changes"
+  },
+  "exp:wpi-class4-wastewater:2429": {
+    "source": "c8d5716e242a85c791f339368a3ee4120a66c2d9a9dbd6fe3ef8edba9049be62",
+    "index": 1,
+    "choice": "Staff lacked a detailed cost model for estimating savings before submitting each suggestion"
+  },
+  "exp:wpi-class4-wastewater:2431": {
+    "source": "6f440e5c7814ef29b4d28f2ec616ab013b863cde17c2b7a64e2ed92146f07726",
+    "index": 2,
+    "choice": "They transfer all emergency command responsibilities to the utility providing equipment"
+  },
+  "exp:wpi-class4-wastewater:2432": {
+    "source": "d45e510761708575becc4c7278631b09763c3872d4183607f9f00f013fff7073",
+    "index": 0,
+    "choice": "Whether the quoted price per sample is lower before including transport, courier schedules and repeat testing"
+  },
+  "exp:wpi-class4-wastewater:2433": {
+    "source": "93134ffc81192802b93522eeaa42d58bd666e4155da361cfb8c1690e45395bbd",
+    "index": 2,
+    "choice": "Which supplier offers the largest volume discount and which training facility is closest"
+  },
+  "exp:wpi-class4-wastewater:2436": {
+    "source": "b5037def757c3d90f203eb4171b12862765a23f52808ba80f4d71736bdc19aa5",
+    "index": 3,
+    "choice": "Compare the supplier's unit price with the lab's charge per test and treat the difference as proven net savings"
+  },
+  "exp:wpi-class4-wastewater:2438": {
+    "source": "a8f83664f0963cd255fe105e421a7a1b5669016919234117f2d2ce4b74471545",
+    "index": 1,
+    "choice": "As sufficient evidence to rule out the technology at other plants regardless of their process conditions"
+  },
+  "exp:wpi-class4-water-coll:2260": {
+    "source": "efd5be0bb0b04f51f45c7d391e533ec06cfdbb9e26da3cf15f486e25881a352f",
+    "index": 0,
+    "choice": "Completing an initial assessment and filing the resulting report with the utility"
+  },
+  "exp:wpi-class4-water-coll:2261": {
+    "source": "d48307b7d2833c7110256f63bb1bd5a00f8912dc9fbe6ba2b50e570045104c67",
+    "index": 1,
+    "choice": "An increase in dry weather base flow unrelated to changes in rainfall"
+  },
+  "exp:wpi-class4-water-coll:2303": {
+    "source": "91df9e13d2a1dabe6ab4b7cfa0ee378818c5531c32c85a39cc7c685b4a240658",
+    "index": 1,
+    "choice": "It establishes the remaining service life of every pipe without condition data"
+  },
+  "exp:wpi-class4-water-coll:2309": {
+    "source": "de901c53605c2bba907e40822dea90feb50adcf8b3ef87309968a45398f45e0d",
+    "index": 3,
+    "choice": "Lining raises flow resistance in every pipe because the cured surface is rougher than the original pipe",
+    "question": "A hydraulic study finds that a cracked sewer will be undersized even after accounting for a smoother liner. Why might open cut replacement be preferred over lining alone?",
+    "explanation": "A smoother liner can improve flow, but it also takes up some bore. Here the modeled gain is insufficient. A larger replacement pipe can provide the additional capacity and correct the structural defect."
+  },
+  "exp:wpi-class4-water-coll:2312": {
+    "source": "917460f9cea28d756a6eb8c1e01f2aee30d2d747bc891ac74c781003cf6d28ff",
+    "index": 0,
+    "choice": "Standard confined space precautions apply only during emergencies when the flow is higher than normal"
+  },
+  "exp:wpi-class4-water-coll:2317": {
+    "source": "575bc5006b90ab800958d6801b89175257a661b6e4769508f3b9cd642f3a5b43",
+    "index": 1,
+    "choice": "The installation date and replacement cost, with the oldest sewers selected first"
+  },
+  "exp:wpi-class4-water-coll:2356": {
+    "source": "9ee544389df826ce2dc6186ae880f3ac5bd71cd2cd4640d759ee2ba23c24c506",
+    "index": 3,
+    "choice": "The minimum budget needed to buy a competing utility's preferred model"
+  },
+  "exp:wpi-class4-water-coll:2357": {
+    "source": "178b2a514d68852c482bc7529ba9ec5657526430bef24e086f8e0b6485a92046",
+    "index": 0,
+    "choice": "To establish the equipment warranty period from the number of trial runs"
+  },
+  "exp:wpi-class4-water-coll:2358": {
+    "source": "ec6c0f1fc311b51af6412115bf28d66e96cdf544241b08c099deea8ff72e0121",
+    "index": 2,
+    "choice": "The capital bid after trade-in allowance, excluding operating expenses"
+  },
+  "exp:wpi-class4-water-coll:2360": {
+    "source": "a7c80aab77df5ecf6c80c4cf0714189c7168c73b91c5c589d6f982f058b68cdb",
+    "index": 0,
+    "choice": "It can display the same reports on several different operating systems"
+  },
+  "exp:wpi-class4-water-coll:2380": {
+    "source": "7de77c6a394251dacf13954aafbf2bcd078b59e8dfb9cc69782a74bc0682bf71",
+    "index": 3,
+    "choice": "Start both pumps together at the beginning of each peak tariff period to shorten run time"
+  },
+  "exp:wpi-class4-water-coll:2414": {
+    "source": "27dd8fb82e796feb6b36a5ee12b786565e864e7cf59800f49714783ef00a0a8e",
+    "index": 0,
+    "choice": "Roll all overdue inspections into next year's plan without identifying the reason for the backlog"
+  },
+  "exp:wpi-class4-water-coll:2431": {
+    "source": "979e7baed7843793f9b5a2ec75a8c4981d82958a18869fe3b9728ff5bc109150",
+    "index": 1,
+    "choice": "Compare the new equipment's monthly rental price with last year's full investigation budget across the entire system"
+  },
+  "exp:wpi-class4-water-coll:2432": {
+    "source": "3e0792f3b488edb611713ad85011cb1869193564a87bde56042bac16e2dbee81",
+    "index": 2,
+    "choice": "Bid price plus delivery and commissioning, excluding recurring software fees"
+  },
+  "exp:wpi-class4-water-coll:2433": {
+    "source": "6e754ca80788b4d80c600fbd970cffcd7411121c565f19687f42ce3972ba2c47",
+    "index": 0,
+    "choice": "The pilot did not establish which crews are available for the next scheduled training session"
+  },
+  "exp:wpi-class4-water-coll:2434": {
+    "source": "8e9112546fbe587b1ee4c03e1071e52f86554e4560aa2c0f017ebe717c9d6f6e",
+    "index": 0,
+    "choice": "Compare bid prices per foot using the vendor's production rate for ideal site conditions"
+  },
+  "exp:wpi-class4-water-coll:2435": {
+    "source": "34c0a17634637aa206c0af2464e53080037b36579d0cf95056d8a3d24db17cbb",
+    "index": 1,
+    "choice": "Use the lowest odor reading from each week to estimate performance throughout the study"
+  },
+  "gap:wpi-class1-water-coll:2538": {
+    "source": "2fbd2f705f3a614a63411085d524727ee688a08037a4c539bb3d720ff87996d3",
+    "index": 0,
+    "choice": "Raise the alarm setpoint to the current wet well level"
+  },
+  "gap:wpi-class1-water-coll:2541": {
+    "source": "ad5d43d7724b60ba31dcb80f98fafcd30039808c0232aef1138f897963925eea",
+    "index": 0,
+    "choice": "Flow peaks at dinner and returns to baseline by midnight"
+  },
+  "gap:wpi-class1-water-coll:2543": {
+    "source": "fc186eb59796192e47542ac7e25dbefacf006ac4fa58fbec92364eb59bf665e7",
+    "index": 0,
+    "choice": "A spiral fracture"
+  },
+  "gap:wpi-class1-water-coll:2547": {
+    "source": "3d10290dc489160a7fcdcb5055b647e1248729a5943a274da33eb2388ec46137",
+    "index": 2,
+    "choice": "A fine suction screen across the pump inlet"
+  },
+  "gap:wpi-class1-water-coll:2563": {
+    "source": "e5fbc0ffb37136150200a87759b90f9c646f4f380f1faccf5caafca762a669e5",
+    "index": 1,
+    "choice": "Raise the cut-in level to increase suction pressure"
+  },
+  "gap:wpi-class1-water-coll:2570": {
+    "source": "2e3a9655da124a9e9b3d42fda9eb2977d18918e386f580b4fbc00078396516ea",
+    "index": 0,
+    "choice": "A clogged impeller with a healthy alarm circuit"
+  },
+  "gap:wpi-class1-water-coll:2734": {
+    "source": "aa3ab8a5ff54c6877ecf0f189a4006b0305cd498851ea9cf2735bba4c4179251",
+    "index": 1,
+    "choice": "Raise the thermal trip setting to allow for the outdoor temperature and wait for another alarm"
+  },
+  "gap:wpi-class2-wastewater:2475": {
+    "source": "cac2d129b83ca0f583ff239b64760279b20efde2e61cd7bd34cb076facc186d0",
+    "index": 1,
+    "choice": "Whether equal flow guarantees equal oxygen demand so both probes can be removed"
+  },
+  "gap:wpi-class2-wastewater:2479": {
+    "source": "cfa49fe103bc5f3c220f59f89e2637a735cd695d9781c5e80cfba9c6fadab0b8",
+    "index": 2,
+    "choice": "Colder water speeds bacterial growth and shortens the sludge age needed for nitrification"
+  },
+  "gap:wpi-class2-wastewater:2518": {
+    "source": "82d7cc3fb7d00d0923bcdb8945fd0f4f56246b90e916b056f3a0ed71235d245f",
+    "index": 3,
+    "choice": "Ammonia buffers the water against changes in pH and prevents chlorine from dissolving in the contact tank"
+  },
+  "gap:wpi-class2-wastewater:2520": {
+    "source": "06fb49eed6c89d1a9a936b5980fcf26c1c6baaa88246898722c5a50abf09b083",
+    "index": 1,
+    "choice": "A high volatile reduction should cut water and dry solids in equal proportions in each load"
+  },
+  "gap:wpi-class2-wastewater:2603": {
+    "source": "26d6aa7a45b06c1ff12b38120f441937da3141c4cdadec4fae4772288b4d81c4",
+    "index": 0,
+    "choice": "The readings prove that the fan has failed again and a larger fan will resolve every complaint"
+  },
+  "gap:wpi-class2-wastewater:2604": {
+    "source": "6c48e977e9fe2204747259a831c4555e4ad59f344bfdcd69e63e9bdd669bc54d",
+    "index": 0,
+    "choice": "Accept the full delivery ahead of schedule and leave the extra totes in the low storage area"
+  },
+  "gap:wpi-class3-water-coll:2503": {
+    "source": "bfea959ccb3dbd3efe5cbbf3e049b20019b8b275117f8e8ccdc882b78793639d",
+    "index": 3,
+    "choice": "Calculate the total spill volume and identify the exact cause before activating the response plan"
+  },
+  "gap:wpi-class3-water-coll:2522": {
+    "source": "62fd58862c0ea3ed5a52301f8be0b7f420802d7e4442170a0a5d7e2510999bc0",
+    "index": 2,
+    "choice": "Divide the budget equally among districts and fund projects in order of application within each district"
+  },
+  "gap:wpi-class4-water-coll:2612": {
+    "source": "4fa921f9c651c43547cd6b91e3f1901f8091940d5608a8e7955caa04f3c57570",
+    "index": 0,
+    "choice": "Ask the successor to mark likely valve locations on a plan based on standard spacing"
+  },
+  "gap:wpi-class4-water-coll:2619": {
+    "source": "064739800c6af5ad8bce3ba8bf6f61296167a07fce06193b836f4bd288a66a84",
+    "index": 1,
+    "choice": "Whether to raise the same activity targets without checking their link to overflows"
+  },
+  "gap:wpi-class4-water-coll:2620": {
+    "source": "c09323873218ec4cffb6e7621a0f8c8fd35be70c1a65b073a84d3abaa089b5ee",
+    "index": 1,
+    "choice": "Assign both to classroom preparation and defer all field decisions until after promotion"
+  },
+  "gap:wpi-class4-water-coll:2623": {
+    "source": "6da3a625ad20e46fd0fed74d44a960bf92a648ed78f2b531c55fe6d0ff633ab7",
+    "index": 0,
+    "choice": "The initial cost of liner materials compared with the full installed price of replacement pipe"
+  },
+  "gap:wpi-class4-water-coll:2625": {
+    "source": "18f63042ed0cad9c270e0bab65f30b354a45c8ac283b8dc376d348712e759836",
+    "index": 1,
+    "choice": "Increase the maintenance budget but keep historical storm assumptions in the capacity model"
+  },
+  "gap:wpi-class4-water-coll:2627": {
+    "source": "ecb08bed62f15e090ef7c078567d4c873e88ee90fd23f89a5797899b8a2b6e8e",
+    "index": 1,
+    "choice": "Records from the top performing daytime crew during its most recent announced inspection"
+  },
+  "gap:wpi-class4-water-coll:2628": {
+    "source": "8f9c578fb211ee16d42187ee8a5fb4e9a9de6ce4b964e0437e54e5873073577b",
+    "index": 0,
+    "choice": "Prepare a replacement parts list first and defer alarm training until the next service visit"
+  },
+  "gap:wpi-class4-water-coll:2629": {
+    "source": "e51520df8c5dca90210da41693bb2bb04e88373a706240cf1bc31255dc763e39",
+    "index": 1,
+    "choice": "Each change would have to use the same performance metric as the other two"
+  },
+  "gap:wpi-class4-water-coll:2630": {
+    "source": "41102eef14666b6f745d252d97a1c601e2946f14d85b0fc82a67fbaf25914420",
+    "index": 3,
+    "choice": "Use the existing average daily flow split to approve growth and revisit the agreement after buildout"
+  },
+  "gap:wpi-class4-water-coll:2631": {
+    "source": "11b7a55b6e8cf4535d1b7d9c38e1fcacda1204a4109431502747ec46a13f11e4",
+    "index": 2,
+    "choice": "The prior system's original installation cost and depreciation already recorded"
+  },
+  "gap:wpi-class4-water-coll:2635": {
+    "source": "70a68cff1929e354350a13d28283e66d5f3cd1fcfa045a3e888741e84c103c18",
+    "index": 0,
+    "choice": "Revise the written procedure to match the observed shortcut before assessing it"
+  },
+  "gap:wpi-class4-water-coll:2637": {
+    "source": "2482411cf11dc5b65f60f862ebb6e712cd7fa3020a47e66ffc74a96d9087cea6",
+    "index": 2,
+    "choice": "Average the three districts' results and use the combined improvement to justify rollout"
+  },
+  "gap:wpi-class4-water-coll:2638": {
+    "source": "d63bdf3bce6a730570fa459c937bf5c5b5e4fe4e4817cbf9ef948292e667e247",
+    "index": 3,
+    "choice": "Recalculate each municipality's share using its population and apply that method in place of the agreed formula"
+  },
+  "gap:wpi-class4-water-coll:2639": {
+    "source": "9cf19a33ac4200acbe6a2f85a4fd84a0f07687ba241eb602eaa0b67a64d0c4a1",
+    "index": 1,
+    "choice": "Compare pilot installation time with the vendor estimate and approve if the deadlines were met"
+  },
+  "us:ca-wastewater-collection-csm1:93": {
+    "source": "84fbe2e646bdd8bf10973d371a17cb42d694d2be397e27846089ade5dbfb8eb3",
+    "index": 0,
+    "choice": "It reduces the static elevation head"
+  },
+  "us:de-wastewater-treatment:155": {
+    "source": "f9a0ec4d683591e9ef439222d3fccef4641d81682063967ece785eb48a26e9a4",
+    "index": 2,
+    "choice": "A short-term increase in nitrate loading"
+  },
+  "us:ky-wastewater-collection:55": {
+    "source": "b168f84281f6a2ae70acef5d853ecb37aaace5d4e6aaf2681087e883b787bc39",
+    "index": 1,
+    "choice": "Pipe slope must be known to compare them"
+  },
+  "us:oh-wastewater-treatment:188": {
+    "source": "b15cbe83121dc0f4a1655f514cf453b3f9d86e40e03adf857dfbdf09f3862554",
+    "index": 1,
+    "choice": "The oxygen sensor verifies the combustible reading"
+  },
+  "us:tx-wastewater-treatment-c:199": {
+    "source": "1931e1ef9238e30ed2f128aa6299d9304eea1baa9f52220d2dbcfe58738043fd",
+    "index": 3,
+    "choice": "To manage the hydraulic retention time by drawing excess water out of the basin."
+  },
+  "us:tx-wastewater-treatment-c:208": {
+    "source": "61433fb225c8e33c00a3b3f33be25329cce65dfd809d7a143a5e5583c566f874",
+    "index": 0,
+    "choice": "The trend can be attributed to random error because the influent has been stable."
+  },
+  "us:tx-wastewater-treatment-c:223": {
+    "source": "0c8655dbf25fbe34219a0a8ae117a83b3c0f9ca1c8bb1c385fa9f95558ab6c2f",
+    "index": 1,
+    "choice": "They improve mixing by routing the main flow through the quiet zones."
+  },
+  "us:tx-wastewater-treatment-c:246": {
+    "source": "dc584070b669d861d8f4359819a981f059c10fc27b58a84ccf3f89241f59412a",
+    "index": 0,
+    "choice": "A uniform cake with steady release from the belt."
+  },
+  "us:tx-wastewater-treatment-c:251": {
+    "source": "f6d00599109c57eeb4cbbc83c9fc28192b1ec5c3feca8d4e4283b51aa3b3e3e7",
+    "index": 0,
+    "choice": "That a higher cake solids percentage proves sufficient pathogen removal."
+  },
+  "us:tx-wastewater-treatment-c:48": {
+    "source": "2abef5b23f32fe9aee97f7b45ada4e3f3488557ff1a33f7e48090c55c22739eb",
+    "index": 0,
+    "choice": "Wait for the next routine radio check before calling the rescue service."
+  },
+  "us:tx-wastewater-treatment-c:74": {
+    "source": "80d0631b8043c34fdbbc61f01d8240117781b2e3f8834f848a36228b1fa31403",
+    "index": 2,
+    "choice": "Operators can perform new tasks without being assessed at each station."
+  }
+}

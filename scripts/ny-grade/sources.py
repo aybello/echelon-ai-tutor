@@ -35,6 +35,8 @@ def load():
     """Return authored rows indexed by package, physical bank folder and question number."""
     edits = {("us", e["bankKey"], e["questionNum"]): e for e in json.loads(
         (CONTENT / 'ny-operator-review-2026-12/corrections.json').read_text())}
+    clarifications = {(e["bankKey"], e["questionNum"]): e for e in json.loads(
+        (CONTENT / 'ny-operator-review-2026-12/clarifications.json').read_text())}
     rows = {}
     blocked = exclusions()
     for edit in json.loads((CONTENT / "us-reference-review-2026-12/corrections.json").read_text()):
@@ -60,6 +62,11 @@ def load():
                                for k, v in edit["expected"].items()):
                         raise ValueError(f"Unexpected NY revision {folder} {num}")
                     row.update(edit["set"])
+                    clarification = clarifications.pop((folder, num), None) if package == "us" else None
+                    if clarification:
+                        if not all(row[k] == v for k, v in clarification["expected"].items()):
+                            raise ValueError(f"Unexpected NY clarification {folder} {num}")
+                        row.update(clarification["set"])
                     if "steps" in edit["set"]:
                         row["steps"] = json.dumps(row["steps"], ensure_ascii=False, separators=(",", ":"))
                     row.update(zip(("optionA", "optionB", "optionC", "optionD"), row["options"]))
@@ -72,6 +79,6 @@ def load():
                 if row.get("reviewStatus") not in {"unreviewed", "approved", "reviewed"}:
                     continue
                 rows[key] = row
-    if edits:
+    if edits or clarifications:
         raise ValueError("Missing New York correction inputs")
     return rows

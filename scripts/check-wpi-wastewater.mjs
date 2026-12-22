@@ -4,7 +4,7 @@ import safety from "./test-safety.cjs";
 import { fileURLToPath } from "node:url";
 import { loadPackage } from "./exam-bank-expansion-release.mjs";
 import { loadGapPackage } from "./exam-bank-gap-1000-release.mjs";
-import corrections from "../content/question-review-2026-12/corrections.json" with { type: "json" };
+import { verifyWastewaterPlan } from "./us-launch/plans.mjs";
 import inventory from "../shared/operatorQuestionCounts.json" with { type: "json" };
 import { matchedUSCourses, US_STATE_CONFIGS } from "../shared/usExamRouting.ts";
 import { usWastewaterOutline } from "../shared/usWastewaterOutline.ts";
@@ -20,6 +20,7 @@ safety.assertPreloaded();
 ENV.cookieSecret = "wpi-offline-test-only";
 // Use the same candidate mapping, withheld payload checks and receipt verification
 // as the two governed importers. Do not run either importer's database routines.
+const corrections = verifyWastewaterPlan();
 const expansion = loadPackage();
 const gap = loadGapPackage(fileURLToPath(new URL("../content/exam-bank-gap-1000/", import.meta.url)));
 const additions = [...expansion.candidates, ...gap.candidates];
@@ -67,7 +68,8 @@ for (const stream of ["wastewater-treatment", "wastewater-collection"]) {
       const row = rows.find(r => r.questionNum === fix.questionNum);
       assert.ok(row, `Unknown correction ${bankKey} #${fix.questionNum}`);
       for (const [field, value] of Object.entries(fix.expected)) {
-        assert.deepEqual(row[field], value, `Changed original ${bankKey} #${fix.questionNum} ${field}`);
+        const actual = field === "steps" ? JSON.parse(row.steps ?? "null") : row[field];
+        assert.deepEqual(actual, value, `Changed original ${bankKey} #${fix.questionNum} ${field}`);
       }
     }
 
