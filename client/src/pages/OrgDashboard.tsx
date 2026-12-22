@@ -2056,13 +2056,17 @@ export default function OrgDashboard() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label className="text-slate-700 text-sm">Exam date (optional)</Label>
+              <Label htmlFor="team-outcome-day" className="text-slate-700 text-sm">Exam date (optional)</Label>
               <Input
+                id="team-outcome-day"
                 type="date"
+                aria-describedby="team-outcome-day-hint"
+                max={new Date().toISOString().slice(0, 10)}
                 value={outcomeDate}
                 onChange={e => setOutcomeDate(e.target.value)}
                 className="border-slate-200"
               />
+              <p id="team-outcome-day-hint" className="text-xs leading-relaxed text-slate-600">A date lets us estimate readiness from team study before exam day. Leave it blank if unknown.</p>
             </div>
           </div>
           <DialogFooter>

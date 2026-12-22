@@ -435,7 +435,8 @@ suite("October 3 team boundary regressions (isolated synthetic database)", () =>
       eq(examOutcomes.memberEmail, learner),
       eq(examOutcomes.courseKey, course),
     ));
-    expect(outcome).toMatchObject({ readinessScoreAtOutcome: 70, readinessModelVersion: "estimated-manager-readiness-v2" });
+    // The manager did not supply an exam day. Current activity cannot prove pre-exam performance.
+    expect(outcome).toMatchObject({ readinessScoreAtOutcome: null, readinessModelVersion: null });
   });
 
 });

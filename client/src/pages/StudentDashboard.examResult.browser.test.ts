@@ -24,6 +24,7 @@ beforeAll(async () => {
         "dashboard.difficultyBreakdown": [], "dashboard.courseBreakdown": [],
         "dashboard.pendingExamResult": JSON.parse(sessionStorage.pending || "null"),
         "dashboard.myExamOutcome": JSON.parse(sessionStorage.saved || "null"),
+        "dashboard.readinessScore": JSON.parse(sessionStorage.readiness || "null"),
       };
       const branch = path => new Proxy({}, {get: (_,key) => {
         if (key === "useUtils") return () => branch("");
@@ -217,5 +218,39 @@ it("lets a learner preview, copy or share a saved pass without sending anything 
     await page.getByRole("button", {name:"Update",exact:true}).click();
     expect(await page.getByText("Share your success").count()).toBe(0);
     expect(await saves(page)).toEqual([]);
+  });
+}, 15_000);
+
+it("shows first-try accuracy, keeps a retake separate and edits only the selected sitting", async () => {
+  await fixture(async page => {
+    await page.addInitScript(() => {
+      sessionStorage.verified = "yes";
+      const sittings = [
+        { id: 2, result: "passed", examDate: "2025-02-28" },
+        { id: 1, result: "failed", examDate: "2025-01-31" },
+      ];
+      sessionStorage.saved = JSON.stringify({ ...sittings[0], sittings });
+      sessionStorage.readiness = JSON.stringify({
+        courseKey: "class1-water", score: 84, level: "exam_ready", label: "Estimated Ready",
+        accuracyByAttempt: { first: { total: 10, correct: 4, percent: 40 }, repeat: { total: 40, correct: 40, percent: 100 } },
+      });
+    });
+    await page.goto(origin + "/dashboard?course=class1-water&view=progress");
+    await page.getByText("Check first attempts", { exact: true }).waitFor();
+    expect(await page.getByText("40% · 4/10").count()).toBe(1);
+    expect(await page.getByText("100% · 40/40").count()).toBe(1);
+    expect(await page.getByRole("link", {name:/Try up to 10/}).getAttribute("href")).toBe("/quick-10?course=class1-water&questions=new");
+    await page.getByRole("button", {name:"Record another sitting"}).click();
+    const date = page.getByLabel("Official exam date");
+    expect(await date.inputValue()).toBe("");
+    await date.fill("2025-01-31");
+    expect(await page.getByRole("button", {name:"Save Result"}).isDisabled()).toBe(true);
+    await page.getByRole("button", {name:"Back to results"}).click();
+    await page.getByRole("button", {name:"Update", exact:true}).nth(1).click();
+    expect(await date.inputValue()).toBe("2025-01-31");
+    expect(await page.locator("select").filter({ has: page.locator('option[value="failed"]') }).inputValue()).toBe("failed");
+    await date.fill("2025-01-30");
+    await page.getByRole("button", {name:"Save Result"}).click();
+    expect(await saves(page)).toEqual([{ courseKey:"class1-water", result:"failed", examDate:"2025-01-30", editId:1 }]);
   });
 }, 15_000);

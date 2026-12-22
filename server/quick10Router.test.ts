@@ -75,6 +75,25 @@ describe("quick10.start", () => {
     expect(result.questions.map(q => q.id).sort((a, b) => a - b)).toEqual([51, 52, 53, 54, 55, 56, 57, 58, 59, 60]);
   });
 
+  it("keeps a first-try session short rather than filling it with misses or repeats", async () => {
+    const attempts = Array.from({ length: 57 }, (_, i) => attemptRow(i + 1, i % 2 ? "no" : "yes", i));
+    vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, bankRows], [questionAttempts, attempts]])) as never);
+    const result = await caller().start({ courseKey: "class1-water", firstAttemptsOnly: true });
+    expect(result.questions.map(q => q.id).sort()).toEqual([58, 59, 60]);
+    expect(JSON.stringify(result)).not.toMatch(/correctIndex|explanation|steps|tip|SECRET/i);
+  });
+
+  it("does not expand an exhausted first-try preview into the paid bank", async () => {
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+    const initial = await caller().start({ courseKey: "class1-water", firstAttemptsOnly: true });
+    expect(initial.locked).toBe(true);
+    const attempts = Array.from({ length: 60 }, (_, i) => attemptRow(i + 1, "no", i));
+    vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, bankRows], [questionAttempts, attempts]])) as never);
+    expect((await caller().start({ courseKey: "class1-water", firstAttemptsOnly: true })).questions).toEqual([]);
+    vi.mocked(resolveLearningIdentity).mockResolvedValue({ userId: null, studentEmail: null } as never);
+    await expect(caller().start({ courseKey: "class1-water", firstAttemptsOnly: true })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
   it("then adds the questions the learner got wrong most recently", async () => {
     // Only 57 to 60 are new. Of the rest, questions 1 and 2 were wrong long ago; 3 to 8 were wrong recently.
     const attempts = [

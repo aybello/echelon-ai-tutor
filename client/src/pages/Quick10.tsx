@@ -19,10 +19,12 @@ import { useVerifiedPracticeSaveScope } from "@/components/PracticeSaveStatus";
 import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
 import type { AssessmentActivityCapability } from "@shared/assessmentActivity";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useT } from "@/lib/siteLanguage";
 import { quick10Href } from "@/lib/nextStepHref";
 import { readAccessToken } from "@/lib/readAccessToken";
 import { trpc } from "@/lib/trpc";
 import type { Question } from "@/lib/questionTypes";
+import { withUSStudyContext } from "@shared/usStudyContext";
 import { getCourseByKey } from "@shared/courseRegistry";
 
 type Phase = "loading" | "asking" | "checking" | "revealed" | "done" | "empty" | "error";
@@ -40,6 +42,7 @@ export function retainQuick10Answer(pending: PendingQuick10Answer | null, origin
 
 const LETTERS = ["A", "B", "C", "D"];
 function errorText(code: string | undefined): string {
+  if (code === "UNAUTHORIZED") return "Sign in to practise questions you haven’t answered yet.";
   if (code === "FORBIDDEN") return "Quick 10 isn't available for this course.";
   if (code === "BAD_REQUEST") return "Choose a course first, then start your Quick 10.";
   return "We couldn't start your Quick 10. Please try again.";
@@ -50,6 +53,8 @@ export default function Quick10() {
   const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
   const requestedCourse = params.get("course") ?? undefined;
+  const firstAttemptsOnly = params.get("questions") === "new";
+  const tr = useT();
   const sessionLength = params.get("questions") === "1" ? 1 : 10;
   const courses = trpc.quick10.courses.useQuery(undefined, { retry: false, refetchOnWindowFocus: false });
   const actorScope = useVerifiedPracticeSaveScope(requestedCourse ?? courses.data?.currentCourseKey ?? "");
@@ -87,7 +92,7 @@ export default function Quick10() {
     setPendingAnswer(null); pendingRef.current = null; busy.current = false;
     sessionId.current = crypto.randomUUID();
     try {
-      const result = await start.mutateAsync({ courseKey: requestedCourse, questionCount: sessionLength, accessToken: readAccessToken() });
+      const result = await start.mutateAsync({ courseKey: requestedCourse, questionCount: sessionLength, ...(firstAttemptsOnly && { firstAttemptsOnly }), accessToken: readAccessToken() });
       if (generation.current !== requestGeneration || activeActor.current !== requestActor) return;
       if (!result.questions.length) { setPhase("empty"); return; }
       setSession(result);
@@ -98,15 +103,15 @@ export default function Quick10() {
       setPhase("error");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requestedCourse, sessionLength, actorKey]);
+  }, [requestedCourse, firstAttemptsOnly, sessionLength, actorKey]);
 
   useEffect(() => {
-    const key = `${requestedCourse ?? ""}|${sessionLength}|${round}|${actorKey}`;
+    const key = `${requestedCourse ?? ""}|${firstAttemptsOnly}|${sessionLength}|${round}|${actorKey}`;
     if (startedKey.current === key) return;
     startedKey.current = key;
     void begin();
     return () => { generation.current++; startedKey.current = ""; };
-  }, [begin, requestedCourse, sessionLength, round, actorKey]);
+  }, [begin, requestedCourse, firstAttemptsOnly, sessionLength, round, actorKey]);
   useEffect(() => { if (phase === "revealed") nextButton.current?.focus(); }, [phase]);
   useEffect(() => {
     // A keyboard user should land back on the prompt when the Next button disappears.
@@ -117,7 +122,7 @@ export default function Quick10() {
   // Include the request scope so a course/actor transition hides the old panel
   // immediately, even before the replacement session effect starts.
   const tutorContextKey = session && current && ["asking", "checking", "revealed"].includes(phase)
-    ? JSON.stringify([requestedCourse, sessionLength, round, actorKey, sessionId.current, session.courseKey, current.id])
+    ? JSON.stringify([requestedCourse, firstAttemptsOnly, sessionLength, round, actorKey, sessionId.current, session.courseKey, current.id])
     : null;
   const tutorOpen = tutorContextKey !== null && tutorContext === tutorContextKey;
   const dismissTutor = useCallback(() => {
@@ -217,6 +222,9 @@ export default function Quick10() {
   const courseList = courses.data?.courses ?? [];
   // SiteNav resolves course tabs from registered study paths, not /quick-10.
   const navigationCourse = course ?? getCourseByKey(requestedCourse ?? courses.data?.currentCourseKey ?? "");
+  const dashboardHref = navigationCourse
+    ? withUSStudyContext(`/dashboard?course=${encodeURIComponent(navigationCourse.courseKey)}${firstAttemptsOnly ? "&view=progress" : ""}`, navigationCourse.courseKey, search)
+    : "/dashboard";
   const courseControls = (
     <div className="quick10-header-actions">
       <Link href="/dashboard">← Dashboard</Link>
@@ -225,7 +233,7 @@ export default function Quick10() {
           <span className="sr-only">Course</span>
           <select className="quick10-course-input"
             value={session?.courseKey ?? requestedCourse ?? courses.data?.currentCourseKey ?? ""}
-            onChange={event => navigate(quick10Href(event.target.value, search, sessionLength === 1 ? 1 : undefined))}>
+            onChange={event => navigate(quick10Href(event.target.value, search, firstAttemptsOnly ? "new" : sessionLength === 1 ? 1 : undefined))}>
             {courseList.map(c => <option key={c.courseKey} value={c.courseKey}>{c.shortName}</option>)}
           </select>
         </label>
@@ -239,7 +247,7 @@ export default function Quick10() {
         {session && phase !== "done" ? (
           <PracticeHeader position={index + 1} total={total} answered={results.length} correctCount={score}
             options={courseControls}
-            subtitle={`Quick 10 · ${session.courseName} · Answers are checked immediately.`}>
+            subtitle={firstAttemptsOnly ? tr(`First attempts · ${session.courseName} · Up to 10 unanswered questions`, `Premiers essais · ${session.courseName} · Jusqu’à 10 questions sans réponse`) : `Quick 10 · ${session.courseName} · Answers are checked immediately.`}>
             {session.locked && <div className="practice-preview-banner"><p>You're trying the free preview questions.</p></div>}
           </PracticeHeader>
         ) : (
@@ -256,8 +264,9 @@ export default function Quick10() {
         {phase === "loading" && <p role="status" className="mt-8 text-muted-foreground">Getting your questions…</p>}
         {(phase === "error" || phase === "empty") && (
           <div role="alert" className="quick10-state-card">
-            <p className="font-semibold">{phase === "empty" ? "There are no questions to practise yet." : message}</p>
+            <p className="font-semibold">{phase === "empty" ? (firstAttemptsOnly ? tr("No unanswered questions remain in this set. Try a mixed review.", "Aucune question sans réponse dans cet ensemble. Essayez une révision mixte.") : "There are no questions to practise yet.") : message}</p>
             <div className="mt-4 flex flex-wrap gap-3">
+              {firstAttemptsOnly && navigationCourse && <Link href={quick10Href(navigationCourse.courseKey, search)} className="quick10-primary inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-semibold">{tr("Mixed practice", "Révision mixte")}</Link>}
               {phase === "error" && <button type="button" onClick={() => setRound(r => r + 1)} className="quick10-primary min-h-11 rounded-lg px-4 text-sm font-semibold">Try again</button>}
               <Link href="/account" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">My courses</Link>
             </div>
@@ -307,12 +316,12 @@ export default function Quick10() {
           </section>
         )}
         {phase === "done" && session && <section aria-label="Your result" className="quick10-state-card">
-          <p className="text-sm text-muted-foreground">Your result</p><p className="mt-1 text-4xl font-extrabold">{score} of {total}</p>
+          <p className="text-sm text-muted-foreground">{firstAttemptsOnly ? tr("First attempts", "Premiers essais") : "Your result"}</p><p className="mt-1 text-4xl font-extrabold">{score} of {total}</p>
           <p className="mt-2 text-base">{score === total ? "Every answer correct." : score >= Math.ceil(total * 0.7) ? "A solid session." : "Each miss is a chance to learn. Your missed questions will come back."}</p>
-          {session.locked ? course && <QuizGate questionsAnswered={results.length} onUnlocked={() => window.location.reload()} productKey={course.productKey} examType={course.courseKey} diagnosticAvailable={false} previewName="Quick 10 questions" backPath="/dashboard" />
+          {session.locked ? course && <QuizGate questionsAnswered={results.length} onUnlocked={() => window.location.reload()} productKey={course.productKey} examType={course.courseKey} diagnosticAvailable={false} previewName="Quick 10 questions" backPath={dashboardHref} />
             : <><NextStepCard courseKey={session.courseKey} className="mt-6" /><div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={() => { startedKey.current = ""; setRound(r => r + 1); }} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">Another Quick 10</button>
-              <Link href="/dashboard" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">Back to dashboard</Link>
+              <button type="button" onClick={() => { startedKey.current = ""; setRound(r => r + 1); }} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">{firstAttemptsOnly ? tr("Try more unanswered questions", "Essayer d’autres questions sans réponse") : "Another Quick 10"}</button>
+              <Link href={dashboardHref} className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">Back to dashboard</Link>
             </div></>}
           <div className="mt-5"><ReviewButton examType={session.courseKey} feedbackType="quick10" /></div>
           <SuggestionInvitation courseKey={session.courseKey} source="quick10" />

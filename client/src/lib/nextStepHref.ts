@@ -14,9 +14,9 @@ export function chooseQuick10Course(preferred: readonly (string | null | undefin
   return [...preferred, ...available].find(key => isQuick10Eligible(key)) ?? null;
 }
 /** The page of the Quick 10 screen, optionally limited to a single question (used to keep a streak). */
-export function quick10Href(courseKey: string, search = "", questions?: 1): string {
+export function quick10Href(courseKey: string, search = "", questions?: 1 | "new"): string {
   const params = new URLSearchParams({ course: courseKey });
-  if (questions === 1) params.set("questions", "1");
+  if (questions !== undefined) params.set("questions", String(questions));
   return withUSStudyContext(`/quick-10?${params.toString()}`, courseKey, search);
 }
 

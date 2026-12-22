@@ -37,7 +37,7 @@ beforeAll(async () => {
         window.feedbackSaves=[];window.suggestionSaves=[];window.pulseSaves=[];
         const courses=[{courseKey:'class1-water',shortName:'Water',displayName:'Water'},{courseKey:'class2-water',shortName:'Water II',displayName:'Water II'}];
         export const trpc={auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:()=>({data:{email:'synthetic@example.test'}})}},featureRequests:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.suggestionSaves.push(input);if(window.failSuggestion)options.onError();else options.onSuccess({success:true})}})}},quick10:{courses:{useQuery:()=>({data:{courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses?'electrician-309a':'class1-water'}})},
-          start:{useMutation:()=>({mutateAsync:async input=>{window.starts.push(input);return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,attemptToken:'synthetic-receipt',questions:Array.from({length:input.questionCount},(_,i)=>({id:i+1,module:'Safety',difficulty:'medium',isCalc:false,question:'Synthetic question '+(i+1),options:['Synthetic correct','Synthetic wrong']}))}}})},
+          start:{useMutation:()=>({mutateAsync:async input=>{window.starts.push(input);return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,attemptToken:'synthetic-receipt',questions:Array.from({length:input.firstAttemptsOnly?1:input.questionCount},(_,i)=>({id:i+1,module:'Safety',difficulty:'medium',isCalc:false,question:'Synthetic question '+(i+1),options:['Synthetic correct','Synthetic wrong']}))}}})},
           answer:{useMutation:()=>({mutateAsync:async input=>{window.saves.push(input);if(window.holdAnswer)await new Promise(resolve=>{window.releaseAnswer=resolve});if(window.failFirstAnswer&&window.saves.length===1)throw Error('Synthetic offline');return {saved:!window.unsavedAnswer,correct:input.selectedIndex===0,correctIndex:0,explanation:'Synthetic saved explanation',steps:[{l:'Given',c:'Synthetic worked step'}],tip:'Synthetic saved tip'}}})}},
           feedback:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.feedbackSaves.push(input);if(window.failFeedback)options.onError();else options.onSuccess({success:true})}})}},
           productPulse:{submit:{useMutation:()=>({isPending:false,error:null,mutateAsync:async input=>{window.pulseSaves.push(input);return {success:true}}})}},
@@ -345,4 +345,22 @@ describe('Quick 10 synthetic browser interactions',()=>{
     const empty=await setup(390,'cta',true);
     try{await empty.waitForTimeout(50);expect(await empty.getByRole('link',{name:/Quick 10/}).count()).toBe(0)}finally{await empty.close()}
   });
+});
+
+it("keeps first-attempt practice scoped when switching courses", async () => {
+  const page = await setup(390, "quiz", false, false, "?course=class1-water&questions=new");
+  try {
+    await page.getByText("Synthetic question 1", { exact: true }).waitFor();
+    expect(await page.getByText(/First attempts · Synthetic water/).count()).toBe(1);
+    await page.locator(".quick10-course-input").selectOption("class2-water");
+    await expect.poll(() => page.evaluate(() => (window as any).starts.at(-1))).toMatchObject({
+      courseKey: "class2-water", firstAttemptsOnly: true, questionCount: 10,
+    });
+    await page.getByRole("button", { name: /Synthetic correct/ }).click();
+    await page.getByRole("button", { name: "See my result" }).click();
+    await page.getByText("1 of 1", { exact: true }).waitFor();
+    expect(await page.getByRole("link", { name: "Back to dashboard" }).getAttribute("href")).toBe("/dashboard?course=class2-water&view=progress");
+  } finally {
+    await page.close();
+  }
 });

@@ -1,11 +1,11 @@
-import { and, desc, eq, gte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, lt, sql } from "drizzle-orm";
 import { questionAttempts, questions } from "../drizzle/schema";
 import { getDb } from "./db";
 import { computeReadiness } from "./_core/readiness";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope, flexActivityFilter, type FlexActivityScope } from "./courseActivityScope";
 
-type Database = NonNullable<Awaited<ReturnType<typeof getDb>>>;
+type Database = Pick<NonNullable<Awaited<ReturnType<typeof getDb>>>, "select">;
 
 export interface ReadinessSnapshotInput {
   userId: number | null;
@@ -22,7 +22,7 @@ export interface ReadinessSnapshotInput {
  */
 export async function calculateReadinessSnapshot(db: Database, input: ReadinessSnapshotInput) {
   const identityWhere = and(attemptIdentityFilter(input.userId, input.email), input.flexScope ? flexActivityFilter(input.flexScope) : undefined);
-  const courseWhere = attemptCourseFilter(input.examType);
+  const courseWhere = and(attemptCourseFilter(input.examType), input.now ? lt(questionAttempts.createdAt, input.now) : undefined);
   const { course } = courseActivityScope(input.examType);
 
   const now = input.now ?? new Date();
@@ -99,6 +99,7 @@ export async function calculateReadinessSnapshot(db: Database, input: ReadinessS
   return {
     ...result,
     hasData: totalAttempts > 0,
+    hasBankEvidence: Number(bankTopicRows[0]?.count ?? 0) > 0 && topicsAttempted > 0,
     totalAttempts,
     correctAttempts,
     activeDaysLast30,
@@ -109,5 +110,35 @@ export async function calculateReadinessSnapshot(db: Database, input: ReadinessS
       studyFrequency: Math.round(Math.min(activeDaysLast30 / 20, 1) * 100),
       recentBonus: activeRecently,
     },
+  };
+}
+
+/** Rank the full course history BEFORE restricting to recent answers. An
+ * earlier try outside the 30-day window still makes today's answer a repeat.
+ * The primary key breaks ties when several answers are saved in one second. */
+export async function readAttemptAccuracy(db: Database, input: ReadinessSnapshotInput) {
+  const now = input.now ?? new Date();
+  const ranked = db.select({
+    correct: questionAttempts.correct,
+    createdAt: questionAttempts.createdAt,
+    ordinal: sql<number>`ROW_NUMBER() OVER (PARTITION BY ${questionAttempts.questionId} ORDER BY ${questionAttempts.createdAt}, ${questionAttempts.id})`.as("ordinal"),
+  }).from(questionAttempts).where(and(
+    attemptIdentityFilter(input.userId, input.email),
+    attemptCourseFilter(input.examType),
+    input.flexScope ? flexActivityFilter(input.flexScope) : undefined,
+    lt(questionAttempts.createdAt, now),
+  )).as("ranked");
+  const [counts] = await db.select({
+    first: sql<number>`SUM(CASE WHEN ${ranked.ordinal} = 1 THEN 1 ELSE 0 END)`,
+    firstRight: sql<number>`SUM(CASE WHEN ${ranked.ordinal} = 1 AND ${ranked.correct} = 'yes' THEN 1 ELSE 0 END)`,
+    repeat: sql<number>`SUM(CASE WHEN ${ranked.ordinal} > 1 THEN 1 ELSE 0 END)`,
+    repeatRight: sql<number>`SUM(CASE WHEN ${ranked.ordinal} > 1 AND ${ranked.correct} = 'yes' THEN 1 ELSE 0 END)`,
+  }).from(ranked).where(gte(ranked.createdAt, new Date(now.getTime() - 30 * 86400000)));
+  const group = (n: number, right: number) => ({
+    total: Number(n), correct: Number(right), percent: Number(n) ? Math.round(100 * Number(right) / Number(n)) : null,
+  });
+  return {
+    first: group(counts?.first ?? 0, counts?.firstRight ?? 0),
+    repeat: group(counts?.repeat ?? 0, counts?.repeatRight ?? 0),
   };
 }

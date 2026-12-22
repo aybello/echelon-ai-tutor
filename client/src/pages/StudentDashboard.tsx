@@ -134,7 +134,7 @@ export default function StudentDashboard() {
   const requestedResult = dashboardExamResult(dashboardParams);
   const selectedCourseKey = requestedCourse ? resolveCourseKey(requestedCourse)?.courseKey : undefined;
 
-  const [dashboardView, setDashboardView] = useState<"study" | "progress">(requestedResult ? "progress" : "study");
+  const [dashboardView, setDashboardView] = useState<"study" | "progress">(requestedResult || dashboardParams.get("view") === "progress" ? "progress" : "study");
   const [otpEmail, setOtpEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [otpStep, setOtpStep] = useState<"email" | "code">("email");
@@ -147,6 +147,7 @@ export default function StudentDashboard() {
   const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed">(requestedResult ?? "passed");
   const [editedOutcomeDate, setEditedOutcomeDate] = useState<string>();
   const [savedOutcome, setSavedOutcome] = useState<{ courseKey: string; result: "passed" | "failed" }>();
+  const [editId, setEditId] = useState<number>();
   const [editingOutcome, setEditingOutcome] = useState(false);
   const [prepRating, setPrepRating] = useState<number | undefined>();
   const [outcomeComment, setOutcomeComment] = useState("");
@@ -250,13 +251,29 @@ export default function StudentDashboard() {
   const savedDate = pendingDate ?? bookedDate;
   // An empty string is an intentional edit. A late response must not replace it.
   const outcomeDate = editedOutcomeDate ?? (savedDate && savedDate < today ? savedDate : "");
-  const canSaveResult = Boolean(outcomeDate && outcomeDate <= today && !reportExamOutcome.isPending);
+  const sittings = myExamOutcome.data?.sittings ?? (myExamOutcome.data ? [myExamOutcome.data] : []);
+  const dateInUse = Boolean(outcomeDate && sittings.some(row => row.examDate &&
+    new Date(row.examDate).toISOString().slice(0, 10) === outcomeDate && row.id !== editId));
+  const canSaveResult = Boolean(outcomeDate && outcomeDate <= today && !dateInUse && !reportExamOutcome.isPending);
+  function beginOutcomeEdit(row?: (typeof sittings)[number]) {
+    setEditingOutcome(true);
+    setEditId(row?.id);
+    setOutcomeResult(row?.result === "failed" ? "failed" : "passed");
+    setEditedOutcomeDate(row?.examDate ? new Date(row.examDate).toISOString().slice(0, 10) : "");
+    setPrepRating(undefined);
+    setOutcomeComment("");
+    setSavedOutcome(undefined);
+  }
+  const accuracy = readinessScore.data?.accuracyByAttempt;
+  const checkFirstAttempts = accuracy && readinessScore.data?.level === "exam_ready"
+    && (accuracy.first.total < 10 || (accuracy.first.percent ?? 0) < 80);
   useEffect(() => {
     // A second course's prompt can open on the same dashboard without a remount.
     setEditedOutcomeDate(undefined);
     setPrepRating(undefined);
     setOutcomeComment("");
     setSavedOutcome(undefined);
+    setEditId(undefined);
     setEditingOutcome(Boolean(requestedResult));
     setOutcomeResult(requestedResult ?? "passed");
   }, [learnerEmail, outcomeCourseKey, requestedResult]);
@@ -547,12 +564,26 @@ export default function StudentDashboard() {
                   </svg>
                   <div>
                     <div style={{ color: "#0F172A", fontSize: 13, fontWeight: 800, lineHeight: 1.2 }}>
-                      {readinessScore.data.label}
+                      {checkFirstAttempts ? tr("Check first attempts", "Vérifiez les premiers essais") : readinessScore.data.label}
                     </div>
-                    <div style={{ color: "#94A3B8", fontSize: 11, marginTop: 4, lineHeight: 1.4 }}>{readinessScore.data.nextAction}</div>
+                    <div style={{ color: "#94A3B8", fontSize: 11, marginTop: 4, lineHeight: 1.4 }}>{checkFirstAttempts ? tr("Check your understanding on unfamiliar questions before relying on repeat scores.", "Vérifiez votre compréhension sur de nouvelles questions avant de vous fier aux reprises.") : readinessScore.data.nextAction}</div>
                     <div title={tr("A study benchmark, not an official exam score or a guarantee of passing.", "Un repère d’étude, et non un score officiel à l’examen ni une garantie de réussite.")} style={{ color: "#94A3B8", fontSize: 10, marginTop: 4, lineHeight: 1.4, cursor: "help" }}>{tr("Study benchmark · not an official score or guarantee.", "Repère d’étude · ni un score officiel ni une garantie.")}</div>
                   </div>
                 </div>
+                {accuracy && <div className="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-700">
+                  <p className="mb-2 font-semibold">{tr("Accuracy · Last 30 days", "Précision · 30 derniers jours")}</p>
+                  <dl className="space-y-1.5">
+                    {([["first", tr("First attempts", "Premiers essais")], ["repeat", tr("Repeat attempts", "Reprises")]] as const).map(([key, title]) => (
+                      <div key={key} className="flex flex-wrap justify-between gap-x-2">
+                        <dt>{title}</dt>
+                        <dd className="font-semibold tabular-nums">{accuracy[key].percent === null ? tr("No answers", "Aucune réponse") : `${accuracy[key].percent}% · ${accuracy[key].correct}/${accuracy[key].total}`}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="mt-2 leading-relaxed">{tr("Your first saved answer to each question counts as a first attempt, even if you review it later.", "La première réponse enregistrée pour chaque question compte comme premier essai, même si vous la révisez ensuite.")}</p>
+                  {readinessScore.data.courseKey && isQuick10Eligible(readinessScore.data.courseKey) &&
+                    <a className="mt-1 inline-flex min-h-11 items-center font-semibold text-blue-800 underline underline-offset-2" href={quick10Href(readinessScore.data.courseKey, dashboardSearch, "new")}>{tr("Try up to 10 unanswered questions", "Essayer jusqu’à 10 questions sans réponse")} →</a>}
+                </div>}
               </>
             )}
           </div>
@@ -704,12 +735,20 @@ export default function StudentDashboard() {
             {tr(`Share a pass or fail result for ${resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. This helps us test whether the readiness score reflects real outcomes. You can update the result later.`, `Indiquez si vous avez réussi ou non l’examen ${resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. Cela nous aide à vérifier si le score de préparation reflète les vrais résultats. Vous pourrez modifier le résultat plus tard.`)}
           </p>
           {myExamOutcome.data && !outcomeSaved && !editingOutcome ? (
-            <div style={{ color: "#0F766E", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-              <span>Saved result: {myExamOutcome.data.result === "passed" ? tr("Passed", "Réussite") : tr("Did not pass", "Échec")} · {myExamOutcome.data.examDate ? new Date(myExamOutcome.data.examDate).toLocaleDateString("en-CA") : "date not recorded"}</span>
-              <button type="button" onClick={() => setEditingOutcome(true)} style={{ padding: "5px 9px", border: "1px solid #99F6E4", borderRadius: 7, background: "#F0FDFA", color: "#0F766E", fontSize: 11, fontWeight: 750, cursor: "pointer" }}>{tr("Update", "Mettre à jour")}</button>
+            <div className="space-y-2 text-sm">
+              {sittings.map(row => (
+                <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2">
+                  <span className="font-semibold text-slate-800">
+                    {row.result === "passed" ? tr("Passed", "Réussite") : tr("Did not pass", "Échec")} · {row.examDate ? new Date(row.examDate).toISOString().slice(0, 10) : tr("Date not recorded", "Date inconnue")}
+                  </span>
+                  <button type="button" onClick={() => beginOutcomeEdit(row)} className="min-h-11 px-2 font-semibold text-blue-800 underline underline-offset-2">{tr("Update", "Mettre à jour")}</button>
+                </div>
+              ))}
+              <button type="button" onClick={() => beginOutcomeEdit()} className="min-h-11 rounded-lg border border-blue-200 bg-blue-50 px-3 font-semibold text-blue-900">{tr("Record another sitting", "Enregistrer un autre examen")}</button>
             </div>
           ) : outcomeSaved ? (
-            <div style={{ color: "#15803D", fontSize: 12, fontWeight: 750 }}>{tr("Thank you—your official result was saved.", "Merci—votre résultat officiel a été enregistré.")}</div>
+            <div style={{ color: "#15803D", fontSize: 12, fontWeight: 750 }}>{tr("Thank you—your official result was saved.", "Merci—votre résultat officiel a été enregistré.")}
+              <button type="button" className="ml-2 min-h-11 text-blue-800 underline underline-offset-2" onClick={() => { setSavedOutcome(undefined); setEditingOutcome(false); }}>{tr("View saved results", "Voir les résultats enregistrés")}</button></div>
           ) : (
             <div style={{ display: "flex", gap: 8, alignItems: "end", flexWrap: "wrap" }}>
               <label style={{ color: "#475569", fontSize: 11, fontWeight: 700 }}>
@@ -745,6 +784,7 @@ export default function StudentDashboard() {
                   courseKey: outcomeCourseKey,
                   result: outcomeResult,
                   examDate: outcomeDate,
+                  editId,
                   prepRating,
                   comment: prepRating !== undefined && outcomeComment.trim() ? outcomeComment.trim() : undefined,
                 })}
@@ -752,6 +792,8 @@ export default function StudentDashboard() {
               >
                 {reportExamOutcome.isPending ? tr("Saving…", "Enregistrement…") : tr("Save Result", "Enregistrer le résultat")}
               </button>
+              {sittings.length > 0 && <button type="button" className="min-h-11 px-2 text-sm font-semibold text-blue-800 underline" disabled={reportExamOutcome.isPending} onClick={() => setEditingOutcome(false)}>{tr("Back to results", "Retour aux résultats")}</button>}
+              {dateInUse && <span role="alert" className="text-xs text-amber-800">{tr("That date already has a result. Go back to results and choose Update.", "Un résultat existe déjà pour cette date. Retournez aux résultats et sélectionnez Mettre à jour.")}</span>}
               {reportExamOutcome.error && <span style={{ color: "#B91C1C", fontSize: 11 }}>{reportExamOutcome.error.message}</span>}
             </div>
           )}

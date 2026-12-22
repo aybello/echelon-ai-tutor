@@ -21,6 +21,8 @@ import { and, count, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { randomBytes } from "crypto";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
+import { attemptCourseFilter } from "../courseActivityScope";
+import { sittingDay, sittingStart } from "../outcomeEvidence";
 import { computeManagerReadiness, MANAGER_READINESS_MODEL_VERSION } from "../_core/readiness";
 import {
   organizations,
@@ -1318,7 +1320,7 @@ export const orgRouter = router({
       memberEmail: z.string().email(),
       courseKey: z.string().min(1).max(64),
       result: z.enum(["passed", "failed", "no_show"]),
-      examDate: z.string().optional(),
+      examDate: sittingDay.optional(),
     }))
     .mutation(async ({ input, ctx }) => {
       const { orgId, managerEmail } = await resolveOrgManager(ctx);
@@ -1372,55 +1374,62 @@ export const orgRouter = router({
         }
       }
 
-      const outcomeExamTypes = getExamTypesForCourseKey(input.courseKey);
-      const attemptRows = await db
-        .select({
-          total: sql<number>`COUNT(*)`,
-          correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
-          lastActive: sql<Date | null>`MAX(${questionAttempts.createdAt})`,
-        })
-        .from(questionAttempts)
-        .where(and(
-          eq(questionAttempts.studentEmail, memberEmail),
-          eq(questionAttempts.orgId, orgId),
-          eq(questionAttempts.organizationMemberId, member.id),
-          outcomeExamTypes.length > 0 ? inArray(questionAttempts.examType, outcomeExamTypes) : undefined,
-        ));
-      const totalAttempts = Number(attemptRows[0]?.total ?? 0);
-      const correctAttempts = Number(attemptRows[0]?.correct ?? 0);
-      const lastActive = aggregateUtcDate(attemptRows[0]?.lastActive);
-      const recentCutoff = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
-      const mockRows = await db
-        .select({
-          correct: sql<number>`SUM(${examResults.score})`,
-          total: sql<number>`SUM(${examResults.total})`,
-        })
-        .from(examResults)
-        .where(and(
-          eq(examResults.orgId, orgId),
-          eq(examResults.organizationMemberId, member.id),
-          eq(examResults.courseKey, input.courseKey),
-          eq(examResults.calcOnly, "no"),
-        ));
-      const completedMockTotal = Number(mockRows[0]?.total ?? 0);
-      const mockAccuracy = completedMockTotal > 0
-        ? Number(mockRows[0]?.correct ?? 0) / completedMockTotal
-        : 0;
-      const readinessScoreAtOutcome = totalAttempts > 0
-        ? computeManagerReadiness({
-            accuracy: correctAttempts / totalAttempts,
-            totalAttempts,
-            mockAccuracy,
-            activeRecently: !!lastActive && lastActive >= recentCutoff,
+      const examDate = input.examDate ? new Date(input.examDate + "T12:00:00Z") : null;
+      // An undated result or no-show has no defensible pre-exam comparison.
+      const cutoff = examDate && input.result !== "no_show" ? sittingStart(examDate) : null;
+      let readinessScoreAtOutcome: number | null = null;
+      if (cutoff) {
+        const attemptRows = await db
+          .select({
+            total: sql<number>`COUNT(*)`,
+            correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
+            lastActive: sql<Date | null>`MAX(${questionAttempts.createdAt})`,
           })
-        : null;
+          .from(questionAttempts)
+          .where(and(
+            eq(questionAttempts.studentEmail, memberEmail),
+            eq(questionAttempts.orgId, orgId),
+            eq(questionAttempts.organizationMemberId, member.id),
+            attemptCourseFilter(input.courseKey),
+            lt(questionAttempts.createdAt, cutoff),
+          ));
+        const totalAttempts = Number(attemptRows[0]?.total ?? 0);
+        const correctAttempts = Number(attemptRows[0]?.correct ?? 0);
+        const lastActive = aggregateUtcDate(attemptRows[0]?.lastActive);
+        const recentCutoff = new Date(cutoff.getTime() - 14 * 24 * 60 * 60 * 1000);
+        const mockRows = await db
+          .select({
+            correct: sql<number>`SUM(${examResults.score})`,
+            total: sql<number>`SUM(${examResults.total})`,
+          })
+          .from(examResults)
+          .where(and(
+            eq(examResults.orgId, orgId),
+            eq(examResults.organizationMemberId, member.id),
+            eq(examResults.courseKey, input.courseKey),
+            eq(examResults.calcOnly, "no"),
+            lt(examResults.createdAt, cutoff),
+          ));
+        const completedMockTotal = Number(mockRows[0]?.total ?? 0);
+        const mockAccuracy = completedMockTotal > 0
+          ? Number(mockRows[0]?.correct ?? 0) / completedMockTotal
+          : 0;
+        readinessScoreAtOutcome = totalAttempts > 0
+          ? computeManagerReadiness({
+              accuracy: correctAttempts / totalAttempts,
+              totalAttempts,
+              mockAccuracy,
+              activeRecently: !!lastActive && lastActive >= recentCutoff,
+            })
+          : null;
+      }
 
       await db.insert(examOutcomes).values({
         orgId,
         memberEmail,
         courseKey: input.courseKey,
         result: input.result,
-        examDate: input.examDate ? new Date(input.examDate) : null,
+        examDate,
         recordedBy: managerEmail,
         readinessScoreAtOutcome,
         readinessModelVersion: readinessScoreAtOutcome == null ? null : MANAGER_READINESS_MODEL_VERSION,
@@ -1497,7 +1506,7 @@ export const orgIntelRouter = router({
       .select({
         memberEmail: examOutcomes.memberEmail, courseKey: examOutcomes.courseKey, result: examOutcomes.result,
         examDate: examOutcomes.examDate, recordedAt: examOutcomes.recordedAt,
-        readinessScoreAtOutcome: examOutcomes.readinessScoreAtOutcome,
+        readinessScoreAtOutcome: sql<number | null>`CASE WHEN ${examOutcomes.readinessModelVersion} = ${MANAGER_READINESS_MODEL_VERSION} AND ${examOutcomes.examDate} IS NOT NULL THEN ${examOutcomes.readinessScoreAtOutcome} END`,
       })
       .from(examOutcomes)
       .where(and(eq(examOutcomes.orgId, orgId), gte(examOutcomes.recordedAt, resolveTermStart(termOrg))));

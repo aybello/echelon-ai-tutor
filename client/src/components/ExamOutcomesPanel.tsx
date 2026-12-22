@@ -109,7 +109,7 @@ export default function ExamOutcomesPanel({ orgInput }: { orgInput: { orgId?: nu
           )}
           {s.avgEstimateWhenPassed !== null && s.avgEstimateWhenFailed !== null && (
             <p className="mt-2 text-xs text-slate-600">
-              Study estimate just before the exam averaged {s.avgEstimateWhenPassed}% for operators who passed and {s.avgEstimateWhenFailed}% for those who did not. Study estimates are coaching signals, not predictions.
+              Reconstructed study estimates averaged {s.avgEstimateWhenPassed}% for operators who passed and {s.avgEstimateWhenFailed}% for those who did not. Only activity before the exam date (UTC) counts. Undated results and older estimates captured at reporting time are excluded. These figures are coaching signals.
             </p>
           )}
         </>

@@ -36,10 +36,10 @@ export interface ReadinessResult {
   nextAction: string;
 }
 
-/** Increment when formula weights, inputs, or thresholds change. */
-export const READINESS_MODEL_VERSION = "estimated-readiness-v1";
+/** The pre-day suffix separates timestamp-bounded outcome estimates from older reporting-time values. */
+export const READINESS_MODEL_VERSION = "estimated-readiness-v1-pre-day";
 /** Manager views use a reduced input set and are calibrated independently. */
-export const MANAGER_READINESS_MODEL_VERSION = "estimated-manager-readiness-v2";
+export const MANAGER_READINESS_MODEL_VERSION = "estimated-manager-readiness-v2-pre-day";
 /** Remains false until scores are calibrated against sufficient official outcomes. */
 export const READINESS_MODEL_CALIBRATED = false;
 

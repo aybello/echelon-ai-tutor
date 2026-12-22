@@ -1,3 +1,4 @@
+import { paidCourseColumns, paidCourseStarts, readPaidCourseEvidence } from "../paidCourseActivation";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { listRecentLearners, readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
 import { adminAssessmentScope, learnerAssessmentDetailInput, readAssessmentDetails, readAssessmentSessions } from "../assessmentActivityRead";
@@ -14,7 +15,7 @@ import { countCeuRecord, emptyCeuMetrics } from "../ceu/metrics";
 import { desc, eq, sql, count, ne, and, gte, gt, lte, asc, getTableColumns, inArray } from "drizzle-orm";
 import Stripe from "stripe";
 import { z } from "zod";
-import { questionErrorReports, trialEmails, waitlist, examResults, purchaseReadColumns, purchases, users, userFeedback, triggerLogs, organizations, organizationMembers, subscriptions, questions, questionBankMeta, examOutcomes, teamFlexLicences, teamFlexOrders, customerRecoveryEvidence, contactSubmissions, examDates, abandonedCheckouts } from "../../drizzle/schema";
+import { questionErrorReports, trialEmails, waitlist, examResults, purchaseReadColumns, purchases, users, userFeedback, triggerLogs, organizations, organizationMembers, subscriptions, questions, questionBankMeta, teamFlexLicences, teamFlexOrders, customerRecoveryEvidence, contactSubmissions, examDates, abandonedCheckouts } from "../../drizzle/schema";
 
 import { normalizeEmail } from "../_core/access";
 import { isActionableLead } from "../../shared/adminLeadTriage";
@@ -32,7 +33,7 @@ import {
 } from "../customerRecoveryEvidence";
 import { getDb } from "../db";
 import { adminProcedure, router } from "../_core/trpc";
-import { readExamResultsReport } from "../examResultsReport";
+import { examOutcomeKpis, readExamOutcomeRows, readExamResultsReport } from "../examResultsReport";
 import {
   getDataExplorerDataset,
   publicDataExplorerCatalog,
@@ -41,7 +42,6 @@ import {
 
 import { runManagedJob, managedJobHostAllowed } from "../jobs/managedJobs";
 import { runReconciliation, runSubscriptionReconciliation } from "../jobs/reconcile";
-import { READINESS_MODEL_VERSION } from "../_core/readiness";
 import {
   buildJourneyIdentityResolver,
   cohortConversion,
@@ -256,22 +256,18 @@ export const adminRouter = router({
     // Retention needs 30 extra days of history before the period starts.
     const since60 = new Date(now.getTime() - (periodDays + 30) * 24 * 60 * 60 * 1000);
 
-    const [events, retentionEvents, exactTrainingEventCounts, outcomes, recentPurchases, [seatCapacity], [assignedSeats], [coursePassSeats]] = await Promise.all([
+    const [events, retentionEvents, exactTrainingEventCounts, outcomes, recentPurchases, paidCourseEvidence, [seatCapacity], [assignedSeats], [coursePassSeats]] = await Promise.all([
       getAllProductKpiJourneyEvents(db, since30),
       getAllProductKpiJourneyEvents(db, since60),
       getExactAnalyticsEventCounts(db, since30),
-      db.select({
-        result: examOutcomes.result,
-        readinessScore: examOutcomes.readinessScoreAtOutcome,
-        readinessModelVersion: examOutcomes.readinessModelVersion,
-      }).from(examOutcomes)
-        .where(gte(examOutcomes.recordedAt, since30)),
-      db.select({ status: purchases.status })
+      readExamOutcomeRows(db, since30, OWNER_EMAIL),
+      db.select(paidCourseColumns)
         .from(purchases)
         .where(and(
           gte(purchases.createdAt, since30),
           ne(purchases.email, OWNER_EMAIL),
         )),
+      readPaidCourseEvidence(db, since30),
       db.select({ seats: sql<number>`COALESCE(SUM(${organizations.seatsTotal}), 0)` })
         .from(organizations)
         .where(eq(organizations.status, "active")),
@@ -318,11 +314,9 @@ export const adminRouter = router({
       new Set(["pricing_viewed"]),
       new Set(["checkout_completed"]),
     );
-    const learningActivation = cohortConversion(
-      events,
-      new Set(["access_activated"]),
-      learningEvents,
-    );
+    // Purchase/access/answer evidence is order-specific. Never stitch unrelated
+    // classes, devices, anonymous previews or team activity into a paid start.
+    const { rate, cohortSize, converted, ...paidCourses } = paidCourseStarts(recentPurchases, paidCourseEvidence, now);
     const quizCompletion = cohortConversion(
       events,
       new Set(["quiz_started"]),
@@ -330,21 +324,6 @@ export const adminRouter = router({
     );
     const sevenDayReturn = learningReturnRate(retentionEvents, now, 7);
     const thirtyDayReturn = learningReturnRate(retentionEvents, now, 30);
-
-    // Calibration averages must never combine scores produced by different formulas.
-    // The headline figures use only the current learner model; other versions stay
-    // available in the database for explicitly versioned analysis.
-    const currentModelOutcomes = outcomes.filter(
-      outcome => outcome.readinessModelVersion === READINESS_MODEL_VERSION,
-    );
-    const passed = currentModelOutcomes.filter(outcome => outcome.result === "passed");
-    const failed = currentModelOutcomes.filter(outcome => outcome.result === "failed");
-    const noShow = outcomes.filter(outcome => outcome.result === "no_show").length;
-    const readinessAverage = (rows: typeof outcomes) => {
-      const scores = rows.flatMap(row => row.readinessScore === null ? [] : [Number(row.readinessScore)]);
-      if (scores.length === 0) return null;
-      return Math.round((scores.reduce((sum, score) => sum + score, 0) / scores.length) * 10) / 10;
-    };
 
     const refundedPurchases = recentPurchases.filter(purchase => purchase.status === "refunded").length;
     const seats = Number(seatCapacity?.seats ?? 0);
@@ -468,21 +447,15 @@ export const adminRouter = router({
           activationRate: percentage(coursePassActivated, coursePassTotal),
         },
       },
-      outcomes: {
-        passed: passed.length,
-        failed: failed.length,
-        noShow,
-        passRate: percentage(passed.length, passed.length + failed.length),
-        averageReadinessPassed: readinessAverage(passed),
-        averageReadinessFailed: readinessAverage(failed),
-      },
+      outcomes: examOutcomeKpis(outcomes),
       commercial: {
         pricingToCheckoutRate: pricingConversion.rate,
         pricingCohortSize: pricingConversion.cohortSize,
         attributedCheckouts: pricingConversion.converted,
-        learningActivationRate: learningActivation.rate,
-        accessCohortSize: learningActivation.cohortSize,
-        learningActivated: learningActivation.converted,
+        learningActivationRate: rate,
+        accessCohortSize: cohortSize,
+        learningActivated: converted,
+        paidCourses,
         quizCompletionRate: quizCompletion.rate,
         quizStarterCohortSize: quizCompletion.cohortSize,
         quizCompleters: quizCompletion.converted,
