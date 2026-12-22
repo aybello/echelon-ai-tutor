@@ -213,7 +213,7 @@ export async function provisionOrgFromWebhook(
         await tx.update(stripeEventLog).set({
           orgId: organization.id,
           dbProcessed: true,
-          status: "db_completed_email_pending",
+          // Keep the processing lease while sending. Only failure makes the email retryable.
           lastError: null,
         }).where(and(
           eq(stripeEventLog.stripeEventId, input.stripeEventId),

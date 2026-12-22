@@ -944,6 +944,38 @@ describeWithDatabase("Stripe webhook integration", () => {
 
   });
 
+  it("keeps the event lease if a duplicate arrives during onboarding or payment email delivery", async () => {
+    const input = makeInput("delivery_lease");
+    createdEventIds.push(input.stripeEventId);
+    // Force the second delivery into the exact interval after DB commit
+    // but before the first sender acknowledges the SMTP handoff.
+    const duplicate = makeDeps();
+    let replay: string | undefined;
+    const first = await provisionOrgFromWebhook(db!, input, makeDeps({
+      sendOnboardingEmail: async () => {
+        replay = (await provisionOrgFromWebhook(db!, input, duplicate)).state;
+      },
+    }));
+    if (first.state !== "completed") throw new Error("Expected a provisioned test team");
+    createdOrgIds.push(first.orgId);
+    expect(replay).toBe("busy");
+    expect(duplicate.sendOnboardingEmail).not.toHaveBeenCalled();
+
+    const invoice = makeInvoiceInput(first.orgId, "delivery_lease");
+    createdEventIds.push(invoice.stripeEventId);
+    const retry = makeInvoiceDeps();
+    let invoiceReplay: string | undefined;
+    const result = await processOrgInvoice(db!, invoice, makeInvoiceDeps({
+      sendPaymentEmail: async () => {
+        invoiceReplay = (await processOrgInvoice(db!, invoice, retry)).state;
+      },
+    }));
+    expect(result.state).toBe("completed");
+    expect(invoiceReplay).toBe("retryable_failure");
+    expect(retry.sendPaymentEmail).not.toHaveBeenCalled();
+    expect((await processOrgInvoice(db!, invoice, retry)).state).toBe("already_completed");
+  });
+
   // 14. Two concurrent deliveries create one org, one manager, one onboarding attempt
   it("14. Two concurrent deliveries create one org, one manager, one onboarding attempt", async () => {
     const deps1 = makeDeps();

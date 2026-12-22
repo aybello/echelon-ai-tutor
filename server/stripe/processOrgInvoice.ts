@@ -91,7 +91,8 @@ export async function processOrgInvoice(db: Database, input: ProcessOrgInvoiceIn
             eq(subscriptions.orgId, organization.id), eq(subscriptions.status, "active"),
           ));
         }
-        await tx.update(stripeEventLog).set({ dbProcessed: true, status: "db_completed_email_pending", lastError: null })
+        // Keep the lease through delivery, just as for manager onboarding.
+        await tx.update(stripeEventLog).set({ dbProcessed: true, lastError: null })
           .where(and(eq(stripeEventLog.stripeEventId, input.stripeEventId), eq(stripeEventLog.processingToken, token)));
       });
     } else {
