@@ -19,6 +19,7 @@ import ExamDateTracker from "@/components/ExamDateTracker";
 import { MyCertificates } from "@/components/MyCertificates";
 import { toast } from "sonner";
 import { sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
+import { AccountCoursePasses } from "@/components/AccountCoursePasses";
 
 // Resolve labels from the current language on every render, never at module load.
 function accountExamMeta(tr: ReturnType<typeof useT>) {
@@ -428,7 +429,7 @@ export default function Account() {
 
         {/* Results — only shown for authenticated users (who have proven inbox ownership) */}
         {isAnyAuthenticated && !(getPurchases.isFetching || entitlementsQuery.isFetching || getSubscriptions.isFetching || getEmailSubscriptions.isFetching) && (
-          <>
+          <AccountCoursePasses key={submittedEmail} enabled={!isPersonalBilling} hasActiveAccess={hasActiveAccess}>
             {hasActiveAccess ? (
               <>
                 <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 p-4 text-teal-950">
@@ -783,7 +784,7 @@ export default function Account() {
                 </div>
               </div>
             )}
-          </>
+          </AccountCoursePasses>
         )}
 
         {/* First-time visitor prompt */}
