@@ -214,7 +214,7 @@ export default function QuizGate({
       visitorId: getAnonymousAnalyticsId(),
       analyticsContext: {
         ...getMarketingAttribution(window.location.pathname),
-        province: (course?.examFamily === "qc-state" || isUSStudy) ? "unknown" : geoUS ? "western" : jurisdiction === "NS" ? "nova-scotia" : "ontario",
+        province: (course?.examFamily === "qc-state" || isUSStudy || geoUS) ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : jurisdiction === "ON" ? "ontario" : jurisdiction ? "western" : "unknown",
         surface: "quiz-gate",
       },
     });

@@ -1,3 +1,5 @@
+import { marketingGeography, paidChannel, type Market, type Channel } from "../../../shared/marketingDimensions";
+import { learnerActivityPreference } from "./learnerActivityPreference";
 export const MARKETING_SOURCES = [
   "campaign",
   "direct",
@@ -14,6 +16,9 @@ export interface MarketingAttribution {
   source: MarketingSource;
   device: MarketingDevice;
   province: MarketingProvince;
+  region: string;
+  market: Market;
+  channel: Channel;
 }
 
 const MARKETING_SOURCE_SESSION_KEY = "echelon:marketing-source";
@@ -41,10 +46,7 @@ function isKnownHost(hostname: string, knownHosts: readonly string[]) {
 }
 
 export function marketingProvinceForPath(path: string, search = ""): MarketingProvince {
-  if (new URLSearchParams(search).get("province")?.toUpperCase() === "NS") return "nova-scotia";
-  if (path.startsWith("/wpi") || path.startsWith("/us") || path.includes("western")) return "western";
-  if (path.startsWith("/canada/") || path === "/" || path === "/pricing" || path === "/teams") return "ontario";
-  return "unknown";
+  return marketingGeography(path, search).province;
 }
 
 export function marketingDeviceForWidth(width: number): MarketingDevice {
@@ -69,8 +71,9 @@ export function deriveMarketingAttribution({
   const params = new URLSearchParams(search);
   const utmSource = params.get("utm_source")?.trim() || undefined;
 
-  let source: MarketingSource = utmSource ? "campaign" : "direct";
-  if (!utmSource && referrer) {
+  const channel = paidChannel(params);
+  let source: MarketingSource = utmSource || channel !== "unknown" ? "campaign" : "direct";
+  if (source === "direct" && referrer) {
     try {
       const referrerUrl = new URL(referrer);
       if (referrerUrl.origin !== origin) {
@@ -88,7 +91,8 @@ export function deriveMarketingAttribution({
   return {
     source,
     device: marketingDeviceForWidth(viewportWidth),
-    province: marketingProvinceForPath(path, search),
+    ...marketingGeography(path, search, new URL(origin).hostname),
+    channel,
   };
 }
 
@@ -106,7 +110,7 @@ export function resolveSessionMarketingSource(
   return hasCampaignParameters ? "campaign" : priorSource ?? derivedSource;
 }
 
-/** Browser-only wrapper. It stores only a five-value acquisition label per browser session. */
+/** Browser-only wrapper. Never persist raw campaign parameters, referrers or click IDs. */
 export function getMarketingAttribution(path?: string): MarketingAttribution {
   if (typeof window === "undefined") {
     return deriveMarketingAttribution({ path: path ?? "/" });
@@ -121,7 +125,12 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
   });
 
   try {
-    const hasCampaignParameters = Boolean(
+    if (learnerActivityPreference() === "denied") {
+      sessionStorage.removeItem("echelon:paid-channel");
+      sessionStorage.removeItem(MARKETING_SOURCE_SESSION_KEY);
+      return { ...attribution, channel: "unknown" };
+    }
+    const hasCampaignParameters = attribution.channel !== "unknown" || Boolean(
       new URLSearchParams(window.location.search).get("utm_source")?.trim(),
     );
     const source = resolveSessionMarketingSource(
@@ -130,9 +139,19 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
       hasCampaignParameters,
     );
     sessionStorage.setItem(MARKETING_SOURCE_SESSION_KEY, source);
-    return { ...attribution, source };
+    const prior = sessionStorage.getItem("echelon:paid-channel");
+    const channel = source === "campaign" && !hasCampaignParameters && (prior === "google" || prior === "meta")
+      ? prior : attribution.channel;
+    sessionStorage.setItem("echelon:paid-channel", channel);
+    return { ...attribution, source, channel };
   } catch {
     // Private browsing storage failures should not affect the buyer path.
-    return attribution;
+    return { ...attribution, channel: "unknown" };
   }
+}
+
+/** Course buttons outside Pricing have no visitor ID. Only send a fixed channel on paid visits. */
+export function paidCheckoutContext() {
+  const attribution = getMarketingAttribution();
+  return attribution.channel === "unknown" ? {} : { analyticsContext: { ...attribution, surface: "purchase-gate" as const } };
 }

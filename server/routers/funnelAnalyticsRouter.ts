@@ -1,3 +1,5 @@
+import { dimensions } from "../marketingDimensions";
+import { resolveCourseKey } from "../../shared/courseRegistry";
 import { z } from "zod";
 import { publicProcedure, router } from "../_core/trpc";
 import { trackEvent } from "../analytics";
@@ -13,6 +15,9 @@ const marketingPage = z.enum([
   "wpi",
   "us",
   "us-courses",
+  "us-states",
+  "us-state",
+  "us-teams",
   "continuing-education",
   "partnerships",
   "careers",
@@ -20,6 +25,7 @@ const marketingPage = z.enum([
   "canada-course-detail",
 ]);
 const marketingContext = z.object({
+  ...dimensions,
   source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
   device: z.enum(["desktop", "mobile", "tablet"]),
   province: z.enum(["ontario", "western", "nova-scotia", "unknown"]),
@@ -58,6 +64,7 @@ export const funnelAnalyticsRouter = router({
       z.object({
         event: z.literal("marketing_page_viewed"),
         page: marketingPage,
+        courseKey: z.string().max(64).refine(key => resolveCourseKey(key)?.courseKey === key).optional(),
         visitorId,
       }).merge(marketingContext),
       z.object({ event: z.literal("pricing_viewed"), visitorId }).merge(marketingContext.partial()),
@@ -111,6 +118,8 @@ export const funnelAnalyticsRouter = router({
       // us an email. Use the browser pseudonym throughout that commercial path.
       const commercialIdentity = { anonymousId: input.visitorId };
       const context = "source" in input ? {
+        ...(input.market ? { market: input.market, region: input.region?.startsWith(input.market + "-") ? input.region : "unknown" } : {}),
+        ...(input.channel ? { channel: input.channel } : {}),
         ...(input.source ? { source: input.source } : {}),
         ...(input.device ? { device: input.device } : {}),
         ...(input.province ? { province: input.province } : {}),
@@ -119,6 +128,7 @@ export const funnelAnalyticsRouter = router({
       if (input.event === "marketing_page_viewed") {
         await trackEvent(input.event, {
           ...commercialIdentity,
+          productKey: input.page === "course-detail" ? input.courseKey : undefined,
           extra: { page: input.page, ...context },
         });
       } else if (input.event === "pricing_viewed") {

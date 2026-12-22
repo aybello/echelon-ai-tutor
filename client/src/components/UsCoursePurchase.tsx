@@ -1,3 +1,4 @@
+import { paidCheckoutContext } from "@/lib/marketingAnalytics";
 import { wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
 import { missouriCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
@@ -142,6 +143,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
           ? candidateState : undefined;
         checkout.mutate({
           productKey: courseKey,
+          ...(wastewater ? {} : paidCheckoutContext()),
           ...referral.payload,
           ...(campaign ?? { utmSource: source }),
           ...(studyState ? { studyState } : {}),

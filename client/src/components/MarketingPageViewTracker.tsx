@@ -1,3 +1,5 @@
+import { resolveCourseKey } from "../../../shared/courseRegistry";
+import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -12,6 +14,9 @@ export const MARKETING_PAGE_IDS = [
   "wpi",
   "us",
   "us-courses",
+  "us-states",
+  "us-state",
+  "us-teams",
   "continuing-education",
   "partnerships",
   "careers",
@@ -31,7 +36,10 @@ export function marketingPageIdForPath(path: string): MarketingPageId | null {
   if (path === "/us/courses") return "us-courses";
   if (path === "/continuing-education") return "continuing-education";
   if (path === "/partnerships") return "partnerships";
-  if (path === "/careers") return "careers";
+  if (path === "/us/states") return "us-states";
+  if (/^\/us\/states\/[a-z-]+$/.test(path)) return "us-state";
+  if (path === "/us/teams") return "us-teams";
+  if (path === "/jobs" || path === "/careers") return "careers";
   if (/^\/courses\/[a-z0-9-]+$/i.test(path)) return "course-detail";
   if (/^\/canada\/[a-z0-9-]+$/i.test(path)) return "canada-course-detail";
   return null;
@@ -48,9 +56,13 @@ export default function MarketingPageViewTracker() {
 
   useEffect(() => {
     const page = marketingPageIdForPath(path);
-    if (!page) return;
+    if (!page || learnerActivityPreference() === "denied") return;
     const attribution = getMarketingAttribution(path);
-    const sessionKey = `echelon:marketing-page:${page}:${attribution.source}`;
+    const courseKey = page === "course-detail" ? resolveCourseKey(path.split("/")[2])?.courseKey : undefined;
+    if (page === "course-detail" && !courseKey) return;
+    if (page === "us-state" && attribution.region === "unknown") return;
+    const sessionKey = ["echelon:marketing-page", page, attribution.market, attribution.region,
+      courseKey, attribution.source, attribution.channel].join(":");
 
     try {
       if (sessionStorage.getItem(sessionKey) === "1") return;
@@ -62,6 +74,7 @@ export default function MarketingPageViewTracker() {
     track.mutate({
       event: "marketing_page_viewed",
       page,
+      courseKey,
       visitorId: getAnonymousAnalyticsId(),
       ...attribution,
     });

@@ -1,3 +1,6 @@
+import { getMarketingAttribution } from "@/lib/marketingAnalytics";
+import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
+import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import { useState, type FormEvent } from "react";
 import { trpc } from "@/lib/trpc";
 import { getCourseByKey } from "@shared/courseRegistry";
@@ -55,6 +58,9 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
       const { url } = await checkout.mutateAsync({
         province: "united-states", termMonths: 12, orgName: name.trim(), seats,
         tier, managerEmail: email, managerProof: proof,
+        ...(learnerActivityPreference() === "allowed" ? {
+          analyticsContext: { ...getMarketingAttribution("/us/teams"), visitorId: getAnonymousAnalyticsId() },
+        } : {}),
       });
       if (!url || new URL(url).origin !== "https://checkout.stripe.com") throw new Error();
       window.location.assign(url);

@@ -797,7 +797,7 @@ function CheckoutButton({
     setFailed(false);
     const attribution = {
       ...getMarketingAttribution("/pricing"),
-      province: province ?? "ontario",
+      ...(province ? { province } : {}),
     };
     trackProductSelection.mutate({
       event: "product_selected",
@@ -2261,7 +2261,7 @@ function ProductCard({
           usCourseHref={usPricingSearch ? quizHref : undefined}
           usPricingSearch={usPricingSearch}
           disabled={!product.available}
-          province={usPricingSearch || isUS ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : "ontario"}
+          province={usPricingSearch || isUS ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : jurisdiction === "ON" ? "ontario" : jurisdiction ? "western" : undefined}
           jurisdiction={jurisdiction}
         />}
         {product.available && quizHref && (

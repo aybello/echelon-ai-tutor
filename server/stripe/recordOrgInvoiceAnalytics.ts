@@ -5,6 +5,9 @@ import type { Database } from "./eventLedger";
 
 export interface OrganizationInvoiceConversionInput {
   stripeEventId: string;
+  dimensions?: ReturnType<typeof import("../marketingDimensions").paymentDimensions>;
+  amountCents?: number;
+  currency?: string;
   org: {
     id: number;
     managerEmail: string;
@@ -103,6 +106,8 @@ export async function recordOrganizationInvoiceConversion(
       seats: input.org.seatsTotal,
       paymentStatus: "paid",
       ...sanitizeAttribution(input.attribution),
+      ...input.dimensions,
+      ...(input.amountCents !== undefined ? { amountCents: input.amountCents, currency: input.currency } : {}),
     };
 
     await tx.insert(productAnalyticsEvents).values([
