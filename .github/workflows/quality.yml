@@ -421,6 +421,24 @@ jobs:
           ECHELON_CREW_MYSQL: "1"
           STRIPE_SECRET_KEY: sk_test_ci_placeholder
           STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
+      - name: Database-backed US employer billing and access
+        run: >-
+          env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
+          JWT_SECRET=test-only-not-for-production
+          ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
+          DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci
+          AUDIT_INTEGRATION_TEST_DB=1
+          STRIPE_SECRET_KEY=sk_test_ci_placeholder STRIPE_WEBHOOK_SECRET=whsec_ci_placeholder
+          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run
+          --maxWorkers 1 --minWorkers 1 --no-file-parallelism
+          server/stripe/usTeamBilling.integration.test.ts server/teams/usTeamAccess.integration.test.ts
+      - name: Rehearse guarded pinned corrections on synthetic temporary tables
+        run: >-
+          env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
+          ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
+          DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci
+          ECHELON_REHEARSE_PINNED=1
+          node --require ./scripts/test-safety.cjs --import tsx --test scripts/us-launch/reviewed-run.test.mjs
       - name: Database-backed Jobs state, vacancy filters and concurrent ownership
         run: node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1 server/jobBoardReliability.integration.test.ts
         env:
