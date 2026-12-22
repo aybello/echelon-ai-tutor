@@ -25,10 +25,12 @@ const pins = [
 
 const overlays = {
   "ny-operator": [
-    "7c317a837224a0d609bb140ab19c92e76245d7fc3faaa51f3d0a73d42793c045", 2,
+    "7c317a837224a0d609bb140ab19c92e76245d7fc3faaa51f3d0a73d42793c045",
+    2,
   ],
   "us-reference": [
-    "0c16003c5765836288b2884e2db4a2f0c2d45e52d16f27db8183de58dca7e044", 1,
+    "0c16003c5765836288b2884e2db4a2f0c2d45e52d16f27db8183de58dca7e044",
+    1,
   ],
 };
 
@@ -52,10 +54,12 @@ const after = edit => ({ ...edit.expected, ...edit.set });
 
 export function wastewaterPlans() {
   const previous = checked("question", [
-    "54c98dcba4cca001b28b1a6418483fa641c5ad33c7a50d78e1c346ecceed5c4c", 70,
+    "54c98dcba4cca001b28b1a6418483fa641c5ad33c7a50d78e1c346ecceed5c4c",
+    70,
   ]).filter(e => /^wpi-class[1-4]-wastewater(-coll)?$/.test(e.bankKey));
   const edits = checked("wpi-wastewater", [
-    "7ab08d8c6e490cde0022b1cb2a53c13f5c4201ae1aaf33e6d1208d1476cc60b2", 9,
+    "7ab08d8c6e490cde0022b1cb2a53c13f5c4201ae1aaf33e6d1208d1476cc60b2",
+    9,
   ]);
   assert.equal(previous.length, edits.length);
   const upgrades = edits.map(edit => {
@@ -81,7 +85,8 @@ export function releasePlans() {
   return pins.map(([family, hash, count]) => {
     const originals = checked(family, [hash, count]);
     const overlaysForFamily = overlays[family]
-      ? checked(family, overlays[family], "clarifications.json") : [];
+      ? checked(family, overlays[family], "clarifications.json")
+      : [];
     const upgrades = overlaysForFamily.map(edit => {
       const original = originals.find(e => id(e) === id(edit));
       assert(original && isDeepStrictEqual(after(original), edit.expected));
@@ -94,7 +99,9 @@ export function releasePlans() {
         // NY source items have no worked solution. A newly added one needs review.
         expected: { steps: null, ...original.expected },
         set: { ...original.set, ...upgrade?.set },
-        reason: upgrade ? original.reason + " " + upgrade.reason : original.reason,
+        reason: upgrade
+          ? original.reason + " " + upgrade.reason
+          : original.reason,
       };
     });
     return { family, edits, upgrades };
@@ -104,7 +111,9 @@ export function releasePlans() {
 // A previously applied batch needs only its exact follow-up changes.
 // Never include the 61 unrelated rows in the older cross-bank proposal.
 export function correctionBatch(family, baseline) {
-  const plan = [...releasePlans(), wastewaterPlans()].find(p => p.family === family);
+  const plan = [...releasePlans(), wastewaterPlans()].find(
+    p => p.family === family
+  );
   assert(plan && ["original", "staged"].includes(baseline));
   const edits = baseline === "original" ? plan.edits : plan.upgrades;
   assert(edits.length, "This staged family has no remaining changes");
@@ -147,4 +156,40 @@ export function reviewedSelects() {
       "ORDER BY bankKey",
     ].join("\n"),
   ];
+}
+
+// This release starts after the earlier WPI edits and before all water edits.
+// Pin the entire NY note documents as well as each replacement sentence.
+export function rolloutPlan() {
+  const water = releasePlans().flatMap(p => p.edits);
+  const questions = [...water, ...wastewaterPlans().upgrades];
+  assert(questions.length === 88 && new Set(questions.map(id)).size === 88);
+  const notes = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../content/ny-operator-review-2026-12/notes.json",
+        import.meta.url
+      ),
+      "utf8"
+    )
+  );
+  assert.equal(notes.length, 11);
+  const documents = new Map(
+    [
+      [
+        "ny-water-treatment",
+        "1b1f371c23b2b6d8f1a1347f05ae68ac44a3e98ef92350f567932112c7bfa41b",
+      ],
+      [
+        "ny-water-distribution",
+        "eaa8fe5485411884274d49cfcd2e907719eec0fc1530ad1a1b3e877e54af213f",
+      ],
+    ].map(([key, hash]) => [
+      key,
+      JSON.parse(
+        readFileSync(pin("us-banks/" + key + "/overviews.json", hash), "utf8")
+      ),
+    ])
+  );
+  return { questions, notes, documents };
 }

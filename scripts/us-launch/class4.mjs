@@ -62,7 +62,7 @@ export function saveSnapshot(path, snapshot) {
   }
 }
 
-export function loadSnapshot(path, original) {
+export function loadPrivateSnapshot(path, original) {
   privateParent(path);
   const fd = openSync(
     path,
@@ -78,11 +78,17 @@ export function loadSnapshot(path, original) {
         info.size < 1024 * 1024
     );
     const snapshot = JSON.parse(readFileSync(fd, "utf8"));
-    assert(snapshot.action === "upgrade" && digest(snapshot) === original);
+    assert(digest(snapshot) === original);
     return { snapshot, original };
   } finally {
     closeSync(fd);
   }
+}
+
+export function loadSnapshot(path, original) {
+  const restore = loadPrivateSnapshot(path, original);
+  assert(restore.snapshot.action === "upgrade");
+  return restore;
 }
 
 export function class4Args(args, env) {

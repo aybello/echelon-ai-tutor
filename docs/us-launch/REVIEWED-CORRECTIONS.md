@@ -11,25 +11,31 @@ The launch comparison covers 79 water questions, eleven New York note replacemen
 
 The original NY and ABC plans remain pinned. Each clarification must match its prior corrected record. The separate WPI plan guards all nine source records including worked solutions. The earlier 70-row plan contains 61 unrelated changes and must stay out of this release.
 
-## Prepare one family at a time
+## December rollout on the authoritative target
 
-Run the read-only private audit described in [RELEASE-CHECK.md](RELEASE-CHECK.md). Choose `original` only for a fully pending family. Choose `staged` when the earlier proposal was applied in full. For WPI, total the nine corrections across the held banks and require a single baseline. Skip fully corrected families. Stop on any unknown, mixed, withheld, duplicate or changed record. Resolve missing or conflicting NY notes separately before proceeding.
-
-The following example generates a forward and inverse pair for the previous NY revision. Use a fresh private directory outside the checkout, with an existing parent. Keep the files and receipts private.
+Use the deployed, reviewed checkout with production settings in the protected environment. Keep receipts outside the checkout in an existing owner-only directory (`PRIVATE`). Use absolute, unused file names without symlinks. Confirm a recoverable database backup, the target, a quiet edit window and reviewer sign-off. Retain private evidence independently. Do not pass question content, receipts, database credentials or approval values through chat.
 
 ```sh
-env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs \
-  scripts/us-launch/prepare-corrections.mjs --family ny-operator \
-  --baseline staged --out /private/ny-upgrade
+node --import tsx scripts/us-launch/private-audit.mjs --active
+node --import tsx scripts/us-launch/reviewed-run.mjs --active
+node --import tsx scripts/us-launch/reviewed-run.mjs --active --kind questions --evidence "$PRIVATE/questions-dry.json"
+node --import tsx scripts/us-launch/reviewed-run.mjs --active --kind notes --evidence "$PRIVATE/notes-dry.json"
 ```
 
-For a fresh NY release, include the eleven existing note edits in `content/ny-operator-review-2026-12/notes.json` through the separate notes workflow in [NY-WATER-BANK-REVIEW.md](NY-WATER-BANK-REVIEW.md). A staged upgrade leaves already corrected notes alone.
+The first audit can report a hold for pending changes. Investigate any unexpected result. The second reads all 88 records and both NY documents from one snapshot. For this release, pending means original NY, ABC and NM plus **staged** WPI. A duplicate, missing, changed, withheld or mixed group stops planning. Dry runs bind the target and exact raw before and after values for one transaction, including IDs, worked steps and review status. The same receipt supplies the inverse. The two Collection edits are 2463 and 2654. All 500 separate NM draft questions remain excluded.
 
-After content review and authorization, use the existing question writer in the intended environment. Supply the generated `forward.json` to `node scripts/apply-question-corrections.mjs --file FILE --evidence NEW_PRIVATE_RECEIPT` for a dry run. Check target, identities, count, status and receipt before any write. A separately authorized apply requires a fresh receipt path and `--apply --plan DIGEST_FROM_DRY_RUN`. Repeat the read-only audit afterward. If rollback is needed, use the matching `undo.json` with a new dry run and authorization. Stop on drift or uncertain transaction outcome. A rollback can restore an incorrect answer, so keep the affected content on hold.
-
-Run the offline tests with Node 22 in a clean test environment.
+Submit both private plans for separate production authorization. Perform only the approved transaction. Set `KIND` to `questions` or `notes`, and `PLAN` to that transaction's independently reviewed digest. The environment variable acknowledges existing approval.
 
 ```sh
-env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs \
-  --import tsx --test scripts/us-launch/corrections.test.mjs scripts/audit-us-wastewater.test.mjs
+ECHELON_CONTENT_APPROVAL="approved-$KIND-forward-$PLAN" \
+  node --import tsx scripts/us-launch/reviewed-run.mjs --active --kind "$KIND" \
+  --apply "$PLAN" --evidence "$PRIVATE/$KIND-apply.json"
+node --import tsx scripts/us-launch/reviewed-run.mjs --active \
+  --verify "$PRIVATE/$KIND-apply.json" --original "$PLAN"
 ```
+
+Apply locks and rechecks both groups. It updates only the selected group, compares both before committing and writes a separate committed receipt. A prepared receipt alone does not establish success. On interruption stop and verify from a new connection. Never replay a possibly committed write. A completed question group with pending notes (or the reverse) is an incomplete release. Verify the completed side first. Only the pending transaction still needs its own approval. After both, verify each receipt again, run the independent private audit and a fresh joint Class IV check. Keep NY grade-specific practice disabled pending its separate review.
+
+For a reversal, run `--active --kind "$KIND" --restore "$PRIVATE/$KIND-apply.json" --original "$PLAN" --evidence "$PRIVATE/$KIND-undo-dry.json"` on the same script. Obtain separate approval for the returned reversal digest. Repeat with another fresh evidence path, `--apply "$REVERSE"` and `ECHELON_CONTENT_APPROVAL="approved-$KIND-rollback-$REVERSE"`. Verify the reversal receipt against `$REVERSE`, repeat the private audit and hold the affected content. If Class IV is active, coordinate its separate rollback first because activation binds exact content.
+
+For offline editorial review, `prepare-corrections.mjs` can still export separate family pairs. Use `--baseline original` for NY, ABC and NM and `--baseline staged` for WPI. Never substitute the older cross-bank proposal. The guarded rehearsal in `reviewed-run.test.mjs` runs under the test-safety preload with `ECHELON_REHEARSE_PINNED=1` and the repository's isolated MySQL CI fixture. It shadows both tables with connection-local synthetic data.
