@@ -24,7 +24,8 @@ import { selectStateGradeQuestions } from "./stateGradePool";
 import { supplementalReviewStatus } from "./stateGradeAvailability";
 import { selectMunicipalGradeQuestions } from "./municipalGradePool";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
-import { selectBlueprintQuestions, mockBlueprintForBank } from "./mockBlueprint";
+import { selectBlueprintQuestions, mockBlueprintForBank, WPI_COLLECTION_BLUEPRINT } from "./mockBlueprint";
+import { collectionMockPool } from "./collectionMockPool";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
 import { examCourseFilter } from "./courseActivityScope";
 import { MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, shortenMockTargets, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
@@ -576,6 +577,8 @@ export const appRouter = router({
         const count = preview ? 30 : spec.scoredCount;
         if (!preview && count < 100 && statePracticeBank(spec.courseKey)) targets = shortenMockTargets(targets, count);
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
+        // Keep practice modules and previously signed attempts intact. Missouri filters this pool next.
+        if (blueprint === WPI_COLLECTION_BLUEPRINT) pool = collectionMockPool(pool);
         if (spec.pretestState === "HI" && !blueprint) {
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The Hawaii Grade 1 topic outline is unavailable. You can still use practice mode." });
         }
