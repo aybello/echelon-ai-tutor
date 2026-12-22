@@ -347,3 +347,29 @@ describe("Independent wastewater pass discovery", () => {
     expect(renderCourses("state=NY")).toContain("US Wastewater Collection");
   });
 });
+
+describe("US course discovery", () => {
+  it("links the national catalogue to public details without inventing state bank pages", () => {
+    const html = renderCourses("");
+    const details = [...html.matchAll(/href="https:\/\/echelonpass\.com\/courses\/([^"]+)"/g)].map(match => match[1]);
+    expect(details.sort()).toEqual([...usCatalogueCourses().filter(course =>
+      course.examFamily === "western" || course.examFamily === "us-wpi"
+    ).map(course => course.courseKey), "us-texas-class-d-water"].sort());
+    expect(details).toHaveLength(17);
+  });
+
+  it("preserves the matched class, local grade and state on each guide’s detail links", () => {
+    for (const state of Object.values(US_STATE_CONFIGS)) {
+      const html = renderDetails(state.slug, "");
+      const links = [...html.matchAll(/href="https:\/\/echelonpass\.com\/courses\/([^"]+)"/g)].map(match => match[1]);
+      const expected = matchedUSCourses(state)
+        .filter(course => course.examFamily !== "us-state" || course.courseKey === "us-texas-class-d-water")
+        .map(course => `${course.courseKey}?country=US&amp;state=${state.code}`);
+      expect(links.sort(), state.code).toEqual(expected.sort());
+    }
+    const nevada = renderDetails("nevada", "stream=wastewater-treatment");
+    expect(nevada).toContain("Nevada · Grade II");
+    expect(nevada).toContain("/courses/wpi-class2-wastewater?country=US&amp;state=NV");
+    expect(nevada).not.toContain("/courses/wpi-class1-wastewater?");
+  });
+});

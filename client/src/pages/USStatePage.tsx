@@ -10,6 +10,7 @@ import USCourseCard from "@/components/USCourseCard";
 import { combinedUSWaterPracticeScope, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
 import { Link, useParams, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { usStateSeo } from "@shared/usStateSeo";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { getStateBySlug, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, independentUSPracticeCourses, usProgramLabel, resolveUSProgram } from "@/lib/stateConfig";
 
@@ -35,11 +36,12 @@ export default function USStatePage() {
   const query = new URLSearchParams(useSearch());
   const requested = query.get("stream");
   const selected = US_STREAMS.find(item => item.key === requested);
-  usePageMeta({ title: state ? `${state.name} Operator Exam Routes | Echelon Institute` : "State Not Found | Echelon Institute", description: state ? `Check ${state.name} water and wastewater exam programs, official sources and confirmed shared WPI course matches. State-specific courses are listed separately.` : "The requested state page does not exist.", noindex: !state });
-  if (!state) return <USPageLayout><main className="us-main"><h1>State Not Found</h1><Link href="/us/states" className="us-action">View all states</Link></main></USPageLayout>;
+  const meta = state && usStateSeo(state);
+  usePageMeta(meta ?? { title: "State Not Found | Echelon Institute", description: "The requested state page does not exist.", noindex: true });
+  if (!state || !meta) return <USPageLayout><main className="us-main"><h1>State Not Found</h1><Link href="/us/states" className="us-action">View all states</Link></main></USPageLayout>;
   if (query.getAll("stream").length > 1 || (query.has("stream") && !selected)) {
     return <USPageLayout><main className="us-main">
-      <h1>{state.name} operator exam preparation</h1>
+      <h1>{meta.h1}</h1>
       <p role="alert">We couldn’t identify the certification stream in this link.</p>
       <Link className="us-action" href={`/us/states/${state.slug}`}>Show all streams</Link>
     </main></USPageLayout>;
@@ -65,9 +67,9 @@ export default function USStatePage() {
   const texasClassD = matchedUSCourses(state).find(course => course.courseKey === "us-texas-class-d-water");
   const combinedWater = texasClassD ?? independentUSPracticeCourses(state).find(course => combinedUSWaterPracticeScope(course.courseKey));
   return <USPageLayout>
-    <USHero title={`${state.name} operator exam preparation`}>
+    <USHero title={meta.h1}>
       <span className="us-badge">{state.code} · Research baseline {US_RESEARCH_CHECKED_DATE}</span>
-      <p>Choose your certification stream first. We link shared WPI courses only where the standardized exam and class match are confirmed. Other programs need separate preparation.</p>
+      <p>{meta.focus} Choose your stream below to see official sources and available practice.</p>
       {selectedNewea && <p>Practice for NEWEA’s voluntary regional collection certification, Grades I–IV.</p>}
       {study?.kind === "local" && <p>Try three practice questions and check the credential requirements.</p>}
       {selected && !available && !study && <p role="status">No {selected.label.toLowerCase()} course is listed for {state.name} yet. The exam information for this stream is shown first.</p>}
@@ -81,7 +83,7 @@ export default function USStatePage() {
       {selectedNewea && available && <p><Link className="us-text-link" href={neweaHref(state.code, practiceGrade)}>{practiceLabel}</Link></p>}
     </USHero>
     <main className="us-main">
-      <div className="us-notice"><h2>Confirm your exact exam</h2><p>Local grade names may not match WPI class numbers. Your authority sets eligibility, rules, exam dates, passing requirements and calculator policies. A WPI course is not a state-approved licence or a guarantee of complete exam coverage.</p></div>
+      <div className="us-notice"><h2>Confirm your exact exam</h2><p>Local grade names may not match WPI class numbers. We link shared WPI courses only where the standardized exam and class match are confirmed. Your authority sets eligibility, rules, exam dates, passing requirements and calculator policies. A WPI course is not a state-approved license or a guarantee of complete exam coverage.</p></div>
       {streams.map(stream => {
         const program = resolveUSProgram(state.programs.find(item => item.stream === stream.key)!);
         const coverage = getUSProgramCoverage(program);

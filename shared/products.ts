@@ -16,7 +16,7 @@
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { US_STATE_PRACTICE_BANKS } from "./pennsylvaniaBanks";
 import { wastewaterPassName, wastewaterPaths, wastewaterProductKey, wastewaterStreams, wastewaterStudyHref } from "./wastewaterPaths";
-import { US_STATE_USD_TIERS, usStateUsdPriceCents } from "./usStatePricing";
+import { US_SHARED_WPI_PRICES, US_STATE_USD_TIERS, usStateUsdPriceCents } from "./usStatePricing";
 import { INDIVIDUAL_PRICES_CAD } from "./pricingCatalogue";
 
 export interface EchelonProduct {
@@ -560,24 +560,7 @@ export const US_STATE_BUNDLES: EchelonBundle[] = US_PATH_BUNDLE_DEFS.map((def) =
   } satisfies EchelonBundle;
 });
 
-// Explicit keys keep a new Canadian course out of US checkout until it has
-// an approved tier. Class I drinking-water courses have dedicated US keys.
-export const US_SHARED_WPI_PRICES: Readonly<Partial<Record<string, number>>> = {
-  "wpi-class1-wastewater": US_STATE_USD_TIERS.entry,
-  "wpi-class1-water-coll": US_STATE_USD_TIERS.entry,
-  "wpi-class2-water": US_STATE_USD_TIERS.standard,
-  "wpi-class2-water-dist": US_STATE_USD_TIERS.standard,
-  "wpi-class2-wastewater": US_STATE_USD_TIERS.standard,
-  "wpi-class2-water-coll": US_STATE_USD_TIERS.standard,
-  "wpi-class3-water": US_STATE_USD_TIERS.advanced,
-  "wpi-class3-water-dist": US_STATE_USD_TIERS.advanced,
-  "wpi-class3-wastewater": US_STATE_USD_TIERS.advanced,
-  "wpi-class3-water-coll": US_STATE_USD_TIERS.advanced,
-  "wpi-class4-water": US_STATE_USD_TIERS.top,
-  "wpi-class4-water-dist": US_STATE_USD_TIERS.top,
-  "wpi-class4-wastewater": US_STATE_USD_TIERS.top,
-  "wpi-class4-water-coll": US_STATE_USD_TIERS.top,
-};
+export { US_SHARED_WPI_PRICES } from "./usStatePricing";
 
 /** Price the existing pass without changing its key, availability or Canadian catalogue entry. */
 export function usPricedProduct(product: EchelonProduct | undefined): EchelonProduct | undefined {

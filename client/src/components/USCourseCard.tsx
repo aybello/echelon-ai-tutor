@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import { usCourseHref, type USStateConfig } from "@/lib/stateConfig";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 import { usCoursePassHref } from "@shared/funnelNavigation";
+import { usCourseDetailHref } from "@shared/usStateSeo";
 import { combinedUSWaterPracticeScope, usLocalExamLabel, type USStreamKey } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 import { formatProductPrice } from "@shared/products";
@@ -65,6 +66,7 @@ export default function USCourseCard(props: CourseCardProps) {
   const mock = usCourseHref(course, "mock", state?.code);
   const flashcards = usCourseHref(course, "flashcards", state?.code);
   const formula = usCourseHref(course, "formula", state?.code);
+  const details = !independent && usCourseDetailHref(course.courseKey, state);
   if (!practice) return null;
   return <article className="us-card us-course-card" data-course-key={course.courseKey} aria-labelledby={titleId}>
     <div className="us-course-summary">
@@ -87,6 +89,7 @@ export default function USCourseCard(props: CourseCardProps) {
       </div>}
       <div className="us-actions">
         <Link href={practice} className="us-action us-action-secondary" aria-describedby={titleId}>Practice Quiz</Link>
+        {details && <a href={details} className="us-text-link" aria-label={`Course details for ${course.displayName}`}>Course details</a>}
         {mock && <Link href={mock} className="us-text-link" aria-describedby={titleId}>Mock Exam</Link>}
         {flashcards && <Link href={flashcards} className="us-text-link" aria-describedby={titleId}>Flashcards</Link>}
         {formula && <Link href={formula} className="us-text-link" aria-describedby={titleId}>Formulas</Link>}

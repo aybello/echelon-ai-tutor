@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
-import { canonicalPage, homeAlternates, hostnameFromAuthority } from "@shared/sitePolicy";
+import { canonicalPage, regionalAlternates, hostnameFromAuthority } from "@shared/sitePolicy";
 import { classifyAppRoute } from "@shared/appRoutes";
 import { HTML_LANG, type StudyLocale } from "@shared/studyLocale";
 import { useSiteLanguage } from "@/lib/siteLanguage";
@@ -62,13 +62,13 @@ export function usePageMeta({ title, description, keywords, path, usOnly, noinde
     setMeta("twitter:image", OG_IMAGE);
     setMeta("robots", stagedQuebecLanding || foreignQuebecLanding ? "noindex, follow" : blocked ? "noindex, nofollow" : "index, follow");
     // Server-owned page schema must not describe the previous route after SPA navigation.
-    if (route.path !== initialDocumentPath) document.head.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove());
+    if (route.path !== initialDocumentPath) document.head.querySelectorAll('script[type="application/ld+json"]:not([data-structured-data])').forEach(el => el.remove());
     document.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach(el => el.remove());
     document.querySelectorAll('meta[property="og:url"]').forEach(el => el.remove());
     if (canonical) {
       setMeta("og:url", canonical.href, true);
       const link = document.createElement("link"); link.rel = "canonical"; link.href = canonical.href; document.head.appendChild(link);
-      for (const alternate of homeAlternates(path ?? route.path)) {
+      for (const alternate of regionalAlternates(path ?? route.path)) {
         const el = document.createElement("link"); el.rel = "alternate"; el.hreflang = alternate.language; el.href = alternate.href; document.head.appendChild(el);
       }
     }

@@ -1,3 +1,5 @@
+import { getCourseSeoContent } from "@shared/courseSeoContent";
+import { courseDiscovery } from "@shared/courseDiscovery";
 import { CoursePracticeCount } from "@/components/CoursePracticeCount";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import type { OperatorInventory } from "@shared/operatorInventory";
@@ -263,6 +265,9 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   const base = getActiveIndividualProductByKey(course.courseKey);
   const product = us ? usPricedProduct(base) : base;
   const siteUrl = us ? SITE_ORIGINS.US : SITE_URL;
+  const example = getCourseSeoContent(course.courseKey);
+  const discovery = courseDiscovery(course, us);
+  const { guidance } = discovery;
   if (us) pricingContext.set("country", "US");
   else pricingContext.delete("country");
   const pricingHref = buildPricingHref(
@@ -271,8 +276,8 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
     pricingContext.toString(),
   );
   usePageMeta({
-    title: course.title,
-    description: course.description,
+    title: discovery.title,
+    description: discovery.description,
     path: course.path,
     usOnly: us,
   });
@@ -282,13 +287,13 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
         "@type": "Course",
         "@id": `${siteUrl}${course.path}#course`,
         name: course.displayName,
-        description: course.description,
+        description: discovery.description,
         url: `${siteUrl}${course.path}`,
         inLanguage: us ? "en-US" : "en-CA",
         educationalLevel: course.levelLabel,
         about: [
           course.trackLabel,
-          course.jurisdictionLabel,
+          discovery.jurisdictionLabel,
           "operator certification exam preparation",
         ],
         provider: {
@@ -315,8 +320,8 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Courses",
-            item: `${siteUrl}/#courses`,
+            name: discovery.regionLabel,
+            item: `${siteUrl}${discovery.regionPath}`,
           },
           {
             "@type": "ListItem",
@@ -347,7 +352,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
-              { label: course.regionLabel, href: course.regionPath },
+              { label: discovery.regionLabel, href: discovery.regionPath },
               { label: course.displayName },
             ]}
           />
@@ -355,7 +360,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
             <div>
               <div className="flex flex-wrap gap-2">
                 {[
-                  course.jurisdictionLabel,
+                  discovery.jurisdictionLabel,
                   course.trackLabel,
                   course.levelLabel,
                 ].map(label => (
@@ -371,7 +376,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                 {course.heading}
               </h1>
               <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-                {course.description}
+                {discovery.description}
               </p>
               <div className="mt-3 text-blue-800">
                 <CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />
@@ -404,7 +409,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
               <div className="mt-5 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
                 Need licences for a utility or municipality?{" "}
                 <Link
-                  href="/teams"
+                  href={us ? "/us/teams" : "/teams"}
                   className="font-semibold text-blue-700 hover:underline"
                 >
                   Explore Echelon Teams
@@ -416,13 +421,45 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
         </div>
       </section>
 
+      {example && (
+        <section
+          aria-labelledby="course-example-heading"
+          className="mx-auto max-w-6xl px-6 pt-12"
+        >
+          <div className="grid gap-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[1fr_1.3fr]">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700">
+                What to study
+              </p>
+              <h2 id="course-example-heading" className="mt-2 text-2xl font-bold tracking-tight text-slate-950">
+                {course.displayName}
+              </h2>
+              <p className="mt-3 leading-7 text-slate-700">{example.focus}</p>
+              <details className="mt-5 border-t border-slate-200 pt-4">
+                <summary className="cursor-pointer font-semibold leading-6 text-blue-800">
+                  {example.faqQuestion}
+                </summary>
+                <p className="mt-3 leading-7 text-slate-700">{example.faqAnswer}</p>
+              </details>
+            </div>
+            <div className="rounded-xl bg-blue-50 p-5 sm:p-6">
+              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-blue-800">
+                Worked example
+              </h3>
+              <p className="mt-3 text-lg font-semibold leading-7 text-slate-950">{example.question}</p>
+              <p className="mt-4 border-t border-blue-200 pt-4 leading-7 text-slate-700">{example.explanation}</p>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="mx-auto grid max-w-6xl gap-8 px-6 py-14 lg:grid-cols-[1.1fr_0.9fr]">
         <article>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700">
             Included study tools
           </p>
           <h2 className="mt-2 text-3xl font-black tracking-tight">
-            Prepare with one connected study workflow
+            What your Exam Pass includes
           </h2>
           <ul className="mt-7 space-y-4">
             {tools.map(tool => (
@@ -442,20 +479,21 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
         <article className="rounded-2xl bg-slate-950 p-7 text-white">
           <BookOpenCheck size={30} className="text-blue-300" />
           <h2 className="mt-5 text-2xl font-bold">
-            Use the exam blueprint as the source of truth
+            Check your certification requirements
           </h2>
           <p className="mt-4 leading-7 text-slate-300">
-            Echelon is an independent preparation platform. It does not issue
-            certificates and cannot guarantee an exam result. Confirm your
-            eligibility, exam version, permitted references, and current
-            requirements with your certifying authority.
+            {guidance.text}
           </p>
-          <Link
-            href={course.regionPath}
+          <p className="mt-3 leading-7 text-slate-300">
+            Echelon provides independent preparation. Only your certifying
+            authority can issue a certificate.
+          </p>
+          <a
+            href={guidance.href}
             className="mt-6 inline-flex items-center gap-2 font-bold text-blue-300 hover:underline"
           >
-            <Building2 size={17} /> Review jurisdiction guidance
-          </Link>
+            <Building2 size={17} /> {guidance.label}
+          </a>
         </article>
       </section>
     </main>

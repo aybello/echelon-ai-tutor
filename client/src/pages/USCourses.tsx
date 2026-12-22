@@ -21,6 +21,7 @@ import NYWastewaterGuide from "@/components/NYWastewaterGuide";
 import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import USCourseCard from "@/components/USCourseCard";
 import { usCataloguePassHref } from "@/lib/usCoursePass";
+import { US_COURSES_META, usCourseDetailHref } from "@shared/usStateSeo";
 import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
@@ -120,6 +121,7 @@ function CourseCatalogue() {
   const nationalTexasLink = !requestedState && !invalidFilter && !selected
     ? matchedUSCourses(US_STATE_CONFIGS.TX, stream?.key).find(course => course.courseKey === "us-texas-class-d-water")
     : undefined;
+  const nationalTexasDetails = nationalTexasLink && usCourseDetailHref(nationalTexasLink.courseKey);
   const streamCourses = courses.filter(course => course.courseKey !== "us-texas-class-d-water" && notSelected(course));
   const otherPracticeCourses = practiceCourses.filter(notSelected);
   const availableStreams = state && !courses.length && !practiceCourses.length
@@ -134,7 +136,7 @@ function CourseCatalogue() {
   const directPrograms = coveragePrograms.filter(item => item.coverage.kind === "wpi-direct");
   const mixedPrograms = coveragePrograms.filter(item => item.coverage.kind === "state-with-wpi-component");
   const withoutSharedCourses = coveragePrograms.filter(item => !item.coverage.hasSharedCourse);
-  usePageMeta({ path: "/us/courses", title: "US Operator Exam Courses | Echelon Institute", description: "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation for other streams and class levels." });
+  usePageMeta(US_COURSES_META);
   if (state && readGuidePractice(search) === 1) {
     const regionGrade = showPractice && neweaGrade(grade ?? null);
     if (regionGrade) return <Suspense fallback={<p role="status">Loading quiz…</p>}>
@@ -156,7 +158,7 @@ function CourseCatalogue() {
     navigate(`/us/courses${next.size ? `?${next}` : ""}`);
   };
   return <USPageLayout>
-    <USHero title="US operator exam courses">
+    <USHero title={US_COURSES_META.h1}>
       {localGuide ? <p>Check the certification path for {state?.name} and try a short practice set. No account or payment is needed.</p>
         : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade for a study plan, a worked case and a practice quiz.</p>
         : regional && !choices.length ? <p>Explore free wastewater collection practice for New England.</p>
@@ -258,7 +260,9 @@ function CourseCatalogue() {
       </section>}
       {nationalTexasLink && <div className="us-notice">
         <h2>Studying for Texas Class D?</h2>
-        <p>One Texas course covers both water treatment and water distribution.</p>
+        <p>One Texas course covers both water treatment and water distribution.{" "}
+          {nationalTexasDetails && <a className="us-text-link" href={nationalTexasDetails}>Class D course overview</a>}
+        </p>
         <Link className="us-action us-action-secondary" href={usCataloguePassHref(nationalTexasLink, US_STATE_CONFIGS.TX, stream?.key)}>View Texas Class D Water</Link>
       </div>}
       {texasClassD && <section className="us-course-section">

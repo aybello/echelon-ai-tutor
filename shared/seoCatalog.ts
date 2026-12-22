@@ -171,13 +171,14 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       ? "Water Distribution and Supply"
       : TRACK_LABELS[course.track];
     const level = levelLabel(course);
+    const examName = isOntario ? `Ontario ${course.displayName.replace(" — ", " ")}` : course.displayName;
     return {
       courseKey: course.courseKey,
       path: `/courses/${course.courseKey}`,
       displayName: course.displayName,
-      title: `${course.displayName} Exam Prep & Practice Questions`,
-      description: `Prepare for ${course.displayName} with a free 15-question preview, course-specific practice, a timed mock exam, flashcards, process guides, and AI-supported explanations.`,
-      heading: `${course.displayName} Exam Prep`,
+      title: `${examName} Exam Prep`,
+      description: `Try 15 free ${examName} practice questions. Study a worked example, review the exam requirements and check your progress with a timed mock exam.`,
+      heading: `${examName} Exam Prep`,
       jurisdictionLabel,
       trackLabel,
       levelLabel: level,

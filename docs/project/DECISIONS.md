@@ -53,3 +53,9 @@ Add the date, scope, decision, reason, supporting code or review, and which earl
 ## Operator-led adoption
 
 The [operator community](../operator-community.md) keeps workplace details optional and user-controlled. An employer name is a private survey answer, never a licence or consent to contact anyone. Group study shows participation and keeps individual marks private. Operators choose which invitation or manager draft to send. Financial referral incentives apply only to eligible personal purchases and require separate configuration.
+
+## Regional search and pricing metadata
+
+Each public domain serves its own homepage, robots file and sitemap. [Public document resolution](../../server/publicDocumentHost.ts) uses a recognized raw host first. When the managed proxy replaces it with an internal address, the proxy must supply one allowlisted public host in X-Forwarded-Host. Keep that fallback separate from authentication and payment authorization. Canadian and US versions of shared WPI course pages link to one another with hreflang and use their own currency. Each rendered course has one offer.
+
+After deployment, run `pnpm exec tsx scripts/verifyRegionalSeo.ts` from the released checkout. It reads public pages on both domains and checks homepage canonicals, robots, sitemap membership for every state and course, and shared course prices. If the US homepage or sitemap points to Canada, check that the proxy preserves the original host or overwrites X-Forwarded-Host with one public authority. Check that the CDN keeps the two domains separate. In Search Console, review each domain’s sitemap and inspect the homepage, a state page and a shared course. Only Google can report its chosen canonical and indexing status.

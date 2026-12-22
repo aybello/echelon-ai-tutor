@@ -1,8 +1,13 @@
+import { preferUSCourseView } from "../shared/usStudyContext";
+import { getCourseSeoContent } from "../shared/courseSeoContent";
+import { courseDiscovery } from "../shared/courseDiscovery";
+import { buildPricingHref } from "../shared/funnelNavigation";
+import { publicDocumentHost } from "./publicDocumentHost";
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { inventoryDate, operatorCountAnswer, operatorInventory } from "../shared/operatorInventory";
 import { formatProductPrice, getActiveIndividualProductByKey, productUnitAmountCents, PRODUCT_STUDY_PATHS, usPricedProduct, type EchelonProduct } from "../shared/products";
-import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, homeAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS, US_TEAM_ALIASES } from "../shared/sitePolicy";
+import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, regionalAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS, US_TEAM_ALIASES } from "../shared/sitePolicy";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
  * Server-Side Rendering for Static Public Pages
@@ -31,6 +36,7 @@ import { replaceAppRoot } from "./replaceAppRoot";
 import type { Express, Request, Response } from "express";
 import { WPI_PAGE_COPY, WPI_OFFICIAL_SOURCES } from "../shared/wpiContent";
 import { US_STATE_NAMES } from "../shared/usStateNames";
+import { US_COURSES_META, US_STATE_DIRECTORY_META, usCourseDetailHref, usStateSeo } from "../shared/usStateSeo";
 import { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usLocalExamLabel, independentUSPracticeCourses, resolveUSProgram, usCourseHref, usProgramLabel, type USStateConfig } from "../shared/usExamRouting";
 import { brandedShell } from "./staticHead";
 import { boundedPublicBlogLinks, renderPublicBlogLinks, type PublicBlogLink } from "./publicBlogIndex";
@@ -296,6 +302,9 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Courses Available</h2>
       <p>Echelon covers Ontario OIT and Class 1–4 Water Treatment, Water Distribution and Supply, Wastewater Treatment, and Wastewater Collection. WPI-aligned Class I–IV preparation is also available for Western Canadian candidates and supported US jurisdictions. Ontario <a href="${SITE_URL}/electrician-309a">309A Construction Electrician preparation</a> is also available. Certifying authorities control eligibility, exam content, and certification requirements.</p>
 
+      <ul>${REGION_SEO_PAGES.map(region => `<li><a href="${region.path}">${escapeHtml(region.name)} operator exam prep</a></li>`).join("")}
+        ${isQuebecLandingActive() ? '<li><a href="/quebec" lang="fr-CA">Québec – préparation aux examens OPA et ORD</a></li>' : ""}
+      </ul>
       <h2>Free to Start</h2>
       <p>Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT learners can also try 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass for 12 months from successful payment or an assigned team licence. Ontario 309A practice and mock exams are free.</p>
 
@@ -736,25 +745,9 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
   // ── US Expansion Pages ────────────────────────────────────────────────────
   {
     path: "/us",
-    title:
-      "US Water Operator Exam Prep | Echelon Institute",
-    description:
-      "Dedicated US Class I water treatment and water distribution courses in US customary units, plus shared WPI preparation across four streams at Class I to IV.",
-    h1: "US Water Operator Exam Prep: Start With Your State",
-    jsonLd: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "US Water Operator Exam Prep | Echelon Institute",
-      description:
-        "Dedicated US Class I courses and shared WPI preparation for US water and wastewater operators.",
-      url: `${SITE_URL}/us`,
-      inLanguage: "en-US",
-      isPartOf: {
-        "@type": "WebSite",
-        name: "Echelon Institute",
-        url: SITE_URL,
-      },
-    }),
+    ...US_DOCUMENTS.home,
+    h1: "Prepare for your operator exam.",
+    jsonLd: buildWebPageJsonLd({ path: "/us", ...US_DOCUMENTS.home, h1: "Prepare for your operator exam." }),
     bodyHtml: `
       <h2>Start With Your State's Requirements</h2>
       <p><a href="${SITE_URL}/us/states">Find your state</a> before choosing preparation. Exam providers, classifications, and requirements can differ by stream and level. Your certifying authority controls eligibility, exam content, permitted references, and certification.</p>
@@ -776,18 +769,8 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     `,
   },
   {
-    path: "/us/courses",
-    title:
-      "US Operator Exam Courses | Echelon Institute",
-    description:
-      "Dedicated US Class I water treatment and water distribution courses, plus shared WPI preparation for four streams at Class I to IV. Confirm your state and exam before choosing.",
-    h1: "Exam Preparation Courses for US Operators",
-    jsonLd: buildWebPageJsonLd({
-      path: "/us/courses",
-      title: "US Operator Exam Courses | Echelon Institute",
-      description: "Dedicated US Class I courses plus shared WPI preparation at Class I to IV. Check your state's exam and course scope before purchasing.",
-      h1: "Exam Preparation Courses for US Operators",
-    }),
+    ...US_COURSES_META,
+    jsonLd: buildWebPageJsonLd(US_COURSES_META),
     bodyHtml: `
       <h2>Check Your State and Exam First</h2>
       <p><a href="${SITE_URL}/us/states">Find your state</a> and confirm your certification stream, class, exam provider, and exam version with the certifying authority. Every course below teaches standardized exam content. No course replaces state-specific regulations or authority study material.</p>
@@ -796,14 +779,14 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Dedicated US Class I Courses</h2>
       <p>Our US Class I Water Treatment and US Class I Water Distribution courses are written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps.</p>
-      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
+      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment. <a href="${SITE_ORIGINS.US}${course.path}">View ${escapeHtml(course.displayName)} details</a></li>`).join("")}</ul>
 
       <h2>Texas Class D Water</h2>
-      <p>For Texas learners, our Texas Class D Water course covers water treatment and water distribution in one combined state-specific course. <a href="${SITE_URL}/us-texas-class-d-water">Review Texas Class D Water preparation</a> before purchasing.</p>
+      <p>For Texas learners, our Texas Class D Water course covers water treatment and water distribution in one combined state-specific course. <a href="${SITE_URL}/us-texas-class-d-water">Review Texas Class D Water preparation</a> or read the <a href="${SITE_ORIGINS.US}/courses/us-texas-class-d-water">Class D course overview</a> before purchasing.</p>
 
       <h2>Four Streams at Class I to IV</h2>
       <p>Our shared WPI catalogue covers Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection. Course names describe the WPI study level, not an automatic match to a state's classification.</p>
-      <ul>${sharedUSOffers.map(({ course, product }) => `<li><a href="${SITE_URL}${course.quizPath}?country=US">${escapeHtml(course.displayName)}</a>: ${formatProductPrice(product)} for one selected course with 12 months of access from successful payment.</li>`).join("")}</ul>
+      <ul>${sharedUSOffers.map(({ course, product }) => `<li><a href="${SITE_URL}${course.quizPath}?country=US">${escapeHtml(course.displayName)}</a>: ${formatProductPrice(product)} for one selected course with 12 months of access from successful payment. <a href="${SITE_ORIGINS.US}${course.path}">View ${escapeHtml(course.displayName)} details</a></li>`).join("")}</ul>
 
       <h2>Review the Course Before Purchasing</h2>
       <p>Open the selected course to review its free preview and access details. Course study tools include practice and explanations, flashcards, formula references, timed mock exams, progress tracking, and AI Tutor support, with a free preview on every course and full access for course-pass holders. Mock exams are practice tools, not an exact reproduction of an authority's exam.</p>
@@ -820,18 +803,8 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
   },
   {
     path: "/us/states",
-    title:
-      "US Water Operator Certification by State | Echelon Institute",
-    description:
-      "Choose your state to review operator certification requirements and course scope. Echelon courses teach standardized exam content, not any one state's own rules.",
-    h1: "US Water Operator Certification by State",
-    jsonLd: buildWebPageJsonLd({
-      path: "/us/states",
-      title: "US Water Operator Certification by State | Echelon Institute",
-      description:
-        "State directory for operator certification requirements and Echelon course scope, without blanket exam coverage claims.",
-      h1: "US Water Operator Certification by State",
-    }),
+    ...US_STATE_DIRECTORY_META,
+    jsonLd: buildWebPageJsonLd({ path: "/us/states", ...US_STATE_DIRECTORY_META }),
     bodyHtml: `
       <h2>Choose Your State</h2>
       <p>This directory includes all 50 states so you can start with your jurisdiction. A listing does not mean every stream or level uses WPI exams or has a dedicated Echelon course. Check the state page's course scope and the authority's current requirements before purchasing.</p>
@@ -904,9 +877,12 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
   const cents = usOffer ? productUnitAmountCents(usOffer) : course.priceCAD;
   const currency = usOffer ? "USD" : courseCurrencyCode(course);
   const label = usOffer ? formatProductPrice(usOffer) : formatCoursePrice(course);
-  const pricingLink = currency === "USD"
-    ? `${SITE_ORIGINS.US}/pricing?product=${course.courseKey}&country=US`
-    : `${SITE_URL}/pricing`;
+  const us = currency === "USD";
+  const { title, description, guidance } = courseDiscovery(course, us);
+  const example = getCourseSeoContent(course.courseKey);
+  const pricingLink = (us ? SITE_ORIGINS.US : SITE_URL) + buildPricingHref(
+    course.courseKey, course.regionPath === "/canada/ontario" ? "ON" : null, us ? "country=US" : ""
+  );
   const count = inventory.countFor(course.courseKey);
   const fullBank = count
     ? `As of ${inventoryDate("en")}, the full bank included ${count.toLocaleString("en-CA")} practice questions. `
@@ -914,8 +890,8 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
   return {
     path: course.path,
     usOnly: currency === "USD",
-    title: `${course.title} | Echelon Institute`,
-    description: course.description,
+    title: `${title} | Echelon Institute`,
+    description,
     h1: course.heading,
     changefreq: "monthly",
     priority: "0.8",
@@ -923,7 +899,7 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
       "@context": "https://schema.org",
       "@type": "Course",
       name: course.displayName,
-      description: course.description,
+      description,
       url: `${currency === "USD" ? SITE_ORIGINS.US : SITE_URL}${course.path}`,
       inLanguage: currency === "USD" ? "en-US" : "en-CA",
       educationalLevel: course.levelLabel,
@@ -941,20 +917,33 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
       },
     }),
     bodyHtml: `
-      <p>${escapeHtml(course.description)}</p>
+      <p>${escapeHtml(description)}</p>
+      ${example ? `<h2>What to study</h2>
+      <p>${escapeHtml(example.focus)}</p>
+      <h2>Worked example</h2>
+      <p><strong>${escapeHtml(example.question)}</strong></p>
+      <p>${escapeHtml(example.explanation)}</p>
+      <h2>${escapeHtml(example.faqQuestion)}</h2>
+      <p>${escapeHtml(example.faqAnswer)}</p>` : ""}
       <h2>What Is Included</h2>
       <p>Start with a free 15-question preview. ${fullBank}Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
       <p>${label} ${currency} for one course with 12 months of access from successful payment through a one-time payment. <a href="${escapeHtml(pricingLink)}">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
-      <p><a href="${SITE_URL}${course.quizPath}">Try the first 15 questions</a> with no account or credit card required.</p>
+      <p><a href="${course.quizPath}${us ? "?country=US" : ""}">Try the first 15 questions</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>
-      <p>Echelon is an independent preparation provider. It does not issue certificates or guarantee an exam result. Confirm eligibility, exam content, permitted references, and current rules with the applicable certifying authority.</p>
+      <p>${escapeHtml(guidance.text)} <a href="${escapeHtml(guidance.href)}">${escapeHtml(guidance.label)}</a>.</p>
+      <p>Echelon provides independent preparation. Only your certifying authority can issue a certificate.</p>
     `,
   };
 }
 
 function buildUSStatePageMeta(state: USStateConfig): PageMeta {
+  const { focus, ...meta } = usStateSeo(state);
+  const detailsLink = (courseKey: string, displayName: string) => {
+    const href = usCourseDetailHref(courseKey, state);
+    return href ? `<a href="${escapeHtml(href)}" aria-label="Course details for ${escapeHtml(displayName)}">Course details</a> | ` : "";
+  };
   const body = US_STREAMS.map(stream => {
     const program = resolveUSProgram(state.programs.find(item => item.stream === stream.key)!);
     const coverage = getUSProgramCoverage(program);
@@ -963,7 +952,7 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
       .filter(course => !courses.some(match => match.courseKey === course.courseKey));
     const choices = courses.map(course => {
       const grade = usLocalExamLabel(state, course);
-      return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: <a href="${escapeHtml(usCourseHref(course, "practice", state.code)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
+      return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: ${detailsLink(course.courseKey, course.displayName)}<a href="${escapeHtml(usCourseHref(course, "practice", state.code)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
     });
     const practice = independent.map(course => {
       const query = new URLSearchParams({ state: state.code, stream: stream.key, usProduct: course.courseKey });
@@ -981,16 +970,14 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
       ${program.sources.length ? `<h3>Sources and exam scope</h3><ul>${program.sources.map(source => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a><p>${escapeHtml(source.evidence)}</p></li>`).join("")}</ul>` : ""}</section>`;
   }).join("");
   const texasClassD = state.code === "TX"
-    ? `<section><h2>Texas Class D Water</h2><p>Covers Texas water treatment and water distribution in one combined state-specific course.</p><p><a href="${SITE_URL}/us-texas-class-d-water?country=US&amp;state=TX">Practice</a> | <a href="${SITE_URL}/us-texas-class-d-water-mock?country=US&amp;state=TX">Mock exam</a> | <a href="${SITE_URL}/us-texas-class-d-water-flashcards?country=US&amp;state=TX">Flashcards</a></p></section>`
+    ? `<section><h2>Texas Class D Water</h2><p>Covers Texas water treatment and water distribution in one combined state-specific course.</p><p>${detailsLink("us-texas-class-d-water", "Texas Class D Water")}<a href="${SITE_URL}/us-texas-class-d-water?country=US&amp;state=TX">Practice</a> | <a href="${SITE_URL}/us-texas-class-d-water-mock?country=US&amp;state=TX">Mock exam</a> | <a href="${SITE_URL}/us-texas-class-d-water-flashcards?country=US&amp;state=TX">Flashcards</a></p></section>`
     : "";
   const dedicatedCourseNeeds = state.code === "TX"
     ? state.dedicatedCourseNeeds.filter(note => !note.includes("Texas Class D Water"))
     : state.dedicatedCourseNeeds;
   return {
-    path: `/us/states/${state.slug}`, title: `${state.name} Operator Exam Routes | Echelon Institute`,
-    description: `Check ${state.name} water and wastewater exam programs, official sources and confirmed shared WPI course matches. State-specific courses are listed separately.`,
-    h1: `${state.name} operator exam preparation`, changefreq: "monthly", priority: "0.6",
-    bodyHtml: `<p>Source check: ${US_RESEARCH_CHECKED_DATE}. Independent practice is listed separately from confirmed exam matches. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
+    path: `/us/states/${state.slug}`, ...meta, changefreq: "monthly", priority: "0.6",
+    bodyHtml: `<p>${escapeHtml(focus)}</p><p>Source check: ${US_RESEARCH_CHECKED_DATE}. Independent practice is listed separately from confirmed exam matches. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
       ${dedicatedCourseNeeds.length ? `<h2>State-specific exam research</h2><p>Check which local requirements still need separate preparation.</p><ul>${dedicatedCourseNeeds.map(note => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
       ${state.limits.length ? `<h2>What still needs confirmation</h2><ul>${state.limits.map(note => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
       <p><a href="/us/courses?state=${state.code}">View courses and practice</a> or <a href="/us/states">view all states</a>.</p>`,
@@ -1151,19 +1138,22 @@ STATIC_PAGE_META.push(
   { path: "/us/teams", ...US_DOCUMENTS.teams, h1: "Training built around your team.", bodyHtml: `<h2>Discuss your training needs</h2><p>Share your states, certification streams, local grades and operator count. We will confirm course fit and delivery options before proposing a plan.</p><p><a href="mailto:abello@echeloninstitute.ca?subject=US%20team%20training%20enquiry">Discuss US team training</a></p><h2>Process walkthroughs</h2><p>Ask about equipment explanations and narrated process training. US team training is arranged by enquiry; online US team checkout is not available.</p><p><a href="/team/login">Existing manager sign-in</a></p>` },
 );
 
-export function regionalPageMeta(meta: PageMeta, hostname?: string): PageMeta {
+export function regionalPageMeta(meta: PageMeta, hostname?: string, search = ""): PageMeta {
   const usHost = siteForHostname(hostname)?.region === "US";
-  if (usHost && (meta.path === "/pricing" || meta.path === "/wpi" || meta.path.startsWith("/courses/wpi-"))) {
-    const offer = sharedUSOffers.find(({ course }) => course.path === meta.path);
+  const offer = sharedUSOffers.find(({ course }) => course.path === meta.path);
+  if (offer && preferUSCourseView(search, usHost)) {
+    meta = buildCoursePageMeta(offer.course, offer.product);
+  } else if (usHost && !offer && (meta.path === "/pricing" || meta.path === "/wpi" || meta.path.startsWith("/courses/wpi-"))) {
     // US pricing, WPI discovery and Canadian-only WPI links open the US catalogue.
-    meta = offer ? buildCoursePageMeta(offer.course, offer.product) : META_MAP.get("/us/courses")!;
+    meta = META_MAP.get("/us/courses")!;
   }
   const selected = usHost && meta.path === "/" ? STATIC_PAGE_META.find(item => item.path === "/us")!
     : usHost && US_TEAM_ALIASES.includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
   const copy = { ...selected, path: meta.path, hostname };
-  if ((usHost && meta.path === "/") || meta.path === "/us") Object.assign(copy, US_DOCUMENTS.home, { h1: "Prepare for your operator exam." });
-  // Public navigation is relative so the visitor remains on the chosen host.
-  copy.bodyHtml = copy.bodyHtml?.replace(/href="https:\/\/echeloninstitute\.ca(\/[^" ]*)"/g, 'href="$1"');
+  // Keep Canadian pricing links absolute when a legacy .com link selects a province.
+  if (!offer || !usHost || copy.usOnly) {
+    copy.bodyHtml = copy.bodyHtml?.replace(/href="https:\/\/echeloninstitute\.ca(\/[^" ]*)"/g, 'href="$1"');
+  }
   return copy;
 }
 
@@ -1203,7 +1193,7 @@ function escapeHtml(str: string): string {
  * the language-neutral fallback (we use `/` since the site is English-first).
  */
 function buildHreflangTags(path: string): string {
-  return homeAlternates(path).map(item => `<link rel="alternate" hreflang="${item.language}" href="${item.href}" />`).join("\n");
+  return regionalAlternates(path).map(item => `<link rel="alternate" hreflang="${item.language}" href="${item.href}" />`).join("\n");
 }
 
 function buildSeoHead(meta: PageMeta): string {
@@ -1223,13 +1213,13 @@ function buildSeoHead(meta: PageMeta): string {
     }
     if (typeof value === "string" && value.startsWith(SITE_URL + "/")) {
       const url = new URL(value);
+      if (url.pathname === meta.path) return canonical.href + url.search + url.hash;
       return canonicalPage(meta.hostname, { indexable: true, path: url.pathname })!.href + url.search + url.hash;
     }
     return value;
   };
   const jsonLd = JSON.stringify(rewrite(JSON.parse(rawJsonLd)));
   const hreflangTags = buildHreflangTags(meta.path);
-  const isUsPage = meta.path === "/us" || meta.path.startsWith("/us/");
   const ogLocale = canonical.locale;
 
   return `
@@ -1247,7 +1237,7 @@ function buildSeoHead(meta: PageMeta): string {
     <meta name="twitter:title" content="${titleEsc}" />
     <meta name="twitter:description" content="${descEsc}" />
     <meta name="twitter:image" content="${DEFAULT_OG_IMAGE}" />
-    <script type="application/ld+json">${jsonLd.replace(/</g, "\\u003c")}</script>`;
+    <script type="application/ld+json" data-ssr-schema>${jsonLd.replace(/</g, "\\u003c")}</script>`;
 }
 
 /** Rich crawlable HTML body shell with H1, H2s, body copy, and internal links */
@@ -1400,7 +1390,7 @@ export function registerPageSsrRoutes(
 ): void {
   app.get("/quebec", async (req: Request, res: Response) => {
     try {
-      const hostname = hostnameFromAuthority(req.headers.host);
+      const hostname = publicDocumentHost(req);
       const seoHtml = injectQuebecPreparationIntoTemplate(getIndexHtml(isDev), hostname);
       const html = isDev && vite ? await vite.transformIndexHtml(req.originalUrl, seoHtml) : seoHtml;
       res.status(200).set({
@@ -1449,7 +1439,8 @@ export function registerPageSsrRoutes(
 
         try {
           const template = getIndexHtml(isDev);
-          let renderMeta = { ...regionalPageMeta(meta, hostnameFromAuthority(req.headers.host)), requestPath: req.originalUrl };
+          res.vary("X-Forwarded-Host");
+          let renderMeta = { ...regionalPageMeta(meta, publicDocumentHost(req), req.originalUrl.split("?")[1]), requestPath: req.originalUrl };
           let blogUnavailable = false;
           if (pagePath === "/blog") {
             try {
@@ -1472,7 +1463,7 @@ export function registerPageSsrRoutes(
             .status(200)
             .set({
               "Content-Type": "text/html; charset=utf-8",
-              "Cache-Control": isDev || blogUnavailable ? "no-store" : PUBLIC_SSR_CACHE_CONTROL,
+              "Cache-Control": isDev || blogUnavailable || !hostnameFromAuthority(req.headers.host) ? "no-store" : PUBLIC_SSR_CACHE_CONTROL,
             })
             .end(html);
         } catch (err) {

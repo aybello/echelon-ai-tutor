@@ -1,7 +1,7 @@
 import { buildPricingHref } from "@shared/funnelNavigation";
 import { ALL_PRODUCTS, usPricedProduct } from "@shared/products";
 import { hostnameFromAuthority, siteForHostname, SITE_ORIGINS } from "@shared/sitePolicy";
-import { readUSStudyContext } from "@shared/usStudyContext";
+import { preferUSCourseView } from "@shared/usStudyContext";
 
 /**
  * A course can be shared across catalogues. Display the intended catalogue
@@ -14,7 +14,7 @@ export function checkoutMarket(productKey: string | undefined, search: string, u
   const query = new URLSearchParams(search);
   const product = ALL_PRODUCTS.find(item => item.key === productKey);
   const us = usCatalogue ?? (product?.currency === "usd" || (Boolean(usPricedProduct(product)) &&
-    (readUSStudyContext(search).isUS || (site === "US" && !query.has("province") && !query.has("country")))));
+    preferUSCourseView(search, site === "US")));
   const market = us ? "US" : "CA";
   const otherSite = site && site !== market && product
     ? SITE_ORIGINS[market] + buildPricingHref(product.key, query.get("province"), us ? search : "")

@@ -1,12 +1,15 @@
 import { Link, useParams } from "wouter";
 import { trpc } from "@/lib/trpc";
 import SiteNav from "@/components/SiteNav";
+import { blogPosting } from "@shared/blogPosting";
+import { useStructuredData } from "@/hooks/useStructuredData";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { useMemo } from "react";
 import { BlogFooter, BlogNextStep, useBlogNavigation } from "@/components/BlogLinks";
 import { currentSiteLanguage, useT } from "@/lib/siteLanguage";
+import { articleBody, articleResources } from "@shared/articleResources";
 import { articleTags } from "@/lib/blogNavigation";
 import "./Blog.css";
 
@@ -68,7 +71,8 @@ export default function BlogPost() {
 
   const t = useT();
   const nav = useBlogNavigation(post?.tags);
-  const content = useMemo(() => post ? renderContent(post.content, nav.courses, nav.teams, nav.us) : "",
+  const resources = articleResources(slug, nav.usSite, nav.context);
+  const content = useMemo(() => post ? renderContent(articleBody(post.content, post.title), nav.courses, nav.teams, nav.us) : "",
     [post, nav.courses, nav.teams, nav.us]);
 
   usePageMeta({
@@ -83,6 +87,8 @@ export default function BlogPost() {
       post?.tags ??
       "water operator exam, certification, wastewater operator",
   });
+
+  useStructuredData(post ? [blogPosting(post)] : []);
 
   if (!post && fetchStatus === "paused") {
     return <div className="public-redesign public-redesign-blog-post min-h-screen bg-slate-50"><SiteNav currentPath={`/blog/${slug}`} /><div role="status" className="max-w-3xl mx-auto px-4 py-20">{t("You are offline. Reconnect to load this article.", "Vous êtes hors ligne. Reconnectez-vous pour charger cet article.")}</div></div>;
@@ -202,7 +208,17 @@ export default function BlogPost() {
             dangerouslySetInnerHTML={{ __html: content }}
           />
 
-          <BlogNextStep nav={nav} />
+          {resources && (
+            <section lang="en" className="journal-next journal-resources">
+              <h2>{resources.heading}</h2>
+              <ul>
+                {resources.links.map(({ label, href }) => (
+                  <li key={href}><a href={href}>{label}</a></li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {(!resources || currentSiteLanguage() === "fr") && <BlogNextStep nav={nav} />}
 
           {/* Related posts */}
           {related && related.length > 0 && (
