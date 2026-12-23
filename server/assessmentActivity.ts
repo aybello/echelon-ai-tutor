@@ -297,3 +297,32 @@ export async function resumeAssessmentActivity(ctx: TrpcContext, supplied: Asses
       expiresAt: new Date(session.expiresAt).toISOString(), source: "observed", status: session.status };
   } catch { return NOT_RECORDED; }
 }
+
+/** Only for the authenticated handoff of a verified, still-running mock.
+ * Resume the original observation session if the identity and privacy choice still permit it. */
+export async function transferredMockActivity(ctx:TrpcContext, courseKey:string, sourceSessionId:string) {
+  try {
+    if (!assessmentActivityAllowed(ctx)) return NOT_RECORDED;
+    const security = createAssessmentActivitySecurity(ENV.cookieSecret);
+    const actor = security.actor(ctx);
+    if (!actor || actor.identityKind === "anonymous") return NOT_RECORDED;
+    const db = await getDb();
+    if (!db) return NOT_RECORDED;
+    const sessions = assessmentActivitySessions;
+    const [row] = await db.select().from(sessions).where(and(
+      eq(sessions.actorHash,actor.actorHash),eq(sessions.identityKind,actor.identityKind),
+      eq(sessions.courseKey,courseKey),eq(sessions.mode,"mock"),eq(sessions.status,"active"),
+      eq(sessions.sourceSessionId,sourceSessionId),
+    )).limit(1);
+    if (!row || row.expiresAt <= Date.now()) return NOT_RECORDED;
+    const current = await revalidateObservationAttribution(ctx,courseKey,{
+      orgId:row.orgId,organizationMemberId:row.organizationMemberId,flexLicenceId:row.flexLicenceId
+    });
+    if(current.orgId !== row.orgId || current.organizationMemberId !== row.organizationMemberId
+      || current.flexLicenceId !== row.flexLicenceId) return NOT_RECORDED;
+    return await resumeAssessmentActivity(ctx,{capability:security.sign({
+      version:1,sessionId:row.sessionId,actorHash:actor.actorHash,identityKind:actor.identityKind,
+      courseKey,mode:"mock",manifestHash:row.manifestHash,expires:row.expiresAt,
+    })});
+  } catch { return NOT_RECORDED; }
+}

@@ -29,6 +29,9 @@ const manifestSchema = z.object({
   scoring: z.string().optional(),
   issuedSnapshot: z.string().min(1).max(50_000).optional(),
   attribution: z.object({ orgId: z.number().int().positive().nullable(), organizationMemberId: z.number().int().positive().nullable(), flexLicenceId: z.number().int().positive().nullable() }).optional(),
+  generalPractice: z.literal(true).optional(),
+  uses2025Blueprint: z.literal(true).optional(),
+  transferForm: z.string().max(180).optional(),
   preview: z.boolean(), startedAt: z.number(), deadline: z.number(),
 });
 export type MockManifest = z.infer<typeof manifestSchema>;
@@ -43,6 +46,8 @@ const issuedMockQuestionSchema = z.object({
   explanation: z.string().max(30_000).nullable(),
   steps: z.array(z.object({ l: z.string().max(1_000), c: z.string().max(20_000) })).max(50).nullable(),
   tip: z.string().max(10_000).nullable(),
+  diagramId: z.string().max(256).optional(),
+  diagramAlt: z.string().max(2000).optional(),
   isCalc: z.boolean(),
 });
 export type IssuedMockQuestion = z.infer<typeof issuedMockQuestionSchema>;

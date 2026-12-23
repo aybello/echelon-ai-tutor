@@ -70,6 +70,7 @@ describe("admin Data Explorer catalog", () => {
     "referral_links", "referral_claims", "referral_verifications",
     "acquisition_spend", "exam_outcome_reviews",
     "recruitment_invitation_delivery",
+    "mock_handoffs",
   ])("keeps private %s explicitly excluded from generic admin browsing", async tableName => {
     expect(DATA_EXPLORER_EXCLUDED_TABLES).toContain(tableName);
     expect(DATA_EXPLORER_DATASETS.some(dataset => dataset.tableName === tableName)).toBe(false);

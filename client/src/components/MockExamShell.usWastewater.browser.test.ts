@@ -22,7 +22,7 @@ const modules: Record<string, string> = {
   "@/lib/trpc": `
     const reset=()=>{};
     export const trpc={
-      useUtils:()=>({client:{exam:{recoverMock:{query:input=>window.recover(input)}},stripe:{checkAccess:{query:async()=>({hasAccess:true,recoveryOwner:'a'.repeat(64)})}},pennsylvaniaSession:{available:{mutate:async()=>({owner:'a'.repeat(64),tests:['water','filtration']})}}}}),
+      useUtils:()=>({client:{exam:{transferMock:{mutate:input=>window.transfer(input)},recoverMock:{query:input=>window.recover(input)}},stripe:{checkAccess:{query:async()=>({hasAccess:true,recoveryOwner:'a'.repeat(64)})}},pennsylvaniaSession:{available:{mutate:async()=>({owner:'a'.repeat(64),tests:['water','filtration']})}}}}),
       stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
       exam:{
         startMock:{useMutation:()=>({reset,mutateAsync:input=>window.start(input,Date.now())})},
@@ -101,6 +101,8 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
   const errors: string[] = [], starts: Start[] = [], submits: Submit[] = [];
   const sessions = new Map<string, Format>();
   const receipts = new Map<string, RecoveryReceipt>();
+  let saved: {selected:(number|null)[]; flagged:number[]; currentIdx:number} | undefined;
+  let transferable: unknown;
   page.setDefaultTimeout(4000);
   page.on("pageerror", e => errors.push(e.message));
   page.on("dialog", dialog => dialog.accept());
@@ -116,6 +118,11 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
       return { ...receipt, mode: receipt.owner ? "owned" : "anonymous", extended: receipt.extended === true,
         preview: receipt.preview === true, questions: receipt.questions ?? null };
     });
+    await page.exposeFunction("transfer",(input:{action:string; progress:typeof saved; device?:string})=>{
+      if(input.action==="save") {saved=input.progress; return {action:"saved"};}
+      if(!input.device || !saved || !transferable) throw new Error("Missing transfer");
+      return {...transferable as object,action:"resumed",progress:saved};
+    });
     await page.exposeFunction("start", async (input: Start, now: number) => {
       const id = starts.push(input);
       const spec = settings(input);
@@ -126,7 +133,7 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
         sessionId: "mock-" + id, examType: input.courseKey, courseKey: input.courseKey, municipalGrade: input.municipalGrade,
         region: input.studyState, extended: input.extendedPractice, deadline: now + duration * 1000,
         questionNums: Array.from({ length: spec.count }, (_, i) => 7001 + i) });
-      return { sessionId: "mock-" + id, token, examType: input.courseKey, preview: false, uses2025Blueprint: spec.uses2025Blueprint,
+      return transferable = { transferable:true, sessionId: "mock-" + id, token, examType: input.courseKey, preview: false, uses2025Blueprint: spec.uses2025Blueprint,
         municipalGrade: input.municipalGrade,
         duration, deadline: now + duration * 1000,
         questions: Array.from({ length: spec.count }, (_, i) => ({
@@ -942,3 +949,32 @@ it.each([
     });
   }
 }, 45000);
+
+it("transfers question position, marks and remaining time to an empty browser session without starting twice", async () => {
+  await fixture(()=>format(100),async(page,starts,submits)=>{
+    const location=url(wpi(2,"water"));
+    const startTime=Date.UTC(2027,0,5,12);
+    await page.clock.setFixedTime(new Date(startTime));
+    await page.goto(location);
+    await start(page,format(100));
+    await page.getByRole("button",{name:/Bravo/}).click();
+    await page.getByRole("button",{name:"Next →"}).click();
+    await page.getByRole("button",{name:/Flag/i}).first().click();
+    await page.getByRole("button",{name:"Save and switch device"}).click();
+    await page.getByText(/Saved. Open this same exam/).waitFor();
+    await page.evaluate(()=>sessionStorage.clear());
+    await page.clock.setFixedTime(new Date(startTime+60000));
+    await page.goto(location);
+    await page.getByRole("button",{name:"Resume a transferred exam"}).click();
+    await page.getByText("Practice item 2",{exact:true}).waitFor();
+    expect(await page.locator(".mes-active-header-right").innerText()).toContain("2:59:00");
+    expect(await page.locator(".mes-navigator > div > button").nth(1).getAttribute("aria-label")).toMatch(/flagged/i);
+    await page.reload();
+    await page.getByText("Practice item 2",{exact:true}).waitFor();
+    await page.locator(".mes-active-header-right button").last().click();
+    await expect.poll(()=>submits.length).toBe(1);
+    expect(starts).toHaveLength(1);
+    expect(submits[0]).toMatchObject({transferDevice:expect.any(String),sessionToken:"ticket-1"});
+    expect(submits[0].answers[0].selectedIndex).toBe(1);
+  });
+},20000);
