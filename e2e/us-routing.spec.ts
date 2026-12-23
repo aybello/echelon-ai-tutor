@@ -140,3 +140,45 @@ test("US landing stays in bounds on phones and opens US pricing context", async 
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
   await page.screenshot({path:testInfo.outputPath("us-landing-mobile.png"),fullPage:false});
 });
+
+// Use bytes instead of timing the shared CI runner. Test the built app, never an
+// external page. Deliberately avoid collecting URLs with query strings.
+for (const path of ["/oit", "/pricing", "/teams", "/us", "/us/courses", "/us/states/new-york"]) {
+  test(`mobile release checks for ${path}`, async ({ page, context, baseURL }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await context.route("**/*", route => {
+      const url = new URL(route.request().url());
+      // Managed storage requires the deployed media proxy, absent on the CI host.
+      return url.origin === new URL(baseURL!).origin && !url.pathname.startsWith("/manus-storage/")
+        ? route.continue() : route.abort();
+    });
+    await mockServices(page);
+    const failed: string[] = [];
+    page.on("response", response => {
+      if (response.status() >= 400 && ["document","stylesheet","image","script","font"].includes(response.request().resourceType()))
+        failed.push(new URL(response.url()).pathname);
+    });
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const metrics = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      imageAlt: [...document.querySelectorAll("img:not([alt])")].filter(x => x.getClientRects().length).length,
+      scriptBytes: performance.getEntriesByType("resource")
+        .map(entry => entry as PerformanceResourceTiming)
+        .filter(entry => new URL(entry.name).pathname.endsWith(".js"))
+        .reduce((sum, entry) => sum + entry.decodedBodySize, 0),
+    }));
+    console.log(path, metrics);
+    expect(metrics.overflow).toBeLessThanOrEqual(1);
+    expect(metrics.imageAlt).toBe(0);
+    expect(metrics.scriptBytes).toBeGreaterThan(0);
+    expect(metrics.scriptBytes).toBeLessThan(4 * 1024 * 1024);
+    expect(failed).toEqual([]);
+    const menu = page.getByRole("button", { name: "Open navigation menu", exact: true });
+    await expect(menu).toBeVisible();
+    await menu.press("Enter");
+    await expect(page.locator(".echelon-mobile-menu").getByRole("link").first()).toBeVisible();
+  });
+}

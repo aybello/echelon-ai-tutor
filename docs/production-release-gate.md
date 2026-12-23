@@ -10,6 +10,16 @@ Merged, deployed, and production-proven are different states. A release is not c
 - Required production secrets are present: `JWT_SECRET`, `DATABASE_URL`, `CRON_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS`.
 - No unsupported testimonials, unqualified coverage claims, or conflicting prices are introduced.
 
+## Continuous release checks
+
+The existing [quality workflow](../.github/workflows/quality.yml) runs these checks with the safety preload. Use [the isolated test setup](test-safety.md) for local runs.
+
+- [Question packages](../server/questionPackageIntegrity.test.ts) checks normalized duplicates within each bank, conflicting keys across banks in the same edition, choice and explanation structure, and supporting references. It covers US v1 and v2, Ontario Limited Surface Water, Québec, OIT, expansion and gap packages. Repeated questions across editions are expected. It checks the 50-state routing evidence and signals a review after 180 days using the last full research date. Confirm current regulations and answer correctness with a qualified reviewer. Source presence alone cannot verify either.
+- [Regional HTML](../server/siteRegion.test.ts) checks currency, amounts, quiz and pricing links, course structured data and regional discovery on both storefronts. Existing database-backed Stripe lifecycle, webhook and entitlement suites exercise payment and access using disposable fixtures. Use the private release procedures for actual fulfilment reconciliation.
+- [Mobile browser checks](../e2e/us-routing.spec.ts) cover the OIT, pricing, Teams, US, US catalogue and New York pages at 360 px. They check a visible heading, keyboard navigation, horizontal overflow, missing image labels, local asset errors and a 4 MiB decoded initial JavaScript budget. This measures bundle growth on CI, not field load time. Managed storage requires a separate deployed check.
+
+After an approved deployment run `pnpm exec tsx scripts/verifyRegionalSeo.ts` against the public storefronts. For film-enabled releases also run `pnpm exec tsx scripts/verifyPlantFilmDelivery.ts` with the same film base as the build. The read-only probe checks byte ranges and MP4 headers for both editions of each tour. Use [the film release procedure](plant-tours.md) to verify actual playback and caption timing. Never use a test result as evidence that production data or the deployment changed.
+
 ## Audit remediation migration-first gate
 
 The question-governance application code must not be released before migration
