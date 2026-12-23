@@ -27,6 +27,12 @@ export function useStructuredData(schemas: Record<string, unknown>[]) {
     });
     scriptRefs.current = [];
 
+    // Replace the server's snapshot when React supplies the live graph. Leave
+    // third-party scripts and schema from other hook instances alone.
+    if (schemas.length) {
+      document.head.querySelectorAll("script[data-ssr-schema]").forEach(el => el.remove());
+    }
+
     // Inject one script tag per schema (typically just one @graph block)
     for (const schema of schemas) {
       const script = document.createElement("script");

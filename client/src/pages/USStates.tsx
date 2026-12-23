@@ -4,6 +4,7 @@ import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { US_STATE_DIRECTORY_META } from "@shared/usStateSeo";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, matchedUSCourses, usCatalogueCourses } from "@shared/usExamRouting";
 
@@ -13,10 +14,10 @@ export default function USStates() {
   const stream = US_STREAMS.find(item => item.key === streamKeys[0]);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
-  usePageMeta({ title: "US Operator Exam Routes by State | Echelon Institute", description: "Find your state and certification stream. Check official sources, confirmed shared WPI preparation and state-specific course needs." });
+  usePageMeta(US_STATE_DIRECTORY_META);
   if (streamKeys.length > 1 || (streamKeys.length === 1 && !stream)) {
     return <USPageLayout>
-      <USHero title="Find your state">
+      <USHero title={US_STATE_DIRECTORY_META.h1}>
         <p role="alert">We couldn’t identify the certification stream in this link.</p>
       </USHero>
       <main className="us-main">
@@ -33,7 +34,7 @@ export default function USStates() {
     return matchesSearch && (filter === "all" || (filter === "shared" && hasShared) || (filter === "dedicated" && hasDedicated));
   });
   return <USPageLayout>
-    <USHero title="Find your state">
+    <USHero title={US_STATE_DIRECTORY_META.h1}>
       <span className="us-badge">Exam guides for all 50 states</span>
       <p>Select a state to see its exam requirements and available courses. Confirmed program matches and independent practice banks are listed separately.</p>
       <div className="us-filters">

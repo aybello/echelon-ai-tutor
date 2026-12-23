@@ -25,6 +25,13 @@ export function readUSStudyContext(search: string) {
   const isUS = query.get("country") === "US" && !hasNovaScotiaProvince(query);
   return { isUS, state: isUS ? identity : undefined };
 }
+/** Display an explicitly selected market on shared courses, defaulting to the
+ * public site. This is presentation only and cannot authorize a payment. */
+export function preferUSCourseView(search: string, usHost: boolean): boolean {
+  const query = new URLSearchParams(search);
+  return readUSStudyContext(search).isUS || (usHost && !query.has("province") && !query.has("country"));
+}
+
 /** Context affects labels and links, never purchases, banks, currency or entitlements. */
 export function withUSStudyContext(path: string, productKey: string | null | undefined, search: string): string {
   // Shared WPI courses carry US context when a US learner is studying with

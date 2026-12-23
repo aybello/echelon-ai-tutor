@@ -1,12 +1,17 @@
+import { verifyRegionalSeo } from "../scripts/verifyRegionalSeo";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import express from "express";
 import { request, type Server } from "node:http";
 import { readFileSync } from "node:fs";
 vi.mock("./db", () => ({ getDb: vi.fn(async () => null) }));
+import { registerSearchDiscovery } from "./searchDiscovery";
+import { publicDocumentHost } from "./publicDocumentHost";
+import { COURSE_SEO_PAGES } from "../shared/seoCatalog";
+import { getCourseSeoContent } from "../shared/courseSeoContent";
 import { registerPageSsrRoutes } from "./pageSsr";
 import { prepareAppFallback } from "./staticHead";
 import { buildDynamicSitemap } from "./blogSsr";
-import { hostnameFromAuthority, regionalRobots } from "../shared/sitePolicy";
+import { regionalRobots } from "../shared/sitePolicy";
 import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
 import { getStateByCode, independentUSPracticeCourses, US_STREAMS } from "../shared/usExamRouting";
 
@@ -15,12 +20,13 @@ const servers: Server[] = [];
 afterAll(async () => { for (const server of servers) await new Promise<void>(resolve => server.close(() => resolve())); });
 async function setup() {
   const app = express(); app.set("trust proxy", 1); registerPageSsrRoutes(app, true, undefined, async () => []);
-  app.use((req, res) => { const result = prepareAppFallback(template, req.originalUrl, hostnameFromAuthority(req.headers.host)); res.status(result.status).send(result.html); });
+  registerSearchDiscovery(app);
+  app.use((req, res) => { const result = prepareAppFallback(template, req.originalUrl, publicDocumentHost(req)); res.status(result.status).send(result.html); });
   const server = app.listen(0, "127.0.0.1"); servers.push(server);
   await new Promise<void>(resolve => server.once("listening", resolve));
   const port = (server.address() as { port: number }).port;
-  return (host: string, path: string, forwardedHost?: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
-    const req = request({ host: "127.0.0.1", port, path, headers: { host, ...(forwardedHost ? { "x-forwarded-host": forwardedHost } : {}) } }, res => {
+  return (host: string, path: string, forwardedHost?: string, originalHost?: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
+    const req = request({ host: "127.0.0.1", port, path, headers: { host, ...(forwardedHost ? { "x-forwarded-host": forwardedHost } : {}), ...(originalHost !== undefined ? { "x-original-host": originalHost } : {}) } }, res => {
       let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html }));
     }); req.on("error", reject); req.end();
   });
@@ -37,7 +43,7 @@ describe("regional initial HTML", () => {
       expect(html.match(/rel="canonical"/g)).toHaveLength(1);
       expect(html.match(/<title>/g)).toHaveLength(1);
       if (us) {
-        const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+        const schemas = [...html.matchAll(/<script type="application\/ld\+json" data-ssr-schema>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
         expect(schemas[0]).toMatchObject({ inLanguage: "en-US", url: "https://echelonpass.com/", isPartOf: { url: "https://echelonpass.com/" } });
         expect(html).toContain("Prepare for your operator exam."); expect(html).toContain('href="/us/states"'); expect(html).not.toContain("Prices are in Canadian dollars"); }
     }
@@ -52,6 +58,83 @@ describe("regional initial HTML", () => {
     expect(employerMissing.status).toBe(404);
     expect(employerMissing.html).not.toMatch(/href="(?:\/pricing|\/us\/courses)/);
   });
+  it("keeps the public host consistent behind the hosting proxy, including both discovery files", async () => {
+    const get = await setup();
+    const reports = await verifyRegionalSeo(async url => {
+      const { hostname, pathname } = new URL(url);
+      const response = await get("internal-service:3000", pathname, hostname);
+      expect(response.status).toBe(200);
+      return response.html;
+    });
+    expect(reports.map(report => report.sharedOffers)).toEqual([14, 14]);
+    const {html} = await get("internal-service:3000", "/", "www.echelonpass.com:443");
+    expect(html).toContain("Prepare for your operator exam.");
+    expect(html).toContain('rel="canonical" href="https://echelonpass.com/"');
+    for (const bad of ["echelonpass.com.evil.test", "echelonpass.com:8080", "echelonpass.com, unknown", "https://echelonpass.com"]) {
+      expect((await get("internal-service:3000", "/", bad)).html).toContain('rel="canonical" href="https://echeloninstitute.ca/"');
+    }
+    expect((await get("echeloninstitute.ca", "/robots.txt", "echelonpass.com")).html).toContain("Sitemap: https://echeloninstitute.ca/");
+  });
+
+  it("uses the published gateway's original host when downstream proxies rewrite both other hosts", async () => {
+    const get = await setup();
+    const reports = await verifyRegionalSeo(async url => {
+      const { hostname, pathname } = new URL(url);
+      const response = await get("internal-service:3000", pathname, "downstream-service:3000", hostname);
+      expect(response.status).toBe(200);
+      return response.html;
+    });
+    expect(reports.map(report => report.sharedOffers)).toEqual([14, 14]);
+    const { html } = await get("echeloninstitute.ca", "/", "echeloninstitute.ca", "WWW.ECHELONPASS.COM:443");
+    expect(html).toContain('rel="canonical" href="https://echelonpass.com/"');
+  });
+
+  it("rejects an invalid original authority without falling back to another header", () => {
+    const resolve = (original: string | string[], trustProxy = 1) => publicDocumentHost({
+      headers: { host: "echelonpass.com", "x-forwarded-host": "echelonpass.com", "x-original-host": original },
+      app: { get: () => trustProxy },
+    } as unknown as Parameters<typeof publicDocumentHost>[0]);
+    for (const invalid of ["", "echelonpass.com.evil.test", "echelonpass.com:8080", "echelonpass.com, unknown", "https://echelonpass.com", " echelonpass.com ", ["echelonpass.com", "echeloninstitute.ca"]]) {
+      expect(resolve(invalid), String(invalid)).toBeUndefined();
+    }
+    expect(resolve("echeloninstitute.ca", 0)).toBe("echelonpass.com");
+  });
+
+  it("keeps explicit study markets aligned on older cross-site links", async () => {
+    const get = await setup();
+    const path = "/courses/wpi-class2-water";
+    for (const [host, search, market, currency] of [
+      ["echeloninstitute.ca", "?country=US&state=NV", "echelonpass.com", "USD"],
+      ["echelonpass.com", "?province=AB", "echeloninstitute.ca", "CAD"],
+    ]) {
+      const {html} = await get(host, path + search);
+      expect(html).toContain(`rel="canonical" href="https://${market}${path}"`);
+      expect(html).toContain(`"url":"https://${market}${path}"`);
+      expect(html).toContain(`"priceCurrency":"${currency}"`);
+      expect(html).toContain(`"url":"https://${market}/pricing?product=wpi-class2-water`);
+    }
+  });
+
+  it("serves a distinct example, answer and certification guidance for every course", async () => {
+    const get = await setup();
+    const titles = new Set<string>();
+    for (const course of COURSE_SEO_PAGES) {
+      const host = course.currency === "usd" ? "echelonpass.com" : "echeloninstitute.ca";
+      const {html, status} = await get(host, course.path);
+      expect(status).toBe(200);
+      const title = html.match(/<title>([^<]+)<\/title>/)![1];
+      titles.add(title);
+      if (course.regionPath === "/canada/ontario") {
+        expect(title).toContain("Ontario");
+        expect(html).toContain("owwco.ca/preparing-for-your-exam/");
+      }
+      const example = getCourseSeoContent(course.courseKey)!;
+      const text = html.replaceAll("&#39;", "'").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"');
+      for (const line of Object.values(example)) expect(text).toContain(line);
+    }
+    expect(titles.size).toBe(COURSE_SEO_PAGES.length);
+  });
+
   it("serves the municipal software page with Canadian employer navigation and one canonical URL", async () => {
     const get = await setup();
     const { status, html } = await get("www.echeloninstitute.ca", "/municipal-solutions/?source=partner");

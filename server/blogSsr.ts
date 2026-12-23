@@ -1,4 +1,7 @@
+import { blogPosting } from "../shared/blogPosting";
 import { canonicalPage, siteForHostname } from "../shared/sitePolicy";
+import { articleBody, articleResources } from "../shared/articleResources";
+import { publicDocumentHost } from "./publicDocumentHost";
 import { repairPublishedArticle } from "./publishedArticleRepair";
 import { replaceAppRoot } from "./replaceAppRoot";
 /**
@@ -23,10 +26,6 @@ import { STATIC_PAGE_META } from "./pageSsr";
 import { isQuebecLandingActive } from "../shared/seoCatalog";
 
 const SITE_URL = "https://echeloninstitute.ca";
-const DEFAULT_OG_IMAGE =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/og-image-new-NPyJfV6kq45KpTXHZ5UW8N.png";
-const PUBLISHER_LOGO =
-  "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/favicon-512_1eb3c09e.png";
 
 /** Read the index.html shell (works in both dev and prod) */
 function getIndexHtml(isDev: boolean): string {
@@ -55,46 +54,6 @@ function escapeHtml(str: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function buildBlogPostingJsonLd(post: {
-  title: string;
-  excerpt: string;
-  slug: string;
-  author: string;
-  publishedAt: Date;
-  updatedAt: Date;
-}): string {
-  const postUrl = `${SITE_URL}/blog/${post.slug}`;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    url: postUrl,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": postUrl,
-    },
-    datePublished: post.publishedAt.toISOString(),
-    dateModified: post.updatedAt.toISOString(),
-    author: {
-      "@type": "Organization",
-      name: post.author || "Echelon Institute",
-      url: SITE_URL,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Echelon Institute",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: PUBLISHER_LOGO,
-      },
-    },
-    image: DEFAULT_OG_IMAGE,
-  };
-  return JSON.stringify(schema);
-}
-
 export function injectBlogPostMeta(
   template: string,
   post: {
@@ -107,30 +66,15 @@ export function injectBlogPostMeta(
     content: string;
     publishedAt: Date;
     updatedAt: Date;
-  }
+  },
+  hostname?: string,
+  search = ""
 ): string {
   post = repairPublishedArticle(post);
   const pageTitle = escapeHtml(post.metaTitle || post.title);
   const pageDesc = escapeHtml(post.metaDescription || post.excerpt);
   const postUrl = `${SITE_URL}/blog/${post.slug}`;
-  const jsonLd = buildBlogPostingJsonLd(post);
-
-  const headInjection = `
-    <title>${pageTitle} | Echelon Institute</title>
-    <meta name="description" content="${pageDesc}" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="${postUrl}" />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="${pageTitle}" />
-    <meta property="og:description" content="${pageDesc}" />
-    <meta property="og:url" content="${postUrl}" />
-    <meta property="og:image" content="${DEFAULT_OG_IMAGE}" />
-    <meta property="og:site_name" content="Echelon Institute" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${pageTitle}" />
-    <meta name="twitter:description" content="${pageDesc}" />
-    <meta name="twitter:image" content="${DEFAULT_OG_IMAGE}" />
-    <script type="application/ld+json">${jsonLd}</script>`;
+  const jsonLd = JSON.stringify(blogPosting(post)).replace(/</g, "\\u003c");
 
   // Replace the default <title> and inject all meta before </head>
   // Avoid "Echelon Institute | Echelon Institute" if metaTitle already contains the brand name
@@ -140,53 +84,62 @@ export function injectBlogPostMeta(
   let html = template
     .replace(
       /<title>[^<]*<\/title>/,
-      `<title>${pageTitle}${titleSuffix}</title>`
+      () => `<title>${pageTitle}${titleSuffix}</title>`
     )
     .replace(
       /<meta name="description"[^>]*>/,
-      `<meta name="description" content="${pageDesc}" />`
+      () => `<meta name="description" content="${pageDesc}" />`
     )
     .replace(
       /<link rel="canonical"[^>]*>/,
-      `<link rel="canonical" href="${postUrl}" />`
+      () => `<link rel="canonical" href="${postUrl}" />`
     )
     .replace(
       /<meta property="og:title"[^>]*>/,
-      `<meta property="og:title" content="${pageTitle}" />`
+      () => `<meta property="og:title" content="${pageTitle}" />`
     )
     .replace(
       /<meta property="og:description"[^>]*>/,
-      `<meta property="og:description" content="${pageDesc}" />`
+      () => `<meta property="og:description" content="${pageDesc}" />`
     )
     .replace(
       /<meta property="og:url"[^>]*>/,
-      `<meta property="og:url" content="${postUrl}" />`
+      () => `<meta property="og:url" content="${postUrl}" />`
     )
     .replace(
       /<meta property="og:type"[^>]*>/,
-      `<meta property="og:type" content="article" />`
+      () => `<meta property="og:type" content="article" />`
     )
     .replace(
       /<meta name="twitter:title"[^>]*>/,
-      `<meta name="twitter:title" content="${pageTitle}" />`
+      () => `<meta name="twitter:title" content="${pageTitle}" />`
     )
     .replace(
       /<meta name="twitter:description"[^>]*>/,
-      `<meta name="twitter:description" content="${pageDesc}" />`
+      () => `<meta name="twitter:description" content="${pageDesc}" />`
     );
 
   // Inject JSON-LD before </head>
   html = html.replace(
     "</head>",
-    `  <script type="application/ld+json">${jsonLd}</script>\n  </head>`
+    () => `  <script type="application/ld+json" data-ssr-schema>${jsonLd}</script>\n  </head>`
   );
 
   // Inject the article content into the root div so it's visible without JS
   // React will hydrate over this on load
+  const resources = articleResources(post.slug, siteForHostname(hostname)?.region === "US", search);
+  const next = resources ? `
+    <section class="journal-next">
+      <h2>${escapeHtml(resources.heading)}</h2>
+      <ul>${resources.links.map(({ label, href }) =>
+        `<li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>`
+      ).join("")}</ul>
+    </section>` : "";
   const articleHtml = `
     <article id="ssr-blog-content" data-ssr-fallback="true">
       <h1>${escapeHtml(post.title)}</h1>
-      ${post.content}
+      ${articleBody(post.content, post.title)}
+      ${next}
     </article>`;
 
   // Replace the complete mount node, including its useful nested loading shell.
@@ -298,7 +251,8 @@ export function registerBlogSsrRoutes(app: Express, isDev: boolean) {
       }
 
       const template = getIndexHtml(isDev);
-      const html = injectBlogPostMeta(template, post);
+      res.vary("X-Original-Host").vary("X-Forwarded-Host").set("Cache-Control", "no-store");
+      const html = injectBlogPostMeta(template, post, publicDocumentHost(req), req.originalUrl.split("?")[1]);
       res.status(200).set({ "Content-Type": "text/html" }).end(html);
     } catch (err) {
       console.error(`[blogSsr] /blog/${slug} error:`, err);

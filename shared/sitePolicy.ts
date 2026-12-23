@@ -1,3 +1,4 @@
+import { US_SHARED_WPI_PRICES } from "./usStatePricing";
 import { US_STATE_NAMES, usStateIdentity } from "./usStateNames";
 import { getAllCourses, resolveCourseKey } from "./courseRegistry";
 export const SITE_ORIGINS = {
@@ -71,8 +72,9 @@ export function canonicalPage(hostname: string | undefined, document: { indexabl
   const course = courseSlug ? resolveCourseKey(courseSlug) : getAllCourses().find(item => [item.quizPath, item.mockExamPath, item.flashcardPath, item.formulaPath].includes(path));
   const usCourse = course?.examFamily === "us-wpi" || course?.examFamily === "us-state";
   const usHost = siteForHostname(hostname)?.region === "US";
+  const sharedOffer = document.usOnly !== false && usHost && courseSlug && course?.isActive && Object.hasOwn(US_SHARED_WPI_PRICES, courseSlug);
   const employerAlias = usHost && US_TEAM_ALIASES.includes(path);
-  const region: SiteRegion = document.usOnly || usCourse || path === "/us" || path.startsWith("/us/") || employerAlias || (usHost && path === "/") ? "US" : "CA";
+  const region: SiteRegion = document.usOnly || usCourse || sharedOffer || path === "/us" || path.startsWith("/us/") || employerAlias || (usHost && path === "/") ? "US" : "CA";
   const canonicalPath = path === "/us" ? "/" : employerAlias ? "/us/teams" : path;
   return { region, path: canonicalPath, href: SITE_ORIGINS[region] + canonicalPath, locale: region === "US" ? "en_US" : "en_CA" };
 }
@@ -112,7 +114,7 @@ export function courseEmailOrigin(examFamily?: string): string {
 
 export const US_DOCUMENTS = {
   home: {
-    title: "US Water Operator Exam Prep | Echelon Institute",
+    title: "US Water & Wastewater Operator Exam Prep | Echelon Institute",
     description: "Find water and wastewater operator preparation by state and stream. Explore US courses, shared WPI preparation and independent state practice banks.",
   },
   resources: {
@@ -125,12 +127,18 @@ export const US_DOCUMENTS = {
   },
 } as const;
 
-export function homeAlternates(path: string) {
-  return path === "/" || path === "/us" ? [
-    { language: "en-CA", href: SITE_ORIGINS.CA + "/" },
-    { language: "en-US", href: SITE_ORIGINS.US + "/" },
-    { language: "x-default", href: SITE_ORIGINS.CA + "/" },
-  ] : [];
+/** Reciprocal language links only for pages with equivalents on both sites. */
+export function regionalAlternates(rawPath: string) {
+  const path = pathOnly(rawPath);
+  const key = path?.match(/^\/courses\/([a-z0-9-]+)$/)?.[1];
+  const shared = key && Object.hasOwn(US_SHARED_WPI_PRICES, key) && resolveCourseKey(key)?.isActive;
+  if (path !== "/" && path !== "/us" && !shared) return [];
+  const suffix = shared ? path! : "/";
+  return [
+    { language: "en-CA", href: SITE_ORIGINS.CA + suffix },
+    { language: "en-US", href: SITE_ORIGINS.US + suffix },
+    { language: "x-default", href: SITE_ORIGINS.CA + suffix },
+  ];
 }
 
 export function regionalRobots(hostname?: string): string {

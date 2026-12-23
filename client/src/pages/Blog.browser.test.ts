@@ -13,6 +13,12 @@ const fixtures = [
   ...usWastewaterArticles,
 ].map(post => ({ author: "Echelon Institute", publishedAt: "2026-12-19", readingTimeMinutes: 3, ...post }));
 
+const studyGuide = {
+  ...fixtures[0], slug: "class-1-wastewater-treatment-practice-questions-study-guide",
+  title: "Wastewater study guide", tags: "Operator Guides",
+  content: "<article><h1>Wastewater study guide</h1><p>Example.</p></article>",
+};
+
 beforeAll(async () => {
   const bundle = await build({
     absWorkingDir: process.cwd(), bundle: true, write: false, jsx: "automatic", outfile: "/journal.js",
@@ -34,7 +40,7 @@ beforeAll(async () => {
         : `const posts=${JSON.stringify(fixtures)};
           export const trpc = {dashboardAuth:{me:{useQuery:()=>({data:null})}}, blog:{
             listPosts:{useQuery:()=>({data:posts})},
-            getPostBySlug:{useQuery:({slug})=>({data:posts.find(p=>p.slug===slug)})},
+            getPostBySlug:{useQuery:({slug})=>({data:[...posts, ${JSON.stringify(studyGuide)}].find(p=>p.slug===slug)})},
             getRelatedPosts:{useQuery:()=>({data:[]})},
           }};` }));
     } }],
@@ -86,12 +92,26 @@ it.each([
     await articles.click();
     await page.locator(".journal-reading").waitFor();
     expect(await next.getAttribute("href")).toBe("/us/states/georgia");
+    const articleSchema = page.locator('head script[type="application/ld+json"]');
+    expect(await articleSchema.count()).toBe(1);
+    expect(JSON.parse((await articleSchema.textContent())!)).toMatchObject({
+      "@type": "BlogPosting",
+      url: "https://echeloninstitute.ca/blog/georgia-wastewater-operator-exam-classes",
+    });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.goto(`https://${host}/blog/teams-example?state=TX`);
     await page.locator(".journal-reading").waitFor();
     expect(await next.getAttribute("href")).toBe(us ? "/us/teams" : "/teams");
     expect(await page.locator(".journal-reading a").first().getAttribute("href")).toBe(us ? "/us/courses?state=TX" : "/quiz");
     expect(await page.locator(".journal-reading script").count()).toBe(0);
+    await page.goto(`https://${host}/blog/${studyGuide.slug}?state=TX&next=private`);
+    await page.locator(".journal-resources").waitFor();
+    expect(await page.locator("h1").count()).toBe(1);
+    const destinations = await page.locator(".journal-resources a").evaluateAll(links => links.map(link => link.getAttribute("href")));
+    expect(destinations).toEqual(us
+      ? ["/us/courses?state=TX", "/courses/wpi-class1-wastewater"]
+      : ["/courses/class1-ww", "/courses/wpi-class1-wastewater"]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
   } finally { await context.close(); }
 }, 20000);

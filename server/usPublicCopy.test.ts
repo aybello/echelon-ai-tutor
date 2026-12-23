@@ -117,7 +117,7 @@ describe("US public index copy", () => {
       expect(html).toContain(`US$${price} USD`);
       expect(html).not.toMatch(/CA\$|\bCAD\b/);
       expect(html).toContain(`rel="canonical" href="${US_SITE_URL}${course.path}"`);
-      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json" data-ssr-schema>([\s\S]*?)<\/script>/)![1]);
       expect(schema.offers).toMatchObject({
         price: String(price), priceCurrency: "USD", url: `${US_SITE_URL}/pricing?product=${course.courseKey}&country=US`,
       });
@@ -211,7 +211,7 @@ describe("US public index copy", () => {
     expect(html).toContain(`rel="canonical" href="${canonical}"`);
     expect(html).toContain(`property="og:url" content="${canonical}"`);
     expect(html).not.toContain(`rel="canonical" href="${SITE_URL}${path}"`);
-    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json" data-ssr-schema>([\s\S]*?)<\/script>/)![1]);
     expect(schema).toMatchObject({ url: canonical, inLanguage: "en-US", isPartOf: { url: `${US_SITE_URL}/` } });
     expect(html).toContain(`<h1>${page.h1}</h1>`);
     expect(html).toContain(page.bodyHtml!);

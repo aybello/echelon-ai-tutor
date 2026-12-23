@@ -37,6 +37,25 @@ export const US_STATE_USD_TIERS = {
   top: 22900,
 } as const;
 
+// Explicit keys keep a new Canadian course out of US checkout until it has
+// an approved tier. Class I drinking-water courses have dedicated US keys.
+export const US_SHARED_WPI_PRICES: Readonly<Partial<Record<string, number>>> = {
+  "wpi-class1-wastewater": US_STATE_USD_TIERS.entry,
+  "wpi-class1-water-coll": US_STATE_USD_TIERS.entry,
+  "wpi-class2-water": US_STATE_USD_TIERS.standard,
+  "wpi-class2-water-dist": US_STATE_USD_TIERS.standard,
+  "wpi-class2-wastewater": US_STATE_USD_TIERS.standard,
+  "wpi-class2-water-coll": US_STATE_USD_TIERS.standard,
+  "wpi-class3-water": US_STATE_USD_TIERS.advanced,
+  "wpi-class3-water-dist": US_STATE_USD_TIERS.advanced,
+  "wpi-class3-wastewater": US_STATE_USD_TIERS.advanced,
+  "wpi-class3-water-coll": US_STATE_USD_TIERS.advanced,
+  "wpi-class4-water": US_STATE_USD_TIERS.top,
+  "wpi-class4-water-dist": US_STATE_USD_TIERS.top,
+  "wpi-class4-wastewater": US_STATE_USD_TIERS.top,
+  "wpi-class4-water-coll": US_STATE_USD_TIERS.top,
+};
+
 export type UsStateUsdTier = keyof typeof US_STATE_USD_TIERS;
 
 const E = US_STATE_USD_TIERS.entry;

@@ -711,3 +711,18 @@ it.each([390, 1440])("shares the pump, practice and tutor while keeping US inqui
     expect(await page.locator("#training-examples .training-showcase__more").getAttribute("href")).toBe("/us/teams#training-examples");
   });
 }, 20000);
+
+it("shows the Nevada grade and links only confirmed wastewater treatment course details on mobile", async () => {
+  await fixture("/us/states/nevada?stream=wastewater-treatment", 320, async page => {
+    await page.locator('head link[rel="canonical"]').waitFor({ state: "attached" });
+    expect(await page.title()).toBe("Nevada Water & Wastewater Operator Exam Prep | Echelon Institute");
+    expect(await page.locator("h1").textContent()).toBe("Nevada water and wastewater operator exam prep");
+    expect(await page.locator('meta[name="description"]').getAttribute("content")).toContain("voluntary collection exams");
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echelonpass.com/us/states/nevada");
+    const treatment = page.locator('[data-program="wastewater-treatment"]');
+    const links = await treatment.getByRole("link", { name: /^Course details for/ }).evaluateAll(items =>
+      items.map(item => item.getAttribute("href")).sort());
+    expect(links).toEqual([2, 3, 4].map(level =>
+      `https://echelonpass.com/courses/wpi-class${level}-wastewater?country=US&state=NV`));
+  }, "echeloninstitute.ca");
+});

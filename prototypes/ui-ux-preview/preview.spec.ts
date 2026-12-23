@@ -234,7 +234,7 @@ test("the pump remains selectable without WebGL and a small phone can open secon
 
 test("the exam blueprint heading has high contrast on the OIT course page", async ({page}) => {
   await page.goto("/#/courses/oit");
-  const title = page.getByRole("heading", {name:"Use the exam blueprint as the source of truth"});
+  const title = page.getByRole("heading", {name:"Check your certification requirements", exact:true});
   await expect(title).toHaveCSS("color", "rgb(255, 255, 255)");
 });
 

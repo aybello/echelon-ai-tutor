@@ -1,4 +1,4 @@
-import { hostnameFromAuthority } from "../../shared/sitePolicy";
+import { publicDocumentHost } from "../publicDocumentHost";
 import express, { type Express } from "express";
 import fs from "fs";
 import { type Server } from "http";
@@ -52,7 +52,7 @@ export function registerViteFallback(app: Express, vite: ViteDevServer) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
-      const fallback = prepareAppFallback(template, url, hostnameFromAuthority(req.headers.host));
+      const fallback = prepareAppFallback(template, url, publicDocumentHost(req));
       const page = await vite.transformIndexHtml(url, fallback.html);
       res.set("Cache-Control", "no-store");
       res.status(fallback.status).set({ "Content-Type": "text/html" }).end(page);
@@ -106,7 +106,7 @@ export function serveStatic(app: Express) {
   app.use("*", (req, res, next) => {
     try {
       const template = fs.readFileSync(path.resolve(distPath, "index.html"), "utf8");
-      const fallback = prepareAppFallback(template, req.originalUrl, hostnameFromAuthority(req.headers.host));
+      const fallback = prepareAppFallback(template, req.originalUrl, publicDocumentHost(req));
       res.status(fallback.status).set({ "Cache-Control": "no-store", "Content-Type": "text/html; charset=utf-8" }).end(fallback.html);
     } catch (error) { next(error); }
   });
