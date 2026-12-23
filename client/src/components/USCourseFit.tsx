@@ -45,7 +45,7 @@ export default function USCourseFit({ courseKey, stateCode }: { courseKey: strin
     : texas
       ? tr("Texas Class D Water only", "Eau au Texas, classe D uniquement")
     : kind === "local" ? tr(`${state} · State-specific preparation`, `${state} · Préparation locale`)
-      : kind === "independent" ? tr("Independent practice", "Exercices indépendants")
+      : kind === "independent" ? (state ? tr(`Practice for ${state}`, `Exercices pour cet État (${state})`) : tr("Independent practice", "Exercices indépendants"))
       : tr("General WPI practice", "Exercices généraux de WPI");
   const note = kind === "standardized"
     ? tr(`${grade ? grade + ". " : ""}Check your assigned exam edition and local requirements.`,
@@ -53,6 +53,7 @@ export default function USCourseFit({ courseKey, stateCode }: { courseKey: strin
     : kind === "local" && texas
       ? tr("Based on the public TCEQ topic outline. Check your eligibility with TCEQ.", "Contenu fondé sur les sujets publiés par la TCEQ. Vérifiez votre admissibilité auprès de la TCEQ.")
       : kind === "local" ? tr("Check your grade with the certifying authority.", "Vérifiez votre niveau auprès de l’organisme de certification.")
+      : kind === "independent" && state ? tr("Match the class or grade to your approval before you buy.", "Vérifiez que la classe ou le niveau correspond à votre approbation avant l’achat.")
       : state ? tr(`No confirmed exam match for this pass in ${state}.`, `Aucune correspondance confirmée avec un examen de cet État (${state}) pour ce cours.`)
       : tr("Select a state to check the exam and grade before buying.", "Choisissez un État pour vérifier l’examen et le niveau avant l’achat.");
   const warn = kind === "unconfirmed" && state;

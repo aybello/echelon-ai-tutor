@@ -9,10 +9,16 @@ import {
   BookOpenCheck,
   Building2,
   CheckCircle2,
-  ExternalLink,
-  MapPin,
 } from "lucide-react";
-import SiteNav from "@/components/SiteNav";
+import {
+  Breadcrumbs, CataloguePage, CatalogueHeading, CourseCard, CourseGrid, COURSE_CARD_DESCRIPTION, COURSE_CARD_TERM,
+  OfficialRequirements, RegionHero,
+} from "@/components/CatalogueParts";
+import UsCoursePurchase from "@/components/UsCoursePurchase";
+import { usCatalogueProduct } from "@/lib/usCoursePass";
+import { getReleasedUSProduct } from "@shared/usCommercialRelease";
+import { US_STATE_NAMES } from "@shared/usStateNames";
+import { readUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -34,79 +40,18 @@ function graph(nodes: Record<string, unknown>[]) {
   return [{ "@context": "https://schema.org", "@graph": nodes }];
 }
 
-function Breadcrumbs({
-  items,
-}: {
-  items: Array<{ label: string; href?: string }>;
-}) {
-  return (
-    <nav
-      aria-label="Breadcrumb"
-      className="flex flex-wrap items-center gap-2 text-sm text-slate-500"
-    >
-      {items.map((item, index) => (
-        <span
-          key={`${item.label}-${index}`}
-          className="flex items-center gap-2"
-        >
-          {index > 0 && <span aria-hidden="true">/</span>}
-          {item.href ? (
-            <Link
-              href={item.href}
-              className="font-medium text-blue-700 hover:underline"
-            >
-              {item.label}
-            </Link>
-          ) : (
-            <span>{item.label}</span>
-          )}
-        </span>
-      ))}
-    </nav>
-  );
-}
+const hasReleasedUSPass = (courseKey: string) => {
+  const entry = resolveCourseKey(courseKey);
+  return Boolean(entry && usCatalogueProduct(entry));
+};
+
+/** A state course belongs to the state page it links back to. */
+const homeState = (course: CourseSeoPage) =>
+  US_STATE_NAMES.find(state => course.regionPath === `/us/states/${state.slug}`);
 
 function canadianPageHref(path: string) {
   return siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US"
     ? SITE_ORIGINS.CA + path : path;
-}
-
-function CourseCard({ course, inventory }: { course: CourseSeoPage; inventory: OperatorInventory }) {
-  return (
-    <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-            {course.trackLabel}
-          </p>
-          <h3 className="mt-2 text-lg font-bold text-slate-950">
-            {course.displayName}
-          </h3>
-        </div>
-        <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-          {course.levelLabel}
-        </span>
-      </div>
-      <div className="mt-3 text-sm text-blue-800">
-        <CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />
-      </div>
-      <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
-        Practice, mock exam, explanations, progress tracking, and a free
-        15-question preview.
-      </p>
-      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-        <span className="font-bold text-slate-900">
-          {formatCad(course.priceCAD)} · 12 months from successful payment
-        </span>
-        <a
-          href={canadianPageHref(course.path)}
-          className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
-        >
-          Course details <ArrowRight size={15} />
-        </a>
-      </div>
-    </article>
-  );
 }
 
 function RegionPage({ page }: { page: RegionSeoPage }) {
@@ -164,95 +109,44 @@ function RegionPage({ page }: { page: RegionSeoPage }) {
   );
 
   return (
-    <main className="public-redesign public-redesign-seo min-h-screen bg-slate-50 text-slate-900">
-      <SiteNav currentPath={page.path} variant="marketing" />
-      <section className="border-b border-slate-200 bg-gradient-to-br from-slate-950 via-blue-950 to-blue-900 text-white">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Canada" },
-              { label: page.name },
-            ]}
-          />
-          <p className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold">
-            <MapPin size={16} /> {page.name} certification preparation
-          </p>
-          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight sm:text-5xl">
-            {page.heading}
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-blue-100">
-            {page.summary}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#courses"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-slate-950"
-            >
-              Browse courses <ArrowRight size={17} />
-            </a>
-            <a
-              href={canadianPageHref("/pricing")}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-bold text-white"
-            >
-              View pricing
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-6xl gap-6 px-6 py-12 lg:grid-cols-[1.5fr_1fr]">
-        <article className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-            Certification context
-          </p>
-          <h2 className="mt-2 text-2xl font-bold">
-            Study with the official requirements beside you
-          </h2>
-          <p className="mt-4 leading-7 text-slate-600">{page.frameworkNote}</p>
-          <a
-            href={page.authorityUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline"
-          >
-            Visit {page.authorityName} <ExternalLink size={16} />
-          </a>
-        </article>
-        <aside className="rounded-2xl border border-amber-200 bg-amber-50 p-7">
-          <h2 className="text-lg font-bold text-amber-950">
-            Independent preparation provider
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-amber-900">
-            Echelon Institute is independent and is not affiliated with or
-            endorsed by OWWCO, MOECP, EOCP, WPI, or any provincial certifying
-            authority. Requirements can change; the authority's current
-            documents control.
-          </p>
-        </aside>
-      </section>
-
-      <section id="courses" className="mx-auto max-w-6xl px-6 pb-16">
-        <div className="max-w-3xl">
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700">
-            Course catalogue
-          </p>
-          <h2 className="mt-2 text-3xl font-black tracking-tight">
-            Choose the stream and level on your exam
-          </h2>
-          <p className="mt-3 leading-7 text-slate-600">
-            Every course has its own public overview and a separate practice
-            workspace. The overview can be indexed; your practice activity and
-            account pages remain private.
-          </p>
-        </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <CataloguePage path={page.path}>
+      <RegionHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Canada" }, { label: page.name }]}
+        name={page.name}
+        heading={page.heading}
+        summary={page.summary}
+        actions={[
+          { label: "Browse courses", href: "#courses" },
+          { label: "View pricing", href: canadianPageHref("/pricing") },
+        ]}
+      />
+      <OfficialRequirements
+        note={page.frameworkNote}
+        authorities={[{ name: page.authorityName, url: page.authorityUrl }]}
+        independentOf="OWWCO, MOECP, EOCP, WPI, or any provincial certifying authority"
+      />
+      <section id="courses" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16">
+        <CatalogueHeading title="Choose the stream and level on your exam">
+          Try 15 questions free in any course. Each pass covers one course and is a one-time payment.
+        </CatalogueHeading>
+        <CourseGrid>
           {courses.map(course => (
-            <CourseCard key={course.courseKey} course={course} inventory={inventory} />
+            <CourseCard
+              key={course.courseKey}
+              courseKey={course.courseKey}
+              trackLabel={course.trackLabel}
+              displayName={course.displayName}
+              levelLabel={course.levelLabel}
+              count={<CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />}
+              description={COURSE_CARD_DESCRIPTION}
+              price={formatCad(course.priceCAD)}
+              term={COURSE_CARD_TERM}
+              href={canadianPageHref(course.path)}
+            />
           ))}
-        </div>
+        </CourseGrid>
       </section>
-    </main>
+    </CataloguePage>
   );
 }
 
@@ -263,11 +157,15 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   const family = resolveCourseKey(course.courseKey)?.examFamily;
   const { us, otherSite } = checkoutMarket(course.courseKey, search);
   const base = getActiveIndividualProductByKey(course.courseKey);
-  const product = us ? usPricedProduct(base) : base;
+  const product = us ? usPricedProduct(base) ?? getReleasedUSProduct(course.courseKey) : base;
   const siteUrl = us ? SITE_ORIGINS.US : SITE_URL;
   const example = getCourseSeoContent(course.courseKey);
   const discovery = courseDiscovery(course, us);
   const { guidance } = discovery;
+  // A US course is bought here. Canadian passes keep the pricing page, where
+  // the province is confirmed before checkout.
+  const buysHere = us && !otherSite && hasReleasedUSPass(course.courseKey);
+  const buyingState = readUSStudyContext(search).state?.code ?? homeState(course)?.code;
   if (us) pricingContext.set("country", "US");
   else pricingContext.delete("country");
   const pricingHref = buildPricingHref(
@@ -290,7 +188,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
         description: discovery.description,
         url: `${siteUrl}${course.path}`,
         inLanguage: us ? "en-US" : "en-CA",
-        educationalLevel: course.levelLabel,
+        ...(course.levelLabel ? { educationalLevel: course.levelLabel } : {}),
         about: [
           course.trackLabel,
           discovery.jurisdictionLabel,
@@ -345,8 +243,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   ];
 
   return (
-    <main className="public-redesign public-redesign-seo min-h-screen bg-slate-50 text-slate-900">
-      <SiteNav currentPath={course.path} variant="marketing" />
+    <CataloguePage path={course.path}>
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
           <Breadcrumbs
@@ -363,7 +260,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                   discovery.jurisdictionLabel,
                   course.trackLabel,
                   course.levelLabel,
-                ].map(label => (
+                ].filter(Boolean).map(label => (
                   <span
                     key={label}
                     className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800"
@@ -389,14 +286,14 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                   Start the free preview <ArrowRight size={17} />
                 </Link>
                 <a
-                  href={otherSite ?? pricingHref}
+                  href={buysHere ? "#exam-pass" : otherSite ?? pricingHref}
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-900"
                 >
                   View Exam Pass pricing
                 </a>
               </div>
             </div>
-            <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+            <aside id="exam-pass" aria-label="Individual Exam Pass" className="scroll-mt-20 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
               <p className="text-sm font-semibold text-slate-500">
                 Individual Exam Pass
               </p>
@@ -406,6 +303,16 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
               <p className="mt-1 text-sm text-slate-600">
                 One course · 12 months from successful payment · one-time payment
               </p>
+              {buysHere ? (
+                <UsCoursePurchase courseKey={course.courseKey} stateCode={buyingState} source="us-course-page" compact />
+              ) : (
+                <a
+                  href={otherSite ?? pricingHref}
+                  className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-bold text-white shadow-sm hover:bg-blue-800"
+                >
+                  Get this Exam Pass
+                </a>
+              )}
               <div className="mt-5 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
                 Need licences for a utility or municipality?{" "}
                 <Link
@@ -496,7 +403,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
           </a>
         </article>
       </section>
-    </main>
+    </CataloguePage>
   );
 }
 

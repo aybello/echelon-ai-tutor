@@ -40,12 +40,14 @@ function launchCampaign(stream: WastewaterStream) {
  * server stays the authority on currency, amount and access; nothing here sends
  * a currency or a price.
  */
-export default function UsCoursePurchase({ courseKey, stateCode, describedBy, source = "us-course-catalogue" }: {
+export default function UsCoursePurchase({ courseKey, stateCode, describedBy, source = "us-course-catalogue", compact }: {
   courseKey: string;
   stateCode?: USStateCode;
   describedBy?: string;
   /** Where the offer was shown, recorded as the checkout's utmSource. */
   source?: string;
+  /** The page already shows the price and what the pass includes. */
+  compact?: boolean;
 }) {
   const course = getCourseByKey(courseKey);
   const wastewater = wastewaterStreamForProduct(courseKey);
@@ -120,12 +122,13 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   ];
 
   return <div data-us-purchase={courseKey} data-purchase-status={status} style={{ marginTop: 18 }}>
-    <p style={{ margin: "0 0 6px", color: "#334155" }}>
-      <strong>{price}</strong> · One-time payment · 12 months of access to {course.displayName}
-    </p>
-    <ul style={{ margin: "0 0 12px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>
-      {inclusions.map(item => <li key={item}>{item}</li>)}
-    </ul>
+    {!compact && <>
+      <p style={{ margin: 0, color: "#0F172A", fontSize: 30, fontWeight: 800, lineHeight: 1.2 }}>{price}</p>
+      <p style={{ margin: "4px 0 12px", color: "#475569", fontSize: 14 }}>One course · 12 months from successful payment · one-time payment</p>
+      <ul style={{ margin: "0 0 14px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.6 }}>
+        {inclusions.map(item => <li key={item}>{item}</li>)}
+      </ul>
+    </>}
     {status === "available" && <USCourseFit courseKey={courseKey} stateCode={stateCode} />}
     {status === "available" && referral.notice}
     <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending || referral.disabled} aria-busy={pending} aria-describedby={describedBy}

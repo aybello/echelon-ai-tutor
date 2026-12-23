@@ -65,3 +65,9 @@ export function usRegistrationCheck(state: Pick<USStateConfig, "code" | "name">)
   return STATE_CHECKS[state.code]
     ?? `Look at your ${state.name} approval or exam notice for the exact stream and grade. Ask the certifying authority which exam edition you will write, what experience or training you need first, and which calculator and references you may bring.`;
 }
+
+/** The body a learner would recognize, without the divisions and process notes on record. */
+export function shortAuthorityName(name: string): string {
+  const main = name.split(/;|\s{2,}-\s+|\s+-\s+|\s+\/\s+/)[0].trim();
+  return /^[^(]*\([A-Z]{2,}\)/.exec(main)?.[0] ?? main.split(",")[0].trim();
+}

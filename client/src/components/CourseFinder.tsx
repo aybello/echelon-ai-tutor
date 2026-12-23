@@ -138,7 +138,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
         <div>
           <strong><BookOpen size={17} /> {course.displayName}</strong>
           <p>
-            {isUS ? independent ? t("Independent practice", "Pratique indépendante") : course.examFamily === "us-state" ? t("State-specific practice", "Pratique propre à l'État") : t("WPI exam preparation", "Préparation à l'examen WPI")
+            {isUS && state && (independent || course.examFamily === "us-state") ? t(`${state.name} exam preparation`, `Préparation à l'examen : ${state.name}`) : isUS ? t("WPI exam preparation", "Préparation à l'examen WPI")
               : isQuebecCourse ? t("Quebec exam preparation, in French", "Préparation à l'examen du Québec, en français")
               : !isUS && province === "on" ? t("Ontario exam preparation", "Préparation à l'examen de l'Ontario")
               : t("WPI exam preparation", "Préparation à l'examen WPI")}
@@ -199,7 +199,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
         <QcCoursePurchase courseKey={course.courseKey} source="course-finder" />
       </div>;
     })()}
-    {isUS && course && <p className="course-finder-scope">{course.examFamily === "us-state" ? t("Independent practice, not an official exam blueprint.", "Pratique indépendante, pas un plan d'examen officiel.") : t("Confirm your local exam and class with your state authority.", "Confirmez votre examen et votre classe auprès de l'autorité de votre État.")} </p>}
+    {isUS && course && <p className="course-finder-scope">{course.examFamily === "us-state" ? t("Match the class or grade to your state approval before you buy.", "Vérifiez que la classe ou le niveau correspond à votre approbation avant l'achat.") : t("Confirm your local exam and class with your state authority.", "Confirmez votre examen et votre classe auprès de l'autorité de votre État.")} </p>}
     <div className="course-finder-other">{isUS ? <><a href={catalogueHref}>{t("Browse US courses", "Parcourir les cours américains")}</a>{state && <a href={stateGuideHref!}>{t(`View ${state.name} exam details`, `Détails de l'examen : ${state.name}`)}</a>}<a href="/us/teams">{t("Training a team?", "Vous formez une équipe?")}</a></> : <><a href="/us">{t("Looking for a US exam?", "Vous cherchez un examen américain?")}</a><a href="/electrician-309a">{t("Ontario 309A electrician", "Électricien 309A (Ontario)")}</a><a href="/teams">{t("Training a team?", "Vous formez une équipe?")}</a></>}</div>
   </section>;
 }

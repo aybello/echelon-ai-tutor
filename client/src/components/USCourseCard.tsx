@@ -24,8 +24,8 @@ type CourseCardProps = {
 
 function describeCourse({ course, state, independent }: CourseCardProps) {
   if (independent) return {
-    label: "Independent practice · free preview",
-    description: independentWastewaterScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Original practice questions. Not an official exam blueprint or a confirmed match for your exam.",
+    label: state ? `${state.name} course` : "Multi-state course",
+    description: independentWastewaterScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Practice questions with worked solutions, a timed mock exam and flashcards. Try 15 questions free.",
   };
   if (course.courseKey === "us-texas-class-d-water") return {
     label: "Texas-specific preparation",
@@ -33,7 +33,7 @@ function describeCourse({ course, state, independent }: CourseCardProps) {
   };
   if (course.examFamily === "us-state") return {
     label: "State-specific practice · free preview",
-    description: "Original practice in US customary units. Not an official exam blueprint. Try the free preview, or buy 12 months of access to this course.",
+    description: "Practice in US customary units with worked solutions, a timed mock exam and flashcards. Try 15 questions free.",
   };
   return {
     label: course.examFamily === "us-wpi" ? "Dedicated US Class I course" : "Shared WPI preparation",

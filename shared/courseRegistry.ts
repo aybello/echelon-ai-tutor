@@ -1108,7 +1108,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-wastewater-d",
-      "displayName": "Texas Wastewater Treatment Class D",
+      "displayName": "Texas Class D Wastewater Treatment",
       "shortName": "TX Class D Wastewater",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1127,7 +1127,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-wastewater-treatment-c",
-      "displayName": "Texas Wastewater Treatment Class C",
+      "displayName": "Texas Class C Wastewater Treatment",
       "shortName": "TX Class C Wastewater",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1146,7 +1146,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-wastewater-b",
-      "displayName": "Texas Wastewater Treatment Class B",
+      "displayName": "Texas Class B Wastewater Treatment",
       "shortName": "TX Class B Wastewater",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1165,7 +1165,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-wastewater-a",
-      "displayName": "Texas Wastewater Treatment Class A",
+      "displayName": "Texas Class A Wastewater Treatment",
       "shortName": "TX Class A Wastewater",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1184,8 +1184,8 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-c",
-      "displayName": "Texas Water Operator General Practice - Class C-Level Topics",
-      "shortName": "TX C General Practice",
+      "displayName": "Texas Class C Water General Practice",
+      "shortName": "TX Class C Water",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-treatment",
@@ -1203,8 +1203,8 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-b",
-      "displayName": "Texas Water Operations - General Practice (Class B-level)",
-      "shortName": "TX B General Practice",
+      "displayName": "Texas Class B Water General Practice",
+      "shortName": "TX Class B Water",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-treatment",
@@ -1222,8 +1222,8 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-a",
-      "displayName": "Texas Water Operator - Advanced General Practice (Class A topics)",
-      "shortName": "TX A General Practice",
+      "displayName": "Texas Class A Water General Practice",
+      "shortName": "TX Class A Water",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-treatment",
@@ -1434,7 +1434,7 @@ const REGISTRY: CourseEntry[] = [
 
   {
       "courseKey": "tx-water-c-distribution",
-      "displayName": "Texas Class C Water Distribution Operator",
+      "displayName": "Texas Class C Water Distribution",
       "shortName": "TX Class C Distribution",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1453,7 +1453,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-c-groundwater",
-      "displayName": "Texas Class C Groundwater Operator",
+      "displayName": "Texas Class C Groundwater",
       "shortName": "TX Class C Groundwater",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1472,7 +1472,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-c-surface",
-      "displayName": "Texas Class C Surface Water Operator",
+      "displayName": "Texas Class C Surface Water",
       "shortName": "TX Class C Surface Water",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1491,7 +1491,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-b-distribution",
-      "displayName": "Texas Class B Water Distribution Operator",
+      "displayName": "Texas Class B Water Distribution",
       "shortName": "TX Class B Distribution",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1510,7 +1510,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-b-groundwater",
-      "displayName": "Texas Class B Groundwater Operator",
+      "displayName": "Texas Class B Groundwater",
       "shortName": "TX Class B Groundwater",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1529,7 +1529,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-water-b-surface",
-      "displayName": "Texas Class B Surface Water Operator",
+      "displayName": "Texas Class B Surface Water",
       "shortName": "TX Class B Surface Water",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1548,7 +1548,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-wastewater-collection-i",
-      "displayName": "Texas Wastewater Collection System Operator, Class I",
+      "displayName": "Texas Class I Wastewater Collection",
       "shortName": "TX Class I Collection",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1567,7 +1567,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-wastewater-collection-ii",
-      "displayName": "Texas Wastewater Collection System Operator, Class II",
+      "displayName": "Texas Class II Wastewater Collection",
       "shortName": "TX Class II Collection",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -1586,7 +1586,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "tx-wastewater-collection-iii",
-      "displayName": "Texas Wastewater Collection System Operator, Class III",
+      "displayName": "Texas Class III Wastewater Collection",
       "shortName": "TX Class III Collection",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -2107,8 +2107,8 @@ const REGISTRY: CourseEntry[] = [
 
   {
       "courseKey": "abc-water-treatment",
-      "displayName": "WPI/ABC Water Treatment Operator (multi-state reference)",
-      "shortName": "ABC Water Treatment",
+      "displayName": "Multi-State Water Treatment (WPI/ABC)",
+      "shortName": "WPI/ABC Water Treatment",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-treatment",
@@ -2126,8 +2126,8 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "abc-water-distribution",
-      "displayName": "WPI/ABC Water Distribution Operator (multi-state reference)",
-      "shortName": "ABC Water Distribution",
+      "displayName": "Multi-State Water Distribution (WPI/ABC)",
+      "shortName": "WPI/ABC Water Distribution",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "water-distribution",
@@ -2145,8 +2145,8 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "abc-wastewater-treatment",
-      "displayName": "WPI/ABC Wastewater Treatment Operator (multi-state reference)",
-      "shortName": "ABC Wastewater Treatment",
+      "displayName": "Multi-State Wastewater Treatment (WPI/ABC)",
+      "shortName": "WPI/ABC Wastewater Treatment",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "wastewater-treatment",
@@ -2164,8 +2164,8 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "abc-wastewater-collection",
-      "displayName": "WPI/ABC Wastewater Collection Operator (multi-state reference)",
-      "shortName": "ABC Collection",
+      "displayName": "Multi-State Wastewater Collection (WPI/ABC)",
+      "shortName": "WPI/ABC Collection",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
       "track": "wastewater-collection",

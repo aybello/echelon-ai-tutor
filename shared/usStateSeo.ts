@@ -1,6 +1,7 @@
 import { getCourseSeoPage } from "./seoCatalog";
 import { SITE_ORIGINS } from "./sitePolicy";
 import { usPricedProduct, getActiveIndividualProductByKey } from "./products";
+import { getReleasedUSProduct } from "./usCommercialRelease";
 import type { USStateConfig } from "./usExamRouting";
 import type { USStateCode } from "./usStateNames";
 
@@ -64,7 +65,7 @@ const stateFocus: Record<USStateCode, string> = {
   SC: "Check biological and physical/chemical wastewater classes and trainee water credentials.",
   SD: "Check Class I treatment and distribution and the separate stabilization pond credential.",
   TN: "Compare Grade I water treatment and distribution with Grade I and II wastewater collection.",
-  TX: "Find TCEQ Class D Water exam prep and check wastewater treatment and collection classes.",
+  TX: "Compare TCEQ water and wastewater Classes D through A and wastewater collection Classes I–III.",
   UT: "Check T1 treatment, D1 distribution and the Small Lagoon System credential.",
   VT: "Check Class D distribution, domestic wastewater grades and NEWEA collection exams.",
   VA: "Check how Waterworks and Wastewater Works Classes 1–4 correspond to WPI exams.",
@@ -88,7 +89,7 @@ export function usStateSeo(state: USStateConfig) {
 // classes. Even on legacy .ca/us pages, send readers to the USD course details.
 export function usCourseDetailHref(courseKey: string, state?: USStateConfig) {
   const page = getCourseSeoPage(courseKey);
-  if (!page || !usPricedProduct(getActiveIndividualProductByKey(courseKey)))
+  if (!page || !(usPricedProduct(getActiveIndividualProductByKey(courseKey)) ?? getReleasedUSProduct(courseKey)))
     return;
   return (
     SITE_ORIGINS.US +

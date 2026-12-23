@@ -285,16 +285,17 @@ export default function SiteNav({
   const onUSHost = siteForHostname(hostname)?.region === "US";
   const catalogue = usCatalogueDestination(currentPath, search, hostname);
   const regionalCoursesHref = catalogue?.href ?? (regionalUS ? usCatalogueHref(usContext.state?.code) : undefined);
+  const regionalContext = regionalUS ? regionalDiscoverySearch(currentPath, search) : "";
   const regionalCourseLinks = regionalCoursesHref ? [
+    { label: "Find your state", href: `/us/states${regionalContext}`, description: "Courses and exam details for all 50 states" },
     { label: "US courses", href: regionalCoursesHref, description: "Browse US operator courses" },
-    { label: "State finder", href: "/us/states", description: "Find courses by state" },
   ] : undefined;
   const resourcesHref = `/us/resources${regionalDiscoverySearch(currentPath, search)}`;
   const primaryLinks = regionalUS ? [
     ...(!isEmployerRoute ? [{ label: "Courses", href: regionalCoursesHref ?? "/us/courses" }] : []),
     { label: "Teams", href: "/us/teams" },
     { label: "Resources", href: resourcesHref },
-    { label: "Blog", href: "/blog" },
+    ...(isEmployerRoute ? [{ label: "Blog", href: "/blog" }] : []),
   ] : standardMenu
     ? NAV_LINKS.filter((item) => !["/partnerships", "/jobs", "/blog"].includes(item.href)).flatMap((item) =>
         item.href === "/#courses" ? [item, { label: "Continuing education", href: "/continuing-education" }] : [item]
@@ -303,6 +304,7 @@ export default function SiteNav({
   const resourceLinks = regionalUS ? [
     { label: "US study resources", href: resourcesHref, description: "Guides, formulas and exam references" },
     ...RESOURCE_LINKS.filter(item => !["/career"].includes(item.href)).map(item => item.href === "/continuing-education" ? { ...item, label: "Noncredit learning", description: "Lessons without state CEU approval" } : item),
+    { label: "Blog", href: "/blog", description: "Operator learning articles and updates" },
   ] : standardMenu ? PUBLIC_RESOURCE_LINKS : [MUNICIPAL_LINK, ...RESOURCE_LINKS];
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
   const destinationPath = currentPath.split(/[?#]/)[0];
@@ -361,7 +363,7 @@ export default function SiteNav({
           {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}
           {standardMenu && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
           {!isEmployerRoute && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
-          {!standardMenu && <>
+          {isEmployerRoute && <>
             <Link href={regionalUS ? "/us/teams" : "/partnerships"} className={`echelon-nav-link${isPathActive(currentPath, "/partnerships") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/partnerships") ? "page" : undefined}>{t("Partnerships")}</Link>
             {!regionalUS && <Link href="/jobs" className={`echelon-nav-link${isPathActive(currentPath, "/jobs") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/jobs") ? "page" : undefined}>{t("Jobs")}</Link>}
             <Link href="/blog" className={`echelon-nav-link${isPathActive(currentPath, "/blog") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/blog") ? "page" : undefined}>{t("Blog")}</Link>
@@ -379,7 +381,7 @@ export default function SiteNav({
               <ShieldCheck size={16} aria-hidden="true" />
               <span>Admin</span>
             </Link>
-          ) : (!standardMenu || learningMode || isSignedIn) && (
+          ) : (isEmployerRoute || learningMode || isSignedIn) && (
             <Link href={dashboardHref} className="echelon-dashboard-link" aria-label={t("Dashboard")}>
               <LayoutDashboard size={16} aria-hidden="true" />
               <span>{t("Dashboard")}</span>
@@ -493,7 +495,7 @@ export default function SiteNav({
             <LanguageSwitch className="echelon-language-switch-mobile" />
             <div className="echelon-mobile-actions">
               {!isEmployerRoute && <PricingLink href={pricingHref} className="echelon-mobile-pricing-link" onClick={() => setMenuOpen(false)}>{pricingLabel}</PricingLink>}
-              {(!standardMenu || learningMode || isSignedIn || isAdmin) && <Link href={dashboardHref} onClick={() => setMenuOpen(false)}><LayoutDashboard size={17} /> {t("Dashboard")}</Link>}
+              {(isEmployerRoute || learningMode || isSignedIn || isAdmin) && <Link href={dashboardHref} onClick={() => setMenuOpen(false)}><LayoutDashboard size={17} /> {t("Dashboard")}</Link>}
               {isAdmin && <Link href="/admin" className="echelon-admin-link" onClick={() => setMenuOpen(false)}><ShieldCheck size={17} aria-hidden="true" /> {t("Admin dashboard")}</Link>}
               <Link href={accountHref} onClick={() => setMenuOpen(false)}><CircleUserRound size={17} /> {t(isSignedIn ? "My account" : "Sign in")}</Link>
             </div>

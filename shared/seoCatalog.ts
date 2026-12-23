@@ -1,5 +1,8 @@
 import { getAllCourses, getCourseByKey, type CourseEntry } from "./courseRegistry";
 import { INDIVIDUAL_PRODUCTS } from "./products";
+import { statePracticeBank } from "./pennsylvaniaBanks";
+import { getReleasedUSProduct } from "./usCommercialRelease";
+import { US_STATE_NAMES } from "./usStateNames";
 
 export const SITE_URL = "https://echeloninstitute.ca";
 
@@ -143,7 +146,30 @@ export interface CourseSeoPage {
   regionLabel: string;
 }
 
+/**
+ * The grade a state course names, such as "Class B" or "Grades I–IV". A course
+ * that names none covers its whole stream, so it gets no level label.
+ */
+export function stateLevelLabel(courseKey: string): string {
+  const label = statePracticeBank(courseKey)?.label ?? "";
+  const grade = "(?:[IVX]+-[A-Z]\\b|[IVX]+[A-Z]?|[A-Z]{1,2}\\d?|\\d)";
+  const named = new RegExp(`\\b((?:Subc|C)lass(?:es)?|Grades?|Levels?|Distribution System|Drinking Water|Wastewater|Domestic|MWEA)\\s+(${grade}(?:(?:-| and )${grade})?)(?![A-Za-z])`).exec(label);
+  if (named) {
+    const kind = ["Drinking Water", "Wastewater", "MWEA"].includes(named[1]) ? "Classes" : named[1] === "Domestic" ? "Grades" : named[1];
+    const range = named[2].includes(" and ") ? named[2] : named[2].replace("-", "–");
+    return `${range.includes("–") && kind === "Class" ? "Classes" : kind} ${range}`;
+  }
+  const coded = /\(((?:WW|CS)-\d to (?:WW|CS)-\d|[A-Z]-[A-Z])\)/.exec(label)?.[1];
+  return !coded ? "" : /^[A-Z]-[A-Z]$/.test(coded) ? `Classes ${coded.replace("-", "–")}` : coded;
+}
+
+/** A page heading reads better without the scope note some state names carry. */
+function stateExamName(displayName: string): string {
+  return displayName.replace(/\s*\([^)]*\)$/, "").replace(/ Exam$/, "");
+}
+
 function levelLabel(course: CourseEntry): string {
+  if (statePracticeBank(course.courseKey)) return stateLevelLabel(course.courseKey);
   if (course.track === "water-quality") return "Specialty certification";
   if (course.classLevel === 0) return "Entry level";
   return course.examFamily === "western" || course.examFamily === "us-wpi"
@@ -156,29 +182,46 @@ export function isQuebecLandingActive(): boolean {
   return getCourseByKey("qc-opa")?.isActive === true && getCourseByKey("qc-ord")?.isActive === true;
 }
 
+/** State courses are sold from the released US list, everything else from the shared one. */
+const coursePageProduct = (course: CourseEntry) =>
+  PRODUCT_BY_KEY.get(course.productKey) ?? getReleasedUSProduct(course.courseKey);
+
+/** The state a US course is written for. A multi-state course has none. */
+function courseState(course: CourseEntry) {
+  const code = course.courseKey === "us-texas-class-d-water" ? "TX" : statePracticeBank(course.courseKey)?.stateCode;
+  return US_STATE_NAMES.find(state => state.code === code);
+}
+
 export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
-  .filter(course => course.isActive && course.examFamily !== "qc-state" && PRODUCT_BY_KEY.has(course.productKey))
+  .filter(course => course.isActive && course.examFamily !== "qc-state" && coursePageProduct(course))
   .map(course => {
-    const product = PRODUCT_BY_KEY.get(course.productKey)!;
+    const product = coursePageProduct(course)!;
+    const state = courseState(course);
     const isOntario = course.examFamily === "ontario";
     const isUS = course.examFamily === "us-wpi" || course.examFamily === "us-state";
     const jurisdictionLabel = isOntario
       ? "Ontario"
       : isUS
-        ? "United States"
+        ? state?.name ?? "United States"
         : "WPI-aligned jurisdictions";
     const trackLabel = isOntario && course.track === "water-distribution"
       ? "Water Distribution and Supply"
       : TRACK_LABELS[course.track];
     const level = levelLabel(course);
-    const examName = isOntario ? `Ontario ${course.displayName.replace(" — ", " ")}` : course.displayName;
+    const stateCourse = Boolean(statePracticeBank(course.courseKey));
+    const examName = isOntario ? `Ontario ${course.displayName.replace(" — ", " ")}`
+      : stateCourse ? stateExamName(course.displayName) : course.displayName;
+    // A mixed review spans several licenses, so it is not named after one exam.
+    const heading = examName.endsWith("General Practice") ? examName : `${examName} Exam Prep`;
     return {
       courseKey: course.courseKey,
       path: `/courses/${course.courseKey}`,
       displayName: course.displayName,
-      title: `${examName} Exam Prep`,
-      description: `Try 15 free ${examName} practice questions. Study a worked example, review the exam requirements and check your progress with a timed mock exam.`,
-      heading: `${examName} Exam Prep`,
+      title: heading,
+      description: stateCourse
+        ? `Try 15 free ${examName} practice questions, then study with worked solutions and a timed mock exam.`
+        : `Try 15 free ${examName} practice questions. Study a worked example, review the exam requirements and check your progress with a timed mock exam.`,
+      heading,
       jurisdictionLabel,
       trackLabel,
       levelLabel: level,
@@ -188,8 +231,8 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       mockExamPath: course.mockExamPath,
       flashcardPath: course.flashcardPath,
       formulaPath: course.formulaPath,
-      regionPath: isOntario ? "/canada/ontario" : isUS ? "/us" : "/wpi",
-      regionLabel: isOntario ? "Ontario exam prep" : isUS ? "US exam prep" : "WPI exam prep",
+      regionPath: isOntario ? "/canada/ontario" : state ? `/us/states/${state.slug}` : isUS ? "/us" : "/wpi",
+      regionLabel: isOntario ? "Ontario exam prep" : state ? `${state.name} exam prep` : isUS ? "US exam prep" : "WPI exam prep",
     };
   });
 

@@ -6,7 +6,7 @@ import { Link, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { US_STATE_DIRECTORY_META } from "@shared/usStateSeo";
 import USPageLayout, { USHero } from "@/components/USPageLayout";
-import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, matchedUSCourses, usCatalogueCourses } from "@shared/usExamRouting";
+import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, usCatalogueCourses } from "@shared/usExamRouting";
 
 export default function USStates() {
   const inventory = useOperatorInventory();
@@ -36,26 +36,23 @@ export default function USStates() {
   return <USPageLayout>
     <USHero title={US_STATE_DIRECTORY_META.h1}>
       <span className="us-badge">Exam guides for all 50 states</span>
-      <p>Select a state to see its exam requirements and available courses. Confirmed program matches and independent practice banks are listed separately.</p>
+      <p>Select your state to see its courses, prices and exam requirements.</p>
       <div className="us-filters">
         <label>Search states or authorities<input type="search" placeholder="State name, abbreviation or authority" value={search} onChange={event => setSearch(event.target.value)} /></label>
         <label>Show states<select value={filter} onChange={event => setFilter(event.target.value)}>
-          <option value="all">All states</option><option value="shared">With a confirmed shared WPI route</option><option value="dedicated">With state-specific or customized exams</option>
+          <option value="all">All states</option><option value="shared">States that use shared WPI exams</option><option value="dedicated">States with their own exams</option>
         </select></label>
       </div>
     </USHero>
     <main className="us-main">
-      <p role="status">{states.length} state routes shown. Open a state to check the exact stream, class and available preparation.</p>
+      <p role="status">{states.length} {states.length === 1 ? "state" : "states"} shown.</p>
       {stream && <p>Showing availability for <strong>{stream.label}</strong>. <Link className="us-text-link" href="/us/states">Show all streams</Link></p>}
       <div className="us-card-grid">{states.map(state => {
         const total = usCatalogueCourses(state, stream?.key).length;
-        const matched = matchedUSCourses(state, stream?.key).length;
-        const independent = total - matched;
         const option = wastewaterStudy(state.code, stream?.key, total > 0);
         return <Link key={state.code} href={`/us/states/${state.slug}${stream ? `?stream=${stream.key}` : ""}`} className="us-card us-state-card">
           <span className="us-code">{state.code}</span><strong>{state.name}</strong>
-          {matched > 0 && <small>{matched} confirmed program {matched === 1 ? "match" : "matches"}</small>}
-          {independent > 0 && <small>{independent} independent practice {independent === 1 ? "bank" : "banks"}</small>}
+          {total > 0 && <small>{total} {total === 1 ? "course" : "courses"}</small>}
           {listedStreams(inventory, state.code, stream?.key).map(item => <small key={item}>Wastewater {item} study pass</small>)}
           {option && <small>{option.title}</small>}
           {!total && !option && <small>No course listed for this stream. Check the state guide.</small>}
