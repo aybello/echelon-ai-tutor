@@ -1,0 +1,43 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-c",
+  "label": "Texas Water Operator General Practice — Class C-Level Topics",
+  "live": {
+    "count": 250,
+    "sha256": "c159cd9630ef871ac7ebac72622931adf7f7aac62c47adf47e923cb4b2da0b57"
+  },
+  "file": "questions/addendum-251-500.json",
+  "numberRange": {
+    "start": 251,
+    "end": 500
+  },
+  "count": 250,
+  "calculations": 71,
+  "fullBankCount": 500,
+  "sha256": "41075196ccc7a96e2f54dfd176bbef7de0125a2704ea1f82017e33375441b88f",
+  "modules": {
+    "Rules, licensing and records": 23,
+    "Source water and general water quality": 23,
+    "Safety and operator responsibilities": 26,
+    "Groundwater systems": 28,
+    "Surface water treatment": 28,
+    "Storage and distribution": 35,
+    "Disinfection": 27,
+    "Water utility math": 60
+  },
+  "difficulty": {
+    "medium": 153,
+    "easy": 89,
+    "hard": 8
+  },
+  "answerPositions": [
+    62,
+    63,
+    62,
+    63
+  ],
+  "cues": {
+    "longestRate": 0.33519553072625696,
+    "shortestRate": 0.09497206703910614
+  }
+}

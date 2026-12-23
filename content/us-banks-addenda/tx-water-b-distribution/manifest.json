@@ -1,0 +1,43 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-b-distribution",
+  "label": "Texas Class B Water Distribution Operator (practice bank)",
+  "live": {
+    "count": 250,
+    "sha256": "00e3a7e8f9d8a3c6df23755ba4c84340067be7f3b64747860eaec86a31f0136b"
+  },
+  "file": "questions/addendum-251-500.json",
+  "numberRange": {
+    "start": 251,
+    "end": 500
+  },
+  "count": 250,
+  "calculations": 75,
+  "fullBankCount": 500,
+  "sha256": "6688e1c9c53ce55a94736f550127e05127ae354e1f18e49ec9e3a85694acdb42",
+  "modules": {
+    "Safety": 23,
+    "General": 18,
+    "Laboratory": 40,
+    "Storage and distribution": 70,
+    "Disinfection": 21,
+    "Lower-class foundations": 29,
+    "Rules and regulations": 4,
+    "Math": 45
+  },
+  "difficulty": {
+    "medium": 156,
+    "easy": 58,
+    "hard": 36
+  },
+  "answerPositions": [
+    63,
+    62,
+    62,
+    63
+  ],
+  "cues": {
+    "longestRate": 0.32,
+    "shortestRate": 0.2057142857142857
+  }
+}

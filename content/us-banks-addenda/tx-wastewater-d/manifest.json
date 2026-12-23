@@ -1,0 +1,55 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-wastewater-d",
+  "label": "Texas Wastewater Treatment Plant Operator, Class D (Narrow practice bank)",
+  "live": {
+    "count": 400,
+    "sha256": "55220acbf8812e8bb7e5185ebc221baa5f6a1b5789b0153bfde1bc58f1aba5a2"
+  },
+  "file": "questions/addendum-401-500.json",
+  "numberRange": {
+    "start": 401,
+    "end": 500
+  },
+  "count": 100,
+  "calculations": 59,
+  "fullBankCount": 500,
+  "sha256": "9728e4bc3e73160f1a8ae0f796c7169dd793ff8cee21a58b2bcc0e6912dbc072",
+  "modules": {
+    "Statutes and Rules": 3,
+    "Management": 3,
+    "Pumping": 6,
+    "Ponds": 4,
+    "Disinfection": 6,
+    "Effluent Disposal": 5,
+    "Permits": 2,
+    "Design Criteria": 4,
+    "Safety": 2,
+    "Laboratory": 5,
+    "General Knowledge": 2,
+    "Collection": 3,
+    "Preliminary Treatment": 4,
+    "Primary Treatment": 5,
+    "Trickling Filters": 4,
+    "Activated Sludge": 5,
+    "Process Control": 4,
+    "Sludge Digestion": 5,
+    "Biosolids Disposal": 4,
+    "Math Problems": 24
+  },
+  "difficulty": {
+    "easy": 26,
+    "medium": 56,
+    "hard": 18
+  },
+  "answerPositions": [
+    25,
+    25,
+    25,
+    25
+  ],
+  "cues": {
+    "longestRate": 0.3170731707317073,
+    "shortestRate": 0.0975609756097561
+  }
+}

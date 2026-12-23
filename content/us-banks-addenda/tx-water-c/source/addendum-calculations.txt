@@ -1,0 +1,78 @@
+# New rows only. Numbered after every live question by scripts/lib/usBank.mjs.
+@Water utility math|TXWNTK|Water utility math (Class C)
+A crew digs a trench 120 ft long, 3 ft wide and 5 ft deep to replace a main. Using 27 cubic feet per cubic yard, how many cubic yards of soil are removed?|Length times width times depth, divided by 27|120*3*5/27|cu yd|1|1800.0,200.0,13.3|m
+A new 8-inch (0.667 ft) main is 1,500 ft long. Using 3.14 for pi and 7.48 gal per cubic foot, how many gallons does the main hold?|Pi times the square of half the diameter in feet, times length, times gallons per cubic foot|3.14*(0.667/2)*(0.667/2)*1500*7.48|gal|0|15674,524,980|m
+A new main holding 3,920 gal will be disinfected at 25 mg/L. Using 8.34, how many pounds of chlorine are needed?|Volume in million gallons times dose times 8.34|0.00392*25*8.34|lb|2|8.17,0.33,2.04|m
+@Groundwater systems|TXWCAT|Groundwater systems calculations (Class C)
+A well pump delivers 520 gpm. It lifts water 145 ft from the pumping water level to the discharge gauge, where the pressure is 52 psi. Friction loss is 18 ft. Use 2.31 ft of head per psi and a water horsepower divisor of 3,960. What water horsepower does the pump deliver?|Convert discharge pressure to feet of head, add lift and friction loss, then multiply total head by flow and divide by the water horsepower divisor|520*(145+52*2.31+18)/3960|hp|2|34.81,18.14,28.23|h
+Two wells blend into one header: 450 gpm at 210 mg/L hardness and 250 gpm at 90 mg/L. What is the mixed hardness?|Add each well's flow times hardness and divide by the combined flow|(450*210+250*90)/(450+250)|mg/L as CaCO3|1|150.0,110.0,300.0|m
+A groundwater plant treats 1.8 MGD and applies 2.2 mg/L of chlorine for virus inactivation. Using 8.34, how many pounds of chlorine per day are applied?|Multiply flow by dose and the conversion factor|1.8*2.2*8.34|lb/day|2|3.96,18.35,15.02|m
+@Surface water treatment|EPASDWA|Surface water treatment calculations (Class C)
+A plant treats 7.0 MGD and feeds dry alum at 30 mg/L. Using 8.34, how many pounds of alum are fed per day?|Multiply flow in MGD by dose and the factor|7.0*30*8.34|lb/day|1|210.2,2626.6,175.1|m
+Three operating filters, each 22 ft by 28 ft, share 6.0 MGD equally while a fourth is out of service. What is the loading rate? Use 1,440 minutes per day.|Convert flow to gpm and divide by the combined area of the operating filters|6000000/1440/(3*22*28)|gpm/sq ft|2|1.69,4.51,3.38|m
+@Storage and distribution|TXWCAT|Storage and distribution calculations (Class C)
+A delivery point needs 55 psi of pressure. What head in feet does that represent? Use 2.31 ft of head per psi.|Multiply the pressure by the feet-per-psi conversion|55*2.31|ft|2|23.81,110.00,254.10|m
+A tank must gain 300,000 gal, and the net fill rate is 500 gpm. How long will the fill take?|Divide the required volume by the net fill rate|300000/500|min|0|300,1200,500|m
+Water in a tank stands 150 ft above a service point. What static pressure does that provide at the point? Use 2.31 ft of head per psi.|Divide the elevation head in feet by the feet-per-psi conversion|150/2.31|psi|2|57.94,71.94,346.50|m
+A full pipe with a 16-inch inside diameter carries 2,400 gpm. What is the average water velocity? Use pi = 3.1416, 12 inches per foot, 7.48 gal/cu ft, and 60 seconds per minute.|Convert flow to cubic feet per second and divide by pi times the squared radius in feet|2400/7.48/60/(3.1416*(16/12/2)*(16/12/2))|ft/s|2|0.96,1.91,5.74|m
+A 400,000-gal tank serves a zone with a demand of 2.0 MGD. How long would the stored volume last at that demand with no inflow? Use 1,440 minutes per day.|Divide the tank volume by the demand converted to gallons per minute|400000/(2000000/1440)|min|1|144.0,576.0,200.0|m
+@Disinfection|EPASDWA|Disinfection calculations (Class C)
+A plant treats 6.0 MGD and applies a chlorine dose of 2.6 mg/L. Using 8.34, how many pounds of chlorine are applied per day?|Multiply flow by dose and the conversion factor|6.0*2.6*8.34|lb/day|2|15.60,43.37,91.70|m
+@Water utility math|TXWCAT|Water utility math (Class C)
+A plant treats 5.5 MGD at a chlorine dose of 2.7 mg/L. Using 8.34, how many pounds of chlorine are applied per day?|Multiply flow in MGD by dose and the factor|5.5*2.7*8.34|lb/day|2|14.85,49.27,91.70|m
+A feeder delivers 210 lb/day of dry coagulant to a plant treating 9.0 MGD. Using 8.34, what dose is applied?|Divide the daily feed weight by flow in MGD times the factor|210/(9.0*8.34)|mg/L|2|2.33,25.20,28.00|m
+At 5.0 MGD a plant applies a chlorine dose of 3.5 mg/L and measures a 1.0 mg/L residual. Using 8.34, how many pounds per day are consumed before that point?|Subtract residual from dose, then multiply by flow and the factor|(3.5-1.0)*5.0*8.34|lb/day|2|145.95,41.70,116.76|m
+A plant treating 6.0 MGD targets a dose of 30 mg/L on an active basis using a solution 48 percent active by weight. Using 8.34, how many pounds of delivered solution are needed per day?|Multiply flow by active dose and the factor, then divide by the active weight fraction|6.0*30*8.34/0.48|lb/day|1|720.6,1501.2,3000.0|m
+A rectangular basin is 160 ft by 38 ft with a 13-ft operating depth. At 3.2 MGD, what is the detention time? Use 7.48 gal/cu ft and 1,440 minutes per day.|Convert basin volume to gallons and divide by flow in gallons per minute|160*38*13*7.48/(3200000/1440)|min|1|42.3,158.3,410.0|m
+A circular contact tank is 60 ft in diameter and holds water 16 ft deep. At 5,000 gpm, what is the detention time? Use pi = 3.1416 and 7.48 gal/cu ft.|Multiply pi by the squared radius and depth, convert to gallons, and divide by flow|3.1416*(60/2)*(60/2)*16*7.48/5000|min|2|11.28,135.35,33.84|m
+Water moves at 2.4 ft/s through a full pipe with an 18-inch inside diameter. What flow does it carry? Use pi = 3.1416, 12 inches per foot, 7.48 gal/cu ft, and 60 seconds per minute.|Multiply velocity by the inside area in square feet and convert cubic feet per second to gallons per minute|2.4*3.1416*(18/12/2)*(18/12/2)*7.48*60|gpm|0|635,1269,3807|m
+A pump supplies a point 80 ft above the basin surface needing 30 psi residual with 20 ft of friction loss. Neglecting velocity head, what total head must the pump develop? Use 2.31 ft per psi.|Add elevation rise and friction loss to the required pressure converted to feet|80+20+30*2.31|ft|1|101.5,130.0,138.8|m
+A discharge gauge is 90 ft below a delivery point needing 48 psi, with 20 ft of head loss between them. Neglecting velocity head, what gauge pressure is needed? Use 2.31 ft per psi.|Add elevation rise and friction loss, convert to psi, and add the required delivery pressure|(90+20)/2.31+48|psi|2|78.3,74.6,101.8|m
+A pump delivers 2,000 gpm against 150 ft of total dynamic head. Using 3,960, what horsepower is transferred to the water?|Multiply flow by total dynamic head and divide by the conversion factor|2000*150/3960|hp|2|47.90,157.60,37.88|m
+A pump delivers 1,800 gpm against 140 ft of total dynamic head, and a test shows 75 hp at the shaft. Using 3,960, what is the pump efficiency?|Divide water horsepower by measured shaft horsepower and multiply by 100|1800*140/3960/75*100|%|2|60.00,67.90,75.00|m
+A pump's suction gauge reads -5 psi and its discharge gauge reads 62 psi at the same elevation with equal velocity heads. What head is added across the pump? Use 2.31 ft per psi.|Subtract the signed suction pressure from the discharge pressure and convert to feet|(62-(-5))*2.31|ft|2|131.67,29,143.22|m
+A 1,000-ft main has a 10-inch inside diameter. Using 12 inches per foot, pi = 3.1416, and 7.48 gal/cu ft, how many gallons does the full main hold?|Find the pipe volume from the inside radius and length and convert to gallons|3.1416*(10/12/2)*(10/12/2)*1000*7.48|gal|1|1019.9,8159.5,544.9|m
+A clearwell has 300,000 gal of operating volume, a flow of 2,500 gpm, and a baffling factor of 0.55. What effective contact time applies?|Divide operating volume by flow and multiply by the baffling factor|300000/2500*0.55|min|0|42,120,185|m
+A source water has 0.25 mg/L of natural fluoride, and the plant targets 0.7 mg/L. What added fluoride dose is needed?|Subtract the natural level from the target level|0.7-0.25|mg/L|2|0.95,0.25,0.70|m
+A tank is 40 ft in diameter and holds 20 ft of water. How many gallons is that? Use 0.785 and 7.48 gal/cu ft.|0.785 times diameter squared times depth times 7.48|0.785*40*40*20*7.48|gal|0|25120,4697,9395|m
+A plant treats 0.8 MGD and doses chlorine at 2.5 mg/L. How many pounds per day are used? Use 8.34.|Flow times dose times 8.34|0.8*2.5*8.34|lb/day|1|2.0,20.9,15.0|m
+Chlorine dose is 3.2 mg/L and the residual is 0.9 mg/L. What is the demand?|Dose minus residual|3.2-0.9|mg/L|1|4.1,3.6,2.9|m
+A pump runs 9 hours a day at 220 gpm. How many gallons does it pump each day? Use 60 minutes per hour.|Rate times hours times 60|220*9*60|gal|0|1980,316800,1467|m
+Water stands 92.4 ft above a hydrant. What is the static pressure? Use 2.31 ft per psi.|Height divided by 2.31|92.4/2.31|psi|0|213,28,90|m
+A pressure gauge shows 48 psi. How high would the water rise in feet? Use 2.31 ft per psi.|Pressure times 2.31|48*2.31|ft|1|20.8,50.3,158.9|m
+A well's static level is 85 ft and its pumping level is 121 ft. What is the drawdown?|Pumping level minus static level|121-85|ft|0|206,103,14|m
+A well pumps 270 gpm with 18 ft of drawdown. What is its specific capacity?|Pumping rate divided by drawdown|270/18|gpm/ft|1|48.6,6.7,252.0|m
+A bleach solution is 12.5 percent chlorine. How many pounds of solution give 10 lb of chlorine?|Pounds of chlorine divided by strength as a decimal|10/0.125|lb|0|12,8,125|m
+A plant filtered 1,500,000 gal and used 45,000 gal for backwash. What percent was used for backwash?|Backwash volume divided by filtered volume, times 100|45000/1500000*100|%|1|33.3,30.0,97.0|m
+A filter is 15 ft by 20 ft. What is its surface area?|Length times width|15*20|sq ft|0|70,35,150|m
+A filter with 300 sq ft of area treats 900 gpm. What is the loading rate?|Flow divided by area|900/300|gpm/sq ft|1|3.3,27.0,30.0|m
+A basin holds 60,000 gal and the flow is 500 gpm. What is the detention time in hours? Use 60 minutes per hour.|Volume divided by flow, divided by 60|60000/500/60|hr|1|120.0,0.5,48.0|m
+A main is 8 inches (0.667 ft) in diameter and 1,000 ft long. How many gallons does it hold? Use 0.785 and 7.48.|0.785 times diameter squared times length times 7.48|0.785*0.667*0.667*1000*7.48|gal|0|349,3916,37580|m
+A town of 3,600 people uses 432,000 gal in a day. What is the use per person?|Daily use divided by people|432000/3600|gal|0|83,5,12|m
+A meter read 154,300 gal last month and 161,900 gal this month. How much water was used?|Current reading minus last reading|161900-154300|gal|0|316200,253,56848|m
+A system produced 9.0 million gallons and sold 7.65 million gallons. What percent was lost?|Difference divided by production, times 100|(9.0-7.65)/9.0*100|%|1|17.6,85.0,23.5|m
+A trench is 300 ft long, 2.5 ft wide and 4 ft deep. How many cubic feet are dug?|Length times width times depth|300*2.5*4|cu ft|0|750,111,306|m
+A chlorine cylinder weighed 212 lb yesterday and 187 lb today. How much was used?|Starting weight minus ending weight|212-187|lb|0|399,1,88|m
+A 150-lb cylinder feeds 12 lb/day. How many days will it last?|Pounds in the cylinder divided by feed rate|150/12|days|1|18.0,8.0,6.2|m
+A pump feeds 5 mL of solution in 30 seconds. How many mL is that per hour? Use 3,600 seconds per hour.|Milliliters divided by seconds, times 3,600|5/30*3600|mL/hr|0|18000,150,10|m
+A sample of 25 mL is diluted to 100 mL and reads 0.60 mg/L. What is the chlorine in the original sample?|Reading times final volume divided by sample volume|0.60*100/25|mg/L|1|0.1,60.0,1.8|m
+A turbidity log shows 0.08, 0.10, 0.06 and 0.12 NTU. What is the average?|Sum of the readings divided by the number of readings|(0.08+0.10+0.06+0.12)/4|NTU|2|0.36,0.06,0.12|m
+Raw water is 14 NTU and settled water is 2.1 NTU. What percent of the turbidity was removed?|Difference divided by raw turbidity, times 100|(14-2.1)/14*100|%|1|15.0,56.7,11.9|m
+Convert 0.5 MGD to gallons per minute. Use 1,440 minutes per day.|Gallons per day divided by 1,440|500000/1440|gpm|0|20833,174,720|m
+Convert 3.0 cfs to gallons per minute. Use 7.48 gal/cu ft and 60 seconds per minute.|Cubic feet per second times 7.48 times 60|3.0*7.48*60|gpm|0|180,22,24|m
+A pipe carries 1.2 cfs with an area of 0.545 sq ft. What is the velocity?|Flow divided by area|1.2/0.545|ft/s|2|0.65,0.45,1.75|m
+Flushing needs 3 pipe volumes from a main that holds 1,300 gal at 260 gpm. How many minutes does it take?|Volumes times pipe volume divided by flow|3*1300/260|min|0|5,17,65|m
+A main of 5,000 gal is dosed at 25 mg/L of chlorine. How many pounds of chlorine are needed? Use 8.34.|Million gallons times dose times 8.34|0.005*25*8.34|lb|2|0.12,10.43,0.94|m
+A tank rises from 14 ft to 22 ft. Each foot holds 5,870 gal. How many gallons were added?|Change in level times gallons per foot|(22-14)*5870|gal|0|129140,82180,734|m
+A pump delivers 700 gpm. Demand is 480 gpm. How long will it take to add 66,000 gal to a tank?|Volume divided by net fill rate|66000/(700-480)|min|0|94,138,56|m
+A motor uses 15 kW for 8 hours at $0.12 per kWh. What is the cost?|kW times hours times price|15*8*0.12|dollars|2|120.00,1.80,43.20|m
+A water temperature is 15 degrees C. What is it in degrees F? Use C times 1.8 plus 32.|C times 1.8 plus 32|15*1.8+32|deg F|0|27,85,40|m
+The feeder setting is 60 percent and full output is 40 gal/day. What is the feed rate?|Full output times percent setting|40*0.60|gal/day|0|67,16,20|m
+A 1-acre pond is 5 ft deep. How many gallons does it hold? Use 325,851 gal per acre-foot.|Acre-feet times 325,851|5*325851|gal|0|325851,65170,217800|m
+Hardness is 8 grains per gallon. What is it in mg/L? Use 17.1 mg/L per grain per gallon.|Grains per gallon times 17.1|8*17.1|mg/L|1|2.1,59.8,25.1|m
+The residual at a tank outlet is 1.1 mg/L and contact time is 32 minutes. What is the CT?|Residual times contact time|1.1*32|mg-min/L|1|29.1,33.1,21.1|m
+A solution tank holds 50 gal of 3 percent solution. How many gallons of 12 percent solution were used to make it?|Volume times final strength divided by starting strength|50*3/12|gal|1|20.0,1.5,6.0|m
+A pump moves 400 gpm against 99 ft of head. What water horsepower is needed? Use 3,960.|Flow times head divided by 3,960|400*99/3960|hp|1|1.2,14.3,7.0|m
+A crew installs 1,260 ft of pipe in 6 days. What is the daily rate?|Length divided by days|1260/6|ft/day|0|756,158,21|m
+A fluoride residual is wanted at 0.7 mg/L and the raw water has 0.2 mg/L. What dose is needed?|Target minus natural level|0.7-0.2|mg/L|1|0.9,1.4,3.5|m
+Flow is 600 gpm for 24 hours. How many million gallons is that? Use 1,440 minutes per day.|Flow times 1,440 divided by 1,000,000|600*1440/1000000|MG|3|0.144,0.417,0.036|m

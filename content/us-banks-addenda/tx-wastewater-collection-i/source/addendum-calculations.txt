@@ -1,0 +1,86 @@
+# New rows only. Numbered after every live question by scripts/lib/usBank.mjs.
+@Wastewater characteristics|TXWWNTK|Wastewater characteristics calculations
+A community of 4000 people generates 120000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|120000/4000|gpcd|0|35,26,42|m
+A community of 2500 people generates 240000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|240000/2500|gpcd|0|110,82,134|m
+A community of 2500 people generates 360000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|360000/2500|gpcd|0|166,122,202|m
+@System operation|TXWWNTK|System operation calculations
+A community of 2500 people generates 500000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|500000/2500|gpcd|0|230,170,280|m
+Daily flows over the period were 1.4, 1.6, 2.1 MGD. What is the average daily flow?|Average = sum of the readings divided by the number of readings|(1.4+1.6+2.1)/3|MGD|2|1.95,1.44,2.38|m
+Daily flows over the period were 0.5, 0.9, 1.3, 1.7 MGD. What is the average daily flow?|Average = sum of the readings divided by the number of readings|(0.5+0.9+1.3+1.7)/4|MGD|2|1.26,0.94,1.54|m
+@Pumping|TXWWNTK|Pumping calculations
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 2 ft in 8 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*6*6*2*7.48)/8|gpm|0|61,45,74|m
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 3 ft in 5 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*6*6*3*7.48)/5|gpm|0|146,108,178|m
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 4 ft in 5 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*6*6*4*7.48)/5|gpm|0|194,144,237|m
+During a drawdown test with inflow shut off, a 8-ft diameter circular wet well drops 2 ft in 5 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*8*8*2*7.48)/5|gpm|0|173,128,210|m
+@Math problems|TXWWNTK|Math problems calculations
+A 100 mL flow-proportional composite is built from three equal periods with flows 1.1, 0.9, 1.5 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|100*1.1/(1.1+0.9+1.5)|mL|0|36,27,44|m
+A 120 mL flow-proportional composite is built from three equal periods with flows 0.6, 1, 1.4 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|120*0.6/(0.6+1+1.4)|mL|0|28,20,34|m
+A 150 mL flow-proportional composite is built from three equal periods with flows 1.1, 0.9, 1.5 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|150*1.1/(1.1+0.9+1.5)|mL|0|54,40,66|m
+A 200 mL flow-proportional composite is built from three equal periods with flows 1.1, 0.9, 1.5 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|200*1.1/(1.1+0.9+1.5)|mL|0|72,53,88|m
+Duplicate TSS results on one sample are 40 mg/L and 46 mg/L. What is the relative percent difference?|Relative percent difference = absolute difference divided by the mean, times 100|(46-40)/((40+46)/2)*100|percent|1|16,11.9,19.5|m
+A 6-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(6/12)*(6/12)*2.5|cfs|2|0.56,0.42,0.69|m
+An 8-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(8/12)*(8/12)*2.5|cfs|2|1,0.74,1.22|m
+A 10-inch diameter sewer flows full at a velocity of 2 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(10/12)*(10/12)*2|cfs|2|1.25,0.93,1.53|m
+A 12-inch diameter sewer flows full at a velocity of 3 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(12/12)*(12/12)*3|cfs|2|2.71,2,3.3|m
+A 15-inch diameter sewer flows full at a velocity of 3 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(15/12)*(15/12)*3|cfs|2|4.23,3.13,5.15|m
+An 18-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(18/12)*(18/12)*2.5|cfs|2|5.08,3.75,6.18|m
+A 21-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(21/12)*(21/12)*2.5|cfs|2|6.91,5.11,8.41|m
+An 8-inch sewer running full carries 2 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|2/(0.785*(8/12)*(8/12))|ft/s|2|6.59,4.87,8.03|m
+An 8-inch sewer running full carries 3.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|3.5/(0.785*(8/12)*(8/12))|ft/s|2|11.54,8.53,14.04|m
+A 10-inch sewer running full carries 2.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|2.5/(0.785*(10/12)*(10/12))|ft/s|2|5.27,3.9,6.42|m
+A 12-inch sewer running full carries 2 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|2/(0.785*(12/12)*(12/12))|ft/s|2|2.93,2.17,3.57|m
+A 15-inch sewer running full carries 1.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|1.5/(0.785*(15/12)*(15/12))|ft/s|2|1.41,1.04,1.71|m
+A sewer reach is 350 ft long and drops 1.75 ft. What is the slope in percent?|Drop divided by length, times 100|1.75/350*100|%|2|200.00,0.01,6.12|m
+A manhole rim is at elevation 642.50 ft and the invert is at 631.25 ft. How deep is the manhole from rim to invert?|Rim elevation minus invert elevation|642.50-631.25|ft|2|12.25,5.62,14.25|m
+A crew cleans 2,400 ft of sewer in 5 hours. What is the average cleaning rate?|Length cleaned divided by hours|2400/5|ft/hr|0|12000,40,300|m
+A hydrant fills a 1,500-gal truck tank at 250 gpm. How long does the fill take?|Tank volume divided by fill rate|1500/250|min|1|1.7,25.0,12.0|m
+A jetter uses 60 gpm. How many gallons are used in 25 minutes?|Flow rate times time|60*25|gal|0|240,85,750|m
+A rectangular wet well is 8 ft long and 6 ft wide. What is its floor area?|Length times width|8*6|sq ft|0|14,28,24|m
+A rectangular wet well is 8 ft by 6 ft with 5 ft of wastewater in it. What volume of wastewater does it hold?|Length times width times depth|8*6*5|cu ft|0|53,1795,19|m
+A wet well holds 240 cu ft of wastewater. Using 7.48 gal per cubic foot, how many gallons is that?|Cubic feet times 7.48|240*7.48|gal|0|32,2002,14976|m
+A pump delivers 180 gpm. How many gallons does it pump in 2.5 hours? Use 60 minutes per hour.|Flow times hours times 60|180*2.5*60|gal|0|450,4320,10800|m
+A pump ran for 6.5 hours and moved 97,500 gal. What was the average pumping rate? Use 60 minutes per hour.|Gallons divided by hours times 60 minutes|97500/(6.5*60)|gpm|0|15000,1625,625|m
+A sewer line has 12 manholes spaced evenly at 300 ft. How long is the line from the first manhole to the last?|Number of spaces times the spacing|(12-1)*300|ft|0|3600,3900,1800|m
+A city has 48 miles of sewer and cleaned 18 miles this year. What percent was cleaned?|Miles cleaned divided by total miles, times 100|18/48*100|%|1|26.7,62.5,27.3|m
+A gravity main carries 0.30 MGD. How many gallons per minute is that? Use 1,440 minutes per day.|Gallons per day divided by 1,440|300000/1440|gpm|0|12500,83,432|m
+A truck tank holds 1,000 gal of water. Using 8.34 lb per gallon, how much does the water weigh?|Gallons times 8.34|1000*8.34|lb|0|120,7480,62400|m
+Pressure at the bottom of a flooded manhole is needed. The water is 11.55 ft deep. Use 2.31 ft of water per psi.|Depth divided by 2.31|11.55/2.31|psi|1|26.7,2.7,9.2|m
+A trench is 60 ft long, 3 ft wide and 9 ft deep. How many cubic yards are dug? Use 27 cubic feet per cubic yard.|Length times width times depth, divided by 27|60*3*9/27|cu yd|0|1620,180,540|m
+A crew uses a 20 ft pipe length for a 460 ft reach. How many lengths are needed?|Reach length divided by pipe length|460/20|lengths|0|27,92,20|m
+A gauge reads 35 psi at a pump discharge. How many feet of water is that? Use 2.31 ft per psi.|Pressure times 2.31|35*2.31|ft|1|15.2,37.3,291.9|m
+A wet well level drops 3.0 ft in 6 minutes. What is the rate of drop in inches per minute? Use 12 inches per foot.|Drop in inches divided by minutes|3.0*12/6|in/min|1|0.5,216.0,0.6|m
+Four backups in January, 3 in February and 2 in March were reported. What was the monthly average?|Total backups divided by months|(4+3+2)/3|backups/month|1|9.0,0.8,4.5|m
+A service area has 420 homes with 2.5 people each. How many people are served?|Homes times people per home|420*2.5|people|0|168,670,2100|m
+A population of 1,050 produces 80 gal per person per day. What is the daily flow in gallons?|People times gallons per person|1050*80|gal/day|0|13,3500,1130|m
+An overflow ran at about 15 gpm for 1.5 hours. How many gallons spilled? Use 60 minutes per hour.|Flow rate times minutes|15*1.5*60|gal|0|22,900,600|m
+A dye tablet put in a manhole reaches the next one, 240 ft away, in 2 minutes. What is the velocity in feet per second? Use 60 seconds per minute.|Distance divided by seconds|240/(2*60)|ft/s|1|120.0,4.0,0.5|m
+At 2.0 ft/s, how long does wastewater take to travel 1,200 ft? Use 60 seconds per minute.|Distance divided by velocity, divided by 60|1200/2.0/60|min|1|600.0,40.0,20.0|m
+A pump draws 12 kW and runs 5 hours a day. How much energy does it use each day?|Power times hours|12*5|kWh|0|2,288,17|m
+Electricity costs $0.11 per kWh and a station used 1,800 kWh. What was the energy cost?|Energy used times unit price|1800*0.11|dollars|2|163.64,1980.00,19.80|m
+An asset inspection found 9 bad covers out of 120. What percent were bad?|Bad covers divided by total, times 100|9/120*100|%|1|13.3,92.5,8.1|m
+A manhole barrel has a 4-ft diameter. What is its cross-sectional area? Use 0.785 times diameter squared.|0.785 times diameter squared|0.785*4*4|sq ft|2|3.14,50.24,6.28|m
+A 4-ft diameter manhole has 3 ft of backed-up wastewater. How many cubic feet is that? Use 0.785 times diameter squared.|0.785 times diameter squared times depth|0.785*4*4*3|cu ft|1|9.4,150.7,12.6|m
+A blower moves 600 cu ft of air per minute. A manhole holds 150 cu ft. How many minutes does one air change take?|Space volume divided by blower rate|150/600|min|2|4.00,2.50,9.00|m
+A crew has 2,000 ft of line to televise at 25 ft per minute. How many minutes of camera travel is that?|Length divided by speed|2000/25|min|0|833,33,150|m
+A pump's rated flow is 300 gpm and a test shows 255 gpm. What percent of the rated flow is it delivering?|Measured flow divided by rated flow, times 100|255/300*100|%|0|118,15,18|m
+A bolt torque chart lists 72 inch-pounds. How many foot-pounds is that? Use 12 inches per foot.|Inch-pounds divided by 12|72/12|ft-lb|1|864.0,24.0,18.0|m
+A 6-inch pipe diameter must be entered in feet. What is it? Use 12 inches per foot.|Inches divided by 12|6/12|ft|2|72.00,2.00,0.60|m
+A sewer 500 ft long has a slope of 0.004 ft/ft. What is the drop from end to end?|Length times slope|500*0.004|ft|2|20.00,125.00,200.00|m
+The upstream invert is 25.00 ft above the station datum and the reach drops 2.40 ft. How far above the datum is the downstream invert?|Upstream invert minus drop|25.00-2.40|ft|2|27.40,23.80,10.42|m
+Lead and lag pumps deliver 220 gpm and 180 gpm when run together. How many gallons do they move in 15 minutes?|Total flow times minutes|(220+180)*15|gal|0|600,3300,3000|m
+A pump moves 400 gpm while 150 gpm flows into the wet well. How fast is the stored volume going down?|Pump rate minus inflow|400-150|gpm|0|550,267,125|m
+A wet well has 1,250 gal between the on and off levels and the net drawdown is 250 gpm. How long does the pump run?|Volume divided by net drawdown rate|1250/250|min|1|2.0,20.8,10.0|m
+A 1,200-lb load is lifted with a hoist rated at 2,000 lb. What percent of the rating is used?|Load divided by rating, times 100|1200/2000*100|%|0|167,40,6|m
+A crew finished 14 work orders in 4 days. At that rate, how many are finished in 10 days?|Orders per day times days|14/4*10|orders|0|56,140,24|m
+A gallon of root chemical treats 40 ft of pipe. How many gallons treat 1,000 ft?|Length divided by feet per gallon|1000/40|gal|0|400,50,2|m
+A temperature reading is 68 degrees F. What is it in degrees C? Use (F minus 32) times 5 divided by 9.|(F minus 32) times 5 divided by 9|(68-32)*5/9|deg C|1|64.8,37.8,55.6|m
+A truck debris tank holds 10 cu yd and is 65 percent full. How many cubic yards of debris are in it?|Capacity times percent full|10*0.65|cu yd|1|15.4,3.5,65.0|m
+A wet weather flow of 0.90 MGD compares with a dry weather flow of 0.36 MGD. What is the peaking ratio?|Wet weather flow divided by dry weather flow|0.90/0.36|to 1|1|0.4,0.5,1.3|m
+A sewer carries 1.5 cfs. How many gallons per minute is that? Use 448.8 gpm per cfs.|Cubic feet per second times 448.8|1.5*448.8|gpm|0|299,90,269|m
+Three pumps ran 4.2, 3.8 and 4.6 hours today. What was the total run time?|Sum of the run times|4.2+3.8+4.6|hr|1|4.2,8.0,37.8|m
+A crew drove 126 miles and used 14 gal of fuel. What was the fuel use in miles per gallon?|Miles divided by gallons|126/14|mpg|1|1.1,17.6,112.0|m
+A 200-ft jetter hose has 65 ft left on the reel. How many feet are in the pipe?|Total hose minus hose on the reel|200-65|ft|0|265,65,70|m
+Water stands 18 inches deep in a manhole. How deep is that in feet? Use 12 inches per foot.|Inches divided by 12|18/12|ft|1|216.0,1.8,0.7|m
+A daily flow of 450,000 gal comes from 1,500 connections. What is the average flow per connection?|Daily flow divided by connections|450000/1500|gal/day|0|33,12,3000|m
+A grease trap holds 1,000 gal and is pumped at 25 percent solids and grease by volume. How many gallons of solids and grease is that?|Volume times percent as a decimal|1000*0.25|gal|0|4000,750,25|m
+A pipe 400 ft long needs 0.5 cu yd of bedding per 10 ft. How many cubic yards are needed?|Length divided by 10, times 0.5|400/10*0.5|cu yd|0|200,80,40|m

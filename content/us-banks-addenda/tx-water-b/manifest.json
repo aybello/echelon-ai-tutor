@@ -1,0 +1,43 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-b",
+  "label": "Texas Water Operations — General Practice (Class B-level)",
+  "live": {
+    "count": 250,
+    "sha256": "6acfc259bc353cdd624d912d6ff9bbdd4aea0256622264ca2a15aa000fbc90f6"
+  },
+  "file": "questions/addendum-251-500.json",
+  "numberRange": {
+    "start": 251,
+    "end": 500
+  },
+  "count": 250,
+  "calculations": 73,
+  "fullBankCount": 500,
+  "sha256": "4781015308a5cfda98849a66a025baf0afe9716474bfba8d7a4738cacbb580cd",
+  "modules": {
+    "Rules, licensing and records": 22,
+    "Safety and operator responsibilities": 29,
+    "Source water and general water quality": 27,
+    "Groundwater systems": 26,
+    "Surface water treatment": 30,
+    "Storage and distribution": 29,
+    "Disinfection": 29,
+    "Water utility math": 58
+  },
+  "difficulty": {
+    "medium": 197,
+    "easy": 18,
+    "hard": 35
+  },
+  "answerPositions": [
+    62,
+    63,
+    63,
+    62
+  ],
+  "cues": {
+    "longestRate": 0.3220338983050847,
+    "shortestRate": 0.0847457627118644
+  }
+}

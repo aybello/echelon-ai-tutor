@@ -1,0 +1,29 @@
+# US bank addenda (staged, not imported)
+
+Questions to **add** to a bank that is already live, without changing any question already imported.
+The live folders in `content/us-banks/<id>` stay untouched, because the December 12 release record pins their files.
+
+Each folder holds:
+- `source/addendum-conceptual.txt` and `source/addendum-calculations.txt`: the new rows, numbered after every live question.
+- `addendum.json`: the bank ID and any source references the live bank does not already have.
+- `questions/addendum-<first>-<last>.json`: the new questions only. This is what an additive import inserts.
+- `manifest.json` and `REVIEW.md`: counts, checksums and a readable copy.
+
+Build or check: `node scripts/us-bank-addenda.mjs <build|check> <bank-id|--all>`.
+The script fails if the live questions would change, a number is reused, an answer gives itself away, or two levels of one Texas licence family share a question.
+
+## Texas, 2026-12-23
+
+These replace the Texas half of `content/us-banks-v2` for loading purposes. Do not import the v2 Texas banks.
+The v2 questions were checked (all math recalculated, wording read) and then corrected:
+- padding phrases on wrong answers removed, and unrelated wrong answers replaced;
+- questions that repeat a live question removed;
+- general Water A, B and C, and Collection I, II and III, no longer share questions with each other;
+- new questions written so that each of the 16 courses reaches 500 (about 1,300 written, checked for repeats against the live and staged questions);
+- off-topic, incorrect or unclear items fixed or dropped.
+
+The general Water B and C folders also keep the TCEQ need-to-know questions from the 2026-12-17 audit.
+
+Rule and limit questions were compared with the official Texas and federal rule text on 2026-12-23. Questions keep the `unreviewed` status that the importer expects. Nothing here has been imported.
+
+Import: `scripts/texas-expansion-release.mjs`. Instructions: `docs/handoff/MANUS-IMPORT-TEXAS-500.md`.

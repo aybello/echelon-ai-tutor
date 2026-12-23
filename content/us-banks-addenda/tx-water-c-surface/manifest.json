@@ -1,0 +1,43 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-c-surface",
+  "label": "Texas Class C Surface Water Operator (practice bank)",
+  "live": {
+    "count": 250,
+    "sha256": "64da08f366538f5b5d9f5327c57e6f8efe7c7344dc73c227fda1fd3b7fe66388"
+  },
+  "file": "questions/addendum-251-500.json",
+  "numberRange": {
+    "start": 251,
+    "end": 500
+  },
+  "count": 250,
+  "calculations": 75,
+  "fullBankCount": 500,
+  "sha256": "a98f355545ddb83444e911cab2e88d1de6f33537d38afe45f7a84c2631cf8225",
+  "modules": {
+    "Safety": 18,
+    "General": 32,
+    "Production and treatment": 70,
+    "Storage and distribution": 21,
+    "Disinfection": 37,
+    "Lower-class foundations": 7,
+    "Rules and regulations": 17,
+    "Math": 48
+  },
+  "difficulty": {
+    "easy": 34,
+    "medium": 179,
+    "hard": 37
+  },
+  "answerPositions": [
+    62,
+    63,
+    63,
+    62
+  ],
+  "cues": {
+    "longestRate": 0.30857142857142855,
+    "shortestRate": 0.017142857142857144
+  }
+}

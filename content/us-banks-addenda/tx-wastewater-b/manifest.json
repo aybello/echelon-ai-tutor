@@ -1,0 +1,55 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-wastewater-b",
+  "label": "Texas Wastewater Treatment — Class B-Level Independent Practice",
+  "live": {
+    "count": 302,
+    "sha256": "3a1cdcc32408ea130741a56c9f04fadf3b00e9327cb56655a26ac30a07a794a9"
+  },
+  "file": "questions/addendum-303-500.json",
+  "numberRange": {
+    "start": 303,
+    "end": 500
+  },
+  "count": 198,
+  "calculations": 77,
+  "fullBankCount": 500,
+  "sha256": "da78f2b53a1e053f670ae864dbefc755c33b6588ed9c1f55eb03c69dba54340a",
+  "modules": {
+    "Safety": 12,
+    "Statutes and Rules": 10,
+    "Permits": 10,
+    "Design Criteria": 10,
+    "Laboratory": 18,
+    "Management": 8,
+    "General Knowledge": 9,
+    "Collection": 8,
+    "Pumping": 16,
+    "Preliminary Treatment": 4,
+    "Primary Treatment": 6,
+    "Activated Sludge": 20,
+    "Disinfection": 12,
+    "Ponds": 2,
+    "Trickling Filters": 2,
+    "Process Control": 14,
+    "Sludge Digestion": 11,
+    "Biosolids Disposal": 5,
+    "Effluent Disposal": 2,
+    "Math Problems": 19
+  },
+  "difficulty": {
+    "medium": 129,
+    "easy": 29,
+    "hard": 40
+  },
+  "answerPositions": [
+    49,
+    49,
+    50,
+    50
+  ],
+  "cues": {
+    "longestRate": 0.30578512396694213,
+    "shortestRate": 0.09090909090909091
+  }
+}

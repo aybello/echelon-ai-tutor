@@ -1,0 +1,55 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-wastewater-treatment-c",
+  "label": "Texas Wastewater Treatment Plant Operator, Class C — Original Independent Practice",
+  "live": {
+    "count": 402,
+    "sha256": "36de504bafc2f85294a29ee169c935cb3409bc0b984251bb7c4ab61a2ec61313"
+  },
+  "file": "questions/addendum-403-500.json",
+  "numberRange": {
+    "start": 403,
+    "end": 500
+  },
+  "count": 98,
+  "calculations": 32,
+  "fullBankCount": 500,
+  "sha256": "c1aaa3c72eb30bfb4af135af0a1f9744e4041e8a1a335359c7295508414fa5bc",
+  "modules": {
+    "Trickling Filters": 6,
+    "Activated Sludge": 6,
+    "Disinfection": 6,
+    "Biosolids Disposal": 5,
+    "Statutes and Rules": 4,
+    "Permits": 7,
+    "Design Criteria": 4,
+    "Safety": 6,
+    "Laboratory": 5,
+    "Management": 3,
+    "General Knowledge": 3,
+    "Collection": 3,
+    "Pumping": 5,
+    "Preliminary Treatment": 5,
+    "Primary Treatment": 5,
+    "Ponds": 5,
+    "Process Control": 5,
+    "Sludge Digestion": 5,
+    "Effluent Disposal": 5,
+    "Math Problems": 5
+  },
+  "difficulty": {
+    "medium": 50,
+    "easy": 31,
+    "hard": 17
+  },
+  "answerPositions": [
+    25,
+    24,
+    25,
+    24
+  ],
+  "cues": {
+    "longestRate": 0.3181818181818182,
+    "shortestRate": 0.24242424242424243
+  }
+}
