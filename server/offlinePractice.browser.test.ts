@@ -43,7 +43,7 @@ it("installs the public workbook only, resumes offline, grades and clears progre
     const calls = requests.length;
     await page.reload();
     await page.getByText("Weir loading", { exact:true }).waitFor();
-    expect(requests).toHaveLength(calls);
+    expect(requests, `Unexpected offline requests: ${JSON.stringify(requests.slice(calls))}`).toHaveLength(calls);
     await page.getByRole("button", { name: "Clear progress and restart" }).click();
     expect(await page.evaluate(() => localStorage.length)).toBe(0);
     await page.getByRole("button", { name: "Français" }).click();
@@ -60,7 +60,7 @@ it("installs the public workbook only, resumes offline, grades and clears progre
     await page.reload();
     await page.getByText("8/8 correct").waitFor();
     expect(await page.getByRole("button", { name: "Wastewater" }).getAttribute("aria-pressed")).toBe("true");
-    expect(requests).toHaveLength(calls);
+    expect(requests, `Unexpected offline requests: ${JSON.stringify(requests.slice(calls))}`).toHaveLength(calls);
   } finally {
     await browser.close();
     server.close();

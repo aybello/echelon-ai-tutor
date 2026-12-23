@@ -798,7 +798,9 @@ export default function Admin() {
 
             <FounderReport days={overviewDays} onReview={() => selectSection("examResults")} />
 
-            {paidCourses && <section className="admin-priority-card" aria-labelledby="course-starts-title">
+            {paidCourses && <details className="admin-report-details" open={paidCourses.denied > 0}>
+              <summary>Paid course starts · {overviewDays} days</summary>
+              <section className="admin-priority-card" aria-labelledby="course-starts-title">
               <div className="admin-panel-heading">
                 <h2 id="course-starts-title">Paid course starts · {overviewDays} days</h2>
                 <button type="button" className="admin-text-action" onClick={() => selectSection("revenue")}>Review purchases →</button>
@@ -822,7 +824,8 @@ export default function Admin() {
                   </li>)}
                 </ul>
               </details>}
-            </section>}
+              </section>
+            </details>}
 
             <section className="admin-priority-card" aria-labelledby="priority-title">
               <div className="admin-panel-heading"><h2 id="priority-title">Priorities</h2><button type="button" className="admin-text-action" onClick={() => selectSection("learners")}>View learner activity →</button></div>

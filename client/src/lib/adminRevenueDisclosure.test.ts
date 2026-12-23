@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => ({
-  tab: "insights", data: undefined as any, loading: false, error: null as Error | null,
+  tab: "insights", data: undefined as any, kpis: undefined as any, loading: false, error: null as Error | null,
 }));
 vi.mock("react", async original => {
   const actual = await original<typeof import("react")>();
@@ -21,14 +21,17 @@ vi.mock("@/components/PurchaseEmailDelivery", () => ({ default: () => null }));
 vi.mock("@/components/ChangelogManager", () => ({ default: () => null }));
 vi.mock("@/components/ManagedDeskAdmin", () => ({ default: () => null }));
 vi.mock("@/lib/trpc", () => {
-  const procedures = new Proxy({}, { get: (_, name) => ({
-    useQuery: () => ({ data: name === "stats" ? h.data : undefined, isLoading: name === "stats" && h.loading,
+  const procedures = new Proxy({}, { get: (_, name) => name === "founder" ? {
+    report: { useQuery: () => ({ data: undefined, isLoading: false, isFetching: false, error: null }) },
+  } : ({
+    useQuery: () => ({ data: name === "stats" ? h.data : name === "getProductKpis" ? h.kpis : undefined, isLoading: name === "stats" && h.loading,
       isFetching: false, error: name === "stats" ? h.error : null, refetch: vi.fn() }),
     useMutation: () => ({ mutate: vi.fn() }),
   }) });
   return { trpc: { admin: procedures, productPulse: procedures, useUtils: () => ({}) } };
 });
 import Admin from "../pages/Admin";
+import { previewResult } from "../../../prototypes/ui-ux-preview/fixtures";
 
 const disclosure = "Hiring add-on payments are not included; this is not a complete cash/receipts reconciliation.";
 const caveat = "Not net of refunds, disputes or fees.";
@@ -37,7 +40,7 @@ const stats = {
   revenueBreakdown: { purchasesCAD: 100, subscriptionsCAD: 25, teamFlexAddedCAD: 50,
     teamFlexGrossCAD: 60, teamFlexAlreadyCountedCAD: 10, paidFlexOrders: 1, flexLicencesSold: 2 },
 };
-beforeEach(() => { vi.stubGlobal("React", React); h.data = stats; h.loading = false; h.error = null; });
+beforeEach(() => { vi.stubGlobal("React", React); h.tab = "insights"; h.data = stats; h.kpis = undefined; h.loading = false; h.error = null; });
 afterEach(() => vi.unstubAllGlobals());
 
 for (const tab of ["insights", "revenue"]) {
@@ -76,3 +79,31 @@ for (const tab of ["insights", "revenue"]) {
     }
   });
 }
+
+describe("Admin paid-course report disclosure", () => {
+  for (const denied of [0, 2]) {
+    it(`keeps the report ${denied ? "open for denied access" : "closed without denied access"} and preserves coverage limitations`, () => {
+      h.kpis = previewResult("admin.getProductKpis", {});
+      h.kpis.commercial = { ...h.kpis.commercial, accessCohortSize: 4, learningActivated: 2, learningActivationRate: 50,
+        paidCourses: { paidOrders: 7, unobserved: 3, denied, overdue: 2 - denied, waiting: 0,
+          review: [{ purchaseId: 19, productKey: "class1-water", reason: denied ? "denied" : "overdue" }] } };
+      const html = renderToStaticMarkup(React.createElement(Admin));
+      const report = html.match(/<details class="admin-report-details"[^>]*><summary>Paid course starts[\s\S]*?<\/section><\/details>/)?.[0];
+      expect(report).toBeDefined();
+      const openingTag = report!.slice(0, report!.indexOf(">") + 1);
+      if (denied) {
+        expect(openingTag).toContain('open=""');
+        expect(report).toContain('role="alert"');
+        expect(report).toContain("Access denied on the most recent check for 2 paid passes.");
+        expect(report).toContain('<details open="">');
+      } else {
+        expect(openingTag).not.toContain("open=");
+        expect(report).not.toContain('role="alert"');
+      }
+      expect(report).toContain("3 of 7 active individual orders have no recorded check.");
+      expect(report).toContain("They are excluded from the rate.");
+      expect(report).toContain("A missing answer alone does not establish a lockout.");
+      expect(report).toContain("Review purchases");
+    });
+  }
+});
