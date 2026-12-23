@@ -554,7 +554,7 @@ export default function QuizShell({
   }, [current?.id, timedSeconds, confirmed]);
 
   const timerPct = timedSeconds > 0 ? (timeLeft / timedSeconds) * 100 : 100;
-  const timerColor = timerPct > 50 ? "#059669" : timerPct > 25 ? "#D97706" : "#DC2626";
+  const timerColor = timerPct > 50 ? "#15803D" : timerPct > 25 ? "#92400E" : "#B91C1C";
 
   // Read afresh for each verified identity/course scope. The dashboard query key is
   // course-only, so accepting hook cache data here could expose identity A's result

@@ -23,7 +23,7 @@ import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { operatorInventory } from "@shared/operatorInventory";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice, usPricedProduct } from "@shared/products";
-import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
+import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection, requestedPricingKey } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { getStateByCode, usLocalExamLabel } from "@shared/usExamRouting";
@@ -1274,7 +1274,7 @@ export default function Pricing() {
   // A direct visit to the US domain should open its catalogue. Explicit Canadian
   // links, including a selected province, keep their original jurisdiction.
   const host = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host);
-  const requestedKey = pricingSearch.get("product");
+  const requestedKey = requestedPricingKey(pricingSearch);
   if (siteForHostname(host)?.region === "US" && !pricingSearch.has("country") &&
       !pricingSearch.has("province") && !pricingSearch.has("tab") &&
       (!requestedKey || requestedKey.startsWith("us-") || requestedKey.startsWith("wpi-"))) {
@@ -1393,6 +1393,15 @@ export default function Pricing() {
   );
   const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedProductKey);
   const selectedIndividualKey = selectedIndividualProduct?.key ?? "";
+  // Someone who already chose a course (an "unlock" button, an email, a course
+  // page) should land on its price and buy button, not two screens above them.
+  const arrivedWithCourse = useRef(Boolean(pricingSelection.requestedProductKey) && !window.location.hash);
+  const passPickerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!arrivedWithCourse.current || !selectedIndividualKey) return;
+    arrivedWithCourse.current = false;
+    if (window.scrollY < 40) passPickerRef.current?.scrollIntoView({ block: "start" });
+  }, [selectedIndividualKey]);
   // A bookmarked or cancelled Canadian pass must never select its US counterpart.
   const canadianPassHref = isUSPreparation && !commercialAvailability.isLoading && !selectedIndividualProduct
     && selectedProductKey.startsWith("wpi-") && liveIndividualProducts.some(product => product.key === selectedProductKey && product.available)
@@ -1732,7 +1741,7 @@ export default function Pricing() {
           </div>
           {showIndividual && (
             <div style={{ marginTop: 8, padding: "4px 0" }}>
-              <div style={{ margin: "20px 0 24px" }}>
+              <div ref={passPickerRef} style={{ margin: "20px 0 24px", scrollMarginTop: 16 }}>
 <label htmlFor="individual-course-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>{isUSPreparation ? tr("Select your stream and class", "Sélectionnez votre filière et votre classe") : tr("Select your jurisdiction, stream, and certification level", "Sélectionnez votre territoire de compétence, votre filière et votre niveau de certification")}</label>
                 <select
                   id="individual-course-picker"

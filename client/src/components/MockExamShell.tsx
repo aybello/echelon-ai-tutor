@@ -1178,16 +1178,16 @@ function MockExamWorkspace({
     if (examState === "results" && !legacyDraft && saveStatus === "idle" && !resultSavedRef.current) saveResult();
   }, [examState, legacyDraft, saveStatus]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Show feedback modal after mock exam results (with delay for user to see score)
+  // Ask for feedback once the learner has had time to read their score and weak topics.
   useEffect(() => {
     if (examState !== "results" || !results) return;
     if (!shouldShowReviewPrompt()) return;
-    const timer = setTimeout(() => setShowFeedbackModal(true), 3000);
+    const timer = setTimeout(() => setShowFeedbackModal(true), 25_000);
     return () => clearTimeout(timer);
   }, [examState, results]);
 
   const currentQ = questions[currentIdx];
-  const timerColor = timeLeft < 600 ? "#DC2626" : timeLeft < 1800 ? "#D97706" : resolvedAccent;
+  const timerColor = timeLeft < 600 ? "#DC2626" : timeLeft < 1800 ? "#B45309" : resolvedAccent;
 
   const toggleFlag = () => {
     setFlagged(f =>
@@ -1535,9 +1535,9 @@ function MockExamWorkspace({
           {/* Stats grid */}
           <div className="mes-stats-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 24 }}>
             {[
-              { label: t("mock.results.statCorrect"),   value: correctItems, color: "#059669", bg: "#DCFCE7" },
-              { label: t("mock.results.statIncorrect"), value: weighted ? questions.length - correctItems - skipped : incorrect, color: "#DC2626", bg: "#FEE2E2" },
-              { label: t("mock.results.statSkipped"),   value: skipped,   color: "#D97706", bg: "#FEF9C3" },
+              { label: t("mock.results.statCorrect"),   value: correctItems, color: "#166534", bg: "#DCFCE7" },
+              { label: t("mock.results.statIncorrect"), value: weighted ? questions.length - correctItems - skipped : incorrect, color: "#991B1B", bg: "#FEE2E2" },
+              { label: t("mock.results.statSkipped"),   value: skipped,   color: "#854D0E", bg: "#FEF9C3" },
               { label: t("mock.results.statFlagged"),   value: flagged.length, color: "#7C3AED", bg: "#EDE9FE" },
             ].map(({ label, value, color, bg }) => (
               <div key={label} style={{ background: bg, borderRadius: 14, padding: "16px 12px", textAlign: "center" }}>
@@ -1560,8 +1560,8 @@ function MockExamWorkspace({
               return (
                 <div key={module} style={{ marginBottom: 14 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: ms.color }}>{module}</span>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: barColor }}>{bd.correct}/{bd.total} ({Math.round(modPct * 100)}%)</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: `color-mix(in srgb, ${ms.color} 80%, #0F172A)` }}>{module}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: `color-mix(in srgb, ${barColor} 45%, #0F172A)` }}>{bd.correct}/{bd.total} ({Math.round(modPct * 100)}%)</span>
                   </div>
                   <div style={{ height: 8, background: "#F1F5F9", borderRadius: 4, overflow: "hidden" }}>
                     <div style={{ height: "100%", width: `${modPct * 100}%`, background: barColor, borderRadius: 4, transition: "width 0.6s ease" }} />
@@ -1595,9 +1595,9 @@ function MockExamWorkspace({
                     {q.scored === false && <p className="mb-2 text-xs text-slate-600">{t("mock.review.unscoredItem")}</p>}
                     {!reviewAvailable ? <div style={{ fontSize: 12, color: "#5B6B82" }}>{t("mock.review.unavailable")}</div> : <>
                     {!wasSkipped && !isCorrect && (
-                      <div style={{ fontSize: 12, color: "#DC2626", marginBottom: 4 }}>{t("mock.review.yourAnswer")} {q.options[a.selected!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
+                      <div style={{ fontSize: 13, color: "#B91C1C", marginBottom: 4 }}>{t("mock.review.yourAnswer")} {q.options[a.selected!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
                     )}
-                    <div style={{ fontSize: 12, color: "#059669", fontWeight: 600, marginBottom: q.explanation ? 4 : 0 }}>✓ {q.options[q.correct!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
+                    <div style={{ fontSize: 13, color: "#15803D", fontWeight: 600, marginBottom: q.explanation ? 4 : 0 }}>✓ {q.options[q.correct!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
                     {q.explanation && (
                       <details onToggle={event => {
                         if (event.currentTarget.open) observeActivity({ action: "explanation_opened", itemId: activityItemId(q) });
@@ -1731,7 +1731,7 @@ function MockExamWorkspace({
             <span style={{ fontSize: 11, fontWeight: 600, color: "#5B6B82" }}>
               {t("mock.active.answeredOfTotal", { answered, total: questions.length })}
             </span>
-            <span style={{ fontSize: 11, fontWeight: 600, color: flagged.length > 0 ? "#D97706" : "#94A3B8" }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: flagged.length > 0 ? "#92400E" : "#5B6B82" }}>
               {flagged.length > 0 ? t("mock.active.flaggedCount", { count: flagged.length }) : t("mock.active.questionOfTotal", { current: currentIdx + 1, total: questions.length })}
             </span>
           </div>
@@ -1800,7 +1800,7 @@ function MockExamWorkspace({
                     cursor: "pointer", fontFamily: "inherit",
                   }}
                 >
-                  <span style={{ marginRight: 10, fontWeight: 800, color: isSelected ? accentColor : "#94A3B8" }}>
+                  <span style={{ marginRight: 10, fontWeight: 800, color: isSelected ? accentColor : "#5B6B82" }}>
                     {String.fromCharCode(65 + displayIndex)}.
                   </span>
                   {opt}
@@ -1869,7 +1869,7 @@ function MockExamWorkspace({
                     padding: "6px 0", borderRadius: 6,
                     border: isCurrent ? `2px solid ${accentColor}` : "1px solid #E2E8F0",
                     background: isCurrent ? `${accentColor}18` : isFlaggedQ ? "#FEF9C3" : isAnswered ? "#DCFCE7" : "#F8FAFC",
-                    color: isCurrent ? accentColor : isFlaggedQ ? "#A16207" : isAnswered ? "#15803D" : "#94A3B8",
+                    color: isCurrent ? accentColor : isFlaggedQ ? "#A16207" : isAnswered ? "#15803D" : "#5B6B82",
                     fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
                   }}
                 >
@@ -1882,7 +1882,7 @@ function MockExamWorkspace({
             {[
               { color: "#DCFCE7", textColor: "#15803D", label: t("mock.nav.legendAnswered") },
               { color: "#FEF9C3", textColor: "#A16207", label: t("mock.nav.legendFlagged") },
-              { color: "#F8FAFC", textColor: "#94A3B8", label: t("mock.nav.legendUnanswered") },
+              { color: "#F8FAFC", textColor: "#5B6B82", label: t("mock.nav.legendUnanswered") },
             ].map(({ color, textColor, label }) => (
               <div key={label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 12, height: 12, borderRadius: 3, background: color, border: "1px solid #E2E8F0" }} />
