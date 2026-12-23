@@ -4,6 +4,10 @@
 
 **Snapshot · 18 December 2026** · Reviewed against [main at 84dd8338f](https://github.com/aybello/echelon-ai-tutor/commit/84dd8338fc132db7ca45dbb1547603408164fda1). Recheck GitHub before taking a task. Production status requires separate [release evidence](../build-release-verification.md).
 
+## Operator journey · 23 December 2026
+
+The [operator journey release guide](../operator-journey-release.md) covers admin reporting, revision, release checks, Teams and hiring, job qualifications, mock transfers and the offline workbook. Verify the integrated regional and operator trust changes first. Confirm proposed migrations 0093–0095 separately. Keep mock workers compatible during rollout and verify the live build before announcing availability.
+
 ## First priority · US wastewater
 
 **New York grade review · 20 December** · [19 study paths](../us-launch/NY-OPERATOR-PREP.md) cover four streams. All 19 grade paths have 1,000 indexed practice questions in a private release candidate. Twelve wastewater grades have separate timed forms. Keep the grade release disabled until technical review and access checks pass. Use the [Ontario quiz layout](DESIGN.md#one-practice-quiz-across-exams) for new study tools in every state. Verify the [drinking water corrections](../us-launch/NY-WATER-BANK-REVIEW.md) and complete the release checks before promoting. For the next state, confirm local authority evidence, approved grades and credible study outlines before adding weighted forms.
