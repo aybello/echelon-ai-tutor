@@ -521,7 +521,7 @@ export default function OrgDashboard() {
       (organizationQuery.data?.length === 1 ? organizationQuery.data[0].id : undefined);
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4 px-6 text-center">
-        <Building2 className="w-12 h-12 text-slate-300" />
+        <Building2 className="w-12 h-12 text-slate-500" />
         <h1 className="text-xl font-semibold text-slate-900">Manager Dashboard</h1>
         <p className="text-slate-500 max-w-sm">
           {isPostPurchaseTimeout
@@ -723,7 +723,7 @@ export default function OrgDashboard() {
                     ? `${termDays} day${termDays === 1 ? "" : "s"} remaining`
                     : "Expired"}
                 </span>
-                <span className="text-slate-300">·</span>
+                <span className="text-slate-500">·</span>
                 <span className="text-slate-500">{sixMonthPlan ? "Current term ends" : "Renews"} {formatDate(overview.termEnd)}</span>
               </div>
             </div>
@@ -738,7 +738,7 @@ export default function OrgDashboard() {
                   : "bg-red-500"
               }
             />
-            <div className="flex justify-between text-[10px] text-slate-300 mt-1">
+            <div className="flex justify-between text-[10px] text-slate-500 mt-1">
               <span>0%</span>
               <span className="text-slate-500 font-medium">{termRemainingPct}% remaining</span>
               <span>100%</span>
@@ -1160,7 +1160,7 @@ export default function OrgDashboard() {
                           {formatDate(m.assignedAt)}
                         </td>
                         <td className="px-4 py-3 text-slate-500" data-label="Last practice">
-                          {m.lastActive ? formatDate(m.lastActive) : <span className="text-slate-300">Never</span>}
+                          {m.lastActive ? formatDate(m.lastActive) : <span className="text-slate-500">Never</span>}
                         </td>
                         <td className="px-4 py-3" data-label="Accuracy">
                           {m.courseProgress && m.courseProgress.length > 1 ? (
@@ -1176,7 +1176,7 @@ export default function OrgDashboard() {
                                       cp.accuracy >= 75 ? 'text-green-600' : cp.accuracy >= 40 ? 'text-amber-600' : 'text-red-600'
                                     }`}>{cp.accuracy}%</span>
                                   ) : (
-                                    <span className="text-xs text-slate-300">—</span>
+                                    <span className="text-xs text-slate-500">—</span>
                                   )}
                                 </div>
                               ))}
@@ -1186,7 +1186,7 @@ export default function OrgDashboard() {
                               m.accuracy >= 75 ? 'text-green-600 font-medium' : m.accuracy >= 40 ? 'text-amber-600 font-medium' : 'text-red-600 font-medium'
                             }`}>{m.accuracy}%</span>
                           ) : (
-                            <span className="text-slate-300">—</span>
+                            <span className="text-slate-500">—</span>
                           )}
                         </td>
                         <td className="px-4 py-3" data-label="Study activity">
@@ -1227,7 +1227,7 @@ export default function OrgDashboard() {
                               </> : <p>No additional study details are available yet.</p>}
                             </div>
                           </details>
-                          <div className="flex items-center justify-end gap-1">
+                          <div className="operator-actions flex flex-wrap items-center justify-end gap-1">
                             <Button variant="ghost" size="sm" className="h-7 px-2.5 text-xs"
                               disabled={resendEnrollment.isPending}
                               onClick={() => resendEnrollment.mutate({ ...orgInput, email: m.email })}>
@@ -1584,7 +1584,7 @@ export default function OrgDashboard() {
                                 })}
                               </div>
                             ) : (
-                              <span className="text-xs text-slate-300">No mocks</span>
+                              <span className="text-xs text-slate-500">No mocks</span>
                             )}
                           </td>
                           <td className="px-4 py-3 text-xs text-slate-500">

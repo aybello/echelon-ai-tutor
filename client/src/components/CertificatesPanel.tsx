@@ -525,7 +525,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
               before expiry, and on the expiry date.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button type="button" variant="ghost" onClick={downloadTemplate}>
               <Download className="mr-2 h-4 w-4" /> CSV template
             </Button>
