@@ -20,7 +20,7 @@ export default function StudyNotesTopics({ courseKey, practiceModule, selectedTo
   const style = modules.find(module => module.name === active);
   return (
     <div style={{ padding: "20px 22px" }}>
-      <div style={{ fontSize: 13, color: "#64748B", marginBottom: 14 }}>
+      <div style={{ fontSize: 13, color: "#5B6B82", marginBottom: 14 }}>
         {resolution.topics.length === 0
           ? t("notes.none")
           : practiceModule && resolution.recommendedTopics.length === 0

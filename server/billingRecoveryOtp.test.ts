@@ -17,6 +17,7 @@ vi.mock("nodemailer", () => ({ default: { createTransport: () => ({ sendMail: st
 vi.mock("./routers/trainingRouter", () => ({ hasTrainingRecord: async () => false }));
 vi.mock("./_core/emailSession", () => ({
   issueVerifiedEmailSessionCookie: state.cookie,
+  verifiedSessionMaxAge: vi.fn(() => 1),
   clearVerifiedEmailSessionCookie: (res: TrpcContext["res"]) => res.clearCookie("synthetic", { path: "/" }),
   readVerifiedEmailFromRequest: vi.fn(), ECHELON_SESSION_COOKIE: "synthetic",
 }));

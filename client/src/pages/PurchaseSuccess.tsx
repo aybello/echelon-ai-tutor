@@ -163,7 +163,7 @@ export default function PurchaseSuccess() {
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
               {tr("Confirming your purchase…", "Confirmation de votre achat…")}
             </h1>
-            <p style={{ color: "#64748B", fontSize: 14 }}>
+            <p style={{ color: "#5B6B82", fontSize: 14 }}>
               {tr("Please wait while we verify your payment.", "Veuillez patienter pendant que nous vérifions votre paiement.")}
             </p>
           </>
@@ -173,7 +173,7 @@ export default function PurchaseSuccess() {
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
               {tr("We couldn't confirm this purchase", "Nous n’avons pas pu confirmer cet achat")}
             </h1>
-            <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
+            <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
               {tr("We could not verify your payment right now. If Stripe charged your card, do not purchase again. Check again or contact us for help.", "Nous n’avons pas pu vérifier votre paiement pour le moment. Si Stripe a débité votre carte, ne refaites pas l’achat. Relancez la vérification ou contactez-nous pour obtenir de l’aide.")}
             </p>
             {sessionId && retryButton}
@@ -199,7 +199,7 @@ export default function PurchaseSuccess() {
             <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>
               {tr("Payment Successful!", "Paiement réussi!")}
             </h1>
-            <p role="status" aria-live="polite" style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 8px" }}>
+            <p role="status" aria-live="polite" style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 8px" }}>
               {fulfillmentPending ? (
                 <>Your payment is confirmed. You do not need to purchase again. {verifySession.isPending
                   ? tr("Checking whether your course access is ready…", "Vérification de la disponibilité de votre accès au cours…")

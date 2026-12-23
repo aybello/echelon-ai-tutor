@@ -1,3 +1,4 @@
+import { stateLevelLabel } from "@shared/seoCatalog";
 import { useParams } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { isPaCourse } from "@shared/pennsylvaniaSession";
@@ -43,7 +44,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
   return <MockExamShell
     title={`${course.displayName} Practice Mock`}
-    badge={`${bank.stateName.toUpperCase()} · INDEPENDENT PRACTICE`}
+    badge={[bank.stateName, stateLevelLabel(courseKey)].filter(Boolean).join(" · ").toUpperCase()}
     noindex
     metaDescription={`Echelon practice session, not an official ${bank.stateName} exam blueprint or prediction.`}
     examQuestions={count}

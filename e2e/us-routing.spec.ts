@@ -27,13 +27,20 @@ async function mockServices(page: Page) {
 test("shared US catalogue uses all 16 canonical courses and never old shorthand routes", async ({page}) => {
   await mockServices(page);
   await page.goto("/us/courses");
-  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(16 + independentUSPracticeCourses().length);
+  // Shared and multi-state courses are listed here. A course written for one state is on that state's page.
+  await expect(page.locator("[data-course-key]")).toHaveCount(16 + 4);
+  await expect(page.locator('a[href="/us/states/texas"]')).toContainText("17 courses");
   for (const course of sharedUSCourses()) {
     const card=page.locator(`[data-course-key="${course.courseKey}"]`);
-    await expect(card.getByRole("link",{name:"Practice Quiz",exact:true})).toHaveAttribute("href",`${course.quizPath}?country=US`);
-    await expect(card.getByRole("link",{name:"Mock Exam",exact:true})).toHaveAttribute("href",`${course.mockExamPath}?country=US`);
-    await expect(card.getByRole("link",{name:"Flashcards",exact:true})).toHaveAttribute("href",`${course.flashcardPath}?country=US`);
+    await expect(card.getByRole("link",{name:`Course details for ${course.displayName}`,exact:true})).toHaveAttribute("href",`https://echelonpass.com/courses/${course.courseKey}`);
+    await expect(card).toContainText("US$");
   }
+  const course=sharedUSCourses()[1];
+  await page.goto(`/us/courses?country=US&stream=${course.track}&usProduct=${course.courseKey}`);
+  const open=page.locator(`[data-selected-course="${course.courseKey}"]`);
+  await expect(open.getByRole("link",{name:"Practice Quiz",exact:true})).toHaveAttribute("href",`${course.quizPath}?country=US`);
+  await expect(open.getByRole("link",{name:"Mock Exam",exact:true})).toHaveAttribute("href",`${course.mockExamPath}?country=US`);
+  await expect(open.getByRole("link",{name:"Flashcards",exact:true})).toHaveAttribute("href",`${course.flashcardPath}?country=US`);
 });
 
 test("state and stream selections survive reload and Back and expose only confirmed classes", async ({page}) => {
@@ -43,13 +50,13 @@ test("state and stream selections survive reload and Back and expose only confir
   await page.goto(`/us/courses?state=${state.code}`);
   await expect(page.getByRole("combobox",{name:"State",exact:true})).toHaveValue(state.code);
   const visibleCount = (stream?: string) => new Set([...matchedUSCourses(state,stream), ...independentUSPracticeCourses(state,stream)].map(item=>item.courseKey)).size;
-  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(visibleCount());
+  await expect(page.locator("[data-course-key]")).toHaveCount(visibleCount());
   const course=matchedUSCourses(state)[0];
   await page.getByRole("combobox",{name:"Certification stream",exact:true}).selectOption(course.track);
   await expect(page).toHaveURL(new RegExp(`state=${state.code}.*stream=${course.track}`));
   await page.reload();
   await expect(page.getByRole("combobox",{name:"Certification stream",exact:true})).toHaveValue(course.track);
-  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(visibleCount(course.track));
+  await expect(page.locator("[data-course-key]")).toHaveCount(visibleCount(course.track));
   await page.goBack();
   await expect(page.getByRole("combobox",{name:"Certification stream",exact:true})).toHaveValue("");
 });
@@ -57,32 +64,59 @@ test("state and stream selections survive reload and Back and expose only confir
 test("unrecognized states do not silently show a full matching catalogue", async ({page}) => {
   await mockServices(page);
   await page.goto("/us/courses?state=XX");
-  await expect(page.locator(".us-card[data-course-key]")).toHaveCount(0);
+  await expect(page.locator("[data-course-key]")).toHaveCount(0);
   await expect(page.getByRole("status")).toContainText("not recognized");
   const response=await page.goto("/us/states/not-a-state");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading",{name:"State Not Found"})).toBeVisible();
 });
 
-test("state-specific and customized streams have no misleading shared-course buttons", async ({page}) => {
+test("a state page lists only its own courses, then explains each stream", async ({page}) => {
   const state=Object.values(US_STATE_CONFIGS).find(item=>item.programs.some(program=>["wpi-customized","state-specific"].includes(program.examSystem)))!;
   expect(state).toBeDefined();
   await mockServices(page);
   await page.goto(`/us/states/${state.slug}`);
-  for (const program of state.programs.filter(program=>["wpi-customized","state-specific"].includes(program.examSystem))) {
+  // evaluateAll reads at once, so wait for the page to draw its courses first.
+  await expect(page.locator("#courses [data-course-key]").first()).toBeVisible();
+  const listed=await page.locator("#courses [data-course-key]").evaluateAll(cards=>cards.map(card=>card.getAttribute("data-course-key")));
+  expect(listed.sort()).toEqual([...new Set([...matchedUSCourses(state),...independentUSPracticeCourses(state)].map(course=>course.courseKey))].sort());
+  await expect(page.locator("#exam-details [data-program]")).toHaveCount(4);
+  for (const program of state.programs) {
     const section=page.locator(`[data-program="${program.stream}"]`);
-    const independent=independentUSPracticeCourses(state,program.stream);
-    if (independent.length) {
-      await expect(section).not.toContainText("No state-matched course");
-      await expect(section.locator(".us-badge")).toContainText("Independent practice available");
-    } else {
-      await expect(section).toContainText("No state-matched course");
-    }
-    await expect(section.locator("[data-course-key]")).toHaveCount(independent.length);
-    for (const course of independent) {
-      await expect(section.locator(`[data-independent-practice] [data-course-key="${course.courseKey}"]`)).toHaveCount(1);
-    }
+    await section.locator("summary").first().click();
+    await expect(section.getByText("Levels:")).toBeVisible();
   }
+  await expect(page.locator("main")).not.toContainText(/scope unconfirmed|no shared course|not a confirmed match/i);
+});
+
+test("every Texas course opens a course page with its price and one buy button", async ({page}) => {
+  await mockServices(page);
+  await page.goto("/us/states/texas");
+  await expect(page.locator("#courses [data-course-key]")).toHaveCount(17);
+  for (const key of ["us-texas-class-d-water","tx-water-b","tx-wastewater-collection-iii"]) {
+    await page.goto(`/courses/${key}?country=US&state=TX`);
+    await expect(page.locator("#exam-pass")).toContainText("US$");
+    await expect(page.locator(`#exam-pass [data-us-purchase="${key}"]`)).toHaveCount(1);
+    await expect(page.getByRole("link",{name:"Start the free preview"})).toHaveAttribute("href",/state=TX/);
+    await expect(page.getByRole("heading",{name:"Worked example"})).toBeVisible();
+  }
+});
+
+test("every kind of US page has the shared header, and the ones that end have the shared footer", async ({page}) => {
+  await mockServices(page);
+  for (const path of ["/us", "/us/states", "/us/states/texas", "/us/courses", "/us/resources", "/us/teams",
+    "/us/wastewater/treatment", "/us/wastewater/collection"]) {
+    await page.goto(path);
+    await expect(page.locator(".echelon-site-header"), path).toHaveCount(1);
+    await expect(page.locator(".site-footer"), path).toHaveCount(1);
+  }
+  // An open course is a study tool. It keeps the header and has no footer.
+  await page.goto("/us/wastewater/treatment?state=NY");
+  await expect(page.locator(".echelon-site-header")).toHaveCount(1);
+  await expect(page.getByRole("link", {name: "← Change state"})).toBeVisible();
+  await expect(page.locator(".site-footer")).toHaveCount(0);
+  // The course has its own study tabs, so the header does not repeat them.
+  await expect(page.locator(".echelon-course-bar")).toHaveCount(0);
 });
 
 test("US practice keeps US state through tools, names its own edition and never shows Western Canada", async ({page}) => {

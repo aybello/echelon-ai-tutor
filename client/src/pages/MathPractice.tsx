@@ -91,7 +91,7 @@ export default function MathPractice() {
 
       {/* Exam Tips */}
       <div className="math-content" style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px 0" }}>
-        <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
+        <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
           💡 Exam Strategy
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, marginBottom: 40 }}>
@@ -99,7 +99,7 @@ export default function MathPractice() {
             <div className="math-tip" key={tip.title} style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, padding: "16px 18px" }}>
               <div style={{ fontSize: 20, marginBottom: 8 }}>{tip.icon}</div>
               <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A", marginBottom: 4 }}>{tip.title}</div>
-              <div style={{ fontSize: 12, color: "#64748B", lineHeight: 1.6 }}>{tip.desc}</div>
+              <div style={{ fontSize: 12, color: "#5B6B82", lineHeight: 1.6 }}>{tip.desc}</div>
             </div>
           ))}
         </div>
@@ -107,7 +107,7 @@ export default function MathPractice() {
         {/* Course groups */}
         {COURSES.map(group => (
           <div key={group.group} style={{ marginBottom: 40 }}>
-            <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
+            <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
               {group.group}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>
@@ -130,7 +130,7 @@ export default function MathPractice() {
                   >
                     <div>
                       <div style={{ fontSize: 13, fontWeight: 700, color: item.color, marginBottom: 2 }}>{item.label}</div>
-                      <div style={{ fontSize: 11, color: "#64748B" }}>{item.sub}</div>
+                      <div style={{ fontSize: 11, color: "#5B6B82" }}>{item.sub}</div>
                     </div>
                     <div style={{ textAlign: "right" as const, flexShrink: 0 }}>
                       <div className="math-count" style={{ fontSize: 11, fontWeight: 700, color: "#7C3AED", background: "#F5F3FF", padding: "3px 8px", borderRadius: 6, marginBottom: 4 }}>

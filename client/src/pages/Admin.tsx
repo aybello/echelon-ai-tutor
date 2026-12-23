@@ -558,7 +558,7 @@ export default function Admin() {
   if (loading) {
     return (
       <div className="admin-auth-state ops-admin-surface" style={{ minHeight: "100vh", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div className="admin-auth-card" style={{ color: "#64748B", fontFamily: "'Sora', sans-serif", fontSize: 14 }}>Loading…</div>
+        <div className="admin-auth-card" style={{ color: "#5B6B82", fontFamily: "'Sora', sans-serif", fontSize: 14 }}>Loading…</div>
       </div>
     );
   }
@@ -581,7 +581,7 @@ export default function Admin() {
         <div className="admin-auth-card" style={{ textAlign: "center" }}>
           <ShieldCheck size={42} strokeWidth={1.6} style={{ color: "#B91C1C", marginBottom: 16 }} aria-hidden="true" />
           <div style={{ color: "#1E293B", fontSize: 18, fontWeight: 700, marginBottom: 8 }}>Admin access only</div>
-          <div style={{ color: "#64748B", fontSize: 13, marginBottom: 20 }}>Your account ({user.email ?? user.name}) does not have admin privileges.</div>
+          <div style={{ color: "#5B6B82", fontSize: 13, marginBottom: 20 }}>Your account ({user.email ?? user.name}) does not have admin privileges.</div>
           <Link href="/" className="admin-auth-link" style={{ display: "inline-block", padding: "10px 24px", borderRadius: 20, background: "#1D4ED8", color: "#fff", fontSize: 13, fontWeight: 700, fontFamily: "inherit", textDecoration: "none" }}>Back to home</Link>
         </div>
       </div>
@@ -1019,7 +1019,7 @@ export default function Admin() {
                 <div key={card.label} style={{ background: "#FFFFFF", borderRadius: 14, border: "1px solid rgba(0,0,0,0.07)", padding: "14px 16px" }}>
                   <div style={{ fontSize: 10, fontWeight: 700, color: "#475569", letterSpacing: "0.08em", textTransform: "uppercase" }}>{card.label}</div>
                   <div style={{ fontSize: 26, fontWeight: 700, marginTop: 6 }}>{card.value}</div>
-                  <div style={{ fontSize: 11, color: "#64748B", marginTop: 4, lineHeight: 1.4 }}>{card.note}</div>
+                  <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 4, lineHeight: 1.4 }}>{card.note}</div>
                 </div>
               ))}
             </div>
@@ -1029,11 +1029,11 @@ export default function Admin() {
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 700 }}>
                     Every captured email
-                    {leadsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{leadsQ.data.uniquePeople} people</span>}
+                    {leadsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{leadsQ.data.uniquePeople} people</span>}
                   </div>
-                  <p style={{ fontSize: 11, color: "#64748B", marginTop: 6 }}>Capture is not marketing consent. Copy enquiry addresses only to reply about that request; exports are operational records, not a promotional mailing list. Honour recorded opt-outs.</p>
+                  <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>Capture is not marketing consent. Copy enquiry addresses only to reply about that request; exports are operational records, not a promotional mailing list. Honour recorded opt-outs.</p>
                   {leadsQ.data && (
-                    <div style={{ fontSize: 11, color: "#64748B", marginTop: 4 }}>
+                    <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 4 }}>
                       Course trial {leadsQ.data.bySource.courseTrial} · Abandoned checkout {leadsQ.data.bySource.abandonedCheckout} · Contact form {leadsQ.data.bySource.contactForm} · Exam date booked {leadsQ.data.bySource.examDateBooked} · Waitlist {leadsQ.data.bySource.waitlist}
                     </div>
                   )}
@@ -1086,10 +1086,10 @@ export default function Admin() {
                     <option value="bought">Already bought</option>
                     <option value="opted_out">Opted out</option>
                   </select>
-                  <span style={{ fontSize: 11, color: "#64748B" }}>{leadFilter === "actionable" ? leadsQ.data.actionableOpenLeads : leadFilter === "all" ? leadsQ.data.uniquePeople : leadFilter === "bought" ? leadsQ.data.convertedLeads : leadsQ.data.optedOutPeople} matching people</span>
+                  <span style={{ fontSize: 11, color: "#5B6B82" }}>{leadFilter === "actionable" ? leadsQ.data.actionableOpenLeads : leadFilter === "all" ? leadsQ.data.uniquePeople : leadFilter === "bought" ? leadsQ.data.convertedLeads : leadsQ.data.optedOutPeople} matching people</span>
                 </div>
               )}
-              {leadsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+              {leadsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
               {leadsQ.error && (
                 <div style={{ padding: 32, textAlign: "center", color: "#B91C1C", fontSize: 13 }}>
                   Captured leads could not be loaded. Use Refresh to try again.
@@ -1111,7 +1111,7 @@ export default function Admin() {
                     <tbody>
                       {leadsQ.data.people.filter(person => matchesLeadTriageFilter(person, leadFilter)).map((person, index) => (
                         <tr key={person.email.toLowerCase()} style={{ borderTop: "1px solid rgba(0,0,0,0.05)" }}>
-                          <td style={{ padding: "10px 16px", fontSize: 12, color: "#64748B" }}>{index + 1}</td>
+                          <td style={{ padding: "10px 16px", fontSize: 12, color: "#5B6B82" }}>{index + 1}</td>
                           <td style={{ padding: "10px 16px", fontSize: 12, fontWeight: 600 }}>{person.email}</td>
                           <td style={{ padding: "10px 16px", fontSize: 12 }}>{person.name ?? "—"}</td>
                           <td style={{ padding: "10px 16px", fontSize: 12 }}>{person.phone ?? "—"}</td>
@@ -1124,7 +1124,7 @@ export default function Admin() {
                                 <summary style={{ cursor: "pointer", color: "#0369A1", fontSize: 11 }}>Read contact message</summary>
                                 <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontSize: 11, marginTop: 4 }}>{person.inquiryMessage}</div>
                               </details>
-                            ) : person.note ? <div style={{ fontSize: 11, color: "#64748B", marginTop: 2 }}>{person.note}</div> : null}
+                            ) : person.note ? <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 2 }}>{person.note}</div> : null}
                           </td>
                           <td style={{ padding: "10px 16px", fontSize: 11, fontWeight: 700, color: person.converted ? "#15803D" : "#B45309", whiteSpace: "nowrap" }}>
                             {person.converted ? "Bought" : "Not bought"}
@@ -1148,10 +1148,10 @@ export default function Admin() {
                               </label>
                             ) : person.followUpStage !== null ? <span>Trial sequence: {person.followUpStage}/2</span>
                               : person.recoveryEmailSentAt ? <span>Checkout recovery email sent</span>
-                              : <span style={{ color: "#64748B" }}>No follow-up recorded</span>}
+                              : <span style={{ color: "#5B6B82" }}>No follow-up recorded</span>}
                             {person.recoveredAt && <div style={{ color: "#15803D", marginTop: 4 }}>Checkout recovered</div>}
                           </td>
-                          <td style={{ padding: "10px 16px", fontSize: 12, color: "#64748B", whiteSpace: "nowrap" }}>{formatDate(person.createdAt)}</td>
+                          <td style={{ padding: "10px 16px", fontSize: 12, color: "#5B6B82", whiteSpace: "nowrap" }}>{formatDate(person.createdAt)}</td>
                           <td style={{ padding: "10px 16px" }}>
                             <button
                               className="admin-btn"
@@ -1179,7 +1179,7 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 Trial email signups
-                {trialsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{trialsQ.data.length} total</span>}
+                {trialsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{trialsQ.data.length} total</span>}
               </div>
               {trialsQ.data && trialsQ.data.length > 0 && (
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -1205,7 +1205,7 @@ export default function Admin() {
                 </div>
               )}
             </div>
-            {trialsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {trialsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {trialsQ.data && trialsQ.data.length === 0 && (
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No trial signups yet.</div>
             )}
@@ -1227,7 +1227,7 @@ export default function Admin() {
                       <td style={{ padding: "12px 16px", fontSize: 12 }}>
                         {row.phone
                           ? <a href={`tel:${row.phone}`} style={{ color: "#0369A1", textDecoration: "none" }}>{row.phone}</a>
-                          : <span style={{ color: "#94A3B8" }}>—</span>}
+                          : <span style={{ color: "#5B6B82" }}>—</span>}
                       </td>
                       <td style={{ padding: "12px 16px" }}>
                         <span style={{ padding: "3px 10px", borderRadius: 100, background: "#1D4ED820", color: "#38BDF8", fontSize: 10, fontWeight: 700 }}>{row.source}</span>
@@ -1236,14 +1236,14 @@ export default function Admin() {
                         {row.optOut ? "Opted out" : "Stage " + row.followUpStage + "/2"}
                         {row.lastFollowUpAt && <div>{formatDate(row.lastFollowUpAt)}</div>}
                       </td>
-                      <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>
+                      <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82" }}>{formatDate(row.createdAt)}</td>
                       <td style={{ padding: "12px 16px" }}>
                         <button
                           className="admin-btn"
                           onClick={() => { if (!row.optOut) copyEmail(row.email); }}
                           disabled={row.optOut}
                           title={row.optOut ? "Marketing opt-out" : "Copy address for operational use only; no marketing consent verified"}
-                          style={{ padding: "4px 10px", borderRadius: 8, border: "1px solid rgba(0,0,0,0.06)", background: "transparent", color: "#64748B", fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}
+                          style={{ padding: "4px 10px", borderRadius: 8, border: "1px solid rgba(0,0,0,0.06)", background: "transparent", color: "#5B6B82", fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}
                         >
                           {row.optOut ? "Opted out" : copiedEmail === row.email ? "✓" : "Copy"}
                         </button>
@@ -1262,7 +1262,7 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 Waitlist signups
-                {waitlistQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{waitlistQ.data.length} total</span>}
+                {waitlistQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{waitlistQ.data.length} total</span>}
               </div>
               {waitlistQ.data && waitlistQ.data.length > 0 && (
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -1286,7 +1286,7 @@ export default function Admin() {
                 </div>
               )}
             </div>
-            {waitlistQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {waitlistQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {waitlistQ.data && waitlistQ.data.length === 0 && (
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No waitlist signups yet.</div>
             )}
@@ -1307,14 +1307,14 @@ export default function Admin() {
                       <td style={{ padding: "12px 16px", fontSize: 13, fontWeight: 600, color: "#334155" }}>{row.email}</td>
                       <td style={{ padding: "12px 16px" }}>
                         <div style={{ fontSize: 12, fontWeight: 700, color: "#34D399" }}>{row.courseCode}</div>
-                        <div style={{ fontSize: 11, color: "#64748B" }}>{row.courseTitle}</div>
+                        <div style={{ fontSize: 11, color: "#5B6B82" }}>{row.courseTitle}</div>
                       </td>
-                      <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>
+                      <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82" }}>{formatDate(row.createdAt)}</td>
                       <td style={{ padding: "12px 16px", display: "flex", gap: 6 }}>
                         <button
                           className="admin-btn"
                           onClick={() => copyEmail(row.email)}
-                          style={{ padding: "4px 10px", borderRadius: 8, border: "1px solid rgba(0,0,0,0.06)", background: "transparent", color: "#64748B", fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}
+                          style={{ padding: "4px 10px", borderRadius: 8, border: "1px solid rgba(0,0,0,0.06)", background: "transparent", color: "#5B6B82", fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}
                         >
                           {copiedEmail === row.email ? "✓" : "Copy"}
                         </button>
@@ -1341,7 +1341,7 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 Mock exam score history
-                {scoresQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{scoresQ.data.length} results</span>}
+                {scoresQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{scoresQ.data.length} results</span>}
               </div>
               {scoresQ.data && scoresQ.data.length > 0 && (
                 <button
@@ -1357,7 +1357,7 @@ export default function Admin() {
               )}
             </div>
             <p style={{ padding: "12px 20px", margin: 0, fontSize: 11, color: "#475569" }}>Saved at shows when the result was recorded, in your browser's local time zone. Duration is the time spent on the exam.</p>
-            {scoresQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {scoresQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {scoresQ.error && <div role="alert" className="admin-panel-error">Score history could not be loaded. Use Refresh to try again.</div>}
             {scoresQ.data && scoresQ.data.length === 0 && (
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No exam results yet.</div>
@@ -1376,7 +1376,7 @@ export default function Admin() {
                   {scoresQ.data.map((row, i) => {
                     const pct = Math.round(row.score / row.total * 100);
                     const passed = row.passed === "yes";
-                    const typeStyle = EXAM_TYPE_COLORS[row.examType] ?? { bg: "rgba(0,0,0,0.07)", color: "#64748B" };
+                    const typeStyle = EXAM_TYPE_COLORS[row.examType] ?? { bg: "rgba(0,0,0,0.07)", color: "#5B6B82" };
                     const timeTaken = row.timeTakenSeconds !== null ? `${Math.floor(row.timeTakenSeconds / 60)}m ${row.timeTakenSeconds % 60}s` : "Not recorded";
                     const learner = scoreLearnerIdentity(row);
                     const savedAt = formatScoreSavedAt(row.createdAt);
@@ -1391,18 +1391,18 @@ export default function Admin() {
                           <span style={{ padding: "3px 10px", borderRadius: 100, background: typeStyle.bg + "30", color: typeStyle.color, fontSize: 10, fontWeight: 700 }}>
                             {EXAM_TYPE_LABELS[row.examType] ?? row.examType.toUpperCase()}
                           </span>
-                          {row.stream && <span style={{ marginLeft: 6, fontSize: 10, color: "#64748B" }}>{row.stream}</span>}
+                          {row.stream && <span style={{ marginLeft: 6, fontSize: 10, color: "#5B6B82" }}>{row.stream}</span>}
                         </td>
                         <td style={{ padding: "12px 16px" }}>
                           <span style={{ fontSize: 15, fontWeight: 800, color: passed ? "#34D399" : "#F87171" }}>{pct}%</span>
-                          <span style={{ marginLeft: 6, fontSize: 11, color: "#64748B" }}>{row.score}/{row.total}</span>
+                          <span style={{ marginLeft: 6, fontSize: 11, color: "#5B6B82" }}>{row.score}/{row.total}</span>
                         </td>
                         <td style={{ padding: "12px 16px" }}>
                           <span style={{ padding: "3px 10px", borderRadius: 100, background: passed ? "rgba(52,211,153,0.15)" : "rgba(248,113,113,0.15)", color: passed ? "#34D399" : "#F87171", fontSize: 10, fontWeight: 700 }}>
                             {passed ? "PASS" : "FAIL"}
                           </span>
                         </td>
-                        <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{timeTaken}</td>
+                        <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82" }}>{timeTaken}</td>
                         <td style={{ padding: "12px 16px", fontSize: 11, color: "#475569" }}>
                           <time dateTime={savedAt.iso} className="admin-score-saved-at"><strong>{savedAt.date}</strong><span>{savedAt.time}</span></time>
                         </td>
@@ -1424,8 +1424,8 @@ export default function Admin() {
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
                 <div>
                   <h2 style={{ fontSize: 16, fontWeight: 800, margin: 0, color: "#0F172A" }}>Recorded revenue</h2>
-                  <p style={{ fontSize: 12, color: "#64748B", marginTop: 5 }}>Includes qualifying individual purchases, active paid subscriptions and team payments — with known recovery backfill duplicates removed.</p>
-                  <p style={{ fontSize: 12, color: "#64748B", marginTop: 5 }}>{ADMIN_REVENUE_SCOPE_DISCLOSURE} Not net of refunds, disputes or fees.</p>
+                  <p style={{ fontSize: 12, color: "#5B6B82", marginTop: 5 }}>Includes qualifying individual purchases, active paid subscriptions and team payments — with known recovery backfill duplicates removed.</p>
+                  <p style={{ fontSize: 12, color: "#5B6B82", marginTop: 5 }}>{ADMIN_REVENUE_SCOPE_DISCLOSURE} Not net of refunds, disputes or fees.</p>
                 </div>
                 <strong style={{ color: "#0F766E", fontSize: 24 }}>{stats.isLoading ? "…" : stats.data ? `${formatAdminCurrency(stats.data.totalRevenueCAD)} + US$${stats.data.totalRevenueUSD.toFixed(2)}` : "Unavailable"}</strong>
               </div>
@@ -1444,12 +1444,12 @@ export default function Admin() {
                   ))}
                 </div>
               )}
-              <p style={{ color: "#64748B", fontSize: 11, marginTop: 12 }}>Native-USD state-bank orders are shown separately and are not converted or added to Canadian dollar totals. The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
+              <p style={{ color: "#5B6B82", fontSize: 11, marginTop: 12 }}>Native-USD state-bank orders are shown separately and are not converted or added to Canadian dollar totals. The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
             </section>
             <section aria-label="Team Flex order ledger" style={{ padding: "18px 20px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
                 <div><h2 style={{ margin: 0, fontWeight: 800, fontSize: 15, color: "#0F172A" }}>Team Flex orders</h2>
-                  <p style={{ margin: "5px 0 0", color: "#64748B", fontSize: 11 }}>Latest 50 team orders, paid and pending. Pending orders are not revenue.</p></div>
+                  <p style={{ margin: "5px 0 0", color: "#5B6B82", fontSize: 11 }}>Latest 50 team orders, paid and pending. Pending orders are not revenue.</p></div>
                 {businessQ.data && businessQ.data.orders.length > 0 && (
                   <button type="button" className="admin-btn" style={{ border: "1px solid #CBD5E1", borderRadius: 8, padding: "7px 12px", background: "#F8FAFC", cursor: "pointer" }}
                     onClick={() => downloadCSV(businessQ.data!.orders.map(order => ({
@@ -1465,14 +1465,14 @@ export default function Admin() {
                 )}
               </div>
               {businessQ.error && <p role="alert" className="admin-panel-error">Team orders could not be loaded. Select Refresh to retry.</p>}
-              {businessQ.isLoading && <p style={{ fontSize: 12, color: "#64748B" }}>Loading team orders…</p>}
+              {businessQ.isLoading && <p style={{ fontSize: 12, color: "#5B6B82" }}>Loading team orders…</p>}
               {businessQ.data && (
                 <>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "12px 0", fontSize: 12, color: "#334155" }}>
                     <span><strong>{businessQ.data.paidOrders}</strong> paid orders · {formatAdminCurrency(businessQ.data.paidRevenueCAD)} gross team payments</span>
                     <span><strong>{businessQ.data.abandonedOrders}</strong> pending orders · {formatAdminCurrency(businessQ.data.abandonedValueCAD)} quoted pre-tax</span>
                   </div>
-                  {businessQ.data.orders.length === 0 ? <p style={{ fontSize: 12, color: "#64748B" }}>No team orders recorded.</p> : (
+                  {businessQ.data.orders.length === 0 ? <p style={{ fontSize: 12, color: "#5B6B82" }}>No team orders recorded.</p> : (
                     <div role="region" aria-label="Team order history" tabIndex={0} style={{ overflowX: "auto" }}>
                       <table className="admin-ledger-table">
                         <thead><tr><th>Manager</th><th>Seats</th><th>Amount</th><th>Status</th><th>Created</th></tr></thead>
@@ -1494,7 +1494,7 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 Individual purchase records
-                {purchasesQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{purchasesQ.data.length} latest rows (up to 500)</span>}
+                {purchasesQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{purchasesQ.data.length} latest rows (up to 500)</span>}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 {purchasesQ.data && purchasesQ.data.length > 0 && (
@@ -1533,7 +1533,7 @@ export default function Admin() {
                 </button>
               </div>
             </div>
-            {purchasesQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {purchasesQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {purchasesQ.data && purchasesQ.data.length === 0 && (
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No individual purchases are recorded yet. Team orders and subscriptions are reported separately above.</div>
             )}
@@ -1553,15 +1553,15 @@ export default function Admin() {
                         <td style={{ padding: "12px 16px", fontSize: 11, color: "#475569" }}>#{row.id}</td>
                         <td style={{ padding: "12px 16px" }}>
                           <div style={{ fontSize: 12, fontWeight: 700, color: "#1E293B" }}>{row.productName}</div>
-                          <div style={{ fontSize: 10, color: "#64748B", marginTop: 2 }}>{row.productKey}</div>
+                          <div style={{ fontSize: 10, color: "#5B6B82", marginTop: 2 }}>{row.productKey}</div>
                         </td>
                         <td style={{ padding: "12px 16px", fontSize: 12, color: "#1E293B", fontWeight: 600 }}>{(row as any).customerName ?? <span style={{ color: "#334155", fontWeight: 400 }}>—</span>}</td>
-                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{row.email}</td>
-                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{(row as any).phone ?? <span style={{ color: "#334155" }}>—</span>}</td>
+                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#5B6B82" }}>{row.email}</td>
+                        <td style={{ padding: "12px 16px", fontSize: 12, color: "#5B6B82" }}>{(row as any).phone ?? <span style={{ color: "#334155" }}>—</span>}</td>
                         <td style={{ padding: "12px 16px" }}>
                           <span style={{ fontSize: 14, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD, row.paymentCurrency)}</span>
                         </td>
-                        <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>
+                        <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82" }}>{formatDate(row.createdAt)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1577,7 +1577,7 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 Active subscribers
-                {subscriptionsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{subscriptionsQ.data.length} subscriber{subscriptionsQ.data.length === 1 ? "" : "s"}</span>}
+                {subscriptionsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{subscriptionsQ.data.length} subscriber{subscriptionsQ.data.length === 1 ? "" : "s"}</span>}
               </div>
               <button
                 className="admin-btn"
@@ -1589,7 +1589,7 @@ export default function Admin() {
                 {reconcileSubs.isPending ? "Syncing..." : "Sync Subscriptions"}
               </button>
             </div>
-            {subscriptionsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {subscriptionsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {subscriptionsQ.data && subscriptionsQ.data.length === 0 && (
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No subscribers yet.</div>
             )}
@@ -1609,27 +1609,27 @@ export default function Admin() {
                         active: { bg: "rgba(52,211,153,0.15)", color: "#059669" },
                         past_due: { bg: "rgba(251,191,36,0.15)", color: "#D97706" },
                         cancelled: { bg: "rgba(239,68,68,0.15)", color: "#DC2626" },
-                        expired: { bg: "rgba(100,116,139,0.15)", color: "#64748B" },
+                        expired: { bg: "rgba(100,116,139,0.15)", color: "#5B6B82" },
                       };
                       const sc = statusColors[row.status] ?? { bg: "rgba(0,0,0,0.07)", color: "#475569" };
                       const tierLabel = row.tier === "all-access" ? "All Access" : row.tier.charAt(0).toUpperCase() + row.tier.slice(1);
                       return (
                         <tr key={row.id} className="admin-row" style={{ borderTop: "1px solid rgba(0,0,0,0.04)" }}>
-                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#94A3B8", fontWeight: 600 }}>#{i + 1}</td>
+                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82", fontWeight: 600 }}>#{i + 1}</td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ fontSize: 12, fontWeight: 700, color: "#6366F1" }}>{tierLabel}</span>
                           </td>
-                          <td style={{ padding: "12px 16px", fontSize: 13, color: "#1E293B", fontWeight: 500 }}>{row.customerName || <span style={{ color: "#94A3B8" }}>—</span>}</td>
+                          <td style={{ padding: "12px 16px", fontSize: 13, color: "#1E293B", fontWeight: 500 }}>{row.customerName || <span style={{ color: "#5B6B82" }}>—</span>}</td>
                           <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569" }}>{row.email}</td>
-                          <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569" }}>{row.phone || <span style={{ color: "#94A3B8" }}>—</span>}</td>
+                          <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569" }}>{row.phone || <span style={{ color: "#5B6B82" }}>—</span>}</td>
                           <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569", textTransform: "capitalize" }}>{row.province}</td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ padding: "3px 8px", borderRadius: 100, background: sc.bg, color: sc.color, fontSize: 10, fontWeight: 700, textTransform: "capitalize" }}>{row.status}</span>
                           </td>
-                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>
+                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82" }}>
                             {row.currentPeriodEnd ? new Date(row.currentPeriodEnd).toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" }) : "—"}
                           </td>
-                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>
+                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82" }}>{formatDate(row.createdAt)}</td>
                         </tr>
                       );
                     })}
@@ -1647,11 +1647,11 @@ export default function Admin() {
               <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <div style={{ fontSize: 13, fontWeight: 700 }}>
                   System health
-                  {healthQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>Last checked: {formatDate(healthQ.data.timestamp)}</span>}
+                  {healthQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>Last checked: {formatDate(healthQ.data.timestamp)}</span>}
                 </div>
-                <button className="admin-btn" onClick={() => healthQ.refetch()} style={{ padding: "6px 14px", borderRadius: 20, border: "1px solid rgba(255,255,255,0.1)", background: "transparent", color: "#64748B", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>↻ Refresh</button>
+                <button className="admin-btn" onClick={() => healthQ.refetch()} style={{ padding: "6px 14px", borderRadius: 20, border: "1px solid rgba(255,255,255,0.1)", background: "transparent", color: "#5B6B82", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>↻ Refresh</button>
               </div>
-              {healthQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Running checks…</div>}
+              {healthQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Running checks…</div>}
               {healthQ.data && (
                 <div style={{ padding: "16px 20px", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12 }}>
                   {healthQ.data.checks.map((c) => {
@@ -1664,7 +1664,7 @@ export default function Admin() {
                           <span style={{ fontSize: 14 }}>{statusIcon}</span>
                           <span style={{ fontSize: 12, fontWeight: 700, color: statusColor }}>{c.name}</span>
                         </div>
-                        <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.5 }}>{c.detail}</div>
+                        <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.5 }}>{c.detail}</div>
                       </div>
                     );
                   })}
@@ -1678,7 +1678,7 @@ export default function Admin() {
                 <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
                   <div style={{ fontSize: 13, fontWeight: 700 }}>
                     Recent activity (last 24 hours)
-                    <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{healthQ.data.recentPurchases.length} transaction(s)</span>
+                    <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{healthQ.data.recentPurchases.length} transaction(s)</span>
                   </div>
                 </div>
                 {healthQ.data.recentPurchases.length === 0 && (
@@ -1706,14 +1706,14 @@ export default function Admin() {
                               </span>
                             </td>
                             <td style={{ padding: "12px 16px", fontSize: 12, fontWeight: 700, color: "#1E293B" }}>{row.productKey}</td>
-                            <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{row.email}</td>
+                            <td style={{ padding: "12px 16px", fontSize: 12, color: "#5B6B82" }}>{row.email}</td>
                             <td style={{ padding: "12px 16px" }}>
                               {row.type === "subscription"
-                                ? <span style={{ fontSize: 12, color: "#94A3B8" }}>Monthly</span>
+                                ? <span style={{ fontSize: 12, color: "#5B6B82" }}>Monthly</span>
                                 : <span style={{ fontSize: 13, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD, row.paymentCurrency)}</span>
                               }
                             </td>
-                            <td style={{ padding: "12px 16px", fontSize: 11, color: "#64748B" }}>{formatDate(row.createdAt)}</td>
+                            <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82" }}>{formatDate(row.createdAt)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1731,10 +1731,10 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 Question error reports
-                {errorsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{errorsQ.data.length} open</span>}
+                {errorsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{errorsQ.data.length} open</span>}
               </div>
             </div>
-            {errorsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {errorsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {errorsQ.isError && <div role="alert" style={{ margin: 20, padding: 14, borderRadius: 10, background: "#FEF2F2", color: "#B91C1C", fontSize: 12 }}>Error reports could not be loaded: {errorsQ.error.message}. <button type="button" className="admin-text-action" onClick={() => void errorsQ.refetch()}>Try again</button></div>}
             {dismissErrorMessage && <div role="alert" style={{ margin: "0 20px 12px", padding: 12, borderRadius: 8, background: "#FEF2F2", color: "#B91C1C", fontSize: 12 }}>{dismissErrorMessage}</div>}
             {errorsQ.data && errorsQ.data.length === 0 && (
@@ -1752,17 +1752,17 @@ export default function Admin() {
                             <span style={{ padding: "3px 10px", borderRadius: 100, background: typeStyle.bg, color: typeStyle.color, fontSize: 10, fontWeight: 700 }}>
                               {REPORT_TYPE_LABELS[row.reportType] ?? row.reportType}
                             </span>
-                            <span style={{ padding: "3px 10px", borderRadius: 100, background: "rgba(0,0,0,0.07)", color: "#64748B", fontSize: 10, fontWeight: 600 }}>
+                            <span style={{ padding: "3px 10px", borderRadius: 100, background: "rgba(0,0,0,0.07)", color: "#5B6B82", fontSize: 10, fontWeight: 600 }}>
                               Q{row.questionId} · {row.module}
                             </span>
                             <span style={{ fontSize: 10, color: "#475569" }}>{formatDate(row.createdAt)}</span>
                           </div>
-                          <div style={{ fontSize: 13, color: "#64748B", lineHeight: 1.5, marginBottom: row.details ? 6 : 0 }}>
+                          <div style={{ fontSize: 13, color: "#5B6B82", lineHeight: 1.5, marginBottom: row.details ? 6 : 0 }}>
                             {row.questionText}
                           </div>
                           {row.details && (
-                            <div style={{ fontSize: 12, color: "#64748B", marginTop: 6, padding: "8px 12px", background: "rgba(0,0,0,0.04)", borderRadius: 8, lineHeight: 1.5 }}>
-                              <strong style={{ color: "#64748B" }}>Details:</strong> {row.details}
+                            <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 6, padding: "8px 12px", background: "rgba(0,0,0,0.04)", borderRadius: 8, lineHeight: 1.5 }}>
+                              <strong style={{ color: "#5B6B82" }}>Details:</strong> {row.details}
                             </div>
                           )}
                         </div>
@@ -1788,11 +1788,11 @@ export default function Admin() {
           <div role="group" aria-label="Feedback type" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16 }}><button type="button" className="admin-btn" aria-pressed={feedbackView === "ratings"} onClick={() => setFeedbackView("ratings")}>Ratings & reviews</button><button type="button" className="admin-btn" aria-pressed={feedbackView === "requests"} onClick={() => setFeedbackView("requests")}>Feature requests</button><button type="button" className="admin-btn" aria-pressed={feedbackView === "pulse"} onClick={() => { setFeedbackView("pulse"); setFeedbackPage(1); }}>Product pulse</button></div>
           {feedbackView === "requests" ? <AdminFeatureRequests /> : feedbackView === "pulse" ? (
             <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
-              <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", fontSize: 13, fontWeight: 700 }}>How Echelon is working <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{pulseQ.data?.length ?? 0} entries on this page</span></div>
-              {pulseQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+              <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", fontSize: 13, fontWeight: 700 }}>How Echelon is working <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{pulseQ.data?.length ?? 0} entries on this page</span></div>
+              {pulseQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
               {pulseQ.error && <div role="alert" className="admin-panel-error">Product pulse could not be loaded. Use Refresh to try again.</div>}
               {pulseQ.data?.length === 0 && <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No product pulse responses yet.</div>}
-              {pulseQ.data && pulseQ.data.length > 0 && <div style={{ display: "flex", flexDirection: "column" }}>{pulseQ.data.map(row => <div key={row.id} className="admin-row" style={{ padding: "16px 20px", borderTop: "1px solid rgba(0,0,0,0.04)" }}><div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}><strong>{row.response === "found_what_needed" ? "Found what they needed" : row.response === "got_stuck" ? "Got stuck" : "Suggestion"}</strong><span style={{ padding: "3px 10px", borderRadius: 100, background: "#DBEAFE", color: "#1D4ED8", fontSize: 10, fontWeight: 700 }}>{row.courseKey}</span><span style={{ fontSize: 10, color: "#475569" }}>{formatDate(row.createdAt)}</span></div>{row.comment && <div style={{ marginTop: 8, fontSize: 13, color: "#64748B", lineHeight: 1.5 }}>&quot;{row.comment}&quot;</div>}<div style={{ marginTop: 6, fontSize: 11, color: "#64748B" }}>{row.email ?? (row.userId ? `User #${row.userId}` : "Anonymous")} · {row.source}</div></div>)}</div>}
+              {pulseQ.data && pulseQ.data.length > 0 && <div style={{ display: "flex", flexDirection: "column" }}>{pulseQ.data.map(row => <div key={row.id} className="admin-row" style={{ padding: "16px 20px", borderTop: "1px solid rgba(0,0,0,0.04)" }}><div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}><strong>{row.response === "found_what_needed" ? "Found what they needed" : row.response === "got_stuck" ? "Got stuck" : "Suggestion"}</strong><span style={{ padding: "3px 10px", borderRadius: 100, background: "#DBEAFE", color: "#1D4ED8", fontSize: 10, fontWeight: 700 }}>{row.courseKey}</span><span style={{ fontSize: 10, color: "#475569" }}>{formatDate(row.createdAt)}</span></div>{row.comment && <div style={{ marginTop: 8, fontSize: 13, color: "#5B6B82", lineHeight: 1.5 }}>&quot;{row.comment}&quot;</div>}<div style={{ marginTop: 6, fontSize: 11, color: "#5B6B82" }}>{row.email ?? (row.userId ? `User #${row.userId}` : "Anonymous")} · {row.source}</div></div>)}</div>}
               <nav aria-label="Product pulse pagination" style={{ padding: "12px 20px", display: "flex", alignItems: "center", gap: 12 }}><button type="button" className="admin-btn" disabled={feedbackPage === 1 || pulseQ.isFetching} onClick={() => setFeedbackPage(page => Math.max(1, page - 1))}>Previous</button><span aria-live="polite">Page {feedbackPage}</span><button type="button" className="admin-btn" disabled={pulseQ.isFetching || !!pulseQ.error || pulseQ.data?.length !== 200 || feedbackPage >= 1_000_000} onClick={() => setFeedbackPage(page => page + 1)}>Next</button></nav>
             </div>
           ) : (
@@ -1800,7 +1800,7 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 User feedback
-                {feedbackQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{feedbackQ.data.length} entries on this page</span>}
+                {feedbackQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{feedbackQ.data.length} entries on this page</span>}
               </div>
               {feedbackQ.data && feedbackQ.data.length > 0 && (
                 <button
@@ -1830,9 +1830,9 @@ export default function Admin() {
                 <option value="all">All ratings</option>
                 <option value="low">Low ratings (2 or below)</option>
               </select>
-              <span style={{ fontSize: 11, color: "#64748B" }}>Filtered before pagination. Up to 200 entries per page.</span>
+              <span style={{ fontSize: 11, color: "#5B6B82" }}>Filtered before pagination. Up to 200 entries per page.</span>
             </div>
-            {feedbackQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {feedbackQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {feedbackQ.error && <div role="alert" className="admin-panel-error">Feedback could not be loaded. Use Refresh to try again.</div>}
             {feedbackQ.data && feedbackQ.data.length === 0 && (
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No feedback on this page for the selected ratings.</div>
@@ -1857,11 +1857,11 @@ export default function Admin() {
                             <span style={{ fontSize: 10, color: "#475569" }}>{formatDate(row.createdAt)}</span>
                           </div>
                           {row.comment && (
-                            <div style={{ fontSize: 13, color: "#64748B", lineHeight: 1.5, marginBottom: 4 }}>
+                            <div style={{ fontSize: 13, color: "#5B6B82", lineHeight: 1.5, marginBottom: 4 }}>
                               "{row.comment}"
                             </div>
                           )}
-                          <div style={{ fontSize: 11, color: "#64748B", marginTop: 4 }}>
+                          <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 4 }}>
                             {row.email ? row.email : row.userId ? `User #${row.userId}` : "Anonymous"}
                           </div>
                         </div>
@@ -1893,7 +1893,7 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
               <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 6 }}>✓ Question sourcing and review</div>
-              <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.5 }}>
+              <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.5 }}>
                 Review the answer, rationale and distractors against a primary source. Publishing an approval makes the question learner-visible. Reviewer identity and time are recorded by the server.
               </div>
             </div>
@@ -1908,7 +1908,7 @@ export default function Admin() {
                 ].map(([label, value]) => (
                   <div key={String(label)} style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: 10, padding: "10px 12px" }}>
                     <div style={{ fontSize: 18, fontWeight: 900 }}>{String(value)}</div>
-                    <div style={{ fontSize: 10, color: "#64748B", fontWeight: 700 }}>{String(label)}</div>
+                    <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 700 }}>{String(label)}</div>
                   </div>
                 ))}
               </div>
@@ -1933,9 +1933,9 @@ export default function Admin() {
               </select>
               {governanceQueueQ.data && <span style={{ fontSize: 11, color: "#526779" }}>{governanceQueueQ.data.total} matching questions</span>}
             </div>
-            {governanceQueueQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading review queue…</div>}
+            {governanceQueueQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading review queue…</div>}
             {governanceQueueQ.error && <div role="alert" style={{ padding: 20, color: "#B91C1C" }}>Question review could not be loaded: {governanceQueueQ.error.message}</div>}
-            {governanceQueueQ.data?.rows.length === 0 && <div style={{ padding: 40, textAlign: "center", color: "#64748B", fontSize: 13 }}>No questions in this review state.</div>}
+            {governanceQueueQ.data?.rows.length === 0 && <div style={{ padding: 40, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>No questions in this review state.</div>}
             {governanceQueueQ.data?.rows.map((row) => {
               const options = parseReviewOptions(row.options);
               const answerValid = !!options && row.correctIndex >= 0 && row.correctIndex < 4;
@@ -1945,8 +1945,8 @@ export default function Admin() {
                   <div style={{ flex: "1 1 580px" }}>
                     <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8, flexWrap: "wrap" }}>
                       <span style={{ padding: "3px 8px", borderRadius: 100, background: "#DBEAFE", color: "#1D4ED8", fontSize: 10, fontWeight: 800 }}>{row.bankKey} #{row.questionNum}</span>
-                      <span style={{ fontSize: 10, color: "#64748B" }}>{row.module}</span>
-                      <span style={{ fontSize: 10, color: "#64748B", textTransform: "capitalize" }}>{row.reviewStatus.replace("_", " ")}</span>
+                      <span style={{ fontSize: 10, color: "#5B6B82" }}>{row.module}</span>
+                      <span style={{ fontSize: 10, color: "#5B6B82", textTransform: "capitalize" }}>{row.reviewStatus.replace("_", " ")}</span>
                     </div>
                     <div style={{ fontSize: 14, color: "#15283A", lineHeight: 1.6, fontWeight: 700 }}>{row.question}</div>
                     {answerValid ? <ol className="admin-review-options">{options!.map((option, index) => <li className="admin-review-option" data-correct={index === row.correctIndex} key={index}><strong>{String.fromCharCode(65 + index)}.</strong> {option} {index === row.correctIndex && <span> · Keyed answer</span>}</li>)}</ol>
@@ -1955,7 +1955,7 @@ export default function Admin() {
                     {row.steps && <div className="admin-review-detail"><strong>Calculation steps:</strong><ol style={{ margin: "8px 0 0", paddingLeft: 20 }}>{formatReviewSteps(row.steps).map((step, index) => <li key={index}>{step}</li>)}</ol></div>}
                     <div style={{ fontSize: 11, color: "#526779" }}>Difficulty: {row.difficulty || "not set"} · Calculation: {row.isCalc === "yes" ? "yes" : "no"}</div>
                     {(row.sourceTitle || row.sourceReference) && (
-                      <div style={{ marginTop: 8, fontSize: 11, color: "#64748B", lineHeight: 1.5 }}>
+                      <div style={{ marginTop: 8, fontSize: 11, color: "#5B6B82", lineHeight: 1.5 }}>
                         Source: {row.sourceTitle || "—"}{row.sourceReference ? ` — ${row.sourceReference}` : ""}{row.sourceUrl && <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 8, color: "#036B71" }}>Open source ↗</a>}
                         {row.reviewedBy ? ` · Reviewed by ${row.reviewedBy}` : ""}
                         {row.reviewedAt ? ` on ${formatDate(row.reviewedAt)}` : ""}
@@ -2000,10 +2000,10 @@ export default function Admin() {
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ fontSize: 13, fontWeight: 700 }}>
                 Organizations
-                {orgsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#64748B", fontWeight: 400 }}>{orgsQ.data.length} org{orgsQ.data.length === 1 ? "" : "s"}</span>}
+                {orgsQ.data && <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontWeight: 400 }}>{orgsQ.data.length} org{orgsQ.data.length === 1 ? "" : "s"}</span>}
               </div>
             </div>
-            {orgsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading…</div>}
+            {orgsQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading…</div>}
             {orgsQ.data && orgsQ.data.length === 0 && (
               <div style={{ padding: 40, textAlign: "center", color: "#475569", fontSize: 13 }}>No organizations yet.</div>
             )}
@@ -2030,13 +2030,13 @@ export default function Admin() {
                         <tr key={org.id} className="admin-row" style={{ borderTop: "1px solid rgba(0,0,0,0.04)" }}>
                           <td style={{ padding: "12px 16px" }}>
                             <div style={{ fontWeight: 600, color: "#1E293B" }}>{org.name}</div>
-                            <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 2 }}>ID #{org.id}</div>
+                            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 2 }}>ID #{org.id}</div>
                           </td>
                           <td style={{ padding: "12px 16px", color: "#475569" }}>{org.managerEmail}</td>
                           <td style={{ padding: "12px 16px", color: "#475569", textTransform: "capitalize" }}>{org.province === "ontario" ? "Ontario" : "Western CA"}</td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ fontWeight: 600, color: "#1E293B" }}>{(org as any).seatsUsed ?? 0}</span>
-                            <span style={{ color: "#94A3B8" }}> / {org.seatsTotal}</span>
+                            <span style={{ color: "#5B6B82" }}> / {org.seatsTotal}</span>
                           </td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ padding: "3px 8px", borderRadius: 100, background: ["stripe", "stripe-6m"].includes(org.billingType) ? "rgba(99,102,241,0.12)" : "rgba(0,0,0,0.07)", color: org.billingType === "stripe" ? "#6366F1" : "#475569", fontSize: 10, fontWeight: 700 }}>
@@ -2067,7 +2067,7 @@ export default function Admin() {
             <div style={{ padding: "18px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
               <div>
                 <div style={{ fontSize: 14, fontWeight: 800, color: "#1E293B" }}>▦ Data Explorer</div>
-                <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.55, marginTop: 5, maxWidth: 670 }}>
+                <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.55, marginTop: 5, maxWidth: 670 }}>
                   Read the live Echelon application database from this dashboard. This view is admin-only and read-only. It cannot run SQL or change records.
                 </div>
               </div>
@@ -2127,7 +2127,7 @@ export default function Admin() {
             </div>
 
             {explorerCatalogQ.isLoading || explorerPageQ.isLoading ? (
-              <div style={{ padding: 44, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading the read-only database view…</div>
+              <div style={{ padding: 44, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading the read-only database view…</div>
             ) : null}
             {explorerCatalogQ.error || explorerPageQ.error ? (
               <div role="alert" style={{ margin: 20, padding: 14, borderRadius: 10, background: "#FEF2F2", color: "#B91C1C", fontSize: 12, lineHeight: 1.5 }}>
@@ -2139,9 +2139,9 @@ export default function Admin() {
                 <div style={{ padding: "13px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
                   <div>
                     <div style={{ fontSize: 13, color: "#1E293B", fontWeight: 800 }}>{explorerPageQ.data.dataset.label}</div>
-                    <div style={{ marginTop: 3, fontSize: 11, color: "#64748B" }}>{explorerPageQ.data.dataset.description} · <code style={{ color: "#1D4ED8" }}>{explorerPageQ.data.dataset.tableName}</code></div>
+                    <div style={{ marginTop: 3, fontSize: 11, color: "#5B6B82" }}>{explorerPageQ.data.dataset.description} · <code style={{ color: "#1D4ED8" }}>{explorerPageQ.data.dataset.tableName}</code></div>
                   </div>
-                  <div aria-live="polite" style={{ fontSize: 11, color: "#64748B", textAlign: "right" }}>
+                  <div aria-live="polite" style={{ fontSize: 11, color: "#5B6B82", textAlign: "right" }}>
                     <strong style={{ color: "#1E293B" }}>{explorerPageQ.data.total.toLocaleString()}</strong> rows · Updated {formatDate(explorerPageQ.data.generatedAt)}
                   </div>
                 </div>
@@ -2153,7 +2153,7 @@ export default function Admin() {
                 ) : null}
 
                 {explorerPageQ.data.rows.length === 0 ? (
-                  <div style={{ padding: 44, textAlign: "center", color: "#64748B", fontSize: 13 }}>This table has no rows yet.</div>
+                  <div style={{ padding: 44, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>This table has no rows yet.</div>
                 ) : (
                   <div style={{ overflowX: "auto", marginTop: 12 }}>
                     <table style={{ width: "100%", minWidth: 760, borderCollapse: "collapse", fontSize: 12 }}>
@@ -2180,7 +2180,7 @@ export default function Admin() {
                 )}
 
                 <div style={{ padding: "14px 20px", borderTop: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-                  <div style={{ fontSize: 11, color: "#64748B" }}>Page {explorerPageQ.data.page} of {explorerPageQ.data.totalPages}</div>
+                  <div style={{ fontSize: 11, color: "#5B6B82" }}>Page {explorerPageQ.data.page} of {explorerPageQ.data.totalPages}</div>
                   <div style={{ display: "flex", gap: 8 }}>
                     <button className="admin-btn" onClick={() => setExplorerPage(page => Math.max(1, page - 1))} disabled={explorerPageQ.data.page <= 1 || explorerPageQ.isFetching} style={{ padding: "7px 12px", borderRadius: 8, border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#475569", fontSize: 11, fontWeight: 700, cursor: explorerPageQ.data.page <= 1 ? "not-allowed" : "pointer", opacity: explorerPageQ.data.page <= 1 ? 0.5 : 1, fontFamily: "inherit" }}>← Previous</button>
                     <button className="admin-btn" onClick={() => setExplorerPage(page => Math.min(explorerPageQ.data!.totalPages, page + 1))} disabled={explorerPageQ.data.page >= explorerPageQ.data.totalPages || explorerPageQ.isFetching} style={{ padding: "7px 12px", borderRadius: 8, border: "1px solid #1D4ED8", background: "#1D4ED8", color: "#FFFFFF", fontSize: 11, fontWeight: 700, cursor: explorerPageQ.data.page >= explorerPageQ.data.totalPages ? "not-allowed" : "pointer", opacity: explorerPageQ.data.page >= explorerPageQ.data.totalPages ? 0.5 : 1, fontFamily: "inherit" }}>Next →</button>
@@ -2196,18 +2196,18 @@ export default function Admin() {
           <div style={{ background: "#F8FAFC", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0,0,0,0.07)" }}>
             <div style={{ padding: "16px 20px", borderBottom: "1px solid rgba(0,0,0,0.07)" }}>
               <div style={{ fontSize: 13, fontWeight: 800 }}>↺ Historical recovery evidence</div>
-              <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.5, marginTop: 5 }}>
+              <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.5, marginTop: 5 }}>
                 Evidence review only. Classification does not send email, create an organization or seat, approve a claim, or grant course access.
               </div>
             </div>
-            {recoveryEvidenceQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 13 }}>Loading protected evidence…</div>}
+            {recoveryEvidenceQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>Loading protected evidence…</div>}
             {recoveryEvidenceQ.error && <div role="alert" style={{ margin: 20, padding: 14, borderRadius: 10, background: "#FEF2F2", color: "#B91C1C", fontSize: 12 }}>Recovery evidence could not be loaded: {recoveryEvidenceQ.error.message}. <button type="button" className="admin-text-action" onClick={() => void recoveryEvidenceQ.refetch()}>Try again</button></div>}
             <div style={{ padding: "12px 20px", display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
               <label htmlFor="recovery-review-status" style={{ fontSize: 12, fontWeight: 700 }}>Review status</label>
               <select id="recovery-review-status" value={recoveryStatus} onChange={event => { setRecoveryStatus(event.target.value as typeof recoveryStatus); setRecoveryPage(1); }} style={{ minHeight: 38, border: "1px solid #CBD5E1", borderRadius: 8, padding: "0 10px", background: "#fff" }}><option value="all">All statuses</option>{["staged", "mapped", "claim_verified", "approved", "rejected", "imported"].map(status => <option key={status} value={status}>{status.replace("_", " ")}</option>)}</select>
-              {recoveryEvidenceQ.data && <span style={{ fontSize: 11, color: "#64748B" }}>{recoveryEvidenceQ.data.total.toLocaleString()} matching records</span>}
+              {recoveryEvidenceQ.data && <span style={{ fontSize: 11, color: "#5B6B82" }}>{recoveryEvidenceQ.data.total.toLocaleString()} matching records</span>}
             </div>
-            {recoveryEvidenceQ.data?.items.length === 0 && <div style={{ padding: 40, textAlign: "center", color: "#64748B", fontSize: 13 }}>No recovery evidence matches this filter.</div>}
+            {recoveryEvidenceQ.data?.items.length === 0 && <div style={{ padding: 40, textAlign: "center", color: "#5B6B82", fontSize: 13 }}>No recovery evidence matches this filter.</div>}
             {recoveryEvidenceQ.data && recoveryEvidenceQ.data.items.length > 0 && (
               <div style={{ overflowX: "auto" }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
@@ -2221,7 +2221,7 @@ export default function Admin() {
                   <tbody>
                     {recoveryEvidenceQ.data.items.map((row) => (
                       <tr key={row.id} className="admin-row" style={{ borderTop: "1px solid rgba(0,0,0,0.04)" }}>
-                        <td style={{ padding: "12px 16px", color: "#64748B" }}>#{row.id}<br /><span style={{ fontSize: 10 }}>{row.sourceType.replace("_", " ")}</span></td>
+                        <td style={{ padding: "12px 16px", color: "#5B6B82" }}>#{row.id}<br /><span style={{ fontSize: 10 }}>{row.sourceType.replace("_", " ")}</span></td>
                         <td style={{ padding: "12px 16px", color: "#334155", fontWeight: 600 }}>{row.customerEmail}</td>
                         <td style={{ padding: "12px 16px", color: "#475569" }}>{row.paymentStatus}<br /><span style={{ fontSize: 10 }}>{row.paymentCreatedAt ? formatDate(row.paymentCreatedAt) : "Date unavailable"}</span></td>
                         <td style={{ padding: "12px 16px", color: "#475569" }}>
@@ -2240,7 +2240,7 @@ export default function Admin() {
                 </table>
               </div>
             )}
-            {recoveryEvidenceQ.data && <div style={{ padding: "14px 20px", borderTop: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ fontSize: 11, color: "#64748B" }}>Page {recoveryEvidenceQ.data.page} of {recoveryEvidenceQ.data.totalPages}</span><span style={{ display: "flex", gap: 8 }}><button className="admin-btn" type="button" onClick={() => setRecoveryPage(page => Math.max(1, page - 1))} disabled={recoveryPage <= 1 || recoveryEvidenceQ.isFetching}>Previous</button><button className="admin-btn" type="button" onClick={() => setRecoveryPage(page => Math.min(recoveryEvidenceQ.data!.totalPages, page + 1))} disabled={recoveryPage >= recoveryEvidenceQ.data.totalPages || recoveryEvidenceQ.isFetching}>Next</button></span></div>}
+            {recoveryEvidenceQ.data && <div style={{ padding: "14px 20px", borderTop: "1px solid rgba(0,0,0,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ fontSize: 11, color: "#5B6B82" }}>Page {recoveryEvidenceQ.data.page} of {recoveryEvidenceQ.data.totalPages}</span><span style={{ display: "flex", gap: 8 }}><button className="admin-btn" type="button" onClick={() => setRecoveryPage(page => Math.max(1, page - 1))} disabled={recoveryPage <= 1 || recoveryEvidenceQ.isFetching}>Previous</button><button className="admin-btn" type="button" onClick={() => setRecoveryPage(page => Math.min(recoveryEvidenceQ.data!.totalPages, page + 1))} disabled={recoveryPage >= recoveryEvidenceQ.data.totalPages || recoveryEvidenceQ.isFetching}>Next</button></span></div>}
           </div>
         )}
           </div>

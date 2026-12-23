@@ -116,6 +116,8 @@
 .practice-screen.learning-redesign .practice-resource-actions { gap: 10px; margin-top: 20px; padding-top: 18px; }
 .practice-screen.learning-redesign .practice-resource-actions :is(button, a) { color: #1757b8 !important; min-height: 44px; padding: 10px 14px; font-size: 14px; }
 .practice-screen.learning-redesign :is(button, a, input, select, summary, [tabindex="0"]):focus-visible { outline: 3px solid #1757b8 !important; outline-offset: 3px !important; }
+/* Moved here for screen readers after each answer. It is not a control, so it needs no ring. */
+.practice-screen [tabindex="-1"]:focus { outline: none; }
 
 @media (max-width: 720px) {
   .practice-screen.learning-redesign .practice-header { padding: 14px 16px 12px; }

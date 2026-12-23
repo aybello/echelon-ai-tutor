@@ -493,13 +493,13 @@ export default function FormulasWpiClass3Ww() {
         <div style={{ marginBottom: 28 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
             <Link href={study.practiceHref}>
-              <button style={{ background: "none", border: "none", color: "#64748B", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
+              <button style={{ background: "none", border: "none", color: "#5B6B82", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
                 {study.practiceLabel}
               </button>
             </Link>
             <span style={{ color: "#CBD5E1", fontSize: 13 }}>·</span>
             <Link href={study.mockHref}>
-              <button style={{ background: "none", border: "none", color: "#64748B", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
+              <button style={{ background: "none", border: "none", color: "#5B6B82", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
                 {study.mockLabel}
               </button>
             </Link>
@@ -510,7 +510,7 @@ export default function FormulasWpiClass3Ww() {
           }}>
             WPI Class III Wastewater Formula Sheet
           </h1>
-          <p style={{ fontSize: 13, color: "#64748B", margin: 0 }}>
+          <p style={{ fontSize: 13, color: "#5B6B82", margin: 0 }}>
             BNR kinetics · SRT/F/M · MBR flux · biosolids · industrial pretreatment · regulatory calculations
           </p>
         </div>
@@ -598,7 +598,7 @@ export default function FormulasWpiClass3Ww() {
                     </div>
                     <div style={{ marginBottom: 12 }}>
                       {card.variables.map((v, i) => (
-                        <div key={i} style={{ fontSize: 12, color: "#64748B", lineHeight: 1.6, marginBottom: 2 }}>
+                        <div key={i} style={{ fontSize: 12, color: "#5B6B82", lineHeight: 1.6, marginBottom: 2 }}>
                           • {v}
                         </div>
                       ))}
@@ -618,7 +618,7 @@ export default function FormulasWpiClass3Ww() {
                       </div>
                     </div>
                     {card.notes && (
-                      <div style={{ marginTop: 8, fontSize: 11, color: "#94A3B8", fontStyle: "italic", lineHeight: 1.5 }}>
+                      <div style={{ marginTop: 8, fontSize: 11, color: "#5B6B82", fontStyle: "italic", lineHeight: 1.5 }}>
                         ⚠️ {card.notes}
                       </div>
                     )}

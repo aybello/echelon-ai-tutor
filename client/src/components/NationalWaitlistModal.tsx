@@ -168,7 +168,7 @@ export default function NationalWaitlistModal({ onClose, defaultProvince }: Nati
                     cursor: "pointer",
                   }}
                 >
-                  <option value="" disabled style={{ background: "#1E293B", color: "#94A3B8" }}>Select your province…</option>
+                  <option value="" disabled style={{ background: "#1E293B", color: "#5B6B82" }}>Select your province…</option>
                   {PROVINCES.map(p => (
                     <option key={p.value} value={p.value} style={{ background: "#1E293B", color: "#FFFFFF" }}>
                       {p.label}{p.regulator ? ` — ${p.regulator}` : ""}

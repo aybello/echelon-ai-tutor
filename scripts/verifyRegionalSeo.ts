@@ -9,6 +9,7 @@ import { US_STATE_NAMES } from "../shared/usStateNames";
 import { COURSE_SEO_PAGES } from "../shared/seoCatalog";
 import { classifyAppRoute } from "../shared/appRoutes";
 import { getActiveIndividualProductByKey, productUnitAmountCents, usPricedProduct } from "../shared/products";
+import { getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { US_SHARED_WPI_PRICES } from "../shared/usStatePricing";
 
 async function readPublicPage(url: string) {
@@ -125,7 +126,7 @@ export async function verifyRegionalSeo(read = readPublicPage) {
     for (const course of courses) {
       const html = await page(course.path);
       const product = getActiveIndividualProductByKey(course.courseKey);
-      const offer = us ? usPricedProduct(product) : product;
+      const offer = us ? usPricedProduct(product) ?? getReleasedUSProduct(course.courseKey) : product;
       assert(offer, `No storefront offer for ${origin}${course.path}`);
       const price = productUnitAmountCents(offer) / 100;
       const nodes = Array.from(

@@ -476,7 +476,7 @@ function FormulaCard({ f }: { f: Formula }) {
             <code style={{ fontSize: 13, background: "#F1F5F9", padding: "4px 10px", borderRadius: 6, color: "#1D4ED8", fontFamily: "monospace", display: "inline-block", lineHeight: 1.5 }}>
               {f.formula}
             </code>
-            {f.units && <span style={{ fontSize: 11, color: "#64748B", marginLeft: 8 }}>[{f.units}]</span>}
+            {f.units && <span style={{ fontSize: 11, color: "#5B6B82", marginLeft: 8 }}>[{f.units}]</span>}
           </div>
           <span style={{ fontSize: 18, flexShrink: 0, marginTop: 2 }}>{open ? "▲" : "▼"}</span>
         </div>
@@ -485,7 +485,7 @@ function FormulaCard({ f }: { f: Formula }) {
         <div style={{ marginTop: 14, borderTop: "1px solid #F1F5F9", paddingTop: 14 }}>
           {f.variables && f.variables.length > 0 && (
             <div style={{ marginBottom: 12 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Variables</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Variables</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 {f.variables.map(v => (
                   <div key={v.sym} style={{ display: "flex", gap: 10, fontSize: 13 }}>
@@ -607,7 +607,7 @@ export default function FormulasWater2() {
 
         {/* Categories */}
         {filtered.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "48px 0", color: "#94A3B8", fontSize: 15 }}>
+          <div style={{ textAlign: "center", padding: "48px 0", color: "#5B6B82", fontSize: 15 }}>
             No formulas match "{search}". Try a different keyword.
           </div>
         ) : (
@@ -617,7 +617,7 @@ export default function FormulasWater2() {
                 <div style={{ width: 36, height: 36, borderRadius: 10, background: cat.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>{cat.icon}</div>
                 <div>
                   <h2 style={{ fontSize: 18, fontWeight: 800, color: cat.color, margin: 0 }}>{cat.label}</h2>
-                  <div style={{ fontSize: 12, color: "#94A3B8" }}>{cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}</div>
+                  <div style={{ fontSize: 12, color: "#5B6B82" }}>{cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}</div>
                 </div>
               </div>
               {cat.formulas.map(f => <FormulaCard key={f.name} f={f} />)}
@@ -625,7 +625,7 @@ export default function FormulasWater2() {
           ))
         )}
 
-        <div style={{ textAlign: "center", padding: "32px 0 48px", fontSize: 12, color: "#94A3B8" }}>
+        <div style={{ textAlign: "center", padding: "32px 0 48px", fontSize: 12, color: "#5B6B82" }}>
           Formulas reference Ontario Regulation 169/03, O. Reg. 170/03, O. Reg. 128/04, and standard water treatment engineering references.
         </div>
       </div>

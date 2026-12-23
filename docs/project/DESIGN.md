@@ -23,6 +23,14 @@ Use the existing CSS variables and scoped styles. The values below describe the 
 - The shared control and card radii are 10px and 14px. Keep focus visible around the entire control. Leave space between a label and its input so the focus ring clears the text. Connect labels and errors programmatically.
 - Use [site language helpers](../../client/src/lib/siteLanguage.tsx) for paired English and French UI. Check longer French labels, mobile wrapping and the distinction between interface language and actual course or narration language.
 
+### Readable and reachable on a phone
+
+- Use `#5B6B82` or darker for small grey text on light surfaces, and `#CBD5E1` or lighter on dark ones. `text-slate-500` already resolves to the darker grey. Formula sheets use white cards on the light canvas for every province.
+- `body` uses `overflow-x: clip`. Do not add `overflow: hidden` to a page wrapper: it silently disables pinned elements such as the exam clock, the formula search and Next buttons.
+- When a tap opens something below the fold, bring it into view. The AI Tutor and a pre-selected exam pass both do this.
+- Let cards grow to their content. Avoid scrolling inside a card or a button.
+- Give every scrolling table a name and keyboard focus.
+
 ## One practice quiz across exams
 
 Use the Ontario [Class 1 quiz](../../client/src/pages/Class1WaterQuiz.tsx) as the reference for US course practice. Use [QuizShell](../../client/src/components/QuizShell.tsx) for course banks and [USGuideQuiz](../../client/src/pages/USGuideQuiz.tsx) for free US lesson sets. A free set opens its own question page. Signed courses keep their grading and access checks while sharing the [question, feedback and action controls](../../client/src/components/PracticeQuiz.tsx), session rail and results. Keep the learner’s selected course, state, grade and practice mode in the return links.

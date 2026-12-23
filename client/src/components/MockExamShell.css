@@ -3,6 +3,12 @@
           .mes-active-grid { grid-template-columns: 1fr !important; }
           .mes-navigator { position: static !important; order: -1; }
           .mes-mobile-progress { display: block !important; }
+          /* One slim row: the progress line below repeats the answered count. */
+          .mes-active-bar { padding: 8px 14px !important; }
+          .mes-active-header { flex-wrap: nowrap !important; gap: 8px !important; }
+          .mes-active-header-right { flex-wrap: nowrap !important; gap: 10px !important; }
+          .mes-active-header button { min-height: 44px; }
+          .mes-answered-count { display: none; }
         }
         @media (max-width: 640px) {
           .mes-results-hero-btns { flex-direction: column !important; }
@@ -25,8 +31,6 @@
           .mes-intro-card { padding: 28px 18px !important; }
           .mes-stats-grid { grid-template-columns: 1fr 1fr !important; }
           .mes-results-hero { padding: 24px 16px !important; }
-          .mes-active-header { flex-wrap: wrap !important; gap: 8px !important; }
-          .mes-active-header-right { flex-wrap: wrap !important; gap: 8px !important; }
         }
 
 .mes-navigator summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: #33465f; font-size: 14px; font-weight: 700; list-style: none; }
@@ -36,7 +40,7 @@
 .mes-navigator[open] summary { margin-bottom: 12px; }
 .mes-navigator button { min-height: 36px; }
 .mes-option-btn:focus-visible, .mes-navigator summary:focus-visible { outline: 3px solid #087f78; outline-offset: 3px; }
-.mes-question-card { min-width: 0; }
+.mes-question-card { min-width: 0; scroll-margin-top: 96px; }
 @media(max-width:768px) {
   .mes-active-grid { padding: 16px 16px 72px!important; gap: 14px!important; }
   .mes-question-card { padding: 22px 18px!important; }

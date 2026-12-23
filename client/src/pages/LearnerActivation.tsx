@@ -313,7 +313,7 @@ function ActivationFlow({ auth, oauth }: {
           {STEP_LABELS.map((label, index) => (
             <div key={label} className="text-center">
               <div className={`mx-auto mb-2 h-2 rounded-full transition-colors ${index <= activeStep ? "bg-gradient-to-r from-blue-700 to-blue-500" : "bg-slate-200"}`} />
-              <span className={`text-[11px] font-bold sm:text-xs ${index <= activeStep ? "text-blue-800" : "text-slate-400"}`}>{label}</span>
+              <span className={`text-[11px] font-bold sm:text-xs ${index <= activeStep ? "text-blue-800" : "text-slate-500"}`}>{label}</span>
             </div>
           ))}
         </div>

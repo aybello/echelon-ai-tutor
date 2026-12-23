@@ -857,7 +857,7 @@ export function useQuizSession({
       if (qcScope) {
         toast("Il reste 2 questions gratuites", { description: "Un paiement unique donne accès à ce cours pendant 12 mois." });
       } else {
-        toast("2 free questions left", { description: "Subscribe to keep going after this." });
+        toast("2 free questions left", { description: "A one-time payment gives you this course for 12 months." });
       }
     }
 

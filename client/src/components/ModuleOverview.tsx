@@ -85,7 +85,7 @@ export default function ModuleOverviewPanel({
             <div style={{ fontSize: 13, fontWeight: 800, color: moduleColor }}>
               📖 Module Overview — {moduleName}
             </div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 1 }}>
+            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 1 }}>
               {expanded ? "Click to collapse" : "Key concepts, formulas & exam tips — read before you start"}
             </div>
           </div>

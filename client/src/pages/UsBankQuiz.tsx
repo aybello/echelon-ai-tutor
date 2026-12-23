@@ -22,7 +22,7 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
 
   usePageMeta({
     title: `${course.displayName} Practice Questions`,
-    description: `Original ${bank.stateName} practice in US customary units. Independent preparation, not an official exam blueprint.`,
+    description: `Original ${bank.stateName} practice in US customary units. Try 15 questions free with worked solutions.`,
     noindex: true,
   });
 
@@ -51,7 +51,7 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
       currentPath={course.quizPath}
       courseLabel={course.shortName}
       courseTitle={`${course.displayName} Quiz`}
-      courseSubtitle={`${bank.stateName} · US customary units · Independent practice`}
+      courseSubtitle={`${course.displayName} · US units`}
       headerGradient="linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%)"
       headerIcon="US"
       headerActions={[

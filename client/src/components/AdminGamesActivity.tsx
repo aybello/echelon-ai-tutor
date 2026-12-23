@@ -40,7 +40,7 @@ export default function AdminGamesActivity() {
               <table aria-label="Game players" style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead><tr>{["Player", "Days played", "Questions", "Rounds", "Last played", "Courses"].map(label => <th key={label} style={{ textAlign: "left", padding: "7px 10px", borderBottom: "1px solid #E2E8F0", whiteSpace: "nowrap" }}>{label}</th>)}</tr></thead>
                 <tbody>{shownPlayers.map(player => <tr key={player.key}>
-                  <td style={{ padding: "7px 10px", borderBottom: "1px solid #EEF2F5" }}>{player.kind === "anonymous" ? <span style={{ color: "#64748B" }}>Not signed in (one browser)</span> : player.selection ? <><strong>{player.name ?? player.email}</strong>{player.name && player.email && <div style={{ fontSize: 12, color: "#64748B" }}>{player.email}</div>}</> : <span style={{ color: "#64748B" }}>Signed-in learner (not matched)</span>}</td>
+                  <td style={{ padding: "7px 10px", borderBottom: "1px solid #EEF2F5" }}>{player.kind === "anonymous" ? <span style={{ color: "#5B6B82" }}>Not signed in (one browser)</span> : player.selection ? <><strong>{player.name ?? player.email}</strong>{player.name && player.email && <div style={{ fontSize: 12, color: "#5B6B82" }}>{player.email}</div>}</> : <span style={{ color: "#5B6B82" }}>Signed-in learner (not matched)</span>}</td>
                   <td style={{ padding: "7px 10px", borderBottom: "1px solid #EEF2F5" }}>{player.daysPlayed}</td>
                   <td style={{ padding: "7px 10px", borderBottom: "1px solid #EEF2F5" }}>{player.questionsAnswered.toLocaleString()}</td>
                   <td style={{ padding: "7px 10px", borderBottom: "1px solid #EEF2F5" }}>{player.roundsStarted}</td>
@@ -49,7 +49,7 @@ export default function AdminGamesActivity() {
                 </tr>)}</tbody>
               </table>
             </div>)}
-            <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>Signed-in players are matched to their account or verified email. Players who were not signed in can only be counted per browser, so they cannot be named. Returning means playing on two or more different days in this period.</p>
+            <p style={{ fontSize: 12, color: "#5B6B82", margin: "8px 0 0" }}>Signed-in players are matched to their account or verified email. Players who were not signed in can only be counted per browser, so they cannot be named. Returning means playing on two or more different days in this period.</p>
           </section>
           <div className="admin-games-popular">
             <p><strong>Popular courses</strong><br />{data.popularCourses.map(item => `${getCourseByKey(item.key)?.displayName ?? item.key} (${item.rounds})`).join(" · ")}</p>

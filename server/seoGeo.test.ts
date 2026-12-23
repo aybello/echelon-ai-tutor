@@ -5,6 +5,7 @@ import { getAllCourses } from "../shared/courseRegistry";
 import { inventoryDate, operatorInventory } from "../shared/operatorInventory";
 import { INDIVIDUAL_PRODUCTS } from "../shared/products";
 import { COURSE_SEO_PAGES, REGION_SEO_PAGES } from "../shared/seoCatalog";
+import { getReleasedUSProduct, US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 import { canonicalPage } from "../shared/sitePolicy";
 import { buildDynamicSitemap } from "./blogSsr";
 import { buildLlmsTxt, injectQuebecPreparationIntoTemplate, PUBLIC_SSR_CACHE_CONTROL, STATIC_PAGE_META } from "./pageSsr";
@@ -38,8 +39,10 @@ describe("SEO and geographic landing-page contract", () => {
 
   it("publishes one accurate landing page for every purchasable active course", () => {
     const productByKey = new Map(
-      INDIVIDUAL_PRODUCTS.map(product => [product.key, product])
+      [...INDIVIDUAL_PRODUCTS, ...US_COMMERCIAL_RELEASE_KEYS.map(key => getReleasedUSProduct(key)!)]
+        .map(product => [product.key, product])
     );
+    expect(US_COMMERCIAL_RELEASE_KEYS).toHaveLength(116);
     const expected = getAllCourses().filter(
       course => course.isActive && course.examFamily !== "qc-state" && productByKey.has(course.productKey)
     );

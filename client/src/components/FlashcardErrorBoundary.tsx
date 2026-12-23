@@ -87,7 +87,7 @@ export default class FlashcardErrorBoundary extends Component<Props, State> {
           {/* Sub-text */}
           <p
             style={{
-              color: "#94a3b8",
+              color: "#5B6B82",
               fontSize: "0.95rem",
               marginBottom: "1.5rem",
               lineHeight: 1.6,
@@ -112,7 +112,7 @@ export default class FlashcardErrorBoundary extends Component<Props, State> {
           >
             <summary
               style={{
-                color: "#64748b",
+                color: "#5B6B82",
                 fontSize: "0.8rem",
                 userSelect: "none",
               }}
@@ -153,7 +153,7 @@ export default class FlashcardErrorBoundary extends Component<Props, State> {
               <button
                 style={{
                   background: "transparent",
-                  color: "#94a3b8",
+                  color: "#5B6B82",
                   border: "1px solid #334155",
                   borderRadius: "0.5rem",
                   padding: "0.6rem 1.4rem",

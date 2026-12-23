@@ -115,7 +115,7 @@ function OtpAccessSection({ email }: { email: string }) {
         <span style={{ fontSize: 18 }}>📱</span>
         <div>
           <p style={{ color: "#1E293B", fontWeight: 700, fontSize: 12, margin: "0 0 2px" }}>{tr("Access on another device", "Accès sur un autre appareil")}</p>
-          <p style={{ color: "#64748B", fontSize: 11, margin: 0 }}>{tr("Use a 6-digit code sent to", "Utilisez un code à 6 chiffres envoyé à")} <strong>{email}</strong> {tr("to access your courses on mobile or another browser.", "pour accéder à vos cours sur un appareil mobile ou dans un autre navigateur.")}</p>
+          <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Use a 6-digit code sent to", "Utilisez un code à 6 chiffres envoyé à")} <strong>{email}</strong> {tr("to access your courses on mobile or another browser.", "pour accéder à vos cours sur un appareil mobile ou dans un autre navigateur.")}</p>
         </div>
       </div>
       <a
@@ -302,7 +302,9 @@ export default function Account() {
         @media (max-width: 600px) {
           .account-page { padding: 32px 16px 120px; }
           .pass-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+          .pass-row-main { flex-direction: column; align-items: stretch; }
           .pass-actions { flex-wrap: wrap; }
+          .pass-actions .pass-btn { padding: 11px 14px; font-size: 13px; }
           .restore-form-row { flex-direction: column !important; }
           .restore-form-row input { width: 100% !important; }
           .restore-form-row button { width: 100% !important; min-height: 48px !important; }
@@ -356,7 +358,7 @@ export default function Account() {
               <div key={s.step} style={{ display: "flex", alignItems: "center", gap: 10, background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: "10px 16px", flex: "1 1 160px", minWidth: 160, boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
                 <div className="step-badge" style={{ background: "#1D4ED8", color: "#fff" }}>{s.step}</div>
                 <div>
-                  <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{s.icon}</div>
+                  <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{s.icon}</div>
                   <div style={{ fontSize: 12, color: "#334155", fontWeight: 600, marginTop: 2 }}>{s.label}</div>
                 </div>
               </div>
@@ -407,7 +409,7 @@ export default function Account() {
               </button>
             </div>
             {emailError && (
-              <p style={{ marginTop: 8, fontSize: 12, color: "#EF4444", fontWeight: 600 }}>{emailError}</p>
+              <p style={{ marginTop: 8, fontSize: 12, color: "#B91C1C", fontWeight: 600 }}>{emailError}</p>
             )}
           </form>
 
@@ -420,7 +422,7 @@ export default function Account() {
             ].map(t => (
               <div key={t.text} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ fontSize: 12 }}>{t.icon}</span>
-                <span style={{ fontSize: 11, color: "#94A3B8", fontWeight: 500 }}>{t.text}</span>
+                <span style={{ fontSize: 11, color: "#5B6B82", fontWeight: 500 }}>{t.text}</span>
               </div>
             ))}
           </div>
@@ -456,7 +458,7 @@ export default function Account() {
                 {/* Active Subscriptions */}
                 {personalSubscriptions.length > 0 && (
                   <div style={{ marginBottom: 24 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🔄 Active Individual Subscriptions", "🔄 Abonnements individuels actifs")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -478,10 +480,10 @@ export default function Account() {
                                 <div style={{ width: 46, height: 46, borderRadius: 12, background: "linear-gradient(135deg, #7C3AED, #4F46E5)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>🔑</div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 800, fontSize: 14, margin: "0 0 3px" }}>{tierLabel}</p>
-                                  <p style={{ color: "#64748B", fontSize: 12, margin: "0 0 4px" }}>{provinceLabel}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 12, margin: "0 0 4px" }}>{provinceLabel}</p>
                                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                                     <span style={{ fontSize: 11, color: "#15803D", fontWeight: 700, background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 6, padding: "2px 8px" }}>{tr("Active", "Actif")}</span>
-                                    <span style={{ fontSize: 11, color: "#94A3B8" }}>Renews {renewalDate}</span>
+                                    <span style={{ fontSize: 11, color: "#5B6B82" }}>Renews {renewalDate}</span>
                                     <span style={{ fontSize: 11, color: daysLeft < 30 ? "#D97706" : "#94A3B8" }}>{daysLeft} days remaining</span>
                                   </div>
                                 </div>
@@ -504,7 +506,7 @@ export default function Account() {
                         );
                       })}
                       <div style={{ padding: "12px 24px", background: "#FAFAFA", borderTop: "1px solid #F1F5F9" }}>
-                        <p style={{ fontSize: 11, color: "#94A3B8", margin: 0 }}>
+                        <p style={{ fontSize: 11, color: "#5B6B82", margin: 0 }}>
                           {tr("Your subscription unlocks all included exam types below. To cancel, update payment, or view invoices, click \"Manage Subscription\" above.", "Votre abonnement vous donne accès à tous les types d’examens inclus ci-dessous. Pour annuler votre abonnement, mettre à jour votre mode de paiement ou consulter vos factures, cliquez sur \"Gérer l’abonnement\" ci-dessus.")}
                         </p>
                       </div>
@@ -515,7 +517,7 @@ export default function Account() {
                 {/* Ontario passes */}
                 {ontarioPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🍁 Ontario Certification Passes", "🍁 Accès aux préparations à la certification en Ontario")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -531,7 +533,7 @@ export default function Account() {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                 </div>
                               </div>
                               <div className="pass-actions">
@@ -579,7 +581,7 @@ export default function Account() {
                 {/* WPI passes */}
                 {wpiPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🌊 WPI Certification Passes", "🌊 Accès aux préparations à la certification WPI")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -596,7 +598,7 @@ export default function Account() {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                 </div>
                               </div>
                               <div className="pass-actions">
@@ -644,7 +646,7 @@ export default function Account() {
                 {/* U.S. individual passes */}
                 {usPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🇺🇸 US Operator Certification Passes", "🇺🇸 Accès aux préparations à la certification des opérateurs aux États-Unis")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -662,7 +664,7 @@ export default function Account() {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{pass ? tr("State editions · Practice · AI Tutor", "Éditions par État · Pratique · Tuteur IA") : tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{pass ? tr("State editions · Practice · AI Tutor", "Éditions par État · Pratique · Tuteur IA") : tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                 </div>
                               </div>
                               <div className="pass-actions">
@@ -708,7 +710,7 @@ export default function Account() {
                 {/* Unknown passes */}
                 {otherPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>{tr("Other Passes", "Autres accès")}</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>{tr("Other Passes", "Autres accès")}</div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {otherPasses.map((examType: string) => (
                         <div key={examType} className="pass-row">
@@ -716,7 +718,7 @@ export default function Account() {
                             <div style={{ width: 42, height: 42, borderRadius: 10, background: "#F1F5F9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>📋</div>
                             <div>
                               <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{examType}</p>
-                              <p style={{ color: "#94A3B8", fontSize: 11, margin: 0 }}>{tr("Active pass", "Accès actif")}</p>
+                              <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Active pass", "Accès actif")}</p>
                             </div>
                           </div>
                         </div>
@@ -727,12 +729,12 @@ export default function Account() {
 
                 {/* Device note */}
                 <div style={{ textAlign: "center", padding: "16px 20px", background: "#FFFFFF", borderRadius: 12, border: "1px solid #E2E8F0" }}>
-                  <p style={{ fontSize: 12, color: "#94A3B8", margin: "0 0 6px" }}>
+                  <p style={{ fontSize: 12, color: "#5B6B82", margin: "0 0 6px" }}>
                     {tr("To use another device, sign in with your checkout or team-invitation email and verify a new email code.", "Pour utiliser un autre appareil, connectez-vous avec l’adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe et validez un nouveau code reçu par courriel.")}
                   </p>
                   <button
                     onClick={handleSwitchEmail}
-                    style={{ fontSize: 11, color: "#3B82F6", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
+                    style={{ fontSize: 12, color: "#1D4ED8", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
                   >
                     {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
                   </button>
@@ -743,18 +745,18 @@ export default function Account() {
               <div className="account-card" style={{ padding: 36, textAlign: "center" }}>
                 <div style={{ width: 64, height: 64, borderRadius: "50%", background: "#F1F5F9", border: "2px solid #E2E8F0", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, margin: "0 auto 20px" }}>🔍</div>
                 <h2 style={{ color: "#0F172A", fontWeight: 800, fontSize: 18, margin: "0 0 10px" }}>{isPersonalBilling ? tr("No active individual passes or subscriptions", "Aucun accès ni abonnement individuel actif") : tr("No active passes or subscriptions", "Aucun accès ni abonnement actif")}</h2>
-                <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px", lineHeight: 1.6 }}>
+                <p style={{ color: "#5B6B82", fontSize: 13, margin: "0 0 8px", lineHeight: 1.6 }}>
                   {isPersonalBilling ? "No current individual course access is available for this account: " : "No current course access is available for this account: "}
                   <span style={{ color: "#334155", fontWeight: 700 }}>{submittedEmail}</span>.
                 </p>
-                <p style={{ color: "#94A3B8", fontSize: 12, margin: "0 0 28px", lineHeight: 1.6 }}>
+                <p style={{ color: "#5B6B82", fontSize: 12, margin: "0 0 28px", lineHeight: 1.6 }}>
                   {isPersonalBilling && isManager
                     ? tr("Team licences and billing are separate and remain in your team dashboard. Check the email on your individual receipt if you expected a personal purchase.", "Les licences et la facturation de l’équipe sont distinctes et restent dans votre tableau de bord d’équipe. Si vous vous attendiez à voir un achat personnel, vérifiez l’adresse courriel sur votre reçu individuel.")
                     : tr("Access may have expired or become inactive. Check your Stripe receipt or team invitation to confirm the email address used.", "Votre accès a peut-être expiré ou est devenu inactif. Vérifiez votre reçu Stripe ou votre invitation à rejoindre une équipe pour confirmer l’adresse courriel utilisée.")}
                 </p>
 
                 <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "16px 20px", marginBottom: 24, textAlign: "left", border: "1px solid #E2E8F0" }}>
-                  <p style={{ fontSize: 12, fontWeight: 700, color: "#64748B", margin: "0 0 10px" }}>{tr("Common reasons:", "Raisons courantes :")}</p>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", margin: "0 0 10px" }}>{tr("Common reasons:", "Raisons courantes :")}</p>
                   {[
                     tr("Your pass or subscription may have expired or become inactive", "Votre accès ou votre abonnement a peut-être expiré ou est devenu inactif"),
                     tr("You may have used a different email (e.g., work vs. personal)", "Vous avez peut-être utilisé une autre adresse courriel (p. ex., professionnelle plutôt que personnelle)"),
@@ -763,7 +765,7 @@ export default function Account() {
                   ].map((r, i) => (
                     <div key={i} style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                       <span style={{ color: "#F59E0B", fontSize: 12, flexShrink: 0 }}>•</span>
-                      <span style={{ fontSize: 12, color: "#64748B" }}>{r}</span>
+                      <span style={{ fontSize: 12, color: "#5B6B82" }}>{r}</span>
                     </div>
                   ))}
                 </div>
@@ -776,9 +778,9 @@ export default function Account() {
                     {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
                   </button>
                   <Link href="/pricing">
-                    <span style={{ fontSize: 12, color: "#3B82F6", fontWeight: 600, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
+                    <span style={{ fontSize: 13, color: "#1D4ED8", fontWeight: 600, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
                   </Link>
-                  <a href="mailto:abello@echeloninstitute.ca?subject=Restore%20Access%20Help&body=Hi%2C%20I%20need%20help%20restoring%20access.%20My%20purchase%20email%20was%3A%20" style={{ fontSize: 12, color: "#94A3B8", fontWeight: 500 }}>
+                  <a href="mailto:abello@echeloninstitute.ca?subject=Restore%20Access%20Help&body=Hi%2C%20I%20need%20help%20restoring%20access.%20My%20purchase%20email%20was%3A%20" style={{ fontSize: 12, color: "#5B6B82", fontWeight: 500 }}>
                     Still stuck? Email abello@echeloninstitute.ca
                   </a>
                 </div>
@@ -790,10 +792,10 @@ export default function Account() {
         {/* First-time visitor prompt */}
         {!isAnyAuthenticated && (
           <div style={{ textAlign: "center", marginTop: 8 }}>
-            <p style={{ color: "#94A3B8", fontSize: 13 }}>
+            <p style={{ color: "#5B6B82", fontSize: 13 }}>
               Don't have a pass yet?{" "}
               <Link href="/pricing">
-                <span style={{ color: "#3B82F6", fontWeight: 700, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
+                <span style={{ color: "#1D4ED8", fontWeight: 700, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
               </Link>
             </p>
           </div>
@@ -826,14 +828,14 @@ export default function Account() {
             <span style={{ fontSize: 18 }}>⭐</span>
             {tr("Rate Echelon on Google", "Évaluer Echelon sur Google")}
           </a>
-          <p style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
+          <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>
             {tr("Your review helps other operators find quality training.", "Votre avis aide d’autres opérateurs à trouver une formation de qualité.")}
           </p>
         </div>}
 
         {/* Clear device state / sign out */}
         <div style={{ marginTop: 40, borderTop: "1px solid #E2E8F0", paddingTop: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-          <p style={{ fontSize: 12, color: "#94A3B8", margin: 0, textAlign: "center" }}>
+          <p style={{ fontSize: 12, color: "#5B6B82", margin: 0, textAlign: "center" }}>
             {tr("Using a shared or public device? Clear all saved access from this browser.", "Vous utilisez un appareil partagé ou public? Effacez tous les accès enregistrés dans ce navigateur.")}
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
@@ -841,7 +843,7 @@ export default function Account() {
               onClick={handleClearDeviceState}
               style={{
                 padding: "9px 18px", borderRadius: 9, border: "1.5px solid #E2E8F0",
-                background: "#fff", color: "#64748B", fontSize: 12, fontWeight: 700,
+                background: "#fff", color: "#5B6B82", fontSize: 12, fontWeight: 700,
                 cursor: "pointer", fontFamily: "inherit",
               }}
             >
@@ -852,7 +854,7 @@ export default function Account() {
                 onClick={() => logout()}
                 style={{
                   padding: "9px 18px", borderRadius: 9, border: "1.5px solid #E2E8F0",
-                  background: "#fff", color: "#EF4444", fontSize: 12, fontWeight: 700,
+                  background: "#fff", color: "#B91C1C", fontSize: 12, fontWeight: 700,
                   cursor: "pointer", fontFamily: "inherit",
                 }}
               >
@@ -862,7 +864,7 @@ export default function Account() {
           </div>
           <a
             href="mailto:abello@echeloninstitute.ca?subject=Account%20Help"
-            style={{ fontSize: 11, color: "#94A3B8", fontWeight: 500 }}
+            style={{ fontSize: 11, color: "#5B6B82", fontWeight: 500 }}
           >
             Need help? Contact abello@echeloninstitute.ca
           </a>

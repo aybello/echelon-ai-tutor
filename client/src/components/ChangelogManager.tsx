@@ -114,7 +114,7 @@ export default function ChangelogManager() {
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start", marginBottom: 18, flexWrap: "wrap" }}>
           <div>
             <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{editingId == null ? "Publish a platform update" : "Edit platform update"}</div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 4 }}>New entries appear first on the <a href="/changelog" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>Platform updates page</a> when published.</div>
+            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 4 }}>New entries appear first on the <a href="/changelog" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>Platform updates page</a> when published.</div>
           </div>
           {editingId != null && (
             <button type="button" onClick={resetForm} style={{ border: "1px solid #CBD5E1", background: "#FFFFFF", borderRadius: 20, padding: "7px 12px", color: "#475569", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>Cancel edit</button>
@@ -164,20 +164,20 @@ export default function ChangelogManager() {
         <div style={{ padding: "15px 20px", borderBottom: "1px solid #E2E8F0", fontSize: 13, fontWeight: 800, color: "#0F172A" }}>
           Platform history {entriesQ.data ? `(${entriesQ.data.length})` : ""}
         </div>
-        {entriesQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 12 }}>Loading platform updates…</div>}
+        {entriesQ.isLoading && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 12 }}>Loading platform updates…</div>}
         {entriesQ.error && <div style={{ padding: 20, color: "#B91C1C", fontSize: 12 }}>{entriesQ.error.message} <button type="button" onClick={() => entriesQ.refetch()} style={{ marginLeft: 8, textDecoration: "underline" }}>Retry</button></div>}
-        {entriesQ.data?.length === 0 && <div style={{ padding: 32, textAlign: "center", color: "#64748B", fontSize: 12 }}>No platform updates yet. Retry if you expected a published item.</div>}
+        {entriesQ.data?.length === 0 && <div style={{ padding: 32, textAlign: "center", color: "#5B6B82", fontSize: 12 }}>No platform updates yet. Retry if you expected a published item.</div>}
         {entriesQ.data?.map(entry => (
           <div key={entry.id} style={{ padding: "16px 20px", borderTop: "1px solid #E2E8F0", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", opacity: entry.visible ? 1 : 0.6 }}>
             <div style={{ flex: "1 1 520px" }}>
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginBottom: 6 }}>
-                <span style={{ fontSize: 10, fontWeight: 800, color: "#64748B", textTransform: "uppercase" }}>{entry.date}</span>
+                <span style={{ fontSize: 10, fontWeight: 800, color: "#5B6B82", textTransform: "uppercase" }}>{entry.date}</span>
                 {entry.badge && <span style={{ padding: "2px 7px", borderRadius: 20, background: entry.badgeColor, color: "#FFFFFF", fontSize: 9, fontWeight: 800, textTransform: "uppercase" }}>{entry.badge}</span>}
                 <span style={{ padding: "2px 7px", borderRadius: 20, background: entry.visible ? "#DCFCE7" : "#E2E8F0", color: entry.visible ? "#166534" : "#475569", fontSize: 9, fontWeight: 800 }}>{entry.visible ? "VISIBLE" : "HIDDEN"}</span>
                 {entry.origin === "bundled" && <span style={{ fontSize: 10, color: "#1E40AF", background: "#DBEAFE", padding: "3px 8px", borderRadius: 12 }}>SHIPPED WITH CODE · READ-ONLY</span>}
               </div>
               <div style={{ fontSize: 13, fontWeight: 800, color: "#0F172A", marginBottom: 4 }}>{entry.title}</div>
-              <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.6 }}>{entry.body}</div>
+              <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.6 }}>{entry.body}</div>
             </div>
             {entry.origin === "database" ? <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>
               <button type="button" onClick={() => moveToTop(entry.id)} disabled={updateEntry.isPending} style={{ border: "1px solid #CBD5E1", background: "#FFFFFF", borderRadius: 20, padding: "6px 10px", color: "#475569", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>Move to top</button>
@@ -186,7 +186,7 @@ export default function ChangelogManager() {
               <button type="button" onClick={() => {
                 if (window.confirm(`Delete “${entry.title}”? This cannot be undone.`)) deleteEntry.mutate({ id: entry.id });
               }} disabled={deleteEntry.isPending} style={{ border: "1px solid #FECACA", background: "#FEF2F2", borderRadius: 20, padding: "6px 10px", color: "#B91C1C", fontSize: 10, fontWeight: 700, cursor: "pointer" }}>Delete</button>
-            </div> : <div style={{ fontSize: 11, color: "#64748B" }}>To edit this bundled update, change the repository release notes.</div>}
+            </div> : <div style={{ fontSize: 11, color: "#5B6B82" }}>To edit this bundled update, change the repository release notes.</div>}
           </div>
         ))}
       </div>

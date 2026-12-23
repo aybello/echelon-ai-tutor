@@ -45,7 +45,7 @@ describe("Equipment library expansion", () => {
       for (const part of unit.parts) for (const key of ["label", "function", "operatorLens", "examConnection"] as const) expect(part[key].length).toBeGreaterThan(5);
       expect(unit.stages.length).toBeGreaterThan(2);
     }
-    expect(app).toContain("<EquipmentDetail key={unit.id} equipment={unit} />");
+    expect(app).toContain("component={EquipmentDetailRoute}");
   });
   it("makes every addition indexable with reviewed technical sources and metric-only wording", () => {
     expect(equipmentRoutes()).toHaveLength(19);

@@ -23,7 +23,7 @@ import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { operatorInventory } from "@shared/operatorInventory";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice, usPricedProduct } from "@shared/products";
-import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection } from "@shared/funnelNavigation";
+import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection, requestedPricingKey } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { getStateByCode, usLocalExamLabel } from "@shared/usExamRouting";
@@ -178,13 +178,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0F9FF",
     border: "#BAE6FD",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water1 formula sheet", "Feuille de formules Water1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 1 Water formula sheet", "Feuille de formules : eau, classe 1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-water",
     name: tr("Class 2 Water Treatment", "Classe 2 Traitement de l’eau potable"),
     shortName: tr("Class 2 Water", "Eau de classe 2"),
-    description: tr("Advanced treatment processes, SCADA, corrosion control, membrane filtration, and process troubleshooting. Operators who pass Class 2 typically earn $70K–$90K.", "Procédés de traitement avancés, SCADA, contrôle de la corrosion, filtration membranaire et dépannage des procédés. Les opérateurs qui réussissent l’examen de classe 2 gagnent généralement $70K–$90K."),
+    description: tr("Advanced treatment processes, SCADA, corrosion control, membrane filtration, and process troubleshooting.", "Procédés de traitement avancés, SCADA, contrôle de la corrosion, filtration membranaire et dépannage des procédés."),
     priceCAD: sharedPrice("class2-water"),
     examTypes: ["class2-water"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -193,13 +193,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water2 formula sheet", "Feuille de formules Water2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 2 Water formula sheet", "Feuille de formules : eau, classe 2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-water",
     name: tr("Class 3 Water Treatment", "Classe 3 Traitement de l’eau potable"),
     shortName: tr("Class 3 Water", "Eau de classe 3"),
-    description: tr("Application-level exam prep: LSI, CT values, membranes, lime softening, SCADA, source water, and advanced process control. Class 3 operators earn $85K–$105K.", "Préparation à l’examen axée sur la mise en application : LSI, valeurs CT, membranes, adoucissement à la chaux, SCADA, eau de source d’approvisionnement et contrôle avancé des procédés. Les opérateurs de classe 3 gagnent $85K–$105K."),
+    description: tr("Application-level exam prep: LSI, CT values, membranes, lime softening, SCADA, source water, and advanced process control.", "Préparation à l’examen axée sur la mise en application : LSI, valeurs CT, membranes, adoucissement à la chaux, SCADA, eau de source d’approvisionnement et contrôle avancé des procédés."),
     priceCAD: sharedPrice("class3-water"),
     examTypes: ["class3-water"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -208,13 +208,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water3 formula sheet", "Feuille de formules Water3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 3 Water formula sheet", "Feuille de formules : eau, classe 3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-water",
     name: tr("Class 4 Water Treatment", "Traitement de l’eau de classe 4"),
     shortName: tr("Class 4 Water", "Eau de classe 4"),
-    description: tr("Chief operator-level exam prep: full system management, regulatory leadership, strategic operations, and emergency response. Class 4 chief operators earn $100K–$130K+.", "Préparation à l’examen de niveau opérateur en chef : gestion intégrale du système, leadership en matière de réglementation, exploitation stratégique et intervention d’urgence. Les opérateurs en chef de classe 4 gagnent $100K–$130K+."),
+    description: tr("Chief operator-level exam prep: full system management, regulatory leadership, strategic operations, and emergency response.", "Préparation à l’examen de niveau opérateur en chef : gestion intégrale du système, leadership en matière de réglementation, exploitation stratégique et intervention d’urgence."),
     priceCAD: sharedPrice("class4-water"),
     examTypes: ["class4-water"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -223,7 +223,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water4 formula sheet", "Feuille de formules Water4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 4 Water formula sheet", "Feuille de formules : eau, classe 4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "oit-ww",
@@ -253,13 +253,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW1 formula sheet", "Feuille de formules WW1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 1 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-ww",
     name: tr("Class 2 Wastewater Treatment", "Classe 2 Traitement des eaux usées"),
     shortName: tr("Class 2 Wastewater", "Eaux usées classe 2"),
-    description: tr("Advanced secondary treatment, nutrient removal, biosolids management, and process troubleshooting. Operators who pass Class 2 WW typically earn $70K–$90K.", "Traitement secondaire avancé, élimination des nutriments, gestion des biosolides et dépannage des procédés. Les exploitants qui réussissent l’examen de classe 2 en eaux usées gagnent généralement $70K–$90K."),
+    description: tr("Advanced secondary treatment, nutrient removal, biosolids management, and process troubleshooting.", "Traitement secondaire avancé, élimination des nutriments, gestion des biosolides et dépannage des procédés."),
     priceCAD: sharedPrice("class2-ww"),
     examTypes: ["class2-ww"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -268,13 +268,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW2 formula sheet", "Feuille de formules WW2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 2 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-ww",
     name: tr("Class 3 Wastewater Treatment", "Classe 3 Traitement des eaux usées"),
     shortName: tr("Class 3 Wastewater", "Eaux usées classe 3"),
-    description: tr("Advanced BNR, industrial pretreatment, biosolids, and regulatory compliance. Class 3 WW operators earn $85K–$105K.", "Élimination biologique avancée des nutriments, prétraitement industriel, biosolides et conformité réglementaire. Les exploitants de classe 3 en eaux usées gagnent $85K–$105K."),
+    description: tr("Advanced BNR, industrial pretreatment, biosolids, and regulatory compliance.", "Élimination biologique avancée des nutriments, prétraitement industriel, biosolides et conformité réglementaire."),
     priceCAD: sharedPrice("class3-ww"),
     examTypes: ["class3-ww"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -283,13 +283,13 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW3 formula sheet", "Feuille de formules WW3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 3 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-ww",
     name: tr("Class 4 Wastewater Treatment", "Traitement des eaux usées de classe 4"),
     shortName: tr("Class 4 Wastewater", "Eaux usées classe 4"),
-    description: tr("Plant superintendent level: BNR, MBR, biosolids, regulatory compliance, and emergency response. Class 4 WW superintendents earn $100K–$130K+.", "Niveau surintendant d’usine : élimination biologique des nutriments, bioréacteurs à membranes, biosolides, conformité réglementaire et interventions d’urgence. Les surintendants de classe 4 en eaux usées gagnent $100K–$130K+."),
+    description: tr("Plant superintendent level: BNR, MBR, biosolids, regulatory compliance, and emergency response.", "Niveau surintendant d’usine : élimination biologique des nutriments, bioréacteurs à membranes, biosolides, conformité réglementaire et interventions d’urgence."),
     priceCAD: sharedPrice("class4-ww"),
     examTypes: ["class4-ww"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -298,7 +298,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW4 formula sheet", "Feuille de formules WW4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 4 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-water-dist",
@@ -439,7 +439,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "wqa",
     name: tr("Water Quality Analyst Practice Pass", "Accès aux exercices d’analyste de la qualité de l’eau"),
     shortName: "WQA",
-    description: tr("Water Quality Analyst exam prep — lab procedures, sampling, analytical methods, and Ontario regulations. WQA certification opens $65K–$85K analyst roles.", "Préparation à l’examen d’analyste de la qualité de l’eau — procédures de laboratoire, échantillonnage, méthodes d’analyse et réglementation ontarienne. La certification WQA donne accès à des postes d’analyste rémunérés $65K–$85K."),
+    description: tr("Water Quality Analyst exam prep — lab procedures, sampling, analytical methods, and Ontario regulations.", "Préparation à l’examen d’analyste de la qualité de l’eau — procédures de laboratoire, échantillonnage, méthodes d’analyse et réglementation ontarienne."),
     priceCAD: sharedPrice("wqa"),
     examTypes: ["wqa"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -1192,7 +1192,7 @@ function TeamSeatCalculator() {
 
       <div style={{ textAlign: "center", borderTop: "1px solid rgba(148,163,184,0.25)", paddingTop: 22, marginBottom: 18 }}>
         <h3 style={{ fontSize: 20, margin: "0 0 5px", fontWeight: 850 }}>{tr("Estimate an All Streams plan", "Estimez le coût d’un forfait tous volets")}</h3>
-        <p style={{ margin: 0, color: "#94A3B8", fontSize: 13 }}>{tr("Graduated discounts apply only to seats inside each volume band.", "Les rabais progressifs s’appliquent uniquement aux places comprises dans chaque tranche de volume.")}</p>
+        <p style={{ margin: 0, color: "#5B6B82", fontSize: 13 }}>{tr("Graduated discounts apply only to seats inside each volume band.", "Les rabais progressifs s’appliquent uniquement aux places comprises dans chaque tranche de volume.")}</p>
       </div>
 
       <div role="group" aria-label={tr("Billing period", "Période de facturation")} className="mb-5 flex flex-wrap justify-center gap-2">
@@ -1201,7 +1201,7 @@ function TeamSeatCalculator() {
       {/* Seat slider */}
       <div style={{ maxWidth: 480, margin: "0 auto 24px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-          <label style={{ fontSize: 13, color: "#94A3B8", fontWeight: 700 }}>{tr("Operators", "Opérateurs")}</label>
+          <label style={{ fontSize: 13, color: "#5B6B82", fontWeight: 700 }}>{tr("Operators", "Opérateurs")}</label>
           <span style={{ fontSize: 28, fontWeight: 900, color: "#fff" }}>{seats}</span>
         </div>
         <input
@@ -1213,7 +1213,7 @@ function TeamSeatCalculator() {
           onChange={(e) => setSeats(Number(e.target.value))}
           style={{ width: "100%", accentColor: "#2563EB", cursor: "pointer" }}
         />
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#64748B", marginTop: 4 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#5B6B82", marginTop: 4 }}>
           <span>5 (minimum)</span>
           <span>100</span>
         </div>
@@ -1222,20 +1222,20 @@ function TeamSeatCalculator() {
       {/* Pricing result */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, maxWidth: 520, margin: "0 auto 20px" }}>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
-          <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
+          <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(perSeatAvg)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
+          <div style={{ fontSize: 11, color: "#5B6B82" }}>{period}</div>
         </div>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
-          <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>Total</div>
+          <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>Total</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(totalCents)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
+          <div style={{ fontSize: 11, color: "#5B6B82" }}>{period}</div>
         </div>
         {savings > 0 && (
           <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(34,197,94,0.12)", textAlign: "center" }}>
             <div style={{ fontSize: 11, color: "#4ADE80", fontWeight: 700, marginBottom: 4 }}>{tr("You Save", "Vous économisez")}</div>
             <div style={{ fontSize: 22, fontWeight: 900, color: "#4ADE80" }}>{fmt(savings)}</div>
-            <div style={{ fontSize: 11, color: "#64748B" }}>{tr("vs. list price", "par rapport au prix courant")}</div>
+            <div style={{ fontSize: 11, color: "#5B6B82" }}>{tr("vs. list price", "par rapport au prix courant")}</div>
           </div>
         )}
       </div>
@@ -1255,7 +1255,7 @@ function TeamSeatCalculator() {
 
       {/* Course Passes note + CTA */}
       <div style={{ textAlign: "center" }}>
-        <p style={{ margin: "0 0 16px", color: "#94A3B8", fontSize: 13 }}>
+        <p style={{ margin: "0 0 16px", color: "#5B6B82", fontSize: 13 }}>
           {tr("Need targeted exam prep instead?", "Vous cherchez plutôt une préparation ciblée à un examen?")} <strong style={{ color: "#E2E8F0" }}>{tr("Teams Flex Course Passes", "Les accès aux cours Teams Flex")}</strong> {tr(`start at CA$${flexFrom} per operator for 6 months.`, `sont offerts à partir de ${flexFrom} $ CA par opérateur pour 6 mois.`)}
         </p>
         <Link href={`/teams?plan=${term === 6 ? "six-month" : "annual"}&seats=${seats}`} style={{ display: "inline-block", cursor: "pointer", fontFamily: "inherit", borderRadius: 10, padding: "13px 22px", background: "linear-gradient(135deg, #2563EB, #14B8A6)", color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>{tr("Build a Team Plan →", "Créez un forfait d’équipe →")}</Link>
@@ -1274,7 +1274,7 @@ export default function Pricing() {
   // A direct visit to the US domain should open its catalogue. Explicit Canadian
   // links, including a selected province, keep their original jurisdiction.
   const host = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host);
-  const requestedKey = pricingSearch.get("product");
+  const requestedKey = requestedPricingKey(pricingSearch);
   if (siteForHostname(host)?.region === "US" && !pricingSearch.has("country") &&
       !pricingSearch.has("province") && !pricingSearch.has("tab") &&
       (!requestedKey || requestedKey.startsWith("us-") || requestedKey.startsWith("wpi-"))) {
@@ -1393,6 +1393,15 @@ export default function Pricing() {
   );
   const selectedIndividualProduct = relevantIndividualProducts.find(product => product.key === selectedProductKey);
   const selectedIndividualKey = selectedIndividualProduct?.key ?? "";
+  // Someone who already chose a course (an "unlock" button, an email, a course
+  // page) should land on its price and buy button, not two screens above them.
+  const arrivedWithCourse = useRef(Boolean(pricingSelection.requestedProductKey) && !window.location.hash);
+  const passPickerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!arrivedWithCourse.current || !selectedIndividualKey) return;
+    arrivedWithCourse.current = false;
+    if (window.scrollY < 40) passPickerRef.current?.scrollIntoView({ block: "start" });
+  }, [selectedIndividualKey]);
   // A bookmarked or cancelled Canadian pass must never select its US counterpart.
   const canadianPassHref = isUSPreparation && !commercialAvailability.isLoading && !selectedIndividualProduct
     && selectedProductKey.startsWith("wpi-") && liveIndividualProducts.some(product => product.key === selectedProductKey && product.available)
@@ -1413,11 +1422,11 @@ export default function Pricing() {
       {/* ── Hero ── */}
       <div className="pricing-hero">
         <div className="pricing-hero-badge">{isUSPreparation ? tr("US operator certification preparation", "Préparation à la certification des opérateurs aux États-Unis") : isUS ? tr("US Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées aux États-Unis") : tr("Canadian Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées au Canada")}</div>
-        <h1>{isUSPreparation ? <>{tr("Choose Your US Exam", "Choisissez votre préparation")}<br />{tr("Preparation.", "aux examens américains.")}</> : <>{tr("Invest in Your Certification.", "Investissez dans votre certification.")}<br />{tr("Earn It Back in Your First Paycheck.", "Récupérez votre investissement dès votre première paie.")}</>}</h1>
+        <h1>{isUSPreparation ? <>{tr("Choose Your US Exam", "Choisissez votre préparation")}<br />{tr("Preparation.", "aux examens américains.")}</> : <>{tr("Invest in Your Certification.", "Investissez dans votre certification.")}<br />{tr("One Exam Pass. 12 Months to Study.", "Un accès. 12 mois pour étudier.")}</>}</h1>
         {isUSPreparation ? (
           <p>{tr("Choose one course for 12 months of access from successful payment. Your pass includes unlimited practice, the AI Tutor and step-by-step solutions.", "Choisissez un cours pour 12 mois d’accès à compter de la confirmation du paiement. Votre accès comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
         ) : (
-          <p>{tr("Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.", "Choisissez un accès individuel de 12 mois à un examen pour un seul cours de certification. Chaque accès payant comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}<br />{isUS ? tr("Operators who pass Class III–IV earn $80K–$120K+.", "Les opérateurs qui réussissent les examens de classe III–IV gagnent $80K–$120K+.") : tr("Operators who pass Class 3–4 earn $85K–$130K+.", "Les opérateurs qui réussissent les examens de classe 3–4 gagnent $85K–$130K+.")} Your preparation costs less than one day's pay.</p>
+          <p>{tr("Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.", "Choisissez un accès individuel de 12 mois à un examen pour un seul cours de certification. Chaque accès payant comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
         )}
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
@@ -1498,7 +1507,7 @@ export default function Pricing() {
         {/* ── Buyer-led pricing decision ── */}
         <section style={{ maxWidth: 860, margin: "0 auto 40px" }} aria-labelledby="pricing-path-heading">
           <div style={{ textAlign: "center", marginBottom: 18 }}>
-            <p style={{ margin: 0, fontSize: 12, color: "#64748B", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>{tr("Step 1", "Étape 1")}</p>
+            <p style={{ margin: 0, fontSize: 12, color: "#5B6B82", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>{tr("Step 1", "Étape 1")}</p>
             <h2 id="pricing-path-heading" style={{ margin: "6px 0 0", color: "#0F172A", fontSize: 26, fontWeight: 900 }}>{tr("Who is buying access?", "Qui achète l’accès?")}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
@@ -1513,7 +1522,7 @@ export default function Pricing() {
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><User size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For myself", "Pour moi")}</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose one certification course with 12 months of individual access.", "Choisissez un cours de certification avec 12 mois d’accès individuel.")}</p>
+              <p style={{ margin: "6px 0 0", color: "#5B6B82", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose one certification course with 12 months of individual access.", "Choisissez un cours de certification avec 12 mois d’accès individuel.")}</p>
               <div style={{ marginTop: 12, color: "#2563EB", fontSize: 13, fontWeight: 800 }}>{tr("Choose an Exam Pass →", "Choisissez un accès à un examen →")}</div>
             </button>
             <button
@@ -1526,7 +1535,7 @@ export default function Pricing() {
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For my team", "Pour mon équipe")}</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{isUSPreparation ? tr("Tell us your state, operator count and exam goals so we can confirm course fit.", "Indiquez votre État, le nombre d’opérateurs et les examens visés pour vérifier les cours qui conviennent.") : tr("Choose a six-month or annual subscription, or buy individual course passes with Teams Flex.", "Choisissez un abonnement de six ou douze mois ou achetez des accès par cours avec Équipes Flex.")}</p>
+              <p style={{ margin: "6px 0 0", color: "#5B6B82", fontSize: 13, lineHeight: 1.5 }}>{isUSPreparation ? tr("Tell us your state, operator count and exam goals so we can confirm course fit.", "Indiquez votre État, le nombre d’opérateurs et les examens visés pour vérifier les cours qui conviennent.") : tr("Choose a six-month or annual subscription, or buy individual course passes with Teams Flex.", "Choisissez un abonnement de six ou douze mois ou achetez des accès par cours avec Équipes Flex.")}</p>
               <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>{isUSPreparation ? tr("Discuss US team training →", "Discuter de la formation aux États-Unis →") : tr("Build a team plan →", "Créez un forfait d’équipe →")}</div>
             </button>
           </div>
@@ -1581,7 +1590,7 @@ export default function Pricing() {
             <h2>{tr("Annual All-Access Subscriptions", "Abonnements annuels à accès intégral")}</h2>
             <span className="section-badge" style={{ background: "#F5F3FF", color: "#7C3AED", borderColor: "#C4B5FD" }}>{tr("New", "Nouveau")}</span>
           </div>
-          <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 20px", lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 20px", lineHeight: 1.5 }}>
             {isUS && !isUSPreparation
               ? tr("Subscribe annually and unlock every exam type for your class level. All four WPI tracks included: Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection. Prices in USD.", "Abonnez-vous pour un an et accédez à tous les types d’examens de votre classe. Les quatre filières WPI sont incluses : traitement de l’eau potable, traitement des eaux usées, distribution de l’eau potable et collecte des eaux usées. Prix en USD.")
               : tr("Legacy annual plans remain active under their original terms. New individual access is available as a 12-month Exam Pass for one selected certification course.", "Les anciens forfaits annuels restent actifs selon leurs conditions d’origine. Les nouveaux accès individuels sont offerts sous forme d’accès de 12 mois à un examen pour un seul cours de certification au choix.")}
@@ -1632,7 +1641,7 @@ export default function Pricing() {
             <div style={{ maxWidth: 520, margin: "0 auto 12px", background: selectedAnnualSubscription.highlight ? "linear-gradient(135deg, #F5F3FF, #EDE9FE)" : "#fff", border: selectedAnnualSubscription.highlight ? "2px solid #A78BFA" : "1.5px solid #E2E8F0", borderRadius: 16, padding: 24, textAlign: "left" }}>
               {selectedAnnualSubscription.badge && <div style={{ display: "inline-block", marginBottom: 10, padding: "4px 10px", borderRadius: 20, color: "#fff", background: "#7C3AED", fontSize: 10, fontWeight: 800, letterSpacing: "0.05em" }}>{selectedAnnualSubscription.badge}</div>}
               <div style={{ fontSize: 12, color: "#7C3AED", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}>{selectedAnnualSubscription.label} All-Access</div>
-              <div style={{ marginTop: 5, fontSize: 30, color: "#0F172A", fontWeight: 900 }}>{selectedAnnualSubscription.price}<span style={{ color: "#64748B", fontSize: 14, fontWeight: 600 }}>{tr("/year", "/an")}</span></div>
+              <div style={{ marginTop: 5, fontSize: 30, color: "#0F172A", fontWeight: 900 }}>{selectedAnnualSubscription.price}<span style={{ color: "#5B6B82", fontSize: 14, fontWeight: 600 }}>{tr("/year", "/an")}</span></div>
               <p style={{ margin: "8px 0 14px", color: "#475569", fontSize: 14 }}>{selectedAnnualSubscription.tagline}</p>
               <ul style={{ margin: "0 0 18px", paddingLeft: 18, color: "#334155", fontSize: 13, lineHeight: 1.8 }}>
                 <li>{tr("All included certification tracks for this level", "Tous les parcours de certification inclus pour ce niveau")}</li>
@@ -1642,7 +1651,7 @@ export default function Pricing() {
               <SubscriptionCheckoutButton tier={selectedAnnualSubscription.tier} province={subProvince} label={`Subscribe — ${selectedAnnualSubscription.price}/year`} priceLabel={`${selectedAnnualSubscription.price}/year`} currency={isUS ? "usd" : "cad"} />
             </div>
           ) : (
-            <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>{tr("Choose an annual option above to see one clear price and checkout option.", "Choisissez une option annuelle ci-dessus pour voir un prix clair et une option de paiement.")}</div>
+            <div style={{ padding: "24px", textAlign: "center", color: "#5B6B82", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>{tr("Choose an annual option above to see one clear price and checkout option.", "Choisissez une option annuelle ci-dessus pour voir un prix clair et une option de paiement.")}</div>
           )}
 
           {(() => {
@@ -1692,9 +1701,9 @@ export default function Pricing() {
                         </div>
                         <div style={{ fontSize: 26, fontWeight: 900, color: "#0F172A", lineHeight: 1 }}>
                           {tier.price}
-                          <span style={{ fontSize: 13, fontWeight: 500, color: "#64748B" }}>{tr("/yr", "/an")}</span>
+                          <span style={{ fontSize: 13, fontWeight: 500, color: "#5B6B82" }}>{tr("/yr", "/an")}</span>
                         </div>
-                        <div style={{ fontSize: 12, color: "#64748B", marginTop: 4 }}>{tier.tagline}</div>
+                        <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 4 }}>{tier.tagline}</div>
                       </div>
                       <ul style={{ margin: 0, padding: "0 0 0 14px", fontSize: 12, color: "#475569", lineHeight: 1.8 }}>
                         <li style={{ color: "#334155" }}>Water Treatment &amp; Wastewater Treatment</li>
@@ -1732,7 +1741,7 @@ export default function Pricing() {
           </div>
           {showIndividual && (
             <div style={{ marginTop: 8, padding: "4px 0" }}>
-              <div style={{ margin: "20px 0 24px" }}>
+              <div ref={passPickerRef} style={{ margin: "20px 0 24px", scrollMarginTop: 16 }}>
 <label htmlFor="individual-course-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>{isUSPreparation ? tr("Select your stream and class", "Sélectionnez votre filière et votre classe") : tr("Select your jurisdiction, stream, and certification level", "Sélectionnez votre territoire de compétence, votre filière et votre niveau de certification")}</label>
                 <select
                   id="individual-course-picker"
@@ -1758,7 +1767,7 @@ export default function Pricing() {
                     return <option key={product.key} value={product.key}>{grade && `${grade} · `}{product.shortName} — {priceLabel(product.key, isUSPreparation)}</option>;
                   })}
                 </select>
-                <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. {tr("Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.", "L'accès choisi comprend les questions de pratique, les examens blancs, les cartes mémoire, les ressources d'étude et le Tuteur IA pour ce cours.")}</p>
+                <p style={{ fontSize: 12, color: "#5B6B82", margin: "8px 0 0" }}>{liveCourseLabel}. {tr("Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.", "L'accès choisi comprend les questions de pratique, les examens blancs, les cartes mémoire, les ressources d'étude et le Tuteur IA pour ce cours.")}</p>
               </div>
 
               {selectedIndividualProduct ? (
@@ -1779,7 +1788,7 @@ export default function Pricing() {
                   <a href={canadianPassHref} style={{ color: "#1757B8", textDecoration: "underline" }}>{tr("View this WPI pass on our Canadian site", "Voir ce cours WPI sur notre site canadien")}</a>
                 </p>
               ) : (
-                <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>
+                <div style={{ padding: "24px", textAlign: "center", color: "#5B6B82", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>
                   {commercialAvailability.isLoading ? tr("Checking the verified question banks available for purchase…", "Vérification des banques de questions validées offertes à l’achat…") : commercialAvailability.isError ? tr("We could not check course availability. Please reload to retry.", "Impossible de vérifier la disponibilité des cours. Veuillez recharger la page pour réessayer.") : pricingSelection.requestedProductKey ? tr("Your requested course is not currently open for purchase. Choose another course explicitly or join the course launch list.", "Le cours demandé n’est actuellement pas offert à l’achat. Sélectionnez vous-même un autre cours ou inscrivez-vous à la liste de lancement du cours.") : tr("Pick an available course above to see one clear price and your checkout option.", "Choisissez un cours disponible ci-dessus pour voir un prix unique clairement indiqué et votre option de paiement.")}
                 </div>
               )}
@@ -1801,7 +1810,7 @@ export default function Pricing() {
               <h2>🍁 Ontario — MOECP / OWWCO</h2>
               <span className="section-badge" style={{ background: "#FEF2F2", color: "#B91C1C", borderColor: "#FECACA" }}>{tr("✓ Live", "✓ En ligne")}</span>
             </div>
-            <p style={{ fontSize: 13, color: "#64748B", margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: 13, color: "#5B6B82", margin: 0, lineHeight: 1.5 }}>
               Ontario operator certification exams regulated by MOECP and administered by OWWCO. OIT through Class 4 Water &amp; Wastewater.
             </p>
           </div>
@@ -1902,7 +1911,7 @@ export default function Pricing() {
               <h2>🌊 WPI — BC / AB / SK / MB</h2>
               <span className="section-badge" style={{ background: "#ECFEFF", color: "#0E7490", borderColor: "#A5F3FC" }}>{tr("✓ Live", "✓ En ligne")}</span>
             </div>
-            <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 20px", lineHeight: 1.5 }}>
+            <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 20px", lineHeight: 1.5 }}>
               {tr("Independent preparation aligned with published WPI Need-to-Know Criteria. Confirm your authority's current requirements.", "Préparation indépendante conforme aux critères de connaissances essentielles publiés par WPI. Vérifiez les exigences en vigueur auprès de votre organisme de réglementation.")}
             </p>
             {/* WPI Water row */}
@@ -1952,10 +1961,10 @@ export default function Pricing() {
           <h3 style={{ fontSize: 18, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
             {tr("Everything you need to pass — included with your Exam Pass", "Tout pour réussir — inclus dans votre accès à l’examen")}
           </h3>
-          <p style={{ color: "#64748B", fontSize: 14, margin: "0 0 8px" }}>
+          <p style={{ color: "#5B6B82", fontSize: 14, margin: "0 0 8px" }}>
             {tr("Individual Exam Passes are one-time purchases with no renewal. Grandfathered annual subscriptions continue through their paid term if renewal is cancelled.", "Les accès individuels à l’examen sont des achats uniques sans renouvellement. Les abonnements annuels bénéficiant de droits acquis restent actifs jusqu’à la fin de la période payée si le renouvellement est annulé.")}
           </p>
-          <p className="pricing-trust-caption" style={{ color: "#94A3B8", fontSize: 12, margin: "0 0 24px" }}>
+          <p className="pricing-trust-caption" style={{ color: "#5B6B82", fontSize: 12, margin: "0 0 24px" }}>
             {liveCourseLabel}. {isUSPreparation ? tr("US exam preparation with AI explanations; confirm your local exam requirements.", "Préparation aux examens américains avec des explications de l’IA; vérifiez les exigences d’examen de votre région.") : tr("Canada-specific and AI-explained.", "Adapté au Canada et expliqué par l’IA.")}
           </p>
           <div className="trust-grid">
@@ -2009,7 +2018,7 @@ export default function Pricing() {
         <h3 style={{ fontSize: 22, fontWeight: 900, color: "#fff", margin: 0, lineHeight: 1.2 }}>
           {tr("Planning team access?", "Vous prévoyez un accès pour votre équipe?")}
         </h3>
-        <p style={{ color: "#94A3B8", fontSize: 14, margin: 0, maxWidth: 480, lineHeight: 1.6 }}>
+        <p style={{ color: "#5B6B82", fontSize: 14, margin: 0, maxWidth: 480, lineHeight: 1.6 }}>
           {isUSPreparation ? tr("US team training is arranged by enquiry. Contact us to discuss certification needs and access for your operators.", "La formation d’équipe aux États-Unis est offerte sur demande. Communiquez avec nous au sujet de la certification et de l’accès de vos opérateurs.") : tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex, Teams 6-Month and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex, Équipes 6 mois et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
         </p>
         <a
@@ -2035,7 +2044,7 @@ export default function Pricing() {
       {/* FAQ Section */}
       <div style={{ marginTop: 64, maxWidth: 720, margin: "64px auto 0" }}>
         <h3 style={{ fontSize: 22, fontWeight: 900, color: "#0F172A", textAlign: "center", marginBottom: 8 }}>{tr("Frequently Asked Questions", "Foire aux questions")}</h3>
-        <p style={{ color: "#64748B", fontSize: 14, textAlign: "center", marginBottom: 32 }}>{tr("Everything you need to know before purchasing.", "Tout ce que vous devez savoir avant d’acheter.")}</p>
+        <p style={{ color: "#5B6B82", fontSize: 14, textAlign: "center", marginBottom: 32 }}>{tr("Everything you need to know before purchasing.", "Tout ce que vous devez savoir avant d’acheter.")}</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {[
             {
@@ -2077,7 +2086,7 @@ export default function Pricing() {
           ))}
         </div>
         <div style={{ textAlign: "center", marginTop: 32, padding: "20px", background: "#F8FAFC", borderRadius: 12, border: "1px solid #E2E8F0" }}>
-          <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px" }}>{tr("Still have questions?", "Vous avez encore des questions?")}</p>
+          <p style={{ color: "#5B6B82", fontSize: 13, margin: "0 0 8px" }}>{tr("Still have questions?", "Vous avez encore des questions?")}</p>
           <a className="pricing-support-link" href="mailto:abello@echeloninstitute.ca?subject=Pricing%20Question" style={{ color: "#3B82F6", fontWeight: 700, fontSize: 13 }}>Email abello@echeloninstitute.ca →</a>
         </div>
       </div>
@@ -2237,12 +2246,12 @@ function ProductCard({
           </div>
           <span style={{
             display: "inline-block",
-            fontSize: 11, color: "#64748B", fontWeight: 500,
+            fontSize: 11, color: "#5B6B82", fontWeight: 500,
             background: "#F8FAFC", border: "1px solid #E2E8F0",
             borderRadius: 20, padding: "2px 10px",
           whiteSpace: "nowrap",
           }}>{tr("One-time payment · 12 months access", "Paiement unique · 12 mois d’accès")}</span>
-          <p style={{ margin: "6px 0 0", fontSize: 12, color: "#64748B" }}>
+          <p style={{ margin: "6px 0 0", fontSize: 12, color: "#5B6B82" }}>
             {tr("Plus applicable tax, calculated at checkout.", "Taxes applicables en sus, calculées au paiement.")}
           </p>
         </div>
@@ -2265,7 +2274,7 @@ function ProductCard({
           jurisdiction={jurisdiction}
         />}
         {product.available && quizHref && (
-          <Link href={quizHref} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#64748B", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
+          <Link href={quizHref} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#5B6B82", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
             {tr("Try Free →", "Essayer gratuitement →")}
           </Link>
         )}
@@ -2316,10 +2325,10 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         }}
       >
         <span style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", lineHeight: 1.4 }}>{q}</span>
-        <span className="pricing-faq-indicator" style={{ fontSize: 18, color: "#94A3B8", flexShrink: 0, transform: open ? "rotate(45deg)" : "none", transition: "transform 0.2s" }}>+</span>
+        <span className="pricing-faq-indicator" style={{ fontSize: 18, color: "#5B6B82", flexShrink: 0, transform: open ? "rotate(45deg)" : "none", transition: "transform 0.2s" }}>+</span>
       </button>
       {open && (
-        <div style={{ padding: "0 20px 16px", fontSize: 13, color: "#64748B", lineHeight: 1.7, borderTop: "1px solid #F1F5F9" }}>
+        <div style={{ padding: "0 20px 16px", fontSize: 13, color: "#5B6B82", lineHeight: 1.7, borderTop: "1px solid #F1F5F9" }}>
           <div style={{ paddingTop: 12 }}>{a}</div>
         </div>
       )}

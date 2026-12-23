@@ -96,7 +96,7 @@ describe("US native purchase control", { timeout: 20000 }, () => {
       const buy = page.getByRole("button", { name: "Buy course pass · US$129" });
       await expect.poll(() => buy.count()).toBe(1);
       expect(await buy.isEnabled()).toBe(true);
-      expect(await page.locator("body").innerText()).toContain("One-time payment · 12 months of access to");
+      expect(await page.locator("body").innerText()).toContain("One course · 12 months from successful payment · one-time payment");
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await buy.click();

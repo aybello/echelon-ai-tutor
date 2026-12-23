@@ -239,7 +239,8 @@ describe("HomepageCourseDiscovery actual render", () => {
       await page.getByLabel("2. System").selectOption("water-treatment");
       const none = page.locator("[data-finder-none]");
       expect(await none.count()).toBe(0);
-      expect(await page.locator(".course-finder-result").innerText()).toContain("Independent practice");
+      expect(await page.locator(".course-finder-result").innerText()).toContain("Multi-state practice");
+      expect(await page.locator(".course-finder-result").innerText()).not.toContain("Maryland exam preparation");
       expect(await page.getByRole("link", { name: "Study plan and free exercises" }).getAttribute("href"))
         .toBe("/us/courses?state=MD&stream=water-treatment&lesson=abc-water-treatment");
       expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toContain("state=MD");

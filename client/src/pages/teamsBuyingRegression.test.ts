@@ -43,7 +43,8 @@ import Teams from "./Teams";
 import { FlexOrderBuilder } from "@/components/FlexOrderBuilder";
 function all(tree: any): any[] {
   if (Array.isArray(tree)) return tree.flatMap(all);
-  return React.isValidElement(tree) ? [tree, ...all((tree as any).props.children)] : [];
+  // The shared title area takes its buttons as a prop.
+  return React.isValidElement(tree) ? [tree, ...all((tree as any).props.actions), ...all((tree as any).props.children)] : [];
 }
 function text(tree: any): string {
   if (Array.isArray(tree)) return tree.map(text).join("");

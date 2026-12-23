@@ -145,15 +145,24 @@ async function startMock(page: Page) {
   await screen(page, mockStem).waitFor();
   await expect.poll(() => keys(page)).toContain(aDraft);
 }
+// A message must never sit on the button the learner needs next.
+async function messageClearsNext(page: Page) {
+  const boxes = await Promise.all([page.locator("[data-sonner-toast]").first(),
+    page.getByRole("button", { name: /Next Question|Question suivante/ })].map(async item => { await item.waitFor(); return item.boundingBox(); }));
+  const [message, button] = boxes.map(box => box!);
+  expect(message.y + message.height <= button.y || message.y >= button.y + button.height).toBe(true);
+}
 async function answer(page: Page, next: boolean) {
   const q = page.locator('[data-testid="practice-question"]');
-  const id = await q.getAttribute("data-question-id");
+  await q.waitFor();
   await page.locator(".qs-option").first().click();
   await page.getByRole("button", { name: "Confirmer la réponse", exact: true }).click();
-  if (next) {
-    await page.getByRole("button", { name: /Next Question|Question suivante/ }).click();
-    await page.waitForFunction(old => { const q = document.querySelector('[data-testid="practice-question"]'); return q && q.getAttribute('data-question-id') !== old; }, id);
-  }
+  if (next) await advance(page);
+}
+async function advance(page: Page) {
+  const id = await page.locator('[data-testid="practice-question"]').getAttribute("data-question-id");
+  await page.getByRole("button", { name: /Next Question|Question suivante/ }).click();
+  await page.waitForFunction(old => { const q = document.querySelector('[data-testid="practice-question"]'); return q && q.getAttribute('data-question-id') !== old; }, id);
 }
 
 describe("credential boundaries on the registered Quebec workspaces", { timeout: 120000 }, () => {
@@ -190,7 +199,8 @@ describe("credential boundaries on the registered Quebec workspaces", { timeout:
       old.release();
       for (let i = 1; i <= 15; ++i) {
         expect(await page.locator('[data-testid="practice-question"]').textContent()).toContain("TEST-preview");
-        await answer(page, i < 15);
+        if (i === 13) { await answer(page, false); await messageClearsNext(page); await advance(page); }
+        else await answer(page, i < 15);
       }
       await screen(page, "250 questions de pratique avec explications").waitFor();
     });

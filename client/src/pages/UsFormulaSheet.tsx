@@ -9,7 +9,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
 import { getCourseByKey, type CourseEntry } from "@shared/courseRegistry";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
-import { getUsFormulaCategories } from "@shared/usFormulaSheets";
+import { getUsFormulaCategories, type UsFormulaCategory } from "@shared/usFormulaSheets";
 import { getStateByCode } from "@shared/usExamRouting";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { localStudyLesson, wastewaterLesson } from "@/lib/usWastewaterLesson";
@@ -70,13 +70,16 @@ export default function UsFormulaSheet() {
     stateName={lesson && context.state ? context.state.name : bank.stateName} lessonHref={lesson?.href} />;
 }
 
-function UsFormulaReference({ course, study, path, stateName, lessonHref, sharedHref }: {
+export function UsFormulaReference({ course, study, path, stateName, lessonHref, sharedHref, categories, note }: {
   course: CourseEntry;
   study: StudyLinks;
   path: string;
   stateName: string;
   lessonHref?: string;
   sharedHref?: string;
+  /** Set when a course has its own sheet. Other courses use the one for their stream. */
+  categories?: UsFormulaCategory[];
+  note?: string;
 }) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -84,7 +87,7 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
   // Combined water-supply banks (IL/KS/MN) carry track water-treatment but cover
   // treatment + distribution, so route them to the combined set.
   const stream = courseKey.endsWith("-water-supply") ? "water-supply" : course.track;
-  const CATEGORIES = getUsFormulaCategories(stream);
+  const CATEGORIES = categories ?? getUsFormulaCategories(stream);
 
   const filtered = CATEGORIES.map(cat => ({
     ...cat,
@@ -103,7 +106,7 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
   const totalFormulas = CATEGORIES.reduce((sum, c) => sum + c.formulas.length, 0);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F8FAFC", fontFamily: "'Sora', sans-serif" }}>
+    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#F8FAFC", fontFamily: "'Sora', sans-serif" }}>
       <style>{`
         @media (max-width: 640px) {
           .us-formula-content { padding: 16px 14px 60px !important; }
@@ -121,14 +124,14 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
               <span style={{ background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 20, padding: "4px 14px", fontSize: 13, cursor: "pointer", color: "#fff" }}>📋 Mock Exam →</span>
             </Link>
           </div>
-          <h1 style={{ fontSize: "clamp(24px, 5vw, 36px)", fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>
+          <h1 style={{ fontSize: "clamp(24px, 5vw, 36px)", fontWeight: 800, margin: 0, letterSpacing: "-0.02em", color: "#fff" }}>
             📐 {course.displayName}
           </h1>
           <p style={{ fontSize: 16, opacity: 0.85, marginTop: 8, marginBottom: 0 }}>
             Formula Sheet — {totalFormulas} formulas across {CATEGORIES.length} categories · US customary units
           </p>
           <p style={{ fontSize: 14, marginTop: 6, marginBottom: 0 }}>
-            Echelon study reference. Check the current exam materials for {stateName}.
+            Echelon study reference. Check the current exam materials for {stateName}.{note && ` ${note}`}
           </p>
         </div>
       </div>
@@ -159,15 +162,15 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, paddingBottom: 10, borderBottom: `2px solid ${cat.color}22` }}>
               <span style={{ fontSize: 22 }}>{cat.icon}</span>
               <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: cat.color }}>{cat.label}</h2>
-              <span style={{ marginLeft: "auto", fontSize: 12, color: cat.color, background: cat.bg, padding: "2px 10px", borderRadius: 12, border: `1px solid ${cat.color}33` }}>{cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}</span>
+              <span style={{ marginLeft: "auto", flexShrink: 0, whiteSpace: "nowrap", fontSize: 12, color: cat.color, background: cat.bg, padding: "2px 10px", borderRadius: 12, border: `1px solid ${cat.color}33` }}>{cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {cat.formulas.map((f, i) => (
                 <div key={i} style={{ background: "#fff", borderRadius: 12, padding: "20px 24px", border: "1px solid #E2E8F0", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
                   <div style={{ fontWeight: 700, fontSize: 16, color: "#1E293B", marginBottom: 10 }}>{f.name}</div>
-                  <div style={{ background: cat.bg, border: `1px solid ${cat.color}33`, borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: cat.color, fontWeight: 600, wordBreak: "break-word" }}>
+                  <div style={{ background: cat.bg, border: `1px solid ${cat.color}33`, borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: cat.color, fontWeight: 600, wordBreak: "break-word", whiteSpace: "pre-line" }}>
                     {f.formula}
-                    {f.units && <span style={{ fontSize: 12, opacity: 0.7, marginLeft: 8 }}>({f.units})</span>}
+                    {f.units && <span style={{ fontSize: 12, fontWeight: 500, marginLeft: 8 }}>({f.units})</span>}
                   </div>
                   {f.variables && f.variables.length > 0 && (
                     <div style={{ marginBottom: 12 }}>
@@ -180,9 +183,9 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
                   )}
                   {f.example && (
                     <div style={{ background: "#F8FAFC", borderRadius: 8, padding: "12px 14px", marginBottom: 10, border: "1px solid #E2E8F0" }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: "#64748B", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
                       <div style={{ fontSize: 13, color: "#334155", marginBottom: 4 }}>{f.example.problem}</div>
-                      <div style={{ fontSize: 13, color: "#475569", marginBottom: 4, fontFamily: "monospace", overflowWrap: "anywhere" }}>{f.example.solution}</div>
+                      <div style={{ fontSize: 13, color: "#475569", marginBottom: 4, fontFamily: "monospace", overflowWrap: "anywhere", whiteSpace: "pre-line" }}>{f.example.solution}</div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#15803D" }}>✓ {f.example.answer}</div>
                     </div>
                   )}
@@ -198,7 +201,7 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
         ))}
 
         {filtered.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#94A3B8" }}>
+          <div style={{ textAlign: "center", padding: "60px 20px", color: "#5B6B82" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div>
             <div style={{ fontSize: 16 }}>No formulas match your search. Try a different keyword.</div>
           </div>

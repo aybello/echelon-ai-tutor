@@ -21,7 +21,7 @@ vi.mock("wouter", () => ({
   useSearch: () => state.search,
   useRoute: (route: string) => route === "/courses/:courseKey" ? [true, { courseKey: state.courseKey }] : [false, {}],
 }));
-vi.mock("@/components/SiteNav", () => ({ default: () => null, ECHELON_LOGO_URL: "/test-logo.svg" }));
+vi.mock("@/components/SiteNav", () => ({ default: () => null, ECHELON_LOGO_URL: "/test-logo.svg", usMarketingCatalogueHref: () => undefined }));
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
 vi.mock("@/components/ProvinceBanner", () => ({ default: () => null }));
 vi.mock("@/components/QuizSkeleton", () => ({ default: () => null }));
@@ -138,7 +138,16 @@ describe("course-detail pricing navigation", () => {
     const courseNode = state.structuredData[0]["@graph"].find((node: any) => node["@type"] === "Course");
     const offerUrl = new URL(courseNode.offers.url);
     const href = `${offerUrl.pathname}${offerUrl.search}`;
-    expect(html).toContain(`href="${href.replaceAll("&", "&amp;")}"`);
+    if (isUS) {
+      // A US pass is bought on this page, for this exact course.
+      expect(html).toContain('href="#exam-pass"');
+      expect(html.match(/data-us-purchase="[^"]+"/g)).toEqual([`data-us-purchase="${key}"`]);
+      expect(html).not.toMatch(/private|next=bad/);
+    } else {
+      expect(html).toContain(`href="${href.replaceAll("&", "&amp;")}"`);
+      expect(html).toContain("Get this Exam Pass");
+      expect(html).not.toContain("data-us-purchase");
+    }
     expect(offerUrl.origin).toBe(isUS ? "https://echelonpass.com" : SITE_URL);
     expect(readPricingSelection(offerUrl.search)).toEqual({ province, requestedProductKey: key });
     expect(offerUrl.searchParams.get("country")).toBe(isUS ? "US" : null);
@@ -200,7 +209,7 @@ it.each([
 
 it.each([
   ["wqa", "Timed WQA mock exam (100 questions, 3 hours)", WQAMockExam],
-  ["class4-ww", "Timed Class 4 WW mock exam (100 questions, 3 hours)", Class4WastewaterMockExam],
+  ["class4-ww", "Timed Class 4 Wastewater mock exam (100 questions, 3 hours)", Class4WastewaterMockExam],
 ])("describes %s actual three-hour mock in the default purchase gate", (key, expected, component) => {
   render(component as React.ComponentType);
   expect(state.mockProps).toMatchObject({ examQuestions: 100, examDuration: 10800 });

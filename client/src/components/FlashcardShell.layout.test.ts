@@ -6,11 +6,11 @@ import { studyText } from "@shared/studyLocale";
 const source = readFileSync(resolve(process.cwd(), "client/src/components/FlashcardShell.tsx"), "utf8");
 
 describe("FlashcardShell action-control layout", () => {
-  it("keeps flipped card faces inside a compact fixed-height interactive area", () => {
-    expect(source).toContain(".fc-inner { position: relative; width: 100%; height: 240px;");
-    expect(source).toContain(".fc-inner { height: 220px; }");
-    expect(source).toContain("bottom: 0;");
-    expect(source).toContain("overflow-y: auto;");
+  it("sizes the card to its longest face so no answer is cut off or scrolls inside the card", () => {
+    expect(source).toContain(".fc-inner { position: relative; display: grid; width: 100%; min-height: 240px;");
+    expect(source).toContain(".fc-inner { min-height: 220px; }");
+    expect(source).toContain(".fc-face { grid-area: 1 / 1;");
+    expect(source).not.toMatch(/\.fc-face \{[^}]*(?:position: absolute|overflow-y: auto)/);
   });
 
   it("places learner decisions in a foreground action row", () => {

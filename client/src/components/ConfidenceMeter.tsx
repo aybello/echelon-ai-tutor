@@ -21,7 +21,7 @@ export default function ConfidenceMeter({ value, onChange, disabled }: Props) {
       <span style={{
         fontSize: 10,
         fontWeight: 700,
-        color: "#94A3B8",
+        color: "#5B6B82",
         letterSpacing: "0.08em",
         whiteSpace: "nowrap",
         flexShrink: 0,

@@ -15,13 +15,13 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 function WQCard({ quality, color }: { quality: Record<string, string>; color: string }) {
   return (
     <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", border: "1px solid #E5E7EB" }}>
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 10 }}>
+      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 10 }}>
         🧪 ILLUSTRATIVE WATER QUALITY
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {Object.entries(quality).map(([k, v]) => (
           <div key={k} style={{ background: "#fff", borderRadius: 8, padding: "8px 10px", border: "1px solid #F1F5F9" }}>
-            <div style={{ fontSize: 9, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase", marginBottom: 2 }}>{k}</div>
+            <div style={{ fontSize: 9, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", marginBottom: 2 }}>{k}</div>
             <div style={{ fontSize: 11, fontWeight: 600, color }}>{v}</div>
           </div>
         ))}
@@ -32,7 +32,7 @@ function WQCard({ quality, color }: { quality: Record<string, string>; color: st
 
 function FlowMap({ active, onSelect }: { active: WastewaterStep; onSelect: (s: WastewaterStep) => void }) {
   return (
-    <div style={{ overflowX: "auto", paddingBottom: 4 }}>
+    <div role="region" aria-label="Process diagram" tabIndex={0} style={{ overflowX: "auto", paddingBottom: 4 }}>
       <div style={{ display: "flex", alignItems: "center", minWidth: 900, padding: "4px" }}>
         {WW_STEPS.map((s, i) => (
           <div key={s.id} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
@@ -63,7 +63,7 @@ function FlowMap({ active, onSelect }: { active: WastewaterStep; onSelect: (s: W
                 color: active?.id === s.id ? s.color : "#0F172A",
                 textAlign: "center", lineHeight: 1.3,
               }}>{s.label}</div>
-              <div style={{ fontSize: 9, color: "#94A3B8", textAlign: "center", lineHeight: 1.3 }}>{s.shortDesc}</div>
+              <div style={{ fontSize: 9, color: "#5B6B82", textAlign: "center", lineHeight: 1.3 }}>{s.shortDesc}</div>
               {s.id === "secondary" && <span className="rounded bg-blue-50 px-2 py-0.5 text-[10px] font-bold text-blue-800">3D available</span>}
             </button>
             {i < WW_STEPS.length - 1 && (
@@ -162,7 +162,7 @@ export default function Wastewater() {
           background: "#fff", borderRadius: 16, padding: "20px", marginBottom: 20,
           boxShadow: "0 2px 12px rgba(0,0,0,0.05)", border: "1px solid #E5E7EB",
         }}>
-          <div className="ww-flow-map-label" style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 14 }}>
+          <div className="ww-flow-map-label" style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 14 }}>
             WASTEWATER TREATMENT PROCESS — CLICK ANY STEP TO EXPLORE
           </div>
           <FlowMap active={activeStep} onSelect={handleStepSelect} />
@@ -174,7 +174,7 @@ export default function Wastewater() {
             <div style={{ background: "#fff", borderRadius: 16, padding: "28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #E5E7EB" }}>
               <div style={{ marginBottom: 18 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A", marginBottom: 4 }}>Complete Wastewater Treatment Process</div>
-                <div style={{ fontSize: 11, color: "#64748B" }}>All 7 treatment stages in sequence — tap any step to open it in the Step Explorer</div>
+                <div style={{ fontSize: 11, color: "#5B6B82" }}>All 7 treatment stages in sequence — tap any step to open it in the Step Explorer</div>
               </div>
               <WastewaterMap
                 activeStepId={activeStep.id}
@@ -184,21 +184,21 @@ export default function Wastewater() {
                 }}
               />
               <div style={{ marginTop: 24, borderTop: "1px solid #F1F5F9", paddingTop: 20 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 12 }}>BOD REDUCTION THROUGH TREATMENT</div>
-                <div style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>BOD REDUCTION THROUGH TREATMENT</div>
+                <div role="region" aria-label="Water quality through treatment" tabIndex={0} style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
                   {[
                     { label: "Raw Sewage", value: "200–300 mg/L", color: "#7C3AED", bg: "#EDE9FE" },
                     { label: "Post-Primary", value: "~150 mg/L", color: "#B45309", bg: "#FEF3C7" },
                     { label: "Post-Aeration", value: "~30 mg/L", color: "#0369A1", bg: "#E0F2FE" },
                     { label: "Post-Secondary", value: "20–30 mg/L", color: "#0F766E", bg: "#CCFBF1" },
-                    { label: "Post-Disinfect", value: "<20 mg/L", color: "#D97706", bg: "#FEF9C3" },
+                    { label: "Post-Disinfect", value: "<20 mg/L", color: "#B45309", bg: "#FEF9C3" },
                     { label: "Post-Tertiary", value: "<10 mg/L", color: "#BE185D", bg: "#FCE7F3" },
-                    { label: "Discharge", value: "<10 mg/L ✓", color: "#059669", bg: "#D1FAE5" },
+                    { label: "Discharge", value: "<10 mg/L ✓", color: "#047857", bg: "#D1FAE5" },
                   ].map((q, qi, arr) => (
                     <div key={qi} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
                       <div style={{ background: q.bg, border: `1px solid ${q.color}40`, borderRadius: 10, padding: "8px 12px", textAlign: "center", minWidth: 90 }}>
-                        <div style={{ fontSize: 9, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
-                        <div style={{ fontSize: 10, fontWeight: 600, color: "#374151" }}>{q.value}</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: "#374151" }}>{q.value}</div>
                       </div>
                       {qi < arr.length - 1 && (
                         <div style={{ display: "flex", alignItems: "center", padding: "0 4px" }}>
@@ -240,7 +240,7 @@ export default function Wastewater() {
                           fontSize: 10, fontWeight: 700, color: activeStep.color,
                           background: activeStep.bg, padding: "3px 8px", borderRadius: 20,
                         }}>STEP {activeStep.num}</span>
-                        <span style={{ fontSize: 10, color: "#94A3B8" }}>{activeStep.equipment}</span>
+                        <span style={{ fontSize: 10, color: "#5B6B82" }}>{activeStep.equipment}</span>
                       </div>
                       <div style={{ fontSize: 18, fontWeight: 800, color: "#0F172A", marginTop: 2 }}>
                         {activeStep.label}
@@ -258,7 +258,7 @@ export default function Wastewater() {
                       <div style={{ fontSize: 11, fontWeight: 700, color: activeStep.color }}>
                         Interactive Diagram
                       </div>
-                      <div style={{ fontSize: 10, color: "#64748B" }}>
+                      <div style={{ fontSize: 10, color: "#5B6B82" }}>
                         Click the labelled buttons on the diagram to learn about each component
                       </div>
                     </div>
@@ -289,7 +289,7 @@ export default function Wastewater() {
                         </div>
                         <button onClick={() => setActiveLabel(null)} style={{
                           background: "none", border: "none", cursor: "pointer",
-                          color: "#94A3B8", fontSize: 18, lineHeight: 1,
+                          color: "#5B6B82", fontSize: 18, lineHeight: 1,
                         }}>×</button>
                       </div>
                       <div style={{ fontSize: 12, color: "#374151", lineHeight: 1.7 }}>{labelDesc}</div>
@@ -301,7 +301,7 @@ export default function Wastewater() {
                       padding: "12px 16px", border: "1px solid #E5E7EB",
                       animation: "fadeUp 0.25s ease both",
                     }}>
-                      <div style={{ fontSize: 11, color: "#64748B" }}>
+                      <div style={{ fontSize: 11, color: "#5B6B82" }}>
                         Detailed description coming soon for this component.
                       </div>
                     </div>
@@ -320,7 +320,7 @@ export default function Wastewater() {
                   background: "#fff", borderRadius: 16, padding: "22px",
                   boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #E5E7EB",
                 }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 10 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 10 }}>
                     WHAT HAPPENS HERE
                   </div>
                   <div style={{ fontSize: 13, color: "#374151", lineHeight: 1.75 }}>{activeStep.fullDesc}</div>
@@ -331,7 +331,7 @@ export default function Wastewater() {
                   background: "#fff", borderRadius: 16, padding: "22px",
                   boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #E5E7EB",
                 }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 12 }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>
                     ⚡ KEY EXAM POINTS
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -358,7 +358,7 @@ export default function Wastewater() {
                     EXAM GUIDANCE · ONTARIO CONTEXT
                   </div>
                   <div style={{ fontSize: 11, color: "#3B0764", lineHeight: 1.65 }}>{activeStep.regulation}</div>
-                  <div style={{ fontSize: 9, color: "#64748B", lineHeight: 1.55, marginTop: 8 }}>
+                  <div style={{ fontSize: 9, color: "#5B6B82", lineHeight: 1.55, marginTop: 8 }}>
                     Process ranges are illustrative. Confirm requirements against your facility ECA and procedures. Guidance reviewed {WW_GUIDANCE_REVIEWED}.
                     {WW_GUIDANCE_SOURCES.map(source => <div key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.label}</a></div>)}
                   </div>
@@ -424,10 +424,10 @@ export default function Wastewater() {
                         }}>STEP {s.num}</span>
                         <span style={{ fontSize: 13, fontWeight: 800, color: "#0F172A" }}>{s.label}</span>
                       </div>
-                      <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.6 }}>{s.fullDesc}</div>
+                      <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.6 }}>{s.fullDesc}</div>
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", marginBottom: 8, letterSpacing: "0.08em" }}>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 8, letterSpacing: "0.08em" }}>
                         KEY POINTS
                       </div>
                       {s.keyPoints.slice(0, 3).map((p, pi) => (

@@ -97,7 +97,7 @@ export default function PurchaseExamDatePrompt({ sessionId }: Props) {
       <button
         type="button"
         onClick={() => setDismissed(true)}
-        style={{ marginTop: 10, padding: 0, background: "none", border: "none", color: "#64748B", fontSize: 12, cursor: "pointer", textDecoration: "underline", fontFamily: "inherit" }}
+        style={{ marginTop: 10, padding: 0, background: "none", border: "none", color: "#5B6B82", fontSize: 12, cursor: "pointer", textDecoration: "underline", fontFamily: "inherit" }}
       >
         I do not have a date yet
       </button>

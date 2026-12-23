@@ -147,7 +147,7 @@ export default function QuizSettingsDrawer({
                 {t("settings.sessionSize")}
               </div>
               {totalQuestions != null && (
-                <div style={{ fontSize: 12, color: "#64748B", fontWeight: 600 }}>
+                <div style={{ fontSize: 12, color: "#5B6B82", fontWeight: 600 }}>
                   {t("settings.sessionAvailable", {
                     selected: Math.min(local.sessionSize, totalQuestions).toLocaleString(),
                     total: totalQuestions.toLocaleString(),
@@ -188,7 +188,7 @@ export default function QuizSettingsDrawer({
               })}
             </div>
             {!trialUnlocked && (
-              <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
+              <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>
                 {t("settings.sessionLockedNote")}
               </div>
             )}
@@ -283,7 +283,7 @@ export default function QuizSettingsDrawer({
             </div>
             {local.timedMode && (
               <div>
-                <div style={{ fontSize: 12, color: "#64748B", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 8 }}>
                   {t("settings.secondsPerQuestion")}
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -311,13 +311,13 @@ export default function QuizSettingsDrawer({
                     );
                   })}
                 </div>
-                <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
+                <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>
                   {t("settings.timerNote")}
                 </div>
               </div>
             )}
             {!local.timedMode && (
-              <div style={{ fontSize: 12, color: "#94A3B8" }}>
+              <div style={{ fontSize: 12, color: "#5B6B82" }}>
                 {t("settings.untimedNote")}
               </div>
             )}

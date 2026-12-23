@@ -15,7 +15,12 @@ import { getAllCourses } from "@shared/courseRegistry";
 import { getStateByCode, usCatalogueCourses, sharedUSCourses, usCourseChoiceLabel, usCourseHref } from "@shared/usExamRouting";
 import { trpc } from "@/lib/trpc";
 import { useT } from "@/lib/siteLanguage";
+// Load the same files as USPageLayout, in the same order. Importing only the
+// first one made the build ship it separately and apply it last, over its own
+// corrections, on every US page.
 import "./USPageLayout.css";
+import "./USPageLayoutPresentation.css";
+import "./USCourseCatalogue.css";
 import "./GuideNav.css";
 
 interface GuideNavProps {
@@ -94,7 +99,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
         {isUS ? <>
           {candidates.length > 0 && <select aria-label="Practice course" value={course?.courseKey ?? ""} onChange={event => setSelection(event.target.value)}>
             <option value="">Choose a course{state ? " · " + state.name : ""}</option>
-            {candidates.map(item => <option key={item.courseKey} value={item.courseKey}>{usCourseChoiceLabel(stateConfig, item)}{item.examFamily === "us-state" ? " · Independent practice" : ""}</option>)}
+            {candidates.map(item => <option key={item.courseKey} value={item.courseKey}>{usCourseChoiceLabel(stateConfig, item)}</option>)}
           </select>}
         </> : <>
           <select aria-label={t("Exam jurisdiction", "Territoire d’examen")} value={jurisdiction}

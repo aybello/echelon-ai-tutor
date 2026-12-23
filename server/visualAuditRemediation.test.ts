@@ -30,7 +30,7 @@ describe("live visual-audit remediation", () => {
     const landing = source("client/src/pages/Landing.tsx");
     const about = source("client/src/pages/About.tsx");
     const us = source("client/src/pages/USLanding.tsx");
-    const usLayout = source("client/src/components/USPageLayout.tsx");
+    const usLayout = source("client/src/components/USPageLayout.tsx") + source("client/src/components/SiteFooter.tsx");
     const discovery = source("client/src/components/HomepageCourseDiscovery.tsx");
     const finder = source("client/src/components/CourseFinder.tsx");
 
@@ -53,7 +53,7 @@ describe("live visual-audit remediation", () => {
     expect(finder).toContain("US_STATE_NAMES.map");
     expect(us).toContain("Classes I–IV across the four streams");
     expect(us).toContain("Dedicated US Class I courses cover water treatment and water distribution in US customary units");
-    expect(us).toContain("Independent practice banks are listed separately from confirmed exam matches");
+    expect(us).toContain("Match the course to your state approval.");
     expect(us).toContain("Study tools vary by course");
     expect(us).toContain("<USPageLayout>");
     expect(usLayout).toContain("Not affiliated with or endorsed by WPI, ABC or a state certification authority");

@@ -19,7 +19,7 @@ export function LegalHeader({ title, updated }: { title: string; updated: string
     <div className="public-legal-header" style={{ textAlign: "center", marginBottom: 48 }}>
       <img src={LEGAL_LOGO_URL} alt="Echelon Institute" style={{ height: 48, width: "auto", marginBottom: 20 }} />
       <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>{title}</h1>
-      <p style={{ fontSize: 14, color: "#94A3B8", margin: 0 }}>{updated}</p>
+      <p style={{ fontSize: 14, color: "#5B6B82", margin: 0 }}>{updated}</p>
     </div>
   );
 }

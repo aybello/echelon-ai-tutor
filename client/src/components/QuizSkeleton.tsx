@@ -110,7 +110,7 @@ export default function QuizSkeleton({ dbUnavailable = false, locale = "en" }: Q
             )}
           </button>
 
-          <p className="text-slate-400 text-xs">
+          <p className="text-slate-500 text-xs">
             {fr ? "Une fois chargées, les questions restent en mémoire 24 heures : vous ne verrez plus ce message aujourd'hui." : "Once loaded, questions are cached for 24 hours — you will never see this again today."}
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function QuizSkeleton({ dbUnavailable = false, locale = "en" }: Q
         <p className="text-slate-600 font-medium text-lg">
           {fr ? "Chargement des questions…" : "Loading questions…"}
         </p>
-        <p className="text-slate-400 text-sm">
+        <p className="text-slate-500 text-sm">
           {fr ? "Préparation de votre séance d'étude" : "Preparing your study session"}
         </p>
       </div>

@@ -554,7 +554,7 @@ export default function QuizShell({
   }, [current?.id, timedSeconds, confirmed]);
 
   const timerPct = timedSeconds > 0 ? (timeLeft / timedSeconds) * 100 : 100;
-  const timerColor = timerPct > 50 ? "#059669" : timerPct > 25 ? "#D97706" : "#DC2626";
+  const timerColor = timerPct > 50 ? "#15803D" : timerPct > 25 ? "#92400E" : "#B91C1C";
 
   // Read afresh for each verified identity/course scope. The dashboard query key is
   // course-only, so accepting hook cache data here could expose identity A's result
@@ -615,6 +615,14 @@ export default function QuizShell({
       target.scrollIntoView({ block: bounds.height + 130 < available ? "nearest" : "start", behavior: "instant" });
     }
   }, [current, confirmed, gate, questionStatus]);
+
+  // On phones the tutor sits under the question. Without this, "Ask the Tutor"
+  // opened it just below the screen and looked as if it had done nothing.
+  const tutorSlotRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const slot = tutorOpen ? tutorSlotRef.current : null;
+    if (slot && slot.getBoundingClientRect().top > window.innerHeight / 2) slot.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [tutorOpen]);
 
   const reviewIndex = confirmed ? answerIndex(history, current?.id) : -1;
   const position = reviewIndex >= 0 ? reviewIndex + 1 : Math.max(1, history.length + (confirmed ? 0 : 1));
@@ -726,7 +734,7 @@ export default function QuizShell({
   );
 
   const shortcuts = (
-    <div className="practice-quick-links" aria-label={t("practice.quickLinksAria")}>
+    <div className="practice-quick-links" role="group" aria-label={t("practice.quickLinksAria")}>
       {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
       {isQuick10Eligible(canonicalCourse?.courseKey) ? <Link href={quick10Href(canonicalCourse!.courseKey, search)}>{t("practice.quick10")}</Link> : onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("quick10")}>{t("practice.quick10")}</button>}
       {missedCount > 0 && onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("missed")}>{t(missedCount === 1 ? "practice.retryMistakeOne" : "practice.retryMistakeMany", { count: missedCount })}</button>}
@@ -972,7 +980,7 @@ export default function QuizShell({
       {/* Same shared panel and context for every course, in its own screen slot. */}
       {tutorOpen && renderAITutor && (
         <TutorPanelPlacement.Provider value="workspace">
-          <div className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
+          <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
         </TutorPanelPlacement.Provider>
       )}
       {showSessionRail && (

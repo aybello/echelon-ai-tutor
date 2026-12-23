@@ -76,7 +76,7 @@ export default function AdminLearnerActivity() {
             </tr></thead>
             <tbody>
               {recentRows.map(row => <tr key={row.key} style={{ background: selected?.key === row.key ? "#EFF6FF" : undefined }}>
-                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}><strong>{row.name ?? row.email ?? "Account learner"}</strong>{row.name && row.email && <div style={{ fontSize: 12, color: "#64748b" }}>{row.email}</div>}</td>
+                <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}><strong>{row.name ?? row.email ?? "Account learner"}</strong>{row.name && row.email && <div style={{ fontSize: 12, color: "#5B6B82" }}>{row.email}</div>}</td>
                 <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5", whiteSpace: "nowrap" }}>{date(row.lastActiveAt)}</td>
                 <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}>{row.questionsAnswered.toLocaleString()}</td>
                 <td style={{ padding: "8px 10px", borderBottom: "1px solid #eef2f5" }}>{row.mockExams}</td>

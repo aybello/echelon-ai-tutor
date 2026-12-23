@@ -224,7 +224,7 @@ export default function ClarifierLab({ onStudyLink, partId, onSelectPart }: Clar
           <div className="mb-4 flex items-center gap-3">
             <span className="h-3 w-3 rounded-full" style={{ background: selectedPart.color }} />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Selected component</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Selected component</p>
               <h2 className="text-xl font-black text-slate-900">{selectedPart.label}</h2>
             </div>
           </div>
@@ -251,7 +251,7 @@ export default function ClarifierLab({ onStudyLink, partId, onSelectPart }: Clar
       <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Follow the flow</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Follow the flow</p>
             <h2 className="mt-1 text-2xl font-black tracking-tight text-slate-900">Clarification is a controlled separation process.</h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-slate-500">This schematic explains a common centre-feed circular clarifier. Operating limits and response actions always follow local procedures and approved design documents.</p>

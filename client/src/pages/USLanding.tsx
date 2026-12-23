@@ -107,7 +107,7 @@ export default function USLanding() {
           <FinderInventory.Provider value={inventory}>
             <HomepageCourseDiscovery defaultCountry="us" />
           </FinderInventory.Provider>
-          <p className="usl-note">Exam providers and local grades differ by state. Independent practice banks are listed separately from confirmed exam matches. <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link> <Link className="us-text-link" href="/us/courses">Browse all US courses</Link></p>
+          <p className="usl-note">Exam providers and local grades differ by state. Match the course to your state approval. <Link className="us-text-link" href={stateDetailsHref}>{state ? `View ${state.name} exam details` : "Check state exam details"}</Link> <Link className="us-text-link" href="/us/courses">Browse all US courses</Link></p>
         </section>
 
         {!state && dedicatedCourses.length > 0 && (
@@ -143,7 +143,7 @@ export default function USLanding() {
           <div className="usl-heading">
             <span className="us-kicker">Four streams</span>
             <h2 id="us-stream-title">Browse by stream</h2>
-            {state ? <p>See which {state.name} streams have confirmed program matches or independent practice. Check your exam and local grade before buying.</p>
+            {state ? <p>See the {state.name} courses in each stream. Check your exam and local grade before buying.</p>
               : <p>Dedicated US Class I courses cover water treatment and water distribution in US customary units. Shared WPI preparation spans Classes I–IV across the four streams.</p>}
           </div>
           <div className="usl-stream-grid">

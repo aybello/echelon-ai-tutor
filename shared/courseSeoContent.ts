@@ -1,3 +1,5 @@
+import { US_STATE_COURSE_EXAMPLES } from "./usStateCourseExamples";
+
 /**
  * Original public study examples. Keep these independent of the paid question
  * banks and avoid treating the numbers in a scenario as operating limits.
@@ -470,5 +472,6 @@ const examples: Readonly<Record<string, CourseSeoContent>> = {
 export function getCourseSeoContent(
   courseKey: string
 ): CourseSeoContent | undefined {
-  return Object.hasOwn(examples, courseKey) ? examples[courseKey] : undefined;
+  if (Object.hasOwn(examples, courseKey)) return examples[courseKey];
+  return Object.hasOwn(US_STATE_COURSE_EXAMPLES, courseKey) ? US_STATE_COURSE_EXAMPLES[courseKey] : undefined;
 }

@@ -14,7 +14,6 @@ import { lazy, Suspense, useLayoutEffect } from "react";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "@shared/novaScotiaPreparation";
 import { studyRouteJurisdiction } from "@/lib/checkoutJurisdiction";
 import { ReferralOffer } from "@/components/adoption/ReferralOffer";
-import { findEquipment } from "@shared/equipmentRegistry";
 import { useProvince } from "@/hooks/useProvince";
 import Landing from "./pages/Landing";
 
@@ -38,7 +37,7 @@ const ChemCalc = lazy(() => import("./pages/ChemCalc"));
 const MathPractice = lazy(() => import("./pages/MathPractice"));
 const Lab = lazy(() => import("./pages/Lab"));
 const EquipmentLab = lazy(() => import("./pages/EquipmentLab"));
-const EquipmentDetail = lazy(() => import("./pages/EquipmentDetail"));
+const EquipmentDetailRoute = lazy(() => import("./pages/EquipmentDetailRoute"));
 const IncidentCommand = lazy(() => import("./pages/IncidentCommand"));
 const Formulas = lazy(() => import("./pages/Formulas"));
 const About = lazy(() => import("./pages/About"));
@@ -94,6 +93,7 @@ const USCourses = lazy(() => import("./pages/USCourses"));
 
 // Skilled-trades expansion — standard Ontario 309A course family
 const WastewaterCourse = lazy(() => import("./pages/WastewaterCourse"));
+const USWastewaterStudy = lazy(() => import("./pages/USWastewaterStudy"));
 const Machinist429AReview = lazy(() => import("./pages/Machinist429AReview"));
 const Machinist429ACourse = lazy(() => import("./pages/Machinist429ACourse"));
 const Electrician309APractice = lazy(() => import("./pages/Electrician309APractice"));
@@ -313,16 +313,7 @@ function Router() {
         <Route path={"/math-practice"} component={MathPractice} />
         <Route path={"/lab"} component={Lab} />
         <Route path={"/equipment-lab"} component={EquipmentLab} />
-        <Route path={"/equipment-lab/:slug"}>
-          {(params: { slug: string }) => {
-            const unit = findEquipment(params.slug);
-            return unit ? (
-              <EquipmentDetail key={unit.id} equipment={unit} />
-            ) : (
-              <Redirect to="/equipment-lab" />
-            );
-          }}
-        </Route>
+        <Route path={"/equipment-lab/:slug"} component={EquipmentDetailRoute} />
         <Route path={"/command"} component={IncidentCommand} />
         <Route path={"/formulas"} component={Formulas} />
         <Route path={"/about"} component={About} />
@@ -362,8 +353,8 @@ function Router() {
         <Route path={"/formulas-ww4"} component={FormulasWW4} />
         <Route path={"/wpi-class1-water"} component={WpiClass1WaterQuiz} />
         <Route path={"/wpi-class1-water-mock"} component={WpiClass1WaterMockExam} />
-        <Route path={"/us/wastewater/treatment"} component={WastewaterCourse} />
-        <Route path={"/us/wastewater/collection"} component={WastewaterCourse} />
+        <Route path={"/us/wastewater/treatment"} component={USWastewaterStudy} />
+        <Route path={"/us/wastewater/collection"} component={USWastewaterStudy} />
         <Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>
         <Route path={"/us/mock/:courseKey"}>{() => <UsBankStudyRoute tool="mock" />}</Route>
         <Route path={"/us/flashcards/:courseKey"}>{() => <UsBankStudyRoute tool="flashcards" />}</Route>
@@ -604,7 +595,8 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <SiteLanguageProvider>
         <TooltipProvider>
-          <Toaster />
+          {/* Top of the screen. At the bottom, messages covered the Next question button. */}
+          <Toaster position="top-center" />
           <GoogleAdsMeasurement />
           <div className="echelon-system-shell page-enter">
             {/* <main> landmark for accessibility — required by WCAG 2.1 */}

@@ -25,12 +25,16 @@ beforeAll(async () => {
   browser = await chromium.launch({ executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined, headless: true, args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
-describe("US paid courses without a local email", () => {
+describe("paid courses without a local email", () => {
   it.each([
     ["mi-wastewater-treatment", true, false],
     ["pa-water-treatment", false, false],
     ["nc-water-treatment", true, true],
     ["us-class1-water", false, true],
+    ["class1-water", false, false],
+    ["class1-water", false, true],
+    ["oit", false, false],
+    ["wpi-class2-water", false, false],
   ] as const)("checks server access for %s with no email hint", async (course, token, pending) => {
     const page = await browser.newPage();
     await page.route("**/*", route => route.request().isNavigationRequest()

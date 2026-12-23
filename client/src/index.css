@@ -19,6 +19,11 @@
  * Typography: Sora (display/body and score numbers)
  */
 
+/* Tailwind's own slate-500 just misses the 4.5:1 text contrast on the page canvas. */
+@theme {
+  --color-slate-500: #5b6b82;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -140,9 +145,11 @@
 }
 
 /* ── Unified Echelon navigation and course workspace ───────────────────── */
+/* The site header scrolls away with the page so study screens keep their space.
+   Continuing-education lessons stack their own bar under it, so it stays there. */
+.ceu-screen > .echelon-site-header { position: sticky; top: 0; }
 .echelon-site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 200;
   width: 100%;
   color: var(--echelon-ink);
@@ -316,7 +323,8 @@
 .echelon-mobile-menu-heading strong { color: var(--echelon-ink); font-size: 14px; }
 .echelon-mobile-menu-heading span { color: var(--echelon-muted); font-size: 10px; }
 .echelon-mobile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px 0; }
-.echelon-mobile-links a { padding: 10px 11px; border-radius: 9px; color: var(--echelon-copy); font-size: 12px; font-weight: 650; text-decoration: none; }
+.echelon-mobile-links a, .echelon-mobile-country { display: flex; align-items: center; min-height: 44px; padding: 0 4px; border-radius: 9px; color: var(--echelon-copy); font-size: 14px; font-weight: 650; text-decoration: none; }
+.echelon-mobile-country { margin-bottom: 8px; }
 .echelon-mobile-links a:hover, .echelon-mobile-links a.is-active { color: var(--echelon-blue); background: #eff6ff; }
 .echelon-mobile-resources { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 12px 0; border-top: 1px solid var(--echelon-line); }
 .echelon-mobile-resources > span { grid-column: 1 / -1; margin-bottom: 3px; color: var(--echelon-muted); font-size: 9px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; }
@@ -456,8 +464,15 @@
 /* ── Global Mobile Optimizations ─────────────────────────────────────────── */
 
 /* Prevent horizontal overflow on all pages */
-html, body {
+html {
   overflow-x: hidden;
+}
+/* `clip`, not `hidden`: `hidden` on both turns the body into a scroll container
+   that never scrolls, which silently disables every `position: sticky` child
+   (exam clock, formula search, Next buttons). */
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 

@@ -7,7 +7,7 @@ const state = vi.hoisted(() => ({
 vi.mock("./analytics", () => ({ persistAnalyticsEvent: state.persist, trackEvent: state.track }));
 vi.mock("./db", () => ({ getDb: async () => ({}), upsertUser: state.upsert, getUserByOpenId: state.lookup, getUserByEmail: state.emailLookup }));
 vi.mock("./auth/atomicVerification", () => ({ verifyAndConsumeOtp: state.verify, consumeMagicLinkAtomically: state.magic }));
-vi.mock("./_core/emailSession", () => ({ issueVerifiedEmailSessionCookie: state.cookie, clearVerifiedEmailSessionCookie: (res: TrpcContext["res"]) => res.clearCookie("fixture", { path: "/" }), readVerifiedEmailFromRequest: vi.fn(), ECHELON_SESSION_COOKIE: "fixture" }));
+vi.mock("./_core/emailSession", () => ({ issueVerifiedEmailSessionCookie: state.cookie, verifiedSessionMaxAge: () => 1, clearVerifiedEmailSessionCookie: (res: TrpcContext["res"]) => res.clearCookie("fixture", { path: "/" }), readVerifiedEmailFromRequest: vi.fn(), ECHELON_SESSION_COOKIE: "fixture" }));
 vi.mock("./_core/access", () => ({ normalizeEmail: (email: string) => email.trim().toLowerCase(), resolveEntitlementsByEmail: state.entitlements }));
 vi.mock("./_core/subscriptionToken", () => ({ issueSubscriptionToken: async () => "fixture-only" }));
 vi.mock("./_core/sdk", () => ({ sdk: { exchangeCodeForToken: state.exchange, getUserInfo: state.info, createSessionToken: state.session } }));

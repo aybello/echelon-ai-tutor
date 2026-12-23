@@ -145,6 +145,7 @@ vi.mock("./recruitment/service", () => ({ issueApplicantCapabilityForOtp: state.
 
 vi.mock("./_core/emailSession", () => ({
   issueVerifiedEmailSessionCookie: state.issueSession,
+  verifiedSessionMaxAge: ({ isManager }: { isManager: boolean }) => isManager ? "one day" : "thirty days",
   clearVerifiedEmailSessionCookie: (res: TrpcContext["res"]) => res.clearCookie("echelon_dashboard_session", { path: "/" }),
 }));
 
@@ -308,7 +309,7 @@ describe("personal receipt recovery", () => {
     expect(result).toMatchObject({
       valid: true, sessionKind: "verified-email", email: receiptEmail, isManager: false, examTypes: [], accessToken: "", personalBilling: true,
     });
-    expect(state.issueSession).toHaveBeenCalledWith(ctx.res, receiptEmail);
+    expect(state.issueSession).toHaveBeenCalledWith(ctx.res, receiptEmail, "one day");
     expect(state.issueApplicant).not.toHaveBeenCalled();
     expect(state.issueToken).not.toHaveBeenCalled();
     await expect(caller.verifyOtp(attempt)).resolves.toEqual({ valid: false, reason: "expired" });

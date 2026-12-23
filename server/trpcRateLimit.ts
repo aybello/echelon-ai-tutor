@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 import {
   aiTutorLimiter,
+  authEmailLimiter,
   authLimiter,
   commandDebriefLimiter,
   contactLimiter,
@@ -36,6 +37,22 @@ function isProcedure(procedure: string, namespace: string): boolean {
   return procedure === namespace || procedure.startsWith(`${namespace}.`);
 }
 
+function isSignInProcedure(procedure: string): boolean {
+  return procedure === "usTeam.requestCode" ||
+    procedure === "usTeam.verifyCode" ||
+    procedure === "auth.login" ||
+    procedure === "referral.verifyCode" ||
+    procedure === "dashboardAuth.sendOtp" ||
+    procedure === "dashboardAuth.verifyOtp" ||
+    isProcedure(procedure, "magicLink") ||
+    isProcedure(procedure, "emailOtp");
+}
+
+/** One sign-in step per request, so a batch cannot carry many guesses as one. */
+export function hasBatchedSignIn(rawUrl: string): boolean {
+  return extractProcedures(rawUrl).filter(isSignInProcedure).length > 1;
+}
+
 /**
  * Select the strictest applicable policy for a normal or batched tRPC URL.
  * tRPC procedures use dotted names (for example tutor.chat), which Express
@@ -57,29 +74,25 @@ export function getTrpcRateLimitPolicy(rawUrl: string): TrpcRateLimitPolicy {
 
   if (procedures.some(procedure => isProcedure(procedure, "contact") || isProcedure(procedure, "municipal"))) return "contact";
 
-  if (procedures.some(procedure =>
-    procedure === "usTeam.requestCode" ||
-    procedure === "usTeam.verifyCode" ||
-    procedure === "auth.login" ||
-    procedure === "referral.verifyCode" ||
-    procedure === "dashboardAuth.sendOtp" ||
-    procedure === "dashboardAuth.verifyOtp" ||
-    isProcedure(procedure, "magicLink") ||
-    isProcedure(procedure, "emailOtp")
-  )) return "auth";
+  if (procedures.some(isSignInProcedure)) return "auth";
 
   return "general";
 }
 
 const limiterByPolicy: Record<TrpcRateLimitPolicy, RequestHandler> = {
   ai: aiTutorLimiter,
-  auth: authLimiter,
+  auth: (req, res, next) => authLimiter(req, res, error => error ? next(error) : authEmailLimiter(req, res, next)),
   command_debrief: commandDebriefLimiter,
   contact: contactLimiter,
   general: generalLimiter,
 };
 
 export const trpcRateLimitDispatcher: RequestHandler = (req, res, next) => {
-  const policy = getTrpcRateLimitPolicy(req.originalUrl || req.url);
+  const url = req.originalUrl || req.url;
+  const policy = getTrpcRateLimitPolicy(url);
+  if (policy === "auth" && hasBatchedSignIn(url)) {
+    res.status(400).json({ error: "Send one sign-in request at a time." });
+    return;
+  }
   return limiterByPolicy[policy](req, res, next);
 };

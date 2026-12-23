@@ -1,8 +1,9 @@
-import { useState } from "react";
-import { Link, useSearch } from "wouter";
+import { useSearch } from "wouter";
 import { getFormulaStudyLinks } from "@/lib/courseNavigation";
-import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getCourseByKey } from "@shared/courseRegistry";
+import type { UsFormulaCategory } from "@shared/usFormulaSheets";
+import { UsFormulaReference } from "./UsFormulaSheet";
 
 type Formula = {
   name: string;
@@ -109,42 +110,26 @@ const categories: Category[] = [
   },
 ];
 
-/** Not registered publicly until Texas content and commerce are governed live. */
-export default function FormulasUsTexasClassD() {
-  const study = getFormulaStudyLinks("/formulas-us-texas-class-d-water", useSearch());
-  const [categoryId, setCategoryId] = useState(categories[0].id);
-  const [openFormula, setOpenFormula] = useState<string | null>(null);
-  const active = categories.find((category) => category.id === categoryId) ?? categories[0];
+const PATH = "/formulas-us-texas-class-d-water";
+const sheet: UsFormulaCategory[] = categories.map(category => ({
+  ...category,
+  formulas: category.formulas.map(item => ({
+    name: item.name,
+    formula: item.formula,
+    units: item.units,
+    tip: item.use,
+    example: { problem: item.example, solution: item.working, answer: item.answer },
+  })),
+}));
 
+/** Class D has its own formulas. The page is the one every other US course uses. */
+export default function FormulasUsTexasClassD() {
+  const study = getFormulaStudyLinks(PATH, useSearch());
   usePageMeta({
     title: "Texas Class D Water Formula Sheet | Echelon Institute",
     description: "Texas Class D water study formulas for tank volume, flow conversion and the pounds formula. Echelon is an independent preparation provider.",
     noindex: true,
   });
-
-  return (
-    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#F8FAFC", fontFamily: "'Sora', sans-serif" }}>
-      <SiteNav currentPath="/formulas-us-texas-class-d-water" />
-      <section style={{ background: "linear-gradient(135deg, #431407 0%, #9A3412 52%, #0E7490 100%)", padding: "48px 24px 42px", textAlign: "center" }}>
-        <div style={{ color: "#FED7AA", fontSize: 11, letterSpacing: "0.12em", fontWeight: 800, textTransform: "uppercase", marginBottom: 12 }}>Texas Class D Water</div>
-        <h1 style={{ color: "white", fontSize: "clamp(28px, 5vw, 44px)", margin: "0 0 12px", letterSpacing: "-0.04em" }}>Formula Sheet</h1>
-        <p style={{ color: "#FED7AA", maxWidth: 650, margin: "0 auto 22px", lineHeight: 1.65, fontSize: 15 }}>The calculation families used in Echelon’s Texas Class D Water question bank, with US customary units and worked examples.</p>
-        <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-          <Link href={study.practiceHref} style={{ background: "white", color: "#9A3412", borderRadius: 9, padding: "10px 16px", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>Practice questions</Link>
-          <Link href={study.mockHref} style={{ background: "rgba(255,255,255,0.12)", color: "white", border: "1px solid rgba(255,255,255,0.3)", borderRadius: 9, padding: "10px 16px", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>Mock exam</Link>
-        </div>
-      </section>
-      <main style={{ maxWidth: 960, margin: "0 auto", padding: "28px 20px 60px" }}>
-        <div style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderRadius: 12, padding: "14px 16px", color: "#78350F", fontSize: 13, lineHeight: 1.6, marginBottom: 24 }}><strong>Study aid only.</strong> Use your authority’s current rules, approved reference material and calculator policy for your actual exam. These examples do not establish operating requirements or compliance values. Geometry examples use 0.785 as the stated approximation for π ÷ 4 and round final gallon values to the nearest whole gallon. Other final values use the precision shown.</div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>{categories.map((category) => <button key={category.id} onClick={() => { setCategoryId(category.id); setOpenFormula(null); }} style={{ border: category.id === active.id ? `2px solid ${category.color}` : "1px solid #CBD5E1", background: category.id === active.id ? category.bg : "white", color: category.id === active.id ? category.color : "#475569", borderRadius: 999, padding: "9px 14px", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{category.icon} {category.label}</button>)}</div>
-        {active.formulas.map((item) => {
-          const isOpen = openFormula === item.name;
-          return <article key={item.name} style={{ background: "white", border: "1px solid #E2E8F0", borderRadius: 14, overflow: "hidden", marginBottom: 14, boxShadow: "0 2px 10px rgba(15,23,42,0.04)" }}>
-            <div style={{ padding: "20px" }}><h2 style={{ color: "#0F172A", fontSize: 18, margin: "0 0 10px" }}>{item.name}</h2><div style={{ background: active.bg, border: `1px solid ${active.color}33`, color: active.color, borderRadius: 9, padding: "12px 14px", fontFamily: "monospace", fontWeight: 800, whiteSpace: "pre-wrap", lineHeight: 1.65 }}>{item.formula}</div><p style={{ color: "#64748B", fontSize: 13, lineHeight: 1.55, margin: "11px 0 0" }}><strong style={{ color: "#334155" }}>Answer units:</strong> {item.units}<br />{item.use}</p><button onClick={() => setOpenFormula(isOpen ? null : item.name)} style={{ marginTop: 14, border: "none", borderRadius: 8, background: isOpen ? active.color : "#F1F5F9", color: isOpen ? "white" : "#334155", padding: "8px 12px", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{isOpen ? "Hide worked example" : "Show worked example"}</button></div>
-            {isOpen && <div style={{ borderTop: "1px solid #E2E8F0", background: "#F8FAFC", padding: "18px 20px" }}><div style={{ color: "#64748B", fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>Example</div><p style={{ color: "#1E293B", lineHeight: 1.6 }}>{item.example}</p><pre style={{ background: "white", border: "1px solid #E2E8F0", borderRadius: 8, padding: "12px", margin: "10px 0", color: "#0F172A", whiteSpace: "pre-wrap", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", lineHeight: 1.65 }}>{item.working}</pre><strong style={{ color: active.color }}>Answer: {item.answer}</strong></div>}
-          </article>;
-        })}
-      </main>
-    </div>
-  );
+  return <UsFormulaReference course={getCourseByKey("us-texas-class-d-water")!} study={study} path={PATH} stateName="Texas"
+    categories={sheet} note="Examples use 0.785 for π ÷ 4 and round final gallons to the nearest whole gallon." />;
 }

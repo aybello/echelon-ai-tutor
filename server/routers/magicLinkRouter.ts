@@ -26,7 +26,7 @@ import { issueSubscriptionToken } from "../_core/subscriptionToken";
 import { resolveEntitlementsByEmail, normalizeEmail } from "../_core/access";
 import { ENV } from "../_core/env";
 import { trackEvent } from "../analytics";
-import { issueVerifiedEmailSessionCookie } from "../_core/emailSession";
+import { issueVerifiedEmailSessionCookie, verifiedSessionMaxAge } from "../_core/emailSession";
 import { consumeMagicLinkAtomically } from "../auth/atomicVerification";
 
 const MAGIC_LINK_EXPIRY_MINUTES = 15;
@@ -104,7 +104,7 @@ export const magicLinkRouter = router({
       // Issue the shared verified Echelon email session cookie for ALL valid magic link consumes.
       // This is the unified session model: students, managers, and team operators all get the same
       // cookie after a valid magic link — no separate dashboard login required.
-      await issueVerifiedEmailSessionCookie(ctx.res, link.email);
+      await issueVerifiedEmailSessionCookie(ctx.res, link.email, verifiedSessionMaxAge({ isManager }));
 
       await trackEvent("restore_access_completed", { email: link.email });
       await recordLearnerSignIn(ctx.req, { email: link.email }, "legacy_magic_link");

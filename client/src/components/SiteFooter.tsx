@@ -1,15 +1,53 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { useSiteLanguage } from "@/lib/siteLanguage";
+import { countryEntry, hostnameFromAuthority, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
 import SiteHomeLink from "./SiteHomeLink";
 import "./SiteFooter.css";
 
 // Same mark as the header. Kept local so pages that stub the navigation in tests still render a footer.
 const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
+/** Where the US links go. A page can pass its own state and stream along. */
+export type USFooterLinks = { courses?: string; states?: string; resources?: string };
+
+const US_DISCLAIMER = "Independent exam preparation. Not affiliated with or endorsed by WPI, ABC or a state certification authority. State rules, exam versions and local grade names can differ. Confirm your exam before choosing a course.";
+
 /** The home page's footer, shared by the other public pages so every page ends the same way. */
-export default function SiteFooter({ note, locale: fixedLocale }: { note?: ReactNode; locale?: "en" | "fr" }) {
+export default function SiteFooter({ note, locale: fixedLocale, us, currentPath, search }: {
+  note?: ReactNode;
+  locale?: "en" | "fr";
+  /** Set on US pages of the Canadian domain. The US domain always gets the US links. */
+  us?: USFooterLinks | true;
+  currentPath?: string;
+  search?: string;
+}) {
   const { language } = useSiteLanguage();
+  const onUSHost = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US";
+  if (us || onUSHost) {
+    const links: USFooterLinks = us && us !== true ? us : {};
+    // Employer pages arrange team training. They never point at learner prices.
+    const employer = isEmployerPath(currentPath ?? globalThis.window?.location?.pathname ?? "/");
+    return (
+      <footer className="site-footer">
+        <div className="site-footer-main">
+          <SiteHomeLink currentPath={currentPath} search={search} className="site-footer-brand" aria-label="Echelon Institute home">
+            <img className="site-footer-logo" src={ECHELON_LOGO_URL} alt="" width={30} height={30} />
+            <div><strong>Echelon Institute</strong><p>AI-powered exam preparation and interactive learning for water and wastewater operators.</p></div>
+          </SiteHomeLink>
+          <nav className="site-footer-links" aria-label="Footer navigation">
+            {!employer && <div><strong>Explore</strong><Link href={links.states ?? "/us/states"}>Find your state</Link><Link href={links.courses ?? "/us/courses"}>US courses</Link><Link href={links.resources ?? "/us/resources"}>Study resources</Link><Link href="/formulas">Formula library</Link></div>}
+            <div><strong>Teams</strong><Link href="/us/teams">Team training</Link><Link href="/team/login">Manager sign-in</Link><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{!onUSHost && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US site</a>}</div>
+            <div><strong>Support</strong><Link href="/about">About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+          </nav>
+        </div>
+        <div className="site-footer-bottom">
+          <span>© {new Date().getFullYear()} Echelon Institute. All rights reserved.</span>
+          <span>{note ?? US_DISCLAIMER}</span>
+        </div>
+      </footer>
+    );
+  }
   const locale = fixedLocale ?? language;
   if (locale === "fr") return (
     <footer className="site-footer" lang="fr">

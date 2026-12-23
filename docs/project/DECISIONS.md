@@ -73,3 +73,27 @@ After deployment, run `pnpm exec tsx scripts/verifyRegionalSeo.ts` from the rele
 - Use [practice settings](../../shared/ontarioOit.ts) for Echelon mock lengths. Link official rules to the authority that sets them. [Public FAQ rows](../../shared/publicFaq.ts) drive the visible answer and structured data together. When a fact changes, check the app, initial HTML, structured data, both regional reference documents and related articles.
 - The seven [reviewed guides](../../server/content/reviewedOperatorGuides.mjs) use the existing [published article repair](../../server/publishedArticleRepair.ts) path. Only exact legacy field values and reviewed body fingerprints change. Later edits take precedence. No production seed or database write is needed. If the public check flags a revised article, compare its current sources before updating the acceptance check.
 - After publication run `pnpm exec tsx scripts/verifyRegionalSeo.ts` against the serving domains. This now checks regional AI references, the Ontario FAQ, the seven source-linked articles and the [tour pages](../plant-tours.md). Verify a phone-sized purchase path and learner return using approved test fixtures. Check the actual serving commit before reporting success. Crawler access, indexing, citations and purchases are separate observations.
+
+## Speed, access and trust on study screens
+
+**23 December 2026** · Keep paid study usable on a phone, for a crew on one connection, and without claims Echelon cannot support.
+
+- **Paid access is always the server's answer.** [PurchaseGate](../../client/src/components/PurchaseGate.tsx) asks for every course on every visit and shows a checking state until the answer arrives. An email saved in the browser is a hint, never a condition. This replaces skipping the check when no email was saved, which showed a price to people who had already paid.
+- **Learners stay signed in for 30 days.** Managers and billing owners stay at one day because they can open other people's records. [Session length](../../server/_core/emailSession.ts) does not extend a pass; passes are rechecked on each request.
+- **Request limits follow the learner.** A verified learner has a separate allowance in [the limiter](../../server/rateLimit.ts), so a plant on one internet address does not share one. Visitors without a session share their address allowance. Sign-in attempts are also limited per email address, and one request carries one sign-in step.
+- **The first download holds only what every page needs.** [Build-time slices](../../server/clientDataSlices.ts) replace the large research, course and equipment records for named importers. The record stays the source of truth and the server reads it whole. Add a slice, not a second copy, when a shared file starts pulling a large record into the main bundle. [Route preloads](../../server/routePreloads.ts) read the routes from App.tsx.
+- **State research notes are for maintainers.** Public state pages use [plain summaries](../../shared/usProgramSummary.ts). A note is shown as written only when its state and stream are listed in [usLearnerNotes](../../shared/usLearnerNotes.ts).
+- **No income or payback claims.** Pricing no longer states what operators earn. Salary information belongs in the sourced article.
+- **Reminder and follow-up emails carry the company name and mailing address.** [renderEchelonEmail](../../server/emailDesign.ts) adds them to every footer.
+- **A pricing link that names a course opens on its price and buy button.** `product` is the canonical parameter. `course` stays supported because sent emails use it.
+- **The owner is told when the payment page fails.** [Checkout alerts](../../server/checkoutFailureAlert.ts) send the first failure at once, then at most one message every 30 minutes, without buyer details.
+
+## One design for Canada and the United States
+
+**23 December 2026** · The owner's instruction: "The site needs to be uniform."
+
+- **A province, a state and a course page share their parts.** [CatalogueParts](../../client/src/components/CatalogueParts.tsx) holds the header, title band, requirements panel, course card and footer. Change the part, not one country's page. This replaces the separate US state layout and its second menu.
+- **Every course on sale has a public page.** [The catalogue](../../shared/seoCatalog.ts) includes each released US state course. Releasing another needs its own [study example](../../shared/usStateCourseExamples.ts), and the test recalculates every worked answer.
+- **Independence is stated once on a page and in the footer.** Course cards do not repeat it. This replaces the warning on each US card. A course opened from a state that does not use its exam still shows [that note](../../client/src/components/USCourseFit.tsx) beside the buy button, and stays on sale.
+- **State courses use short names that keep their scope.** The three Texas "General Practice" courses mix topics and are not a TCEQ license type, so they keep those words and sort after the licenses.
+- **US passes are bought on the course page.** Canadian passes still go through Pricing, where the province is confirmed. Employer pages never link to learner prices.

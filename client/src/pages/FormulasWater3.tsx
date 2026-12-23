@@ -647,7 +647,7 @@ export default function FormulasWater3() {
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: section.color }}>
                   {section.title}
                 </h2>
-                <span style={{ fontSize: 12, color: "#94A3B8", fontWeight: 600 }}>
+                <span style={{ fontSize: 12, color: "#5B6B82", fontWeight: 600 }}>
                   {section.formulas.length} formulas
                 </span>
               </div>
@@ -657,14 +657,14 @@ export default function FormulasWater3() {
                   <div key={i} style={{ background: "#fff", borderRadius: 12, boxShadow: "0 1px 4px rgba(0,0,0,0.06)", overflow: "hidden", border: `1px solid ${section.bg}` }}>
                     <div style={{ padding: "14px 18px", background: section.bg, borderBottom: `1px solid ${section.bg}` }}>
                       <div style={{ fontSize: 15, fontWeight: 800, color: section.color }}>{f.name}</div>
-                      <div style={{ fontSize: 13, color: "#64748B", marginTop: 2 }}>Units: {f.units}</div>
+                      <div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}>Units: {f.units}</div>
                     </div>
                     <div style={{ padding: "14px 18px" }}>
                       <div style={{ background: "#F8FAFC", borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 14, color: "#1E293B", fontWeight: 600, lineHeight: 1.6 }}>
                         {f.formula}
                       </div>
                       <div style={{ marginBottom: 12 }}>
-                        <div style={{ fontSize: 12, fontWeight: 700, color: "#64748B", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 }}>Variables</div>
+                        <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 }}>Variables</div>
                         {f.variables.map((v, j) => (
                           <div key={j} style={{ fontSize: 13, color: "#374151", padding: "2px 0", lineHeight: 1.5 }}>
                             • {v}
