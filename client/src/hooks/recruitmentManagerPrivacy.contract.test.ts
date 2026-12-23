@@ -128,6 +128,8 @@ vi.mock("@/lib/trpc", () => {
         catalog: procedure("catalog"),
         list: procedure("list"),
         results: procedure("results"),
+        invitationDelivery: { useQuery: () => ({ isFetchedAfterMount: true, isSuccess: true, data: [] }) },
+        sendInvitation: { useMutation: () => ({ isPending: false }) },
         create: {
           useMutation: () => ({ mutateAsync: h.create, isPending: false }),
         },
@@ -153,6 +155,13 @@ vi.mock("@/lib/trpc", () => {
     },
   };
 });
+// This synthetic renderer has no portal or focus manager. Exercise the real
+// confirmation portal in RecruitmentPanel.billing.browser.test.ts.
+vi.mock("@/components/ui/alert-dialog", () => ({
+  AlertDialog: "div", AlertDialogTrigger: "div", AlertDialogContent: () => null,
+  AlertDialogHeader: "div", AlertDialogTitle: "h2", AlertDialogDescription: "p",
+  AlertDialogFooter: "div", AlertDialogCancel: "button", AlertDialogAction: "button",
+}));
 vi.mock("@/components/ui/button", () => ({ Button: "button" }));
 vi.mock("@/components/ui/input", () => ({ Input: "input" }));
 vi.mock("@/components/ui/label", () => ({ Label: "label" }));

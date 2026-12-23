@@ -12,9 +12,15 @@ import {
 } from "@/hooks/recruitmentManagerPrivacy";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   recruitmentCreateInput,
+  recruitmentDeadline,
+  RECRUITMENT_MAIL_COOLDOWN,
   recruitmentDifficultyLabel,
   type RecruitmentDifficultyMode,
   type RecruitmentCatalog,
@@ -907,7 +913,14 @@ function RecruitmentDetail({
   const revokePending = useRef(false);
   const [confirmed, setConfirmed] = useState(false);
   const renderingReview = revokeReview.current;
-  const busy = invite.isPending || revoke.isPending || copying || downloading;
+  const deliveries = trpc.recruitment.invitationDelivery.useQuery({ orgId, assessmentId }, {
+    ...privateQueryOptions,
+    enabled: !!query.data?.results.length && resultFresh && query.isSuccess && !query.isFetching && access.isCurrent(),
+  });
+  const mail = trpc.recruitment.sendInvitation.useMutation({ retry: false });
+  const sending = useRef(false);
+  const [mailNotice, setMailNotice] = useState("");
+  const busy = invite.isPending || revoke.isPending || copying || downloading || mail.isPending;
   const authorized =
     access.isCurrent() &&
     resultFresh &&
@@ -926,6 +939,34 @@ function RecruitmentDetail({
     resultAuthorization.fetchStatus === "idle" &&
     resultAuthorization.data === query.data &&
     query.data?.assessment.id === assessmentId;
+  async function sendInvitation(result: RecruitmentResult, previousAttemptId: string | null) {
+    if (!canReviewResults() || !canUseCatalog() || busy || sending.current ||
+        query.data?.results.find(row => row.assignmentId === result.assignmentId) !== result) return;
+    sending.current = true;
+    setError("");
+    setMailNotice("");
+    setCopyMessage("");
+    onInvitationOutcome(null);
+    try {
+      const response = await mail.mutateAsync({
+        orgId, assessmentId, assignmentId: result.assignmentId, expectedRevision: result.revision, previousAttemptId,
+      });
+      if (isCurrent()) setMailNotice(response.state === "accepted"
+        ? "The mail server accepted this invitation. Inbox delivery is unconfirmed."
+        : "Email acceptance is uncertain. Check with the candidate before resending.");
+    } catch (error) {
+      if (isCurrent()) {
+        if (accessDenied(error)) access.reset();
+        else setError(error instanceof Error ? error.message : "Unable to confirm this send. Check the invitation before retrying.");
+      }
+    } finally {
+      sending.current = false;
+      if (isCurrent()) {
+        void utils.recruitment.invitationDelivery.invalidate({ orgId, assessmentId });
+        void utils.recruitment.results.invalidate({ orgId, assessmentId });
+      }
+    }
+  }
   function clearRevocation() {
     revokeReview.current = null;
     setRevokeTarget(null);
@@ -1197,6 +1238,14 @@ function RecruitmentDetail({
       item.courseKeys.includes(assessment.courseKey)
     ) ?? [];
   const invitationClosed = assessment.expiresAtMs <= Date.now();
+  const recipient = inviteMode === "applicant"
+    ? applicantEmail.trim().toLowerCase()
+    : candidates.find(candidate => candidate.memberId === Number(memberId))?.email;
+  const existingApplicant = inviteMode === "applicant" && query.data.results.some(row =>
+    row.memberId === null && row.candidateEmail.trim().toLowerCase() === recipient
+  );
+  const previewDeadline = Math.min(assessment.expiresAtMs,
+    inviteMode === "applicant" ? hiring.data?.endsAtMs ?? Infinity : Infinity);
   return (
     <div className={`${recruitmentCard} space-y-6`}>
       <div className="flex flex-wrap justify-between gap-4">
@@ -1280,6 +1329,19 @@ function RecruitmentDetail({
                 ))}
               </select>
             </div>
+            {recipient && (
+              <div className="space-y-1 rounded-xl border border-blue-200 bg-white p-4 text-sm">
+                <p className="font-semibold text-slate-900">Review invitation</p>
+                <p className="break-all">{recipient}</p>
+                <p>Complete by {recruitmentDate(previewDeadline)} while team access is active.</p>
+                <p className="font-medium text-blue-800">
+                  {inviteMode === "seat" ? "Existing team seat · No Hiring credit required"
+                    : existingApplicant ? "Existing invitation · No new credit for a usable link"
+                    : "New invitation · Uses one Hiring credit"}
+                </p>
+                <p>Create the link first. Email it from the candidate row below or share it yourself.</p>
+              </div>
+            )}
             <Button
               type="submit"
               className="min-h-11 bg-blue-700 text-white hover:bg-blue-800"
@@ -1378,10 +1440,52 @@ function RecruitmentDetail({
           </div>
         </div>
       )}
+      {mailNotice && <p role="status" className="text-sm text-blue-800">{mailNotice}</p>}
+      {deliveries.isError && <p className="text-sm text-amber-800">Email status unavailable. You can still copy a link. <button type="button" className="underline" onClick={() => void deliveries.refetch()}>Retry</button></p>}
       <RecruitmentManagerPrivacyContext.Provider value={access}>
         <RecruitmentResults
           assessment={assessment}
           results={query.data.results}
+          emailAction={result => {
+            if (!catalog || !canUseCatalog() || !deliveries.isFetchedAfterMount || deliveries.isFetching || !deliveries.isSuccess) return null;
+            const previous = deliveries.data.find(attempt => attempt.assignmentId === result.assignmentId);
+            const deadline = recruitmentDeadline(result.startedAtMs, assessment.timeLimitMinutes, result.expiresAtMs);
+            if (deadline <= Date.now()) return null;
+            const action = previous ? "Resend invitation" : "Email invitation";
+            const retryAt = previous && previous.startedAtMs + RECRUITMENT_MAIL_COOLDOWN;
+            return (
+              <div className="space-y-2" key={previous?.id ?? "initial"}>
+                {previous && <p className="text-xs text-slate-600">
+                  {previous.state === "accepted" ? "Mail server accepted" :
+                    previous.state === "pending" && retryAt && retryAt > Date.now() ? "Sending" : "Acceptance unknown"}
+                  {" · "}{recruitmentDate(previous.startedAtMs)}
+                </p>}
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button type="button" className="min-h-11" variant="outline" size="sm" disabled={busy}
+                      aria-label={action + " to " + result.candidateEmail}>{action}</Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>{action}?</AlertDialogTitle>
+                      <AlertDialogDescription className="break-words">
+                        Send the existing link for {assessment.title} to {result.candidateEmail}.
+                        {" "}Complete by {recruitmentDate(deadline)} while access is active.
+                        {" "}No new credit or seat is used. The original timer continues.
+                        {previous && " Check with the candidate first. Wait five minutes between sends."}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction disabled={busy} onClick={() => void sendInvitation(result, previous?.id ?? null)}>
+                        {previous ? "Resend email" : "Send email"}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
+            );
+          }}
           onDownload={() => void downloadResults()}
           onCopy={assignmentId => void copyLink(assignmentId)}
           onRevoke={result => {

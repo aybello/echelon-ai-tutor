@@ -1394,3 +1394,30 @@ export async function sendCertificateExpiryEmail(payload: CertificateExpiryEmail
   });
   console.log(`[Certificate Expiry Email] Sent to ${email.replace(/(^.{3}).+@/, "$1***@")} (threshold ${thresholdDays}d, cert ${safeCertificateNumber})`);
 }
+
+/** Transactional only. No question text, answer key, capability or marketing. */
+export async function sendRecruitmentInvitationEmail(payload: {
+  email: string; assignmentId: string; organization: string; deadline: number;
+}): Promise<void> {
+  const link = SITE_ORIGINS.CA + "/recruitment/" + encodeURIComponent(payload.assignmentId);
+  const deadline = new Date(payload.deadline).toUTCString();
+  const organization = payload.organization.replace(/[\r\n]+/g, " ").trim();
+  const notice = "Sign in with the email address that received this invitation. You can review the instructions and privacy notice before starting. If you already started, the original timer continues.";
+  const footer = "If you were not expecting this assessment, you can ignore this message.";
+  const message = organization + " has invited you to an operator assessment on Echelon Institute.";
+  const info = await createTransporter().sendMail({
+    from: `"Echelon Institute" <${ENV.smtpUser}>`,
+    to: { name: "", address: payload.email },
+    subject: "Your operator assessment invitation",
+    text: [message, "Complete by " + deadline, notice, link, footer].join("\n\n"),
+    html: renderEchelonEmail({
+      headingHtml: "Your operator assessment",
+      bodyHtml: `<p>${escapeHtml(message)}</p><p><strong>Complete by ${deadline}</strong></p>
+        <p>${notice}</p><p><a href="${link}">Open assessment instructions</a></p>`,
+      footerHtml: footer,
+    }),
+  });
+  if (!Array.isArray(info.accepted) || info.accepted.length !== 1) {
+    throw new Error("Assessment email acceptance unconfirmed.");
+  }
+}

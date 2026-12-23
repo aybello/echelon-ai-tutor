@@ -161,6 +161,7 @@ export function RecruitmentResults({
   results,
   onDownload,
   onCopy,
+  emailAction,
   onRevoke,
   busy,
 }: {
@@ -168,6 +169,7 @@ export function RecruitmentResults({
   results: RecruitmentResult[];
   onDownload: () => void;
   onCopy: (assignmentId: string) => void;
+  emailAction?: (result: RecruitmentResult) => React.ReactNode;
   onRevoke: (result: RecruitmentResult) => void;
   busy: boolean;
 }) {
@@ -300,6 +302,7 @@ export function RecruitmentResults({
                             >
                               Copy link
                             </Button>
+                            {emailAction?.(result)}
                             <Button
                               type="button"
                               variant="outline"

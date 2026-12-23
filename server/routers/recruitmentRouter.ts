@@ -1,18 +1,19 @@
 import { publicProcedure, router } from "../_core/trpc";
 import {
   recruitmentOrgInput, recruitmentCreateInput, recruitmentAssessmentInput, recruitmentInviteInput,
-  recruitmentRevokeInput, recruitmentAssignmentInput, recruitmentStartInput, recruitmentAnswerInput, recruitmentSubmitInput,
+  recruitmentSendInput, recruitmentRevokeInput, recruitmentAssignmentInput, recruitmentStartInput, recruitmentAnswerInput, recruitmentSubmitInput,
   type RecruitmentCatalog, type RecruitmentDefinitionSummary, type RecruitmentResult, type RecruitmentCandidateView,
 } from "../../shared/recruitmentAssessment";
 import {
   recruitmentCatalog, createRecruitmentAssessment, listRecruitmentAssessments, recruitmentResults,
   inviteRecruitmentCandidate, issueApplicantCapability, revokeRecruitmentAssignment,
 } from "../recruitment/service";
+import { invitationDelivery, sendInvitation } from "../recruitment/delivery";
 import { operateRecruitmentCandidate } from "../recruitment/store";
 
 /** Public procedure supports verified OTP and OAuth sessions equally. Every service
  * explicitly verifies identity and scope; an assignment UUID is never a bearer token.
- * No email, billing, free-candidate, seat, practice, CEU or activity side effects. */
+ * Only an explicit manager sendInvitation request can dispatch an email. */
 export const recruitmentRouter = router({
   catalog: publicProcedure.input(recruitmentOrgInput).query(async ({ ctx, input }): Promise<RecruitmentCatalog> =>
     recruitmentCatalog(ctx, input.orgId)),
@@ -22,6 +23,10 @@ export const recruitmentRouter = router({
     listRecruitmentAssessments(ctx, input.orgId)),
   results: publicProcedure.input(recruitmentAssessmentInput).query(async ({ ctx, input }): Promise<{ assessment: RecruitmentDefinitionSummary; results: RecruitmentResult[] }> =>
     recruitmentResults(ctx, input.orgId, input.assessmentId)),
+  invitationDelivery: publicProcedure.input(recruitmentAssessmentInput).query(({ ctx, input }) =>
+    invitationDelivery(ctx, input.orgId, input.assessmentId)),
+  sendInvitation: publicProcedure.input(recruitmentSendInput).mutation(({ ctx, input }) =>
+    sendInvitation(ctx, input)),
   invite: publicProcedure.input(recruitmentInviteInput).mutation(async ({ ctx, input }) =>
     inviteRecruitmentCandidate(ctx, input.orgId, input.assessmentId, input.memberId !== undefined
       ? { memberId: input.memberId }
