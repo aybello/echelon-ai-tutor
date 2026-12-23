@@ -2552,18 +2552,18 @@ An operator reads a standard of known value in the same matched cell used for sa
 
 A standard shows whether the colorimeter is reading accurately. Matched cells keep cell differences from adding error.
 
-### 197: pH meter use and sample analysis (easy)
+### 197: pH meter use and sample analysis (medium)
 
-Why is a pH meter calibrated with buffer solutions before samples are read?
+Which two buffers would suit a plant whose samples run from pH 7.4 to 8.6?
 
-- **A.** Buffers clean chlorine residue from the probe glass
-- **B.** Buffers coat the probe so it responds faster to samples
-- **C.** Buffers of known pH let the meter be adjusted to read true
-- **D.** Buffers remove the alkalinity in a sample before it is read
+- **A.** pH 10 and pH 12
+- **B.** pH 4 and pH 7
+- **C.** pH 7 and pH 10
+- **D.** pH 2 and pH 4
 
-**Answer: C. Buffers of known pH let the meter be adjusted to read true**
+**Answer: C. pH 7 and pH 10**
 
-Calibration compares the probe to known values. Without it the readings could drift away from the true pH.
+The buffers should bracket the expected results. All of these samples fall between pH 7 and pH 10.
 
 ### 198: pH meter use and sample analysis (medium)
 
@@ -3425,16 +3425,16 @@ Two different metals in contact in water act like a battery, and the more active
 
 ### 264: pH adjustment for corrosion control (medium)
 
-What is the main goal of adjusting pH and alkalinity for corrosion control?
+Lime is fed for corrosion control and its feeder stops overnight. Which reading would change first at the plant outlet?
 
-- **A.** To make the water less aggressive toward pipe materials
-- **B.** To make the water taste noticeably sweeter
-- **C.** To strip dissolved metals out of water at the treatment plant
-- **D.** To dissolve existing scale and leave the pipe bare
+- **A.** The pH would fall
+- **B.** The fluoride would fall
+- **C.** The turbidity would rise
+- **D.** The pH would rise
 
-**Answer: A. To make the water less aggressive toward pipe materials**
+**Answer: A. The pH would fall**
 
-Balanced pH and alkalinity reduce how aggressively the water attacks pipe and fixtures, limiting metal release to customers.
+Lime raises pH and alkalinity. When the feed stops, the outlet pH drops, which is why it is monitored and alarmed.
 
 ### 265: pH adjustment for corrosion control (easy)
 
@@ -4450,31 +4450,31 @@ An operator will pour liquid caustic soda. Which gear is needed?
 
 Caustic soda burns skin and eyes, so splash protection that resists the chemical is needed.
 
-### 343: Safe work habits, hazards and PPE (medium)
+### 343: Safe work habits, hazards and PPE (easy)
 
-What should an operator do about a damaged rung on a tank access ladder?
+An operator must climb a 20-foot fixed ladder to a tank hatch. What should be done first?
 
-- **A.** Mark the rung with paint and keep using it
-- **B.** Take it out of service and report it for repair
-- **C.** Wrap the rung with tape and continue work
-- **D.** Use it carefully since only one rung is bad
+- **A.** Climb quickly to finish before dark
+- **B.** Inspect the ladder and fall protection
+- **C.** Remove the safety cage for more room
+- **D.** Carry the tools up in one hand
 
-**Answer: B. Take it out of service and report it for repair**
+**Answer: B. Inspect the ladder and fall protection**
 
-A damaged ladder is a fall hazard, so it should be removed from use and reported for proper repair rather than patched.
+Rungs, anchors and fall protection are checked before each climb. Tools are raised with a rope or carried in a belt.
 
 ### 344: Safe work habits, hazards and PPE (easy)
 
-Which condition is an unsafe situation an operator should correct and report?
+A coupling guard was left off a running pump after a repair. What should the operator do?
 
-- **A.** A wet, unmarked floor beside a running pump
-- **B.** A clear, dry walkway between two basins
-- **C.** A labeled chemical stored in its proper area
-- **D.** A guard fitted correctly over a coupling
+- **A.** Shut the pump down and refit the guard
+- **B.** Refit the guard while the shaft is turning
+- **C.** Hang a sign and leave the pump running
+- **D.** Tell others to stay to the left side
 
-**Answer: A. A wet, unmarked floor beside a running pump**
+**Answer: A. Shut the pump down and refit the guard**
 
-A wet, unmarked floor near equipment is a slip and electrical hazard that should be cleaned, marked and reported.
+An open rotating coupling can catch clothing or a hand. The guard goes back on only after the pump is stopped and locked out.
 
 ### 345: Chemical hazards, SDS and compressed gas (easy)
 
