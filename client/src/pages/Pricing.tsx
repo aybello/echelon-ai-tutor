@@ -178,7 +178,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0F9FF",
     border: "#BAE6FD",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water1 formula sheet", "Feuille de formules Water1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 1 Water formula sheet", "Feuille de formules : eau, classe 1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-water",
@@ -193,7 +193,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFEFF",
     border: "#A5F3FC",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water2 formula sheet", "Feuille de formules Water2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 2 Water formula sheet", "Feuille de formules : eau, classe 2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-water",
@@ -208,7 +208,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water3 formula sheet", "Feuille de formules Water3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 3 Water formula sheet", "Feuille de formules : eau, classe 3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-water",
@@ -223,7 +223,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#EFF6FF",
     border: "#BFDBFE",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Water4 formula sheet", "Feuille de formules Water4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 4 Water formula sheet", "Feuille de formules : eau, classe 4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "oit-ww",
@@ -253,7 +253,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#F0FDFA",
     border: "#99F6E4",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW1 formula sheet", "Feuille de formules WW1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 1 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 1"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class2-ww",
@@ -268,7 +268,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW2 formula sheet", "Feuille de formules WW2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 2 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 2"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class3-ww",
@@ -283,7 +283,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW3 formula sheet", "Feuille de formules WW3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 3 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 3"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class4-ww",
@@ -298,7 +298,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     bg: "#ECFDF5",
     border: "#6EE7B7",
     available: true,
-    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("WW4 formula sheet", "Feuille de formules WW4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
+    features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Class 4 Wastewater formula sheet", "Feuille de formules : eaux usées, classe 4"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
     key: "class1-water-dist",

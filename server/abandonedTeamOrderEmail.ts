@@ -1,4 +1,4 @@
-import { renderEchelonEmail } from "./emailDesign";
+import { MAILING_ADDRESS, renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
 
@@ -88,6 +88,7 @@ export async function sendAbandonedTeamOrderEmail(
     `Ayoola Bello`,
     `Echelon Institute`,
     `https://echeloninstitute.ca`,
+    MAILING_ADDRESS,
   ].join("\n");
 
   const transporter = createTransporter();

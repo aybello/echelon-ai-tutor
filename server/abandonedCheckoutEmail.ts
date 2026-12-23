@@ -1,4 +1,4 @@
-import { renderEchelonEmail } from "./emailDesign";
+import { MAILING_ADDRESS, renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
 
@@ -92,6 +92,7 @@ export async function sendAbandonedCheckoutEmail(
     ``,
     `Echelon Institute`,
     `https://echeloninstitute.ca`,
+    MAILING_ADDRESS,
     ``,
     `No longer want these emails? Unsubscribe: ${unsubscribeUrl}`,
   ].join("\n");
