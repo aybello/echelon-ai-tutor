@@ -1,0 +1,120 @@
+{
+  "releaseKey": "texas-expansion-20261223",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-23",
+  "limits": "AI written and AI reviewed. Rule questions compared with official text on 2026-12-23. No human subject-matter review.",
+  "total": 3573,
+  "banks": [
+    {
+      "key": "tx-wastewater-a",
+      "live": 302,
+      "added": 198,
+      "total": 500,
+      "sha256": "fb5a24c98e49d36fe38816afe3667a7da11eea4820b490998bad6329ebd96ddd"
+    },
+    {
+      "key": "tx-wastewater-b",
+      "live": 302,
+      "added": 198,
+      "total": 500,
+      "sha256": "da78f2b53a1e053f670ae864dbefc755c33b6588ed9c1f55eb03c69dba54340a"
+    },
+    {
+      "key": "tx-wastewater-collection-i",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "40079a156767067c2a5770e971b8694c03712dc5257c123619fc913581512929"
+    },
+    {
+      "key": "tx-wastewater-collection-ii",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "4a0c2807c6175969149ba4a9dbc3bea2707f4bbdd537005aaced7638494c1169"
+    },
+    {
+      "key": "tx-wastewater-collection-iii",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "e15fc168e89b3dba776da00d50bd014cbd52ad771fabbdb569c0888a282d9e2d"
+    },
+    {
+      "key": "tx-wastewater-d",
+      "live": 400,
+      "added": 100,
+      "total": 500,
+      "sha256": "9728e4bc3e73160f1a8ae0f796c7169dd793ff8cee21a58b2bcc0e6912dbc072"
+    },
+    {
+      "key": "tx-wastewater-treatment-c",
+      "live": 402,
+      "added": 98,
+      "total": 500,
+      "sha256": "c1aaa3c72eb30bfb4af135af0a1f9744e4041e8a1a335359c7295508414fa5bc"
+    },
+    {
+      "key": "tx-water-a",
+      "live": 271,
+      "added": 229,
+      "total": 500,
+      "sha256": "9e3278cc3daf0c5abc83610bc5aed03e49d535fdab05241ae33389e5a39d0988"
+    },
+    {
+      "key": "tx-water-b",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "4781015308a5cfda98849a66a025baf0afe9716474bfba8d7a4738cacbb580cd"
+    },
+    {
+      "key": "tx-water-b-distribution",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "6688e1c9c53ce55a94736f550127e05127ae354e1f18e49ec9e3a85694acdb42"
+    },
+    {
+      "key": "tx-water-b-groundwater",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "a268b83fb4a42324c5a1e5debb67e8690dbeea379287a89871fd8ef5f1184b49"
+    },
+    {
+      "key": "tx-water-b-surface",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "c85df54a9064caa72a86fd1dbfe8b04af63b0501b074484a81796b6afa7c9245"
+    },
+    {
+      "key": "tx-water-c",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "41075196ccc7a96e2f54dfd176bbef7de0125a2704ea1f82017e33375441b88f"
+    },
+    {
+      "key": "tx-water-c-distribution",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "c847f7f96fb0f7563aea2356b70a8f01706b9461ca8854cc0a83525d2692ff90"
+    },
+    {
+      "key": "tx-water-c-groundwater",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "2ac5c434a34430dd8ef5874709e4483d06464f95be049ec24a7b2acfdc04cca1"
+    },
+    {
+      "key": "tx-water-c-surface",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "a98f355545ddb83444e911cab2e88d1de6f33537d38afe45f7a84c2631cf8225"
+    }
+  ]
+}

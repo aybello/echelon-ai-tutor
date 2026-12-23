@@ -25,3 +25,5 @@ The v2 questions were checked (all math recalculated, wording read) and then cor
 The general Water B and C folders also keep the TCEQ need-to-know questions from the 2026-12-17 audit.
 
 Rule and limit questions were compared with the official Texas and federal rule text on 2026-12-23. Questions keep the `unreviewed` status that the importer expects. Nothing here has been imported.
+
+Import: `scripts/texas-expansion-release.mjs`. Instructions: `docs/handoff/MANUS-IMPORT-TEXAS-500.md`.
