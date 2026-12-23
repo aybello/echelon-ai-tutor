@@ -117,6 +117,8 @@ interface SiteNavProps {
   rightSlot?: ReactNode;
   variant?: "auto" | "marketing" | "learning";
   authenticatedOverride?: boolean;
+  /** Set false when the page has its own study tabs. */
+  courseTools?: boolean;
 }
 
 /** US discovery links only; existing course workspaces keep their own context. */
@@ -243,6 +245,7 @@ export default function SiteNav({
   rightSlot,
   variant = "auto",
   authenticatedOverride,
+  courseTools = true,
 }: SiteNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
@@ -397,7 +400,7 @@ export default function SiteNav({
         </div>
       </nav>
 
-      {(course || study) && (
+      {courseTools && (course || study) && (
         <div className="echelon-course-bar">
           <div className="echelon-course-identity">
             {course?.courseKey === "electrician-309a" ? <Zap size={16} aria-hidden="true" /> : <FlaskConical size={16} aria-hidden="true" />}

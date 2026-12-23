@@ -113,6 +113,8 @@ test("every kind of US page has the shared header, and the ones that end have th
   await expect(page.locator(".echelon-site-header")).toHaveCount(1);
   await expect(page.getByRole("link", {name: "← Change state"})).toBeVisible();
   await expect(page.getByRole("contentinfo")).toHaveCount(0);
+  // The course has its own study tabs, so the header does not repeat them.
+  await expect(page.locator(".echelon-course-bar")).toHaveCount(0);
 });
 
 test("US practice keeps US state through tools, names its own edition and never shows Western Canada", async ({page}) => {

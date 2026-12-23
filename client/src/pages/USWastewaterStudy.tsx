@@ -1,5 +1,5 @@
 import { useLocation, useSearch } from "wouter";
-import LandingNav from "@/components/LandingNav";
+import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { usFooterLinks } from "@/lib/usFooterLinks";
 import { wastewaterEdition, wastewaterStreams, wastewaterStudyHref } from "@shared/wastewaterPaths";
@@ -17,7 +17,7 @@ export default function USWastewaterStudy() {
   const states = new URLSearchParams(search).getAll("state");
   const open = stream && states.length === 1 && wastewaterEdition(stream, states[0]);
   return <>
-    <LandingNav currentPath={path} />
+    <SiteNav currentPath={path} variant="marketing" courseTools={false} />
     <WastewaterCourse />
     {!open && <SiteFooter currentPath={path} search={search} us={usFooterLinks(path, search)} />}
   </>;

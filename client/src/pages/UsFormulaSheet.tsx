@@ -162,7 +162,7 @@ export function UsFormulaReference({ course, study, path, stateName, lessonHref,
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, paddingBottom: 10, borderBottom: `2px solid ${cat.color}22` }}>
               <span style={{ fontSize: 22 }}>{cat.icon}</span>
               <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: cat.color }}>{cat.label}</h2>
-              <span style={{ marginLeft: "auto", fontSize: 12, color: cat.color, background: cat.bg, padding: "2px 10px", borderRadius: 12, border: `1px solid ${cat.color}33` }}>{cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}</span>
+              <span style={{ marginLeft: "auto", flexShrink: 0, whiteSpace: "nowrap", fontSize: 12, color: cat.color, background: cat.bg, padding: "2px 10px", borderRadius: 12, border: `1px solid ${cat.color}33` }}>{cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {cat.formulas.map((f, i) => (
