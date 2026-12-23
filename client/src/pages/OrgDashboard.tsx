@@ -1,3 +1,5 @@
+import { ManagerAccess } from "@/components/ManagerAccess";
+import { WorkforceBrief } from "@/components/WorkforceBrief";
 import { useLogout } from "@/_core/hooks/useLogout";
 /**
  * OrgDashboard.tsx — Manager dashboard for Echelon for Teams.
@@ -184,7 +186,7 @@ export default function OrgDashboard() {
   const [confirmedFlexOrder, setConfirmedFlexOrder] = useState<{ orderId: number; sessionId: string; orgId: number }>();
   const confirmedFlexOrgId = flexReturn && confirmedFlexOrder?.orderId === flexReturn.orderId && confirmedFlexOrder.sessionId === flexReturn.sessionId
     ? confirmedFlexOrder.orgId : undefined;
-  const [managerView, setManagerView] = useState<"operators" | "reports" | "recruitment" | "desk">(() =>
+  const [managerView, setManagerView] = useState<"operators" | "reports" | "recruitment" | "desk" | "managers">(() =>
     new URLSearchParams(search).get("view") === "desk" ? "desk" : new URLSearchParams(search).get("view") === "hiring" ? "recruitment" : "operators"
   );
   useEffect(() => {
@@ -245,6 +247,7 @@ export default function OrgDashboard() {
     setManageSeatsOpen(false);
     setNewSeatCount(0);
     setAssessmentMember(null);
+    setManagerView("operators");
     setSelectedOrgId(nextOrgId);
   }
   const orgChooser = organizationQuery.data && organizationQuery.data.length > 1 ? (
@@ -572,7 +575,7 @@ export default function OrgDashboard() {
   const termDays = daysUntil(overview.termEnd);
   const sixMonthPlan = overview.billingType === "stripe-6m";
   const termLabel = sixMonthPlan ? "Six-month" : "Annual";
-  const hasStripe = hasAnnualContract && (overview.billingType === "stripe" || sixMonthPlan) && !!overview.stripeSubscriptionId;
+  const hasStripe = overview.isPrimaryOwner && hasAnnualContract && (overview.billingType === "stripe" || sixMonthPlan) && !!overview.stripeSubscriptionId;
   const minimumSeatIncrease = Math.max(5, overview.seatsTotal + 1, licencesUsedThisTerm);
   const canIncreaseSeats = Number.isInteger(newSeatCount) && newSeatCount >= minimumSeatIncrease && newSeatCount <= 500;
 
@@ -799,7 +802,7 @@ export default function OrgDashboard() {
               </Button>
             )}
             {/* Bug fix: Manage Billing button calls createBillingPortalSession */}
-            {(hasStripe || overview.billingType === "stripe-us-12m") && (
+            {overview.isPrimaryOwner && (hasStripe || overview.billingType === "stripe-us-12m") && (
               <Button
                 variant="outline"
                 size="sm"
@@ -881,8 +884,10 @@ export default function OrgDashboard() {
           <button type="button" aria-pressed={managerView === "operators"} onClick={() => setManagerView("operators")}>Operators and access</button>
           <button type="button" aria-pressed={managerView === "reports"} onClick={() => setManagerView("reports")}>Reports and outcomes</button>
           {!usTeam && <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment assessments</button>}
+          {overview.isPrimaryOwner && <button type="button" aria-pressed={managerView === "managers"} onClick={() => setManagerView("managers")}>Managers</button>}
           <button type="button" aria-pressed={managerView === "desk"} onClick={() => setManagerView("desk")}>Training Desk {deskAvailable && <FeatureAnnouncementNewLabel />}</button>
         </nav>
+        {managerView === "managers" && overview.isPrimaryOwner && <ManagerAccess key={deskIdentity} owner={overview.managerEmail} orgId={overview.orgId} orgName={overview.orgName}/>}
         {managerView === "desk" && (deskAvailable
           ? <ManagedTrainingDesk key={deskIdentity} orgId={overview.orgId} identityKey={deskStatus.data!.actorEmail}
               meaningfulUse={deskUse.current.meaningful}
@@ -1325,6 +1330,9 @@ export default function OrgDashboard() {
 
         {(readinessSummaryQuery.isError || operatorReadinessQuery.isError) && <p role="alert" className="text-sm text-amber-800">Part of the report could not load. <button type="button" className="workspace-text-link" onClick={() => { void readinessSummaryQuery.refetch(); void operatorReadinessQuery.refetch(); }}>Retry report</button></p>}
         {hasAnnualContract && <>
+        {managerView === "reports" && operatorReadinessQuery.isSuccess && attentionQuery.isSuccess &&
+          <WorkforceBrief key={deskIdentity} orgId={overview.orgId} orgName={overview.orgName} region={overview.province}
+            operators={operatorReadinessQuery.data.operators} risks={attentionQuery.data.atRisk} />}
         <ExamOutcomesPanel orgInput={orgInput} />
         {/* Team Readiness Summary */}
         {readinessSummaryQuery.data && (

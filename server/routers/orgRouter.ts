@@ -577,7 +577,8 @@ export const orgRouter = router({
         termEnd: org.termEnd,
         status: org.status,
         billingType: org.billingType,
-        stripeSubscriptionId: org.stripeSubscriptionId,
+        isPrimaryOwner: normalizeEmail(org.managerEmail) === managerEmail,
+      stripeSubscriptionId: normalizeEmail(org.managerEmail) === managerEmail ? org.stripeSubscriptionId : null,
       };
     }
 
@@ -668,7 +669,8 @@ export const orgRouter = router({
       termEnd: org.termEnd,
       status: org.status,
       billingType: org.billingType,
-      stripeSubscriptionId: org.stripeSubscriptionId,
+      isPrimaryOwner: normalizeEmail(org.managerEmail) === managerEmail,
+      stripeSubscriptionId: normalizeEmail(org.managerEmail) === managerEmail ? org.stripeSubscriptionId : null,
     };
   }),
 
