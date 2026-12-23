@@ -229,3 +229,28 @@
   .jobs-search { grid-template-columns: 1fr; }
   .jobs-search .jobs-primary svg { display: block; }
 }
+
+/* The comparison stays inside the keyboard-trapped, scrollable posting body. */
+.jobs-modal .job-check { margin: 16px 20px 0; border-radius: 12px; border: 1px solid #c6dcd9; background: #f1f9f8; color: #13354a; font-size: 14px; line-height: 1.45; }
+.job-check summary { display: flex; align-items: center; gap: 8px; padding: 13px 15px; color: #075d57; cursor: pointer; font-weight: 700; }
+.job-check summary::-webkit-details-marker { display: none; }
+.job-check summary::after { content: "+"; font-size: 18px; margin-left: auto; }
+.job-check[open] summary::after { content: "−"; }
+.job-check-inner { padding: 0 14px 12px; }
+.job-check-inner p { margin: 0 0 9px; }
+.job-check-summary { font-weight: 680; }
+.job-check li { background: white; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid #d2e4e4; }
+.job-check ol { padding: 0; list-style: none; }
+.job-check label { display: grid; gap: 7px; font-weight: 650; min-width: 0; }
+.job-check label span { font-weight: 450; }
+.job-check strong { color: #254968; }
+.job-check strong[data-priority="required"] { color: #93451d; }
+.job-check strong[data-priority="preferred"] { color: #08675f; }
+.job-check :is(select,textarea) { min-width: 0; width: 100%; padding: 9px; min-height: 44px; border: 1px solid #a7bbc9; border-radius: 7px; background: white; font-weight: 500; font-size: 16px; }
+.job-check form { margin: 10px 0; }
+.job-check form button { background: #0a5e58; margin: 9px 8px 0 0; padding: 9px 13px; min-height: 44px; border-radius: 8px; color: white; font-weight: 700; }
+.job-check form button:disabled { opacity: .6; cursor: not-allowed; }
+.job-check-next { margin-top: 10px; }
+.jobs-modal .job-check a { background: transparent; display: flex; align-items: center; gap: 6px; color: #005f5a; font-weight: 670; text-decoration: underline; text-underline-offset: 3px; }
+.job-check a svg { flex-shrink: 0; }
+.jobs-modal .job-check :focus-visible { outline: 3px solid #1566aa; outline-offset: 2px; }

@@ -37,6 +37,8 @@ for (const width of [1365, 390]) {
       if (url.pathname.startsWith("/api/")) return route.fulfill({ json: {} });
       return route.continue();
     });
+    // Exercise the opt-out path now that /jobs participates in page tracking.
+    await page.addInitScript(() => localStorage.setItem("umami.disabled", "true"));
     await page.goto("/jobs");
     const card = page.getByRole("button", { name: new RegExp(jobTitle) });
     await expect(card).toBeVisible();

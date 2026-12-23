@@ -1,3 +1,5 @@
+import JobQualificationCheck from "@/components/JobQualificationCheck";
+import { jobsProvince } from "@/lib/jobQualifications";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -149,6 +151,7 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
               )}
             </div>
 
+            <JobQualificationCheck key={job.id} description={job.description} province={job.province} />
             {/* Body — description */}
             <div className="px-5 py-5">
               {job.description ? (
@@ -271,8 +274,8 @@ function JobResources({ province }: { province: Province }) {
         <Route aria-hidden="true" />
         <h2>{t("Which certificate do I need?", "Quel certificat me faut-il?")}</h2>
         <p>{t("Compare operator levels, training and experience requirements by province.", "Comparez les niveaux, la formation et l’expérience exigés selon la province.")}</p>
-        <a href={map}>{t("Explore the career map", "Voir la carte des carrières")} <ArrowRight /></a>
-        <a href={t("/#find-course", "/quebec#qc-certificats")}>{t("Find an exam prep course", "Trouver un cours préparatoire")} <ArrowRight /></a>
+        {province !== "other" && <a href={map}>{t("Explore the career map", "Voir la carte des carrières")} <ArrowRight /></a>}
+        <a href={regional ? `/?province=${regional}#find-course` : "/#find-course"}>{t("Find an exam prep course", "Trouver un cours préparatoire")} <ArrowRight /></a>
       </section>
       <section>
         <h2>{t("Other places to look", "D’autres offres")}</h2>
@@ -299,7 +302,10 @@ export default function Careers() {
     keywords: "water operator jobs Canada, wastewater operator jobs, water treatment jobs, operator in training",
   });
 
-  const [province, setProvince] = useState<Province>(null);
+  const [province, setProvince] = useState<Province>(() => {
+    const requested = typeof window === "undefined" ? null : jobsProvince(window.location.search);
+    return PROVINCES.find(place => place.value === requested)?.value ?? null;
+  });
   const [draft, setDraft] = useState(emptySearch);
   const [search, setSearch] = useState(emptySearch);
   const [page, setPage] = useState(1);
