@@ -119,7 +119,7 @@ describe("logo home navigation", () => {
   ])("keeps US footer logos on the regional home for %s%s", (host, path, expected) => {
     location(host, path);
     const html = renderToStaticMarkup(createElement(USPageLayout, { children: "Fixture" }));
-    expect(brand(html, "us-footer-brand")).toContain(`href="${expected}"`);
+    expect(brand(html, "site-footer-brand")).toContain(`href="${expected}"`);
     expect(brand(html, "echelon-brand")).toContain(`href="${expected}"`);
     if (path === "/us/teams") expect(html).not.toMatch(/href="[^\"]*(?:\/pricing|#course-prices|\/us\/courses)/);
   });

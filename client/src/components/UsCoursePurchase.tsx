@@ -40,12 +40,17 @@ function launchCampaign(stream: WastewaterStream) {
  * server stays the authority on currency, amount and access; nothing here sends
  * a currency or a price.
  */
-export default function UsCoursePurchase({ courseKey, stateCode, describedBy, source = "us-course-catalogue" }: {
+export default function UsCoursePurchase({ courseKey, stateCode, describedBy, source = "us-course-catalogue", compact, visitorState = stateCode }: {
   courseKey: string;
+  /** Only a state whose catalogue lists this course. */
   stateCode?: USStateCode;
+  /** The state the learner arrived from, which may not use this course. */
+  visitorState?: USStateCode;
   describedBy?: string;
   /** Where the offer was shown, recorded as the checkout's utmSource. */
   source?: string;
+  /** The page already shows the price and what the pass includes. */
+  compact?: boolean;
 }) {
   const course = getCourseByKey(courseKey);
   const wastewater = wastewaterStreamForProduct(courseKey);
@@ -120,15 +125,16 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   ];
 
   return <div data-us-purchase={courseKey} data-purchase-status={status} style={{ marginTop: 18 }}>
-    <p style={{ margin: "0 0 6px", color: "#334155" }}>
-      <strong>{price}</strong> · One-time payment · 12 months of access to {course.displayName}
-    </p>
-    <ul style={{ margin: "0 0 12px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>
-      {inclusions.map(item => <li key={item}>{item}</li>)}
-    </ul>
-    {status === "available" && <USCourseFit courseKey={courseKey} stateCode={stateCode} />}
+    {!compact && <>
+      <p style={{ margin: 0, color: "#0F172A", fontSize: 30, fontWeight: 800, lineHeight: 1.2 }}>{price}</p>
+      <p style={{ margin: "4px 0 12px", color: "#475569", fontSize: 14 }}>One course · 12 months from successful payment · one-time payment</p>
+      <ul style={{ margin: "0 0 14px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.6 }}>
+        {inclusions.map(item => <li key={item}>{item}</li>)}
+      </ul>
+    </>}
+    {status === "available" && <USCourseFit courseKey={courseKey} stateCode={visitorState} />}
     {status === "available" && referral.notice}
-    <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending || referral.disabled} aria-busy={pending} aria-describedby={describedBy}
+    <button type="button" className={`us-action us-purchase-button${compact ? " us-purchase-button-wide" : ""}`} disabled={status !== "available" || pending || referral.disabled} aria-busy={pending} aria-describedby={describedBy}
       style={{ maxWidth: "100%", whiteSpace: "normal", opacity: status !== "available" || pending ? 0.6 : 1, cursor: pending ? "wait" : status === "available" ? "pointer" : "not-allowed" }}
       onClick={() => {
         if (status !== "available" || inFlight.current || !referral.ready()) return;
@@ -149,7 +155,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
           ...(studyState ? { studyState } : {}),
         });
       }}>
-      {pending ? "Opening checkout…" : referral.action ?? `Buy course pass · ${price}`}
+      {pending ? "Opening checkout…" : referral.action ?? (compact ? "Get this Exam Pass" : `Buy course pass · ${price}`)}
     </button>
     {status === "loading" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking course availability…</p>}
     {status === "checking-access" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking existing course access…</p>}

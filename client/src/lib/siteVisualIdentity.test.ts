@@ -69,10 +69,18 @@ describe("Echelon technical visual identity", () => {
     expect(sharedCss).toMatch(/font-family:\s*['"]Source Sans 3['"]/);
     expect(sharedCss).toContain("--us-display: Manrope");
     expect(publicCss).toContain('font-family: Manrope');
-    expect(sharedLayout).toContain('["Courses", "/us/courses"]');
-    expect(sharedLayout).toContain('href === "/us/courses" ? coursesHref');
+    expect(sharedLayout).toContain("<SiteFooter");
+    // The shared header and footer stay outside the older US page styles.
+    expect(sharedLayout).toContain('<div className="us-page">{children}</div>');
+    // A province, a state and a course are built from the same parts.
+    for (const name of ["SeoLandingPage", "USStatePage"]) {
+      const page = read(`client/src/pages/${name}.tsx`);
+      expect(page).toContain('from "@/components/CatalogueParts"');
+      for (const part of ["CataloguePage", "RegionHero", "OfficialRequirements", "CourseGrid", "CourseCard"]) expect(page).toContain(`<${part}`);
+    }
     expect(sharedLayout).toContain("<LandingNav currentPath={path} />");
-    for (const name of ["USCourses", "USLanding", "USStatePage", "USStates"]) {
+    for (const name of ["Teams", "USTeams"]) expect(read(`client/src/pages/${name}.tsx`)).toContain("<TeamsHero");
+    for (const name of ["USCourses", "USLanding", "USStates"]) {
       const page = read(`client/src/pages/${name}.tsx`);
       if (name !== "USLanding") expect(page).toContain('from "@/components/USPageLayout"');
       expect(page).toContain("usePageMeta");

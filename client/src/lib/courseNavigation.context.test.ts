@@ -332,10 +332,10 @@ describe("shared formula pages' own course-return buttons", () => {
 describe("exact state-course badges", () => {
   it.each([
     ["newea-collection-grade-1", "NEWEA Collection Systems Grade I (New Hampshire)"],
-    ["abc-water-treatment", "WPI/ABC Water Treatment Operator (multi-state reference)"],
-    ["abc-water-distribution", "WPI/ABC Water Distribution Operator (multi-state reference)"],
-    ["abc-wastewater-treatment", "WPI/ABC Wastewater Treatment Operator (multi-state reference)"],
-    ["abc-wastewater-collection", "WPI/ABC Wastewater Collection Operator (multi-state reference)"],
+    ["abc-water-treatment", "Multi-State Water Treatment (WPI/ABC)"],
+    ["abc-water-distribution", "Multi-State Water Distribution (WPI/ABC)"],
+    ["abc-wastewater-treatment", "Multi-State Wastewater Treatment (WPI/ABC)"],
+    ["abc-wastewater-collection", "Multi-State Wastewater Collection (WPI/ABC)"],
   ])("keeps the full program name when %s has no state prefix", (key, name) => {
     expect(renderNav(resolveCourseKey(key)!.quizPath)).toContain(`<small>${name}</small>`);
   });

@@ -39,7 +39,7 @@ import type { Express, Request, Response } from "express";
 import { WPI_PAGE_COPY, WPI_OFFICIAL_SOURCES } from "../shared/wpiContent";
 import { US_STATE_NAMES } from "../shared/usStateNames";
 import { US_COURSES_META, US_STATE_DIRECTORY_META, usCourseDetailHref, usStateSeo } from "../shared/usStateSeo";
-import { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usLocalExamLabel, independentUSPracticeCourses, resolveUSProgram, usCourseHref, usProgramLabel, type USStateConfig } from "../shared/usExamRouting";
+import { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usLocalExamLabel, independentUSPracticeCourses, resolveUSProgram, usCourseHref, type USStateConfig } from "../shared/usExamRouting";
 import { withRoutePreloads } from "./routePreloads";
 import { usLocalLevels, usProgramSummary, usRegistrationCheck } from "../shared/usProgramSummary";
 import { brandedShell } from "./staticHead";
@@ -699,7 +699,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Dedicated US Class I Courses</h2>
       <p>Our US Class I Water Treatment and US Class I Water Distribution courses are written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps.</p>
-      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment. <a href="${SITE_ORIGINS.US}${course.path}">View ${escapeHtml(course.displayName)} details</a></li>`).join("")}</ul>
+      <ul>${COURSE_SEO_PAGES.filter(course => getCourseByKey(course.courseKey)?.examFamily === "us-wpi").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment. <a href="${SITE_ORIGINS.US}${course.path}">View ${escapeHtml(course.displayName)} details</a></li>`).join("")}</ul>
 
       <h2>Texas Class D Water</h2>
       <p>For Texas learners, our Texas Class D Water course covers water treatment and water distribution in one combined state-specific course. <a href="${SITE_URL}/us-texas-class-d-water">Review Texas Class D Water preparation</a> or read the <a href="${SITE_ORIGINS.US}/courses/us-texas-class-d-water">Class D course overview</a> before purchasing.</p>
@@ -822,7 +822,7 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
       description,
       url: `${currency === "USD" ? SITE_ORIGINS.US : SITE_URL}${course.path}`,
       inLanguage: currency === "USD" ? "en-US" : "en-CA",
-      educationalLevel: course.levelLabel,
+      ...(course.levelLabel ? { educationalLevel: course.levelLabel } : {}),
       provider: {
         "@type": "EducationalOrganization",
         name: "Echelon Institute",
@@ -870,23 +870,19 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
     const courses = matchedUSCourses(state, stream.key).filter(course => course.courseKey !== "us-texas-class-d-water");
     const independent = independentUSPracticeCourses(state, stream.key)
       .filter(course => !courses.some(match => match.courseKey === course.courseKey));
-    const choices = courses.map(course => {
+    // Every listed course uses the same line, whoever writes its exam.
+    const choices = [...courses, ...independent].map(course => {
       const grade = usLocalExamLabel(state, course);
       return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: ${detailsLink(course.courseKey, course.displayName)}<a href="${escapeHtml(usCourseHref(course, "practice", state.code)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
     });
-    const practice = independent.map(course => {
-      const query = new URLSearchParams({ state: state.code, stream: stream.key, usProduct: course.courseKey });
-      return `<li><a href="/us/courses?${escapeHtml(query.toString())}#course-prices">${escapeHtml(course.displayName)}</a></li>`;
-    });
     const texasWater = state.code === "TX" && (stream.key === "water-treatment" || stream.key === "water-distribution");
-    return `<section><h2>${escapeHtml(stream.label)}</h2><p>${escapeHtml(usProgramLabel(program))}</p>
+    return `<section><h2>${escapeHtml(stream.label)}</h2>
       <p><strong>Program authority:</strong> ${escapeHtml(program.authorityName || "Not confirmed")}</p>
       <p><strong>Local levels:</strong> ${escapeHtml(usLocalLevels(program))}</p><p>${escapeHtml(usProgramSummary(state, state.programs.find(item => item.stream === stream.key)!))}</p>
-      <p><strong>${escapeHtml(coverage.label)}.</strong> ${escapeHtml(coverage.note)}</p>
+      ${coverage.kind === "exam-not-offered" ? `<p>${escapeHtml(coverage.label)}. ${escapeHtml(coverage.note)}</p>` : ""}
       ${program.authorityUrl ? `<p><a href="${escapeHtml(program.authorityUrl)}">Official program information</a></p>` : ""}
       ${choices.length ? `<ul>${choices.join("")}</ul>` : ""}
-      ${practice.length ? `<h3>Independent practice</h3><ul>${practice.join("")}</ul>` : ""}
-      ${!choices.length && !practice.length && !texasWater ? "<p>No course is listed for this stream yet.</p>" : ""}
+      ${!choices.length && !texasWater ? "<p>No course is listed for this stream yet.</p>" : ""}
       ${program.sources.length ? `<h3>Sources and exam scope</h3><ul>${program.sources.map(source => `<li><a href="${escapeHtml(source.url)}">${escapeHtml(source.title)}</a><p>${escapeHtml(source.evidence)}</p></li>`).join("")}</ul>` : ""}</section>`;
   }).join("");
   const texasClassD = state.code === "TX"
@@ -894,7 +890,7 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
     : "";
   return {
     path: `/us/states/${state.slug}`, ...meta, changefreq: "monthly", priority: "0.6",
-    bodyHtml: `<p>${escapeHtml(focus)}</p><p>Source check: ${US_RESEARCH_CHECKED_DATE}. Independent practice is listed separately from confirmed exam matches. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
+    bodyHtml: `<p>${escapeHtml(focus)}</p><p>Source check: ${US_RESEARCH_CHECKED_DATE}. Echelon Institute is an independent preparation provider and is not affiliated with or endorsed by WPI, ABC, or any state certifying authority. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
       <h2>Before you register</h2><p>${escapeHtml(usRegistrationCheck(state))}</p>
       <p><a href="/us/courses?state=${state.code}">View courses and practice</a> or <a href="/us/states">view all states</a>.</p>`,
   };
@@ -1226,7 +1222,7 @@ export function buildLlmsTxt(hostname?: string, full = false): string {
     const origin = SITE_ORIGINS.US;
     const courseLinks = COURSE_SEO_PAGES.flatMap(course => {
       const href = usCourseDetailHref(course.courseKey);
-      const product = usPricedProduct(getActiveIndividualProductByKey(course.courseKey));
+      const product = usPricedProduct(getActiveIndividualProductByKey(course.courseKey)) ?? getReleasedUSProduct(course.courseKey);
       return href && product ? [`- [${course.displayName}](${href}) — ${formatProductPrice(product)}`] : [];
     });
     const states = full ? US_STATE_NAMES.map(state =>

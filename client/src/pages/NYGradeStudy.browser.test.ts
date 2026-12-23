@@ -115,7 +115,7 @@ it.each(programs)("loads each $stream grade by URL on mobile with only the two N
         expect(await page.locator('[data-us-purchase], [data-wastewater-offer], a[href*="tab=mock"]').count()).toBe(0);
         expect(await page.locator("[data-ny-grade]").getAttribute("data-ny-grade")).toBe(guide.grade);
       } else {
-        expect(await page.locator("[data-us-purchase]").getAttribute("data-us-purchase")).toBe("ny-" + stream);
+        expect(await page.locator("[data-course-key]").getAttribute("data-course-key")).toBe("ny-" + stream);
         const quizHref = "/us/practice/ny-" + stream + "?country=US&state=NY&grade=" + guide.grade;
         expect(await plan.getByRole("link", { name: /Open water .* quiz/ }).getAttribute("href")).toBe(quizHref);
         expect(safeCurrentDestination(quizHref + "&token=private")).toBe(quizHref);

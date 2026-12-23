@@ -1,5 +1,6 @@
 import { useT } from "@/lib/siteLanguage";
 import { getCourseByKey } from "@shared/courseRegistry";
+import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, independentUSPracticeCourses, matchedUSCourses, usLocalExamLabel } from "@shared/usExamRouting";
 import { wastewaterEdition, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 
@@ -30,6 +31,7 @@ export function usCourseFit(courseKey: string, stateCode?: string, now = new Dat
   }
   return {
     kind, state: state?.name, grade: usLocalExamLabel(state, course, now),
+    ownState: Boolean(state && statePracticeBank(courseKey)?.stateCode === state.code),
     texas: courseKey === "us-texas-class-d-water",
     href: `/us/courses?${query}${state && (choices.length || separatePass) ? "#course-prices" : ""}`,
   };
@@ -39,13 +41,13 @@ export default function USCourseFit({ courseKey, stateCode }: { courseKey: strin
   const tr = useT();
   const fit = usCourseFit(courseKey, stateCode);
   if (!fit) return null;
-  const { kind, grade, state, texas } = fit;
+  const { kind, grade, state, ownState, texas } = fit;
   const label = kind === "standardized"
     ? tr(`${state} · WPI class match`, `${state} · Classe WPI confirmée`)
     : texas
       ? tr("Texas Class D Water only", "Eau au Texas, classe D uniquement")
     : kind === "local" ? tr(`${state} · State-specific preparation`, `${state} · Préparation locale`)
-      : kind === "independent" ? tr("Independent practice", "Exercices indépendants")
+      : kind === "independent" ? (ownState ? tr(`Practice for ${state}`, `Exercices pour cet État (${state})`) : tr("Multi-state practice", "Exercices pour plusieurs États"))
       : tr("General WPI practice", "Exercices généraux de WPI");
   const note = kind === "standardized"
     ? tr(`${grade ? grade + ". " : ""}Check your assigned exam edition and local requirements.`,
@@ -53,6 +55,7 @@ export default function USCourseFit({ courseKey, stateCode }: { courseKey: strin
     : kind === "local" && texas
       ? tr("Based on the public TCEQ topic outline. Check your eligibility with TCEQ.", "Contenu fondé sur les sujets publiés par la TCEQ. Vérifiez votre admissibilité auprès de la TCEQ.")
       : kind === "local" ? tr("Check your grade with the certifying authority.", "Vérifiez votre niveau auprès de l’organisme de certification.")
+      : kind === "independent" && state ? tr("Match the class or grade to your approval before you buy.", "Vérifiez que la classe ou le niveau correspond à votre approbation avant l’achat.")
       : state ? tr(`No confirmed exam match for this pass in ${state}.`, `Aucune correspondance confirmée avec un examen de cet État (${state}) pour ce cours.`)
       : tr("Select a state to check the exam and grade before buying.", "Choisissez un État pour vérifier l’examen et le niveau avant l’achat.");
   const warn = kind === "unconfirmed" && state;

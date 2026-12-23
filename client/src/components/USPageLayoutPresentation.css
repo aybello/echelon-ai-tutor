@@ -27,16 +27,17 @@
   .us-page .us-hero .tutor-example p { font-size: 15px; }
 }
 
-/* Keep all four US destinations together without reducing the tap height. */
-@media (max-width: 510px) {
-  /* A wide font wraps inside a tab, never onto a second row of tabs. */
-  .us-page .us-subnav .us-main { flex-wrap: nowrap; justify-content: space-between; padding-inline: 8px; gap: 0; }
-  .us-page .us-subnav a { flex: 0 1 auto; min-width: min-content; overflow-wrap: normal; justify-content: center; padding-inline: 5px; font-size: .8125rem; line-height: 1.2; text-align: center; }
-}
-/* The header has room for Pricing on phones wider than 380px. */
-@media (min-width: 381px) and (max-width: 36rem) {
-  .us-page .echelon-nav-actions > a.echelon-pricing-link { display: inline-flex; }
-}
-@media (max-width: 354px) {
-  .us-page .us-subnav .us-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* The state directory and course list open with the same band as a state or
+   province page. The home page keeps its own hero. */
+.us-page > .us-hero { background: #0B1D30; border-bottom-color: #20384f; color: #dbe7f5; }
+.us-page > .us-hero :is(h1, .us-filters label, .us-text-link) { color: #fff; }
+.us-page > .us-hero .us-badge { border-color: rgb(255 255 255 / .2); background: rgb(255 255 255 / .1); color: #fff; }
+.us-page > .us-hero :is(a, select, input):focus-visible { outline-color: #fff; }
+
+/* Shared catalogue parts bring their own type and spacing. */
+.us-page .us-main .us-catalogue { background: none !important; min-height: 0; }
+.us-page .us-main .us-catalogue p { max-width: none; margin-bottom: 0; }
+.us-page .us-catalogue .us-stream-courses + .us-stream-courses { margin-top: 40px; }
+.us-page .us-catalogue .us-stream-courses > .mt-8 { margin-top: 16px; }
+/* The second action in the shared Teams title band is a plain link, as in Canada. */
+.us-page .teams-hero-actions a.us-text-link { min-height: 44px; padding: 0; background: none; box-shadow: none; color: #155ab8; }

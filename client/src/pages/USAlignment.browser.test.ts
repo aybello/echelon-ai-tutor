@@ -79,7 +79,7 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
   });
   try {
     await page.goto(`https://${host}${path}`);
-    await page.locator(".us-page").waitFor();
+    await page.locator(".us-page, [data-region-hero]").first().waitFor();
     await check(page);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -150,16 +150,27 @@ it("keeps Alaska pond study free, with no commercial fallback on an ambiguous li
 }, 15000);
 
 for (const width of [320, 390, 768, 1440]) {
-  it(`keeps all US discovery surfaces light and within ${width}px`, async () => {
+  it(`gives every US discovery page the site header, footer and title band within ${width}px`, async () => {
     for (const path of ["/us", "/us/states", "/us/states/texas", "/us/courses?state=TX&stream=water-distribution"]) {
       await fixture(path, width, async page => {
         expect(await page.locator(".echelon-site-header").count()).toBe(1);
         expect(await page.locator("h1").count()).toBe(1);
-        expect(await page.locator(".us-subnav a").allTextContents()).toEqual(["US overview", "Find your state", "Courses", "Resources"]);
-        expect(await page.locator(".us-hero").evaluate(element => getComputedStyle(element).backgroundColor)).toBe("rgb(234, 242, 254)");
-        expect(await page.locator("h1").evaluate(element => getComputedStyle(element).color)).toBe("rgb(0, 0, 0)");
+        expect(await page.locator("footer.site-footer").count()).toBe(1);
+        // US pages have no second menu. The header and footer carry the same links.
+        expect(await page.locator(".us-subnav, .us-footer").count()).toBe(0);
+        for (const href of ["/us/states", "/us/courses", "/us/resources"]) {
+          expect(await page.locator(`footer.site-footer a[href^="${href}"]`).count()).toBe(1);
+        }
+        const heading = await page.locator("h1").evaluate(element => {
+          let band: Element | null = element;
+          while (band && getComputedStyle(band).backgroundColor === "rgba(0, 0, 0, 0)" && getComputedStyle(band).backgroundImage === "none") band = band.parentElement;
+          return { color: getComputedStyle(element).color, band: band && getComputedStyle(band).backgroundColor };
+        });
+        // The home page keeps its light hero. Everything else opens with one dark band.
+        // The state page takes its colours from the shared parts, built without Tailwind here.
+        if (path.includes("/texas")) expect(await page.locator("[data-region-hero]").getAttribute("class")).toContain("text-white");
+        else if (path !== "/us") expect(heading).toEqual({ color: "rgb(255, 255, 255)", band: "rgb(11, 29, 48)" });
         expect(await page.locator("body").textContent()).not.toContain("398 Questions");
-        expect(await page.locator(".us-page.public-redesign").count()).toBe(0);
       });
     }
   }, 30000);
@@ -185,8 +196,7 @@ it("keeps all contextual links aligned with visible finder selections", async ()
     await page.getByLabel("2. System").selectOption("water-distribution");
     const catalogue = "/us/courses?state=PA&stream=water-distribution";
     expect(await page.locator(".echelon-pricing-link").getAttribute("href")).toBe(`${catalogue}#course-prices`);
-    expect(await page.locator(".us-subnav a").nth(2).getAttribute("href")).toBe(catalogue);
-    expect(await page.getByRole("link", { name: "Find a US course", exact: true }).getAttribute("href")).toBe(catalogue);
+    expect(await page.locator("footer").getByRole("link", { name: "US courses", exact: true }).getAttribute("href")).toBe(catalogue);
     expect(await page.getByRole("link", { name: "Browse all US courses", exact: true }).getAttribute("href")).toBe("/us/courses");
   });
 });
@@ -213,8 +223,8 @@ it("retains the selected stream through state evidence and back to courses", asy
   await fixture("/us?state=TX&stream=wastewater-collection", 390, async page => {
     await page.getByRole("link", { name: "View Texas exam details", exact: true }).click();
     await page.waitForURL("**/us/states/texas?stream=wastewater-collection", { waitUntil: "commit" });
-    await page.locator(".us-subnav a").nth(2).click();
-    await page.waitForURL("**/us/courses?state=TX&stream=wastewater-collection", { waitUntil: "commit" });
+    await page.getByRole("link", { name: "View pricing", exact: true }).click();
+    await page.waitForURL("**/us/courses?state=TX&stream=wastewater-collection#course-prices", { waitUntil: "commit" });
     expect(await page.getByRole("combobox", { name: /^Certification stream/ }).inputValue()).toBe("wastewater-collection");
     expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=wastewater-collection");
   });
@@ -230,7 +240,7 @@ for (const width of [390, 1440]) {
       const top = await page.locator("#course-prices").evaluate(element => element.getBoundingClientRect().top);
       expect(top).toBeGreaterThanOrEqual(68);
       expect(top).toBeLessThan(200);
-      expect(await page.locator("[data-us-purchase]").first().textContent()).toContain("US$");
+      expect(await page.locator("[data-course-key]").first().textContent()).toContain("US$");
     });
   });
 }
@@ -273,7 +283,7 @@ for (const width of [320, 390, 1440]) {
       await page.getByLabel("1. State").selectOption("PA");
       expect(new URL(page.url()).pathname).toBe("/");
       expect(await page.locator('.echelon-brand').getAttribute('href')).toBe('/');
-      expect(await page.locator('.us-footer a', {hasText: 'Canada'}).getAttribute('href')).toBe('https://echeloninstitute.ca/');
+      expect(await page.locator('.site-footer a', {hasText: 'Canada'}).getAttribute('href')).toBe('https://echeloninstitute.ca/');
       expect(await page.locator('.echelon-desktop-links a[href="/jobs"]').count()).toBe(0);
     }, "echelonpass.com");
     for (const path of ["/us/teams", "/teams", "/Teams"]) await fixture(path, width, async page => {
@@ -293,26 +303,27 @@ for (const width of [320, 390, 1440]) {
 it("exposes a real US-domain entry from Canadian legacy US pages", async () => {
   await fixture("/us", 390, async page => {
     expect(await page.locator('.echelon-desktop-links a[href="https://echelonpass.com/"]').count()).toBe(1);
-    expect(await page.locator('.us-footer a[href="https://echelonpass.com/"]').count()).toBe(1);
+    expect(await page.locator('.site-footer a[href="https://echelonpass.com/"]').count()).toBe(1);
   }, "echeloninstitute.ca");
 });
 
 it("retains initial document schema and removes it only after changing pages", async () => {
   await fixture("/us/resources", 1440, async page => {
     expect(await page.locator("head #initial-page-schema").count()).toBe(1);
-    await page.locator('.us-footer a[href="/us/teams"]').first().click();
+    await page.locator('.site-footer a[href="/us/teams"]').first().click();
     await page.waitForURL("**/us/teams");
     expect(await page.locator("head #initial-page-schema").count()).toBe(0);
   }, "echelonpass.com");
 });
 it("keeps Canadian legacy US employer links in the US journey", async () => {
   await fixture("/us/resources", 1440, async page => {
-    expect(await page.locator('.echelon-desktop-links a').filter({hasText: "Partnerships"}).getAttribute("href")).toBe("/us/teams");
+    expect(await page.locator('.echelon-desktop-links a').filter({hasText: "Teams"}).getAttribute("href")).toBe("/us/teams");
+    expect(await page.locator('.echelon-desktop-links a[href="/teams"], .echelon-desktop-links a[href="/partnerships"]').count()).toBe(0);
   }, "echeloninstitute.ca");
 });
 it("does not promote a nonstandard public authority to the US host", async () => {
   await fixture("/us", 390, async page => {
-    expect(await page.locator('.us-subnav a').first().getAttribute("href")).toBe("/us");
+    expect(await page.locator('.echelon-brand').getAttribute("href")).toBe("/us");
     expect(await page.locator('.echelon-desktop-links a[href="https://echelonpass.com/"]').count()).toBe(1);
   }, "echelonpass.com:8443");
 });
@@ -327,13 +338,14 @@ it("preserves the selected workspace course in mobile Pricing on the US domain",
 });
 for (const width of [390, 1440]) it(`retains state and stream through Resources at ${width}px`, async () => {
   await fixture("/?state=TX&stream=water-distribution", width, async page => {
-    expect(await page.locator('.us-subnav a').last().getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
+    const resources = page.locator("footer").getByRole("link", { name: "Study resources", exact: true });
+    expect(await resources.getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
     if (width < 1000) {
       await page.getByRole("button", {name: "Open navigation menu"}).click();
       expect(await page.locator('.echelon-mobile-links a').filter({hasText: "Resources"}).getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
       await page.getByRole("button", {name: "Close navigation menu", exact:true}).first().click();
     }
-    await page.locator('.us-subnav a').last().click();
+    await resources.click();
     await page.waitForURL("**/us/resources?state=TX&stream=water-distribution");
     expect(await page.getByRole("link", {name:"State formula and exam references"}).getAttribute("href")).toBe("/us/states/texas?stream=water-distribution");
   }, "echelonpass.com");
@@ -364,30 +376,25 @@ it("keeps US employer dashboard actions in the manager workspace", async () => {
   }, "echelonpass.com");
 });
 
-for (const width of [390, 1440]) it(`shows California practice before scope details without a false empty warning at ${width}px`, async () => {
+for (const width of [390, 1440]) it(`shows California courses before the exam details at ${width}px`, async () => {
   await fixture('/us/courses?state=CA&stream=wastewater-treatment', width, async page => {
     expect(await page.locator('[data-course-key="ca-wastewater-treatment"]').count()).toBe(1);
     expect(await page.locator('.us-empty').count()).toBe(0);
-    const details = page.locator('details[data-state-coverage]');
-    expect(await details.getAttribute('open')).toBeNull();
-    expect(await page.locator('[data-course-key="ca-wastewater-treatment"]').evaluate(element => {
-      const details = document.querySelector('details[data-state-coverage]')!;
-      return !!(element.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING);
-    })).toBe(true);
-    await details.locator('summary').click();
-    // California publishes wastewater grade requirements. The evidence does
-    // not establish a standardized class match or who supplies the exam bank.
-    const scope = details.locator('[data-program-coverage="scope-unconfirmed"]');
-    expect(await scope.isVisible()).toBe(true);
-    expect(await scope.innerText()).toContain("Exam scope unconfirmed");
-    expect(await details.locator('[data-program-coverage="state-specific"]').count()).toBe(0);
+    expect(await page.getByRole('link', { name: 'View California exam details' }).getAttribute('href')).toBe('/us/states/california?stream=wastewater-treatment');
   });
-  await fixture('/us/states/california', width, async page => {
-    const program = page.locator('[data-program="wastewater-treatment"]');
-    expect(await program.locator('[data-course-key="ca-wastewater-treatment"]').count()).toBe(1);
-    expect(await program.locator('.us-badge').first().textContent()).toBe('Independent practice available');
-    expect(await program.getByText('No state-matched course is linked for this stream yet.').count()).toBe(0);
-    expect(await page.getByRole('link', {name:'View courses and practice',exact:true}).getAttribute('href')).toBe('/us/courses?state=CA');
+  await fixture('/us/states/california?stream=wastewater-treatment', width, async page => {
+    // The chosen stream comes first, and its exam details are already open.
+    const first = page.locator('#courses article').first();
+    expect(await first.getAttribute('data-course-key')).toBe('ca-wastewater-treatment');
+    expect(await first.innerText()).toContain('US$129');
+    const details = page.locator('#exam-details [data-program]');
+    expect(await details.evaluateAll(items => items.map(item => [item.getAttribute('data-program'), (item as HTMLDetailsElement).open]))).toEqual([
+      ['wastewater-treatment', true], ['water-treatment', false], ['water-distribution', false], ['wastewater-collection', false],
+    ]);
+    expect(await details.first().innerText()).toContain('California State Water Resources Control Board');
+    expect(await page.locator('.public-redesign-seo').innerText()).not.toMatch(/Exam scope unconfirmed|no shared course|not a confirmed match/i);
+    expect(await page.getByRole('link', {name:'Browse courses',exact:true}).getAttribute('href')).toBe('#courses');
+    expect(await page.getByRole('link', {name:'View pricing',exact:true}).getAttribute('href')).toBe('/us/courses?state=CA&stream=wastewater-treatment#course-prices');
   });
 }, 20000);
 
@@ -527,13 +534,15 @@ it("rejects an activated sludge grade on a collection link and clears stale prod
 
 it("retains the stream through state discovery and offers only available classes", async () => {
   await fixture("/us/courses?state=AK&stream=water-treatment", 390, async page => {
-    await page.locator(".us-subnav a").nth(1).click();
+    await page.locator("footer").getByRole("link", { name: "Find your state", exact: true }).click();
     const guide = page.locator('.us-state-card[href="/us/states/alaska?stream=water-treatment"]');
-    expect(await guide.textContent()).toContain("4 confirmed program matches");
+    expect(await guide.textContent()).toContain("4 courses");
     await guide.click();
     expect(await page.locator("[data-program]").first().getAttribute("data-program")).toBe("water-treatment");
-    expect(await page.getByRole("link", { name: "View Water Treatment courses", exact: true }).getAttribute("href"))
-      .toBe("/us/courses?state=AK&stream=water-treatment");
+    expect(await page.locator("#courses article").evaluateAll(items => items.slice(0, 4).map(item => item.getAttribute("data-course-key")))).toEqual(
+      ["us-class1-water", "wpi-class2-water", "wpi-class3-water", "wpi-class4-water"]);
+    expect(await page.getByRole("link", { name: "View pricing", exact: true }).getAttribute("href"))
+      .toBe("/us/courses?state=AK&stream=water-treatment#course-prices");
   });
 }, 10000);
 
@@ -683,7 +692,7 @@ for (const width of [320, 1280]) it(`keeps free study distinct from course acces
     await page.locator('[data-study-guide="MI"]').waitFor();
     await page.getByLabel("Certification stream").selectOption("wastewater-treatment");
     expect(await page.locator("[data-study-guide]").count()).toBe(0);
-    await page.locator("[data-us-purchase]").first().waitFor();
+    await page.locator("[data-course-key]").first().waitFor();
   });
 }, 20000);
 
@@ -716,10 +725,10 @@ it("shows the Nevada grade and links only confirmed wastewater treatment course 
   await fixture("/us/states/nevada?stream=wastewater-treatment", 320, async page => {
     await page.locator('head link[rel="canonical"]').waitFor({ state: "attached" });
     expect(await page.title()).toBe("Nevada Water & Wastewater Operator Exam Prep | Echelon Institute");
-    expect(await page.locator("h1").textContent()).toBe("Nevada water and wastewater operator exam prep");
+    expect(await page.locator("h1").textContent()).toBe("Nevada Water and Wastewater Operator Exam Prep");
     expect(await page.locator('meta[name="description"]').getAttribute("content")).toContain("voluntary collection exams");
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echelonpass.com/us/states/nevada");
-    const treatment = page.locator('[data-program="wastewater-treatment"]');
+    const treatment = page.locator("#courses article").filter({ hasText: /^wastewater treatment/i });
     const links = await treatment.getByRole("link", { name: /^Course details for/ }).evaluateAll(items =>
       items.map(item => item.getAttribute("href")).sort());
     expect(links).toEqual([2, 3, 4].map(level =>

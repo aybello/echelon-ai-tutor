@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 let slug = "texas";
 let search = "";
-vi.mock("@/components/LandingNav", () => ({ default: () => null }));
+vi.mock("@/components/SiteNav", async original => ({ ...await original<object>(), default: () => null }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
@@ -31,13 +31,43 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
+const render = () => renderToStaticMarkup(createElement(USStatePage));
+const hero = (html: string) => html.split("data-region-hero")[1].split("</section>")[0];
+/** One course card, or a failure naming the course that is missing. */
+function card(html: string, key: string) {
+  const parts = html.split(`data-course-key="${key}"`);
+  expect(parts, key).toHaveLength(2);
+  return parts[1].split("</article>")[0];
+}
+/** A free guide or practice card, found by its heading. */
+const freeCard = (html: string, heading: string) =>
+  html.split("<article").find(item => item.includes(`>${heading}</h3>`))!.split("</article>")[0];
+
 describe("Texas Class D state-page scope", () => {
   it("renders one combined Class D card rather than duplicating it for treatment and distribution", () => {
-    const html = renderToStaticMarkup(createElement(USStatePage));
-    expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
-    expect(html).toContain("Covers Texas water treatment and water distribution");
-    expect(html).toContain("135 practice questions");
-    expect(html).toContain("Texas-specific preparation");
+    const classD = card(render(), "us-texas-class-d-water");
+    expect(classD).toContain("Covers both water treatment and distribution.");
+    expect(classD).toContain("135 practice questions");
+    expect(classD).toContain("US$129");
+  });
+
+  it("lists every Texas course like an Ontario one, licenses first and mixed reviews after", () => {
+    const html = render();
+    const keys = [...html.matchAll(/data-course-key="([^"]+)"/g)].map(match => match[1]);
+    expect(keys).toHaveLength(17);
+    expect(keys.slice(0, 8)).toEqual([
+      "us-texas-class-d-water", "tx-water-c-groundwater", "tx-water-c-surface", "tx-water-b-groundwater", "tx-water-b-surface",
+      "tx-water-c", "tx-water-b", "tx-water-a",
+    ]);
+    for (const key of keys) {
+      const item = card(html, key);
+      expect(item).toContain("Course details");
+      expect(item).toContain(`https://echelonpass.com/courses/${key}?country=US&amp;state=TX`);
+      expect(item).toMatch(/US\$\d+/);
+    }
+    // One plain statement about independence, not a warning on every card.
+    expect(html.match(/Independent preparation provider/g)).toHaveLength(1);
+    expect(html).not.toMatch(/not an official exam blueprint|confirmed match|scope unconfirmed|no shared course/i);
   });
 });
 
@@ -49,45 +79,38 @@ it.each([
   slug = stateSlug;
   for (const stream of ["water-treatment", "water-distribution"]) {
     search = `stream=${stream}`;
-    const html = renderToStaticMarkup(createElement(USStatePage));
-    expect(html).toContain(`href="/us/courses?state=${code}&amp;stream=${stream}"`);
-    expect(html.match(/href="#combined-water"/g)).toHaveLength(2);
-    expect(html.match(/id="combined-water"/g)).toHaveLength(1);
-    expect(html.match(new RegExp(`data-course-key="${key}"`, "g"))).toHaveLength(1);
-    expect(html.match(new RegExp(`data-us-purchase="${key}"`, "g"))).toHaveLength(1);
-    expect(html).toContain(`/us/practice/${key}?country=US&amp;state=${code}`);
-    const card = html.split(`data-course-key="${key}"`)[1].split("</article>")[0];
-    expect(card).toContain('data-independent="true"');
-    expect(card).not.toContain("Confirmed");
-    for (const program of ["water-treatment", "water-distribution"]) {
-      const section = html.split(`data-program="${program}"`)[1].split("</section>")[0];
-      expect(section).toContain('href="#combined-water"');
-      expect(section).toContain("Independent practice available");
-      expect(section).not.toContain("No state-matched course");
-    }
+    const html = render();
+    // Whichever stream is chosen, the shared course is the first card and appears once.
+    expect([...html.matchAll(/data-course-key="([^"]+)"/g)][0][1]).toBe(key);
+    const item = card(html, key);
+    expect(item).toContain("Water Treatment and Distribution");
+    expect(item).toContain(`https://echelonpass.com/courses/${key}?country=US&amp;state=${code}`);
+    expect(hero(html)).toContain(`href="/us/courses?state=${code}&amp;stream=${stream}#course-prices"`);
+    expect(html).not.toContain("No state-matched course");
   }
 });
 
-it("renders Pennsylvania exact bank links with paid access and non-official copy", () => {
+it("prices each Pennsylvania course and links its own page", () => {
   slug = "pennsylvania";
-  const html = renderToStaticMarkup(createElement(USStatePage));
+  const html = render();
   for (const key of ["pa-class-e-water-distribution", "pa-wastewater-collection-e4"]) {
-    expect(html.match(new RegExp(`data-course-key="${key}"`, "g"))).toHaveLength(1);
-    expect(html).toContain(`/us/practice/${key}?country=US&amp;state=PA`);
+    const item = card(html, key);
+    expect(item).toContain("US$79");
+    expect(item).toContain("12 months from successful payment");
+    expect(item).toContain(`/courses/${key}?country=US&amp;state=PA`);
   }
-  expect(html).toContain("buy 12 months of access to this course.");
-  expect(html).toContain("Not an official exam blueprint");
 });
 
 it("offers separate New York grade guides without treating them as bank access", () => {
   slug = "new-york";
   for (const stream of ["wastewater-treatment", "wastewater-collection"]) {
     search = `stream=${stream}&grade=2A`;
-    const html = renderToStaticMarkup(createElement(USStatePage));
-    const section = html.split(`data-program="${stream}"`)[1].split("</section>")[0];
-    expect(section).toContain(`/us/courses?state=NY&amp;stream=${stream}`);
-    expect(section).not.toContain("data-us-purchase");
-    expect(section.includes("grade=2A")).toBe(stream === "wastewater-treatment");
+    const html = render();
+    const guide = freeCard(html, `New York ${stream === "wastewater-treatment" ? "Wastewater Treatment" : "Wastewater Collection"} Guide`);
+    expect(guide).toContain(`/us/courses?state=NY&amp;stream=${stream}`);
+    expect(guide).toContain("No account needed");
+    expect(guide).not.toContain("US$");
+    expect(hero(html).includes("grade=2A")).toBe(stream === "wastewater-treatment");
   }
 });
 
@@ -101,22 +124,21 @@ it.each([
 ])("links free NEWEA practice from %s without changing course access", (stateSlug, code, bank) => {
   slug = stateSlug;
   search = "stream=wastewater-collection&grade=III";
-  const html = renderToStaticMarkup(createElement(USStatePage));
-  const hero = html.split('class="us-hero"')[1].split("</section>")[0];
-  const section = html.split('data-program="wastewater-collection"')[1].split("</section>")[0];
-  const catalogue = `/us/courses?state=${code}&amp;stream=wastewater-collection`;
-  const practice = `${catalogue}&amp;grade=III#newea-practice`;
-  expect(hero).toContain(`href="${practice}"`);
-  expect(hero).toContain("Return to Grade III NEWEA practice");
-  expect(section).toContain(`href="${practice}"`);
-  expect(section).toContain("voluntary regional certification");
+  const html = render();
+  const practice = `/us/courses?state=${code}&amp;stream=wastewater-collection&amp;grade=III#newea-practice`;
+  expect(hero(html)).toContain(`href="${practice}"`);
+  expect(hero(html)).toContain("Return to Grade III NEWEA practice");
+  const free = freeCard(html, "NEWEA Collection Practice");
+  expect(free).toContain(`href="${practice}"`);
+  expect(free).toContain("voluntary regional certification");
+  expect(free).not.toContain("US$");
   if (bank) {
-    expect(hero).toContain(`href="${catalogue}"`);
-    expect(hero).toContain('class="us-text-link"');
-    expect(section).toContain(`data-us-purchase="${bank}"`);
+    // The state's own course stays the main path.
+    expect(hero(html).indexOf('href="#courses"')).toBeLessThan(hero(html).indexOf(practice));
+    expect(card(html, bank)).toContain(`/courses/${bank}?country=US&amp;state=${code}`);
   } else {
-    expect(hero).toContain(`class="us-action" href="${practice}"`);
-    expect(section).not.toContain("data-us-purchase");
+    expect(hero(html).indexOf(practice)).toBeLessThan(hero(html).indexOf('href="#courses"'));
+    expect(hero(html)).toContain(`href="/us/courses?state=${code}#course-prices"`);
   }
 });
 
@@ -126,21 +148,19 @@ it("uses Grade I unless one valid NEWEA grade accompanies the collection filter"
     "grade=IV", "stream=water-treatment&grade=II", "stream=wastewater-collection&grade=V",
     "stream=wastewater-collection&grade=IV&grade=III", "stream=wastewater-collection&grade=ii",
   ]) {
-    const html = renderToStaticMarkup(createElement(USStatePage));
-    const section = html.split('data-program="wastewater-collection"')[1].split("</section>")[0];
-    expect(section).toContain('href="/us/courses?state=ME&amp;stream=wastewater-collection&amp;grade=I#newea-practice"');
-    expect(section).toContain("Try free NEWEA practice");
+    const html = render();
+    expect(freeCard(html, "NEWEA Collection Practice")).toContain('href="/us/courses?state=ME&amp;stream=wastewater-collection&amp;grade=I#newea-practice"');
     expect(html).not.toContain("Return to Grade");
     if (!search.startsWith("stream=wastewater-collection")) {
-      expect(html.split('class="us-hero"')[1].split("</section>")[0]).not.toContain("#newea-practice");
+      expect(hero(html)).not.toContain("#newea-practice");
     }
   }
 });
 
 it("keeps invalid stream links from showing all purchases", () => {
   for (search of ["stream=invalid", "stream=", "stream=water-treatment&stream=water-distribution"]) {
-    const html = renderToStaticMarkup(createElement(USStatePage));
+    const html = render();
     expect(html).toContain("Show all streams");
-    expect(html).not.toContain("data-us-purchase");
+    expect(html).not.toContain("data-course-key");
   }
 });

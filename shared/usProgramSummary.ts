@@ -57,11 +57,17 @@ const STATE_CHECKS: Partial<Record<string, string>> = {
   GA: "Use your Georgia class when choosing a course. The WPI class numbers for biological treatment differ from Georgia’s. Collection has a single separate certificate.",
   AZ: "Verify the profession, grade and testing arrangements with ADEQ. Grade 1 is the usual entry point. Ask ADEQ about approval before testing early or skipping a grade.",
   AK: "Confirm your facility classification, required level and current exam edition with Alaska DEC. The small water system exams and wastewater stabilization pond exam have separate requirements.",
-  TX: "Confirm the class on your TCEQ approval and the current testing arrangements before booking. Unlisted credentials need a separate review. Exam preparation does not replace approved training, experience or licensing fees.",
+  TX: "Confirm the class on your TCEQ approval and the current testing arrangements before booking. Exam preparation does not replace approved training, experience or licensing fees.",
 };
 
 /** One practical check before a learner books an exam or buys a pass. */
 export function usRegistrationCheck(state: Pick<USStateConfig, "code" | "name">): string {
   return STATE_CHECKS[state.code]
     ?? `Look at your ${state.name} approval or exam notice for the exact stream and grade. Ask the certifying authority which exam edition you will write, what experience or training you need first, and which calculator and references you may bring.`;
+}
+
+/** The body a learner would recognize, without the divisions and process notes on record. */
+export function shortAuthorityName(name: string): string {
+  const main = name.split(/;|\s{2,}-\s+|\s+-\s+|\s+\/\s+/)[0].trim();
+  return /^[^(]*\([A-Z]{2,}\)/.exec(main)?.[0] ?? main.split(",")[0].trim();
 }

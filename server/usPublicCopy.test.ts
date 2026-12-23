@@ -19,6 +19,7 @@ const landing = readFileSync(resolve(process.cwd(), "client/src/pages/USLanding.
 const discovery = readFileSync(resolve(process.cwd(), "client/src/components/HomepageCourseDiscovery.tsx"), "utf8");
 const finder = readFileSync(resolve(process.cwd(), "client/src/components/CourseFinder.tsx"), "utf8");
 const layout = readFileSync(resolve(process.cwd(), "client/src/components/USPageLayout.tsx"), "utf8");
+const footer = readFileSync(resolve(process.cwd(), "client/src/components/SiteFooter.tsx"), "utf8");
 const layoutCss = readFileSync(resolve(process.cwd(), "client/src/components/USPageLayout.css"), "utf8");
 const nav = readFileSync(resolve(process.cwd(), "client/src/components/SiteNav.tsx"), "utf8");
 const template = readFileSync(resolve(process.cwd(), "client/index.html"), "utf8");
@@ -146,7 +147,7 @@ describe("US public index copy", () => {
 
   it("renders the dedicated US Class I courses with their own links and prices", () => {
     const body = pageFor("/us/courses").bodyHtml!;
-    const usCourses = COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water");
+    const usCourses = COURSE_SEO_PAGES.filter(course => getCourseByKey(course.courseKey)?.examFamily === "us-wpi");
     expect(usCourses).toHaveLength(2);
     for (const course of usCourses) {
       expect(body).toContain(`href="${SITE_URL}${course.quizPath}">${course.displayName}</a>`);
@@ -169,7 +170,7 @@ describe("US public index copy", () => {
     expect(body).toContain("12 months of access from successful payment");
   });
 
-  it("server-renders source-backed per-stream coverage notes for direct, mixed, and state-specific routes", () => {
+  it("server-renders each stream's exam in plain words for direct, mixed, and state-specific routes", () => {
     const stateBody = (slug: string) => {
       const page = STATIC_PAGE_META.find(candidate => candidate.path === `/us/states/${slug}`);
       if (!page?.bodyHtml) throw new Error(`No US state SSR body for ${slug}`);
@@ -180,19 +181,19 @@ describe("US public index copy", () => {
     const california = stateBody("california");
     expect(stateBody("michigan")).toContain("Exam currently unavailable");
     expect(stateBody("michigan")).not.toContain("Separate certification not identified");
-    expect(stateBody("new-york")).toContain("Exam scope unconfirmed");
-    expect(stateBody("indiana")).toContain("WPI exam confirmed, class match pending");
+    expect(stateBody("indiana")).toContain("Ask the authority which WPI class matches your grade before you choose a course.");
+    // Working labels from the research record never reach learners.
+    for (const state of US_STATE_NAMES) {
+      expect(stateBody(state.slug), state.name).not.toMatch(/scope unconfirmed|class match pending|no shared course|WPI Direct|WPI component|unless the cited record/i);
+    }
     const nevada = stateBody("nevada");
     expect(nevada).toContain("NWEA grade-specific study guides");
     expect(nevada).toContain("The guides were reprinted in 2023");
     expect(nevada).toContain("Grade II</strong> · WPI Class II Wastewater Treatment");
     expect(nevada).not.toContain("WPI Class I Wastewater Treatment");
-    expect(alabama).toContain("WPI Direct.");
-    expect(alabama).toContain("The cited state record confirms the listed WPI class matches for this stream.");
-    expect(alaska).toContain("State program + WPI component.");
-    expect(alaska).toContain("Only the listed standardized WPI classes are linked.");
-    expect(california).toContain("State-specific / no shared course.");
-    expect(california).toContain("No shared WPI course is linked unless the cited record confirms an exact standardized class match.");
+    expect(alabama).toContain("Alabama uses standardized WPI exams");
+    expect(alaska).toContain("Official program information");
+    expect(california).toContain("California has its own exam for this stream.");
   });
 
   it("renders Texas as one combined state-specific course without contradictory research copy", () => {
@@ -228,13 +229,14 @@ describe("US landing copy and shared presentation", () => {
     expect(landing).toContain("Study tools vary by course");
     expect(landing).toContain("10 free AI Tutor messages per course");
     expect(landing).toContain("daily allowance for active course-pass holders");
-    expect(landing).toContain("Independent practice banks are listed separately from confirmed exam matches");
+    expect(landing).toContain("Match the course to your state approval.");
     expect(pageFor("/us").bodyHtml).toContain("not a guarantee of an exam result");
     expect(pageFor("/us/courses").bodyHtml).toContain("No course replaces state-specific regulations or authority study material");
     // The redesign centralizes visible independence and state-rule copy in the shared footer.
     expect(landing).toContain("<USPageLayout>");
-    expect(layout).toContain("Not affiliated with or endorsed by WPI, ABC or a state certification authority");
-    expect(layout).toContain("State rules, exam versions and local grade names can differ");
+    expect(layout).toContain("<SiteFooter");
+    expect(footer).toContain("Not affiliated with or endorsed by WPI, ABC or a state certification authority");
+    expect(footer).toContain("State rules, exam versions and local grade names can differ");
   });
 
   it("uses shared state identities rather than legacy coverage or exam-adoption flags", () => {
@@ -276,8 +278,8 @@ describe("US landing copy and shared presentation", () => {
 
   it("preserves shared branding, the approved light design, accessible controls and unnested links", () => {
     expect(layout).toContain('<LandingNav currentPath={path} />');
-    expect(layout).toContain('src={ECHELON_LOGO_URL}');
-    expect(layout).toContain("<strong>Echelon Institute</strong>");
+    expect(footer).toContain('src={ECHELON_LOGO_URL}');
+    expect(footer).toContain("<strong>Echelon Institute</strong>");
     expect(nav).toContain("echelon-icon-v2_5c9ed3a7.webp");
     expect(layoutCss).toContain("--us-display: Manrope, 'Source Sans 3'");
     expect(layoutCss).toContain("--us-canvas: #F4F8FD");
@@ -291,10 +293,9 @@ describe("US landing copy and shared presentation", () => {
   });
 });
 
-it("identifies local grades and independent practice on the initial state page", () => {
+it("identifies local grades and links the state course on the initial state page", () => {
   const page = (slug: string) => STATIC_PAGE_META.find(candidate => candidate.path === "/us/states/" + slug)?.bodyHtml;
   expect(page("virginia")).toContain("<strong>Class 1</strong> · WPI Class IV Wastewater Treatment");
-  expect(page("kansas")).toContain("state=KS&amp;stream=water-distribution&amp;usProduct=ks-water-supply");
-  expect(page("kansas")).toContain("<h3>Independent practice</h3>");
+  expect(page("kansas")).toContain('href="https://echelonpass.com/courses/ks-water-supply?country=US&amp;state=KS"');
   expect(page("kansas")).not.toContain("Echelon does not offer a course for them yet");
 });

@@ -5,7 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getCourseByKey } from "@shared/courseRegistry";
 
-import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, matchedUSCourses } from "@shared/usExamRouting";
+import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses } from "@shared/usExamRouting";
+import { formatProductPrice } from "@shared/products";
+import { getCourseSeoPage } from "@shared/seoCatalog";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 
 let signedPasses = false;
@@ -14,6 +16,7 @@ let search = "state=AK&stream=water-treatment";
 let slug = "";
 
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
+vi.mock("@/components/SiteNav", async original => ({ ...await original<object>(), default: () => null }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
@@ -45,13 +48,22 @@ function renderCourses(query: string) {
   return renderToStaticMarkup(createElement(USCourses));
 }
 
+const courseLink = (key: string, state?: string) =>
+  `href="https://echelonpass.com/courses/${key}${state ? `?country=US&amp;state=${state}` : ""}"`;
+/** One course card, or a failure naming the course that is missing. */
+function card(html: string, key: string) {
+  const parts = html.split(`data-course-key="${key}"`);
+  expect(parts, key).toHaveLength(2);
+  return parts[1].split("</article>")[0];
+}
+
 function renderDetails(stateSlug: string, query: string) {
   slug = stateSlug;
   search = query;
   return renderToStaticMarkup(createElement(USStatePage));
 }
 
-describe("U.S. catalogue source-backed coverage notes", () => {
+describe("U.S. catalogue by state and stream", () => {
   it("shows the new Missouri mock instructions only on the eleven scheduled grade cards", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {
@@ -61,11 +73,11 @@ describe("U.S. catalogue source-backed coverage notes", () => {
       const html = renderCourses("state=MO");
       expect(html.match(/Practice all 110 questions/g)).toHaveLength(11);
       for (const grade of ["Drinking Water D", "Wastewater A", "Distribution System 1"]) {
-        expect(html).toContain("Missouri · " + grade);
+        expect(html).toContain(">" + grade + "</span>");
         expect(html).toContain("Practice all 110 questions for " + grade);
       }
-      expect(html).toContain('href="/wpi-class2-water-dist-mock?country=US&amp;state=MO"');
-      expect(html).not.toContain('href="/us-class1-water-dist-mock?');
+      expect(card(html, "wpi-class2-water-dist")).toContain(courseLink("wpi-class2-water-dist", "MO"));
+      expect(html).not.toContain(courseLink("us-class1-water-dist", "MO"));
       expect(renderCourses("state=MO&stream=wastewater-collection")).not.toContain("Practice all 110 questions");
       expect(renderDetails("missouri", "")).toContain("Distribution Systems 1, 2 and 3 use WPI Classes II, III and IV");
     } finally {
@@ -88,43 +100,42 @@ describe("U.S. catalogue source-backed coverage notes", () => {
     expect(texas).not.toContain("If no courses are listed");
   });
 
-  it("renders the selected mixed-route note rather than only an aggregate count", () => {
+  it("tells learners to check their class and links the state's exam details", () => {
     const html = renderCourses("state=AK&stream=water-treatment");
-    expect(html).toContain('data-state-coverage="source-backed"');
-    expect(html).toContain('data-program-coverage="state-with-wpi-component"');
-    expect(html).toContain("Water Treatment · State program + WPI component.");
-    expect(html).toContain("Only the listed standardized WPI classes are linked.");
+    expect(html).toContain("Alaska exam details");
+    expect(html).toContain("Confirm your facility classification, required level and current exam edition with Alaska DEC.");
+    expect(html).toContain('href="/us/states/alaska?stream=water-treatment"');
   });
 
-  it("does not invent a shared exam match while showing available California practice", () => {
+  it("lists only California's own course where the state does not use a shared exam", () => {
     const html = renderCourses("state=CA&stream=water-treatment");
-    expect(html).toContain('data-program-coverage="state-specific"');
-    expect(html).toContain("Water Treatment · State-specific / no shared course.");
-    if (getCourseByKey("ca-water-treatment-t1")?.isActive) {
-      expect(html).toContain('data-course-key="ca-water-treatment-t1"');
-      expect(html).not.toContain('class="us-empty"');
-    } else expect(html).toContain("No source-backed shared course is available for this state and stream.");
+    expect(getCourseByKey("ca-water-treatment-t1")?.isActive).toBe(true);
+    expect([...html.matchAll(/data-course-key="([^"]+)"/g)].map(match => match[1])).toEqual(["ca-water-treatment-t1"]);
+    expect(html).not.toContain('class="us-empty"');
   });
 
   it("shows Texas Class D once as a combined course and never under a treatment-only section for distribution", () => {
     const html = renderCourses("state=TX&stream=water-distribution");
     expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
-    expect(html).toContain("Covers Texas water treatment and water distribution");
-    expect(html).toContain("135 practice questions");
-    expect(html).not.toContain("<h2>Water Treatment</h2>");
+    const combined = card(html, "us-texas-class-d-water");
+    expect(combined).toContain("Water Treatment and Distribution");
+    expect(combined).toContain("Covers both water treatment and distribution.");
+    expect(combined).toContain("135 practice questions");
   });
 });
 
  describe("Pennsylvania preview catalogue", () => {
-  it("shows exactly two state-specific cards with honest sales status and scoped links", () => {
+  it("shows each state course once, with its price and a link scoped to the state", () => {
     const html = renderCourses("state=PA");
     for (const key of ["pa-class-e-water-distribution", "pa-wastewater-collection-e4"]) {
-      expect(html.match(new RegExp(`data-course-key="${key}"`, "g"))).toHaveLength(1);
-      for (const tool of ["practice", "mock", "flashcards"]) expect(html).toContain(`/us/${tool}/${key}?country=US&amp;state=PA`);
+      const item = card(html, key);
+      expect(item).toContain("US$79");
+      expect(item).toContain("12 months from successful payment");
+      expect(item).toContain(courseLink(key, "PA"));
+      // The open course links every study tool with the same state.
+      const open = renderCourses(`state=PA&stream=${getCourseByKey(key)!.track}&usProduct=${key}`);
+      for (const tool of ["practice", "mock", "flashcards"]) expect(open).toContain(`/us/${tool}/${key}?country=US&amp;state=PA`);
     }
-    expect(html).toContain("Try the free preview, or buy 12 months of access to this course.");
-    expect(html).toContain("State-specific practice · free preview");
-    expect(html).toContain("Not an official exam blueprint");
     expect(html).not.toContain("data-course-key=\"us-class1-water\"");
   });
   it("never offers Pennsylvania banks for Texas or an invalid state", () => {
@@ -136,8 +147,7 @@ it("describes Florida's dedicated distribution preview without Pennsylvania copy
   const html = renderCourses("state=FL&stream=water-distribution");
   expect(html).toContain('data-course-key="fl-water-distribution-l3"');
   expect(html).toContain("Florida Water Distribution Level 3");
-  expect(html).toContain("State-specific practice · free preview");
-  expect(html).toContain("Try the free preview, or buy 12 months of access to this course.");
+  expect(card(html, "fl-water-distribution-l3")).toContain("Level 3");
   expect(html).not.toContain("Pennsylvania-specific");
   expect(html).not.toContain("Full Pennsylvania");
 });
@@ -158,10 +168,18 @@ describe("Course availability by state and stream", () => {
         const query = `state=${state.code}&stream=${stream.key}`;
         const html = renderCourses(query);
         const keys = usCatalogueCourses(state, stream.key).map(course => course.courseKey).sort();
-        const offered = Array.from(html.matchAll(/data-us-purchase="([^"]+)"/g), match => match[1]).sort();
+        const offered = Array.from(html.matchAll(/data-course-key="([^"]+)"/g), match => match[1]).sort();
         expect(offered, query).toEqual(keys);
-        const matches = matchedUSCourses(state, stream.key);
-        expect(html.match(/data-independent="true"/g) ?? [], query).toHaveLength(keys.length - matches.length);
+        for (const course of usCatalogueCourses(state, stream.key)) {
+          const item = card(html, course.courseKey);
+          expect(item).toContain(formatProductPrice(usCatalogueProduct(course)!));
+          expect(item).toContain(courseLink(course.courseKey, state.code));
+          expect(getCourseSeoPage(course.courseKey), course.courseKey).toBeDefined();
+          // No card carries its own warning. The page and footer say it once.
+          expect(item).not.toMatch(/not an official|confirmed|unconfirmed/i);
+        }
+        // Prices are shown for every course, but nothing is on sale until one is opened.
+        expect(html).not.toContain("data-us-purchase");
         if (state.code === "NY" && stream.key.startsWith("wastewater-")) {
           expect(keys).toHaveLength(0);
           expect(html).toContain(`data-ny-guide="${stream.key}"`);
@@ -187,10 +205,11 @@ describe("Course availability by state and stream", () => {
     }
   }, 20000);
 
-  it("keeps a selected bank independent and never substitutes an unrelated requested course", () => {
+  it("opens the requested course and never substitutes an unrelated one", () => {
     const selected = renderCourses("state=CA&stream=water-treatment&usProduct=ca-water-treatment-t1");
     expect(selected).toContain('data-selected-course="ca-water-treatment-t1"');
-    expect(selected).toContain("Independent practice · free preview");
+    expect(selected).toContain("California course");
+    expect(selected.match(/data-us-purchase=/g)).toHaveLength(1);
     expect(selected.match(/data-course-key="ca-water-treatment-t1"/g)).toHaveLength(1);
     const wrongState = renderCourses("state=CA&stream=water-treatment&usProduct=us-texas-class-d-water");
     expect(wrongState).not.toContain("data-selected-course");
@@ -204,12 +223,15 @@ describe("Course availability by state and stream", () => {
   it("opens one pass at a time without checking every bank in the national catalogue", () => {
     const first = renderCourses("");
     expect(first).not.toContain("data-us-purchase");
-    expect(first).toContain("state=TX&amp;stream=water-treatment&amp;usProduct=us-texas-class-d-water#course-prices");
-    expect(renderCourses("stream=water-distribution")).toContain("state=TX&amp;stream=water-distribution&amp;usProduct=us-texas-class-d-water#course-prices");
-    expect(renderCourses("stream=wastewater-treatment")).not.toContain("us-texas-class-d-water");
     expect(first).not.toContain("CA$");
-    expect(first).toContain("View course pass · US$179");
-    expect(first).toContain("View course pass · US$129");
+    expect(first).toContain("US$179");
+    expect(first).toContain("US$129");
+    // Courses written for one state sit behind that state's own page.
+    expect(first).toContain('href="/us/states/texas"');
+    expect(first).not.toMatch(/data-course-key="(?:tx|ca|us-texas)-/);
+    expect(renderCourses("stream=water-distribution")).toContain('href="/us/states/texas?stream=water-distribution"');
+    // Arizona uses only the shared exams already listed on this page.
+    expect(first).not.toContain('href="/us/states/arizona"');
     const requested = renderCourses("country=US&stream=water-treatment&usProduct=us-class1-water");
     expect(requested.match(/data-us-purchase=/g)).toHaveLength(1);
     expect(requested).toContain('data-us-purchase="us-class1-water"');
@@ -239,7 +261,7 @@ it("separates regional practice from course selection and rejects ambiguous filt
     expect(html).toContain("wastewater-collection&amp;grade=III");
     if (code === "NH" || code === "VT") {
       const key = usCatalogueCourses(US_STATE_CONFIGS[code], "wastewater-collection")[0].courseKey;
-      expect(html).toContain(`data-us-purchase="${key}"`);
+      expect(card(html, key)).toContain(courseLink(key, code));
       const selected = renderCourses(`state=${code}${suffix}&usProduct=${key}`);
       expect(selected).not.toContain("data-newea-grade");
       expect(selected).toContain(`data-selected-course="${key}"`);
@@ -281,7 +303,7 @@ it("keeps a NEWEA grade visible when a pass key is stale, empty or ambiguous", (
       const html = renderCourses(`state=${state}&stream=wastewater-collection&grade=IV&usProduct=${product}`);
       expect(html).toContain('data-newea-grade="IV"');
       expect(html).not.toContain("data-selected-course");
-      expect(html).toContain(`data-us-purchase="${key}"`);
+      expect(card(html, key)).toContain(courseLink(key, state));
     }
   }
 });
@@ -349,26 +371,25 @@ describe("Independent wastewater pass discovery", () => {
 });
 
 describe("US course discovery", () => {
-  it("links the national catalogue to public details without inventing state bank pages", () => {
+  it("links every shared and multi-state course to its public page", () => {
     const html = renderCourses("");
     const details = [...html.matchAll(/href="https:\/\/echelonpass\.com\/courses\/([^"]+)"/g)].map(match => match[1]);
     expect(details.sort()).toEqual([...usCatalogueCourses().filter(course =>
-      course.examFamily === "western" || course.examFamily === "us-wpi"
-    ).map(course => course.courseKey), "us-texas-class-d-water"].sort());
-    expect(details).toHaveLength(17);
+      course.examFamily === "western" || course.examFamily === "us-wpi" || course.courseKey.startsWith("abc-")
+    ).map(course => course.courseKey)].sort());
+    expect(details).toHaveLength(20);
   });
 
   it("preserves the matched class, local grade and state on each guide’s detail links", () => {
     for (const state of Object.values(US_STATE_CONFIGS)) {
       const html = renderDetails(state.slug, "");
       const links = [...html.matchAll(/href="https:\/\/echelonpass\.com\/courses\/([^"]+)"/g)].map(match => match[1]);
-      const expected = matchedUSCourses(state)
-        .filter(course => course.examFamily !== "us-state" || course.courseKey === "us-texas-class-d-water")
+      const expected = usCatalogueCourses(state)
         .map(course => `${course.courseKey}?country=US&amp;state=${state.code}`);
       expect(links.sort(), state.code).toEqual(expected.sort());
     }
     const nevada = renderDetails("nevada", "stream=wastewater-treatment");
-    expect(nevada).toContain("Nevada · Grade II");
+    expect(card(nevada, "wpi-class2-wastewater")).toContain(">Grade II</span>");
     expect(nevada).toContain("/courses/wpi-class2-wastewater?country=US&amp;state=NV");
     expect(nevada).not.toContain("/courses/wpi-class1-wastewater?");
   });

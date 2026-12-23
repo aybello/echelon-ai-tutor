@@ -1,6 +1,7 @@
 import { getCourseSeoPage } from "./seoCatalog";
 import { SITE_ORIGINS } from "./sitePolicy";
 import { usPricedProduct, getActiveIndividualProductByKey } from "./products";
+import { getReleasedUSProduct } from "./usCommercialRelease";
 import type { USStateConfig } from "./usExamRouting";
 import type { USStateCode } from "./usStateNames";
 
@@ -9,14 +10,14 @@ export const US_COURSES_META = {
   title: "US Water & Wastewater Operator Exam Courses | Echelon Institute",
   description:
     "Find water and wastewater operator exam prep by state and stream. Review WPI Classes I–IV, state-specific courses and independent practice before you choose.",
-  h1: "US water and wastewater operator exam courses",
+  h1: "US Water and Wastewater Operator Exam Courses",
 };
 
 export const US_STATE_DIRECTORY_META = {
   title: "Water & Wastewater Operator Exam Prep by State | Echelon Institute",
   description:
     "Find your state’s water and wastewater operator exams. Compare local grades, check official sources and explore available courses and practice.",
-  h1: "Water and wastewater operator exam prep by state",
+  h1: "Water and Wastewater Operator Exam Prep by State",
 };
 
 // Examples come from the local levels and sources in usExamResearch. These
@@ -64,7 +65,7 @@ const stateFocus: Record<USStateCode, string> = {
   SC: "Check biological and physical/chemical wastewater classes and trainee water credentials.",
   SD: "Check Class I treatment and distribution and the separate stabilization pond credential.",
   TN: "Compare Grade I water treatment and distribution with Grade I and II wastewater collection.",
-  TX: "Find TCEQ Class D Water exam prep and check wastewater treatment and collection classes.",
+  TX: "Compare TCEQ water and wastewater Classes D through A and wastewater collection Classes I–III.",
   UT: "Check T1 treatment, D1 distribution and the Small Lagoon System credential.",
   VT: "Check Class D distribution, domestic wastewater grades and NEWEA collection exams.",
   VA: "Check how Waterworks and Wastewater Works Classes 1–4 correspond to WPI exams.",
@@ -79,7 +80,7 @@ export function usStateSeo(state: USStateConfig) {
   return {
     title: `${state.name} Water & Wastewater Operator Exam Prep | Echelon Institute`,
     description: `Prepare for ${state.name} water and wastewater operator exams. ${focus}`,
-    h1: `${state.name} water and wastewater operator exam prep`,
+    h1: `${state.name} Water and Wastewater Operator Exam Prep`,
     focus,
   };
 }
@@ -88,7 +89,7 @@ export function usStateSeo(state: USStateConfig) {
 // classes. Even on legacy .ca/us pages, send readers to the USD course details.
 export function usCourseDetailHref(courseKey: string, state?: USStateConfig) {
   const page = getCourseSeoPage(courseKey);
-  if (!page || !usPricedProduct(getActiveIndividualProductByKey(courseKey)))
+  if (!page || !(usPricedProduct(getActiveIndividualProductByKey(courseKey)) ?? getReleasedUSProduct(courseKey)))
     return;
   return (
     SITE_ORIGINS.US +

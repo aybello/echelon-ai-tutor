@@ -99,7 +99,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
         {isUS ? <>
           {candidates.length > 0 && <select aria-label="Practice course" value={course?.courseKey ?? ""} onChange={event => setSelection(event.target.value)}>
             <option value="">Choose a course{state ? " · " + state.name : ""}</option>
-            {candidates.map(item => <option key={item.courseKey} value={item.courseKey}>{usCourseChoiceLabel(stateConfig, item)}{item.examFamily === "us-state" ? " · Independent practice" : ""}</option>)}
+            {candidates.map(item => <option key={item.courseKey} value={item.courseKey}>{usCourseChoiceLabel(stateConfig, item)}</option>)}
           </select>}
         </> : <>
           <select aria-label={t("Exam jurisdiction", "Territoire d’examen")} value={jurisdiction}
