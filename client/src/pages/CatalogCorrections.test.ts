@@ -200,7 +200,7 @@ it.each([
 
 it.each([
   ["wqa", "Timed WQA mock exam (100 questions, 3 hours)", WQAMockExam],
-  ["class4-ww", "Timed Class 4 WW mock exam (100 questions, 3 hours)", Class4WastewaterMockExam],
+  ["class4-ww", "Timed Class 4 Wastewater mock exam (100 questions, 3 hours)", Class4WastewaterMockExam],
 ])("describes %s actual three-hour mock in the default purchase gate", (key, expected, component) => {
   render(component as React.ComponentType);
   expect(state.mockProps).toMatchObject({ examQuestions: 100, examDuration: 10800 });

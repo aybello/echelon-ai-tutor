@@ -377,7 +377,7 @@ export default function FormulasWpiClass4() {
   })).filter((cat) => cat.formulas.length > 0);
 
   return (
-    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#0f172a", color: "#e2e8f0" }}>      <style>{`
+    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#F8FAFC", color: "#0F172A" }}>      <style>{`
         @media (max-width: 640px) {
           .formulas-content { padding: 16px 14px 60px !important; }
           .formulas-hero { padding: 32px 16px 28px !important; }
@@ -403,7 +403,7 @@ export default function FormulasWpiClass4() {
               <h1 style={{ fontSize: 28, fontWeight: 700, margin: 0, color: "#f1f5f9" }}>
                 WPI Class IV Water Treatment — Formula Sheet
               </h1>
-              <p style={{ margin: "6px 0 0", color: "#94a3b8", fontSize: 15 }}>
+              <p style={{ margin: "6px 0 0", color: "#CBD5E1", fontSize: 15 }}>
                 Chief Operator Level · Advanced Process Control · Plant Management · Regulatory Compliance
               </p>
             </div>
@@ -433,7 +433,7 @@ export default function FormulasWpiClass4() {
         {/* Category tabs */}
         <div style={{ width: 220, flexShrink: 0 }}>
           <div style={{ position: "sticky", top: 24 }}>
-            <p style={{ fontSize: 12, color: "#64748b", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>Categories</p>
+            <p style={{ fontSize: 12, color: "#5B6B82", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>Categories</p>
             {CATEGORIES.map((cat, i) => (
               <button
                 key={i}
@@ -442,7 +442,7 @@ export default function FormulasWpiClass4() {
                   display: "block", width: "100%", textAlign: "left", padding: "10px 14px",
                   background: activeCategory === i ? cat.color : "transparent",
                   border: activeCategory === i ? `1px solid ${cat.color}` : "1px solid transparent",
-                  borderRadius: 8, color: activeCategory === i ? "#f1f5f9" : "#94a3b8",
+                  borderRadius: 8, color: activeCategory === i ? "#FFFFFF" : "#475569",
                   cursor: "pointer", marginBottom: 4, fontSize: 13, transition: "all 0.15s",
                 }}
               >
@@ -457,31 +457,31 @@ export default function FormulasWpiClass4() {
           {(searchTerm ? filteredCategories : [CATEGORIES[activeCategory]]).map((cat, ci) => (
             <div key={ci}>
               {searchTerm && (
-                <h2 style={{ fontSize: 18, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}>
+                <h2 style={{ fontSize: 18, fontWeight: 700, color: "#0F172A", marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}>
                   <span>{cat.icon}</span>{cat.title}
                 </h2>
               )}
               <div style={{ display: "grid", gap: 16 }}>
                 {cat.formulas.map((f, fi) => (
-                  <div key={fi} style={{ background: "#1e293b", border: "1px solid #334155", borderRadius: 12, padding: 20 }}>
+                  <div key={fi} style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: 20 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
-                      <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "#f1f5f9" }}>{f.name}</h3>
-                      <span style={{ background: "#0f172a", border: "1px solid #475569", color: "#94a3b8", padding: "2px 10px", borderRadius: 12, fontSize: 12, whiteSpace: "nowrap" }}>{f.units}</span>
+                      <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: "#0F172A" }}>{f.name}</h3>
+                      <span style={{ background: "#F8FAFC", border: "1px solid #CBD5E1", color: "#5B6B82", padding: "2px 10px", borderRadius: 12, fontSize: 12, whiteSpace: "nowrap" }}>{f.units}</span>
                     </div>
 
                     {/* Formula box */}
-                    <div style={{ background: "#0f172a", border: "1px solid #3b82f6", borderRadius: 8, padding: "12px 16px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: "#60a5fa", letterSpacing: 0.5 }}>
+                    <div style={{ background: "#F8FAFC", border: "1px solid #BFDBFE", borderRadius: 8, padding: "12px 16px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: "#1D4ED8", letterSpacing: 0.5 }}>
                       {f.formula}
                     </div>
 
                     {/* Example */}
-                    <div style={{ background: "#0f2a1a", border: "1px solid #166534", borderRadius: 8, padding: "10px 14px", marginBottom: 10 }}>
-                      <span style={{ fontSize: 11, color: "#4ade80", textTransform: "uppercase", letterSpacing: 1, fontWeight: 600 }}>Example</span>
-                      <p style={{ margin: "4px 0 0", fontSize: 13, color: "#86efac" }}>{f.example}</p>
+                    <div style={{ background: "#F0FDF4", border: "1px solid #BBF7D0", borderRadius: 8, padding: "10px 14px", marginBottom: 10 }}>
+                      <span style={{ fontSize: 11, color: "#15803D", textTransform: "uppercase", letterSpacing: 1, fontWeight: 600 }}>Example</span>
+                      <p style={{ margin: "4px 0 0", fontSize: 13, color: "#166534" }}>{f.example}</p>
                     </div>
 
                     {/* Notes */}
-                    <p style={{ margin: 0, fontSize: 13, color: "#94a3b8", lineHeight: 1.6 }}>{f.notes}</p>
+                    <p style={{ margin: 0, fontSize: 13, color: "#5B6B82", lineHeight: 1.6 }}>{f.notes}</p>
                   </div>
                 ))}
               </div>
@@ -491,15 +491,15 @@ export default function FormulasWpiClass4() {
       </div>
 
       {/* Quick Reference Table */}
-      <div style={{ background: "#1e293b", borderTop: "1px solid #334155", padding: "40px 24px" }}>
+      <div style={{ background: "#FFFFFF", borderTop: "1px solid #E2E8F0", padding: "40px 24px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 20 }}>⚡ Quick Reference — Class IV Key Values</h2>
-          <div style={{ overflowX: "auto" }}>
+          <h2 style={{ fontSize: 20, fontWeight: 700, color: "#0F172A", marginBottom: 20 }}>⚡ Quick Reference — Class IV Key Values</h2>
+          <div role="region" aria-label="Quick reference table" tabIndex={0} style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
-                <tr style={{ background: "#0f172a" }}>
+                <tr style={{ background: "#F8FAFC" }}>
                   {["Parameter", "Typical Value / Limit", "Regulatory Reference", "Notes"].map((h) => (
-                    <th key={h} style={{ padding: "10px 14px", textAlign: "left", color: "#60a5fa", fontWeight: 600, borderBottom: "1px solid #334155" }}>{h}</th>
+                    <th key={h} style={{ padding: "10px 14px", textAlign: "left", color: "#1D4ED8", fontWeight: 600, borderBottom: "1px solid #E2E8F0" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -521,11 +521,11 @@ export default function FormulasWpiClass4() {
                   ["Membrane flux (UF typical)", "20–80 LMH", "Manufacturer guidance", "Monitor for fouling"],
                   ["VFD power savings (20% speed reduction)", "~49% power reduction", "Affinity laws", "P ∝ N³"],
                 ].map(([param, value, ref, notes], i) => (
-                  <tr key={i} style={{ background: i % 2 === 0 ? "#1e293b" : "#0f172a" }}>
-                    <td style={{ padding: "9px 14px", color: "#e2e8f0", borderBottom: "1px solid #1e293b" }}>{param}</td>
-                    <td style={{ padding: "9px 14px", color: "#4ade80", fontFamily: "monospace", borderBottom: "1px solid #1e293b" }}>{value}</td>
-                    <td style={{ padding: "9px 14px", color: "#94a3b8", borderBottom: "1px solid #1e293b" }}>{ref}</td>
-                    <td style={{ padding: "9px 14px", color: "#64748b", borderBottom: "1px solid #1e293b" }}>{notes}</td>
+                  <tr key={i} style={{ background: i % 2 === 0 ? "#FFFFFF" : "#F8FAFC" }}>
+                    <td style={{ padding: "9px 14px", color: "#0F172A", borderBottom: "1px solid #E2E8F0" }}>{param}</td>
+                    <td style={{ padding: "9px 14px", color: "#15803D", fontFamily: "monospace", borderBottom: "1px solid #E2E8F0" }}>{value}</td>
+                    <td style={{ padding: "9px 14px", color: "#5B6B82", borderBottom: "1px solid #E2E8F0" }}>{ref}</td>
+                    <td style={{ padding: "9px 14px", color: "#5B6B82", borderBottom: "1px solid #E2E8F0" }}>{notes}</td>
                   </tr>
                 ))}
               </tbody>
@@ -535,12 +535,12 @@ export default function FormulasWpiClass4() {
       </div>
 
       {/* Footer nav */}
-      <div style={{ background: "#0f172a", borderTop: "1px solid #1e293b", padding: "24px", textAlign: "center" }}>
+      <div style={{ background: "#F8FAFC", borderTop: "1px solid #E2E8F0", padding: "24px", textAlign: "center" }}>
         <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap" }}>
-          <Link href={study.practiceHref} style={{ color: "#60a5fa", textDecoration: "none", fontSize: 14 }}>{study.practiceLabel}</Link>
-          <Link href={study.mockHref} style={{ color: "#60a5fa", textDecoration: "none", fontSize: 14 }}>{study.mockLabel}</Link>
-          <Link href="/formulas-wpi-class3" style={{ color: "#94a3b8", textDecoration: "none", fontSize: 14 }}>← Class III Formulas</Link>
-          <Link href="/wpi" style={{ color: "#94a3b8", textDecoration: "none", fontSize: 14 }}>🌊 WPI Hub</Link>
+          <Link href={study.practiceHref} style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 14 }}>{study.practiceLabel}</Link>
+          <Link href={study.mockHref} style={{ color: "#1D4ED8", textDecoration: "none", fontSize: 14 }}>{study.mockLabel}</Link>
+          <Link href="/formulas-wpi-class3" style={{ color: "#5B6B82", textDecoration: "none", fontSize: 14 }}>← Class III Formulas</Link>
+          <Link href="/wpi" style={{ color: "#5B6B82", textDecoration: "none", fontSize: 14 }}>🌊 WPI Hub</Link>
         </div>
       </div>
     </div>

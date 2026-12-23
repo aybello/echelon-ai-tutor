@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn(() => ({ sendMail: mocks.sendMail })) } }));
 vi.mock("./_core/env", () => ({ ENV: mocks.env }));
 
+import { MAILING_ADDRESS } from "./emailDesign";
 import { buildLeadFollowUpCopy, buildLeadFollowUpHtml, sendLeadFollowUpEmail, type LeadFollowUpEmailPayload } from "./leadFollowUpEmail";
 
 const payload: LeadFollowUpEmailPayload = {
@@ -82,7 +83,7 @@ describe("approved lead email presentation", () => {
     expect(message.from).toBe('"Echelon Institute" <sender@example.test>');
     expect(message.subject).toBe(buildLeadFollowUpCopy(payload).subject);
     expect(message.html).toBe(buildLeadFollowUpHtml(payload));
-    expect(message.text).toBe([...buildLeadFollowUpCopy(payload).paragraphs, "", `See the full Exam Pass: ${payload.offerUrl}`, "", "Echelon Institute", "https://echeloninstitute.ca", "", `No longer want these emails? Unsubscribe: ${payload.unsubscribeUrl}`].join("\n"));
+    expect(message.text).toBe([...buildLeadFollowUpCopy(payload).paragraphs, "", `See the full Exam Pass: ${payload.offerUrl}`, "", "Echelon Institute", "https://echeloninstitute.ca", MAILING_ADDRESS, "", `No longer want these emails? Unsubscribe: ${payload.unsubscribeUrl}`].join("\n"));
     expect(message.headers).toEqual({ "List-Unsubscribe": `<${payload.unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" });
   });
 

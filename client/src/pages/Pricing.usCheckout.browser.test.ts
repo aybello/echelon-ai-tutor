@@ -102,6 +102,25 @@ describe("US individual pricing checkout", {timeout: 20_000}, () => {
     } finally { await page.close(); }
   });
 
+  it.each(["course", "product"])("shows the price and buy button first when a %s link names the course", async parameter => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await mount(page, `https://echeloninstitute.ca/pricing?${parameter}=wpi-class1-water&province=BC`);
+      expect(await page.locator("#individual-course-picker").inputValue()).toBe("wpi-class1-water");
+      const buy = page.getByRole("button", { name: /^Get .*Pass/ }).first();
+      await buy.waitFor();
+      expect(await buy.evaluate(el => { const box = el.getBoundingClientRect(); return box.top > 0 && box.bottom <= window.innerHeight; })).toBe(true);
+    } finally { await page.close(); }
+  });
+
+  it("starts at the top of the page when no course was chosen", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await mount(page, "https://echeloninstitute.ca/pricing?province=BC");
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    } finally { await page.close(); }
+  });
+
   it("takes a bookmarked Canadian pass to the same product on the Canadian site only after a click", async () => {
     const page = await browser.newPage();
     try {

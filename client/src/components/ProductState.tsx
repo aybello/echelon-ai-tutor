@@ -15,7 +15,7 @@ export function ProductErrorState({ title, description, action, supportCode }: P
     }}>
       <div style={{ fontSize: 40, marginBottom: 16 }}>⚠️</div>
       <h3 style={{ fontSize: 18, fontWeight: 700, color: "#0F172A", marginBottom: 8 }}>{title}</h3>
-      <p style={{ fontSize: 14, color: "#64748B", lineHeight: 1.6, marginBottom: 20 }}>{description}</p>
+      <p style={{ fontSize: 14, color: "#5B6B82", lineHeight: 1.6, marginBottom: 20 }}>{description}</p>
       {action && (
         action.href ? (
           <a
@@ -41,7 +41,7 @@ export function ProductErrorState({ title, description, action, supportCode }: P
         )
       )}
       {supportCode && (
-        <p style={{ fontSize: 11, color: "#94A3B8", marginTop: 16 }}>
+        <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 16 }}>
           Support code: <code style={{ fontFamily: "monospace" }}>{supportCode}</code>
         </p>
       )}
@@ -57,7 +57,7 @@ export function ProductEmptyState({ title, description, action }: ProductStatePr
     }}>
       <div style={{ fontSize: 40, marginBottom: 16 }}>📭</div>
       <h3 style={{ fontSize: 18, fontWeight: 700, color: "#0F172A", marginBottom: 8 }}>{title}</h3>
-      <p style={{ fontSize: 14, color: "#64748B", lineHeight: 1.6, marginBottom: 20 }}>{description}</p>
+      <p style={{ fontSize: 14, color: "#5B6B82", lineHeight: 1.6, marginBottom: 20 }}>{description}</p>
       {action && (
         action.href ? (
           <a
@@ -97,7 +97,7 @@ export function ProductLoadingState({ label }: { label: string }) {
         border: "3px solid #E2E8F0", borderTopColor: "#0047AB",
         animation: "spin 0.8s linear infinite", marginBottom: 16,
       }} />
-      <p style={{ fontSize: 14, color: "#64748B" }}>{label}</p>
+      <p style={{ fontSize: 14, color: "#5B6B82" }}>{label}</p>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );

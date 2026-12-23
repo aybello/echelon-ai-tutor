@@ -96,7 +96,7 @@ class ErrorBoundary extends Component<Props, State> {
             <p
               style={{
                 fontSize: 14,
-                color: "#64748B",
+                color: "#5B6B82",
                 lineHeight: 1.6,
                 margin: "0 0 24px",
               }}
@@ -118,12 +118,12 @@ class ErrorBoundary extends Component<Props, State> {
                   borderRadius: 10,
                   padding: "12px 14px",
                   fontSize: 12,
-                  color: "#94A3B8",
+                  color: "#5B6B82",
                   fontFamily: "monospace",
                   wordBreak: "break-word",
                 }}
               >
-                <summary style={{ cursor: "pointer", fontWeight: 700, color: "#64748B" }}>
+                <summary style={{ cursor: "pointer", fontWeight: 700, color: "#5B6B82" }}>
                   Error details
                 </summary>
                 <div style={{ marginTop: 8 }}>{this.state.error.message}</div>

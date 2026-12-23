@@ -588,14 +588,14 @@ export default function FormulasWQA() {
                         {f.formula}
                       </div>
                       {f.units && (
-                        <div style={{ marginTop: 6, fontSize: 12, color: "#64748B" }}>Units: <strong>{f.units}</strong></div>
+                        <div style={{ marginTop: 6, fontSize: 12, color: "#475569" }}>Units: <strong>{f.units}</strong></div>
                       )}
                     </div>
                     <div style={{ padding: "16px 20px" }}>
                       {/* Variables */}
                       {f.variables && f.variables.length > 0 && (
                         <div style={{ marginBottom: 14 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Variables / Reference Values</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Variables / Reference Values</div>
                           <div style={{ display: "grid", gap: 4 }}>
                             {f.variables.map((v, j) => (
                               <div key={j} style={{ display: "flex", gap: 8, fontSize: 13 }}>
@@ -609,7 +609,7 @@ export default function FormulasWQA() {
                       {/* Example */}
                       {f.example && (
                         <div style={{ background: "#F8FAFC", borderRadius: 10, padding: "14px", marginBottom: 12 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
                           <p style={{ fontSize: 13, color: "#1E293B", margin: "0 0 8px", fontWeight: 600 }}>{f.example.problem}</p>
                           <p style={{ fontSize: 13, color: "#475569", margin: "0 0 6px", whiteSpace: "pre-line" }}>{f.example.solution}</p>
                           <p style={{ fontSize: 13, color: cat.color, fontWeight: 700, margin: 0 }}>Answer: {f.example.answer}</p>
@@ -618,7 +618,7 @@ export default function FormulasWQA() {
                       {/* Exam tip */}
                       {f.tip && (
                         <div style={{ background: cat.bg, border: `1px solid ${cat.color}30`, borderRadius: 8, padding: "10px 14px" }}>
-                          <span style={{ fontSize: 12, color: "#64748B" }}>💡 <strong style={{ color: cat.color }}>Exam tip:</strong> {f.tip}</span>
+                          <span style={{ fontSize: 12, color: "#475569" }}>💡 <strong style={{ color: cat.color }}>Exam tip:</strong> {f.tip}</span>
                         </div>
                       )}
                     </div>
@@ -629,7 +629,7 @@ export default function FormulasWQA() {
           ))}
 
         {filteredCategories.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#94A3B8" }}>
+          <div style={{ textAlign: "center", padding: "60px 20px", color: "#5B6B82" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div>
             <div style={{ fontSize: 16, fontWeight: 600 }}>No formulas match "{search}"</div>
             <div style={{ fontSize: 13, marginTop: 6 }}>Try a different keyword</div>

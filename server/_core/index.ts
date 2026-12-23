@@ -21,6 +21,7 @@ import { registerBlogSsrRoutes } from "../blogSsr";
 import { registerPageSsrRoutes } from "../pageSsr";
 import { registerStripeWebhook } from "../stripe/webhook";
 import { trpcRateLimitDispatcher } from "../trpcRateLimit";
+import { reportCheckoutFailure } from "../checkoutFailureAlert";
 import { fetchAndIngest } from "../scripts/fetchJobs.mjs";
 import { ensureJobBoardHeartbeat } from "../jobBoardSchedule";
 import { publicReleaseHealth, RELEASE_CAPABILITIES, RELEASE_ID } from "../release";
@@ -129,7 +130,11 @@ async function startServer() {
   // tRPC API
   app.use(
     "/api/trpc",
-    createAppTrpcMiddleware({ router: appRouter, createContext })
+    createAppTrpcMiddleware({
+      router: appRouter,
+      createContext,
+      onError: ({ path, error }) => { void reportCheckoutFailure(path, error); },
+    })
   );
 
   // ── Health endpoint ────────────────────────────────────────────────────────

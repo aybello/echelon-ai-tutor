@@ -22,6 +22,17 @@ import { normalizeEmail } from "./access";
 export const ECHELON_SESSION_COOKIE = "echelon_dashboard_session";
 const SESSION_TYPE = "dashboard"; // keep for backward compat — cookie payload unchanged
 const DEFAULT_SESSION_MAX_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours
+/**
+ * Learners study a few minutes at a time over months. A one-day session meant a
+ * new emailed code almost every visit. Passes are rechecked on each request, so
+ * a longer cookie never extends access that has ended.
+ */
+export const LEARNER_SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** Managers and billing owners can open other people’s records, so their sign-in stays at one day. */
+export function verifiedSessionMaxAge(identity: { isManager: boolean }): number {
+  return identity.isManager ? DEFAULT_SESSION_MAX_AGE_MS : LEARNER_SESSION_MAX_AGE_MS;
+}
 
 function getSecret(): Uint8Array {
   if (!ENV.cookieSecret) {

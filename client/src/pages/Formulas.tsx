@@ -589,164 +589,6 @@ function formulaSheetsFor(families: string[]) {
   }));
 }
 
-// ── FORMULA CARD ─────────────────────────────────────────────────────────────
-function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; bg: string }) {
-  const [expanded, setExpanded] = useState(false);
-
-  return (
-    <div style={{
-      background: "#fff",
-      borderRadius: 14,
-      border: "1px solid #E5E7EB",
-      overflow: "hidden",
-      transition: "box-shadow 0.2s",
-      boxShadow: expanded ? "0 4px 20px rgba(0,0,0,0.08)" : "0 1px 4px rgba(0,0,0,0.04)",
-    }}>
-      {/* Header */}
-      <div
-        role="button"
-        tabIndex={0}
-        aria-expanded={expanded}
-        onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setExpanded(!expanded); } }}
-        onClick={() => setExpanded(!expanded)}
-        style={{
-          padding: "16px 20px",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "flex-start",
-          gap: 14,
-          background: expanded ? bg : "#fff",
-          transition: "background 0.2s",
-        }}
-      >
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 12, fontWeight: 800, color: "#0F172A", marginBottom: 6 }}>
-            {formula.name}
-          </div>
-          <div style={{
-            fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
-            fontSize: 13,
-            fontWeight: 700,
-            color: color,
-            background: `${color}12`,
-            padding: "6px 12px",
-            borderRadius: 8,
-            display: "inline-block",
-            letterSpacing: "0.02em",
-          }}>
-            {formula.formula}
-          </div>
-          {formula.units && (
-            <div style={{ fontSize: 10, color: "#94A3B8", marginTop: 4, fontWeight: 600 }}>
-              Units: {formula.units}
-            </div>
-          )}
-        </div>
-        <div style={{
-          fontSize: 11,
-          color: expanded ? color : "#94A3B8",
-          fontWeight: 700,
-          flexShrink: 0,
-          marginTop: 2,
-          transition: "color 0.15s",
-        }}>
-          {expanded ? "▲ Less" : "▼ More"}
-        </div>
-      </div>
-
-      {/* Expanded content */}
-      {expanded && (
-        <div style={{ padding: "0 20px 20px", animation: "fadeDown 0.2s ease both" }}>
-          {/* Variables */}
-          {formula.variables && formula.variables.length > 0 && (
-            <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 9, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 8 }}>
-                VARIABLES
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                {formula.variables.map((v, i) => (
-                  <div key={i} style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
-                    <span style={{
-                      fontFamily: "monospace",
-                      fontSize: 12,
-                      fontWeight: 800,
-                      color: color,
-                      minWidth: 60,
-                      flexShrink: 0,
-                    }}>{v.sym}</span>
-                    <span style={{ fontSize: 11, color: "#374151" }}>{v.desc}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Worked example */}
-          {formula.example && (
-            <div style={{
-              background: "#F8FAFC",
-              borderRadius: 10,
-              padding: "14px 16px",
-              marginBottom: 12,
-              border: "1px solid #E5E7EB",
-            }}>
-              <div style={{ fontSize: 9, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 8 }}>
-                WORKED EXAMPLE
-              </div>
-              <div style={{ fontSize: 11, fontWeight: 600, color: "#0F172A", marginBottom: 10, lineHeight: 1.5 }}>
-                {formula.example.problem}
-              </div>
-              <div style={{
-                fontFamily: "'JetBrains Mono', monospace",
-                fontSize: 11,
-                color: "#374151",
-                background: "#fff",
-                borderRadius: 8,
-                padding: "10px 12px",
-                marginBottom: 10,
-                border: "1px solid #E5E7EB",
-                whiteSpace: "pre-line",
-                lineHeight: 1.7,
-              }}>
-                {formula.example.solution}
-              </div>
-              <div style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                background: `${color}15`,
-                color: color,
-                padding: "5px 12px",
-                borderRadius: 20,
-                fontSize: 11,
-                fontWeight: 800,
-              }}>
-                ✓ Answer: {formula.example.answer}
-              </div>
-            </div>
-          )}
-
-          {/* Tip */}
-          {formula.tip && (
-            <div style={{
-              background: "#EFF6FF",
-              borderRadius: 8,
-              padding: "10px 14px",
-              borderLeft: "3px solid #3B82F6",
-              fontSize: 11,
-              color: "#1E3A5F",
-              lineHeight: 1.6,
-            }}>
-              <span style={{ fontWeight: 700, color: "#1D4ED8" }}>💡 Exam Tip: </span>
-              {formula.tip}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
 // ── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function Formulas() {
   const t = useT();
@@ -908,7 +750,7 @@ export default function Formulas() {
             <div style={{ fontSize: 16, fontWeight: 700, color: "#0F172A", marginBottom: 8 }}>
               No formulas found
             </div>
-            <div style={{ fontSize: 12, color: "#94A3B8" }}>
+            <div style={{ fontSize: 12, color: "#5B6B82" }}>
               {onlyStarred && starred.length === 0 ? "Tap the star on a formula to keep it here." : "Try a different search term or clear the filter"}
             </div>
             <button
@@ -940,7 +782,7 @@ export default function Formulas() {
                 }}>{cat.icon}</div>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{cat.label}</div>
-                  <div style={{ fontSize: 10, color: "#94A3B8", fontWeight: 600 }}>
+                  <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600 }}>
                     {cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}
                   </div>
                 </div>
@@ -1025,6 +867,9 @@ function FormulaCardWrapper({
   const [localExpand, setLocalExpand] = useState(false);
   const isExpanded = forceExpand || localExpand;
   const toggleExpanded = () => setLocalExpand(value => !value);
+  const detailsId = `formula-details-${formula.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+  // Section colours are tuned for borders and icons; darken them for text on their own tint.
+  const readable = `color-mix(in srgb, ${color} 72%, #0F172A)`;
 
   return (
     <div className="learning-redesign-formula-card" style={{
@@ -1038,16 +883,6 @@ function FormulaCardWrapper({
       {/* Header */}
       <div
         className="learning-redesign-formula-card__header"
-        role="button"
-        tabIndex={0}
-        aria-expanded={isExpanded}
-        aria-controls={`formula-details-${formula.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
-        onKeyDown={event => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            toggleExpanded();
-          }
-        }}
         onClick={toggleExpanded}
         style={{
           padding: "16px 20px",
@@ -1075,7 +910,7 @@ function FormulaCardWrapper({
             fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
             fontSize: 13,
             fontWeight: 700,
-            color: color,
+            color: readable,
             background: `${color}12`,
             padding: "6px 12px",
             borderRadius: 8,
@@ -1090,26 +925,39 @@ function FormulaCardWrapper({
             </div>
           )}
           {formula.useWhen && (
-            <div style={{ fontSize: 12, color: "#64748B", marginTop: 8, lineHeight: 1.45 }}>
+            <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 8, lineHeight: 1.45 }}>
               <strong style={{ color: "#334155" }}>Use when:</strong> {formula.useWhen}
             </div>
           )}
         </div>
-        <div style={{
-          fontSize: 13,
-          color: isExpanded ? color : "#475569",
-          fontWeight: 700,
-          flexShrink: 0,
-          marginTop: 2,
-          transition: "color 0.15s",
-        }}>
+        {/* The whole header opens on click; this button is the keyboard and screen-reader control. */}
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={isExpanded ? detailsId : undefined}
+          aria-label={`${isExpanded ? "Less" : "More"} about ${formula.name}`}
+          onClick={event => { event.stopPropagation(); toggleExpanded(); }}
+          style={{
+            fontSize: 13,
+            fontFamily: "inherit",
+            color: isExpanded ? readable : "#475569",
+            fontWeight: 700,
+            flexShrink: 0,
+            minHeight: 36,
+            padding: "0 4px",
+            border: "none",
+            background: "transparent",
+            cursor: "pointer",
+            transition: "color 0.15s",
+          }}
+        >
           {isExpanded ? "▲ Less" : "▼ More"}
-        </div>
+        </button>
       </div>
 
       {/* Expanded content */}
       {isExpanded && (
-        <div id={`formula-details-${formula.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`} style={{ padding: "0 20px 20px", animation: "fadeDown 0.2s ease both" }}>
+        <div id={detailsId} style={{ padding: "0 20px 20px", animation: "fadeDown 0.2s ease both" }}>
           {/* Variables */}
           {formula.variables && formula.variables.length > 0 && (
             <div style={{ marginBottom: 14 }}>

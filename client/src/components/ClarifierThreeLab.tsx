@@ -518,13 +518,13 @@ export default function ClarifierThreeLab({ onStudyLink, onUnavailable }: ThreeC
         <aside className="border-t border-slate-300 bg-white p-5 lg:border-l lg:border-t-0">
           <div className="flex items-baseline justify-between gap-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Explore the assembly</p>
-            <span className="text-xs font-semibold tabular-nums text-slate-400">{PART_ORDER[activePart]} / 07</span>
+            <span className="text-xs font-semibold tabular-nums text-slate-500">{PART_ORDER[activePart]} / 07</span>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2">
             {CLARIFIER_PARTS.map((part) => (
               <button key={part.id} onClick={() => selectPart(part.id)} aria-pressed={activePart === part.id}
                 className={`min-h-11 rounded-md border px-2.5 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${activePart === part.id ? "border-teal-700 bg-teal-50 text-slate-900" : "border-slate-200 text-slate-600 hover:border-slate-400 hover:bg-slate-50"}`}>
-                <span className="mr-1.5 text-[10px] tabular-nums text-slate-400">{PART_ORDER[part.id]}</span>{part.label}
+                <span className="mr-1.5 text-[10px] tabular-nums text-slate-500">{PART_ORDER[part.id]}</span>{part.label}
               </button>
             ))}
           </div>
@@ -562,7 +562,7 @@ export default function ClarifierThreeLab({ onStudyLink, onUnavailable }: ThreeC
           {CLARIFIER_STAGES.map((stage) => (
             <li key={stage.id}>
               <button onClick={() => selectStage(stage.id)} aria-pressed={activeStage === stage.id} className={`min-h-32 w-full px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal-700 ${activeStage === stage.id ? "bg-teal-50" : "hover:bg-slate-50"}`}>
-                <span className="text-xs font-semibold tabular-nums text-slate-400">{stage.step}</span>
+                <span className="text-xs font-semibold tabular-nums text-slate-500">{stage.step}</span>
                 <h4 className="mt-2 text-sm font-semibold text-slate-900">{stage.title}</h4>
                 <p className="mt-1 text-xs leading-5 text-slate-600">{stage.description}</p>
               </button>

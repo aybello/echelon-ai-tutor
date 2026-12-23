@@ -50,6 +50,10 @@ describe("separate US layout presentation", () => {
   it("loads additions after the historical layout and before catalogue overrides", () => {
     const imports = [...layout.matchAll(/import "(\.\/[^"\n]+\.css)";/g)].map(match => match[1]);
     expect(imports).toEqual(["./USPageLayout.css", "./USPageLayoutPresentation.css", "./USCourseCatalogue.css"]);
+    // Any other importer must take the whole set, or the build splits it and the
+    // historical file is applied after its own additions.
+    const guide = [...read("components/GuideNav.tsx").matchAll(/import "(\.\/US[^"\n]+\.css)";/g)].map(match => match[1]);
+    expect(guide).toEqual(imports);
     expect(historical).not.toContain("#free-study");
     expect(historical).not.toContain("max-width: 354px");
     expect(presentation).toContain(".us-page #free-study { scroll-margin-top: calc(var(--us-header-height) + 16px); margin-bottom: 32px; }");
@@ -91,15 +95,22 @@ describe("separate US layout presentation", () => {
         expect(nav.display).toBe(width <= 354 ? "grid" : "flex");
         if (width <= 354) expect(nav.columns).toBe(2);
         if (width <= 510) expect(nav).toMatchObject({ padding: "8px", gap: "0px" });
-        const links = await page.locator(".us-subnav a").evaluateAll(nodes => nodes.map(node => {
-          const box = node.getBoundingClientRect();
-          return { height: box.height, left: box.left, right: box.right };
-        }));
-        expect(links).toHaveLength(4);
-        for (const link of links) {
-          expect(link.height).toBeGreaterThanOrEqual(44);
-          expect(link.left).toBeGreaterThanOrEqual(0);
-          expect(link.right).toBeLessThanOrEqual(width);
+        // Font widths differ between machines and phones. Check the row with the
+        // default font and again with letters set much wider.
+        for (const spacing of ["0", ".12em"]) {
+          await page.addStyleTag({ content: `.us-subnav a { letter-spacing: ${spacing}; }` });
+          const links = await page.locator(".us-subnav a").evaluateAll(nodes => nodes.map(node => {
+            const box = node.getBoundingClientRect();
+            return { height: box.height, left: box.left, right: box.right, top: box.top, clipped: node.scrollWidth > node.clientWidth + 1 };
+          }));
+          expect(links).toHaveLength(4);
+          if (width > 354 && width <= 510) expect(new Set(links.map(link => link.top)).size).toBe(1);
+          for (const link of links) {
+            expect(link.height).toBeGreaterThanOrEqual(44);
+            expect(link.left).toBeGreaterThanOrEqual(0);
+            expect(link.right).toBeLessThanOrEqual(width);
+            expect(link.clipped).toBe(false);
+          }
         }
       }
     } finally { await context.close(); }

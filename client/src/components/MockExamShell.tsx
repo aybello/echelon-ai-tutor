@@ -182,7 +182,7 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
               </div>
             ))}
             {loading && (
-              <div style={{ padding: "8px 10px", borderRadius: 8, background: "#fff", border: "1px solid #E0E7FF", fontSize: 12, color: "#94A3B8" }}>
+              <div style={{ padding: "8px 10px", borderRadius: 8, background: "#fff", border: "1px solid #E0E7FF", fontSize: 12, color: "#5B6B82" }}>
                 {t("mock.tutor.thinking")}
               </div>
             )}
@@ -671,6 +671,13 @@ function MockExamWorkspace({
     }
   });
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const questionCardRef = useRef<HTMLDivElement>(null);
+  // Start every question at its first line, without moving a card already in view.
+  useEffect(() => {
+    if (examState !== "active") return;
+    const top = questionCardRef.current?.getBoundingClientRect().top;
+    if (top !== undefined && (top < 90 || top > window.innerHeight / 2)) questionCardRef.current?.scrollIntoView({ block: "start" });
+  }, [examState, currentIdx]);
   const resultSavedRef = useRef(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "guest" | "error">("idle");
   const [scoredResult, setScoredResult] = useState<{
@@ -1171,16 +1178,16 @@ function MockExamWorkspace({
     if (examState === "results" && !legacyDraft && saveStatus === "idle" && !resultSavedRef.current) saveResult();
   }, [examState, legacyDraft, saveStatus]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Show feedback modal after mock exam results (with delay for user to see score)
+  // Ask for feedback once the learner has had time to read their score and weak topics.
   useEffect(() => {
     if (examState !== "results" || !results) return;
     if (!shouldShowReviewPrompt()) return;
-    const timer = setTimeout(() => setShowFeedbackModal(true), 3000);
+    const timer = setTimeout(() => setShowFeedbackModal(true), 25_000);
     return () => clearTimeout(timer);
   }, [examState, results]);
 
   const currentQ = questions[currentIdx];
-  const timerColor = timeLeft < 600 ? "#DC2626" : timeLeft < 1800 ? "#D97706" : resolvedAccent;
+  const timerColor = timeLeft < 600 ? "#DC2626" : timeLeft < 1800 ? "#B45309" : resolvedAccent;
 
   const toggleFlag = () => {
     setFlagged(f =>
@@ -1213,14 +1220,14 @@ function MockExamWorkspace({
             <div style={{ textAlign: "center", marginBottom: 40 }}>
               <div style={{ width: 72, height: 72, borderRadius: 20, background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, margin: "0 auto 16px" }}>📋</div>
               <h1 style={{ fontSize: 26, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
-              <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+              <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
                 {t("mock.intro.summary", {
                   questions: EXAM_QUESTIONS,
                   hours: Math.round(EXAM_DURATION / 3600),
                   percent: Math.round(passThreshold * 100),
                 })}
               </p>
-              <p style={{ color: "#94A3B8", fontSize: 13, marginTop: 6 }}>{t("mock.intro.chooseStream")}</p>
+              <p style={{ color: "#5B6B82", fontSize: 13, marginTop: 6 }}>{t("mock.intro.chooseStream")}</p>
             </div>
 
             {/* Stream cards */}
@@ -1265,7 +1272,7 @@ function MockExamWorkspace({
 
             {/* Back link */}
             <div style={{ textAlign: "center" }}>
-              <Link href={practicePath} style={{ fontSize: 12, color: "#94A3B8", textDecoration: "none" }}>
+              <Link href={practicePath} style={{ fontSize: 12, color: "#5B6B82", textDecoration: "none" }}>
                 {t("mock.intro.backTo", { label: practiceLabel })}
               </Link>
             </div>
@@ -1317,7 +1324,7 @@ function MockExamWorkspace({
                   ? " Mississippi allows four hours for this treatment exam. This practice timer follows that limit."
                   : " South Carolina allows four hours for the Class A exam. This practice timer follows that limit.")}
                 {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
-              </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
+              </p> : infoLine && <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
               {extendedChoice && <div className="mes-grade-choice">
                 <label htmlFor="mes-length">Practice length</label>
                 <select id="mes-length" disabled={startMock.isPending} value={extended ? "110" : "100"}
@@ -1337,7 +1344,7 @@ function MockExamWorkspace({
               {/* Province selector */}
               {showProvinceSelector && (
                 <div style={{ marginBottom: 24, textAlign: "left" }}>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>{t("mock.intro.yourProvince")}</label>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>{t("mock.intro.yourProvince")}</label>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {provinceOptions.map(p => (
                       <button
@@ -1380,7 +1387,7 @@ function MockExamWorkspace({
                 ].map(({ icon, label, value }) => (
                   <div key={label} style={{ padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
                     <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>
-                    <div style={{ fontSize: 10, color: "#94A3B8", fontWeight: 600, marginBottom: 2 }}>{label}</div>
+                    <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600, marginBottom: 2 }}>{label}</div>
                     <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{value}</div>
                   </div>
                 ))}
@@ -1388,7 +1395,7 @@ function MockExamWorkspace({
 
               {/* Module distribution */}
               {Object.keys(moduleTargets).length > 0 && <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", marginBottom: 28, textAlign: "left" }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {Object.entries(moduleTargets).map(([mod, n]) => (
                     <span key={mod} style={{ padding: "3px 8px", borderRadius: 20, background: moduleColors[mod]?.bg ?? "#E0F2FE", color: moduleColors[mod]?.color ?? accentColor, fontSize: 10, fontWeight: 600 }}>
@@ -1428,7 +1435,7 @@ function MockExamWorkspace({
                 {startMock.isPending ? t("mock.intro.preparing") : t("mock.intro.start")}
               </button>
               <div style={{ marginTop: 16 }}>
-                <Link href={practicePath} style={{ fontSize: 12, color: "#94A3B8", textDecoration: "none" }}>
+                <Link href={practicePath} style={{ fontSize: 12, color: "#5B6B82", textDecoration: "none" }}>
                   {t("mock.intro.backTo", { label: practiceLabel })}
                 </Link>
               </div>
@@ -1528,9 +1535,9 @@ function MockExamWorkspace({
           {/* Stats grid */}
           <div className="mes-stats-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 24 }}>
             {[
-              { label: t("mock.results.statCorrect"),   value: correctItems, color: "#059669", bg: "#DCFCE7" },
-              { label: t("mock.results.statIncorrect"), value: weighted ? questions.length - correctItems - skipped : incorrect, color: "#DC2626", bg: "#FEE2E2" },
-              { label: t("mock.results.statSkipped"),   value: skipped,   color: "#D97706", bg: "#FEF9C3" },
+              { label: t("mock.results.statCorrect"),   value: correctItems, color: "#166534", bg: "#DCFCE7" },
+              { label: t("mock.results.statIncorrect"), value: weighted ? questions.length - correctItems - skipped : incorrect, color: "#991B1B", bg: "#FEE2E2" },
+              { label: t("mock.results.statSkipped"),   value: skipped,   color: "#854D0E", bg: "#FEF9C3" },
               { label: t("mock.results.statFlagged"),   value: flagged.length, color: "#7C3AED", bg: "#EDE9FE" },
             ].map(({ label, value, color, bg }) => (
               <div key={label} style={{ background: bg, borderRadius: 14, padding: "16px 12px", textAlign: "center" }}>
@@ -1553,8 +1560,8 @@ function MockExamWorkspace({
               return (
                 <div key={module} style={{ marginBottom: 14 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: ms.color }}>{module}</span>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: barColor }}>{bd.correct}/{bd.total} ({Math.round(modPct * 100)}%)</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: `color-mix(in srgb, ${ms.color} 80%, #0F172A)` }}>{module}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: `color-mix(in srgb, ${barColor} 45%, #0F172A)` }}>{bd.correct}/{bd.total} ({Math.round(modPct * 100)}%)</span>
                   </div>
                   <div style={{ height: 8, background: "#F1F5F9", borderRadius: 4, overflow: "hidden" }}>
                     <div style={{ height: "100%", width: `${modPct * 100}%`, background: barColor, borderRadius: 4, transition: "width 0.6s ease" }} />
@@ -1586,15 +1593,15 @@ function MockExamWorkspace({
                     </div>
                     {weighted && <p className="mb-2 text-xs text-slate-600">{pointsLabel(i)}</p>}
                     {q.scored === false && <p className="mb-2 text-xs text-slate-600">{t("mock.review.unscoredItem")}</p>}
-                    {!reviewAvailable ? <div style={{ fontSize: 12, color: "#64748B" }}>{t("mock.review.unavailable")}</div> : <>
+                    {!reviewAvailable ? <div style={{ fontSize: 12, color: "#5B6B82" }}>{t("mock.review.unavailable")}</div> : <>
                     {!wasSkipped && !isCorrect && (
-                      <div style={{ fontSize: 12, color: "#DC2626", marginBottom: 4 }}>{t("mock.review.yourAnswer")} {q.options[a.selected!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
+                      <div style={{ fontSize: 13, color: "#B91C1C", marginBottom: 4 }}>{t("mock.review.yourAnswer")} {q.options[a.selected!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
                     )}
-                    <div style={{ fontSize: 12, color: "#059669", fontWeight: 600, marginBottom: q.explanation ? 4 : 0 }}>✓ {q.options[q.correct!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
+                    <div style={{ fontSize: 13, color: "#15803D", fontWeight: 600, marginBottom: q.explanation ? 4 : 0 }}>✓ {q.options[q.correct!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
                     {q.explanation && (
                       <details onToggle={event => {
                         if (event.currentTarget.open) observeActivity({ action: "explanation_opened", itemId: activityItemId(q) });
-                      }} style={{ fontSize: 12, color: "#64748B", lineHeight: 1.5, marginBottom: 4 }}>
+                      }} style={{ fontSize: 12, color: "#5B6B82", lineHeight: 1.5, marginBottom: 4 }}>
                         <summary style={{ cursor: "pointer", fontWeight: 600 }}>{t("mock.review.showExplanation")}</summary>
                         <div style={{ whiteSpace: "pre-line" }}>{q.explanation}</div>
                       </details>
@@ -1671,7 +1678,7 @@ function MockExamWorkspace({
     <div className="study-mock-workspace learning-redesign" style={{ minHeight: "100vh" }}>
       <SiteNav currentPath={currentPath} />
       {/* Sticky header */}
-      <div style={{ position: "sticky", top: 0, zIndex: 100, background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "10px 20px" }}>
+      <div className="mes-active-bar" style={{ position: "sticky", top: 0, zIndex: 100, background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "10px 20px" }}>
         <div className="mes-active-header" style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {/* Exit button — lets user abandon the exam and return to the practice page */}
@@ -1686,7 +1693,7 @@ function MockExamWorkspace({
                 borderRadius: 8,
                 border: "1.5px solid #E2E8F0",
                 background: "#F8FAFC",
-                color: "#64748B",
+                color: "#5B6B82",
                 fontWeight: 600,
                 fontSize: 12,
                 cursor: "pointer",
@@ -1700,7 +1707,7 @@ function MockExamWorkspace({
             </button>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A" }}>
               Q{currentIdx + 1} / {questions.length}
-              <span style={{ marginLeft: 12, fontSize: 12, color: "#64748B", fontWeight: 500 }}>
+              <span className="mes-answered-count" style={{ marginLeft: 12, fontSize: 12, color: "#5B6B82", fontWeight: 500 }}>
                 {t("mock.active.answeredFlagged", { answered, flagged: flagged.length })}
               </span>
             </div>
@@ -1721,10 +1728,10 @@ function MockExamWorkspace({
         {/* Mobile-only progress bar — hidden on desktop where the navigator sidebar is visible */}
         <div className="mes-mobile-progress" style={{ maxWidth: 1100, margin: "6px auto 0", display: "none" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "#64748B" }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: "#5B6B82" }}>
               {t("mock.active.answeredOfTotal", { answered, total: questions.length })}
             </span>
-            <span style={{ fontSize: 11, fontWeight: 600, color: flagged.length > 0 ? "#D97706" : "#94A3B8" }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: flagged.length > 0 ? "#92400E" : "#5B6B82" }}>
               {flagged.length > 0 ? t("mock.active.flaggedCount", { count: flagged.length }) : t("mock.active.questionOfTotal", { current: currentIdx + 1, total: questions.length })}
             </span>
           </div>
@@ -1756,7 +1763,7 @@ function MockExamWorkspace({
       </p>}
       <div className="mes-active-grid" style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px 80px", display: "grid", gridTemplateColumns: "1fr 220px", gap: 20, alignItems: "start" }}>
         {/* Question card */}
-        <div className="mes-question-card" style={{ background: "#fff", borderRadius: 16, padding: "28px 28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+        <div ref={questionCardRef} className="mes-question-card" style={{ background: "#fff", borderRadius: 16, padding: "28px 28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
           {/* Module badge */}
           <div style={{ display: "inline-block", padding: "3px 10px", borderRadius: 20, background: moduleColors[currentQ.module]?.bg ?? "#E0F2FE", color: moduleColors[currentQ.module]?.color ?? accentColor, fontSize: 11, fontWeight: 700, marginBottom: 16 }}>
             {currentQ.module}{weighted && " · " + pointsLabel(currentIdx)}
@@ -1793,7 +1800,7 @@ function MockExamWorkspace({
                     cursor: "pointer", fontFamily: "inherit",
                   }}
                 >
-                  <span style={{ marginRight: 10, fontWeight: 800, color: isSelected ? accentColor : "#94A3B8" }}>
+                  <span style={{ marginRight: 10, fontWeight: 800, color: isSelected ? accentColor : "#5B6B82" }}>
                     {String.fromCharCode(65 + displayIndex)}.
                   </span>
                   {opt}
@@ -1819,7 +1826,7 @@ function MockExamWorkspace({
             </button>
             <button
               onClick={() => setReportModal({ id: currentQ.id, text: currentQ.question, module: currentQ.module })}
-              style={{ padding: "12px 14px", borderRadius: 12, border: "1.5px solid #E2E8F0", background: "#fff", color: "#94A3B8", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
+              style={{ padding: "12px 14px", borderRadius: 12, border: "1.5px solid #E2E8F0", background: "#fff", color: "#5B6B82", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
               title={t("mock.active.reportTitle")}
             >
               {t("mock.active.report")}
@@ -1862,7 +1869,7 @@ function MockExamWorkspace({
                     padding: "6px 0", borderRadius: 6,
                     border: isCurrent ? `2px solid ${accentColor}` : "1px solid #E2E8F0",
                     background: isCurrent ? `${accentColor}18` : isFlaggedQ ? "#FEF9C3" : isAnswered ? "#DCFCE7" : "#F8FAFC",
-                    color: isCurrent ? accentColor : isFlaggedQ ? "#A16207" : isAnswered ? "#15803D" : "#94A3B8",
+                    color: isCurrent ? accentColor : isFlaggedQ ? "#A16207" : isAnswered ? "#15803D" : "#5B6B82",
                     fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
                   }}
                 >
@@ -1875,7 +1882,7 @@ function MockExamWorkspace({
             {[
               { color: "#DCFCE7", textColor: "#15803D", label: t("mock.nav.legendAnswered") },
               { color: "#FEF9C3", textColor: "#A16207", label: t("mock.nav.legendFlagged") },
-              { color: "#F8FAFC", textColor: "#94A3B8", label: t("mock.nav.legendUnanswered") },
+              { color: "#F8FAFC", textColor: "#5B6B82", label: t("mock.nav.legendUnanswered") },
             ].map(({ color, textColor, label }) => (
               <div key={label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 12, height: 12, borderRadius: 3, background: color, border: "1px solid #E2E8F0" }} />

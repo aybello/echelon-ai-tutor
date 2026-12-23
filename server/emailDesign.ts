@@ -1,3 +1,6 @@
+/** Sender details every reminder and follow-up must carry (CASL, CAN-SPAM). */
+export const MAILING_ADDRESS = "Echelon Institute Inc., Suite 218, 1291 Gordon Street, Guelph, ON N1L 0M5";
+
 const face = 'font-family:Arial,Helvetica,sans-serif;';
 const wrap = 'word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;';
 const body = `background-color:#FFFFFF;color:#1E293B;${face}font-size:17px;line-height:1.65;${wrap}`;
@@ -63,6 +66,7 @@ export function renderEchelonEmail({ headingHtml, bodyHtml, footerHtml, beforeHe
           <tr>
             <td class="inset" align="left" bgcolor="#F8FAFC" style="padding:20px 6.25% 22px;border-top:1px solid #E2E8F0;${footer}">
               ${footerHtml}
+              <div style="margin:10px 0 0;${footer}">${MAILING_ADDRESS}</div>
             </td>
           </tr>` : ''}
         </table>

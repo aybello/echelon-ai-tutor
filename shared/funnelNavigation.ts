@@ -74,10 +74,19 @@ export function usCoursePassHref(productKey: string, search = ""): string | null
   return `/us/courses?${query}#course-prices`;
 }
 
+/**
+ * The course a pricing link asks for. Reminder, follow-up and study-plan emails
+ * link with `course`, and some of those are already in inboxes.
+ */
+export function requestedPricingKey(params: URLSearchParams): string {
+  const course = params.get("course");
+  return params.get("product") ?? (course ? resolveCourseKey(course)?.productKey ?? course : "");
+}
+
 /** Only canonical individual products are accepted. Conflicting explicit jurisdictions do not select another product. */
 export function readPricingSelection(search: string) {
   const params = new URLSearchParams(search);
-  const key = params.get("product") ?? "";
+  const key = requestedPricingKey(params);
   // /pricing has no Quebec tab. Do not select a Quebec product in another province.
   const product = quebecBank(key) ? undefined : getActiveIndividualProductByKey(key);
   const explicitProvince = hasNovaScotiaProvince(params) ? "NS" : funnelProvince(params.get("province"));

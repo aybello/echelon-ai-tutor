@@ -32,7 +32,7 @@ import { ENV } from "../_core/env";
 import { issueSubscriptionToken } from "../_core/subscriptionToken";
 import { hasTrainingRecord } from "./trainingRouter";
 import {
-  issueVerifiedEmailSessionCookie,
+  issueVerifiedEmailSessionCookie, verifiedSessionMaxAge,
   readVerifiedEmailFromRequest,
   ECHELON_SESSION_COOKIE,
 } from "../_core/emailSession";
@@ -248,7 +248,7 @@ export const dashboardAuthRouter = router({
           }
         } else {
           clearAssessmentOnlySessionCookie(ctx.res);
-          await issueVerifiedEmailSessionCookie(ctx.res, email);
+          await issueVerifiedEmailSessionCookie(ctx.res, email, verifiedSessionMaxAge({ isManager }));
         }
 
         // Only issue an access token if there are actual course entitlements

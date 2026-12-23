@@ -149,7 +149,7 @@ export default function CheckoutContactModal({
             justifyContent: "center",
             cursor: "pointer",
             fontSize: 15,
-            color: "#64748B",
+            color: "#5B6B82",
             lineHeight: 1,
             padding: 0,
           }}
@@ -185,7 +185,7 @@ export default function CheckoutContactModal({
           >
             Almost there!
           </h2>
-          <p style={{ color: "#64748B", fontSize: 13, lineHeight: 1.6, margin: 0 }}>
+          <p style={{ color: "#5B6B82", fontSize: 13, lineHeight: 1.6, margin: 0 }}>
             Enter your contact info to proceed to secure checkout for{" "}
             <strong style={{ color: "#1D4ED8" }}>{productName}</strong>
             {priceLabel ? ` (${priceLabel})` : ""}.
@@ -246,7 +246,7 @@ export default function CheckoutContactModal({
               disabled={isLoading}
             />
             {errors.phone && <p style={errorStyle}>{errors.phone}</p>}
-            <p style={{ fontSize: 11, color: "#94A3B8", marginTop: 4, textAlign: "left" }}>
+            <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 4, textAlign: "left" }}>
               Used to send your access confirmation — no spam, ever.
             </p>
           </div>
@@ -274,7 +274,7 @@ export default function CheckoutContactModal({
             {isLoading ? "Redirecting to checkout…" : "Continue to Secure Checkout →"}
           </button>
 
-          <p style={{ fontSize: 11, color: "#94A3B8", marginTop: 8, textAlign: "center" }}>
+          <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 8, textAlign: "center" }}>
             🔒 Secure checkout via Stripe · One-time payment · No subscription
           </p>
         </form>

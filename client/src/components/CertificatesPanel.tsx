@@ -525,7 +525,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
               before expiry, and on the expiry date.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button type="button" variant="ghost" onClick={downloadTemplate}>
               <Download className="mr-2 h-4 w-4" /> CSV template
             </Button>
@@ -664,7 +664,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
 
         <div className="mb-4 flex flex-wrap items-center gap-2 border-b pb-4">
           <div className="relative min-w-[220px] flex-1">
-            <Search className="absolute left-2 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-2 top-2.5 h-4 w-4 text-slate-500" />
             <Input aria-label="Search certificate register" className="pl-8" placeholder="Search operator, certificate, or number" value={search} onChange={e => setSearch(e.target.value)} />
           </div>
           <select aria-label="Filter certificate register" className="rounded-md border px-3 py-2 text-sm" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>

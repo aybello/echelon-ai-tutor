@@ -40,6 +40,8 @@ import { WPI_PAGE_COPY, WPI_OFFICIAL_SOURCES } from "../shared/wpiContent";
 import { US_STATE_NAMES } from "../shared/usStateNames";
 import { US_COURSES_META, US_STATE_DIRECTORY_META, usCourseDetailHref, usStateSeo } from "../shared/usStateSeo";
 import { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usLocalExamLabel, independentUSPracticeCourses, resolveUSProgram, usCourseHref, usProgramLabel, type USStateConfig } from "../shared/usExamRouting";
+import { withRoutePreloads } from "./routePreloads";
+import { usLocalLevels, usProgramSummary, usRegistrationCheck } from "../shared/usProgramSummary";
 import { brandedShell } from "./staticHead";
 import { boundedPublicBlogLinks, renderPublicBlogLinks, type PublicBlogLink } from "./publicBlogIndex";
 import fs from "fs";
@@ -879,7 +881,7 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
     const texasWater = state.code === "TX" && (stream.key === "water-treatment" || stream.key === "water-distribution");
     return `<section><h2>${escapeHtml(stream.label)}</h2><p>${escapeHtml(usProgramLabel(program))}</p>
       <p><strong>Program authority:</strong> ${escapeHtml(program.authorityName || "Not confirmed")}</p>
-      <p><strong>Local levels:</strong> ${escapeHtml(program.localLevels)}</p><p>${escapeHtml(program.note)}</p>
+      <p><strong>Local levels:</strong> ${escapeHtml(usLocalLevels(program))}</p><p>${escapeHtml(usProgramSummary(state, state.programs.find(item => item.stream === stream.key)!))}</p>
       <p><strong>${escapeHtml(coverage.label)}.</strong> ${escapeHtml(coverage.note)}</p>
       ${program.authorityUrl ? `<p><a href="${escapeHtml(program.authorityUrl)}">Official program information</a></p>` : ""}
       ${choices.length ? `<ul>${choices.join("")}</ul>` : ""}
@@ -890,14 +892,10 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
   const texasClassD = state.code === "TX"
     ? `<section><h2>Texas Class D Water</h2><p>Covers Texas water treatment and water distribution in one combined state-specific course.</p><p>${detailsLink("us-texas-class-d-water", "Texas Class D Water")}<a href="${SITE_URL}/us-texas-class-d-water?country=US&amp;state=TX">Practice</a> | <a href="${SITE_URL}/us-texas-class-d-water-mock?country=US&amp;state=TX">Mock exam</a> | <a href="${SITE_URL}/us-texas-class-d-water-flashcards?country=US&amp;state=TX">Flashcards</a></p></section>`
     : "";
-  const dedicatedCourseNeeds = state.code === "TX"
-    ? state.dedicatedCourseNeeds.filter(note => !note.includes("Texas Class D Water"))
-    : state.dedicatedCourseNeeds;
   return {
     path: `/us/states/${state.slug}`, ...meta, changefreq: "monthly", priority: "0.6",
     bodyHtml: `<p>${escapeHtml(focus)}</p><p>Source check: ${US_RESEARCH_CHECKED_DATE}. Independent practice is listed separately from confirmed exam matches. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
-      ${dedicatedCourseNeeds.length ? `<h2>State-specific exam research</h2><p>Check which local requirements still need separate preparation.</p><ul>${dedicatedCourseNeeds.map(note => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
-      ${state.limits.length ? `<h2>What still needs confirmation</h2><ul>${state.limits.map(note => `<li>${escapeHtml(note)}</li>`).join("")}</ul>` : ""}
+      <h2>Before you register</h2><p>${escapeHtml(usRegistrationCheck(state))}</p>
       <p><a href="/us/courses?state=${state.code}">View courses and practice</a> or <a href="/us/states">view all states</a>.</p>`,
   };
 }
@@ -1393,7 +1391,7 @@ export function registerPageSsrRoutes(
           const html =
             isDev && vite
               ? await vite.transformIndexHtml(req.originalUrl, seoHtml)
-              : seoHtml;
+              : withRoutePreloads(seoHtml, req.originalUrl, siteForHostname(publicDocumentHost(req))?.region === "US");
           res
             .status(200)
             .set({

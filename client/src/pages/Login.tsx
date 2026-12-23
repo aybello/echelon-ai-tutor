@@ -1,3 +1,4 @@
+import { rememberLearnerSignIn } from "@/lib/learnerSession";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
 // Echelon Institute — Login Page
 // Email OTP flow: enter email → receive 6-digit code → verify → redirect to dashboard
@@ -37,23 +38,7 @@ export default function Login() {
 
   const verifyOtp = trpc.dashboardAuth.verifyOtp.useMutation({
     onSuccess: (data) => {
-      // Store course access in localStorage so quizzes and exams unlock immediately
-      try {
-        const signedInEmail = data.email.trim().toLowerCase();
-        localStorage.setItem("echelon_trial_email", signedInEmail);
-        localStorage.setItem("echelon_subscription_email", signedInEmail);
-        localStorage.setItem("echelon_trial_unlocked", "true");
-
-        if (data.accessToken) {
-          localStorage.setItem("echelon_access_token", data.accessToken);
-        }
-        if (data.unlockedExamTypes && data.unlockedExamTypes.length > 0) {
-          localStorage.setItem("echelon_subscription_exam_types", JSON.stringify(data.unlockedExamTypes));
-        }
-        if (data.purchasedProductKeys && data.purchasedProductKeys.length > 0) {
-          localStorage.setItem("echelon_purchased_products", JSON.stringify(data.purchasedProductKeys));
-        }
-      } catch { /* ignore storage errors */ }
+      rememberLearnerSignIn(data);
       notifyIdentityChange();
       // Use hard navigation so the browser commits the session cookie
       // before Account mounts and fires dashboardAuth.me
@@ -164,7 +149,7 @@ export default function Login() {
               <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: 0, letterSpacing: "-0.03em" }}>
                 Welcome back
               </h1>
-              <p style={{ fontSize: 14, color: "#64748B", marginTop: 8, marginBottom: 0 }}>
+              <p style={{ fontSize: 14, color: "#5B6B82", marginTop: 8, marginBottom: 0 }}>
                 Enter your email to receive a sign-in code
               </p>
             </div>
@@ -224,13 +209,13 @@ export default function Login() {
             </form>
 
             <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px solid #F1F5F9", textAlign: "center" }}>
-              <p style={{ fontSize: 13, color: "#94A3B8", margin: 0 }}>
+              <p style={{ fontSize: 13, color: "#5B6B82", margin: 0 }}>
                 Don't have an account?{" "}
                 <a href="/pricing" style={{ color: "#1D4ED8", fontWeight: 600, textDecoration: "none" }}>
                   View courses →
                 </a>
               </p>
-              <p style={{ fontSize: 13, color: "#94A3B8", marginTop: 8, marginBottom: 0 }}>
+              <p style={{ fontSize: 13, color: "#5B6B82", marginTop: 8, marginBottom: 0 }}>
                 Need to restore course access?{" "}
                 <a href="/account" style={{ color: "#1D4ED8", fontWeight: 600, textDecoration: "none" }}>
                   Enter pass code →
@@ -245,7 +230,7 @@ export default function Login() {
               <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: 0, letterSpacing: "-0.03em" }}>
                 Check your email
               </h1>
-              <p style={{ fontSize: 14, color: "#64748B", marginTop: 8, marginBottom: 0 }}>
+              <p style={{ fontSize: 14, color: "#5B6B82", marginTop: 8, marginBottom: 0 }}>
                 We sent a 6-digit code to<br />
                 <strong style={{ color: "#0F172A" }}>{email}</strong>
               </p>
@@ -310,10 +295,10 @@ export default function Login() {
             </form>
 
             <div style={{ marginTop: 20, textAlign: "center" }}>
-              <p style={{ fontSize: 13, color: "#94A3B8", marginBottom: 8 }}>
+              <p style={{ fontSize: 13, color: "#5B6B82", marginBottom: 8 }}>
                 Didn't receive the code?{" "}
                 {resendCooldown > 0 ? (
-                  <span style={{ color: "#94A3B8" }}>Resend in {resendCooldown}s</span>
+                  <span style={{ color: "#5B6B82" }}>Resend in {resendCooldown}s</span>
                 ) : (
                   <button
                     onClick={() => { setError(""); sendOtp.mutate({ email, locale: currentSiteLanguage() }); }}
@@ -326,7 +311,7 @@ export default function Login() {
               </p>
               <button
                 onClick={() => { setStep("email"); setCode(["", "", "", "", "", ""]); setError(""); }}
-                style={{ background: "none", border: "none", color: "#94A3B8", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}
+                style={{ background: "none", border: "none", color: "#5B6B82", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}
               >
                 ← Use a different email
               </button>

@@ -129,18 +129,18 @@ export default function PumpCurveChart({ mode, cavitationMode, systemStaticHead 
       <div className="flex items-center gap-3 flex-wrap">
         <span
           className="px-3 py-1 rounded-full text-xs font-bold border"
-          style={{ color: modeColor, borderColor: modeColor, backgroundColor: `${modeColor}15` }}
+          style={{ color: `color-mix(in srgb, ${modeColor} 50%, #0F172A)`, borderColor: modeColor, backgroundColor: `${modeColor}15` }}
         >
           {modeLabel}
         </span>
-        <span className="text-slate-400 text-xs">
-          Operating Point: <span className="text-white font-semibold">{op.q.toFixed(1)} L/s</span> @ <span className="text-white font-semibold">{op.h.toFixed(1)} m</span>
+        <span className="text-slate-600 text-xs">
+          Operating Point: <span className="text-slate-900 font-semibold">{op.q.toFixed(1)} L/s</span> @ <span className="text-slate-900 font-semibold">{op.h.toFixed(1)} m</span>
         </span>
-        <span className="text-slate-400 text-xs">
-          Efficiency: <span className={`font-semibold ${opEff > 75 ? "text-emerald-400" : opEff > 60 ? "text-yellow-400" : "text-red-400"}`}>{opEff.toFixed(1)}%</span>
+        <span className="text-slate-600 text-xs">
+          Efficiency: <span className={`font-semibold ${opEff > 75 ? "text-emerald-700" : opEff > 60 ? "text-amber-800" : "text-red-700"}`}>{opEff.toFixed(1)}%</span>
         </span>
         {cavitationMode && (
-          <span className={`text-xs font-semibold px-2 py-1 rounded-full ${cavitationRisk ? "bg-red-900/50 text-red-300 border border-red-700" : "bg-emerald-900/50 text-emerald-300 border border-emerald-700"}`}>
+          <span className={`text-xs font-semibold px-2 py-1 rounded-full ${cavitationRisk ? "bg-red-50 text-red-800 border border-red-300" : "bg-emerald-50 text-emerald-800 border border-emerald-300"}`}>
             {cavitationRisk ? `⚠ Cavitation Risk — NPSHr (${opNpshR.toFixed(1)}m) > NPSHa (${NPSH_AVAIL}m)` : `✓ No Cavitation — NPSHr (${opNpshR.toFixed(1)}m) < NPSHa (${NPSH_AVAIL}m)`}
           </span>
         )}
@@ -160,8 +160,8 @@ export default function PumpCurveChart({ mode, cavitationMode, systemStaticHead 
             </YAxis>
             <Tooltip content={<CustomTooltip />} />
             <Legend
-              wrapperStyle={{ fontSize: 11, color: "#94A3B8", paddingTop: 8 }}
-              formatter={(value) => <span style={{ color: "#94A3B8" }}>{value}</span>}
+              wrapperStyle={{ fontSize: 11, color: "#5B6B82", paddingTop: 8 }}
+              formatter={(value) => <span style={{ color: "#5B6B82" }}>{value}</span>}
             />
 
             {/* Pump H-Q curve */}
@@ -258,7 +258,7 @@ export default function PumpCurveChart({ mode, cavitationMode, systemStaticHead 
                 <Label value="NPSH (m)" angle={-90} position="insideLeft" fill="#64748B" fontSize={10} />
               </YAxis>
               <Tooltip content={<CustomTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 10, color: "#94A3B8", paddingTop: 4 }} />
+              <Legend wrapperStyle={{ fontSize: 10, color: "#5B6B82", paddingTop: 4 }} />
               <Line type="monotone" dataKey="npshRequired" name="NPSHr (Required)" stroke="#F87171" strokeWidth={2} dot={false} />
               <Line type="monotone" dataKey="npshAvailable" name="NPSHa (Available)" stroke="#34D399" strokeWidth={2} strokeDasharray="5 3" dot={false} />
               <ReferenceDot

@@ -103,11 +103,13 @@ async function cleanFixtures() {
   fixtureEmails.length = 0;
 }
 async function assertSession(ctx: TrpcContext, email: string) {
+  // Managers sign in again every day; learners stay signed in for 30 days.
+  const maxAge = state.isManager ? 86_400_000 : 2_592_000_000;
   const cookie = vi.mocked(ctx.res.cookie).mock.calls as unknown as [string, string, Record<string, unknown>][];
   expect(cookie).toHaveLength(1);
   expect(cookie[0][0]).toBe(ECHELON_SESSION_COOKIE);
   expect(cookie[0][2]).toMatchObject({
-    httpOnly: true, secure: false, sameSite: "lax", path: "/", maxAge: 86_400_000,
+    httpOnly: true, secure: false, sameSite: "lax", path: "/", maxAge,
   });
   const req = { cookies: { [ECHELON_SESSION_COOKIE]: cookie[0][1] } } as unknown as TrpcContext["req"];
   expect(await readVerifiedEmailFromRequest(req)).toBe(email);

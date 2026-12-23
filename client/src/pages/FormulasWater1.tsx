@@ -725,7 +725,7 @@ export default function FormulasWater1() {
                     wordBreak: "break-word",
                   }}>
                     {f.formula}
-                    {f.units && <span style={{ fontSize: 12, opacity: 0.7, marginLeft: 8 }}>({f.units})</span>}
+                    {f.units && <span style={{ fontSize: 12, fontWeight: 500, marginLeft: 8 }}>({f.units})</span>}
                   </div>
 
                   {f.variables && f.variables.length > 0 && (
@@ -744,7 +744,7 @@ export default function FormulasWater1() {
                       background: "#F8FAFC", borderRadius: 8, padding: "12px 14px",
                       marginBottom: 10, border: "1px solid #E2E8F0",
                     }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: "#64748B", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>
                         Worked Example
                       </div>
                       <div style={{ fontSize: 13, color: "#334155", marginBottom: 4 }}>{f.example.problem}</div>
@@ -773,7 +773,7 @@ export default function FormulasWater1() {
             <h2 style={{ fontSize: 20, fontWeight: 700, color: "#166534", marginBottom: 16 }}>
               📋 Ontario Drinking Water Regulatory Limits
             </h2>
-            <div style={{ overflowX: "auto" }}>
+            <div role="region" aria-label="Ontario drinking water limits table" tabIndex={0} style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", background: "#fff", borderRadius: 12, overflow: "hidden", border: "1px solid #E2E8F0" }}>
                 <thead>
                   <tr style={{ background: "#F0FDF4" }}>
@@ -787,7 +787,7 @@ export default function FormulasWater1() {
                     <tr key={i} style={{ borderBottom: i < REGULATORY_LIMITS.length - 1 ? "1px solid #F1F5F9" : "none" }}>
                       <td style={{ padding: "10px 16px", fontSize: 13, fontWeight: 600, color: "#1E293B" }}>{row.parameter}</td>
                       <td style={{ padding: "10px 16px", fontSize: 13, color: "#334155" }}>{row.limit}</td>
-                      <td style={{ padding: "10px 16px", fontSize: 12, color: "#64748B", fontFamily: "monospace" }}>{row.regulation}</td>
+                      <td style={{ padding: "10px 16px", fontSize: 12, color: "#5B6B82", fontFamily: "monospace" }}>{row.regulation}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -797,7 +797,7 @@ export default function FormulasWater1() {
         )}
 
         {filtered.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#94A3B8" }}>
+          <div style={{ textAlign: "center", padding: "60px 20px", color: "#5B6B82" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div>
             <div style={{ fontSize: 16 }}>No formulas match your search. Try a different keyword.</div>
           </div>

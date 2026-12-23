@@ -28,7 +28,7 @@ export default function Privacy() {
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
             Privacy & Security
           </h1>
-          <p style={{ fontSize: 14, color: "#94A3B8", margin: 0 }}>Last updated December 21, 2026</p>
+          <p style={{ fontSize: 14, color: "#5B6B82", margin: 0 }}>Last updated December 21, 2026</p>
         </div>
 
         <LegalSection title="1. Who We Are">
@@ -123,7 +123,7 @@ export default function Privacy() {
         </LegalSection>
 
         <div className="public-legal-contact" style={{ marginTop: 48, padding: "20px 24px", background: "#fff", borderRadius: 12, border: "1px solid #E2E8F0", textAlign: "center" }}>
-          <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px" }}>Questions about privacy or data handling?</p>
+          <p style={{ color: "#5B6B82", fontSize: 13, margin: "0 0 8px" }}>Questions about privacy or data handling?</p>
           <a href="mailto:abello@echeloninstitute.ca?subject=Privacy%20Question" style={{ color: "#3B82F6", fontWeight: 700, fontSize: 13 }}>Email abello@echeloninstitute.ca →</a>
         </div>
         </>}

@@ -481,7 +481,7 @@ export default function SiteNav({
                 <a key={item.href} href={item.href === "/#courses" && isUSCourse ? usCatalogueHref(usContext.state?.code) : item.href} className={isPathActive(currentPath, item.href) ? "is-active" : ""} onClick={() => setMenuOpen(false)}>{t(item.label)}</a>
               ))}
             </div>
-            <a href={countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)} referrerPolicy="no-referrer">{onUSHost ? "Canada" : "US"}</a>
+            <a className="echelon-mobile-country" href={countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)} referrerPolicy="no-referrer">{onUSHost ? "Canada" : "US"}</a>
             {!isEmployerRoute && <div className="echelon-mobile-resources">
               <span>{t("Course options")}</span>
               {(courseMenuLinks ?? COURSE_LINKS).map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}

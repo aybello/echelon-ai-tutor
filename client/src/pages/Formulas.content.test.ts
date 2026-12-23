@@ -27,7 +27,7 @@ describe("Formula Library release content", () => {
     expect(source).toContain("variable.sym} ${variable.desc}");
     expect(source).toContain("Start with the common calculations");
     expect(source).toContain("Practise this formula →");
-    expect(source).toContain('role="button"');
+    expect(source).toContain("about ${formula.name}`}");
     expect(source).toContain("aria-expanded={isExpanded}");
     expect(source).toContain("Save for review");
   });

@@ -1,3 +1,4 @@
+import { rememberLearnerSignIn } from "@/lib/learnerSession";
 import { localStudyDay } from "@shared/revisionPlan";
 import { RevisionPlan, revisionAction } from "@/components/RevisionPlan";
 import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
@@ -203,7 +204,7 @@ export default function StudentDashboard() {
   const handleVerifyOtp = async () => {
     setOtpError("");
     try {
-      await verifyOtp.mutateAsync({ email: otpEmail.trim().toLowerCase(), code: otpCode.trim() });
+      rememberLearnerSignIn(await verifyOtp.mutateAsync({ email: otpEmail.trim().toLowerCase(), code: otpCode.trim() }));
       notifyIdentityChange();
       await utils.dashboardAuth.me.invalidate();
       await utils.dashboard.overview.invalidate();
@@ -466,13 +467,11 @@ export default function StudentDashboard() {
             <h1 style={{ color: "#0F172A", fontSize: 26, fontWeight: 900, margin: 0, letterSpacing: "-0.03em" }}>
               Welcome back{displayName ? `, ${displayName.split(" ")[0]}` : ""}
             </h1>
-            <p style={{ color: "#64748B", fontSize: 14, marginTop: 4, marginBottom: 0 }}>
+            <p style={{ color: "#5B6B82", fontSize: 14, marginTop: 4, marginBottom: 0 }}>
               {tr("Here's where you stand today.", "Voici où vous en êtes aujourd’hui.")}
             </p>
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            <ReviewButton examType={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
-            <SuggestionButton courseKey={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
             <a href={studyHref("/account")} style={{
               background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8,
               padding: "7px 14px", color: "#475569", fontSize: 13, fontWeight: 600, cursor: "pointer",
@@ -495,7 +494,7 @@ export default function StudentDashboard() {
             <button
               onClick={handleDashboardLogout}
               disabled={logoutPending}
-              style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8, padding: "7px 14px", color: "#64748B", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+              style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8, padding: "7px 14px", color: "#5B6B82", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
             >
               {logoutPending ? tr("Signing out…", "Déconnexion en cours…") : tr("Log Out", "Se déconnecter")}
             </button>
@@ -559,7 +558,7 @@ export default function StudentDashboard() {
           <button type="button" aria-pressed={dashboardView === "study"} onClick={() => setDashboardView("study")}>{tr("Study", "Étudier")}</button>
           <button type="button" aria-pressed={dashboardView === "progress"} onClick={() => setDashboardView("progress")}>{tr("Quiz progress and tutor history", "Progression dans les quiz et historique du tuteur")}</button>
         </nav>
-        {dashboardView === "progress" && <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.6, margin: "12px 0 20px" }}>
+        {dashboardView === "progress" && <p style={{ color: "#5B6B82", fontSize: 12, lineHeight: 1.6, margin: "12px 0 20px" }}>
           {tr("Question totals, accuracy, daily activity and recent answer sessions cover quiz answers only. Saved tutor sessions are listed separately. The study streak and profile session count may include other recorded study tools. Game observations are tracked separately and are not added to quiz accuracy or readiness.", "Le nombre total de questions, le taux de bonnes réponses, l’activité quotidienne et les séances de réponses récentes portent uniquement sur les réponses aux quiz. Les séances enregistrées avec le tuteur sont présentées séparément. La série de jours d’étude consécutifs et le nombre de séances du profil peuvent inclure l’utilisation enregistrée d’autres outils d’étude. Les observations de jeu sont suivies séparément et ne sont pas prises en compte dans le taux de bonnes réponses aux quiz ni dans le niveau de préparation.")}
         </p>}
         {dashboardView === "progress" && <section aria-label={tr("Your progress", "Votre progression")}>
@@ -568,11 +567,11 @@ export default function StudentDashboard() {
 
           {/* Readiness Score */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0", gridColumn: "span 1" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz-based Readiness Estimate", "Estimation du niveau de préparation selon les quiz")}</div>
+            <div style={{ color: "#5B6B82", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz-based Readiness Estimate", "Estimation du niveau de préparation selon les quiz")}</div>
             {readinessScore.isLoading ? (
               <Skeleton height={80} />
             ) : !readinessScore.data ? (
-              <div style={{ color: "#94A3B8", fontSize: 12, lineHeight: 1.5 }}>{tr("Answer questions to unlock your readiness score.", "Répondez à des questions pour débloquer votre score de préparation.")}</div>
+              <div style={{ color: "#5B6B82", fontSize: 12, lineHeight: 1.5 }}>{tr("Answer questions to unlock your readiness score.", "Répondez à des questions pour débloquer votre score de préparation.")}</div>
             ) : (
               <>
                 <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -596,8 +595,8 @@ export default function StudentDashboard() {
                     <div style={{ color: "#0F172A", fontSize: 13, fontWeight: 800, lineHeight: 1.2 }}>
                       {checkFirstAttempts ? tr("Check first attempts", "Vérifiez les premiers essais") : readinessScore.data.label}
                     </div>
-                    <div style={{ color: "#94A3B8", fontSize: 11, marginTop: 4, lineHeight: 1.4 }}>{checkFirstAttempts ? tr("Check your understanding on unfamiliar questions before relying on repeat scores.", "Vérifiez votre compréhension sur de nouvelles questions avant de vous fier aux reprises.") : readinessScore.data.nextAction}</div>
-                    <div title={tr("A study benchmark, not an official exam score or a guarantee of passing.", "Un repère d’étude, et non un score officiel à l’examen ni une garantie de réussite.")} style={{ color: "#94A3B8", fontSize: 10, marginTop: 4, lineHeight: 1.4, cursor: "help" }}>{tr("Study benchmark · not an official score or guarantee.", "Repère d’étude · ni un score officiel ni une garantie.")}</div>
+                    <div style={{ color: "#5B6B82", fontSize: 11, marginTop: 4, lineHeight: 1.4 }}>{checkFirstAttempts ? tr("Check your understanding on unfamiliar questions before relying on repeat scores.", "Vérifiez votre compréhension sur de nouvelles questions avant de vous fier aux reprises.") : readinessScore.data.nextAction}</div>
+                    <div title={tr("A study benchmark, not an official exam score or a guarantee of passing.", "Un repère d’étude, et non un score officiel à l’examen ni une garantie de réussite.")} style={{ color: "#5B6B82", fontSize: 10, marginTop: 4, lineHeight: 1.4, cursor: "help" }}>{tr("Study benchmark · not an official score or guarantee.", "Repère d’étude · ni un score officiel ni une garantie.")}</div>
                   </div>
                 </div>
                 {accuracy && <div className="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-700">
@@ -620,7 +619,7 @@ export default function StudentDashboard() {
 
           {/* Exam Countdown */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0", gridColumn: "span 1" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Exam Countdown", "Compte à rebours avant l’examen")}</div>
+            <div style={{ color: "#5B6B82", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Exam Countdown", "Compte à rebours avant l’examen")}</div>
             {examCountdown.isLoading ? (
               <Skeleton height={80} />
             ) : examCountdown.isError ? (
@@ -664,7 +663,7 @@ export default function StudentDashboard() {
                   }}>
                     {examCountdown.data.daysUntil}
                   </span>
-                  <span style={{ color: "#94A3B8", fontSize: 12, fontWeight: 600 }}>{tr("days left", "jours restants")}</span>
+                  <span style={{ color: "#5B6B82", fontSize: 12, fontWeight: 600 }}>{tr("days left", "jours restants")}</span>
                 </div>
                 {examCountdown.data.daysUntil > 1 && <div style={{
                   display: "inline-block", padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700,
@@ -679,11 +678,11 @@ export default function StudentDashboard() {
 
           {/* Questions Answered */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Questions Answered", "Questions de quiz auxquelles vous avez répondu")}</div>
+            <div style={{ color: "#5B6B82", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Questions Answered", "Questions de quiz auxquelles vous avez répondu")}</div>
             {isLoading ? <Skeleton height={50} /> : (
               <>
                 <div style={{ color: "#3B82F6", fontSize: 34, fontWeight: 900, fontFamily: "Sora,sans-serif", lineHeight: 1 }}>{stats?.totalAttempts ?? 0}</div>
-                <div style={{ color: "#94A3B8", fontSize: 12, marginTop: 6, display: "flex", alignItems: "center", gap: 5 }}>
+                <div style={{ color: "#5B6B82", fontSize: 12, marginTop: 6, display: "flex", alignItems: "center", gap: 5 }}>
                   {stats?.currentStreak ?? 0} day recorded study streak <Flame size={13} color="#F59E0B" aria-hidden="true" />
                 </div>
               </>
@@ -692,7 +691,7 @@ export default function StudentDashboard() {
 
           {/* Overall Accuracy */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
-            <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Accuracy", "Taux de bonnes réponses aux quiz")}</div>
+            <div style={{ color: "#5B6B82", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Accuracy", "Taux de bonnes réponses aux quiz")}</div>
             {isLoading ? <Skeleton height={50} /> : (
               <>
                 <div style={{
@@ -701,7 +700,7 @@ export default function StudentDashboard() {
                 }}>
                   {stats?.overallAccuracy ?? 0}%
                 </div>
-                <div style={{ color: "#94A3B8", fontSize: 12, marginTop: 6 }}>
+                <div style={{ color: "#5B6B82", fontSize: 12, marginTop: 6 }}>
                   {stats?.totalSessions ?? 0} {selectedCourseKey ? "quiz answer sessions" : "recorded profile sessions"}
                 </div>
               </>
@@ -734,7 +733,7 @@ export default function StudentDashboard() {
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "start", flexWrap: "wrap", marginBottom: 14 }}>
                 <div>
                   <div style={{ color: "#0F172A", fontSize: 15, fontWeight: 850 }}>{tr("Your repeatable study loop", "Votre cycle d’étude à répéter")}</div>
-                  <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.5, margin: "4px 0 0" }}>{tr("Baseline → targeted practice → mock → review. Each pass gives you a clearer next block.", "Évaluation initiale → pratique ciblée → examen blanc → révision. Chaque cycle vous aide à mieux définir votre prochain bloc d’étude.")}</p>
+                  <p style={{ color: "#5B6B82", fontSize: 12, lineHeight: 1.5, margin: "4px 0 0" }}>{tr("Baseline → targeted practice → mock → review. Each pass gives you a clearer next block.", "Évaluation initiale → pratique ciblée → examen blanc → révision. Chaque cycle vous aide à mieux définir votre prochain bloc d’étude.")}</p>
                 </div>
                 <span style={{ color: "#0F766E", background: "#CCFBF1", borderRadius: 999, padding: "5px 9px", fontSize: 10, fontWeight: 800 }}>{tr("Course-focused", "Axé sur le cours")}</span>
               </div>
@@ -752,7 +751,7 @@ export default function StudentDashboard() {
                         <span style={{ color: palette.accent, fontSize: 10, fontWeight: 750 }}>{palette.label}</span>
                       </div>
                       <div style={{ color: "#0F172A", fontSize: 13, fontWeight: 850, marginBottom: 5 }}>{step.title}</div>
-                      <p style={{ color: "#64748B", fontSize: 11, lineHeight: 1.45, margin: "0 0 12px" }}>{step.detail}</p>
+                      <p style={{ color: "#5B6B82", fontSize: 11, lineHeight: 1.45, margin: "0 0 12px" }}>{step.detail}</p>
                       <a href={studyHref(step.href)} style={{ marginTop: "auto", color: palette.accent, fontSize: 11, fontWeight: 800, textDecoration: "none" }}>{step.action} →</a>
                     </div>
                   );
@@ -769,7 +768,7 @@ export default function StudentDashboard() {
           padding: "16px 18px", marginBottom: 20,
         }}>
           <div id="exam-result" style={{ color: "#0F172A", fontSize: 14, fontWeight: 850, scrollMarginTop: 80 }}>{tr("Did you write your official exam?", "Avez-vous passé votre examen officiel?")}</div>
-          <p style={{ color: "#64748B", fontSize: 12, lineHeight: 1.55, margin: "5px 0 12px" }}>
+          <p style={{ color: "#5B6B82", fontSize: 12, lineHeight: 1.55, margin: "5px 0 12px" }}>
             {tr(`Share a pass or fail result for ${resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. This helps us test whether the readiness score reflects real outcomes. You can update the result later.`, `Indiquez si vous avez réussi ou non l’examen ${resolveCourseKey(outcomeCourseKey)?.shortName ?? outcomeCourseKey}. Cela nous aide à vérifier si le score de préparation reflète les vrais résultats. Vous pourrez modifier le résultat plus tard.`)}
           </p>
           {myExamOutcome.data && !outcomeSaved && !editingOutcome ? (
@@ -897,10 +896,10 @@ export default function StudentDashboard() {
                   data={activityChartData}
                   options={{
                     responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: true, position: "top", labels: { color: "#94A3B8", font: { size: 10, family: "Sora" } } } },
+                    plugins: { legend: { display: true, position: "top", labels: { color: "#5B6B82", font: { size: 10, family: "Sora" } } } },
                     scales: {
-                      x: { ticks: { color: "#64748B", font: { size: 9 }, maxRotation: 45 }, grid: { display: false } },
-                      y: { ticks: { color: "#64748B", font: { size: 10 }, stepSize: 5 }, grid: { color: "#F1F5F9" }, beginAtZero: true },
+                      x: { ticks: { color: "#5B6B82", font: { size: 9 }, maxRotation: 45 }, grid: { display: false } },
+                      y: { ticks: { color: "#5B6B82", font: { size: 10 }, stepSize: 5 }, grid: { color: "#F1F5F9" }, beginAtZero: true },
                     },
                   }}
                 />
@@ -923,8 +922,8 @@ export default function StudentDashboard() {
                     responsive: true, maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
-                      x: { min: 0, max: 100, ticks: { color: "#64748B", font: { size: 10 } }, grid: { color: "#F1F5F9" } },
-                      y: { ticks: { color: "#64748B", font: { size: 10 } }, grid: { display: false } },
+                      x: { min: 0, max: 100, ticks: { color: "#5B6B82", font: { size: 10 } }, grid: { color: "#F1F5F9" } },
+                      y: { ticks: { color: "#5B6B82", font: { size: 10 } }, grid: { display: false } },
                     },
                   }}
                 />
@@ -959,7 +958,7 @@ export default function StudentDashboard() {
                         </div>
                         {topicPracticeCourse ? <a href={studyHref(`${topicPracticeCourse.quizPath}?topic=${encodeURIComponent(t.name)}`)} style={{ display: "inline-block", padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: acc < 40 ? "#EF444415" : "#F59E0B15", color: acc < 40 ? "#EF4444" : "#F59E0B", textDecoration: "none", border: `1px solid ${acc < 40 ? "#EF444433" : "#F59E0B33"}` }}>
                           {tr("Practice →", "Pratiquer →")}
-                        </a> : <span style={{ color: "#64748B", fontSize: 11 }}>{tr("Open a course dashboard from My Courses for topic practice.", "Ouvrez le tableau de bord d’un cours à partir de Mes cours pour vous exercer par sujet.")}</span>}
+                        </a> : <span style={{ color: "#5B6B82", fontSize: 11 }}>{tr("Open a course dashboard from My Courses for topic practice.", "Ouvrez le tableau de bord d’un cours à partir de Mes cours pour vous exercer par sujet.")}</span>}
                       </div>
                     );
                   })}
@@ -980,7 +979,7 @@ export default function StudentDashboard() {
                   data={difficultyChartData}
                   options={{
                     responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { position: "bottom", labels: { color: "#64748B", font: { size: 11 }, padding: 12 } } },
+                    plugins: { legend: { position: "bottom", labels: { color: "#5B6B82", font: { size: 11 }, padding: 12 } } },
                     cutout: "65%",
                   }}
                 />
@@ -1007,7 +1006,7 @@ export default function StudentDashboard() {
                   </div>
                   <div style={{ minWidth: 80, textAlign: "right" }}>
                     <span style={{ color: c.accuracy >= 70 ? "#22C55E" : c.accuracy >= 50 ? "#14B8A6" : "#F59E0B", fontSize: 13, fontWeight: 800 }}>{c.accuracy}%</span>
-                    <span style={{ color: "#94A3B8", fontSize: 11, marginLeft: 6 }}>{c.total} Qs</span>
+                    <span style={{ color: "#5B6B82", fontSize: 11, marginLeft: 6 }}>{c.total} Qs</span>
                   </div>
                 </div>
               ))}
@@ -1020,7 +1019,7 @@ export default function StudentDashboard() {
 
           {/* AI Tutor Sessions */}
           <Section title={<><TutorGuideMark size={17} color="#0F766E" />{tr("AI Tutor Sessions", "Séances avec le Tuteur IA")}</>} style={{ margin: 0 }}>
-            <p style={{ color: "#64748B", fontSize: 11, lineHeight: 1.5 }}>Latest saved sessions for this sign-in. Account and verified-email histories stay separate; unsaved conversations are not included.</p>
+            <p style={{ color: "#5B6B82", fontSize: 11, lineHeight: 1.5 }}>Latest saved sessions for this sign-in. Account and verified-email histories stay separate; unsaved conversations are not included.</p>
             {aiSessions.isLoading ? (
               <Skeleton height={120} />
             ) : aiSessions.isError ? (
@@ -1033,9 +1032,9 @@ export default function StudentDashboard() {
                   <div key={i} style={{ padding: "10px 12px", background: "#F8FAFC", borderRadius: 10, border: "1px solid #E2E8F0" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
                       <span style={{ color: "#0F172A", fontSize: 12, fontWeight: 700 }}>{EXAM_TYPE_LABELS(tr)[s.examType] ?? s.examType}</span>
-                      <span style={{ color: "#94A3B8", fontSize: 11 }}>{s.sessionStart ? new Date(s.sessionStart).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : tr("Date not recorded", "Date non enregistrée")}</span>
+                      <span style={{ color: "#5B6B82", fontSize: 11 }}>{s.sessionStart ? new Date(s.sessionStart).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : tr("Date not recorded", "Date non enregistrée")}</span>
                     </div>
-                    <div style={{ color: "#64748B", fontSize: 12, lineHeight: 1.4 }}>
+                    <div style={{ color: "#5B6B82", fontSize: 12, lineHeight: 1.4 }}>
                       {s.summary ? (s.summary.length > 80 ? s.summary.slice(0, 77) + "…" : s.summary) : `${s.messageCount} messages`}
                     </div>
                   </div>
@@ -1060,7 +1059,7 @@ export default function StudentDashboard() {
                       <RecommendationIcon type={rec.type} size={15} color={color} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ color: "#0F172A", fontSize: 12, fontWeight: 700, marginBottom: 2 }}>{rec.title}</div>
-                        <div style={{ color: "#64748B", fontSize: 11, lineHeight: 1.4 }}>{rec.description}</div>
+                        <div style={{ color: "#5B6B82", fontSize: 11, lineHeight: 1.4 }}>{rec.description}</div>
                         {rec.lesson && <a className="mt-1 inline-block text-xs font-semibold text-teal-800 underline" href={withUSStudyContext(rec.lesson.href, studyPlan.data?.examType, dashboardSearch)}>Explore {rec.lesson.part} in the lab</a>}
                       </div>
                       {rec.actionHref && (
@@ -1097,30 +1096,30 @@ export default function StudentDashboard() {
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                 <thead>
                   <tr style={{ borderBottom: "1px solid #E2E8F0" }}>
-                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Date</th>
-                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>{tr("Course", "Cours")}</th>
-                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Mode</th>
-                    <th style={{ textAlign: "right", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>Score</th>
-                    <th style={{ textAlign: "right", padding: "8px 12px", color: "#94A3B8", fontWeight: 600, fontSize: 11 }}>{tr("Accuracy", "Taux de bonnes réponses")}</th>
+                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#5B6B82", fontWeight: 600, fontSize: 11 }}>Date</th>
+                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#5B6B82", fontWeight: 600, fontSize: 11 }}>{tr("Course", "Cours")}</th>
+                    <th style={{ textAlign: "left", padding: "8px 12px", color: "#5B6B82", fontWeight: 600, fontSize: 11 }}>Mode</th>
+                    <th style={{ textAlign: "right", padding: "8px 12px", color: "#5B6B82", fontWeight: 600, fontSize: 11 }}>Score</th>
+                    <th style={{ textAlign: "right", padding: "8px 12px", color: "#5B6B82", fontWeight: 600, fontSize: 11 }}>{tr("Accuracy", "Taux de bonnes réponses")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {recentSessions.data?.map((s, i) => (
                     <tr key={i} style={{ borderBottom: "1px solid #F1F5F9" }}>
-                      <td style={{ padding: "10px 12px", color: "#64748B" }}>
+                      <td style={{ padding: "10px 12px", color: "#5B6B82" }}>
                         {new Date(s.startedAt).toLocaleDateString("en-CA", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                       </td>
                       <td style={{ padding: "10px 12px", color: "#0F172A", fontWeight: 600 }}>
                         {EXAM_TYPE_LABELS(tr)[s.examType] ?? s.examType}
                       </td>
-                      <td style={{ padding: "10px 12px", color: "#94A3B8", textTransform: "capitalize" }}>
+                      <td style={{ padding: "10px 12px", color: "#5B6B82", textTransform: "capitalize" }}>
                         {s.quizMode ?? "standard"}
                       </td>
                       <td style={{ padding: "10px 12px", color: "#0F172A", textAlign: "right", fontFamily: "Sora,sans-serif", fontWeight: 700 }}>
                         {s.correct}/{s.total}
                       </td>
                       <td style={{ padding: "10px 12px", textAlign: "right" }}>
-                        <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700, background: s.accuracy >= 70 ? "#22C55E20" : s.accuracy >= 50 ? "#F59E0B20" : "#EF444420", color: s.accuracy >= 70 ? "#22C55E" : s.accuracy >= 50 ? "#F59E0B" : "#EF4444" }}>
+                        <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700, background: s.accuracy >= 70 ? "#22C55E20" : s.accuracy >= 50 ? "#F59E0B20" : "#EF444420", color: s.accuracy >= 70 ? "#15803D" : s.accuracy >= 50 ? "#92400E" : "#B91C1C" }}>
                           {s.accuracy}%
                         </span>
                       </td>
@@ -1134,6 +1133,10 @@ export default function StudentDashboard() {
 
         </section>}
 
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 28 }}>
+          <ReviewButton examType={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
+          <SuggestionButton courseKey={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
+        </div>
       </div>
     </div>
   );
@@ -1154,7 +1157,7 @@ function StatCard({ label, value, icon, color }: { label: string; value: string;
     >
       <div style={{ fontSize: 22, marginBottom: 6 }}>{icon}</div>
       <div style={{ color, fontSize: 24, fontWeight: 900, fontFamily: "'Sora', sans-serif", lineHeight: 1.1 }}>{value}</div>
-      <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 600, marginTop: 4 }}>{label}</div>
+      <div style={{ color: "#5B6B82", fontSize: 11, fontWeight: 600, marginTop: 4 }}>{label}</div>
     </div>
   );
 }
@@ -1197,7 +1200,7 @@ function EmptyState({ text }: { text: string }) {
   return (
     <div style={{ padding: "28px 16px", textAlign: "center" }}>
       <BookOpen size={28} color="#94A3B8" style={{ margin: "0 auto 9px" }} aria-hidden="true" />
-      <div style={{ color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{text}</div>
+      <div style={{ color: "#5B6B82", fontSize: 13, lineHeight: 1.5 }}>{text}</div>
     </div>
   );
 }

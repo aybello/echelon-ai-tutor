@@ -122,7 +122,7 @@ export default function ReviewAITutor({ questionText, options, correctIndex, use
               </div>
             ))}
             {loading && (
-              <div style={{ padding: "8px 10px", borderRadius: 8, background: "#fff", border: "1px solid #E0E7FF", fontSize: 12, color: "#94A3B8" }}>
+              <div style={{ padding: "8px 10px", borderRadius: 8, background: "#fff", border: "1px solid #E0E7FF", fontSize: 12, color: "#5B6B82" }}>
                 Thinking…
               </div>
             )}

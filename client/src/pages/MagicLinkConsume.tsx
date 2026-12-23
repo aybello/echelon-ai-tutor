@@ -101,7 +101,7 @@ export default function MagicLinkConsume() {
               <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
                 Signing you in…
               </h1>
-              <p style={{ color: "#64748B", fontSize: 14 }}>
+              <p style={{ color: "#5B6B82", fontSize: 14 }}>
                 Please wait while we verify your magic link.
               </p>
             </>
@@ -127,7 +127,7 @@ export default function MagicLinkConsume() {
               <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>
                 You're signed in!
               </h1>
-              <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
+              <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
                 Welcome back, <strong>{email}</strong>. Redirecting to your {isManager ? "team dashboard" : "courses"}…
               </p>
               <Link href={isManager ? "/team" : "/quiz"}>
@@ -170,7 +170,7 @@ export default function MagicLinkConsume() {
               <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
                 {status === "expired" ? "Link Expired" : "Invalid Link"}
               </h1>
-              <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
+              <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
                 This link has expired or has already been used. Sign in with a 6-digit code instead — it's faster and more reliable.
               </p>
               <Link href="/login/otp">

@@ -201,7 +201,7 @@ export default function SubscriptionSuccess() {
             View My Subscriptions
           </button>
         </Link>}
-        <p role="status" style={{ fontSize: 12, color: "#94A3B8", margin: 0 }}>
+        <p role="status" style={{ fontSize: 12, color: "#5B6B82", margin: 0 }}>
           {requiresSignIn ? "Use the email associated with your subscription." : accessWritten
             ? `Redirecting to your study page in ${countdown}s…`
             : "Verifying your payment…"}

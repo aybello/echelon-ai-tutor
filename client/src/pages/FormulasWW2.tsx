@@ -1001,7 +1001,7 @@ export default function FormulasWW2() {
             onClick={() => { setSearch(""); setActiveCategory(null); }}
             style={{
               padding: "10px 16px", borderRadius: 8, border: "1.5px solid #E2E8F0",
-              background: "#fff", color: "#64748B", fontSize: 12, fontWeight: 700,
+              background: "#fff", color: "#5B6B82", fontSize: 12, fontWeight: 700,
               cursor: "pointer", fontFamily: "inherit",
             }}
           >

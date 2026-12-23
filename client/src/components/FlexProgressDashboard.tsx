@@ -158,30 +158,30 @@ export function FlexProgressDashboard({ orgId }: { orgId: number }) {
                     </td>
                     <td className="py-3 pr-4">
                       {!row.activityAvailable ? (
-                        <span className="text-slate-400 text-xs">Not available</span>
+                        <span className="text-slate-500 text-xs">Not available</span>
                       ) : row.totalAttempts > 0 ? (
                         <div className="flex items-center gap-2">
-                          <Progress value={row.accuracy} className="h-1.5 w-16" />
+                          <Progress aria-label="Accuracy" value={row.accuracy} className="h-1.5 w-16" />
                           <span className="text-xs tabular-nums text-slate-600">{row.accuracy}%</span>
                         </div>
                       ) : (
-                        <span className="text-slate-400">—</span>
+                        <span className="text-slate-500">—</span>
                       )}
                     </td>
                     <td className="py-3 pr-4">
                       {!row.activityAvailable ? (
-                        <span className="text-slate-400 text-xs">Not available</span>
+                        <span className="text-slate-500 text-xs">Not available</span>
                       ) : row.totalAttempts === 0 ? (
-                        <span className="text-slate-400 text-xs">Not started</span>
+                        <span className="text-slate-500 text-xs">Not started</span>
                       ) : row.readinessAvailable ? (
                         <div className="flex items-center gap-1.5">
-                          <Target className="w-3.5 h-3.5 text-slate-400" />
+                          <Target className="w-3.5 h-3.5 text-slate-500" />
                           <span className={`text-xs font-semibold ${readinessColor(row.readinessScore)}`}>
                             {row.readinessScore}% — {readinessLabel(row.readinessScore)}
                           </span>
                         </div>
                       ) : (
-                        <span className="text-slate-400 text-xs">Not enough recent data</span>
+                        <span className="text-slate-500 text-xs">Not enough recent data</span>
                       )}
                     </td>
                     <td className="py-3">
@@ -190,7 +190,7 @@ export function FlexProgressDashboard({ orgId }: { orgId: number }) {
                           {remaining}
                         </span>
                       ) : (
-                        <span className="text-slate-400 text-xs">{row.status === "active" ? "Not available" : "—"}</span>
+                        <span className="text-slate-500 text-xs">{row.status === "active" ? "Not available" : "—"}</span>
                       )}
                     </td>
                   </tr>

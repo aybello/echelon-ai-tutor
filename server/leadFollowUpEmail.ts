@@ -1,3 +1,4 @@
+import { MAILING_ADDRESS } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
 
@@ -154,6 +155,7 @@ export function buildLeadFollowUpHtml(payload: Omit<LeadFollowUpEmailPayload, "e
               <div style="margin:0 0 4px;color:#475569;font-size:14px;line-height:24px;">${escapeHtml(payload.courseLabel)} practice at Echelon Institute</div>
               <a href="https://echeloninstitute.ca" style="display:inline-block;margin-right:18px;background-color:#F8FAFC;color:#475569;font-size:14px;line-height:26px;text-decoration:underline;text-underline-offset:2px;">echeloninstitute.ca</a>
               <a href="${escapeHtml(payload.unsubscribeUrl)}" style="display:inline-block;background-color:#F8FAFC;color:#475569;font-size:14px;line-height:26px;text-decoration:underline;text-underline-offset:2px;">Unsubscribe from these emails</a>
+              <div style="margin:10px 0 0;color:#475569;font-size:14px;line-height:24px;">${MAILING_ADDRESS}</div>
             </td>
           </tr>
         </table>
@@ -188,6 +190,7 @@ export async function sendLeadFollowUpEmail(
     ``,
     `Echelon Institute`,
     `https://echeloninstitute.ca`,
+    MAILING_ADDRESS,
     ``,
     `No longer want these emails? Unsubscribe: ${unsubscribeUrl}`,
   ].join("\n");

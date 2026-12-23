@@ -29,7 +29,7 @@ import { emailOtpCodes } from "../../drizzle/schema";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { normalizeEmail } from "../_core/access";
 import { issueSubscriptionToken } from "../_core/subscriptionToken";
-import { clearVerifiedEmailSessionCookie, issueVerifiedEmailSessionCookie } from "../_core/emailSession";
+import { clearVerifiedEmailSessionCookie, issueVerifiedEmailSessionCookie, verifiedSessionMaxAge } from "../_core/emailSession";
 import { clearAssessmentOnlySessionCookie } from "../_core/assessmentOnlySession";
 import { clearIdentityCookies } from "../_core/logout";
 import { issueApplicantCapabilityForOtp } from "../recruitment/service";
@@ -198,7 +198,7 @@ export const emailOtpRouter = router({
           }
         } else {
           clearAssessmentOnlySessionCookie(ctx.res);
-          await issueVerifiedEmailSessionCookie(ctx.res, email);
+          await issueVerifiedEmailSessionCookie(ctx.res, email, verifiedSessionMaxAge({ isManager: isManager || personalBilling }));
         }
 
         const examTypes = applicantOnly ? [] : entitlements.unlockedExamTypes;

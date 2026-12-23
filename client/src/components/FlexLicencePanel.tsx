@@ -357,13 +357,13 @@ export function FlexLicencePanel({ orgId }: FlexLicencePanelProps) {
                   const validation = activePreview?.rows.find((result) => result.clientRowId === row.clientRowId);
                   const sendResult = sendBulkMutation.data?.results.find((result) => result.clientRowId === row.clientRowId);
                   return <tr key={row.clientRowId} className="border-t border-slate-100 align-top">
-                    <td className="p-3 text-slate-400">{index + 1}</td>
+                    <td className="p-3 text-slate-500">{index + 1}</td>
                     <td className="p-3"><Input type="email" value={row.operatorEmail} onChange={(event) => updateBulkRow(row.clientRowId, { operatorEmail: event.target.value })} placeholder="Operator work email" className="min-w-56" /></td>
                     <td className="p-3"><select value={row.courseKey} onChange={(event) => updateBulkRow(row.clientRowId, { courseKey: event.target.value })} className="h-9 min-w-64 rounded-md border border-input bg-transparent px-3 text-sm">
                       <option value="">Select course</option>{courseOptions.map((option) => <option key={option.key} value={option.key}>{option.label}</option>)}
                     </select></td>
-                    <td className="p-3 text-xs">{sendResult ? <span className={sendResult.invitationSent ? "text-green-700" : "text-red-600"}>{sendResult.invitationSent ? "Invitation sent" : sendResult.error}</span> : validation ? <span className={validation.valid ? "text-green-700" : "text-red-600"}>{validation.valid ? `Ready · licence #${validation.licenceId}` : validation.error}</span> : <span className="text-slate-400">Not validated</span>}</td>
-                    <td className="p-3"><Button size="icon" variant="ghost" aria-label={`Remove row ${index + 1}`} onClick={() => { setBulkRows((rows) => rows.filter((item) => item.clientRowId !== row.clientRowId)); resetValidation(); }}><Trash2 className="h-4 w-4 text-slate-400" /></Button></td>
+                    <td className="p-3 text-xs">{sendResult ? <span className={sendResult.invitationSent ? "text-green-700" : "text-red-600"}>{sendResult.invitationSent ? "Invitation sent" : sendResult.error}</span> : validation ? <span className={validation.valid ? "text-green-700" : "text-red-600"}>{validation.valid ? `Ready · licence #${validation.licenceId}` : validation.error}</span> : <span className="text-slate-500">Not validated</span>}</td>
+                    <td className="p-3"><Button size="icon" variant="ghost" aria-label={`Remove row ${index + 1}`} onClick={() => { setBulkRows((rows) => rows.filter((item) => item.clientRowId !== row.clientRowId)); resetValidation(); }}><Trash2 className="h-4 w-4 text-slate-500" /></Button></td>
                   </tr>;
                 })}</tbody>
               </table>

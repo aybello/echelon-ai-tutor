@@ -167,7 +167,7 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
                   <div style={{ fontWeight: 700, fontSize: 16, color: "#1E293B", marginBottom: 10 }}>{f.name}</div>
                   <div style={{ background: cat.bg, border: `1px solid ${cat.color}33`, borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: cat.color, fontWeight: 600, wordBreak: "break-word" }}>
                     {f.formula}
-                    {f.units && <span style={{ fontSize: 12, opacity: 0.7, marginLeft: 8 }}>({f.units})</span>}
+                    {f.units && <span style={{ fontSize: 12, fontWeight: 500, marginLeft: 8 }}>({f.units})</span>}
                   </div>
                   {f.variables && f.variables.length > 0 && (
                     <div style={{ marginBottom: 12 }}>
@@ -180,7 +180,7 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
                   )}
                   {f.example && (
                     <div style={{ background: "#F8FAFC", borderRadius: 8, padding: "12px 14px", marginBottom: 10, border: "1px solid #E2E8F0" }}>
-                      <div style={{ fontSize: 12, fontWeight: 700, color: "#64748B", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
                       <div style={{ fontSize: 13, color: "#334155", marginBottom: 4 }}>{f.example.problem}</div>
                       <div style={{ fontSize: 13, color: "#475569", marginBottom: 4, fontFamily: "monospace", overflowWrap: "anywhere" }}>{f.example.solution}</div>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#15803D" }}>✓ {f.example.answer}</div>
@@ -198,7 +198,7 @@ function UsFormulaReference({ course, study, path, stateName, lessonHref, shared
         ))}
 
         {filtered.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#94A3B8" }}>
+          <div style={{ textAlign: "center", padding: "60px 20px", color: "#5B6B82" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div>
             <div style={{ fontSize: 16 }}>No formulas match your search. Try a different keyword.</div>
           </div>

@@ -60,9 +60,9 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
   if (prev) {
     const latestPct = latest.score / latest.total;
     const prevPct = prev.score / prev.total;
-    if (latestPct > prevPct + 0.02) { trendIcon = "↑"; trendColor = "#059669"; }
-    else if (latestPct < prevPct - 0.02) { trendIcon = "↓"; trendColor = "#DC2626"; }
-    else { trendIcon = "→"; trendColor = "#D97706"; }
+    if (latestPct > prevPct + 0.02) { trendIcon = "↑"; trendColor = "#15803D"; }
+    else if (latestPct < prevPct - 0.02) { trendIcon = "↓"; trendColor = "#B91C1C"; }
+    else { trendIcon = "→"; trendColor = "#92400E"; }
   }
 
   return (
@@ -86,7 +86,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
         {sorted.map((r, i) => {
           const pct = r.score / r.total;
           const isLatest = i === sorted.length - 1;
-          const barColor = r.passed === "yes" ? "#059669" : "#DC2626";
+          const barColor = r.passed === "yes" ? "#15803D" : "#B91C1C";
           const barHeight = Math.max(8, Math.round(pct * 56));
           return (
             <div
@@ -112,7 +112,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
       </div>
 
       {/* 70% pass line label */}
-      <div style={{ fontSize: 10, color: "#94A3B8", marginBottom: 12, textAlign: "right" }}>
+      <div style={{ fontSize: 10, color: "#5B6B82", marginBottom: 12, textAlign: "right" }}>
         Pass mark: 70% &nbsp;|&nbsp; Last {history.length} attempt{history.length !== 1 ? "s" : ""}
       </div>
 
@@ -140,7 +140,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
                 width: 36,
                 height: 36,
                 borderRadius: 10,
-                background: passed ? "#059669" : "#DC2626",
+                background: passed ? "#15803D" : "#B91C1C",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -153,10 +153,10 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
               {/* Score + date */}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-                  <span style={{ fontSize: 18, fontWeight: 800, color: passed ? "#059669" : "#DC2626" }}>
+                  <span style={{ fontSize: 18, fontWeight: 800, color: passed ? "#15803D" : "#B91C1C" }}>
                     {Math.round(pct * 100)}%
                   </span>
-                  <span style={{ fontSize: 11, color: "#64748B" }}>
+                  <span style={{ fontSize: 11, color: "#5B6B82" }}>
                     {r.score}/{r.total} correct
                   </span>
                   {isLatest && (
@@ -165,7 +165,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 2 }}>
+                <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 2 }}>
                   {formatDate(r.createdAt)} &nbsp;·&nbsp; {formatTime(r.timeTakenSeconds)}
                   {r.stream && <span> &nbsp;·&nbsp; {r.stream.charAt(0).toUpperCase() + r.stream.slice(1)}</span>}
                   {r.calcOnly === "yes" && <span style={{ color: "#7C3AED", fontWeight: 600 }}> &nbsp;·&nbsp; 🧮 Math</span>}
@@ -178,7 +178,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
                   <div style={{
                     height: "100%",
                     width: `${pct * 100}%`,
-                    background: passed ? "#059669" : "#DC2626",
+                    background: passed ? "#15803D" : "#B91C1C",
                     borderRadius: 100,
                   }} />
                 </div>
