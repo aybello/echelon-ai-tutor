@@ -56,6 +56,21 @@ describe("admin founder reporting", () => {
     expect(JSON.stringify(report)).not.toMatch(/@|cs_live|emailHash|checkoutHash/);
   });
 
+  it("keeps missing and conflicting attribution separate and closes delayed paid orders", () => {
+    const first = event(1,"checkout_completed");
+    const duplicate = {...first,metadata:JSON.stringify({...JSON.parse(first.metadata),channel:"meta"})};
+    const late = {...payment(2),createdAt:window.end};
+    const incompleteTeam = {...event(9,"checkout_completed"),metadata:JSON.stringify({subscriptionType:"organization",paymentStatus:"paid"})};
+    const report = founderSales([payment(1),late],[],[first,duplicate,event(2,"checkout_started"),incompleteTeam],[],window,now);
+    expect(report.sales.find(row => row.orders)).toMatchObject({channel:"unknown",sales:12345});
+    expect(report.team).toMatchObject({invoices:1,amountUnavailable:1});
+    expect(report.checkout).toMatchObject({matured:1,unmatched:0});
+    expect(report.referrals).toMatchObject({eligibleOrders:1,answered:1});
+    const row = {...report.sales[0],daysEntered:7,spend:100};
+    expect(acquisitionCosts(row,7,1).roas).toBe("—");
+    expect(acquisitionCosts(row,7,0).roas).toBe("0.00×");
+  });
+
   it("guards both writes and reads and redacts database errors", async () => {
     const user = caller("user");
     await expect(user.report({days:7})).rejects.toMatchObject({code:"FORBIDDEN"});

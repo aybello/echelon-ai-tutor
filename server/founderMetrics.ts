@@ -87,11 +87,12 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
   const starts = new Set<string>(), paid = new Set<string>();
   const internal = new Set(getInternalBuyerEmails().map(hashAnalyticsEmail));
   const completed = new Map<string, { event: Checkout; meta: Record<string, unknown> }>();
+  const conflicts = new Set<string>();
   const subscriptions = { renewals: 0, cancellations: 0 };
   const team = { invoices: 0, cad: 0, usd: 0, amountUnavailable: 0 };
   let missingHash = 0;
   for (const event of events) {
-    if (event.occurredAt > now || (event.emailHash && internal.has(event.emailHash))) continue;
+    if (event.occurredAt < window.start || event.occurredAt > now || (event.emailHash && internal.has(event.emailHash))) continue;
     if (event.eventName === "subscription_renewed" || event.eventName === "subscription_cancelled") {
       if (event.occurredAt < window.end) {
         if (event.eventName === "subscription_renewed") subscriptions.renewals++;
@@ -115,16 +116,28 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
       if (+now - +event.occurredAt >= DAY) starts.add(hash);
     } else if (event.eventName === "checkout_completed" && typeof hash === "string") {
       paid.add(hash);
+      const prior = completed.get(hash);
+      if (prior && (prior.event.emailHash !== event.emailHash || prior.event.productKey !== event.productKey ||
+        ["channel","market","region","amountCents","currency"].some(key => prior.meta[key] !== meta[key]))) {
+        conflicts.add(hash);
+      }
       completed.set(hash, {event, meta});
     }
   }
-  const referrals = { employer: 0, colleague: 0 };
+  const referrals = { employer: 0, colleague: 0, answered: 0, eligibleOrders: 0 };
   const courses = new Map<string, {
     name: string; product: string; market: string; region: string; currency: string; orders: number; cents: number;
   }>();
   const rows = new Map<Channel, Payment[]>(channels.map(channel => [channel, []]));
   const payments = new Set<string>();
   for (const order of orders) {
+    const hash = checkoutHash(order.stripeSessionId);
+    // A recorded paid order closes an observed checkout even if telemetry was
+    // lost or the order was later refunded. Neither event creates attribution.
+    if (order.createdAt <= now && order.stripeSessionId.startsWith("cs_live_") && isPersonalCoursePayment(order)) {
+      if (isInternalBuyerEmail(order.email)) starts.delete(hash);
+      else paid.add(hash);
+    }
     if (order.createdAt < window.start || order.createdAt >= window.end || !order.email.trim() ||
       !order.stripeSessionId.startsWith("cs_live_") || !isPersonalCoursePayment(order) ||
       !isRealRevenueRow(order) || isInternalBuyerEmail(order.email) ||
@@ -132,12 +145,14 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
     const payment = order.stripePaymentIntentId ?? order.stripeSessionId;
     if (payments.has(payment)) continue;
     payments.add(payment);
-    const match = completed.get(checkoutHash(order.stripeSessionId));
+    const match = conflicts.has(hash) ? undefined : completed.get(hash);
     const meta = match && match.event.emailHash === hashAnalyticsEmail(order.email)
       && match.event.productKey === order.productKey && match.meta.currency === order.currency
       && match.meta.amountCents === order.amountCAD ? match.meta : {};
     const channel = meta.channel === "google" || meta.channel === "meta" ? meta.channel : "unknown";
     rows.get(channel)!.push(order);
+    referrals.eligibleOrders++;
+    if (["My employer","Word of mouth / colleague","Instagram","Facebook","Google Search","LinkedIn","Other"].includes(order.referralSource ?? "")) referrals.answered++;
     if (order.referralSource === "My employer") referrals.employer++;
     if (order.referralSource === "Word of mouth / colleague") referrals.colleague++;
     const {market, region} = location(order, meta);
@@ -186,7 +201,8 @@ export async function readFounderReport(db: Db, days: number, now = new Date()) 
       receiptSite: sql<string | null>`CASE WHEN JSON_VALID(${purchaseEmailOutbox.payload}) THEN JSON_UNQUOTE(JSON_EXTRACT(${purchaseEmailOutbox.payload}, '$.checkoutSite')) END`,
     }).from(purchases).innerJoin(ranked, eq(ranked.id, purchases.id))
       .leftJoin(purchaseEmailOutbox, eq(purchases.stripeSessionId, purchaseEmailOutbox.stripeSessionId))
-      .where(and(gte(purchases.createdAt, window.start), lt(purchases.createdAt, window.end))).orderBy(purchases.id),
+      // Include today's late completions for the abandonment check only.
+      .where(and(gte(purchases.createdAt, window.start), lt(purchases.createdAt, now))).orderBy(purchases.id),
     readPaidCourseEvidence(db, window.start),
     db.select({ eventName: productAnalyticsEvents.eventName, emailHash: productAnalyticsEvents.emailHash,
       occurredAt: productAnalyticsEvents.occurredAt, productKey: productAnalyticsEvents.productKey,
