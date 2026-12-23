@@ -15,7 +15,12 @@ import { getAllCourses } from "@shared/courseRegistry";
 import { getStateByCode, usCatalogueCourses, sharedUSCourses, usCourseChoiceLabel, usCourseHref } from "@shared/usExamRouting";
 import { trpc } from "@/lib/trpc";
 import { useT } from "@/lib/siteLanguage";
+// Load the same files as USPageLayout, in the same order. Importing only the
+// first one made the build ship it separately and apply it last, over its own
+// corrections, on every US page.
 import "./USPageLayout.css";
+import "./USPageLayoutPresentation.css";
+import "./USCourseCatalogue.css";
 import "./GuideNav.css";
 
 interface GuideNavProps {

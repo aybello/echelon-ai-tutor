@@ -50,6 +50,10 @@ describe("separate US layout presentation", () => {
   it("loads additions after the historical layout and before catalogue overrides", () => {
     const imports = [...layout.matchAll(/import "(\.\/[^"\n]+\.css)";/g)].map(match => match[1]);
     expect(imports).toEqual(["./USPageLayout.css", "./USPageLayoutPresentation.css", "./USCourseCatalogue.css"]);
+    // Any other importer must take the whole set, or the build splits it and the
+    // historical file is applied after its own additions.
+    const guide = [...read("components/GuideNav.tsx").matchAll(/import "(\.\/US[^"\n]+\.css)";/g)].map(match => match[1]);
+    expect(guide).toEqual(imports);
     expect(historical).not.toContain("#free-study");
     expect(historical).not.toContain("max-width: 354px");
     expect(presentation).toContain(".us-page #free-study { scroll-margin-top: calc(var(--us-header-height) + 16px); margin-bottom: 32px; }");
