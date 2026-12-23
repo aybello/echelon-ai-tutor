@@ -41,3 +41,28 @@ Use `/plant-tours?edition=cutaway&tour=saskatoon-recovery`, `?edition=original` 
 ## Checks
 
 Follow the [test guide](test-safety.md). Include `client/src/plantTours/library.test.ts`, the TrainingShowcase tests, `server/discoverySsr.test.ts` and `e2e/plant-tours.spec.ts`. Run `e2e/plant-tour-films.spec.ts` with the same `VITE_PLANT_FILM_BASE` set for the local app and browser runner, using local media fixtures. Verify narration, captions, scrubbing, chapter changes, rotate, zoom, reset, phone layout, keyboard dismissal and fallback behaviour. Keep the MP3, films, cue times, models and covers in sync when editing.
+
+## Individual lessons and discovery
+
+Each gallery card links to a permanent watch page such as `/plant-tours/saskatoon-recovery`. Its `?t=32` link opens the crystallization chapter paused. The existing gallery play button still opens the player over the filtered results. The server and React share one set of stage captions and media URLs. The Canadian canonical page includes a playable film, source links, a complete English transcript, a bilingual self-check and a related Equipment Lab model. The self-check is ungraded.
+
+Both the server build and Vite must see the same public film root. The normal build includes VideoObject metadata, timestamped Clip links and video entries in the Canadian sitemap. The interactive-only build serves narration and AudioObject metadata instead. The `uploaded` values in the catalogue use the Last-Modified response headers of the public cutaway MP4s released on 19 December 2026. Recheck the dates, cues and thumbnails when replacing films. Keep the lightweight public route list in [plantTourRoutes.ts](../shared/plantTourRoutes.ts) aligned with the catalogue.
+
+After deployment, inspect the source of a watch page and its canonical URL on both domains. Verify the server’s media URL and poster load, open a chapter link, switch modes, and confirm the timestamp carries through. Confirm that the Canadian sitemap lists the 22 lessons once each and the US sitemap omits those Canadian canonicals. Search Console’s video indexing report shows whether Google indexed the media.
+
+### Measuring lesson use
+
+The application counts each action once per watch page mount. A start requires a media playing event. A page load, a failed request and opening the explanation alone do not count as playback. These anonymous events carry only a known tour ID and a named action. They do not count as quiz attempts, conversions or course activation. Reloads can add views, so compare counts as signals of engagement. Use the following read-only aggregate on an approved reporting connection.
+
+```sql
+SELECT JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.tourId')) AS tour,
+       JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.action')) AS action_name,
+       COUNT(*) AS events
+FROM product_analytics_events
+WHERE eventName = 'plant_tour_engagement'
+  AND occurredAt >= CURRENT_TIMESTAMP - INTERVAL 30 DAY
+GROUP BY tour, action_name
+ORDER BY tour, action_name;
+```
+
+The four actions are `viewed`, `started`, `answer_revealed` and `lab_opened`. The last action measures a click on the related model link.

@@ -66,6 +66,7 @@ export const quick10Router = router({
       courseKey: z.string().min(1).max(64).optional(),
       accessToken: z.string().max(8192).optional(),
       questionCount: z.union([z.literal(1), z.literal(10)]).default(10),
+      firstAttemptsOnly: z.boolean().optional(),
     }).optional())
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -103,7 +104,19 @@ export const quick10Router = router({
       const actor = await practiceIdentity(ctx, input?.accessToken);
       const issued = await resolveLearningIdentity(actor.context);
       const history = new Map<number, Quick10History>();
-      if (issued.userId || issued.studentEmail) {
+      let candidates = parsed;
+      if (input?.firstAttemptsOnly) {
+        if (!issued.userId && !issued.studentEmail) {
+          throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to practise questions you have not answered yet." });
+        }
+        // The normal Quick 10 can reuse misses. A first-try set must exclude
+        // even the oldest saved attempt, outside the recent-history cap.
+        const attempted = await db.select({ questionId: questionAttempts.questionId }).from(questionAttempts)
+          .where(and(attemptIdentityFilter(issued.userId, issued.studentEmail), attemptCourseFilter(course.courseKey)))
+          .groupBy(questionAttempts.questionId);
+        const answered = new Set(attempted.map(a => a.questionId));
+        candidates = parsed.filter(q => !answered.has(q.id));
+      } else if (issued.userId || issued.studentEmail) {
         const attempts = await db.select({ questionId: questionAttempts.questionId, correct: questionAttempts.correct, createdAt: questionAttempts.createdAt })
           .from(questionAttempts)
           .where(and(attemptIdentityFilter(issued.userId, issued.studentEmail), attemptCourseFilter(course.courseKey)))
@@ -114,7 +127,7 @@ export const quick10Router = router({
         }
       }
 
-      const picks = pickQuick10(parsed.map(q => ({ questionNum: q.id, module: q.module, q })), history).slice(0, input?.questionCount ?? 10);
+      const picks = pickQuick10(candidates.map(q => ({ questionNum: q.id, module: q.module, q })), history).slice(0, input?.questionCount ?? 10);
       const attribution = hasAccess ? await resolveAttemptAttribution(issued, course.courseKey) : undefined;
       const attemptToken = await issuePracticeReceipt(course.questionBankKey, picks.map(p => p.question.q.id), actor.owner, !hasAccess, attribution);
       const activityTracking = await issueAssessmentActivity(actor.context, { courseKey: course.courseKey, mode: "quick10", timed: false, items: practiceActivityItems(picks.map(p => p.question.q)) }, attribution);

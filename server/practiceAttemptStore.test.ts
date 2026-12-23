@@ -63,6 +63,22 @@ describe("persistent practice save", () => {
     expect(practiceOperationHash("other-actor", input)).not.toBe(practiceOperationHash("actor-42", input));
     expect(practiceOperationHash("actor-42", { ...input, confidence: null, bookmarked: false })).toBe(practiceOperationHash("actor-42", input));
   });
+  it("acknowledges a committed answer without waiting for an observation", async () => {
+    const d = database();
+    const pending = new Promise<void>(() => {});
+    await expect(savePracticeAttempt(d.db, attempt(), () => pending)).resolves.toEqual({ success: true, correct: true });
+  });
+  it("observes only new committed answers, with no effect on retries or rollback", async () => {
+    const d = database();
+    const observer = vi.fn().mockRejectedValue(new Error("reporting unavailable"));
+    d.fail(true);
+    await expect(savePracticeAttempt(d.db, attempt(), observer)).rejects.toThrow();
+    expect(observer).not.toHaveBeenCalled();
+    d.fail(false);
+    expect(await savePracticeAttempt(d.db, attempt(), observer)).toEqual({ success: true, correct: true });
+    expect(await savePracticeAttempt(d.db, attempt(), observer)).toEqual({ success: true, correct: true });
+    expect(observer).toHaveBeenCalledOnce();
+  });
   it("acknowledges a retry without any repeated profile write", async () => {
     const d = database();
     expect(await savePracticeAttempt(d.db, attempt())).toEqual({ success: true, correct: true });

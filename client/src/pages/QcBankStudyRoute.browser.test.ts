@@ -23,7 +23,7 @@ const fixtures: Record<string, string> = {
   "@/hooks/useAssessmentActivity": "const observe=()=>{},retry=async()=>{};export const useAssessmentActivity=()=>({observe,observeFor:observe,retry,saveError:null});",
   "@/lib/reviewFunnel": "export const shouldShowReviewPrompt=()=>false,GOOGLE_REVIEW_URL='',markReviewPromptShown=()=>{},markAsReviewed=()=>{};",
   "@/lib/anonymousAnalytics": "export const getAnonymousAnalyticsId=()=>undefined;",
-  "@/lib/marketingAnalytics": "export const getMarketingAttribution=()=>({});",
+  "@/lib/marketingAnalytics": "export const getMarketingAttribution=()=>({}),paidCheckoutContext=()=>({});",
   "@/_core/hooks/useAuth": "export const useAuth=()=>({user:null,isAuthenticated:false,loading:false});",
   "@/lib/trpc": `
     const empty=[]; const missed={questions:empty,total:0}; const access={hasAccess:false};

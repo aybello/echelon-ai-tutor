@@ -42,6 +42,15 @@ describe("quiz.logAttempt idempotent retry guards", () => {
     expect(resolveAccessForRequest).toHaveBeenCalledTimes(2);
     expect(validateIssuedAttribution).toHaveBeenCalledTimes(2);
   });
+  it("never observes an earlier free preview or a team-attributed save as a personal paid answer", async () => {
+    const { owner } = await practiceIdentity(ctx);
+    const preview = await issuePracticeReceipt(input.bankKey, [input.questionId], owner, true);
+    await quizRouter.createCaller(ctx).logAttempt({ ...input, attemptToken: preview });
+    expect(vi.mocked(savePracticeAttempt).mock.calls[0][2]).toBeUndefined();
+    vi.mocked(validateIssuedAttribution).mockResolvedValueOnce({ orgId: 14, organizationMemberId: 1, flexLicenceId: null });
+    await quizRouter.createCaller(ctx).logAttempt({ ...input, attemptToken });
+    expect(vi.mocked(savePracticeAttempt).mock.calls[1][2]).toBeUndefined();
+  });
   it("rejects expired receipt replay before reading the saved operation", async () => {
     expect(await quizRouter.createCaller(ctx).logAttempt({ ...input, attemptToken })).toEqual({ success: true, correct: true });
     expect(savePracticeAttempt).toHaveBeenCalledTimes(1);
@@ -91,6 +100,6 @@ describe("quiz.logAttempt idempotent retry guards", () => {
     vi.mocked(savePracticeAttempt).mockRejectedValue(new Error("rollback"));
     expect(await quizRouter.createCaller(ctx).logAttempt({ ...input, attemptToken })).toEqual({ success: false });
     expect(savePracticeAttempt).toHaveBeenCalledTimes(1);
-    expect(savePracticeAttempt).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ operationId: input.operationId }));
+    expect(savePracticeAttempt).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ operationId: input.operationId }), expect.any(Function));
   });
 });

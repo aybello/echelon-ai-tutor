@@ -8,6 +8,7 @@ import type { CeuCurriculum, CeuLearningRecord } from "../../shared/ceuLearning"
 const previewPath = typeof window === "undefined" ? "" : window.location.hash;
 export const course = (ceuCurricula.find(item => previewPath.startsWith(`#/continuing-education/${item.key}`)) ?? curriculum) as CeuCurriculum;
 const anonymous = previewPath.includes("previewAnonymous=1");
+const paidAccessDenied = previewPath.includes("previewPaidDenied=1");
 const now = "2026-10-01T18:00:00.000Z";
 export const practiceQuestions = [
   { id: 1, module: "Coagulation & Flocculation", difficulty: "medium", question: "Raw-water turbidity rises after a storm. What is the most useful first step before changing the coagulant dose?", options: ["Double the existing dose immediately", "Run jar tests using a representative sample of the changed water", "Reduce the flocculation time by half", "Stop checking the settled-water turbidity"], correctIndex: 1, explanation: "Jar tests help compare doses under the changed raw-water conditions. Confirm sample representativeness, pH and alkalinity, then monitor the plant response before making further adjustments." },
@@ -53,7 +54,7 @@ export function previewResult(path: string, input: any): any {
       generatedAt:now, periodDays:30,
       funnel:{marketingPageViews:300, productSelections:50, buyerPathSelections:60, courseBrowses:120, previewPlansRequested:14, previewPlansOffered:60, previewGateHits:25, checkoutStarts:30, checkoutCompletions:20, signups:18, accessActivations:16, quizStarts:90, quizCompletions:40, diagnosticCompletions:10, mockExamCompletions:8},
       engagement:{weeklyActiveLearners:12, sevenDayReturnRate:60, sevenDayReturnCohort:10, sevenDayReturners:6, thirtyDayReturnRate:50, thirtyDayReturnCohort:8, thirtyDayReturners:4, recordedStudySessionCompletions:30, recordedStudySessionStarts:35, trainingRecordsAttested:0, trainingHoursExports:0, medianMinutesToFirstQuiz:4, quizImprovementPercentagePoints:5, quizImprovementSampleSize:3},
-      commercial:{learningActivationRate:80, learningActivated:8, accessCohortSize:10, quizCompletionRate:80, quizCompleters:8, quizStarterCohortSize:10, pricingToCheckoutRate:20, attributedCheckouts:10, pricingCohortSize:50, refundRate:0, renewals:0, cancellations:0},
+      commercial:{paidCourses:{paidOrders:12,unobserved:2,denied:paidAccessDenied ? 1 : 0,overdue:paidAccessDenied ? 1 : 2,waiting:0,review:[{purchaseId:19,productKey:"class1-water",reason:paidAccessDenied ? "denied" : "overdue"},{purchaseId:27,productKey:"oit",reason:"overdue"}]}, learningActivationRate:80, learningActivated:8, accessCohortSize:10, quizCompletionRate:80, quizCompleters:8, quizStarterCohortSize:10, pricingToCheckoutRate:20, attributedCheckouts:10, pricingCohortSize:50, refundRate:0, renewals:0, cancellations:0},
       teams:{assignedSeats:2, totalSeats:5, utilizationRate:40, allAccess:{assignedSeats:2,totalSeats:5}, coursePass:{allocatedLicences:0,totalLicences:0,activatedLicences:0}},
       teamPipeline:{ordersStarted:9, ordersPaid:2, ordersAwaitingPayment:6, ordersFollowedUp:1, valueAwaitingPaymentCAD:1074},
       outcomes:{passRate:null, passed:0, failed:0, averageReadinessPassed:null, averageReadinessFailed:null},

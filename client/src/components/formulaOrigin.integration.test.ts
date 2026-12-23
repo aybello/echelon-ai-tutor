@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement, type ReactElement } from "react";
 import ts from "typescript";
+import { publicFaq } from "@shared/publicFaq";
 import { describe, expect, it } from "vitest";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import { funnelProvince } from "@shared/funnelNavigation";
@@ -13,7 +14,7 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), "client/src",
 const quiz = read("components/QuizShell.tsx");
 const mock = read("components/MockExamShell.tsx");
 const app = read("App.tsx");
-const faq = read("pages/FAQ.tsx");
+
 
 // Execute the actual small TSX functions with isolated bindings: no shell mounts,
 // browser, entitlement calls, timers, database, or network services are involved.
@@ -140,18 +141,7 @@ describe("legacy formula redirects", () => {
   }
 });
 
-const faqAst = ts.createSourceFile("FAQ.tsx", faq, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const faqDeclaration = faqAst.statements.filter(ts.isVariableStatement)
-  .flatMap(statement => statement.declarationList.declarations).find(declaration => declaration.name.getText(faqAst) === "questions");
-if (!faqDeclaration?.initializer) throw new Error("Missing FAQ answers");
-const faqExpression = ts.transpileModule(`return (${faqDeclaration.initializer.getText(faqAst)});`, {
-  compilerOptions: { target: ts.ScriptTarget.ES2022 },
-}).outputText;
-const faqRows: [string, string | typeof operatorCountAnswer][] =
-  new Function("operatorCountAnswer", faqExpression)(operatorCountAnswer);
-const answers = new Map(faqRows.map(([question, answer]) =>
-  [question, typeof answer === "function" ? answer(operatorInventory(), "en") : answer] as const
-));
+const answers = new Map<string, string>(publicFaq(operatorInventory(), "en").map(({ question, answer }) => [question, answer]));
 
 describe("client FAQ hydration copy", () => {
   it("renders the operator inventory answer using the shared snapshot", () => {
@@ -176,7 +166,7 @@ describe("client FAQ hydration copy", () => {
     expect(answer).not.toContain("every course");
   });
   it("makes inclusions course-specific and leaves the refund policy paragraph unchanged", () => {
-    expect(answers.get("What does Echelon include?")).toContain("Study tools and question totals vary by course.");
+    expect(answers.get("What does Echelon include?")).toContain("Course inclusions and question totals vary by course.");
     expect(answers.get("What does Echelon include?")).toContain("not every tool is included in Ontario 309A preparation");
     expect(answers.get("How do refunds work?")).toBe("Refund eligibility depends on the product and timing. Review the Refund Policy before purchase or contact abello@echeloninstitute.ca.");
   });

@@ -1,3 +1,4 @@
+import { observePaidCourse } from "../paidCourseActivation";
 import { createHash, randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { and, eq, inArray } from "drizzle-orm";
@@ -204,6 +205,12 @@ export const pennsylvaniaSessionRouter = router({
       });
     } catch (error) {
       if (!await existing()) throw error;
+      return scores;
+    }
+    for (const [i, section] of sections.entries()) {
+      if (!attributions[i].orgId && !attributions[i].flexLicenceId && input.answers[i].some(answer => answer !== null)) {
+        void observePaidCourse(ctx, paForms[section.test].course, "paid_course_answered");
+      }
     }
     return scores;
   }),

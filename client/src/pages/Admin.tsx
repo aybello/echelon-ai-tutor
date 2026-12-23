@@ -46,6 +46,7 @@ import {
 import ExamResultsReport from "@/components/admin/ExamResultsReport";
 import type { LucideIcon } from "lucide-react";
 import "./admin.css";
+import "./AdminReports.css";
 
 type Tab = "learners" | "insights" | "leads" | "trials" | "waitlist" | "errors" | "scores" | "revenue" | "subscriptions" | "health" | "feedback" | "orgs" | "questions" | "changelog" | "recovery" | "explorer" | "managedDesk" | "examResults";
 type ReviewStatus = "unreviewed" | "in_review" | "approved" | "rejected";
@@ -638,6 +639,7 @@ export default function Admin() {
       tab: "scores" as Tab,
     },
   ];
+  const paidCourses = kpisQ.data?.commercial?.paidCourses;
   const founderActions = [
     { number: "01", title: "Inspect paid conversion", detail: "Review purchase records and use the guarded Stripe check when a stored record needs verification.", status: "Revenue", action: "Review", tab: "revenue" as Tab },
     { number: "02", title: "Check team-seat health", detail: "Confirm available seats and active organization access without changing member assignments from this overview.", status: "Teams", action: "Open", tab: "orgs" as Tab },
@@ -664,7 +666,7 @@ export default function Admin() {
     { label: "Captured leads", value: leadsQ.data?.uniquePeople ?? "—", note: leadsQ.data ? `${leadsQ.data.openLeads} open, ${leadsQ.data.newLast7Days} new in 7 days` : "Every email captured across the product", period: "All time", tab: "leads" as Tab },
     { label: "Trial signups", value: stats.data?.trialCount ?? "—", note: "All stored trial-signup records", period: "All time", tab: "trials" as Tab },
     { label: "Weekly active learners", value: kpisQ.data?.engagement?.weeklyActiveLearners ?? "—", note: "Recorded learning activity in 7 days", period: "Last 7 days", tab: "learners" as Tab },
-    { label: "Learning activation", value: formatAdminPercent(kpisQ.data?.commercial?.learningActivationRate), note: kpisQ.data?.commercial ? `${kpisQ.data.commercial.learningActivated} of ${kpisQ.data.commercial.accessCohortSize} new activations` : "Newly activated learners who started learning", period: `Last ${overviewDays} days`, tab: "scores" as Tab },
+    { label: "Paid course starts", value: formatAdminPercent(kpisQ.data?.commercial?.learningActivationRate), note: kpisQ.data?.commercial ? `${kpisQ.data.commercial.learningActivated} of ${kpisQ.data.commercial.accessCohortSize} observed orders have a verified answer in the purchased course` : "First verified answer in the purchased course", period: `Last ${overviewDays} days`, tab: "revenue" as Tab },
     { label: "Team seats used", value: kpisQ.data?.teams ? `${kpisQ.data.teams.assignedSeats}/${kpisQ.data.teams.totalSeats}` : "—", note: "Current allocation across active team plans", period: "Now", tab: "orgs" as Tab },
     { label: "Feedback", value: stats.data ? `${stats.data.feedbackCount} · ${stats.data.avgRating}/5` : "—", note: "All submitted learner feedback", period: "All time", tab: "feedback" as Tab },
   ];
@@ -792,6 +794,35 @@ export default function Admin() {
               ))}
             </section>
             {(stats.error || kpisQ.error || businessQ.error) && <p className="admin-panel-error" role="alert">Some summary data could not be refreshed. Use Refresh to try again.</p>}
+
+            {paidCourses && <details className="admin-report-details" open={paidCourses.denied > 0}>
+              <summary>Paid course starts · {overviewDays} days</summary>
+              <section className="admin-priority-card" aria-labelledby="course-starts-title">
+              <div className="admin-panel-heading">
+                <h2 id="course-starts-title">Paid course starts · {overviewDays} days</h2>
+                <button type="button" className="admin-text-action" onClick={() => selectSection("revenue")}>Review purchases →</button>
+              </div>
+              {paidCourses.denied > 0 && <p role="alert" style={{ color: "#991b1b", fontWeight: 700 }}>
+                Access denied on the most recent check for {paidCourses.denied} paid {paidCourses.denied === 1 ? "pass" : "passes"}. Review these orders first.
+              </p>}
+              {kpisQ.data?.commercial.accessCohortSize
+                ? <p><strong>{kpisQ.data.commercial.learningActivated} of {kpisQ.data.commercial.accessCohortSize}</strong> observed orders have a server-verified answer in the purchased course.</p>
+                : <p>No verified course checks for this group yet.</p>}
+              <p>{paidCourses.overdue} with access and no recorded answer after 24 hours · {paidCourses.waiting} still in the first 24 hours</p>
+              <p style={{ color: "#475569" }}>
+                {paidCourses.unobserved} of {paidCourses.paidOrders} active individual orders have no recorded check. They are excluded from the rate.
+                Measurement choices and earlier purchases can leave gaps. A missing answer alone does not establish a lockout.
+              </p>
+              {paidCourses.review.length > 0 && <details open={paidCourses.denied > 0}>
+                <summary>Orders to review ({paidCourses.review.length})</summary>
+                <ul style={{ paddingLeft: 20, maxHeight: 220, overflowY: "auto" }}>
+                  {paidCourses.review.map(order => <li key={order.purchaseId} style={{ overflowWrap: "anywhere" }}>
+                    <strong>#{order.purchaseId}</strong> · {order.productKey} · {order.reason === "denied" ? "Access denied" : "No recorded answer after 24 hours"}
+                  </li>)}
+                </ul>
+              </details>}
+              </section>
+            </details>}
 
             <section className="admin-priority-card" aria-labelledby="priority-title">
               <div className="admin-panel-heading"><h2 id="priority-title">Priorities</h2><button type="button" className="admin-text-action" onClick={() => selectSection("learners")}>View learner activity →</button></div>
@@ -940,7 +971,7 @@ export default function Admin() {
                     </section>)}</div>;
                   })()}
                   <div className="admin-scorecard-notes">
-                    <p><strong>Readiness calibration:</strong> learners who passed averaged <b>{kpisQ.data.outcomes.averageReadinessPassed ?? "—"}</b>; learners who failed averaged <b>{kpisQ.data.outcomes.averageReadinessFailed ?? "—"}</b>. Diagnostic completions: <b>{kpisQ.data.funnel.diagnosticCompletions}</b>. Mock exams completed: <b>{kpisQ.data.funnel.mockExamCompletions}</b>.</p>
+                    <p><strong>Reconstructed study estimates</strong> averaged <b>{kpisQ.data.outcomes.averageReadinessPassed ?? "—"}</b> for reported passes and <b>{kpisQ.data.outcomes.averageReadinessFailed ?? "—"}</b> for reported failures. The pass rate counts the latest result per learner and course. Estimates use learner activity before the exam date (UTC) and have not been calibrated. Diagnostic completions: <b>{kpisQ.data.funnel.diagnosticCompletions}</b>. Mock exams completed: <b>{kpisQ.data.funnel.mockExamCompletions}</b>.</p>
                     <p><strong>Team breakdown:</strong> All-Access <b>{kpisQ.data.teams.allAccess.assignedSeats}/{kpisQ.data.teams.allAccess.totalSeats}</b> assigned; Course Pass <b>{kpisQ.data.teams.coursePass.allocatedLicences}/{kpisQ.data.teams.coursePass.totalLicences}</b> allocated and <b>{kpisQ.data.teams.coursePass.activatedLicences}</b> activated.</p>
                   </div>
                 </>
@@ -1513,9 +1544,9 @@ export default function Admin() {
                     </tr>
                   </thead>
                   <tbody>
-                    {purchasesQ.data.map((row, i) => (
+                    {purchasesQ.data.map(row => (
                       <tr key={row.id} className="admin-row" style={{ borderTop: "1px solid rgba(0,0,0,0.04)" }}>
-                        <td style={{ padding: "12px 16px", fontSize: 11, color: "#475569" }}>{i + 1}</td>
+                        <td style={{ padding: "12px 16px", fontSize: 11, color: "#475569" }}>#{row.id}</td>
                         <td style={{ padding: "12px 16px" }}>
                           <div style={{ fontSize: 12, fontWeight: 700, color: "#1E293B" }}>{row.productName}</div>
                           <div style={{ fontSize: 10, color: "#64748B", marginTop: 2 }}>{row.productKey}</div>

@@ -56,7 +56,7 @@ export default function ExamResultsReport({ enabled }: { enabled: boolean }) {
           <Stat label="How well Echelon prepared them" value={data.feedback.averageRating === null ? "—" : `${data.feedback.averageRating}/5`} note={`${data.feedback.count} ratings · ${[5, 4, 3, 2, 1].map(score => `${score}★ ${data.feedback.ratingCounts[score as 1 | 2 | 3 | 4 | 5]}`).join(" · ")}`} />
         </div>
         <p style={{ margin: 0, fontSize: 12, color: "#64748B" }}>
-          Each learner counts once per course (their latest result). The pass rate leaves out no-shows. Results are self-reported or entered by a team manager, not confirmed with the certifying body.
+          Each learner counts once per course using the latest exam date available. The pass rate leaves out no-shows. Results are self-reported or entered by a team manager, not confirmed with the certifying body. Readiness averages include only learner estimates reconstructed from activity before the exam date (UTC). Older recording-time estimates and manager scores are excluded.
         </p>
 
         <div style={card}>

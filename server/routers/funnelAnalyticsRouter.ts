@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { publicProcedure, router } from "../_core/trpc";
 import { trackEvent } from "../analytics";
+import { plantTourIds } from "../../shared/plantTourRoutes";
 import { ALL_PRODUCTS } from "../../shared/products";
 
 const visitorId = z.string().min(16).max(128);
@@ -50,6 +51,11 @@ export const funnelAnalyticsRouter = router({
   track: publicProcedure
     .input(z.discriminatedUnion("event", [
       z.object({
+        event: z.literal("plant_tour_engagement"),
+        tourId: z.enum(plantTourIds),
+        action: z.enum(["viewed", "started", "answer_revealed", "lab_opened"]),
+      }).strict(),
+      z.object({
         event: z.literal("marketing_page_viewed"),
         page: marketingPage,
         visitorId,
@@ -91,6 +97,11 @@ export const funnelAnalyticsRouter = router({
       }),
     ]))
     .mutation(async ({ input, ctx }) => {
+      if (input.event === "plant_tour_engagement") {
+        // Anonymous counts only. Free tours cannot satisfy paid-course activation.
+        await trackEvent(input.event, { extra: { tourId: input.tourId, action: input.action } });
+        return { success: true };
+      }
       const identity = {
         userId: ctx.user?.id?.toString() ?? null,
         email: ctx.user?.email ?? ctx.studentEmail ?? null,

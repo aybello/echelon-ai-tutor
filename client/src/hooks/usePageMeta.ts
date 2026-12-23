@@ -9,6 +9,7 @@ interface PageMetaOptions {
   title: string;
   description: string;
   keywords?: string;
+  image?: string;
   path?: string;
   usOnly?: boolean;
   noindex?: boolean;
@@ -30,7 +31,7 @@ function setMeta(name: string, content: string, property = false) {
   el.setAttribute("content", content);
 }
 
-export function usePageMeta({ title, description, keywords, path, usOnly, noindex, locale: pageLocale }: PageMetaOptions) {
+export function usePageMeta({ title, description, keywords, path, usOnly, noindex, image = OG_IMAGE, locale: pageLocale }: PageMetaOptions) {
   const [location] = useLocation();
   // A page whose content has a fixed language (a Quebec course) says so; every
   // other page follows the visitor's chosen site language.
@@ -51,7 +52,7 @@ export function usePageMeta({ title, description, keywords, path, usOnly, noinde
     if (keywords) setMeta("keywords", keywords); else document.querySelector('meta[name="keywords"]')?.remove();
     setMeta("og:title", fullTitle, true);
     setMeta("og:description", description, true);
-    setMeta("og:image", OG_IMAGE, true);
+    setMeta("og:image", image, true);
     setMeta("og:type", "website", true);
     setMeta("og:site_name", BASE_TITLE, true);
     // A French page must not advertise an English locale to a crawler either.
@@ -59,7 +60,7 @@ export function usePageMeta({ title, description, keywords, path, usOnly, noinde
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", fullTitle);
     setMeta("twitter:description", description);
-    setMeta("twitter:image", OG_IMAGE);
+    setMeta("twitter:image", image);
     setMeta("robots", stagedQuebecLanding || foreignQuebecLanding ? "noindex, follow" : blocked ? "noindex, nofollow" : "index, follow");
     // Server-owned page schema must not describe the previous route after SPA navigation.
     if (route.path !== initialDocumentPath) document.head.querySelectorAll('script[type="application/ld+json"]:not([data-structured-data])').forEach(el => el.remove());
@@ -72,5 +73,5 @@ export function usePageMeta({ title, description, keywords, path, usOnly, noinde
         const el = document.createElement("link"); el.rel = "alternate"; el.hreflang = alternate.language; el.href = alternate.href; document.head.appendChild(el);
       }
     }
-  }, [title, description, keywords, path, usOnly, noindex, locale, location]);
+  }, [title, description, keywords, path, usOnly, noindex, image, locale, location]);
 }

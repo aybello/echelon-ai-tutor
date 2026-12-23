@@ -365,6 +365,8 @@
   gap: 24px;
 }
 .pt-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
@@ -382,7 +384,7 @@
   flex-direction: column;
   text-align: left;
   width: 100%;
-  height: 100%;
+  flex: 1;
 }
 .pt-media {
   position: relative;
@@ -1329,5 +1331,113 @@
 @media (max-width: 450px) {
   .pt-page .pt-film-caption {
     min-height: 88px;
+  }
+}
+
+/* Permanent lesson links retain the gallery's one-click modal and filter state. */
+.pt-study-link,
+.pt-back,
+.pt-review :is(summary, a) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.pt-study-link {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 9px 20px;
+  background: var(--surface);
+}
+.pt-study .pt-inner {
+  width: min(1030px, 94%);
+  padding-top: 12px;
+}
+.pt-back {
+  width: fit-content;
+  margin-bottom: 9px;
+}
+.pt-inline {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px #17324810;
+}
+.pt-inline .pt-window {
+  scroll-margin-top: 80px;
+}
+.pt-page .pt-inline .pt-window-head {
+  padding: 20px 24px;
+}
+.pt-page .pt-inline .pt-window-head > div:first-child {
+  padding-right: 0;
+}
+.pt-inline h1 {
+  font-size: clamp(22px, 2.2vw, 29px);
+  margin: 6px 0;
+}
+.pt-review {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 28px;
+  margin: 26px 0;
+  align-items: start;
+}
+.pt-review > div {
+  padding: 18px 0;
+  color: var(--body);
+}
+.pt-review .pt-illustration {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.pt-review section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px 24px;
+}
+.pt-review h2 {
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.pt-review .pt-overline {
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.pt-review summary {
+  color: var(--blue);
+  width: fit-content;
+}
+.pt-review summary::-webkit-details-marker {
+  display: none;
+}
+.pt-review details[open] summary svg {
+  transform: rotate(180deg);
+}
+.pt-review a {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+@media (max-width: 740px) {
+  .pt-review {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pt-review > div {
+    padding: 0 8px;
+  }
+  .pt-review section {
+    padding: 17px;
+  }
+  .pt-page .pt-inline .pt-window-head {
+    padding: 14px;
   }
 }

@@ -1,6 +1,9 @@
 /** Read-only checks of the public responses delivered by the production proxy. */
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
+import { plantTourIds, tourPath } from "../shared/plantTourRoutes";
+import { OIT_FORMAT, oitPracticeSummary } from "../shared/ontarioOit";
+import { reviewedOperatorGuides } from "../server/content/reviewedOperatorGuides.mjs";
 import { SITE_ORIGINS } from "../shared/sitePolicy";
 import { US_STATE_NAMES } from "../shared/usStateNames";
 import { COURSE_SEO_PAGES } from "../shared/seoCatalog";
@@ -32,6 +35,19 @@ export async function verifyRegionalSeo(read = readPublicPage) {
       m => m[1]
     );
     const unique = new Set(urls);
+    const short = await read(origin + "/llms.txt");
+    const full = await read(origin + "/llms-full.txt");
+    for (const reference of [short, full]) {
+      assert(reference.includes(origin + "/"), `${origin} missing from its own AI reference`);
+      assert(!reference.includes(us ? SITE_ORIGINS.CA : SITE_ORIGINS.US), `${origin} cross-regional link`);
+      assert(!reference.includes(us ? "CA$" : "US$"), `${origin} wrong reference currency`);
+      if (us) assert(reference.includes("/courses/us-texas-class-d-water"), "Missing Texas Class D");
+      else assert(reference.includes(oitPracticeSummary()), "OIT practice formats");
+    }
+    for (const id of plantTourIds) {
+      assert.equal(unique.has(origin + tourPath(id)), !us, `${origin} tour sitemap entry for ${id}`);
+      assert.equal(full.includes(origin + tourPath(id) + ")"), !us, `${origin} tour reference for ${id}`);
+    }
     assert.equal(
       unique.size,
       urls.length,
@@ -40,6 +56,7 @@ export async function verifyRegionalSeo(read = readPublicPage) {
     for (const url of urls)
       assert.equal(new URL(url).origin, origin, `Wrong domain for ${url}`);
     for (const state of US_STATE_NAMES) {
+      assert.equal(full.includes(origin + "/us/states/" + state.slug + ")"), us, `${origin} state guide for ${state.name}`);
       assert.equal(
         unique.has(origin + "/us/states/" + state.slug),
         us,
@@ -86,6 +103,14 @@ export async function verifyRegionalSeo(read = readPublicPage) {
         await page(path);
     } else {
       await page("/canada/ontario");
+      for (const path of ["/oit", "/faq"]) {
+        const html = await page(path);
+        assert(html.includes(OIT_FORMAT.en.official) && html.includes(oitPracticeSummary()), `${path} practice and official formats`);
+      }
+      for (const id of plantTourIds) {
+        const html = await page(tourPath(id));
+        assert(html.includes("English transcript") && html.includes("Check your understanding"), `Tour content missing for ${id}`);
+      }
     }
 
     const shared = COURSE_SEO_PAGES.filter(course =>
@@ -130,12 +155,30 @@ export async function verifyRegionalSeo(read = readPublicPage) {
   return reports;
 }
 
+/** Separate from the static checks because production articles come from the CMS. */
+export async function verifyPublishedGuides(read = readPublicPage) {
+  for (const guide of reviewedOperatorGuides) {
+    const url = SITE_ORIGINS.CA + "/blog/" + guide.slug;
+    const html = await read(url);
+    const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1] ?? "";
+    assert(article.includes("<h1>"), `${url} article missing`);
+    assert(!/Water (?:&|&amp;) Process Industry|every Canadian certification exam/i.test(html), `${url} outdated coverage`);
+    for (const [, href] of guide.content.matchAll(/href="(https:\/\/[^"]+)"/g)) {
+      assert(article.includes(href), `${url} review source ${href}`);
+    }
+  }
+  return reviewedOperatorGuides.length;
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   verifyRegionalSeo()
-    .then(reports => console.table(reports))
+    .then(async reports => {
+      console.table(reports);
+      console.log(`Verified ${await verifyPublishedGuides()} published guides.`);
+    })
     .catch(error => {
       console.error(error.message);
       process.exitCode = 1;

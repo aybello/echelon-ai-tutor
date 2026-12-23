@@ -28,6 +28,7 @@ import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { getStateByCode, usLocalExamLabel } from "@shared/usExamRouting";
 import { missouriCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
+import USCourseFit from "@/components/USCourseFit";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
@@ -1282,6 +1283,8 @@ export default function Pricing() {
   if (!pricingSearch.has("province") && pricingSearch.get("country") !== "US" && savedProvince === "ns") {
     pricingSearch.set("province", "NS");
   }
+  // Never present one of several conflicting state parameters as verified.
+  if (pricingSearch.getAll("state").length > 1) pricingSearch.set("state", "");
   const searchString = pricingSearch.toString();
   const pricingSelection = readPricingSelection(searchString);
   const selectedProvince = pricingSelection.province;
@@ -2247,6 +2250,7 @@ function ProductCard({
 
       {/* CTA footer */}
       <div style={{ padding: "0 16px 16px", display: "flex", flexDirection: "column", gap: 6 }}>
+        {usPricingSearch && <USCourseFit courseKey={product.key} stateCode={pricingState?.code} />}
         {otherSite && product.available ? (
           <a href={otherSite} className="block rounded-xl bg-blue-700 px-4 py-3 text-center font-bold text-white">
             {us ? tr("Continue on the US site", "Continuer sur le site américain") : tr("Continue on the Canadian site", "Continuer sur le site canadien")} →

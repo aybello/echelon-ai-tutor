@@ -1,15 +1,16 @@
 import { createRequire } from "node:module";
 import { drizzle } from "drizzle-orm/mysql-proxy";
 import { describe, expect, it, vi } from "vitest";
+import { READINESS_MODEL_VERSION } from "./_core/readiness";
 import { getDb } from "./db";
 import { examEmailWorkKey } from "./examFollowupLedger";
-import { parseFeedbackComment, readExamResultsReport, summarizeExamResults, type ReportOutcome } from "./examResultsReport";
+import { examOutcomeKpis, parseFeedbackComment, readExamResultsReport, summarizeExamResults, type ReportOutcome } from "./examResultsReport";
 
 vi.mock("./db", () => ({ getDb: vi.fn() }));
 
 const day = (d: number) => new Date(Date.UTC(2026, 11, d, 12));
 const outcome = (email: string, courseKey: string, result: ReportOutcome["result"], recordedAt: Date, extra: Partial<ReportOutcome> = {}): ReportOutcome =>
-  ({ memberEmail: email, courseKey, result, orgId: 0, readinessScoreAtOutcome: null, recordedAt, ...extra });
+  ({ memberEmail: email, courseKey, result, orgId: 0, readinessScoreAtOutcome: null, recordedAt, examDate: recordedAt, readinessModelVersion: READINESS_MODEL_VERSION, ...extra });
 
 describe("exam results report", () => {
   it("counts each learner once per course by their latest result and leaves no-shows out of the rate", () => {
@@ -30,9 +31,38 @@ describe("exam results report", () => {
     expect(class1).toMatchObject({ passed: 1, failed: 1, noShow: 1, passRate: 50, avgReadinessPassed: 82, avgReadinessFailed: 60 });
   });
 
+  it("keeps retakes by sitting date and separates old scores, manager models and dates without replies", () => {
+    const report = summarizeExamResults({
+      outcomes: [
+        outcome("a@x.test", "oit", "passed", day(5), { readinessScoreAtOutcome: 80 }),
+        outcome("a@x.test", "oit", "failed", day(7), { examDate: day(1), readinessScoreAtOutcome: 40 }),
+        outcome("b@x.test", "oit", "passed", day(4), { readinessScoreAtOutcome: 90, readinessModelVersion: "estimated-readiness-v1" }),
+        outcome("c@x.test", "oit", "passed", day(5), { readinessScoreAtOutcome: 10, orgId: 7 }),
+      ],
+      examDates: [{ email: "a@x.test", productKey: "oit", examDate: day(2) }],
+      completedFollowupKeys: new Set([examEmailWorkKey("a@x.test", "oit", day(2), -1)]),
+      feedback: [],
+    });
+    expect(report.byCourse[0]).toMatchObject({ passed: 3, failed: 0, avgReadinessPassed: 80 });
+    expect(report.followUp.answered).toBe(0);
+  });
+
+  it("keeps the headline pass rate independent of model version and missing estimates", () => {
+    const rows = [
+      outcome("a@x.test", "oit", "passed", day(5), { readinessScoreAtOutcome: 81 }),
+      outcome("a@x.test", "oit", "failed", day(6), { examDate: day(1), readinessScoreAtOutcome: 36 }),
+      outcome("b@x.test", "oit", "failed", day(5), { readinessScoreAtOutcome: 75, readinessModelVersion: "legacy" }),
+      outcome("c@x.test", "oit", "failed", day(5), { orgId: 7, readinessScoreAtOutcome: 60 }),
+      outcome("d@x.test", "oit", "no_show", day(5)),
+    ];
+    expect(examOutcomeKpis(rows)).toEqual({
+      passed: 1, failed: 2, noShow: 1, passRate: 33.3, averageReadinessPassed: 81, averageReadinessFailed: null,
+    });
+  });
+
   it("measures follow-up emails sent and answered", () => {
     const report = summarizeExamResults({
-      outcomes: [outcome("a@x.test", "class1-water", "passed", day(9))],
+      outcomes: [outcome("a@x.test", "class1-water", "passed", day(9), { examDate: day(5) })],
       examDates: [
         { email: "a@x.test", productKey: "class1-water", examDate: day(5) },
         { email: "b@x.test", productKey: "class1-water", examDate: day(2) },
@@ -51,7 +81,7 @@ describe("exam results report", () => {
 
   it("counts a single catch-up request once across course aliases and ignores other dates and courses", () => {
     const report = summarizeExamResults({
-      outcomes: [outcome("a@x.test", "class1-water", "passed", day(9))],
+      outcomes: [outcome("a@x.test", "class1-water", "passed", day(9), { examDate: day(1) })],
       examDates: [
         { email: " A@x.test ", productKey: " CLASS1 ", examDate: day(1) },
         { email: "a@x.test", productKey: "class1-water", examDate: day(1) },
@@ -73,11 +103,11 @@ describe("exam results report", () => {
     try {
       sqlite.exec(`
         CREATE TABLE exam_dates (email TEXT, productKey TEXT, examDate TEXT, remindersSent TEXT);
-        CREATE TABLE exam_outcomes (memberEmail TEXT, courseKey TEXT, result TEXT, orgId INTEGER, readinessScoreAtOutcome INTEGER, recordedAt TEXT);
+        CREATE TABLE exam_outcomes (memberEmail TEXT, courseKey TEXT, result TEXT, orgId INTEGER, readinessScoreAtOutcome INTEGER, recordedAt TEXT, examDate TEXT, readinessModelVersion TEXT);
         CREATE TABLE user_feedback (email TEXT, examType TEXT, rating INTEGER, comment TEXT, createdAt TEXT, feedbackType TEXT);
         CREATE TABLE scheduled_work (workKey TEXT PRIMARY KEY, status TEXT);
-        INSERT INTO exam_outcomes VALUES ('catchup@x.test', 'oit', 'passed', 0, NULL, '2020-02-02 12:00:00'),
-                                         ('uncertain@x.test', 'oit', 'failed', 0, NULL, '2020-02-02 12:00:00');
+        INSERT INTO exam_outcomes VALUES ('catchup@x.test', 'oit', 'passed', 0, NULL, '2020-02-02 12:00:00', '2020-01-01 12:00:00', NULL),
+                                         ('uncertain@x.test', 'oit', 'failed', 0, NULL, '2020-02-02 12:00:00', '2020-01-01 12:00:00', NULL);
       `);
       const date = new Date("2020-01-01T12:00:00Z");
       const add = (email: string, history: string, first?: string, week?: string) => {

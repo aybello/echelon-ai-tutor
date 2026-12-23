@@ -31,7 +31,7 @@ export type ExamOutcomeSummary = OutcomeCounts & {
   /** Most recent 12 calendar months that have at least one result, oldest first. Key is YYYY-MM. */
   byMonth: Array<OutcomeCounts & { month: string }>;
   recent: Array<{ memberEmail: string; courseKey: string; result: RecordedOutcome["result"]; date: Date }>;
-  /** Average study estimate recorded just before the result, only when there are enough of both groups. */
+  /** Average reconstructed study estimate from before the exam day, only when there are enough of both groups. */
   avgEstimateWhenPassed: number | null;
   avgEstimateWhenFailed: number | null;
 };

@@ -1,3 +1,5 @@
+import { publicFaq, publicFaqSchema } from "../shared/publicFaq";
+import { OIT_FORMAT, oitPracticeSummary, OWWCO_OIT_URL } from "../shared/ontarioOit";
 import { preferUSCourseView } from "../shared/usStudyContext";
 import { getCourseSeoContent } from "../shared/courseSeoContent";
 import { courseDiscovery } from "../shared/courseDiscovery";
@@ -73,6 +75,7 @@ import {
   type EquipmentDefinition,
 } from "../shared/equipmentRegistry";
 import { equipmentChecks } from "../shared/equipmentChecks";
+import { plantTourPages, selectTourChapter, tourIndexHtml } from "./plantTourPages";
 import { getStudyUtilityPageMeta } from "./studyUtilityPageMeta";
 
 const SITE_URL = "https://echeloninstitute.ca";
@@ -91,6 +94,8 @@ export interface PageMeta {
   title: string;
   description: string;
   h1: string;
+  image?: string;
+  sitemapVideo?: string;
   /** Rich body copy for crawlers — plain text paragraphs, H2s, internal links */
   bodyHtml?: string;
   /** Optional JSON-LD schema block (already serialized) */
@@ -147,78 +152,7 @@ function bankSize(key: string, language: "en" | "fr" = "en"): string {
     : ` · ${count.toLocaleString("en-CA")} practice questions in the full bank as of ${inventoryDate("en")}`;
 }
 
-function buildFaqJsonLd(): string {
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is Echelon Institute?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Echelon Institute is an independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. It offers Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams. Course inclusions and question totals vary.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which certifications and regions does Echelon cover?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Echelon provides Ontario-specific OIT and Class 1–4 operator preparation, WPI-aligned Class I–IV courses for treatment, distribution, and collection candidates in Canada and supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Availability varies by course and jurisdiction; confirm current requirements with your certifying authority.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is there a free trial?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Paid operator courses include 15 free practice questions and 10 AI Tutor messages. The OIT preview also includes 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How do I get access for my team or utility?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Echelon offers team plans for utilities, municipalities, and training organizations. Team plans include bulk seat pricing and a shared dashboard. Contact abello@echeloninstitute.ca or visit the Pricing page to learn more.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the OIT exam in Ontario?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The Operator-in-Training (OIT) certification is the entry-level credential for Ontario water and wastewater operators, issued by the Ministry of the Environment, Conservation and Parks (MECP). It is a prerequisite for all Class 1–4 certifications. The exam consists of 100 multiple-choice questions covering water treatment, distribution, wastewater treatment, and collection systems.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How many practice questions are available?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: inventoryAnswer,
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the AI tutor?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The Echelon AI tutor is a 24/7 study assistant trained on water and wastewater operator content. It can explain concepts, walk through calculation steps, clarify regulations, and answer questions about any topic in your course — all in plain language.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How much does Echelon cost?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "For paid operator courses, individuals purchase one 12-month Exam Pass for a selected course with a one-time payment. Team plans are available for utilities and municipalities. Ontario 309A practice and mock exams are free. Visit echeloninstitute.ca/pricing for current pricing.",
-        },
-      },
-    ],
-  });
-}
+const faqRows = publicFaq(inventory, "en");
 
 function buildOrganizationJsonLd(): string {
   return JSON.stringify({
@@ -487,7 +421,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       </ul>
 
       <h2>One Selected OIT Course for ${formatCad(INDIVIDUAL_PRICES_CAD.oit)}</h2>
-      <p>A paid Exam Pass provides 12 months of access from successful payment for one named learner and includes the selected question bank, 400+ flashcards with progress tracking, a timed 100-question mock exam, AI Tutor explanations, process guides, formula sheets, and math practice.</p>
+      <p>A paid Exam Pass provides 12 months of access from successful payment for one named learner and includes the selected question bank, 400+ flashcards with progress tracking, a timed mock exam, AI Tutor explanations, process guides, formula sheets, and math practice.</p>
       <ul>
         <li><a href="${SITE_URL}/oit-water-flashcards">Water OIT flashcards</a> and <a href="${SITE_URL}/oit-ww-flashcards">Wastewater OIT flashcards</a></li>
         <li><a href="${SITE_URL}/oit-mock">Water OIT mock exam</a> and <a href="${SITE_URL}/oit-ww-mock">Wastewater OIT mock exam</a></li>
@@ -495,8 +429,9 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       </ul>
       <p><a href="${SITE_URL}/pricing">Review all pricing</a> or <a href="${SITE_URL}/canada/ontario">browse every Ontario course</a>.</p>
 
-      <h2>Confirm Current OWWCO Requirements</h2>
-      <p>OWWCO sets eligibility, registration, permitted references, and exam requirements. Confirm current rules on the <a href="https://owwco.ca" rel="noopener">OWWCO website</a>. Echelon Institute is an independent exam-preparation provider and is not affiliated with or endorsed by OWWCO or the Ontario Ministry of the Environment, Conservation and Parks.</p>
+      <h2>${OIT_FORMAT.en.question}</h2>
+      <p>${oitPracticeSummary()}</p>
+      <p>${OIT_FORMAT.en.official} Confirm current rules on the <a href="${OWWCO_OIT_URL}" rel="noopener">OWWCO website</a>. Echelon Institute is an independent exam-preparation provider and is not affiliated with or endorsed by OWWCO or the Ontario Ministry of the Environment, Conservation and Parks.</p>
     `,
   },
   {
@@ -539,6 +474,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Explore 22 independent 3D illustrations of drinking water and wastewater treatment across all 10 Canadian provinces. Each tour includes English narration.</p>
       <h2>Follow a treatment process</h2>
       <p>See how Saskatoon recovers fertilizer, how Calgary supplies cooling water to a power plant and how Québec City turns organic waste and sewage sludge into renewable gas.</p>
+      ${tourIndexHtml(escapeHtml)}
       <p>Enable JavaScript to explore the gallery. You can also study individual machines in the <a href="/equipment-lab">Equipment Lab</a> or browse the <a href="/guides">process guides</a>.</p>
     `,
   },
@@ -654,28 +590,10 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     description:
       "Questions about Echelon's AI-powered exam prep for skilled trades, starting with water and wastewater: Canadian courses, supported US preparation and free Ontario 309A practice and mock exams.",
     h1: "Frequently Asked Questions",
-    jsonLd: buildFaqJsonLd(),
+    jsonLd: JSON.stringify(publicFaqSchema(faqRows)),
     bodyHtml: `
-      <h2>About Echelon Institute</h2>
-      <p>Echelon Institute is an independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. It offers Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams. Course inclusions and question totals vary.</p>
-
-      <h2>Which Certifications and Regions Are Covered?</h2>
-      <p>Echelon provides Ontario-specific OIT and Class 1–4 operator preparation, WPI-aligned Class I–IV courses for treatment, distribution, and collection candidates in Canada and supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Availability varies by course and jurisdiction; confirm current requirements with your certifying authority.</p>
-
-      <h2>Is There a Free Trial?</h2>
-      <p>Paid operator courses include 15 free practice questions and 10 AI Tutor messages. The OIT preview also includes 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free. <a href="${SITE_URL}/">Start practising now</a>.</p>
-
-      <h2>How many practice questions are available?</h2>
-      <p>${escapeHtml(inventoryAnswer)}</p>
-
-      <h2>What Is the AI Tutor?</h2>
-      <p>The Echelon AI tutor is a 24/7 study assistant trained on water and wastewater operator content. It explains concepts, walks through calculation steps, clarifies regulations, and answers questions about any topic in your course — all in plain language.</p>
-
-      <h2>Team Plans for Utilities</h2>
-      <p>Echelon supports utilities, municipalities, and training organizations. Contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> or visit <a href="${SITE_URL}/teams">team training</a>.</p>
-
-      <h2>How Much Does It Cost?</h2>
-      <p>For paid operator courses, individuals purchase one 12-month Exam Pass for a selected course with a one-time payment. Ontario 309A practice and mock exams are free. Visit <a href="${SITE_URL}/pricing">echeloninstitute.ca/pricing</a> for current pricing.</p>
+      ${faqRows.map(({ question, answer, source }) => `<h2>${escapeHtml(question)}</h2><p>${escapeHtml(answer)}</p>${source ? `<a href="${source}">Check OWWCO’s official exam requirements</a>` : ""}`).join("\n")}
+      <p><a href="/pricing">View pricing</a> · <a href="/teams">Team training</a> · <a href="/terms">Terms</a> · <a href="mailto:abello@echeloninstitute.ca">Email Echelon</a></p>
     `,
   },
   {
@@ -773,7 +691,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     jsonLd: buildWebPageJsonLd(US_COURSES_META),
     bodyHtml: `
       <h2>Check Your State and Exam First</h2>
-      <p><a href="${SITE_URL}/us/states">Find your state</a> and confirm your certification stream, class, exam provider, and exam version with the certifying authority. Every course below teaches standardized exam content. No course replaces state-specific regulations or authority study material.</p>
+      <p><a href="${SITE_URL}/us/states">Find your state</a> and confirm your certification stream, class, exam provider, and exam version with the certifying authority. The catalogue includes shared WPI preparation, state-specific courses and independent practice. No course replaces state-specific regulations or authority study material.</p>
 
       <p>${usInventory}</p>
 
@@ -868,7 +786,7 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
       <h2>${escapeHtml(page.name)} Operator Exam-Prep Courses</h2>
       <ul>${courses.map(course => `<li><a href="${SITE_URL}${course.path}">${escapeHtml(course.displayName)}</a> — ${formatCoursePrice(course)} with 12 months of access from successful payment</li>`).join("")}</ul>
       <h2>Independent Preparation Provider</h2>
-      <p>Echelon Institute is independent and is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or any provincial certifying authority. The authority's current documents control.</p>
+      <p>Echelon Institute is independent and is not affiliated with or endorsed by OWWCO, MECP, EOCP, Water Professionals International (WPI), or any provincial certifying authority. The authority's current documents control.</p>
     `,
   };
 }
@@ -1105,6 +1023,7 @@ function buildEquipmentHubMeta(): PageMeta {
 export const STATIC_PAGE_META: PageMeta[] = [
   ...BASE_STATIC_PAGE_META,
   ...getStudyUtilityPageMeta(),
+  ...plantTourPages(escapeHtml),
   buildEquipmentHubMeta(),
   ...EQUIPMENT_REGISTRY.map(buildEquipmentPageMeta),
   {
@@ -1150,6 +1069,7 @@ export function regionalPageMeta(meta: PageMeta, hostname?: string, search = "")
   const selected = usHost && meta.path === "/" ? STATIC_PAGE_META.find(item => item.path === "/us")!
     : usHost && US_TEAM_ALIASES.includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;
   const copy = { ...selected, path: meta.path, hostname };
+  if (search && meta.path.startsWith("/plant-tours/")) selectTourChapter(copy, search);
   // Keep Canadian pricing links absolute when a legacy .com link selects a province.
   if (!offer || !usHost || copy.usOnly) {
     copy.bodyHtml = copy.bodyHtml?.replace(/href="https:\/\/echeloninstitute\.ca(\/[^" ]*)"/g, 'href="$1"');
@@ -1230,13 +1150,13 @@ function buildSeoHead(meta: PageMeta): string {
     <meta property="og:description" content="${descEsc}" />
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="${DEFAULT_OG_IMAGE}" />
+    <meta property="og:image" content="${escapeHtml(meta.image ?? DEFAULT_OG_IMAGE)}" />
     <meta property="og:site_name" content="Echelon Institute" />
     <meta property="og:locale" content="${ogLocale}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${titleEsc}" />
     <meta name="twitter:description" content="${descEsc}" />
-    <meta name="twitter:image" content="${DEFAULT_OG_IMAGE}" />
+    <meta name="twitter:image" content="${escapeHtml(meta.image ?? DEFAULT_OG_IMAGE)}" />
     <script type="application/ld+json" data-ssr-schema>${jsonLd.replace(/</g, "\\u003c")}</script>`;
 }
 
@@ -1301,8 +1221,40 @@ export function injectQuebecPreparationIntoTemplate(template: string, hostname?:
     .replace(/"inLanguage":"en-(?:CA|US)"/g, '"inLanguage":"fr-CA"');
 }
 
-/** Build the llms.txt content for AI assistants and answer engines. */
-export function buildLlmsTxt(): string {
+/** Keep public discovery on the same origin and offer list as the visible catalogue.
+ * A state directory link is never evidence of an exam match. */
+export function buildLlmsTxt(hostname?: string, full = false): string {
+  if (siteForHostname(hostname)?.region === "US") {
+    const origin = SITE_ORIGINS.US;
+    const courseLinks = COURSE_SEO_PAGES.flatMap(course => {
+      const href = usCourseDetailHref(course.courseKey);
+      const product = usPricedProduct(getActiveIndividualProductByKey(course.courseKey));
+      return href && product ? [`- [${course.displayName}](${href}) — ${formatProductPrice(product)}`] : [];
+    });
+    const states = full ? US_STATE_NAMES.map(state =>
+      `- [${state.name}](${origin}/us/states/${state.slug})`
+    ).join("\n") : "";
+    return `# Echelon Institute | US operator exam preparation
+> Independent water and wastewater study resources. Prices on this site are in USD.
+
+Choose your state, stream and grade first. A state listing or a WPI class number alone cannot confirm a local exam match. Check the issuing authority, exam version and eligibility on the state page.
+Echelon provides dedicated US Class I water treatment and distribution courses, shared Water Professionals International (WPI) practice and selected state-specific preparation including Texas Class D Water. Independent practice can differ from the state's exam blueprint. The state authority controls certification.
+${usInventory}
+An Individual Exam Pass provides one named learner with one selected course and 12 months of access from successful payment. Review availability and included study tools on the course page.
+
+## Start here
+- [US operator exam prep](${origin}/)
+- [State requirements and official sources](${origin}/us/states)
+- [US courses, independent practice and prices](${origin}/us/courses)
+- [US teams](${origin}/us/teams)
+- [US study resources](${origin}/us/resources)
+
+## Course overviews
+${courseLinks.join("\n")}
+${full ? "\n## State guides\n" + states + "\n" : ""}`;
+  }
+  const tours = full ? STATIC_PAGE_META.filter(page => page.path.startsWith("/plant-tours/"))
+    .map(page => `- [${page.h1}](${SITE_URL}${page.path})`).join("\n") : "";
   return `# Echelon Institute
 > Independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater, with Canadian courses and supported US preparation.
 
@@ -1310,7 +1262,7 @@ ${inventoryAnswer}
 
 Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock-exam questions without an account or credit card. For paid operator courses, an Individual Exam Pass is a one-time payment for one selected course and 12 months of access from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.
 
-Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or a provincial or US state certifying authority. Official authority documents control eligibility, exam content, permitted references, and certification decisions.
+Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO, MECP, EOCP, Water Professionals International (WPI), or a provincial or US state certifying authority. Official authority documents control eligibility, exam content, permitted references, and certification decisions.
 
 ## Canadian Course Coverage
 - Ontario-specific OIT, Water Quality Analyst, and Class 1–4 preparation for water treatment, water distribution and supply, wastewater treatment, and wastewater collection
@@ -1318,15 +1270,11 @@ Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO
 - Province guides for British Columbia, Alberta, Saskatchewan, and Manitoba explain where to confirm current requirements
 - Ontario 309A Construction Electrician preparation; practice and mock exams are free. Not every trade or exam is offered.
 
-## US Coverage
-- Water Treatment — Class I, II, III, IV
-- Wastewater Treatment — Class I, II, III, IV
-- Water Distribution — Class I, II, III, IV
-- Wastewater Collection — Class I, II, III, IV
-- Dedicated US Class I courses in water treatment and water distribution are written to the WPI Class 1 Need-to-Know Criteria in US customary units. Other streams and class levels use shared WPI preparation.
-- Courses are linked per state, stream and confirmed class. A state listing is not complete exam coverage.
-- Customized, mixed and unique state exams require separate research. Courses for those exams are not yet offered.
-- Local grade names can differ from WPI class numbers. Candidates must confirm their exam version and local requirements with the authority.
+## Ontario Operator-in-Training
+${OIT_FORMAT.en.official}
+${oitPracticeSummary()}
+- [Ontario OIT preparation](${SITE_URL}/oit)
+- [OWWCO official requirements](${OWWCO_OIT_URL})
 
 ## Key Pages
 - Homepage: ${SITE_URL}/
@@ -1338,9 +1286,7 @@ Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO
 - Course Catalogue: ${SITE_URL}/#courses
 - Teams: ${SITE_URL}/teams
 - Custom Software for Municipalities: ${SITE_URL}/municipal-solutions
-- US Operator Exam Prep: ${SITE_URL}/us
-- US Courses: ${SITE_URL}/us/courses
-- US States: ${SITE_URL}/us/states
+- Narrated 3D plant tours: ${SITE_URL}/plant-tours
 - Process Guides: ${SITE_URL}/guides
 - Pricing: ${SITE_URL}/pricing
 - About: ${SITE_URL}/about
@@ -1350,7 +1296,8 @@ Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO
 - Jobs Board: ${SITE_URL}/jobs
 
 ## Course Detail Pages
-${COURSE_SEO_PAGES.map(course => `- ${course.displayName}: ${SITE_URL}${course.path}`).join("\n")}
+${COURSE_SEO_PAGES.filter(course => course.currency === "cad").map(course => `- [${course.displayName}](${SITE_URL}${course.path}) — ${formatCoursePrice(course)}`).join("\n")}
+${tours ? "\n## Plant tours and transcripts\n" + tours + "\n" : ""}
 
 ## Blog Articles (for detailed certification information)
 - ${SITE_URL}/blog/how-to-pass-ontario-oit-water-exam
@@ -1404,26 +1351,14 @@ export function registerPageSsrRoutes(
     }
   });
 
-  // Serve llms.txt for AI model discoverability
-  app.get("/llms.txt", (_req: Request, res: Response) => {
-    res
+  app.get(["/llms.txt", "/llms-full.txt"], (req: Request, res: Response) => {
+    res.vary("X-Original-Host").vary("X-Forwarded-Host")
       .status(200)
       .set({
         "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control": PUBLIC_SSR_CACHE_CONTROL,
       })
-      .end(buildLlmsTxt());
-  });
-
-  // Serve llms-full.txt (same content — some AI crawlers check this path)
-  app.get("/llms-full.txt", (_req: Request, res: Response) => {
-    res
-      .status(200)
-      .set({
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "public, max-age=86400",
-      })
-      .end(buildLlmsTxt());
+      .end(buildLlmsTxt(publicDocumentHost(req), req.path === "/llms-full.txt"));
   });
 
   // Exact-path routes only — /blog/:slug is handled by blogSsr.ts

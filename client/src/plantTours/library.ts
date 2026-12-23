@@ -1,22 +1,18 @@
 import data from "./tours.json";
+import { filmSource } from "./media";
 
 export type PlantTour = (typeof data)[number];
 export const tours: PlantTour[] = data;
-export const galleryPath = "/plant-tours";
+export { galleryPath } from "../../../shared/plantTourRoutes";
+export { poster, narration, fallback, formatTime } from "./media";
 export type Edition = "cutaway" | "original" | "interactive";
 export const filmBase = (import.meta.env.VITE_PLANT_FILM_BASE || "").trim().replace(/\/+$/, "");
 export function currentEdition(requested: string | null, base = filmBase): Edition {
   if (!base || requested === "interactive") return "interactive";
   return requested === "original" ? "original" : "cutaway";
 }
-export const poster = (id: string, edition: Edition = "interactive") =>
-  `${galleryPath}/${edition === "cutaway" ? "cutaways" : "posters"}/${id}.webp`;
 export const filmUrl = (id: string, edition: Exclude<Edition, "interactive">) =>
-  `${filmBase}/${edition === "cutaway" ? "cutaway-" : ""}${id}.mp4`;
-export const narration = (id: string) => `${galleryPath}/audio/${id}.mp3`;
-export const fallback = (model: string) => `${galleryPath}/models/${model}.webp`;
-export const formatTime = (s: number) =>
-  Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  filmSource(filmBase, id, edition);
 export const provinces: Record<string, [string, string]> = {
   AB: ["Alberta", "Alberta"],
   BC: ["British Columbia", "Colombie-Britannique"],

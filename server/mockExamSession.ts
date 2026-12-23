@@ -1,3 +1,4 @@
+import { OIT_MOCK } from "../shared/ontarioOit";
 import { createHmac, randomUUID, timingSafeEqual, createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { brotliCompressSync, brotliDecompressSync, constants as zlibConstants } from "node:zlib";
 import { TRPCError } from "@trpc/server";
@@ -81,11 +82,15 @@ const DEFAULT_MOCK_PASS_THRESHOLD = 0.7;
 function mockRuntimeSettingsForCourseKey(courseKey: string) {
   if (quebecBank(courseKey)) return { ...QC_PRACTICE_MOCK, scoredCount: QC_PRACTICE_MOCK.count };
   if (statePracticeBank(courseKey)) return { count: PA_PRACTICE_MOCK.count, scoredCount: PA_PRACTICE_MOCK.count, duration: PA_PRACTICE_MOCK.duration, passThreshold: DEFAULT_MOCK_PASS_THRESHOLD };
+  if (courseKey === "oit" || courseKey === "oit-ww") {
+    const mock = OIT_MOCK[courseKey];
+    return { ...mock, scoredCount: mock.count, passThreshold: DEFAULT_MOCK_PASS_THRESHOLD };
+  }
   const isTexasClassD = courseKey === TEXAS_CLASS_D_WATER_COURSE_KEY;
   return {
-    count: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : courseKey === "oit-ww" ? 50 : 100,
-    scoredCount: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : courseKey === "oit-ww" ? 50 : 100,
-    duration: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS : courseKey === "oit-ww" ? 3600 : courseKey === "electrician-309a" ? 14400 : 10800,
+    count: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : 100,
+    scoredCount: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_QUESTIONS : 100,
+    duration: isTexasClassD ? TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS : courseKey === "electrician-309a" ? 14400 : 10800,
     passThreshold: DEFAULT_MOCK_PASS_THRESHOLD,
   };
 }

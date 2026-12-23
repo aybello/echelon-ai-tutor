@@ -1,3 +1,4 @@
+import { observePaidCourse } from "../paidCourseActivation";
 import type Stripe from "stripe";
 import { REFERRAL_CODE_PATTERN, REFERRAL_DISCOUNT_CENTS } from "../../shared/referral";
 import { createOfferCheckout, verifiedOfferEmail } from "../stripe/referralCheckout";
@@ -619,12 +620,15 @@ export const stripeRouter = router({
       assertLearnerStateAllowed(ctx);
       const canonical = resolveCourseKey(input.examType);
       if (wastewaterStreamForProduct(input.examType)) {
-        return { hasAccess: await hasWastewaterPass(resolveVerifiedIdentity(ctx), input.examType), isOwner: false };
+        const hasAccess = await hasWastewaterPass(resolveVerifiedIdentity(ctx), input.examType);
+        void observePaidCourse(ctx, input.examType, hasAccess ? "paid_course_granted" : "paid_course_denied");
+        return { hasAccess, isOwner: false };
       }
       if (canonical?.examFamily === "qc-state") {
         const hasAccess = canonical.isActive && await resolveAccessForRequest(ctx, canonical.courseKey, {
           accessToken: input.accessToken,
         });
+        if (canonical.isActive) void observePaidCourse(ctx, canonical.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
         if (!hasAccess) return { hasAccess: false, isOwner: false };
         const { context, owner } = await practiceIdentity(ctx, input.accessToken);
         return {
@@ -647,6 +651,7 @@ export const stripeRouter = router({
       }
       // The legacy email input is not proof of identity. Token access above is
       // resolved from the signed token itself and rechecked against live entitlements.
+      if (!isOwner && canonical?.isActive) void observePaidCourse(ctx, canonical.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
       if (hasAccess && usesStateMockAccess(input.examType)) {
         const { owner, context } = await practiceIdentity(ctx, input.accessToken);
         if (context.user || normalizeEmail(context.studentEmail)) return { hasAccess, isOwner, recoveryOwner: owner };

@@ -1,3 +1,4 @@
+import { observePaidCourse } from "../paidCourseActivation";
 import { createHmac } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
@@ -34,7 +35,10 @@ const allowed = privateOnly.input(z.object({ path: z.string().min(1).max(64) }))
   if (!ctx.reviewer) {
     if (!nyReleased() || !email) throw denied();
     const permitted = ww ? await hasWastewaterPass(identity, product) : await resolveAccessForRequest(ctx, product);
-    if (!permitted) throw denied();
+    if (!permitted) {
+      void observePaidCourse(ctx, product, "paid_course_denied");
+      throw denied();
+    }
   }
   const secret = process.env.JWT_SECRET;
   if (!secret?.trim()) throw new TRPCError({ code: "SERVICE_UNAVAILABLE" });
@@ -52,10 +56,13 @@ const bound = allowed.input(z.object({ owner: z.string().length(64), version: z.
 
 export const nyGradeRouter = router({
   status: privateOnly.query(({ ctx }) => ({ enabled: ctx.reviewer || nyReleased() })),
-  open: allowed.mutation(({ ctx }) => ({
-    path: ctx.path.id, owner: ctx.owner, version: nyRevision, notes: ctx.bank.notes,
-    index: ctx.bank.questions.map(({ id, module, difficulty, isCalc }) => ({ id, module, difficulty, isCalc })),
-  })),
+  open: allowed.mutation(async ({ ctx }) => {
+    void observePaidCourse(ctx, ctx.product, "paid_course_granted");
+    return {
+      path: ctx.path.id, owner: ctx.owner, version: nyRevision, notes: ctx.bank.notes,
+      index: ctx.bank.questions.map(({ id, module, difficulty, isCalc }) => ({ id, module, difficulty, isCalc })),
+    };
+  }),
   page: bound.input(z.object({ ids: z.array(item).min(1).max(20).refine(v => new Set(v).size === v.length) }))
     .mutation(async ({ ctx, input }) => ({
       token: await issuePracticeReceipt(ctx.scope, input.ids, ctx.owner, false),
@@ -68,7 +75,9 @@ export const nyGradeRouter = router({
     .mutation(async ({ ctx, input }) => {
       if (!await permitsPracticeAttempt(input.token, ctx.scope, input.id, ctx.owner, true)) throw invalid();
       const { id, correctIndex, explanation, steps } = ctx.bank.questions[input.id-1];
-      return { id, correctIndex, explanation, steps, feedback: input.choice === null ? null : await ctx.proofs.signPracticeTutorProof(ctx.owner, String(id), input.choice) };
+      const feedback = input.choice === null ? null : await ctx.proofs.signPracticeTutorProof(ctx.owner, String(id), input.choice);
+      if (feedback) void observePaidCourse(ctx, ctx.product, "paid_course_answered");
+      return { id, correctIndex, explanation, steps, feedback };
     }),
   tutor: bound.input(z.object(courseTutorInput.shape)).mutation(async ({ ctx, input, signal }) => {
     const authority: CourseTutorAuthority = {

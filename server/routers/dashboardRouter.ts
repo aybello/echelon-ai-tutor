@@ -23,7 +23,8 @@ import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import { getCourseByKey, resolveCourseKey } from "../../shared/courseRegistry";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
-import { calculateReadinessSnapshot } from "../readinessSnapshot";
+import { resolveSitting, sittingDay, sittingStart } from "../outcomeEvidence";
+import { calculateReadinessSnapshot, readAttemptAccuracy } from "../readinessSnapshot";
 import { attemptCourseFilter, examCourseFilter } from "../courseActivityScope";
 import { assertAccess } from "../_core/accessService";
 import { gatherNextStepInput } from "../nextStepData";
@@ -80,7 +81,8 @@ export const dashboardRouter = router({
     .input(z.object({
       courseKey: z.string().min(1).max(64),
       result: z.enum(["passed", "failed"]),
-      examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      examDate: sittingDay,
+      editId: z.number().int().positive().optional(),
       /** Optional "how well did Echelon prepare you" (1-5); required to send a comment. */
       prepRating: z.number().int().min(1).max(5).optional(),
       comment: z.string().trim().max(1000).optional(),
@@ -97,57 +99,55 @@ export const dashboardRouter = router({
         throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown or inactive course." });
       }
       const examDate = new Date(`${input.examDate}T12:00:00.000Z`);
-      if (examDate.getTime() > Date.now() + 24 * 60 * 60 * 1000) {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "The official exam date cannot be in the future." });
-      }
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
       const memberEmail = email.trim().toLowerCase();
-      const readiness = await calculateReadinessSnapshot(db, {
-        userId,
-        email: memberEmail,
-        examType: course.questionBankKey,
-      });
-      const [existing] = await db
-        .select({ id: examOutcomes.id })
-        .from(examOutcomes)
-        .where(and(
-          eq(examOutcomes.orgId, 0),
-          eq(examOutcomes.memberEmail, memberEmail),
-          eq(examOutcomes.courseKey, course.courseKey),
-        ))
-        .orderBy(desc(examOutcomes.recordedAt))
-        .limit(1);
-      const values = {
-        result: input.result,
-        examDate,
-        readinessScoreAtOutcome: readiness.hasData ? readiness.score : null,
-        readinessModelVersion: readiness.hasData ? READINESS_MODEL_VERSION : null,
-        recordedAt: new Date(),
-      };
-      if (existing) {
-        await db.update(examOutcomes).set(values).where(eq(examOutcomes.id, existing.id));
-      } else {
-        await db.insert(examOutcomes).values({
-          orgId: 0,
-          memberEmail,
-          courseKey: course.courseKey,
-          recordedBy: "learner-self-report",
-          ...values,
-        });
-      }
-      if (input.prepRating !== undefined) {
-        // After-exam feedback joins the existing feedback list on the admin page.
-        await db.insert(userFeedback).values({
-          userId: userId ?? null,
+      const owner = and(
+        eq(examOutcomes.orgId, 0),
+        eq(examOutcomes.memberEmail, memberEmail),
+        eq(examOutcomes.courseKey, course.courseKey),
+      );
+      await db.transaction(async tx => {
+        const records = await tx.select({ id: examOutcomes.id, examDate: examOutcomes.examDate })
+          .from(examOutcomes).where(owner).for("update");
+        const existing = resolveSitting(records, examDate, input.editId);
+        const sameDay = existing?.examDate?.toISOString().slice(0, 10) === input.examDate;
+        // Preserve a sitting's original evidence on result-only corrections.
+        // A date change needs its own cutoff. Never substitute today's estimate.
+        const readiness = sameDay ? null : await calculateReadinessSnapshot(tx, {
+          userId,
           email: memberEmail,
           examType: course.courseKey,
-          rating: input.prepRating,
-          comment: input.comment ? `[${input.result === "passed" ? "Passed" : "Did not pass"}] ${input.comment}` : `[${input.result === "passed" ? "Passed" : "Did not pass"}]`,
-          feedbackType: "post_exam",
-          province: course.provinceOrRegion,
+          now: sittingStart(examDate),
         });
-      }
+        const estimate = readiness?.hasData && readiness.hasBankEvidence ? readiness.score : null;
+        const values = {
+          result: input.result,
+          examDate,
+          ...(!sameDay && {
+            readinessScoreAtOutcome: estimate,
+            readinessModelVersion: estimate === null ? null : READINESS_MODEL_VERSION,
+          }),
+        };
+        if (existing) {
+          await tx.update(examOutcomes).set(values).where(and(owner, eq(examOutcomes.id, existing.id)));
+        } else {
+          await tx.insert(examOutcomes).values({
+            orgId: 0, memberEmail, courseKey: course.courseKey, recordedBy: "learner-self-report", ...values,
+          });
+        }
+        if (input.prepRating !== undefined) {
+          await tx.insert(userFeedback).values({
+            userId: userId ?? null,
+            email: memberEmail,
+            examType: course.courseKey,
+            rating: input.prepRating,
+            comment: `[${input.result === "passed" ? "Passed" : "Did not pass"}]${input.comment ? " " + input.comment : ""}`,
+            feedbackType: "post_exam",
+            province: course.provinceOrRegion,
+          });
+        }
+      });
       return { success: true, courseKey: course.courseKey };
     }),
 
@@ -172,8 +172,11 @@ export const dashboardRouter = router({
     for (const row of past) {
       const course = resolveCourseKey(row.productKey);
       if (!course?.isActive) continue;
+      const start = sittingStart(row.examDate);
       const [outcome] = await db.select({ id: examOutcomes.id }).from(examOutcomes)
-        .where(and(eq(examOutcomes.memberEmail, lookupEmail), eq(examOutcomes.courseKey, course.courseKey)))
+        .where(and(eq(examOutcomes.memberEmail, lookupEmail), eq(examOutcomes.courseKey, course.courseKey),
+          or(isNull(examOutcomes.examDate), and(gte(examOutcomes.examDate, start),
+            lt(examOutcomes.examDate, new Date(start.getTime() + 86400000))))))
         .limit(1);
       if (!outcome) return { courseKey: course.courseKey, courseName: course.shortName, examDate: row.examDate.toISOString().slice(0, 10) };
     }
@@ -189,11 +192,12 @@ export const dashboardRouter = router({
       if (!course?.isActive) return null;
       const db = await getDb();
       if (!db) return null;
-      const [outcome] = await db
+      const sittings = await db
         .select({
+          id: examOutcomes.id,
           result: examOutcomes.result,
           examDate: examOutcomes.examDate,
-          readinessScoreAtOutcome: examOutcomes.readinessScoreAtOutcome,
+          readinessScoreAtOutcome: sql<number | null>`CASE WHEN ${examOutcomes.readinessModelVersion} = ${READINESS_MODEL_VERSION} THEN ${examOutcomes.readinessScoreAtOutcome} END`,
           recordedAt: examOutcomes.recordedAt,
         })
         .from(examOutcomes)
@@ -202,9 +206,8 @@ export const dashboardRouter = router({
           eq(examOutcomes.memberEmail, email.trim().toLowerCase()),
           eq(examOutcomes.courseKey, course.courseKey),
         ))
-        .orderBy(desc(examOutcomes.recordedAt))
-        .limit(1);
-      return outcome ?? null;
+        .orderBy(desc(examOutcomes.examDate), desc(examOutcomes.id));
+      return sittings.length ? { ...sittings[0], sittings } : null;
     }),
 
   /**
@@ -683,13 +686,14 @@ export const dashboardRouter = router({
         examTypeFilter = focus.examType;
       }
       if (!examTypeFilter) return null;
-      const readinessResult = await calculateReadinessSnapshot(db, {
-        userId,
-        email,
-        examType: examTypeFilter,
-      });
+      const scope = { userId, email, examType: examTypeFilter, now: new Date() };
+      const [readinessResult, accuracyByAttempt] = await Promise.all([
+        calculateReadinessSnapshot(db, scope), readAttemptAccuracy(db, scope),
+      ]);
 
       return {
+        courseKey: resolveCourseKey(examTypeFilter)?.courseKey,
+        accuracyByAttempt,
         score: readinessResult.score,
         level: readinessResult.level,
         label: readinessResult.label,

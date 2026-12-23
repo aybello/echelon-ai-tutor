@@ -9,6 +9,7 @@ import { and, desc, eq, gte, lt, ne } from "drizzle-orm";
 import { examDates, examOutcomes, userFeedback } from "../drizzle/schema";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { examFollowupWorkKeys, readCompletedExamFollowupKeys } from "./examFollowupLedger";
+import { READINESS_MODEL_VERSION } from "./_core/readiness";
 import { getDb } from "./db";
 
 export type ReportOutcome = {
@@ -16,6 +17,8 @@ export type ReportOutcome = {
   courseKey: string;
   result: "passed" | "failed" | "no_show";
   orgId: number;
+  examDate: Date | null;
+  readinessModelVersion: string | null;
   readinessScoreAtOutcome: number | null;
   recordedAt: Date;
 };
@@ -57,6 +60,38 @@ export function parseFeedbackComment(comment: string | null): { result: "passed"
   return { result: match[1] === "Passed" ? "passed" : "failed", text: (comment ?? "").slice(match[0].length).trim() };
 }
 
+function latestExamResults(outcomes: ReportOutcome[]) {
+  // Count each learner/course once. A late report for an earlier sitting
+  // must not replace a known later result. Undated legacy reports sort last.
+  const latest = new Map<string, ReportOutcome>();
+  for (const outcome of outcomes) {
+    const key = `${normalize(outcome.memberEmail)}|${outcome.courseKey}`;
+    const current = latest.get(key);
+    const day = outcome.examDate?.toISOString().slice(0, 10) ?? "";
+    const currentDay = current?.examDate?.toISOString().slice(0, 10) ?? "";
+    if (!current || day > currentDay || (day === currentDay && outcome.recordedAt > current.recordedAt)) latest.set(key, outcome);
+  }
+  return [...latest.values()];
+}
+
+function readinessValues(rows: ReportOutcome[], result: "passed" | "failed") {
+  return rows.filter(row => row.result === result && row.orgId === 0 && row.examDate
+    && row.readinessModelVersion === READINESS_MODEL_VERSION && row.readinessScoreAtOutcome !== null)
+    .map(row => row.readinessScoreAtOutcome!);
+}
+
+/** Keep the pass-rate denominator independent of which estimates can be compared. */
+export function examOutcomeKpis(outcomes: ReportOutcome[]) {
+  const results = latestExamResults(outcomes);
+  const passed = results.filter(row => row.result === "passed").length;
+  const failed = results.filter(row => row.result === "failed").length;
+  return {
+    passed, failed, noShow: results.length - passed - failed, passRate: rate(passed, failed),
+    averageReadinessPassed: average(readinessValues(results, "passed")),
+    averageReadinessFailed: average(readinessValues(results, "failed")),
+  };
+}
+
 export function summarizeExamResults(input: {
   outcomes: ReportOutcome[];
   examDates: ReportExamDate[];
@@ -64,26 +99,20 @@ export function summarizeExamResults(input: {
   feedback: ReportFeedback[];
   recentLimit?: number;
 }): ExamResultsReport {
-  // One result per learner and course: the most recently recorded one.
-  const latest = new Map<string, ReportOutcome>();
-  for (const outcome of input.outcomes) {
-    const key = `${normalize(outcome.memberEmail)}|${outcome.courseKey}`;
-    const current = latest.get(key);
-    if (!current || outcome.recordedAt > current.recordedAt) latest.set(key, outcome);
-  }
-  const results = [...latest.values()];
+  const results = latestExamResults(input.outcomes);
   const count = (rows: ReportOutcome[], result: ReportOutcome["result"]) => rows.filter(row => row.result === result).length;
 
   const byCourseMap = new Map<string, ReportOutcome[]>();
   for (const row of results) byCourseMap.set(row.courseKey, [...(byCourseMap.get(row.courseKey) ?? []), row]);
   const byCourse: CourseResults[] = [...byCourseMap.entries()].map(([courseKey, rows]) => {
     const passed = count(rows, "passed"), failed = count(rows, "failed");
-    const readiness = (result: "passed" | "failed") => average(rows.filter(row => row.result === result && row.readinessScoreAtOutcome !== null).map(row => row.readinessScoreAtOutcome!));
+    const readiness = (result: "passed" | "failed") => average(readinessValues(rows, result));
     return { courseKey, courseName: courseName(courseKey), passed, failed, noShow: count(rows, "no_show"), passRate: rate(passed, failed), avgReadinessPassed: readiness("passed"), avgReadinessFailed: readiness("failed") };
   }).sort((a, b) => (b.passed + b.failed + b.noShow) - (a.passed + a.failed + a.noShow) || a.courseName.localeCompare(b.courseName));
 
   const passed = count(results, "passed"), failed = count(results, "failed");
-  const answeredKeys = new Set(results.map(row => `${normalize(row.memberEmail)}|${row.courseKey}`));
+  const answeredKeys = new Set(input.outcomes.filter(row => row.examDate)
+    .map(row => `${normalize(row.memberEmail)}|${row.courseKey}|${row.examDate!.toISOString().slice(0, 10)}`));
   const counted = new Set<string>();
   let firstEmailsSent = 0, remindersSent = 0, answered = 0;
   for (const row of input.examDates) {
@@ -95,7 +124,7 @@ export function summarizeExamResults(input: {
     firstEmailsSent++;
     remindersSent += sent.length - 1;
     const course = resolveCourseKey(row.productKey.trim().toLowerCase())?.courseKey ?? row.productKey;
-    if (answeredKeys.has(`${normalize(row.email)}|${course}`)) answered++;
+    if (answeredKeys.has(`${normalize(row.email)}|${course}|${row.examDate.toISOString().slice(0, 10)}`)) answered++;
   }
 
   const ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } as Record<1 | 2 | 3 | 4 | 5, number>;
@@ -126,6 +155,14 @@ export function summarizeExamResults(input: {
   };
 }
 
+export function readExamOutcomeRows(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, since: Date, owner: string) {
+  return db.select({
+      memberEmail: examOutcomes.memberEmail, courseKey: examOutcomes.courseKey, result: examOutcomes.result,
+      examDate: examOutcomes.examDate, readinessModelVersion: examOutcomes.readinessModelVersion,
+      orgId: examOutcomes.orgId, readinessScoreAtOutcome: examOutcomes.readinessScoreAtOutcome, recordedAt: examOutcomes.recordedAt,
+    }).from(examOutcomes).where(and(gte(examOutcomes.recordedAt, since), ne(examOutcomes.memberEmail, owner || "\u0000")));
+}
+
 /** days = 0 means all time. ownerEmail rows (test purchases) are left out. */
 export async function readExamResultsReport(days: number, ownerEmail: string): Promise<ExamResultsReport> {
   const db = await getDb();
@@ -135,10 +172,7 @@ export async function readExamResultsReport(days: number, ownerEmail: string): P
   today.setUTCHours(0, 0, 0, 0);
   const owner = ownerEmail || "\u0000";
   const [outcomes, dates, feedback] = await Promise.all([
-    db.select({
-      memberEmail: examOutcomes.memberEmail, courseKey: examOutcomes.courseKey, result: examOutcomes.result,
-      orgId: examOutcomes.orgId, readinessScoreAtOutcome: examOutcomes.readinessScoreAtOutcome, recordedAt: examOutcomes.recordedAt,
-    }).from(examOutcomes).where(and(gte(examOutcomes.recordedAt, since), ne(examOutcomes.memberEmail, owner))),
+    readExamOutcomeRows(db, since, owner),
     db.select({ email: examDates.email, productKey: examDates.productKey, examDate: examDates.examDate })
       .from(examDates).where(and(gte(examDates.examDate, since), lt(examDates.examDate, today), ne(examDates.email, owner))),
     db.select({ email: userFeedback.email, examType: userFeedback.examType, rating: userFeedback.rating, comment: userFeedback.comment, createdAt: userFeedback.createdAt })

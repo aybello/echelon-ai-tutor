@@ -1,3 +1,5 @@
+import legacyGuides from "./content/legacyOperatorGuides.json";
+import { reviewedOperatorGuides } from "./content/reviewedOperatorGuides.mjs";
 import { createHash } from "node:crypto";
 import { ontarioMathGuide } from "./content/ontarioMathGuide.mjs";
 
@@ -15,7 +17,26 @@ const legacySummary = {
 type PublicArticle = { slug: string; content?: string; published?: number; title?: string; excerpt?: string; metaTitle?: string | null; metaDescription?: string | null; readingTimeMinutes?: number };
 /** Read-time correction only. The caller still controls publication and visibility. */
 export function repairPublishedArticle<T extends PublicArticle>(post: T): T {
-  if (post.slug !== ontarioMathGuide.slug || post.published === 0) return post;
+  if (post.published === 0) return post;
+  if (Object.hasOwn(legacyGuides, post.slug)) {
+    const original = legacyGuides[post.slug as keyof typeof legacyGuides];
+    const revision = reviewedOperatorGuides.find(guide => guide.slug === post.slug);
+    if (!revision) return post;
+
+    // Match the original field independently on detail, list, related and SSR reads.
+    // Only the reviewed body (with or without the old generated footer) can be replaced.
+    // In particular, do not let an unchanged title overwrite a later article edit.
+    let updated = post;
+    for (const key of ["title", "excerpt", "metaTitle", "metaDescription", "readingTimeMinutes"] as const) {
+      if (post[key] === original[key]) updated = { ...updated, [key]: revision[key] };
+    }
+    if (post.content !== undefined) {
+      const hash = createHash("sha256").update(post.content.trim().replace(/\r\n/g, "\n")).digest("hex");
+      if (original.contentHashes.includes(hash)) updated = { ...updated, content: revision.content };
+    }
+    return updated;
+  }
+  if (post.slug !== ontarioMathGuide.slug) return post;
   let repaired = post;
   for (const key of Object.keys(legacySummary) as (keyof typeof legacySummary)[]) {
     if (post[key] === legacySummary[key] && post[key] !== ontarioMathGuide[key]) {

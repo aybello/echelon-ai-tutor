@@ -1,3 +1,4 @@
+import { observePaidCourse } from "../paidCourseActivation";
 import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion, type TreatmentMockProfile } from "../../shared/treatmentGradeMock";
 import { treatmentGradePool, selectScoredByTopic } from "../wastewaterCourses/treatmentGradeMock";
 import { sdMockProfile, sdMockProfiles, sdMockVersion, type SDMockProfile } from "../../shared/sdWastewaterMock";
@@ -139,8 +140,10 @@ const scoped = authenticated.input(z.object({
   if (!course) throw new TRPCError({ code: "NOT_FOUND", message: "Course unavailable." });
   // Recheck an exact personal pass or a current named US seat on every
   // operation. A signed ticket or another stream alone never grants access.
-  if (!ctx.reviewer && !(await hasWastewaterPass(ctx.identity, course.productKey)))
+  if (!ctx.reviewer && !(await hasWastewaterPass(ctx.identity, course.productKey))) {
+    void observePaidCourse(ctx, course.productKey, "paid_course_denied");
     throw new TRPCError({ code: "FORBIDDEN", message: "An active Exam Pass for this stream is required." });
+  }
   if ([input.nyMock, input.treatmentMock, input.sdMock].filter(Boolean).length > 1)
     throw new TRPCError({ code: "BAD_REQUEST", message: "Select one mock format." });
   const format = input.sdMock ?? input.treatmentMock ?? input.nyMock;
@@ -150,7 +153,8 @@ const scoped = authenticated.input(z.object({
 
 export const wastewaterCourseRouter = router({
   identity: authenticated.input(z.void()).mutation(({ ctx }) => ({ owner: ctx.owner })),
-  open: scoped.mutation(({ ctx }) => {
+  open: scoped.mutation(async ({ ctx }) => {
+    void observePaidCourse(ctx, ctx.course.productKey, "paid_course_granted");
     const { metadata, practice, cards, lessons, references } = ctx.course.bank;
     const ny = metadata.key === "us-ww-ny-treatment" || metadata.key === "us-ww-ny-collection";
     const treatment = treatmentMockProfiles(metadata.key).length > 0;
@@ -161,8 +165,9 @@ export const wastewaterCourseRouter = router({
   practiceAnswer: scoped.input(z.object({ id: z.string().min(1).max(128), choice: z.number().int().min(0).max(3) }))
     .mutation(async ({ ctx, input }) => {
       const { id, key, explanation, steps } = ctx.course.practice(input.id);
-      return { id, key, correct: key === input.choice, explanation, steps,
-        tutorReceipt: await ctx.course.proofs.signPracticeTutorProof(ctx.owner, id, input.choice) };
+      const tutorReceipt = await ctx.course.proofs.signPracticeTutorProof(ctx.owner, id, input.choice);
+      void observePaidCourse(ctx, ctx.course.productKey, "paid_course_answered");
+      return { id, key, correct: key === input.choice, explanation, steps, tutorReceipt };
     }),
   start: scoped.mutation(({ ctx, input }) => {
     if (input.nyMock?.version === legacyVersion)
@@ -172,7 +177,11 @@ export const wastewaterCourseRouter = router({
   resume: scoped.input(z.object({ ticket })).mutation(({ ctx, input }) => ctx.course.mock.resumeMock(ctx.owner, input.ticket)),
   // The verified course authority checks the exact length for this grade.
   finish: scoped.input(z.object({ ticket, answers: z.array(z.number().int().min(0).max(3).nullable()).min(50).max(125) }))
-    .mutation(({ ctx, input }) => ctx.course.mock.finishMock(ctx.owner, input.ticket, input.answers)),
+    .mutation(async ({ ctx, input }) => {
+      const report = await ctx.course.mock.finishMock(ctx.owner, input.ticket, input.answers);
+      if (input.answers.some(answer => answer !== null)) void observePaidCourse(ctx, ctx.course.productKey, "paid_course_answered");
+      return report;
+    }),
   review: scoped.input(z.object({ ticket })).mutation(({ ctx, input }) => ctx.course.mock.readReview(ctx.owner, input.ticket)),
   tutor: scoped.input(z.object(courseTutorInput.shape))
     .mutation(({ ctx, input, signal }) => runCourseTutor(ctx.course.tutor, ctx.owner, { ctx, input, signal },

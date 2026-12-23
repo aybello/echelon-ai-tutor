@@ -618,7 +618,14 @@ test("admin overview is compact with unchanged summary values and closed reports
   await expect(summary).toContainText("66.7%");
   await expect(summary).toContainText("60%");
   await expect(summary.getByText("Hiring add-on payments are not included; this is not a complete cash/receipts reconciliation.", {exact:true})).toBeVisible();
-  await expect(page.locator(".admin-report-details")).toHaveCount(4);
+  const reports = page.locator(".admin-report-details");
+  const reportTitles = ["Paid course starts · 30 days", "More business and learning metrics", "Team orders and revenue", "Product metrics · last 30 days", "Continuing education · last 30 days"];
+  for (const title of reportTitles) await expect(reports.filter({has:page.locator(":scope > summary", {hasText:title})})).toHaveCount(1);
+  // PR438 adds one named founder report to the five reports required by PR437.
+  const founderReports = reports.filter({has:page.locator(":scope > summary", {hasText:/^Acquisition costs, course sales and verified results · 30 days$/})});
+  const founderCount = await founderReports.count();
+  expect([0, 1]).toContain(founderCount);
+  await expect(reports).toHaveCount(reportTitles.length + founderCount);
   await expect(page.locator(".admin-report-details[open], .admin-metric-definition[open]")).toHaveCount(0);
   await expect(page.locator(".admin-priority-item")).toHaveCount(3);
   await expect(page.locator("#admin-founder-title")).toHaveCSS("font-family", /Manrope/);
@@ -636,6 +643,16 @@ test("admin overview is compact with unchanged summary values and closed reports
   await games.getByRole("combobox", {name:"Period"}).selectOption("30");
   await expect(games.getByRole("status")).toContainText("No tracked course-game answers in this period.");
   await page.screenshot({path:"test-results/ui-workspace/overview-desktop.png",fullPage:true});
+  const paidReport = reports.filter({has:page.locator(":scope > summary", {hasText:/^Paid course starts · 30 days$/})});
+  await expect(paidReport.getByText(/active individual orders have no recorded check/)).toBeHidden();
+  await paidReport.locator(":scope > summary").click();
+  await expect(paidReport).toHaveAttribute("open", "");
+  await expect(paidReport).toContainText("8 of 10 observed orders have a server-verified answer in the purchased course.");
+  await expect(paidReport.getByText(/2 of 12 active individual orders have no recorded check/)).toBeVisible();
+  await expect(paidReport.getByText(/A missing answer alone does not establish a lockout/)).toBeVisible();
+  await expect(paidReport.getByRole("button", {name:"Review purchases →", exact:true})).toBeVisible();
+  await paidReport.locator(":scope > summary").click();
+  await expect(paidReport).not.toHaveAttribute("open", "");
   await summary.locator("article").first().locator("summary").click();
   await expect(summary).toContainText("Not net of refunds, disputes or fees.");
   const teamSummary = summary.locator("article").nth(1);
@@ -650,6 +667,24 @@ test("admin overview is compact with unchanged summary values and closed reports
   const sales = page.locator(".admin-sidebar-group").filter({has:page.locator("summary", {hasText:/^Sales$/})});
   await expect(sales).toHaveAttribute("open", "");
   await expect(page.locator(".admin-priority-item")).toHaveCount(0);
+});
+
+test("admin paid-access warnings open the report and review orders on phone and desktop", async ({page}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto("/#/admin?previewPaidDenied=1");
+    await page.reload();
+    const report = page.locator(".admin-report-details").filter({has:page.locator(":scope > summary", {hasText:/^Paid course starts · 30 days$/})});
+    await expect(report).toHaveAttribute("open", "");
+    await expect(report.getByRole("alert")).toHaveText("Access denied on the most recent check for 1 paid pass. Review these orders first.");
+    await expect(report.getByRole("alert")).toBeVisible();
+    await expect(report.locator("details")).toHaveAttribute("open", "");
+    await expect(report.getByText("#19", {exact:true})).toBeVisible();
+    await expect(report.getByText(/A missing answer alone does not establish a lockout/)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await report.getByRole("button", {name:"Review purchases →", exact:true}).click();
+    await expect(page.getByRole("heading", {name:"Sales & purchases", exact:true})).toBeVisible();
+  }
 });
 
 test("compact overview shortcut opens Learners and uses isolated search and activity fixtures", async ({page}) => {

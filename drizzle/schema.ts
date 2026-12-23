@@ -1123,7 +1123,7 @@ export const examOutcomes = mysqlTable("exam_outcomes", {
   result: mysqlEnum("result", ["passed", "failed", "no_show"]).notNull(),
   examDate: timestamp("examDate"),
   recordedBy: varchar("recordedBy", { length: 320 }).notNull(), // manager email
-  /** Study estimate captured immediately before the official result was recorded. */
+  /** Versioned study estimate. Only pre-day versions exclude all exam-day and later activity. */
   readinessScoreAtOutcome: int("readinessScoreAtOutcome"),
   readinessModelVersion: varchar("readinessModelVersion", { length: 64 }),
   recordedAt: timestamp("recordedAt").defaultNow().notNull(),

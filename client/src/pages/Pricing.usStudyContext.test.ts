@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "@shared/products";
 import { buildPricingHref } from "@shared/funnelNavigation";
-import { sharedUSCourses } from "@shared/usExamRouting";
+import { usCourseFit } from "@/components/USCourseFit";
+import { matchedUSCourses, US_STATE_CONFIGS, usCatalogueCourses, sharedUSCourses } from "@shared/usExamRouting";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { SiteLanguageProvider } from "@/lib/siteLanguage";
 
@@ -50,6 +51,43 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("explicit US study context on existing individual pricing", () => {
+  it("puts the alternative beside the selected New York pass without substituting the purchase", () => {
+    setSearch("product=wpi-class3-water&country=US&state=NY");
+    const html = render();
+    expect(html).toContain("No confirmed exam match for this pass in New York.");
+    expect(html).toContain('href="/us/courses?state=NY&amp;stream=water-treatment&amp;usProduct=ny-water-treatment#course-prices"');
+    expect(html.indexOf("Check New York study options")).toBeLessThan(html.indexOf("Buy course pass · US$179"));
+    expect(html).toContain('<option value="wpi-class3-water" selected="">');
+    setSearch("product=wpi-class3-water&country=US&state=MO&state=NY");
+    expect(render()).toContain('data-course-fit="unconfirmed"');
+    setSearch("product=us-texas-class-d-water&country=US&state=TX");
+    expect(render()).toContain('data-course-fit="local"');
+    setSearch("product=us-texas-class-d-water&country=US&state=NY");
+    expect(render()).toContain("No confirmed exam match for this pass in New York.");
+    setSearch("product=wpi-class3-water&province=BC");
+    expect(render()).not.toContain("data-course-fit");
+  });
+
+  it("scopes WPI class labels and links to the evidence for every state and stream", () => {
+    const asOf = new Date("2026-12-22T00:00:00Z");
+    for (const state of Object.values(US_STATE_CONFIGS)) {
+      for (const course of sharedUSCourses()) {
+        const match = matchedUSCourses(state, course.track, asOf).some(item => item.courseKey === course.courseKey);
+        const fit = usCourseFit(course.courseKey, state.code, asOf)!;
+        expect(fit.kind).toBe(match ? "standardized" : "unconfirmed");
+        const link = new URL(fit.href, "https://example.org").searchParams;
+        expect(link.get("state")).toBe(state.code);
+        expect(link.get("stream")).toBe(course.track);
+        if (link.has("usProduct")) {
+          expect(usCatalogueCourses(state, course.track, asOf).map(item => item.courseKey)).toEqual([link.get("usProduct")]);
+        }
+      }
+    }
+    expect(usCourseFit("ny-water-treatment", "NY")?.kind).toBe("independent");
+    expect(usCourseFit("us-ww-treatment", "NY")?.kind).toBe("independent");
+    expect(usCourseFit("us-ww-treatment", "TX")?.kind).toBe("unconfirmed");
+  });
+
   it("offers an explicit US/Texas route from ordinary Canadian pricing", () => {
     window.location.host = "echeloninstitute.ca";
     setSearch("province=ON");

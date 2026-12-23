@@ -127,7 +127,9 @@ describe("public inventory claims", () => {
       expect(html, path).not.toContain(inventory.questions.toLocaleString("en-CA"));
     }
     expect(bodyFor("/oit")).toContain("Try 15 Water OIT questions");
-    expect(bodyFor("/oit")).toContain("timed 100-question mock exam");
+    expect(bodyFor("/oit")).toContain("Water mock: 100 questions · 3 hours");
+    expect(bodyFor("/oit")).toContain("Wastewater mock: 50 questions · 1 hour");
+    expect(bodyFor("/oit")).not.toContain("a timed 100-question mock exam");
   });
 
   it("limits the math total to the calculation questions in the listed courses", () => {

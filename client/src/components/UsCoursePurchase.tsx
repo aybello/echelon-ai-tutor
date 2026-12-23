@@ -13,6 +13,7 @@ import { getCourseByKey } from "@shared/courseRegistry";
 import { isNovaScotiaCheckoutAllowed } from "@shared/novaScotiaPreparation";
 import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
+import USCourseFit from "./USCourseFit";
 import "./UsCoursePurchase.css";
 
 // Only the four NY launch links can replace the generic catalogue source.
@@ -124,6 +125,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
     <ul style={{ margin: "0 0 12px", paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.5 }}>
       {inclusions.map(item => <li key={item}>{item}</li>)}
     </ul>
+    {status === "available" && <USCourseFit courseKey={courseKey} stateCode={stateCode} />}
     {status === "available" && referral.notice}
     <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending || referral.disabled} aria-busy={pending} aria-describedby={describedBy}
       style={{ maxWidth: "100%", whiteSpace: "normal", opacity: status !== "available" || pending ? 0.6 : 1, cursor: pending ? "wait" : status === "available" ? "pointer" : "not-allowed" }}

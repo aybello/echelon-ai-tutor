@@ -330,19 +330,21 @@ export async function buildDynamicSitemap(hostname?: string): Promise<string> {
     console.error("[blogSsr] sitemap DB error:", err);
   }
 
+  const videos = new Map(STATIC_PAGE_META.filter(meta => meta.sitemapVideo)
+    .map(meta => [SITE_URL + meta.path, meta.sitemapVideo]));
   const staticEntries = staticRoutes
     .map(
       r => `
   <url>
     <loc>${r.url}</loc>
     <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
+    <priority>${r.priority}</priority>${videos.get(r.url) ?? ""}
   </url>`
     )
     .join("");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${region === "CA" && videos.size ? ' xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"' : ""}>
 ${staticEntries}
 ${postEntries}
 </urlset>`;

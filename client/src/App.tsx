@@ -29,6 +29,7 @@ const Guides = lazy(() => import("./pages/Guides"));
 // Tool pages
 const Process = lazy(() => import("./pages/Process"));
 const Wastewater = lazy(() => import("./pages/Wastewater"));
+const PlantTourWatch = lazy(() => import("./pages/PlantTourWatch"));
 const PlantTours = lazy(() => import("./pages/PlantTours"));
 const CareerMap = lazy(() => import("./pages/CareerMap"));
 const PumpingSystems = lazy(() => import("./pages/PumpingSystems"));
@@ -303,6 +304,7 @@ function Router() {
         <Route path={"/process"} component={Process} />
         <Route path={"/wastewater"} component={Wastewater} />
         <Route path={"/plant-tours"} component={PlantTours} />
+        <Route path={"/plant-tours/:slug"} component={PlantTourWatch} />
         <Route path={"/career"} component={CareerMap} />
         <Route path={"/pumping"} component={PumpingSystems} />
         <Route path={"/instrumentation"} component={ProcessControl} />
