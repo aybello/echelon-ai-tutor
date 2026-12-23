@@ -6,39 +6,39 @@
     "count": 250,
     "sha256": "55f60a2a35b41170117696843da3c843b42159025d7b04e748e7bd2b6e5d5580"
   },
-  "file": "questions/addendum-251-421.json",
+  "file": "questions/addendum-251-500.json",
   "numberRange": {
     "start": 251,
-    "end": 421
+    "end": 500
   },
-  "count": 171,
+  "count": 250,
   "calculations": 75,
-  "fullBankCount": 421,
-  "sha256": "71604e0b905b7d448db1f202ca537c3184e2d6423faaa2cf4595ff993c42930d",
+  "fullBankCount": 500,
+  "sha256": "c85df54a9064caa72a86fd1dbfe8b04af63b0501b074484a81796b6afa7c9245",
   "modules": {
-    "Safety": 16,
-    "Production and treatment": 30,
-    "Storage and distribution": 3,
-    "Rules and regulations": 16,
-    "General": 25,
-    "Laboratory": 21,
-    "Disinfection": 10,
-    "Lower-class foundations": 5,
+    "Safety": 22,
+    "Production and treatment": 49,
+    "Storage and distribution": 9,
+    "Rules and regulations": 23,
+    "General": 35,
+    "Laboratory": 33,
+    "Disinfection": 19,
+    "Lower-class foundations": 15,
     "Math": 45
   },
   "difficulty": {
-    "hard": 27,
-    "medium": 129,
-    "easy": 15
+    "hard": 45,
+    "medium": 171,
+    "easy": 34
   },
   "answerPositions": [
-    43,
-    42,
-    43,
-    43
+    63,
+    62,
+    62,
+    63
   ],
   "cues": {
-    "longestRate": 0.3333333333333333,
-    "shortestRate": 0
+    "longestRate": 0.3485714285714286,
+    "shortestRate": 0.03428571428571429
   }
 }

@@ -6,38 +6,38 @@
     "count": 250,
     "sha256": "6acfc259bc353cdd624d912d6ff9bbdd4aea0256622264ca2a15aa000fbc90f6"
   },
-  "file": "questions/addendum-251-367.json",
+  "file": "questions/addendum-251-500.json",
   "numberRange": {
     "start": 251,
-    "end": 367
+    "end": 500
   },
-  "count": 117,
-  "calculations": 32,
-  "fullBankCount": 367,
-  "sha256": "acb82e99e3b55bf9154bffc95cd49c3d8b119078812ec9997b769159662118d5",
+  "count": 250,
+  "calculations": 73,
+  "fullBankCount": 500,
+  "sha256": "4781015308a5cfda98849a66a025baf0afe9716474bfba8d7a4738cacbb580cd",
   "modules": {
-    "Rules, licensing and records": 10,
-    "Safety and operator responsibilities": 18,
-    "Source water and general water quality": 15,
-    "Groundwater systems": 13,
-    "Surface water treatment": 14,
-    "Storage and distribution": 13,
-    "Disinfection": 17,
-    "Water utility math": 17
+    "Rules, licensing and records": 22,
+    "Safety and operator responsibilities": 29,
+    "Source water and general water quality": 27,
+    "Groundwater systems": 26,
+    "Surface water treatment": 30,
+    "Storage and distribution": 29,
+    "Disinfection": 29,
+    "Water utility math": 58
   },
   "difficulty": {
-    "medium": 93,
-    "easy": 8,
-    "hard": 16
+    "medium": 197,
+    "easy": 18,
+    "hard": 35
   },
   "answerPositions": [
-    29,
-    30,
-    30,
-    28
+    62,
+    63,
+    63,
+    62
   ],
   "cues": {
-    "longestRate": 0.32941176470588235,
-    "shortestRate": 0.023529411764705882
+    "longestRate": 0.3220338983050847,
+    "shortestRate": 0.0847457627118644
   }
 }

@@ -28,3 +28,60 @@ An 8-inch sewer running full carries 2.5 cfs. Using velocity = flow divided by a
 A 10-inch sewer running full carries 1.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|1.5/(0.785*(10/12)*(10/12))|ft/s|2|3.16,2.34,3.85|m
 A 10-inch sewer running full carries 3.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|3.5/(0.785*(10/12)*(10/12))|ft/s|2|7.38,5.46,8.99|m
 A 12-inch sewer running full carries 2.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|2.5/(0.785*(12/12)*(12/12))|ft/s|2|3.66,2.71,4.46|m
+Manning's equation gives a velocity of 2.0 ft/s at a slope of 0.0025. What is the velocity if the slope is 0.0100? Velocity varies with the square root of slope, and the square root of 4 is 2.|Velocity times the square root of the slope ratio|2.0*2|ft/s|1|8.0,1.0,6.0|m
+A pump runs at 1,750 rpm and delivers 800 gpm. What flow is expected at 1,400 rpm by the affinity laws?|Flow times the speed ratio|800*1400/1750|gpm|0|512,1000,450|m
+A pump makes 60 ft of head at 1,750 rpm. What head is expected at 1,400 rpm by the affinity laws?|Head times the speed ratio squared|60*(1400/1750)*(1400/1750)|ft|1|48.0,75.0,30.7|m
+A pump draws 25 hp at full speed. What power is expected at 90 percent speed by the affinity laws?|Power times the speed ratio cubed|25*0.9*0.9*0.9|hp|1|22.5,20.2,27.8|m
+A station pumps 1.2 MGD against 70 ft of head. The wire-to-water efficiency is 60 percent. What power is drawn in kW? Use 694.4 gpm per MGD, 3,960 and 0.746.|gpm times head divided by 3,960, divided by efficiency, times 0.746|1.2*694.4*70/3960/0.60*0.746|kW|1|11.0,24.5,6.6|m
+A station draws 18 kW for 14 hours a day at $0.10 per kWh. What is the energy cost for a 30-day month?|kW times hours times days times price|18*14*30*0.10|dollars|0|25,1296,7560|m
+A new pump saves $3,600 a year in energy and costs $19,800 installed. What is the simple payback?|Cost divided by yearly savings|19800/3600|years|1|1.8,11.0,4.5|m
+Design allows 100 gal per person per day, 3.5 people per home and a peaking factor of 4.0. What is the peak flow from 260 homes in gpm? Use 1,440.|Homes times people times flow times peaking factor, divided by 1,440|260*3.5*100*4.0/1440|gpm|0|63,72,506|m
+An existing sewer carries 310 gpm at peak and can carry 540 gpm. A project adds 185 gpm at peak. What percent of capacity will be used?|Total peak flow divided by capacity, times 100|(310+185)/540*100|%|1|57.4,34.3,80.4|m
+A hydraulic capacity of 2.4 MGD must serve homes producing 300 gpd each with a peaking factor of 3.0. How many homes can be served?|Capacity divided by flow per home times peaking factor|2400000/(300*3.0)|homes|0|8000,24000,267|m
+A 10-year program must inspect 620 miles of sewer. How many feet per working day is that at 220 days a year? Use 5,280 ft per mile.|Total feet divided by years and days|620*5280/(10*220)|ft/day|0|897,14880,2818|m
+Of 24,000 ft inspected, grades 4 and 5 cover 1,680 ft. If the rest of the 310,000-ft system is similar, how many feet are in poor condition in the whole system?|Poor fraction times system length|1680/24000*310000|ft|0|13006,16800,130065|m
+Lining costs $62 per ft and open-cut replacement costs $210 per ft. How much is saved by lining 1,450 ft?|Cost difference times length|(210-62)*1450|dollars|0|89900,304500,394400|m
+An asset has a failure likelihood score of 4 and a consequence score of 5, each on a 1 to 5 scale. What is its risk score by multiplication?|Likelihood times consequence|4*5|points|0|9,25,16|m
+A pipe with an 80-year life cost $480,000. What is the straight-line depreciation per year?|Cost divided by useful life|480000/80|dollars/yr|0|60000,4800,38400|m
+A utility plans to replace 1.25 percent of its 240 miles of sewer each year. How many miles is that?|System length times percent as a decimal|240*0.0125|miles|1|30.0,1.9,6.0|m
+At a replacement rate of 1.5 miles a year, how many years does it take to renew 150 miles?|System length divided by miles per year|150/1.5|years|0|225,10,50|m
+A yearly budget is $1,850,000 and $1,295,000 has been spent after 8 months. What percent of the budget is spent?|Spent amount divided by budget, times 100|1295000/1850000*100|%|1|66.7,30.0,142.9|m
+A crew cleaned 412,000 ft for $329,600. What was the cost per foot?|Total cost divided by feet|329600/412000|dollars/ft|2|1.25,8.00,2.50|m
+A storm put 3.2 million gallons above dry-weather flow into a basin of 480 acres with 1.5 inches of rain. What percent of the rain volume entered the sewer? Use 27,154 gal per acre-inch.|Excess flow divided by rain volume, times 100|3200000/(480*1.5*27154)*100|%|1|24.6,59.4,163.7|m
+A basin sends 0.42 MGD of infiltration. Rehabilitation removes 35 percent. How many gallons per day are removed?|Infiltration times percent removed|420000*0.35|gal/day|0|273000,1200000,14700|m
+Treating a million gallons costs $1,900. A project removes 0.15 MGD of infiltration. How much is saved in a year? Use 365 days.|Flow removed times cost times days|0.15*1900*365|dollars|0|285,693500,8669|m
+A storage basin must hold a storm peak of 5.5 MGD when the plant can take 4.0 MGD. The peak lasts 6 hours. What volume is needed in million gallons?|Excess flow times hours divided by 24|(5.5-4.0)*6/24|MG|3|1.375,9.000,1.000|m
+Two stations deliver 600 gpm and 450 gpm to a shared 12-inch main with an area of 0.785 sq ft. What is the velocity? Use 448.8 gpm per cfs.|Total flow in cfs divided by area|(600+450)/448.8/0.785|ft/s|2|1.70,1.84,0.43|m
+A 10-inch force main needs 2.5 ft/s to scour. What flow is needed in gpm? Use an area of 0.545 sq ft and 448.8.|Area times velocity times 448.8|0.545*2.5*448.8|gpm|0|245,1122,98|m
+Friction loss is 4.2 ft per 1,000 ft in a 3,800-ft main. Static lift is 26 ft. What is the total head, ignoring minor losses?|Friction rate times length, plus static lift|4.2*3800/1000+26|ft|1|16.0,30.2,10.0|m
+Friction loss varies with the square of flow. A loss of 9 ft at 300 gpm becomes what at 450 gpm?|Loss times the flow ratio squared|9*(450/300)*(450/300)|ft|2|13.50,6.00,30.38|m
+A chemical feed must add 8 lb of nitrate-oxygen per lb of sulfide. Sulfide is 5 mg/L at 0.6 MGD. How many pounds per day of nitrate-oxygen are needed? Use 8.34.|Sulfide load times dose ratio|0.6*5*8.34*8|lb/day|0|25,40,313|m
+Ferric chloride solution holds 4.8 lb of product per gallon and 110 lb/day are needed. How many gallons per day are fed?|Pounds needed divided by pounds per gallon|110/4.8|gal/day|1|52.8,13.2,11.5|m
+An industrial permit allows 12 lb/day of zinc. The flow is 0.25 MGD. What concentration would meet that limit? Use 8.34.|Load divided by flow times 8.34|12/(0.25*8.34)|mg/L|2|25.02,48.00,1.44|m
+An industry discharges 40,000 gpd at 1,900 mg/L BOD. The surcharge is $0.32 per lb above 250 mg/L. What is the daily surcharge? Use 8.34.|Excess BOD load times rate|0.04*(1900-250)*8.34*0.32|dollars|2|202.83,26.69,21.12|m
+Zinc at the plant is 0.9 mg/L in 2.0 MGD. One user sends 0.10 MGD at 7.2 mg/L. What percent of the zinc comes from that user?|User load divided by plant load, times 100|0.10*7.2/(2.0*0.9)*100|%|0|5,12,80|m
+A plug of dye travels 2,640 ft in 22 minutes. The flow area is 1.4 sq ft. What is the flow in cfs? Use 60 seconds per minute.|Velocity times area|2640/(22*60)*1.4|cfs|1|2.0,16.8,1.4|m
+A rectangular weir formula gives 3.33 times length times head to the 1.5 power. Length is 2 ft and head to the 1.5 power is 0.125. What is the flow?|3.33 times length times head to the 1.5 power|3.33*2*0.125|cfs|2|6.66,0.42,1.67|m
+A trench is 14 ft deep, sloped 1 to 1 on both sides from a 5-ft bottom, and is 90 ft long. How many cubic yards are dug? Use 27.|Average width times depth times length, divided by 27|(5+5+2*14)/2*14*90/27|cu yd|0|233,1540,2660|m
+Buoyancy is checked on a wet well that displaces 1,130 cu ft of groundwater. What uplift acts on it? Use 62.4 lb per cubic foot.|Displaced volume times 62.4|1130*62.4|lb|0|8452,9424,35256|m
+A structure weighs 96,000 lb and has 70,500 lb of uplift. What is the factor of safety against flotation?|Weight divided by uplift|96000/70500|to 1|2|0.73,0.36,2.36|m
+An operator earns $27.50 an hour. Benefits add 38 percent. What does 1,900 hours of work cost?|Wage times 1.38 times hours|27.50*1.38*1900|dollars|0|52250,19855,78936|m
+A crew plans 1,760 hours a year, and 22 percent goes to leave and training. How many hours are left for field work?|Hours times 78 percent|1760*0.78|hr|0|387,2256,1738|m
+A backlog is 1,350 work hours. The crew clears 250 hours a month while 175 new hours arrive. How long until the backlog is gone?|Backlog divided by net hours cleared per month|1350/(250-175)|months|0|5,8,3|m
+Planned work took 5,460 of 7,800 maintenance hours. What share of the work was planned?|Planned hours divided by total, times 100|5460/7800*100|%|0|30,143,43|m
+A utility with 95 miles of sewer had 4 overflows. What is the rate per 100 miles?|Overflows divided by miles, times 100|4/95*100|overflows|1|23.8,3.8,0.4|m
+A pump was available 8,540 hours of the 8,760 hours in a year. What was its availability?|Available hours divided by total hours, times 100|8540/8760*100|%|1|2.5,91.7,9.7|m
+A station had 5 failures in 7,300 operating hours. What is the mean time between failures?|Operating hours divided by failures|7300/5|hr|0|36500,20,730|m
+Grease trap records show 46 of 184 restaurants out of compliance. What is the compliance rate?|Compliant restaurants divided by total, times 100|(184-46)/184*100|%|0|25,33,40|m
+A 0.35 MGD flow has a dissolved sulfide of 6 mg/L. Treatment lowers it to 0.5 mg/L. How many pounds of sulfide are removed per day? Use 8.34.|Flow times sulfide removed times 8.34|0.35*(6-0.5)*8.34|lb/day|1|35.0,1.5,1.9|m
+Concrete was 5.0 inches thick and has lost 0.75 inch in 15 years. At this rate, how many more years until 2.0 inches more is lost?|Additional loss divided by yearly loss rate|2.0/(0.75/15)|years|0|85,30,3|m
+A sewer fund starts the year with $640,000, takes in $2,150,000 and spends $2,310,000. What is the ending balance?|Starting balance plus income minus spending|640000+2150000-2310000|dollars|0|800000,160000,1300000|m
+A rate increase of 4.5 percent is applied to a $46.00 monthly bill. What is the new bill?|Bill times 1.045|46.00*1.045|dollars|2|66.70,2.07,43.93|m
+Bypass pumps burn 9 gal of fuel per hour each. Two run for 72 hours. At $3.80 per gallon, what is the fuel cost?|Pumps times burn rate times hours times price|2*9*72*3.80|dollars|0|2462,1296,1642|m
+A force main failure spilled 850 gpm for 95 minutes. A crew recovered 32,000 gal. How much was not recovered?|Spilled volume minus recovered volume|850*95-32000|gal|0|80750,112750,19000|m
+An inspection program finds 0.8 severe defects per 1,000 ft. How many would be expected in 18 miles? Use 5,280 ft per mile.|Defect rate times thousands of feet|0.8*18*5280/1000|defects|0|14,95,29|m
+A loan of $900,000 is repaid with 20 equal yearly payments of $66,200. What is the total interest?|Total payments minus loan amount|20*66200-900000|dollars|0|1324000,21200,180000|m
+A cleaning contract charges $0.95 per ft for light cleaning and $2.40 per ft for heavy cleaning. A job has 14,000 ft light and 3,000 ft heavy. What is the cost?|Sum of length times unit price|14000*0.95+3000*2.40|dollars|0|13300,40800,16150|m
+An impeller is trimmed from 10.0 to 9.0 inches. The original head was 80 ft. What head is expected if head varies with the square of diameter?|Head times the diameter ratio squared|80*(9.0/10.0)*(9.0/10.0)|ft|1|72.0,88.9,58.3|m
+A pump is 74 percent efficient and its motor is 92 percent efficient. What is the overall efficiency?|Pump efficiency times motor efficiency, times 100|0.74*0.92*100|%|1|83.0,80.4,18.0|m
+A sewer flows at 1.8 cfs when its capacity is 4.5 cfs. What percent of capacity is unused?|Unused capacity divided by full capacity, times 100|(4.5-1.8)/4.5*100|%|0|40,150,3|m

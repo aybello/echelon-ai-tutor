@@ -18,7 +18,8 @@ These replace the Texas half of `content/us-banks-v2` for loading purposes. Do n
 The v2 questions were checked (all math recalculated, wording read) and then corrected:
 - padding phrases on wrong answers removed, and unrelated wrong answers replaced;
 - questions that repeat a live question removed;
-- general Water A, B and C, and Collection I, II and III, no longer share questions, so those banks are smaller for now;
+- general Water A, B and C, and Collection I, II and III, no longer share questions with each other;
+- new questions written so that each of the 16 courses reaches 500 (about 1,300 written, checked for repeats against the live and staged questions);
 - off-topic, incorrect or unclear items fixed or dropped.
 
 The general Water B and C folders also keep the TCEQ need-to-know questions from the 2026-12-17 audit.

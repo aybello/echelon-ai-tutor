@@ -6,45 +6,45 @@
     "count": 250,
     "sha256": "134cc6b08f01842c0066e30773ca77b7246d03e3b5a5446929a89b421dec9f6d"
   },
-  "file": "questions/addendum-251-331.json",
+  "file": "questions/addendum-251-500.json",
   "numberRange": {
     "start": 251,
-    "end": 331
+    "end": 500
   },
-  "count": 81,
-  "calculations": 26,
-  "fullBankCount": 331,
-  "sha256": "6eedab6064c01f36037a0e492f4e9f5d39ff6c359de1757c575a49e79436fd1a",
+  "count": 250,
+  "calculations": 79,
+  "fullBankCount": 500,
+  "sha256": "4a0c2807c6175969149ba4a9dbc3bea2707f4bbdd537005aaced7638494c1169",
   "modules": {
-    "Safety": 6,
-    "Management": 3,
-    "Statutes and rules": 2,
-    "Design criteria": 4,
-    "Wastewater characteristics": 7,
-    "Wastewater treatment": 3,
-    "Traffic control devices": 3,
-    "Collection system facilities": 6,
-    "System construction": 5,
-    "System inspection": 4,
-    "System operation": 9,
-    "Pumping": 8,
-    "Equipment maintenance": 4,
-    "General information": 1,
-    "Math problems": 16
+    "Safety": 21,
+    "Management": 7,
+    "Statutes and rules": 8,
+    "Design criteria": 13,
+    "Wastewater characteristics": 16,
+    "Wastewater treatment": 8,
+    "Traffic control devices": 9,
+    "Collection system facilities": 16,
+    "System construction": 15,
+    "System inspection": 14,
+    "System operation": 20,
+    "Pumping": 18,
+    "Equipment maintenance": 12,
+    "General information": 4,
+    "Math problems": 69
   },
   "difficulty": {
-    "medium": 73,
-    "easy": 5,
-    "hard": 3
+    "medium": 211,
+    "easy": 17,
+    "hard": 22
   },
   "answerPositions": [
-    20,
-    20,
-    21,
-    20
+    62,
+    62,
+    63,
+    63
   ],
   "cues": {
-    "longestRate": 0.2909090909090909,
-    "shortestRate": 0.2545454545454545
+    "longestRate": 0.3157894736842105,
+    "shortestRate": 0.1695906432748538
   }
 }

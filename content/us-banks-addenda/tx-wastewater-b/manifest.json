@@ -6,47 +6,50 @@
     "count": 302,
     "sha256": "3a1cdcc32408ea130741a56c9f04fadf3b00e9327cb56655a26ac30a07a794a9"
   },
-  "file": "questions/addendum-303-444.json",
+  "file": "questions/addendum-303-500.json",
   "numberRange": {
     "start": 303,
-    "end": 444
+    "end": 500
   },
-  "count": 142,
-  "calculations": 78,
-  "fullBankCount": 444,
-  "sha256": "d5841a77ccfa1a7afddcf4278fcba65ab05582f67904fb61c5946f9a27223a5d",
+  "count": 198,
+  "calculations": 77,
+  "fullBankCount": 500,
+  "sha256": "da78f2b53a1e053f670ae864dbefc755c33b6588ed9c1f55eb03c69dba54340a",
   "modules": {
-    "Safety": 8,
-    "Statutes and Rules": 7,
-    "Permits": 7,
-    "Design Criteria": 7,
-    "Laboratory": 12,
-    "Management": 6,
-    "General Knowledge": 7,
-    "Collection": 6,
-    "Pumping": 11,
-    "Preliminary Treatment": 2,
-    "Primary Treatment": 4,
-    "Activated Sludge": 15,
-    "Disinfection": 9,
-    "Process Control": 11,
-    "Sludge Digestion": 7,
-    "Biosolids Disposal": 3,
-    "Math Problems": 20
+    "Safety": 12,
+    "Statutes and Rules": 10,
+    "Permits": 10,
+    "Design Criteria": 10,
+    "Laboratory": 18,
+    "Management": 8,
+    "General Knowledge": 9,
+    "Collection": 8,
+    "Pumping": 16,
+    "Preliminary Treatment": 4,
+    "Primary Treatment": 6,
+    "Activated Sludge": 20,
+    "Disinfection": 12,
+    "Ponds": 2,
+    "Trickling Filters": 2,
+    "Process Control": 14,
+    "Sludge Digestion": 11,
+    "Biosolids Disposal": 5,
+    "Effluent Disposal": 2,
+    "Math Problems": 19
   },
   "difficulty": {
-    "medium": 97,
-    "easy": 16,
-    "hard": 29
+    "medium": 129,
+    "easy": 29,
+    "hard": 40
   },
   "answerPositions": [
-    35,
-    35,
-    36,
-    36
+    49,
+    49,
+    50,
+    50
   ],
   "cues": {
-    "longestRate": 0.34375,
-    "shortestRate": 0.03125
+    "longestRate": 0.30578512396694213,
+    "shortestRate": 0.09090909090909091
   }
 }

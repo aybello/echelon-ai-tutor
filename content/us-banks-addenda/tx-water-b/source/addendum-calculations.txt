@@ -37,3 +37,45 @@ A calibration cylinder shows a pump uses 850 mL of solution in one minute. What 
 Two sources blend into one header: 400 gpm at 200 mg/L hardness and 200 gpm at 80 mg/L. What is the mixed hardness?|Add each flow times hardness and divide by the combined flow|(400*200+200*80)/(400+200)|mg/L as CaCO3|0|140,100,280|m
 During an 18-hour run at 6.0 MGD an operator lowers the chlorine dose from 1.9 to 1.4 mg/L. Using 8.34 and 24 hours per day, how many pounds of chlorine are saved during that run?|Multiply the dose reduction by flow, the factor, and the fraction of a day operated|6.0*8.34*(1.9-1.4)*18/24|lb|2|25.02,50.04,37.53|m
 Two treated streams blend. One carries 2.5 MGD at 1.6 mg/L residual and the other 3.5 MGD at 0.8 mg/L. With no reaction, what is the blended residual?|Add the products of flow and residual and divide by total flow|(2.5*1.6+3.5*0.8)/(2.5+3.5)|mg/L|2|1.20,0.80,1.60|m
+@Water utility math|TXWCAT|Water utility math (Class B)
+A plant feeds 95 lb/day of chlorine to 4.2 MGD. What is the dose? Use 8.34.|Pounds per day divided by flow times 8.34|95/(4.2*8.34)|mg/L|2|2.26,1.89,11.39|m
+A dose of 3.0 mg/L is fed to 2.5 MGD using 65 percent calcium hypochlorite. How many pounds per day are needed? Use 8.34.|Flow times dose times 8.34, divided by strength|2.5*3.0*8.34/0.65|lb/day|1|62.5,40.7,11.5|m
+Bleach holds 1.04 lb of chlorine per gallon. A plant needs 46.8 lb/day. How many gallons per day are fed?|Pounds needed divided by pounds per gallon|46.8/1.04|gal/day|1|48.7,5.6,4.5|m
+An alum dose of 24 mg/L uses 0.5 mg/L of alkalinity per mg/L of alum. Raw alkalinity is 40 mg/L. What is left?|Raw alkalinity minus dose times 0.5|40-24*0.5|mg/L|0|16,52,12|m
+A jar test shows 30 mg/L of alum is best at 3.6 MGD. How many pounds of dry alum are needed per day? Use 8.34.|Flow times dose times 8.34|3.6*30*8.34|lb/day|0|108,808,450|m
+Liquid alum has 5.4 lb of dry alum per gallon. A plant needs 648 lb/day. What feed rate in gallons per hour is needed?|Pounds per day divided by pounds per gallon and 24 hours|648/5.4/24|gal/hr|1|120.0,27.0,2.0|m
+A filter of 400 sq ft is backwashed at 18 gpm/sq ft for 12 minutes. How much water is used?|Area times rate times time|400*18*12|gal|0|7200,4800,21600|m
+A filter ran 48 hours at 2.0 gpm/sq ft. What is the unit filter run volume? Use 60 minutes per hour.|Rate times hours times 60|2.0*48*60|gal/sq ft|0|96,2880,1440|m
+In a drop test, the water over a filter falls 10 inches in 4 minutes. What is the filtration rate? Use 12 inches per foot and 7.48 gal/cu ft.|Drop in feet times 7.48, divided by minutes|10/12*7.48/4|gpm/sq ft|2|0.21,1.87,6.23|m
+During backwash the water rises 24 inches in 0.8 minute. What is the rise rate in gpm/sq ft? Use 12 inches per foot and 7.48.|Rise in feet times 7.48, divided by minutes|24/12*7.48/0.8|gpm/sq ft|1|2.5,12.0,15.0|m
+A clarifier with a 60-ft diameter treats 2.0 MGD. What is the surface overflow rate? Use 0.785.|Flow in gpd divided by surface area|2000000/(0.785*60*60)|gpd/sq ft|0|177,425,556|m
+A clarifier has 180 ft of weir and treats 2.7 MGD. What is the weir overflow rate?|Flow in gpd divided by weir length|2700000/180|gpd/ft|0|10417,7500,150|m
+A flocculation basin of 45,000 gal must give 30 minutes of detention. What flow in MGD can it treat? Use 1,440 minutes per day.|Volume times 1,440 divided by minutes, in millions|45000*1440/30/1000000|MGD|2|1.50,1.35,1.08|m
+A tank of 200,000 gal with a baffling factor of 0.3 has a peak flow of 1,000 gpm and a residual of 1.5 mg/L. What is the CT?|Volume divided by flow, times baffling factor and residual|200000/1000*0.3*1.5|mg-min/L|0|300,60,1000|m
+Required CT is 60 mg-min/L and actual CT is 78 mg-min/L. What is the inactivation ratio?|Actual CT divided by required CT|78/60|to 1|2|0.77,18.00,0.30|m
+A pump delivers 850 gpm at 140 ft of head with 72 percent pump efficiency. What brake horsepower is needed? Use 3,960.|Flow times head divided by 3,960 and efficiency|850*140/3960/0.72|hp|1|30.1,21.6,3.6|m
+A well pumps 520 gpm. Specific capacity is 16 gpm/ft and the static level is 95 ft. What is the pumping level?|Static level plus flow divided by specific capacity|95+520/16|ft|1|62.5,32.5,111.0|m
+An air line is 210 ft long and the gauge reads 38 psi. What is the depth to water? Use 2.31 ft per psi.|Air line length minus pressure times 2.31|210-38*2.31|ft|1|87.8,297.8,172.0|m
+A well casing is 12 inches (1 ft) wide with 160 ft of water in it. How many pounds of 65 percent hypochlorite give 100 mg/L? Use 0.785, 7.48 and 8.34.|Million gallons times dose times 8.34, divided by strength|0.785*1*1*160*7.48/1000000*100*8.34/0.65|lb|2|0.78,0.51,0.09|m
+A softener holds 25 cu ft of resin with a capacity of 24,000 grains per cu ft. Hardness is 15 grains per gallon. How many gallons can be softened?|Total grains divided by grains per gallon|25*24000/15|gal|0|600000,1600,20000|m
+Water at 300 mg/L hardness is blended with softened water at 0 mg/L to reach 90 mg/L. What percent of the flow should bypass the softener?|Target hardness divided by raw hardness, times 100|90/300*100|%|0|70,33,43|m
+Well 1 gives 400 gpm with 2.4 mg/L of iron. Well 2 gives 800 gpm with 0.3 mg/L. What is the blended iron?|Sum of flow times iron, divided by total flow|(400*2.4+800*0.3)/(400+800)|mg/L|2|1.35,1.70,1.50|m
+Pressure at a hydrant is 72 psi static and 50 psi residual. What is the pressure drop in feet? Use 2.31.|Pressure difference times 2.31|(72-50)*2.31|ft|1|22.0,281.8,9.5|m
+A 10-inch main (0.833 ft) must be flushed at 2.5 ft/s. What flow is needed in gpm? Use 0.785 and 448.8.|0.785 times diameter squared times velocity times 448.8|0.785*0.833*0.833*2.5*448.8|gpm|0|734,244,82|m
+A hydrostatic test used 3.2 gal to restore pressure after 2 hours. What was the leakage rate?|Gallons added divided by hours|3.2/2|gal/hr|1|6.4,0.6,0.1|m
+A pump test meter reads 1,250 gal in 3 minutes and 20 seconds. What is the flow? Use 3.333 minutes.|Volume divided by time|1250/3.333|gpm|0|391,62,417|m
+A fluoride feed needs 0.5 mg/L of fluoride in 1.8 MGD. The acid is 23 percent strength at 79 percent fluoride ion. How many pounds per day are fed? Use 8.34.|Flow times dose times 8.34, divided by strength and fluoride fraction|1.8*0.5*8.34/(0.23*0.79)|lb/day|1|7.5,32.6,9.5|m
+A CO2 of 10 mg/L is removed at 85 percent efficiency by aeration. What remains?|Starting level times 0.15|10*(1-0.85)|mg/L|1|8.5,9.2,11.8|m
+Quarterly TTHM results at one site are 0.062, 0.091, 0.084 and 0.071 mg/L. What is the running annual average?|Sum of the four quarters divided by 4|(0.062+0.091+0.084+0.071)/4|mg/L|3|0.091,0.089,0.308|m
+A tank must hold 25 percent of a 1.6 MGD day plus a fire reserve of 180,000 gal. How much storage is needed?|Daily use times 0.25, plus fire reserve|1600000*0.25+180000|gal|0|400000,1780000,445000|m
+A fire needs 1,500 gpm for 2 hours. How many gallons are used? Use 60 minutes per hour.|Flow times hours times 60|1500*2*60|gal|0|3000,90000,72000|m
+A 1,000 mg/L standard is used to make 250 mL at 5 mg/L. How many mL of standard are needed?|Final strength times final volume divided by stock strength|5*250/1000|mL|2|20.00,5.00,12.50|m
+A sample dish gains 0.0186 g after 50 mL is filtered. What is the TSS? Use 1,000 mg per g and 1,000 mL per L.|Weight gain in mg times 1,000 divided by sample volume|0.0186*1000*1000/50|mg/L|0|930,186,19|m
+A detector-check test shows a meter read 940 gal when 1,000 gal passed. What is the meter's accuracy?|Meter reading divided by true volume, times 100|940/1000*100|%|1|106.4,6.0,6.4|m
+Sludge of 3 percent solids is 12,000 gal. How many pounds of dry solids does it hold? Use 8.34.|Gallons times 8.34 times solids fraction|12000*8.34*0.03|lb|0|360,30024,100080|m
+A main of 12-inch pipe loses 3.5 ft of head per 1,000 ft. What is the loss over 4,600 ft in psi? Use 2.31.|Loss per 1,000 ft times length, divided by 2.31|3.5*4600/1000/2.31|psi|2|16.10,37.19,1.52|m
+A chemical pump stroke test gives 68 mL in 2 minutes. How many gallons per day is that? Use 3,785 mL per gallon and 1,440 minutes per day.|Rate in mL/min times 1,440 divided by 3,785|68/2*1440/3785|gal/day|1|25.9,89.4,5.4|m
+A plant needs 110 lb/day of chlorine and each cylinder can safely supply 40 lb/day. If 3 cylinders share the load equally, what does each supply?|Total feed divided by number of cylinders|110/3|lb/day|1|2.8,27.5,12.0|m
+Alkalinity is measured with 6.8 mL of 0.02 N acid on a 100 mL sample. What is it in mg/L as CaCO3? Use mL times normality times 50,000 divided by sample volume.|Titrant times normality times 50,000 divided by sample volume|6.8*0.02*50000/100|mg/L|0|136,14,510|m
+A tank drops from 28.5 ft to 24.0 ft in 5 hours with no inflow. Each foot holds 12,000 gal. What is the demand in gpm? Use 60 minutes per hour.|Volume used divided by minutes|(28.5-24.0)*12000/(5*60)|gpm|0|900,960,108|m
+A 20 ft by 20 ft filter lost 3 inches of anthracite. How many cubic feet of media must be added? Use 12 inches per foot.|Area times depth in feet|20*20*3/12|cu ft|0|1200,33,37|m

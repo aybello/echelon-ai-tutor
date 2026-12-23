@@ -26,3 +26,49 @@ A 100 mL sample takes 7.6 mL of 0.020 N acid to reach the alkalinity endpoint, a
 A laboratory filters 250 mL of sample for suspended solids. The dry filter weighs 1.2400 g before and 1.2615 g after drying. Using 1,000 mg/g and 1,000 mL/L, what is the concentration?|Convert the filter mass gain to milligrams and divide by sample volume in liters|(1.2615-1.2400)*1000/(250/1000)|mg/L|0|21,43,172|m
 A finished water contains 38.0 mg/L calcium and 11.0 mg/L magnesium. Multiply calcium by 2.497 and magnesium by 4.118 to express each as calcium carbonate. What is the total hardness?|Add the calcium times its factor and the magnesium times its factor|38.0*2.497+11.0*4.118|mg/L as CaCO3|1|94.9,45.3,200.0|h
 A plant starts with 2,000 lb of dry chemical and wants 400 lb in reserve. The product is 92 percent active, and at 4.0 MGD and 25 mg/L active it runs continuously. Using 8.34, how long until it reaches the reserve?|Subtract reserve, convert usable product to active weight, and divide by daily active weight required|(2000-400)*0.92/(4.0*25*8.34)|days|2|1.50,2.10,2.80|h
+@Water utility math|TXWCAT|Water utility math (Class A)
+Giardia inactivation needs a CT of 112 mg-min/L. The residual is 1.4 mg/L. What contact time (T10) is needed?|Required CT divided by residual|112/1.4|min|0|157,12,111|m
+A 500,000-gal clearwell has a T10 to detention ratio of 0.5 at 3,200 gpm. What is T10?|Volume divided by flow, times the ratio|500000/3200*0.5|min|1|156.2,64.0,312.5|m
+Segment 1 has a CT ratio of 0.45 and segment 2 has 0.70 for a 3-log requirement. What log inactivation is achieved in total?|Sum of the ratios times 3|(0.45+0.70)*3|log|2|1.15,0.95,2.10|m
+Raw TOC is 5.2 mg/L and treated TOC is 3.4 mg/L. What percent was removed?|Removal divided by raw TOC, times 100|(5.2-3.4)/5.2*100|%|1|65.4,52.9,18.0|m
+UV254 absorbance is 0.15 per cm and DOC is 3.0 mg/L. What is SUVA in L/mg-m? Multiply UV254 by 100 and divide by DOC.|UV254 times 100 divided by DOC|0.15*100/3.0|L/mg-m|1|4.5,20.0,0.5|m
+A plant treats 12 MGD and feeds 28 mg/L of alum at $0.18 per lb. What is the daily alum cost? Use 8.34.|Pounds per day times price|12*28*8.34*0.18|dollars|0|2802,60,50|m
+Raw turbidity is 18 NTU and alum is 30 mg/L. Dry sludge in lb per million gallons is 8.34 times (0.44 times alum plus 1.5 times turbidity). What is it?|8.34 times (0.44 times alum plus 1.5 times turbidity)|8.34*(0.44*30+1.5*18)|lb/MG|0|40,400,441|m
+A plant makes 3,000 lb/day of dry sludge at 2 percent solids. How many gallons per day is that? Use 8.34.|Dry pounds divided by 8.34 and the solids fraction|3000/(8.34*0.02)|gal/day|0|360,500,1799|m
+A pump with 58 percent wire-to-water efficiency uses 1,200 kWh a day. How much would a 74 percent efficient pump use for the same work?|Energy times old efficiency divided by new efficiency|1200*58/74|kWh/day|0|1531,888,696|m
+A pump moves 2,400 gpm at 185 ft of head with a wire-to-water efficiency of 70 percent. What is the power in kW? Use 3,960 and 0.746.|Flow times head divided by 3,960 and efficiency, times 0.746|2400*185/3960/0.70*0.746|kW|1|83.6,160.2,58.5|m
+A pump at 1,780 rpm delivers 1,500 gpm. What speed gives 1,200 gpm by the affinity laws?|Speed times the flow ratio|1780*1200/1500|rpm|0|2225,1480,1139|m
+The Hazen-Williams C drops from 130 to 100 at the same head. What percent of the original flow remains if flow varies directly with C?|New C divided by old C, times 100|100/130*100|%|1|130.0,23.1,30.0|m
+Static pressure is 68 psi and residual pressure is 52 psi at 1,100 gpm. Available flow at 20 psi equals 1,100 times (48 divided by 16) to the 0.54 power, which is 1.81. What is the available flow?|Test flow times 1.81|1100*1.81|gpm|0|3300,608,996|m
+A utility has 210 miles of main and 34 breaks in a year. What is the break rate per 100 miles?|Breaks divided by miles, times 100|34/210*100|breaks|1|6.2,71.4,1.6|m
+Real losses are 420 acre-feet and unavoidable real losses are 150 acre-feet. What is the infrastructure leakage index?|Current real losses divided by unavoidable real losses|420/150|to 1|1|0.4,270.0,1.8|m
+A zone's leakage is 300 gpm at 90 psi. If leakage varies directly with pressure, what is it at 65 psi?|Leakage times the pressure ratio|300*65/90|gpm|0|415,275,195|m
+A system has 60 lead samples and 7 are above the action level. What percent are above it?|Samples above the level divided by total, times 100|7/60*100|%|1|8.6,18.2,88.3|m
+A peak day of 14.6 MGD is compared with an average day of 7.3 MGD. What is the peaking factor?|Peak day divided by average day|14.6/7.3|to 1|1|0.5,7.3,10.9|m
+Demand is 9.5 MGD and grows 2 percent a year. What will it be in 3 years?|Demand times 1.02 three times|9.5*1.02*1.02*1.02|MGD|2|9.69,11.40,0.57|m
+A plant's capacity is 10 MGD, and rules require planning at 85 percent of capacity. At what flow does planning begin?|Capacity times 0.85|10*0.85|MGD|1|1.5,11.8,9.2|m
+A chloramine system doses 3.5 mg/L of chlorine at a ratio of 4.5 to 1 with ammonia-nitrogen. What ammonia-nitrogen dose is needed?|Chlorine dose divided by ratio|3.5/4.5|mg/L|2|15.75,1.29,1.00|m
+Ammonia-nitrogen of 0.78 mg/L is fed to 6.0 MGD using 19 percent aqua ammonia, which is 82 percent nitrogen. How many pounds of solution per day are needed? Use 8.34.|Flow times dose times 8.34, divided by strength and nitrogen fraction|6.0*0.78*8.34/(0.19*0.82)|lb/day|0|39,205,48|m
+A 7.0 MGD stream with 0.002 mg/L arsenic is blended with 1.0 MGD at 0.032 mg/L arsenic. What is the blended arsenic?|Sum of flow times arsenic, divided by total flow|(7.0*0.002+1.0*0.032)/8.0|mg/L|3|0.017,0.004,0.028|m
+An RO unit recovers 78 percent of a 2.5 MGD feed. How much concentrate is made?|Feed flow times 0.22|2.5*(1-0.78)|MGD|2|1.95,3.21,0.31|m
+Feed water of 1,800 mg/L TDS gives permeate of 45 mg/L. What is the salt rejection?|Difference divided by feed TDS, times 100|(1800-45)/1800*100|%|1|2.5,25.0,39.0|m
+A chemical budget was $412,000 for 3,650 million gallons. What is the cost per million gallons?|Total cost divided by million gallons|412000/3650|dollars/MG|2|88.59,1128.77,82.40|m
+A project costs $2.4 million now or $3.0 million in five years. How much more is the later cost in percent?|Difference divided by present cost, times 100|(3.0-2.4)/2.4*100|%|0|20,80,125|m
+A carbon contactor holds 3,600 cu ft and treats 2,700 gpm. What is the empty bed contact time? Use 7.48.|Volume in gallons divided by flow|3600*7.48/2700|min|1|1.3,15.0,19.9|m
+A pilot unit is fed 5.8 log of test virus and 1.8 log is found after treatment. What is the log removal?|Feed log minus effluent log|5.8-1.8|log|1|7.6,3.2,1.8|m
+A control sample with a true value of 2.00 mg/L reads 1.86 mg/L. What is the percent recovery?|Measured value divided by true value, times 100|1.86/2.00*100|%|0|54,7,14|m
+A spill of 600 gal of 12.5 percent bleach at 1.2 specific gravity is to be reported. How many pounds of solution spilled? Use 8.34.|Gallons times 8.34 times specific gravity|600*8.34*1.2|lb|0|5004,720,751|m
+A team of 6 operators covers 3 shifts a day, 7 days a week, with 2 people per shift. How many shifts a week does each operator work on average?|Total shift positions divided by operators|3*7*2/6|shifts|1|3.5,6.0,8.4|m
+Water with 180 mg/L of calcium hardness is softened to 60 mg/L at 4.0 MGD. How many pounds per day of hardness are removed? Use 8.34.|Flow times hardness removed times 8.34|4.0*(180-60)*8.34|lb/day|0|6005,480,2002|m
+A main 16 inches (1.333 ft) wide carries 3,000 gpm. What is the velocity? Use 0.785 and 448.8.|Flow in cfs divided by area|3000/448.8/(0.785*1.333*1.333)|ft/s|2|6.68,9.32,12.78|m
+Head loss is 12 ft at 900 gpm. If it varies with flow to the second power, what is it at 1,350 gpm?|Head loss times the flow ratio squared|12*(1350/900)*(1350/900)|ft|0|18,8,54|m
+Phosphate is fed at 1.2 mg/L as PO4 to 8.0 MGD with a product that is 36 percent PO4 by weight. How many pounds of product per day are fed? Use 8.34.|Flow times dose times 8.34, divided by the PO4 fraction|8.0*1.2*8.34/0.36|lb/day|0|80,29,27|m
+A coliform program collected 120 routine samples and 4 were positive. What percent were positive?|Positive samples divided by total, times 100|4/120*100|%|1|30.0,34.5,4.8|m
+A lab reports a mean of 0.82 mg/L and a standard deviation of 0.04 mg/L. What is the upper control limit at three standard deviations?|Mean plus three standard deviations|0.82+3*0.04|mg/L|2|0.86,0.70,0.12|m
+The water plant's peak hour is 1.8 times a 6.0 MGD average day. What is the peak hour in gpm? Use 694.4 gpm per MGD.|Average day times peaking factor times 694.4|6.0*1.8*694.4|gpm|0|4166,2315,1250|m
+A tank liner costs $184,000 and lasts 18 years. Painting costs $95,000 and lasts 10 years. What is the yearly cost of the liner?|Cost divided by years of life|184000/18|dollars/yr|0|18400,9500,5278|m
+Production is 5.60 MGD and metered sales are 4.76 MGD. Authorized unbilled use is 0.10 MGD. What are the water losses?|Production minus sales minus authorized use|5.60-4.76-0.10|MGD|2|0.84,0.94,4.66|m
+Flushing discharges 1,200 gpm with a residual of 2.0 mg/L for 30 minutes. How many pounds of chlorine must be neutralized? Use 8.34.|Million gallons times residual times 8.34|1200*30/1000000*2.0*8.34|lb|2|0.07,2.00,6.00|m
+A utility's revenue is $5.4 million, operating cost is $3.9 million and debt payments are $1.0 million. What is the debt coverage ratio?|Revenue minus operating cost, divided by debt payments|(5.4-3.9)/1.0|to 1|2|5.40,0.72,0.50|m
+A reservoir holds 4,200 acre-feet and the plant uses 9.0 MGD. How many days of supply is that with no inflow? Use 325,851 gal per acre-foot.|Storage in gallons divided by daily use|4200*325851/9000000|days|0|467,15,349|m
+A clearwell T10 is 45 minutes at 6 MGD. What is T10 at 9 MGD if T10 varies inversely with flow?|T10 times old flow divided by new flow|45*6/9|min|0|68,36,15|m
