@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "5639b95a9bf1a3d1e503cdca981e3ae5eff53dc4a08773d7653be5c290cf60a2",
+  "sha256": "d941250e6f2c1278a2775a116b447d0bab240e2fb4c5a7f120514bc00cb41580",
   "modules": {
     "Source water": 73,
     "Water treatment processes": 100,
@@ -174,8 +174,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.24857142857142858,
-      "shortestRate": 0,
+      "longestRate": 0.3457142857142857,
+      "shortestRate": 0.23714285714285716,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

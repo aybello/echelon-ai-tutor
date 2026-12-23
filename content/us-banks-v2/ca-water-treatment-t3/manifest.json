@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "fbd79c863f4d53ab4a185ccb08c6c0565e0827367d304ba9d25f66c04e7289b4",
+  "sha256": "fce04614e3d7e851dfb4486c332524fba1bc844eaf5c342298ed795f2cd3e610",
   "modules": {
     "Source water": 100,
     "Water treatment processes": 176,
@@ -23,9 +23,9 @@
     "Regulations, administrative duties and safety": 76
   },
   "difficulty": {
-    "medium": 395,
-    "hard": 95,
-    "easy": 10
+    "medium": 363,
+    "hard": 102,
+    "easy": 35
   },
   "topics": {
     "Flow measurement and level devices": 4,
@@ -154,8 +154,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0,
-      "shortestRate": 0,
+      "longestRate": 0.3171428571428571,
+      "shortestRate": 0.18571428571428572,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []
