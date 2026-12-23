@@ -105,8 +105,8 @@ describe("request limits for a crew on one connection", () => {
   });
 
   it("reads the email from plain and batched sign-in bodies only", () => {
-    expect(signInEmail({ json: { email: "A@b.co" } })).toBe("a@b.co");
-    expect(signInEmail({ 0: { json: { email: "a@b.co" } } })).toBe("a@b.co");
+    expect(signInEmail({ json: { email: "A@Example.test" } })).toBe("a@example.test");
+    expect(signInEmail({ 0: { json: { email: "a@example.test" } } })).toBe("a@example.test");
     expect(signInEmail({ 0: { json: {} } })).toBeNull();
     expect(signInEmail(undefined)).toBeNull();
   });
