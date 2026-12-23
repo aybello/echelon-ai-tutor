@@ -8,10 +8,10 @@ Correct answers are shown beneath each item. See README.md for scope, sources an
 
 A manager must judge whether the collection-system maintenance program is effective. Which measure is most telling?
 
-- **A.** The number of trucks parked at the yard
-- **B.** The count of memos the office circulated about maintenance over the course of the past year
+- **A.** The number of work orders closed during the month
+- **B.** The miles of pipe listed in the asset inventory
 - **C.** The overflow rate trend against work completed
-- **D.** The color chosen for the manhole covers
+- **D.** The hours worked by the maintenance crews in a year
 
 **Answer: C. The overflow rate trend against work completed**
 
@@ -21,10 +21,10 @@ Program effectiveness is read from outcome trends such as overflows relative to 
 
 A manager directs the annual collection-system work plan. What should drive how the plan is built?
 
-- **A.** Whichever sequence keeps every crew the same distance from the yard throughout the whole year
+- **A.** The number of trucks available on the first day
 - **B.** Risk, condition data, and regulatory obligations
-- **C.** The seniority of the crew leads alone
-- **D.** The alphabetical order of the street names
+- **C.** The jobs that the crews say they like to do
+- **D.** The plan that was used last year with new dates on it
 
 **Answer: B. Risk, condition data, and regulatory obligations**
 
@@ -34,9 +34,9 @@ The work plan is built from asset risk, condition data, and regulatory duties so
 
 A manager reviews performance indicators and sees repeat blockages rising on one trunk. What is the sound response?
 
-- **A.** Reassign the trunk to a neighboring agency quietly so it no longer shows in the agency's numbers
-- **B.** Lower the KPI target so the rise disappears
-- **C.** Repaint the covers along that trunk
+- **A.** Raise the alarm level at the nearest lift station
+- **B.** Clean the trunk one more time and wait for the next report
+- **C.** Remove the trunk from the indicator so that the trend improves
 - **D.** Investigate the cause and target it in the plan
 
 **Answer: D. Investigate the cause and target it in the plan**
@@ -48,9 +48,9 @@ A rising repeat-blockage indicator prompts investigating the cause and directing
 A manager analyzes complex maintenance problems and must choose a course. What approach fits the role?
 
 - **A.** Evaluate alternatives against cost, risk, and outcome
-- **B.** Choose whatever is the newest technique heard of
-- **C.** Select the option that keeps the maintenance budget line item untouched until the year closes
-- **D.** Pick the first idea a crew member suggests
+- **B.** Choose the option that can be finished the fastest
+- **C.** Ask the crews to vote on what they would like
+- **D.** Use the solution that was picked the last time
 
 **Answer: A. Evaluate alternatives against cost, risk, and outcome**
 
@@ -61,9 +61,9 @@ A manager evaluates alternatives on cost, risk, and expected outcome and directs
 A manager oversees the maintenance program and uses performance indicators. What is a KPI's main purpose here?
 
 - **A.** To show whether the program meets its goals over time
-- **B.** To decide the paint color for the trucks
-- **C.** To set the crew's parking assignments
-- **D.** To fill the quarterly report with figures regardless of what they reveal about performance
+- **B.** To list the tasks that each worker finished in a day for payroll
+- **C.** To replace field inspections with a single number
+- **D.** To rank the agency's employees against one another
 
 **Answer: A. To show whether the program meets its goals over time**
 
@@ -73,9 +73,9 @@ A KPI measures progress toward a program goal over time, giving the manager an o
 
 A manager must decide whether a chronically failing segment warrants capital replacement. What supports that decision?
 
-- **A.** The pipe being the newest in that basin
-- **B.** The street having the shortest name
-- **C.** Whichever choice lets the crew avoid working near the agency's administrative offices downtown
+- **A.** The number of residents who live along the street
+- **B.** The year in which the segment appeared on the map
+- **C.** A discount from a contractor who is working nearby
 - **D.** Condition data, repair history, and failure risk
 
 **Answer: D. Condition data, repair history, and failure risk**
@@ -86,10 +86,10 @@ Capital replacement is justified by condition data, repair history, and failure 
 
 A manager prioritizes preventive maintenance across the system with limited crews. What should set the priority?
 
-- **A.** The color of the lids on each street
+- **A.** The order in which requests came in from customers
 - **B.** Consequence of failure and each line's history
-- **C.** The preference of whichever supervisor submits their request to the manager last each week
-- **D.** The order the trucks are parked each day
+- **C.** The number of feet that a crew can finish in a day
+- **D.** The location of each line and its distance to the yard
 
 **Answer: B. Consequence of failure and each line's history**
 
@@ -99,10 +99,10 @@ Priority goes to lines whose failure would be most severe and whose history show
 
 A manager evaluates a proposal to change the root-control program. How should it be assessed before adoption?
 
-- **A.** Adopt it system-wide at once without testing
-- **B.** Roll it out quietly so that no one is able to measure whether it actually worked or not
+- **A.** Adopt it across the system to save time on testing
+- **B.** Reject it because the current program is familiar
 - **C.** Pilot it and compare results to current practice
-- **D.** Reject it because it is unfamiliar
+- **D.** Ask the product's supplier to grade the results
 
 **Answer: C. Pilot it and compare results to current practice**
 
@@ -112,10 +112,10 @@ A program change is piloted and measured against current practice so its real ef
 
 A manager reviews odor and corrosion complaints clustering on one trunk. What program response fits?
 
-- **A.** Lowering the slope the trunk was built to
-- **B.** Assuming the odor is unrelated to the sewer and closing the cluster of complaints without any study
+- **A.** A public notice that explains why sewers have an odor
+- **B.** New manhole covers with more vent holes along the trunk
 - **C.** A sulfide-control strategy tied to the conditions there
-- **D.** Repainting the manholes on that trunk
+- **D.** Weekly cleaning of the trunk with a larger nozzle
 
 **Answer: C. A sulfide-control strategy tied to the conditions there**
 
@@ -125,9 +125,9 @@ Clustered odor and corrosion point to septic conditions, so the manager directs 
 
 A manager sets up performance indicators for the program. What makes an indicator useful rather than misleading?
 
-- **A.** It uses the longest possible name
-- **B.** It is printed in a bold, bright color
-- **C.** It is defined so that it looks favorable no matter how the program is actually performing
+- **A.** It is changed each month to match the season
+- **B.** It is simple to collect and tends to look favorable
+- **C.** It combines every activity into a single score
 - **D.** It ties to a goal and is measured consistently
 
 **Answer: D. It ties to a goal and is measured consistently**
@@ -138,10 +138,10 @@ A useful indicator connects to a goal and is measured the same way over time; on
 
 A manager uses a hydraulic model to assess a basin. What does the model mainly help predict?
 
-- **A.** The paint color best suited to the manholes
+- **A.** How much each repair in the basin will cost
 - **B.** How the system responds to peak and wet-weather flows
-- **C.** The seniority ranking of the field crews
-- **D.** The brand of coffee that should be stocked at the maintenance yard for the model's users
+- **C.** Which pipes have roots or grease on the walls
+- **D.** When each pipe in the basin will reach its end of life
 
 **Answer: B. How the system responds to peak and wet-weather flows**
 
@@ -152,9 +152,9 @@ A hydraulic model predicts how the collection system behaves under peak and wet-
 A capacity assessment shows a trunk surcharging in storms. What does that finding indicate?
 
 - **A.** The segment lacks capacity for wet-weather peak flow
-- **B.** The pipe is in excellent structural condition
-- **C.** The segment is oversized for its service area
-- **D.** The downstream treatment plant has simply been taken offline for a scheduled maintenance window
+- **B.** The segment is ready to accept new connections
+- **C.** The segment has a steep slope that wears the pipe
+- **D.** The segment needs to be cleaned with a flail
 
 **Answer: A. The segment lacks capacity for wet-weather peak flow**
 
@@ -164,9 +164,9 @@ Surcharging in storms means the trunk cannot pass the wet-weather peak, flagging
 
 A manager must assure capacity for planned growth in a basin. What analysis supports that assurance?
 
-- **A.** The color scheme of the development's signs
-- **B.** Whichever projection lets the agency approve the development with the least paperwork possible
-- **C.** The alphabetical order of the new streets
+- **A.** The age of the pipes compared with the state average
+- **B.** The price of land compared with that in other basins
+- **C.** The number of building permits issued in the last month
 - **D.** Projected flows compared to the system's capacity
 
 **Answer: D. Projected flows compared to the system's capacity**
@@ -178,9 +178,9 @@ Capacity assurance compares projected future flows against the system's capacity
 A model predicts a bottleneck at a specific reach under peak flow. How should a manager use that result?
 
 - **A.** Prioritize that reach for I/I work or upsizing
-- **B.** Repaint the manholes on that reach
-- **C.** Ignore it since models are only estimates
-- **D.** Schedule the crews to clean every other reach in the basin except the one the model flagged
+- **B.** Clean the reach once and close the study
+- **C.** Remove the reach from the model and run it again
+- **D.** Wait until the reach has overflowed twice
 
 **Answer: A. Prioritize that reach for I/I work or upsizing**
 
@@ -190,10 +190,10 @@ A modeled bottleneck is prioritized for inflow-and-infiltration reduction or cap
 
 Why does a manager calibrate a hydraulic model against field flow data?
 
-- **A.** So the model file takes up less storage
+- **A.** So its map colors match those used in the GIS
 - **B.** So its predictions reflect the real system
-- **C.** So the crews can skip flow monitoring
-- **D.** So the agency can approve developments without ever studying their actual flow impact
+- **C.** So it can run faster on the agency's computers
+- **D.** So the results agree with the original design plans
 
 **Answer: B. So its predictions reflect the real system**
 
@@ -203,10 +203,10 @@ Calibrating the model to measured flows makes its predictions trustworthy, so ca
 
 A manager weighs I/I reduction against pipe upsizing to solve a wet-weather deficiency. What should guide the choice?
 
-- **A.** Whichever option the newest engineer on staff happens to have read about most recently
-- **B.** The color of the pipe each option would use
+- **A.** The option that was used in the last basin
+- **B.** The option that the contractor is ready to start
 - **C.** The cost and effectiveness of each option for that basin
-- **D.** Which contractor has the nearest office
+- **D.** The option that uses the largest pipe that is sold
 
 **Answer: C. The cost and effectiveness of each option for that basin**
 
@@ -216,10 +216,10 @@ The manager compares the cost and effectiveness of I/I reduction versus upsizing
 
 A capacity study flags a reach with chronic wet-weather overflows. What root cause should the manager examine first?
 
-- **A.** The age of the trucks assigned nearby
-- **B.** The paint on the manhole lids
+- **A.** A manhole cover that is too heavy for the frame
+- **B.** Roots that grow back each spring in the reach
 - **C.** Excessive inflow and infiltration in that reach
-- **D.** The order in which the reach's streets were originally named by the city decades ago
+- **D.** Grease from the homes at the end of the reach
 
 **Answer: C. Excessive inflow and infiltration in that reach**
 
@@ -230,9 +230,9 @@ Chronic wet-weather overflows usually stem from excessive I/I, so the manager ex
 A manager presents capacity findings to decision-makers. What makes the presentation effective?
 
 - **A.** Clear data linking flows, capacity, and risk
-- **B.** A longer document with more pages
-- **C.** A brighter color on the cover sheet
-- **D.** Withholding the deficiencies until an overflow forces the issue into the open on its own
+- **B.** A long list of equations used by the model
+- **C.** A full printout of the flow data for the year
+- **D.** A summary that leaves out the less certain results
 
 **Answer: A. Clear data linking flows, capacity, and risk**
 
@@ -242,9 +242,9 @@ Effective capacity reporting presents clear data linking projected flows, availa
 
 A manager develops a condition-assessment program. What should the program establish first?
 
-- **A.** The brand of coffee the inspection crews will be provided during their shifts each week
-- **B.** The color code for the inspection trucks
-- **C.** The seniority order of the inspectors
+- **A.** A list of the crews who will do the repairs
+- **B.** A contract to replace the worst of the pipes
+- **C.** A press release that announces the program
 - **D.** Standards for inspecting and grading defects
 
 **Answer: D. Standards for inspecting and grading defects**
@@ -255,10 +255,10 @@ A condition-assessment program first sets consistent standards for inspecting an
 
 A manager uses condition-assessment results to prioritize pipeline repairs. What makes that prioritization sound?
 
-- **A.** Choosing whichever segment sits nearest the yard so the crews save travel time on the job
+- **A.** Ranking by cost so that the cheapest are done first
 - **B.** Ranking by severity, failure risk, and consequence
-- **C.** Choosing the newest pipe to repair first
-- **D.** Ranking by the alphabetical street order
+- **C.** Ranking by date so that the oldest video goes first
+- **D.** Ranking by street name so that crews can plan routes
 
 **Answer: B. Ranking by severity, failure risk, and consequence**
 
@@ -268,10 +268,10 @@ Repairs are prioritized by defect severity, failure risk, and the consequence of
 
 A manager must ensure inspection records are maintained across years. Why does that continuity matter?
 
-- **A.** Keeping them is the step that decides the color the agency paints its new service trucks
+- **A.** Records show which operators work the fastest
 - **B.** Trends reveal deterioration and guide capital needs
-- **C.** The records set the slope the pipe was built to
-- **D.** They raise the pressure in the force main
+- **C.** Older records can be sold to other agencies
+- **D.** State rules require a paper copy of each video
 
 **Answer: B. Trends reveal deterioration and guide capital needs**
 
@@ -281,9 +281,9 @@ Multi-year inspection records reveal how assets deteriorate over time, which gui
 
 A condition-assessment program feeds the capital improvement plan. What is the main benefit of that link?
 
-- **A.** The agency can defer every repair indefinitely because the data is being collected anyway
-- **B.** The crews finish inspections faster
-- **C.** The plan documents look more professional
+- **A.** The inspection crews can then choose the projects
+- **B.** The plan can then be approved without a budget
+- **C.** Capital funds can then be spent on routine cleaning
 - **D.** Capital dollars target the worst-condition assets
 
 **Answer: D. Capital dollars target the worst-condition assets**
@@ -295,9 +295,9 @@ Linking condition data to the capital plan directs capital dollars to the worst-
 A manager reviews inconsistent defect grades across inspection crews. What should the manager require?
 
 - **A.** A standard and retraining so grades are comparable
-- **B.** Acceptance of the grades as submitted
-- **C.** Deletion of the inconsistent inspections
-- **D.** Averaging the differing grades into a single number and recording that figure for each segment
+- **B.** A new camera for the crew with the lower grades
+- **C.** An average of the grades given by each crew
+- **D.** A rule that one crew does all of the inspections from now on
 
 **Answer: A. A standard and retraining so grades are comparable**
 
@@ -307,10 +307,10 @@ Inconsistent grading is corrected by enforcing a standard and retraining so the 
 
 A manager decides how often to reinspect assets after a baseline assessment. What should set the interval?
 
-- **A.** Whatever interval keeps the inspection crews busy for an identical number of hours each week
-- **B.** The alphabetical order of the segments
+- **A.** The same fixed number of years for each pipe
+- **B.** The date when the camera truck is next available
 - **C.** The asset's condition, criticality, and deterioration rate
-- **D.** The color of the manhole lids involved
+- **D.** The number of pages in the last inspection report
 
 **Answer: C. The asset's condition, criticality, and deterioration rate**
 
@@ -321,9 +321,9 @@ Reinspection intervals follow each asset's condition, how critical it is, and ho
 A manager must justify the condition-assessment program's budget. Which argument is strongest?
 
 - **A.** It prevents costly failures through early, targeted repair
-- **B.** It gives the office a large archive of files regardless of whether the data is ever used
-- **C.** It produces video the public enjoys watching
-- **D.** It keeps the inspection trucks in frequent use
+- **B.** It lets the agency stop its cleaning program
+- **C.** It produces a large library of video for training
+- **D.** It keeps the inspection crews busy in the winter
 
 **Answer: A. It prevents costly failures through early, targeted repair**
 
@@ -333,10 +333,10 @@ The program's value is that early, targeted repair based on condition data preve
 
 A new condition-assessment technology is proposed to a manager. What should drive adoption?
 
-- **A.** Whether the vendor is located nearby
-- **B.** Whether its equipment comes in a nicer color
+- **A.** Whether it can be shown to visitors on tours
+- **B.** Whether other managers at a conference liked it
 - **C.** Whether it improves accuracy, coverage, or cost
-- **D.** Whether adopting it lets the agency skip the one-call locate before any future repair excavation
+- **D.** Whether the vendor offers it for a free month
 
 **Answer: C. Whether it improves accuracy, coverage, or cost**
 
@@ -346,10 +346,10 @@ A new technology is adopted when it measurably improves assessment accuracy, cov
 
 A manager develops an equipment replacement program. What should drive replacement timing?
 
-- **A.** The vendor nearest the maintenance yard
+- **A.** The date on which the last unit was bought
 - **B.** Lifecycle cost, reliability, and downtime history
-- **C.** The color the equipment comes in
-- **D.** Whichever unit the salesperson says is discounted during the particular week the decision is made
+- **C.** The color and style of the newest models
+- **D.** The number of operators who ask for a new unit
 
 **Answer: B. Lifecycle cost, reliability, and downtime history**
 
@@ -359,9 +359,9 @@ Replacement timing follows lifecycle cost, reliability, and downtime history so 
 
 A manager must recommend purchasing new cleaning equipment. What should the recommendation rest on?
 
-- **A.** The cab color options offered
-- **B.** Whichever model lets the purchase be approved with the least scrutiny from the agency's board
-- **C.** Which dealer has the closest office
+- **A.** The model with the most features at any price
+- **B.** The brand used by the largest agency in the state
+- **C.** The one that the vendor can deliver the soonest
 - **D.** Fit to the system's needs and total cost of ownership
 
 **Answer: D. Fit to the system's needs and total cost of ownership**
@@ -372,9 +372,9 @@ Equipment recommendations rest on how well a unit fits the system's needs and it
 
 A manager oversees an equipment maintenance program rather than leaving upkeep ad hoc. What is the main benefit?
 
-- **A.** A lower chlorine dose at the plant
-- **B.** An ad-hoc approach is the thing that recalibrates the crews' handheld gas detection meters for them
-- **C.** A higher resale value for the pipe
+- **A.** Fewer operators needed to run each of the units
+- **B.** A higher resale value after the first year
+- **C.** Lower fuel prices when units are serviced on time in the shop
 - **D.** Reliable availability and fewer unplanned failures
 
 **Answer: D. Reliable availability and fewer unplanned failures**
@@ -385,10 +385,10 @@ A managed maintenance program keeps equipment reliably available and reduces unp
 
 A manager evaluates diagnosing and repairing a major equipment fault in-house versus by a vendor. What guides that choice?
 
-- **A.** Whichever choice keeps the equipment out of service the longest so the warranty runs down first
+- **A.** The number of years since the unit was painted
 - **B.** In-house skills, downtime, and the total cost
-- **C.** The color the vendor's vans are painted
-- **D.** Which option uses the most overtime
+- **C.** The mechanic's wish to try a new kind of repair
+- **D.** The vendor's distance from the agency's main office
 
 **Answer: B. In-house skills, downtime, and the total cost**
 
@@ -399,9 +399,9 @@ The make-or-buy repair choice weighs in-house capability, downtime, and total co
 A manager writes specifications for an equipment purchase. What must the specs capture?
 
 - **A.** The performance and conditions the unit must meet
-- **B.** The names of the crew who will use it
-- **C.** The brand of coffee the supplier should include with the delivery of the new unit
-- **D.** The exact paint color of the chassis
+- **B.** The one brand that the agency would like to receive
+- **C.** The price that the agency hopes to pay
+- **D.** The name of the salesperson and the delivery route
 
 **Answer: A. The performance and conditions the unit must meet**
 
@@ -411,10 +411,10 @@ Equipment specifications state the performance and operating conditions the unit
 
 A manager tracks fleet utilization and maintenance cost. How does that data inform decisions?
 
-- **A.** It determines the alphabetical order in which the completed work orders are filed each week
-- **B.** It sets the chlorine dose at the plant
+- **A.** It tells the board how many units other cities own
+- **B.** It sets the wages of the mechanics in the shop
 - **C.** It guides repair, replacement, and right-sizing the fleet
-- **D.** It raises the slope the pipe was built to
+- **D.** It shows which operators should lose their license
 
 **Answer: C. It guides repair, replacement, and right-sizing the fleet**
 
@@ -424,9 +424,9 @@ Utilization and cost data show which units to repair or replace and whether the 
 
 A manager must decide whether to buy or rent a seldom-used specialty pump. What supports renting?
 
-- **A.** The crew preferring the rental company logo
-- **B.** The rental coming in a different color
-- **C.** The idea that owning equipment is cheaper than renting it under any circumstance whatsoever
+- **A.** A need for the pump on most days of the week
+- **B.** A purchase price that is likely to rise next year
+- **C.** A large space in the yard where it could be stored for years
 - **D.** Low annual use that does not justify ownership cost
 
 **Answer: D. Low annual use that does not justify ownership cost**
@@ -437,10 +437,10 @@ Equipment used only occasionally often favors renting, since low utilization may
 
 A manager certifies a spill report in CIWQS. What does certification attest to?
 
-- **A.** That the agency has decided to take the affected segment out of service for good
+- **A.** That the crew followed its normal work schedule
 - **B.** That the reported information is accurate and complete
-- **C.** That the spill was the crew's fault
-- **D.** That the pipe will be repainted soon
+- **C.** That the spill was cleaned up within one day
+- **D.** That the agency will pay for all of the damage
 
 **Answer: B. That the reported information is accurate and complete**
 
@@ -450,10 +450,10 @@ Certifying a CIWQS report attests that the submitted information is accurate and
 
 A manager must verify a spill's volume estimate before certifying. Why is that verification required?
 
-- **A.** Verifying it is the step that reassigns the response crew to a different division for good
-- **B.** It changes the slope of the pipe
+- **A.** The figure is needed before the crew can go home
+- **B.** The figure is used to set the crew's overtime
 - **C.** The certified figure drives the category and the record
-- **D.** It sets the pump alternation at the station
+- **D.** The figure must match the size of the pipe
 
 **Answer: C. The certified figure drives the category and the record**
 
@@ -464,9 +464,9 @@ The certifier attests to the figures, so the volume estimate is verified because
 A manager prepares the collection system's annual report in CIWQS. What does the report summarize?
 
 - **A.** The year's spills, performance, and program activity
-- **B.** The number of pages the report itself runs to once it is printed, bound, and filed
-- **C.** The paint colors used across the fleet
-- **D.** The crew's preferred lunch spots
+- **B.** The design of each new sewer built in the year
+- **C.** The agency's purchases, payroll, and leave balances in the year
+- **D.** The rates charged by each agency in the region
 
 **Answer: A. The year's spills, performance, and program activity**
 
@@ -477,9 +477,9 @@ The annual CIWQS report summarizes the year's overflows, performance, and progra
 A manager develops the Spill Emergency Response Plan. What should the SERP establish?
 
 - **A.** Roles, notification steps, and containment procedures
-- **B.** The brand of coffee kept stocked at the yard for crews responding to after-hours spill calls
-- **C.** The color scheme of the response trucks
-- **D.** The seniority order of the responders
+- **B.** The rules for hiring temporary workers after a spill event
+- **C.** The yearly cleaning schedule for the whole system
+- **D.** The list of pipes that will be replaced this year
 
 **Answer: A. Roles, notification steps, and containment procedures**
 
@@ -489,10 +489,10 @@ A SERP establishes response roles, notification steps and timelines, and contain
 
 A manager must keep the SERP current. Why review and update it periodically?
 
-- **A.** Reviewing it is the step that decides the color the agency paints its new service trucks
-- **B.** It sets the chlorine dose at the plant
+- **A.** Printing a new cover shows that the plan is in use
+- **B.** A new plan is needed each time a crew member is hired
 - **C.** Contacts, regulations, and the system change over time
-- **D.** Updating it raises the force-main pressure
+- **D.** The state deletes plans that are more than a year old old
 
 **Answer: C. Contacts, regulations, and the system change over time**
 
@@ -502,36 +502,36 @@ The SERP is reviewed and updated because contacts, regulatory requirements, and 
 
 A contingency plan covers emergency bypass pumping. What is its main value during an event?
 
-- **A.** It removes the duty to report the spill
-- **B.** It raises the capacity of the gravity main
-- **C.** It lets the agency skip the one-call locate before any emergency excavation during the event
+- **A.** The plan lets the agency delay its notice to the state agencies
+- **B.** The plan names the contractor who caused the event
+- **C.** The plan sets the price of the pipe repair
 - **D.** Pre-arranged equipment and steps enable a fast response
 
 **Answer: D. Pre-arranged equipment and steps enable a fast response**
 
 A contingency plan pre-stages equipment, contacts, and procedures so crews set up a bypass quickly during an emergency rather than improvising under pressure.
 
-### 40: Spill certification, annual reporting and contingency plans (hard)
+### 40: Spill certification, annual reporting and contingency plans (medium)
 
-A manager evaluates the effectiveness of the agency's spill response after an event. What is the purpose of that review?
+What should an after-action meeting on a spill produce?
 
-- **A.** To create a record that can later be used to discipline the least senior responder on scene
-- **B.** To find improvements and update plans and training
-- **C.** To assign blame and close the matter
-- **D.** To repaint the response equipment
+- **A.** A bill for the resident who reported the spill
+- **B.** A list of fixes with owners and due dates
+- **C.** A statement that the response went as expected
+- **D.** A ranking of the crews by their response time
 
-**Answer: B. To find improvements and update plans and training**
+**Answer: B. A list of fixes with owners and due dates**
 
-A post-event review identifies what to improve and feeds updates to the SERP, training, and procedures, strengthening the response to future spills.
+The meeting is useful only if the lessons turn into assigned actions that are tracked to completion.
 
 ### 41: Budgeting and procurement (hard)
 
 A manager develops the collection-system annual budget. What should the request be grounded in?
 
 - **A.** Workload, condition needs, and resource gaps
-- **B.** The color scheme of the budget document
-- **C.** The alphabetical order of the line items
-- **D.** Whatever total is most likely to be approved without anyone on the board asking any questions
+- **B.** The largest increase that the board has approved
+- **C.** The amount spent last year, with no changes at all
+- **D.** The average of the budgets at nearby agencies
 
 **Answer: A. Workload, condition needs, and resource gaps**
 
@@ -539,25 +539,25 @@ A sound budget is grounded in projected workload, condition-driven needs, and re
 
 ### 42: Budgeting and procurement (hard)
 
-A manager monitors expenditures mid-year and sees a line running over. What is the sound response?
+A budget line is 90 percent spent halfway through the year because of one emergency repair. What should the manager do first?
 
-- **A.** Ignore it until the year ends
-- **B.** Repaint the equipment bought on that line
-- **C.** Analyze the cause and adjust or reallocate
-- **D.** Move the overage onto a different line quietly so that the overrun does not appear in any report
+- **A.** Stop all of the program's cleaning until next year
+- **B.** Charge the next repair to an unrelated account
+- **C.** Forecast the rest of the year and seek a transfer
+- **D.** Wait for the year-end report to show the total
 
-**Answer: C. Analyze the cause and adjust or reallocate**
+**Answer: C. Forecast the rest of the year and seek a transfer**
 
-Monitoring expenditures means catching an overrun, analyzing its cause, and adjusting or reallocating, not hiding it until the budget is already blown.
+A forecast shows the size of the gap. Early notice gives time for an approved transfer from reserves or lower-priority work.
 
 ### 43: Budgeting and procurement (hard)
 
 A manager prepares specifications and a bid solicitation for an equipment purchase. Why do clear specs matter?
 
-- **A.** They set the paint color of the equipment
+- **A.** They make the bid documents longer and more formal
 - **B.** They ensure bids are comparable and meet the need
-- **C.** They make the solicitation document longer
-- **D.** They let the agency award to a favored vendor regardless of what the bids actually contain
+- **C.** They let the agency choose the vendor in advance
+- **D.** They allow the price to change after the award
 
 **Answer: B. They ensure bids are comparable and meet the need**
 
@@ -567,9 +567,9 @@ Clear specifications ensure vendors bid on the same, correct requirements so bid
 
 A manager forecasts resources for the coming year. What should the forecast cover?
 
-- **A.** The brand of coffee the field offices will stock for the crews over the coming budget year
-- **B.** The color of the next fleet purchase
-- **C.** The order the streets were named
+- **A.** The projects that other agencies plan to build
+- **B.** The names of the staff who may retire this year or move away
+- **C.** The weather and the number of storms to expect
 - **D.** Staffing, equipment, materials, and funding needs
 
 **Answer: D. Staffing, equipment, materials, and funding needs**
@@ -580,9 +580,9 @@ A resource forecast covers the staffing, equipment, materials, and funding the p
 
 A manager writes a scope of work to request proposals for a rehabilitation project. What makes the scope effective?
 
-- **A.** It is left vague so that each proposer can decide for themselves what the project should even include
-- **B.** It uses the longest possible sentences
-- **C.** It lists the manager's favorite vendors
+- **A.** It repeats the scope from an unrelated project
+- **B.** It lists the names of the workers on the project
+- **C.** It leaves the details to be settled after the award
 - **D.** It defines the work, standards, and deliverables clearly
 
 **Answer: D. It defines the work, standards, and deliverables clearly**
@@ -594,9 +594,9 @@ An effective scope of work clearly defines the work, applicable standards, and d
 A manager approves purchase requisitions for materials. What should the manager verify before approving?
 
 - **A.** The need, the quantity, and available budget
-- **B.** The vendor's office location
-- **C.** The color of the packaging
-- **D.** Whether approving it quickly lets the paperwork be cleared before the end of the workday arrives
+- **B.** The color of the packaging and the brand name
+- **C.** The vendor's phone number and the delivery driver
+- **D.** The date of the last meeting with the vendor
 
 **Answer: A. The need, the quantity, and available budget**
 
@@ -606,10 +606,10 @@ Before approving a requisition, the manager verifies the need is real, the quant
 
 A manager must cut a proposed budget without harming core service. What is the sound approach?
 
-- **A.** Reduce the budget evenly across every line
+- **A.** Remove the training and safety funds first
 - **B.** Defer lower-risk work and protect critical needs
-- **C.** Cut the highest-risk maintenance first
-- **D.** Eliminate the whole preventive maintenance program since it has no immediate visible payoff
+- **C.** Cut each line in the budget by the same percent each year
+- **D.** Stop the preventive cleaning until funds return
 
 **Answer: B. Defer lower-risk work and protect critical needs**
 
@@ -619,10 +619,10 @@ A budget is trimmed by deferring lower-risk, discretionary work while protecting
 
 A manager tracks and forecasts resources so the program is not caught short. Why forecast rather than react?
 
-- **A.** It sets the chlorine dose at the plant
-- **B.** Forecasting is the step that decides the alphabetical filing order of the crew's weekly timesheets
+- **A.** Vendors require a forecast before they will bid
+- **B.** Forecasts take the place of the approved budget
 - **C.** Lead times mean shortfalls must be funded in advance
-- **D.** Forecasting raises the pressure in the force main
+- **D.** Forecasts are needed to close last year's books
 
 **Answer: C. Lead times mean shortfalls must be funded in advance**
 
@@ -632,10 +632,10 @@ Staffing, equipment, and materials have lead times, so a manager forecasts needs
 
 A manager reviews bids and the lowest is far below the others. What is the prudent step?
 
-- **A.** Reject every bid and start over
+- **A.** Ask the other bidders to match the lowest price
 - **B.** Check it for errors or missing scope before awarding
-- **C.** Average all the bids together and award at that number to split the difference among vendors
-- **D.** Award it at once because it costs the least
+- **C.** Raise the low bid to the average of the others
+- **D.** Award it at once before the bidder can withdraw
 
 **Answer: B. Check it for errors or missing scope before awarding**
 
@@ -645,10 +645,10 @@ A far-low bid may reflect an error or omitted scope, so the manager examines it 
 
 A manager prepares a multi-year funding request for capital rehabilitation. What should justify it?
 
-- **A.** The color of the new pipe
-- **B.** The age of the office building
+- **A.** The wish to spend the funds before the year ends
+- **B.** The number of years since the last request was made
 - **C.** Condition data and the risk of deferred failures
-- **D.** The desire to spend the available funds before they can be reallocated elsewhere by others
+- **D.** The total length of pipe owned by the agency
 
 **Answer: C. Condition data and the risk of deferred failures**
 
@@ -659,9 +659,9 @@ A capital funding request is justified by condition data and the risk and cost o
 A manager must choose between two materials with different upfront and lifecycle costs. What should drive the choice?
 
 - **A.** The total lifecycle cost and service life
-- **B.** Which supplier is nearest the office
-- **C.** Whichever material lets the current year's budget look smallest regardless of long-term cost
-- **D.** The color each material comes in
+- **B.** The material that the crews have the most of in the yard
+- **C.** The material that arrives at the site first
+- **D.** The material with the lowest price on the day of the bid
 
 **Answer: A. The total lifecycle cost and service life**
 
@@ -671,9 +671,9 @@ The material choice is driven by total lifecycle cost and expected service life,
 
 A manager sets up a process to track actual costs against the budget. Why is that tracking valuable?
 
-- **A.** It sets the pump alternation at the station
-- **B.** It raises the resale value of the pipe
-- **C.** Tracking it is what determines the color the agency paints its service trucks the following year
+- **A.** It removes the need for a year-end report
+- **B.** It lets the manager change the budget without approval from the board
+- **C.** It shows which vendors sent the most invoices
 - **D.** It catches variances early and informs next year's plan
 
 **Answer: D. It catches variances early and informs next year's plan**
@@ -684,10 +684,10 @@ Tracking actuals against budget catches variances early and builds the evidence 
 
 A manager evaluates whether to fund a new FOG enforcement position. What argument best supports it?
 
-- **A.** Hiring is a way to spend down the budget so that it is not cut in the following fiscal year
-- **B.** The office has an empty desk to fill
+- **A.** The office has a desk and a vehicle that are not in use
+- **B.** Another agency has just filled a similar position
 - **C.** Reduced grease blockages and overflows would lower costs
-- **D.** The position would add a nicer title
+- **D.** The position would balance the number of staff on each shift
 
 **Answer: C. Reduced grease blockages and overflows would lower costs**
 
@@ -697,10 +697,10 @@ Funding a FOG enforcement role is justified if reducing grease blockages and ove
 
 A manager prepares requisitions and must avoid stockouts of critical parts. What supports that goal?
 
-- **A.** Ordering parts in alphabetical order
+- **A.** A single large order placed at the end of each year
 - **B.** Reorder points based on usage and lead time
-- **C.** Buying whichever parts are a bright color
-- **D.** Ordering only after a part has run out so that no money is tied up in inventory beforehand
+- **C.** An order placed each time that a part runs out
+- **D.** The same stock level for each part in the store
 
 **Answer: B. Reorder points based on usage and lead time**
 
@@ -711,9 +711,9 @@ Reorder points set from usage rate and supplier lead time keep critical parts in
 A manager reviews a vendor quote that omits a required test. What should the manager do before awarding?
 
 - **A.** Have the omission corrected so bids are comparable
-- **B.** Award it since the price is attractive
-- **C.** Add the missing cost in secret and award it without telling the vendor about the change
-- **D.** Ignore the omission to save time
+- **B.** Award it and ask for the test as a favor later on
+- **C.** Drop the test from the requirement for all vendors
+- **D.** Add the cost of the test to the bid without telling the vendor
 
 **Answer: A. Have the omission corrected so bids are comparable**
 
@@ -723,9 +723,9 @@ An omitted required item makes a quote non-comparable, so the manager has it cor
 
 A manager develops scopes and quotes for recurring services. Why standardize these documents?
 
-- **A.** Standardizing them is what sets the chlorine residual carried in the lines the service covers
-- **B.** They make each document much longer
-- **C.** Standard forms use a brighter color
+- **A.** Standard forms remove the need to compare prices
+- **B.** Standard forms let one vendor win each year
+- **C.** Standard forms take less space in the filing room upstairs
 - **D.** Consistent scopes make quotes comparable over time
 
 **Answer: D. Consistent scopes make quotes comparable over time**
@@ -736,10 +736,10 @@ Standardized scopes let the agency compare quotes consistently across vendors an
 
 A manager coordinates with the downstream treatment plant before a major trunk repair. Why coordinate in advance?
 
-- **A.** Coordinating is what decides the alphabetical order the project's documents are filed in afterward
-- **B.** It raises the pressure in the force main
+- **A.** The plant pays for repairs to the trunk sewer
+- **B.** The plant must send its operators to help the crew
 - **C.** Flow changes and timing affect plant operations
-- **D.** It sets the chlorine dose at the plant
+- **D.** The plant decides which contractor gets the work
 
 **Answer: C. Flow changes and timing affect plant operations**
 
@@ -750,9 +750,9 @@ Coordinating with the POTW in advance lets the plant plan for altered flow, timi
 A manager administers the work of a contractor on a rehabilitation project. What is a key part of that role?
 
 - **A.** Ensuring the work meets the specs and schedule
-- **B.** Letting the contractor self-certify the work so the agency avoids having to inspect any of it
-- **C.** Choosing the color of the contractor's vests
-- **D.** Deciding the contractor's lunch breaks
+- **B.** Paying each invoice on the day that it arrives
+- **C.** Directing each of the contractor's employees by name
+- **D.** Lending the contractor the agency's tools and trucks
 
 **Answer: A. Ensuring the work meets the specs and schedule**
 
@@ -762,9 +762,9 @@ Administering a contract means ensuring the work meets the specifications, sched
 
 A manager participates in development review and plan checking for a new project. What is the manager's main concern?
 
-- **A.** The names of the project's architects
-- **B.** The color of the development's signs
-- **C.** Whether the review can be finished fast enough to avoid any questions from the developer's team
+- **A.** The profit that the developer expects to make
+- **B.** The color and style of the houses to be built
+- **C.** The number of trees that will be planted
 - **D.** Capacity, access, and standards for the new sewers
 
 **Answer: D. Capacity, access, and standards for the new sewers**
@@ -775,10 +775,10 @@ In development review, the manager checks that new sewers meet capacity, access,
 
 A manager oversees the use of the GIS in collection-system operations. Why keep the GIS authoritative and current?
 
-- **A.** A current GIS raises the water pressure
+- **A.** The GIS vendor sets a fee for each old record
 - **B.** Decisions and field work depend on accurate data
-- **C.** It sets the slope the pipe was built to
-- **D.** Keeping it current is what decides the brand of coffee stocked in the office for the GIS staff
+- **C.** The map must match the one printed for the public
+- **D.** The GIS is used to calculate the crews' pay
 
 **Answer: B. Decisions and field work depend on accurate data**
 
@@ -788,36 +788,36 @@ An authoritative, current GIS is the basis for planning, routing, and field resp
 
 A manager manages the CMMS for the program. What does the CMMS mainly enable?
 
-- **A.** Deciding the color the agency paints its new service trucks for the coming budget year
+- **A.** Setting the rates that customers will pay
 - **B.** Scheduling, tracking, and analyzing maintenance work
-- **C.** Setting the chlorine dose at the plant
-- **D.** Raising the pressure in the force main
+- **C.** Designing new sewers and checking the plans
+- **D.** Measuring the flow at each of the lift stations
 
 **Answer: B. Scheduling, tracking, and analyzing maintenance work**
 
 A CMMS schedules, assigns, tracks, and analyzes maintenance work and builds asset history, supporting preventive maintenance, planning, and reporting.
 
-### 62: Management, planning and systems (medium)
+### 62: Management, planning and systems (hard)
 
-A manager serves as the collection-system subject-matter expert to upper management. What does that role require?
+Upper management asks why spills rose although cleaning footage went up. How should the manager answer?
 
-- **A.** Withholding bad news from the executives
-- **B.** Agreeing with whatever upper management prefers regardless of what the technical data shows
-- **C.** Translating technical findings into clear recommendations
-- **D.** Using the most technical jargon possible
+- **A.** Explain that spills are a matter of bad luck
+- **B.** Ask for more footage without looking at the data
+- **C.** Show the causes by basin and what will change
+- **D.** Say that footage is the only measure that counts
 
-**Answer: C. Translating technical findings into clear recommendations**
+**Answer: C. Show the causes by basin and what will change**
 
-As the SME, the manager translates technical findings into clear, honest recommendations so executives can make informed decisions, including on bad news.
+Leaders need the cause and the plan. If spills came from capacity or roots, more footage on good lines would not have helped.
 
 ### 63: Management, planning and systems (medium)
 
 A manager develops collection-system goals, objectives, and policies. What makes them effective?
 
 - **A.** They are clear, measurable, and tied to the mission
-- **B.** They are written in the longest form possible
-- **C.** They are vague enough that performance against them is hard for anyone to judge later
-- **D.** They are listed in alphabetical order
+- **B.** They are long, detailed, and written by a consultant
+- **C.** They are kept private so that staff do not worry
+- **D.** They are the same as those of a neighboring agency
 
 **Answer: A. They are clear, measurable, and tied to the mission**
 
@@ -827,12 +827,12 @@ Effective goals and policies are clear, measurable, and aligned with the agency'
 
 A manager reviews and responds to a liability claim from a sewer backup. What should guide the response?
 
-- **A.** Denying every claim as a matter of policy
-- **B.** Paying every claim to avoid any dispute
-- **C.** Delaying the response until the claimant simply gives up and drops the matter on their own
-- **D.** The facts, records, and the agency's actual responsibility
+- **A.** The amount that will make the resident happy
+- **B.** The wish to avoid paying any claim at all
+- **C.** The opinion of the crew that cleaned the line
+- **D.** The facts, the records, and the agency's duty
 
-**Answer: D. The facts, records, and the agency's actual responsibility**
+**Answer: D. The facts, the records, and the agency's duty**
 
 A claim response is guided by the facts, records, and the agency's actual responsibility for the event, producing a fair and defensible outcome.
 
@@ -840,10 +840,10 @@ A claim response is guided by the facts, records, and the agency's actual respon
 
 A manager prepares a staff report recommending a capital project. What makes the report persuasive to decision-makers?
 
-- **A.** A longer report with more appendices
-- **B.** Leaving out the costs so the project looks cheaper than it will actually turn out to be
+- **A.** Technical terms that show the depth of the study
+- **B.** A short note that asks the board to trust the staff
 - **C.** Clear data linking need, risk, cost, and benefit
-- **D.** A brighter color on the cover page
+- **D.** A strong statement that staff support the project
 
 **Answer: C. Clear data linking need, risk, cost, and benefit**
 
@@ -853,9 +853,9 @@ A persuasive staff report links the documented need and risk to the cost and ben
 
 A manager develops KPIs and ensures they are tracked and met. Why tie KPIs to program goals?
 
-- **A.** So the report runs to more pages
-- **B.** So the agency can report success regardless of whether service to the public improved at all
-- **C.** So the dashboard uses more colors
+- **A.** So each employee can be ranked by a single score
+- **B.** So the program can drop its written goals
+- **C.** So the report has the same number of pages each month
 - **D.** So the measures show real progress toward outcomes
 
 **Answer: D. So the measures show real progress toward outcomes**
@@ -866,10 +866,10 @@ KPIs tied to program goals show real progress toward the outcomes that matter, w
 
 A manager must decide how to allocate crews across competing priorities. What should drive the allocation?
 
-- **A.** The alphabetical order of the crew names
+- **A.** The order in which supervisors ask for help
 - **B.** Risk, regulatory duties, and service commitments
-- **C.** Whichever assignment keeps the manager from having to speak with the crews that particular day
-- **D.** The color of the trucks each crew drives
+- **C.** The crews' own choice of where to work
+- **D.** An equal number of workers for each of the tasks
 
 **Answer: B. Risk, regulatory duties, and service commitments**
 
@@ -880,9 +880,9 @@ Crews are allocated by asset risk, regulatory obligations, and service commitmen
 A manager integrates CMMS history with GIS for planning. What does that integration reveal?
 
 - **A.** Where work repeats and where assets are failing
-- **B.** The order the streets should be swept
-- **C.** The best paint color for the trucks
-- **D.** The brand of coffee that should be stocked in the field office for the planning staff
+- **B.** The names of the residents who call the most
+- **C.** The cost of the software and the number of users
+- **D.** The hours when each truck was out of the yard
 
 **Answer: A. Where work repeats and where assets are failing**
 
@@ -892,10 +892,10 @@ Joining maintenance history to mapped location reveals where work repeatedly rec
 
 A manager reviews a consultant's capacity study and finds an assumption that seems off. What is the sound step?
 
-- **A.** Approve it quickly so the consultant's invoice can be paid before the end of the month
-- **B.** Accept the study as written
+- **A.** Reject the study and choose a new consultant
+- **B.** Accept it because the consultant is an expert
 - **C.** Question the assumption and request support for it
-- **D.** Discard the whole study at once
+- **D.** Change the number and issue the study as final
 
 **Answer: C. Question the assumption and request support for it**
 
@@ -905,9 +905,9 @@ A manager who spots a questionable assumption asks the consultant to justify or 
 
 A manager must respond to an upper-management request to defer all maintenance to save money. What is the professional response?
 
-- **A.** Agree and halt the maintenance program
-- **B.** Refuse to discuss the budget at all
-- **C.** Defer the highest-risk work first since it is usually the most expensive line to carry
+- **A.** Agree at once and send the crews home
+- **B.** Say no and refuse to discuss the budget
+- **C.** Defer the work and leave the risks out of the reply
 - **D.** Explain the risks of deferral and propose a measured plan
 
 **Answer: D. Explain the risks of deferral and propose a measured plan**
@@ -918,12 +918,12 @@ The professional response explains the overflow, failure, and compliance risks o
 
 A manager plans a project that will temporarily reduce system redundancy. How should that risk be managed?
 
-- **A.** With a contingency plan and tighter monitoring during the work
-- **B.** By ignoring it since the work is short
-- **C.** By scheduling the work during the wettest season so crews have practice responding to overflows
-- **D.** By repainting the affected manholes
+- **A.** With a contingency plan and tighter monitoring
+- **B.** By telling the crews to avoid making mistakes
+- **C.** By raising the alarm levels at the lift stations
+- **D.** By running the project at the busiest time of year
 
-**Answer: A. With a contingency plan and tighter monitoring during the work**
+**Answer: A. With a contingency plan and tighter monitoring**
 
 Reduced redundancy during a project is managed with a contingency plan and closer monitoring, and by timing the work to lower-risk conditions, not higher-risk ones.
 
@@ -931,10 +931,10 @@ Reduced redundancy during a project is managed with a contingency plan and close
 
 A manager evaluates whether to bring a contracted service in-house. What should drive that decision?
 
-- **A.** The color of the service vehicles
+- **A.** The wish of the staff to have more variety
 - **B.** Cost, control, capability, and risk over time
-- **C.** Whichever choice lets the current year's budget appear smallest regardless of the long-term effect
-- **D.** Which option sounds the most modern
+- **C.** The number of agencies that use contractors
+- **D.** The size of the contractor's profit last year
 
 **Answer: B. Cost, control, capability, and risk over time**
 
@@ -944,9 +944,9 @@ The make-or-buy decision weighs cost, control, in-house capability, and risk ove
 
 A manager oversees the GIS and finds field crews are not reporting corrections. What change fits?
 
-- **A.** A return to paper maps alone
-- **B.** A rule that field notes are discarded
-- **C.** A policy that only the manager may ever touch the GIS, so corrections wait until the manager has time
+- **A.** A rule that only the GIS office may find errors
+- **B.** A yearly reminder that the map should be correct
+- **C.** A new map printed in a larger size for each truck
 - **D.** A simple workflow that captures and applies field updates
 
 **Answer: D. A simple workflow that captures and applies field updates**
@@ -957,10 +957,10 @@ Capturing field corrections through a simple, used workflow keeps the GIS accura
 
 A manager must prepare records and reports for a regulatory agency. Why does accuracy matter so much?
 
-- **A.** They set the pump alternation at the station
+- **A.** Errors are corrected by the state's own staff
 - **B.** Regulators rely on and act on the figures
-- **C.** Accurate records raise the pipe's resale value
-- **D.** Accuracy is the thing that decides the brand of coffee kept stocked for visiting inspectors
+- **C.** Accurate reports are shorter and easier to write
+- **D.** Reports are used to set the managers' salaries
 
 **Answer: B. Regulators rely on and act on the figures**
 
@@ -971,9 +971,9 @@ Regulatory records are relied on and acted upon, so accuracy is essential; error
 A manager participates in investigating a possible ordinance violation by a discharger. What principle should guide it?
 
 - **A.** Gather facts fairly and follow the agency's process
-- **B.** Decide the outcome before the review
-- **C.** Base the finding on seniority alone
-- **D.** Reach whatever conclusion lets the matter be closed with the least amount of paperwork possible
+- **B.** Assume that the discharger is at fault and issue a fine
+- **C.** Leave the matter to the discharger to look into
+- **D.** Share the findings with the press as they come in
 
 **Answer: A. Gather facts fairly and follow the agency's process**
 
@@ -983,10 +983,10 @@ A fair investigation gathers facts and follows the agency's process before concl
 
 A manager coordinates a major repair with other utilities and agencies. Why is that coordination essential?
 
-- **A.** It sets the chlorine dose at the plant
-- **B.** Coordinating is what determines the alphabetical filing order of the shared project's documents
+- **A.** It keeps the repair out of the public record
+- **B.** It lets the work start before permits are issued
 - **C.** It prevents conflicts and protects all the systems involved
-- **D.** It raises the pressure in the force main
+- **D.** It lets one agency avoid paying for its share
 
 **Answer: C. It prevents conflicts and protects all the systems involved**
 
@@ -996,10 +996,10 @@ Coordinating with other utilities and agencies prevents conflicts in a shared wo
 
 A manager assigns, evaluates, and supervises collection-system staff. What should drive work assignments?
 
-- **A.** The alphabetical order of the crew names
-- **B.** The color of the trucks each crew uses
+- **A.** Years of service and the size of each worker's truck
+- **B.** The same number of tasks for each person
 - **C.** Priority, risk, and the skills each task needs
-- **D.** Whichever assignment keeps the manager from having to hold a conversation with the crew that day
+- **D.** The order in which staff arrive for the shift
 
 **Answer: C. Priority, risk, and the skills each task needs**
 
@@ -1009,9 +1009,9 @@ Work is assigned by priority, risk, and required skills so the right people addr
 
 A manager delegates a task and must confirm it was completed properly. What is the sound practice?
 
-- **A.** Assume it is done once it was assigned
-- **B.** Redo the whole task personally each time
-- **C.** Avoid checking so the employee is not made to feel that they are being watched too closely
+- **A.** Ask the employee if it went well and close the task
+- **B.** Do the task again to be sure that it is right
+- **C.** Assume that it is done unless someone complains
 - **D.** Verify the result against the standard expected
 
 **Answer: D. Verify the result against the standard expected**
@@ -1022,10 +1022,10 @@ Delegation includes verifying the completed work against the expected standard, 
 
 A manager must develop standard operating procedures for the program. Why document SOPs?
 
-- **A.** They make the manual longer
+- **A.** They let the agency hire workers with no training
 - **B.** They make work consistent, safe, and trainable
-- **C.** They use the agency's brightest colors
-- **D.** They exist so the procedures can be filed away and left unread by the crews
+- **C.** They are needed only for an audit by the state
+- **D.** They let each crew decide how to do its work
 
 **Answer: B. They make work consistent, safe, and trainable**
 
@@ -1036,9 +1036,9 @@ SOPs make work consistent, safe, and trainable so tasks are done the same correc
 A skilled employee becomes disengaged and less productive. What is a sound first response from the manager?
 
 - **A.** Talk with them to understand the cause and re-engage
-- **B.** Reassign them to the most distant route
-- **C.** Discipline them immediately without asking
-- **D.** Ignore it and hope the behavior improves on its own over the next several months of work
+- **B.** Begin the disciplinary process on the same day
+- **C.** Move the employee to a new crew without a talk
+- **D.** Lower the standard for the employee's work
 
 **Answer: A. Talk with them to understand the cause and re-engage**
 
@@ -1049,9 +1049,9 @@ A sound first step is a respectful conversation to understand what changed and h
 A manager must implement a disciplinary process fairly. What principle should guide it?
 
 - **A.** Consistent, documented steps applied even-handedly
-- **B.** Whatever resolution closes the matter with the least amount of paperwork for the manager
-- **C.** The newest employee receives the harshest penalty
-- **D.** The outcome is decided before any review
+- **B.** A decision made before the facts are gathered
+- **C.** Quick action before the employee can respond
+- **D.** Different steps for employees who are well liked by the staff
 
 **Answer: A. Consistent, documented steps applied even-handedly**
 
@@ -1061,9 +1061,9 @@ Fair discipline follows consistent, documented steps applied even-handedly, whic
 
 A manager develops the training plan for collection-system personnel. What should the plan be built around?
 
-- **A.** The color of the training binders
-- **B.** The alphabetical order of the topics
-- **C.** Whichever training happens to be offered for free that month regardless of what staff need
+- **A.** The subjects that managers studied in college
+- **B.** The courses that are offered free of charge
+- **C.** A list of videos that are easy to assign
 - **D.** Required skills, certifications, and job hazards
 
 **Answer: D. Required skills, certifications, and job hazards**
@@ -1074,10 +1074,10 @@ A training plan is built around the skills and certifications the work requires 
 
 A manager participates in hiring for a key field position. What should most influence the selection?
 
-- **A.** Whichever candidate can start soonest regardless of whether they can do the actual work
+- **A.** The first application that was received
 - **B.** Demonstrated skills, safety record, and fit to the role
-- **C.** The candidate living nearest the yard
-- **D.** The candidate's preferred truck color
+- **C.** A family tie to someone at the agency
+- **D.** The lowest salary that the person will accept
 
 **Answer: B. Demonstrated skills, safety record, and fit to the role**
 
@@ -1087,10 +1087,10 @@ Hiring is driven by demonstrated skills, safety record, and fit to the role so t
 
 A manager gives an employee feedback after a serious mistake. What makes the feedback effective?
 
-- **A.** It is saved for the annual review months later
-- **B.** It is delivered loudly in front of the crew
+- **A.** It covers all of the employee's past mistakes
+- **B.** It is given to the whole crew at the next meeting as a lesson
 - **C.** It is specific, timely, and focused on improvement
-- **D.** It avoids naming the mistake at all so that the employee does not feel criticized in any way
+- **D.** It is saved until the yearly review
 
 **Answer: C. It is specific, timely, and focused on improvement**
 
@@ -1100,9 +1100,9 @@ Effective feedback is specific, timely, and improvement-focused so the employee 
 
 A manager motivates staff toward performance goals. What approach tends to work best?
 
-- **A.** Threats delivered at every shift meeting
-- **B.** Ignoring good work and noting only errors
-- **C.** Setting goals so far out of reach that the staff conclude there is no point in trying for them
+- **A.** A long list of rules with penalties for each one in the group
+- **B.** Pressure from daily calls about each task
+- **C.** Rewards given to everyone whatever the results
 - **D.** Clear goals, recognition, and support to meet them
 
 **Answer: D. Clear goals, recognition, and support to meet them**
@@ -1113,10 +1113,10 @@ People perform best with clear goals, recognition of good work, and the support 
 
 A manager must evaluate the completion of delegated duties across supervisors. What supports a fair evaluation?
 
-- **A.** Whichever supervisor the manager happens to see most often around the maintenance yard
+- **A.** The opinions of the people on their crews
 - **B.** Clear expectations set in advance and measured results
-- **C.** The color of each supervisor's truck
-- **D.** The supervisors' seniority alone
+- **C.** How often each supervisor asked for advice
+- **D.** The number of duties that were delegated in the year so far
 
 **Answer: B. Clear expectations set in advance and measured results**
 
@@ -1127,9 +1127,9 @@ Fair evaluation rests on expectations set in advance and measured against result
 A manager coaches a supervisor who struggles to hold their crew accountable. What is a useful step?
 
 - **A.** Model clear expectations and follow-through together
-- **B.** Take over the crew from the supervisor
-- **C.** Advise the supervisor to simply avoid the difficult conversations so the crew stays comfortable
-- **D.** Replace the supervisor without discussion
+- **B.** Take over the crew until the results improve
+- **C.** Wait to see if the supervisor works it out alone
+- **D.** Tell the crew to report to a different supervisor
 
 **Answer: A. Model clear expectations and follow-through together**
 
@@ -1139,10 +1139,10 @@ Coaching helps the supervisor set clear expectations and follow through, buildin
 
 A manager builds a succession plan for key field roles. Why does succession planning matter?
 
-- **A.** Succession planning is the step that decides the color the agency paints its new service trucks
-- **B.** It raises the pressure in the force main
+- **A.** It sets the pay for each of the positions
+- **B.** It lets the agency avoid hiring from outside
 - **C.** It preserves capability when experienced staff leave
-- **D.** It sets the chlorine dose at the plant
+- **D.** It gives senior staff a reason to retire early
 
 **Answer: C. It preserves capability when experienced staff leave**
 
@@ -1153,9 +1153,9 @@ Succession planning develops staff to fill critical roles so the program retains
 A manager must address a labor-relations issue within the rules of a bargaining agreement. What should guide the approach?
 
 - **A.** The agreement's terms and consistent, fair process
-- **B.** Ignoring the agreement since following it slows the resolution of the matter down too much
-- **C.** The manager's personal preference alone
-- **D.** Whatever resolves it fastest regardless of rules
+- **B.** The option that ends the talks the fastest
+- **C.** The manager's own view of what would be fair
+- **D.** The way that a different agency settled it
 
 **Answer: A. The agreement's terms and consistent, fair process**
 
@@ -1165,9 +1165,9 @@ Labor-relations matters are handled within the bargaining agreement's terms thro
 
 A manager plans, prioritizes, and reviews the work of staff responsible for the system. Why review the work, not just assign it?
 
-- **A.** Reviewing it is what determines the alphabetical filing order of the crew's weekly timesheets
-- **B.** Review raises the resale value of the pipe
-- **C.** It sets the pump alternation at the station
+- **A.** Reviews show who should be blamed for delays
+- **B.** A review is needed so that staff can be paid
+- **C.** Reviews take the place of clear instructions
 - **D.** Review confirms quality and catches problems early
 
 **Answer: D. Review confirms quality and catches problems early**
@@ -1178,10 +1178,10 @@ Reviewing completed work confirms it meets the standard and catches problems ear
 
 A manager provides leadership and technical support on a complex failure. What does that support look like?
 
-- **A.** Taking over every task from the crew
+- **A.** Telling the team that the failure was their fault
 - **B.** Guiding the team's approach and decisions with expertise
-- **C.** Deferring the decision until the failure resolves itself without any intervention from the agency
-- **D.** Leaving the crew to sort it out on their own
+- **C.** Doing the repair alone while the team watches
+- **D.** Leaving the site so that the team can focus
 
 **Answer: B. Guiding the team's approach and decisions with expertise**
 
@@ -1191,10 +1191,10 @@ Leadership on a complex failure guides the team's approach and decisions with th
 
 A manager must respond to a sensitive public inquiry about a recent overflow. What approach is professional?
 
-- **A.** Delay the answer until the inquirer loses interest and stops asking about the matter
-- **B.** Deny that any overflow occurred
+- **A.** Promise that there will be no more overflows
+- **B.** Say that no details will be given at any time
 - **C.** Provide accurate facts and the steps being taken
-- **D.** Refuse to speak with the public at all
+- **D.** Blame the crew that worked on the line last
 
 **Answer: C. Provide accurate facts and the steps being taken**
 
@@ -1204,10 +1204,10 @@ A professional response gives accurate facts and describes the corrective steps,
 
 A reporter asks a manager about a spill that reached a creek. How should the manager handle it?
 
-- **A.** Provide whatever answer ends the interview fastest regardless of whether it is accurate
+- **A.** Refuse to confirm that a spill took place
 - **B.** Give accurate information within agency media protocol
-- **C.** Speculate freely beyond the known facts
-- **D.** Refuse to acknowledge the event
+- **C.** Answer with a guess and correct it later
+- **D.** Tell the reporter to speak with the field crew
 
 **Answer: B. Give accurate information within agency media protocol**
 
@@ -1217,10 +1217,10 @@ Media inquiries are handled with accurate information within the agency's media 
 
 A manager supports a public-awareness program on FOG and wipes. What is the program's main goal?
 
-- **A.** Setting the chlorine dose at the plant
-- **B.** Raising the pressure in the force main
+- **A.** Teaching residents to clean their own mains
+- **B.** Raising money from the sale of kitchen products
 - **C.** Reducing blockages by changing what enters the sewer
-- **D.** Giving the public outreach staff a reason to keep the office printer running through the year
+- **D.** Meeting the state's quota for public events
 
 **Answer: C. Reducing blockages by changing what enters the sewer**
 
@@ -1230,9 +1230,9 @@ A FOG and wipes outreach program aims to change what the public puts into the se
 
 A manager directs supervisors and staff to ensure quality service to the public. What does that direction require?
 
-- **A.** A longer chain of approvals for every task
-- **B.** A brighter color scheme on the trucks
-- **C.** Removing the public's ways to reach the agency so complaints stop coming in at all
+- **A.** A rule that all calls go to one person
+- **B.** A larger budget for uniforms and signs
+- **C.** Freedom for each employee to set their own rules
 - **D.** Clear standards and accountability for service delivery
 
 **Answer: D. Clear standards and accountability for service delivery**
@@ -1244,9 +1244,9 @@ Ensuring quality service requires setting clear standards and holding staff acco
 A manager must negotiate a resolution to a dispute with a developer over a connection. What supports a sound outcome?
 
 - **A.** The agency's standards, the facts, and a fair process
-- **B.** Conceding whatever the developer asks so the dispute is closed as quickly as it possibly can be
-- **C.** Whichever side argues the loudest
-- **D.** The color of the developer's project signs
+- **B.** A decision made to win favor with the council
+- **C.** The outcome that the developer has asked for
+- **D.** A quick deal that is not put in writing
 
 **Answer: A. The agency's standards, the facts, and a fair process**
 
@@ -1256,10 +1256,10 @@ A sound negotiated outcome rests on the agency's standards, the facts, and a fai
 
 A manager fields a complaint that recurs across a neighborhood. What does a pattern of complaints suggest?
 
-- **A.** A reason to stop logging complaints
-- **B.** That the residents have coordinated to make the agency look bad on purpose for no real reason
+- **A.** A group of residents who like to complain
+- **B.** A need to change the agency's phone number
 - **C.** A developing system problem worth investigating
-- **D.** A need to repaint the manholes there
+- **D.** A mistake in the way that calls are counted
 
 **Answer: C. A developing system problem worth investigating**
 
@@ -1269,9 +1269,9 @@ A cluster of complaints in one area often signals a developing system problem, s
 
 A manager prepares staff to interact with the public during field work. What guidance is most useful?
 
-- **A.** Tell the public to direct every question to the state agency rather than answering any of it
-- **B.** Invite the public into the work zone
-- **C.** Avoid speaking to the public at all
+- **A.** Give their own opinion about the sewer rates
+- **B.** Invite residents to come closer and take a look
+- **C.** Avoid speaking with anyone near the work area
 - **D.** Be courteous, keep the public safe, and explain the work
 
 **Answer: D. Be courteous, keep the public safe, and explain the work**
@@ -1283,9 +1283,9 @@ Staff are guided to be courteous, keep the public safely back, and briefly expla
 A manager must communicate a planned service interruption to affected customers. Why notify them in advance?
 
 - **A.** It lets them prepare and preserves public trust
-- **B.** Notifying them is what decides the color the agency paints its service trucks for the year
-- **C.** It sets the chlorine dose at the plant
-- **D.** Notice raises the pressure in the force main
+- **B.** It is needed to receive a permit for the work
+- **C.** It makes the customer liable for any backup
+- **D.** It allows the crew to start work an hour early than planned
 
 **Answer: A. It lets them prepare and preserves public trust**
 
@@ -1295,10 +1295,10 @@ Advance notice of an interruption lets customers prepare and preserves trust, wh
 
 A manager reviews the customer-service program and finds complaints are not tracked to resolution. What change fits?
 
-- **A.** Routing all complaints to a voicemail box that the agency reviews once at the end of each year
+- **A.** A yearly survey sent to a few of the customers
 - **B.** A logged process that follows each complaint to closure
-- **C.** Fewer staff assigned to answer calls
-- **D.** Repainting the service counter area
+- **C.** A message that thanks callers for their patience
+- **D.** A goal to answer fewer calls than last year
 
 **Answer: B. A logged process that follows each complaint to closure**
 
@@ -1308,10 +1308,10 @@ A logged process that follows each complaint to resolution ensures none are drop
 
 A manager must respond publicly after a significant overflow. What tone and content serve the agency best?
 
-- **A.** Silent until the issue is forgotten
+- **A.** Detailed, technical, and aimed at other engineers
 - **B.** Factual, accountable, and focused on corrective action
-- **C.** Blaming the public for the event regardless of what actually caused the overflow to occur
-- **D.** Defensive and dismissive of concerns
+- **C.** Cheerful, general, and with no mention of the spill
+- **D.** Brief, cautious, and focused on who was at fault
 
 **Answer: B. Factual, accountable, and focused on corrective action**
 
@@ -1321,9 +1321,9 @@ A factual, accountable message that explains the corrective action serves the ag
 
 A manager coordinates outreach with a neighboring agency on a shared watershed issue. Why coordinate the message?
 
-- **A.** Coordinating is what decides the alphabetical filing order of the outreach program's documents
-- **B.** It sets the chlorine dose at the plant
-- **C.** It raises the pressure in the force main
+- **A.** Each agency can then avoid its own public meeting
+- **B.** The larger agency can then take all of the credit
+- **C.** A shared message costs less to print and mail
 - **D.** A consistent message avoids confusion and builds trust
 
 **Answer: D. A consistent message avoids confusion and builds trust**
@@ -1334,10 +1334,10 @@ A coordinated, consistent message across agencies on a shared issue avoids confu
 
 A manager handles an angry caller disputing responsibility for a backup. What settles the question fairly?
 
-- **A.** The color of the nearest manhole lid
-- **B.** Whoever stays on the phone the longest
+- **A.** The tone that the caller uses on the phone
+- **B.** The length of time that the caller has lived there
 - **C.** Field findings showing where the blockage occurred
-- **D.** Whichever answer lets the agency close the complaint the fastest regardless of the evidence found
+- **D.** The number of past calls from the same address
 
 **Answer: C. Field findings showing where the blockage occurred**
 
@@ -1348,9 +1348,9 @@ The location of the blockage, main side or private lateral, found from field evi
 A manager develops and reviews the agency's safety procedures. What should those procedures be based on?
 
 - **A.** The actual hazards of the work and the applicable rules
-- **B.** The color scheme of the agency's logo
-- **C.** Whatever makes the shortest possible document regardless of the hazards the crews actually face
-- **D.** The alphabetical order of the crew names
+- **B.** The items that are the cheapest to put in place
+- **C.** The habits of the most experienced workers
+- **D.** A set of rules copied from a construction firm
 
 **Answer: A. The actual hazards of the work and the applicable rules**
 
@@ -1360,9 +1360,9 @@ Safety procedures are built on the real hazards of collection work and the appli
 
 A manager ensures the Injury and Illness Prevention Program is implemented. What does that oversight include?
 
-- **A.** Setting the chlorine dose at the plant
-- **B.** Filing the plan away unread until an inspector happens to ask the agency to produce a copy of it
-- **C.** Choosing the paint color for the trucks
+- **A.** Choosing the insurance company for the agency
+- **B.** Writing the state rules that apply to the plan
+- **C.** Setting the pay scale for each of the job classes
 - **D.** Training, hazard correction, and keeping the plan current
 
 **Answer: D. Training, hazard correction, and keeping the plan current**
@@ -1373,12 +1373,12 @@ Overseeing the IIPP means ensuring its elements, training, inspections, hazard c
 
 A manager must ensure confined-space entries across crews are compliant. What is the manager's role?
 
-- **A.** Setting the program, resources, and oversight for entries
-- **B.** Repainting the manhole frames involved
-- **C.** Leaving each crew to decide for itself whether the full permit process is really necessary that day
-- **D.** Entering each space to supervise directly
+- **A.** Setting the program, resources, and oversight
+- **B.** Leaving each crew to set up its own program
+- **C.** Entering each space first to check the air
+- **D.** Signing each permit in person at each manhole
 
-**Answer: A. Setting the program, resources, and oversight for entries**
+**Answer: A. Setting the program, resources, and oversight**
 
 The manager sets the confined-space program, provides trained personnel and calibrated equipment, and oversees compliance, rather than performing or leaving each entry to chance.
 
@@ -1386,10 +1386,10 @@ The manager sets the confined-space program, provides trained personnel and cali
 
 A manager reviews the lockout/tagout program for the agency. Why maintain a formal LOTO program?
 
-- **A.** A formal program raises the pump's discharge head
-- **B.** It sets the slope the pipe was built to
+- **A.** It speeds up the repair of the equipment
+- **B.** It lowers the cost of electricity at the stations
 - **C.** It keeps energy isolated so crews are not injured
-- **D.** Maintaining it is the step that decides the color the agency paints its new service trucks
+- **D.** It lets one lock be shared by several crews
 
 **Answer: C. It keeps energy isolated so crews are not injured**
 
@@ -1399,10 +1399,10 @@ A formal LOTO program ensures energy sources are isolated during servicing so eq
 
 A manager assists in developing safety policies for the collection system. What makes a policy workable?
 
-- **A.** It uses the longest possible wording
+- **A.** It is broad enough to cover any kind of agency
 - **B.** It is clear, specific, and matched to the real work
-- **C.** It is vague enough that compliance with it is hard for anyone to measure or enforce
-- **D.** It is written in the agency's brightest color
+- **C.** It is written so that it will not need review
+- **D.** It is long enough to answer every question
 
 **Answer: B. It is clear, specific, and matched to the real work**
 
@@ -1412,10 +1412,10 @@ A workable safety policy is clear, specific, and matched to the actual work so c
 
 A manager ensures hazards are identified before each job rather than once a year. Why is per-job assessment needed?
 
-- **A.** A yearly talk covers every future condition
+- **A.** Yearly reviews are allowed only for office work
 - **B.** Each site has its own changing hazards to control
-- **C.** Per-job assessment is the step that recalibrates the crews' handheld gas detection meters for them
-- **D.** It lowers the slope the pipe was built to
+- **C.** The hazards are the same at each of the sites
+- **D.** Per-job checks take the place of safety training program
 
 **Answer: B. Each site has its own changing hazards to control**
 
@@ -1425,10 +1425,10 @@ Each job site presents its own traffic, atmosphere, utility, and excavation haza
 
 A manager must ensure gas-detection meters agency-wide are calibrated and maintained. Why is that a management priority?
 
-- **A.** Calibration raises the pump's discharge head
-- **B.** Calibrating them is the step that decides the brand of coffee stocked in the field offices
+- **A.** A meter that has been serviced needs no bump test each day
+- **B.** Meters are the most expensive tool on the truck
 - **C.** A faulty meter can read safe when the air is deadly
-- **D.** It sets the slope the pipe was built to
+- **D.** A calibrated meter lets one worker enter alone
 
 **Answer: C. A faulty meter can read safe when the air is deadly**
 
@@ -1439,9 +1439,9 @@ Meters are life-safety equipment, so a manager ensures a calibration and mainten
 A manager oversees PPE selection for crews across varied tasks. What should drive the PPE provided?
 
 - **A.** The hazards each task and atmosphere present
-- **B.** The cheapest option available in bulk
-- **C.** Whatever PPE happens to be left in the trucks at the start of each crew's shift that morning
-- **D.** The color the crews prefer to wear
+- **B.** The items that workers find the most comfortable
+- **C.** The equipment that was left over from last year
+- **D.** The size of the discount offered by the supplier
 
 **Answer: A. The hazards each task and atmosphere present**
 
@@ -1451,9 +1451,9 @@ PPE is selected to match the hazards each task and atmosphere present, such as r
 
 A manager reviews whether the agency's rescue capability for confined spaces is adequate. What must it provide?
 
-- **A.** A faster way to lower tools into the space
-- **B.** A method to skip atmospheric testing
-- **C.** A reason to keep the ventilation blower switched off in order to conserve its limited fuel supply
+- **A.** A phone call to 911 as the only rescue plan
+- **B.** A second worker who goes in after the first
+- **C.** A ladder and a rope stored at the main office
 - **D.** Prompt retrieval without exposing a second worker
 
 **Answer: D. Prompt retrieval without exposing a second worker**
@@ -1464,10 +1464,10 @@ Rescue capability must allow prompt retrieval, ideally non-entry, so a would-be 
 
 A manager sets up a safety committee for the collection-system division. What is its main value?
 
-- **A.** A body whose purpose is to approve decisions the manager has already made without any discussion
-- **B.** A way to add another standing meeting
+- **A.** A group that decides who will be disciplined
+- **B.** A way to pass the duty for safety to the workers
 - **C.** Frontline input that finds and fixes hazards
-- **D.** A method to raise the force-main pressure
+- **D.** A monthly break from the regular work schedule
 
 **Answer: C. Frontline input that finds and fixes hazards**
 
@@ -1477,9 +1477,9 @@ A safety committee brings frontline knowledge to identify and correct hazards an
 
 A manager must decide how to respond to a recurring hazard reported on one task. What is the sound action?
 
-- **A.** Tell the crews to be more careful and move on
-- **B.** Rotate the task to the newest workers so the experienced staff avoid the recurring hazard
-- **C.** Repaint the equipment used for the task
+- **A.** Remind workers of the hazard and move on
+- **B.** Take no action until the hazard causes an injury
+- **C.** Assign the task to a different crew each week
 - **D.** Analyze the task and change the method or tools
 
 **Answer: D. Analyze the task and change the method or tools**
@@ -1491,9 +1491,9 @@ A recurring hazard on a task signals a systemic problem, so the manager analyzes
 A manager ensures safety responsibilities are clear before a complex multi-crew job. Why assign roles in advance?
 
 - **A.** Clear roles prevent gaps and confusion during work
-- **B.** Assigning roles raises the pump's discharge head
-- **C.** It sets the chlorine dose at the plant
-- **D.** Assigning them is the step that reassigns the crews to a different division of the agency for good
+- **B.** Roles are needed so that each crew is paid correctly
+- **C.** Roles let the crews begin before the plan is ready
+- **D.** Roles are used to decide who is at fault later on
 
 **Answer: A. Clear roles prevent gaps and confusion during work**
 
@@ -1503,10 +1503,10 @@ Assigning entry, traffic, and supervisory roles in advance prevents the gaps and
 
 A manager reviews injury trends and sees strains rising among cleaning crews. What response fits?
 
-- **A.** Rotate the strains onto newer staff so the experienced crews report fewer injuries on paper
+- **A.** Leave the injuries out of the next safety report
 - **B.** Study the tasks and improve methods or equipment
-- **C.** Note it and take no action this year
-- **D.** Repaint the cleaning equipment
+- **C.** Tell the crews to be more careful when they lift
+- **D.** Take the injured workers off the cleaning crews
 
 **Answer: B. Study the tasks and improve methods or equipment**
 
@@ -1516,10 +1516,10 @@ A rising injury trend is addressed by studying the tasks and improving ergonomic
 
 A manager must ensure contractors on agency sites follow the safety program. How is that best handled?
 
-- **A.** Repaint the site's safety signage
-- **B.** Assume contractors manage their own safety
+- **A.** Give the contractor the agency's safety manual to keep
+- **B.** Rely on the contractor's word that it has a program
 - **C.** Require compliance in the contract and verify on site
-- **D.** Let contractors self-report compliance so the agency need not inspect the work site at all
+- **D.** Ask the crews to keep away from the contractor
 
 **Answer: C. Require compliance in the contract and verify on site**
 
@@ -1529,9 +1529,9 @@ Contractor safety is best handled by requiring compliance in the contract and ve
 
 A manager allocates the safety budget across competing needs. What should drive the allocation?
 
-- **A.** The vendor nearest the office
-- **B.** The color of the safety equipment
-- **C.** Whichever purchases use up the budget before it can be reallocated to another division at year end
+- **A.** The items that are the easiest to purchase
+- **B.** An equal share for each crew in the division each year
+- **C.** The requests that were sent in the earliest
 - **D.** The highest risks to worker health and safety
 
 **Answer: D. The highest risks to worker health and safety**
@@ -1542,10 +1542,10 @@ Safety spending is allocated to the highest risks to worker health and safety fi
 
 A manager evaluates whether a safety procedure is actually being followed in the field. How is that best verified?
 
-- **A.** By assuming the written procedure is enough
+- **A.** By checking that the procedure has been signed
 - **B.** Through field observation and honest audits
-- **C.** By asking only whether the paperwork is filed
-- **D.** By trusting that a procedure printed and distributed will be followed without any checking
+- **C.** By asking supervisors for a yearly statement
+- **D.** By counting the copies given to the crews
 
 **Answer: B. Through field observation and honest audits**
 
@@ -1556,9 +1556,9 @@ Whether a procedure is followed is verified by field observation and honest audi
 A manager must act on an audit finding that a hazard was left uncorrected. What is the sound response?
 
 - **A.** Assign the correction, set a date, and verify closure
-- **B.** File the finding and revisit it next year
-- **C.** Close the finding on paper and hope the hazard does not cause an incident before the next audit
-- **D.** Repaint the area around the hazard
+- **B.** Note it in the file for the next yearly audit
+- **C.** Remind the staff of the finding in a memo
+- **D.** Ask the auditor to take the finding out
 
 **Answer: A. Assign the correction, set a date, and verify closure**
 
@@ -1568,9 +1568,9 @@ An uncorrected hazard from an audit is assigned for correction with a due date a
 
 A manager develops a heat-illness prevention program for field crews. What must it provide?
 
-- **A.** A faster work pace so crews can beat the hottest part of each afternoon during the summer months
-- **B.** Shorter water breaks to finish sooner
-- **C.** Heavier PPE worn through the afternoon
+- **A.** A single safety talk at the start of the summer
+- **B.** A rule that workers bring their own cool drinks
+- **C.** Pay for overtime when the temperature is high
 - **D.** Water, shade, rest, acclimatization, and monitoring
 
 **Answer: D. Water, shade, rest, acclimatization, and monitoring**
@@ -1581,12 +1581,12 @@ A heat-illness program provides water, shade, rest, acclimatization, and monitor
 
 A manager ensures bloodborne-pathogen protections across the division. What does the program include?
 
-- **A.** Training, PPE, hygiene, vaccination offer, and exposure response
-- **B.** A shorter lunch rotation for crews
-- **C.** A new paint scheme for the trucks
-- **D.** A rule assigning the dirtiest tasks only to the newest members of each crew on every shift
+- **A.** Training, PPE, hygiene, vaccination, and exposure steps
+- **B.** A supply of antibiotics for each of the crews
+- **C.** Monthly blood tests and a ban on eating at work
+- **D.** Gloves for new workers during the first month
 
-**Answer: A. Training, PPE, hygiene, vaccination offer, and exposure response**
+**Answer: A. Training, PPE, hygiene, vaccination, and exposure steps**
 
 A bloodborne-pathogen program includes training, PPE, hygiene facilities, a hepatitis vaccination offer, and a defined exposure response, which the manager ensures are in place.
 
@@ -1594,10 +1594,10 @@ A bloodborne-pathogen program includes training, PPE, hygiene facilities, a hepa
 
 A manager must reduce a pattern of traffic-related near-misses in work zones. What is the sound approach?
 
-- **A.** Tell crews to watch more carefully and move on
-- **B.** Schedule the work only at night when there is less traffic regardless of the reduced visibility then
+- **A.** Ask the drivers' groups to slow down near crews
+- **B.** Move all of the work zones to residential streets
 - **C.** Strengthen traffic-control standards and their enforcement
-- **D.** Repaint the cones a different color
+- **D.** Shorten the tapers so that each job is quicker
 
 **Answer: C. Strengthen traffic-control standards and their enforcement**
 
@@ -1607,10 +1607,10 @@ A pattern of traffic near-misses is addressed by strengthening traffic-control s
 
 A manager leads the investigation of a serious workplace accident. What is the primary goal?
 
-- **A.** Assign blame and close the case quickly
+- **A.** Decide on the penalty for the worker at fault
 - **B.** Identify the causes and prevent a recurrence
-- **C.** Repaint the area where it happened
-- **D.** Produce a record that can be used later to discipline the least senior worker who was present
+- **C.** Prepare the agency's defense against a lawsuit
+- **D.** Finish the report before the news gets out
 
 **Answer: B. Identify the causes and prevent a recurrence**
 
@@ -1620,10 +1620,10 @@ An accident investigation's primary goal is to find the root causes and the corr
 
 A manager must ensure accidents and near-misses are documented and reported. Why does this recordkeeping matter?
 
-- **A.** It sets the pump alternation at the station
+- **A.** It shows which crews should get a safety award
 - **B.** It drives prevention and meets legal reporting duties
-- **C.** It changes the slope of the repaired pipe
-- **D.** It is what decides the brand of coffee stocked in the field office for the crews on each shift
+- **C.** It lets the agency lower its insurance claims
+- **D.** It keeps the state from visiting the work site
 
 **Answer: B. It drives prevention and meets legal reporting duties**
 
@@ -1631,25 +1631,25 @@ Documenting and reporting accidents and near-misses drives prevention through tr
 
 ### 126: Accident investigation, training and traffic safety (medium)
 
-A manager develops a safety training program for collection-system staff. What should it be built around?
+How can a manager tell whether safety training changed what crews do?
 
-- **A.** The hazards, tasks, and required certifications of the work
-- **B.** Whatever courses happen to be offered free that month regardless of what the staff actually need
-- **C.** The alphabetical order of the topics
-- **D.** The color of the training materials
+- **A.** Compare field observations before and after
+- **B.** Check that the training budget was all spent
+- **C.** Count the certificates that were handed out
+- **D.** Ask the trainer if the class went well
 
-**Answer: A. The hazards, tasks, and required certifications of the work**
+**Answer: A. Compare field observations before and after**
 
-A safety training program is built around the hazards, tasks, and certifications the work requires, so training closes real gaps rather than filling time with free offerings.
+Seeing the skill used on the job is stronger evidence than attendance or a test score.
 
 ### 127: Accident investigation, training and traffic safety (hard)
 
 A manager must ensure traffic safety plans meet the MUTCD. Why anchor plans to that standard?
 
-- **A.** The standard sets the slope the pipe was built to
-- **B.** It raises the pump's discharge head
+- **A.** The standard lets crews choose their own layout each day
+- **B.** The standard applies only to state highways
 - **C.** Compliant setups protect workers and meet the law
-- **D.** Citing it is what decides the color the agency paints its new service trucks for the year
+- **D.** The standard lowers the price of the signs
 
 **Answer: C. Compliant setups protect workers and meet the law**
 
@@ -1657,25 +1657,25 @@ Anchoring traffic-control plans to the MUTCD produces setups that protect worker
 
 ### 128: Accident investigation, training and traffic safety (medium)
 
-A manager implements a safety tailgate program across crews. What makes it effective?
+A crew's tailgate talks have become a quick signature with no discussion. What should the manager do?
 
-- **A.** Topics chosen in alphabetical order
-- **B.** The longest possible meeting each morning
-- **C.** Talks scheduled so they end as fast as possible regardless of the hazards the crews will face
-- **D.** Short, task-specific talks tied to the day's hazards
+- **A.** Stop the talks because they are not being used
+- **B.** Collect the signatures once a week to save time
+- **C.** Hold one longer talk each year in the main office
+- **D.** Coach the lead to tie each talk to that day's hazards
 
-**Answer: D. Short, task-specific talks tied to the day's hazards**
+**Answer: D. Coach the lead to tie each talk to that day's hazards**
 
-A tailgate program is effective when the brief talks are task-specific and tied to the day's real hazards, so crews address what they will actually face before starting.
+Short talks work when the crew discusses the actual hazards of the job in front of them. The lead sets that tone.
 
 ### 129: Accident investigation, training and traffic safety (hard)
 
 A manager reviews a serious near-miss that could have been a fatality. What priority does that warrant?
 
-- **A.** Rotating the task to newer staff so the experienced crew is not exposed to it again at all
-- **B.** A note filed for the annual review
+- **A.** The same handling as a minor first aid case
+- **B.** A note in the file for the next yearly review
 - **C.** Prompt investigation and corrective action
-- **D.** A fresh coat of paint on the equipment
+- **D.** A letter of thanks to the crew for being lucky
 
 **Answer: C. Prompt investigation and corrective action**
 
@@ -1685,10 +1685,10 @@ A near-miss with fatal potential warrants prompt investigation and corrective ac
 
 A manager evaluates whether traffic-control training is reaching the crews. How is that best confirmed?
 
-- **A.** Counting how many binders were handed out
+- **A.** Reading the attendance sheets from the class
 - **B.** Field observation of setups and corrective coaching
-- **C.** Assuming the classroom training was enough
-- **D.** Trusting that a course delivered once will be applied correctly on every job without any checking
+- **C.** Counting the cones that each crew has checked out that week
+- **D.** Asking the drivers who passed through the zone
 
 **Answer: B. Field observation of setups and corrective coaching**
 
@@ -1699,9 +1699,9 @@ Whether training reaches practice is confirmed by observing setups in the field 
 A manager must decide how to respond to repeated unsafe shortcuts by one crew. What is the sound step?
 
 - **A.** Investigate why and address the cause and the behavior
-- **B.** Quietly reassign the crew to a less-watched area so the shortcuts stop showing up in reports
-- **C.** Ignore it since no one has been hurt yet
-- **D.** Repaint the crew's assigned trucks
+- **B.** Move each member of the crew to a new team
+- **C.** Give the crew the hardest jobs as a penalty
+- **D.** Overlook it if the crew is meeting its targets
 
 **Answer: A. Investigate why and address the cause and the behavior**
 
@@ -1711,9 +1711,9 @@ Repeated unsafe shortcuts are addressed by finding why they happen, whether pres
 
 A manager develops traffic-control standards for the division's work zones. What should the standards reflect?
 
-- **A.** Whatever layout lets a single worker handle the busiest arterial alone to reduce the crew size
-- **B.** The shortest setup that saves time
-- **C.** The color the crews like best
+- **A.** The wishes of the residents on each street
+- **B.** The practices used by private contractors nearby
+- **C.** The number of cones that the division owns
 - **D.** MUTCD requirements and the agency's road conditions
 
 **Answer: D. MUTCD requirements and the agency's road conditions**
@@ -1724,10 +1724,10 @@ Work-zone standards reflect the MUTCD and the agency's actual road and speed con
 
 A manager reviews accident data and finds most injuries happen during one type of task. How should that guide action?
 
-- **A.** Spread attention evenly across all tasks
-- **B.** Repaint the equipment for that task
+- **A.** Give all of the workers the same general talk
+- **B.** Move that task to a private contractor at once
 - **C.** Focus analysis and controls on that high-injury task
-- **D.** Assign that task to the newest workers so the experienced crews report fewer of the injuries
+- **D.** Compare the data with those of other industries
 
 **Answer: C. Focus analysis and controls on that high-injury task**
 
@@ -1737,9 +1737,9 @@ Concentrated injuries on one task point to where analysis and controls will do t
 
 A manager must ensure a new regulation is reflected in the agency's safety training. Why update training promptly?
 
-- **A.** Updating it is the step that decides the alphabetical filing order of the crews' timesheets
-- **B.** It sets the slope the pipe was built to
-- **C.** Updating it raises the pump's discharge head
+- **A.** The old training is no longer kept on file
+- **B.** Training must be changed on the first of each month
+- **C.** New rules apply only to workers hired afterward
 - **D.** Crews must work to the current legal requirements
 
 **Answer: D. Crews must work to the current legal requirements**
@@ -1751,9 +1751,9 @@ Training is updated promptly when rules change so crews work to the current lega
 A manager reviews whether corrective actions from past accidents were completed. Why close the loop?
 
 - **A.** Unfinished actions leave the hazard in place
-- **B.** It sets the chlorine dose at the plant
-- **C.** Closing them is what decides the color the agency paints its new service trucks for the year
-- **D.** Closing it raises the resale value of the pipe
+- **B.** The files must be closed before the year ends
+- **C.** Open items make the statistics harder to read
+- **D.** Finished items can be used to lower the budget
 
 **Answer: A. Unfinished actions leave the hazard in place**
 
@@ -1763,10 +1763,10 @@ Corrective actions reduce risk only once completed, so a manager verifies closur
 
 A manager must present the division's safety performance to executives. What makes the report credible?
 
-- **A.** Reporting only the favorable figures and leaving out the incidents that would raise concern
+- **A.** A comparison with an agency that had more injuries
 - **B.** Honest data on incidents, trends, and corrective actions
-- **C.** A longer report with more appendices
-- **D.** A brighter color on the cover sheet
+- **C.** A report that shows only the best months
+- **D.** A long list of the rules the agency follows
 
 **Answer: B. Honest data on incidents, trends, and corrective actions**
 
@@ -1776,9 +1776,9 @@ A credible safety report presents honest data on incidents, trends, and correcti
 
 A manager evaluates a proposal to change a high-risk work method. How should it be assessed?
 
-- **A.** By how new and modern it sounds
-- **B.** By whether it lets the crew size be cut regardless of the effect on the remaining workers' safety
-- **C.** By the color of the new equipment
+- **A.** By whether the crew has asked for the change
+- **B.** By whether another agency has tried it before
+- **C.** By whether it is the cheapest of the methods
 - **D.** Against the risk reduction and feasibility it offers
 
 **Answer: D. Against the risk reduction and feasibility it offers**
@@ -1790,9 +1790,9 @@ A proposed change to a high-risk method is assessed on the risk reduction and fe
 A manager must ensure new field employees receive safety orientation before fieldwork. Why prioritize that?
 
 - **A.** Collection hazards are present from the first day
-- **B.** It sets the slope the pipe was built to
-- **C.** Orientation is the step that decides the brand of coffee stocked in the office for the new hires
-- **D.** Orientation raises the pump's discharge head
+- **B.** Orientation is needed before pay can begin
+- **C.** New workers learn faster than the older ones
+- **D.** New workers are not allowed to ask for it later in the year
 
 **Answer: A. Collection hazards are present from the first day**
 
@@ -1802,10 +1802,10 @@ New employees face confined-space, traffic, and excavation hazards from their fi
 
 A manager reviews a crew's traffic setup during an unannounced site visit and finds it deficient. What is the sound response?
 
-- **A.** Repaint the deficient cones a new color
+- **A.** Leave it, because the work is nearly finished
 - **B.** Correct it on the spot and coach the crew
-- **C.** Leave it as found so the crew is not embarrassed in front of the passing public that day
-- **D.** Note it for next year's performance review
+- **C.** Send the crew home and cancel the project
+- **D.** Take photos and mention it at the next review
 
 **Answer: B. Correct it on the spot and coach the crew**
 
@@ -1815,12 +1815,12 @@ A deficient traffic setup is corrected on the spot to protect the crew and publi
 
 A manager oversees development and implementation of the Sewer System Management Plan. What does the SSMP require the agency to maintain?
 
-- **A.** A daily log of the chlorine dose fed over at the downstream treatment plant each operating day
-- **B.** A monthly crew payroll report
-- **C.** Programs for operation, maintenance, capacity, and spill response
-- **D.** A single large map of the system
+- **A.** A plan to replace each pipe within ten years
+- **B.** A contract with one firm for all of the repairs
+- **C.** Programs for operation, capacity, and spill response
+- **D.** A yearly list of the residents who had a backup
 
-**Answer: C. Programs for operation, maintenance, capacity, and spill response**
+**Answer: C. Programs for operation, capacity, and spill response**
 
 The SSMP requires a set of maintained programs, operation and maintenance, capacity assurance, design standards, and overflow response, that the manager oversees and keeps current.
 
@@ -1828,9 +1828,9 @@ The SSMP requires a set of maintained programs, operation and maintenance, capac
 
 A manager interprets the statewide Waste Discharge Requirements general order for the agency. What is its core purpose?
 
-- **A.** Setting the chlorine limits for drinking water
-- **B.** Approving permits for new housing tracts
-- **C.** Licensing the companies that build and sell sewage pumps to public agencies in the state
+- **A.** Setting the rates that agencies may charge
+- **B.** Licensing the operators who clean sewers
+- **C.** Choosing which cities must build new plants
 - **D.** Preventing and reporting sanitary sewer overflows
 
 **Answer: D. Preventing and reporting sanitary sewer overflows**
@@ -1841,10 +1841,10 @@ The statewide WDR general order for sanitary sewer systems exists to prevent and
 
 A manager leads an audit of the agency's SSMP. What is the audit meant to determine?
 
-- **A.** Whether the crews signed it in order
+- **A.** Whether the plan has the right number of pages
 - **B.** Whether the programs are effective and current
-- **C.** Whether the document is printed in color
-- **D.** Whether the plan can be filed away so that no one has to look at it again until the next audit
+- **C.** Whether the staff deserve a raise this year
+- **D.** Whether other agencies would like a copy
 
 **Answer: B. Whether the programs are effective and current**
 
@@ -1854,12 +1854,12 @@ An SSMP audit determines whether the plan's programs are being implemented, are 
 
 A manager must ensure the agency complies with the WDR general order. What does comprehensive compliance require?
 
-- **A.** Maintained programs, accurate reporting, and corrective action
-- **B.** The crews filing reports in order
-- **C.** A brighter cover on the SSMP document
-- **D.** Submitting the required reports only once a year in a single large batch to save staff time
+- **A.** Working programs, accurate reports, and corrections
+- **B.** A yearly fee and a visit from the state
+- **C.** A signed plan that is kept in the main office
+- **D.** A list of the pipes that will be cleaned someday
 
-**Answer: A. Maintained programs, accurate reporting, and corrective action**
+**Answer: A. Working programs, accurate reports, and corrections**
 
 WDR compliance requires maintaining the required programs, reporting overflows accurately and on time, and taking corrective action, which the manager ensures across the agency.
 
@@ -1867,12 +1867,12 @@ WDR compliance requires maintaining the required programs, reporting overflows a
 
 A manager interprets a new state requirement affecting collection systems. What is the sound first step?
 
-- **A.** Assume it does not apply to the agency and take no action until someone proves otherwise
-- **B.** Repaint the affected manholes
-- **C.** Assess how it changes the agency's obligations and practices
-- **D.** Ignore it until an inspector raises it
+- **A.** Send the text to the crews with no comment
+- **B.** Ask the state for an exemption right away
+- **C.** Assess how it changes the agency's duties
+- **D.** Wait to see how other agencies respond to it
 
-**Answer: C. Assess how it changes the agency's obligations and practices**
+**Answer: C. Assess how it changes the agency's duties**
 
 A new requirement is interpreted by assessing how it changes the agency's obligations and practices so programs and procedures are updated to comply before enforcement.
 
@@ -1880,12 +1880,12 @@ A new requirement is interpreted by assessing how it changes the agency's obliga
 
 A manager provides input to an SSMP update after repeated wet-weather overflows. What should the update address?
 
-- **A.** The parking layout at the maintenance yard
-- **B.** Capacity assurance and I/I reduction in the affected basins
-- **C.** The color scheme of the plan document
-- **D.** The order in which the agency's divisions are listed on the organizational chart in the appendix
+- **A.** A higher number of dry-weather inspections
+- **B.** Capacity and I/I reduction in those basins
+- **C.** A new cover page and an updated staff list
+- **D.** The names of the residents who complained
 
-**Answer: B. Capacity assurance and I/I reduction in the affected basins**
+**Answer: B. Capacity and I/I reduction in those basins**
 
 Wet-weather overflows point to capacity and inflow-and-infiltration problems, so the SSMP update strengthens capacity assurance and I/I reduction in the affected basins.
 
@@ -1893,9 +1893,9 @@ Wet-weather overflows point to capacity and inflow-and-infiltration problems, so
 
 A manager must ensure illicit connections and discharges are addressed under the regulations. Why pursue them?
 
-- **A.** They are a required and encouraged part of a properly built sanitary sewer collection system
-- **B.** They lower the pumping cost at stations
-- **C.** They improve the efficiency of treatment
+- **A.** They are the main cause of odors at the plant
+- **B.** They make the pipes wear out at a slower rate
+- **C.** They give the agency a new source of revenue
 - **D.** They add inflow and can carry prohibited pollutants
 
 **Answer: D. They add inflow and can carry prohibited pollutants**
@@ -1906,12 +1906,12 @@ Illicit connections add inflow and can introduce prohibited discharges, working 
 
 A manager interprets overlapping local, state, and federal requirements for a project. How is a conflict best resolved?
 
-- **A.** Apply whichever is easiest to meet
-- **B.** Ignore the requirements that conflict
-- **C.** Apply the most stringent applicable requirement
-- **D.** Apply whichever one the newest staff member happens to have read about most recently in training
+- **A.** Apply the rule that costs the least
+- **B.** Apply the rule that is the most recent
+- **C.** Apply the strictest rule that applies
+- **D.** Apply the rule of the nearest city
 
-**Answer: C. Apply the most stringent applicable requirement**
+**Answer: C. Apply the strictest rule that applies**
 
 Where requirements overlap, the most stringent applicable requirement generally governs, so the manager applies it to keep the agency compliant with each authority.
 
@@ -1919,12 +1919,12 @@ Where requirements overlap, the most stringent applicable requirement generally 
 
 A manager develops design and performance standards within the SSMP. Why document these standards?
 
-- **A.** New and rehabilitated sewers must be built to a known baseline
-- **B.** They exist so the standards can be filed and left out of any new construction work
-- **C.** Standards use the agency's brightest color
-- **D.** They make the SSMP document longer
+- **A.** New sewers must be built to a known baseline
+- **B.** Written standards are needed to set the sewer rate
+- **C.** Written standards let the agency skip inspections
+- **D.** Written standards keep contractors from bidding
 
-**Answer: A. New and rehabilitated sewers must be built to a known baseline**
+**Answer: A. New sewers must be built to a known baseline**
 
 Documented design and performance standards ensure new and rehabilitated sewers are built to a known baseline, which is part of a compliant and maintainable system.
 
@@ -1932,12 +1932,12 @@ Documented design and performance standards ensure new and rehabilitated sewers 
 
 A manager must demonstrate the agency's WDR performance to the regional board. What supports that demonstration?
 
-- **A.** The number of memos circulated about compliance during the year regardless of their content
-- **B.** The crew's collected lunch receipts
-- **C.** The wash schedule for the service trucks
-- **D.** Overflow records, program results, and corrective actions
+- **A.** The agency's budget for the next five years
+- **B.** A letter from the mayor in support of the staff
+- **C.** A tour of the plant and the new office building
+- **D.** Spill records, program results, and corrections
 
-**Answer: D. Overflow records, program results, and corrective actions**
+**Answer: D. Spill records, program results, and corrections**
 
 Demonstrating WDR performance draws on overflow records, program results, and corrective actions, which show the board that the agency is managing its system as required.
 
@@ -1945,12 +1945,12 @@ Demonstrating WDR performance draws on overflow records, program results, and co
 
 A manager reviews the agency's spill-reporting practice against the general order. What is being verified?
 
-- **A.** That categories, timelines, and records meet the requirements
-- **B.** That the crews sign them in order
-- **C.** That the reports are printed in color
-- **D.** That the reports are filed only at year end in one batch so the staff can save time on them
+- **A.** That categories, timelines, and records are right
+- **B.** That each crew has reported the same number
+- **C.** That spills are smaller than those last year
+- **D.** That the reports are written in plain language
 
-**Answer: A. That categories, timelines, and records meet the requirements**
+**Answer: A. That categories, timelines, and records are right**
 
 Reviewing practice against the order verifies that spill categories, notification timelines, and records consistently meet the regulatory requirements, catching gaps before an audit.
 
@@ -1958,12 +1958,12 @@ Reviewing practice against the order verifies that spill categories, notificatio
 
 A manager oversees maintenance of the SSMP over time. Why keep it a living document?
 
-- **A.** A current plan raises the force-main pressure
-- **B.** The system, staff, and rules change, so the plan must too
-- **C.** Keeping it current is the step that decides the color the agency paints its new service trucks
-- **D.** It sets the chlorine dose at the plant
+- **A.** The plan is printed on paper that does not last
+- **B.** The system, the staff, and the rules change
+- **C.** The plan is used to rank the employees
+- **D.** The state changes the plan's title each year
 
-**Answer: B. The system, staff, and rules change, so the plan must too**
+**Answer: B. The system, the staff, and the rules change**
 
 The SSMP is kept living because the system, staffing, and regulations change, so an outdated plan no longer reflects how the agency actually operates and complies.
 
@@ -1971,12 +1971,12 @@ The SSMP is kept living because the system, staffing, and regulations change, so
 
 A manager must decide how to respond to a notice of violation from the regional board. What is the sound approach?
 
-- **A.** Dispute it reflexively without review
-- **B.** Ignore it and hope it is dropped
-- **C.** Investigate, correct the cause, and respond on the record
-- **D.** Respond with as little information as possible to give the board little to follow up on
+- **A.** Wait for the board to send a second notice
+- **B.** Dispute the notice before looking at the facts
+- **C.** Investigate, correct the cause, and respond in writing
+- **D.** Ask the crew leader to answer the board by phone
 
-**Answer: C. Investigate, correct the cause, and respond on the record**
+**Answer: C. Investigate, correct the cause, and respond in writing**
 
 A notice of violation is addressed by investigating, correcting the underlying cause, and responding on the record, which resolves the issue and protects the agency's standing.
 
@@ -1985,9 +1985,9 @@ A notice of violation is addressed by investigating, correcting the underlying c
 A manager interprets the WDR's monitoring and reporting duties for staff. Why translate the requirements clearly?
 
 - **A.** Staff must know exactly what to record and report
-- **B.** Translating it is what determines the alphabetical filing order of the crews' weekly timesheets
-- **C.** Clear guidance raises the pump's discharge head
-- **D.** It sets the slope the pipe was built to
+- **B.** The state will quiz each worker during an audit
+- **C.** The requirements are secret until they are explained
+- **D.** Staff are graded on how well they know the text
 
 **Answer: A. Staff must know exactly what to record and report**
 
@@ -1997,12 +1997,12 @@ Translating the WDR's monitoring and reporting duties into clear guidance ensure
 
 A manager evaluates whether the agency's illicit-discharge program is working. What measure helps?
 
-- **A.** The number of trucks in the fleet
-- **B.** The number of memos circulated about the program during the year regardless of any measured result
-- **C.** Reduced inflow and fewer wet-weather overflows over time
-- **D.** The color of the manhole covers
+- **A.** More notices of violation sent each month than before
+- **B.** A longer list of approved contractors
+- **C.** Less inflow and fewer wet-weather overflows
+- **D.** A higher count of manholes on the map
 
-**Answer: C. Reduced inflow and fewer wet-weather overflows over time**
+**Answer: C. Less inflow and fewer wet-weather overflows**
 
 Program effectiveness shows up as reduced inflow and fewer wet-weather overflows over time, which is the measure a manager uses rather than unrelated activity counts.
 
@@ -2010,9 +2010,9 @@ Program effectiveness shows up as reduced inflow and fewer wet-weather overflows
 
 A manager must ensure capacity assurance is part of the SSMP as the service area grows. Why is that element required?
 
-- **A.** It sets the chlorine dose at the plant
-- **B.** Including it is what decides the brand of coffee stocked in the planning office for the staff
-- **C.** Capacity planning raises the water pressure
+- **A.** Growth makes the existing pipes wear out sooner than expected
+- **B.** Growth moves the duty for spills to developers
+- **C.** Growth lowers the flow in the older pipes
 - **D.** Growth can outstrip capacity and cause overflows
 
 **Answer: D. Growth can outstrip capacity and cause overflows**
@@ -2023,10 +2023,10 @@ Capacity assurance is required because growth and added flow can outstrip the sy
 
 A manager interprets a reporting threshold in the general order for the staff. Why is getting the threshold right important?
 
-- **A.** Interpreting it is the step that decides the color the agency paints its new service trucks
+- **A.** It tells the public which streets to avoid
 - **B.** It determines which events must be reported and how fast
-- **C.** It raises the pump's discharge head
-- **D.** The threshold sets the slope the pipe was built to
+- **C.** It sets the price that the contractor may charge
+- **D.** It decides how many crews will be sent
 
 **Answer: B. It determines which events must be reported and how fast**
 
@@ -2036,10 +2036,10 @@ Reporting thresholds determine which events must be reported and within what tim
 
 A manager oversees the agency's response to an SSMP audit finding. What is the sound follow-through?
 
-- **A.** File the finding and take no action
+- **A.** Explain why the finding is not important
 - **B.** Correct the gap, document it, and update the plan
-- **C.** Close the finding on paper while leaving the underlying program gap exactly as the audit found it
-- **D.** Repaint the covers in the audited basin
+- **C.** Remove the element from the plan
+- **D.** Hold the finding for the next audit cycle
 
 **Answer: B. Correct the gap, document it, and update the plan**
 
@@ -2049,12 +2049,12 @@ An audit finding is followed through by correcting the program gap, documenting 
 
 A manager must align agency ordinances with the WDR's illicit-discharge provisions. Why keep ordinances aligned?
 
-- **A.** Enforceable local rules back up the regulatory requirements
-- **B.** Aligning them is what decides the alphabetical filing order of the agency's ordinance documents
-- **C.** They set the chlorine dose at the plant
-- **D.** Aligned ordinances raise the force-main pressure
+- **A.** Local rules make the state's terms enforceable
+- **B.** Ordinances are needed to hire new inspectors
+- **C.** Ordinances lower the cost of inspections
+- **D.** Local rules take the place of the state order
 
-**Answer: A. Enforceable local rules back up the regulatory requirements**
+**Answer: A. Local rules make the state's terms enforceable**
 
 Local ordinances aligned with the WDR give the agency enforceable authority to stop illicit discharges, backing the regulatory requirements with local legal tools.
 
@@ -2062,9 +2062,9 @@ Local ordinances aligned with the WDR give the agency enforceable authority to s
 
 A manager reviews whether staff understand the SSMP elements they carry out. Why does that understanding matter?
 
-- **A.** Reviewing it is the step that decides the brand of coffee stocked in the field office for the crews
-- **B.** It sets the slope the pipe was built to
-- **C.** Understanding it raises the pump's discharge head
+- **A.** Staff can then approve their own spill reports
+- **B.** The plan is graded by the number who have read it
+- **C.** Staff will be asked to rewrite the plan each year
 - **D.** People implement the plan, so they must know their part
 
 **Answer: D. People implement the plan, so they must know their part**
@@ -2075,10 +2075,10 @@ The SSMP is implemented by people, so staff must understand the elements they ca
 
 A manager must ensure spill volume estimates are sound before they are certified. Why does the estimate matter so much?
 
-- **A.** It sets the pump alternation at the station
-- **B.** It changes the slope of the pipe
+- **A.** It decides who will clean up the next spill
+- **B.** It sets the pay for the crew that responded
 - **C.** It sets the spill category and the reporting duties
-- **D.** Estimating it is the step that reassigns the response crew to a different division for good
+- **D.** It shows the public how long the repair will take or so
 
 **Answer: C. It sets the spill category and the reporting duties**
 
@@ -2088,9 +2088,9 @@ The estimated volume, and whether it reached surface water, set the spill catego
 
 A manager reviews how crews estimate spill volume in the field. Which methods are defensible?
 
-- **A.** Choosing a number at random so the field paperwork can be completed before the shift ends
-- **B.** Rounding down to the smallest convenient figure
-- **C.** Reporting whatever stays below a threshold
+- **A.** A guess made from the size of the pipe
+- **B.** The largest number that the crew can agree on
+- **C.** The average of the spills in the past year
 - **D.** Duration and flow rate, or a measured ponded area
 
 **Answer: D. Duration and flow rate, or a measured ponded area**
@@ -2101,12 +2101,12 @@ Defensible volume estimates come from flow rate and duration or from a measured 
 
 Under the general order, what mainly distinguishes a Category 1 spill?
 
-- **A.** It happens on a private lateral that stays within the walls of a single building the whole time
-- **B.** It reaches surface water or a channel tributary to it
-- **C.** It occurs during a scheduled cleaning
-- **D.** It is fully contained within a manhole
+- **A.** It comes from a private lateral
+- **B.** It reaches surface water or a tributary channel
+- **C.** It happens on a weekend or a holiday
+- **D.** It is caused by grease and not by roots
 
-**Answer: B. It reaches surface water or a channel tributary to it**
+**Answer: B. It reaches surface water or a tributary channel**
 
 A Category 1 sanitary sewer overflow reaches surface waters or a drainage channel tributary to them, which drives the most stringent notification and reporting duties.
 
@@ -2114,10 +2114,10 @@ A Category 1 sanitary sewer overflow reaches surface waters or a drainage channe
 
 A spill reaches a storm drain that discharges to a creek. How should the manager have it counted?
 
-- **A.** As a private-side event that carries no agency reporting duty of any kind whatsoever
-- **B.** As fully recovered with no release
+- **A.** As half of the volume, since some of it dried up
+- **B.** As a spill to land, since the drain is in a street
 - **C.** As reaching surface water through the storm drain
-- **D.** As contained within the sewer system
+- **D.** As a storm system event that need not be reported
 
 **Answer: C. As reaching surface water through the storm drain**
 
@@ -2128,9 +2128,9 @@ Flow entering a storm drain that leads to a creek is counted as reaching surface
 A manager must ensure notification timelines for a large spill are met. Why is timeliness critical?
 
 - **A.** The general order sets short deadlines for notification
-- **B.** It sets the slope the pipe was built to
-- **C.** Filing on time is the step that decides the color the agency paints its new service trucks for the year
-- **D.** Timely filing raises the pump's discharge head
+- **B.** The media sets a deadline for the agency
+- **C.** Quick notice removes the need for a final report
+- **D.** Late notices are sent back without being read
 
 **Answer: A. The general order sets short deadlines for notification**
 
@@ -2141,9 +2141,9 @@ The general order sets short notification deadlines for significant spills, so t
 A manager oversees who is authorized to certify CIWQS reports. Why control that authority?
 
 - **A.** Certification carries legal responsibility for accuracy
-- **B.** It sets the chlorine dose at the plant
-- **C.** Controlling it is the step that decides the alphabetical filing order of the crews' timesheets
-- **D.** Controlling it raises the force-main pressure
+- **B.** Certification is a reward for long service
+- **C.** Certified reports are not open to the public
+- **D.** The database allows just one user at each agency
 
 **Answer: A. Certification carries legal responsibility for accuracy**
 
@@ -2153,10 +2153,10 @@ Certification attests to accuracy and carries legal responsibility, so the agenc
 
 A manager reviews a draft spill report before certification and finds a gap in the timeline. What is the sound step?
 
-- **A.** Certify it now and quietly correct the record later once no one is likely to be reviewing it
+- **A.** Ask the crew leader to certify it instead
 - **B.** Resolve the gap and verify the facts before certifying
-- **C.** Delete the report and skip the filing
-- **D.** Certify it as drafted to meet the deadline
+- **C.** Fill in times that seem reasonable for the event
+- **D.** Certify the report and fix the gap in the next one
 
 **Answer: B. Resolve the gap and verify the facts before certifying**
 
@@ -2166,9 +2166,9 @@ A gap is resolved and the facts verified before certifying, since the certifier 
 
 A manager must improve the reliability of the agency's spill volume estimates. What approach helps?
 
-- **A.** Rounding all estimates to the nearest thousand
-- **B.** Letting each responder guess their own way
-- **C.** Reporting the same figure for every spill so the records look consistent from one event to the next
+- **A.** Having the public confirm the size of each spill
+- **B.** Rounding each estimate to the nearest 1,000 gallons
+- **C.** Using the same volume for each spill of its type
 - **D.** Standard methods, training, and documented assumptions
 
 **Answer: D. Standard methods, training, and documented assumptions**
@@ -2179,12 +2179,12 @@ Reliable volume estimates come from standard methods, trained responders, and do
 
 A manager oversees post-spill documentation. What should the record capture?
 
-- **A.** The résumés of the crew members who happened to respond to the particular event that night
-- **B.** The crew's lunch order that day
-- **C.** Time, location, volume, cause, response, and recovery
-- **D.** The paint color of the nearest lid
+- **A.** The cost of each tool that was used on the site
+- **B.** The names of the crew and what they had for lunch
+- **C.** Time, location, volume, cause, and response
+- **D.** The weather for the week and the traffic report
 
-**Answer: C. Time, location, volume, cause, response, and recovery**
+**Answer: C. Time, location, volume, cause, and response**
 
 The spill record captures time, location, estimated volume, cause, response actions, and recovery, which supports the required reporting and any later review of the event.
 
@@ -2192,10 +2192,10 @@ The spill record captures time, location, estimated volume, cause, response acti
 
 A manager reviews whether the agency reports near-misses and small contained spills appropriately. Why track even minor events?
 
-- **A.** Tracking them is the step that decides the color the agency paints its new service trucks
-- **B.** Tracking them raises the pump's discharge head
+- **A.** Small events are the ones that the media covers
+- **B.** Small events have to be billed to the residents nearby
 - **C.** Patterns reveal risks before a major spill occurs
-- **D.** It sets the slope the pipe was built to
+- **D.** Small events make the yearly total look better
 
 **Answer: C. Patterns reveal risks before a major spill occurs**
 
@@ -2205,12 +2205,12 @@ Tracking minor and contained events reveals patterns, such as a trouble-prone li
 
 A manager must ensure the annual report's spill data matches the individual event records. Why reconcile them?
 
-- **A.** Consistent records keep the certified report defensible
-- **B.** It sets the chlorine dose at the plant
-- **C.** Reconciling them is what decides the brand of coffee stocked in the office for the reporting staff
-- **D.** Reconciling raises the force-main pressure
+- **A.** Matching records keep the report defensible
+- **B.** The two sets of data are printed on one page
+- **C.** The annual report replaces the event records
+- **D.** The state pays agencies whose numbers match
 
-**Answer: A. Consistent records keep the certified report defensible**
+**Answer: A. Matching records keep the report defensible**
 
 Reconciling the annual summary with the individual event records keeps the certified data consistent and defensible, since discrepancies undermine the report and invite scrutiny.
 
@@ -2218,36 +2218,36 @@ Reconciling the annual summary with the individual event records keeps the certi
 
 A manager trains staff on when a spill becomes reportable. Why is that threshold knowledge important?
 
-- **A.** Knowing it is what decides the alphabetical filing order of the crews' weekly timesheets
-- **B.** It raises the pump's discharge head
-- **C.** The threshold sets the slope the pipe was built to
+- **A.** The threshold shows which crew should respond
+- **B.** The threshold tells crews when to stop working
+- **C.** Crews are fined by the state for each mistake
 - **D.** Crews must notify and report within the required limits
 
 **Answer: D. Crews must notify and report within the required limits**
 
 Staff must know when an event becomes reportable so notification and reporting happen within the required limits, which keeps the agency compliant from the field up.
 
-### 172: Spill reporting principles and oversight (hard)
+### 172: Spill reporting principles and oversight (medium)
 
-A manager evaluates the agency's spill-response performance over the year. What is the purpose of that review?
+A manager finds that spill response takes twice as long at night. What should be studied first?
 
-- **A.** To repaint the response equipment
-- **B.** To find improvements and strengthen plans and training
-- **C.** To assign blame for each event
-- **D.** To build a record that can be used to discipline the responders rather than improve the response
+- **A.** The number of spills in the coldest months
+- **B.** Staffing, call-out steps, and travel time
+- **C.** The brightness of the lights on the trucks
+- **D.** The cost of the food provided to crews
 
-**Answer: B. To find improvements and strengthen plans and training**
+**Answer: B. Staffing, call-out steps, and travel time**
 
-An annual performance review of spill response identifies what to improve and feeds updates to plans and training, strengthening the agency's response going forward.
+Night response depends on who is called, how fast they are reached, and how far they travel. Those steps show where time is lost.
 
 ### 173: Spill reporting principles and oversight (hard)
 
 A manager must decide how to handle a spill estimate that is uncertain. What is the sound approach?
 
-- **A.** Report the highest figure to be safe
-- **B.** Leave the volume blank so the uncertainty stays hidden from any later reviewer of it
+- **A.** Leave the volume blank and explain it by phone
+- **B.** Wait until a better method has been invented
 - **C.** Use a defensible method and document the assumptions
-- **D.** Report the lowest plausible figure
+- **D.** Report the lowest number that could be true
 
 **Answer: C. Use a defensible method and document the assumptions**
 
@@ -2257,12 +2257,12 @@ An uncertain estimate is handled by using a defensible method and documenting th
 
 A manager reviews whether field crews know the first priorities at a spill. What should those priorities be?
 
-- **A.** Protect health and water, then contain and report
-- **B.** Repaint the nearest manhole first
-- **C.** Complete the paperwork before acting
-- **D.** Measure the pipe slope upstream before taking any other action at the scene of the event
+- **A.** Protect health and water, then contain the spill
+- **B.** Take photos, then call the pipe supplier
+- **C.** Finish the report, then look for the cause
+- **D.** Clean the truck, then set out the cones
 
-**Answer: A. Protect health and water, then contain and report**
+**Answer: A. Protect health and water, then contain the spill**
 
 The first priorities at a spill are protecting public health and surface water and containing the flow, with reporting following, which the manager ensures crews know and act on.
 
@@ -2270,9 +2270,9 @@ The first priorities at a spill are protecting public health and surface water a
 
 A manager oversees coordination with Cal-OES and the regional board during a major spill. Why is that coordination required?
 
-- **A.** Coordinating is the step that decides the color the agency paints its new service trucks for the year
-- **B.** Coordinating raises the pump's discharge head
-- **C.** It sets the slope the pipe was built to
+- **A.** Those agencies must approve each step before it starts
+- **B.** Those agencies pay for the cleanup of the spill
+- **C.** Those agencies choose which contractor to hire
 - **D.** Required agencies must be notified and kept informed
 
 **Answer: D. Required agencies must be notified and kept informed**
@@ -2283,10 +2283,10 @@ Major spills require notifying and coordinating with the designated agencies, so
 
 As program manager, you must show the maintenance program is effective. Which indicator best demonstrates that?
 
-- **A.** The total gallons of water the jetters use
+- **A.** The total length of pipe in the agency's inventory
 - **B.** The trend in overflows and blockages per mile of main
-- **C.** The average tenure of the operators assigned to the cleaning crews each year
-- **D.** The number of trucks parked at the yard
+- **C.** The share of the budget that was spent by midyear
+- **D.** The number of trucks purchased in the past five years
 
 **Answer: B. The trend in overflows and blockages per mile of main**
 
@@ -2296,12 +2296,12 @@ Overflows and blockages per mile tie directly to the program's purpose, so their
 
 You review a maintenance program that cleans every main on the same cycle. What change do you direct to improve outcomes and cost?
 
-- **A.** Hand the schedule to the newest crew member to rebuild on their own from scratch
-- **B.** Adopt a risk-based cycle driven by condition and failure history
-- **C.** Clean all mains twice as often regardless of need
-- **D.** Stop scheduled cleaning and respond only to calls
+- **A.** Contract out the cleaning and keep the same cycle
+- **B.** Adopt a risk-based cycle driven by condition
+- **C.** Shorten the cycle for each main by the same amount
+- **D.** Skip cleaning in the mains that are hard to reach
 
-**Answer: B. Adopt a risk-based cycle driven by condition and failure history**
+**Answer: B. Adopt a risk-based cycle driven by condition**
 
 A risk-based cycle focuses effort on lines that fail most, improving prevention while controlling cost, which a uniform cycle does not achieve.
 
@@ -2309,12 +2309,12 @@ A risk-based cycle focuses effort on lines that fail most, improving prevention 
 
 A KPI you report is tracked but never acted upon. Why do you treat that as a failure of the program?
 
-- **A.** A KPI drives improvement only when results are reviewed and acted on
-- **B.** An unreviewed KPI still appears on the dashboard
-- **C.** Tracking it alone changes the slope of the pipes
-- **D.** The KPI sets the paint color for the next fleet order regardless of review
+- **A.** A KPI helps only when someone acts on the results
+- **B.** A KPI must be replaced after it has been used once
+- **C.** A KPI has to be set by an outside consultant
+- **D.** A KPI is meant to be kept for the yearly audit
 
-**Answer: A. A KPI drives improvement only when results are reviewed and acted on**
+**Answer: A. A KPI helps only when someone acts on the results**
 
 A KPI delivers value only when its trend prompts action, so one that is tracked but ignored is not doing its job and signals a management gap.
 
@@ -2322,9 +2322,9 @@ A KPI delivers value only when its trend prompts action, so one that is tracked 
 
 You must prioritize the annual work plan against limited resources. What basis best directs the plan?
 
-- **A.** The proximity of segments to the maintenance yard
-- **B.** The alphabetical order of the street names
-- **C.** The age of the operators who would be assigned to each segment of the plan
+- **A.** The preferences of the longest-serving supervisors
+- **B.** The number of years since each area was last visited
+- **C.** An even split of the work among the districts
 - **D.** Risk and consequence of failure across the system
 
 **Answer: D. Risk and consequence of failure across the system**
@@ -2335,10 +2335,10 @@ Directing the plan by failure risk and consequence puts limited resources where 
 
 A performance review shows reactive repairs rising against planned work. As manager, what does this trend indicate?
 
-- **A.** The indicator is meaningless and should be dropped
-- **B.** The program is performing ahead of plan
+- **A.** Crews are choosing to work on harder jobs
+- **B.** Planned work has been finished ahead of schedule
 - **C.** Reactive work is eroding the preventive program
-- **D.** The crews are simply choosing to earn more overtime pay on their own initiative
+- **D.** The system needs less attention than it did before
 
 **Answer: C. Reactive work is eroding the preventive program**
 
@@ -2348,12 +2348,12 @@ A rising ratio of reactive to planned work shows preventive maintenance is being
 
 You evaluate alternatives for a chronic problem basin and must direct a course of action. What analysis best supports your decision?
 
-- **A.** A count of how many map sheets the agency has printed for the basin over the years
-- **B.** Condition, flow, and failure data weighed against cost and risk
-- **C.** The crews' preference for which basin to work
-- **D.** The color of the manhole covers in the basin
+- **A.** The bid from the contractor who can start first
+- **B.** Condition, flow, and failure data weighed with cost
+- **C.** A survey of the staff on which option they like
+- **D.** A review of the option that was used the last time around
 
-**Answer: B. Condition, flow, and failure data weighed against cost and risk**
+**Answer: B. Condition, flow, and failure data weighed with cost**
 
 Weighing condition, flow, and failure data against cost and risk gives an objective basis for directing action, which is the manager's analytical role.
 
@@ -2361,12 +2361,12 @@ Weighing condition, flow, and failure data against cost and risk gives an object
 
 You set performance indicators for the collection program. Which set best balances the program's goals?
 
-- **A.** Overflow rate, response time, and preventive-to-reactive ratio
-- **B.** Only the total footage cleaned each month
-- **C.** The number of coffee breaks and the fleet's paint scheme for the year ahead
-- **D.** Only the number of complaints received
+- **A.** Spill rate, response time, and planned work ratio
+- **B.** Miles driven, fuel used, and hours of overtime
+- **C.** Budget spent, trucks owned, and staff on payroll
+- **D.** Forms filed, calls answered, and meetings held
 
-**Answer: A. Overflow rate, response time, and preventive-to-reactive ratio**
+**Answer: A. Spill rate, response time, and planned work ratio**
 
 A balanced set covering overflows, response time, and the preventive-to-reactive ratio reflects the program's goals better than any single activity count.
 
@@ -2374,10 +2374,10 @@ A balanced set covering overflows, response time, and the preventive-to-reactive
 
 A proposed process improvement would cut repeat repairs. How do you adopt it responsibly as manager?
 
-- **A.** Adopt it only for the trucks painted the agency's newest color scheme this year
-- **B.** Roll it out system-wide before any testing
+- **A.** Apply it to the most difficult repairs first
+- **B.** Announce it at a staff meeting and begin the same day
 - **C.** Pilot it, measure the results, then standardize if it helps
-- **D.** Reject all changes to the existing process
+- **D.** Wait for the vendor to publish results from other cities
 
 **Answer: C. Pilot it, measure the results, then standardize if it helps**
 
@@ -2387,9 +2387,9 @@ Piloting the change, measuring results, and standardizing only if it helps manag
 
 You must defend the maintenance budget to the governing board. Which case is most persuasive?
 
-- **A.** A statement that the pipes are simply getting older
-- **B.** A description of how many hours the office staff spend preparing reports each week
-- **C.** The crews' request for newer equipment
+- **A.** A chart that shows how the budget has grown over time since 2010
+- **B.** A list of the equipment that staff would like to buy
+- **C.** A statement that other cities spend more on sewers
 - **D.** Performance data linking spending to reduced overflows
 
 **Answer: D. Performance data linking spending to reduced overflows**
@@ -2400,9 +2400,9 @@ Linking spending to measurable reductions in overflows makes an objective, persu
 
 A basin shows rising wet-weather overflows year over year. As manager, what root issue should you investigate?
 
-- **A.** The color coding used on the basin's maps
-- **B.** The schedule on which the basin's manhole covers are repainted each year
-- **C.** The number of operators certified at Grade 1
+- **A.** Grease from kitchens blocking the pipes in the summer
+- **B.** Roots that grow into the laterals each year
+- **C.** Low flow in the pipes during the dry season
 - **D.** Inflow and infiltration overwhelming the system's capacity
 
 **Answer: D. Inflow and infiltration overwhelming the system's capacity**
@@ -2413,12 +2413,12 @@ Rising wet-weather overflows point to inflow and infiltration consuming capacity
 
 You direct crews to shift from calendar cleaning to condition-based cleaning. What data makes that shift defensible?
 
-- **A.** CCTV grades and blockage history identifying the real problem lines
-- **B.** The proximity of lines to the yard
-- **C.** The crews' preference for a new routine
-- **D.** The resale value of the combination trucks that would do the cleaning work
+- **A.** CCTV grades and blockage history for each line
+- **B.** The original design drawings for each of the lines
+- **C.** The opinions of the crews who clean the lines
+- **D.** The number of customers served by each of the lines
 
-**Answer: A. CCTV grades and blockage history identifying the real problem lines**
+**Answer: A. CCTV grades and blockage history for each line**
 
 Condition grades and blockage history identify which lines truly need attention, giving the manager a defensible basis for condition-based cleaning.
 
@@ -2426,12 +2426,12 @@ Condition grades and blockage history identify which lines truly need attention,
 
 Management asks how performance indicators guide your decisions. What is the best explanation?
 
-- **A.** They decide which radio station the field crews listen to during their shifts
-- **B.** They raise the water pressure available at the hydrants
-- **C.** They reveal trends that direct resources and flag emerging problems
-- **D.** They set the slope the pipes were originally built to
+- **A.** They take the place of visits to the field
+- **B.** They let staff compare themselves with each other
+- **C.** They reveal trends that show where to act
+- **D.** They make the monthly report look more complete
 
-**Answer: C. They reveal trends that direct resources and flag emerging problems**
+**Answer: C. They reveal trends that show where to act**
 
 Indicators reveal trends that direct resources and surface emerging problems early, which is how they guide a manager's decisions, not operational settings.
 
@@ -2439,12 +2439,12 @@ Indicators reveal trends that direct resources and surface emerging problems ear
 
 You evaluate program effectiveness and must take corrective action on a declining metric. What is the sound sequence?
 
-- **A.** Take no action until the metric recovers on its own
-- **B.** Analyze the cause, target a fix, then verify the metric improves
-- **C.** Change the metric so the decline disappears
-- **D.** Reassign the reporting duty to a different staff member and leave the program unchanged
+- **A.** Discipline the crew, wait, then look at the metric
+- **B.** Find the cause, target a fix, then check the result
+- **C.** Change the target, report it, then close the item
+- **D.** Buy new equipment, train the staff, then find the cause
 
-**Answer: B. Analyze the cause, target a fix, then verify the metric improves**
+**Answer: B. Find the cause, target a fix, then check the result**
 
 Analyzing the cause, applying a targeted fix, and verifying the metric improves is a sound corrective sequence, where hiding or ignoring the decline is not.
 
@@ -2452,12 +2452,12 @@ Analyzing the cause, applying a targeted fix, and verifying the metric improves 
 
 You are standing up a system-wide condition-assessment program. What is the foundational element?
 
-- **A.** A preference for the newest camera brand
-- **B.** A standardized defect-coding method applied consistently
-- **C.** A rule that only senior staff may inspect
-- **D.** A policy that sets the color of the inspection trucks across the whole fleet
+- **A.** A contract with a firm that will do the first repairs
+- **B.** A standard defect coding method used by all crews
+- **C.** A map printed with a separate color for each basin
+- **D.** A schedule that inspects the newest pipes first
 
-**Answer: B. A standardized defect-coding method applied consistently**
+**Answer: B. A standard defect coding method used by all crews**
 
 A standardized coding method applied consistently is the foundation that makes condition data comparable and usable, which the program depends on.
 
@@ -2465,12 +2465,12 @@ A standardized coding method applied consistently is the foundation that makes c
 
 You must prioritize pipeline repairs from assessment results. What distinguishes a capital defect from a maintenance item?
 
-- **A.** The clarity of the inspection video image
-- **B.** The time of day the inspection crew happened to record the segment
-- **C.** The brand of crawler used for the run
-- **D.** A structural defect threatening integrity versus routine debris
+- **A.** A defect found by camera versus one found by smoke
+- **B.** A defect reported by a crew versus one from the public
+- **C.** A defect in a large pipe versus one in a small pipe
+- **D.** A structural defect versus debris that can be cleaned
 
-**Answer: D. A structural defect threatening integrity versus routine debris**
+**Answer: D. A structural defect versus debris that can be cleaned**
 
 Structural defects that threaten pipe integrity drive capital renewal, while grease, roots, and debris are maintenance items, so that distinction sets priority.
 
@@ -2478,12 +2478,12 @@ Structural defects that threaten pipe integrity drive capital renewal, while gre
 
 Your condition-assessment data must inform the capital improvement plan. How does it best do so?
 
-- **A.** By ranking defects so renewal targets the highest risk first
-- **B.** By recording the crews' daily start times
-- **C.** By listing the total number of manholes inspected
-- **D.** By noting the color of each pipe segment on the inspection report form
+- **A.** By ranking defects so the highest risks come first
+- **B.** By showing how much was spent on the inspections
+- **C.** By listing defects in the order that they were found
+- **D.** By giving each district the same number of projects
 
-**Answer: A. By ranking defects so renewal targets the highest risk first**
+**Answer: A. By ranking defects so the highest risks come first**
 
 Ranking defects by severity lets the capital plan target the highest-risk renewals first, which is how assessment data should inform the CIP.
 
@@ -2491,12 +2491,12 @@ Ranking defects by severity lets the capital plan target the highest-risk renewa
 
 You oversee that inspection records are maintained. Why is this a program requirement, not a clerical nicety?
 
-- **A.** Records determine the paint color used on the covers of the inspected manholes
-- **B.** Records change the slope of the inspected pipes
-- **C.** The records are the evidence base for repair and capital decisions
-- **D.** Complete records make the reports print faster
+- **A.** They take up less space than the paper maps
+- **B.** They let the agency sell its data to other cities
+- **C.** They are the evidence for repair and capital decisions
+- **D.** They are needed to show how hard the crews have worked
 
-**Answer: C. The records are the evidence base for repair and capital decisions**
+**Answer: C. They are the evidence for repair and capital decisions**
 
 Inspection records are the evidence base for prioritizing repairs and justifying capital work, so maintaining them is a core program requirement.
 
@@ -2504,9 +2504,9 @@ Inspection records are the evidence base for prioritizing repairs and justifying
 
 You review assessment coverage and find several high-consequence trunk lines never inspected. What do you direct?
 
-- **A.** Remove them from the asset inventory
-- **B.** Inspect the shortest and easiest lines first regardless of their consequence
-- **C.** Leave them until they fail in service
+- **A.** Ask the crews to look at them when they have time
+- **B.** Remove them from the list of critical lines
+- **C.** Leave them, since they have not failed so far
 - **D.** Prioritize those trunk lines in the next inspection cycle
 
 **Answer: D. Prioritize those trunk lines in the next inspection cycle**
@@ -2517,12 +2517,12 @@ High-consequence trunk lines carry the greatest failure impact, so the manager d
 
 A contractor's condition grades look inconsistent with your crews' grades. As manager, how do you resolve it?
 
-- **A.** Calibrate both against the coding standard with sample reviews
-- **B.** Let each party keep its own scale and merge the numbers without any reconciliation
-- **C.** Discard all grading and rely on impressions
-- **D.** Accept whichever grades are more favorable
+- **A.** Check both against the coding standard with samples
+- **B.** Average the two sets of grades for each segment
+- **C.** Accept the contractor's grades because they were paid for
+- **D.** Use the grades of whichever group works the fastest
 
-**Answer: A. Calibrate both against the coding standard with sample reviews**
+**Answer: A. Check both against the coding standard with samples**
 
 Calibrating both sets against the coding standard through sample reviews resolves the inconsistency and protects the integrity of the condition data.
 
@@ -2530,12 +2530,12 @@ Calibrating both sets against the coding standard through sample reviews resolve
 
 You must decide how often to re-inspect assets. What basis best sets the interval?
 
-- **A.** The alphabetical order of the street names
-- **B.** The crews' preferred inspection schedule
-- **C.** Pipe material, age, condition grade, and consequence of failure
-- **D.** The resale value of the camera equipment used on each run of the program
+- **A.** The number of cameras that are ready to be used
+- **B.** A single interval that is the same for each pipe
+- **C.** Pipe age, material, condition, and consequence
+- **D.** The dates when the streets are due to be repaved
 
-**Answer: C. Pipe material, age, condition grade, and consequence of failure**
+**Answer: C. Pipe age, material, condition, and consequence**
 
 Setting the re-inspection interval by material, age, condition, and failure consequence targets effort where deterioration and risk are greatest.
 
@@ -2543,12 +2543,12 @@ Setting the re-inspection interval by material, age, condition, and failure cons
 
 Assessment shows a basin mostly graded fair with a few severe defects. How do you structure the response?
 
-- **A.** Ignore the severe defects since most are fair
-- **B.** Repair the severe defects and monitor the fair majority
-- **C.** Repaint every manhole in the basin before addressing any pipe defect found
-- **D.** Replace the entire basin at once
+- **A.** Wait until the fair pipes have become severe
+- **B.** Repair the severe defects and monitor the rest
+- **C.** Repair the fair pipes first since they cost less
+- **D.** Replace the whole basin as a single project
 
-**Answer: B. Repair the severe defects and monitor the fair majority**
+**Answer: B. Repair the severe defects and monitor the rest**
 
 Repairing the severe defects while monitoring the fair majority matches the response to the data, spending capital where failure risk is real.
 
@@ -2556,12 +2556,12 @@ Repairing the severe defects while monitoring the fair majority matches the resp
 
 You integrate condition data with GIS and CMMS. What is the main management benefit?
 
-- **A.** A faster-printing set of map sheets
-- **B.** A standard paint color across the agency's inspection and service fleet
-- **C.** A change in the slope the pipes were built to
-- **D.** A single view linking condition, work history, and location for planning
+- **A.** Fewer computers needed in the main office
+- **B.** A public map that shows where the crews are
+- **C.** A way to assign blame for each of the failures
+- **D.** One view of condition, work history, and location
 
-**Answer: D. A single view linking condition, work history, and location for planning**
+**Answer: D. One view of condition, work history, and location**
 
 Integrating condition, work history, and location gives the manager one view for planning and prioritization, which is the benefit of linking the systems.
 
@@ -2569,12 +2569,12 @@ Integrating condition, work history, and location gives the manager one view for
 
 You present the condition program's value to management. What outcome best demonstrates it?
 
-- **A.** More water used during cleaning runs
-- **B.** A new color code painted on the covers of the inspected manholes each year
-- **C.** Fewer failures through repairs made before pipes collapse
-- **D.** Higher flow velocity in inspected pipes
+- **A.** A larger number of videos stored on the server
+- **B.** A shorter inspection report for each segment
+- **C.** Fewer failures because repairs were made in time
+- **D.** A higher count of defects found in each year
 
-**Answer: C. Fewer failures through repairs made before pipes collapse**
+**Answer: C. Fewer failures because repairs were made in time**
 
 Finding defects early so repairs precede failures reduces collapses and overflows, which is the outcome that demonstrates the program's value.
 
@@ -2582,12 +2582,12 @@ Finding defects early so repairs precede failures reduces collapses and overflow
 
 A severe defect is found on a line scheduled for inspection but not repair funding. As manager, what is the right action?
 
-- **A.** Reprioritize funding to address the imminent-failure risk
-- **B.** Downgrade the defect on paper so it fits within the current funding plan
-- **C.** Record it and wait for the next budget year
-- **D.** Remove the line from the assessment records
+- **A.** Move funds to deal with the risk of failure
+- **B.** Lower the grade so that it fits the funding
+- **C.** Keep to the plan and inspect it again next year
+- **D.** Record the defect and wait for a new budget
 
-**Answer: A. Reprioritize funding to address the imminent-failure risk**
+**Answer: A. Move funds to deal with the risk of failure**
 
 An imminent-failure risk warrants reprioritizing funds to address it rather than waiting or, worse, misrecording the severity to fit the budget.
 
@@ -2595,12 +2595,12 @@ An imminent-failure risk warrants reprioritizing funds to address it rather than
 
 You evaluate whether to expand the condition-assessment program. Which justification is strongest to management?
 
-- **A.** The availability of a newer camera model on the market
-- **B.** Unassessed high-risk assets and the failures early detection would prevent
-- **C.** A statement that the current program simply looks small next to peer agencies
-- **D.** The crews' wish to use the cameras more often
+- **A.** The crews' interest in learning a new skill
+- **B.** High-risk assets that have not been assessed yet
+- **C.** The wish to have data on each pipe that is sound
+- **D.** A discount on new cameras that ends this month
 
-**Answer: B. Unassessed high-risk assets and the failures early detection would prevent**
+**Answer: B. High-risk assets that have not been assessed yet**
 
 Justifying expansion by the unassessed high-risk assets and the failures early detection prevents ties the request to risk reduction, the strongest basis.
 
@@ -2608,12 +2608,12 @@ Justifying expansion by the unassessed high-risk assets and the failures early d
 
 Your agency must assure capacity for projected growth. What does a hydraulic model let you evaluate?
 
-- **A.** The color scheme that should be used on the agency's system maps
-- **B.** The resale value of the collection system's pipes
-- **C.** How the system responds to flows and where capacity falls short
-- **D.** The crews' preferred cleaning routine
+- **A.** How much the new customers will pay for service
+- **B.** How long each pipe will last before it cracks
+- **C.** How the system handles flow and where it falls short
+- **D.** How many crews will be needed to clean the basin
 
-**Answer: C. How the system responds to flows and where capacity falls short**
+**Answer: C. How the system handles flow and where it falls short**
 
 A hydraulic model predicts how the system handles flows and reveals where capacity is deficient, which is what capacity assurance planning requires.
 
@@ -2621,10 +2621,10 @@ A hydraulic model predicts how the system handles flows and reveals where capaci
 
 A model shows a trunk surcharging under the design storm. As manager, what does that finding direct you toward?
 
-- **A.** Ignoring it since models are only estimates
+- **A.** A shorter cleaning cycle for the laterals on that trunk
 - **B.** Capacity improvements or I/I reduction on that trunk
-- **C.** Reducing the number of inspections scheduled on that trunk for the coming year
-- **D.** Repainting the trunk's manholes for tracking
+- **C.** A lower alarm setting at the nearest lift station
+- **D.** A deeper manhole at the upstream end of that trunk
 
 **Answer: B. Capacity improvements or I/I reduction on that trunk**
 
@@ -2634,12 +2634,12 @@ A modeled surcharge under the design storm directs the manager to capacity upgra
 
 You must decide between adding capacity and reducing inflow in an overloaded basin. What analysis informs the choice?
 
-- **A.** The number of operators certified at the lower grades in that basin's crews
-- **B.** The color of the basin on the system map
-- **C.** The crews' preference for construction work
-- **D.** The cost and effectiveness of I/I reduction versus added capacity
+- **A.** The views of the residents on each of the options
+- **B.** The number of contractors who offer each option
+- **C.** The time since each option was last used in the city
+- **D.** The cost and effect of each option in that basin
 
-**Answer: D. The cost and effectiveness of I/I reduction versus added capacity**
+**Answer: D. The cost and effect of each option in that basin**
 
 Comparing the cost and effectiveness of I/I reduction against building capacity informs which approach best resolves the basin's overload, which the manager weighs.
 
@@ -2647,12 +2647,12 @@ Comparing the cost and effectiveness of I/I reduction against building capacity 
 
 A model is only as good as its inputs. What data most affects its accuracy for capacity planning?
 
-- **A.** Flow-monitoring data and accurate pipe sizes and slopes
-- **B.** The crews' lunch schedule during monitoring
-- **C.** The paint color recorded for each pipe
-- **D.** The resale value assigned to each segment in the asset system records
+- **A.** Flow-monitoring data and accurate pipe data
+- **B.** The number of colors used on the output map
+- **C.** The speed of the computer that runs the model
+- **D.** The name of the software and its version
 
-**Answer: A. Flow-monitoring data and accurate pipe sizes and slopes**
+**Answer: A. Flow-monitoring data and accurate pipe data**
 
 Accurate flow-monitoring data and correct pipe sizes and slopes most affect a model's accuracy, so those inputs drive reliable capacity planning.
 
@@ -2660,12 +2660,12 @@ Accurate flow-monitoring data and correct pipe sizes and slopes most affect a mo
 
 You use capacity analysis to guide development review. How does it protect the system?
 
-- **A.** It shows whether new flows can be served without causing overflows
-- **B.** It fixes the developer's construction schedule
-- **C.** It determines which radio channel the inspection crews use near the new development
-- **D.** It sets the slope the new pipes must be painted
+- **A.** It shows if new flows can be served without spills
+- **B.** It tells the developer which contractor to use
+- **C.** It lets the agency refuse any new project
+- **D.** It sets the price of the homes to be built
 
-**Answer: A. It shows whether new flows can be served without causing overflows**
+**Answer: A. It shows if new flows can be served without spills**
 
 Capacity analysis shows whether proposed new flows can be accepted without overloading the system, which protects it during development review.
 
@@ -2673,12 +2673,12 @@ Capacity analysis shows whether proposed new flows can be accepted without overl
 
 A model predicts a bottleneck years before growth arrives. As manager, how do you use this foresight?
 
-- **A.** Wait for the bottleneck to cause overflows first
-- **B.** Assume growth will not occur and drop the segment from the capital plan
-- **C.** Program the upgrade into the long-range capital plan
-- **D.** Remove the bottleneck segment from the model
+- **A.** Build the upgrade at once with emergency funds
+- **B.** Ask the first new customer to pay for all of it
+- **C.** Put the upgrade in the long-range capital plan
+- **D.** Wait until the bottleneck has caused an overflow
 
-**Answer: C. Program the upgrade into the long-range capital plan**
+**Answer: C. Put the upgrade in the long-range capital plan**
 
 Foresight of a future bottleneck lets the manager program the upgrade into the long-range capital plan so capacity is in place before growth arrives.
 
@@ -2686,12 +2686,12 @@ Foresight of a future bottleneck lets the manager program the upgrade into the l
 
 Flow monitoring reveals far more wet-weather flow than dry-weather flow in one basin. What does this indicate for capacity?
 
-- **A.** The basin has excess capacity to spare
-- **B.** Significant I/I is consuming capacity during storms
-- **C.** The flow meter must be reading everything correctly as designed
-- **D.** The basin's pipes are oversized and should be downsized at the next opportunity
+- **A.** Roots are blocking the pipes in dry weather
+- **B.** I/I is using up capacity during storms
+- **C.** The meters were placed in the wrong basin
+- **D.** The pipes in the basin are larger than needed
 
-**Answer: B. Significant I/I is consuming capacity during storms**
+**Answer: B. I/I is using up capacity during storms**
 
 A large wet-to-dry flow difference indicates significant inflow and infiltration consuming capacity in storms, a key finding for capacity assurance.
 
@@ -2699,12 +2699,12 @@ A large wet-to-dry flow difference indicates significant inflow and infiltration
 
 You must assure capacity before approving a large new connection. What step is essential?
 
-- **A.** Verify the new building's street address appears correctly on the agency map
-- **B.** Confirm the developer prefers a particular pipe color
-- **C.** Check the crews' availability for the connection date
-- **D.** Analyze downstream capacity to the treatment plant for the added load
+- **A.** Look at the age of the manhole at the connection
+- **B.** Check the slope of the first pipe at the connection
+- **C.** Ask the customer how much water they expect to use
+- **D.** Analyze capacity downstream to the treatment plant
 
-**Answer: D. Analyze downstream capacity to the treatment plant for the added load**
+**Answer: D. Analyze capacity downstream to the treatment plant**
 
 Analyzing downstream capacity for the added load is essential before approving a large connection so the new flow does not overload existing mains.
 
@@ -2712,12 +2712,12 @@ Analyzing downstream capacity for the added load is essential before approving a
 
 A capacity assurance plan is questioned by the board for cost. What evidence best supports it?
 
-- **A.** Modeled deficiencies and the overflow risk of inaction
-- **B.** The crews' preference for new construction
-- **C.** A statement that neighboring agencies have similar plans in place already
-- **D.** The color scheme proposed for the project signage
+- **A.** Modeled shortfalls and the risk of not acting
+- **B.** A list of agencies that have similar plans
+- **C.** A promise that rates will not go up again
+- **D.** The fee that was paid to the modeling consultant
 
-**Answer: A. Modeled deficiencies and the overflow risk of inaction**
+**Answer: A. Modeled shortfalls and the risk of not acting**
 
 Modeled deficiencies paired with the overflow risk of doing nothing make an evidence-based case for the capacity plan, which cost objections require.
 
@@ -2725,12 +2725,12 @@ Modeled deficiencies paired with the overflow risk of doing nothing make an evid
 
 You review a model calibration against field data. Why is calibration essential before relying on results?
 
-- **A.** Calibration makes the model file smaller
-- **B.** An uncalibrated model may misstate where capacity is deficient
-- **C.** Calibration decides the paint color used on the covers of the modeled manholes
-- **D.** Calibration sets the slope the pipes were built to
+- **A.** A model that is not calibrated runs more slowly
+- **B.** It may misstate where capacity is short
+- **C.** Calibration is needed to print the model's maps
+- **D.** Calibration tells how much each upgrade will cost
 
-**Answer: B. An uncalibrated model may misstate where capacity is deficient**
+**Answer: B. It may misstate where capacity is short**
 
 Calibrating the model against measured field data ensures it reproduces real behavior, so results reliably show where capacity is deficient before decisions rest on them.
 
@@ -2738,12 +2738,12 @@ Calibrating the model against measured field data ensures it reproduces real beh
 
 A proposed infill project would add flow to a near-capacity main. As manager, what do you require of the developer?
 
-- **A.** A preferred color for the new manhole lids
-- **B.** A faster construction schedule than planned
-- **C.** Mitigation such as capacity upgrades or offsetting I/I reduction
-- **D.** A promise to repaint the existing upstream manholes after connecting
+- **A.** A promise to use less water in the new homes being built
+- **B.** A letter that accepts the risk of a backup
+- **C.** Capacity upgrades or offsetting I/I reduction
+- **D.** A payment toward the agency's general fund
 
-**Answer: C. Mitigation such as capacity upgrades or offsetting I/I reduction**
+**Answer: C. Capacity upgrades or offsetting I/I reduction**
 
 Requiring mitigation such as capacity upgrades or offsetting I/I reduction lets the near-capacity main accept the new flow without overflowing, which capacity assurance demands.
 
@@ -2751,38 +2751,38 @@ Requiring mitigation such as capacity upgrades or offsetting I/I reduction lets 
 
 You explain capacity assurance to a new engineer. What is its core purpose?
 
-- **A.** Scheduling the crews' vacations around the storm season each year
-- **B.** Choosing the paint for the agency's service fleet
-- **C.** Setting the chlorine dose at the treatment plant
-- **D.** Ensuring the system can carry current and future flows without overflowing
+- **A.** To make sure that each pipe is cleaned yearly
+- **B.** To set the price of new sewer connections
+- **C.** To keep each pipe in the system half empty
+- **D.** To carry current and future flows without spills
 
-**Answer: D. Ensuring the system can carry current and future flows without overflowing**
+**Answer: D. To carry current and future flows without spills**
 
 Capacity assurance exists to ensure the system can carry present and projected flows without overflowing, which is the core purpose the manager conveys.
 
 ### 213: Equipment programs (medium)
 
-You develop an equipment replacement program for the collection fleet. What basis best sets replacement timing?
+A 12-year-old jetter costs more to repair each year than a new unit's yearly payment. What does this suggest?
 
-- **A.** Life-cycle cost, reliability, and downtime history
-- **B.** The color options available on new units
-- **C.** The alphabetical order of the equipment in the inventory list maintained by the yard
-- **D.** The crews' preference for newer models
+- **A.** It has passed the end of its economic life
+- **B.** It needs an operator with more experience
+- **C.** It should be kept because it is paid for
+- **D.** It should be moved to a more difficult route
 
-**Answer: A. Life-cycle cost, reliability, and downtime history**
+**Answer: A. It has passed the end of its economic life**
 
-Basing replacement on life-cycle cost, reliability, and downtime retires equipment at the economic point and keeps the fleet available, which a preference or inventory order does not.
+When yearly ownership cost of a new unit is less than the upkeep and downtime of the old one, replacement saves money.
 
 ### 214: Equipment programs (medium)
 
 You must recommend whether to buy or contract specialized rehabilitation equipment used rarely. What favors contracting?
 
-- **A.** The crews prefer to own all equipment
-- **B.** Low annual use makes ownership and upkeep hard to justify
-- **C.** Contracting removes the need to train any staff on the rehabilitation work at all
-- **D.** Contracted equipment tends to be more reliable
+- **A.** The equipment is made by just one company
+- **B.** Low use makes ownership hard to justify
+- **C.** The work comes up on most days of the week
+- **D.** The crews already know how to operate it
 
-**Answer: B. Low annual use makes ownership and upkeep hard to justify**
+**Answer: B. Low use makes ownership hard to justify**
 
 When specialized equipment is used rarely, its purchase and upkeep are hard to justify, so contracting for those jobs can be the better value, which the manager weighs.
 
@@ -2790,12 +2790,12 @@ When specialized equipment is used rarely, its purchase and upkeep are hard to j
 
 You evaluate a major equipment purchase for the board. Which justification is strongest?
 
-- **A.** The color scheme the new unit could carry
-- **B.** A statement that the current unit looks dated beside newer fleet vehicles
-- **C.** Workload, reliability needs, and the downtime the unit would reduce
-- **D.** The crews' wish for a newer vehicle
+- **A.** The number of operators who asked for the unit
+- **B.** A photo of the unit in use at another agency
+- **C.** Workload and the downtime the unit would reduce
+- **D.** The purchase price compared with last year's price
 
-**Answer: C. Workload, reliability needs, and the downtime the unit would reduce**
+**Answer: C. Workload and the downtime the unit would reduce**
 
 Justifying the purchase by workload, reliability needs, and reduced downtime ties it to program performance, the strongest case for the board.
 
@@ -2803,12 +2803,12 @@ Justifying the purchase by workload, reliability needs, and reduced downtime tie
 
 You oversee diagnosis and repair methods for collection equipment. What practice most improves fleet reliability?
 
-- **A.** Running equipment until it fails each time
-- **B.** Assigning all repairs to whichever crew happens to be nearest at the moment
-- **C.** Repainting units on a fixed rotation
-- **D.** A preventive-maintenance schedule based on usage and condition
+- **A.** Repairs made as soon as each unit breaks down
+- **B.** Buying each unit from a different maker
+- **C.** A yearly inspection by an outside company
+- **D.** Preventive maintenance based on use and condition
 
-**Answer: D. A preventive-maintenance schedule based on usage and condition**
+**Answer: D. Preventive maintenance based on use and condition**
 
 A preventive-maintenance schedule driven by usage and condition catches wear before failure, which improves fleet reliability more than run-to-failure or cosmetic upkeep.
 
@@ -2816,12 +2816,12 @@ A preventive-maintenance schedule driven by usage and condition catches wear bef
 
 You research equipment, parts, and suppliers before a purchase. Why does supplier evaluation matter to the program?
 
-- **A.** The supplier with the longest name signals the most reliable equipment available
-- **B.** The supplier's logo color should match the fleet
-- **C.** The nearest supplier is usually the right choice
-- **D.** Parts availability and support affect long-term uptime and cost
+- **A.** Suppliers set the training rules for operators
+- **B.** Suppliers decide how the equipment will be used
+- **C.** A long supplier list lowers the sales tax
+- **D.** Parts and support affect uptime and cost
 
-**Answer: D. Parts availability and support affect long-term uptime and cost**
+**Answer: D. Parts and support affect uptime and cost**
 
 Evaluating suppliers for parts availability and support protects long-term uptime and cost, which is why it matters beyond the purchase price alone.
 
@@ -2829,12 +2829,12 @@ Evaluating suppliers for parts availability and support protects long-term uptim
 
 A new equipment technology is proposed for fleet-wide adoption. How do you proceed as manager?
 
-- **A.** Trial it on representative work and evaluate before committing
-- **B.** Adopt it only on the units painted the agency's newest color scheme this year
-- **C.** Buy it for the whole fleet immediately
-- **D.** Reject it without any evaluation
+- **A.** Trial it on typical work and evaluate it first
+- **B.** Let the vendor decide where it should be used
+- **C.** Buy one for each crew before the price goes up
+- **D.** Reject it, because the current equipment works
 
-**Answer: A. Trial it on representative work and evaluate before committing**
+**Answer: A. Trial it on typical work and evaluate it first**
 
 Trialing new technology on representative work and evaluating results before a fleet-wide purchase manages cost and confirms the benefit, which is sound practice.
 
@@ -2842,38 +2842,38 @@ Trialing new technology on representative work and evaluating results before a f
 
 As the certifying official, you must certify a CIWQS spill report. What must you confirm before certifying?
 
-- **A.** That the operator's name is spelled correctly
-- **B.** The volume estimate, times, and causes are accurate and supported
-- **C.** That the affected manhole has been repainted since the spill occurred
-- **D.** That the report is simply submitted on time
+- **A.** That the crew leader has signed the time sheet
+- **B.** That the volume, times, and cause are supported
+- **C.** That the repair has been paid for by the insurer
+- **D.** That the spill was smaller than the last one
 
-**Answer: B. The volume estimate, times, and causes are accurate and supported**
+**Answer: B. That the volume, times, and cause are supported**
 
 Certifying a CIWQS report means attesting the volume estimate, times, and causes are accurate and supported, which the official must confirm before signing.
 
-### 220: Spill certification, annual reporting and contingency plans (medium)
+### 220: Spill certification, annual reporting and contingency plans (hard)
 
-You prepare and certify the annual collection-system report in CIWQS. What is its purpose?
+What does an agency's yearly CIWQS questionnaire describe?
 
-- **A.** To record the resale value of the agency's response vehicles and equipment
-- **B.** To set the chlorine dose at the treatment plant
-- **C.** To summarize spill performance and program activities to the regulator
-- **D.** To list the crews' vacation days for the year
+- **A.** The home address of each certified operator
+- **B.** The price of each repair made in the year
+- **C.** Its system size, staffing, budget, and programs
+- **D.** The names of the residents who had a backup
 
-**Answer: C. To summarize spill performance and program activities to the regulator**
+**Answer: C. Its system size, staffing, budget, and programs**
 
-The annual report summarizes spill performance and program activities for the regulator, which is its purpose, not an internal schedule or asset valuation.
+The annual questionnaire updates facts such as miles of sewer, population, budget, staff, and program information.
 
 ### 221: Spill certification, annual reporting and contingency plans (medium)
 
 You own the Spill Emergency Response Plan. Why must you keep it updated and exercised?
 
-- **A.** An outdated or untested plan fails when a real spill occurs
-- **B.** The plan's revision date sets the paint color for the response trucks
-- **C.** Updating it changes the slope of the pipes
-- **D.** A current plan simply prints more cleanly
+- **A.** An untested plan can fail in a real spill
+- **B.** The plan is graded by the insurance company
+- **C.** The plan expires at the end of each month
+- **D.** A new plan is needed to order more supplies
 
-**Answer: A. An outdated or untested plan fails when a real spill occurs**
+**Answer: A. An untested plan can fail in a real spill**
 
 A response plan only works if it reflects current conditions and the crews have practiced it, so keeping it updated and exercised is essential to real performance.
 
@@ -2881,12 +2881,12 @@ A response plan only works if it reflects current conditions and the crews have 
 
 You develop contingency plans for emergency bypass at critical stations. What makes a contingency plan effective?
 
-- **A.** A note that the crews will decide what to do when the emergency actually happens
-- **B.** A plan written only after the first failure
-- **C.** A single pump with no backup identified
-- **D.** Pre-identified equipment, routes, and roles ready before an emergency
+- **A.** A list of the emergencies in the past ten years
+- **B.** A long description of how the station was built
+- **C.** A promise from a contractor to answer the phone
+- **D.** Equipment, routes, and roles chosen in advance
 
-**Answer: D. Pre-identified equipment, routes, and roles ready before an emergency**
+**Answer: D. Equipment, routes, and roles chosen in advance**
 
 Pre-identifying equipment, routes, and roles before an emergency lets the crew act fast and reliably, which is what makes a bypass contingency plan effective.
 
@@ -2894,90 +2894,90 @@ Pre-identifying equipment, routes, and roles before an emergency lets the crew a
 
 You evaluate the effectiveness of spill response procedures after an event. What review best drives improvement?
 
-- **A.** A tally of how many vehicles passed the site during the response window
-- **B.** A decision to make no changes until the next spill
-- **C.** An after-action review of response times, actions, and outcomes
-- **D.** A note that the spill was eventually stopped
+- **A.** A new plan written by someone who was not there
+- **B.** A survey of how the crew felt about the work
+- **C.** An after-action review of times and outcomes
+- **D.** A count of the pages in the final report
 
-**Answer: C. An after-action review of response times, actions, and outcomes**
+**Answer: C. An after-action review of times and outcomes**
 
 An after-action review of response times, actions, and outcomes identifies what to improve, which drives better future performance more than simply noting the spill ended.
 
 ### 224: Spill certification, annual reporting and contingency plans (hard)
 
-You must verify a volume estimate before certifying a large spill report. Why is the estimate's basis so important?
+A no-spill month still needs what action in CIWQS?
 
-- **A.** It decides the color code painted on the repaired section of the main
-- **B.** It determines the spill category and the regulatory obligations
-- **C.** It sets the crew's pay for the response
-- **D.** It fixes the slope the repaired pipe is rebuilt to
+- **A.** A copy of the cleaning schedule
+- **B.** A no-spill certification for the month
+- **C.** A new estimate of the prior month's volume
+- **D.** A telephone call to the regional board
 
-**Answer: B. It determines the spill category and the regulatory obligations**
+**Answer: B. A no-spill certification for the month**
 
-The volume estimate and its basis determine the spill category and the resulting regulatory obligations, so its accuracy is central to a defensible certification.
+If no spill occurs in a calendar month, the agency certifies that fact within 30 days after the month ends.
 
 ### 225: Budgeting and procurement (medium)
 
-You develop the collection-system annual budget. Which approach best grounds the operating request?
+What is the main difference between an operating budget and a capital budget?
 
-- **A.** Workload, condition-driven repairs, and equipment and staffing needs
-- **B.** The resale value of the office furniture in the administration building
-- **C.** The crews' vacation preferences for the year
-- **D.** The preferred font and cover color of the budget document
+- **A.** Yearly running costs versus long-lived assets
+- **B.** Costs for the plant versus costs for the sewers
+- **C.** Funds from rates versus funds from state grants
+- **D.** Costs that are known versus costs that are guessed
 
-**Answer: A. Workload, condition-driven repairs, and equipment and staffing needs**
+**Answer: A. Yearly running costs versus long-lived assets**
 
-Grounding the budget in workload, condition-driven repairs, and equipment and staffing needs ties it to what the system requires, which is the defensible basis.
+Operating budgets cover wages, supplies, and power. Capital budgets cover assets such as sewers, stations, and large equipment.
 
-### 226: Budgeting and procurement (medium)
+### 226: Budgeting and procurement (hard)
 
-You monitor expenditures mid-year and a line is tracking over budget. As manager, what is the sound response?
+What is the difference between an encumbrance and an expenditure in a budget report?
 
-- **A.** Move the overage onto an unrelated line so the report appears balanced
-- **B.** Stop all work on that program line immediately
-- **C.** Analyze the cause and adjust spending or reallocate within the budget
-- **D.** Ignore it until the year ends
+- **A.** Funds spent this year versus funds spent last year
+- **B.** Funds from grants versus funds from sewer rates
+- **C.** Funds committed to an order versus funds paid out
+- **D.** Funds set aside for wages versus funds for tools
 
-**Answer: C. Analyze the cause and adjust spending or reallocate within the budget**
+**Answer: C. Funds committed to an order versus funds paid out**
 
-Analyzing the cause and adjusting or reallocating within the budget manages the overage responsibly, where ignoring it or disguising it would not.
+An open purchase order encumbers money before the bill is paid. Both must be counted to know what is left.
 
 ### 227: Budgeting and procurement (medium)
 
 You write specifications for an equipment purchase to solicit bids. What makes a specification sound?
 
-- **A.** A requirement that the equipment be a specific color
-- **B.** A spec written to match only one vendor's model
-- **C.** A description copied from a brochure without regard to the agency's conditions
-- **D.** Clear performance and quality requirements tied to the agency's needs
+- **A.** The name of one brand that the crews know well
+- **B.** A short list of features with no way to test them
+- **C.** The price that the agency would like to pay
+- **D.** Clear performance needs tied to the agency's work
 
-**Answer: D. Clear performance and quality requirements tied to the agency's needs**
+**Answer: D. Clear performance needs tied to the agency's work**
 
 A sound specification states clear performance and quality requirements tied to the agency's needs, which supports fair competition and a fit-for-purpose purchase.
 
 ### 228: Budgeting and procurement (medium)
 
-You prepare a scope of work to request proposals for a rehabilitation project. Why is a clear scope important?
+A contractor asks for extra pay for work that seems to be in the scope. What should the manager check first?
 
-- **A.** It makes the document look more professional
-- **B.** It lets vendors bid accurately and holds them to defined deliverables
-- **C.** It sets the slope the rehabilitated pipe is built to
-- **D.** It determines the paint color of the vehicles the contractor will use on site
+- **A.** The contractor's profit on its last project
+- **B.** The contract documents and the scope of work
+- **C.** The amount left in the training budget
+- **D.** The opinion of the nearest resident
 
-**Answer: B. It lets vendors bid accurately and holds them to defined deliverables**
+**Answer: B. The contract documents and the scope of work**
 
-A clear scope lets vendors bid accurately and defines the deliverables they are held to, which protects the project from disputes and underbidding.
+Change orders are for work outside the contract. Comparing the request with the plans and specifications settles most disputes.
 
 ### 229: Budgeting and procurement (medium)
 
 You must forecast resources for next year's program. Which analysis best supports the forecast?
 
-- **A.** Workload trends, backlog, and planned capital work
-- **B.** The number of parking spaces at the yard
-- **C.** The color scheme used on the agency's public website homepage this year
-- **D.** The age of the oldest truck in the fleet
+- **A.** Workload trends, backlog, and planned projects
+- **B.** The number of requests received by phone
+- **C.** The prices of supplies in the past month
+- **D.** The size of the staff five years earlier
 
-**Answer: A. Workload trends, backlog, and planned capital work**
+**Answer: A. Workload trends, backlog, and planned projects**
 
 Forecasting from workload trends, backlog, and planned capital work grounds the resource request in demonstrable need, which is the basis a budget review expects.
 
@@ -2985,12 +2985,12 @@ Forecasting from workload trends, backlog, and planned capital work grounds the 
 
 You approve purchase requisitions for materials and supplies. What control protects public funds in this process?
 
-- **A.** Approving requests in the order the requesters' names fall in the alphabet
-- **B.** Approving every request to avoid delay
-- **C.** Approving only requests from senior staff
-- **D.** Verifying need, specification, and budget authority before approval
+- **A.** Splitting large orders into several small ones
+- **B.** Signing each request on the day it arrives
+- **C.** Letting each crew buy what it needs directly
+- **D.** Checking the need, the specs, and the budget
 
-**Answer: D. Verifying need, specification, and budget authority before approval**
+**Answer: D. Checking the need, the specs, and the budget**
 
 Verifying the need, the specification, and the budget authority before approving protects public funds, which approving everything or using arbitrary criteria would not.
 
@@ -2998,12 +2998,12 @@ Verifying the need, the specification, and the budget authority before approving
 
 A bid comes in well below the others for a rehabilitation project. As manager, what is the prudent step?
 
-- **A.** Award it only if the bidder's trucks match the agency's fleet color
-- **B.** Award it at once because it is cheapest
-- **C.** Examine whether the low bid covers the full scope and is responsive
-- **D.** Reject it just for being the lowest bid
+- **A.** Ask the bidder to raise the price
+- **B.** Accept it and add the missing work later
+- **C.** Check that it covers the full scope
+- **D.** Tell the other bidders what the low price was
 
-**Answer: C. Examine whether the low bid covers the full scope and is responsive**
+**Answer: C. Check that it covers the full scope**
 
 A low bid is examined to confirm it covers the full scope and is responsive before award, since an incomplete or non-responsive bid can cost more later.
 
@@ -3011,12 +3011,12 @@ A low bid is examined to confirm it covers the full scope and is responsive befo
 
 You track and forecast resources for staffing, equipment, and materials. Why integrate these rather than budget them separately?
 
-- **A.** Separate budgets simply print on fewer pages
-- **B.** Work requires them together, so integrated forecasting avoids shortfalls
-- **C.** Integration changes the slope of the pipes
-- **D.** Integration sets the radio station the crews listen to during their shifts
+- **A.** A single budget line is quicker to type
+- **B.** The work needs all of them at the same time
+- **C.** The vendors prefer to see one large order
+- **D.** Separate budgets are not allowed by law
 
-**Answer: B. Work requires them together, so integrated forecasting avoids shortfalls**
+**Answer: B. The work needs all of them at the same time**
 
 Field work needs staffing, equipment, and materials together, so integrated forecasting prevents a shortfall in one from stalling work funded in the others.
 
@@ -3024,12 +3024,12 @@ Field work needs staffing, equipment, and materials together, so integrated fore
 
 You calculate the cost of a maintenance activity to inform the budget. What makes the cost estimate reliable?
 
-- **A.** Using the lowest plausible number to look efficient
-- **B.** Counting only the most visible direct cost
-- **C.** Including labor, equipment, materials, and overhead, not labor alone
-- **D.** Basing it on the color of the equipment used for the activity in the field
+- **A.** Taking the cost of the same work ten years ago
+- **B.** Using the wages of the crew and leaving out the rest
+- **C.** Including labor, equipment, materials, and overhead
+- **D.** Asking the crew leader for a round number
 
-**Answer: C. Including labor, equipment, materials, and overhead, not labor alone**
+**Answer: C. Including labor, equipment, materials, and overhead**
 
 A reliable estimate includes labor, equipment, materials, and overhead, since counting labor alone or lowballing understates the true cost and misleads the budget.
 
@@ -3037,12 +3037,12 @@ A reliable estimate includes labor, equipment, materials, and overhead, since co
 
 A grant could fund part of a capital project. As manager, what must you weigh before pursuing it?
 
-- **A.** The color the grant logo would add to signage
-- **B.** Whether the crews prefer grant-funded work
-- **C.** Whether the grant application form is shorter than the agency's own forms
-- **D.** The match, reporting burden, and fit with program priorities
+- **A.** The name of the agency that offers the grant
+- **B.** The number of pages in the application form
+- **C.** The date when the last grant was received
+- **D.** The match, the reporting work, and the fit
 
-**Answer: D. The match, reporting burden, and fit with program priorities**
+**Answer: D. The match, the reporting work, and the fit**
 
 Weighing the required match, reporting burden, and fit with priorities determines whether a grant is worth pursuing, which the manager assesses before committing staff time.
 
@@ -3050,38 +3050,38 @@ Weighing the required match, reporting burden, and fit with priorities determine
 
 You compare leasing versus buying a major vehicle. Which factor most belongs in that analysis?
 
-- **A.** The color options each arrangement offers
-- **B.** Total cost of ownership over the service life, including maintenance
-- **C.** The order the dealerships appear in an internet search for the vehicle
-- **D.** The crews' preference to own equipment
+- **A.** The monthly payment alone
+- **B.** Total cost over the service life
+- **C.** The distance to the nearest dealer
+- **D.** The color and trim of the vehicle
 
-**Answer: B. Total cost of ownership over the service life, including maintenance**
+**Answer: B. Total cost over the service life**
 
 Comparing total cost of ownership over the service life, maintenance included, is the factor that belongs in a lease-versus-buy analysis, not preference or appearance.
 
 ### 236: Budgeting and procurement (hard)
 
-You must reduce next year's budget without harming core service. What approach best protects the program?
+A manager needs to show the effect of cutting preventive cleaning by 30 percent. What would be the most useful evidence?
 
-- **A.** Defer lower-risk work and protect preventive maintenance and safety
-- **B.** Reduce the budget evenly across every line regardless of each line's risk
-- **C.** Cut preventive maintenance first to save the most
-- **D.** Cancel all training and safety programs
+- **A.** Expected spills and costs from past cleaning data
+- **B.** A comparison with the budget of the parks department
+- **C.** A statement that the crews are against the cut
+- **D.** The number of trucks that would be parked
 
-**Answer: A. Defer lower-risk work and protect preventive maintenance and safety**
+**Answer: A. Expected spills and costs from past cleaning data**
 
-Deferring lower-risk work while protecting preventive maintenance and safety preserves core service, where cutting prevention or safety first raises long-term risk and cost.
+Linking footage cleaned to spill rates and spill costs lets the board see what the savings would really cost.
 
 ### 237: Budgeting and procurement (medium)
 
 A sole-source purchase is proposed for a proprietary part. As manager, what do you require to justify it?
 
-- **A.** That the vendor's name come first alphabetically among possible suppliers
-- **B.** Documentation that no equivalent exists and the price is reasonable
-- **C.** A verbal assurance from the requesting crew
-- **D.** The part to match the fleet's color scheme
+- **A.** A record that the vendor was used before
+- **B.** Proof that no equal exists and the price is fair
+- **C.** A note that the part is needed in a hurry
+- **D.** A letter from the vendor asking for the order
 
-**Answer: B. Documentation that no equivalent exists and the price is reasonable**
+**Answer: B. Proof that no equal exists and the price is fair**
 
 A sole-source purchase requires documented justification that no equivalent exists and the price is reasonable, which protects the integrity of the procurement.
 
@@ -3089,12 +3089,12 @@ A sole-source purchase requires documented justification that no equivalent exis
 
 You evaluate whether a capital project delivers value. Which measure best informs that judgment?
 
-- **A.** The risk reduced and life extended per dollar spent
-- **B.** The crews' enthusiasm for the construction work
-- **C.** The number of pages in the project report
-- **D.** The color chosen for the project's completion plaque at the site
+- **A.** The risk reduced and the life gained per dollar
+- **B.** The number of months that the work took
+- **C.** The total number of dollars that were spent
+- **D.** The size of the crew on the project site
 
-**Answer: A. The risk reduced and life extended per dollar spent**
+**Answer: A. The risk reduced and the life gained per dollar**
 
 Measuring the risk reduced and asset life extended per dollar spent informs whether a capital project delivers value, which page counts and preferences do not.
 
@@ -3102,12 +3102,12 @@ Measuring the risk reduced and asset life extended per dollar spent informs whet
 
 You coordinate with the POTW ahead of a major flow change from a new connection. Why is early coordination essential?
 
-- **A.** It sets the slope the new pipe is built to
-- **B.** It raises the resale value of the collection fleet
-- **C.** The plant must plan for the added load and any timing constraints
-- **D.** It decides the paint color used on the covers of the new connection's manholes
+- **A.** The plant will pay for the pipe to the new customer
+- **B.** The plant must approve the price of the connection
+- **C.** The plant must plan for the load and its timing
+- **D.** The plant can then stop its own sampling program
 
-**Answer: C. The plant must plan for the added load and any timing constraints**
+**Answer: C. The plant must plan for the load and its timing**
 
 Coordinating early lets the treatment plant plan for the added load and timing, preventing downstream problems, which is why the manager engages the POTW ahead of the change.
 
@@ -3115,12 +3115,12 @@ Coordinating early lets the treatment plant plan for the added load and timing, 
 
 You administer the work of contractors and consultants on a capital project. What most protects the agency's interest?
 
-- **A.** Trusting the contractor to self-report progress
-- **B.** Selecting the contractor whose trucks match the agency's fleet color
-- **C.** Paying in full before the work is verified
-- **D.** Clear scope, defined deliverables, and active inspection of the work
+- **A.** A long friendship with the contractor's owner
+- **B.** A contract that leaves the details for later
+- **C.** Payment of the full amount before work starts
+- **D.** Clear scope, set deliverables, and inspection
 
-**Answer: D. Clear scope, defined deliverables, and active inspection of the work**
+**Answer: D. Clear scope, set deliverables, and inspection**
 
 A clear scope, defined deliverables, and active inspection protect the agency's interest, where paying before verification or trusting self-reports exposes it to risk.
 
@@ -3128,12 +3128,12 @@ A clear scope, defined deliverables, and active inspection protect the agency's 
 
 You direct development of collection-system goals and policies. What keeps them effective rather than symbolic?
 
-- **A.** Goals set by whoever is nearest the keyboard that day without any review
-- **B.** Measurable objectives with assigned responsibility and follow-up
-- **C.** Policies written and then filed away unused
-- **D.** A longer list of aspirational statements
+- **A.** A new set of goals at the start of each month
+- **B.** Measurable goals with an owner and follow-up
+- **C.** A long statement written by a public relations firm
+- **D.** A large poster of the goals in each building
 
-**Answer: B. Measurable objectives with assigned responsibility and follow-up**
+**Answer: B. Measurable goals with an owner and follow-up**
 
 Measurable objectives with assigned responsibility and follow-up turn goals into action, where aspirational statements filed away accomplish nothing.
 
@@ -3141,12 +3141,12 @@ Measurable objectives with assigned responsibility and follow-up turn goals into
 
 You manage the CMMS for the collection program. What is its primary management value?
 
-- **A.** It raises the water pressure at the hydrants
-- **B.** It decides the radio station the crews listen to during their shifts
-- **C.** It schedules, tracks, and documents work to support planning and reporting
-- **D.** It sets the slope the pipes were built to
+- **A.** It designs new pipes and checks their capacity
+- **B.** It sends bills to the customers in each basin
+- **C.** It schedules, tracks, and records work for planning
+- **D.** It takes the place of supervisors in the field
 
-**Answer: C. It schedules, tracks, and documents work to support planning and reporting**
+**Answer: C. It schedules, tracks, and records work for planning**
 
 The CMMS schedules, tracks, and documents work, giving the manager the data to plan, justify resources, and report, which is its primary value.
 
@@ -3154,38 +3154,38 @@ The CMMS schedules, tracks, and documents work, giving the manager the data to p
 
 You oversee GIS use across collection operations. How does strong GIS governance most help the program?
 
-- **A.** It determines the order in which streets are listed on the agency website
-- **B.** It changes the slope the pipes were built to
-- **C.** It sets the paint color of the manhole covers system-wide
-- **D.** It keeps asset data accurate so decisions rest on reliable records
+- **A.** It lowers the number of assets that are listed
+- **B.** It limits the map to a few people in the office
+- **C.** It lets each division keep a map of its own
+- **D.** It keeps asset data accurate for decisions
 
-**Answer: D. It keeps asset data accurate so decisions rest on reliable records**
+**Answer: D. It keeps asset data accurate for decisions**
 
 Strong GIS governance keeps asset data accurate, so planning, dispatch, and capital decisions rest on reliable records, which is its chief benefit to the program.
 
 ### 244: Management, planning and systems (medium)
 
-You serve as the collection subject-matter expert to upper management. What does this role chiefly require of you?
+An executive has two minutes to hear about a failing trunk sewer. What should the manager say first?
 
-- **A.** Translating technical conditions into clear options and recommendations
-- **B.** Memorizing the color codes used on the agency's system maps and little else
-- **C.** Approving every purchase without review
-- **D.** Performing all field repairs personally
+- **A.** The risk, the cost of action, and the decision needed
+- **B.** The names of the crews who have inspected the pipe
+- **C.** The history of the basin since the first pipe was laid
+- **D.** The pipe's material, diameter, and year of installation
 
-**Answer: A. Translating technical conditions into clear options and recommendations**
+**Answer: A. The risk, the cost of action, and the decision needed**
 
-Serving as SME means translating technical conditions into clear options and recommendations for decision-makers, which is the substance of the role.
+Decision-makers need the consequence, the options, and what is being asked. Technical details can follow in the report.
 
 ### 245: Management, planning and systems (medium)
 
 You respond to a liability claim alleging a backup damaged a home. What is the correct management approach?
 
-- **A.** Deny the claim without any investigation
-- **B.** Tell the claimant the downstream plant is the responsible party here
-- **C.** Approve the claim immediately to avoid conflict
-- **D.** Investigate the facts and route the claim through the agency's process
+- **A.** Deny the claim until a court has ruled on it
+- **B.** Ask the crew to settle it with the homeowner
+- **C.** Pay the claim quickly to avoid a news story
+- **D.** Investigate and use the agency's claims process
 
-**Answer: D. Investigate the facts and route the claim through the agency's process**
+**Answer: D. Investigate and use the agency's claims process**
 
 Investigating the facts and routing the claim through the agency's established process is the correct approach, protecting both the claimant and the agency.
 
@@ -3193,12 +3193,12 @@ Investigating the facts and routing the claim through the agency's established p
 
 You develop KPIs for the program and must ensure they are met. What makes a KPI program work?
 
-- **A.** Targets, regular review, and action when results miss the target
-- **B.** Setting targets but not measuring against them
-- **C.** Choosing metrics by which ones are easiest to report rather than most meaningful
-- **D.** A long list of metrics no one reviews
+- **A.** Targets, regular review, and action on misses
+- **B.** Results that are kept private from the staff
+- **C.** Goals that are set low enough to be met each time
+- **D.** A long list of measures that covers each task
 
-**Answer: A. Targets, regular review, and action when results miss the target**
+**Answer: A. Targets, regular review, and action on misses**
 
 A KPI program works when it has targets, regular review, and action on misses, where unreviewed or unmeasured metrics deliver no management value.
 
@@ -3206,12 +3206,12 @@ A KPI program works when it has targets, regular review, and action on misses, w
 
 You prepare a staff report for the governing board on a capacity issue. What makes the report effective for decision-making?
 
-- **A.** A detailed history with no recommendation
-- **B.** Technical jargon without plain explanation
-- **C.** A clear problem statement, options, costs, and a recommendation
-- **D.** A description of the font and layout choices used in the document
+- **A.** A full copy of the consultant's calculations
+- **B.** A history of each board decision on sewers
+- **C.** The problem, options, costs, and a recommendation
+- **D.** A request for funds with no other choices listed in the report
 
-**Answer: C. A clear problem statement, options, costs, and a recommendation**
+**Answer: C. The problem, options, costs, and a recommendation**
 
 An effective board report states the problem, lays out options and costs, and gives a recommendation, which supports a decision better than history or jargon alone.
 
@@ -3219,12 +3219,12 @@ An effective board report states the problem, lays out options and costs, and gi
 
 You must integrate SCADA, CMMS, and GIS data for planning. What is the chief benefit of integration?
 
-- **A.** A reduction in the slope of the modeled pipes
-- **B.** A connected picture of condition, work, and performance for decisions
-- **C.** A faster way to repaint the covers of the system's manholes
-- **D.** A single color scheme across the software screens
+- **A.** A lower bill for the agency's software licenses
+- **B.** A connected view of condition, work, and flow
+- **C.** A way to run the lift stations without staff
+- **D.** A single password for each of the systems
 
-**Answer: B. A connected picture of condition, work, and performance for decisions**
+**Answer: B. A connected view of condition, work, and flow**
 
 Integrating SCADA, CMMS, and GIS gives a connected picture of condition, work, and performance, which supports better planning decisions than isolated systems.
 
@@ -3232,12 +3232,12 @@ Integrating SCADA, CMMS, and GIS gives a connected picture of condition, work, a
 
 A new regulatory requirement will affect operations. As manager, what is the sound first step?
 
-- **A.** Delegate it to the newest employee without any guidance or review
-- **B.** Ignore it until an inspector raises it
-- **C.** Assume current practice already complies
-- **D.** Assess the impact on programs and plan the changes needed to comply
+- **A.** Buy new equipment in case it is required
+- **B.** Tell the staff to ignore it until it is enforced
+- **C.** Write to the state to ask for the rule's removal
+- **D.** Assess the impact and plan the changes needed
 
-**Answer: D. Assess the impact on programs and plan the changes needed to comply**
+**Answer: D. Assess the impact and plan the changes needed**
 
 Assessing the impact on programs and planning the compliance changes is the sound first step, where ignoring the requirement or assuming compliance invites violations.
 
@@ -3245,12 +3245,12 @@ Assessing the impact on programs and planning the compliance changes is the soun
 
 You plan a multi-year program with competing priorities. What basis best sequences the work?
 
-- **A.** Risk, consequence, and interdependencies among the projects
-- **B.** The order the projects were first proposed
+- **A.** Risk, consequence, and links between projects
+- **B.** The projects with the most support from staff
 - **C.** The alphabetical order of the project names
-- **D.** The preference of whichever crew will perform each project
+- **D.** The projects that are the easiest to photograph
 
-**Answer: A. Risk, consequence, and interdependencies among the projects**
+**Answer: A. Risk, consequence, and links between projects**
 
 Sequencing by risk, consequence, and interdependencies directs effort to the greatest need and respects how projects depend on one another, which arbitrary order does not.
 
@@ -3258,12 +3258,12 @@ Sequencing by risk, consequence, and interdependencies directs effort to the gre
 
 You review whether a program change achieved its goal. What completes the management cycle?
 
-- **A.** Filing the plan away without any measurement of the outcome
-- **B.** Assuming success because the change was made
-- **C.** Measuring results against the goal and adjusting as needed
-- **D.** Announcing the change and moving on
+- **A.** Filing the plan with the others from that year
+- **B.** Starting the next change before this one is reviewed
+- **C.** Measuring results and adjusting as needed
+- **D.** Announcing the success of the change to the staff
 
-**Answer: C. Measuring results against the goal and adjusting as needed**
+**Answer: C. Measuring results and adjusting as needed**
 
 Measuring results against the goal and adjusting completes the management cycle, where announcing a change without measuring its effect leaves success unknown.
 
@@ -3271,12 +3271,12 @@ Measuring results against the goal and adjusting completes the management cycle,
 
 You must decide whether to in-source or contract a recurring activity. Which analysis informs that decision?
 
-- **A.** The crews' preference for the work
-- **B.** Cost, control, risk, and the agency's capacity to perform it
-- **C.** The order the contractors appear in a web search for the service
-- **D.** The color of the contractor's equipment
+- **A.** The number of firms that advertise the service
+- **B.** Cost, control, risk, and the agency's capacity
+- **C.** The choice that was made by the last manager
+- **D.** The wish to keep the same staff busy all year
 
-**Answer: B. Cost, control, risk, and the agency's capacity to perform it**
+**Answer: B. Cost, control, risk, and the agency's capacity**
 
 Comparing cost, control, risk, and the agency's own capacity informs an in-source-versus-contract decision, which preference or appearance cannot.
 
@@ -3284,12 +3284,12 @@ Comparing cost, control, risk, and the agency's own capacity informs an in-sourc
 
 You find two divisions duplicating effort on asset data. As manager, what is the right correction?
 
-- **A.** Let both continue to avoid conflict
-- **B.** Delete one division's data without review
-- **C.** Assign the data to whichever division has the newer computers in its office
-- **D.** Define a single authoritative source and clear data ownership
+- **A.** Two sources, so that each can check the other
+- **B.** A third list kept by the manager alone
+- **C.** A rule that neither division may edit the data
+- **D.** One authoritative source with a clear owner
 
-**Answer: D. Define a single authoritative source and clear data ownership**
+**Answer: D. One authoritative source with a clear owner**
 
 Defining a single authoritative source with clear ownership eliminates duplication and conflicting records, which letting both continue or arbitrary assignment would not.
 
@@ -3297,12 +3297,12 @@ Defining a single authoritative source with clear ownership eliminates duplicati
 
 You evaluate a proposal to centralize scheduling across crews. What benefit most justifies it?
 
-- **A.** Fewer pages in the printed schedule
-- **B.** Better use of crews and equipment through coordinated planning
-- **C.** A way to list the crews alphabetically on the board at the yard
-- **D.** A uniform color for all the crews' schedules
+- **A.** Fewer phone calls from the public
+- **B.** Better use of crews and equipment
+- **C.** A single uniform for all of the crews
+- **D.** A smaller office for the supervisors
 
-**Answer: B. Better use of crews and equipment through coordinated planning**
+**Answer: B. Better use of crews and equipment**
 
 Centralized scheduling coordinates crews and equipment for better use of both, which is the benefit that justifies it, not cosmetic or clerical changes.
 
@@ -3310,12 +3310,12 @@ Centralized scheduling coordinates crews and equipment for better use of both, w
 
 A plan-check request for a new development reaches your desk. What is your key review concern as manager?
 
-- **A.** Whether the design meets standards and the system can serve the flow
-- **B.** The color the developer chose for the manhole lids
-- **C.** Whether the plan sheets use the same font as the agency's own drawings
-- **D.** Whether the developer's schedule is convenient for the crews
+- **A.** Whether it meets standards and can be served
+- **B.** Whether the homes will sell at a good price one day
+- **C.** Whether the developer has built here before
+- **D.** Whether the streets have attractive names
 
-**Answer: A. Whether the design meets standards and the system can serve the flow**
+**Answer: A. Whether it meets standards and can be served**
 
 The key review concern is whether the design meets standards and the system can serve the added flow, which protects the collection system, not cosmetic details.
 
@@ -3323,12 +3323,12 @@ The key review concern is whether the design meets standards and the system can 
 
 You oversee implementation of new standard operating procedures. What makes the rollout succeed?
 
-- **A.** Issuing the SOPs in a color-coded binder and taking no further step
-- **B.** Writing SOPs only senior staff may read
-- **C.** Training, clear communication, and verification that crews follow them
-- **D.** Posting the SOPs and assuming compliance
+- **A.** A ceremony to mark the first day of use
+- **B.** An email with the new procedures attached
+- **C.** Training, clear messages, and field checks
+- **D.** A deadline with a penalty for each mistake
 
-**Answer: C. Training, clear communication, and verification that crews follow them**
+**Answer: C. Training, clear messages, and field checks**
 
 An SOP rollout succeeds with training, clear communication, and verification of compliance, where merely posting them and assuming adherence does not change practice.
 
@@ -3336,38 +3336,38 @@ An SOP rollout succeeds with training, clear communication, and verification of 
 
 An employee's attendance has become excessive and is affecting the crew. As supervisor, what is the sound first step?
 
-- **A.** Discuss the impact with the employee and the expectation to improve
-- **B.** Ignore it and hope it resolves on its own
-- **C.** Recognize other employees for good attendance to send the employee a subtle hint
-- **D.** Begin formal discipline without any conversation
+- **A.** Discuss the impact and what must improve
+- **B.** Transfer the employee to a crew far away
+- **C.** Wait for the crew to deal with it
+- **D.** Post the absences where the crew can see them
 
-**Answer: A. Discuss the impact with the employee and the expectation to improve**
+**Answer: A. Discuss the impact and what must improve**
 
 Discussing the impact and the expectation directly with the employee is the sound first step, giving a chance to correct before escalating, which indirect hints do not.
 
 ### 258: Supervision, training and labor relations (medium)
 
-You must evaluate the completion of duties you delegated to a supervisor. What approach is most effective?
+A supervisor keeps sending decisions back to the manager. What should the manager do?
 
-- **A.** Redo the work yourself to be sure
-- **B.** Assume the work was done correctly
-- **C.** Set clear expectations and review results against them
-- **D.** Delegate the same duty again to a different person without reviewing the first result
+- **A.** Take the duties back and give them to someone else
+- **B.** Make each decision so that the work is not delayed
+- **C.** Define what the supervisor may decide and support it
+- **D.** Tell the supervisor to stop asking questions
 
-**Answer: C. Set clear expectations and review results against them**
+**Answer: C. Define what the supervisor may decide and support it**
 
-Setting clear expectations and reviewing results against them is effective delegation, where assuming completion or redoing the work defeats the purpose of delegating.
+Delegation needs clear authority. Knowing the limits, and being backed up, builds the supervisor's confidence.
 
 ### 259: Supervision, training and labor relations (medium)
 
 You develop a training plan for all collection personnel. What makes the plan effective?
 
-- **A.** It trains only the newest employees
-- **B.** It schedules training by the color of each crew's assigned trucks
-- **C.** It lists the same generic course for everyone
-- **D.** It targets the competencies and certifications the jobs require
+- **A.** It is based on what the training vendor has to offer this year
+- **B.** It is finished in the first month of each year
+- **C.** It gives the same class to each of the employees
+- **D.** It targets the skills and certificates each job needs
 
-**Answer: D. It targets the competencies and certifications the jobs require**
+**Answer: D. It targets the skills and certificates each job needs**
 
 A training plan is effective when it targets the competencies and certifications the roles require, where a one-size course or training only new hires leaves gaps.
 
@@ -3375,38 +3375,38 @@ A training plan is effective when it targets the competencies and certifications
 
 You must implement a disciplinary action under agency policy and the labor agreement. What protects both the employee and the agency?
 
-- **A.** Applying the rule to some employees and not others
-- **B.** Following the established process consistently and documenting it
-- **C.** Acting quickly without regard to the process
-- **D.** Deciding the outcome before gathering any of the relevant facts in the matter
+- **A.** Leaving the reason out of the written notice
+- **B.** Following and documenting the set process
+- **C.** Acting quickly before the union can respond
+- **D.** Letting the employee choose the penalty
 
-**Answer: B. Following the established process consistently and documenting it**
+**Answer: B. Following and documenting the set process**
 
 Following the established disciplinary process consistently and documenting it protects the employee's rights and the agency, where inconsistency or prejudgment does not.
 
 ### 261: Supervision, training and labor relations (medium)
 
-You motivate staff toward performance goals. Which approach best sustains performance?
+Two good supervisors disagree on how to run a job, and their crews are taking sides. What should the manager do?
 
-- **A.** Clear goals, feedback, and recognition tied to results
-- **B.** Rewarding the employee whose name comes first in the alphabet each quarter
-- **C.** Threats of discipline for any shortfall
-- **D.** Setting goals and not discussing them again
+- **A.** Meet with both, settle roles, and set one plan
+- **B.** Leave it alone, since both are good workers
+- **C.** Let the crews decide which of them to follow
+- **D.** Move one of them to a different division at once
 
-**Answer: A. Clear goals, feedback, and recognition tied to results**
+**Answer: A. Meet with both, settle roles, and set one plan**
 
-Clear goals, regular feedback, and recognition tied to results sustain performance, where threats or ignoring goals after setting them does not build lasting improvement.
+Hearing both sides and setting a clear plan ends the split before it affects safety or service.
 
 ### 262: Supervision, training and labor relations (medium)
 
 You participate in hiring for a collection position. What practice best supports a sound, fair hire?
 
-- **A.** Selecting the candidate whose last name sorts first in the applicant list
-- **B.** Job-related criteria applied consistently to all candidates
-- **C.** Hiring the first applicant to apply
-- **D.** Choosing based on personal familiarity
+- **A.** A preference for friends of current staff
+- **B.** Job-related criteria used for all candidates
+- **C.** An informal talk with each candidate over lunch
+- **D.** A choice based on the best-written resume
 
-**Answer: B. Job-related criteria applied consistently to all candidates**
+**Answer: B. Job-related criteria used for all candidates**
 
 Applying job-related criteria consistently to all candidates supports a sound, fair hire, where first-come or familiarity-based choices risk a poor or unfair selection.
 
@@ -3414,12 +3414,12 @@ Applying job-related criteria consistently to all candidates supports a sound, f
 
 A grievance is filed over a work assignment. As manager, what is the correct handling?
 
-- **A.** Dismiss it because it is inconvenient
-- **B.** Decide it in the agency's favor before reading the facts of the grievance
-- **C.** Retaliate against the employee who filed it
-- **D.** Review it against the agreement and respond through the process
+- **A.** Deny it, since managers assign the work
+- **B.** Ask the crew to vote on whether it is fair
+- **C.** Cancel the assignment to end the dispute
+- **D.** Review it and respond through the agreed process
 
-**Answer: D. Review it against the agreement and respond through the process**
+**Answer: D. Review it and respond through the agreed process**
 
 Reviewing the grievance against the labor agreement and responding through the established process is correct, where dismissal or retaliation violates the agreement and the law.
 
@@ -3427,12 +3427,12 @@ Reviewing the grievance against the labor agreement and responding through the e
 
 You coach a supervisor who avoids giving corrective feedback. Why does this matter to the program?
 
-- **A.** It sets the paint color for the crew's trucks
-- **B.** It determines the order the crews are dispatched each morning at the yard
-- **C.** Unaddressed performance issues spread and lower crew standards
-- **D.** Coaching changes the slope of the pipes
+- **A.** Supervisors are paid by the number of warnings
+- **B.** The crew will ask for a different manager
+- **C.** Problems left alone spread through the crew
+- **D.** Feedback is needed to fill in the time sheet
 
-**Answer: C. Unaddressed performance issues spread and lower crew standards**
+**Answer: C. Problems left alone spread through the crew**
 
 A supervisor who avoids corrective feedback lets performance issues spread and standards slip, so the manager coaches them to address issues, which protects the program.
 
@@ -3440,12 +3440,12 @@ A supervisor who avoids corrective feedback lets performance issues spread and s
 
 You must develop and maintain the training plan as certifications lapse. Why track certification status actively?
 
-- **A.** Lapsed certifications can leave required work without qualified staff
-- **B.** Tracking changes the slope of the pipes
-- **C.** It sets the color of the training room door
-- **D.** It decides which radio station plays in the training room during sessions
+- **A.** Lapses can leave work without qualified staff
+- **B.** Lapsed certificates raise the sewer rate
+- **C.** Tracking takes the place of the training itself
+- **D.** The state publishes a list of lapsed workers
 
-**Answer: A. Lapsed certifications can leave required work without qualified staff**
+**Answer: A. Lapses can leave work without qualified staff**
 
 Actively tracking certification status prevents required work from being left without qualified staff, which is why the manager maintains the training plan rather than reacting to lapses.
 
@@ -3453,12 +3453,12 @@ Actively tracking certification status prevents required work from being left wi
 
 A capable employee is ready for more responsibility. As manager, how do you develop them?
 
-- **A.** Promote them with no added support
-- **B.** Provide stretch assignments, mentoring, and a development path
-- **C.** Keep them in the same role to avoid disruption
-- **D.** Assign them busywork until a position happens to open somewhere in the agency
+- **A.** More of the same work at a faster pace
+- **B.** Stretch assignments, mentoring, and a clear path
+- **C.** A new title with no change in the duties
+- **D.** A promise of promotion with no date
 
-**Answer: B. Provide stretch assignments, mentoring, and a development path**
+**Answer: B. Stretch assignments, mentoring, and a clear path**
 
 Developing a ready employee with stretch assignments, mentoring, and a path builds capacity and retention, where holding them back or promoting without support serves neither.
 
@@ -3466,12 +3466,12 @@ Developing a ready employee with stretch assignments, mentoring, and a path buil
 
 You assign, evaluate, and supervise crew work across the program. What makes supervision effective at this level?
 
-- **A.** Doing the crews' work for them
-- **B.** Avoiding evaluations to prevent conflict
-- **C.** Assigning work in the alphabetical order of the crew members' last names
-- **D.** Clear expectations, fair evaluation, and support to do the work safely
+- **A.** Daily reports on how each hour was spent
+- **B.** The same task given to the same person each day of the week
+- **C.** Little contact, so that crews can work alone
+- **D.** Clear expectations, fair evaluation, and support
 
-**Answer: D. Clear expectations, fair evaluation, and support to do the work safely**
+**Answer: D. Clear expectations, fair evaluation, and support**
 
 Effective supervision sets clear expectations, evaluates fairly, and supports safe work, where doing the work for crews or avoiding evaluation undermines performance.
 
@@ -3479,12 +3479,12 @@ Effective supervision sets clear expectations, evaluates fairly, and supports sa
 
 You design SOPs and business processes for the program. What keeps them useful over time?
 
-- **A.** Keeping them secret from the crews who do the work
-- **B.** Writing them once and not revisiting them later
-- **C.** Periodic review and updates as conditions and rules change
-- **D.** Printing them in a color that matches the agency's logo and filing them away
+- **A.** A rule that they may not be changed by anyone
+- **B.** A strong binder that will last for many years on a shelf
+- **C.** Periodic review as conditions and rules change
+- **D.** A copy for each employee to keep at home
 
-**Answer: C. Periodic review and updates as conditions and rules change**
+**Answer: C. Periodic review as conditions and rules change**
 
 Periodic review and updates keep SOPs aligned with current conditions and rules, where a write-once document drifts out of date and loses its usefulness.
 
@@ -3492,12 +3492,12 @@ Periodic review and updates keep SOPs aligned with current conditions and rules,
 
 A labor-relations issue could escalate if mishandled. As manager, what approach reduces that risk?
 
-- **A.** Act unilaterally and inform no one
-- **B.** Follow the agreement, document facts, and engage HR early
-- **C.** Discuss the employee's case openly with the rest of the crew to build support
-- **D.** Delay any response and hope it fades
+- **A.** Settle it in private and keep no notes of the talk with anyone
+- **B.** Follow the agreement, keep facts, and call HR early
+- **C.** Ask the other employees to take a side
+- **D.** Wait until the union files a formal complaint
 
-**Answer: B. Follow the agreement, document facts, and engage HR early**
+**Answer: B. Follow the agreement, keep facts, and call HR early**
 
 Following the labor agreement, documenting facts, and engaging HR early reduces the risk of escalation, where unilateral action or airing the matter publicly increases it.
 
@@ -3505,12 +3505,12 @@ Following the labor agreement, documenting facts, and engaging HR early reduces 
 
 You must evaluate a supervisor's performance objectively. What basis best supports a fair evaluation?
 
-- **A.** Personal rapport with the supervisor
-- **B.** The order the supervisors' names appear on the organization chart
-- **C.** Documented results against defined expectations over the period
-- **D.** A single recent incident, good or bad
+- **A.** The most recent event that the manager recalls
+- **B.** A comparison with a supervisor in another city
+- **C.** Documented results against set expectations
+- **D.** The supervisor's popularity with the crew
 
-**Answer: C. Documented results against defined expectations over the period**
+**Answer: C. Documented results against set expectations**
 
 Evaluating against documented results and defined expectations over the full period is fair and objective, where one incident or personal rapport distorts the assessment.
 
@@ -3518,12 +3518,12 @@ Evaluating against documented results and defined expectations over the full per
 
 A reporter requests comment during a significant spill. As manager, what is the appropriate response?
 
-- **A.** Provide accurate information through the agency's established process
-- **B.** Give an off-the-cuff technical account at the scene
-- **C.** Direct the reporter to leave the public area where the response is underway at once
-- **D.** Refuse to acknowledge the spill occurred
+- **A.** Give accurate facts through the agency's process
+- **B.** Say that the spill is under control before checking
+- **C.** Tell the reporter to file a request next month
+- **D.** Speak off the record so that the story is short
 
-**Answer: A. Provide accurate information through the agency's established process**
+**Answer: A. Give accurate facts through the agency's process**
 
 Providing accurate information through the agency's process serves the public and protects credibility, where denial or an unprepared account undermines both.
 
@@ -3531,12 +3531,12 @@ Providing accurate information through the agency's process serves the public an
 
 You must resolve a sensitive complaint from a resident whose property flooded. What approach best serves the agency and the public?
 
-- **A.** Tell the resident the matter is closed and no further contact will occur at all
-- **B.** Promise a settlement before any investigation
-- **C.** Dismiss the complaint to close it quickly
-- **D.** Acknowledge the concern, investigate, and communicate the findings
+- **A.** Offer payment before anyone has seen the property
+- **B.** Send a form letter and close the complaint
+- **C.** Explain that flooding is a normal risk of ownership
+- **D.** Acknowledge it, investigate, and share the findings
 
-**Answer: D. Acknowledge the concern, investigate, and communicate the findings**
+**Answer: D. Acknowledge it, investigate, and share the findings**
 
 Acknowledging the concern, investigating, and communicating the findings serves the public and the agency, where dismissal or premature promises damage trust and expose the agency.
 
@@ -3544,12 +3544,12 @@ Acknowledging the concern, investigating, and communicating the findings serves 
 
 You assist in developing a public-awareness program on proper grease disposal. What outcome best measures its success?
 
-- **A.** The number of brochures printed
-- **B.** The color scheme chosen for the campaign materials
-- **C.** A reduction in grease-related blockages over time
-- **D.** The number of staff hours spent designing the program's logo and slogan
+- **A.** A large number of flyers that were printed
+- **B.** The number of people who came to the event
+- **C.** Fewer grease blockages over time
+- **D.** The cost of the program compared with the budget
 
-**Answer: C. A reduction in grease-related blockages over time**
+**Answer: C. Fewer grease blockages over time**
 
 A drop in grease-related blockages measures whether the awareness program achieved its purpose, where output counts like brochures printed do not show impact.
 
@@ -3557,12 +3557,12 @@ A drop in grease-related blockages measures whether the awareness program achiev
 
 You negotiate with another agency over a shared collection-system issue. What approach best protects your agency's interest?
 
-- **A.** Seek a documented agreement that defines responsibilities and costs
-- **B.** Rely on an informal verbal understanding
-- **C.** Concede the issue to avoid any conflict
-- **D.** Delay the discussion until the problem forces an emergency decision
+- **A.** A written agreement on duties and costs
+- **B.** A verbal promise made at a friendly meeting
+- **C.** A letter that lists the other agency's faults
+- **D.** A plan to delay the talks until next year
 
-**Answer: A. Seek a documented agreement that defines responsibilities and costs**
+**Answer: A. A written agreement on duties and costs**
 
 A documented agreement defining responsibilities and costs protects the agency's interest, where an informal understanding or delay leaves it exposed when the issue resurfaces.
 
@@ -3570,12 +3570,12 @@ A documented agreement defining responsibilities and costs protects the agency's
 
 You direct staff on handling public inquiries during a boil-notice-style event. What guidance is most important?
 
-- **A.** Let each employee improvise their own message
-- **B.** Give consistent, accurate information and refer media to the spokesperson
-- **C.** Tell the public there is no issue to discuss
-- **D.** Answer only inquiries from residents whose names the staff happen to recognize
+- **A.** Answer from memory so that callers are not kept waiting
+- **B.** Give consistent facts and refer media onward
+- **C.** Tell callers that there is no reason for concern
+- **D.** Let each employee decide what to say
 
-**Answer: B. Give consistent, accurate information and refer media to the spokesperson**
+**Answer: B. Give consistent facts and refer media onward**
 
 Consistent, accurate information with media referred to the spokesperson prevents confusion and misinformation, which improvised or dismissive responses would create.
 
@@ -3583,12 +3583,12 @@ Consistent, accurate information with media referred to the spokesperson prevent
 
 A public outreach effort must reach a diverse service area. What makes the effort effective?
 
-- **A.** Materials produced only in the format the staff find easiest to make
-- **B.** A single notice posted only at the agency office
-- **C.** Technical language aimed at engineers
-- **D.** Clear messages delivered through channels the community actually uses
+- **A.** A single meeting held during working hours
+- **B.** One long notice in the back of a newspaper
+- **C.** Technical reports posted at the main office
+- **D.** Clear messages in the channels people use
 
-**Answer: D. Clear messages delivered through channels the community actually uses**
+**Answer: D. Clear messages in the channels people use**
 
 Effective outreach uses clear messages on the channels the community actually uses, where a single office notice or technical language fails to reach most residents.
 
@@ -3596,12 +3596,12 @@ Effective outreach uses clear messages on the channels the community actually us
 
 You respond to recurring odor complaints that have drawn media attention. As manager, what response best addresses both the issue and the public concern?
 
-- **A.** Tell residents the odor is harmless and take no action
-- **B.** Deny the odor exists to calm the coverage
-- **C.** Investigate and fix the source while communicating the actions taken
-- **D.** Blame the odor on the downstream treatment plant without investigating the cause
+- **A.** Explain that odors are not harmful to health
+- **B.** Ask the media to stop covering the complaints
+- **C.** Fix the source and tell the public what was done
+- **D.** Spray a scent near the homes that complained
 
-**Answer: C. Investigate and fix the source while communicating the actions taken**
+**Answer: C. Fix the source and tell the public what was done**
 
 Investigating and fixing the source while communicating the actions taken addresses the problem and maintains public trust, where denial or blame-shifting erodes it.
 
@@ -3609,12 +3609,12 @@ Investigating and fixing the source while communicating the actions taken addres
 
 You support supervisors in delivering quality customer service. What management practice best sustains it?
 
-- **A.** Set service standards, measure them, and coach to the results
-- **B.** Judge service only by the number of calls received each week
-- **C.** Leave service quality to each crew's discretion
-- **D.** Measure little and assume service is fine
+- **A.** Set service standards, measure, and coach
+- **B.** Hire a firm to answer the phones at night
+- **C.** Send a yearly thank-you card to each customer
+- **D.** Take all of the difficult calls personally
 
-**Answer: A. Set service standards, measure them, and coach to the results**
+**Answer: A. Set service standards, measure, and coach**
 
 Setting service standards, measuring them, and coaching to the results sustains quality service, where leaving it to discretion or measuring nothing lets standards drift.
 
@@ -3622,12 +3622,12 @@ Setting service standards, measuring them, and coaching to the results sustains 
 
 A council member asks you to explain a capital request publicly. What makes your explanation effective?
 
-- **A.** A refusal to discuss the request in public
-- **B.** A description of the fonts and colors used in the capital document itself
-- **C.** Dense technical detail with no context
-- **D.** Plain language linking the spending to risk reduced and service protected
+- **A.** A promise that this will be the last request
+- **B.** A chart with each of the costs by account number
+- **C.** A full explanation of the hydraulic model
+- **D.** Plain language that links cost to risk reduced
 
-**Answer: D. Plain language linking the spending to risk reduced and service protected**
+**Answer: D. Plain language that links cost to risk reduced**
 
 Explaining in plain language how the spending reduces risk and protects service is effective public communication, where technical detail without context or refusal is not.
 
@@ -3635,12 +3635,12 @@ Explaining in plain language how the spending reduces risk and protects service 
 
 You must communicate a planned service interruption to a neighborhood. What makes the notice effective?
 
-- **A.** A request that residents leave the area for the full duration of the work
-- **B.** Clear timing, expected impact, and whom to contact for questions
-- **C.** No notice at all to avoid alarming residents
-- **D.** A vague note with no dates or contact information
+- **A.** A summary of the project's funding sources
+- **B.** Timing, expected impact, and a contact
+- **C.** The reasons for choosing the contractor
+- **D.** A map of the whole collection system
 
-**Answer: B. Clear timing, expected impact, and whom to contact for questions**
+**Answer: B. Timing, expected impact, and a contact**
 
 An effective notice states the timing, the impact, and a contact, so residents can prepare, where a vague or absent notice leaves them uninformed and frustrated.
 
@@ -3648,12 +3648,12 @@ An effective notice states the timing, the impact, and a contact, so residents c
 
 You review how the agency handled a past public-relations incident. What lesson most improves future response?
 
-- **A.** The incident's outcome depended only on the weather that week
-- **B.** Prepared messages and a single spokesperson prevent mixed signals
-- **C.** Saying as little as possible is the safest approach
-- **D.** Each employee speaking freely improves transparency
+- **A.** Longer answers with more technical detail
+- **B.** Ready messages and one spokesperson
+- **C.** Fewer statements until the event is forgotten
+- **D.** A different person speaking on each day
 
-**Answer: B. Prepared messages and a single spokesperson prevent mixed signals**
+**Answer: B. Ready messages and one spokesperson**
 
 Prepared messaging and a single spokesperson prevent the mixed signals that damage credibility, which is the lesson that most improves future public-relations response.
 
@@ -3661,12 +3661,12 @@ Prepared messaging and a single spokesperson prevent the mixed signals that dama
 
 You build relationships with external partners before emergencies occur. Why does this matter to the program?
 
-- **A.** It raises the resale value of the agency fleet
-- **B.** It sets the slope the pipes are built to
-- **C.** Established relationships speed coordination when a real event hits
-- **D.** It decides the color scheme used on the agency's outreach materials
+- **A.** They let the agency share its budget with others
+- **B.** They remove the need for an emergency plan
+- **C.** They speed coordination in a real event
+- **D.** They keep the partners from asking questions
 
-**Answer: C. Established relationships speed coordination when a real event hits**
+**Answer: C. They speed coordination in a real event**
 
 Relationships built before an emergency speed coordination with partners when a real event occurs, which is why the manager invests in them in advance.
 
@@ -3674,12 +3674,12 @@ Relationships built before an emergency speed coordination with partners when a 
 
 You develop the collection group's safety program. Which element most directly reduces repeat incidents?
 
-- **A.** Hazard identification with correction and verified follow-up
-- **B.** More frequent repainting of equipment
-- **C.** A rule that only senior staff may report hazards to management
-- **D.** A longer list of posted safety rules
+- **A.** Finding hazards, fixing them, and checking the fix
+- **B.** Giving each new worker a copy of the program
+- **C.** Buying higher-priced equipment for each crew
+- **D.** Posting the number of days since the last injury
 
-**Answer: A. Hazard identification with correction and verified follow-up**
+**Answer: A. Finding hazards, fixing them, and checking the fix**
 
 Identifying hazards, correcting them, and verifying the fix closes the loop that prevents repeat incidents, which is the core of an effective safety program.
 
@@ -3687,51 +3687,51 @@ Identifying hazards, correcting them, and verifying the fix closes the loop that
 
 You oversee the IIPP for a large collection operation. What demonstrates the program is actually working?
 
-- **A.** A high count of safety meetings with no follow-up
-- **B.** A thick binder of unused procedures
-- **C.** The color coding applied to the safety binders stored in the office
-- **D.** Declining incident rates and closed corrective actions
+- **A.** A full attendance sheet for each meeting
+- **B.** A thick binder that is kept up to date
+- **C.** A low number of hazards reported by crews
+- **D.** Falling incident rates and closed corrections
 
-**Answer: D. Declining incident rates and closed corrective actions**
+**Answer: D. Falling incident rates and closed corrections**
 
 Declining incident rates and corrective actions that are completed demonstrate the IIPP is working, where an unused binder or meetings without follow-up do not.
 
-### 285: Developing and overseeing safety programs (medium)
+### 285: Developing and overseeing safety programs (hard)
 
-You must ensure traffic-control plans meet the California MUTCD across all crews. Why does conformance matter beyond passing an audit?
+An agency's work zone plan is followed, but a driver still enters the closed lane twice in a week. What should the manager look at?
 
-- **A.** It sets the color scheme applied to the agency's entire service-truck fleet
-- **B.** Conformance makes the plans print faster
-- **C.** It changes the slope of the pipes being repaired
-- **D.** Correct work-zone setups protect crews and the public from traffic
+- **A.** The time that the crew spends on its breaks
+- **B.** The color of the vests worn by the crew that week there
+- **C.** The number of workers who are inside of the zone
+- **D.** Speeds, sight distance, taper length, and lighting
 
-**Answer: D. Correct work-zone setups protect crews and the public from traffic**
+**Answer: D. Speeds, sight distance, taper length, and lighting**
 
-MUTCD-conforming setups give drivers proper warning and clear paths, protecting crews and the public, which is why conformance matters beyond the audit itself.
+Repeated intrusions mean the layout does not fit the road. Check approach speed, sight lines, taper, and buffer, and add protection.
 
-### 286: Developing and overseeing safety programs (medium)
+### 286: Developing and overseeing safety programs (hard)
 
-You implement a safety tailgate program across shifts. What makes it effective rather than a formality?
+Which leading indicator best shows that a safety program is active?
 
-- **A.** Reading the same generic notice every day
-- **B.** Reviewing the specific hazards and controls for each day's tasks
-- **C.** Collecting signatures with no discussion
-- **D.** Holding it only when a senior manager happens to visit the yard
+- **A.** Injuries that were recorded in the last year
+- **B.** Hazards reported and corrected each month
+- **C.** Claims that were paid over the last five years
+- **D.** Lost workdays counted at the end of the year
 
-**Answer: B. Reviewing the specific hazards and controls for each day's tasks**
+**Answer: B. Hazards reported and corrected each month**
 
-An effective tailgate reviews the particular hazards and controls for the day's work, where a rote reading or a signature sheet conveys nothing and changes no behavior.
+Leading indicators track actions that prevent injuries. Injury and claim counts look back at what has already happened.
 
 ### 287: Developing and overseeing safety programs (medium)
 
 You develop safety training for collection personnel. What makes the training reduce real risk?
 
-- **A.** It addresses the actual hazards of the work with hands-on practice
-- **B.** It is scheduled by the color of each crew's assigned vehicles
-- **C.** It is the same slideshow for every role
-- **D.** It covers only topics that are easy to teach
+- **A.** It covers the real hazards with hands-on practice
+- **B.** It ends with a certificate for each worker
+- **C.** It uses a video that can be shown in any industry
+- **D.** It is given once, on the first day of the job
 
-**Answer: A. It addresses the actual hazards of the work with hands-on practice**
+**Answer: A. It covers the real hazards with hands-on practice**
 
 Training that addresses the actual hazards with hands-on practice reduces real risk, where a generic slideshow or convenient-topic selection leaves crews unprepared.
 
@@ -3739,12 +3739,12 @@ Training that addresses the actual hazards with hands-on practice reduces real r
 
 You must ensure compliance with confined-space, traffic, and bloodborne-pathogen requirements. What oversight approach gives real assurance?
 
-- **A.** Asking crews once a year whether they like the safety programs as written
-- **B.** Counting the safety documents on file
-- **C.** Periodic audits of practice against the written programs
-- **D.** Trusting that crews comply without checking
+- **A.** A supply of forms at each work site
+- **B.** A yearly statement from each supervisor
+- **C.** Periodic audits of field practice
+- **D.** A signed policy in each employee's file
 
-**Answer: C. Periodic audits of practice against the written programs**
+**Answer: C. Periodic audits of field practice**
 
 Periodic audits of actual practice against the written programs give real assurance of compliance and surface gaps, where trust or document counts do not verify behavior.
 
@@ -3752,12 +3752,12 @@ Periodic audits of actual practice against the written programs give real assura
 
 A safety audit finds crews improvising confined-space procedures. As manager, what is the systemic correction?
 
-- **A.** Rewrite the procedure to match whatever the crews were already doing in the field
-- **B.** Retrain to the written procedure and verify compliance going forward
-- **C.** Replace the crews and take no other action
-- **D.** Stop all confined-space work permanently
+- **A.** Move the entries to an outside contractor
+- **B.** Retrain to the written procedure and verify
+- **C.** Rewrite the procedure to match what crews do
+- **D.** Warn the crews and close the audit item
 
-**Answer: B. Retrain to the written procedure and verify compliance going forward**
+**Answer: B. Retrain to the written procedure and verify**
 
 Retraining to the written procedure and verifying compliance corrects the system, where simply replacing crews or endorsing the improvised practice leaves the hazard in place.
 
@@ -3765,12 +3765,12 @@ Retraining to the written procedure and verifying compliance corrects the system
 
 You evaluate whether a new hazard warrants a program change. What basis best supports that decision?
 
-- **A.** The color of the equipment involved in the hazard
-- **B.** The order the hazard was reported relative to other items on the list
-- **C.** The crews' preference about the new task
-- **D.** An assessment of the risk and the controls needed to manage it
+- **A.** The cost of changing the printed program
+- **B.** The view of the first worker who noticed it
+- **C.** The number of times the hazard was in the news
+- **D.** An assessment of the risk and its controls
 
-**Answer: D. An assessment of the risk and the controls needed to manage it**
+**Answer: D. An assessment of the risk and its controls**
 
 Assessing the risk and the controls needed supports a sound decision on whether to change the program, where preference or report order does not reflect the actual risk.
 
@@ -3778,12 +3778,12 @@ Assessing the risk and the controls needed supports a sound decision on whether 
 
 You review accident trends and see repeated manual-handling injuries. What corrective action fits the trend?
 
-- **A.** Tell crews to work faster to reduce exposure time
-- **B.** Accept the injuries as normal for the work
-- **C.** Provide lifting aids and training and redesign the task
-- **D.** Reassign the affected crews to office duty for the remainder of the year
+- **A.** Limit heavy lifting to the younger workers
+- **B.** Give out back belts and close the action
+- **C.** Provide lifting aids and redesign the task
+- **D.** Track the injuries for one more year
 
-**Answer: C. Provide lifting aids and training and redesign the task**
+**Answer: C. Provide lifting aids and redesign the task**
 
 Repeated manual-handling injuries call for engineering and training controls such as lifting aids and task redesign, which address the cause rather than tolerate the harm.
 
@@ -3791,12 +3791,12 @@ Repeated manual-handling injuries call for engineering and training controls suc
 
 You must assure the safety program is funded in a tight budget. How do you justify protecting it?
 
-- **A.** Incident and claim costs avoided outweigh the program's cost
-- **B.** Safety spending is required to be the largest line item
-- **C.** The program simply looks good to the public
-- **D.** The program's binders match the agency's color scheme for the year
+- **A.** Claims avoided are worth more than its cost
+- **B.** Safety funds may be moved to other uses later
+- **C.** The program has been funded in the past
+- **D.** The staff would be upset if it were cut
 
-**Answer: A. Incident and claim costs avoided outweigh the program's cost**
+**Answer: A. Claims avoided are worth more than its cost**
 
 Justifying safety funding by the incident and claim costs it avoids ties it to real value, which protects it in a tight budget better than appearance-based arguments.
 
@@ -3804,12 +3804,12 @@ Justifying safety funding by the incident and claim costs it avoids ties it to r
 
 You oversee that lockout/tagout is followed across crews. What verification gives you confidence it works?
 
-- **A.** Periodic audits of LOTO practice against the written procedure
-- **B.** Trusting crews to follow it without any checks
-- **C.** Asking the crews once a year whether the procedure is convenient for them
-- **D.** Counting the number of locks the agency purchased
+- **A.** Periodic audits against the written procedure
+- **B.** A low number of questions from the crews
+- **C.** A yearly class that covers the procedure
+- **D.** A supply of locks at each lift station
 
-**Answer: A. Periodic audits of LOTO practice against the written procedure**
+**Answer: A. Periodic audits against the written procedure**
 
 Periodic audits of actual lockout/tagout practice against the written procedure verify it is working and reveal gaps, where lock counts or trust provide no real assurance.
 
@@ -3817,12 +3817,12 @@ Periodic audits of actual lockout/tagout practice against the written procedure 
 
 A near-miss program is proposed for the collection group. What is its chief safety value?
 
-- **A.** It records events that have no bearing on future safety at all
-- **B.** It assigns blame faster after incidents
-- **C.** It surfaces hazards to correct before they cause an injury
-- **D.** It increases the paperwork crews must file
+- **A.** It takes the place of incident investigations
+- **B.** It raises the count of events in the yearly report
+- **C.** It shows hazards before anyone is hurt
+- **D.** It gives a reason to discipline careless workers
 
-**Answer: C. It surfaces hazards to correct before they cause an injury**
+**Answer: C. It shows hazards before anyone is hurt**
 
 A near-miss program surfaces hazards that nearly caused harm so they can be corrected before an injury, which is its chief value to the safety program.
 
@@ -3830,12 +3830,12 @@ A near-miss program surfaces hazards that nearly caused harm so they can be corr
 
 You must set the safety culture for the collection group. Which management behavior most shapes it?
 
-- **A.** Punishing workers who report problems
-- **B.** Visibly acting on hazards and supporting those who report them
-- **C.** Treating safety as separate from daily work
-- **D.** Mentioning safety only during the annual performance review cycle
+- **A.** Reading the safety policy aloud each quarter
+- **B.** Acting on hazards and backing those who report
+- **C.** Leaving safety matters to the safety officer
+- **D.** Praising crews who finish work the fastest
 
-**Answer: B. Visibly acting on hazards and supporting those who report them**
+**Answer: B. Acting on hazards and backing those who report**
 
 Visibly acting on hazards and supporting those who report them shapes a strong safety culture, where punishing reporters or treating safety as separate undermines it.
 
@@ -3843,12 +3843,12 @@ Visibly acting on hazards and supporting those who report them shapes a strong s
 
 You review whether safety training is current across active crews. Which gap most increases risk if unaddressed?
 
-- **A.** An outdated list of the training room's chairs
-- **B.** An unpainted sign on the door of the training room at the yard
-- **C.** A missing copy of last year's picnic schedule
-- **D.** Lapsed confined-space or gas-monitoring training for working crews
+- **A.** An overdue refresher on the phone system
+- **B.** An old version of the agency's logo on forms in use
+- **C.** A missed class on the purchasing rules
+- **D.** Lapsed confined space or gas monitor training
 
-**Answer: D. Lapsed confined-space or gas-monitoring training for working crews**
+**Answer: D. Lapsed confined space or gas monitor training**
 
 Lapsed confined-space or gas-monitoring training leaves active crews doing high-hazard work without current competency, which is the gap that most raises risk.
 
@@ -3856,12 +3856,12 @@ Lapsed confined-space or gas-monitoring training leaves active crews doing high-
 
 You develop safety policies with input from the crews who do the work. Why involve them?
 
-- **A.** Frontline input produces practical controls crews will actually follow
-- **B.** Involving crews is required to set the color of the policy binders
-- **C.** Only managers understand the hazards involved
-- **D.** It slows the process without adding value
+- **A.** Crews know which controls will work
+- **B.** Crews will ask for fewer rules
+- **C.** Crews are needed to type and print the policy
+- **D.** Crews can then be blamed if the policy fails
 
-**Answer: A. Frontline input produces practical controls crews will actually follow**
+**Answer: A. Crews know which controls will work**
 
 Involving the crews who face the hazards produces practical controls they will follow, which makes the policy effective, where top-down rules may miss real conditions.
 
@@ -3869,12 +3869,12 @@ Involving the crews who face the hazards produces practical controls they will f
 
 You must respond to a serious injury and prevent recurrence. What is the sound management sequence?
 
-- **A.** File the report and make no change
-- **B.** Wait for a second injury before investigating the first one at all
-- **C.** Care for the injured, investigate the root cause, and correct the system
-- **D.** Assign blame and close the matter quickly
+- **A.** Restart the work, file the claim, then investigate
+- **B.** Notify the media, close the site, then wait
+- **C.** Care for the injured, find the cause, fix the system
+- **D.** Find who was at fault, discipline them, then report it
 
-**Answer: C. Care for the injured, investigate the root cause, and correct the system**
+**Answer: C. Care for the injured, find the cause, fix the system**
 
 Caring for the injured, finding the root cause, and correcting the system prevents recurrence, where assigning blame or changing nothing leaves the hazard for the next worker.
 
@@ -3882,12 +3882,12 @@ Caring for the injured, finding the root cause, and correcting the system preven
 
 You lead an accident investigation and must find the root cause, not just the immediate act. Why does root-cause analysis matter?
 
-- **A.** It assigns fault to one worker faster
-- **B.** It determines the paint color used on the equipment involved in the accident
-- **C.** It shortens the report to a single line
-- **D.** Correcting the underlying cause prevents similar accidents recurring
+- **A.** Root causes are easier to find than direct causes
+- **B.** The root cause shows which worker to discipline
+- **C.** The insurer pays more when the root cause is known
+- **D.** Fixing the root cause prevents similar accidents
 
-**Answer: D. Correcting the underlying cause prevents similar accidents recurring**
+**Answer: D. Fixing the root cause prevents similar accidents**
 
 Root-cause analysis finds the underlying conditions so they can be corrected, preventing recurrence, where stopping at the immediate act leaves the real cause in place.
 
@@ -3895,12 +3895,12 @@ Root-cause analysis finds the underlying conditions so they can be corrected, pr
 
 You investigate a work-zone intrusion that nearly struck a worker. What corrective action best addresses it?
 
-- **A.** Tell the crew to work faster next time
-- **B.** Strengthen the traffic-control setup and review it against the MUTCD
-- **C.** Move the crew's break area and leave the traffic-control setup unchanged
-- **D.** Accept intrusions as normal for street work
+- **A.** Move the crew closer to the open lane
+- **B.** Strengthen the traffic setup and check the MUTCD
+- **C.** Remind the worker to watch for traffic
+- **D.** Ask the police to find and fine the driver
 
-**Answer: B. Strengthen the traffic-control setup and review it against the MUTCD**
+**Answer: B. Strengthen the traffic setup and check the MUTCD**
 
 Strengthening the work-zone setup and checking it against the MUTCD addresses the intrusion hazard, where working faster or accepting intrusions leaves the crew exposed.
 
@@ -3908,12 +3908,12 @@ Strengthening the work-zone setup and checking it against the MUTCD addresses th
 
 You must ensure accidents and near misses are documented and reported to the required entities. Why is complete reporting important?
 
-- **A.** It raises the resale value of the equipment
-- **B.** It decides the radio channel the crews use during their shifts
-- **C.** It sets the slope the pipes are built to
-- **D.** It meets legal duties and provides data to prevent recurrence
+- **A.** It lets the agency avoid an inspection
+- **B.** It shows the public that the agency is honest
+- **C.** It moves the cost of the injury to the state
+- **D.** It meets legal duties and helps prevent repeats
 
-**Answer: D. It meets legal duties and provides data to prevent recurrence**
+**Answer: D. It meets legal duties and helps prevent repeats**
 
 Complete reporting meets legal obligations and builds the data needed to find and correct hazards, which is why the manager ensures accidents and near misses are documented.
 
@@ -3921,12 +3921,12 @@ Complete reporting meets legal obligations and builds the data needed to find an
 
 You develop traffic-safety training for crews who work in live lanes. What content most reduces their risk?
 
-- **A.** The resale value of the cones and signs used in the work zone
-- **B.** Work-zone setup, PPE, and safe positioning relative to traffic
-- **C.** The color theory behind warning-sign design
-- **D.** The history of the MUTCD document itself
+- **A.** The forms used to request a lane closure
+- **B.** Work-zone setup, PPE, and safe positions
+- **C.** The repair and upkeep of crew vehicles
+- **D.** The history of the state's highway system
 
-**Answer: B. Work-zone setup, PPE, and safe positioning relative to traffic**
+**Answer: B. Work-zone setup, PPE, and safe positions**
 
 Training on work-zone setup, PPE, and safe positioning relative to traffic directly reduces the struck-by risk crews face in live lanes, where background topics do not.
 
@@ -3934,12 +3934,12 @@ Training on work-zone setup, PPE, and safe positioning relative to traffic direc
 
 An investigation finds a gas meter was not bump-tested before a confined-space entry. What systemic fix follows?
 
-- **A.** Buy more meters without changing the testing practice that failed
-- **B.** Stop all confined-space entries permanently
-- **C.** Enforce a calibration and bump-test schedule with records
-- **D.** Replace the entrant and take no other action
+- **A.** A longer entry permit with more signatures
+- **B.** A note reminding staff to check the batteries
+- **C.** A bump-test schedule with records
+- **D.** A new meter for the crew that had the problem
 
-**Answer: C. Enforce a calibration and bump-test schedule with records**
+**Answer: C. A bump-test schedule with records**
 
 Enforcing a documented calibration and bump-test schedule corrects the system that allowed an unverified meter into service, which merely replacing staff or buying meters does not.
 
@@ -3947,12 +3947,12 @@ Enforcing a documented calibration and bump-test schedule corrects the system th
 
 You review an accident report that blames only operator error. Why do you probe further as manager?
 
-- **A.** Underlying conditions often enable the error and must be corrected
-- **B.** Probing further changes the slope of the repaired pipe at the site
-- **C.** The report is complete once a person is named
-- **D.** Operator error is the final cause in every case
+- **A.** Conditions often set up the error
+- **B.** The first report was too short to file
+- **C.** Operators are not allowed to make mistakes
+- **D.** A second report is needed for the insurer
 
-**Answer: A. Underlying conditions often enable the error and must be corrected**
+**Answer: A. Conditions often set up the error**
 
 Probing beyond operator error finds the underlying conditions that enabled it, which must be corrected to prevent recurrence, so a blame-only report is incomplete.
 
@@ -3960,12 +3960,12 @@ Probing beyond operator error finds the underlying conditions that enabled it, w
 
 You must evaluate whether a traffic-control plan is adequate for a high-speed road. What factor most affects the setup?
 
-- **A.** The crew's preferred lunch schedule
-- **B.** Longer tapers and greater buffer distance for the higher speed
-- **C.** The color of the crew's vehicles
-- **D.** The order the warning signs were purchased from the supplier
+- **A.** Fewer signs, so that drivers are not distracted
+- **B.** Longer tapers and more buffer at higher speed
+- **C.** Closer cones and a shorter warning distance
+- **D.** A narrower lane to make drivers slow down
 
-**Answer: B. Longer tapers and greater buffer distance for the higher speed**
+**Answer: B. Longer tapers and more buffer at higher speed**
 
 Higher speeds require longer tapers and greater buffer distance so drivers have time to react, which is the factor that most affects the setup on a high-speed road.
 
@@ -3973,12 +3973,12 @@ Higher speeds require longer tapers and greater buffer distance so drivers have 
 
 A pattern of similar injuries appears across several crews. As manager, what does the pattern call for?
 
-- **A.** A systemic cause and a program-level corrective action
-- **B.** Changing the color of the equipment the injured crews use in the field
-- **C.** Treating each injury as an unrelated event
-- **D.** Disciplining the most recently injured worker
+- **A.** A shared cause that needs a program-level fix
+- **B.** A change in how the injuries are counted
+- **C.** A run of bad luck that will even out over time
+- **D.** A separate warning to each of the crews
 
-**Answer: A. A systemic cause and a program-level corrective action**
+**Answer: A. A shared cause that needs a program-level fix**
 
 A pattern across crews points to a systemic cause, so the manager seeks a program-level correction rather than treating each injury as isolated or blaming one worker.
 
@@ -3986,12 +3986,12 @@ A pattern across crews points to a systemic cause, so the manager seeks a progra
 
 You train supervisors to investigate incidents. What skill is most important for them to learn?
 
-- **A.** Writing the shortest possible report
-- **B.** Assigning blame quickly to close the case
-- **C.** Gathering facts objectively and identifying root causes
-- **D.** Memorizing the color codes used on the system maps
+- **A.** Deciding quickly who made the mistake
+- **B.** Writing reports that protect the agency
+- **C.** Gathering facts and finding root causes
+- **D.** Keeping the event out of the monthly report
 
-**Answer: C. Gathering facts objectively and identifying root causes**
+**Answer: C. Gathering facts and finding root causes**
 
 Gathering facts objectively and identifying root causes is the key investigation skill, which leads to effective corrections, where fast blame or brevity undermines the purpose.
 
@@ -3999,12 +3999,12 @@ Gathering facts objectively and identifying root causes is the key investigation
 
 You assess whether traffic-safety performance is improving. Which measure best reflects it?
 
-- **A.** The age of the vehicles the crews drive to the work zones
-- **B.** The color of the warning signs in use
-- **C.** The number of cones owned by the agency
-- **D.** The trend in work-zone incidents and near misses over time
+- **A.** The number of permits issued by the city
+- **B.** The hours of training listed on the calendar
+- **C.** The number of cones that were bought in the year
+- **D.** The trend in work-zone incidents and near misses
 
-**Answer: D. The trend in work-zone incidents and near misses over time**
+**Answer: D. The trend in work-zone incidents and near misses**
 
 The trend in work-zone incidents and near misses reflects whether traffic safety is improving, where equipment counts or vehicle age do not measure outcomes.
 
@@ -4012,12 +4012,12 @@ The trend in work-zone incidents and near misses reflects whether traffic safety
 
 You must decide whether an incident requires an external report. What governs that determination?
 
-- **A.** The regulatory thresholds for the type and severity of the incident
-- **B.** The order in which incidents were logged during the month
-- **C.** The manager's personal preference on the day
-- **D.** The color of the equipment involved
+- **A.** The rules for that type and level of incident
+- **B.** The number of reports filed that month
+- **C.** The supervisor's view of how serious it was
+- **D.** Whether the worker has asked for a report
 
-**Answer: A. The regulatory thresholds for the type and severity of the incident**
+**Answer: A. The rules for that type and level of incident**
 
 Regulatory thresholds for the incident's type and severity govern whether an external report is required, which the manager applies rather than personal preference.
 
@@ -4025,12 +4025,12 @@ Regulatory thresholds for the incident's type and severity govern whether an ext
 
 An investigation reveals a procedure was unclear and led to the accident. What is the right correction?
 
-- **A.** Leave the procedure as is and warn crews verbally
-- **B.** Discipline the worker who followed the unclear procedure
-- **C.** Change the color of the procedure binder and consider the matter resolved
-- **D.** Revise the procedure and retrain the affected crews
+- **A.** Remove the procedure and rely on experience
+- **B.** Add a warning label to the old procedure
+- **C.** Discipline the crew for not asking questions
+- **D.** Revise the procedure and retrain the crews
 
-**Answer: D. Revise the procedure and retrain the affected crews**
+**Answer: D. Revise the procedure and retrain the crews**
 
 Revising the unclear procedure and retraining the crews corrects the cause, where disciplining a worker who followed the flawed procedure or leaving it unchanged does not.
 
@@ -4038,12 +4038,12 @@ Revising the unclear procedure and retraining the crews corrects the cause, wher
 
 You evaluate the agency's overall incident-investigation process. What makes it effective?
 
-- **A.** Fast closure regardless of findings
-- **B.** Timely, objective investigations that produce verified corrective actions
-- **C.** A process judged by the length of its written reports
-- **D.** Investigations that quickly name a single culprit and close the case out
+- **A.** Long reports that describe each detail
+- **B.** Timely, objective reviews with verified fixes
+- **C.** Reviews that are finished on the day of the event
+- **D.** A rule that one person does each investigation
 
-**Answer: B. Timely, objective investigations that produce verified corrective actions**
+**Answer: B. Timely, objective reviews with verified fixes**
 
 An effective process runs timely, objective investigations that produce corrective actions which are verified, where fast closure or blame-seeking fails to prevent recurrence.
 
@@ -4051,12 +4051,12 @@ An effective process runs timely, objective investigations that produce correcti
 
 You integrate safety-performance data into management reviews. Why include it at that level?
 
-- **A.** It changes the slope the pipes are built to
-- **B.** It sets the paint color for the agency's safety signage
-- **C.** It lets leadership direct resources to the highest safety risks
-- **D.** It makes the review meetings longer
+- **A.** Leaders can then skip visits to the field
+- **B.** Leaders need the data to set the sewer rate
+- **C.** Leaders can then fund the highest risks
+- **D.** Leaders must sign each of the accident reports
 
-**Answer: C. It lets leadership direct resources to the highest safety risks**
+**Answer: C. Leaders can then fund the highest risks**
 
 Including safety-performance data in management reviews lets leadership direct resources to the highest risks, which is why it belongs at that level of oversight.
 
@@ -4064,51 +4064,51 @@ Including safety-performance data in management reviews lets leadership direct r
 
 You own development and implementation of the SSMP. How is the plan best described?
 
-- **A.** A daily log of the chlorine dose fed at the downstream treatment plant
-- **B.** A single map of the collection system
-- **C.** A monthly payroll report for the crews
-- **D.** A comprehensive set of programs to operate the system and reduce overflows
+- **A.** A yearly budget for sewer repairs
+- **B.** A list of the pipes with the year each was installed
+- **C.** A contract between the agency and the state
+- **D.** A set of programs to run the system and limit spills
 
-**Answer: D. A comprehensive set of programs to operate the system and reduce overflows**
+**Answer: D. A set of programs to run the system and limit spills**
 
 The SSMP is the agency's comprehensive set of operation, maintenance, capacity, and response programs required to manage the system and reduce overflows.
 
-### 314: SSMP, WDR general order and regulatory interpretation (medium)
+### 314: SSMP, WDR general order and regulatory interpretation (hard)
 
-You must ensure compliance with the statewide WDR general order for sanitary sewer systems. What is the order's central aim?
+How often must an agency audit its SSMP under the 2022 statewide order?
 
-- **A.** Preventing and reducing sanitary sewer overflows with consistent reporting
-- **B.** Licensing the firms that manufacture collection-system pumps for agencies
-- **C.** Approving building permits for new tracts
-- **D.** Setting chlorine limits for drinking water
+- **A.** At least every three years
+- **B.** At least every ten years
+- **C.** At least every five years
+- **D.** At least every six months
 
-**Answer: A. Preventing and reducing sanitary sewer overflows with consistent reporting**
+**Answer: A. At least every three years**
 
-The statewide order aims to prevent and reduce sanitary sewer overflows and to require consistent reporting and management, which is the compliance aim the manager oversees.
+The 2022 order calls for an SSMP audit at least every three years and a plan update at least every six years.
 
-### 315: SSMP, WDR general order and regulatory interpretation (medium)
+### 315: SSMP, WDR general order and regulatory interpretation (hard)
 
-You interpret a new regulatory requirement for the collection program. What is the sound first management step?
+How often must an SSMP be updated and approved by the governing board under the 2022 statewide order?
 
-- **A.** Assume current practice already complies with it
-- **B.** Assess how it affects current programs and plan the needed changes
-- **C.** Wait for an inspector to raise the issue
-- **D.** Delegate the interpretation to the newest employee without any review
+- **A.** At least every year
+- **B.** At least every six years
+- **C.** At least every two years
+- **D.** At least every twelve years
 
-**Answer: B. Assess how it affects current programs and plan the needed changes**
+**Answer: B. At least every six years**
 
-Assessing the requirement's impact on current programs and planning the changes is the sound first step, where assuming compliance or waiting for enforcement invites violations.
+The 2022 order sets an update at least every six years, with the governing board's approval at a public meeting.
 
 ### 316: SSMP, WDR general order and regulatory interpretation (medium)
 
 You oversee SSMP audits and updates. Why must the SSMP be kept current, as a compliance matter?
 
-- **A.** The revision date sets the paint color for the agency's service trucks
-- **B.** Updating it changes the slope of the pipes
-- **C.** An outdated SSMP no longer reflects how the system is actually managed
-- **D.** A current SSMP simply prints more cleanly
+- **A.** An old SSMP costs more to keep on file
+- **B.** An old SSMP can be used only by new employees
+- **C.** An old SSMP does not show how the system is run
+- **D.** An old SSMP has to be destroyed after an audit is done
 
-**Answer: C. An outdated SSMP no longer reflects how the system is actually managed**
+**Answer: C. An old SSMP does not show how the system is run**
 
 The SSMP must reflect how the system is actually operated and maintained, so keeping it current is a compliance matter because an outdated plan no longer does that.
 
@@ -4116,12 +4116,12 @@ The SSMP must reflect how the system is actually operated and maintained, so kee
 
 An inspector questions whether the agency's I/I program meets the order's intent. What evidence best answers that?
 
-- **A.** The age of the operators assigned to the program
-- **B.** The color scheme and cover design used on the agency's I/I program reference binder
-- **C.** Monitoring data and projects showing active I/I identification and reduction
-- **D.** A statement that the agency intends to address I/I
+- **A.** The number of manholes shown on the map
+- **B.** A copy of the plan with a recent date
+- **C.** Monitoring data and active I/I projects
+- **D.** A letter that says I/I is not a problem
 
-**Answer: C. Monitoring data and projects showing active I/I identification and reduction**
+**Answer: C. Monitoring data and active I/I projects**
 
 Monitoring data and completed projects showing the agency actively identifies and reduces I/I demonstrate the program meets the order's intent, which intentions alone do not.
 
@@ -4129,12 +4129,12 @@ Monitoring data and completed projects showing the agency actively identifies an
 
 You must decide how the agency documents compliance with the order. What record set best demonstrates it?
 
-- **A.** The purchase orders for office supplies placed during the year
-- **B.** The crews' timesheets alone
-- **C.** A single annual memo with no supporting data
-- **D.** Maintenance, inspection, and spill records tied to program goals
+- **A.** The original permits for the first sewers
+- **B.** Minutes of each staff meeting for the year
+- **C.** Certificates of appreciation from other agencies nearby
+- **D.** Work, inspection, and spill records tied to goals
 
-**Answer: D. Maintenance, inspection, and spill records tied to program goals**
+**Answer: D. Work, inspection, and spill records tied to goals**
 
 Maintenance, inspection, and spill records tied to program goals demonstrate compliance with the order, where an unsupported memo or unrelated records do not.
 
@@ -4142,12 +4142,12 @@ Maintenance, inspection, and spill records tied to program goals demonstrate com
 
 You interpret how the order's overflow-reporting requirements apply to a specific event. What determines the reporting obligation?
 
-- **A.** The spill category, volume, and whether it reached surface water
-- **B.** The operator's seniority on the responding crew
-- **C.** The color of the manhole where the spill occurred
-- **D.** The number of vehicles that passed the site during the response window
+- **A.** The volume and whether it reached surface water
+- **B.** The time of day and the number of crew members on site
+- **C.** The cause and the name of the nearest street
+- **D.** The cost of the cleanup and who paid for it
 
-**Answer: A. The spill category, volume, and whether it reached surface water**
+**Answer: A. The volume and whether it reached surface water**
 
 The spill's category, volume, and whether it reached surface water determine the reporting obligation under the order, which the manager applies to the specific event.
 
@@ -4155,12 +4155,12 @@ The spill's category, volume, and whether it reached surface water determine the
 
 You provide input to a regional board inquiry about the agency's program. What approach best serves the agency?
 
-- **A.** Responding only after the deadline to limit what must be disclosed
-- **B.** Accurate, documented information presented through the proper channel
-- **C.** Minimizing the issue regardless of the facts
-- **D.** Declining to respond to the inquiry
+- **A.** A request for the board to drop the inquiry
+- **B.** Accurate facts sent through the proper channel
+- **C.** A quick verbal answer from the first person reached
+- **D.** A reply that points to other agencies' problems
 
-**Answer: B. Accurate, documented information presented through the proper channel**
+**Answer: B. Accurate facts sent through the proper channel**
 
 Providing accurate, documented information through the proper channel serves the agency and meets its obligations, where minimizing facts or stonewalling increases regulatory risk.
 
@@ -4168,12 +4168,12 @@ Providing accurate, documented information through the proper channel serves the
 
 You evaluate whether the agency's SSMP element on monitoring and measurement is adequate. What shows it is working?
 
-- **A.** A monitoring binder that matches the agency's color scheme
-- **B.** Data that is collected, reviewed, and used to improve the programs
-- **C.** A plan to collect data at some future point
-- **D.** A large volume of data no one reviews
+- **A.** Data that is collected by an outside firm
+- **B.** Data that is reviewed and used to make changes
+- **C.** Data that is stored for the next audit team
+- **D.** Data that shows each goal was met every year
 
-**Answer: B. Data that is collected, reviewed, and used to improve the programs**
+**Answer: B. Data that is reviewed and used to make changes**
 
 Monitoring and measurement work when the data is collected, reviewed, and used to improve the programs, where uncollected or unreviewed data shows the element is not functioning.
 
@@ -4181,12 +4181,12 @@ Monitoring and measurement work when the data is collected, reviewed, and used t
 
 A proposed ordinance would strengthen control of illicit discharges. As manager, how do you evaluate supporting it?
 
-- **A.** Decide based on the color the new ordinance's cover page would use
-- **B.** Oppose any new ordinance by default
-- **C.** Support it only if it shortens the agency's forms
-- **D.** Assess its effect on overflow risk, enforceability, and program fit
+- **A.** Wait to see if the council passes it
+- **B.** Oppose it because it means more paperwork
+- **C.** Support it because it adds to the agency's power
+- **D.** Assess its effect on risk and enforcement
 
-**Answer: D. Assess its effect on overflow risk, enforceability, and program fit**
+**Answer: D. Assess its effect on risk and enforcement**
 
 Assessing the ordinance's effect on overflow risk, its enforceability, and its fit with the program is the sound basis for a position, where reflexive opposition or trivia is not.
 
@@ -4194,12 +4194,12 @@ Assessing the ordinance's effect on overflow risk, its enforceability, and its f
 
 You must ensure the agency can defend its spill-volume estimates to regulators. What practice supports defensibility?
 
-- **A.** A consistent estimation method documented for each event
-- **B.** Estimating volume only for spills that reach the news media
-- **C.** Rounding every estimate down to look better
-- **D.** A different ad hoc method chosen for each spill
+- **A.** One documented method used for each event
+- **B.** A volume that is agreed with the resident
+- **C.** A rule that estimates are rounded down
+- **D.** A different method chosen by each crew
 
-**Answer: A. A consistent estimation method documented for each event**
+**Answer: A. One documented method used for each event**
 
 A consistent, documented estimation method for each event supports defensible volume estimates, where ad hoc methods or selective estimating undermine credibility with regulators.
 
@@ -4207,12 +4207,12 @@ A consistent, documented estimation method for each event supports defensible vo
 
 You review how the agency interprets its obligations under the order during a dispute. What governs the interpretation?
 
-- **A.** The oldest employee's recollection of past practice
-- **B.** The color coding and layout used across the agency's compliance documents and binders
-- **C.** The order's text and the regional board's guidance, applied to the facts
-- **D.** The agency's preference for the least burdensome reading
+- **A.** The opinion of the longest-serving manager
+- **B.** The advice of a neighboring agency
+- **C.** The order's text and the board's guidance
+- **D.** The agency's practice in past years
 
-**Answer: C. The order's text and the regional board's guidance, applied to the facts**
+**Answer: C. The order's text and the board's guidance**
 
 The order's text and the regional board's guidance applied to the facts govern the interpretation, where a convenient reading or recollection does not determine compliance.
 
@@ -4220,38 +4220,38 @@ The order's text and the regional board's guidance applied to the facts govern t
 
 You oversee spill reporting for the agency. What is the overriding principle you enforce?
 
-- **A.** Timely, accurate reporting based on sound volume estimates
-- **B.** Delaying reports until the cause is fully repaired
-- **C.** Reporting a spill only after the affected manhole has been repainted
-- **D.** Reporting just the spills that are impossible to hide
+- **A.** Timely, accurate reports with sound volumes
+- **B.** Reports that are filed after the cause is fixed
+- **C.** Reports that show the agency in a good light
+- **D.** Short reports that raise few questions
 
-**Answer: A. Timely, accurate reporting based on sound volume estimates**
+**Answer: A. Timely, accurate reports with sound volumes**
 
 Timely, accurate reporting based on sound volume estimates is the overriding principle of spill reporting, which the manager enforces regardless of how the event looks.
 
 ### 326: Spill reporting principles and oversight (hard)
 
-You must assure the volume estimate on a reported spill is sound before it is submitted. Why is this oversight essential?
+A certified spill report turns out to have the wrong volume. What should the manager do?
 
-- **A.** It decides the color code painted on the repaired section of the main
-- **B.** The estimate sets the crew's pay for the response
-- **C.** It fixes the slope the repaired pipe is rebuilt to
-- **D.** The estimate drives the spill category and the agency's obligations
+- **A.** Tell the crew to keep the error to themselves
+- **B.** Leave it, because certified reports are final
+- **C.** Correct the next report by the same amount
+- **D.** Amend the report and document the reason
 
-**Answer: D. The estimate drives the spill category and the agency's obligations**
+**Answer: D. Amend the report and document the reason**
 
-The volume estimate drives the spill category and the resulting obligations, so assuring it is sound before submission is essential oversight for defensible reporting.
+Reports can be amended with justification. Correcting the record keeps the agency's data defensible.
 
 ### 327: Spill reporting principles and oversight (medium)
 
 A borderline event may or may not meet a reporting threshold. As manager, what is the prudent approach?
 
-- **A.** Base the decision on the color of the manhole where it occurred
-- **B.** Apply the criteria carefully and report when the thresholds are met
-- **C.** Decline to report anything borderline to avoid paperwork
-- **D.** Report it only if a regulator asks about it later
+- **A.** Wait to see if anyone files a complaint
+- **B.** Apply the criteria and report if they are met
+- **C.** Leave it out, since it is close to the limit anyway
+- **D.** Ask the crew to lower the estimate a little
 
-**Answer: B. Apply the criteria carefully and report when the thresholds are met**
+**Answer: B. Apply the criteria and report if they are met**
 
 Applying the reporting criteria carefully and reporting when thresholds are met is prudent, where avoiding borderline reports or waiting to be asked risks a compliance failure.
 
@@ -4259,12 +4259,12 @@ Applying the reporting criteria carefully and reporting when thresholds are met 
 
 You train staff on the principles of spill reporting. What understanding is most important for them to hold?
 
-- **A.** The resale value of the response equipment
-- **B.** The color codes used on the system maps
-- **C.** What to report, how to estimate volume, and the applicable timelines
-- **D.** The order the staff members' names appear on the duty roster
+- **A.** Which supervisor to blame for a late report
+- **B.** How to keep a spill from being noticed
+- **C.** What to report, how to measure, and by when
+- **D.** What the fines were for past violations
 
-**Answer: C. What to report, how to estimate volume, and the applicable timelines**
+**Answer: C. What to report, how to measure, and by when**
 
 Staff must understand what to report, how to estimate volume, and the applicable timelines, which is the core of spill reporting, not map codes or roster order.
 
@@ -4272,12 +4272,12 @@ Staff must understand what to report, how to estimate volume, and the applicable
 
 You assure spill-volume estimates across many events are consistent. Why does consistency matter for oversight?
 
-- **A.** It changes the slope of the pipes involved
-- **B.** It sets the paint color used on the covers of the affected manholes
-- **C.** It makes the reports print faster
-- **D.** It makes categories and reports comparable and defensible over time
+- **A.** The state will then accept them unread
+- **B.** The total volume will then be lower
+- **C.** Each report can then be finished in an hour
+- **D.** Reports can then be compared and defended
 
-**Answer: D. It makes categories and reports comparable and defensible over time**
+**Answer: D. Reports can then be compared and defended**
 
 Consistent volume estimation makes spill categories and reports comparable and defensible over time, which is why the manager assures a uniform method across events.
 
@@ -4285,12 +4285,12 @@ Consistent volume estimation makes spill categories and reports comparable and d
 
 You review a spill report before certification and find the response times are missing. What do you require?
 
-- **A.** Removing the time fields so the gap is hidden
-- **B.** The documented timeline added before the report is certified
-- **C.** Certifying it anyway to meet the deadline
-- **D.** Certifying it only after the affected manhole is repainted
+- **A.** Times filled in from a similar event
+- **B.** The timeline added before it is certified
+- **C.** A note that says the times are unknown
+- **D.** A second signature in place of the times in the report
 
-**Answer: B. The documented timeline added before the report is certified**
+**Answer: B. The timeline added before it is certified**
 
 Requiring the documented response timeline before certification keeps the report accurate and defensible, where certifying with gaps or hiding the missing fields undermines it.
 
@@ -4298,12 +4298,12 @@ Requiring the documented response timeline before certification keeps the report
 
 You oversee how private-lateral spills are handled in reporting. What determines the agency's reporting role?
 
-- **A.** The color of the lateral's cleanout cap
-- **B.** The homeowner's preference about reporting
-- **C.** The agency's jurisdiction and the regulatory definitions that apply
-- **D.** The order the call came in relative to other service calls that day
+- **A.** The wishes of the property owner
+- **B.** The age of the house and its plumbing
+- **C.** The agency's jurisdiction and the rules' terms
+- **D.** The size of the lot where the spill occurred
 
-**Answer: C. The agency's jurisdiction and the regulatory definitions that apply**
+**Answer: C. The agency's jurisdiction and the rules' terms**
 
 The agency's jurisdiction and the applicable regulatory definitions determine its reporting role for a private-lateral spill, which the manager applies rather than preference.
 
@@ -4311,12 +4311,12 @@ The agency's jurisdiction and the applicable regulatory definitions determine it
 
 You must ensure the agency does not under-report spills. What oversight practice best guards against it?
 
-- **A.** Cross-checking field reports against complaints, SCADA, and records
-- **B.** Trusting that every spill is reported without checking
-- **C.** Reporting the spills the crews happen to volunteer
-- **D.** Counting reported spills without comparing them to other data sources
+- **A.** Checking reports against complaints and SCADA
+- **B.** Asking crews once a year if any were missed
+- **C.** Setting a goal for the number of spills
+- **D.** Comparing the total with a nearby agency
 
-**Answer: A. Cross-checking field reports against complaints, SCADA, and records**
+**Answer: A. Checking reports against complaints and SCADA**
 
 Cross-checking field reports against complaints, SCADA alarms, and records guards against under-reporting, where trusting self-reports alone can leave events unreported.
 
@@ -4324,12 +4324,12 @@ Cross-checking field reports against complaints, SCADA alarms, and records guard
 
 A regulator asks how the agency assures the accuracy of its spill data. What answer demonstrates sound oversight?
 
-- **A.** A description of the color scheme and fonts used throughout the agency's data reports
-- **B.** A documented process with verification and periodic review of estimates
-- **C.** A statement that the staff do their best
-- **D.** A promise to improve at some future point
+- **A.** A new computer system for entering the data
+- **B.** A documented process with checks of estimates
+- **C.** A statement that the staff can be trusted
+- **D.** A long record with no violations
 
-**Answer: B. A documented process with verification and periodic review of estimates**
+**Answer: B. A documented process with checks of estimates**
 
 A documented process with verification and periodic review of estimates demonstrates sound oversight of spill-data accuracy, where vague assurances or trivia do not.
 
@@ -4337,12 +4337,12 @@ A documented process with verification and periodic review of estimates demonstr
 
 You evaluate whether to invest in flow monitoring to improve spill estimates. What benefit most justifies it?
 
-- **A.** More accurate volumes that improve categorization and defensibility
-- **B.** The crews' preference for more gadgets
-- **C.** A way to match the monitors to the agency's equipment color
-- **D.** A newer-looking set of field instruments
+- **A.** More accurate volumes that can be defended
+- **B.** A lower number of spills in the wet season
+- **C.** A faster way to clean up after a spill
+- **D.** Fewer crews needed to respond to spills
 
-**Answer: A. More accurate volumes that improve categorization and defensibility**
+**Answer: A. More accurate volumes that can be defended**
 
 More accurate volume estimates that improve categorization and defensibility most justify investing in flow monitoring, where appearance or preference does not.
 
@@ -4350,12 +4350,12 @@ More accurate volume estimates that improve categorization and defensibility mos
 
 You find two recent reports used different methods to estimate similar spills. As manager, what is the right correction?
 
-- **A.** Discard the reports and start over with no method
-- **B.** Accept both methods to avoid friction
-- **C.** Choose whichever method produced the smaller reported volume
-- **D.** Standardize the estimation method and retrain staff to apply it
+- **A.** Use the method that gives the lower volume
+- **B.** Keep both, since each has its good points
+- **C.** Change the older report without a note
+- **D.** Set one method and retrain the staff
 
-**Answer: D. Standardize the estimation method and retrain staff to apply it**
+**Answer: D. Set one method and retrain the staff**
 
 Standardizing the estimation method and retraining staff ensures consistent, defensible estimates, where accepting mixed methods or minimizing volumes undermines the reporting program.
 
@@ -4363,12 +4363,12 @@ Standardizing the estimation method and retraining staff ensures consistent, def
 
 You brief new supervisors on why spill reporting is taken so seriously. What is the core reason?
 
-- **A.** It is mainly a paperwork exercise for the office
-- **B.** It affects only the agency's internal budget
-- **C.** It protects public health and water quality and meets legal duties
-- **D.** It determines the paint color used on the response fleet each year
+- **A.** It is the way that the state ranks agencies
+- **B.** It gives the media the facts for a story
+- **C.** It protects public health and water quality
+- **D.** It helps the agency to raise its rates
 
-**Answer: C. It protects public health and water quality and meets legal duties**
+**Answer: C. It protects public health and water quality**
 
 Spill reporting protects public health and water quality and meets legal obligations, which is the core reason it is taken seriously, not an internal or cosmetic matter.
 
@@ -4376,12 +4376,12 @@ Spill reporting protects public health and water quality and meets legal obligat
 
 You must choose between funding a capital renewal and expanding preventive maintenance with the same dollars. What analysis guides the choice?
 
-- **A.** The crews' preference for which work to do
-- **B.** The order the two options were first written on the planning whiteboard
-- **C.** The color scheme each option would add to reports
-- **D.** The risk reduced per dollar under each option
+- **A.** The option that the staff would enjoy more this year
+- **B.** The size of the contract for each option
+- **C.** The option that was chosen the year before
+- **D.** The risk reduced per dollar for each option
 
-**Answer: D. The risk reduced per dollar under each option**
+**Answer: D. The risk reduced per dollar for each option**
 
 Comparing the risk reduced per dollar under each option guides a sound funding choice, where crew preference or trivia does not weigh the alternatives on their merits.
 
@@ -4389,12 +4389,12 @@ Comparing the risk reduced per dollar under each option guides a sound funding c
 
 A vendor's quote omits several items in your scope of work. As manager, what is the right response?
 
-- **A.** Return it for a complete quote covering the full scope
-- **B.** Approve it if the vendor's trucks match the agency's fleet color
-- **C.** Award it because the stated total is lowest
-- **D.** Accept it and absorb the missing items later
+- **A.** Return it for a quote on the full scope
+- **B.** Drop the missing items from the work
+- **C.** Fill in the missing prices from an old quote
+- **D.** Accept it and pay for the missing items later
 
-**Answer: A. Return it for a complete quote covering the full scope**
+**Answer: A. Return it for a quote on the full scope**
 
 Returning the incomplete quote for a full-scope response protects the agency from change orders and cost overruns, where accepting a partial quote shifts cost onto the agency later.
 
@@ -4402,12 +4402,12 @@ Returning the incomplete quote for a full-scope response protects the agency fro
 
 You review mid-year spending and a capital project is trending under budget. What is the prudent management step?
 
-- **A.** Spend the surplus on unrelated items quickly
-- **B.** Confirm scope is intact before reallocating the surplus
-- **C.** Move the surplus to whichever line is nearest it in the budget document
-- **D.** Assume the savings mean the work is complete
+- **A.** Spend the surplus on new furniture at once
+- **B.** Confirm the scope before moving the surplus
+- **C.** Return the funds and close the project
+- **D.** Report the project as finished ahead of time
 
-**Answer: B. Confirm scope is intact before reallocating the surplus**
+**Answer: B. Confirm the scope before moving the surplus**
 
 Confirming the scope is fully delivered before reallocating a surplus avoids mistaking deferred work for savings, which prudent budget management requires.
 
@@ -4415,12 +4415,12 @@ Confirming the scope is fully delivered before reallocating a surplus avoids mis
 
 You prepare bid specifications and want fair competition. What practice supports that goal?
 
-- **A.** Keeping the requirements vague to attract bids
-- **B.** Naming a single brand as the only acceptable option
-- **C.** Writing to performance needs rather than one vendor's product
-- **D.** Choosing the specification that uses the agency's preferred document color
+- **A.** Allowing one week for the bids to be prepared
+- **B.** Sending the bid to the vendor used last time
+- **C.** Writing to performance, not one brand
+- **D.** Naming the exact model that the crews prefer
 
-**Answer: C. Writing to performance needs rather than one vendor's product**
+**Answer: C. Writing to performance, not one brand**
 
 Writing specifications to performance needs rather than one product supports fair competition and a fit-for-purpose result, where brand-locking narrows the field unfairly.
 
@@ -4428,12 +4428,12 @@ Writing specifications to performance needs rather than one product supports fai
 
 You must forecast a multi-year replacement budget for aging assets. Which basis best supports it?
 
-- **A.** The color of the assets on the system map
-- **B.** The order the assets were entered into the inventory system
-- **C.** Asset age, condition, and expected remaining service life
-- **D.** The crews' preference for newer equipment
+- **A.** The assets that look the most worn from outside
+- **B.** The same amount set aside for each year
+- **C.** Asset age, condition, and remaining life
+- **D.** The order in which the assets were bought
 
-**Answer: C. Asset age, condition, and expected remaining service life**
+**Answer: C. Asset age, condition, and remaining life**
 
 Forecasting replacement from asset age, condition, and remaining service life grounds the multi-year budget in deterioration data, which preference or entry order cannot provide.
 
@@ -4441,12 +4441,12 @@ Forecasting replacement from asset age, condition, and remaining service life gr
 
 You discover crews and the office keep separate, conflicting asset lists. As manager, what is the correct fix?
 
-- **A.** Keep whichever list is stored on the newer computer in the building
-- **B.** Establish one authoritative record with clear ownership
-- **C.** Let both lists continue to avoid disruption
-- **D.** Delete the office list without any review
+- **A.** A new list kept by a consultant
+- **B.** One authoritative record with a clear owner
+- **C.** A yearly meeting to compare the two lists
+- **D.** A rule that the longer list is the right one
 
-**Answer: B. Establish one authoritative record with clear ownership**
+**Answer: B. One authoritative record with a clear owner**
 
 Establishing a single authoritative record with clear ownership removes conflicting data, where letting both continue or an arbitrary choice leaves decisions resting on unreliable records.
 
@@ -4454,12 +4454,12 @@ Establishing a single authoritative record with clear ownership removes conflict
 
 You plan a transition to a new CMMS. What step most protects continuity of operations?
 
-- **A.** Choose the new system by which vendor's screens use the agency's colors
-- **B.** Keep the old system as the sole record indefinitely
-- **C.** Switch systems overnight with no preparation
-- **D.** Migrate and validate data and train staff before cutover
+- **A.** Let each crew decide when to begin using it
+- **B.** Delete the old records to make a clean start
+- **C.** Switch on a Friday and fix the problems later
+- **D.** Validate the data and train staff before cutover
 
-**Answer: D. Migrate and validate data and train staff before cutover**
+**Answer: D. Validate the data and train staff before cutover**
 
 Migrating and validating data and training staff before cutover protects continuity, where an abrupt switch risks losing history and stalling the crews who depend on the system.
 
@@ -4467,12 +4467,12 @@ Migrating and validating data and training staff before cutover protects continu
 
 You must align the collection program's goals with the agency's strategic plan. Why does this alignment matter?
 
-- **A.** It secures support and resources by tying work to agency priorities
-- **B.** It sets the paint color for the program's vehicles
-- **C.** It decides the order staff names appear on the organization chart
-- **D.** It changes the slope the pipes are built to
+- **A.** It ties the work to agency priorities and funding
+- **B.** It keeps the board from asking about costs
+- **C.** It makes the plan easier to print
+- **D.** It lets the program drop its own goals
 
-**Answer: A. It secures support and resources by tying work to agency priorities**
+**Answer: A. It ties the work to agency priorities and funding**
 
 Aligning program goals with the agency's priorities secures leadership support and resources, which is why the manager ties the collection work to the strategic plan.
 
@@ -4480,12 +4480,12 @@ Aligning program goals with the agency's priorities secures leadership support a
 
 You oversee contractors on several concurrent projects. What management control best prevents problems?
 
-- **A.** Assigning projects to contractors in alphabetical order of their names
-- **B.** Paying in advance to speed the work
-- **C.** Trusting each contractor to self-manage
-- **D.** Defined scopes, scheduled inspections, and documented progress
+- **A.** A single final inspection for each project
+- **B.** One contract that covers all of the projects
+- **C.** Weekly lunches with each of the contractors
+- **D.** Defined scopes, inspections, and progress records
 
-**Answer: D. Defined scopes, scheduled inspections, and documented progress**
+**Answer: D. Defined scopes, inspections, and progress records**
 
 Defined scopes, scheduled inspections, and documented progress keep concurrent projects on track, where trusting self-management or paying in advance exposes the agency to risk.
 
@@ -4493,12 +4493,12 @@ Defined scopes, scheduled inspections, and documented progress keep concurrent p
 
 You must decide whether to adopt a new asset-management practice from a peer agency. How do you evaluate it?
 
-- **A.** Assess its fit with your system, data, and resources before adopting
-- **B.** Reject it because it was not developed in-house
-- **C.** Adopt it immediately because a peer uses it
-- **D.** Adopt it only if it uses the agency's preferred software color theme
+- **A.** Assess its fit with your system and resources
+- **B.** Reject it, since your system is different
+- **C.** Adopt it, since it worked for the other agency
+- **D.** Ask the peer agency to install it for you
 
-**Answer: A. Assess its fit with your system, data, and resources before adopting**
+**Answer: A. Assess its fit with your system and resources**
 
 Assessing the practice's fit with your system, data, and resources before adopting manages the change responsibly, where copying a peer blindly or rejecting outside ideas does not.
 
@@ -4506,12 +4506,12 @@ Assessing the practice's fit with your system, data, and resources before adopti
 
 You must decide how to measure whether the safety program is improving. Which measure is most meaningful?
 
-- **A.** The number of pages in the agency's written safety manual and its appendices
-- **B.** The color of the safety program binders
-- **C.** The trend in recordable incidents and completed corrective actions
-- **D.** The number of safety posters hung in the yard
+- **A.** The number of pages in the safety manual
+- **B.** The total spent on boots, gloves, and vests
+- **C.** The trend in incidents and finished corrections
+- **D.** The number of safety posters in the buildings
 
-**Answer: C. The trend in recordable incidents and completed corrective actions**
+**Answer: C. The trend in incidents and finished corrections**
 
 The trend in recordable incidents and completed corrective actions meaningfully measures safety improvement, where poster counts or manual length do not reflect real outcomes.
 
@@ -4519,12 +4519,12 @@ The trend in recordable incidents and completed corrective actions meaningfully 
 
 You oversee safety across multiple crews and shifts. What approach best ensures consistent safe practice?
 
-- **A.** Relying on verbal reminders with no written basis
-- **B.** Standardized procedures with training and periodic audits
-- **C.** Scheduling safety work by the color of each crew's assigned trucks
-- **D.** Letting each shift set its own safety rules
+- **A.** A safety prize for the best crew each month
+- **B.** Standard procedures, training, and audits
+- **C.** A reminder sent by email at the start of a shift
+- **D.** Separate rules written by each of the crews
 
-**Answer: B. Standardized procedures with training and periodic audits**
+**Answer: B. Standard procedures, training, and audits**
 
 Standardized procedures backed by training and periodic audits ensure consistent safe practice across crews and shifts, where shift-by-shift rules or verbal reminders leave gaps.
 
@@ -4532,12 +4532,12 @@ Standardized procedures backed by training and periodic audits ensure consistent
 
 You must decide whether an incident investigation should be led by a supervisor or a cross-functional team. What favors a team review?
 
-- **A.** The supervisor simply being unavailable that week
-- **B.** A minor first-aid case with an obvious single cause
-- **C.** The incident occurring on a street whose name sorts late in the alphabet
-- **D.** A serious or complex incident with causes spanning several areas
+- **A.** An event with no injury and a clear cause
+- **B.** A minor event that took place in the office one day
+- **C.** An event that was seen by only one person
+- **D.** A complex event with causes in several areas
 
-**Answer: D. A serious or complex incident with causes spanning several areas**
+**Answer: D. A complex event with causes in several areas**
 
 A serious or complex incident whose causes span several areas favors a cross-functional team review, where a minor case with an obvious cause does not require that depth.
 
@@ -4545,12 +4545,12 @@ A serious or complex incident whose causes span several areas favors a cross-fun
 
 You evaluate whether traffic-safety training has reduced work-zone risk. Which evidence best shows the effect?
 
-- **A.** A decline in work-zone incidents and intrusions after the training
-- **B.** The length of the training session in hours
-- **C.** The number of trainees who attended each session over the course of the year
-- **D.** The color of the slides used in the training
+- **A.** Fewer intrusions and incidents afterward
+- **B.** A lower cost for the class than last year
+- **C.** Good comments on the class evaluation forms
+- **D.** A full class on each of the training days
 
-**Answer: A. A decline in work-zone incidents and intrusions after the training**
+**Answer: A. Fewer intrusions and incidents afterward**
 
 A decline in work-zone incidents and intrusions after training shows the training reduced risk, where attendance counts or slide colors do not demonstrate an effect on safety.
 

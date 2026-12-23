@@ -14,15 +14,15 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "234aca18c1645e3529c6131d83840fac16e4101094db4148b03cee1ba0e69f76",
+  "sha256": "f922db4938b858b36f42ebca977eb9d65ae0386e86bc1df025d15cd1d86ee529",
   "modules": {
     "Operations and maintenance": 148,
     "Collection system management": 189,
     "Safety and regulations": 163
   },
   "difficulty": {
-    "hard": 181,
-    "medium": 303,
+    "hard": 186,
+    "medium": 298,
     "easy": 16
   },
   "topics": {
@@ -56,8 +56,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.1,
-      "shortestRate": 0.002857142857142857,
+      "longestRate": 0.3142857142857143,
+      "shortestRate": 0.13142857142857142,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []
