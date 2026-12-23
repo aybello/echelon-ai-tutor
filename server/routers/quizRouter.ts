@@ -2,7 +2,9 @@ import { observePaidCourse } from "../paidCourseActivation";
 import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
 import { issueAssessmentActivity } from "../assessmentActivity";
 import type { AssessmentActivityIssue } from "../../shared/assessmentActivity";
-import { latestPracticeAttemptValue } from "../practiceReviewEligibility";
+import { revisionConcepts } from "../../shared/revisionConcepts";
+import { bankRevisionConcept, latestMockFilter } from "../revisionPlan";
+import { MAX_OPTION_CODE_UNITS, practiceRowEligible, latestPracticeAttemptValue } from "../practiceReviewEligibility";
 import { isStateMockReserve } from "../stateMockReserve";
 import { practiceOperationHash, savePracticeAttempt } from "../practiceAttemptStore";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "../teams/attemptAttribution";
@@ -205,7 +207,7 @@ export const learnerQuestionColumns = {
   cognitiveLevel: questions.cognitiveLevel,
 };
 
-const MAX_OPTION_CODE_UNITS = 20_000;
+
 
 // Match the issued mock snapshot's four nonempty, bounded options without rewriting text.
 function readMockOptions(raw: string): string[] | undefined {
@@ -229,25 +231,6 @@ export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pic
         tip: r.tip ?? undefined, isCalc: r.isCalc === "yes", topic: r.topic ?? undefined }];
     } catch { return []; }
   });
-}
-
-/** Match practice parsing before COUNT/LIMIT; never rewrite stored choices. */
-function practiceRowEligible() {
-  const doc = questions.options;
-  const choices = [0, 1, 2, 3].map(i => {
-    const value = sql`JSON_EXTRACT(${doc}, ${`$[${i}]`})`;
-    // UTF-16 byte length matches JavaScript code units, including surrogate pairs.
-    return sql`(JSON_TYPE(${value}) = 'STRING' AND
-      OCTET_LENGTH(CONVERT(JSON_UNQUOTE(${value}) USING utf16)) BETWEEN 2 AND ${2 * MAX_OPTION_CODE_UNITS})`;
-  });
-  // CASE guards every JSON reader even when SQL reorders sibling WHERE terms.
-  return sql`(
-    ${questions.correctIndex} BETWEEN 0 AND 3
-    AND (${questions.steps} IS NULL OR OCTET_LENGTH(${questions.steps}) = 0 OR JSON_VALID(${questions.steps}))
-    AND CASE WHEN JSON_VALID(${doc}) THEN (
-      JSON_TYPE(${doc}) = 'ARRAY' AND JSON_LENGTH(${doc}) = 4 AND ${and(...choices)}
-    ) ELSE 0 END
-  )`;
 }
 
 const questionWorkingSetInput = z.object({
@@ -356,6 +339,8 @@ export const quizRouter = router({
       calcOnly: z.boolean().default(false),
       difficulty: z.enum(["all", "easy", "medium", "hard"]).default("all"),
       reviewMode: z.enum(["standard", "missed", "bookmarked", "low-confidence"]).default("standard"),
+      revision: z.enum(["mock", "fresh"]).optional(),
+      skill: z.string().max(24).refine(value => value === "topic" || revisionConcepts.some(c => c.id === value)).optional(),
       accessToken: z.string().optional(),
       activityTimed: z.boolean().optional(),
     }))
@@ -368,8 +353,12 @@ export const quizRouter = router({
       void observePaidCourse(ctx, course.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
       const identity = await resolveLearningIdentity(ctx);
       const identified = Boolean(identity.userId || identity.studentEmail);
-      if (input.reviewMode !== "standard" && !identified) {
+      if ((input.reviewMode !== "standard" || input.revision) && !identified) {
         throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to review your saved questions." });
+      }
+      if ((input.revision === "mock" && input.reviewMode !== "missed") ||
+          (input.revision === "fresh" && (!input.topic || input.reviewMode !== "standard"))) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a topic check or a mock review." });
       }
       const filters = [eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter()];
       // A preview is fixed BEFORE applying filters/exclusions. Paging must never
@@ -388,6 +377,7 @@ export const quizRouter = router({
       // Canonical topic names are distinct from chapter/module tabs. A null
       // topic falls back to its module, matching diagnostic scoring exactly.
       if (input.topic) filters.push(sql`COALESCE(${questions.topic}, ${questions.module}) = ${input.topic}`);
+      if (input.topic && input.skill) filters.push(sql`${bankRevisionConcept()} = ${input.skill}`);
       if (input.calcOnly) filters.push(eq(questions.isCalc, "yes"));
       if (input.difficulty !== "all") filters.push(eq(questions.difficulty, input.difficulty));
       let priority = sql`0`;
@@ -398,6 +388,8 @@ export const quizRouter = router({
         // a random browser sample. Reviewed questions remain available to repeat.
         priority = sql`CASE WHEN ${latestCorrect} = 'yes' THEN 1 ELSE 0 END`;
         if (input.reviewMode === "missed") filters.push(sql`${latestCorrect} = 'no'`);
+        if (input.revision === "mock") filters.push(await latestMockFilter(db, reviewIdentity, course.courseKey));
+        if (input.revision === "fresh") filters.push(sql`${latestCorrect} IS NULL`);
         if (input.reviewMode === "low-confidence") filters.push(sql`${latestPracticeAttemptValue(reviewIdentity, course.courseKey, "confidence")} = 'low'`);
         if (input.reviewMode === "bookmarked") filters.push(sql`EXISTS (SELECT 1 FROM ${bookmarks} WHERE ${and(
           or(identity.userId ? eq(bookmarks.userId, identity.userId) : undefined,
@@ -411,7 +403,7 @@ export const quizRouter = router({
       const rows = await db.select(learnerQuestionColumns).from(questions).where(and(...filters))
         .orderBy(...(identified ? [priority, sql`RAND()`] : [sql`RAND()`])).limit(input.limit + 1);
       const parsed = parseLearnerQuestions(rows);
-      const hasMore = parsed.length > input.limit;
+      const hasMore = input.revision !== "fresh" && parsed.length > input.limit;
       // The lookahead row is not delivered, receipted or activity-tracked.
       parsed.splice(input.limit);
       // Only retire a topic proven absent from the entire learner-visible bank.

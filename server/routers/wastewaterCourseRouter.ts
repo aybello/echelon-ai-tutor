@@ -14,6 +14,7 @@ import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
 import { hasWastewaterPass } from "../wastewaterCourses/access";
 import { banks, prompt, VERSION, type WastewaterBank } from "../wastewaterCourses/banks";
+import { signedHandoff } from "../signedMockHandoff";
 import { createSignedMock } from "../signedMock";
 import { practiceProofs } from "../practiceTutorProof";
 import { courseTutorInput, runCourseTutor, type CourseTutorAuthority } from "../courseTutor";
@@ -40,7 +41,8 @@ function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
     : plan?.kind === "treatment" ? treatmentGradePool(bank, plan.profile)
     : ny ? nyMockPool(bank, ny) : bank.mock;
   const gradeLabel = regional?.label ?? (ny ? "Grade " + ny.grade : undefined);
-  const mock = createSignedMock({
+  const handoff = signedHandoff(issuer, VERSION);
+  const mock = createSignedMock({ handoff,
     version: VERSION, issuer, type: "echelon-wastewater+jwt", poolSize: pool.length,
     questions: regional?.questions ?? format?.questions ?? exam.questions,
     unscored: plan?.kind === "sd" ? plan.profile.unscored : format?.unscored,
@@ -77,7 +79,7 @@ function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
       } };
     },
   };
-  return { mock, tutor, proofs, practice, bank, productKey: wastewaterProductKey(path.stream) };
+  return { mock, handoff, tutor, proofs, practice, bank, productKey: wastewaterProductKey(path.stream) };
 }
 
 const courses = new Map(Object.entries(banks).map(([key, bank]) => [key, authority(key, bank)]));
@@ -109,6 +111,8 @@ function gradeAuthority(key: string, bank: WastewaterBank, { grade, version }: {
   gradeAuthorities.set(id, selected);
   return selected;
 }
+const device = z.string().uuid();
+const answers = z.array(z.number().int().min(0).max(3).nullable()).min(50).max(125);
 const ticket = z.string().min(1).max(16384);
 
 // OTP and OAuth sessions for the same verified mailbox share a draft. Never
@@ -158,7 +162,7 @@ export const wastewaterCourseRouter = router({
     const { metadata, practice, cards, lessons, references } = ctx.course.bank;
     const ny = metadata.key === "us-ww-ny-treatment" || metadata.key === "us-ww-ny-collection";
     const treatment = treatmentMockProfiles(metadata.key).length > 0;
-    return { owner: ctx.owner, version: VERSION, ...(treatment ? { treatmentMockVersion } : {}),
+    return { owner: ctx.owner, version: VERSION, ...(!ctx.reviewer && await ctx.course.handoff.available() ? { transferEnabled: true } : {}), ...(treatment ? { treatmentMockVersion } : {}),
       ...(sdMockProfiles(metadata.key).length ? { sdMockVersion } : {}),
       ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(prompt), cards, lessons, references };
   }),
@@ -174,11 +178,20 @@ export const wastewaterCourseRouter = router({
       throw new TRPCError({ code: "BAD_REQUEST", message: "Reload this course to start the current exam format." });
     return ctx.course.mock.startMock(ctx.owner);
   }),
-  resume: scoped.input(z.object({ ticket })).mutation(({ ctx, input }) => ctx.course.mock.resumeMock(ctx.owner, input.ticket)),
+  saveTransfer: scoped.input(z.object({ ticket, device: device.optional(), pos: z.number().int().min(0).max(124), answers }))
+    .mutation(({ ctx, input }) => {
+      if (ctx.reviewer) throw new TRPCError({ code: "FORBIDDEN" });
+      return ctx.course.mock.saveTransfer(ctx.owner, input.ticket, { pos: input.pos, answers: input.answers }, input.device);
+    }),
+  claimTransfer: scoped.input(z.object({ device })).mutation(({ ctx, input }) => {
+    if (ctx.reviewer) throw new TRPCError({ code: "FORBIDDEN" });
+    return ctx.course.mock.claimTransfer(ctx.owner, input.device);
+  }),
+  resume: scoped.input(z.object({ ticket, device: device.optional() })).mutation(({ ctx, input }) => ctx.course.mock.resumeMock(ctx.owner, input.ticket, input.device)),
   // The verified course authority checks the exact length for this grade.
-  finish: scoped.input(z.object({ ticket, answers: z.array(z.number().int().min(0).max(3).nullable()).min(50).max(125) }))
+  finish: scoped.input(z.object({ ticket, answers, device: device.optional() }))
     .mutation(async ({ ctx, input }) => {
-      const report = await ctx.course.mock.finishMock(ctx.owner, input.ticket, input.answers);
+      const report = await ctx.course.mock.finishMock(ctx.owner, input.ticket, input.answers, input.device);
       if (input.answers.some(answer => answer !== null)) void observePaidCourse(ctx, ctx.course.productKey, "paid_course_answered");
       return report;
     }),

@@ -284,7 +284,7 @@ function Employers({ province }: { province: ProvinceData }) {
       <section className="cm-panel cm-section">
         <div className="cm-row">
           <h2>{t("Employers", "Employeurs")} · {provinceName(province)}</h2>
-          <Link href="/jobs" className="cm-primary">{t("Browse jobs", "Voir les offres")} <ArrowRight /></Link>
+          <Link href={`/jobs?province=${province.abbr}`} className="cm-primary">{t("Browse jobs", "Voir les offres")} <ArrowRight /></Link>
         </div>
         <p>{t("Examples across all tracks in the province. Check the job board for current openings.", "Exemples pour toutes les filières de la province. Consultez les offres pour voir les postes vacants.")}</p>
         <div className="cm-employers" lang="en">

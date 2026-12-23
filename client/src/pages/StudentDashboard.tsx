@@ -1,3 +1,5 @@
+import { localStudyDay } from "@shared/revisionPlan";
+import { RevisionPlan, revisionAction } from "@/components/RevisionPlan";
 import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useLogout } from "@/_core/hooks/useLogout";
 import { PassedExamShare } from "@/components/adoption/PassedExamShare";
@@ -143,6 +145,7 @@ export default function StudentDashboard() {
 
   // FIX 8: Inline exam date picker state
   const [inlineExamDate, setInlineExamDate] = useState("");
+  const [editingDate, setEditingDate] = useState(false);
   const [inlineDateSaving, setInlineDateSaving] = useState(false);
   const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed">(requestedResult ?? "passed");
   const [editedOutcomeDate, setEditedOutcomeDate] = useState<string>();
@@ -155,7 +158,9 @@ export default function StudentDashboard() {
   const setExamDateMutation = trpc.examDate.set.useMutation({
     onSuccess: () => {
       setInlineDateSaving(false);
+      setEditingDate(false);
       utils.dashboard.examCountdown.invalidate();
+      utils.examDate.get.invalidate();
     },
     onError: () => setInlineDateSaving(false),
   });
@@ -213,7 +218,15 @@ export default function StudentDashboard() {
   const courseBreakdown = trpc.dashboard.courseBreakdown.useQuery(undefined, { enabled: hasAccess, retry: false });
   const difficultyBreakdown = trpc.dashboard.difficultyBreakdown.useQuery(undefined, { enabled: hasAccess, retry: false });
   const recentSessions = trpc.dashboard.recentSessions.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
-  const examCountdown = trpc.dashboard.examCountdown.useQuery(undefined, { enabled: hasAccess, retry: false });
+  const studyDay = localStudyDay(new Date());
+  const examCountdown = trpc.dashboard.examCountdown.useQuery(
+    dashboardCourseKey ? { courseKey: dashboardCourseKey, today: studyDay } : undefined,
+    { enabled: hasAccess && !!dashboardCourseKey, retry: false },
+  );
+  const revision = trpc.dashboard.revisionPlan.useQuery(
+    { courseKey: dashboardCourseKey ?? "" },
+    { enabled: hasAccess && !!dashboardCourseKey, retry: false, staleTime: 0 },
+  );
   const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, { enabled: hasAccess, retry: false });
   const recommendedResources = trpc.dashboard.recommendedResources.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
   const readinessScore = trpc.dashboard.readinessScore.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
@@ -269,6 +282,8 @@ export default function StudentDashboard() {
     && (accuracy.first.total < 10 || (accuracy.first.percent ?? 0) < 80);
   useEffect(() => {
     // A second course's prompt can open on the same dashboard without a remount.
+    setEditingDate(false);
+    setInlineExamDate("");
     setEditedOutcomeDate(undefined);
     setPrepRating(undefined);
     setOutcomeComment("");
@@ -428,9 +443,11 @@ export default function StudentDashboard() {
   const reviewTopic = new URLSearchParams(dashboardSearch).get("reviewTopic");
   const reviewed = selectedCourseKey && topicAccuracy.data?.topics.find(row => row.name === reviewTopic);
   const lesson = studyPlan.data?.recommendations.find(item => item.lesson)?.lesson;
-  const nextRecommendation = studyPlan.data?.recommendations?.[0];
+  const upcoming = focusCourse && examCountdown.data?.examName === focusCourse.courseKey ? examCountdown.data : null;
+  const focusedReview = focusCourse && revisionAction(tr, focusCourse.quizPath, revision.data ?? [], upcoming?.daysUntil);
+  const nextRecommendation = focusedReview ?? studyPlan.data?.recommendations?.[0];
   const focusedWeakRecommendation = studyPlan.data?.recommendations.find(recommendation => recommendation.type === "weak_topic");
-  const setupNeeded = Boolean(focusCourse && activation.data && activation.data.status !== "completed");
+  const setupNeeded = Boolean(!focusedReview && focusCourse && activation.data && activation.data.status !== "completed");
   const stats = overview.data;
   const isLoading = overview.isLoading;
   return (
@@ -486,6 +503,7 @@ export default function StudentDashboard() {
         </div>
 
         <Quick10Button enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
+        <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>
 
         {pendingExamResult.data && !outcomeSaved && <section aria-labelledby="exam-followup-title" style={{ background: "#F0FDFA", border: "1px solid #99F6E4", borderRadius: 14, padding: "16px 18px", marginBottom: 20 }}>
           <h2 id="exam-followup-title" style={{ color: "#0F172A", fontSize: 16, fontWeight: 850, margin: 0 }}>{tr(`How did your ${pendingExamResult.data.courseName} exam go?`, `Comment s’est passé votre examen ${pendingExamResult.data.courseName}?`)}</h2>
@@ -501,8 +519,20 @@ export default function StudentDashboard() {
           description={setupNeeded ? tr("A short diagnostic can help focus your practice. If you want to get started straight away, try a Quick 10.", "Un court test diagnostique peut vous aider à cibler votre pratique. Si vous voulez commencer tout de suite, essayez une série de 10 questions rapides.") : nextRecommendation?.description ?? tr("Practise, review the explanation and keep building your understanding.", "Exercez-vous, revoyez l’explication et continuez d’approfondir vos connaissances.")}
           href={setupNeeded && focusCourse ? `/activate/${encodeURIComponent(focusCourse.courseKey)}` : studyHref(nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account")}
           actionLabel={setupNeeded ? (activation.data?.status === "not_started" ? tr("Set up my plan", "Configurer mon plan") : tr("Continue setup", "Poursuivre la configuration")) : nextRecommendation?.action ?? (focusCourse ? tr("Continue studying", "Continuer à étudier") : tr("Choose a course", "Choisir un cours"))}
-          secondaryHref={focusCourse ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : studyHref(`${focusCourse.quizPath}?mode=quick10`)) : undefined}
+          secondaryHref={focusCourse && (upcoming?.daysUntil ?? 2) > 1 ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : studyHref(`${focusCourse.quizPath}?mode=quick10`)) : undefined}
           weeklyGoal={activation.data?.profile?.weeklyQuestionGoal}
+        />}
+        {hasAccess && focusCourse && <RevisionPlan
+          key={focusCourse.courseKey + (upcoming?.examDate ?? "")}
+          course={focusCourse} search={regionalSearch || dashboardSearch} topics={revision.data ?? []}
+          days={upcoming?.daysUntil} misses={studyPlan.data?.totalMissed ?? 0}
+          error={revision.isError} retry={() => { void revision.refetch(); }}
+          editDate={learnerEmail && !examCountdown.isLoading && !examCountdown.isError ? () => {
+            setInlineExamDate(upcoming?.examDate.slice(0, 10) ?? "");
+            setEditingDate(true);
+            setDashboardView("progress");
+            requestAnimationFrame(() => document.getElementById("course-exam-date")?.focus());
+          } : undefined}
         />}
         {hasAccess && reviewed && (
           <p className="mb-5 rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-950" role="status">
@@ -593,30 +623,34 @@ export default function StudentDashboard() {
             <div style={{ color: "#94A3B8", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Exam Countdown", "Compte à rebours avant l’examen")}</div>
             {examCountdown.isLoading ? (
               <Skeleton height={80} />
-            ) : !examCountdown.data ? (
+            ) : examCountdown.isError ? (
+              <button type="button" className="workspace-text-link" onClick={() => void examCountdown.refetch()}>{tr("Retry exam date", "Réessayer de charger la date")}</button>
+            ) : !focusCourse || !learnerEmail ? (
+              <a href={studyHref("/account")} className="workspace-text-link">{tr("Check your course and account email", "Vérifiez votre cours et le courriel du compte")}</a>
+            ) : !examCountdown.data || editingDate ? (
               <div>
-                <div style={{ color: "#94A3B8", fontSize: 12, marginBottom: 10 }}>{tr("No exam date set.", "Aucune date d’examen fixée.")}</div>
+                <label htmlFor="course-exam-date" className="mb-2 block text-sm font-semibold text-slate-800">{tr("Exam date", "Date d’examen")} · {focusCourse.shortName}</label>
                 <input
+                  id="course-exam-date" className="scroll-mt-28"
                   type="date"
                   value={inlineExamDate}
-                  min={new Date().toISOString().split("T")[0]}
+                  min={studyDay}
                   onChange={e => setInlineExamDate(e.target.value)}
                   style={{ width: "100%", padding: "7px 10px", borderRadius: 8, border: "1.5px solid #E2E8F0", fontSize: 13, color: "#0F172A", fontFamily: "inherit", marginBottom: 8, boxSizing: "border-box" }}
                 />
                 <button
                   onClick={() => {
-                    const callerEmail = user?.email ?? emailSession;
-                    const examTypes: string[] = (() => { try { return JSON.parse(localStorage.getItem("echelon_subscription_exam_types") ?? "[]"); } catch { return []; } })();
-                    const productKey = examTypes[0] ?? "oit";
-                    if (!callerEmail || !inlineExamDate) return;
+                    if (!inlineExamDate || inlineExamDate < studyDay) return;
                     setInlineDateSaving(true);
-                    setExamDateMutation.mutate({ email: callerEmail, productKey, examDate: inlineExamDate });
+                    setExamDateMutation.mutate({ email: learnerEmail, productKey: focusCourse.courseKey, examDate: inlineExamDate });
                   }}
-                  disabled={!inlineExamDate || inlineDateSaving}
+                  disabled={!inlineExamDate || inlineExamDate < studyDay || inlineDateSaving}
                   style={{ width: "100%", padding: "8px", borderRadius: 8, border: "none", background: inlineExamDate ? "#3B82F6" : "#E2E8F0", color: inlineExamDate ? "#fff" : "#94A3B8", fontSize: 12, fontWeight: 700, cursor: inlineExamDate ? "pointer" : "not-allowed", fontFamily: "inherit" }}
                 >
-                  {inlineDateSaving ? "Saving…" : tr("Set Exam Date", "Fixer la date d’examen")}
+                  {inlineDateSaving ? tr("Saving…", "Enregistrement…") : tr("Set Exam Date", "Fixer la date d’examen")}
                 </button>
+                {setExamDateMutation.isError && <p role="alert" className="mt-2 text-sm text-red-800">{tr("Could not save the exam date. Try again.", "Impossible d’enregistrer la date. Réessayez.")}</p>}
+                {upcoming && <button type="button" disabled={inlineDateSaving} className="mt-2 min-h-11 text-blue-800 underline" onClick={() => setEditingDate(false)}>{tr("Cancel", "Annuler")}</button>}
               </div>
             ) : (
               <>
@@ -632,13 +666,13 @@ export default function StudentDashboard() {
                   </span>
                   <span style={{ color: "#94A3B8", fontSize: 12, fontWeight: 600 }}>{tr("days left", "jours restants")}</span>
                 </div>
-                <div style={{
+                {examCountdown.data.daysUntil > 1 && <div style={{
                   display: "inline-block", padding: "3px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700,
                   background: examCountdown.data.paceStatus === "on_track" ? "#22C55E20" : examCountdown.data.paceStatus === "needs_more" ? "#F59E0B20" : "#EF444420",
                   color: examCountdown.data.paceStatus === "on_track" ? "#22C55E" : examCountdown.data.paceStatus === "needs_more" ? "#F59E0B" : "#EF4444",
                 }}>
                   {examCountdown.data.paceStatus === "on_track" ? tr("On Track", "En bonne voie") : examCountdown.data.paceStatus === "needs_more" ? tr("Needs More", "Pratique supplémentaire requise") : tr("Falling Behind", "En retard")}
-                </div>
+                </div>}
               </>
             )}
           </div>
@@ -689,7 +723,11 @@ export default function StudentDashboard() {
             { number: "01", title: tr("Set a baseline", "Établir un niveau de départ"), detail: hasDiagnostic ? tr("Diagnostic complete. Your plan now uses your real topic results.", "Test diagnostique terminé. Votre plan tient maintenant compte de vos résultats réels par sujet.") : hasBaseline ? tr("You already have study data. A diagnostic can sharpen your starting point.", "Vous avez déjà des données d’étude. Un test diagnostique peut préciser votre niveau de départ.") : tr("Take the short diagnostic before choosing what to study.", "Passez le court test diagnostique avant de choisir quoi étudier."), href: hasBaseline ? quizHref : activationHref, action: hasDiagnostic ? tr("View plan", "Voir le plan") : hasBaseline ? tr("Continue practice", "Poursuivre la pratique") : tr("Take diagnostic", "Passer le test diagnostique"), state: hasBaseline ? "complete" : "current" },
             { number: "02", title: tr("Run a focused block", "Faire une séance ciblée"), detail: studyPlan.data.totalMissed > 0 ? `${studyPlan.data.totalMissed} missed question${studyPlan.data.totalMissed === 1 ? "" : "s"} are ready for targeted review.` : tr("Practice the next priority topic, then review what you miss.", "Exercez-vous sur le prochain sujet prioritaire, puis revoyez vos erreurs."), href: `${quizHref}?mode=${studyPlan.data.totalMissed > 0 ? "missed" : "standard"}`, action: tr("Practice now", "S’exercer maintenant"), state: hasBaseline && !hasMock ? "current" : hasBaseline ? "complete" : "upcoming" },
             { number: "03", title: tr("Validate with a mock", "Valider avec un examen blanc"), detail: hasMock ? `Latest mock: ${Math.round((studyPlan.data.latestMock!.score / studyPlan.data.latestMock!.total) * 100)}%. Use it to decide what to revisit.` : tr("When you have enough practice data, use a timed mock to pressure-test the plan.", "Quand vous aurez assez de données de pratique, faites un examen blanc chronométré pour mettre le plan à l’épreuve sous pression."), href: mockHref, action: hasMock ? tr("Retake mock", "Refaire l’examen blanc") : tr("Start mock", "Commencer l’examen blanc"), state: hasMock ? "complete" : hasBaseline ? "current" : "upcoming" },
-            { number: "04", title: tr("Close the loop", "Boucler la boucle"), detail: hasMock ? tr("Review mock misses, repeat the focused block, then validate again.", "Revoyez vos erreurs à l’examen blanc, refaites le bloc ciblé, puis validez de nouveau.") : tr("Your next mock will create the next focused review block.", "Votre prochain examen blanc générera le prochain bloc de révision ciblée."), href: `${quizHref}?mode=missed`, action: tr("Review misses", "Revoir les erreurs"), state: hasMock ? "current" : "upcoming" },
+            { number: "04", title: tr("Check what stuck", "Vérifiez vos acquis"),
+              detail: focusedReview?.description ?? tr("After an error, try a different question on the same topic three days later when one is available.", "Après une erreur, essayez une autre question sur le même sujet trois jours plus tard si possible."),
+              href: focusedReview?.actionHref ?? quizHref,
+              action: focusedReview?.action ?? tr("Continue practice", "Poursuivre la pratique"),
+              state: focusedReview ? "current" : hasMock ? "complete" : "upcoming" },
           ] as const;
           return (
             <section aria-label={tr("Your repeatable study loop", "Votre cycle d’étude à répéter")} style={{ background: "#F8FAFC", border: "1px solid #DCE7F5", borderRadius: 14, padding: "18px", marginBottom: 20 }}>

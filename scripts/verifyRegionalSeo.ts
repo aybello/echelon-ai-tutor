@@ -7,6 +7,8 @@ import { reviewedOperatorGuides } from "../server/content/reviewedOperatorGuides
 import { SITE_ORIGINS } from "../shared/sitePolicy";
 import { US_STATE_NAMES } from "../shared/usStateNames";
 import { COURSE_SEO_PAGES } from "../shared/seoCatalog";
+import { classifyAppRoute } from "../shared/appRoutes";
+import { getActiveIndividualProductByKey, productUnitAmountCents, usPricedProduct } from "../shared/products";
 import { US_SHARED_WPI_PRICES } from "../shared/usStatePricing";
 
 async function readPublicPage(url: string) {
@@ -117,10 +119,15 @@ export async function verifyRegionalSeo(read = readPublicPage) {
       Object.hasOwn(US_SHARED_WPI_PRICES, course.courseKey)
     );
     assert(shared.length, "No shared courses found");
-    for (const course of shared) {
+    const courses = COURSE_SEO_PAGES.filter(course =>
+      (course.currency === "usd") === us || shared.includes(course)
+    );
+    for (const course of courses) {
       const html = await page(course.path);
-      const price =
-        (us ? US_SHARED_WPI_PRICES[course.courseKey]! : course.priceCAD) / 100;
+      const product = getActiveIndividualProductByKey(course.courseKey);
+      const offer = us ? usPricedProduct(product) : product;
+      assert(offer, `No storefront offer for ${origin}${course.path}`);
+      const price = productUnitAmountCents(offer) / 100;
       const nodes = Array.from(
         html.matchAll(
           /<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs
@@ -144,12 +151,22 @@ export async function verifyRegionalSeo(read = readPublicPage) {
         origin,
         `${url} offer host`
       );
-      assert(html.includes(region + "$" + price), `${url} display amount`);
+      assert(html.includes(region + "$" + price + " " + node.offers.priceCurrency), `${url} display amount`);
+      const links = Array.from(html.matchAll(/<a\s[^>]*?href="([^"]+)"/gi),
+        match => new URL(match[1].replaceAll("&amp;", "&"), url));
+      for (const link of links) {
+        if (link.origin === origin) {
+          assert.notEqual(classifyAppRoute(link.pathname).kind, "not-found", `${url} links to ${link.pathname}`);
+        }
+      }
+      assert(links.some(link => link.href === node.offers.url), `${url} offer not reachable from the page`);
+      assert(links.some(link => link.origin === origin && link.pathname === course.quizPath), `${url} missing quiz`);
     }
     reports.push({
       region,
       sitemapUrls: urls.length,
       sharedOffers: shared.length,
+      totalOffers: courses.length,
     });
   }
   return reports;

@@ -132,6 +132,8 @@ describe("individual wastewater passes", () => {
     await expect(rpc.open(scope)).rejects.toMatchObject(denied);
     await expect(rpc.practiceAnswer({ ...scope, id, choice: 0 })).rejects.toMatchObject(denied);
     await expect(rpc.start(scope)).rejects.toMatchObject(denied);
+    await expect(rpc.saveTransfer({ ...scope, ticket, pos: 0, answers })).rejects.toMatchObject(denied);
+    await expect(rpc.claimTransfer({ ...scope, device: "cbff3595-f535-485f-9a81-f7047aea2de8" })).rejects.toMatchObject(denied);
     await expect(rpc.resume({ ...scope, ticket })).rejects.toMatchObject(denied);
     await expect(rpc.finish({ ...scope, ticket, answers })).rejects.toMatchObject(denied);
     await expect(rpc.review({ ...scope, ticket: submitted.ticket })).rejects.toMatchObject(denied);

@@ -43,3 +43,23 @@ export async function readPracticeReviewCounts(
       .where(and(eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter()));
   return { totalMissed: Number(counts?.missed ?? 0), totalLowConf: Number(counts?.lowConfidence ?? 0) };
 }
+
+export const MAX_OPTION_CODE_UNITS = 20_000;
+/** Match practice parsing before COUNT/LIMIT; never rewrite stored choices. */
+export function practiceRowEligible() {
+  const doc = questions.options;
+  const choices = [0, 1, 2, 3].map(i => {
+    const value = sql`JSON_EXTRACT(${doc}, ${`$[${i}]`})`;
+    // UTF-16 byte length matches JavaScript code units, including surrogate pairs.
+    return sql`(JSON_TYPE(${value}) = 'STRING' AND
+      OCTET_LENGTH(CONVERT(JSON_UNQUOTE(${value}) USING utf16)) BETWEEN 2 AND ${2 * MAX_OPTION_CODE_UNITS})`;
+  });
+  // CASE guards every JSON reader even when SQL reorders sibling WHERE terms.
+  return sql`(
+    ${questions.correctIndex} BETWEEN 0 AND 3
+    AND (${questions.steps} IS NULL OR OCTET_LENGTH(${questions.steps}) = 0 OR JSON_VALID(${questions.steps}))
+    AND CASE WHEN JSON_VALID(${doc}) THEN (
+      JSON_TYPE(${doc}) = 'ARRAY' AND JSON_LENGTH(${doc}) = 4 AND ${and(...choices)}
+    ) ELSE 0 END
+  )`;
+}

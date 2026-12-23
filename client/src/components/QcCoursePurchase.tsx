@@ -1,3 +1,4 @@
+import { paidCheckoutContext } from "@/lib/marketingAnalytics";
 import { useRef, useState } from "react";
 import { checkoutMarket } from "@/lib/checkoutMarket";
 import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
@@ -58,7 +59,7 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
         if (status !== "available" || inFlight.current || !referral.ready()) return;
         inFlight.current = true;
         setError("");
-        checkout.mutate({ productKey: product.key, utmSource: source, locale: "fr", ...referral.payload });
+        checkout.mutate({ ...paidCheckoutContext(), productKey: product.key, utmSource: source, locale: "fr", ...referral.payload });
       }}>
       {pending ? "Ouverture du paiement…" : referral.action ?? `Acheter le cours · ${price}`}
     </button>

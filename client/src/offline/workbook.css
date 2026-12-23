@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin:0; color: #102743; background:#f4f7fb; font-family: system-ui,sans-serif; }
+h1 { font-size: clamp(1.3rem,4vw,1.7rem); margin:0; }
+p { line-height:1.5; margin: .5rem 0; }
+button { font:inherit; font-weight:650; cursor:pointer; }
+button:disabled { cursor:default; }
+button:focus-visible, a:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.book-nav,.book-intro { padding:16px 22px; margin:auto; max-width:916px; }
+.book-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.book-nav a { text-decoration:none; color:#102743; font-weight:800; }
+.book-nav button, .book-intro button { border:1px solid #aec3dd; border-radius:10px; padding:8px 14px; min-height:44px; background:white; color:#114d9d; }
+.book-intro button { margin-top:6px; }
+.book-intro [role=status] { color:#04685a; font-weight:700; }
+.book-intro [role=alert] { color:#9a3412; }
+.practice-progress { grid-column: 1 / -1; height:6px; background:#dbe4ef; border-radius:6px; overflow:hidden; }
+.practice-progress span { display:block; height:100%; }
+.book-packs { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); margin-top:8px; }
+.book-packs button { padding:6px; }
+.book-packs button[aria-pressed=true] { background:#1757b8; color:white; border-color:#1757b8; }

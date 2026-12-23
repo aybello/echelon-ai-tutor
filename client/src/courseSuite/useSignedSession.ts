@@ -1,3 +1,4 @@
+import { browserMark } from "@/lib/browserRevision";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 import { flashcardProgressSchema, matchProgressSchema } from './StudyTools';
@@ -10,12 +11,14 @@ function storageSchema(book: Book, N: number) {
   const pos = z.number().int().min(0).max(N - 1);
   const ticket = z.string().min(1).max(16384);
   const draft = z.union([
-    z.object({ kind: z.enum(['open', 'sending']), pos, ticket, answers: z.array(z.number().int().min(0).max(3).nullable()).length(N) }),
+    z.object({ kind: z.enum(['open', 'sending']), device: z.string().uuid().optional(), pos, ticket, answers: z.array(z.number().int().min(0).max(3).nullable()).length(N) }),
     z.object({ kind: z.literal('submitted'), pos, ticket, attempt: ticket }), z.object({ kind: z.literal('expired'), attempt: ticket.optional() }),
   ]);
   return z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.string().refine(id => sections.has(id)),
     practiceModule: z.string().refine(id => id === 'all' || sections.has(id)).default('all'), pid: z.string(), seen: z.array(z.string()).max(book.practice.length), mock: draft.nullable(),
+    revision: z.record(z.string(), browserMark).optional().catch(undefined),
     grades: z.record(z.string(), z.boolean()).optional().catch(undefined),
+    receiver: z.string().uuid().optional(),
     startOperation: z.object({ id: z.string().min(1).max(128), pending: z.boolean() }).optional(),
     flashcards: flashcardProgressSchema.optional().catch(undefined), game: matchProgressSchema.optional().catch(undefined) });
 }
@@ -27,7 +30,7 @@ export type Saved = z.infer<Snapshot>;
 // Whitelist on both read and write, including when restoring untrusted data.
 function progressSchema(snapshot: Snapshot) {
   return snapshot.pick({
-    page: true, area: true, practiceModule: true, pid: true, seen: true, grades: true, flashcards: true, game: true,
+    page: true, area: true, practiceModule: true, pid: true, seen: true, grades: true, revision: true, flashcards: true, game: true,
   });
 }
 type Progress = ReturnType<typeof progressSchema>;
@@ -58,6 +61,10 @@ function restore(slot: string, book: Book, page: Saved['page'], snapshot: Snapsh
   if (value.grades) {
     const seen = new Set(value.seen);
     value.grades = Object.fromEntries(Object.entries(value.grades).filter(([id]) => seen.has(id)));
+  }
+  if (value.revision) {
+    const seen = new Set(value.seen);
+    value.revision = Object.fromEntries(Object.entries(value.revision).filter(([id]) => seen.has(id)));
   }
   if (!ids.has(value.pid)) value.pid = '';
   return { value, warning };
@@ -104,8 +111,8 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
   }, [slot, snapshot]);
   function commit(value: Saved) {
     current.current = value; setSaved(value);
-    try { sessionStorage.setItem(slot, JSON.stringify(value)); }
-    catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); }
+    try { sessionStorage.setItem(slot, JSON.stringify(value)); return true; }
+    catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); return false; }
   }
   function save(patch: Partial<Saved>) {
     const changesMock = Object.prototype.hasOwnProperty.call(patch, 'mock');
@@ -114,13 +121,14 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
     // Explicit discard is allowed; a stale edit, retry latch or expiry is not.
     if (change && change.kind !== 'submitted' && prior.mock?.kind === 'submitted' && matchesAttempt(change, prior.mock.attempt)) return false;
     const value = { ...prior, ...patch };
-    if (changesMock) delete value.startOperation;
+    if (changesMock) { delete value.startOperation; delete value.receiver; }
     if (progress && !changesMock && value.page !== 'mock') {
       try { localStorage.setItem(slot, JSON.stringify(progress.parse(value))); }
       catch { setWarning('This browser could not save study progress beyond this tab.'); }
     }
-    commit(value);
-    return true;
+    const persisted = commit(value);
+    // A lost claim reply requires the same receiver ID even after a reload.
+    return !patch.receiver || persisted;
   }
   // Completion is not owned by the requesting React view. Once this Desk has
   // unmounted, compare against the same verified owner/version slot, not a
@@ -142,7 +150,7 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
     const value = sync();
     if (value.startOperation?.pending || (value.mock && value.mock.kind !== 'expired')) return null;
     const id = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
-    commit({ ...value, startOperation: { id, pending: true } });
+    commit({ ...value, receiver: undefined, startOperation: { id, pending: true } });
     return id;
   }
   const retainStart: SignedSession['retainStart'] = (id, mock) => handoff(value => {

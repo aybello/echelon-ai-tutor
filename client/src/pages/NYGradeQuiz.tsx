@@ -1,3 +1,5 @@
+import BrowserRevision from "@/components/BrowserRevision";
+import { recordAnswer } from "@/lib/browserRevision";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link } from "wouter";
@@ -212,7 +214,10 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
       if (signal.aborted) return;
       if (result.id !== id) throw new Error("Wrong question");
       const correct = result.correctIndex === choice;
-      save(id, { correct, low: confidence === 1 });
+      const prior = progress[id];
+      save(id, { correct, low: confidence === 1,
+        ...(prior?.correct === undefined || prior.revision ? { revision: recordAnswer(prior?.revision, correct, Date.now()) } : {}),
+      });
       setHistory(rows => [...rows, { questionId: id, module: prompt.module, selectedOption: choice,
         correct, confidence, questionObj: { ...prompt, ...result } }]);
     } catch (err) {
@@ -234,6 +239,9 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
           onClick={() => begin({ ...filter, mode: "low-confidence" })}>Low confidence</button>
         {mock && <Link className="inline-flex min-h-11 items-center font-semibold text-blue-800" href={mock}>Mock exam</Link>}
       </div>
+      <BrowserRevision items={index.map(item => ({ id: item.id, topic: item.module,
+        seen: progress[item.id]?.correct !== undefined, mark: progress[item.id]?.revision }))}
+        start={fresh => begin(defaultFilter, [fresh])} />
       {settingsOpen && <QuizSettingsDrawer settings={settings} totalQuestions={index.length} trialUnlocked
         onApply={settings => { setSettingsOpen(false); begin({ ...filter, settings }); }} onClose={() => setSettingsOpen(false)} />}
   </>;

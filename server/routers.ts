@@ -1,3 +1,4 @@
+import { canTransferMock, closeTransfer, moveMock, transferForm, transferInput } from "./mockHandoff";
 import { observePaidCourse } from "./paidCourseActivation";
 import { employerAdoptionRouter } from "./routers/employerAdoptionRouter";
 import { studyCrewRouter } from "./routers/studyCrewRouter";
@@ -5,7 +6,7 @@ import { referralRouter } from "./routers/referralRouter";
 import { equipmentContext } from "../shared/equipmentContext";
 import { equipmentCourse } from "../shared/equipmentStudy";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "./teams/attemptAttribution";
-import { issueAssessmentActivity } from "./assessmentActivity";
+import { issueAssessmentActivity, transferredMockActivity } from "./assessmentActivity";
 import { persistedPartnershipInquiry } from "./partnershipInquiry";
 import { municipalProcurementRouter } from "./municipalProcurement";
 import { partnershipInquirySchema } from "../shared/partnershipInquiry";
@@ -520,6 +521,18 @@ export const appRouter = router({
           questionNums: manifest.questionNums, questions: snapshot?.map(q => activeMockQuestion({ ...q, id: q.questionNum })) ?? null };
       }),
 
+    transferMock: publicProcedure.input(transferInput).mutation(async ({ctx,input}) => {
+      const learner=await mockLearnerContext(ctx,input.courseKey,input.accessToken);
+      const identity=await resolveLearningIdentity(learner);
+      if ((!identity.userId && !identity.studentEmail)
+        || !await resolveAccessForRequest(ctx,input.courseKey,{accessToken:input.accessToken})) {
+        throw new TRPCError({code:"FORBIDDEN",message:"Sign in with the same active course pass to transfer a mock."});
+      }
+      const moved=await moveMock(mockOwner(identity),input);
+      if (moved.action === "saved") return moved;
+      return {...moved,activityTracking:await transferredMockActivity(learner,input.courseKey,moved.sessionId)};
+    }),
+
     startMock: publicProcedure
       .input(z.object({
         courseKey: z.string().min(1).max(64), accessToken: z.string().optional(),
@@ -609,6 +622,8 @@ export const appRouter = router({
         }
         const wastewaterProfile = preview ? null : ontarioWastewaterMockProfile(spec.bankKey);
         const attribution = preview ? undefined : await resolveAttemptAttribution(identity, spec.courseKey);
+        const transferable = !preview && spec.courseKey !== "electrician-309a" &&
+          Boolean(identity.userId || identity.studentEmail) && await canTransferMock();
         const drawForm = () => {
           let selected: typeof pool;
           let generalPractice = false;
@@ -656,6 +671,9 @@ export const appRouter = router({
             attribution,
             unscoredQuestionNums: pretest.map(q => q.id),
             owner: mockOwner(identity),
+            ...(transferable && generalPractice && {generalPractice:true as const}),
+            ...(transferable && blueprint && usWastewaterMock(spec.courseKey, input.studyState)?.classFourOverride && {uses2025Blueprint:true as const}),
+            ...(transferable && {transferForm: transferForm(spec.courseKey,input.studyState,input.municipalGrade,input.extendedPractice)}),
             preview,
             questionNums: selected.map(q => q.id),
             issuedQuestions: selected.map(question => ({
@@ -669,6 +687,8 @@ export const appRouter = router({
               explanation: question.explanation ?? null,
               steps: question.steps ?? null,
               tip: question.tip ?? null,
+              ...(question.diagramId && {diagramId:question.diagramId}),
+              ...(question.diagramAlt && {diagramAlt:question.diagramAlt}),
               isCalc: question.isCalc === true,
             })),
           });
@@ -703,7 +723,7 @@ export const appRouter = router({
         return {
           sessionId: issued.manifest.sessionId, token: issued.token,
           deadline: issued.manifest.deadline, duration: spec.duration,
-          examType: spec.examType, preview,
+          examType: spec.examType, preview, transferable,
           ...(spec.municipalGrade && { municipalGrade: spec.municipalGrade }),
           questions: deliveredQuestions, activityTracking,
           ...(generalPractice ? { generalPractice: true } : {}),
@@ -758,6 +778,7 @@ export const appRouter = router({
 
     submitMock: publicProcedure
       .input(z.object({
+        transferDevice: z.string().uuid().optional(),
         sessionToken: z.string().min(1).max(64000),
         sessionId: z.string().min(1).max(64),
         examType: z.string().min(1).max(64),
@@ -793,7 +814,7 @@ export const appRouter = router({
         // the signed course before any new result/attempt write or paid review.
         // Committed retries remain idempotent after the exam deadline, but need
         // current course access too; revoked access never releases review keys.
-        if (usesOwnerMockRecovery(manifest.courseKey) && !manifest.preview
+        if ((usesOwnerMockRecovery(manifest.courseKey) || manifest.transferForm) && !manifest.preview
           && !await resolveAccessForRequest(ctx, manifest.courseKey, { accessToken: input.accessToken })) {
           throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to submit this mock exam." });
         }
@@ -926,6 +947,7 @@ export const appRouter = router({
         if (hasVerifiedIdentity) {
           try {
             await db.transaction(async tx => {
+              if (manifest.transferForm) await closeTransfer(tx, manifest, input.transferDevice);
               // Claim the unique session before writing attempts. A concurrent retry
               // loses this insert and cannot write duplicate analytics.
               await tx.insert(examResults).values({

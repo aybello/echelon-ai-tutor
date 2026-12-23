@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { questions, questionBankMeta, examResults } from "../drizzle/schema";
+import { questions, questionBankMeta, examResults, mockHandoffs } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 import { mockOwner, verifyMockSession } from "./mockExamSession";
 
@@ -22,7 +22,9 @@ const context = (email: string | null = null) => ({ user: null, studentEmail: em
 const owner = (email: string) => mockOwner({ userId: null, studentEmail: email });
 let inserts: ReturnType<typeof vi.fn>;
 let rows: any[];
+let handoffTableMissing = false;
 beforeEach(() => {
+  handoffTableMissing = false;
   vi.clearAllMocks(); ENV.cookieSecret = "quebec-restore-test-secret";
   m.byEmail.mockResolvedValue({ hasAccess: true });
   m.verify.mockImplementation(async token => {
@@ -36,8 +38,11 @@ beforeEach(() => {
   const db: any = {
     select: () => {
       let result: any[] = [];
-      const chain: any = { from(table: unknown) { result = table === questions ? rows : table === questionBankMeta ? [{ modules: '["Sécurité"]', totalQuestions: 75, contentVersion: 1, blueprintVersion: 1, moduleTargets: null }] : []; return chain; },
-        where() { return chain; }, orderBy() { return chain; }, groupBy() { return chain; },
+      const chain: any = { from(table: unknown) {
+          if (table === mockHandoffs && handoffTableMissing) throw Object.assign(new Error("Synthetic missing handoff table"), { code: "ER_NO_SUCH_TABLE", errno: 1146 });
+          result = table === questions ? rows : table === questionBankMeta ? [{ modules: '["Sécurité"]', totalQuestions: 75, contentVersion: 1, blueprintVersion: 1, moduleTargets: null }] : []; return chain;
+        },
+        where() { return chain; }, orderBy() { return chain; }, groupBy() { return chain; }, for() { return chain; },
         limit: async () => result, then(resolve: any, reject: any) { return Promise.resolve(result).then(resolve, reject); } };
       return chain;
     },
@@ -71,6 +76,21 @@ describe("Quebec restored learner identity", () => {
     try {
       await expect(appRouter.createCaller(context()).exam.startMock({ courseKey: "qc-opa" })).rejects.toMatchObject({ code: "FORBIDDEN" });
     } finally { faultyGrant.mockRestore(); }
+  });
+
+  it.each(["qc-opa", "qc-ord"])("starts and submits %s without enabling transfer when its additive table is absent", async courseKey => {
+    handoffTableMissing = true;
+    const caller = appRouter.createCaller(context());
+    const issued = await caller.exam.startMock({ courseKey, accessToken: "restore-a" });
+    expect(issued.transferable).toBe(false);
+    expect(verifyMockSession(issued.token, owner("a@example.test")).transferForm).toBeUndefined();
+    const result = await caller.exam.submitMock({
+      sessionId: issued.sessionId, sessionToken: issued.token, examType: issued.examType, bankKey: courseKey,
+      accessToken: "restore-a", answers: issued.questions.map(q => ({ questionNum: q.id, selectedIndex: 0 })),
+    });
+    expect(result).toMatchObject({ persisted: true, score: 50, total: 50, passed: true });
+    expect(inserts.mock.calls[0][0]).toMatchObject({ studentEmail: "a@example.test", courseKey });
+    expect(inserts.mock.calls[1][0]).toHaveLength(50);
   });
 
   it.each(["qc-opa", "qc-ord"])("a finalized %s review cannot tutor outside the current preview after access ends", async courseKey => {

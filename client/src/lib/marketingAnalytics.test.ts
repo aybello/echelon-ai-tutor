@@ -14,7 +14,7 @@ describe("marketing attribution", () => {
       search: "?utm_source=fall-campaign&utm_campaign=operator-growth",
       referrer: "https://example.test/private?email=operator@example.com",
       viewportWidth: 390,
-    })).toEqual({ source: "campaign", device: "mobile", province: "ontario" });
+    })).toEqual({ source: "campaign", device: "mobile", province: "unknown", market: "CA", region: "unknown", channel: "unknown" });
   });
 
   it("classifies search, social, referral, and direct visits consistently", () => {
@@ -38,7 +38,7 @@ describe("marketing attribution", () => {
     expect(getMarketingAttribution("/teams")).toEqual({
       source: "direct",
       device: "desktop",
-      province: "ontario",
+      province: "unknown", market: "CA", region: "unknown", channel: "unknown",
     });
   });
 
@@ -52,5 +52,42 @@ describe("marketing attribution", () => {
   it("recognizes full search hostnames instead of accidental partial matches", () => {
     expect(deriveMarketingAttribution({ path: "/pricing", referrer: "https://evilgoogle.com/" }).source).toBe("referral");
     expect(deriveMarketingAttribution({ path: "/pricing", referrer: "https://maps.google.com/" }).source).toBe("organic");
+  });
+});
+
+import { US_STATE_NAMES } from "../../../shared/usStateNames";
+import { employerProvinces } from "../../../shared/employerRegions";
+import { vi } from "vitest";
+
+describe("storefront and acquisition reporting", () => {
+  it("classifies every state and every Canadian province or territory without a default province", () => {
+    expect(deriveMarketingAttribution({ origin: "https://echelonpass.com", path: "/" })).toMatchObject({market: "US",region:"unknown",province:"unknown"});
+    for (const state of US_STATE_NAMES) {
+      expect(deriveMarketingAttribution({path: "/us/states/" + state.slug, search:"?state=ZZ"})).toMatchObject({market:"US",region:"US-"+state.code,province:"unknown"});
+      expect(deriveMarketingAttribution({path:"/pricing",search:"?country=US&province=BC&state="+state.code})).toMatchObject({market:"US",region:"US-"+state.code});
+    }
+    for (const [code, name] of employerProvinces) {
+      expect(deriveMarketingAttribution({path:"/canada/"+name.toLowerCase().replaceAll(" ","-")})).toMatchObject({market:"CA",region:"CA-"+code});
+    }
+  });
+  it("keeps only bounded paid source signals and clears them on opt-out", () => {
+    const store = new Map<string,string>();
+    const location = {pathname:"/",origin:"https://echelonpass.com",search:"?gclid=never_retained"};
+    const navigator = {globalPrivacyControl:false};
+    vi.stubGlobal("window",{location, navigator,localStorage:{getItem:()=>null}});
+    vi.stubGlobal("document",{referrer:""});
+    vi.stubGlobal("sessionStorage",{getItem:store.get.bind(store),setItem:store.set.bind(store),removeItem:store.delete.bind(store)});
+    try {
+      expect(getMarketingAttribution().channel).toBe("google");
+      location.search = "";
+      expect(getMarketingAttribution("/us/courses").channel).toBe("google");
+      expect([...store.values()]).not.toContain("never_retained");
+      location.search = "?utm_source=facebook&utm_medium=paid_social";
+      expect(getMarketingAttribution().channel).toBe("meta");
+      navigator.globalPrivacyControl = true;
+      expect(getMarketingAttribution().channel).toBe("unknown");
+      expect(store.size).toBe(0);
+    } finally { vi.unstubAllGlobals(); }
+    expect(deriveMarketingAttribution({path:"/",search:"?fbclid=abc"}).channel).toBe("unknown");
   });
 });

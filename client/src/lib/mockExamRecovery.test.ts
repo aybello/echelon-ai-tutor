@@ -28,6 +28,14 @@ function handler(predicate: (text: string) => boolean, bindings: Record<string, 
   const node = findNode((node): node is ts.ArrowFunction => ts.isArrowFunction(node) && predicate(node.getText(ast)));
   return new Function(...Object.keys(bindings), compile(`return (${node.getText(ast)});`))(...Object.values(bindings));
 }
+function startHandler(bindings: Record<string, unknown>) {
+  const declaration = findNode((node): node is ts.VariableDeclaration => ts.isVariableDeclaration(node)
+    && node.name.getText(ast) === "startExam");
+  if (!declaration.initializer || !ts.isCallExpression(declaration.initializer)) throw new Error("startExam useCallback missing");
+  const callback = declaration.initializer.arguments[0];
+  if (!callback || !ts.isArrowFunction(callback)) throw new Error("startExam callback missing");
+  return new Function(...Object.keys(bindings), compile(`return (${callback.getText(ast)});`))(...Object.values(bindings));
+}
 
 type Question = { id: number; module: string; question: string; options: string[]; correct?: number; explanation?: string; scored?: boolean };
 const cachedQuestion = (): Question => ({ id: 17, module: "Treatment", question: "Cached question", options: ["A", "B", "C", "D"], correct: 2, explanation: "Cached explanation", scored: true });
@@ -169,10 +177,14 @@ describe("mock exam terminal results recovery action", () => {
       "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
       "setLegacyAnonymousSession", "setAnonymousDraftKey",
+      "setTransferable", "setTransferDevice", "setTransferNotice",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview",
     ].map(name => [name, vi.fn()]));
-    const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
+    const pendingDevice = { current: "previous-device" as string | null };
+    const setMoving = vi.fn();
+    const callback = startHandler({
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
+      pendingDevice, setMoving,
       // These are lexical dependencies of the real component callback, not handler logic.
       extended, extendedChoice, EXAM_QUESTIONS: 110, EXAM_DURATION: 10800, usMockFormat,
       region, municipalGrade: undefined, localPractice, governedClassIV, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
@@ -194,6 +206,11 @@ describe("mock exam terminal results recovery action", () => {
     expect(error).not.toHaveBeenCalled();
     expect(setExamState).toHaveBeenCalledWith("active");
     expect(setters.setDelawareThreshold).toHaveBeenCalledWith(stateCode === "DE" ? 0.75 : undefined);
+    expect(setters.setTransferable).toHaveBeenCalledWith(false);
+    expect(setters.setTransferDevice).toHaveBeenCalledWith(undefined);
+    expect(setters.setTransferNotice).toHaveBeenCalledWith("");
+    expect(pendingDevice.current).toBeNull();
+    expect(setMoving).toHaveBeenCalledWith(undefined);
     expect(startingRef.current).toBe(false);
     if (governedClassIV) {
       expect(info).toHaveBeenCalledTimes(1);
@@ -227,19 +244,24 @@ describe("mock exam terminal results recovery action", () => {
     const setters = Object.fromEntries([
       "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
+      "setTransferable", "setTransferDevice", "setTransferNotice",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview", "setExamState",
     ].map(name => [name, vi.fn()]));
     const reset = vi.fn();
     const deadlineRef = { current: 123 };
     const resultSavedRef = { current: true };
-    const callback = handler(text => text.startsWith("async () =>") && text.includes("startMock.mutateAsync"), {
+    const finalTimeRef = { current: 321 };
+    const pendingDevice = { current: "preserved-device" as string | null };
+    const setMoving = vi.fn();
+    const callback = startHandler({
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
+      pendingDevice, setMoving,
       extended: false, extendedChoice: undefined, usMockFormat,
       municipalGrade, EXAM_QUESTIONS: 50, EXAM_DURATION: 7200,
       region: undefined, localPractice: undefined, governedClassIV: false, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
       currentActorRef: { current: reason === "actor changed" ? "user:6" : "user:5" }, activityActorKey: "user:5",
       showProvinceSelector: false, selectedProvince: "Ontario", resolveCourseKey: () => ({ questionBankKey: "class1-water" }),
-      deadlineRef, finalTimeRef: { current: 321 }, submitMock: { reset }, resultSavedRef, toast: { error },
+      deadlineRef, finalTimeRef, submitMock: { reset }, resultSavedRef, toast: { error },
     });
     await callback();
     expect(mutateAsync).toHaveBeenCalledTimes(1);
@@ -249,6 +271,9 @@ describe("mock exam terminal results recovery action", () => {
     for (const setter of Object.values(setters)) expect(setter).not.toHaveBeenCalled();
     expect(reset).not.toHaveBeenCalled();
     expect(deadlineRef.current).toBe(123);
+    expect(finalTimeRef.current).toBe(321);
+    expect(pendingDevice.current).toBe("preserved-device");
+    expect(setMoving).toHaveBeenCalledWith(undefined);
     expect(resultSavedRef.current).toBe(true);
     expect(startingRef.current).toBe(false);
     if (reason === "failed issue") expect(error).toHaveBeenCalledWith("New exam unavailable");

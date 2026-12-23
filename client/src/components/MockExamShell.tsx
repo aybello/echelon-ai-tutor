@@ -598,6 +598,13 @@ function MockExamWorkspace({
   const [delawareThreshold, setDelawareThreshold] = useState<0.75>();
   const [saveError, setSaveError] = useState("");
   const startMock = trpc.exam.startMock.useMutation();
+  const [transferable, setTransferable] = useState(false);
+  const [transferDevice, setTransferDevice] = useState<string>();
+  const [moving, setMoving] = useState<"save" | "resume">();
+  const [transferNotice, setTransferNotice] = useState("");
+  const pendingDevice = useRef<string | null>(null);
+  const transferClaimKey = "echelon.mock.claim:" + productKey + ":" + (extended ? "long" : "normal") + ":" +
+    (region ?? localPractice?.stateCode ?? "") + ":" + (municipalGrade ?? "");
   const startingRef = useMemo(() => ({ current: false }), [qc.proof]);
   const finalTimeRef = useRef(EXAM_DURATION);
   const municipal = municipalMock(productKeyProp);
@@ -711,16 +718,28 @@ function MockExamWorkspace({
     !hasPaidAccess &&
     answered >= freeQuestionLimit;
 
-  const startExam = useCallback(async () => {
+  const startExam = useCallback(async (resume = false) => {
     if (startingRef.current || !currentActorRef.current || !activityActorKey) return;
     startingRef.current = true;
     try {
-      const issued = await startMock.mutateAsync({
+      const form = {
         courseKey: productKey, accessToken: storedAccessTokenForAccess,
         ...(municipalGrade && { municipalGrade }),
         ...(extended && extendedChoice ? { studyState: extendedChoice, extendedPractice: true as const }
           : region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
-      });
+      };
+      if (resume) {
+        setMoving("resume");
+        // Keep the same device identifier if a successful claim loses its response.
+        const previous = sessionStorage.getItem(transferClaimKey);
+        pendingDevice.current = previous || crypto.randomUUID();
+        sessionStorage.setItem(transferClaimKey, pendingDevice.current);
+      }
+      const moved = resume ? await rpcClient.exam.transferMock.mutate({
+        ...form, action:"resume", device: pendingDevice.current!,
+      }) : null;
+      if (moved && moved.action !== "resumed") return;
+      const issued = moved ? {...moved, preview:false, transferable:true} : await startMock.mutateAsync(form);
       if (currentActorRef.current !== activityActorKey) return;
       if (extended && (issued.questions.length !== EXAM_QUESTIONS || issued.duration !== EXAM_DURATION || issued.preview))
         throw new Error("The extended practice exam is unavailable. Return to the standard practice exam or try again.");
@@ -728,17 +747,23 @@ function MockExamWorkspace({
           || issued.duration !== EXAM_DURATION || issued.preview)) {
         throw new Error("This exam did not match your selected grade. Refresh the page and try again.");
       }
+      if (moved && (issued.questions.length !== EXAM_QUESTIONS || issued.deadline <= Date.now()))
+        throw new Error("This transferred form does not match the current exam or has ended.");
       if (issued.uses2025Blueprint) {
         toast.info("This Class IV mock uses the 2025 WPI mix. Your state’s linked study guide uses an earlier outline.", { duration: 10000 });
       } else if (issued.generalPractice) {
         toast.info("This mock uses the general course mix. Some topics have too few questions for the study guide mix.", { duration: 10000 });
-      } else if (governedClassIV && !issued.preview) {
+      } else if (!moved && governedClassIV && !issued.preview) {
         // The bank can be rolled back while a learner has the intro open.
         toast.info("This mock follows the topic mix in your state’s linked study guide.", { duration: 10000 });
       }
       if (showProvinceSelector) {
         try { localStorage.setItem("echelon_province", selectedProvince); } catch {}
       }
+      setTransferable(issued.transferable === true);
+      setTransferDevice(moved ? pendingDevice.current ?? undefined : undefined);
+      pendingDevice.current = null;
+      setTransferNotice("");
       setSessionId(issued.sessionId);
       setSessionToken(issued.token);
       setDelawareThreshold(usMockFormat(productKey)?.delawareThreshold);
@@ -746,7 +771,7 @@ function MockExamWorkspace({
       setActivityTracking(issued.activityTracking?.tracking ? issued.activityTracking : null);
       setTrackingActorKey(activityActorKey);
       setTrackingBankKey(resolveCourseKey(productKey)?.questionBankKey ?? "");
-      setActivityRestored(false);
+      setActivityRestored(!!moved && !!issued.activityTracking?.tracking);
       setActivityCompleted(false);
       setReviewToken(undefined);
       setPreviewSession(issued.preview);
@@ -760,20 +785,54 @@ function MockExamWorkspace({
       submitMock.reset();
       setScoredResult(null);
       setQuestions(issued.questions);
-      setCurrentIdx(0);
-      setAnswers(issued.questions.map((_, i) => ({ questionIndex: i, selected: null })));
+      setCurrentIdx(moved?.progress.currentIdx ?? 0);
+      setAnswers(issued.questions.map((_, i) => ({ questionIndex: i, selected: moved?.progress.selected[i] ?? null })));
       setTimeLeft(Math.max(0, Math.ceil((issued.deadline - Date.now()) / 1000)));
-      setFlagged([]);
+      setFlagged(moved?.progress.flagged ?? []);
       setShowReview(false);
       resultSavedRef.current = false;
       setExamState("active");
     } catch (error) {
+      if (resume) {
+        if (currentActorRef.current === activityActorKey) setTransferNotice(locale === "fr"
+          ? "Aucun transfert disponible. Vérifiez le compte, le cours et le temps restant."
+          : "Could not resume. Use the same account, course and exam version before the original timer ends.");
+        return;
+      }
       const french = resolveCourseKey(productKey)?.examFamily === "qc-state";
       if (!french || currentActorRef.current === activityActorKey) {
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
-    } finally { startingRef.current = false; }
-  }, [productKey, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+    } finally { startingRef.current = false; setMoving(undefined); }
+  }, [transferClaimKey, rpcClient, locale, productKey, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+
+  async function saveAndSwitch() {
+    if (moving || !transferable || !recoveryKey || !sessionToken || timeLeft <= 30) return;
+    if (!window.confirm(locale === "fr" ? "Enregistrer et quitter cet appareil ? Le temps continue de s’écouler."
+      : "Save and leave this device? The timer keeps running. Resume the same exam on your other device.")) return;
+    setMoving("save");
+    try {
+      await rpcClient.exam.transferMock.mutate({
+        action:"save", courseKey:productKey, sessionToken, device:transferDevice, accessToken:storedAccessTokenForAccess,
+        municipalGrade, ...(extended && extendedChoice ? {studyState:extendedChoice,extendedPractice:true as const}
+          : {studyState:region ?? localPractice?.stateCode}),
+        progress: {currentIdx, flagged, selected:answers.map(a=>a.selected)},
+      });
+      if (currentActorRef.current !== activityActorKey) return;
+      if (timerRef.current) clearInterval(timerRef.current);
+      try { sessionStorage.removeItem(recoveryKey); } catch { /* The server also blocks stale submission. */ }
+      setActivityTracking(null);
+      setQuestions([]); setAnswers([]); setFlagged([]); setSessionToken("");
+      setTransferDevice(undefined); setTransferable(false); setExamState("intro");
+      setTransferNotice(locale === "fr"
+        ? "Enregistré. Ouvrez ce même examen et choisissez Reprendre avant la fin du temps imparti."
+        : "Saved. Open this same exam on your other device and choose Resume before the original deadline.");
+    } catch {
+      if (currentActorRef.current === activityActorKey) toast.error(locale === "fr"
+        ? "Transfert non confirmé. Réessayez avant de fermer cet onglet."
+        : "Transfer not confirmed. Retry before closing this tab.");
+    } finally { setMoving(undefined); }
+  }
 
   const handleSubmit = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -795,6 +854,8 @@ function MockExamWorkspace({
     if ((!verifiedRecovery && authLoading) || recoveryLoaded.current === identityRecoveryKey) return;
     if (recoveryLoaded.current !== null) {
       // Never carry an in-memory exam or pending activity into another actor.
+      setTransferDevice(undefined); setTransferable(false); setTransferNotice("");
+      pendingDevice.current = null;
       setActivityTracking(null);
       setQuestions([]);
       setAnswers([]);
@@ -960,6 +1021,8 @@ function MockExamWorkspace({
       setLegacyDraft(legacy);
       setLegacyAnonymousSession(anonymous);
       setAnonymousDraftKey(undefined);
+      setTransferable(!legacy && !anonymous && saved.transferable === true);
+      setTransferDevice(typeof saved.transferDevice === "string" ? saved.transferDevice : undefined);
       setSessionToken(saved.sessionToken ?? "");
       setDelawareThreshold(!legacy && saved.delawareThreshold === 0.75 ? 0.75 : undefined);
       setSessionExamType(saved.sessionExamType ?? "");
@@ -992,15 +1055,16 @@ function MockExamWorkspace({
     try {
       sessionStorage.setItem(recoveryKey, JSON.stringify({
         version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
-        legacyAnonymousSession,
+        legacyAnonymousSession, transferable, transferDevice,
         activityTracking, trackingActorKey, trackingBankKey, activityCompleted,
         examState, municipalGrade, timeLeft: finalTimeRef.current, deadline: deadlineRef.current, streamKey: selectedStream?.productKey,
         saved: saveStatus === "saved",
       }));
+      if (transferDevice && sessionStorage.getItem(transferClaimKey) === transferDevice) sessionStorage.removeItem(transferClaimKey);
     } catch { /* Saving to the server remains available if local storage is full. */ }
   // The deadline is fixed. Timer ticks require no storage writes; answers,
   // navigation, flags and save status are persisted immediately for refresh.
-  }, [recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, legacyDraft, legacyAnonymousSession, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
+  }, [transferClaimKey, transferable, transferDevice, recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, legacyDraft, legacyAnonymousSession, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
 
   useEffect(() => {
     if (!activityRestored || !activityTracking || trackingActorKey !== activityActorKey || authLoading) return;
@@ -1014,7 +1078,7 @@ function MockExamWorkspace({
   }, [examState, currentIdx, sessionId, trackingBankKey, showPreviewGate, activityCompleted, observeActivity]);
 
   useEffect(() => {
-    if (examState !== "active" || showPreviewGate) return;
+    if (examState !== "active" || showPreviewGate || moving === "save") return;
     const tick = () => {
       const remaining = Math.max(0, Math.ceil(((deadlineRef.current ?? Date.now()) - Date.now()) / 1000));
       setTimeLeft(remaining);
@@ -1031,7 +1095,7 @@ function MockExamWorkspace({
     tick();
     timerRef.current = setInterval(tick, 1000);
     return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, [examState, showPreviewGate, sessionId, currentIdx, trackingBankKey, observeActivity]);
+  }, [moving, examState, showPreviewGate, sessionId, currentIdx, trackingBankKey, observeActivity]);
 
   const results = useMemo(() => {
     if (examState !== "results" || questions.length === 0) return null;
@@ -1094,6 +1158,7 @@ function MockExamWorkspace({
     setSaveStatus("saving");
     submitMock.mutate({
       sessionId, sessionToken, examType: sessionExamType, bankKey: productKey,
+      ...(transferDevice && { transferDevice }),
       accessToken: storedAccessTokenForAccess,
       ...(legacyAnonymousSession && { legacyAnonymous: true as const }),
       // The server uses the original signed deadline to calculate time spent, even on older drafts.
@@ -1349,9 +1414,14 @@ function MockExamWorkspace({
                   setSelectedAnonymousKey(anonymousDraftKey);
                 }}>Continue legacy anonymous attempt</button>
               </div>}
+              {productKey !== "electrician-309a" && (user || qc.proof || accessData?.hasAccess || storedEmailForAccess || initialAccessToken || transferNotice) && <div className="mb-4">
+                {transferNotice && <p role="status" className="mb-2 text-sm text-slate-700">{transferNotice}</p>}
+                <button className="rounded-xl border border-slate-300 w-full px-3 py-3 text-sm font-semibold text-blue-800" disabled={!!moving || startMock.isPending || !activityActorKey}
+                  onClick={() => void startExam(true)}>{locale === "fr" ? "Reprendre un examen transféré" : "Resume a transferred exam"}</button>
+              </div>}
               <button
                 className="mes-start-button"
-                disabled={startMock.isPending || !activityActorKey}
+                disabled={!!moving || startMock.isPending || !activityActorKey}
                 onClick={() => startExam()}
                 style={{ width: "100%", padding: "14px 24px", borderRadius: 14, background: `linear-gradient(135deg, ${resolvedAccent}, ${resolvedAccent2})`, color: "#fff", fontWeight: 800, fontSize: 16, border: "none", cursor: "pointer", fontFamily: "inherit" }}
               >
@@ -1591,6 +1661,9 @@ function MockExamWorkspace({
 
   // ── ACTIVE EXAM SCREEN ──────────────────────────────────────────────────────
   if (!currentQ) return null;
+  if (moving === "save") return <div role="status" className="grid min-h-screen place-items-center bg-slate-50 font-semibold">
+    {locale === "fr" ? "Enregistrement…" : "Saving exam…"}
+  </div>;
   const isFlagged = flagged.includes(currentIdx);
   const isLastQ = currentIdx === questions.length - 1;
 
@@ -1668,6 +1741,14 @@ function MockExamWorkspace({
         </div>
       </div>
 
+      {transferable && !previewSession && !legacyDraft && !legacyAnonymousSession && (
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-2 px-5 pt-3 text-sm text-slate-600">
+          <span>{locale === "fr" ? "Le temps continue pendant le transfert." : "Your exam timer keeps running during a transfer."}</span>
+          <button type="button" className="rounded-lg border bg-white px-3 py-2 font-semibold text-blue-800 disabled:opacity-60"
+            disabled={!!moving || timeLeft <= 30} onClick={() => void saveAndSwitch()}>
+            {locale === "fr" ? "Enregistrer et changer d’appareil" : "Save and switch device"}
+          </button>
+        </div>)}
       {gradeChoice("active")}
       {lengthSwitch(true)}
       {activitySaveError && <p role="status" style={{ maxWidth: 1100, margin: "12px auto", padding: "0 20px", color: "#92400E", fontSize: 12 }}>

@@ -103,9 +103,13 @@ function Study({ api, scope, book, deny, learner, profile, treatment }: Verified
         assessment: {
           practiceAnswer: (id, choice) => api.practiceAnswer.mutate({ ...scope, id, choice }),
           start: () => api.start.mutate(examScope),
-          resume: ticket => api.resume.mutate({ ...examScope, ticket }),
+          resume: (ticket, device) => api.resume.mutate({ ...examScope, ticket, device }),
+          ...(learner && book.transferEnabled ? {
+            saveTransfer: progress => api.saveTransfer.mutate({ ...examScope, ...progress }),
+            claimTransfer: device => api.claimTransfer.mutate({ ...examScope, device }),
+          } satisfies Partial<SignedAuthority> : {}),
           review: ticket => api.review.mutate({ ...examScope, ticket }),
-          finish: (ticket, answers) => api.finish.mutate({ ...examScope, ticket, answers }),
+          finish: (ticket, answers, device) => api.finish.mutate({ ...examScope, ticket, answers, device }),
         },
         tutor: async (reference, messages, signal) => {
           try { return await api.tutor.mutate({ ...(reference.kind === "review" ? examScope : scope), reference, messages }, { signal }); }
@@ -119,7 +123,7 @@ function Study({ api, scope, book, deny, learner, profile, treatment }: Verified
         cards: { [sources.cards]: book.cards },
       });
     } catch { return null; }
-  }, [api, scope, book, deny, profile, treatment, sd]);
+  }, [api, scope, book, deny, profile, treatment, sd, learner]);
   if (!result) return <p role="alert">This edition could not be verified. Reload to check its sources.</p>;
   return <Workspace profile={profile} treatment={treatment} sd={sd} slot={slot} base={base}
     learner={learner} binding={result} book={book} deny={deny} />;

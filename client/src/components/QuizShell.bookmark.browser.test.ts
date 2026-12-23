@@ -58,7 +58,7 @@ beforeAll(async () => {
             "@shared/usWaterPractice",
             // The locale catalogue is pure and has no runtime dependency, so the
             // real one runs here and this test checks the real English wording.
-            "@/lib/studyLocale", "@shared/studyLocale", "@/lib/practiceOptionText"].includes(args.path)) return;
+            "@/lib/studyLocale", "@shared/studyLocale", "@/lib/practiceOptionText", "@shared/revisionConcepts"].includes(args.path)) return;
           return { path: args.path, namespace: "mock" };
         });
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {

@@ -115,3 +115,18 @@ export type RecruitmentCatalog = { orgName: string; courses: { courseKey: string
 export type RecruitmentDefinitionSummary = { id: string; title: string; courseKey: string; courseLabel: string; difficultyMode?: RecruitmentDifficultyMode | null; passingScore?: number | null; modules: string[]; questionCount: number; timeLimitMinutes: number | null; createdAtMs: number; expiresAtMs: number; candidates: number; completed: number };
 export type RecruitmentResult = { assignmentId: string; memberId: number | null; candidateEmail: string; candidateName: string | null; status: RecruitmentStatus; startedAtMs: number | null; submittedAtMs: number | null; expiresAtMs: number; score: RecruitmentScore | null; answers: RecruitmentAnswers; questions: RecruitmentQuestion[]; revision: number };
 export type RecruitmentCandidateView = { assignmentId: string; title: string; orgName: string; courseLabel: string; difficultyMode?: RecruitmentDifficultyMode | null; modules: string[]; questionCount: number; timeLimitMinutes: number | null; expiresAtMs: number; deadlineMs: number; serverNowMs: number; startedAtMs: number | null; submittedAtMs: number | null; status: RecruitmentStatus; questions: RecruitmentCandidateQuestion[]; answers: RecruitmentAnswers; revision: number; notice: string };
+
+// Delivery can only re-use a reviewed, server-owned assignment. The client
+// cannot select an address, message, deadline, sender or link.
+export const recruitmentSendInput = recruitmentRevokeInput.extend({
+  assessmentId: z.string().uuid(),
+  previousAttemptId: z.string().uuid().nullable(),
+}).strict();
+export type RecruitmentSendInput = z.infer<typeof recruitmentSendInput>;
+export type RecruitmentMailAttempt = {
+  id: string;
+  assignmentId: string;
+  state: "pending" | "accepted" | "uncertain";
+  startedAtMs: number;
+};
+export const RECRUITMENT_MAIL_COOLDOWN = 5 * 60_000;

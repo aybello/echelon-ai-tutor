@@ -27,7 +27,7 @@ import { resolveEntitlementsByEmail } from "../_core/access";
 
 /** Recheck manager membership inside transactions without invoking a global resolver
  * while a pool connection is held. The existing resolver remains the preflight. */
-async function assertManagerStillAuthorized(db: RecruitmentReadDb, org: Organization, email: string): Promise<void> {
+export async function assertManagerStillAuthorized(db: RecruitmentReadDb, org: Organization, email: string): Promise<void> {
   if (normalizeEmail(org.managerEmail) === email) return;
   const [delegate] = await db.select().from(organizationMembers).where(and(
     eq(organizationMembers.orgId, org.id), eq(organizationMembers.email, email),

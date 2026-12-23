@@ -50,7 +50,12 @@ beforeAll(async () => {
         if (op.path === 'hiring.createCheckout') return {url:null,orderId:'synthetic-order'};
         if (op.path === 'recruitment.list') return fixture.assessment ? [fixture.assessment] : [];
         if (op.path === 'recruitment.catalog') return fixture.catalog || {courses:[],candidates:[]};
-        if (op.path === 'recruitment.results') return {assessment:fixture.assessment,results:[]};
+        if (op.path === 'recruitment.results') return {assessment:fixture.assessment,results:fixture.results || []};
+        if (op.path === 'recruitment.invitationDelivery') return fixture.mail || [];
+        if (op.path === 'recruitment.sendInvitation') {
+          fixture.mail = [{id:'33333333-3333-4333-8333-333333333333',assignmentId:op.input.assignmentId,state:'accepted',startedAtMs:Date.now()}];
+          return {state:'accepted'};
+        }
         if (op.path === 'recruitment.invite') {
           if (op.input.candidateEmail) fixture.status = {...fixture.status,used:fixture.status.used+1,remaining:fixture.status.remaining-1};
           return {assignmentId:'11111111-1111-4111-8111-111111111111'};
@@ -83,6 +88,7 @@ type Fixture = {
   failures?: Record<string, { message: string; code?: string }>;
   assessment?: Record<string, unknown>;
   catalog?: Record<string, unknown>;
+  results?: Record<string, unknown>[];
 };
 async function withPanel(fixture: Fixture, run: (page: Page) => Promise<void>) {
   const page = await browser.newPage();
@@ -347,6 +353,8 @@ describe("authoritative repurchase and invitation quota visibility", () => {
       await button(page, "Applicant add-on").click();
       await page.getByLabel("Applicant name", { exact: true }).fill("Synthetic applicant");
       await page.getByLabel("Applicant email", { exact: true }).fill("applicant@example.test");
+      await page.getByText("New invitation · Uses one Hiring credit", { exact: true }).waitFor();
+      expect(await calls(page, "recruitment.sendInvitation")).toEqual([]);
       const readsBefore = (await calls(page, "hiring.status")).length;
       await button(page, "Create invitation link").click();
       await expect.poll(() => calls(page, "recruitment.invite")).toEqual([{ path: "recruitment.invite", input: { orgId, assessmentId, candidateEmail: "applicant@example.test", candidateName: "Synthetic applicant" }, type: "mutation" }]);
@@ -357,3 +365,27 @@ describe("authoritative repurchase and invitation quota visibility", () => {
     });
   });
 });
+
+it("reviews a saved invitation before email and never calls the credit allocator on a send", async () => {
+  const assignmentId = "11111111-1111-4111-8111-111111111111";
+  const assessmentId = "22222222-2222-4222-8222-222222222222";
+  await withPanel({
+    status: { active: true, state: "active", quota: 100, used: 100, remaining: 0, canPurchase: false },
+    assessment: { id: assessmentId, title: "Synthetic mail review", courseKey: "class2-water", courseLabel: "Class 2 Water", modules: ["Treatment"], questionCount: 5, timeLimitMinutes: null, difficultyMode: "mixed", passingScore: 70, createdAtMs: 1000, expiresAtMs: 4102444800000, candidates: 1, completed: 0 },
+    catalog: { courses: [{ courseKey: "class2-water", label: "Class 2 Water", count: 5, modules: [{ name: "Treatment", count: 5 }] }], candidates: [] },
+    results: [{ assignmentId, memberId: null, candidateEmail: "candidate@example.test", candidateName: "Synthetic candidate", status: "invited", startedAtMs: null, submittedAtMs: null, expiresAtMs: 4102444800000, score: null, answers: {}, questions: [], revision: 0 }],
+  }, async page => {
+    await page.getByRole("button", { name: /Synthetic mail review/ }).click();
+    await button(page, "Email invitation to candidate@example.test").click();
+    expect(await page.getByRole("alertdialog").innerText()).toContain("No new credit or seat is used");
+    await button(page, "Cancel").click();
+    expect(await calls(page, "recruitment.sendInvitation")).toEqual([]);
+    await button(page, "Email invitation to candidate@example.test").click();
+    await button(page, "Send email").click();
+    await expect.poll(() => calls(page, "recruitment.sendInvitation")).toEqual([{
+      path: "recruitment.sendInvitation", input: { orgId, assessmentId, assignmentId, expectedRevision: 0, previousAttemptId: null }, type: "mutation",
+    }]);
+    await button(page, "Resend invitation to candidate@example.test").waitFor();
+    expect(await calls(page, "recruitment.invite")).toEqual([]);
+  });
+}, 15_000);

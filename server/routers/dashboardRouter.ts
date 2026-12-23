@@ -26,7 +26,8 @@ import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { resolveSitting, sittingDay, sittingStart } from "../outcomeEvidence";
 import { calculateReadinessSnapshot, readAttemptAccuracy } from "../readinessSnapshot";
 import { attemptCourseFilter, examCourseFilter } from "../courseActivityScope";
-import { assertAccess } from "../_core/accessService";
+import { readRevisionPlan } from "../revisionPlan";
+import { assertAccess, resolveAccessForRequest } from "../_core/accessService";
 import { gatherNextStepInput } from "../nextStepData";
 import { suggestNextStep, type NextStepInput } from "../../shared/nextStep";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
@@ -592,7 +593,9 @@ export const dashboardRouter = router({
   /**
    * Exam Countdown — days until the next exam
    */
-  examCountdown: publicProcedure.query(async ({ ctx }) => {
+  examCountdown: publicProcedure.input(z.object({
+    courseKey: z.string().min(1).max(64), today: z.string().date(),
+  }).optional()).query(async ({ ctx, input }) => {
     const { userId, email } = await resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) return null;
@@ -607,14 +610,18 @@ export const dashboardRouter = router({
     }
     if (!lookupEmail) return null;
 
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
+    const course = input && resolveCourseKey(input.courseKey);
+    if (input && !course) throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown study course." });
+    // Stored dates represent calendar days at UTC noon. Use the learner's
+    // calendar day, then count whole UTC dates to avoid DST shifts.
+    const todayStart = new Date(input?.today ?? new Date().toISOString().slice(0, 10));
     const exams = await db
       .select()
       .from(examDates)
       .where(
         and(
           eq(examDates.email, lookupEmail),
+          course ? eq(examDates.productKey, course.courseKey) : undefined,
           gte(examDates.examDate, todayStart)
         )
       )
@@ -624,14 +631,8 @@ export const dashboardRouter = router({
     if (!exams.length) return null;
 
     const exam = exams[0];
-    // Parse as calendar date (local midnight) to match client-side parseExamDate helper.
-    // Avoids UTC-midnight-to-local-evening drift for Canadian users.
-    const rawDate = exam.examDate instanceof Date ? exam.examDate.toISOString() : String(exam.examDate);
-    const [ey, em, ed] = rawDate.slice(0, 10).split("-").map(Number);
-    const examDate = new Date(ey, em - 1, ed); // local midnight on the intended calendar day
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const daysUntil = Math.ceil((examDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    const examDate = new Date(exam.examDate.toISOString().slice(0, 10));
+    const daysUntil = (examDate.getTime() - todayStart.getTime()) / 86400000;
 
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -642,6 +643,7 @@ export const dashboardRouter = router({
       .where(
         and(
           attemptsWhere(userId, email),
+          course ? attemptCourseFilter(course.courseKey) : undefined,
           gte(questionAttempts.createdAt, sevenDaysAgo)
         )
       );
@@ -704,6 +706,18 @@ export const dashboardRouter = router({
         breakdown: readinessResult.breakdown,
         hasData: readinessResult.hasData,
       };
+    }),
+
+  revisionPlan: publicProcedure.input(z.object({ courseKey: z.string().min(1).max(64) }))
+    .query(async ({ ctx, input }) => {
+      const identity = resolveDashboardIdentity(ctx);
+      const course = resolveCourseKey(input.courseKey);
+      // Only the regular, active course bank is served by getRandomQuestions.
+      if (!course?.isActive || course.track === "construction-electrician" ||
+          !(await resolveAccessForRequest(ctx, course.courseKey))) return [];
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Revision history unavailable." });
+      return readRevisionPlan(db, identity, course.courseKey);
     }),
 
   /**
@@ -779,7 +793,7 @@ export const dashboardRouter = router({
       resultIdentityWhere,
       focusedCourseKey ? examCourseFilter(focusedCourseKey) : undefined,
       eq(examResults.calcOnly, "no"),
-    )).orderBy(desc(examResults.createdAt)).limit(1);
+    )).orderBy(desc(examResults.createdAt), desc(examResults.id)).limit(1);
 
     type RecType = "weak_topic" | "missed_review" | "low_confidence" | "bookmarked" | "mock_exam" | "start_practicing";
     const recommendations: Array<{ type: RecType; title: string; description: string; action: string; actionHref: string; priority: number;
@@ -808,10 +822,8 @@ export const dashboardRouter = router({
       if (totalLowConf > 0) recommendations.push({ type: "low_confidence", title: "Review Low-Confidence Questions", description: `You marked ${totalLowConf} question${totalLowConf === 1 ? "" : "s"} as low-confidence.`, action: "Review low-confidence", actionHref: `${quizBase}?mode=low-confidence`, priority: 4 });
       if (totalBookmarked > 0) recommendations.push({ type: "bookmarked", title: "Review Bookmarked Questions", description: `You have ${totalBookmarked} bookmarked question${totalBookmarked === 1 ? "" : "s"}.`, action: "Review bookmarks", actionHref: `${quizBase}?mode=bookmarked`, priority: 5 });
       if (totalAttempts >= 50 && weakWithData.length === 0 && !latestMock) recommendations.push({ type: "mock_exam", title: "Validate with a Mock Exam", description: "You have enough practice data. Use a full mock to check how your study plan is working.", action: "Start mock exam", actionHref: mockBase, priority: 6 });
-      if (latestMock && totalMissed > 0) {
-        const score = Math.round((latestMock.score / latestMock.total) * 100);
-        recommendations.push({ type: "missed_review", title: "Turn your mock into the next study block", description: `Your latest mock was ${score}%. Review the missed areas, then retest after focused practice.`, action: "Review missed", actionHref: `${quizBase}?mode=missed`, priority: 1 });
-      }
+      // The dedicated revision plan links the actual latest scored mock
+      // session. Course-wide misses may predate a perfect mock.
     }
 
     recommendations.sort((a, b) => a.priority - b.priority);

@@ -1,3 +1,4 @@
+import ReviewOutcome from "./ReviewOutcome";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { formatAdminPercent } from "@/lib/adminDashboard";
@@ -44,6 +45,7 @@ export default function ExamResultsReport({ enabled }: { enabled: boolean }) {
         </div>
       </div>
 
+      <ReviewOutcome />
       {report.isLoading && <p role="status">Loading exam results…</p>}
       {report.isError && <p role="alert" style={{ color: "#B91C1C" }}>Exam results could not load: {report.error.message}</p>}
 

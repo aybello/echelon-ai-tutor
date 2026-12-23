@@ -7,6 +7,7 @@ const harness = vi.hoisted(() => ({
   dashboard: [] as any[], child: [] as any[], active: [] as any[],
   cursor: 0, childKey: undefined as string | null | undefined, mutations: [] as any[],
   deskReady: false,
+  primaryOwner: true,
 }));
 vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),
@@ -44,6 +45,7 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
       if (procedure === "getOrgOverview") data = {
         orgId, orgName: orgId === 8 ? "Synthetic B" : "Synthetic A", province: "ontario",
         managerEmail: `manager-${orgId}@example.test`,
+        isPrimaryOwner: harness.primaryOwner,
         tier: "all-access", billingType: "stripe", stripeSubscriptionId: "synthetic-subscription",
         status: "active", seatsTotal: 10, seatsAssigned: 1, seatsUsedThisTerm: 1,
         termEnd: new Date("2030-01-01"), termStart: new Date("2026-01-01"),
@@ -140,6 +142,7 @@ function selectCourse(tree: any) {
 beforeEach(() => {
   harness.dashboard = []; harness.child = []; harness.active = []; harness.cursor = 0;
   harness.childKey = undefined; harness.mutations = []; harness.deskReady = false;
+  harness.primaryOwner = true;
   vi.stubGlobal("React", React);
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -157,6 +160,10 @@ describe("organization-local pending forms", () => {
     const first = elements(tree).find(element => element.type === ManagedTrainingDesk);
     expect(first?.props.orgId).toBe(7);
     tree = changeOrg(tree, 8);
+    expect(elements(tree).some(element => element.type === ManagedTrainingDesk)).toBe(false);
+    expect(announcement()?.props).toMatchObject({ identityKey: "manager-8@example.test", organizationId: 8 });
+    announcement()?.props.onTryFeature();
+    tree = renderDashboard();
     const second = elements(tree).find(element => element.type === ManagedTrainingDesk);
     expect(second?.props.orgId).toBe(8);
     expect(second?.key).not.toBe(first?.key);
@@ -252,6 +259,13 @@ describe("organization-local pending forms", () => {
     expect(elements(tree).find(element => element.props.type === "number").props.value).toBe(0);
     expect(action(tree, "Add Seats").props.disabled).toBe(true);
     action(tree, "Add Seats").props.onClick(); expect(harness.mutations).toEqual([]);
+  });
+
+  it("does not offer annual billing controls to a delegated manager", () => {
+    harness.primaryOwner = false;
+    const tree = startA();
+    expect(elements(tree).some(element => element.props.onClick && text(element.props.children) === "Add Annual Seats")).toBe(false);
+    expect(harness.mutations).toEqual([]);
   });
 
   it("preserves a draft when selecting the already selected organization", () => {

@@ -1,3 +1,4 @@
+import { asPaymentMetadata, checkoutDimensions, checkoutHash, dimensions } from "../marketingDimensions";
 import { observePaidCourse } from "../paidCourseActivation";
 import type Stripe from "stripe";
 import { REFERRAL_CODE_PATTERN, REFERRAL_DISCOUNT_CENTS } from "../../shared/referral";
@@ -154,6 +155,7 @@ export const stripeRouter = router({
       locale: z.enum(["en", "fr"]).optional(),
       visitorId: z.string().min(16).max(128).optional(),
       analyticsContext: z.object({
+        ...dimensions,
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
         device: z.enum(["desktop", "mobile", "tablet"]),
         province: z.enum(["ontario", "western", "nova-scotia", "unknown"]),
@@ -250,6 +252,12 @@ export const stripeRouter = router({
       if (trustedReferrer && !isPublicUSCheckoutContext(trustedReferrer)) cancelUrl.searchParams.delete("state");
       const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
       const guestState = publicStudyState(checkoutState);
+      const channel = input.analyticsContext?.channel ?? (
+        input.utmMedium === "cpc" && input.utmSource === "google" ? "google" :
+        input.utmMedium === "paid_social" && input.utmSource === "meta" ? "meta" : "unknown"
+      );
+      const analytics = checkoutDimensions(usSite ? "US" : "CA", { ...input.analyticsContext, channel },
+        usSite ? checkoutState ?? studyState : product.key.startsWith("qc-") ? "QC" : requestedProvince);
 
       if (input.referralCode) userEmail = await verifiedOfferEmail(ctx, input.referralCode, input.email);
       const checkoutParams: Stripe.Checkout.SessionCreateParams = {
@@ -289,6 +297,7 @@ export const stripeRouter = router({
           currency,
           catalogue_version: CATALOGUE_VERSION,
           analytics_identity_hash: input.visitorId ? hashAnalyticsAnonymousId(input.visitorId) : "",
+          ...asPaymentMetadata(analytics),
           analytics_source: input.analyticsContext?.source ?? "unknown",
           analytics_device: input.analyticsContext?.device ?? "unknown",
           analytics_province: input.analyticsContext?.province ?? "unknown",
@@ -327,6 +336,8 @@ export const stripeRouter = router({
         anonymousId: input.visitorId ?? null,
         extra: {
           currency,
+          ...analytics,
+          checkoutHash: checkoutHash(session.id),
           amountCents: input.referralCode ? unitAmount - REFERRAL_DISCOUNT_CENTS : unitAmount,
           source: input.analyticsContext?.source ?? "unknown",
           device: input.analyticsContext?.device ?? "unknown",
@@ -751,6 +762,7 @@ export const stripeRouter = router({
       managerEmail: z.string().email(),
       managerProof: z.string().max(2048).optional(),
       analyticsContext: z.object({
+        ...dimensions,
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
         device: z.enum(["desktop", "mobile", "tablet"]),
         province: z.enum(["ontario", "western", "nova-scotia", "unknown"]),
@@ -819,7 +831,10 @@ export const stripeRouter = router({
         input.termMonths,
       );
 
+      const analytics = checkoutDimensions(usTeam ? "US" : "CA", input.analyticsContext,
+        input.province === "ontario" ? "ON" : input.province === "nova-scotia" ? "NS" : undefined);
       const metadata = {
+        ...asPaymentMetadata(analytics),
         type: "org",
         org_name: input.orgName,
         manager_email: input.managerEmail,
@@ -863,6 +878,7 @@ export const stripeRouter = router({
           device: input.analyticsContext?.device ?? "unknown",
           province: input.analyticsContext?.province ?? input.province,
           surface: "teams",
+          ...analytics,
           seats: input.seats,
           tier: input.tier,
           termMonths: input.termMonths,

@@ -3,7 +3,9 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { and, eq, inArray } from "drizzle-orm";
 import { appRouter } from "./routers";
 import { getDb } from "./db";
-import { examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
+import { signedHandoff } from "./signedMockHandoff";
+import { readRevisionPlan } from "./revisionPlan";
+import { mockHandoffs, examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
 import { recordPurchaseWithConfirmation, deliverPurchaseEmails } from "./purchaseEmailOutbox";
 import type { TrpcContext } from "./_core/context";
 import { hashAnalyticsEmail } from "./analytics";
@@ -72,7 +74,64 @@ suite("learner reliability with a real database", () => {
     const attempts = await db.select().from(questionAttempts).where(eq(questionAttempts.sessionId, input.sessionId));
     expect(saved).toHaveLength(1); expect(attempts).toHaveLength(100);
     expect(attempts.filter(row => row.selectedIndex === null)).toHaveLength(99);
+    const plan = await readRevisionPlan(db, { userId: null, email }, bank);
+    expect(plan.some(item => item.mockMisses > 0)).toBe(true);
+    expect(JSON.stringify(plan)).not.toContain(input.sessionId);
   });
+  it("hands the mock to one device, including retries after lost responses", async () => {
+    const issued = await caller.exam.startMock({ courseKey: bank });
+    expect(issued.transferable).toBe(true);
+    const devices = [randomUUID(), randomUUID()];
+    const save = { action: "save" as const, courseKey: bank, sessionToken: issued.token,
+      progress: { selected: issued.questions.map(() => 0), flagged: [3], currentIdx: 13 } };
+    const resume = (device: string) => caller.exam.transferMock({ action: "resume", courseKey: bank, device });
+    const submit = (transferDevice?: string) => caller.exam.submitMock({
+      sessionId: issued.sessionId, sessionToken: issued.token, transferDevice, examType: issued.examType,
+      bankKey: bank, answers: issued.questions.map(q => ({ questionNum: q.id, selectedIndex: 0 })),
+    });
+    try {
+      await caller.exam.transferMock(save);
+      save.progress.currentIdx = 14;
+      await caller.exam.transferMock(save);
+      await expect(submit()).rejects.toMatchObject({ code: "CONFLICT" });
+      const claims = await Promise.allSettled(devices.map(resume));
+      expect(claims.filter(c => c.status === "fulfilled")).toHaveLength(1);
+      const winner = devices[claims.findIndex(c => c.status === "fulfilled")]!;
+      expect(await resume(winner)).toMatchObject({ action: "resumed", progress: save.progress,
+        deadline: issued.deadline, sessionId: issued.sessionId });
+      await expect(caller.exam.transferMock(save)).rejects.toMatchObject({ code: "CONFLICT" });
+      await expect(submit(devices.find(d => d !== winner))).rejects.toMatchObject({ code: "CONFLICT" });
+      await expect(submit(winner)).resolves.toMatchObject({ persisted: true });
+      await expect(resume(winner)).rejects.toMatchObject({ code: "NOT_FOUND" });
+      await expect(caller.exam.transferMock(save)).rejects.toMatchObject({ code: "CONFLICT" });
+    } finally {
+      await db.delete(mockHandoffs).where(eq(mockHandoffs.sessionId, issued.sessionId));
+    }
+  });
+
+  it("serializes concurrent claims and seals paid wastewater mocks in MySQL", async () => {
+    const driver = signedHandoff("fixture", "v1");
+    const c = { jti: randomUUID(), deadline: Math.floor(Date.now()/1000) + 600, sub: randomUUID() };
+    const draft = { pos: 67, answers: [3, 2, ...Array(123).fill(null)] };
+    const claim = (device: string) => driver.claim(c.sub, device, async () => ({ c, active: { status: "active" } }));
+    try {
+      await driver.register(c);
+      await driver.save(c, "synthetic", draft);
+      const devices = [randomUUID(), randomUUID()];
+      const claims = await Promise.allSettled(devices.map(claim));
+      expect(claims.filter(r => r.status === "fulfilled")).toHaveLength(1);
+      const winner = devices[claims.findIndex(r => r.status === "fulfilled")]!;
+      expect(await claim(winner)).toMatchObject(draft);
+      await expect(driver.check(c)).rejects.toMatchObject({ code: "CONFLICT" });
+      const accepted = await driver.seal(c, "f".repeat(64), winner);
+      expect(await driver.seal(c, "f".repeat(64), winner)).toBe(accepted);
+      await expect(driver.seal(c, "e".repeat(64), winner)).rejects.toMatchObject({ code: "CONFLICT" });
+      await expect(claim(winner)).rejects.toMatchObject({ code: "NOT_FOUND" });
+    } finally {
+      await db.delete(mockHandoffs).where(eq(mockHandoffs.sessionId, c.jti));
+    }
+  });
+
   it("rolls back the result if attempt persistence fails", async () => {
     const original = db.transaction.bind(db);
     const spy = vi.spyOn(db, "transaction").mockImplementation(async work => original(async tx => {

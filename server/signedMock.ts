@@ -3,6 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { errors, jwtVerify, SignJWT, type JWTPayload } from 'jose';
 import { z } from 'zod';
 import { courseSigningKey } from './machinistSigningKey';
+import type { SignedHandoff } from './signedMockHandoff';
 import type { SuitePrompt } from '../shared/courseSuite';
 
 const RECEIPT_LIFE = 30 * 86400;
@@ -13,7 +14,7 @@ type GradedPrompt = SuitePrompt & { key: number; explanation: string; steps: rea
 // The caller supplies an allowlisted prompt serializer, never the grading row.
 export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>({
   version: VERSION, areas: AREAS, questions: MOCK, poolSize, seconds: DURATION, passPercent: PASS_PERCENT,
-  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0, portablePractice, selectFromShuffled, unscored = 0,
+  issuer: ISSUER, type: TYPE, data, prompt, guaranteed = 0, portablePractice, handoff, selectFromShuffled, unscored = 0,
 }: {
   version: string; areas: readonly string[]; questions: number; poolSize: number; seconds: number;
   passPercent: number; issuer: string; type: string; guaranteed?: number;
@@ -23,7 +24,8 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
   /** Select the scored items. The signed order always indexes the original pool. */
   selectFromShuffled?: (order: readonly number[]) => number[];
   /** Only for unlimited-retake practice with no official result. A signed attempt can
-   * survive a process change, but there is no cross-instance submission lock. */
+   * survive a process change, with a cross-instance lock when handoff is available. */
+  handoff?: SignedHandoff;
   portablePractice?: (verifiedOwner: string) => boolean;
 }) {
   const scored = MOCK - unscored;
@@ -34,6 +36,8 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
 
   type Kind = 'attempt' | 'receipt';
   const audience = (kind: Kind) => `${ISSUER}:${VERSION}:${kind}`;
+  // Workers predating the durable lock must reject these attempts.
+  const transferableAudience = audience('attempt') + ':transfer-v1';
   const now = () => Math.floor(Date.now() / 1000);
   function signingKey() {
     return courseSigningKey('mock', noKey);
@@ -43,22 +47,24 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
   const orderSchema = z.array(z.number().int().min(0).max(poolSize - 1)).length(MOCK).refine(a => new Set(a).size === MOCK);
   const claimsSchema = z.object({
     v: z.literal(VERSION), sub: z.string(), jti: z.string().min(1), iat: z.number().int(), exp: z.number().int(),
-    deadline: z.number().int(), order: orderSchema, answers: answerList.optional(), accepted: z.number().int().optional(),
+    transfer: z.literal(true).optional(), deadline: z.number().int(), order: orderSchema, answers: answerList.optional(), accepted: z.number().int().optional(),
   });
   type Claims = z.infer<typeof claimsSchema>;
-  type Fields = Pick<Claims, 'sub' | 'jti' | 'iat' | 'order' | 'deadline'>;
+  type Fields = Pick<Claims, 'sub' | 'jti' | 'iat' | 'order' | 'deadline' | 'transfer'>;
   function sign(kind: Kind, c: Fields, extra?: { answers: Picks; accepted: number }) {
-    return new SignJWT({ v: VERSION, order: c.order, deadline: c.deadline, ...extra })
-      .setProtectedHeader({ alg: 'HS256', typ: TYPE }).setIssuer(ISSUER).setAudience(audience(kind))
+    const transfer = kind === 'attempt' && c.transfer;
+    return new SignJWT({ ...(transfer ? { transfer } : {}), v: VERSION, order: c.order, deadline: c.deadline, ...extra })
+      .setProtectedHeader({ alg: 'HS256', typ: TYPE }).setIssuer(ISSUER).setAudience(transfer ? transferableAudience : audience(kind))
       .setSubject(c.sub).setJti(c.jti).setIssuedAt(c.iat)
       .setExpirationTime(c.deadline + (kind === 'receipt' ? RECEIPT_LIFE : 0)).sign(signingKey());
   }
   async function verify(kind: Kind, owner: string, ticket: string) {
     const key = signingKey();
+    const canTransfer = kind === 'attempt' && handoff && portablePractice?.(owner);
     let payload: JWTPayload;
     try {
       ({ payload } = await jwtVerify(ticket, key, {
-        algorithms: ['HS256'], typ: TYPE, issuer: ISSUER, audience: audience(kind), subject: owner,
+        algorithms: ['HS256'], typ: TYPE, issuer: ISSUER, audience: canTransfer ? [audience(kind), transferableAudience] : audience(kind), subject: owner,
         requiredClaims: ['iat', 'exp', 'jti', 'v', 'deadline', 'order'], clockTolerance: 0,
       }));
     } catch (err) {
@@ -70,7 +76,7 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     const parsed = claimsSchema.safeParse(payload);
     if (!parsed.success) throw invalidTicket();
     const c = parsed.data;
-    if (payload.iss !== ISSUER || payload.aud !== audience(kind) || c.sub !== owner || c.iat > now() ||
+    if (payload.iss !== ISSUER || (c.transfer && !canTransfer) || payload.aud !== (c.transfer ? transferableAudience : audience(kind)) || c.sub !== owner || c.iat > now() ||
         c.deadline !== c.iat + DURATION || c.exp !== c.deadline + (kind === 'receipt' ? RECEIPT_LIFE : 0)) throw invalidTicket();
     return c;
   }
@@ -107,7 +113,7 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
   const expired = () => ({ status: 'expired' as const });
   function active(c: Fields, ticket: string) {
     const { mock } = data();
-    return { status: 'active' as const, ticket, issuedAt: c.iat * 1000, deadline: c.deadline * 1000, serverNow: Date.now(), items: c.order.map(i => prompt(mock[i]!)) };
+    return { status: 'active' as const, ...(c.transfer ? { transferable: true as const } : {}), ticket, issuedAt: c.iat * 1000, deadline: c.deadline * 1000, serverNow: Date.now(), items: c.order.map(i => prompt(mock[i]!)) };
   }
   // Attempt JWTs are readable. Never put the mask or a scored-first ordering
   // in them. Recreate the same private ranking on every worker and on review.
@@ -154,17 +160,19 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     data();
     const iat = now(), jti = randomUUID();
     const order = sample(shuffle(Array.from({ length: poolSize }, (_, i) => i)), jti);
-    const c = { sub: owner, iat, deadline: iat + DURATION, jti, order };
+    const transfer = handoff && portablePractice?.(owner) && await handoff.available();
+    const c: Fields = { ...(transfer ? { transfer: true } : {}), sub: owner, iat, deadline: iat + DURATION, jti, order };
     const ticket = await sign('attempt', c);
-    // Paid practice drafts require no worker affinity. Allocate a bounded
+    if (c.transfer) await handoff!.register(c);
+    // Legacy paid practice drafts require no worker affinity. Allocate a bounded
     // local lock only at submission so abandoned drafts cannot fill the map.
     if (leasesFor(owner) !== practiceLeases) register(c, source);
     return active(c, ticket);
   }
-  async function resumeMock(owner: string, ticket: string) {
+  async function resumeMock(owner: string, ticket: string, device?: string) {
     const c = await verify('attempt', owner, ticket);
     if (now() >= c.deadline) return expired();
-    if (lease(c)?.lock) return { status: 'sealed' as const };
+    if (c.transfer ? await handoff!.check(c, device) === 'sealed' : lease(c)?.lock) return { status: 'sealed' as const };
     return active(c, ticket);
   }
   function checkPicks(order: number[], answers: Picks) {
@@ -174,6 +182,25 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
       const a = answers[i];
       if (a !== null && (typeof a !== 'number' || !Number.isInteger(a) || a < 0 || a >= mock[order[i]!]!.options.length)) throw invalidChoice();
     }
+  }
+  type Progress = { pos: number; answers: Picks };
+  async function verifyTransfer(owner: string, ticket: string, { pos, answers }: Progress) {
+    const c = await verify('attempt', owner, ticket);
+    if (!c.transfer || !handoff || now() >= c.deadline) throw invalidTicket();
+    if (!Number.isInteger(pos) || pos < 0 || pos >= MOCK) throw invalidChoice();
+    checkPicks(c.order, answers);
+    return c;
+  }
+  async function saveTransfer(owner: string, ticket: string, progress: Progress, device?: string) {
+    const c = await verifyTransfer(owner, ticket, progress);
+    return handoff!.save(c, ticket, progress, device);
+  }
+  async function claimTransfer(owner: string, device: string) {
+    if (!handoff || !portablePractice?.(owner)) throw invalidTicket();
+    return handoff.claim(owner, device, async (ticket, progress) => {
+      const c = await verifyTransfer(owner, ticket, progress);
+      return { c, active: active(c, ticket) };
+    });
   }
   function report(ticket: string, { order, jti }: Fields, answers: Picks) {
     const { mock } = data();
@@ -195,7 +222,7 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     });
     return { status: 'submitted' as const, ticket, items, correct, total: scored, unanswered, passed: correct / scored >= PASS_PERCENT / 100, breakdown };
   }
-  async function finishMock(owner: string, ticket: string, answers: Picks) {
+  async function finishMock(owner: string, ticket: string, answers: Picks, device?: string) {
     const c = await verify('attempt', owner, ticket);
     if (now() >= c.deadline) return expired();
     checkPicks(c.order, answers);
@@ -204,6 +231,11 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     // No await between the deadline check and first-answer-set lock.
     if (accepted >= c.deadline) return expired();
     if (accepted < c.iat) throw invalidTicket();
+    if (c.transfer) {
+      const locked = await handoff!.seal(c, digest, device);
+      const receipt = await sign('receipt', c, { answers, accepted: locked });
+      return report(receipt, c, answers);
+    }
     const entry = lease(c) ?? register(c);
     if (entry.lock && entry.lock.digest !== digest) throw new TRPCError({ code: 'CONFLICT', message: 'Submission already finalized with other selections.' });
     entry.lock ??= { digest, accepted };
@@ -218,5 +250,5 @@ export function createSignedMock<R extends GradedPrompt, P extends SuitePrompt>(
     checkPicks(c.order, c.answers);
     return report(ticket, c, c.answers);
   }
-  return { answerList, startMock, resumeMock, finishMock, readReview };
+  return { answerList, startMock, resumeMock, finishMock, readReview, saveTransfer, claimTransfer };
 }

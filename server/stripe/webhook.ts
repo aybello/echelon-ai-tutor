@@ -1,3 +1,4 @@
+import { checkoutHash, paymentDimensions } from "../marketingDimensions";
 import { isUsTeamOrganization, isUsTeamSubscription, stripeObjectId } from "./usTeamContract";
 import { createHash } from "node:crypto";
 import { individualCheckoutState } from "../../shared/funnelNavigation";
@@ -289,12 +290,14 @@ export function registerStripeWebhook(app: Express) {
             }).catch(error => console.error("[Stripe Webhook] Could not notify owner about purchase:", error));
             const analyticsIdentityHash = session.metadata?.analytics_identity_hash || null;
             const analyticsContext = {
+              ...paymentDimensions(session.metadata),
+              checkoutHash: checkoutHash(session.id),
               source: session.metadata?.analytics_source || "unknown",
               device: session.metadata?.analytics_device || "unknown",
               province: session.metadata?.analytics_province || "unknown",
               surface: session.metadata?.analytics_surface || "unknown",
             };
-            await trackEvent("checkout_completed", { email, identityHash: analyticsIdentityHash, productKey, extra: { amountCAD: amountPaidCents, currency: paymentCurrency, ...analyticsContext } })
+            await trackEvent("checkout_completed", { email, identityHash: analyticsIdentityHash, productKey, extra: { amountCAD: amountPaidCents, amountCents: amountPaidCents, currency: paymentCurrency, ...analyticsContext } })
               .catch(error => console.error("[Stripe Webhook] Checkout analytics failed:", error));
             await trackEvent("access_activated", { email, identityHash: analyticsIdentityHash, productKey, extra: { activationType: "individual_purchase", ...analyticsContext } })
               .catch(error => console.error("[Stripe Webhook] Access analytics failed:", error));
@@ -580,6 +583,9 @@ export function registerStripeWebhook(app: Express) {
                     identityHash: analyticsIdentityHash,
                     termMonths,
                     attribution: analyticsContext,
+                    dimensions: paymentDimensions(liveSub.metadata),
+                    amountCents: invoice.amount_paid,
+                    currency: invoice.currency,
                   });
                 }
                 if (result.state === "completed" && invoice.billing_reason === "subscription_cycle") {

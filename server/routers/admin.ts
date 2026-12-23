@@ -1,3 +1,4 @@
+import { founderRouter } from "./founderRouter";
 import { paidCourseColumns, paidCourseStarts, readPaidCourseEvidence } from "../paidCourseActivation";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { listRecentLearners, readLearnerActivity, readLearnerCohortComparison, searchLearners } from "../adminLearnerActivity";
@@ -69,6 +70,7 @@ const learnerSelection = z.union([
   z.object({ email: z.string().trim().toLowerCase().email().max(320) }).strict(),
 ]);
 export const adminRouter = router({
+  founder: founderRouter,
   /** Everyone with recorded learning activity in the window, newest first (no search needed). */
   recentLearners: adminProcedure.input(z.object({ days: z.union([z.literal(7), z.literal(30), z.literal(90)]) }).strict()).query(({ input }) => listRecentLearners(input.days)),
   learnerSearch: adminProcedure.input(z.object({ query: z.string().trim().min(3).max(320) }).strict()).query(({ input }) => searchLearners(input.query)),
