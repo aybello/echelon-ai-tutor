@@ -10,6 +10,8 @@ import {
 } from "vite";
 import viteConfig from "../../vite.config";
 import { prepareAppFallback } from "../staticHead";
+import { withRoutePreloads } from "../routePreloads";
+import { siteForHostname } from "../../shared/sitePolicy";
 
 export async function createViteRenderer(server: Server): Promise<ViteDevServer> {
   const serverOptions = {
@@ -107,7 +109,7 @@ export function serveStatic(app: Express) {
     try {
       const template = fs.readFileSync(path.resolve(distPath, "index.html"), "utf8");
       const fallback = prepareAppFallback(template, req.originalUrl, publicDocumentHost(req));
-      res.status(fallback.status).set({ "Cache-Control": "no-store", "Content-Type": "text/html; charset=utf-8" }).end(fallback.html);
+      res.status(fallback.status).set({ "Cache-Control": "no-store", "Content-Type": "text/html; charset=utf-8" }).end(withRoutePreloads(fallback.html, req.originalUrl, siteForHostname(publicDocumentHost(req))?.region === "US"));
     } catch (error) { next(error); }
   });
 }

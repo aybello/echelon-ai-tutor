@@ -7,6 +7,8 @@ import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 import { deferredClientRuntime } from "./server/clientRuntimeAsset";
+import { clientDataSlices } from "./server/clientDataSlices";
+import { routePreloadManifest } from "./server/routePreloads";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -155,7 +157,7 @@ function vitePluginManusDebugCollector(): Plugin {
 const developmentPlugins = [jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
 
 export default defineConfig(({ command }) => ({
-  plugins: [react(), tailwindcss(), offlinePractice(), ...(command === "serve" ? developmentPlugins : [deferredClientRuntime()])],
+  plugins: [clientDataSlices(), react(), tailwindcss(), offlinePractice(), ...(command === "serve" ? developmentPlugins : [deferredClientRuntime(), routePreloadManifest()])],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
@@ -192,7 +194,8 @@ export default defineConfig(({ command }) => ({
           "vendor-stripe": ["@stripe/stripe-js"],
           "vendor-forms": ["react-hook-form", "@hookform/resolvers", "zod"],
           "vendor-utils": ["date-fns", "superjson", "wouter", "clsx", "tailwind-merge", "class-variance-authority", "lucide-react"],
-          "vendor-misc": ["cmdk", "sonner", "vaul", "embla-carousel-react", "input-otp", "react-day-picker", "react-resizable-panels", "streamdown"],
+          // Streamdown (markdown and math) must stay out of any shared chunk:
+          // grouping it with the toast library sent it to every visitor.
         },
       },
     },

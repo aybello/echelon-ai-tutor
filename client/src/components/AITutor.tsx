@@ -8,7 +8,7 @@ import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { createPortal } from "react-dom";
 import { TutorPanelPlacement } from "./TutorPanelPlacement";
 import "./AITutor.css";
-import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
+import { preloadTutorMarkdown, TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { boundTutorHistory, type TutorHistoryMessage } from "@shared/tutorHistory";
 import { readTutorStudyLocale } from "@shared/usStudyContext";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
@@ -65,6 +65,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   const placement = useContext(TutorPanelPlacement);
   const covering = !!(adapter || equipment) && placement !== 'workspace';
   const panelRef = useRef<HTMLElement>(null);
+  useEffect(() => { void preloadTutorMarkdown(); }, []);
   const contextLocale = useStudyLocale();
   const canonicalCourse = adapter ? null : resolveCourseKey(examType ?? '');
   const locale = adapter?.locale ?? (canonicalCourse ? localeForCourse(canonicalCourse) : contextLocale);
