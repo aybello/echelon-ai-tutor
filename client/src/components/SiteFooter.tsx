@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { useSiteLanguage } from "@/lib/siteLanguage";
-import { countryEntry, hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
+import { countryEntry, hostnameFromAuthority, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
 import SiteHomeLink from "./SiteHomeLink";
 import "./SiteFooter.css";
 
@@ -26,6 +26,8 @@ export default function SiteFooter({ note, locale: fixedLocale, us, currentPath,
   const onUSHost = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US";
   if (us || onUSHost) {
     const links: USFooterLinks = us && us !== true ? us : {};
+    // Employer pages arrange team training. They never point at learner prices.
+    const employer = isEmployerPath(currentPath ?? globalThis.window?.location?.pathname ?? "/");
     return (
       <footer className="site-footer">
         <div className="site-footer-main">
@@ -34,8 +36,8 @@ export default function SiteFooter({ note, locale: fixedLocale, us, currentPath,
             <div><strong>Echelon Institute</strong><p>AI-powered exam preparation and interactive learning for water and wastewater operators.</p></div>
           </SiteHomeLink>
           <nav className="site-footer-links" aria-label="Footer navigation">
-            <div><strong>Explore</strong><Link href={links.states ?? "/us/states"}>Find your state</Link><Link href={links.courses ?? "/us/courses"}>US courses</Link><Link href={links.resources ?? "/us/resources"}>Study resources</Link><Link href="/formulas">Formula library</Link></div>
-            <div><strong>Teams</strong><Link href="/us/teams">Team training</Link><Link href="/team/login">Manager sign-in</Link><a href={countryEntry("CA")} referrerPolicy="no-referrer">Canada</a></div>
+            {!employer && <div><strong>Explore</strong><Link href={links.states ?? "/us/states"}>Find your state</Link><Link href={links.courses ?? "/us/courses"}>US courses</Link><Link href={links.resources ?? "/us/resources"}>Study resources</Link><Link href="/formulas">Formula library</Link></div>}
+            <div><strong>Teams</strong><Link href="/us/teams">Team training</Link><Link href="/team/login">Manager sign-in</Link><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{!onUSHost && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US site</a>}</div>
             <div><strong>Support</strong><Link href="/about">About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
           </nav>
         </div>

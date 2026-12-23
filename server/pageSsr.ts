@@ -699,7 +699,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>Dedicated US Class I Courses</h2>
       <p>Our US Class I Water Treatment and US Class I Water Distribution courses are written to the WPI Class 1 Need-to-Know Criteria in US customary units, with cited public sources and worked calculation steps.</p>
-      <ul>${COURSE_SEO_PAGES.filter(course => course.regionPath === "/us" && course.courseKey !== "us-texas-class-d-water").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment. <a href="${SITE_ORIGINS.US}${course.path}">View ${escapeHtml(course.displayName)} details</a></li>`).join("")}</ul>
+      <ul>${COURSE_SEO_PAGES.filter(course => getCourseByKey(course.courseKey)?.examFamily === "us-wpi").map(course => `<li><a href="${SITE_URL}${course.quizPath}">${escapeHtml(course.displayName)}</a>: ${formatCoursePrice(course)} for one selected course with 12 months of access from successful payment. <a href="${SITE_ORIGINS.US}${course.path}">View ${escapeHtml(course.displayName)} details</a></li>`).join("")}</ul>
 
       <h2>Texas Class D Water</h2>
       <p>For Texas learners, our Texas Class D Water course covers water treatment and water distribution in one combined state-specific course. <a href="${SITE_URL}/us-texas-class-d-water">Review Texas Class D Water preparation</a> or read the <a href="${SITE_ORIGINS.US}/courses/us-texas-class-d-water">Class D course overview</a> before purchasing.</p>
@@ -1222,7 +1222,7 @@ export function buildLlmsTxt(hostname?: string, full = false): string {
     const origin = SITE_ORIGINS.US;
     const courseLinks = COURSE_SEO_PAGES.flatMap(course => {
       const href = usCourseDetailHref(course.courseKey);
-      const product = usPricedProduct(getActiveIndividualProductByKey(course.courseKey));
+      const product = usPricedProduct(getActiveIndividualProductByKey(course.courseKey)) ?? getReleasedUSProduct(course.courseKey);
       return href && product ? [`- [${course.displayName}](${href}) — ${formatProductPrice(product)}`] : [];
     });
     const states = full ? US_STATE_NAMES.map(state =>

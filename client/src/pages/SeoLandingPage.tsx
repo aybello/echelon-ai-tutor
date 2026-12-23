@@ -22,7 +22,8 @@ import { readUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { resolveCourseKey } from "@shared/courseRegistry";
-import { buildPricingHref, courseProvinceHref } from "@shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref, individualCheckoutState } from "@shared/funnelNavigation";
+import { getStateByCode } from "@shared/usExamRouting";
 import { checkoutMarket } from "@/lib/checkoutMarket";
 import { formatProductPrice, getActiveIndividualProductByKey, productCurrency, productUnitAmountCents, usPricedProduct } from "@shared/products";
 import { hostnameFromAuthority, siteForHostname, SITE_ORIGINS } from "@shared/sitePolicy";
@@ -165,7 +166,10 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   // A US course is bought here. Canadian passes keep the pricing page, where
   // the province is confirmed before checkout.
   const buysHere = us && !otherSite && hasReleasedUSPass(course.courseKey);
-  const buyingState = readUSStudyContext(search).state?.code ?? homeState(course)?.code;
+  const visitorState = readUSStudyContext(search).state?.code ?? homeState(course)?.code;
+  // A shared course can be opened from a state that does not use it. It stays
+  // on sale, with a note about that state, but is not recorded as a match.
+  const buyingState = visitorState && getStateByCode(individualCheckoutState(course.courseKey, visitorState))?.code;
   if (us) pricingContext.set("country", "US");
   else pricingContext.delete("country");
   const pricingHref = buildPricingHref(
@@ -243,7 +247,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   ];
 
   return (
-    <CataloguePage path={course.path}>
+    <CataloguePage path={course.path} us={us}>
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
           <Breadcrumbs
@@ -304,7 +308,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                 One course · 12 months from successful payment · one-time payment
               </p>
               {buysHere ? (
-                <UsCoursePurchase courseKey={course.courseKey} stateCode={buyingState} source="us-course-page" compact />
+                <UsCoursePurchase courseKey={course.courseKey} stateCode={buyingState} visitorState={visitorState} source="us-course-page" compact />
               ) : (
                 <a
                   href={otherSite ?? pricingHref}
@@ -314,7 +318,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                 </a>
               )}
               <div className="mt-5 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
-                Need licences for a utility or municipality?{" "}
+                Need {us ? "licenses" : "licences"} for a utility or municipality?{" "}
                 <Link
                   href={us ? "/us/teams" : "/teams"}
                   className="font-semibold text-blue-700 hover:underline"

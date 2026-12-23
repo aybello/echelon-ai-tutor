@@ -40,9 +40,12 @@ function launchCampaign(stream: WastewaterStream) {
  * server stays the authority on currency, amount and access; nothing here sends
  * a currency or a price.
  */
-export default function UsCoursePurchase({ courseKey, stateCode, describedBy, source = "us-course-catalogue", compact }: {
+export default function UsCoursePurchase({ courseKey, stateCode, describedBy, source = "us-course-catalogue", compact, visitorState = stateCode }: {
   courseKey: string;
+  /** Only a state whose catalogue lists this course. */
   stateCode?: USStateCode;
+  /** The state the learner arrived from, which may not use this course. */
+  visitorState?: USStateCode;
   describedBy?: string;
   /** Where the offer was shown, recorded as the checkout's utmSource. */
   source?: string;
@@ -129,9 +132,9 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         {inclusions.map(item => <li key={item}>{item}</li>)}
       </ul>
     </>}
-    {status === "available" && <USCourseFit courseKey={courseKey} stateCode={stateCode} />}
+    {status === "available" && <USCourseFit courseKey={courseKey} stateCode={visitorState} />}
     {status === "available" && referral.notice}
-    <button type="button" className="us-action us-purchase-button" disabled={status !== "available" || pending || referral.disabled} aria-busy={pending} aria-describedby={describedBy}
+    <button type="button" className={`us-action us-purchase-button${compact ? " us-purchase-button-wide" : ""}`} disabled={status !== "available" || pending || referral.disabled} aria-busy={pending} aria-describedby={describedBy}
       style={{ maxWidth: "100%", whiteSpace: "normal", opacity: status !== "available" || pending ? 0.6 : 1, cursor: pending ? "wait" : status === "available" ? "pointer" : "not-allowed" }}
       onClick={() => {
         if (status !== "available" || inFlight.current || !referral.ready()) return;
@@ -152,7 +155,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
           ...(studyState ? { studyState } : {}),
         });
       }}>
-      {pending ? "Opening checkout…" : referral.action ?? `Buy course pass · ${price}`}
+      {pending ? "Opening checkout…" : referral.action ?? (compact ? "Get this Exam Pass" : `Buy course pass · ${price}`)}
     </button>
     {status === "loading" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking course availability…</p>}
     {status === "checking-access" && <p role="status" style={{ fontSize: 13, marginTop: 8 }}>Checking existing course access…</p>}

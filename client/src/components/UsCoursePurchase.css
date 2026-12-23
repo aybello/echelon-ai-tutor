@@ -10,3 +10,5 @@
 .us-purchase-button:hover:not(:disabled) { background: #104894; border-color: #104894; }
 .us-purchase-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 .us-purchase-button:disabled { opacity: .6; cursor: not-allowed; }
+/* On a course page the button matches the one on Canadian course pages. */
+.us-purchase-button.us-purchase-button-wide { width: 100%; min-height: 48px; border-radius: var(--echelon-radius-control, 10px); }

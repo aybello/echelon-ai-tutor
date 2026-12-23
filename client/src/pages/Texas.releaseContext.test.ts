@@ -40,21 +40,16 @@ describe("Texas published course identity", () => {
     const html = renderToStaticMarkup(createElement(USStatePage));
     // Class D is one combined treatment/distribution card, not a duplicate in each stream.
     expect(html.match(/data-course-key="us-texas-class-d-water"/g)).toHaveLength(1);
-    expect(html).toContain("Texas-specific preparation");
-    expect(html).toContain("Covers Texas water treatment and water distribution");
-    expect(html).toContain("original questions based on the public TCEQ Class D topic scope");
-    expect(html).toContain("practice questions</strong>");
-    expect(html).toContain("<small> (as of ");
-    expect(html).toContain("is not endorsed by TCEQ");
-    for (const path of ["/us-texas-class-d-water", "/us-texas-class-d-water-mock", "/us-texas-class-d-water-flashcards"]) {
-      expect(html).toContain(`href="${path}?country=US&amp;state=TX"`);
-    }
-    expect(html).toContain("State-specific / no shared course.");
+    const card = html.split('data-course-key="us-texas-class-d-water"')[1].split("</article>")[0];
+    expect(card).toContain("Covers both water treatment and distribution.");
+    expect(card).toContain("practice questions</strong>");
+    expect(card).toContain("<small> (as of ");
+    expect(card).toContain('href="https://echelonpass.com/courses/us-texas-class-d-water?country=US&amp;state=TX"');
+    expect(html).toContain("is not affiliated with or endorsed by WPI, ABC, or any state certifying authority");
+    expect(html).toContain("Visit Texas Commission on Environmental Quality (TCEQ)");
     expect(html).toContain("Confirm the class on your TCEQ approval");
-    expect(html).toContain("Unlisted credentials need a separate review.");
     expect(html).not.toContain("do not invent a Texas Collection Class IV");
     expect(html).not.toContain("exploration cap");
-    expect(html).toContain("This course pass is not available to buy right now. Your free preview is still open.");
     expect(html).not.toContain("Dedicated prep is not available or being sold yet");
   });
 });

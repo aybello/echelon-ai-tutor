@@ -22,6 +22,7 @@ beforeAll(async () => {
     write: false,
     format: "iife",
     jsx: "automatic",
+    loader: { ".css": "empty" },
     stdin: {
       resolveDir: process.cwd(),
       loader: "tsx",
@@ -37,13 +38,13 @@ beforeAll(async () => {
         setup(b) {
           b.onResolve(
             {
-              filter: /^@\/(components\/SiteNav|hooks\/useOperatorInventory)$/,
+              filter: /^@\/(components\/(SiteNav|UsCoursePurchase)|hooks\/useOperatorInventory)$/,
             },
             args => ({ path: args.path, namespace: "fixture" })
           );
           b.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({
             contents:
-              "export default function Nav(){return null}; export const useOperatorInventory=()=>({countFor:()=>null})",
+              "export default function Nav(){return null}; export const usMarketingCatalogueHref=()=>undefined; export const useOperatorInventory=()=>({countFor:()=>null})",
           }));
         },
       },

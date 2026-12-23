@@ -33,7 +33,7 @@ function authorities(state: USStateConfig) {
 }
 
 function Message({ path, heading, text, action }: { path: string; heading: string; text: string; action: HeroAction }) {
-  return <CataloguePage path={path}>
+  return <CataloguePage path={path} us>
     <section className="mx-auto max-w-3xl px-6 py-20">
       <h1 className="text-3xl font-black tracking-tight">{heading}</h1>
       <p role="alert" className="mt-4 leading-7 text-slate-600">{text}</p>
@@ -111,11 +111,11 @@ export default function USStatePage() {
     main,
     ...(main.href === "#courses" ? [] : [{ label: "Browse courses", href: "#courses" }]),
     ...(regional && available ? [regionalAction] : []),
-    { label: "View pricing", href: `/us/courses?${new URLSearchParams({ state: state.code })}#course-prices` },
+    { label: "View pricing", href: `/us/courses?${new URLSearchParams({ state: state.code, ...(selected && available ? { stream: selected.key } : {}) })}#course-prices` },
   ];
   const programs = selected ? [selected, ...US_STREAMS.filter(item => item !== selected)] : US_STREAMS;
 
-  return <CataloguePage path={path}>
+  return <CataloguePage path={path} us>
     <RegionHero
       crumbs={[{ label: "Home", href: "/" }, { label: "States", href: "/us/states" }, { label: state.name }]}
       name={state.name}

@@ -12,6 +12,7 @@ import { useSiteLanguage, useT } from "@/lib/siteLanguage";
 import QcCoursePurchase from "@/components/QcCoursePurchase";
 import { quebecBank } from "@shared/quebecBanks";
 import { buildPricingHref, courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
+import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { usCataloguePassHref } from "@/lib/usCoursePass";
 import { getStateByCode, matchedUSCourses, US_STREAMS, usCourseHref, usCourseChoiceLabel } from "@shared/usExamRouting";
@@ -103,6 +104,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       ? usCataloguePassHref(course, state, track)
       : buildPricingHref(course.courseKey, province)
     : null;
+  const ownState = course?.courseKey === "us-texas-class-d-water" || (state && course && statePracticeBank(course.courseKey)?.stateCode === state.code);
   const independent = isUS && state && course && !matchedUSCourses(state, track).some(item => item.courseKey === course.courseKey);
   const study = isUS ? wastewaterStudy(state?.code, track, courses.length > 0) : undefined;
   const lesson = isUS ? localStudyLesson(state, course) : undefined;
@@ -138,7 +140,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
         <div>
           <strong><BookOpen size={17} /> {course.displayName}</strong>
           <p>
-            {isUS && state && (independent || course.examFamily === "us-state") ? t(`${state.name} exam preparation`, `Préparation à l'examen : ${state.name}`) : isUS ? t("WPI exam preparation", "Préparation à l'examen WPI")
+            {isUS && state && ownState ? t(`${state.name} exam preparation`, `Préparation à l'examen : ${state.name}`) : isUS && independent ? t("Multi-state practice", "Exercices pour plusieurs États") : isUS ? t("WPI exam preparation", "Préparation à l'examen WPI")
               : isQuebecCourse ? t("Quebec exam preparation, in French", "Préparation à l'examen du Québec, en français")
               : !isUS && province === "on" ? t("Ontario exam preparation", "Préparation à l'examen de l'Ontario")
               : t("WPI exam preparation", "Préparation à l'examen WPI")}

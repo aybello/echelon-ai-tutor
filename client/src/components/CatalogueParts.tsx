@@ -1,20 +1,22 @@
 import type { ReactNode } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import { usFooterLinks } from "@/lib/usFooterLinks";
 
 /**
  * The one design for a province, a state and their course lists. Canadian and
  * US pages both render these parts, so a change here changes both countries.
  */
-export function CataloguePage({ path, children }: { path: string; children: ReactNode }) {
+export function CataloguePage({ path, us, children }: { path: string; us?: boolean; children: ReactNode }) {
+  const search = useSearch();
   return <>
     <main className="public-redesign public-redesign-seo min-h-screen bg-slate-50 text-slate-900">
       <SiteNav currentPath={path} variant="marketing" />
       {children}
     </main>
-    <SiteFooter />
+    <SiteFooter currentPath={path} search={search} us={us ? usFooterLinks(path, search) : undefined} />
   </>;
 }
 

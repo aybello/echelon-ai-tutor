@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { US_STATE_CONFIGS, matchedUSCourses } from "../shared/usExamRouting";
+import { US_STATE_CONFIGS, usCatalogueCourses } from "../shared/usExamRouting";
 import { getCourseSeoPage } from "../shared/seoCatalog";
 import {
   US_COURSES_META,
@@ -22,7 +22,7 @@ it("publishes the same directory and catalogue information in the HTML and WebPa
   }
 });
 
-it("includes local credentials and only real course details for the program matches in all 50 states", () => {
+it("includes local credentials and a real details page for every course in all 50 states", () => {
   const summaries = new Set<string>();
   for (const state of Object.values(US_STATE_CONFIGS)) {
     const page = STATIC_PAGE_META.find(
@@ -43,13 +43,13 @@ it("includes local credentials and only real course details for the program matc
         /href="https:\/\/echelonpass\.com(\/courses\/[^"]+)"/g
       ),
     ].map(match => match[1]);
-    const expected = matchedUSCourses(state).flatMap(course => {
+    const expected = usCatalogueCourses(state).map(course => {
       const detail = getCourseSeoPage(course.courseKey);
-      return detail
-        ? [`${detail.path}?country=US&amp;state=${state.code}`]
-        : [];
+      expect(detail, course.courseKey).toBeDefined();
+      return `${detail!.path}?country=US&amp;state=${state.code}`;
     });
-    expect(links.sort(), state.code).toEqual(expected.sort());
+    // A combined course appears under both of its streams.
+    expect([...new Set(links)].sort(), state.code).toEqual(expected.sort());
   }
   expect(summaries.size).toBe(50);
 });

@@ -73,7 +73,7 @@ export function usCourseCardDetails(course: CourseEntry, state?: USStateConfig, 
 }
 
 /** Licenses in the order an operator earns them, with mixed reviews after them. */
-function inLadderOrder(courses: CourseEntry[]): CourseEntry[] {
+export function inLadderOrder(courses: CourseEntry[]): CourseEntry[] {
   const rank = (course: CourseEntry) => {
     const level = CLASS_ORDER.indexOf(course.courseKey === "us-texas-class-d-water" ? "Class D" : stateLevelLabel(course.courseKey));
     return (level < 0 ? 0 : level) + (course.displayName.endsWith("General Practice") ? 10 : 0);

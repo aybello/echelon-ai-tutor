@@ -87,3 +87,13 @@ After deployment, run `pnpm exec tsx scripts/verifyRegionalSeo.ts` from the rele
 - **Reminder and follow-up emails carry the company name and mailing address.** [renderEchelonEmail](../../server/emailDesign.ts) adds them to every footer.
 - **A pricing link that names a course opens on its price and buy button.** `product` is the canonical parameter. `course` stays supported because sent emails use it.
 - **The owner is told when the payment page fails.** [Checkout alerts](../../server/checkoutFailureAlert.ts) send the first failure at once, then at most one message every 30 minutes, without buyer details.
+
+## One design for Canada and the United States
+
+**23 December 2026** · The owner's instruction: "The site needs to be uniform."
+
+- **A province, a state and a course page share their parts.** [CatalogueParts](../../client/src/components/CatalogueParts.tsx) holds the header, title band, requirements panel, course card and footer. Change the part, not one country's page. This replaces the separate US state layout and its second menu.
+- **Every course on sale has a public page.** [The catalogue](../../shared/seoCatalog.ts) includes each released US state course. Releasing another needs its own [study example](../../shared/usStateCourseExamples.ts), and the test recalculates every worked answer.
+- **Independence is stated once on a page and in the footer.** Course cards do not repeat it. This replaces the warning on each US card. A course opened from a state that does not use its exam still shows [that note](../../client/src/components/USCourseFit.tsx) beside the buy button, and stays on sale.
+- **State courses use short names that keep their scope.** The three Texas "General Practice" courses mix topics and are not a TCEQ license type, so they keep those words and sort after the licenses.
+- **US passes are bought on the course page.** Canadian passes still go through Pricing, where the province is confirmed. Employer pages never link to learner prices.

@@ -84,8 +84,8 @@ describe("shared Canadian navigation", () => {
       expect(html).toContain('href="/team"');
     }
     const us = desktop(render("/us"));
-    labelsInOrder(us, ["Courses", "Teams", "Partnerships", "Blog", "US", "Resources"]);
-    expect(us).not.toContain('href="/jobs"');
+    labelsInOrder(us, homeLabels.filter(label => label !== "Continuing education"));
+    for (const href of ["/partnerships", "/jobs", "/blog"]) expect(us).not.toContain(`href="${href}"`);
     expect(us).toContain('href="https://echelonpass.com/"');
   });
 

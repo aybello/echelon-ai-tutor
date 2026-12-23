@@ -10,14 +10,14 @@ export const US_COURSES_META = {
   title: "US Water & Wastewater Operator Exam Courses | Echelon Institute",
   description:
     "Find water and wastewater operator exam prep by state and stream. Review WPI Classes I–IV, state-specific courses and independent practice before you choose.",
-  h1: "US water and wastewater operator exam courses",
+  h1: "US Water and Wastewater Operator Exam Courses",
 };
 
 export const US_STATE_DIRECTORY_META = {
   title: "Water & Wastewater Operator Exam Prep by State | Echelon Institute",
   description:
     "Find your state’s water and wastewater operator exams. Compare local grades, check official sources and explore available courses and practice.",
-  h1: "Water and wastewater operator exam prep by state",
+  h1: "Water and Wastewater Operator Exam Prep by State",
 };
 
 // Examples come from the local levels and sources in usExamResearch. These
@@ -80,7 +80,7 @@ export function usStateSeo(state: USStateConfig) {
   return {
     title: `${state.name} Water & Wastewater Operator Exam Prep | Echelon Institute`,
     description: `Prepare for ${state.name} water and wastewater operator exams. ${focus}`,
-    h1: `${state.name} water and wastewater operator exam prep`,
+    h1: `${state.name} Water and Wastewater Operator Exam Prep`,
     focus,
   };
 }

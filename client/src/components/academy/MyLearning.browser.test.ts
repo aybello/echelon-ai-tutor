@@ -146,7 +146,7 @@ it.each([
   ["/continuing-education/ceu-basic-safety", ".echelon-brand", "/"],
   ["/about", ".site-footer-brand", "/"],
   ["/us/courses", ".echelon-brand", "/us"],
-  ["/us/teams", ".us-footer-brand", "/us"],
+  ["/us/teams", ".site-footer-brand", "/us"],
   ["/interactive-learning", ".interactive-learning__brand", "/"],
   ["/courses/oit/interactive", ".interactive-learning__brand", "/"],
   ["/quebec", ".echelon-brand", "/"],

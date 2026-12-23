@@ -22,7 +22,7 @@ import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import USCourseCard from "@/components/USCourseCard";
 import { CourseCard, CourseGrid } from "@/components/CatalogueParts";
 import { CoursePracticeCount } from "@/components/CoursePracticeCount";
-import { usCourseCardDetails } from "@/lib/usStateCourses";
+import { inLadderOrder, usCourseCardDetails } from "@/lib/usStateCourses";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { US_COURSES_META } from "@shared/usStateSeo";
 import { usRegistrationCheck } from "@shared/usProgramSummary";
@@ -251,10 +251,10 @@ function CourseCatalogue() {
             <USCourseCard inventory={inventory} key={selected.courseKey} course={selected} state={state} selected independent={practiceCourses.some(course => course.courseKey === selected.courseKey)} />
           </div>}
       </section>}
-      {listed.length > 0 && <section className="us-course-section us-catalogue public-redesign-seo" aria-label="Courses">
+      {listed.length > 0 && <section className="us-course-section us-catalogue public-redesign public-redesign-seo" aria-label="Courses">
         {US_STREAMS.filter(item => listed.some(course => course.track === item.key)).map(item => <section key={item.key} className="us-stream-courses">
           <h2>{item.label}</h2>
-          <CourseGrid>{listed.filter(course => course.track === item.key).map(course => {
+          <CourseGrid>{inLadderOrder(listed.filter(course => course.track === item.key)).map(course => {
             const card = usCourseCardDetails(course, state, stream?.key);
             return card && <CourseCard key={card.key} courseKey={card.courseKey} trackLabel={card.trackLabel} displayName={card.displayName}
               levelLabel={card.levelLabel} count={<CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />}

@@ -10,6 +10,7 @@ import { usCoursePassHref } from "@shared/funnelNavigation";
 import { usCourseDetailHref } from "@shared/usStateSeo";
 import { combinedUSWaterPracticeScope, usLocalExamLabel, type USStreamKey } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
+import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { formatProductPrice } from "@shared/products";
 import UsCoursePurchase from "./UsCoursePurchase";
 
@@ -24,7 +25,7 @@ type CourseCardProps = {
 
 function describeCourse({ course, state, independent }: CourseCardProps) {
   if (independent) return {
-    label: state ? `${state.name} course` : "Multi-state course",
+    label: state && statePracticeBank(course.courseKey)?.stateCode === state.code ? `${state.name} course` : "Multi-state practice",
     description: independentWastewaterScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Practice questions with worked solutions, a timed mock exam and flashcards. Try 15 questions free.",
   };
   if (course.courseKey === "us-texas-class-d-water") return {

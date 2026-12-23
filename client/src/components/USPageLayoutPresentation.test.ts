@@ -23,10 +23,6 @@ beforeAll(async () => {
 afterAll(async () => { await browser?.close(); });
 
 const markup = `<div class="us-page">
-  <nav class="us-subnav"><div class="us-main">
-    <a href="#overview">US overview</a><a href="#states">Find your state</a>
-    <a href="#courses">Courses</a><a href="#resources">Resources</a>
-  </div></nav>
   <section class="us-hero"><div class="us-main"><p id="direct-copy">Direct hero copy</p></div></section>
   <main class="echelon-homepage usl"><section class="us-hero"><div class="homepage-hero">
     <div class="course-path-hero"><p class="course-path-intro">Homepage lead</p><p class="homepage-hero-note">Homepage note</p></div>
@@ -55,12 +51,11 @@ describe("separate US layout presentation", () => {
     const guide = [...read("components/GuideNav.tsx").matchAll(/import "(\.\/US[^"\n]+\.css)";/g)].map(match => match[1]);
     expect(guide).toEqual(imports);
     expect(historical).not.toContain("#free-study");
-    expect(historical).not.toContain("max-width: 354px");
     expect(presentation).toContain(".us-page #free-study { scroll-margin-top: calc(var(--us-header-height) + 16px); margin-bottom: 32px; }");
     expect(presentation).toContain(".us-page #free-study > .us-kicker { margin-bottom: 7px; }");
   });
 
-  it.each([320, 354, 390, 510, 768, 1280])("preserves computed presentation and tap targets at %ipx without requests", async width => {
+  it.each([320, 390, 768, 1280])("preserves computed presentation at %ipx without requests", async width => {
     const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block" });
     // Chromium only parses inline local CSS/HTML; abort every potential request.
     await context.route("**/*", route => route.abort());
@@ -88,30 +83,6 @@ describe("separate US layout presentation", () => {
         });
         expect(study).toEqual({ scroll: "84px", margin: "32px" });
         expect(await page.locator("#free-study > .us-kicker").evaluate(node => getComputedStyle(node).marginBottom)).toBe("7px");
-        const nav = await page.locator(".us-subnav .us-main").evaluate(node => {
-          const style = getComputedStyle(node);
-          return { display: style.display, padding: style.paddingLeft, gap: style.gap, columns: style.gridTemplateColumns.split(" ").length };
-        });
-        expect(nav.display).toBe(width <= 354 ? "grid" : "flex");
-        if (width <= 354) expect(nav.columns).toBe(2);
-        if (width <= 510) expect(nav).toMatchObject({ padding: "8px", gap: "0px" });
-        // Font widths differ between machines and phones. Check the row with the
-        // default font and again with letters set much wider.
-        for (const spacing of ["0", ".12em"]) {
-          await page.addStyleTag({ content: `.us-subnav a { letter-spacing: ${spacing}; }` });
-          const links = await page.locator(".us-subnav a").evaluateAll(nodes => nodes.map(node => {
-            const box = node.getBoundingClientRect();
-            return { height: box.height, left: box.left, right: box.right, top: box.top, clipped: node.scrollWidth > node.clientWidth + 1 };
-          }));
-          expect(links).toHaveLength(4);
-          if (width > 354 && width <= 510) expect(new Set(links.map(link => link.top)).size).toBe(1);
-          for (const link of links) {
-            expect(link.height).toBeGreaterThanOrEqual(44);
-            expect(link.left).toBeGreaterThanOrEqual(0);
-            expect(link.right).toBeLessThanOrEqual(width);
-            expect(link.clipped).toBe(false);
-          }
-        }
       }
     } finally { await context.close(); }
   }, 20000);
