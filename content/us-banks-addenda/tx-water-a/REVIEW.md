@@ -355,16 +355,16 @@ Nitrate is an acute contaminant because short-term exposure above its limit can 
 
 ### 299: Rules, licensing and records (Class C depth) (medium)
 
-A Class A applicant's file lists total experience but does not separate the specific field sought. Why does that matter under the rule?
+A Class A public water applicant wants to use college hours in place of experience. What is the most experience that can be replaced?
 
-- **A.** Class A applicants are exempt from the field-specific rule
-- **B.** Experience at one utility merges all water fields
-- **C.** Total experience is counted twice when the field is not stated on the form
-- **D.** At least half the experience must be in the specific field sought
+- **A.** Four years
+- **B.** Three years
+- **C.** One year
+- **D.** Two years
 
-**Answer: D. At least half the experience must be in the specific field sought**
+**Answer: D. Two years**
 
-Public water applicants must show at least half of their experience in the specific field sought, so the file must distinguish that field.
+Under 30 TAC §30.390, Class A and Class B applicants may substitute up to two years of the required experience. Class C applicants may substitute up to one year.
 
 ### 300: Rules, licensing and records (Class C depth) (easy)
 

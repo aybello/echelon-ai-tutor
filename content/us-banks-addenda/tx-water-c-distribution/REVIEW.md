@@ -1484,18 +1484,18 @@ A "wet tap" (tapping sleeve and valve) on an existing main allows what?
 
 Tapping under pressure adds a branch or service without taking the existing main out of service.
 
-### 365: Distribution (medium)
+### 365: Distribution (easy)
 
-An operator must keep a minimum pressure throughout the distribution system under normal demand. What value is widely used as that minimum working pressure?
+What minimum pressure must a Texas distribution system be designed to hold at normal flow?
 
-- **A.** About 80 psi at the service connection
-- **B.** About 5 psi at the service connection
-- **C.** About 120 psi at the service connection
-- **D.** About 20 psi at the service connection
+- **A.** 15 psi
+- **B.** 20 psi
+- **C.** 50 psi
+- **D.** 35 psi
 
-**Answer: D. About 20 psi at the service connection**
+**Answer: D. 35 psi**
 
-Systems are generally kept at or above 20 psi everywhere; many utilities target 35 to 60 psi during normal demand.
+TCEQ rules call for a design minimum of 35 psi at all points at normal flow. The 20 psi minimum applies with fire flow added.
 
 ### 366: Distribution (medium)
 

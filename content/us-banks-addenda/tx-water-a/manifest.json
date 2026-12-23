@@ -14,7 +14,7 @@
   "count": 229,
   "calculations": 68,
   "fullBankCount": 500,
-  "sha256": "91978fc7c2f8286e2fff14a6a285efd068f85650fa674030b7c551fb294c28c3",
+  "sha256": "9e3278cc3daf0c5abc83610bc5aed03e49d535fdab05241ae33389e5a39d0988",
   "modules": {
     "Disinfection": 29,
     "Surface water treatment": 30,

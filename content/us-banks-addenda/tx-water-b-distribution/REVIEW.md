@@ -457,18 +457,18 @@ When responding to a main break, an early priority is to do what?
 
 Crews locate boundary valves to isolate the break, control water, and keep the site and public safe.
 
-### 286: General (hard)
+### 286: General (easy)
 
-The Lead and Copper Rule sets an action level for lead at which concentration?
+What lead action level applies to public water systems until November 1, 2027?
 
-- **A.** 1.3 mg/L at the 90th percentile
+- **A.** 0.2 mg/L at the 90th percentile
 - **B.** 5.0 mg/L at the 90th percentile
-- **C.** 0.2 mg/L at the 90th percentile
+- **C.** 1.3 mg/L at the 90th percentile
 - **D.** 0.015 mg/L at the 90th percentile
 
 **Answer: D. 0.015 mg/L at the 90th percentile**
 
-The lead action level is 0.015 mg/L; copper's action level is 1.3 mg/L, both measured at the 90th percentile.
+The action level is 0.015 mg/L until then. The revised federal rule lowers it to 0.010 mg/L from November 1, 2027. Copper stays at 1.3 mg/L.
 
 ### 287: General (easy)
 
@@ -1211,18 +1211,18 @@ A "wet tap" (tapping sleeve and valve) on an existing main allows what?
 
 Tapping under pressure adds a branch or service without taking the existing main out of service.
 
-### 344: Storage and distribution (medium)
+### 344: Storage and distribution (easy)
 
-An operator must keep a minimum pressure throughout the distribution system under normal demand. What value is widely used as that minimum working pressure?
+What minimum pressure must a Texas distribution system be designed to hold at normal flow?
 
-- **A.** About 80 psi at the service connection
-- **B.** About 5 psi at the service connection
-- **C.** About 20 psi at the service connection
-- **D.** About 120 psi at the service connection
+- **A.** 15 psi
+- **B.** 20 psi
+- **C.** 35 psi
+- **D.** 50 psi
 
-**Answer: C. About 20 psi at the service connection**
+**Answer: C. 35 psi**
 
-Systems are generally kept at or above 20 psi everywhere; many utilities target 35 to 60 psi during normal demand.
+TCEQ rules call for a design minimum of 35 psi at all points at normal flow. The 20 psi minimum applies with fire flow added.
 
 ### 345: Storage and distribution (medium)
 

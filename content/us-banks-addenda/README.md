@@ -24,4 +24,4 @@ The v2 questions were checked (all math recalculated, wording read) and then cor
 
 The general Water B and C folders also keep the TCEQ need-to-know questions from the 2026-12-17 audit.
 
-All questions are still marked `unreviewed`. A certified operator should spot-check about 25 per course before import. Nothing here has been imported.
+Rule and limit questions were compared with the official Texas and federal rule text on 2026-12-23. Questions keep the `unreviewed` status that the importer expects. Nothing here has been imported.

@@ -14,7 +14,7 @@
   "count": 250,
   "calculations": 75,
   "fullBankCount": 500,
-  "sha256": "888197403476c4e8e21296737babf6a9ef0e86c0b3a43a277cb8e72cb47112cf",
+  "sha256": "6688e1c9c53ce55a94736f550127e05127ae354e1f18e49ec9e3a85694acdb42",
   "modules": {
     "Safety": 23,
     "General": 18,
@@ -26,9 +26,9 @@
     "Math": 45
   },
   "difficulty": {
-    "medium": 157,
-    "easy": 56,
-    "hard": 37
+    "medium": 156,
+    "easy": 58,
+    "hard": 36
   },
   "answerPositions": [
     63,
