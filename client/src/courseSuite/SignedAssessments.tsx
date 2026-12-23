@@ -24,7 +24,7 @@ export function Button({ className = '', ...props }: ButtonHTMLAttributes<HTMLBu
   return <button type='button' className={`machinist-button min-h-11 rounded-md bg-blue-900 px-4 py-2 font-semibold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800 disabled:bg-slate-600 disabled:opacity-75 ${className}`.trim()} {...props} />;
 }
 
-type Active = { status: 'active'; ticket: string; deadline: number; serverNow: number; items: readonly SuitePrompt[] };
+type Active = { transferable?: boolean; status: 'active'; ticket: string; deadline: number; serverNow: number; items: readonly SuitePrompt[] };
 type ReviewItem = SuitePrompt & { unscored?: boolean; selected: number | null; key: number; explanation: string; steps: readonly string[] };
 type Report = { status: 'submitted'; ticket: string; items: readonly ReviewItem[]; correct: number; total: number; passed: boolean; unanswered: number; breakdown: readonly { area: string; correct: number; total: number }[] };
 type Reply = Active | Report | { status: 'expired' } | { status: 'sealed' };
@@ -34,20 +34,22 @@ type PracticeFeedback = { id: string; correct: boolean; key: number; explanation
 export interface SignedAuthority {
   practiceAnswer(id: string, choice: number): Promise<PracticeFeedback>;
   start(): Promise<Active>;
-  resume(ticket: string): Promise<Reply>;
+  saveTransfer?(progress: Selections): Promise<boolean>;
+  claimTransfer?(device: string): Promise<{ active: Active; pos: number; answers: (number | null)[] }>;
+  resume(ticket: string, device?: string): Promise<Reply>;
   review(receipt: string): Promise<Report>;
-  finish(ticket: string, answers: (number | null)[]): Promise<Exclude<Reply, Active>>;
+  finish(ticket: string, answers: (number | null)[], device?: string): Promise<Exclude<Reply, Active>>;
 }
-type Selections = { pos: number; ticket: string; answers: (number | null)[] };
+type Selections = { device?: string; pos: number; ticket: string; answers: (number | null)[] };
 export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 'submitted'; pos: number; ticket: string; attempt: string } | { kind: 'expired'; attempt?: string };
 export type SignedSession = {
   /** An optional course-specific practice filter. The source book and scoring stay unchanged. */
   practiceFocus?: ReadonlySet<string>;
   /** Available when a course can map a submitted mock area to a separate practice pool. */
   practiceArea?: (area: string) => void;
-  saved: { practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
+  saved: { receiver?: string; practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
   // A refused sending patch must not be followed by a finish POST.
-  save: (patch: { pid?: string; seen?: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
+  save: (patch: { receiver?: string; pid?: string; seen?: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
   beginStart: () => string | null; retainStart: (operation: string, mock: ({ kind: 'open' } & Selections) | null) => boolean;
   changeModule: (value: string | null) => void; retainReceipt: (attempt: string, receipt: string) => void; denied: () => void; startLimitMessage?: string;
 };
@@ -358,6 +360,7 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
   const N = (mockFormat ?? course.exam).questions;
   const unscored = mockFormat?.unscored ?? 0;
   const scored = N - unscored;
+  const [moved, setMoved] = useState(false);
   const starting = b.saved.startOperation?.pending === true;
   const { busy, error, run } = useCall(b);
   const [packet, setPacket] = useState<Active | Report | null>(null);
@@ -365,7 +368,7 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
   const [confirm, setConfirm] = useState<'finish' | 'discard' | null>(null);
   const seconds = useSeconds(end);
   function showActive(p: Active, started: number) {
-    setConfirm(null); setEnd(started + Math.max(0, p.deadline - p.serverNow)); setPacket(p);
+    setMoved(false); setConfirm(null); setEnd(started + Math.max(0, p.deadline - p.serverNow)); setPacket(p);
   }
   function receive(p: Reply, started: number) {
     setConfirm(null);
@@ -399,8 +402,39 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
       } catch (e) { b.retainStart(operation, null); throw e; }
     }, (p, started) => { if (p) showActive(p, started); });
   }
+  function send() {
+    if (!live?.transferable || d?.kind !== 'open' || !authority.saveTransfer || seconds <= 30 || confirm) return;
+    if (!window.confirm('Save and leave this device? The timer keeps running. Resume the same exam on your other device.')) return;
+    const progress = { ticket: d.ticket, pos: d.pos, answers: [...d.answers], device: d.device };
+    void run(() => authority.saveTransfer!(progress), ok => {
+      if (ok !== true) throw new InvalidCourseReply('Could not verify the transfer. Please retry.');
+      discard();
+      setMoved(true);
+    });
+  }
+  function claim() {
+    if ((d && d.kind !== 'expired') || starting || !authority.claimTransfer) return;
+    void run(async () => {
+      // Retry with this tab's original receiver if delivery was interrupted.
+      const device = b.saved.receiver ?? crypto.randomUUID();
+      b.save({ receiver: device });
+      try { return { device, reply: await authority.claimTransfer!(device) }; }
+      catch (error) {
+        if (error instanceof TRPCClientError && error.data?.code === 'NOT_FOUND')
+          throw new InvalidCourseReply('No saved transfer for this course and grade. Save on your other device first, then return here before time runs out.');
+        throw error;
+      }
+    }, ({ device, reply: { active, pos, answers } }, started) => {
+      validateActiveMock(active, N, durationMinutes);
+      if (!active.transferable || !Number.isInteger(pos) || pos < 0 || pos >= N ||
+          !Array.isArray(answers) || answers.length !== N ||
+          answers.some(a => a !== null && (!Number.isInteger(a) || a < 0 || a > 3)))
+        throw new InvalidCourseReply('The saved answers could not be verified. Retry to restore the mock.');
+      if (b.save({ mock: { kind: 'open', device, ticket: active.ticket, pos, answers } })) showActive(active, started);
+    });
+  }
   function resume() {
-    if (d?.kind === 'open') void run(() => authority.resume(d.ticket), receive);
+    if (d?.kind === 'open') void run(() => authority.resume(d.ticket, d.device), receive);
     if (d?.kind === 'submitted') void run(() => authority.review(d.ticket), receive);
   }
   function finish() {
@@ -410,7 +444,7 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
     const latched = b.save({ mock: { ...d, answers, kind: 'sending' } }); setConfirm(null); setPacket(null); setEnd(null);
     if (!latched) return;
     void run(async () => {
-      const reply = await authority.finish(d.ticket, [...answers]);
+      const reply = await authority.finish(d.ticket, [...answers], d.device);
       if (reply.status === 'submitted') {
         validateSubmittedMock(reply, N, passPercent, unscored);
         if (reply.items.some((item, index) => item.selected !== answers[index])) throw new InvalidCourseReply('The course service returned an inconsistent submitted report for these final selections. Your saved submission has not been replaced. Retry the locked selections.');
@@ -451,6 +485,8 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
     <Notice busy={busy} error={error} />
     {(!d || d.kind === 'expired') && <div className='space-y-2'>
       {d?.kind === 'expired' && <p role='status'>{mockFormat?.passPercent !== undefined ? 'Time ran out.' : 'The server deadline passed.'} This attempt has no score or review. Start a new mock when ready.</p>}
+      {moved && <p role="status">Saved for transfer. Sign in on the other device, open this same course and grade and choose “Resume a transferred exam”. The timer keeps running.</p>}
+      {!starting && authority.claimTransfer && <div><button type="button" className="min-h-11 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-blue-800 disabled:opacity-60" disabled={busy} onClick={claim}>Resume a transferred exam</button></div>}
       {starting ? <p role='status'>Waiting for the mock start. If delivery was interrupted, discard this request before starting again.</p> : <Button disabled={busy} onClick={start}>{d ? `Start a new ${duration} mock` : `Start ${duration} mock now`}</Button>}
     </div>}
     {d?.kind === 'sending' && <div className='space-y-2'><p>The final answer set is locked. If delivery was interrupted, retry these same selections before the deadline.</p><Button disabled={busy} onClick={finish}>Retry final submission</Button></div>}
@@ -489,6 +525,10 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
         {inSuite && result && <CourseSuiteTutor reference={{ kind: 'review', id: detail.id, receipt: result.ticket }} />}
       </div>}
       {live && confirm !== 'finish' && <div className={row}><Button disabled={busy || !!confirm || picks[at] == null} onClick={() => choose(null)}>Clear selection</Button><Button disabled={busy || !!confirm} onClick={() => setConfirm('finish')}>Finish mock…</Button></div>}
+      {live?.transferable && authority.saveTransfer && !confirm && <div className="space-y-2 border-t border-slate-200 pt-3">
+        <p className="text-sm">Your exam timer keeps running during a transfer.</p>
+        <button type="button" className="min-h-11 rounded-lg border bg-white px-3 py-2 font-semibold text-blue-800 disabled:opacity-60" disabled={busy || seconds <= 30} onClick={send}>Save and switch device</button>
+      </div>}
       {live && confirm === 'finish' && <div className='space-y-2 rounded-md border border-blue-900 p-3'><p>Submit these final selections? {unscored > 0
         ? <>{gaps} of {N} unanswered. Any unanswered scored question counts as incorrect.</>
         : <>{gaps} unanswered will count wrong.</>} You cannot change this submission.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep working</Button><Button disabled={busy} onClick={finish}>Submit final answers</Button></div></div>}

@@ -11,6 +11,15 @@ import { wastewaterPaths, wastewaterReviewRoot, wastewaterStudyHref, wastewaterS
 
 let browser: Browser, script: string, css: string;
 let grants: string[] = [];
+const transfer = vi.hoisted(() => ({ enabled: false }));
+
+vi.mock("../../../server/signedMockHandoff", async original => {
+  const actual = await original<typeof import("../../../server/signedMockHandoff")>();
+  const { memorySignedStore } = await import("../../../server/testHelpers/signedHandoffStore");
+  const { store } = memorySignedStore();
+  store.available = async () => transfer.enabled;
+  return { ...actual, signedHandoff: (issuer: string, version: string) => actual.signedHandoff(issuer, version, store) };
+});
 
 vi.mock("../../../server/_core/accessService", async original => ({
   ...await original<typeof import("../../../server/_core/accessService")>(),
@@ -37,7 +46,7 @@ beforeAll(async () => {
         resolveDir: process.cwd(), contents: args.path.endsWith("useAuth")
           ? "export const useAuth=()=>({user:location.pathname.startsWith('/admin/') ? {role:'admin',id:17} : null,loading:false})"
           : `import {TRPCClientError} from '@trpc/client';
-             const names=['identity','open','practiceAnswer','start','resume','finish','review','tutor'];
+             const names=['identity','open','practiceAnswer','start','saveTransfer','claimTransfer','resume','finish','review','tutor'];
              const wastewaterCourse=Object.fromEntries(names.map(method=>[method,{mutate:async input=>{
                const value=await window.reviewRpc(method,input);
                if (value?.failure) throw Object.assign(new TRPCClientError('Unavailable'), {data:{code:value.failure}});
@@ -175,7 +184,7 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
       state.tutor = input as Parameters<Caller["tutor"]>[0];
       return { reply: "Practice review received." };
     }
-    if (!["identity", "open", "practiceAnswer", "start", "resume", "finish", "review"].includes(method)) throw new Error("Unexpected service");
+    if (!["identity", "open", "practiceAnswer", "start", "saveTransfer", "claimTransfer", "resume", "finish", "review"].includes(method)) throw new Error("Unexpected service");
     const rpc = wastewaterCourseRouter.createCaller({ studentEmail: state.studentEmail, res: { setHeader() {} } } as unknown as TrpcContext);
     try {
       // Keep a test-side record of the real packets crossing the RPC bridge.
@@ -184,6 +193,7 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
       if (method === "open" && state.missingLessons) return { ...(reply as object), lessons: [] };
       if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined, sdMockVersion: undefined };
       if (method === "start" || method === "resume") state.attempts.push(reply as Attempt);
+      if (method === "claimTransfer") state.attempts.push((reply as { active: Attempt }).active);
       if (method === "finish") state.answers = (input as Parameters<Caller["finish"]>[0]).answers;
       if (method === "finish" || method === "review") state.reports.push(reply as Report);
       return reply;
@@ -789,3 +799,49 @@ it("filters verified practice by grade, topic and calculations without mixing in
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }, 20000);
+
+it("transfers a paid NY exam between isolated browsers with its exact selections, grade, ordering and timer", async () => {
+  transfer.enabled = true;
+  const url = wastewaterStudyHref("treatment", "NY") + "&tab=mock&grade=";
+  const profile = nyExamProfile("wastewater-treatment", "3A")!;
+  let original!: Attempt;
+  try {
+    await learnerFixture(async (page, open, state) => {
+      grants = ["us-ww-treatment"];
+      state.studentEmail = "operator@example.test";
+      await open(url + "3A");
+      await page.getByRole("button", { name: "Start three-hour mock now" }).click();
+      original = await checkActive(page, state, profile);
+      await page.getByRole("radio").first().check();
+      await jumpTo(page).selectOption("109");
+      await page.getByRole("radio").nth(2).check();
+      page.once("dialog", dialog => dialog.accept());
+      await page.getByRole("button", { name: "Save and switch device" }).click();
+      await page.getByText(/Saved for transfer/).waitFor();
+      expect(await page.evaluate(() => JSON.stringify([sessionStorage, localStorage]))).not.toContain(original.ticket);
+    });
+    await learnerFixture(async (page, open, state) => {
+      grants = ["us-ww-treatment"];
+      state.studentEmail = "operator@example.test";
+      const claim = page.getByRole("button", { name: "Resume a transferred exam" });
+      await open(url + "3");
+      await claim.click();
+      await page.getByText(/No saved transfer/).waitFor();
+      await open(url + "3A");
+      await claim.click();
+      const received = await checkActive(page, state, profile, 2);
+      expect(received).toEqual({ ...original, serverNow: received.serverNow });
+      expect(await jumpTo(page).inputValue()).toBe("109");
+      expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
+      expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain(original.ticket);
+      await open(url + "3A");
+      await page.getByRole("button", { name: "Resume existing attempt" }).click();
+      await checkActive(page, state, profile, 2);
+      await page.getByRole("button", { name: "Finish mock…" }).click();
+      await page.getByRole("button", { name: "Submit final answers" }).click();
+      await checkReview(page, state, profile, original);
+      expect(state.answers).toEqual([0, ...Array(108).fill(null), 2]);
+      expect(state.calls).not.toContain("start");
+    });
+  } finally { transfer.enabled = false; }
+}, 30000);
