@@ -595,7 +595,8 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <SiteLanguageProvider>
         <TooltipProvider>
-          <Toaster />
+          {/* Top of the screen. At the bottom, messages covered the Next question button. */}
+          <Toaster position="top-center" />
           <GoogleAdsMeasurement />
           <div className="echelon-system-shell page-enter">
             {/* <main> landmark for accessibility — required by WCAG 2.1 */}
