@@ -83,6 +83,14 @@ describe("canonical individual funnel context", () => {
     expect(readPricingSelection("product=class3-water&province=unsafe").province).toBe("ON");
   });
 
+  it("selects the course named by a reminder, follow-up or study-plan email", () => {
+    expect(readPricingSelection("course=class4-water")).toEqual({ province: "ON", requestedProductKey: "class4-water" });
+    expect(readPricingSelection("course=class1-wastewater")).toEqual({ province: "ON", requestedProductKey: "class1-ww" });
+    expect(readPricingSelection("course=wpi-class2-water")).toEqual({ province: "BC", requestedProductKey: "wpi-class2-water" });
+    expect(readPricingSelection("product=oit&course=class4-water").requestedProductKey).toBe("oit");
+    expect(readPricingSelection("course=not-a-course").requestedProductKey).toBe("");
+  });
+
   it("preserves an explicit province or a validated state on a US-site cancellation", () => {
     const origin = "https://echelonpass.com";
     const key = "wpi-class3-water";

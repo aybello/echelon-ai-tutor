@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderEchelonEmail } from './emailDesign';
+import { MAILING_ADDRESS, renderEchelonEmail } from './emailDesign';
 
 const logo='https://echeloninstitute.ca/manus-storage/public/echelon-logo_fc908199.png';
 
@@ -34,6 +34,10 @@ describe('approved navy and white email shell', () => {
     expect(html.indexOf(heading)).toBeLessThan(html.indexOf(body));
     expect(html.indexOf(body)).toBeLessThan(html.indexOf(footer));
     expect(html.match(/<a /g)).toHaveLength(2);
+  });
+
+  it('names the sender and its mailing address in every footer', () => {
+    expect(renderEchelonEmail({headingHtml:'Heading',bodyHtml:'Body',footerHtml:'<p>Footer</p>'})).toContain(MAILING_ADDRESS);
   });
 
   it('does not invent footer content or contact destinations', () => {
