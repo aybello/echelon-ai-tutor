@@ -588,7 +588,7 @@ export default function FormulasWQA() {
                         {f.formula}
                       </div>
                       {f.units && (
-                        <div style={{ marginTop: 6, fontSize: 12, color: "#5B6B82" }}>Units: <strong>{f.units}</strong></div>
+                        <div style={{ marginTop: 6, fontSize: 12, color: "#475569" }}>Units: <strong>{f.units}</strong></div>
                       )}
                     </div>
                     <div style={{ padding: "16px 20px" }}>

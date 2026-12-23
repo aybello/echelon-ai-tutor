@@ -22,7 +22,7 @@ const SAMPLING_PROCEDURES = [
   {
     title: "Microbiological Sampling (Total Coliform / E. coli)",
     icon: "🦠",
-    color: "#DC2626",
+    color: "#B91C1C",
     bg: "#FEF2F2",
     steps: [
       "Use sterile, pre-labelled sample bottles with sodium thiosulfate (Na₂S₂O₃) dechlorinating agent",
@@ -39,7 +39,7 @@ const SAMPLING_PROCEDURES = [
   {
     title: "Chlorine Residual (Free & Total)",
     icon: "🟡",
-    color: "#D97706",
+    color: "#B45309",
     bg: "#FFFBEB",
     steps: [
       "Measure in the field immediately — chlorine dissipates rapidly after collection",
@@ -161,7 +161,7 @@ function ChainOfCustody() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
               <span style={{ fontSize: 12, fontWeight: 800, color: "#1D4ED8", background: "#DBEAFE", padding: "4px 10px", borderRadius: 20 }}>Sample {entry.id}</span>
               {entries.length > 1 && (
-                <button onClick={() => removeEntry(idx)} style={{ padding: "4px 10px", borderRadius: 20, border: "1px solid #FCA5A5", background: "#FEF2F2", color: "#DC2626", fontSize: 10, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Remove</button>
+                <button onClick={() => removeEntry(idx)} style={{ padding: "4px 10px", borderRadius: 20, border: "1px solid #FCA5A5", background: "#FEF2F2", color: "#B91C1C", fontSize: 10, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Remove</button>
               )}
             </div>
             <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
@@ -222,9 +222,9 @@ const QAQC_CONTROLS = [
   { name: "Field Blank", icon: "⬜", color: "#5B6B82", purpose: "Detects contamination introduced during sampling/transport", how: "Fill a clean sample bottle with distilled water in the field, process identically to samples", frequency: "1 per 10 samples or per sampling event", passFailCriteria: "Result must be below detection limit (BDL) for all target analytes" },
   { name: "Equipment Blank", icon: "🔧", color: "#1D4ED8", purpose: "Detects contamination from sampling equipment (pumps, tubing, bailers)", how: "Rinse equipment with distilled water, collect rinse water as a sample", frequency: "1 per sampling event when reusable equipment is used", passFailCriteria: "Result must be BDL — if not, equipment must be re-cleaned" },
   { name: "Field Duplicate", icon: "🔄", color: "#059669", purpose: "Measures sampling precision (reproducibility)", how: "Collect two separate samples from the same location at the same time", frequency: "1 per 10 samples (10% duplicate rate)", passFailCriteria: "Relative Percent Difference (RPD) ≤ 20% for most parameters" },
-  { name: "Matrix Spike", icon: "💉", color: "#D97706", purpose: "Measures method accuracy in the specific sample matrix", how: "Add a known amount of target analyte to a sample aliquot, compare to unspiked result", frequency: "1 per 20 samples or per batch", passFailCriteria: "Spike recovery: 70–130% for most parameters" },
+  { name: "Matrix Spike", icon: "💉", color: "#B45309", purpose: "Measures method accuracy in the specific sample matrix", how: "Add a known amount of target analyte to a sample aliquot, compare to unspiked result", frequency: "1 per 20 samples or per batch", passFailCriteria: "Spike recovery: 70–130% for most parameters" },
   { name: "Method Blank", icon: "🧪", color: "#7C3AED", purpose: "Detects contamination introduced during lab analysis", how: "Process distilled water through the entire analytical method alongside samples", frequency: "1 per analytical batch", passFailCriteria: "Result must be BDL — if not, the entire batch may be invalid" },
-  { name: "Calibration Verification", icon: "📏", color: "#DC2626", purpose: "Confirms instrument calibration is accurate throughout the run", how: "Analyze a certified reference standard (CRS) at mid-range of calibration curve", frequency: "Every 10 samples and at end of run", passFailCriteria: "CRS result within ±10% of certified value" },
+  { name: "Calibration Verification", icon: "📏", color: "#B91C1C", purpose: "Confirms instrument calibration is accurate throughout the run", how: "Analyze a certified reference standard (CRS) at mid-range of calibration curve", frequency: "Every 10 samples and at end of run", passFailCriteria: "CRS result within ±10% of certified value" },
 ];
 
 // ── PARAMETER REFERENCE ──

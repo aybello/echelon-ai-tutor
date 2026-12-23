@@ -359,7 +359,7 @@ export default function PumpCutaway({ isRunning, cavitationMode }: Props) {
             </g>
           </svg>
 
-          <p className="text-center text-slate-500 text-xs mt-2">Click any component to learn more</p>
+          <p className="text-center text-slate-300 text-xs mt-2">Click any component to learn more</p>
         </div>
       </div>
 
@@ -381,14 +381,14 @@ export default function PumpCutaway({ isRunning, cavitationMode }: Props) {
             </div>
           </div>
         ) : (
-          <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-5 h-full flex flex-col items-center justify-center text-center">
+          <div className="bg-slate-800 border border-slate-700 rounded-2xl p-5 h-full flex flex-col items-center justify-center text-center">
             <div className="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center mb-3">
-              <svg className="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
               </svg>
             </div>
-            <p className="text-slate-500 text-sm font-medium">Click a component</p>
-            <p className="text-slate-500 text-xs mt-1">to see its function and exam tips</p>
+            <p className="text-slate-300 text-sm font-medium">Click a component</p>
+            <p className="text-slate-300 text-xs mt-1">to see its function and exam tips</p>
             <div className="mt-6 w-full space-y-2">
               {PUMP_PARTS.map(part => (
                 <button

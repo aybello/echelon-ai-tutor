@@ -40,7 +40,7 @@ export default function Refund() {
             <li><strong>One-time passes:</strong> {REFUND_WINDOW_DAYS}-day refund window and fewer than {INDIVIDUAL_REFUND_QUESTION_LIMIT} completed questions.</li>
             <li><strong>Subscriptions:</strong> Cancel anytime; access continues until end of billing period. No prorated refunds.</li>
             <li><strong>Teams plans:</strong> Contact us within {REFUND_WINDOW_DAYS} days of purchase if no operator seat or Course Pass has been assigned or activated.</li>
-            <li><strong>How to request:</strong> Email <a href={`mailto:${REFUND_CONTACT_EMAIL}`} style={{ color: "#3B82F6" }}>{REFUND_CONTACT_EMAIL}</a> with your purchase email and Stripe receipt.</li>
+            <li><strong>How to request:</strong> Email <a href={`mailto:${REFUND_CONTACT_EMAIL}`} style={{ color: "#1D4ED8", textDecoration: "underline" }}>{REFUND_CONTACT_EMAIL}</a> with your purchase email and Stripe receipt.</li>
           </ul>
         </div>
 
@@ -55,7 +55,7 @@ export default function Refund() {
         </LegalSection>
 
         <LegalSection title="Subscriptions">
-          <p>Teams 6-Month subscriptions renew every six months. Annual subscriptions renew yearly. Managers can cancel from team billing in the manager dashboard. For personal subscriptions, cancel at any time from your <Link href="/account"><span style={{ color: "#3B82F6", cursor: "pointer" }}>Account page</span></Link> using the "Manage Subscription" link. After cancellation:</p>
+          <p>Teams 6-Month subscriptions renew every six months. Annual subscriptions renew yearly. Managers can cancel from team billing in the manager dashboard. For personal subscriptions, cancel at any time from your <Link href="/account"><span style={{ color: "#1D4ED8", textDecoration: "underline", cursor: "pointer" }}>Account page</span></Link> using the "Manage Subscription" link. After cancellation:</p>
           <ul>
             <li>Your access continues until the end of the current billing period.</li>
             <li>You will not be charged at the next renewal date.</li>
@@ -79,7 +79,7 @@ export default function Refund() {
         </LegalSection>
 
         <LegalSection title="How to Request a Refund">
-          <p>Email <a href={`mailto:${REFUND_CONTACT_EMAIL}?subject=Refund%20Request`} style={{ color: "#3B82F6" }}>{REFUND_CONTACT_EMAIL}</a> with:</p>
+          <p>Email <a href={`mailto:${REFUND_CONTACT_EMAIL}?subject=Refund%20Request`} style={{ color: "#1D4ED8", textDecoration: "underline" }}>{REFUND_CONTACT_EMAIL}</a> with:</p>
           <ul>
             <li>Your purchase email address.</li>
             <li>Your Stripe receipt or order number.</li>
@@ -90,7 +90,7 @@ export default function Refund() {
 
         <div className="public-legal-contact" style={{ marginTop: 48, padding: "20px 24px", background: "#fff", borderRadius: 12, border: "1px solid #E2E8F0", textAlign: "center" }}>
           <p style={{ color: "#5B6B82", fontSize: 13, margin: "0 0 8px" }}>Questions about refunds?</p>
-          <a href={`mailto:${REFUND_CONTACT_EMAIL}?subject=Refund%20Question`} style={{ color: "#3B82F6", fontWeight: 700, fontSize: 13 }}>Email {REFUND_CONTACT_EMAIL} →</a>
+          <a href={`mailto:${REFUND_CONTACT_EMAIL}?subject=Refund%20Question`} style={{ color: "#1D4ED8", textDecoration: "underline", fontWeight: 700, fontSize: 13 }}>Email {REFUND_CONTACT_EMAIL} →</a>
         </div>
       </div>
     </div>

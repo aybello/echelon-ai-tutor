@@ -553,7 +553,7 @@ export default function FormulasWW1() {
                     {f.formula}
                   </div>
                   {f.units && (
-                    <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 8 }}>Units: <strong>{f.units}</strong></div>
+                    <div style={{ fontSize: 12, color: "#475569", marginBottom: 8 }}>Units: <strong>{f.units}</strong></div>
                   )}
                   {f.variables && f.variables.length > 0 && (
                     <div style={{ marginBottom: 10 }}>
@@ -570,7 +570,7 @@ export default function FormulasWW1() {
                       <div style={{ fontSize: 12, fontWeight: 700, color: "#526580", marginBottom: 4 }}>WORKED EXAMPLE</div>
                       <div style={{ fontSize: 13, color: "#1E293B", marginBottom: 4 }}>{f.example.problem}</div>
                       <div style={{ fontSize: 13, color: "#475569", marginBottom: 4 }}>{f.example.solution}</div>
-                      <div style={{ fontSize: 13, fontWeight: 800, color: "#059669" }}>Answer: {f.example.answer}</div>
+                      <div style={{ fontSize: 13, fontWeight: 800, color: "#047857" }}>Answer: {f.example.answer}</div>
                     </div>
                   )}
                   {f.tip && (

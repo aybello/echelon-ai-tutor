@@ -13,7 +13,7 @@ import { calculateAlum, calculateFluoride, calculateLime, calculatePolymer } fro
 type Tab = "chlorine" | "alum" | "lime" | "fluoride" | "polymer";
 
 const TABS: { id: Tab; label: string; icon: string; color: string }[] = [
-  { id: "chlorine", label: "Chlorine", icon: "🟡", color: "#D97706" },
+  { id: "chlorine", label: "Chlorine", icon: "🟡", color: "#B45309" },
   { id: "alum",     label: "Alum",     icon: "🔵", color: "#1D4ED8" },
   { id: "lime",     label: "Lime",     icon: "⚪", color: "#5B6B82" },
   { id: "fluoride", label: "Fluoride", icon: "🟢", color: "#059669" },
@@ -71,7 +71,7 @@ function ChlorineCalc() {
       {result && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 170px), 1fr))", gap: 12 }}>
           {[
-            { label: "Active Cl₂ Mass Needed", value: `${formatChlorineValue(result.activeMassKgDay)} kg/day`, sub: `${formatChlorineValue(result.activeMassGDay)} g/day as Cl₂`, color: "#D97706" },
+            { label: "Active Cl₂ Mass Needed", value: `${formatChlorineValue(result.activeMassKgDay)} kg/day`, sub: `${formatChlorineValue(result.activeMassGDay)} g/day as Cl₂`, color: "#B45309" },
             { label: form === "liquid" ? "Hypochlorite Volume" : "Product Mass", value: form === "liquid" ? `${formatChlorineValue(result.liquidVolumeLDay!)} L/day` : `${formatChlorineValue(result.productMassKgDay)} kg/day`, sub: form === "liquid" ? `${formatChlorineValue(result.liquidVolumeLDay! / 24, 2)} L/hr` : `${formatChlorineValue(result.productMassKgDay / 24, 3)} kg/hr`, color: "#1D4ED8" },
             { label: form === "liquid" ? "Solution Feed Rate" : form === "granular" ? "Dry Product Feed Rate" : "Gas Product Feed Rate", value: form === "liquid" ? `${formatChlorineValue(result.liquidFeedMlMin!)} mL/min` : `${formatChlorineValue(result.productFeedGMin)} g/min`, sub: "continuous product feed", color: "#059669" },
           ].map(({ label, value, sub, color }) => (
@@ -146,7 +146,7 @@ function AlumCalc() {
           <div className="chemcalc-grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
             <div style={{ background: "#FFF7ED", borderRadius: 14, padding: "16px", border: "1px solid #FED7AA" }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#C2410C", marginBottom: 4 }}>⚠️ Alkalinity Consumed</div>
-              <div style={{ fontSize: 18, fontWeight: 800, color: "#D97706" }}>{round(result.alkalinityConsumedMgL)} mg/L as CaCO₃</div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: "#B45309" }}>{round(result.alkalinityConsumedMgL)} mg/L as CaCO₃</div>
               <div style={{ fontSize: 10, color: "#92400E", marginTop: 4 }}>May need lime addition if alkalinity &lt; 50 mg/L</div>
             </div>
             <div style={{ background: "#F0FDF4", borderRadius: 14, padding: "16px", border: "1px solid #BBF7D0" }}>
@@ -450,7 +450,7 @@ export default function ChemCalc() {
         {/* Quick reference table */}
         <div className="chemcalc-card" style={{ background: "#fff", borderRadius: 20, padding: "28px 32px", boxShadow: "0 4px 24px rgba(0,0,0,0.07)", marginTop: 20 }}>
           <h2 style={{ fontSize: 16, fontWeight: 800, color: "#0F172A", margin: "0 0 16px" }}>📋 Typical Dose Ranges — Quick Reference</h2>
-          <div className="chemcalc-table-wrap">
+          <div className="chemcalc-table-wrap" role="region" aria-label="Typical dose ranges" tabIndex={0}>
           <table style={{ width: "100%", minWidth: 620, borderCollapse: "collapse", fontSize: 12 }}>
             <thead>
               <tr style={{ background: "#F8FAFC" }}>

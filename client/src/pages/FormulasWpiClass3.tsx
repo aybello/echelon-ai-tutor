@@ -61,7 +61,7 @@ const SECTIONS: Section[] = [
   {
     title: "Membrane Filtration",
     emoji: "🔬",
-    color: "#0891B2",
+    color: "#0E7490",
     formulas: [
       {
         name: "Membrane Flux",
@@ -103,7 +103,7 @@ const SECTIONS: Section[] = [
   {
     title: "Advanced Coagulation & Process Control",
     emoji: "⚗️",
-    color: "#059669",
+    color: "#047857",
     formulas: [
       {
         name: "Jar Test Coagulant Dose Optimization",
@@ -366,7 +366,7 @@ export default function FormulasWpiClass3() {
 
                         {/* Example */}
                         <div style={{ background: "#F0FDF4", borderRadius: 10, padding: "12px 16px", marginBottom: f.notes ? 12 : 0 }}>
-                          <div style={{ fontSize: 12, fontWeight: 700, color: "#059669", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>Worked Example</div>
+                          <div style={{ fontSize: 12, fontWeight: 700, color: "#047857", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 4 }}>Worked Example</div>
                           <div style={{ fontSize: 13, color: "#065F46", lineHeight: 1.6 }}>{f.example}</div>
                         </div>
 

@@ -657,7 +657,7 @@ export default function FormulasWater3() {
                   <div key={i} style={{ background: "#fff", borderRadius: 12, boxShadow: "0 1px 4px rgba(0,0,0,0.06)", overflow: "hidden", border: `1px solid ${section.bg}` }}>
                     <div style={{ padding: "14px 18px", background: section.bg, borderBottom: `1px solid ${section.bg}` }}>
                       <div style={{ fontSize: 15, fontWeight: 800, color: section.color }}>{f.name}</div>
-                      <div style={{ fontSize: 13, color: "#5B6B82", marginTop: 2 }}>Units: {f.units}</div>
+                      <div style={{ fontSize: 13, color: "#475569", marginTop: 2 }}>Units: {f.units}</div>
                     </div>
                     <div style={{ padding: "14px 18px" }}>
                       <div style={{ background: "#F8FAFC", borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 14, color: "#1E293B", fontWeight: 600, lineHeight: 1.6 }}>

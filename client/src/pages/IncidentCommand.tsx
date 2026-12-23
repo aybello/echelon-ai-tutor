@@ -151,7 +151,7 @@ function HistoryPanel({ authenticated }: { authenticated: boolean }) {
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`flex-1 py-3 text-xs font-black uppercase tracking-[.14em] transition ${tab === t ? "bg-slate-800 text-teal-300" : "text-slate-500 hover:text-slate-300"}`}
+            className={`flex-1 py-3 text-xs font-black uppercase tracking-[.14em] transition ${tab === t ? "bg-slate-800 text-teal-300" : "text-slate-300 hover:text-white"}`}
           >
             {t === "history" ? "My Runs" : "Leaderboard"}
           </button>

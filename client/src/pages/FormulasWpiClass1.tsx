@@ -806,7 +806,7 @@ export default function FormulasWpiClass1() {
                 borderRadius: 8, padding: "10px 14px",
                 border: "1px solid rgba(255,255,255,0.08)",
               }}>
-                <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <div style={{ fontSize: 11, color: "#CBD5E1", fontWeight: 600, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#7DD3FC" }}>

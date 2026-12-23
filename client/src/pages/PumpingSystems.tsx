@@ -132,7 +132,7 @@ export default function PumpingSystems() {
             <div className="rounded-xl px-4 py-3 text-sm flex-shrink-0" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE" }}>
               <p className="text-blue-600 text-xs font-semibold uppercase tracking-wide mb-1">Exam guidance</p>
               <p className="text-blue-800 font-medium">Pumping systems</p>
-              <p className="text-blue-500 text-xs mt-0.5">Confirm local design and operating requirements</p>
+              <p className="text-blue-700 text-xs mt-0.5">Confirm local design and operating requirements</p>
             </div>
           </div>
 
@@ -145,9 +145,9 @@ export default function PumpingSystems() {
               { label: "TDH Range", value: "5–100 m", sub: "Depends on system" },
             ].map(s => (
               <div key={s.label} className="rounded-xl p-3" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-                <p className="text-slate-400 text-xs mb-1">{s.label}</p>
+                <p className="text-slate-500 text-xs mb-1">{s.label}</p>
                 <p className="text-slate-900 font-bold text-sm">{s.value}</p>
-                <p className="text-slate-400 text-xs">{s.sub}</p>
+                <p className="text-slate-500 text-xs">{s.sub}</p>
               </div>
             ))}
           </div>
@@ -155,7 +155,7 @@ export default function PumpingSystems() {
 
         {/* ── Global Controls ── */}
         <div className="rounded-2xl p-4 mb-6" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-          <p className="text-slate-400 text-xs font-semibold uppercase tracking-wide mb-3">Simulation Controls</p>
+          <p className="text-slate-500 text-xs font-semibold uppercase tracking-wide mb-3">Simulation Controls</p>
           <div className="flex flex-wrap gap-4 items-center">
             {/* Running toggle */}
             <button
@@ -190,6 +190,7 @@ export default function PumpingSystems() {
               </label>
               <input
                 type="range"
+                aria-label="Static head in metres"
                 min={5}
                 max={40}
                 value={staticHead}
@@ -318,7 +319,7 @@ export default function PumpingSystems() {
 
             {/* Visual schematic */}
             <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-              <p className="text-slate-400 text-xs font-semibold uppercase tracking-wide mb-4">Piping Schematic</p>
+              <p className="text-slate-500 text-xs font-semibold uppercase tracking-wide mb-4">Piping Schematic</p>
               {pumpMode === "single" && (
                 <div className="flex items-center justify-center gap-2 py-4">
                   <div className="text-slate-500 text-sm">Suction →</div>
@@ -402,14 +403,14 @@ export default function PumpingSystems() {
                           <span className="text-slate-500 text-xs">{r.label}</span>
                           <span className="font-black text-lg" style={{ color: r.color }}>{r.value}</span>
                         </div>
-                        <p className="text-slate-400 text-xs mt-1 font-mono">{r.formula}</p>
+                        <p className="text-slate-500 text-xs mt-1 font-mono">{r.formula}</p>
                       </div>
                     ))}
                   </div>
                   <div className="rounded-lg p-3" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE" }}>
                     <p className="text-blue-600 text-xs font-semibold mb-1">Speed Ratio</p>
                     <p className="text-blue-900 font-bold text-lg">{ratio.toFixed(3)}</p>
-                    <p className="text-blue-500 text-xs">N₂/N₁ = {n2}/{n1}</p>
+                    <p className="text-blue-700 text-xs">N₂/N₁ = {n2}/{n1}</p>
                   </div>
                 </div>
               </div>
@@ -438,7 +439,7 @@ export default function PumpingSystems() {
                         </span>
                         <div className="flex-1">
                           <p className={`text-sm ${c.text}`}>{tip.q}</p>
-                          <code className="text-xs text-slate-400 font-mono mt-1 block">{tip.formula}</code>
+                          <code className="text-xs text-slate-500 font-mono mt-1 block">{tip.formula}</code>
                         </div>
                       </div>
                     ))}
@@ -464,7 +465,7 @@ export default function PumpingSystems() {
                   </div>
                 ))}
               </div>
-              <p className="text-slate-400 text-xs mt-4">Confirm current requirements against official legislation, design standards and your facility procedures.</p>
+              <p className="text-slate-500 text-xs mt-4">Confirm current requirements against official legislation, design standards and your facility procedures.</p>
             </div>
           </div>
         )}

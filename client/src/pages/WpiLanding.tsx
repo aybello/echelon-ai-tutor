@@ -268,7 +268,7 @@ export default function WpiLanding() {
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/wpi-class1-water">
               <button style={{
-                background: "#0EA5E9", color: "#FFFFFF", border: "none",
+                background: "#0369A1", color: "#FFFFFF", border: "none",
                 borderRadius: 10, padding: "13px 28px", fontSize: 15, fontWeight: 700,
                 cursor: "pointer", fontFamily: "inherit",
               }}>
@@ -415,7 +415,7 @@ export default function WpiLanding() {
                     <div style={{ fontSize: 11, color: "#5B6B82", marginBottom: 12 }}>One-time payment · 12 months from successful payment</div>
 
                     {/* Free trial */}
-                    <div style={{ fontSize: 11, color: "#16A34A", fontWeight: 600, marginBottom: 12 }}>✓ 15 questions free - no account needed</div>
+                    <div style={{ fontSize: 11, color: "#15803D", fontWeight: 600, marginBottom: 12 }}>✓ 15 questions free - no account needed</div>
 
                     {/* Topics toggle */}
                     <button
@@ -575,7 +575,7 @@ export default function WpiLanding() {
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/wpi-class1-water">
               <button style={{
-                background: "#0EA5E9", color: "#FFFFFF", border: "none",
+                background: "#0369A1", color: "#FFFFFF", border: "none",
                 borderRadius: 10, padding: "13px 28px", fontSize: 15, fontWeight: 700,
                 cursor: "pointer", fontFamily: "inherit",
               }}>

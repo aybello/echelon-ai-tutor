@@ -31,7 +31,7 @@ function WQCard({ quality, color }: { quality: Record<string, string>; color: st
 
 function FlowMap({ active, onSelect }: { active: ProcessStep; onSelect: (s: ProcessStep) => void }) {
   return (
-    <div style={{ overflowX: "auto", paddingBottom: 4 }}>
+    <div role="region" aria-label="Process diagram" tabIndex={0} style={{ overflowX: "auto", paddingBottom: 4 }}>
       <div style={{ display: "flex", alignItems: "center", minWidth: 900, padding: "4px" }}>
         {STEPS.map((s, i) => (
           <div key={s.id} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>

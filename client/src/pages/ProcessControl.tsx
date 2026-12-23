@@ -388,7 +388,7 @@ export default function ProcessControl() {
               { label: "SCADA Components", value: "5 layers" },
             ].map(s => (
               <div key={s.label} style={{ background: "#fff", border: "1px solid #E5E7EB" }} className="rounded-xl px-3 py-2">
-                <p className="text-slate-400 text-xs mb-0.5">{s.label}</p>
+                <p className="text-slate-500 text-xs mb-0.5">{s.label}</p>
                 <p className="text-slate-900 font-bold text-sm">{s.value}</p>
               </div>
             ))}
@@ -433,7 +433,7 @@ export default function ProcessControl() {
                 >
                   <span>{cat.icon}</span>
                   <span>{cat.label}</span>
-                  <span className="text-xs opacity-60">({cat.instruments.length})</span>
+                  <span className="text-xs">({cat.instruments.length})</span>
                 </button>
               ))}
             </div>
@@ -453,7 +453,7 @@ export default function ProcessControl() {
                     style={{ background: activeInstrument === i ? "#EFF6FF" : "#fff" }}
                   >
                     <p className="font-semibold text-sm leading-snug text-slate-900">{inst.name}</p>
-                    <p className="text-xs text-slate-400 mt-1">{inst.measures}</p>
+                    <p className="text-xs text-slate-500 mt-1">{inst.measures}</p>
                   </button>
                 ))}
               </div>
@@ -469,20 +469,20 @@ export default function ProcessControl() {
                     { label: "Accuracy", value: currentInstrument.accuracy },
                   ].map(s => (
                     <div key={s.label} className="rounded-xl p-3" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                      <p className="text-slate-400 text-xs mb-1">{s.label}</p>
+                      <p className="text-slate-500 text-xs mb-1">{s.label}</p>
                       <p className="text-slate-900 font-semibold text-sm">{s.value}</p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mb-4">
-                  <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">Operating Principle</p>
+                  <p className="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-2">Operating Principle</p>
                   <p className="text-slate-600 text-sm leading-relaxed">{currentInstrument.principle}</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                   <div>
-                    <p className="text-emerald-600 text-xs font-semibold uppercase tracking-wider mb-2">✓ Advantages</p>
+                    <p className="text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-2">✓ Advantages</p>
                     <ul className="space-y-1">
                       {currentInstrument.advantages.map(a => (
                         <li key={a} className="text-slate-600 text-xs flex gap-2"><span className="text-emerald-500 mt-0.5">•</span>{a}</li>
@@ -490,7 +490,7 @@ export default function ProcessControl() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-red-500 text-xs font-semibold uppercase tracking-wider mb-2">✗ Limitations</p>
+                    <p className="text-red-700 text-xs font-semibold uppercase tracking-wider mb-2">✗ Limitations</p>
                     <ul className="space-y-1">
                       {currentInstrument.limitations.map(l => (
                         <li key={l} className="text-slate-600 text-xs flex gap-2"><span className="text-red-400 mt-0.5">•</span>{l}</li>
@@ -500,7 +500,7 @@ export default function ProcessControl() {
                 </div>
 
                 <div className="mb-4">
-                  <p className="text-amber-600 text-xs font-semibold uppercase tracking-wider mb-2">⚠ Common Failure Modes</p>
+                  <p className="text-amber-800 text-xs font-semibold uppercase tracking-wider mb-2">⚠ Common Failure Modes</p>
                   <ul className="space-y-1">
                     {currentInstrument.failureModes.map(f => (
                       <li key={f} className="text-slate-600 text-xs flex gap-2"><span className="text-amber-500 mt-0.5">→</span>{f}</li>
@@ -517,7 +517,7 @@ export default function ProcessControl() {
                   <div className="rounded-xl p-3" style={{ background: "#F5F3FF", border: "1px solid #DDD6FE", borderLeft: "4px solid #7C3AED" }}>
                     <p className="text-purple-700 text-xs font-semibold uppercase tracking-wider mb-1">Exam guidance · Ontario context</p>
                     <p className="text-purple-800 text-xs">{currentInstrument.regulation}</p>
-                    <p className="text-slate-400 text-xs mt-2">Confirm current requirements against official legislation and facility procedures.</p>
+                    <p className="text-slate-500 text-xs mt-2">Confirm current requirements against official legislation and facility procedures.</p>
                   </div>
                 )}
               </div>
@@ -579,11 +579,11 @@ export default function ProcessControl() {
               <p className="text-slate-500 text-sm mb-4">{currentPID.description}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div className="rounded-xl p-4" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                  <p className="text-slate-400 text-xs mb-1">Formula</p>
+                  <p className="text-slate-500 text-xs mb-1">Formula</p>
                   <p className="text-slate-900 font-mono font-bold">{currentPID.formula}</p>
                 </div>
                 <div className="rounded-xl p-4" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                  <p className="text-slate-400 text-xs mb-1">Typical Setting</p>
+                  <p className="text-slate-500 text-xs mb-1">Typical Setting</p>
                   <p className="text-slate-900 font-semibold text-sm">{currentPID.typical}</p>
                 </div>
               </div>
@@ -651,9 +651,9 @@ export default function ProcessControl() {
                         <span className="text-xs font-bold uppercase tracking-wider" style={{ color: comp.color }}>Layer {i + 1}</span>
                       </div>
                       <p className="text-slate-900 font-semibold text-sm">{comp.label}</p>
-                      <p className="text-slate-400 text-xs truncate">{comp.desc}</p>
+                      <p className="text-slate-500 text-xs truncate">{comp.desc}</p>
                     </div>
-                    <span className="text-slate-400 text-xs flex-shrink-0">{activeSCADA === comp.id ? "▼" : "▶"}</span>
+                    <span className="text-slate-500 text-xs flex-shrink-0">{activeSCADA === comp.id ? "▼" : "▶"}</span>
                   </button>
                 ))}
               </div>

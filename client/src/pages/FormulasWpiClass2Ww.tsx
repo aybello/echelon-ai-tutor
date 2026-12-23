@@ -366,7 +366,7 @@ export default function FormulasWpiClass2Ww() {
   if (reference) return reference;
 
   return (
-    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#0f172a", color: "#e2e8f0" }}>      <style>{`
+    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#F8FAFC", color: "#0F172A" }}>      <style>{`
         @media (max-width: 640px) {
           .formulas-content { padding: 16px 14px 60px !important; }
           .formulas-hero { padding: 32px 16px 28px !important; }
@@ -390,25 +390,25 @@ export default function FormulasWpiClass2Ww() {
             <Link href="/wpi" style={{ color: "#34d399", fontSize: 14, textDecoration: "none" }}>
               ← WPI Hub
             </Link>
-            <span style={{ color: "#5B6B82" }}>›</span>
-            <span style={{ color: "#5B6B82", fontSize: 14 }}>Class II Wastewater</span>
+            <span style={{ color: "#CBD5E1" }}>›</span>
+            <span style={{ color: "#CBD5E1", fontSize: 14 }}>Class II Wastewater</span>
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 8px" }}>
             ♻️ WPI Class II Wastewater Formula Sheet
           </h1>
-          <p style={{ color: "#5B6B82", fontSize: 16, margin: 0 }}>
+          <p style={{ color: "#CBD5E1", fontSize: 16, margin: 0 }}>
             Key formulas for the WPI Class II Wastewater Treatment Operator exam — secondary treatment, nutrient removal, biosolids management, and advanced treatment.
           </p>
           <div style={{ display: "flex", gap: 12, marginTop: 20, flexWrap: "wrap" }}>
             <Link href={study.practiceHref} style={{
-              background: "#065f46", color: "#34d399", padding: "8px 18px",
+              background: "#065f46", color: "#FFFFFF", padding: "8px 18px",
               borderRadius: 8, textDecoration: "none", fontSize: 14, fontWeight: 600,
               border: "1px solid #34d399"
             }}>
               {study.practiceLabel}
             </Link>
             <Link href={study.mockHref} style={{
-              background: "transparent", color: "#5B6B82", padding: "8px 18px",
+              background: "transparent", color: "#CBD5E1", padding: "8px 18px",
               borderRadius: 8, textDecoration: "none", fontSize: 14,
               border: "1px solid #334155"
             }}>
@@ -419,8 +419,8 @@ export default function FormulasWpiClass2Ww() {
       </div>
 
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "32px 24px" }}>
-        <aside aria-label="Formula sheet use notice" style={{ marginBottom: 24, padding: "14px 16px", borderRadius: 10, background: "#10213c", border: "1px solid #1d4ed8", color: "#cbd5e1", fontSize: 13, lineHeight: 1.6 }}>
-          <strong style={{ color: "#93c5fd" }}>Use this sheet safely.</strong> {FORMULA_USE_NOTICE} Ontario sewage requirements are receiving-water based; consult the <a href="https://www.ontario.ca/document/design-guidelines-sewage-works/design-considerations-sewage-treatment-plants" target="_blank" rel="noreferrer" style={{ color: "#6ee7b7" }}>Ontario Design Guidelines for Sewage Works</a> and your facility documents.
+        <aside aria-label="Formula sheet use notice" style={{ marginBottom: 24, padding: "14px 16px", borderRadius: 10, background: "#EFF6FF", border: "1px solid #BFDBFE", color: "#334155", fontSize: 13, lineHeight: 1.6 }}>
+          <strong style={{ color: "#1D4ED8" }}>Use this sheet safely.</strong> {FORMULA_USE_NOTICE} Ontario sewage requirements are receiving-water based; consult the <a href="https://www.ontario.ca/document/design-guidelines-sewage-works/design-considerations-sewage-treatment-plants" target="_blank" rel="noreferrer" style={{ color: "#065F46" }}>Ontario Design Guidelines for Sewage Works</a> and your facility documents.
         </aside>
 
         {/* Section navigation */}
@@ -430,9 +430,9 @@ export default function FormulasWpiClass2Ww() {
               key={i}
               onClick={() => setActiveSection(activeSection === i ? null : i)}
               style={{
-                background: activeSection === i ? s.color : "#1e293b",
-                color: activeSection === i ? "#fff" : "#94a3b8",
-                border: `1px solid ${activeSection === i ? s.color : "#334155"}`,
+                background: activeSection === i ? s.color : "#FFFFFF",
+                color: activeSection === i ? "#fff" : "#475569",
+                border: `1px solid ${activeSection === i ? s.color : "#E2E8F0"}`,
                 borderRadius: 8, padding: "6px 14px", fontSize: 13,
                 cursor: "pointer", fontWeight: 500,
               }}
@@ -447,7 +447,7 @@ export default function FormulasWpiClass2Ww() {
           (activeSection === null || activeSection === si) && (
             <div key={si} style={{ marginBottom: 40 }}>
               <h2 style={{
-                fontSize: 20, fontWeight: 700, color: "#f1f5f9",
+                fontSize: 20, fontWeight: 700, color: "#0F172A",
                 borderLeft: `4px solid ${section.color}`,
                 paddingLeft: 12, marginBottom: 20
               }}>
@@ -456,16 +456,16 @@ export default function FormulasWpiClass2Ww() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 16 }}>
                 {section.cards.map((card, ci) => (
                   <div key={ci} style={{
-                    background: "#1e293b", borderRadius: 12, padding: 20,
-                    border: `1px solid #334155`
+                    background: "#FFFFFF", borderRadius: 12, padding: 20,
+                    border: `1px solid #E2E8F0`
                   }}>
-                    <h3 style={{ fontSize: 15, fontWeight: 700, color: "#f1f5f9", margin: "0 0 10px" }}>
+                    <h3 style={{ fontSize: 15, fontWeight: 700, color: "#0F172A", margin: "0 0 10px" }}>
                       {card.title}
                     </h3>
                     <div style={{
-                      background: "#0f172a", borderRadius: 8, padding: "10px 14px",
-                      fontFamily: "monospace", fontSize: 13, color: "#34d399",
-                      marginBottom: 12, border: "1px solid #1e3a2f"
+                      background: "#F8FAFC", borderRadius: 8, padding: "10px 14px",
+                      fontFamily: "monospace", fontSize: 13, color: "#047857",
+                      marginBottom: 12, border: "1px solid #A7F3D0"
                     }}>
                       {card.formula}
                     </div>
@@ -474,10 +474,10 @@ export default function FormulasWpiClass2Ww() {
                         <li key={vi} style={{ fontSize: 12, color: "#5B6B82", marginBottom: 4 }}>{v}</li>
                       ))}
                     </ul>
-                    <div style={{ background: "#0f172a", borderRadius: 8, padding: "10px 14px", border: "1px solid #1e293b" }}>
+                    <div style={{ background: "#F8FAFC", borderRadius: 8, padding: "10px 14px", border: "1px solid #E2E8F0" }}>
                       <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 4 }}>Example:</div>
-                      <div style={{ fontSize: 12, color: "#cbd5e1" }}>{card.example}</div>
-                      <div style={{ fontSize: 13, color: "#fbbf24", fontWeight: 600, marginTop: 6 }}>→ {card.result}</div>
+                      <div style={{ fontSize: 12, color: "#334155" }}>{card.example}</div>
+                      <div style={{ fontSize: 13, color: "#92400E", fontWeight: 600, marginTop: 6 }}>→ {card.result}</div>
                     </div>
                     {card.notes && (
                       <div style={{ marginTop: 10, fontSize: 12, color: "#5B6B82", fontStyle: "italic" }}>
@@ -492,27 +492,27 @@ export default function FormulasWpiClass2Ww() {
         ))}
 
         {/* Quick Reference Table */}
-        <div style={{ background: "#1e293b", borderRadius: 12, padding: 24, border: "1px solid #334155", marginTop: 16 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: "#f1f5f9", margin: "0 0 16px" }}>
+        <div style={{ background: "#FFFFFF", borderRadius: 12, padding: 24, border: "1px solid #E2E8F0", marginTop: 16 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: "#0F172A", margin: "0 0 16px" }}>
             📋 Quick Reference — Typical Operating Ranges
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 8 }}>
             {QUICK_REF.map((row, i) => (
               <div key={i} style={{
                 display: "flex", justifyContent: "space-between", alignItems: "center",
-                padding: "8px 12px", background: "#0f172a", borderRadius: 8,
-                border: "1px solid #1e293b"
+                padding: "8px 12px", background: "#F8FAFC", borderRadius: 8,
+                border: "1px solid #E2E8F0"
               }}>
                 <span style={{ fontSize: 13, color: "#5B6B82" }}>{row.param}</span>
-                <span style={{ fontSize: 13, color: "#34d399", fontWeight: 600, textAlign: "right", marginLeft: 8 }}>{row.value}</span>
+                <span style={{ fontSize: 13, color: "#047857", fontWeight: 600, textAlign: "right", marginLeft: 8 }}>{row.value}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* CTA */}
-        <div style={{ textAlign: "center", marginTop: 40, padding: "32px 24px", background: "#1e293b", borderRadius: 12 }}>
-          <h3 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: "0 0 8px" }}>
+        <div style={{ textAlign: "center", marginTop: 40, padding: "32px 24px", background: "#FFFFFF", borderRadius: 12 }}>
+          <h3 style={{ fontSize: 20, fontWeight: 700, color: "#0F172A", margin: "0 0 8px" }}>
             Ready to test your knowledge?
           </h3>
           <p style={{ color: "#5B6B82", margin: "0 0 20px" }}>
@@ -526,9 +526,9 @@ export default function FormulasWpiClass2Ww() {
               {study.practiceLabel}
             </Link>
             <Link href={study.mockHref} style={{
-              background: "#1e293b", color: "#5B6B82", padding: "12px 28px",
+              background: "#FFFFFF", color: "#5B6B82", padding: "12px 28px",
               borderRadius: 10, textDecoration: "none", fontSize: 15,
-              border: "1px solid #334155"
+              border: "1px solid #E2E8F0"
             }}>
               {study.mockLabel}
             </Link>

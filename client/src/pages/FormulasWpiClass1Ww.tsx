@@ -124,7 +124,7 @@ const SECTIONS: FormulaSection[] = [
   {
     id: "secondary",
     heading: "Secondary Treatment (Activated Sludge)",
-    color: "#059669",
+    color: "#047857",
     cards: [
       {
         title: "Food-to-Microorganism Ratio (F/M)",
@@ -240,7 +240,7 @@ const SECTIONS: FormulaSection[] = [
   {
     id: "solids",
     heading: "Solids Handling",
-    color: "#D97706",
+    color: "#B45309",
     cards: [
       {
         title: "Sludge Production",
@@ -397,7 +397,7 @@ export default function FormulasWpiClass1Ww() {
   if (reference) return reference;
 
   return (
-    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#0F172A", color: "#F1F5F9" }}>      <style>{`
+    <div className="legacy-formula-page" style={{ minHeight: "100vh", background: "#F8FAFC", color: "#0F172A" }}>      <style>{`
         @media (max-width: 640px) {
           .formulas-content { padding: 16px 14px 60px !important; }
           .formulas-hero { padding: 32px 16px 28px !important; }
@@ -418,16 +418,16 @@ export default function FormulasWpiClass1Ww() {
       <div style={{ background: "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)", borderBottom: "1px solid #334155", padding: "48px 24px 32px" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-            <Link href="/wpi" style={{ color: "#5B6B82", fontSize: 14, textDecoration: "none" }}>WPI</Link>
-            <span style={{ color: "#475569" }}>/</span>
-            <span style={{ color: "#5B6B82", fontSize: 14 }}>Class I Wastewater</span>
-            <span style={{ color: "#475569" }}>/</span>
+            <Link href="/wpi" style={{ color: "#CBD5E1", fontSize: 14, textDecoration: "none" }}>WPI</Link>
+            <span style={{ color: "#CBD5E1" }}>/</span>
+            <span style={{ color: "#CBD5E1", fontSize: 14 }}>Class I Wastewater</span>
+            <span style={{ color: "#CBD5E1" }}>/</span>
             <span style={{ color: "#F1F5F9", fontSize: 14 }}>Formula Sheet</span>
           </div>
-          <h1 style={{ fontSize: 32, fontWeight: 700, marginBottom: 8 }}>
+          <h1 style={{ fontSize: 32, fontWeight: 700, color: "#fff", marginBottom: 8 }}>
             WPI Class I Wastewater Treatment
           </h1>
-          <p style={{ color: "#5B6B82", fontSize: 16, marginBottom: 24 }}>
+          <p style={{ color: "#CBD5E1", fontSize: 16, marginBottom: 24 }}>
             Formula & Reference Sheet — BC (EOCP) · AB (AWWOA) · SK (SAHO) · MB (MWWA)
           </p>
 
@@ -437,9 +437,9 @@ export default function FormulasWpiClass1Ww() {
               onClick={() => setActiveSection(null)}
               style={{
                 padding: "6px 14px", borderRadius: 20, border: "1px solid",
-                borderColor: !activeSection ? "#3B82F6" : "#334155",
+                borderColor: !activeSection ? "#3B82F6" : "#64748B",
                 background: !activeSection ? "#1E3A5F" : "transparent",
-                color: !activeSection ? "#93C5FD" : "#94A3B8",
+                color: !activeSection ? "#93C5FD" : "#CBD5E1",
                 cursor: "pointer", fontSize: 13,
               }}
             >
@@ -451,9 +451,9 @@ export default function FormulasWpiClass1Ww() {
                 onClick={() => setActiveSection(activeSection === s.id ? null : s.id)}
                 style={{
                   padding: "6px 14px", borderRadius: 20, border: "1px solid",
-                  borderColor: activeSection === s.id ? s.color : "#334155",
-                  background: activeSection === s.id ? s.color + "22" : "transparent",
-                  color: activeSection === s.id ? s.color : "#94A3B8",
+                  borderColor: activeSection === s.id ? s.color : "#64748B",
+                  background: activeSection === s.id ? s.color : "transparent",
+                  color: activeSection === s.id ? "#fff" : "#CBD5E1",
                   cursor: "pointer", fontSize: 13,
                 }}
               >
@@ -473,9 +473,9 @@ export default function FormulasWpiClass1Ww() {
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 380px), 1fr))", gap: 16 }}>
               {section.cards.map((card) => (
-                <div key={card.title} style={{ background: "#1E293B", border: "1px solid #334155", borderRadius: 12, padding: 20 }}>
-                  <h3 style={{ fontSize: 15, fontWeight: 600, color: "#F1F5F9", marginBottom: 12 }}>{card.title}</h3>
-                  <div className="formula-expression" style={{ background: "#0F172A", borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: section.color, fontWeight: 600 }}>
+                <div key={card.title} style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: 20 }}>
+                  <h3 style={{ fontSize: 15, fontWeight: 600, color: "#0F172A", marginBottom: 12 }}>{card.title}</h3>
+                  <div className="formula-expression" style={{ background: "#F8FAFC", borderRadius: 8, padding: "10px 14px", marginBottom: 12, fontFamily: "monospace", fontSize: 15, color: section.color, fontWeight: 600 }}>
                     {card.formula}
                   </div>
                   <div style={{ marginBottom: card.example || card.notes ? 12 : 0 }}>
@@ -487,7 +487,7 @@ export default function FormulasWpiClass1Ww() {
                     ))}
                   </div>
                   {card.example && (
-                    <div style={{ background: "#0F172A", borderRadius: 6, padding: "8px 12px", fontSize: 13, color: "#CBD5E1", marginBottom: card.notes ? 8 : 0 }}>
+                    <div style={{ background: "#F8FAFC", borderRadius: 6, padding: "8px 12px", fontSize: 13, color: "#334155", marginBottom: card.notes ? 8 : 0 }}>
                       <span style={{ color: "#5B6B82", marginRight: 6 }}>Example:</span>{card.example}
                     </div>
                   )}
@@ -503,12 +503,12 @@ export default function FormulasWpiClass1Ww() {
         ))}
 
         {/* Quick Reference Table */}
-        <div style={{ background: "#1E293B", border: "1px solid #334155", borderRadius: 12, padding: 24, marginBottom: 32 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: "#F1F5F9", marginBottom: 16 }}>Quick Reference — Typical Operating Ranges</h2>
-          <div style={{ overflowX: "auto" }}>
+        <div style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: 24, marginBottom: 32 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Quick Reference — Typical Operating Ranges</h2>
+          <div role="region" aria-label="Quick reference table" tabIndex={0} style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
-                <tr style={{ borderBottom: "1px solid #334155" }}>
+                <tr style={{ borderBottom: "1px solid #E2E8F0" }}>
                   {["Parameter", "Typical Range", "Units", "Notes"].map((h) => (
                     <th key={h} style={{ textAlign: "left", padding: "8px 12px", color: "#5B6B82", fontWeight: 600 }}>{h}</th>
                   ))}
@@ -532,9 +532,9 @@ export default function FormulasWpiClass1Ww() {
                   ["VS reduction (digestion)", "> 38", "%", "Class B requirement"],
                   ["Chlorine residual (contact tank effluent)", "Site-specific", "mg/L", "Meet validated disinfection contact conditions; final discharge residual follows the applicable permit"],
                 ].map(([param, range, unit, note]) => (
-                  <tr key={param} style={{ borderBottom: "1px solid #1E293B" }}>
-                    <td style={{ padding: "8px 12px", color: "#CBD5E1" }}>{param}</td>
-                    <td style={{ padding: "8px 12px", color: "#3B82F6", fontWeight: 600 }}>{range}</td>
+                  <tr key={param} style={{ borderBottom: "1px solid #E2E8F0" }}>
+                    <td style={{ padding: "8px 12px", color: "#334155" }}>{param}</td>
+                    <td style={{ padding: "8px 12px", color: "#1D4ED8", fontWeight: 600 }}>{range}</td>
                     <td style={{ padding: "8px 12px", color: "#5B6B82" }}>{unit}</td>
                     <td style={{ padding: "8px 12px", color: "#5B6B82" }}>{note}</td>
                   </tr>
@@ -551,7 +551,7 @@ export default function FormulasWpiClass1Ww() {
             <Link href={study.practiceHref} style={{ background: "#1D4ED8", color: "#fff", padding: "12px 24px", borderRadius: 8, textDecoration: "none", fontWeight: 600 }}>
               {study.practiceLabel}
             </Link>
-            <Link href={study.mockHref} style={{ background: "#1E293B", color: "#93C5FD", padding: "12px 24px", borderRadius: 8, textDecoration: "none", fontWeight: 600, border: "1px solid #334155" }}>
+            <Link href={study.mockHref} style={{ background: "#FFFFFF", color: "#1D4ED8", padding: "12px 24px", borderRadius: 8, textDecoration: "none", fontWeight: 600, border: "1px solid #E2E8F0" }}>
               {study.mockLabel}
             </Link>
           </div>

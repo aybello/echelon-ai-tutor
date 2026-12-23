@@ -266,7 +266,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
           onGraded={mark => setRound(prev => ({ ...prev, marks: new Map(prev.marks).set(q.id, mark) }))}
           onNext={() => move(at + 1)} nextLabel={last ? standard ? 'Start again' : 'See results' : 'Next Question'} />
         <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
-        <div className="practice-quick-links" aria-label="Practice shortcuts">
+        <div className="practice-quick-links" role="group" aria-label="Practice shortcuts">
           {mode !== 'quick10' && pool.length >= 10 && <button type="button" onClick={() => begin('quick10')}>Quick 10</button>}
           {mode !== 'missed' && missed.length > 0 && <button type="button" onClick={() => begin('missed')}>Retry mistakes ({missed.length})</button>}
           {!standard && <button type="button" onClick={() => begin('standard')}>Return to course practice</button>}
