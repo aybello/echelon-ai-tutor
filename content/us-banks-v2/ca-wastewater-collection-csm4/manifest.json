@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "f922db4938b858b36f42ebca977eb9d65ae0386e86bc1df025d15cd1d86ee529",
+  "sha256": "04ebc1c346dfd625a3a560dcafb130659f83b2060b9191abe56b88e45a39269f",
   "modules": {
     "Operations and maintenance": 148,
     "Collection system management": 189,

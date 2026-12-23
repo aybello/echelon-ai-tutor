@@ -14,7 +14,7 @@
   "file": "questions/bank-750.json",
   "count": 750,
   "calculations": 225,
-  "sha256": "ff5b6a313ecd723a3d3c5ad4dc33e8a08c5c72af2f4bec122cedd81c158bb9cd",
+  "sha256": "60c878fea5d6411930c0af6c8248525d04d66006f1b75a11090261d8225b948b",
   "modules": {
     "Operations and maintenance": 224,
     "Tools and equipment": 105,

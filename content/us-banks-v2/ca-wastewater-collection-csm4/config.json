@@ -23,6 +23,10 @@
     "CMOM": [
       "US EPA, CMOM Guide for Sanitary Sewer Collection Systems",
       "https://www.epa.gov/sites/default/files/2015-10/documents/cmom_guide_for_collection_systems.pdf"
+    ],
+    "SSSWDR": [
+      "California State Water Resources Control Board, Statewide Sanitary Sewer Systems General Order 2022-0103-DWQ",
+      "https://www.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/2022/wqo_2022-0103-dwq.pdf"
     ]
   }
 }

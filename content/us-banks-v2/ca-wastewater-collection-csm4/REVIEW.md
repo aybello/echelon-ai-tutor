@@ -2853,7 +2853,7 @@ Certifying a CIWQS report means attesting the volume estimate, times, and causes
 
 ### 220: Spill certification, annual reporting and contingency plans (hard)
 
-What does an agency's yearly CIWQS questionnaire describe?
+What does the Annual Report that each agency files in CIWQS describe?
 
 - **A.** The home address of each certified operator
 - **B.** The price of each repair made in the year
@@ -2862,7 +2862,7 @@ What does an agency's yearly CIWQS questionnaire describe?
 
 **Answer: C. Its system size, staffing, budget, and programs**
 
-The annual questionnaire updates facts such as miles of sewer, population, budget, staff, and program information.
+The Annual Report, once called the questionnaire, updates facts such as system size, staffing, budget, and spill prevention work.
 
 ### 221: Spill certification, annual reporting and contingency plans (medium)
 
