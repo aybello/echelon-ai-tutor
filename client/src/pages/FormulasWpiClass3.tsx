@@ -349,7 +349,7 @@ export default function FormulasWpiClass3() {
                         <div style={{ fontSize: 15, fontWeight: 700, color: "#0F172A", marginBottom: 4 }}>{f.name}</div>
                         <div style={{ fontFamily: "monospace", fontSize: 14, color: section.color, fontWeight: 700 }}>{f.formula}</div>
                       </div>
-                      <div style={{ fontSize: 18, color: "#94A3B8", flexShrink: 0 }}>{expanded ? "▲" : "▼"}</div>
+                      <div style={{ fontSize: 18, color: "#5B6B82", flexShrink: 0 }}>{expanded ? "▲" : "▼"}</div>
                     </button>
 
                     {expanded && (

@@ -491,11 +491,11 @@ export default function Lab() {
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                     <div>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", marginBottom: 4 }}>PURPOSE</div>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 4 }}>PURPOSE</div>
                       <div style={{ fontSize: 12, color: "#374151" }}>{ctrl.purpose}</div>
                     </div>
                     <div>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#94A3B8", marginBottom: 4 }}>HOW TO PREPARE</div>
+                      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 4 }}>HOW TO PREPARE</div>
                       <div style={{ fontSize: 12, color: "#374151" }}>{ctrl.how}</div>
                     </div>
                   </div>

@@ -104,7 +104,7 @@ export default function PhoneCollectionModal({ onComplete }: Props) {
         <p
           style={{
             fontSize: 14,
-            color: "#94A3B8",
+            color: "#5B6B82",
             margin: "0 0 28px",
             lineHeight: 1.6,
           }}

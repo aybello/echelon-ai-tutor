@@ -96,7 +96,7 @@ export default function ExamResultsReport({ enabled }: { enabled: boolean }) {
                       <td style={td}>{row.courseName}</td>
                       <td style={{ ...td, color: row.result === "passed" ? "#15803D" : row.result === "failed" ? "#B45309" : "#64748B", fontWeight: 700 }}>{row.result === "passed" ? "Passed" : row.result === "failed" ? "Did not pass" : "—"}</td>
                       <td style={td}>{row.rating}/5</td>
-                      <td style={{ ...td, maxWidth: 480, whiteSpace: "pre-wrap" }}>{row.comment || <span style={{ color: "#94A3B8" }}>No comment</span>}</td>
+                      <td style={{ ...td, maxWidth: 480, whiteSpace: "pre-wrap" }}>{row.comment || <span style={{ color: "#5B6B82" }}>No comment</span>}</td>
                       <td style={{ ...td, color: "#475569" }}>{row.email ?? "—"}</td>
                     </tr>
                   ))}

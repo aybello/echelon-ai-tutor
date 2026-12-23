@@ -391,12 +391,12 @@ export default function FormulasWpiClass2Ww() {
               ← WPI Hub
             </Link>
             <span style={{ color: "#64748b" }}>›</span>
-            <span style={{ color: "#94a3b8", fontSize: 14 }}>Class II Wastewater</span>
+            <span style={{ color: "#5B6B82", fontSize: 14 }}>Class II Wastewater</span>
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 8px" }}>
             ♻️ WPI Class II Wastewater Formula Sheet
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: 16, margin: 0 }}>
+          <p style={{ color: "#5B6B82", fontSize: 16, margin: 0 }}>
             Key formulas for the WPI Class II Wastewater Treatment Operator exam — secondary treatment, nutrient removal, biosolids management, and advanced treatment.
           </p>
           <div style={{ display: "flex", gap: 12, marginTop: 20, flexWrap: "wrap" }}>
@@ -408,7 +408,7 @@ export default function FormulasWpiClass2Ww() {
               {study.practiceLabel}
             </Link>
             <Link href={study.mockHref} style={{
-              background: "transparent", color: "#94a3b8", padding: "8px 18px",
+              background: "transparent", color: "#5B6B82", padding: "8px 18px",
               borderRadius: 8, textDecoration: "none", fontSize: 14,
               border: "1px solid #334155"
             }}>
@@ -471,7 +471,7 @@ export default function FormulasWpiClass2Ww() {
                     </div>
                     <ul style={{ margin: "0 0 12px", paddingLeft: 18 }}>
                       {card.variables.map((v, vi) => (
-                        <li key={vi} style={{ fontSize: 12, color: "#94a3b8", marginBottom: 4 }}>{v}</li>
+                        <li key={vi} style={{ fontSize: 12, color: "#5B6B82", marginBottom: 4 }}>{v}</li>
                       ))}
                     </ul>
                     <div style={{ background: "#0f172a", borderRadius: 8, padding: "10px 14px", border: "1px solid #1e293b" }}>
@@ -503,7 +503,7 @@ export default function FormulasWpiClass2Ww() {
                 padding: "8px 12px", background: "#0f172a", borderRadius: 8,
                 border: "1px solid #1e293b"
               }}>
-                <span style={{ fontSize: 13, color: "#94a3b8" }}>{row.param}</span>
+                <span style={{ fontSize: 13, color: "#5B6B82" }}>{row.param}</span>
                 <span style={{ fontSize: 13, color: "#34d399", fontWeight: 600, textAlign: "right", marginLeft: 8 }}>{row.value}</span>
               </div>
             ))}
@@ -515,7 +515,7 @@ export default function FormulasWpiClass2Ww() {
           <h3 style={{ fontSize: 20, fontWeight: 700, color: "#f1f5f9", margin: "0 0 8px" }}>
             Ready to test your knowledge?
           </h3>
-          <p style={{ color: "#94a3b8", margin: "0 0 20px" }}>
+          <p style={{ color: "#5B6B82", margin: "0 0 20px" }}>
             Apply these formulas to practice questions in your selected course.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
@@ -526,7 +526,7 @@ export default function FormulasWpiClass2Ww() {
               {study.practiceLabel}
             </Link>
             <Link href={study.mockHref} style={{
-              background: "#1e293b", color: "#94a3b8", padding: "12px 28px",
+              background: "#1e293b", color: "#5B6B82", padding: "12px 28px",
               borderRadius: 10, textDecoration: "none", fontSize: 15,
               border: "1px solid #334155"
             }}>

@@ -65,10 +65,10 @@ export default function ReadinessScore({ history }: Props) {
           Session Study Estimate:{" "}
           <span style={{ color }}>{label}</span>
         </div>
-        <div style={{ fontSize: 10, color: "#94A3B8", marginTop: 2 }}>
+        <div style={{ fontSize: 10, color: "#5B6B82", marginTop: 2 }}>
           {correct} correct · {wrong} wrong · {history.length} attempted
         </div>
-        <div style={{ fontSize: 9, color: "#94A3B8", marginTop: 2 }}>
+        <div style={{ fontSize: 9, color: "#5B6B82", marginTop: 2 }}>
           Not an official exam-pass prediction.
         </div>
       </div>

@@ -306,7 +306,7 @@ export default function OtpLogin() {
                 {requestOtp.isPending ? tr("Sending code…", "Envoi du code…") : tr("Send Code →", "Envoyer le code →")}
               </button>
             </form>
-            <p style={{ marginTop: 20, fontSize: 13, color: "#94A3B8" }}>
+            <p style={{ marginTop: 20, fontSize: 13, color: "#5B6B82" }}>
               Need help?{" "}
               <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8", textDecoration: "none", fontWeight: 600 }}>
                 {tr("Contact support", "Contacter le soutien")}
@@ -389,7 +389,7 @@ export default function OtpLogin() {
                 {verifyOtp.isPending ? "Verifying…" : tr("Verify Code →", "Vérifier le code →")}
               </button>
             </form>
-            <p style={{ marginTop: 20, fontSize: 13, color: "#94A3B8" }}>
+            <p style={{ marginTop: 20, fontSize: 13, color: "#5B6B82" }}>
               Didn't get the code?{" "}
               <button
                 onClick={() => {
@@ -416,7 +416,7 @@ export default function OtpLogin() {
                     : tr("Resend code", "Renvoyer le code")}
               </button>
             </p>
-            <p style={{ marginTop: 8, fontSize: 13, color: "#94A3B8" }}>
+            <p style={{ marginTop: 8, fontSize: 13, color: "#5B6B82" }}>
               Wrong email?{" "}
               <button
                 onClick={() => {

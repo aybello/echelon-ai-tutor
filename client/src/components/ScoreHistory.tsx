@@ -112,7 +112,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
       </div>
 
       {/* 70% pass line label */}
-      <div style={{ fontSize: 10, color: "#94A3B8", marginBottom: 12, textAlign: "right" }}>
+      <div style={{ fontSize: 10, color: "#5B6B82", marginBottom: 12, textAlign: "right" }}>
         Pass mark: 70% &nbsp;|&nbsp; Last {history.length} attempt{history.length !== 1 ? "s" : ""}
       </div>
 
@@ -165,7 +165,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 2 }}>
+                <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 2 }}>
                   {formatDate(r.createdAt)} &nbsp;·&nbsp; {formatTime(r.timeTakenSeconds)}
                   {r.stream && <span> &nbsp;·&nbsp; {r.stream.charAt(0).toUpperCase() + r.stream.slice(1)}</span>}
                   {r.calcOnly === "yes" && <span style={{ color: "#7C3AED", fontWeight: 600 }}> &nbsp;·&nbsp; 🧮 Math</span>}

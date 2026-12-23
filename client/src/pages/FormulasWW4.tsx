@@ -543,7 +543,7 @@ export default function FormulasWW4() {
                     <div style={{ padding: "16px 20px" }}>
                       {f.variables && f.variables.length > 0 && (
                         <div style={{ marginBottom: 14 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Variables</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Variables</div>
                           <div style={{ display: "grid", gap: 4 }}>
                             {f.variables.map((v, j) => (
                               <div key={j} style={{ display: "flex", gap: 8, fontSize: 13 }}>
@@ -556,7 +556,7 @@ export default function FormulasWW4() {
                       )}
                       {f.example && (
                         <div style={{ background: "#F8FAFC", borderRadius: 10, padding: "14px", marginBottom: 12 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
+                          <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Worked Example</div>
                           <p style={{ fontSize: 13, color: "#1E293B", margin: "0 0 8px", fontWeight: 600 }}>{f.example.problem}</p>
                           <p style={{ fontSize: 13, color: "#475569", margin: "0 0 6px", whiteSpace: "pre-line" }}>{f.example.solution}</p>
                           <p style={{ fontSize: 13, color: cat.color, fontWeight: 700, margin: 0 }}>Answer: {f.example.answer}</p>

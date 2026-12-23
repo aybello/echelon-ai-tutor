@@ -558,7 +558,7 @@ export default function FormulasWpiClass1() {
         }}>
           Class I Water Treatment<br />Formula Sheet
         </h1>
-        <p style={{ fontSize: 15, color: "#94A3B8", maxWidth: 520, margin: "0 auto 24px", lineHeight: 1.6 }}>
+        <p style={{ fontSize: 15, color: "#5B6B82", maxWidth: 520, margin: "0 auto 24px", lineHeight: 1.6 }}>
           CT values, chlorine dosage, flow rate, turbidity, chemical dosing, sedimentation, and pumping —
           aligned with WPI Need-to-Know Criteria.
         </p>
@@ -628,7 +628,7 @@ export default function FormulasWpiClass1() {
           </h2>
           <span style={{
             marginLeft: "auto",
-            fontSize: 12, color: "#94A3B8", fontWeight: 600,
+            fontSize: 12, color: "#5B6B82", fontWeight: 600,
           }}>
             {activeCat.formulas.length} formula{activeCat.formulas.length !== 1 ? "s" : ""}
           </span>
@@ -681,7 +681,7 @@ export default function FormulasWpiClass1() {
                       {f.formula}
                     </div>
                     {f.units && (
-                      <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 6, fontWeight: 600 }}>
+                      <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6, fontWeight: 600 }}>
                         Units: {f.units}
                       </div>
                     )}
@@ -806,7 +806,7 @@ export default function FormulasWpiClass1() {
                 borderRadius: 8, padding: "10px 14px",
                 border: "1px solid rgba(255,255,255,0.08)",
               }}>
-                <div style={{ fontSize: 10, color: "#94A3B8", fontWeight: 600, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.05em" }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#7DD3FC" }}>

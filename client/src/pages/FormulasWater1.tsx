@@ -797,7 +797,7 @@ export default function FormulasWater1() {
         )}
 
         {filtered.length === 0 && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#94A3B8" }}>
+          <div style={{ textAlign: "center", padding: "60px 20px", color: "#5B6B82" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>🔍</div>
             <div style={{ fontSize: 16 }}>No formulas match your search. Try a different keyword.</div>
           </div>

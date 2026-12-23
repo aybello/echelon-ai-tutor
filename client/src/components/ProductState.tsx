@@ -41,7 +41,7 @@ export function ProductErrorState({ title, description, action, supportCode }: P
         )
       )}
       {supportCode && (
-        <p style={{ fontSize: 11, color: "#94A3B8", marginTop: 16 }}>
+        <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 16 }}>
           Support code: <code style={{ fontFamily: "monospace" }}>{supportCode}</code>
         </p>
       )}

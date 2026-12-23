@@ -720,7 +720,7 @@ export default function FormulasWater4() {
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: section.color }}>
                   {section.title}
                 </h2>
-                <span style={{ fontSize: 12, color: "#94A3B8", fontWeight: 600 }}>
+                <span style={{ fontSize: 12, color: "#5B6B82", fontWeight: 600 }}>
                   {section.formulas.length} formulas
                 </span>
               </div>

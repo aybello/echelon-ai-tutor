@@ -418,16 +418,16 @@ export default function FormulasWpiClass1Ww() {
       <div style={{ background: "linear-gradient(135deg, #0F172A 0%, #1E293B 100%)", borderBottom: "1px solid #334155", padding: "48px 24px 32px" }}>
         <div style={{ maxWidth: 900, margin: "0 auto" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-            <Link href="/wpi" style={{ color: "#94A3B8", fontSize: 14, textDecoration: "none" }}>WPI</Link>
+            <Link href="/wpi" style={{ color: "#5B6B82", fontSize: 14, textDecoration: "none" }}>WPI</Link>
             <span style={{ color: "#475569" }}>/</span>
-            <span style={{ color: "#94A3B8", fontSize: 14 }}>Class I Wastewater</span>
+            <span style={{ color: "#5B6B82", fontSize: 14 }}>Class I Wastewater</span>
             <span style={{ color: "#475569" }}>/</span>
             <span style={{ color: "#F1F5F9", fontSize: 14 }}>Formula Sheet</span>
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 700, marginBottom: 8 }}>
             WPI Class I Wastewater Treatment
           </h1>
-          <p style={{ color: "#94A3B8", fontSize: 16, marginBottom: 24 }}>
+          <p style={{ color: "#5B6B82", fontSize: 16, marginBottom: 24 }}>
             Formula & Reference Sheet — BC (EOCP) · AB (AWWOA) · SK (SAHO) · MB (MWWA)
           </p>
 
@@ -482,7 +482,7 @@ export default function FormulasWpiClass1Ww() {
                     {card.variables.map((v) => (
                       <div key={v.symbol} style={{ display: "flex", gap: 8, marginBottom: 4, fontSize: 13 }}>
                         <span style={{ color: section.color, fontFamily: "monospace", minWidth: 80, fontWeight: 600 }}>{v.symbol}</span>
-                        <span style={{ color: "#94A3B8" }}>{v.meaning}</span>
+                        <span style={{ color: "#5B6B82" }}>{v.meaning}</span>
                       </div>
                     ))}
                   </div>
@@ -510,7 +510,7 @@ export default function FormulasWpiClass1Ww() {
               <thead>
                 <tr style={{ borderBottom: "1px solid #334155" }}>
                   {["Parameter", "Typical Range", "Units", "Notes"].map((h) => (
-                    <th key={h} style={{ textAlign: "left", padding: "8px 12px", color: "#94A3B8", fontWeight: 600 }}>{h}</th>
+                    <th key={h} style={{ textAlign: "left", padding: "8px 12px", color: "#5B6B82", fontWeight: 600 }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -535,7 +535,7 @@ export default function FormulasWpiClass1Ww() {
                   <tr key={param} style={{ borderBottom: "1px solid #1E293B" }}>
                     <td style={{ padding: "8px 12px", color: "#CBD5E1" }}>{param}</td>
                     <td style={{ padding: "8px 12px", color: "#3B82F6", fontWeight: 600 }}>{range}</td>
-                    <td style={{ padding: "8px 12px", color: "#94A3B8" }}>{unit}</td>
+                    <td style={{ padding: "8px 12px", color: "#5B6B82" }}>{unit}</td>
                     <td style={{ padding: "8px 12px", color: "#64748B" }}>{note}</td>
                   </tr>
                 ))}
@@ -546,7 +546,7 @@ export default function FormulasWpiClass1Ww() {
 
         {/* CTA */}
         <div style={{ textAlign: "center", padding: "24px 0" }}>
-          <p style={{ color: "#94A3B8", marginBottom: 16 }}>Ready to test your knowledge?</p>
+          <p style={{ color: "#5B6B82", marginBottom: 16 }}>Ready to test your knowledge?</p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href={study.practiceHref} style={{ background: "#1D4ED8", color: "#fff", padding: "12px 24px", borderRadius: 8, textDecoration: "none", fontWeight: 600 }}>
               {study.practiceLabel}

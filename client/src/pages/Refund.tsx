@@ -30,7 +30,7 @@ export default function Refund() {
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
             Refund Policy
           </h1>
-          <p style={{ fontSize: 14, color: "#94A3B8", margin: 0 }}>Last updated: September 3, 2026</p>
+          <p style={{ fontSize: 14, color: "#5B6B82", margin: 0 }}>Last updated: September 3, 2026</p>
         </div>
 
         {/* Quick summary */}

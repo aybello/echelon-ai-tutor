@@ -107,7 +107,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                 <div style={{ fontSize: 16, fontWeight: 800, color: "#0F172A", marginBottom: 4 }}>
                   {t("report.title")}
                 </div>
-                <div style={{ fontSize: 11, color: "#94A3B8" }}>
+                <div style={{ fontSize: 11, color: "#5B6B82" }}>
                   Q{questionId} · {module}
                 </div>
               </div>
@@ -117,7 +117,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                   background: "none",
                   border: "none",
                   fontSize: 18,
-                  color: "#94A3B8",
+                  color: "#5B6B82",
                   cursor: "pointer",
                   padding: "4px",
                   lineHeight: 1,
@@ -188,7 +188,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
             {/* Optional details */}
             <div style={{ marginBottom: 16 }}>
               <div style={{ fontSize: 11, fontWeight: 700, color: "#374151", marginBottom: 6 }}>
-                {t("report.details")} <span style={{ color: "#94A3B8", fontWeight: 400 }}>{t("report.optional")}</span>
+                {t("report.details")} <span style={{ color: "#5B6B82", fontWeight: 400 }}>{t("report.optional")}</span>
               </div>
               <textarea
                 value={details}
@@ -211,7 +211,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                   lineHeight: 1.6,
                 }}
               />
-              <div style={{ fontSize: 10, color: "#94A3B8", textAlign: "right", marginTop: 2 }}>
+              <div style={{ fontSize: 10, color: "#5B6B82", textAlign: "right", marginTop: 2 }}>
                 {details.length}/500
               </div>
             </div>

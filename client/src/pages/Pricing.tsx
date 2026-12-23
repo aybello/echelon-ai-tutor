@@ -1192,7 +1192,7 @@ function TeamSeatCalculator() {
 
       <div style={{ textAlign: "center", borderTop: "1px solid rgba(148,163,184,0.25)", paddingTop: 22, marginBottom: 18 }}>
         <h3 style={{ fontSize: 20, margin: "0 0 5px", fontWeight: 850 }}>{tr("Estimate an All Streams plan", "Estimez le coût d’un forfait tous volets")}</h3>
-        <p style={{ margin: 0, color: "#94A3B8", fontSize: 13 }}>{tr("Graduated discounts apply only to seats inside each volume band.", "Les rabais progressifs s’appliquent uniquement aux places comprises dans chaque tranche de volume.")}</p>
+        <p style={{ margin: 0, color: "#5B6B82", fontSize: 13 }}>{tr("Graduated discounts apply only to seats inside each volume band.", "Les rabais progressifs s’appliquent uniquement aux places comprises dans chaque tranche de volume.")}</p>
       </div>
 
       <div role="group" aria-label={tr("Billing period", "Période de facturation")} className="mb-5 flex flex-wrap justify-center gap-2">
@@ -1201,7 +1201,7 @@ function TeamSeatCalculator() {
       {/* Seat slider */}
       <div style={{ maxWidth: 480, margin: "0 auto 24px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 }}>
-          <label style={{ fontSize: 13, color: "#94A3B8", fontWeight: 700 }}>{tr("Operators", "Opérateurs")}</label>
+          <label style={{ fontSize: 13, color: "#5B6B82", fontWeight: 700 }}>{tr("Operators", "Opérateurs")}</label>
           <span style={{ fontSize: 28, fontWeight: 900, color: "#fff" }}>{seats}</span>
         </div>
         <input
@@ -1222,12 +1222,12 @@ function TeamSeatCalculator() {
       {/* Pricing result */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, maxWidth: 520, margin: "0 auto 20px" }}>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
-          <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
+          <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(perSeatAvg)}</div>
           <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
         </div>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
-          <div style={{ fontSize: 11, color: "#94A3B8", fontWeight: 700, marginBottom: 4 }}>Total</div>
+          <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>Total</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(totalCents)}</div>
           <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
         </div>
@@ -1255,7 +1255,7 @@ function TeamSeatCalculator() {
 
       {/* Course Passes note + CTA */}
       <div style={{ textAlign: "center" }}>
-        <p style={{ margin: "0 0 16px", color: "#94A3B8", fontSize: 13 }}>
+        <p style={{ margin: "0 0 16px", color: "#5B6B82", fontSize: 13 }}>
           {tr("Need targeted exam prep instead?", "Vous cherchez plutôt une préparation ciblée à un examen?")} <strong style={{ color: "#E2E8F0" }}>{tr("Teams Flex Course Passes", "Les accès aux cours Teams Flex")}</strong> {tr(`start at CA$${flexFrom} per operator for 6 months.`, `sont offerts à partir de ${flexFrom} $ CA par opérateur pour 6 mois.`)}
         </p>
         <Link href={`/teams?plan=${term === 6 ? "six-month" : "annual"}&seats=${seats}`} style={{ display: "inline-block", cursor: "pointer", fontFamily: "inherit", borderRadius: 10, padding: "13px 22px", background: "linear-gradient(135deg, #2563EB, #14B8A6)", color: "#fff", fontSize: 14, fontWeight: 800, textDecoration: "none" }}>{tr("Build a Team Plan →", "Créez un forfait d’équipe →")}</Link>
@@ -1955,7 +1955,7 @@ export default function Pricing() {
           <p style={{ color: "#64748B", fontSize: 14, margin: "0 0 8px" }}>
             {tr("Individual Exam Passes are one-time purchases with no renewal. Grandfathered annual subscriptions continue through their paid term if renewal is cancelled.", "Les accès individuels à l’examen sont des achats uniques sans renouvellement. Les abonnements annuels bénéficiant de droits acquis restent actifs jusqu’à la fin de la période payée si le renouvellement est annulé.")}
           </p>
-          <p className="pricing-trust-caption" style={{ color: "#94A3B8", fontSize: 12, margin: "0 0 24px" }}>
+          <p className="pricing-trust-caption" style={{ color: "#5B6B82", fontSize: 12, margin: "0 0 24px" }}>
             {liveCourseLabel}. {isUSPreparation ? tr("US exam preparation with AI explanations; confirm your local exam requirements.", "Préparation aux examens américains avec des explications de l’IA; vérifiez les exigences d’examen de votre région.") : tr("Canada-specific and AI-explained.", "Adapté au Canada et expliqué par l’IA.")}
           </p>
           <div className="trust-grid">
@@ -2009,7 +2009,7 @@ export default function Pricing() {
         <h3 style={{ fontSize: 22, fontWeight: 900, color: "#fff", margin: 0, lineHeight: 1.2 }}>
           {tr("Planning team access?", "Vous prévoyez un accès pour votre équipe?")}
         </h3>
-        <p style={{ color: "#94A3B8", fontSize: 14, margin: 0, maxWidth: 480, lineHeight: 1.6 }}>
+        <p style={{ color: "#5B6B82", fontSize: 14, margin: 0, maxWidth: 480, lineHeight: 1.6 }}>
           {isUSPreparation ? tr("US team training is arranged by enquiry. Contact us to discuss certification needs and access for your operators.", "La formation d’équipe aux États-Unis est offerte sur demande. Communiquez avec nous au sujet de la certification et de l’accès de vos opérateurs.") : tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex, Teams 6-Month and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex, Équipes 6 mois et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
         </p>
         <a
@@ -2316,7 +2316,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         }}
       >
         <span style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", lineHeight: 1.4 }}>{q}</span>
-        <span className="pricing-faq-indicator" style={{ fontSize: 18, color: "#94A3B8", flexShrink: 0, transform: open ? "rotate(45deg)" : "none", transition: "transform 0.2s" }}>+</span>
+        <span className="pricing-faq-indicator" style={{ fontSize: 18, color: "#5B6B82", flexShrink: 0, transform: open ? "rotate(45deg)" : "none", transition: "transform 0.2s" }}>+</span>
       </button>
       {open && (
         <div style={{ padding: "0 20px 16px", fontSize: 13, color: "#64748B", lineHeight: 1.7, borderTop: "1px solid #F1F5F9" }}>

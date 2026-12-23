@@ -1227,7 +1227,7 @@ export default function Admin() {
                       <td style={{ padding: "12px 16px", fontSize: 12 }}>
                         {row.phone
                           ? <a href={`tel:${row.phone}`} style={{ color: "#0369A1", textDecoration: "none" }}>{row.phone}</a>
-                          : <span style={{ color: "#94A3B8" }}>—</span>}
+                          : <span style={{ color: "#5B6B82" }}>—</span>}
                       </td>
                       <td style={{ padding: "12px 16px" }}>
                         <span style={{ padding: "3px 10px", borderRadius: 100, background: "#1D4ED820", color: "#38BDF8", fontSize: 10, fontWeight: 700 }}>{row.source}</span>
@@ -1615,13 +1615,13 @@ export default function Admin() {
                       const tierLabel = row.tier === "all-access" ? "All Access" : row.tier.charAt(0).toUpperCase() + row.tier.slice(1);
                       return (
                         <tr key={row.id} className="admin-row" style={{ borderTop: "1px solid rgba(0,0,0,0.04)" }}>
-                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#94A3B8", fontWeight: 600 }}>#{i + 1}</td>
+                          <td style={{ padding: "12px 16px", fontSize: 11, color: "#5B6B82", fontWeight: 600 }}>#{i + 1}</td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ fontSize: 12, fontWeight: 700, color: "#6366F1" }}>{tierLabel}</span>
                           </td>
-                          <td style={{ padding: "12px 16px", fontSize: 13, color: "#1E293B", fontWeight: 500 }}>{row.customerName || <span style={{ color: "#94A3B8" }}>—</span>}</td>
+                          <td style={{ padding: "12px 16px", fontSize: 13, color: "#1E293B", fontWeight: 500 }}>{row.customerName || <span style={{ color: "#5B6B82" }}>—</span>}</td>
                           <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569" }}>{row.email}</td>
-                          <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569" }}>{row.phone || <span style={{ color: "#94A3B8" }}>—</span>}</td>
+                          <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569" }}>{row.phone || <span style={{ color: "#5B6B82" }}>—</span>}</td>
                           <td style={{ padding: "12px 16px", fontSize: 12, color: "#475569", textTransform: "capitalize" }}>{row.province}</td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ padding: "3px 8px", borderRadius: 100, background: sc.bg, color: sc.color, fontSize: 10, fontWeight: 700, textTransform: "capitalize" }}>{row.status}</span>
@@ -1709,7 +1709,7 @@ export default function Admin() {
                             <td style={{ padding: "12px 16px", fontSize: 12, color: "#64748B" }}>{row.email}</td>
                             <td style={{ padding: "12px 16px" }}>
                               {row.type === "subscription"
-                                ? <span style={{ fontSize: 12, color: "#94A3B8" }}>Monthly</span>
+                                ? <span style={{ fontSize: 12, color: "#5B6B82" }}>Monthly</span>
                                 : <span style={{ fontSize: 13, fontWeight: 800, color: "#34D399" }}>{formatPurchaseAmount(row.productKey, row.amountCAD, row.paymentCurrency)}</span>
                               }
                             </td>
@@ -2030,13 +2030,13 @@ export default function Admin() {
                         <tr key={org.id} className="admin-row" style={{ borderTop: "1px solid rgba(0,0,0,0.04)" }}>
                           <td style={{ padding: "12px 16px" }}>
                             <div style={{ fontWeight: 600, color: "#1E293B" }}>{org.name}</div>
-                            <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 2 }}>ID #{org.id}</div>
+                            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 2 }}>ID #{org.id}</div>
                           </td>
                           <td style={{ padding: "12px 16px", color: "#475569" }}>{org.managerEmail}</td>
                           <td style={{ padding: "12px 16px", color: "#475569", textTransform: "capitalize" }}>{org.province === "ontario" ? "Ontario" : "Western CA"}</td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ fontWeight: 600, color: "#1E293B" }}>{(org as any).seatsUsed ?? 0}</span>
-                            <span style={{ color: "#94A3B8" }}> / {org.seatsTotal}</span>
+                            <span style={{ color: "#5B6B82" }}> / {org.seatsTotal}</span>
                           </td>
                           <td style={{ padding: "12px 16px" }}>
                             <span style={{ padding: "3px 8px", borderRadius: 100, background: ["stripe", "stripe-6m"].includes(org.billingType) ? "rgba(99,102,241,0.12)" : "rgba(0,0,0,0.07)", color: org.billingType === "stripe" ? "#6366F1" : "#475569", fontSize: 10, fontWeight: 700 }}>

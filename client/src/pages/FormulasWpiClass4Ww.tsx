@@ -471,7 +471,7 @@ export default function FormulasWpiClass4Ww() {
                       </div>
                     </div>
                     {card.notes && (
-                      <div style={{ fontSize: 11, color: "#94A3B8", lineHeight: 1.5, marginTop: 8 }}>
+                      <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.5, marginTop: 8 }}>
                         💡 {card.notes}
                       </div>
                     )}

@@ -333,7 +333,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
             </div>
           </div>
           {email && (
-            <p style={{ color: "#94a3b8", fontSize: "12px", marginBottom: "16px" }}>
+            <p style={{ color: "#5B6B82", fontSize: "12px", marginBottom: "16px" }}>
               {persistence.status === "saved" ? t("flash.progressSaved", { email }) : persistence.status === "saving" ? t("flash.savingProgress") : t("flash.progressNotSaved")}
               {persistence.status.startsWith("error") && <button onClick={persistence.retry} className="ml-2 underline">{t("flash.retrySaving")}</button>}
             </p>
@@ -412,11 +412,11 @@ export default function FlashcardShell({ questions, examName, examType, backPath
           </Link>
           <div>
             <div className="fc-header-title" style={{ color: "var(--echelon-ink)", fontWeight: 750, fontSize: "16px" }}>{t("flash.title", { examName })}</div>
-            <div className="fc-header-sub" style={{ color: "#94a3b8", fontSize: "12px" }}>{reviewing ? t("flash.cardCountMissedOnly", { count: deck.length }) : t("flash.cardCount", { count: deck.length })}</div>
+            <div className="fc-header-sub" style={{ color: "#5B6B82", fontSize: "12px" }}>{reviewing ? t("flash.cardCountMissedOnly", { count: deck.length }) : t("flash.cardCount", { count: deck.length })}</div>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ color: "#94a3b8", fontSize: "13px" }}>
+          <span style={{ color: "#5B6B82", fontSize: "13px" }}>
             <span style={{ color: "#22c55e", fontWeight: 700 }}>{scopeSummary.gotIt}</span> {t("flash.masterySummary", { stillLearning: scopeSummary.stillLearning })}
             {email && <span style={{ color: "#475569", marginLeft: 6, fontSize: "11px" }}>{t("flash.savedBadge")}</span>}
           </span>
@@ -518,7 +518,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                 <div data-testid="flashcard-prompt" style={{ fontSize: projectedContent ? "15px" : "18px", fontWeight: projectedContent ? 500 : 600, color: "#0f172a", lineHeight: 1.5, flex: 1, display: "flex", alignItems: projectedContent ? "flex-start" : "center" }}>
                   {displayPrompt}
                 </div>
-                <div style={{ marginTop: "12px", color: "#94a3b8", fontSize: "13px", textAlign: "center" }}>
+                <div style={{ marginTop: "12px", color: "#5B6B82", fontSize: "13px", textAlign: "center" }}>
                   {t("flash.tapToFlip")}
                 </div>
               </div>
@@ -599,7 +599,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                   {t("flash.tryMoreFree", { limit })}
                 </button>
               )}
-              <Link href="/pricing" style={{ display: "block", width: "100%", padding: "10px 20px", borderRadius: "12px", background: "transparent", color: "#94A3B8", fontSize: "12px", cursor: "pointer", textDecoration: "none", boxSizing: "border-box" }}>
+              <Link href="/pricing" style={{ display: "block", width: "100%", padding: "10px 20px", borderRadius: "12px", background: "transparent", color: "#5B6B82", fontSize: "12px", cursor: "pointer", textDecoration: "none", boxSizing: "border-box" }}>
                 {t("flash.viewAllCourses")}
               </Link>
             </div>

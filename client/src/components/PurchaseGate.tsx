@@ -89,33 +89,33 @@ const DEFAULT_FEATURES: Record<string, string[]> = {
     "AI Tutor explanations on every question",
   ],
   "class3-ww": [
-    "Timed Class 3 WW mock exam",
-    "WW3 formula sheet",
+    "Timed Class 3 Wastewater mock exam",
+    "Class 3 Wastewater formula sheet",
     "AI Tutor explanations on every question",
   ],
   "class4-ww": [
-    "Timed Class 4 WW mock exam (100 questions, 3 hours)",
-    "Class 4 WW formula sheet (30+ formulas)",
+    "Timed Class 4 Wastewater mock exam (100 questions, 3 hours)",
+    "Class 4 Wastewater formula sheet (30+ formulas)",
     "AI Tutor explanations on every question",
   ],
   "class2-water": [
     "Timed Class 2 Water mock exam",
-    "Water2 formula sheet",
+    "Class 2 Water formula sheet",
     "AI Tutor explanations on every question",
   ],
   "class2-ww": [
-    "Timed Class 2 WW mock exam",
-    "WW2 formula sheet",
+    "Timed Class 2 Wastewater mock exam",
+    "Class 2 Wastewater formula sheet",
     "AI Tutor explanations on every question",
   ],
   "class1-water": [
     "Timed Class 1 Water mock exam",
-    "Water1 formula sheet",
+    "Class 1 Water formula sheet",
     "AI Tutor explanations on every question",
   ],
   "class1-ww": [
-    "Timed Class 1 WW mock exam",
-    "WW1 formula sheet",
+    "Timed Class 1 Wastewater mock exam",
+    "Class 1 Wastewater formula sheet",
     "AI Tutor explanations on every question",
   ],
 };
@@ -197,11 +197,13 @@ export default function PurchaseGate({
   };
 
   // Quebec requires current verified owner proof, including token-only buyers.
+  // Everyone else is checked too. A signed-in customer is known by an HttpOnly
+  // cookie this page cannot see, so a missing saved email proves nothing.
   const statePass = usesStateMockAccess(examType);
   const { data: accessData, isLoading, isFetching, isError, refetch } = trpc.stripe.checkAccess.useQuery(
     { examType, email: email || undefined, accessToken },
     {
-      enabled: !isQuebec && !bypass && (statePass || !!isAuthenticated || !!email),
+      enabled: !isQuebec && !bypass,
       staleTime: statePass ? 0 : 5 * 60 * 1000,
       retry: false,
     }
@@ -209,10 +211,11 @@ export default function PurchaseGate({
 
   // Access is granted ONLY if the server confirms it — localStorage cannot bypass this.
   if (bypass) return <>{children}</>;
-  if (statePass && (isLoading || isFetching)) {
+  const settling = !isQuebec && (statePass ? isLoading || isFetching : isLoading);
+  if (settling && !(localAccess && (email || isAuthenticated) && !statePass)) {
     return <div className="p-8 text-center" role="status">Checking your course access…</div>;
   }
-  if (statePass && isError) {
+  if (!isQuebec && isError) {
     return <div className="p-8 text-center" role="alert">We couldn’t verify your course access.{" "}
       <button className="underline" onClick={() => void refetch()}>Try again</button>
     </div>;
@@ -256,6 +259,7 @@ export default function PurchaseGate({
     {/* Blurred preview of the actual quiz content behind the paywall */}
     <div
       aria-hidden="true"
+      inert
       style={{
         position: "fixed",
         inset: 0,
@@ -471,7 +475,7 @@ export default function PurchaseGate({
                 padding: "10px 0",
                 borderRadius: 10,
                 background: "transparent",
-                color: "#94A3B8",
+                color: "#5B6B82",
                 border: "none",
                 fontSize: 12,
                 fontWeight: 500,
@@ -507,7 +511,7 @@ export default function PurchaseGate({
           </a>
           <a
             href={signInHref(`${window.location.pathname}${window.location.search}`)}
-            style={{ display: "block", textAlign: "center", color: "#94A3B8", fontWeight: 500, fontSize: 11 }}
+            style={{ display: "block", textAlign: "center", color: "#5B6B82", fontWeight: 500, fontSize: 11 }}
           >
             {isQuebec ? "Me connecter à mon compte →" : "Log in to your account →"}
           </a>
@@ -521,7 +525,7 @@ export default function PurchaseGate({
           marginTop: 20,
           background: "transparent",
           border: "none",
-          color: "#94A3B8",
+          color: "#5B6B82",
           fontSize: 13,
           cursor: "pointer",
           fontFamily: "inherit",

@@ -160,8 +160,8 @@ export default function PumpCurveChart({ mode, cavitationMode, systemStaticHead 
             </YAxis>
             <Tooltip content={<CustomTooltip />} />
             <Legend
-              wrapperStyle={{ fontSize: 11, color: "#94A3B8", paddingTop: 8 }}
-              formatter={(value) => <span style={{ color: "#94A3B8" }}>{value}</span>}
+              wrapperStyle={{ fontSize: 11, color: "#5B6B82", paddingTop: 8 }}
+              formatter={(value) => <span style={{ color: "#5B6B82" }}>{value}</span>}
             />
 
             {/* Pump H-Q curve */}
@@ -258,7 +258,7 @@ export default function PumpCurveChart({ mode, cavitationMode, systemStaticHead 
                 <Label value="NPSH (m)" angle={-90} position="insideLeft" fill="#64748B" fontSize={10} />
               </YAxis>
               <Tooltip content={<CustomTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 10, color: "#94A3B8", paddingTop: 4 }} />
+              <Legend wrapperStyle={{ fontSize: 10, color: "#5B6B82", paddingTop: 4 }} />
               <Line type="monotone" dataKey="npshRequired" name="NPSHr (Required)" stroke="#F87171" strokeWidth={2} dot={false} />
               <Line type="monotone" dataKey="npshAvailable" name="NPSHa (Available)" stroke="#34D399" strokeWidth={2} strokeDasharray="5 3" dot={false} />
               <ReferenceDot

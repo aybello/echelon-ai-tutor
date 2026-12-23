@@ -444,7 +444,7 @@ export default function FormulasUsClass1() {
         }}>
           US Class I Water<br />Formula Sheet
         </h1>
-        <p style={{ fontSize: 15, color: "#94A3B8", maxWidth: 560, margin: "0 auto 24px", lineHeight: 1.6 }}>
+        <p style={{ fontSize: 15, color: "#5B6B82", maxWidth: 560, margin: "0 auto 24px", lineHeight: 1.6 }}>
           Every calculation family that appears in the US Class I treatment and distribution
           question banks, in US customary units, with the same constants the worked solutions use.
         </p>

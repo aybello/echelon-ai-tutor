@@ -637,7 +637,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
             {formula.formula}
           </div>
           {formula.units && (
-            <div style={{ fontSize: 10, color: "#94A3B8", marginTop: 4, fontWeight: 600 }}>
+            <div style={{ fontSize: 10, color: "#5B6B82", marginTop: 4, fontWeight: 600 }}>
               Units: {formula.units}
             </div>
           )}
@@ -660,7 +660,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
           {/* Variables */}
           {formula.variables && formula.variables.length > 0 && (
             <div style={{ marginBottom: 14 }}>
-              <div style={{ fontSize: 9, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 8 }}>
+              <div style={{ fontSize: 9, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 8 }}>
                 VARIABLES
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -690,7 +690,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
               marginBottom: 12,
               border: "1px solid #E5E7EB",
             }}>
-              <div style={{ fontSize: 9, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.1em", marginBottom: 8 }}>
+              <div style={{ fontSize: 9, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 8 }}>
                 WORKED EXAMPLE
               </div>
               <div style={{ fontSize: 11, fontWeight: 600, color: "#0F172A", marginBottom: 10, lineHeight: 1.5 }}>
@@ -908,7 +908,7 @@ export default function Formulas() {
             <div style={{ fontSize: 16, fontWeight: 700, color: "#0F172A", marginBottom: 8 }}>
               No formulas found
             </div>
-            <div style={{ fontSize: 12, color: "#94A3B8" }}>
+            <div style={{ fontSize: 12, color: "#5B6B82" }}>
               {onlyStarred && starred.length === 0 ? "Tap the star on a formula to keep it here." : "Try a different search term or clear the filter"}
             </div>
             <button
@@ -940,7 +940,7 @@ export default function Formulas() {
                 }}>{cat.icon}</div>
                 <div>
                   <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{cat.label}</div>
-                  <div style={{ fontSize: 10, color: "#94A3B8", fontWeight: 600 }}>
+                  <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600 }}>
                     {cat.formulas.length} formula{cat.formulas.length !== 1 ? "s" : ""}
                   </div>
                 </div>

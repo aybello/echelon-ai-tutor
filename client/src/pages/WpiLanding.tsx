@@ -295,7 +295,7 @@ export default function WpiLanding() {
             ].map(([stat, label]) => (
               <div key={label} style={{ textAlign: "center" }}>
                 <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 22, fontWeight: 800, color: "#38BDF8" }}>{stat}</div>
-                <div style={{ fontSize: 12, color: "#94A3B8", fontWeight: 500 }}>{label}</div>
+                <div style={{ fontSize: 12, color: "#5B6B82", fontWeight: 500 }}>{label}</div>
               </div>
             ))}
           </div>
@@ -551,7 +551,7 @@ export default function WpiLanding() {
                     }}
                   >
                     <span style={{ fontSize: 14, fontWeight: 600, color: "#0F172A" }}>{faq.q}</span>
-                    <span style={{ color: "#94A3B8", fontSize: 18, flexShrink: 0 }}>{isOpen ? "−" : "+"}</span>
+                    <span style={{ color: "#5B6B82", fontSize: 18, flexShrink: 0 }}>{isOpen ? "−" : "+"}</span>
                   </button>
                   {isOpen && (
                     <div style={{ padding: "0 20px 16px", fontSize: 13, color: "#475569", lineHeight: 1.7 }}>{faq.a}</div>
@@ -569,7 +569,7 @@ export default function WpiLanding() {
           <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 26, fontWeight: 800, color: "#FFFFFF", marginBottom: 12 }}>
             Ready to start studying?
           </h2>
-          <p style={{ fontSize: 14, color: "#94A3B8", marginBottom: 28, lineHeight: 1.7 }}>
+          <p style={{ fontSize: 14, color: "#5B6B82", marginBottom: 28, lineHeight: 1.7 }}>
             First 15 questions are free on every course - no account or credit card needed.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>

@@ -624,7 +624,7 @@ export default function FormulasWpiClass2() {
 
           {/* ── Sidebar ──────────────────────────────────────────────────── */}
           <div style={{ width: 220, flexShrink: 0 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 10 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 10 }}>
               Categories
             </div>
             <div style={{ display: "flex", flexDirection: "column" as const, gap: 4 }}>
@@ -720,7 +720,7 @@ export default function FormulasWpiClass2() {
                     <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 2 }}>
                       {cat.label}
                     </h2>
-                    <div style={{ fontSize: 12, color: "#94A3B8" }}>{cat.formulas.length} formulas</div>
+                    <div style={{ fontSize: 12, color: "#5B6B82" }}>{cat.formulas.length} formulas</div>
                   </div>
                 </div>
 
@@ -771,7 +771,7 @@ export default function FormulasWpiClass2() {
                               {f.formula}
                             </div>
                             {f.units && (
-                              <span style={{ marginLeft: 8, fontSize: 11, color: "#94A3B8", fontFamily: "monospace" }}>
+                              <span style={{ marginLeft: 8, fontSize: 11, color: "#5B6B82", fontFamily: "monospace" }}>
                                 [{f.units}]
                               </span>
                             )}
@@ -787,7 +787,7 @@ export default function FormulasWpiClass2() {
                             {/* Variables */}
                             {f.variables && f.variables.length > 0 && (
                               <div style={{ marginTop: 16 }}>
-                                <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 }}>Variables</div>
+                                <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 }}>Variables</div>
                                 <div style={{ display: "flex", flexDirection: "column" as const, gap: 6 }}>
                                   {f.variables.map(v => (
                                     <div key={v.sym} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -802,7 +802,7 @@ export default function FormulasWpiClass2() {
                             {/* Example */}
                             {f.example && (
                               <div style={{ marginTop: 16, background: "#F8FAFC", borderRadius: 10, padding: "14px 16px" }}>
-                                <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 }}>Worked Example</div>
+                                <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 8 }}>Worked Example</div>
                                 <div style={{ fontSize: 13, color: "#0F172A", marginBottom: 6 }}>
                                   <strong>Q:</strong> {f.example.problem}
                                 </div>

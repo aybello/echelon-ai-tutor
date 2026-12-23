@@ -91,7 +91,7 @@ export default function MathPractice() {
 
       {/* Exam Tips */}
       <div className="math-content" style={{ maxWidth: 900, margin: "0 auto", padding: "40px 24px 0" }}>
-        <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
+        <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
           💡 Exam Strategy
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12, marginBottom: 40 }}>
@@ -107,7 +107,7 @@ export default function MathPractice() {
         {/* Course groups */}
         {COURSES.map(group => (
           <div key={group.group} style={{ marginBottom: 40 }}>
-            <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
+            <div className="math-section-label" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.1em", marginBottom: 16 }}>
               {group.group}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 12 }}>

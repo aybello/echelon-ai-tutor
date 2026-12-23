@@ -135,7 +135,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
         <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
           <button
             onClick={() => { setDateInput(""); setShowPicker(true); }}
-            style={{ fontSize: 11, color: "#94A3B8", background: "rgba(30,41,59,0.8)", border: "1px solid #334155", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
+            style={{ fontSize: 11, color: "#5B6B82", background: "rgba(30,41,59,0.8)", border: "1px solid #334155", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
           >
             Change
           </button>
@@ -195,7 +195,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
         border: "1px solid #334155",
         borderRadius: 10,
       }}>
-        <div style={{ fontSize: 12, color: "#94A3B8", marginBottom: 8, fontWeight: 600 }}>
+        <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 8, fontWeight: 600 }}>
           📅 When is your {productLabel} exam?
         </div>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>

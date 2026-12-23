@@ -618,7 +618,7 @@ export default function FormulasWpiClass3Ww() {
                       </div>
                     </div>
                     {card.notes && (
-                      <div style={{ marginTop: 8, fontSize: 11, color: "#94A3B8", fontStyle: "italic", lineHeight: 1.5 }}>
+                      <div style={{ marginTop: 8, fontSize: 11, color: "#5B6B82", fontStyle: "italic", lineHeight: 1.5 }}>
                         ⚠️ {card.notes}
                       </div>
                     )}

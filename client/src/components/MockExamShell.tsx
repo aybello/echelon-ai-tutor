@@ -182,7 +182,7 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
               </div>
             ))}
             {loading && (
-              <div style={{ padding: "8px 10px", borderRadius: 8, background: "#fff", border: "1px solid #E0E7FF", fontSize: 12, color: "#94A3B8" }}>
+              <div style={{ padding: "8px 10px", borderRadius: 8, background: "#fff", border: "1px solid #E0E7FF", fontSize: 12, color: "#5B6B82" }}>
                 {t("mock.tutor.thinking")}
               </div>
             )}
@@ -1220,7 +1220,7 @@ function MockExamWorkspace({
                   percent: Math.round(passThreshold * 100),
                 })}
               </p>
-              <p style={{ color: "#94A3B8", fontSize: 13, marginTop: 6 }}>{t("mock.intro.chooseStream")}</p>
+              <p style={{ color: "#5B6B82", fontSize: 13, marginTop: 6 }}>{t("mock.intro.chooseStream")}</p>
             </div>
 
             {/* Stream cards */}
@@ -1265,7 +1265,7 @@ function MockExamWorkspace({
 
             {/* Back link */}
             <div style={{ textAlign: "center" }}>
-              <Link href={practicePath} style={{ fontSize: 12, color: "#94A3B8", textDecoration: "none" }}>
+              <Link href={practicePath} style={{ fontSize: 12, color: "#5B6B82", textDecoration: "none" }}>
                 {t("mock.intro.backTo", { label: practiceLabel })}
               </Link>
             </div>
@@ -1337,7 +1337,7 @@ function MockExamWorkspace({
               {/* Province selector */}
               {showProvinceSelector && (
                 <div style={{ marginBottom: 24, textAlign: "left" }}>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>{t("mock.intro.yourProvince")}</label>
+                  <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>{t("mock.intro.yourProvince")}</label>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {provinceOptions.map(p => (
                       <button
@@ -1380,7 +1380,7 @@ function MockExamWorkspace({
                 ].map(({ icon, label, value }) => (
                   <div key={label} style={{ padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
                     <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>
-                    <div style={{ fontSize: 10, color: "#94A3B8", fontWeight: 600, marginBottom: 2 }}>{label}</div>
+                    <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600, marginBottom: 2 }}>{label}</div>
                     <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{value}</div>
                   </div>
                 ))}
@@ -1388,7 +1388,7 @@ function MockExamWorkspace({
 
               {/* Module distribution */}
               {Object.keys(moduleTargets).length > 0 && <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", marginBottom: 28, textAlign: "left" }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#94A3B8", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {Object.entries(moduleTargets).map(([mod, n]) => (
                     <span key={mod} style={{ padding: "3px 8px", borderRadius: 20, background: moduleColors[mod]?.bg ?? "#E0F2FE", color: moduleColors[mod]?.color ?? accentColor, fontSize: 10, fontWeight: 600 }}>
@@ -1428,7 +1428,7 @@ function MockExamWorkspace({
                 {startMock.isPending ? t("mock.intro.preparing") : t("mock.intro.start")}
               </button>
               <div style={{ marginTop: 16 }}>
-                <Link href={practicePath} style={{ fontSize: 12, color: "#94A3B8", textDecoration: "none" }}>
+                <Link href={practicePath} style={{ fontSize: 12, color: "#5B6B82", textDecoration: "none" }}>
                   {t("mock.intro.backTo", { label: practiceLabel })}
                 </Link>
               </div>
@@ -1819,7 +1819,7 @@ function MockExamWorkspace({
             </button>
             <button
               onClick={() => setReportModal({ id: currentQ.id, text: currentQ.question, module: currentQ.module })}
-              style={{ padding: "12px 14px", borderRadius: 12, border: "1.5px solid #E2E8F0", background: "#fff", color: "#94A3B8", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
+              style={{ padding: "12px 14px", borderRadius: 12, border: "1.5px solid #E2E8F0", background: "#fff", color: "#5B6B82", fontWeight: 600, fontSize: 13, cursor: "pointer", fontFamily: "inherit" }}
               title={t("mock.active.reportTitle")}
             >
               {t("mock.active.report")}

@@ -188,7 +188,7 @@ export default function QuizSettingsDrawer({
               })}
             </div>
             {!trialUnlocked && (
-              <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
+              <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>
                 {t("settings.sessionLockedNote")}
               </div>
             )}
@@ -311,13 +311,13 @@ export default function QuizSettingsDrawer({
                     );
                   })}
                 </div>
-                <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 6 }}>
+                <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>
                   {t("settings.timerNote")}
                 </div>
               </div>
             )}
             {!local.timedMode && (
-              <div style={{ fontSize: 12, color: "#94A3B8" }}>
+              <div style={{ fontSize: 12, color: "#5B6B82" }}>
                 {t("settings.untimedNote")}
               </div>
             )}

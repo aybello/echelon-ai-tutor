@@ -118,7 +118,7 @@ class ErrorBoundary extends Component<Props, State> {
                   borderRadius: 10,
                   padding: "12px 14px",
                   fontSize: 12,
-                  color: "#94A3B8",
+                  color: "#5B6B82",
                   fontFamily: "monospace",
                   wordBreak: "break-word",
                 }}

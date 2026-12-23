@@ -317,7 +317,7 @@ export default function QuizGate({
                 </div>
               )}
               <p style={{ margin: 0, color: "#475569", fontSize: 11, lineHeight: 1.5 }}>{diagnostic.recommendation}</p>
-              <p style={{ margin: "7px 0 0", color: "#94A3B8", fontSize: 9, lineHeight: 1.4 }}>{t("access.diagnosticDisclaimer")}</p>
+              <p style={{ margin: "7px 0 0", color: "#5B6B82", fontSize: 9, lineHeight: 1.4 }}>{t("access.diagnosticDisclaimer")}</p>
             </div>
           )}
 
@@ -446,7 +446,7 @@ export default function QuizGate({
                 </Link>
                 <Link href="/">
                   <button
-                    style={{ width: "100%", padding: "10px 20px", borderRadius: 10, border: "none", background: "transparent", color: "#94A3B8", fontSize: 12, fontWeight: 500, cursor: "pointer", fontFamily: "inherit", touchAction: "manipulation" }}
+                    style={{ width: "100%", padding: "10px 20px", borderRadius: 10, border: "none", background: "transparent", color: "#5B6B82", fontSize: 12, fontWeight: 500, cursor: "pointer", fontFamily: "inherit", touchAction: "manipulation" }}
                   >
                     {t("access.backToHomepage")}
                   </button>
