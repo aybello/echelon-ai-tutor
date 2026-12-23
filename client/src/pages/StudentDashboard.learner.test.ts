@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   search: "course=class1-water", tutorError: false, tutorRows: [] as any[],
+  revision: [] as unknown[], countdown: null as unknown,
   view: "progress", plan: undefined as unknown,
   topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
 }));
@@ -46,6 +47,8 @@ vi.mock("@/lib/trpc", () => ({
             if (namespace === "activation" && options?.enabled !== false) state.activationQuery(input);
             if (procedure === "studyFocus") data = { courseKey: state.focus };
             if (procedure === "studyPlan") data = state.plan;
+            if (procedure === "revisionPlan") data = state.revision;
+            if (procedure === "examCountdown") data = state.countdown;
             if (procedure === "aiSessionHistory") data = state.tutorRows;
             if (["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown"].includes(String(procedure))) data = [];
             return { data, isLoading: false, isError: procedure === "aiSessionHistory" && state.tutorError, refetch: vi.fn() };
@@ -65,6 +68,8 @@ beforeEach(() => {
   state.search = "course=class1-water";
   state.view = "progress";
   state.plan = undefined;
+  state.countdown = null;
+  state.revision = [];
   state.tutorError = false;
   state.tutorRows = [];
   state.topicQuery.mockClear();
@@ -181,5 +186,34 @@ describe("learner dashboard scoped practice and history", () => {
     expect(html).toContain("Saved fixture tutor session");
     expect(html).toContain("Date not recorded");
     expect(html).not.toContain("No saved AI tutor sessions found");
+  });
+});
+
+describe("course-specific revision", () => {
+  it("links to one fresh calculation with only the valid US context", () => {
+    state.search = "course=wpi-class1-wastewater&country=US&state=OR&token=drop";
+    state.revision = [{ topic: "Math & flow", concept: "overflow", due: true, first: 5, right: 3, mockMisses: 1 }];
+    const html = render();
+    expect(html).toContain('href="/wpi-class1-wastewater?topic=Math+%26+flow&amp;skill=overflow&amp;revision=fresh&amp;country=US&amp;state=OR">Next action');
+    expect(html).toContain("Latest mock errors");
+    expect(html).toContain("Surface overflow rate");
+    expect(html).toContain("3D lab");
+    expect(html).not.toContain("token=drop");
+  });
+  it("keeps unrelated bookings out of the final preparation", () => {
+    state.countdown = { examName: "oit", examDate: "2030-01-02", daysUntil: 1 };
+    expect(render()).not.toContain("Exam-day checklist");
+    state.countdown = { examName: "class1-water", examDate: "2030-01-02", daysUntil: 1 };
+    const html = render();
+    expect(html).toContain('href="#exam-essentials">Next action');
+    expect(html).toContain("Exam-day checklist");
+    expect(html).not.toContain("Falling Behind");
+  });
+  it("targets only errors still open from the last scored mock", () => {
+    state.revision = [{ topic: "Disinfection", concept: "topic", first: 1, right: 0, mockMisses: 1 }];
+    expect(render()).toContain('href="/class1-water?mode=missed&amp;revision=mock">Next action');
+    state.revision = [];
+    state.plan = { recommendations: [], totalMissed: 12, latestMock: { score: 100, total: 100 } };
+    expect(render()).not.toContain("revision=mock");
   });
 });

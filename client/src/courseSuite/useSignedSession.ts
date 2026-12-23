@@ -1,3 +1,4 @@
+import { browserMark } from "@/lib/browserRevision";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 import { flashcardProgressSchema, matchProgressSchema } from './StudyTools';
@@ -15,6 +16,7 @@ function storageSchema(book: Book, N: number) {
   ]);
   return z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.string().refine(id => sections.has(id)),
     practiceModule: z.string().refine(id => id === 'all' || sections.has(id)).default('all'), pid: z.string(), seen: z.array(z.string()).max(book.practice.length), mock: draft.nullable(),
+    revision: z.record(z.string(), browserMark).optional().catch(undefined),
     grades: z.record(z.string(), z.boolean()).optional().catch(undefined),
     startOperation: z.object({ id: z.string().min(1).max(128), pending: z.boolean() }).optional(),
     flashcards: flashcardProgressSchema.optional().catch(undefined), game: matchProgressSchema.optional().catch(undefined) });
@@ -27,7 +29,7 @@ export type Saved = z.infer<Snapshot>;
 // Whitelist on both read and write, including when restoring untrusted data.
 function progressSchema(snapshot: Snapshot) {
   return snapshot.pick({
-    page: true, area: true, practiceModule: true, pid: true, seen: true, grades: true, flashcards: true, game: true,
+    page: true, area: true, practiceModule: true, pid: true, seen: true, grades: true, revision: true, flashcards: true, game: true,
   });
 }
 type Progress = ReturnType<typeof progressSchema>;
@@ -58,6 +60,10 @@ function restore(slot: string, book: Book, page: Saved['page'], snapshot: Snapsh
   if (value.grades) {
     const seen = new Set(value.seen);
     value.grades = Object.fromEntries(Object.entries(value.grades).filter(([id]) => seen.has(id)));
+  }
+  if (value.revision) {
+    const seen = new Set(value.seen);
+    value.revision = Object.fromEntries(Object.entries(value.revision).filter(([id]) => seen.has(id)));
   }
   if (!ids.has(value.pid)) value.pid = '';
   return { value, warning };

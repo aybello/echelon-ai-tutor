@@ -176,7 +176,10 @@ it("grades on the server, saves only marks and restores one-question review roun
     const key = ["echelon.study", path.id, book.version, book.owner].join(":");
     const stored = await page.evaluate(() => ({ ...localStorage }));
     expect(Object.keys(stored)).toEqual([key]);
-    expect(JSON.parse(stored[key])).toEqual({ [id]: { correct: false, low: true, saved: true } });
+    const firstAt = JSON.parse(stored[key])[id]?.revision?.firstAt;
+    expect(firstAt).toEqual(expect.any(Number));
+    const revision = { firstAt, firstRight: false, lastMissAt: firstAt };
+    expect(JSON.parse(stored[key])).toEqual({ [id]: { correct: false, low: true, saved: true, revision } });
     await page.reload();
     await options(page);
     await page.getByText("1 of 1,000 answered on this browser").waitFor();
@@ -191,7 +194,7 @@ it("grades on the server, saves only marks and restores one-question review roun
     await button(page, "See results").click();
     await page.getByText("Session Complete!").waitFor();
     expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)!), key)).toEqual({
-      [id]: { correct: true, low: false, saved: false },
+      [id]: { correct: true, low: false, saved: false, revision },
     });
     expect(session.errors).toEqual([]);
   } finally { await page.close(); }

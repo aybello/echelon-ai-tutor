@@ -1,3 +1,4 @@
+import { offlinePractice } from "./server/offlinePracticeBuild";
 import { jsxLocPlugin } from "@builder.io/vite-plugin-jsx-loc";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -154,7 +155,7 @@ function vitePluginManusDebugCollector(): Plugin {
 const developmentPlugins = [jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
 
 export default defineConfig(({ command }) => ({
-  plugins: [react(), tailwindcss(), ...(command === "serve" ? developmentPlugins : [deferredClientRuntime()])],
+  plugins: [react(), tailwindcss(), offlinePractice(), ...(command === "serve" ? developmentPlugins : [deferredClientRuntime()])],
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),

@@ -1,9 +1,10 @@
+import { browserMark, type BrowserMark } from "../browserRevision";
 import type { QuizMode } from "@/components/QuizModeBar";
 import { DEFAULT_QUIZ_SETTINGS, type QuizSettings } from "@/components/QuizSettingsDrawer";
 
 export type Filter = { mode: QuizMode; module: string | null; calc: boolean; settings: QuizSettings };
 export const defaultFilter: Filter = { mode: "standard", module: null, calc: false, settings: DEFAULT_QUIZ_SETTINGS };
-export type Mark = { correct?: boolean; saved?: boolean; low?: boolean };
+export type Mark = { revision?: BrowserMark; correct?: boolean; saved?: boolean; low?: boolean };
 export type Progress = Record<number, Mark>;
 export type Entry = { id: number; module: string; isCalc: boolean; difficulty: string };
 
@@ -15,7 +16,9 @@ export function readProgress(key?: string): Progress {
     for (const [id, mark] of Object.entries(stored)) {
       if (!/^(?:[1-9]\d{0,2}|1000)$/.test(id) || typeof mark !== "object" || !mark) continue;
       const { correct, saved, low } = mark as Mark;
+      const signal = browserMark.safeParse((mark as Mark).revision);
       progress[Number(id)] = { correct: typeof correct === "boolean" ? correct : undefined,
+        ...(typeof correct === "boolean" && signal.success && { revision: signal.data }),
         saved: saved === true, low: low === true };
     }
   } catch { /* Session counters can always start in memory. */ }

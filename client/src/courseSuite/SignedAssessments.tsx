@@ -1,3 +1,7 @@
+import BrowserRevision from "@/components/BrowserRevision";
+import { recordAnswer, type BrowserMark } from "@/lib/browserRevision";
+import { revisionConcept } from "@shared/revisionConcepts";
+import GuidedCalculation from "@/components/GuidedCalculation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref, type ButtonHTMLAttributes } from 'react';
 import { SectionQuickNotes } from './SectionNotes';
 import { TRPCClientError } from '@trpc/client';
@@ -41,9 +45,9 @@ export type SignedSession = {
   practiceFocus?: ReadonlySet<string>;
   /** Available when a course can map a submitted mock area to a separate practice pool. */
   practiceArea?: (area: string) => void;
-  saved: { practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
+  saved: { practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
   // A refused sending patch must not be followed by a finish POST.
-  save: (patch: { pid?: string; seen?: string[]; grades?: Record<string, boolean>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
+  save: (patch: { pid?: string; seen?: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
   beginStart: () => string | null; retainStart: (operation: string, mock: ({ kind: 'open' } & Selections) | null) => boolean;
   changeModule: (value: string | null) => void; retainReceipt: (attempt: string, receipt: string) => void; denied: () => void; startLimitMessage?: string;
 };
@@ -251,6 +255,10 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
         correctCount={correctCount} options={b.practiceFocus && pool.length < 10 && !missed.length ? undefined : controls} subtitle={subtitle} />
       <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
         {notice}
+        {standard && course.subject === "water-operations" && <BrowserRevision
+          items={pool.map(item => ({ id: item.id, topic: labels[item.area] ?? item.area,
+            seen: seen.has(item.id), mark: s.revision?.[item.id] }))}
+          start={pid => { save({ pid }); begin("standard"); }} />}
         <PracticeItem key={itemKey} b={b} authority={authority} q={q} inSuite module={lesson.title}
           questionRef={questionRef} onBack={at > 0 ? () => move(at - 1) : undefined}
           onGraded={mark => setRound(prev => ({ ...prev, marks: new Map(prev.marks).set(q.id, mark) }))}
@@ -288,15 +296,18 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
       if (!value || value.id !== q.id || typeof value.correct !== 'boolean' || !Number.isInteger(value.key) || value.key < 0 || value.key >= q.options.length || value.correct !== (pick === value.key) || typeof value.explanation !== 'string' || !value.explanation.trim() || !Array.isArray(value.steps) || !value.steps.every((step: unknown) => typeof step === 'string' && step.trim()) || inSuite && !validTicket(value.tutorReceipt)) throw new InvalidCourseReply('Practice feedback could not be verified. Please check the answer again.');
       setFeedback(value);
       onGraded?.({ correct: value.correct, key: value.key, explanation: value.explanation });
-      // Keep only completion and the latest outcome in the existing owner-scoped tab store.
+      // The owner-scoped study slot holds marks and timing only.
       // An answer refresh or a second attempt cannot inflate the question count.
-      const { seen, grades } = b.saved;
+      const { seen, grades, revision } = b.saved;
       b.save({
         seen: seen.includes(q.id) ? seen : [...seen, q.id],
         grades: { ...grades, [q.id]: value.correct },
+        ...(!fb && inSuite && (!seen.includes(q.id) || revision?.[q.id])
+          ? { revision: { ...revision, [q.id]: recordAnswer(revision?.[q.id], value.correct, Date.now()) } } : {}),
       });
     });
   }
+  const guided = inSuite && fb && !fb.correct ? revisionConcept(q.stem) : undefined;
   return <div className="qs-question-card">
     <PracticeQuestion question={q.stem} questionRef={questionRef} options={q.options} radio
       module={module} selected={pick} answerKey={fb?.key} disabled={busy || (inSuite && !!fb)}
@@ -309,6 +320,7 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
       {fb.steps.length > 0 && <ol className="practice-solution-list">
         {fb.steps.map((step, i) => <li key={i}>{step}</li>)}
       </ol>}
+      {guided && <GuidedCalculation concept={guided} />}
       {inSuite && <>
         {confidence === 1 && fb.correct && <p>Try explaining why this answer works before moving on.</p>}
         {confidence === 4 && !fb.correct && <p>What made your choice seem right? Compare it with the explanation above.</p>}
