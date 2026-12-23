@@ -7,5 +7,5 @@
 /* Four section links share one row; very narrow screens may still wrap. */
 @media (max-width: 480px) {
   .us-page .us-subnav .us-main { justify-content: space-between; gap: 0; padding-inline: 8px; }
-  .us-page .us-subnav a { flex: 0 1 auto; justify-content: center; padding: 8px 6px; font-size: .8125rem; white-space: nowrap; }
+  .us-page .us-subnav .us-main a:any-link { flex: 0 1 auto; justify-content: center; padding: 8px 6px; font-size: .8125rem; white-space: nowrap; }
 }
