@@ -4162,7 +4162,7 @@ A secondary standard is exceeded for color while all primary standards are met. 
 
 **Answer: A. An aesthetic concern exists, not a health-based violation**
 
-Secondary standards address aesthetics such as color and taste, so exceeding one is an aesthetic concern rather than a health-based violation.
+Secondary standards address aesthetics such as color and taste, so this is an aesthetic concern rather than a health-based violation. California still enforces secondary MCLs.
 
 ### 321: Standards, MCLs and interpreting results (expansion) (hard)
 
