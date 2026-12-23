@@ -627,7 +627,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
             fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
             fontSize: 13,
             fontWeight: 700,
-            color: readable,
+            color: `color-mix(in srgb, ${color} 72%, #0F172A)`,
             background: `${color}12`,
             padding: "6px 12px",
             borderRadius: 8,

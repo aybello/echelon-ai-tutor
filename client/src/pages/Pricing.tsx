@@ -184,7 +184,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "class2-water",
     name: tr("Class 2 Water Treatment", "Classe 2 Traitement de l’eau potable"),
     shortName: tr("Class 2 Water", "Eau de classe 2"),
-    description: tr("Advanced treatment processes, SCADA, corrosion control, membrane filtration, and process troubleshooting. Operators who pass Class 2 typically earn $70K–$90K.", "Procédés de traitement avancés, SCADA, contrôle de la corrosion, filtration membranaire et dépannage des procédés. Les opérateurs qui réussissent l’examen de classe 2 gagnent généralement $70K–$90K."),
+    description: tr("Advanced treatment processes, SCADA, corrosion control, membrane filtration, and process troubleshooting.", "Procédés de traitement avancés, SCADA, contrôle de la corrosion, filtration membranaire et dépannage des procédés."),
     priceCAD: sharedPrice("class2-water"),
     examTypes: ["class2-water"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -199,7 +199,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "class3-water",
     name: tr("Class 3 Water Treatment", "Classe 3 Traitement de l’eau potable"),
     shortName: tr("Class 3 Water", "Eau de classe 3"),
-    description: tr("Application-level exam prep: LSI, CT values, membranes, lime softening, SCADA, source water, and advanced process control. Class 3 operators earn $85K–$105K.", "Préparation à l’examen axée sur la mise en application : LSI, valeurs CT, membranes, adoucissement à la chaux, SCADA, eau de source d’approvisionnement et contrôle avancé des procédés. Les opérateurs de classe 3 gagnent $85K–$105K."),
+    description: tr("Application-level exam prep: LSI, CT values, membranes, lime softening, SCADA, source water, and advanced process control.", "Préparation à l’examen axée sur la mise en application : LSI, valeurs CT, membranes, adoucissement à la chaux, SCADA, eau de source d’approvisionnement et contrôle avancé des procédés."),
     priceCAD: sharedPrice("class3-water"),
     examTypes: ["class3-water"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -214,7 +214,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "class4-water",
     name: tr("Class 4 Water Treatment", "Traitement de l’eau de classe 4"),
     shortName: tr("Class 4 Water", "Eau de classe 4"),
-    description: tr("Chief operator-level exam prep: full system management, regulatory leadership, strategic operations, and emergency response. Class 4 chief operators earn $100K–$130K+.", "Préparation à l’examen de niveau opérateur en chef : gestion intégrale du système, leadership en matière de réglementation, exploitation stratégique et intervention d’urgence. Les opérateurs en chef de classe 4 gagnent $100K–$130K+."),
+    description: tr("Chief operator-level exam prep: full system management, regulatory leadership, strategic operations, and emergency response.", "Préparation à l’examen de niveau opérateur en chef : gestion intégrale du système, leadership en matière de réglementation, exploitation stratégique et intervention d’urgence."),
     priceCAD: sharedPrice("class4-water"),
     examTypes: ["class4-water"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -259,7 +259,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "class2-ww",
     name: tr("Class 2 Wastewater Treatment", "Classe 2 Traitement des eaux usées"),
     shortName: tr("Class 2 Wastewater", "Eaux usées classe 2"),
-    description: tr("Advanced secondary treatment, nutrient removal, biosolids management, and process troubleshooting. Operators who pass Class 2 WW typically earn $70K–$90K.", "Traitement secondaire avancé, élimination des nutriments, gestion des biosolides et dépannage des procédés. Les exploitants qui réussissent l’examen de classe 2 en eaux usées gagnent généralement $70K–$90K."),
+    description: tr("Advanced secondary treatment, nutrient removal, biosolids management, and process troubleshooting.", "Traitement secondaire avancé, élimination des nutriments, gestion des biosolides et dépannage des procédés."),
     priceCAD: sharedPrice("class2-ww"),
     examTypes: ["class2-ww"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -274,7 +274,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "class3-ww",
     name: tr("Class 3 Wastewater Treatment", "Classe 3 Traitement des eaux usées"),
     shortName: tr("Class 3 Wastewater", "Eaux usées classe 3"),
-    description: tr("Advanced BNR, industrial pretreatment, biosolids, and regulatory compliance. Class 3 WW operators earn $85K–$105K.", "Élimination biologique avancée des nutriments, prétraitement industriel, biosolides et conformité réglementaire. Les exploitants de classe 3 en eaux usées gagnent $85K–$105K."),
+    description: tr("Advanced BNR, industrial pretreatment, biosolids, and regulatory compliance.", "Élimination biologique avancée des nutriments, prétraitement industriel, biosolides et conformité réglementaire."),
     priceCAD: sharedPrice("class3-ww"),
     examTypes: ["class3-ww"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -289,7 +289,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "class4-ww",
     name: tr("Class 4 Wastewater Treatment", "Traitement des eaux usées de classe 4"),
     shortName: tr("Class 4 Wastewater", "Eaux usées classe 4"),
-    description: tr("Plant superintendent level: BNR, MBR, biosolids, regulatory compliance, and emergency response. Class 4 WW superintendents earn $100K–$130K+.", "Niveau surintendant d’usine : élimination biologique des nutriments, bioréacteurs à membranes, biosolides, conformité réglementaire et interventions d’urgence. Les surintendants de classe 4 en eaux usées gagnent $100K–$130K+."),
+    description: tr("Plant superintendent level: BNR, MBR, biosolids, regulatory compliance, and emergency response.", "Niveau surintendant d’usine : élimination biologique des nutriments, bioréacteurs à membranes, biosolides, conformité réglementaire et interventions d’urgence."),
     priceCAD: sharedPrice("class4-ww"),
     examTypes: ["class4-ww"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -439,7 +439,7 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     key: "wqa",
     name: tr("Water Quality Analyst Practice Pass", "Accès aux exercices d’analyste de la qualité de l’eau"),
     shortName: "WQA",
-    description: tr("Water Quality Analyst exam prep — lab procedures, sampling, analytical methods, and Ontario regulations. WQA certification opens $65K–$85K analyst roles.", "Préparation à l’examen d’analyste de la qualité de l’eau — procédures de laboratoire, échantillonnage, méthodes d’analyse et réglementation ontarienne. La certification WQA donne accès à des postes d’analyste rémunérés $65K–$85K."),
+    description: tr("Water Quality Analyst exam prep — lab procedures, sampling, analytical methods, and Ontario regulations.", "Préparation à l’examen d’analyste de la qualité de l’eau — procédures de laboratoire, échantillonnage, méthodes d’analyse et réglementation ontarienne."),
     priceCAD: sharedPrice("wqa"),
     examTypes: ["wqa"],
     badge: tr("Available Now", "Disponible maintenant"),
@@ -1413,11 +1413,11 @@ export default function Pricing() {
       {/* ── Hero ── */}
       <div className="pricing-hero">
         <div className="pricing-hero-badge">{isUSPreparation ? tr("US operator certification preparation", "Préparation à la certification des opérateurs aux États-Unis") : isUS ? tr("US Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées aux États-Unis") : tr("Canadian Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées au Canada")}</div>
-        <h1>{isUSPreparation ? <>{tr("Choose Your US Exam", "Choisissez votre préparation")}<br />{tr("Preparation.", "aux examens américains.")}</> : <>{tr("Invest in Your Certification.", "Investissez dans votre certification.")}<br />{tr("Earn It Back in Your First Paycheck.", "Récupérez votre investissement dès votre première paie.")}</>}</h1>
+        <h1>{isUSPreparation ? <>{tr("Choose Your US Exam", "Choisissez votre préparation")}<br />{tr("Preparation.", "aux examens américains.")}</> : <>{tr("Invest in Your Certification.", "Investissez dans votre certification.")}<br />{tr("One Exam Pass. 12 Months to Study.", "Un accès. 12 mois pour étudier.")}</>}</h1>
         {isUSPreparation ? (
           <p>{tr("Choose one course for 12 months of access from successful payment. Your pass includes unlimited practice, the AI Tutor and step-by-step solutions.", "Choisissez un cours pour 12 mois d’accès à compter de la confirmation du paiement. Votre accès comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
         ) : (
-          <p>{tr("Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.", "Choisissez un accès individuel de 12 mois à un examen pour un seul cours de certification. Chaque accès payant comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}<br />{isUS ? tr("Operators who pass Class III–IV earn $80K–$120K+.", "Les opérateurs qui réussissent les examens de classe III–IV gagnent $80K–$120K+.") : tr("Operators who pass Class 3–4 earn $85K–$130K+.", "Les opérateurs qui réussissent les examens de classe 3–4 gagnent $85K–$130K+.")} Your preparation costs less than one day's pay.</p>
+          <p>{tr("Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.", "Choisissez un accès individuel de 12 mois à un examen pour un seul cours de certification. Chaque accès payant comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
         )}
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
