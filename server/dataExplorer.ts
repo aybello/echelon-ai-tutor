@@ -63,6 +63,8 @@ export const DATA_EXPLORER_EXCLUDED_TABLES = [
   "referral_links",
   "referral_claims",
   "referral_verifications",
+  "acquisition_spend", "exam_outcome_reviews",
+  "recruitment_invitation_delivery",
 ] as const;
 
 /**

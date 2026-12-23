@@ -302,7 +302,7 @@ export default function PurchaseSuccess() {
                   {tr("How did you hear about Echelon Institute?", "Comment avez-vous entendu parler d’Echelon Institute?")}
                 </p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  {["Instagram", "Facebook", "Google Search", "Word of mouth / colleague", "LinkedIn", "Other"].map(option => (
+                  {["Instagram", "Facebook", "Google Search", "My employer", "Word of mouth / colleague", "LinkedIn", "Other"].map(option => (
                     <button
                       key={option}
                       onClick={() => {
@@ -326,7 +326,7 @@ export default function PurchaseSuccess() {
                       }}
                     >
                       {/* The saved answer stays in English; only its label is translated. */}
-                      {({ "Google Search": tr("Google Search", "Recherche Google"), "Word of mouth / colleague": tr("Word of mouth / colleague", "Bouche-à-oreille / collègue"), "Other": tr("Other", "Autre") } as Record<string, string>)[option] ?? option}
+                      {({ "Google Search": tr("Google Search", "Recherche Google"), "My employer": tr("My employer", "Mon employeur"), "Word of mouth / colleague": tr("Word of mouth / colleague", "Bouche-à-oreille / collègue"), "Other": tr("Other", "Autre") } as Record<string, string>)[option] ?? option}
                     </button>
                   ))}
                 </div>

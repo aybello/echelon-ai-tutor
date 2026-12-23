@@ -1,3 +1,4 @@
+import FounderReport from "@/components/admin/FounderReport";
 import { formatPurchaseAmount } from "@shared/purchaseCurrency";
 import AdminLearnerActivity, { useLearnerActivityRefresh } from "@/components/AdminLearnerActivity";
 import AdminGamesActivity from "@/components/AdminGamesActivity";
@@ -430,6 +431,7 @@ export default function Admin() {
     stats.refetch();
     if (activeTab === "insights") {
       kpisQ.refetch();
+      void utils.admin.founder.report.invalidate();
       ceuKpisQ.refetch();
       businessQ.refetch();
       leadsQ.refetch();
@@ -793,6 +795,8 @@ export default function Admin() {
               ))}
             </section>
             {(stats.error || kpisQ.error || businessQ.error) && <p className="admin-panel-error" role="alert">Some summary data could not be refreshed. Use Refresh to try again.</p>}
+
+            <FounderReport days={overviewDays} onReview={() => selectSection("examResults")} />
 
             {paidCourses && <section className="admin-priority-card" aria-labelledby="course-starts-title">
               <div className="admin-panel-heading">

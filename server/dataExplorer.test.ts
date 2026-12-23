@@ -68,6 +68,8 @@ describe("admin Data Explorer catalog", () => {
     "product_pulse_responses",
     "employer_preferences", "study_crews", "study_crew_members",
     "referral_links", "referral_claims", "referral_verifications",
+    "acquisition_spend", "exam_outcome_reviews",
+    "recruitment_invitation_delivery",
   ])("keeps private %s explicitly excluded from generic admin browsing", async tableName => {
     expect(DATA_EXPLORER_EXCLUDED_TABLES).toContain(tableName);
     expect(DATA_EXPLORER_DATASETS.some(dataset => dataset.tableName === tableName)).toBe(false);
