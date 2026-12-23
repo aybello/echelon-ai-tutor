@@ -1,6 +1,6 @@
 # California Wastewater Treatment Plant Operator, Grade I (practice bank): 500-question review
 
-250 original practice questions (175 conceptual, 75 calculations) for the California wastewater treatment Grade I operator exam, in US customary units, written from the SWRCB Grade I examination-information sheet (read 2026-12-12) and federal Clean Water Act/40 CFR 133 secondary-treatment concepts. This is a local content package, not a production import.
+500 original practice questions (350 conceptual, 150 calculations) for the California wastewater treatment Grade I operator exam, in US customary units, written from the SWRCB Grade I examination-information sheet (read 2026-12-12), the state certification rules in Title 23, Chapter 26 (read 2026-12-23), and federal Clean Water Act/40 CFR 133 secondary-treatment concepts. This is a local content package, not a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
@@ -22,9 +22,9 @@ California certifies wastewater treatment plant operators in five grades, from G
 An operator holds a Grade I certificate. What does that grade describe?
 
 - **A.** The operator's individual certification level
-- **B.** The discharge permit's effluent category
-- **C.** The operator's assigned job title at the plant
-- **D.** The treatment plant's assigned classification
+- **B.** The effluent category in the discharge permit
+- **C.** The operator's job title at the plant
+- **D.** The class assigned to the treatment plant
 
 **Answer: A. The operator's individual certification level**
 
@@ -45,25 +45,25 @@ Plant classification applies to the treatment facility, while a certificate grad
 
 ### 4: California classification and certification rules (easy)
 
-An operator's certificate is approaching its expiration date. What is generally required to keep it active?
+An operator's certificate expires next month and no renewal notice has arrived. Who is responsible for renewing it on time?
 
-- **A.** Upgrade to the next higher grade before renewing
-- **B.** Transfer the certificate to the employing agency
-- **C.** Renew it before it expires, as the program requires
-- **D.** Retake the full certification examination each cycle
+- **A.** The plant owner, who holds the staff certificates
+- **B.** The chief plant operator, who renews for the crew
+- **C.** The operator, whether or not a notice arrives
+- **D.** The State Water Board, which must send a notice
 
-**Answer: C. Renew it before it expires, as the program requires**
+**Answer: C. The operator, whether or not a notice arrives**
 
-Operator certificates are renewed periodically; letting one lapse can require extra steps to reinstate it.
+The State Water Board mails an expiration notice, but not receiving it does not relieve the operator of renewing on or before the expiration date.
 
 ### 5: California classification and certification rules (medium)
 
 A utility promotes a worker to a position titled Operator III. How should the worker confirm their actual state certificate grade?
 
 - **A.** Ask which grade the shift supervisor holds
-- **B.** Match it to the plant's assigned classification over time
+- **B.** Match it to the plant's assigned classification
 - **C.** Check the certificate record from the state program
-- **D.** Use the new job title printed by the utility
+- **D.** Rely on the new job title assigned by the utility
 
 **Answer: C. Check the certificate record from the state program**
 
@@ -71,38 +71,38 @@ A local job title is not the same as a state operator certificate grade; the sta
 
 ### 6: California classification and certification rules (medium)
 
-An applicant operated a municipal wastewater plant part-time in another state. How may that work be treated for California certification?
+An applicant held another state's operator certificate and ran a wastewater plant there. How does California treat that experience?
 
-- **A.** It counts as training rather than operating experience
-- **B.** It counts only after full-time California work
-- **C.** It is disregarded because it was performed elsewhere
-- **D.** It may count as qualifying operating experience
+- **A.** It counts as training hours rather than operating experience
+- **B.** It counts after the applicant works a full year in California
+- **C.** It is set aside because it was earned outside California
+- **D.** It counts if the duties and certification were comparable
 
-**Answer: D. It may count as qualifying operating experience**
+**Answer: D. It counts if the duties and certification were comparable**
 
-Qualifying operating experience may be earned part-time and outside California; the work and facility still matter during review.
+State rules credit out-of-state operating experience when the duties are comparable to an operator's and the person held a valid certificate of the right grade.
 
-### 7: California classification and certification rules (medium)
+### 7: California classification and certification rules (hard)
 
-An applicant lists operating experience at a factory treating its own industrial wastewater. Why might this not qualify for certification?
+An applicant ran the wastewater system at a privately owned cannery that treats only its own process waste. Why might that time not count toward certification?
 
-- **A.** It involved secondary rather than primary treatment
-- **B.** It was performed at a manufacturing facility
-- **C.** It occurred before the applicant passed the exam
-- **D.** It used activated sludge instead of ponds
+- **A.** The work involved primary, not secondary, treatment
+- **B.** The facility does not mainly treat sewage
+- **C.** The work came before the applicant passed the exam
+- **D.** The facility used ponds, not activated sludge
 
-**Answer: B. It was performed at a manufacturing facility**
+**Answer: B. The facility does not mainly treat sewage**
 
-Experience at manufacturing facilities is generally excluded; using a municipal-type process does not change the facility type.
+California's definition covers public plants, regulated utility plants, and private plants used primarily to treat or reclaim sewage. A private factory system treating its own process waste falls outside it.
 
 ### 8: California classification and certification rules (medium)
 
 Which office administers California's NPDES discharge permits for a treatment plant?
 
 - **A.** The regional water board permitting office
-- **B.** The county environmental health office
-- **C.** The State Water Board certification office
-- **D.** The plant's own operator training office
+- **B.** The county environmental health department
+- **C.** The State Water Board's operator certification office
+- **D.** The California Department of Public Health
 
 **Answer: A. The regional water board permitting office**
 
@@ -110,24 +110,24 @@ California's delegated NPDES program is administered by the regional water board
 
 ### 9: California classification and certification rules (medium)
 
-A Grade I candidate is strong on written questions and plans to skip math study. Why is that risky for the exam?
+A Grade I candidate is strong on the written questions and plans to skip the math. Why is that risky?
 
-- **A.** Only the total point score matters for passing
-- **B.** The math subscore can replace the total score
-- **C.** Math questions are weighted as optional credit
-- **D.** Scoring requires a minimum math subscore too
+- **A.** One wrong math answer cancels a correct written answer
+- **B.** Math problems are scored first and can end the exam
+- **C.** The math problems make up most of the total points
+- **D.** Passing also requires at least half the math points
 
-**Answer: D. Scoring requires a minimum math subscore too**
+**Answer: D. Passing also requires at least half the math points**
 
-The exam is scored on total points and also requires a passing subscore on the math problems.
+The Grade I information sheet requires 70 percent of the total points and at least 50 percent of the points on the ten math questions.
 
 ### 10: California classification and certification rules (easy)
 
 Where should an operator look to confirm the required grade for a specific plant position?
 
-- **A.** The operator's personal certificate wallet card day to day
+- **A.** The operator's own certificate wallet card
 - **B.** The facility's classification and staffing requirements
-- **C.** The chemical supplier's delivery paperwork
+- **C.** The discharge monitoring report for the month
 - **D.** The daily shift log kept at the headworks
 
 **Answer: B. The facility's classification and staffing requirements**
@@ -141,7 +141,7 @@ A new operator asks why plant classification matters to staffing. What is the be
 - **A.** It sets the operator grades a facility must employ
 - **B.** It sets the chlorine dose the plant must apply
 - **C.** It sets the sampling schedule used by the lab
-- **D.** It sets the discharge limits in the plant permit in practice
+- **D.** It sets the discharge limits in the plant permit
 
 **Answer: A. It sets the operator grades a facility must employ**
 
@@ -151,7 +151,7 @@ Facility classification drives the operator grades and coverage a plant is requi
 
 What is the main purpose of operator certification programs?
 
-- **A.** To approve the plant's construction design at the plant
+- **A.** To approve the plant's construction design
 - **B.** To license the treatment chemicals in use
 - **C.** To confirm operators meet competency standards
 - **D.** To set the plant's daily discharge limits
@@ -166,7 +166,7 @@ An operator moving from a small to a large plant finds the facility has a higher
 
 - **A.** The plant discharges to a smaller receiving water
 - **B.** The plant needs fewer certified operators on duty
-- **C.** The plant uses fewer unit processes overall
+- **C.** The plant uses fewer unit processes than before
 - **D.** Higher operator grades may be required on staff
 
 **Answer: D. Higher operator grades may be required on staff**
@@ -178,9 +178,9 @@ A higher facility classification generally reflects greater complexity and highe
 An operations manager sees several Grade III certificates on the roster and wants to report the plant's classification from them. What is the correct basis?
 
 - **A.** Use the facility's own classification record
-- **B.** Report the most common grade held on shift
+- **B.** Report the most common grade held on the shift
 - **C.** Report the highest grade held by any operator
-- **D.** Average the grades of all certified staff
+- **D.** Average the grades of all the certified staff
 
 **Answer: A. Use the facility's own classification record**
 
@@ -190,66 +190,66 @@ Individual certificate grades identify operator credentials, not the facility's 
 
 Why does a part-time operator still need the appropriate certificate for their duties?
 
-- **A.** Certificates are required only for full-time staff
+- **A.** Certificates are required for full-time staff only
 - **B.** Certification applies to the plant, not the person
 - **C.** Certification requirements apply to the duties performed
-- **D.** Part-time hours are exempt from certification rules during the shift
+- **D.** Part-time hours are exempt from certification rules
 
 **Answer: C. Certification requirements apply to the duties performed**
 
 Certification is based on the operating duties a person performs, regardless of full-time or part-time status.
 
-### 16: California classification and certification rules (easy)
+### 16: California classification and certification rules (medium)
 
-What typically happens if an operator lets a certificate lapse?
+How long after it expires may a California wastewater operator certificate still be reinstated?
 
-- **A.** The plant classification is lowered one level
-- **B.** Reinstatement steps may be required to restore it
-- **C.** The certificate upgrades to the next grade
-- **D.** The operator's experience is erased from record in routine operation
+- **A.** Within three years of the expiration date
+- **B.** Within one year of the expiration date
+- **C.** Within 90 days of the expiration date
+- **D.** Within five years of the expiration date
 
-**Answer: B. Reinstatement steps may be required to restore it**
+**Answer: B. Within one year of the expiration date**
 
-A lapsed certificate usually must be reinstated through the program's process before the operator can rely on it.
+An expired certificate may be reinstated within one year. After that the operator must pass an examination again and apply for a new certificate.
 
 ### 17: California classification and certification rules (medium)
 
-A plant's required operator coverage is described in regulation. What does chief operator generally refer to?
+In California's rules, what is the chief plant operator responsible for?
 
-- **A.** The contractor who maintains plant equipment
-- **B.** The certified operator in overall charge of the plant
-- **C.** The clerk who files the monthly discharge reports under normal conditions
-- **D.** The newest operator assigned to the night shift
+- **A.** The maintenance contracts and the plant's equipment budget
+- **B.** The overall operation of the plant, including permit limits
+- **C.** The training records of operators at neighboring plants
+- **D.** The laboratory analyses that the plant sends to the state
 
-**Answer: B. The certified operator in overall charge of the plant**
+**Answer: B. The overall operation of the plant, including permit limits**
 
-The chief operator is the certified operator with overall responsibility for proper plant operation.
+The chief plant operator is responsible for overall operation, including compliance with the effluent limits in the waste discharge requirements.
 
 ### 18: California classification and certification rules (medium)
 
 An applicant asks whether passing the exam alone grants a certificate. What is the best answer?
 
-- **A.** Qualifying experience is also reviewed for certification
-- **B.** Experience review is waived once the exam is passed under normal plant operating conditions
-- **C.** The exam replaces any need for operating experience
-- **D.** The exam score converts directly into experience
+- **A.** Qualifying education and experience are also required
+- **B.** The experience review is waived once the exam is passed
+- **C.** The exam replaces the need for operating experience
+- **D.** A passing score converts into a year of experience
 
-**Answer: A. Qualifying experience is also reviewed for certification**
+**Answer: A. Qualifying education and experience are also required**
 
 Certification generally requires both passing the examination and meeting the qualifying-experience requirement.
 
-### 19: California classification and certification rules (easy)
+### 19: California classification and certification rules (medium)
 
-What does a wastewater operator certificate authorize?
+What is the minimum certificate needed to make process control decisions at a Class I plant without being an operator-in-training or provisional operator?
 
-- **A.** Setting the plant's NPDES discharge limits
-- **B.** Approving the agency's annual operating budget over time
-- **C.** Designing new treatment plant facilities
-- **D.** Operating plants up to the operator's certified grade
+- **A.** A valid Grade II operator certificate
+- **B.** A Class I contractor license
+- **C.** A laboratory analyst certificate
+- **D.** A valid Grade I operator certificate
 
-**Answer: D. Operating plants up to the operator's certified grade**
+**Answer: D. A valid Grade I operator certificate**
 
-A certificate shows the operator is qualified to operate facilities at or below their certified grade.
+All operators must hold at least a valid Grade I, provisional, or operator-in-training certificate. Grade I is the entry operator certificate.
 
 ### 20: Safety practices (easy)
 
@@ -268,10 +268,10 @@ A safety data sheet lists a product's hazards, incompatible materials, handling 
 
 What is the purpose of a lockout/tagout procedure before servicing a pump?
 
-- **A.** To increase the pump's discharge pressure
-- **B.** To schedule the next lubrication interval
+- **A.** To raise the pump's discharge pressure safely
+- **B.** To schedule the pump's next lubrication interval
 - **C.** To isolate and de-energize hazardous energy
-- **D.** To record the pump's run hours for billing day to day
+- **D.** To record the pump's run hours for maintenance
 
 **Answer: C. To isolate and de-energize hazardous energy**
 
@@ -282,9 +282,9 @@ Lockout/tagout isolates and controls hazardous energy so equipment cannot start 
 A sludge pump motor is locked out, but its discharge line still connects to a pressurized header through a check valve. What must be addressed before opening the casing?
 
 - **A.** Relieve pressure trapped or returning at the casing
-- **B.** The motor heating from reduced cooling airflow in practice
-- **C.** The bearing wear from a change in pump speed
-- **D.** The suction change from wet-well drawdown
+- **B.** The motor heating caused by reduced cooling airflow
+- **C.** The bearing wear caused by a change in pump speed
+- **D.** The change in suction head from wet-well drawdown
 
 **Answer: A. Relieve pressure trapped or returning at the casing**
 
@@ -294,9 +294,9 @@ Electrical lockout stops the motor but does not relieve pressure trapped in the 
 
 Before entering a dry well or wet well classified as a permit-required confined space, what must be done first?
 
-- **A.** Notify the chemical supplier of the entry
-- **B.** Increase the influent pumping rate briefly at the plant
-- **C.** Record the tank's last cleaning date
+- **A.** Post a sign and tell the shift supervisor
+- **B.** Lower the wet well and lock out the pumps
+- **C.** Open the hatch and wait for the air to clear
 - **D.** Test the atmosphere and follow entry procedures
 
 **Answer: D. Test the atmosphere and follow entry procedures**
@@ -320,10 +320,10 @@ Normal air is about 20.9 percent oxygen; 18.5 percent is oxygen-deficient and re
 
 What personal protective equipment best guards the eyes during chemical handling at a feed pump?
 
-- **A.** A dust mask worn over the nose
+- **A.** A half-face respirator with acid gas cartridges
 - **B.** Chemical splash goggles or a face shield
-- **C.** Tinted safety glasses for glare only during the shift
-- **D.** Hearing protection rated for noise
+- **C.** Tinted safety glasses with clear side shields
+- **D.** Prescription eyeglasses worn under a hard hat
 
 **Answer: B. Chemical splash goggles or a face shield**
 
@@ -333,9 +333,9 @@ Splash goggles or a face shield protect the eyes from chemical splashes during t
 
 A pallet of supplies blocks an emergency eyewash in a chemical room. Why move it promptly?
 
-- **A.** Supplies must stay separate from spray mist
+- **A.** Supplies must stay dry when the unit is tested
 - **B.** Operators need room to read the feed gauges
-- **C.** Maintenance needs to view the chemical labels
+- **C.** Maintenance needs access to the chemical labels
 - **D.** Workers need immediate access after a splash
 
 **Answer: D. Workers need immediate access after a splash**
@@ -347,9 +347,9 @@ A brief delay reaching an eyewash can prolong eye contact with a corrosive chemi
 Why should operators avoid running a gasoline-powered pump inside an enclosed space?
 
 - **A.** Its exhaust can build up carbon monoxide
-- **B.** Its fuel evaporates and cleans the air
-- **C.** Its heat dries damp equipment faster
-- **D.** Its noise improves worker communication in routine operation
+- **B.** Its vibration can loosen the piping supports
+- **C.** Its heat can dry out the pump packing
+- **D.** Its noise can hide the gas detector alarm
 
 **Answer: A. Its exhaust can build up carbon monoxide**
 
@@ -359,10 +359,10 @@ Internal-combustion engines produce carbon monoxide, which can accumulate to dan
 
 An operator in chemical-resistant clothing becomes dizzy and nauseated on a hot afternoon but stays alert. What is the best first action?
 
-- **A.** Switch to lighter duties in the same spot under normal conditions
-- **B.** Offer water and finish the current task
+- **A.** Switch to lighter duties in the same spot
+- **B.** Drink water and finish the current task
 - **C.** Stop work, move to a cooler area, and get help
-- **D.** Remove the outer layer and keep working
+- **D.** Loosen the suit and keep working slowly
 
 **Answer: C. Stop work, move to a cooler area, and get help**
 
@@ -372,9 +372,9 @@ Dizziness and nausea can signal heat illness; stopping exertion and cooling the 
 
 What is the main reason to keep walkways and stairs free of hoses and tools?
 
-- **A.** To lower the plant's monthly energy bill
-- **B.** To improve the final effluent clarity
-- **C.** To speed up the chlorine feed rate
+- **A.** To keep the concrete surfaces from wearing
+- **B.** To protect the hoses from ultraviolet light
+- **C.** To speed up the daily equipment rounds
 - **D.** To reduce slip, trip, and fall hazards
 
 **Answer: D. To reduce slip, trip, and fall hazards**
@@ -386,9 +386,9 @@ Keeping walking surfaces clear reduces slips, trips, and falls, a leading cause 
 An operator finds a wet, slippery patch across a walkway the next shift will use. What is the best immediate response?
 
 - **A.** Restrict access and arrange cleanup of the spill
-- **B.** Log a work order and inspect next round under normal plant operating conditions
-- **C.** Mark the leak and wait for it to dry
-- **D.** Tell the next shift and leave it open
+- **B.** Write a work order and check it next round
+- **C.** Mark the wet spot and wait for it to dry
+- **D.** Tell the next shift and leave the area open
 
 **Answer: A. Restrict access and arrange cleanup of the spill**
 
@@ -398,10 +398,10 @@ Restricting access protects workers from slipping while the spill is cleaned and
 
 Why must an operator avoid bypassing a machine guard on a conveyor or screen?
 
-- **A.** Guards improve the sampling accuracy
-- **B.** Guards increase the conveyor's speed over time
+- **A.** Guards keep the drive motor from overheating
+- **B.** Guards keep the belt running at its rated speed
 - **C.** Guards prevent contact with moving parts
-- **D.** Guards reduce the chemical room odor
+- **D.** Guards hold odors inside the screen housing
 
 **Answer: C. Guards prevent contact with moving parts**
 
@@ -411,10 +411,10 @@ Machine guards keep hands and clothing away from moving parts that can cause ser
 
 Operators in a blower room must shout to be heard at arm's length. What is the best way to judge the noise hazard?
 
-- **A.** Ask operators about ringing after a shift
+- **A.** Ask operators about ringing ears after a shift
 - **B.** Measure worker noise exposure during normal duties
-- **C.** Compare the blower motor nameplate ratings
-- **D.** Measure the room with the blowers switched off day to day
+- **C.** Compare the ratings on the blower nameplates
+- **D.** Measure the room with the blowers switched off
 
 **Answer: B. Measure worker noise exposure during normal duties**
 
@@ -424,9 +424,9 @@ Measuring exposure during representative work reflects the sound levels and dura
 
 What does a Class ABC fire extinguisher indicate?
 
-- **A.** It must be refilled after every single use
-- **B.** It is intended for outdoor brush fires
-- **C.** It works only on electrical equipment fires
+- **A.** It holds three separate extinguishing agents
+- **B.** It is intended for combustible metal fires
+- **C.** It works on electrical equipment fires only
 - **D.** It is rated for several common fire types
 
 **Answer: D. It is rated for several common fire types**
@@ -437,10 +437,10 @@ A Class ABC extinguisher is rated for ordinary combustibles, flammable liquids, 
 
 Before climbing a fixed ladder to a tank walkway, what should the operator check first?
 
-- **A.** The monthly average effluent flow
+- **A.** The weather forecast for the rest of the shift
 - **B.** The ladder and fall-protection points for defects
-- **C.** The tank's dissolved oxygen reading under normal conditions
-- **D.** The chemical feed pump's run hours
+- **C.** The tank level and the dissolved oxygen reading
+- **D.** The lighting level on the far side of the tank
 
 **Answer: B. The ladder and fall-protection points for defects**
 
@@ -450,10 +450,10 @@ Inspecting the ladder and fall-protection anchors before climbing helps prevent 
 
 What is the safest way to lift a heavy bag of treatment chemical?
 
-- **A.** Bend at the waist with the legs straight
-- **B.** Twist the torso while lifting to save time
+- **A.** Bend at the waist and keep the legs straight
+- **B.** Twist the torso while lifting to save a step
 - **C.** Bend the knees and keep the back straight
-- **D.** Hold the load far away from the body
+- **D.** Hold the load well away from the body
 
 **Answer: C. Bend the knees and keep the back straight**
 
@@ -464,9 +464,9 @@ Lifting with the legs and keeping the load close to the body reduces strain and 
 A chlorine cylinder is stored in direct afternoon sun against a south wall. Why is this a concern?
 
 - **A.** Heat raises cylinder pressure and leak risk
-- **B.** Shade would corrode the cylinder valve faster
-- **C.** Warm gas disinfects the effluent better
-- **D.** Sunlight neutralizes the stored chlorine gas
+- **B.** Heat dries out the valve and stops the feed
+- **C.** Warm gas feeds too slowly for the dose needed
+- **D.** Sunlight breaks chlorine down and weakens it
 
 **Answer: A. Heat raises cylinder pressure and leak risk**
 
@@ -476,9 +476,9 @@ Heating a pressurized gas cylinder raises its internal pressure and increases th
 
 Why should an operator wash hands before eating after plant work?
 
-- **A.** To cool down after a long shift
-- **B.** To keep the sample bottles clean at the plant
-- **C.** To lower the plant's water usage
+- **A.** To meet the plant's water conservation goals
+- **B.** To keep the next set of samples uncontaminated
+- **C.** To remove chlorine residue that dries the skin
 - **D.** To avoid ingesting pathogens from wastewater
 
 **Answer: D. To avoid ingesting pathogens from wastewater**
@@ -489,10 +489,10 @@ Wastewater carries pathogens; handwashing before eating reduces the risk of inge
 
 An operator smells a strong solvent odor while painting inside a closed pump room. What is the best response?
 
-- **A.** Continue because paint odor is harmless
-- **B.** Work faster to finish before it spreads during the shift
+- **A.** Wear a dust mask and carry on painting
+- **B.** Work faster to finish before the odor builds
 - **C.** Ventilate the space and limit exposure time
-- **D.** Keep the doors closed to contain fumes
+- **D.** Keep the doors closed to contain the fumes
 
 **Answer: C. Ventilate the space and limit exposure time**
 
@@ -502,10 +502,10 @@ Solvent vapors can accumulate indoors; ventilation and limiting exposure reduce 
 
 What is the purpose of a self-contained breathing apparatus during a chlorine leak response?
 
-- **A.** To filter dust from the ambient air
+- **A.** To filter chlorine from the surrounding air
 - **B.** To supply clean air independent of the area
-- **C.** To cool the responder during the task in routine operation
-- **D.** To amplify the responder's radio
+- **C.** To warn the wearer when chlorine is present
+- **D.** To cool the wearer during heavy work
 
 **Answer: B. To supply clean air independent of the area**
 
@@ -516,7 +516,7 @@ An SCBA supplies breathing air independent of the contaminated atmosphere during
 During headworks washdown, high-pressure spray creates a mist of raw-sewage residue. What most directly cuts inhalation exposure at the source?
 
 - **A.** Use a method that produces less mist
-- **B.** Shorten the washdown to a brief shift
+- **B.** Shorten the washdown to a brief period
 - **C.** Rotate a different operator onto the task
 - **D.** Add distance between nearby crew members
 
@@ -529,8 +529,8 @@ Producing less aerosol reduces the wastewater mist available to inhale; rotating
 Why are guardrails required around open tanks and channels?
 
 - **A.** To prevent falls into the water or process
-- **B.** To physically support the chemical feed lines
-- **C.** To keep rainwater out of the open tank
+- **B.** To support the feed lines along the tank
+- **C.** To keep blowing trash out of the process
 - **D.** To mark the approved sampling locations
 
 **Answer: A. To prevent falls into the water or process**
@@ -541,9 +541,9 @@ Guardrails protect workers from falling into open tanks, channels, and basins.
 
 An operator must work near an open primary clarifier at night. Which control best reduces the fall-in hazard?
 
-- **A.** Scheduling the task for the next morning
-- **B.** A posted sign reminding staff to be careful under normal conditions
-- **C.** A single flashlight carried by the operator
+- **A.** A life ring stored inside the control building
+- **B.** A sign reminding staff to be careful near water
+- **C.** A flashlight carried by each operator on rounds
 - **D.** Adequate lighting plus guardrails along the edge
 
 **Answer: D. Adequate lighting plus guardrails along the edge**
@@ -554,10 +554,10 @@ Combining proper lighting with physical guardrails addresses both visibility and
 
 What should be done with a damaged extension cord found in a wet area?
 
-- **A.** Coil it up and store it for later
+- **A.** Dry it off and move it to a dry outlet
 - **B.** Remove it from service and tag it out
-- **C.** Keep using it until the shift ends
-- **D.** Wrap the damaged spot with duct tape under normal plant operating conditions
+- **C.** Keep using it until the end of the shift
+- **D.** Wrap the damage with tape and keep using it
 
 **Answer: B. Remove it from service and tag it out**
 
@@ -567,10 +567,10 @@ A damaged cord in a wet area is an electrocution hazard and should be removed fr
 
 Two incompatible cleaners could drain into one shared containment sump if spilled. Why is that arrangement unsafe?
 
-- **A.** One product would dilute the other harmlessly over time
-- **B.** The sump would fill more slowly over time
+- **A.** One product would dilute the other below label strength
+- **B.** The sump coating would need more frequent cleaning
 - **C.** Mixed spills could react and release toxic gas
-- **D.** Shared sumps slow down the routine cleaning
+- **D.** The sump would fill faster than it can be pumped
 
 **Answer: C. Mixed spills could react and release toxic gas**
 
@@ -580,9 +580,9 @@ Incompatible chemicals sharing containment can mix during a spill and generate t
 
 What is the first step when responding to a minor chemical splash on the skin?
 
-- **A.** Apply a solvent to dissolve the chemical
-- **B.** Wipe it off with a dry paper towel
-- **C.** Cover the area and finish the task
+- **A.** Apply a neutralizing chemical to the skin
+- **B.** Wipe the area with a dry paper towel
+- **C.** Cover the area and finish the current task
 - **D.** Flush the area with plenty of water
 
 **Answer: D. Flush the area with plenty of water**
@@ -593,10 +593,10 @@ Prompt flushing with water removes the chemical and limits skin contact time and
 
 Which gas, with a rotten-egg odor at low levels, is a common hazard near sludge and wet wells?
 
-- **A.** Carbon dioxide gas day to day
+- **A.** Carbon dioxide gas
 - **B.** Hydrogen sulfide gas
-- **C.** Pure nitrogen gas
-- **D.** Inert argon gas
+- **C.** Carbon monoxide gas
+- **D.** Methane gas
 
 **Answer: B. Hydrogen sulfide gas**
 
@@ -606,10 +606,10 @@ Hydrogen sulfide forms as organics decompose without oxygen and is toxic and, at
 
 An operator notices a rotten-egg odor near a wet well that then fades while standing there. Why is the fading odor not reassuring?
 
-- **A.** Humidity has masked the remaining odor level in practice
-- **B.** The gas has fully dispersed into fresh air
+- **A.** Humidity is masking the remaining odor
+- **B.** The gas has dispersed into the fresh air
 - **C.** Hydrogen sulfide can deaden the sense of smell
-- **D.** Oxygen levels have risen back to normal
+- **D.** Oxygen levels have returned to normal
 
 **Answer: C. Hydrogen sulfide can deaden the sense of smell**
 
@@ -620,9 +620,9 @@ At higher concentrations hydrogen sulfide can paralyze the sense of smell even w
 Why is methane generated in digesters and sludge areas a hazard?
 
 - **A.** It is flammable and can explode
-- **B.** It sharply raises dissolved oxygen
-- **C.** It neutralizes any chlorine gas
-- **D.** It is corrosive to concrete only
+- **B.** It has a strong odor that masks other gases
+- **C.** It corrodes concrete above the water line
+- **D.** It is highly toxic at low concentrations
 
 **Answer: A. It is flammable and can explode**
 
@@ -633,9 +633,9 @@ Methane is flammable; accumulations in enclosed spaces create a fire and explosi
 A confined-space monitor alarms for a combustible gas reading of 12 percent LEL in a wet well. What does this indicate?
 
 - **A.** A flammable atmosphere is developing
-- **B.** The sensor needs no further attention
-- **C.** Oxygen is being produced in the space
-- **D.** The space is safe for immediate entry
+- **B.** The sensor is reading normal background gas
+- **C.** The oxygen level in the space is too high
+- **D.** The space is safe for entry with a respirator
 
 **Answer: A. A flammable atmosphere is developing**
 
@@ -645,9 +645,9 @@ A rising percent-LEL reading shows flammable gas accumulating; entry must wait u
 
 What atmospheric hazard is most associated with decomposing wastewater in an unventilated space?
 
-- **A.** Excess oxygen from aeration carryover at the plant
-- **B.** Low humidity drying out the air
-- **C.** High visibility from very clear air
+- **A.** Excess oxygen from the influent turbulence
+- **B.** High humidity that fogs the gas monitor
+- **C.** Elevated air pressure near the water surface
 - **D.** Oxygen deficiency from biological activity
 
 **Answer: D. Oxygen deficiency from biological activity**
@@ -658,10 +658,10 @@ Microbial activity consumes oxygen and can create an oxygen-deficient, hazardous
 
 An operator must open a UV disinfection cabinet while the lamps may still be energized. What exposure is the main concern?
 
-- **A.** Electrical current passing through the air during the shift
+- **A.** Ozone odor that irritates the nose and throat
 - **B.** Ultraviolet radiation that can injure the eyes
-- **C.** Infrared heat warming the operator's face
-- **D.** Visible glare affecting color vision only
+- **C.** Infrared heat that burns the face and hands
+- **D.** Bright visible light that strains color vision
 
 **Answer: B. Ultraviolet radiation that can injure the eyes**
 
@@ -671,10 +671,10 @@ Energized germicidal UV lamps can harm unprotected eyes and skin even at a comfo
 
 Why is contact with raw wastewater a biological hazard?
 
-- **A.** It is usually strongly radioactive
-- **B.** It is typically highly flammable
+- **A.** It is usually corrosive to unprotected skin
+- **B.** It contains enough chlorine to burn the skin
 - **C.** It can carry disease-causing pathogens
-- **D.** It is usually extremely cold to touch in routine operation
+- **D.** It holds metals that pass through the skin
 
 **Answer: C. It can carry disease-causing pathogens**
 
@@ -684,9 +684,9 @@ Raw wastewater contains pathogens, so skin contact and ingestion must be avoided
 
 An operator develops a skin infection after a cut was exposed to wastewater. What practice would best prevent a recurrence?
 
-- **A.** Rinse the open cut with plant effluent
+- **A.** Rinse the cut with plant effluent after work
 - **B.** Cover cuts and wear gloves during contact
-- **C.** Work faster to limit the contact time
+- **C.** Leave the cut uncovered so it can dry
 - **D.** Apply chlorine solution to the open wound
 
 **Answer: B. Cover cuts and wear gloves during contact**
@@ -698,9 +698,9 @@ Covering wounds and wearing gloves prevents pathogen entry through broken skin d
 What does a rising hydrogen sulfide reading near a pump station suggest about the wastewater?
 
 - **A.** It is turning septic from low oxygen
-- **B.** It is cooling below the freezing point
-- **C.** It is becoming overly chlorinated
-- **D.** It is steadily gaining dissolved oxygen
+- **B.** It is colder than the normal seasonal range
+- **C.** It is carrying a high chlorine residual
+- **D.** It is picking up oxygen in the force main
 
 **Answer: A. It is turning septic from low oxygen**
 
@@ -710,9 +710,9 @@ Septic conditions from oxygen depletion generate hydrogen sulfide and associated
 
 A grit-channel area has slippery biological growth and intermittent gas release. Which combined hazard should the operator plan for?
 
-- **A.** Noise plus bright glare only
-- **B.** Cold stress plus static shock under normal conditions
-- **C.** Dust plus high radiation
+- **A.** Loud noise plus strong ultraviolet light
+- **B.** Cold stress plus static electric shock
+- **C.** Airborne dust plus high-pressure steam
 - **D.** Slips plus a possible toxic atmosphere
 
 **Answer: D. Slips plus a possible toxic atmosphere**
@@ -723,10 +723,10 @@ The operator faces both a fall hazard from slick surfaces and a potential toxic 
 
 Why should an operator avoid working alone when entering a confined space?
 
-- **A.** The space stays cleaner with one worker
-- **B.** One person finishes the task much faster under normal plant operating conditions
+- **A.** A second person can sign the work order
+- **B.** A second person makes the work go faster
 - **C.** An attendant is needed for rescue and monitoring
-- **D.** Solo work saves on protective equipment
+- **D.** A second person can carry the extra tools
 
 **Answer: C. An attendant is needed for rescue and monitoring**
 
@@ -737,9 +737,9 @@ Confined-space entry requires an attendant outside to monitor and summon rescue 
 An operator notices white fuming and a sharp odor near a chlorine cylinder connection. What is the safest first action?
 
 - **A.** Evacuate upwind and begin leak response
-- **B.** Tighten the connection by hand at once
-- **C.** Continue the task and watch the gauge
-- **D.** Spray the area with a direct water stream
+- **B.** Tighten the connection by hand right away
+- **C.** Stay at the cylinder and watch the gauge
+- **D.** Spray water on the leaking connection
 
 **Answer: A. Evacuate upwind and begin leak response**
 
@@ -749,10 +749,10 @@ A chlorine release calls for evacuating upwind and following the leak-response p
 
 What is the primary hazard of energized electrical equipment in wet plant areas?
 
-- **A.** Temporary loss of chemical feed
-- **B.** Higher effluent turbidity
+- **A.** Loss of the chemical feed signal
+- **B.** False alarms at the control panel
 - **C.** Electric shock or electrocution
-- **D.** Reduced pumping efficiency
+- **D.** Overheating of the motor windings
 
 **Answer: C. Electric shock or electrocution**
 
@@ -762,9 +762,9 @@ Water and electricity together greatly increase shock and electrocution risk, so
 
 During digester cleaning, an operator plans to enter the empty tank. Which hazard is most specific to this space?
 
-- **A.** High-pressure potable water over time
-- **B.** Excess chlorine residual
-- **C.** Strong ultraviolet light
+- **A.** Contact with corrosive polymer
+- **B.** Excess chlorine residual in the air
+- **C.** Intense ultraviolet light exposure
 - **D.** Residual flammable and toxic gases
 
 **Answer: D. Residual flammable and toxic gases**
@@ -775,10 +775,10 @@ Digesters can retain flammable methane and toxic gases, so testing and ventilati
 
 Why are backup alarms and mirrors used on plant hauling trucks?
 
-- **A.** To speed up the biosolids loading
+- **A.** To help drivers park closer to the hopper
 - **B.** To reduce the risk of striking workers
-- **C.** To keep the load from spilling out
-- **D.** To lower the hauling truck's fuel use day to day
+- **C.** To keep the load from spilling on turns
+- **D.** To record each load for the hauling report
 
 **Answer: B. To reduce the risk of striking workers**
 
@@ -788,10 +788,10 @@ Backup alarms and mirrors warn and help drivers see pedestrians, reducing struck
 
 A biosolids truck backs across a doorway operators use, though it has mirrors and an alarm. What change best reduces the struck-by risk?
 
-- **A.** Install a much louder backup alarm
-- **B.** Post a simple crossing-reminder sign
+- **A.** Install a louder backup alarm on the truck
+- **B.** Post a crossing reminder at the doorway
 - **C.** Separate foot traffic from the backing route
-- **D.** Add one more mirror to the truck cab in practice
+- **D.** Add one more mirror to the truck cab
 
 **Answer: C. Separate foot traffic from the backing route**
 
@@ -801,9 +801,9 @@ Physically separating pedestrians from the truck path removes the hazard rather 
 
 What hazard is created when flammable vapors collect in a poorly ventilated pump room?
 
-- **A.** Lower ambient noise levels
-- **B.** Improved indoor air quality at the plant
-- **C.** Reduced equipment corrosion
+- **A.** Loss of pump suction lift
+- **B.** Corrosion of the pump casing
+- **C.** Overloading of the motor starter
 - **D.** Fire and explosion potential
 
 **Answer: D. Fire and explosion potential**
@@ -815,9 +815,9 @@ Accumulated flammable vapors can ignite, so ventilation and ignition-source cont
 An operator reads 23.5 percent oxygen on a monitor in a space recently purged with pure oxygen by mistake. What is the concern?
 
 - **A.** An oxygen-enriched atmosphere raises fire risk
-- **B.** Oxygen enrichment removes the fire hazard
-- **C.** The reading proves the space is safe to enter during the shift
-- **D.** The monitor is reading humidity, not oxygen
+- **B.** Extra oxygen will slow the start of a fire
+- **C.** The reading shows the space is safe to enter
+- **D.** The monitor is measuring humidity, not oxygen
 
 **Answer: A. An oxygen-enriched atmosphere raises fire risk**
 
@@ -827,10 +827,10 @@ Oxygen above the normal 20.9 percent enriches the atmosphere and increases the s
 
 Why is heat stress a recognized hazard for operators in impermeable protective suits?
 
-- **A.** Suits supply the worker extra breathing air
+- **A.** Suits absorb water and grow heavier with use
 - **B.** Suits trap body heat and limit cooling
-- **C.** Suits reflect all sunlight away safely
-- **D.** Suits lower the body's physical workload
+- **C.** Suits reflect body heat but let sunlight in
+- **D.** Suits raise the oxygen need of the wearer
 
 **Answer: B. Suits trap body heat and limit cooling**
 
@@ -840,10 +840,10 @@ Impermeable suits reduce evaporative cooling, so body heat builds up and heat il
 
 An operator hears a loud, steady whine from a blower and later notices muffled hearing. What does this suggest?
 
-- **A.** The blower is running more efficiently
-- **B.** The hearing change is unrelated to work
+- **A.** The blower is running close to its rated load
+- **B.** The hearing change is unrelated to the work
 - **C.** Noise exposure may be affecting hearing
-- **D.** The air is too humid for the ears
+- **D.** Humid air in the room is affecting the ears
 
 **Answer: C. Noise exposure may be affecting hearing**
 
@@ -854,9 +854,9 @@ Temporary hearing changes after loud noise signal overexposure; hearing protecti
 What is a key hazard of manually cleaning a bar screen at the headworks?
 
 - **A.** Contact with sharp debris and pathogens
-- **B.** Exposure to intense ultraviolet light in routine operation
-- **C.** Risk of frostbite from the cold water
-- **D.** Inhaling large amounts of pure oxygen
+- **B.** Exposure to intense ultraviolet light
+- **C.** Contact with concentrated chlorine
+- **D.** Breathing of ozone from the screen drive
 
 **Answer: A. Contact with sharp debris and pathogens**
 
@@ -866,10 +866,10 @@ Raw screenings carry sharp objects and pathogens, so gloves, tools, and hygiene 
 
 An operator finds a grating missing over a deep channel during a night round. What is the best immediate action?
 
-- **A.** Set a cone nearby and move along
+- **A.** Place one cone nearby and keep moving
 - **B.** Barricade the opening and warn others
-- **C.** Step across it carefully and continue
-- **D.** Note it for the next day's work log
+- **C.** Step across it carefully and finish the round
+- **D.** Record it in the log for the day shift
 
 **Answer: B. Barricade the opening and warn others**
 
@@ -879,9 +879,9 @@ An open floor opening is a serious fall hazard; barricading and warning protect 
 
 What does a grab sample represent?
 
-- **A.** A full day's blended average flow
-- **B.** A full week of blended effluent
-- **C.** The current sludge blanket depth
+- **A.** The average quality over a full day
+- **B.** The peak load over a week of flow
+- **C.** The flow-weighted load for the month
 - **D.** Conditions at one point in time
 
 **Answer: D. Conditions at one point in time**
@@ -892,10 +892,10 @@ A grab sample captures wastewater quality at a single moment and location.
 
 What does a 24-hour composite sample represent?
 
-- **A.** A single instant captured at the outfall under normal conditions
+- **A.** A single instant captured at the outfall
 - **B.** Average conditions over the sampling period
-- **C.** The single peak flow value of the day
-- **D.** The single lowest reading of the day
+- **C.** The peak concentration of the day
+- **D.** The lowest concentration of the day
 
 **Answer: B. Average conditions over the sampling period**
 
@@ -906,9 +906,9 @@ A composite blends many aliquots over time to represent average quality across t
 An NPDES permit requires a flow-proportional composite for TSS. Why is flow-proportioning used?
 
 - **A.** It weights samples by the flow at each time
-- **B.** It ignores flow and uses equal volumes
-- **C.** It samples just during peak-flow hours
-- **D.** It collects more sample during the night under normal plant operating conditions
+- **B.** It uses equal volumes regardless of the flow
+- **C.** It samples during the peak-flow hours only
+- **D.** It collects most of the volume during the night
 
 **Answer: A. It weights samples by the flow at each time**
 
@@ -918,9 +918,9 @@ Flow-proportional compositing weights each aliquot by flow so the result reflect
 
 Which parameter measures oxygen demand from organic matter over five days?
 
-- **A.** The sample's measured pH value
-- **B.** The sample's turbidity reading
-- **C.** The sample's conductivity reading
+- **A.** Total suspended solids test
+- **B.** Total alkalinity test
+- **C.** Settleable solids test
 - **D.** The five-day BOD test result
 
 **Answer: D. The five-day BOD test result**
@@ -931,7 +931,7 @@ BOD5 measures the oxygen consumed by microbes degrading organic matter over five
 
 What does the pH of a sample indicate?
 
-- **A.** Its temperature in degrees Celsius
+- **A.** Its ability to conduct a current
 - **B.** Its total suspended solids content
 - **C.** Its relative acidity or alkalinity
 - **D.** Its dissolved oxygen concentration
@@ -945,9 +945,9 @@ pH indicates how acidic or basic the water is on a scale from zero to fourteen.
 An operator collects a DO sample and lets it sit open on the bench for an hour before testing. Why is the result unreliable?
 
 - **A.** Oxygen can transfer between sample and air
-- **B.** The pH rises from added chlorine residual over time
-- **C.** The sample warms and gains extra solids
-- **D.** The turbidity all settles to the bottom
+- **B.** Chlorine can form in the open sample
+- **C.** Solids can dissolve while the sample warms
+- **D.** Alkalinity can settle to the bottom
 
 **Answer: A. Oxygen can transfer between sample and air**
 
@@ -957,10 +957,10 @@ Dissolved oxygen exchanges with the atmosphere in an open sample, so DO must be 
 
 Why are many wastewater samples kept chilled after collection?
 
-- **A.** To raise the sample's dissolved oxygen day to day
-- **B.** To increase the sample's measured pH
+- **A.** To raise the dissolved oxygen in the sample
+- **B.** To make the solids settle before the analysis
 - **C.** To slow biological and chemical changes
-- **D.** To dissolve more solids more quickly
+- **D.** To bring the pH to the method's set point
 
 **Answer: C. To slow biological and chemical changes**
 
@@ -970,9 +970,9 @@ Chilling preserves samples by slowing microbial activity and reactions that woul
 
 A composite sampler's intake draws from a spot where solids settle out. How does this bias TSS results?
 
-- **A.** Results will match a surface grab sample
-- **B.** Results will show higher dissolved oxygen
-- **C.** Results will read exactly correct anyway
+- **A.** Results match a grab taken from the surface
+- **B.** Results show a higher dissolved oxygen than the flow
+- **C.** Results read correctly because the volume is right
 - **D.** Results may not represent the true solids
 
 **Answer: D. Results may not represent the true solids**
@@ -983,10 +983,10 @@ Sampling from a non-representative point skews solids results, so intakes should
 
 What is measured by total suspended solids?
 
-- **A.** Dissolved salts in the water in practice
+- **A.** Salts dissolved in the water
 - **B.** Particles retained on a lab filter
-- **C.** The water's temperature
-- **D.** The chlorine residual level
+- **C.** Solids that settle in one hour
+- **D.** Solids left after burning at 550 C
 
 **Answer: B. Particles retained on a lab filter**
 
@@ -997,9 +997,9 @@ TSS is the mass of filterable particulate matter per volume, dried and weighed a
 Lab duplicates for TSS read 46 and 54 mg/L. What does comparing the two values check?
 
 - **A.** The precision of the analysis
-- **B.** The plant's final discharge limit
-- **C.** The chlorine demand exerted
-- **D.** The influent daily flow rate
+- **B.** The accuracy of the flow meter
+- **C.** The limit in the discharge permit
+- **D.** The holding time of the sample
 
 **Answer: A. The precision of the analysis**
 
@@ -1009,10 +1009,10 @@ Comparing duplicate results checks analytical precision; large differences flag 
 
 Why must sample bottles and labels record time, date, and location?
 
-- **A.** To reduce the required sample volume at the plant
+- **A.** To set the volume needed for each test
 - **B.** To maintain a defensible sample record
-- **C.** To raise the measured BOD value
-- **D.** To speed up the laboratory testing
+- **C.** To choose the preservative for each bottle
+- **D.** To shorten the time the laboratory needs
 
 **Answer: B. To maintain a defensible sample record**
 
@@ -1022,9 +1022,9 @@ Complete labeling and records support data integrity and traceability for compli
 
 An operator must sample effluent for fecal coliform. Why use a sterile bottle?
 
-- **A.** To raise the sample's temperature during the shift
-- **B.** To add a chemical preservative
-- **C.** To increase the collected volume
+- **A.** To keep the sample from losing oxygen
+- **B.** To hold the sample at the right pH
+- **C.** To allow a smaller sample volume
 - **D.** To avoid contaminating the microbial sample
 
 **Answer: D. To avoid contaminating the microbial sample**
@@ -1035,10 +1035,10 @@ A sterile container prevents outside organisms from biasing the bacteriological 
 
 What does the settleable-solids test in an Imhoff cone measure?
 
-- **A.** The dissolved oxygen in the sample
-- **B.** The chlorine contact tank time
+- **A.** The dissolved solids left after evaporation
+- **B.** The time solids take to reach the bottom
 - **C.** Volume of solids settling in a set time
-- **D.** The sample's electrical conductivity in routine operation
+- **D.** The weight of solids caught on a filter
 
 **Answer: C. Volume of solids settling in a set time**
 
@@ -1049,9 +1049,9 @@ Settleable solids are the volume that settles from a sample in a cone over a spe
 A primary effluent sample shows far more settleable solids than usual. What might this indicate?
 
 - **A.** Primary clarifier performance may be dropping
-- **B.** The disinfection dose is far too high under normal conditions
-- **C.** The effluent flow meter has failed
-- **D.** The lab warmed the sample too much
+- **B.** The disinfection dose may be set too high
+- **C.** The effluent flow meter may be out of service
+- **D.** The laboratory may have warmed the sample
 
 **Answer: A. Primary clarifier performance may be dropping**
 
@@ -1061,10 +1061,10 @@ A jump in settleable solids can signal poor solids capture in the primary clarif
 
 What is the purpose of a chain-of-custody record?
 
-- **A.** To record daily chlorine chemical usage under normal plant operating conditions
+- **A.** To list the permit limits for each sample
 - **B.** To track sample handling from field to lab
-- **C.** To log the plant's monthly energy use
-- **D.** To schedule operator training classes
+- **C.** To record the chemicals used in the plant
+- **D.** To show the order in which tests were run
 
 **Answer: B. To track sample handling from field to lab**
 
@@ -1074,9 +1074,9 @@ Chain of custody documents who handled a sample and when, supporting data defens
 
 An operator notices the DO meter was never calibrated this week. How should today's DO data be treated?
 
-- **A.** As proof the process is clearly failing
-- **B.** As a direct replacement for the BOD test
-- **C.** As fully reliable for monthly reporting
+- **A.** As proof that the aeration process is failing
+- **B.** As acceptable after the high and low values are dropped
+- **C.** As reliable because the meter was calibrated last week
 - **D.** As suspect until the meter is calibrated
 
 **Answer: D. As suspect until the meter is calibrated**
@@ -1087,10 +1087,10 @@ Uncalibrated instrument data are uncertain; the meter should be calibrated and r
 
 Which simple field test estimates how mixed liquor settles?
 
-- **A.** The chlorine residual test over time
-- **B.** The influent flow reading
+- **A.** The total volatile solids test
+- **B.** The one-hour chlorine demand test
 - **C.** The 30-minute settleability test
-- **D.** The ambient air test
+- **D.** The total alkalinity test
 
 **Answer: C. The 30-minute settleability test**
 
@@ -1100,10 +1100,10 @@ The settleability test observes how mixed liquor settles in 30 minutes, a quick 
 
 Two aliquots for a composite were collected 12 hours apart but logged with the same timestamp. Why is this a problem?
 
-- **A.** The sample volume is effectively doubled day to day
-- **B.** The composite now represents a grab
+- **A.** The sample volume counts as twice as large
+- **B.** The sample needs a different preservative
 - **C.** The record no longer reflects actual timing
-- **D.** The pH reading becomes more accurate
+- **D.** The sample must be tested as two grabs
 
 **Answer: C. The record no longer reflects actual timing**
 
@@ -1113,9 +1113,9 @@ Accurate timestamps are part of a defensible record; mislabeled times undermine 
 
 Why rinse a general sample bottle with the wastewater before filling, where the method allows it?
 
-- **A.** To warm the sample up to room air
-- **B.** To add chlorine residual to the sample
-- **C.** To dilute the collected sample by half
+- **A.** To bring the bottle up to room temperature
+- **B.** To add a trace of chlorine to the bottle
+- **C.** To dilute the sample before it is analyzed
 - **D.** To condition the bottle to the sample
 
 **Answer: D. To condition the bottle to the sample**
@@ -1126,10 +1126,10 @@ Rinsing conditions the bottle so residue does not alter the sample, where the me
 
 An operator reports a BOD5 result the same day the sample was collected. Why is that result not valid?
 
-- **A.** BOD5 is calculated from pH alone
+- **A.** BOD5 is reported as a weekly average only
 - **B.** BOD5 requires a five-day incubation period
-- **C.** BOD5 is read instantly on a meter
-- **D.** BOD5 needs only one hour of settling in practice
+- **C.** BOD5 must be read within one hour of collection
+- **D.** BOD5 needs the sample to be filtered overnight
 
 **Answer: B. BOD5 requires a five-day incubation period**
 
@@ -1140,9 +1140,9 @@ The BOD5 test measures oxygen use over a five-day incubation, so a same-day valu
 What does turbidity indicate in a water or effluent sample?
 
 - **A.** The cloudiness from suspended particles
-- **B.** The dissolved oxygen concentration at the plant
-- **C.** The exact bacterial count present
-- **D.** The total chlorine dose applied
+- **B.** The amount of dissolved oxygen
+- **C.** The number of bacteria present
+- **D.** The strength of the chlorine dose
 
 **Answer: A. The cloudiness from suspended particles**
 
@@ -1152,9 +1152,9 @@ Turbidity measures how cloudy the water is due to suspended particles that scatt
 
 An effluent grab for pH reads 6.2, but the permit minimum is 6.5. What is the best next step?
 
-- **A.** Add acid to lower the reading further
-- **B.** Ignore it because grabs do not count
-- **C.** Discard the result and just report 6.5 during the shift
+- **A.** Report the average of this week's readings
+- **B.** Ignore it because grab samples do not count
+- **C.** Discard the result and report 6.5 instead
 - **D.** Verify with a calibrated meter and resample
 
 **Answer: D. Verify with a calibrated meter and resample**
@@ -1165,10 +1165,10 @@ A possible excursion should be confirmed with a calibrated meter and a resample 
 
 Why is representative sampling important for compliance monitoring?
 
-- **A.** Samples must be as small as possible
-- **B.** Samples should be taken only at night in routine operation
+- **A.** Samples must be as small as the method allows
+- **B.** Samples must be taken when the flow is lowest
 - **C.** Results must reflect actual discharge quality
-- **D.** Results are used to set the flow rate
+- **D.** Results are used to calibrate the flow meter
 
 **Answer: C. Results must reflect actual discharge quality**
 
@@ -1178,10 +1178,10 @@ Representative samples ensure reported data truly reflect what the plant dischar
 
 Where is the most appropriate location to collect a final effluent compliance sample?
 
-- **A.** Inside the main aeration basin
+- **A.** At the influent channel, ahead of the screens
 - **B.** After all treatment, just before discharge
-- **C.** In the return activated sludge line under normal conditions
-- **D.** At the raw influent channel inlet
+- **C.** At the end of the primary clarifier weir
+- **D.** In the return line from the clarifiers
 
 **Answer: B. After all treatment, just before discharge**
 
@@ -1192,9 +1192,9 @@ The compliance point is the fully treated effluent just before it leaves the pla
 What is the main purpose of a bar screen at the headworks?
 
 - **A.** To remove large debris from the flow
-- **B.** To add chlorine to the raw influent under normal plant operating conditions
-- **C.** To aerate the incoming wastewater
-- **D.** To settle out fine grit particles
+- **B.** To settle fine grit out of the flow
+- **C.** To measure the flow entering the plant
+- **D.** To add air to the incoming wastewater
 
 **Answer: A. To remove large debris from the flow**
 
@@ -1204,9 +1204,9 @@ Bar screens capture rags, sticks, and large solids that could clog or damage dow
 
 What does a grit chamber remove?
 
-- **A.** Fine colloidal particles
-- **B.** Soluble plant nutrients
-- **C.** Dissolved organic matter during the shift
+- **A.** Floating grease and oil
+- **B.** Fine colloidal solids
+- **C.** Dissolved organic matter and nutrients
 - **D.** Sand, gravel, and heavy inorganic solids
 
 **Answer: D. Sand, gravel, and heavy inorganic solids**
@@ -1219,8 +1219,8 @@ What is the primary function of a primary clarifier?
 
 - **A.** To thicken the digested sludge
 - **B.** To settle out settleable solids
-- **C.** To aerate the mixed liquor
-- **D.** To disinfect the final effluent
+- **C.** To add oxygen to the mixed liquor
+- **D.** To kill the organisms in the effluent
 
 **Answer: B. To settle out settleable solids**
 
@@ -1231,9 +1231,9 @@ Primary clarifiers remove settleable solids and some floating material by gravit
 A grit chamber is removing a lot of organic material along with the grit. What adjustment usually helps?
 
 - **A.** Restore the proper channel velocity
-- **B.** Drop the velocity to nearly zero day to day
-- **C.** Stop the flow for several hours
-- **D.** Add polymer to the grit channel
+- **B.** Lower the velocity well below design
+- **C.** Add polymer ahead of the grit channel
+- **D.** Remove grit less often from the channel
 
 **Answer: A. Restore the proper channel velocity**
 
@@ -1244,9 +1244,9 @@ Maintaining the proper channel velocity settles heavy grit while keeping lighter
 Why is removing grit early important?
 
 - **A.** It replaces the need for bar screening
-- **B.** It increases the influent BOD load
+- **B.** It raises the pH of the incoming wastewater
 - **C.** It protects pumps and equipment from wear
-- **D.** It raises the effluent chlorine residual in practice
+- **D.** It lowers the BOD load on the primary tank
 
 **Answer: C. It protects pumps and equipment from wear**
 
@@ -1257,9 +1257,9 @@ Grit is abrasive; removing it early reduces wear on pumps, pipes, and downstream
 Scum is accumulating on a primary clarifier surface. What is the correct operator response?
 
 - **A.** Skim and remove the scum regularly
-- **B.** Return it to the raw influent flow
-- **C.** Let it build up to form a seal
-- **D.** Raise the clarifier overflow rate
+- **B.** Break it up and send it over the weir
+- **C.** Let it build up so it forms a crust
+- **D.** Raise the tank level to submerge it
 
 **Answer: A. Skim and remove the scum regularly**
 
@@ -1269,10 +1269,10 @@ Floating scum must be skimmed and removed so it does not carry over into seconda
 
 What is an effluent weir in a clarifier used for?
 
-- **A.** To meter the chemical feed
+- **A.** To measure the sludge drawn from the tank
 - **B.** To control overflow uniformly around the tank
-- **C.** To screen out large debris under normal plant operating conditions
-- **D.** To mix the incoming flow
+- **C.** To catch rags before they leave the tank
+- **D.** To mix the incoming flow with the tank contents
 
 **Answer: B. To control overflow uniformly around the tank**
 
@@ -1282,10 +1282,10 @@ Effluent weirs provide a uniform overflow around a clarifier to help even distri
 
 An operator sees heavy solids carrying over a primary clarifier weir. What is a likely cause?
 
-- **A.** The sludge pump is running too long during the shift
-- **B.** The influent is too cold to settle
+- **A.** The sludge is being pumped too often
+- **B.** The scum skimmer is running too slowly
 - **C.** The surface overflow rate is too high
-- **D.** The weir plate is set too low
+- **D.** The influent has too little alkalinity
 
 **Answer: C. The surface overflow rate is too high**
 
@@ -1295,9 +1295,9 @@ Excessive overflow rate reduces settling time, so solids escape over the weir; l
 
 What is comminution at the headworks?
 
-- **A.** Settling out grit by gravity
-- **B.** Disinfecting the raw influent
-- **C.** Measuring the influent flow rate under normal conditions
+- **A.** Settling grit out of the flow by gravity
+- **B.** Skimming grease from the surface
+- **C.** Measuring the influent flow rate
 - **D.** Shredding coarse solids into smaller pieces
 
 **Answer: D. Shredding coarse solids into smaller pieces**
@@ -1308,12 +1308,12 @@ A comminutor or grinder shreds coarse solids so they pass through without cloggi
 
 A primary sludge pump short-cycles and draws thin, watery sludge. What adjustment usually helps?
 
-- **A.** Run the pump continuously at full speed under normal conditions
-- **B.** Pump less often but draw a thicker sludge
-- **C.** Add water to the sludge suction line
-- **D.** Raise the clarifier weir elevation
+- **A.** Run the pump at full speed around the clock
+- **B.** Pump for shorter periods to draw thicker sludge
+- **C.** Add dilution water to the sludge suction line
+- **D.** Raise the elevation of the clarifier weirs
 
-**Answer: B. Pump less often but draw a thicker sludge**
+**Answer: B. Pump for shorter periods to draw thicker sludge**
 
 Timing withdrawals to pull a thicker blanket avoids pumping mostly water and improves sludge concentration.
 
@@ -1321,10 +1321,10 @@ Timing withdrawals to pull a thicker blanket avoids pumping mostly water and imp
 
 What is the purpose of flow equalization ahead of treatment?
 
-- **A.** To remove dissolved salts
-- **B.** To disinfect the raw influent under normal plant operating conditions
+- **A.** To remove dissolved salts from the flow
+- **B.** To disinfect the flow before it is settled
 - **C.** To dampen peaks in flow and load
-- **D.** To thicken the primary sludge
+- **D.** To thicken the sludge before digestion
 
 **Answer: C. To dampen peaks in flow and load**
 
@@ -1334,9 +1334,9 @@ Equalization basins smooth out flow and load variations so downstream processes 
 
 Influent surges sharply during a storm and solids wash through the primary clarifier. What is the underlying cause?
 
-- **A.** The grit chamber is far oversized over time
-- **B.** The sludge is too thick to pump
-- **C.** The weirs are set far too high
+- **A.** The grit chamber is holding back the flow
+- **B.** The sludge has become too thick to settle
+- **C.** The weirs have been set at different levels
 - **D.** Higher flow shortens the settling time
 
 **Answer: D. Higher flow shortens the settling time**
@@ -1348,9 +1348,9 @@ Storm surges raise the overflow rate and cut detention time, so solids have less
 What is septic primary sludge?
 
 - **A.** Sludge that has gone anaerobic and odorous
-- **B.** Sludge that has been disinfected
-- **C.** Sludge with high dissolved oxygen
-- **D.** Freshly settled, well-aerated sludge day to day
+- **B.** Sludge with a high grit content
+- **C.** Sludge that has been aerated for a long time
+- **D.** Sludge that has been disinfected
 
 **Answer: A. Sludge that has gone anaerobic and odorous**
 
@@ -1360,9 +1360,9 @@ Primary sludge left too long turns septic, producing odors and gas as it decompo
 
 A primary clarifier develops strong odors and floating, gassy sludge. What is the most likely cause?
 
-- **A.** The effluent weir is far too long
-- **B.** The influent is unusually cold today
-- **C.** The chlorine dose has become too high in practice
+- **A.** The weir is longer than the design calls for
+- **B.** The influent is colder than normal for the season
+- **C.** The chlorine dose at the headworks is too high
 - **D.** Sludge is being held too long in the tank
 
 **Answer: D. Sludge is being held too long in the tank**
@@ -1373,10 +1373,10 @@ Holding sludge too long lets it go septic and release gas that floats solids and
 
 Why are two primary clarifiers often operated in parallel?
 
-- **A.** To thicken waste activated sludge
+- **A.** To use one tank for grit and one for sludge
 - **B.** To share flow and allow maintenance
-- **C.** To double the chlorine contact time
-- **D.** To cool the incoming wastewater
+- **C.** To double the detention time of each tank
+- **D.** To keep both tanks at a lower water level
 
 **Answer: B. To share flow and allow maintenance**
 
@@ -1386,10 +1386,10 @@ Parallel units split the flow and let one stay in service while the other is cle
 
 During low overnight flow, a primary clarifier's detention time becomes very long. What problem can result?
 
-- **A.** Solids will not settle at all
-- **B.** Grit will suddenly carry over the weir
+- **A.** Solids will stay suspended in the tank
+- **B.** Grit will carry over the effluent weir
 - **C.** Sludge may turn septic in the tank
-- **D.** The weir overflow rate rises sharply
+- **D.** The weir overflow rate will rise sharply
 
 **Answer: C. Sludge may turn septic in the tank**
 
@@ -1400,9 +1400,9 @@ Very long detention at low flow can let settled sludge go septic, causing odors 
 What is the role of a flow meter at the plant inlet?
 
 - **A.** To measure the influent flow rate
-- **B.** To remove grit from the flow
-- **C.** To disinfect the raw influent at the plant
-- **D.** To settle out primary solids
+- **B.** To remove grit from the influent
+- **C.** To split the flow between the clarifiers
+- **D.** To set the level in the wet well
 
 **Answer: A. To measure the influent flow rate**
 
@@ -1412,9 +1412,9 @@ Inlet flow metering provides the flow data needed for loading calculations and c
 
 A bar screen's channel is overflowing upstream. What is the most likely cause?
 
-- **A.** The downstream pumps are oversized during the shift
-- **B.** The effluent weir is too long
-- **C.** The grit chamber is built too deep
+- **A.** The downstream pumps are running too fast
+- **B.** The influent flow is below the design value
+- **C.** The grit chamber velocity is set too high
 - **D.** The screen is clogged and needs cleaning
 
 **Answer: D. The screen is clogged and needs cleaning**
@@ -1425,10 +1425,10 @@ A clogged screen restricts flow and backs water up; cleaning the screenings rest
 
 What are screenings?
 
-- **A.** Settled grit from the grit chamber
+- **A.** Grit washed from the grit chamber
 - **B.** Debris removed by the bar screen
-- **C.** Disinfected final plant effluent
-- **D.** Thickened sludge from the digester
+- **C.** Scum skimmed from a primary clarifier
+- **D.** Sludge drawn from the bottom of a tank
 
 **Answer: B. Debris removed by the bar screen**
 
@@ -1438,10 +1438,10 @@ Screenings are the rags, plastics, and coarse solids captured on the bar screen 
 
 How does an operator decide how often to remove grit from a manually cleaned chamber?
 
-- **A.** By the digester's daily gas production
-- **B.** By the raw influent pH value
+- **A.** By the daily gas production in the digester
+- **B.** By the pH of the incoming wastewater
 - **C.** By how fast grit accumulates in the chamber
-- **D.** By the final effluent chlorine residual in routine operation
+- **D.** By the chlorine residual in the effluent
 
 **Answer: C. By how fast grit accumulates in the chamber**
 
@@ -1452,9 +1452,9 @@ Grit removal frequency is set by how quickly grit builds up, which depends on fl
 What is the purpose of a scum baffle in a primary clarifier?
 
 - **A.** To hold floating material back from the weir
-- **B.** To screen out heavy grit particles
-- **C.** To meter the sludge withdrawal rate under normal conditions
-- **D.** To aerate the clarifier surface
+- **B.** To slow the sludge moving to the hopper
+- **C.** To split the flow evenly along the weir
+- **D.** To protect the drive from wind and rain
 
 **Answer: A. To hold floating material back from the weir**
 
@@ -1465,9 +1465,9 @@ A scum baffle keeps floating scum from passing over the effluent weir so it can 
 A primary clarifier's sludge blanket keeps rising toward the overflow. What is the best operator response?
 
 - **A.** Increase sludge withdrawal from the tank
-- **B.** Reduce the sludge pumping to zero
+- **B.** Reduce the sludge pumping rate
 - **C.** Raise the effluent weir elevation
-- **D.** Add polymer to the effluent launder under normal plant operating conditions
+- **D.** Lower the speed of the scum skimmer
 
 **Answer: A. Increase sludge withdrawal from the tank**
 
@@ -1477,10 +1477,10 @@ Increasing withdrawal lowers the blanket so solids do not approach the weir and 
 
 Why is preliminary treatment placed before primary treatment?
 
-- **A.** To cool the incoming wastewater
+- **A.** To raise the temperature of the wastewater
 - **B.** To protect downstream units from debris and grit
-- **C.** To disinfect the flow before settling at the plant
-- **D.** To thicken the sludge before pumping
+- **C.** To lower the BOD before the flow is settled
+- **D.** To disinfect the flow before it is settled
 
 **Answer: B. To protect downstream units from debris and grit**
 
@@ -1490,9 +1490,9 @@ Removing debris and grit first protects clarifiers, pumps, and piping from clogg
 
 An operator finds the comminutor jammed and flow backing up. What is the appropriate immediate action?
 
-- **A.** Increase the influent pumping rate
-- **B.** Close the plant inlet gate fully
-- **C.** Add chlorine ahead of the comminutor
+- **A.** Raise the influent pumping rate
+- **B.** Close the plant inlet gate and wait
+- **C.** Run the comminutor in reverse until it clears
 - **D.** Divert flow to the manual bar screen
 
 **Answer: D. Divert flow to the manual bar screen**
@@ -1503,10 +1503,10 @@ Diverting to a backup bar screen keeps flow moving and solids captured while the
 
 What does detention time in a clarifier describe?
 
-- **A.** How much chlorine is added
-- **B.** How fast the weir overflows day to day
+- **A.** The depth of the sludge blanket
+- **B.** The flow over each foot of weir
 - **C.** How long flow stays in the tank
-- **D.** How deep the grit settles
+- **D.** The time between sludge pumpings
 
 **Answer: C. How long flow stays in the tank**
 
@@ -1516,10 +1516,10 @@ Detention time is the average period water remains in the tank, which affects ho
 
 A primary clarifier mechanism trips offline and the rake stops turning. Why act quickly?
 
-- **A.** The influent meter will stop recording
+- **A.** The influent flow meter will stop recording
 - **B.** Settled sludge can accumulate and go septic
-- **C.** The effluent will instantly over-chlorinate
-- **D.** The grit chamber will overflow at once
+- **C.** The effluent weirs will flood right away
+- **D.** The chlorine demand will drop to zero
 
 **Answer: B. Settled sludge can accumulate and go septic**
 
@@ -1529,9 +1529,9 @@ Without the rake moving sludge to the hopper, solids pile up, compact, and can t
 
 What is the benefit of even flow distribution to parallel clarifiers?
 
-- **A.** Grit removal is no longer needed
-- **B.** The chlorine dose can then be skipped
-- **C.** One unit handles the entire plant flow in practice
+- **A.** The effluent then needs less disinfection
+- **B.** The sludge can then be pumped once a week
+- **C.** One tank can then be left empty as a spare
 - **D.** Each unit settles its solids effectively
 
 **Answer: D. Each unit settles its solids effectively**
@@ -1543,9 +1543,9 @@ Splitting flow evenly keeps each clarifier within its design overflow rate for g
 An operator notices one of two parallel primary clarifiers receives most of the flow. What should be checked first?
 
 - **A.** The flow-splitting structure and its gates
-- **B.** The chlorine contact tank level
-- **C.** The final effluent pH value
-- **D.** The digester gas system pressure at the plant
+- **B.** The level in the chlorine contact tank
+- **C.** The pH of the final effluent
+- **D.** The gas pressure in the digester
 
 **Answer: A. The flow-splitting structure and its gates**
 
@@ -1555,10 +1555,10 @@ Uneven splitting usually traces to the distribution structure or gate settings, 
 
 What provides most of the oxygen in a facultative pond's upper layer?
 
-- **A.** Settled grit particles
-- **B.** Mechanical bar screens during the shift
+- **A.** Release from the bottom sludge
+- **B.** Wind mixing at the pond banks
 - **C.** Algae through photosynthesis
-- **D.** Chlorine gas addition
+- **D.** Oxygen in the raw wastewater
 
 **Answer: C. Algae through photosynthesis**
 
@@ -1569,9 +1569,9 @@ Algae produce oxygen by photosynthesis in the aerobic upper layer of a facultati
 What happens in the bottom layer of a facultative pond?
 
 - **A.** Anaerobic breakdown of settled solids
-- **B.** Photosynthesis by surface algae
-- **C.** Chlorination of the pond effluent in routine operation
-- **D.** Removal of grit by fine screening
+- **B.** Growth of algae in low light
+- **C.** Nitrification of the ammonia
+- **D.** Settling of chlorine by-products
 
 **Answer: A. Anaerobic breakdown of settled solids**
 
@@ -1581,10 +1581,10 @@ The bottom zone is anaerobic, where settled solids decompose without oxygen.
 
 A facultative pond develops a strong odor and a grayish surface in early spring. What is the most likely cause?
 
-- **A.** Excess chlorine residual within the pond in practice
+- **A.** Too little organic load and more dissolved oxygen
 - **B.** Too much dissolved oxygen at the surface
 - **C.** Reduced algae activity and more anaerobic conditions
-- **D.** A sudden drop in the organic loading
+- **D.** Too high a pH from heavy algae growth
 
 **Answer: C. Reduced algae activity and more anaerobic conditions**
 
@@ -1594,9 +1594,9 @@ Cold, low-light conditions cut algal oxygen production, so the pond shifts anaer
 
 Why is water-level control important in stabilization ponds?
 
-- **A.** It measures the influent BOD load
-- **B.** It sets the chlorine dose directly under normal plant operating conditions
-- **C.** It controls the grit removal rate
+- **A.** It sets the BOD of the influent
+- **B.** It sets the pH of the pond contents
+- **C.** It sets the color of the effluent
 - **D.** It affects detention time and treatment
 
 **Answer: D. It affects detention time and treatment**
@@ -1607,10 +1607,10 @@ Water level and depth influence detention time, which affects how completely the
 
 An operator sees heavy floating mats of algae and scum on a pond. Why manage or remove them?
 
-- **A.** They lower the pond's detention time
+- **A.** They raise the pond's water level
 - **B.** They can wash out and raise effluent solids
-- **C.** They add dissolved oxygen to the bottom over time
-- **D.** They disinfect the pond water directly
+- **C.** They use up the grit settled in the pond
+- **D.** They keep the bottom layer aerobic
 
 **Answer: B. They can wash out and raise effluent solids**
 
@@ -1620,10 +1620,10 @@ Floating mats can break up and leave over the outlet, increasing effluent TSS an
 
 What is a common sign of good treatment in a facultative pond?
 
-- **A.** A black, septic-looking surface day to day
-- **B.** A thick floating scum layer
+- **A.** A gray color with rising bubbles
+- **B.** A thick mat of floating scum
 - **C.** A green color from healthy algae
-- **D.** A strong rotten-egg odor
+- **D.** A dark color with little odor
 
 **Answer: C. A green color from healthy algae**
 
@@ -1633,9 +1633,9 @@ A green color indicates an active algal population producing oxygen, a sign of h
 
 Short-circuiting is suspected in a large pond. What does short-circuiting do to treatment?
 
-- **A.** It removes all the grit instantly
-- **B.** It raises the dissolved oxygen level
-- **C.** It increases the effective detention time
+- **A.** It raises the pond's water level
+- **B.** It lengthens the time for settling
+- **C.** It adds dissolved oxygen to the pond
 - **D.** It cuts the effective detention time
 
 **Answer: D. It cuts the effective detention time**
@@ -1647,9 +1647,9 @@ Short-circuiting lets water bypass much of the pond, reducing effective detentio
 Why are multiple ponds often operated in series?
 
 - **A.** To improve overall treatment in stages
-- **B.** To skip the need for any screening in practice
-- **C.** To add chlorine between the ponds
-- **D.** To cool the influent much faster
+- **B.** To avoid the need for headworks screening
+- **C.** To keep the last pond free of algae
+- **D.** To let each pond run at a different depth limit
 
 **Answer: A. To improve overall treatment in stages**
 
@@ -1659,10 +1659,10 @@ Ponds in series provide staged treatment, improving removal compared with a sing
 
 During a hot, calm week a pond's dissolved oxygen swings high by day and low at night. What explains this?
 
-- **A.** The influent flow pauses each night and resumes
+- **A.** Influent flow brings in more oxygen by day
 - **B.** Algae make oxygen by day and use it at night
-- **C.** Grit settles much faster in the warm water
-- **D.** Chlorine is added only during daylight hours
+- **C.** Warm water holds more oxygen by day than by night
+- **D.** Sunlight drives chlorine out of the water by day
 
 **Answer: B. Algae make oxygen by day and use it at night**
 
@@ -1673,9 +1673,9 @@ Daytime photosynthesis raises DO; at night algae and bacteria respire, drawing D
 What is the main treatment mechanism for pathogens in a long-detention pond?
 
 - **A.** Natural die-off over time
-- **B.** Instant chemical chlorination
-- **C.** Rapid grit settling
-- **D.** Fine mechanical filtration
+- **B.** Removal with the algae at the outlet
+- **C.** Exposure to high oxygen in the inlet
+- **D.** Capture in the bottom sludge layer
 
 **Answer: A. Natural die-off over time**
 
@@ -1685,9 +1685,9 @@ Long detention, sunlight, and a hostile environment cause natural pathogen die-o
 
 A pond embankment shows erosion and burrowing animals near the waterline. Why address this promptly?
 
-- **A.** It usefully increases algae growth
-- **B.** It raises the pond's oxygen level
-- **C.** It improves the pond's detention time at the plant
+- **A.** It lowers the pH of the pond contents
+- **B.** It lets extra oxygen reach the bottom sludge
+- **C.** It shades the edge and slows algae growth
 - **D.** It can weaken the berm and cause leaks
 
 **Answer: D. It can weaken the berm and cause leaks**
@@ -1698,10 +1698,10 @@ Erosion and burrows weaken berms, risking seepage or failure, so they are repair
 
 What is one reason stabilization ponds suit many small communities?
 
-- **A.** Very high chemical usage needs
-- **B.** Large skilled-staff demands
+- **A.** Little land needed for treatment
+- **B.** Short detention time needed
 - **C.** Low operating and energy costs
-- **D.** Complex mechanical equipment
+- **D.** Low effluent solids in all seasons
 
 **Answer: C. Low operating and energy costs**
 
@@ -1711,10 +1711,10 @@ Ponds are relatively simple and inexpensive to operate, suiting many small syste
 
 An operator wants to control weed growth around a pond's edges. Why does this matter for operation?
 
-- **A.** Weeds add oxygen to the bottom layer
+- **A.** Weeds lower the pH of the pond contents
 - **B.** Weeds can harbor pests and block flow
-- **C.** Weeds disinfect the pond water well
-- **D.** Weeds increase the pond detention time
+- **C.** Weeds shorten the time needed for treatment
+- **D.** Weeds raise the oxygen in the bottom layer
 
 **Answer: B. Weeds can harbor pests and block flow**
 
@@ -1724,10 +1724,10 @@ Vegetation can shelter mosquitoes and rodents and impede flow, so pond edges are
 
 What causes odors in an overloaded stabilization pond?
 
-- **A.** Excess chlorine residual in the water
-- **B.** Too much dissolved oxygen at the surface during the shift
+- **A.** Too much detention time in the last pond
+- **B.** Too much dissolved oxygen at the surface
 - **C.** Anaerobic conditions from excess organic load
-- **D.** Unusually low influent temperature
+- **D.** Too little organic load at the inlet
 
 **Answer: C. Anaerobic conditions from excess organic load**
 
@@ -1738,9 +1738,9 @@ Overloading overwhelms the aerobic zone, so anaerobic decomposition dominates an
 A pond series shows rising effluent BOD over several weeks. What should the operator evaluate first?
 
 - **A.** Organic loading and detention in the cells
-- **B.** The grit chamber approach velocity in routine operation
-- **C.** The final effluent chlorine color
-- **D.** The digester daily gas production
+- **B.** The gas production in the digester
+- **C.** The velocity in the grit channel
+- **D.** The width of the headworks screen
 
 **Answer: A. Organic loading and detention in the cells**
 
@@ -1750,9 +1750,9 @@ Rising effluent BOD points to loading or detention issues in the ponds, which sh
 
 Why is freeboard maintained on a pond?
 
-- **A.** To speed up the surface algae growth under normal conditions
-- **B.** To measure the daily influent flow
-- **C.** To raise the applied chlorine dose
+- **A.** To raise the pressure at the pond outlet
+- **B.** To allow the sludge layer to dry out
+- **C.** To give algae more light at the surface
 - **D.** To contain waves and prevent overtopping
 
 **Answer: D. To contain waves and prevent overtopping**
@@ -1763,10 +1763,10 @@ Freeboard is the height above the water that prevents waves or surges from overt
 
 An operator notices a pond outlet draws water only from the very surface. Why can this be a problem?
 
-- **A.** It raises the pond's effective detention time under normal plant operating conditions
+- **A.** The detention time in the pond will grow too long
 - **B.** Floating algae and scum may leave in the effluent
-- **C.** Only clear bottom water would then discharge
-- **D.** It removes the need for any disinfection
+- **C.** The clear water at mid-depth will be lost first
+- **D.** The bottom sludge will be drawn into the outlet
 
 **Answer: B. Floating algae and scum may leave in the effluent**
 
@@ -1776,10 +1776,10 @@ A surface-only draw can carry floating algae and scum out, raising effluent soli
 
 What simple observation helps an operator judge pond health daily?
 
-- **A.** The grit hopper fill level
+- **A.** The weekly BOD of the influent
 - **B.** Color, odor, and surface appearance
-- **C.** The bar screen debris loading over time
-- **D.** The digester gas flow rate
+- **C.** The daily rainfall at the site
+- **D.** The depth of sludge on the bottom
 
 **Answer: B. Color, odor, and surface appearance**
 
@@ -1790,9 +1790,9 @@ Daily visual checks of color, odor, and surface conditions give quick cues to po
 What is the main purpose of anaerobic digestion?
 
 - **A.** To stabilize sludge and reduce its volume
-- **B.** To remove grit from the raw influent
-- **C.** To aerate the activated mixed liquor
-- **D.** To disinfect the final plant effluent day to day
+- **B.** To remove grit carried in the sludge
+- **C.** To add oxygen to the waste sludge
+- **D.** To thicken sludge ahead of the clarifier
 
 **Answer: A. To stabilize sludge and reduce its volume**
 
@@ -1802,9 +1802,9 @@ Anaerobic digestion stabilizes organic solids, reduces volume and odor, and prod
 
 Which gas is the valuable energy product of anaerobic digestion?
 
-- **A.** Chlorine gas
-- **B.** Argon gas
-- **C.** Nitrogen gas in practice
+- **A.** Carbon dioxide
+- **B.** Water vapor
+- **C.** Hydrogen sulfide
 - **D.** Methane biogas
 
 **Answer: D. Methane biogas**
@@ -1815,10 +1815,10 @@ Anaerobic digestion produces biogas that is largely methane, a usable fuel.
 
 A digester's gas production drops sharply over a few days. What should the operator check first?
 
-- **A.** The grit chamber approach velocity
-- **B.** The headworks bar screen loading
+- **A.** Bar screen cleaning and grit removal rates
+- **B.** Effluent chlorine residual and contact time
 - **C.** Feed rate, temperature, and pH balance
-- **D.** The final effluent chlorine residual at the plant
+- **D.** Cover weight, gas meter, and flare height
 
 **Answer: C. Feed rate, temperature, and pH balance**
 
@@ -1828,10 +1828,10 @@ Gas production depends on stable feeding, temperature, and pH, so these are chec
 
 Why is temperature control important in a heated digester?
 
-- **A.** It removes grit much faster
-- **B.** It raises the final effluent pH during the shift
+- **A.** It keeps the gas from holding moisture
+- **B.** It keeps the sludge from drying out
 - **C.** It keeps the microbes active and stable
-- **D.** It disinfects the biogas stream
+- **D.** It keeps grit from settling in the tank
 
 **Answer: C. It keeps the microbes active and stable**
 
@@ -1841,9 +1841,9 @@ Digestion microbes are temperature-sensitive; steady temperature keeps the proce
 
 A digester's pH is falling while volatile acids are rising. What does this usually indicate?
 
-- **A.** The heating system is too strong
-- **B.** The biogas is too pure to burn
-- **C.** The sludge is now fully stabilized in routine operation
+- **A.** The digester has been underloaded
+- **B.** The feed sludge is too thin to digest
+- **C.** The sludge is now well stabilized
 - **D.** The digester is becoming overloaded or upset
 
 **Answer: D. The digester is becoming overloaded or upset**
@@ -1854,10 +1854,10 @@ Rising volatile acids with falling pH signals an imbalance where acid formers ou
 
 What is biogas commonly used for at a treatment plant?
 
-- **A.** Disinfecting the effluent directly under normal conditions
+- **A.** Aerating the activated sludge basin
 - **B.** Heating the digester or generating power
-- **C.** Thickening the primary sludge
-- **D.** Removing grit from the influent
+- **C.** Conditioning sludge for dewatering
+- **D.** Disinfecting the final effluent
 
 **Answer: B. Heating the digester or generating power**
 
@@ -1868,9 +1868,9 @@ Biogas is often burned to heat the digester or produce electricity, recovering e
 Why feed a digester in small, frequent doses rather than one large slug?
 
 - **A.** Steady feeding keeps the microbes balanced
-- **B.** Large slugs improve the biogas quality under normal plant operating conditions
-- **C.** Feeding once a week is the ideal plan
-- **D.** Feeding only at night is a requirement
+- **B.** Slug feeding makes the gas too rich to burn
+- **C.** Slug feeding raises the pH of the digester
+- **D.** Slug feeding keeps grit from being removed
 
 **Answer: A. Steady feeding keeps the microbes balanced**
 
@@ -1882,8 +1882,8 @@ What are the two broad microbial groups in anaerobic digestion?
 
 - **A.** Nitrifiers and denitrifiers
 - **B.** Acid formers and methane formers
-- **C.** Algae and protozoa populations over time
-- **D.** Aerobes and phototrophs
+- **C.** Algae and protozoa
+- **D.** Aerobes and rotifers
 
 **Answer: B. Acid formers and methane formers**
 
@@ -1893,10 +1893,10 @@ Acid-forming bacteria produce intermediates that methane-forming microbes conver
 
 Methane-forming microbes are more sensitive than acid formers. Why does this matter during an upset?
 
-- **A.** They produce the acids that lower gas yield day to day
-- **B.** They work best without any digester heating
+- **A.** They can outgrow the acid formers and stop gas
+- **B.** They can use up the volatile solids in the feed
 - **C.** They can be inhibited, letting acids build up
-- **D.** They thrive best at very low pH levels
+- **D.** They can raise the pH above the safe range
 
 **Answer: C. They can be inhibited, letting acids build up**
 
@@ -1906,9 +1906,9 @@ If sensitive methane formers are inhibited, acids accumulate, pH drops, and the 
 
 What is a floating or fixed digester cover used for?
 
-- **A.** To screen out heavy grit particles
-- **B.** To chlorinate the collected biogas
-- **C.** To meter the incoming sludge feed
+- **A.** To keep grit from entering the tank
+- **B.** To hold the heat exchanger in place
+- **C.** To measure the sludge fed to the tank
 - **D.** To contain the gas and exclude air
 
 **Answer: D. To contain the gas and exclude air**
@@ -1920,9 +1920,9 @@ Digester covers capture biogas and keep oxygen out, maintaining anaerobic condit
 An operator notices foaming and gas carryover in a digester. Why is this a concern?
 
 - **A.** It can clog gas lines and spill solids
-- **B.** It raises the plant effluent chlorine
-- **C.** It improves the gas combustion quality
-- **D.** It lowers the digester temperature fast
+- **B.** It can raise the solids content of the sludge
+- **C.** It can raise the methane content too high
+- **D.** It can cool the sludge below its set point
 
 **Answer: A. It can clog gas lines and spill solids**
 
@@ -1932,10 +1932,10 @@ Digester foam can carry into gas piping and overflow structures, causing fouling
 
 Why is digester gas handled as a fire and explosion hazard?
 
-- **A.** The gas is inert and harmless
-- **B.** The gas is heavier than grit
+- **A.** Methane is heavier than air
+- **B.** Methane is toxic at low levels
 - **C.** Methane is flammable in air
-- **D.** The gas raises dissolved oxygen
+- **D.** Carbon dioxide burns easily
 
 **Answer: C. Methane is flammable in air**
 
@@ -1946,9 +1946,9 @@ Methane forms flammable mixtures with air, so gas systems need strict ignition-s
 A digester's temperature has slowly dropped several degrees. What is the likely effect on treatment?
 
 - **A.** Slower digestion and lower gas output
-- **B.** Immediate disinfection of the effluent
-- **C.** Faster and more complete digestion
-- **D.** Higher grit removal in the chamber
+- **B.** Higher pH and more methane
+- **C.** Faster digestion and higher gas output
+- **D.** Thicker sludge and less grit
 
 **Answer: A. Slower digestion and lower gas output**
 
@@ -1958,9 +1958,9 @@ Cooling slows microbial activity, reducing volatile-solids destruction and gas p
 
 What does volatile solids reduction indicate in digestion?
 
-- **A.** The pH was raised artificially
-- **B.** The effluent was fully disinfected
-- **C.** Grit was removed from the sludge
+- **A.** The alkalinity was used up
+- **B.** The sludge was dewatered
+- **C.** Grit was washed out of the sludge
 - **D.** Organic solids were broken down
 
 **Answer: D. Organic solids were broken down**
@@ -1971,10 +1971,10 @@ Destruction of volatile (organic) solids shows the digester is stabilizing the s
 
 An operator must add a large volume of thin sludge to a stable digester. Why blend and feed it gradually?
 
-- **A.** To raise the plant effluent flow
+- **A.** To keep the sludge from thickening
 - **B.** To avoid shocking the microbial balance
-- **C.** To cool the digester down quickly in practice
-- **D.** To skip the digester heating step
+- **C.** To keep the digester pH from rising
+- **D.** To keep the gas from drying out
 
 **Answer: B. To avoid shocking the microbial balance**
 
@@ -1985,9 +1985,9 @@ Gradual feeding prevents sudden loading or temperature swings that could upset t
 What is supernatant from a digester?
 
 - **A.** The liquid layer drawn off above the sludge
-- **B.** The captured raw biogas stream
-- **C.** The settled grit held at the bottom at the plant
-- **D.** The disinfected final effluent
+- **B.** The gas collected beneath the cover
+- **C.** The heavy solids drawn from the bottom
+- **D.** The scum layer floating on the surface
 
 **Answer: A. The liquid layer drawn off above the sludge**
 
@@ -1997,10 +1997,10 @@ Supernatant is the clarified liquid between the gas and the denser sludge, often
 
 Returning large volumes of strong digester supernatant to the plant head can cause what?
 
-- **A.** Automatic disinfection of effluent
-- **B.** An instant drop in the influent flow during the shift
+- **A.** A lower oxygen demand in aeration
+- **B.** A drop in the influent alkalinity
 - **C.** An added load on the treatment processes
-- **D.** Complete removal of all the grit
+- **D.** A shorter time in the grit chamber
 
 **Answer: C. An added load on the treatment processes**
 
@@ -2010,9 +2010,9 @@ Strong supernatant adds BOD, solids, and nutrients back to the plant, loading th
 
 Why is adequate mixing important in a digester?
 
-- **A.** It chlorinates the collected biogas
-- **B.** It adds oxygen for the digester microbes in routine operation
-- **C.** It screens out the large debris
+- **A.** It keeps the solids content from changing
+- **B.** It strips the carbon dioxide from the gas
+- **C.** It adds the oxygen that the microbes need
 - **D.** It keeps contents uniform for steady digestion
 
 **Answer: D. It keeps contents uniform for steady digestion**
@@ -2023,10 +2023,10 @@ Mixing distributes feed, heat, and microbes evenly, avoiding dead zones and keep
 
 What is the main purpose of effluent disinfection?
 
-- **A.** To thicken the waste sludge stream
+- **A.** To lower the effluent BOD
 - **B.** To inactivate disease-causing organisms
-- **C.** To raise the final effluent BOD
-- **D.** To remove grit from the final flow under normal conditions
+- **C.** To thicken the waste sludge
+- **D.** To remove the last of the grit and scum
 
 **Answer: B. To inactivate disease-causing organisms**
 
@@ -2036,9 +2036,9 @@ Disinfection inactivates pathogens so the discharged effluent is safer for the r
 
 What is chlorine demand?
 
-- **A.** The flow through the contact tank
-- **B.** The chlorine left after the contact time under normal plant operating conditions
-- **C.** The pH of the chlorinated water
+- **A.** Chlorine lost through a feed leak
+- **B.** Chlorine left after the contact time
+- **C.** Chlorine fed at the peak flow
 - **D.** Chlorine consumed before a residual remains
 
 **Answer: D. Chlorine consumed before a residual remains**
@@ -2049,10 +2049,10 @@ Chlorine demand is the amount consumed by reactions before a measurable residual
 
 An operator doses chlorine but measures no residual after the contact tank. What does this suggest?
 
-- **A.** The water is already fully disinfected over time
-- **B.** The sample was badly over-chlorinated
+- **A.** The water is fully disinfected already
+- **B.** The sample was taken too soon after dosing
 - **C.** Demand is high and the dose must increase
-- **D.** The contact time is far too long
+- **D.** The contact time is longer than needed
 
 **Answer: C. Demand is high and the dose must increase**
 
@@ -2063,9 +2063,9 @@ No residual means demand consumed all the chlorine, so the dose or contact must 
 Why is chlorine contact time important?
 
 - **A.** Pathogens need time to be inactivated
-- **B.** It raises the final effluent temperature
-- **C.** It thickens the sludge blanket layer
-- **D.** It removes the settleable grit particles
+- **B.** Chlorine needs time to raise the pH
+- **C.** Chlorine needs time to cool the effluent
+- **D.** Chlorine needs time to settle the solids
 
 **Answer: A. Pathogens need time to be inactivated**
 
@@ -2075,10 +2075,10 @@ Adequate contact time lets the disinfectant act on organisms, improving pathogen
 
 A chlorine contact tank shows signs of short-circuiting. How does this affect disinfection?
 
-- **A.** The final effluent pH rises sharply
+- **A.** The solids settle out faster than designed
 - **B.** Some flow gets less than the design contact time
-- **C.** All flow receives extra contact time
-- **D.** The chlorine demand then drops to zero day to day
+- **C.** All of the flow gets extra contact time
+- **D.** The chlorine demand of the flow falls to zero
 
 **Answer: B. Some flow gets less than the design contact time**
 
@@ -2088,10 +2088,10 @@ Short-circuiting lets part of the flow exit early with too little contact, weake
 
 What does chlorine residual measure?
 
-- **A.** The grit chamber approach velocity in practice
+- **A.** The chlorine used up by ammonia
 - **B.** Disinfectant remaining after demand is met
-- **C.** The influent daily BOD load
-- **D.** The digester daily gas volume
+- **C.** The chlorine fed over the past day
+- **D.** The bacteria left in the effluent
 
 **Answer: B. Disinfectant remaining after demand is met**
 
@@ -2101,9 +2101,9 @@ Residual is the chlorine still available after demand, indicating disinfecting c
 
 Why is dechlorination used before discharge at some plants?
 
-- **A.** To add chlorine back into the effluent at the plant
-- **B.** To thicken the digested sludge
-- **C.** To raise the final effluent solids
+- **A.** To raise the pH of the effluent before discharge
+- **B.** To recover chlorine for reuse
+- **C.** To lower the effluent solids
 - **D.** To protect aquatic life from residual chlorine
 
 **Answer: D. To protect aquatic life from residual chlorine**
@@ -2114,10 +2114,10 @@ Residual chlorine is toxic to aquatic life, so it is neutralized before discharg
 
 Which chemical is commonly used to remove chlorine residual before discharge?
 
-- **A.** Additional pressurized chlorine gas
-- **B.** Lime used for pH adjustment
+- **A.** Sodium hypochlorite or chlorine gas
+- **B.** Ferric chloride or alum
 - **C.** Sulfur dioxide or sodium bisulfite
-- **D.** Powdered activated carbon only
+- **D.** Lime or sodium hydroxide
 
 **Answer: C. Sulfur dioxide or sodium bisulfite**
 
@@ -2128,9 +2128,9 @@ Dechlorination typically uses sulfur-based chemicals such as sulfur dioxide or s
 Disinfection is poor even with a good residual, and high effluent TSS is noted. How do solids affect disinfection?
 
 - **A.** Particles can shield organisms from the disinfectant
-- **B.** Particles shorten the contact time only
-- **C.** Particles raise the measured chlorine residual during the shift
-- **D.** Particles add helpful dissolved oxygen
+- **B.** Particles speed up the flow through the contact tank
+- **C.** Particles raise the residual reading above its true value
+- **D.** Particles add oxygen that uses up the chlorine
 
 **Answer: A. Particles can shield organisms from the disinfectant**
 
@@ -2140,9 +2140,9 @@ Suspended solids can shelter pathogens from contact with the disinfectant, so so
 
 What is a key safety hazard of gaseous chlorine?
 
-- **A.** It will not react with metals
-- **B.** It is inert and harmless
-- **C.** It raises dissolved oxygen
+- **A.** It has no odor
+- **B.** It is flammable in air
+- **C.** It is lighter than air
 - **D.** It is toxic to breathe
 
 **Answer: D. It is toxic to breathe**
@@ -2153,10 +2153,10 @@ Chlorine gas is toxic and corrosive, requiring careful storage, handling, and le
 
 An operator wants better disinfection without changing chemicals. Which operational change helps most?
 
-- **A.** Shorten the contact tank flow path
+- **A.** Shorten the flow path in the tank
 - **B.** Improve mixing and contact time
-- **C.** Raise the final effluent TSS
-- **D.** Lower the chlorine dose sharply
+- **C.** Lower the water level in the tank
+- **D.** Raise the flow through the tank
 
 **Answer: B. Improve mixing and contact time**
 
@@ -2167,9 +2167,9 @@ Good mixing and adequate contact time improve disinfectant exposure and pathogen
 What is ultraviolet disinfection?
 
 - **A.** Using UV light to inactivate organisms
-- **B.** Adding chlorine gas to the effluent
-- **C.** Settling pathogens out by gravity
-- **D.** Filtering solids with very fine screens
+- **B.** Adding a sulfur chemical to the effluent
+- **C.** Removing pathogens by settling them
+- **D.** Filtering organisms out with fine screens
 
 **Answer: A. Using UV light to inactivate organisms**
 
@@ -2179,10 +2179,10 @@ UV disinfection uses ultraviolet light to damage organisms' genetic material so 
 
 A UV system's lamp sleeves are fouled with a film. How does this affect disinfection?
 
-- **A.** It lengthens the effective contact time in routine operation
-- **B.** It raises the free chlorine residual
+- **A.** The contact time in the channel becomes longer
+- **B.** The chlorine residual rises in the effluent
 - **C.** Less UV reaches the water, reducing dose
-- **D.** More UV then reaches the water
+- **D.** More UV reaches the water, raising the dose
 
 **Answer: C. Less UV reaches the water, reducing dose**
 
@@ -2193,9 +2193,9 @@ Fouling blocks UV transmission, lowering the delivered dose, so sleeves must be 
 Why is effluent UV transmittance important for UV disinfection?
 
 - **A.** It affects how much UV penetrates the water
-- **B.** It directly sets the chlorine demand
-- **C.** It controls the grit channel velocity under normal conditions
-- **D.** It measures the activated sludge age
+- **B.** It sets the chlorine demand of the water
+- **C.** It measures the ammonia left in the water
+- **D.** It shows the age of the activated sludge
 
 **Answer: A. It affects how much UV penetrates the water**
 
@@ -2205,10 +2205,10 @@ Low UV transmittance from cloudy or colored water reduces penetration and the ef
 
 An operator notices disinfection worsens whenever effluent turbidity spikes. What is the best long-term response?
 
-- **A.** Reduce the UV lamp output
-- **B.** Lower the contact tank water level
+- **A.** Reduce the output of the UV lamps
+- **B.** Lower the water level in the contact tank
 - **C.** Improve upstream solids removal
-- **D.** Increase the final effluent flow
+- **D.** Raise the flow through the filters
 
 **Answer: C. Improve upstream solids removal**
 
@@ -2218,9 +2218,9 @@ Better upstream solids and turbidity control improves both chlorine and UV disin
 
 What is the benefit of a serpentine, baffled chlorine contact tank?
 
-- **A.** It mixes influent back with effluent under normal plant operating conditions
-- **B.** It removes grit particles by gravity
-- **C.** It heats up the effluent stream
+- **A.** It lets solids settle for later removal
+- **B.** It strips ammonia out of the effluent
+- **C.** It blends the influent with the effluent
 - **D.** It promotes plug flow and full contact time
 
 **Answer: D. It promotes plug flow and full contact time**
@@ -2231,10 +2231,10 @@ Baffling creates plug-flow conditions that reduce short-circuiting and help ensu
 
 Chlorine use rises sharply though the flow is steady. What is a plausible cause?
 
-- **A.** The contact tank has become too long over time
+- **A.** A longer contact time in the tank
 - **B.** Higher demand from more organics or ammonia
-- **C.** The effluent is simply too clean now
-- **D.** The UV lamps are shining too bright
+- **C.** A lower ammonia level in the effluent
+- **D.** A lower solids level in the effluent
 
 **Answer: B. Higher demand from more organics or ammonia**
 
@@ -2244,10 +2244,10 @@ Increased organics, ammonia, or solids raise chlorine demand, so dose climbs to 
 
 An NPDES permit sets a maximum total residual chlorine limit. Why does the permit cap chlorine in the discharge?
 
-- **A.** Chlorine increases the final effluent flow
+- **A.** Residual chlorine feeds algae in the stream
 - **B.** Residual chlorine is toxic to aquatic life
-- **C.** Chlorine adds BOD to the receiving water
-- **D.** Chlorine removes dissolved oxygen demand
+- **C.** Residual chlorine raises the effluent BOD
+- **D.** Residual chlorine lowers the stream temperature
 
 **Answer: B. Residual chlorine is toxic to aquatic life**
 
@@ -2257,9 +2257,9 @@ Permits limit residual chlorine because it harms fish and aquatic organisms in t
 
 Under the Clean Water Act, what is the goal of effluent limits on pathogens and chlorine?
 
-- **A.** To thicken the plant's digested sludge
-- **B.** To raise the plant's influent flow rate day to day
-- **C.** To increase the plant's chemical sales
+- **A.** To set the class of the treatment plant
+- **B.** To keep the plant flow below its design value
+- **C.** To limit the amount of chemicals a plant can buy
 - **D.** To protect public health and receiving waters
 
 **Answer: D. To protect public health and receiving waters**
@@ -2271,9 +2271,9 @@ NPDES effluent limits protect human health and aquatic life in waters that recei
 A plant must meet both a bacteria limit and a chlorine residual limit. Why can these two limits create a balancing act?
 
 - **A.** Enough chlorine to disinfect, then dechlorinate the excess
-- **B.** Chlorine has no effect on either of the limits
-- **C.** Dosing more chlorine will meet both limits at once in practice
-- **D.** Using less chlorine will meet both limits at once
+- **B.** Chlorine has little effect on either of the two limits
+- **C.** A higher chlorine dose helps the plant meet both limits
+- **D.** A lower chlorine dose helps the plant meet both limits
 
 **Answer: A. Enough chlorine to disinfect, then dechlorinate the excess**
 
@@ -2281,219 +2281,219 @@ Operators must dose enough to disinfect yet dechlorinate so residual chlorine st
 
 ### 176: California classification and certification rules (medium)
 
-A Grade II operator wants to earn a Grade III certificate. Beyond passing the Grade III exam, what is generally required?
+Which plant is Class I under California's classification table?
 
-- **A.** A new NPDES discharge permit for the site
-- **B.** A letter from the chemical supplier on file
-- **C.** Additional qualifying operating experience
-- **D.** A higher plant classification at the site
+- **A.** A primary plant designed for 3.0 MGD
+- **B.** A biofiltration plant designed for 0.8 MGD
+- **C.** A conventional treatment pond of any size
+- **D.** An activated sludge plant designed for 0.5 MGD
 
-**Answer: C. Additional qualifying operating experience**
+**Answer: C. A conventional treatment pond of any size**
 
-Higher grades require both passing the examination and meeting the added operating-experience requirement.
+Class I covers primary plants of 1.0 MGD or less and conventional treatment ponds of all sizes.
 
 ### 177: California classification and certification rules (medium)
 
-What does operator in responsible charge mean at a treatment plant?
+A primary treatment plant has a design flow of 0.9 MGD. What is its California plant class?
 
-- **A.** The certified operator responsible for daily technical operation
-- **B.** The clerk who files the monthly discharge reports during the shift
-- **C.** The outside contractor who services the pumps
-- **D.** The newest operator assigned to the night shift
+- **A.** Class I
+- **B.** Class IV
+- **C.** Class III
+- **D.** Class II
 
-**Answer: A. The certified operator responsible for daily technical operation**
+**Answer: A. Class I**
 
-The operator in responsible charge is the certified operator accountable for day-to-day technical decisions.
+Primary treatment plants with a design flow of 1.0 MGD or less are Class I.
 
-### 178: California classification and certification rules (medium)
+### 178: California classification and certification rules (hard)
 
-A plant adds secondary treatment and is reclassified to a higher class. What staffing effect is most likely?
+A pond plant adds aeration to speed up biological treatment. How does California classify a modified treatment pond?
 
-- **A.** The plant may reduce its certified operator staff at the plant
-- **B.** The discharge limits are relaxed for the plant
-- **C.** The chlorine dose requirement is lowered for it
-- **D.** Operators of a higher grade may be required on staff
+- **A.** Class I, whatever its design flow
+- **B.** Class III, if the flow is over 1.0 MGD
+- **C.** Class IV, if the flow is over 5.0 MGD
+- **D.** Class II, whatever its design flow
 
-**Answer: D. Operators of a higher grade may be required on staff**
+**Answer: D. Class II, whatever its design flow**
 
-A higher facility classification generally raises the operator grades the plant must employ to stay compliant.
+A pond with added aeration, or with effluent disinfected before discharge, is a modified treatment pond. All of these are Class II.
 
-### 179: California classification and certification rules (medium)
+### 179: California classification and certification rules (easy)
 
-Why does California tie required operator grades to the plant's classification?
+What two facts does California's plant classification table use?
 
-- **A.** To schedule the laboratory sampling runs
-- **B.** To match operator competency to plant complexity
-- **C.** To decide the plant chemical budget yearly
-- **D.** To set the plant effluent limits each year at the plant
+- **A.** Plant age and yearly energy use
+- **B.** Treatment process and design flow
+- **C.** Effluent quality and staff size
+- **D.** Population served and permit age
 
-**Answer: B. To match operator competency to plant complexity**
+**Answer: B. Treatment process and design flow**
 
-Linking required grades to classification ensures operators are qualified for the complexity of the facility.
+The table assigns Class I through V from the type of treatment process and the design flow in million gallons per day.
 
-### 180: California classification and certification rules (easy)
+### 180: California classification and certification rules (medium)
 
-When an operator changes employers, what happens to their certificate?
+Where must operators post their valid certificates?
 
-- **A.** It transfers to the new employing agency
-- **B.** It must be reissued at a lower grade step
-- **C.** It stays with the operator, not the employer
-- **D.** It is suspended until a new exam is passed at the plant
+- **A.** Inside the locker room of the plant where they work most
+- **B.** At the State Water Board office that issued the certificate
+- **C.** Where the public can see them at each plant they work at
+- **D.** At the operator's home, with a copy sent to the plant
 
-**Answer: C. It stays with the operator, not the employer**
+**Answer: C. Where the public can see them at each plant they work at**
 
-An operator certificate belongs to the individual and remains valid when the operator changes jobs.
+Certificates must be displayed in an area accessible to the public at each plant where the operator is employed.
 
 ### 181: California classification and certification rules (medium)
 
 An applicant provides false information on a certification application. What is a likely consequence?
 
-- **A.** The certificate is issued at a higher grade
-- **B.** The examination fee is simply refunded to them at the plant
+- **A.** The certificate is issued with a lower grade printed on it
+- **B.** The applicant must wait a week before applying again
 - **C.** The application may be denied or a certificate revoked
-- **D.** The experience requirement is waived for them
+- **D.** The examination fee is refunded and the file is closed
 
 **Answer: C. The application may be denied or a certificate revoked**
 
 Falsifying an application can lead to denial, or to revocation of a certificate already granted.
 
-### 182: California classification and certification rules (easy)
+### 182: California classification and certification rules (medium)
 
-What is commonly required to renew an operator certificate before it expires?
+What does an operator submit to renew a California wastewater certificate before it expires?
 
-- **A.** Completing continuing education and renewing on time
-- **B.** Transferring the certificate to the employing agency
-- **C.** Retaking the full certification examination each period
-- **D.** Raising the plant classification before renewal
+- **A.** A renewal application and the renewal fee
+- **B.** A copy of the plant's discharge permit
+- **C.** A passing score on a new examination
+- **D.** A letter from the Regional Water Board
 
-**Answer: A. Completing continuing education and renewing on time**
+**Answer: A. A renewal application and the renewal fee**
 
-Renewal typically requires continuing education and timely submission before the certificate lapses.
+The renewal rule asks for an application with the operator's details and the renewal fee. A new examination applies when a certificate has been expired for more than one year.
 
 ### 183: California classification and certification rules (medium)
 
 A contract firm operates a small plant under an agreement. Who must hold the required operator grade?
 
-- **A.** The city clerk who signs the service contract
-- **B.** The equipment vendor who supplied the pumps
-- **C.** The firm's distant corporate office manager
+- **A.** The city clerk who signs the agreement
+- **B.** The vendor who supplied the equipment
+- **C.** The office manager of the contract firm
 - **D.** The operator actually performing the duties
 
 **Answer: D. The operator actually performing the duties**
 
 Certification applies to whoever performs the operating duties, so the on-site operator must hold the grade.
 
-### 184: California classification and certification rules (medium)
+### 184: California classification and certification rules (hard)
 
-An operator certified in another state moves to California. What is generally necessary?
+An operator certified in another state moves to California. When may the State Water Board waive the examination?
 
-- **A.** Wait for the old certificate to expire first
-- **B.** Apply and meet California certification requirements
-- **C.** Have the employer mail in the old wallet card
-- **D.** Begin work immediately with the old certificate at the plant
+- **A.** When the plant owner asks for the waiver in writing
+- **B.** When the other state's requirements and exam are comparable
+- **C.** When the operator pays twice the normal exam fee
+- **D.** When the operator has worked in California for six months
 
-**Answer: B. Apply and meet California certification requirements**
+**Answer: B. When the other state's requirements and exam are comparable**
 
-Out-of-state certification does not transfer automatically; the operator must meet California's requirements.
+The examination may be waived for a valid certificate from a comparable program if the applicant also meets California's education and experience requirements.
 
 ### 185: California classification and certification rules (easy)
 
-What factors most determine a wastewater plant's assigned classification?
+What is the minimum grade for the chief plant operator of a Class I plant?
 
-- **A.** The number of operators who live nearby
-- **B.** The color of the final treated effluent
-- **C.** Its size, complexity, and treatment processes
-- **D.** The brand of chemicals the plant purchases at the plant
+- **A.** Grade II
+- **B.** Grade IV
+- **C.** Grade I
+- **D.** Grade III
 
-**Answer: C. Its size, complexity, and treatment processes**
+**Answer: C. Grade I**
 
-Plant classification reflects design size, process complexity, and the treatment steps the facility performs.
+The chief plant operator's grade must at least match the plant class, so a Class I plant needs a Grade I chief or higher.
 
 ### 186: California classification and certification rules (medium)
 
-An applicant passes the Grade I exam but is short on operating experience. What is the usual outcome?
+An applicant has passed the Grade I exam and meets the education rule but has no plant experience. How much full-time qualifying experience is still needed?
 
-- **A.** The certificate is issued once experience is met
-- **B.** The experience requirement is permanently waived
-- **C.** The exam result is discarded as invalid now
-- **D.** The certificate is issued at a higher grade
+- **A.** One year
+- **B.** Three years
+- **C.** Two years
+- **D.** Six months
 
-**Answer: A. The certificate is issued once experience is met**
+**Answer: A. One year**
 
-Certification generally requires both the passing exam result and the full qualifying experience.
+Grade I certification requires a high school diploma or equivalent, 6 educational points, and 1 year of full-time qualifying experience.
 
-### 187: California classification and certification rules (hard)
+### 187: California classification and certification rules (medium)
 
-During a short staffing gap, an operator is asked to run a plant above their certified grade. What is the proper response?
+How many educational points are required for a California Grade I wastewater operator certificate?
 
-- **A.** Ask the chemical vendor to sign off on it
-- **B.** Arrange properly certified coverage for the duties
-- **C.** Lower the plant classification for the week at the plant
-- **D.** Keep running the plant and skip any notice
+- **A.** 18 points
+- **B.** 6 points
+- **C.** 12 points
+- **D.** 9 points
 
-**Answer: B. Arrange properly certified coverage for the duties**
+**Answer: B. 6 points**
 
-Operating above one's grade is not a routine fix; proper coverage or notification should be arranged.
+Grade I requires a high school diploma or equivalent, 6 educational points, and 1 year of full-time qualifying experience.
 
-### 188: California classification and certification rules (easy)
+### 188: California classification and certification rules (medium)
 
-Who administers the wastewater operator certification program in California?
+A person gaining experience under an operator-in-training certificate must work under what arrangement?
 
-- **A.** The plant's own in-house training office
-- **B.** The county road and public works office
-- **C.** The local fire department inspection unit at the plant
-- **D.** The State Water Board operator certification office
+- **A.** Independent work after the first month at the treatment plant
+- **B.** Supervision by any maintenance worker who is on the same shift
+- **C.** Weekly phone calls with the State Water Board certification office
+- **D.** Direct supervision by an operator of the same or higher grade
 
-**Answer: D. The State Water Board operator certification office**
+**Answer: D. Direct supervision by an operator of the same or higher grade**
 
-The State Water Resources Control Board's operator certification office administers the program statewide.
+An operator-in-training must be directly supervised by an operator at the same or higher grade level.
 
 ### 189: California classification and certification rules (medium)
 
 A plant lists a Grade III requirement for its chief operator but names a Grade I operator as chief. What is the problem?
 
-- **A.** The plant must raise its discharge limits at the plant
+- **A.** The plant must ask for lower discharge limits
 - **B.** The chief operator does not meet the required grade
-- **C.** The chlorine contact time must be doubled
-- **D.** The influent flow meter must be replaced
+- **C.** The plant must drop to a lower classification
+- **D.** The plant must add a second operator on nights
 
 **Answer: B. The chief operator does not meet the required grade**
 
 Staffing rules set a minimum grade for the chief operator role, which a lower-grade operator does not meet.
 
-### 190: California classification and certification rules (easy)
+### 190: California classification and certification rules (medium)
 
-Why keep a current record of the grade an operator holds?
+The chief plant operator will be away for two weeks. What must happen under California rules?
 
-- **A.** To document the operator's certified grade
-- **B.** To set the plant daily discharge limits at the plant
-- **C.** To schedule the digester cleaning dates
-- **D.** To calculate the plant energy budget
+- **A.** A certified designated operator-in-charge is appointed
+- **B.** The plant's classification is lowered until the chief returns
+- **C.** The Regional Water Board sends a temporary operator
+- **D.** The most senior mechanic takes over plant operation
 
-**Answer: A. To document the operator's certified grade**
+**Answer: A. A certified designated operator-in-charge is appointed**
 
-A current certificate record documents the grade held, which staffing and compliance reviews rely on.
+When the chief plant operator cannot carry out the role, a certified operator must be appointed as designated operator-in-charge.
 
 ### 191: California classification and certification rules (medium)
 
-An operator's duties expand to include process decisions on a larger process. Why might a higher grade be needed?
+May an operator-in-training act as the plant's designated operator-in-charge?
 
-- **A.** Higher grades reduce the sampling workload
-- **B.** A higher grade lowers the plant's energy use at the plant
-- **C.** More complex duties can require a higher grade
-- **D.** Larger plants tend to need fewer operators
+- **A.** Yes, if the chief is away less than a week
+- **B.** No, unless the plant owner approves it in writing
+- **C.** No, that role needs a certified operator
+- **D.** Yes, if the plant is Class I or Class II
 
-**Answer: C. More complex duties can require a higher grade**
+**Answer: C. No, that role needs a certified operator**
 
-As duties grow in complexity, the operator may need a higher certificate grade suited to those duties.
+Operators-in-training may not act as chief plant operator, designated operator-in-charge, or lone operator.
 
 ### 192: California classification and certification rules (medium)
 
 What is the practical difference between a certificate grade and a job title at a utility?
 
-- **A.** The title is a state credential and the grade local
-- **B.** Both are issued by the State Water Board only
-- **C.** Both are set by the plant's discharge permit
+- **A.** The title is a state credential; the grade is local
+- **B.** Both the grade and the title are issued by the state
+- **C.** Both the grade and the title come from the permit
 - **D.** The grade is a state credential; the title is local
 
 **Answer: D. The grade is a state credential; the title is local**
@@ -2502,25 +2502,25 @@ A certificate grade is a state-issued credential, while a job title is assigned 
 
 ### 193: California classification and certification rules (medium)
 
-A new chief operator wants to confirm the plant's required minimum staffing. Where should they look first?
+For how long is a renewed California wastewater operator certificate valid?
 
-- **A.** The staffing rule tied to the plant classification
-- **B.** The digester gas production readings
-- **C.** The daily chlorine residual logbook entries at the plant
-- **D.** The chemical supplier's delivery schedule
+- **A.** Three years from the old expiration date
+- **B.** Five years from the date it was first issued
+- **C.** One year from the date the fee was paid
+- **D.** Two years from the old expiration date
 
-**Answer: A. The staffing rule tied to the plant classification**
+**Answer: A. Three years from the old expiration date**
 
-Required minimum staffing is set by regulation according to the facility's assigned classification.
+A renewal certificate expires three years from the expiration date of the certificate being renewed.
 
 ### 194: Safety practices (medium)
 
 An operator must enter a dry pit to service a pump. The space has limited ventilation and one access hatch. What classification likely applies?
 
-- **A.** It is an open area needing no special entry at the plant
+- **A.** It is an open work area with no entry rules
 - **B.** It is likely a permit-required confined space
-- **C.** It is exempt because a pump is installed
-- **D.** It is safe once the pump is locked out
+- **C.** It is exempt because pumps are installed in it
+- **D.** It is safe to enter once the pump is locked out
 
 **Answer: B. It is likely a permit-required confined space**
 
@@ -2530,12 +2530,12 @@ Limited ventilation and restricted entry are hallmarks of a permit-required conf
 
 Before opening a chlorine gas system for maintenance, what document should the operator review for hazards and first aid?
 
-- **A.** The chemical delivery weight ticket at the plant
-- **B.** The plant monthly discharge report
-- **C.** The chlorine product safety data sheet
-- **D.** The pump maintenance run-hour log
+- **A.** The weight ticket from the last delivery
+- **B.** The plant's monthly discharge report
+- **C.** The safety data sheet for chlorine
+- **D.** The run-hour log for the feed pumps
 
-**Answer: C. The chlorine product safety data sheet**
+**Answer: C. The safety data sheet for chlorine**
 
 The safety data sheet lists the chemical's hazards, handling steps, and first-aid measures for responders.
 
@@ -2543,9 +2543,9 @@ The safety data sheet lists the chemical's hazards, handling steps, and first-ai
 
 A confined-space gas monitor reads 19.0 percent oxygen before entry. What should the operator do?
 
-- **A.** Enter promptly since the reading looks close at the plant
-- **B.** Ignore the reading and rely on the odor
-- **C.** Add pure oxygen to raise the reading fast
+- **A.** Enter quickly because the reading is close to normal
+- **B.** Enter with a dust mask and a second operator
+- **C.** Add pure oxygen until the reading rises
 - **D.** Ventilate and retest before entering the space
 
 **Answer: D. Ventilate and retest before entering the space**
@@ -2556,10 +2556,10 @@ Normal oxygen is about 20.9 percent; a low reading requires ventilation and a re
 
 Why should chemical storage areas separate incompatible chemicals such as acids and hypochlorite?
 
-- **A.** Mixing them improves the disinfection result at the plant
+- **A.** Mixing them weakens both products over a long period
 - **B.** Mixing them can release toxic or reactive gas
-- **C.** Separation lowers the plant electricity bill
-- **D.** Separation slows down the chemical delivery
+- **C.** Mixing them slows the chemical deliveries
+- **D.** Mixing them makes the labels hard to read
 
 **Answer: B. Mixing them can release toxic or reactive gas**
 
@@ -2569,9 +2569,9 @@ Keeping incompatible chemicals apart prevents accidental mixing that can generat
 
 An operator will work above an open basin from a fixed platform. Which control best prevents a fall into the water?
 
-- **A.** A warning sign posted at the stairway base
-- **B.** A single rope strung loosely at waist height
-- **C.** A verbal reminder to the crew to be careful
+- **A.** A single rope strung at waist height
+- **B.** A warning sign at the base of the stairway
+- **C.** A verbal reminder before the work begins
 - **D.** Standard guardrails along the open edge
 
 **Answer: D. Standard guardrails along the open edge**
@@ -2583,26 +2583,26 @@ Guardrails provide a physical barrier at the edge, the most reliable protection 
 What is the main reason to de-energize and lock out a conveyor before clearing a jam?
 
 - **A.** To keep it from starting while hands are inside
-- **B.** To record the conveyor's total run hours
-- **C.** To raise the conveyor belt's travel speed at the plant
-- **D.** To reduce the conveyor's electricity draw
+- **B.** To record the total hours the belt has run
+- **C.** To let the drive motor cool before work
+- **D.** To keep the belt from slipping on restart
 
 **Answer: A. To keep it from starting while hands are inside**
 
 Lockout keeps the machine from starting unexpectedly while an operator's hands are near moving parts.
 
-### 200: Safety practices (easy)
+### 200: Safety practices (medium)
 
-An operator notices an extension cord with exposed conductors near a wet floor. What is the correct action?
+What is the correct way to remove a lock during a group lockout?
 
-- **A.** Wrap the exposed spot and keep working
-- **B.** Coil it and store it for later reuse
-- **C.** Remove it from service and tag it out
-- **D.** Keep using it until the task is finished
+- **A.** The first worker done removes every lock on the box
+- **B.** The operator cuts the locks once the pump is needed
+- **C.** Each worker removes their own lock when finished
+- **D.** The supervisor removes all the locks at shift change
 
-**Answer: C. Remove it from service and tag it out**
+**Answer: C. Each worker removes their own lock when finished**
 
-A damaged cord in a wet area is a shock hazard and must be removed from service and tagged out at once.
+In group lockout each worker applies and removes a personal lock, so equipment stays isolated until the last person is clear.
 
 ### 201: Safety practices (medium)
 
@@ -2610,34 +2610,34 @@ A worker shows confusion and heavy sweating in protective gear on a hot day. Wha
 
 - **A.** Stop work, move them to shade, and cool them
 - **B.** Give a salty snack and keep them working
-- **C.** Have them finish the task then rest later at the plant
-- **D.** Remove their respirator and continue work
+- **C.** Have them finish the task and rest later
+- **D.** Let them sit in the sun until it passes
 
 **Answer: A. Stop work, move them to shade, and cool them**
 
 Confusion and heavy sweating can signal heat illness; stopping work and cooling the worker is the priority.
 
-### 202: Safety practices (easy)
+### 202: Safety practices (medium)
 
-Why is a buddy or attendant required for confined-space entry?
+An entrant collapses in a manhole and does not answer. What should the attendant do first?
 
-- **A.** To reduce the amount of PPE needed
-- **B.** To keep the entry space cleaner inside at the plant
-- **C.** To finish the work in half the time
-- **D.** To monitor the entrant and summon rescue
+- **A.** Lower a fan and wait ten minutes before calling
+- **B.** Leave the opening to look for a supervisor
+- **C.** Climb down to check the entrant's breathing
+- **D.** Call for rescue and stay outside the space
 
-**Answer: D. To monitor the entrant and summon rescue**
+**Answer: D. Call for rescue and stay outside the space**
 
-An outside attendant watches the entrant and can call for rescue if the entrant is overcome inside.
+Many confined space deaths are would-be rescuers. The attendant summons rescue and does not enter.
 
 ### 203: Safety practices (easy)
 
 What is the primary purpose of machine guarding on a screw pump or screen?
 
-- **A.** To speed up the equipment operation
+- **A.** To hold odors inside the equipment housing
 - **B.** To keep body parts away from moving parts
-- **C.** To reduce odors in the headworks area at the plant
-- **D.** To improve the final effluent clarity
+- **C.** To cut down the noise from the drive
+- **D.** To keep rain off the moving parts
 
 **Answer: B. To keep body parts away from moving parts**
 
@@ -2645,25 +2645,25 @@ Guards prevent contact with moving parts that can cause crushing or entanglement
 
 ### 204: Safety practices (easy)
 
-An operator will transfer sodium hypochlorite between containers. What eye protection is most appropriate?
+Besides eye protection, what should an operator wear when transferring sodium hypochlorite?
 
-- **A.** Hearing protection rated for noise
-- **B.** A simple dust mask over the nose
-- **C.** Chemical splash goggles or a face shield
-- **D.** Tinted glasses to reduce outdoor glare at the plant
+- **A.** A reflective vest and a hard hat
+- **B.** Leather gloves and ear plugs
+- **C.** Chemical-resistant gloves and apron
+- **D.** Cotton gloves and a dust mask
 
-**Answer: C. Chemical splash goggles or a face shield**
+**Answer: C. Chemical-resistant gloves and apron**
 
-Splash goggles or a face shield guard the eyes against chemical splashes during transfer work.
+Hypochlorite is corrosive to skin and eyes. Resistant gloves and an apron keep splashes off the body.
 
 ### 205: Safety practices (medium)
 
 A newly delivered chemical lacks a label identifying its contents. What should the operator do before using it?
 
-- **A.** Mix a small amount to test its reaction
+- **A.** Mix a small amount and watch for a reaction
 - **B.** Do not use it until it is properly identified
-- **C.** Smell it carefully to identify the contents at the plant
-- **D.** Use it since it came from a known supplier
+- **C.** Smell it to work out what the product is
+- **D.** Use it, since it came from a known supplier
 
 **Answer: B. Do not use it until it is properly identified**
 
@@ -2671,24 +2671,24 @@ Unidentified chemicals must not be used; proper labeling and identification are 
 
 ### 206: Safety practices (medium)
 
-Why should an operator avoid storing a chlorine cylinder near an open flame or heat source?
+Why should full and empty chlorine cylinders be stored upright and chained?
 
-- **A.** Heat keeps the cylinder valve from sticking
-- **B.** Heat lowers the plant's overall energy cost
-- **C.** Heat improves the chlorine disinfection power
-- **D.** Heat raises cylinder pressure and leak risk
+- **A.** To let the gas and liquid mix before use
+- **B.** To make the labels easier to read from the door
+- **C.** To keep liquid chlorine from freezing at the valve
+- **D.** To keep them from falling and breaking a valve
 
-**Answer: D. Heat raises cylinder pressure and leak risk**
+**Answer: D. To keep them from falling and breaking a valve**
 
-Heating a pressurized gas cylinder increases internal pressure and the chance of a dangerous release.
+A falling cylinder can break its valve and release gas. Securing cylinders upright prevents this.
 
 ### 207: Safety practices (medium)
 
 An operator finds a fire extinguisher with a discharged pressure gauge in the red zone. What should they do?
 
 - **A.** Take it out of service and have it recharged
-- **B.** Shake it to restore the internal pressure
-- **C.** Leave it in place since it may still work at the plant
+- **B.** Shake it to bring the pressure back up
+- **C.** Leave it in place in case it still works
 - **D.** Move it to a storage closet for later
 
 **Answer: A. Take it out of service and have it recharged**
@@ -2699,10 +2699,10 @@ A discharged extinguisher cannot be relied on and must be removed from service a
 
 What is the safest practice when using a portable ladder to reach a valve on a tank?
 
-- **A.** Lean it at a shallow angle to save reach at the plant
-- **B.** Place it on a wet grate for a quick job
+- **A.** Lean it at a shallow angle for more reach
+- **B.** Set it on a wet grate for a quick job
 - **C.** Inspect it and set it on firm, level footing
-- **D.** Stand on the top rung to reach higher
+- **D.** Stand on the top rung to reach the valve
 
 **Answer: C. Inspect it and set it on firm, level footing**
 
@@ -2713,9 +2713,9 @@ Inspecting the ladder and placing it on stable footing reduces the risk of a fal
 An operator smells natural gas near a boiler room and hears a faint hiss. What is the best immediate response?
 
 - **A.** Avoid ignition sources, ventilate, and report it
-- **B.** Keep working and monitor for a stronger smell at the plant
-- **C.** Start a fan motor to clear the odor fast
-- **D.** Switch on the lights to inspect the room
+- **B.** Keep working and see if the odor gets stronger
+- **C.** Start a fan motor to clear the gas quickly
+- **D.** Turn on the lights and look for the leak
 
 **Answer: A. Avoid ignition sources, ventilate, and report it**
 
@@ -2725,10 +2725,10 @@ A possible gas leak calls for avoiding ignition sources, ventilating, and report
 
 Why wear cut-resistant gloves when clearing debris from a manually raked bar screen?
 
-- **A.** The rake tends to freeze to the hand
-- **B.** The screenings are usually very hot
+- **A.** The screen bars are coated with oil
+- **B.** The rake handle conducts electric current
 - **C.** Screenings can contain sharp objects
-- **D.** The gloves speed up the raking motion
+- **D.** The debris may be hot from the drive
 
 **Answer: C. Screenings can contain sharp objects**
 
@@ -2738,9 +2738,9 @@ Raw screenings often include glass, metal, and sharp debris that can cut unprote
 
 A spill of corrosive cleaner spreads across a chemical room floor. What is the best first step for the operator?
 
-- **A.** Leave it and finish the current feed task
+- **A.** Finish the feed task and then report it
 - **B.** Protect themselves, then contain and control it
-- **C.** Wash it toward the nearest floor drain fast at the plant
+- **C.** Wash it toward the nearest floor drain
 - **D.** Walk through it quickly to reach the valve
 
 **Answer: B. Protect themselves, then contain and control it**
@@ -2751,9 +2751,9 @@ Responders first protect themselves with PPE, then contain the spill to limit sp
 
 What does the pressure gauge on a stored compressed-gas cylinder help an operator monitor?
 
-- **A.** The temperature of the surrounding room
-- **B.** The purity of the gas inside the cylinder at the plant
-- **C.** The exact weight of the cylinder contents
+- **A.** The temperature of the storage room
+- **B.** The purity of the gas in the cylinder
+- **C.** The date when the cylinder was filled
 - **D.** Whether the cylinder is pressurized or leaking
 
 **Answer: D. Whether the cylinder is pressurized or leaking**
@@ -2764,10 +2764,10 @@ A cylinder pressure gauge indicates internal pressure, helping detect a leak or 
 
 An operator must weld near a sludge area where gas could be present. What should be checked first?
 
-- **A.** The digester's total gas production record
+- **A.** The gas production record for the digester
 - **B.** The atmosphere for flammable gas before hot work
-- **C.** The influent flow meter reading for the day
-- **D.** The final effluent chlorine residual reading at the plant
+- **C.** The influent flow reading for the day
+- **D.** The chlorine residual in the final effluent
 
 **Answer: B. The atmosphere for flammable gas before hot work**
 
@@ -2778,9 +2778,9 @@ Hot work near possible flammable gas requires atmospheric testing and a hot-work
 Why are emergency showers and eyewashes located close to chemical handling areas?
 
 - **A.** To allow immediate flushing after exposure
-- **B.** To rinse tools after the shift ends
-- **C.** To cool the room on hot summer days
-- **D.** To store spare PPE for the operators at the plant
+- **B.** To store clean protective clothing nearby
+- **C.** To cool the room when the feeders run hot
+- **D.** To let staff rinse tools after each use
 
 **Answer: A. To allow immediate flushing after exposure**
 
@@ -2791,9 +2791,9 @@ Quick access to flushing water limits contact time with corrosive chemicals and 
 An operator notices a coworker about to enter a wet well without testing the air. What is the best action?
 
 - **A.** Hand them a flashlight and watch closely
-- **B.** Prop the hatch open and allow the entry
+- **B.** Prop the hatch open and let them go ahead
 - **C.** Stop the entry until the atmosphere is tested
-- **D.** Let them enter since it looks clear today at the plant
+- **D.** Let them enter because the air looks clear
 
 **Answer: C. Stop the entry until the atmosphere is tested**
 
@@ -2803,9 +2803,9 @@ Entry without atmospheric testing is unsafe; the entry should be stopped until t
 
 What is a key reason to keep safety data sheets accessible to all operators on every shift?
 
-- **A.** So the plant can reduce its chemical orders at the plant
-- **B.** So the lab can skip routine sample testing
-- **C.** So the plant can raise its discharge limits
+- **A.** So the plant can order chemicals more quickly
+- **B.** So the lab can skip testing a new delivery
+- **C.** So the shift can record chemical use each day
 - **D.** So hazard and first-aid information is available fast
 
 **Answer: D. So hazard and first-aid information is available fast**
@@ -2818,7 +2818,7 @@ An operator feels lightheaded shortly after entering a below-grade vault. What s
 
 - **A.** Sit down inside and rest for a few minutes
 - **B.** Keep working and watch for worse symptoms
-- **C.** Remove the gas monitor to check the battery
+- **C.** Turn off the gas monitor and restart it
 - **D.** Exit to fresh air and signal the attendant
 
 **Answer: D. Exit to fresh air and signal the attendant**
@@ -2830,9 +2830,9 @@ Lightheadedness can signal a hazardous atmosphere; the entrant should leave imme
 Why should operators avoid using water to fight a fire involving energized electrical equipment?
 
 - **A.** Water can conduct current and cause shock
-- **B.** Water raises the room temperature further
-- **C.** Water puts out the fire too slowly here
-- **D.** Water reacts with the metal to form gas
+- **B.** Water damages the control wiring
+- **C.** Water cools the equipment too quickly
+- **D.** Water makes the smoke more toxic
 
 **Answer: A. Water can conduct current and cause shock**
 
@@ -2842,10 +2842,10 @@ Water conducts electricity, so using it on energized equipment creates a serious
 
 What hazard does inadequate lighting create for operators walking plant catwalks at night?
 
-- **A.** It lowers the plant's nighttime energy use
-- **B.** It keeps the catwalk surfaces drier at night
+- **A.** It lets operators' eyes adjust to the dark
+- **B.** It shortens the time needed for rounds
 - **C.** It raises the risk of slips, trips, and falls
-- **D.** It improves the operator's night vision over time
+- **D.** It makes the walkway surface colder
 
 **Answer: C. It raises the risk of slips, trips, and falls**
 
@@ -2855,10 +2855,10 @@ Poor lighting makes trip and fall hazards harder to see, increasing the chance o
 
 An operator plans a task that could expose them to wastewater splash to the face. What PPE combination fits best?
 
-- **A.** A hard hat worn with a cloth mask
+- **A.** Hearing protection with a dust mask
 - **B.** Face shield with splash goggles underneath
-- **C.** Tinted safety glasses with work gloves at the plant
-- **D.** Hearing protection with a dust mask
+- **C.** Tinted safety glasses with work gloves
+- **D.** A hard hat worn with a cloth mask
 
 **Answer: B. Face shield with splash goggles underneath**
 
@@ -2869,8 +2869,8 @@ A face shield over splash goggles protects both the eyes and face from wastewate
 Why should flammable solvents be stored in approved, closed containers away from ignition sources?
 
 - **A.** To make the containers easier to carry
-- **B.** To improve the solvent cleaning power
-- **C.** To keep the solvent from evaporating fully
+- **B.** To keep moisture out of the solvent
+- **C.** To keep the solvent at full cleaning strength
 - **D.** To limit vapor buildup and fire risk
 
 **Answer: D. To limit vapor buildup and fire risk**
@@ -2879,50 +2879,50 @@ Approved closed containers limit flammable vapor release and keep solvents away 
 
 ### 222: Safety practices (medium)
 
-An operator discovers a missing guardrail section along a tank walkway during a round. What is the best immediate action?
+A trench 6 feet deep is dug to repair a plant sewer line. What protection do workers in it need?
 
-- **A.** Mark it for the monthly inspection list
-- **B.** Step around the gap carefully each time at the plant
-- **C.** Barricade the gap and warn others until repair
-- **D.** Note it and continue the normal round
+- **A.** Plywood laid across the open top
+- **B.** Hard hats and a spotter at the edge
+- **C.** Sloping, shoring, or a trench box
+- **D.** Safety harnesses tied to the backhoe
 
-**Answer: C. Barricade the gap and warn others until repair**
+**Answer: C. Sloping, shoring, or a trench box**
 
-An open edge is a serious fall hazard; barricading and warning protect workers until the rail is repaired.
+Trenches 5 feet or deeper need a protective system unless they are cut in stable rock.
 
-### 223: Hazards during plant operations (medium)
+### 223: Hazards during plant operations (easy)
 
-An operator approaches a sludge pump station and detects a rotten-egg odor that quickly fades. Why is the fading odor dangerous?
+At what level does OSHA set the oxygen content below which air is oxygen-deficient?
 
-- **A.** The gas has safely cleared from the area at the plant
-- **B.** Hydrogen sulfide can deaden the sense of smell
-- **C.** Humidity has absorbed the remaining gas
-- **D.** Fresh air has raised the oxygen level
+- **A.** 16.5 percent
+- **B.** 19.5 percent
+- **C.** 20.9 percent
+- **D.** 23.5 percent
 
-**Answer: B. Hydrogen sulfide can deaden the sense of smell**
+**Answer: B. 19.5 percent**
 
-At higher concentrations hydrogen sulfide paralyzes the sense of smell while dangerous gas may remain.
+Normal air is about 20.9 percent oxygen. Below 19.5 percent it is treated as oxygen-deficient.
 
 ### 224: Hazards during plant operations (medium)
 
-A combustible-gas meter reads 20 percent LEL in a digester gallery. What does this indicate?
+At what combustible gas reading is a confined space treated as having a hazardous atmosphere?
 
-- **A.** A flammable atmosphere is developing
-- **B.** The meter sensor needs replacement now
-- **C.** The space is safe for immediate entry
-- **D.** Oxygen is being produced in the space
+- **A.** Above 10 percent of the lower explosive limit
+- **B.** Above 100 percent of the lower explosive limit
+- **C.** Above 25 percent of the lower explosive limit
+- **D.** Above 50 percent of the lower explosive limit
 
-**Answer: A. A flammable atmosphere is developing**
+**Answer: A. Above 10 percent of the lower explosive limit**
 
-A rising percent-LEL reading shows flammable gas accumulating; the hazard must be controlled before entry.
+OSHA's confined space rule treats flammable gas above 10 percent of the lower explosive limit as hazardous.
 
 ### 225: Hazards during plant operations (easy)
 
 Why is carbon monoxide a hazard when an engine runs inside an enclosed plant building?
 
-- **A.** It is heavier than air and settles out
-- **B.** It reacts with chlorine to form acid
-- **C.** It raises the room's oxygen content
+- **A.** It is heavier than air and settles in low spots
+- **B.** It has a strong odor that hides other gases
+- **C.** It reacts with moisture to form an acid
 - **D.** It is toxic and can build up unseen
 
 **Answer: D. It is toxic and can build up unseen**
@@ -2933,10 +2933,10 @@ Carbon monoxide is a colorless, odorless toxic gas that can accumulate dangerous
 
 An operator must service energized germicidal UV equipment. What exposure is the main concern?
 
-- **A.** High humidity near the UV lamp sleeves
-- **B.** Loud noise from the UV ballast unit
+- **A.** High humidity around the lamp sleeves
+- **B.** Loud noise from the electrical ballasts
 - **C.** Ultraviolet light harmful to eyes and skin
-- **D.** Cold temperatures around the UV channel at the plant
+- **D.** Cold air blowing from the UV channel
 
 **Answer: C. Ultraviolet light harmful to eyes and skin**
 
@@ -2944,181 +2944,181 @@ Energized germicidal UV lamps emit light that can injure unprotected eyes and sk
 
 ### 227: Hazards during plant operations (easy)
 
-Why does decomposing wastewater in a sealed tank lower the oxygen level?
+Why does hydrogen sulfide tend to collect at the bottom of a manhole or wet well?
 
-- **A.** Microbial activity consumes available oxygen
-- **B.** Cold air sinks and pushes oxygen out
-- **C.** Oxygen leaks out through the tank walls
-- **D.** Chlorine gas displaces the oxygen inside at the plant
+- **A.** It is heavier than air
+- **B.** It dissolves in concrete
+- **C.** It is lighter than air
+- **D.** It is attracted to metal
 
-**Answer: A. Microbial activity consumes available oxygen**
+**Answer: A. It is heavier than air**
 
-Microbes consuming organics use up oxygen, which can create an oxygen-deficient, hazardous atmosphere.
+Hydrogen sulfide is slightly heavier than air, so it can collect in low, poorly ventilated spaces.
 
 ### 228: Hazards during plant operations (medium)
 
-A grit-handling area is both slippery and prone to gas release. Which combined hazard should the operator plan for?
+Where is methane most likely to collect in a covered, unventilated tank?
 
-- **A.** Cold stress plus a static shock risk
-- **B.** A fall hazard plus a possible toxic atmosphere
-- **C.** Bright glare plus loud equipment noise at the plant
-- **D.** Dust exposure plus radiation hazard
+- **A.** At mid-depth, because it matches the air's weight
+- **B.** Near the top, because it is lighter than air
+- **C.** Near the floor, because it is heavier than air
+- **D.** In the water, because it dissolves readily
 
-**Answer: B. A fall hazard plus a possible toxic atmosphere**
+**Answer: B. Near the top, because it is lighter than air**
 
-The operator faces both a slip-and-fall hazard and a possible toxic or oxygen-deficient atmosphere.
+Methane is lighter than air and rises, so test the upper part of a space as well as the middle and bottom.
 
 ### 229: Hazards during plant operations (medium)
 
-An operator notices rising hydrogen sulfide readings in a long force main's discharge. What does this suggest about the wastewater?
+Which chemical reaction is a hazard when bleach contacts an acid cleaner?
 
-- **A.** It is becoming over-chlorinated now
-- **B.** It is cooling toward the freezing point
-- **C.** It is turning septic from low oxygen
-- **D.** It is gaining dissolved oxygen steadily
+- **A.** Flammable methane gas is formed
+- **B.** Oxygen is removed from the air
+- **C.** Toxic chlorine gas is released
+- **D.** Solid lime scale is deposited
 
-**Answer: C. It is turning septic from low oxygen**
+**Answer: C. Toxic chlorine gas is released**
 
-Septic conditions in a long force main generate hydrogen sulfide, signaling oxygen depletion in the sewage.
+Acid lowers the pH of hypochlorite and releases chlorine gas.
 
-### 230: Hazards during plant operations (easy)
+### 230: Hazards during plant operations (medium)
 
-Why is methane from digesters handled as an explosion hazard?
+What should an operator do before entering a digester gas control room after a gas alarm?
 
-- **A.** It sharply raises dissolved oxygen
-- **B.** It forms flammable mixtures with air
-- **C.** It is heavier than grit and settles at the plant
-- **D.** It neutralizes chlorine gas quickly
+- **A.** Enter quickly and shut the main gas valve
+- **B.** Ventilate it and test the air from outside
+- **C.** Switch on the lights to look for damage
+- **D.** Start the electric motors to move the air
 
-**Answer: B. It forms flammable mixtures with air**
+**Answer: B. Ventilate it and test the air from outside**
 
-Methane forms flammable mixtures with air, so digester gas systems require strict ignition-source control.
+Switches and motors can ignite gas. Ventilate and confirm the air is safe before going in.
 
-### 231: Hazards during plant operations (medium)
+### 231: Hazards during plant operations (easy)
 
-During an open-tank digester cleaning, which residual hazard is most specific to that space?
+What is the main danger of smoking near a digester or gas storage area?
 
-- **A.** Intense ultraviolet light exposure
-- **B.** Excess chlorine residual in the tank
-- **C.** High-pressure potable water lines
-- **D.** Trapped flammable and toxic gases
+- **A.** It can raise the digester temperature
+- **B.** It can contaminate the gas samples
+- **C.** It can set off the odor control unit
+- **D.** It can ignite leaking digester gas
 
-**Answer: D. Trapped flammable and toxic gases**
+**Answer: D. It can ignite leaking digester gas**
 
-An emptied digester can retain flammable methane and toxic gases, so testing and ventilation are essential.
+Digester gas is mostly methane, which burns or explodes in air when ignited.
 
 ### 232: Hazards during plant operations (medium)
 
-An oxygen meter reads 23.8 percent in a space recently purged with pure oxygen. What is the concern?
+Above what oxygen level is the air in a space treated as oxygen-enriched?
 
-- **A.** An oxygen-enriched atmosphere raises fire risk
-- **B.** The meter is actually measuring humidity
-- **C.** The reading proves the space is safe to enter at the plant
-- **D.** Oxygen enrichment removes any fire hazard
+- **A.** 23.5 percent
+- **B.** 20.9 percent
+- **C.** 19.5 percent
+- **D.** 21.5 percent
 
-**Answer: A. An oxygen-enriched atmosphere raises fire risk**
+**Answer: A. 23.5 percent**
 
-Oxygen above the normal 20.9 percent enriches the atmosphere, making any fire burn hotter and faster.
+Air above 23.5 percent oxygen is oxygen-enriched and makes materials burn more easily.
 
 ### 233: Hazards during plant operations (easy)
 
 Why do operators limit time and exert care around high-noise blower rooms?
 
 - **A.** Prolonged noise can cause hearing loss
-- **B.** Noise increases the effluent turbidity
-- **C.** Noise raises the room oxygen demand
-- **D.** Noise lowers the blower efficiency fast
+- **B.** Noise makes the room air harder to breathe
+- **C.** Noise raises the oxygen demand in the basin
+- **D.** Noise lowers the efficiency of the blowers
 
 **Answer: A. Prolonged noise can cause hearing loss**
 
 Prolonged exposure to high noise damages hearing, so exposure time and protection are controlled.
 
-### 234: Hazards during plant operations (medium)
+### 234: Hazards during plant operations (easy)
 
-An operator in an impermeable suit works through a hot afternoon task. Why is heat stress a specific hazard here?
+What is the safest way to cross an open tank to reach equipment on the far side?
 
-- **A.** The suit supplies the worker extra air
-- **B.** The suit traps heat and limits body cooling
-- **C.** The suit lowers the worker's workload
-- **D.** The suit reflects away all sunlight safely at the plant
+- **A.** Walk along the top of the tank wall
+- **B.** Use the walkway with guardrails
+- **C.** Lay a plank across the open tank
+- **D.** Step over the narrowest channel
 
-**Answer: B. The suit traps heat and limits body cooling**
+**Answer: B. Use the walkway with guardrails**
 
-Impermeable suits block evaporative cooling, so body heat builds up and heat illness becomes a real risk.
+Tank walls and planks offer no fall protection. Walkways with guardrails are built for crossing.
 
 ### 235: Hazards during plant operations (hard)
 
 Why should an operator treat a confined-space gas reading taken only at the top of a vault with caution?
 
-- **A.** Gas stays uniform with height in a vault at the plant
-- **B.** The top reading reflects the worst case
+- **A.** Sunlight at the opening affects the sensor
+- **B.** Fresh air collects at the bottom of the space
 - **C.** Heavier gases can collect lower in the space
-- **D.** A single reading covers the whole space
+- **D.** The monitor reads low when it is held still
 
 **Answer: C. Heavier gases can collect lower in the space**
 
 Some gases are denser than air and pool near the bottom, so the atmosphere must be tested at several depths.
 
-### 236: Hazards during plant operations (medium)
+### 236: Hazards during plant operations (hard)
 
-An operator sees a biosolids truck backing across a walkway used by staff. What control best reduces the struck-by risk?
+Why should an operator wear a personal flotation device when working beside an unguarded aeration basin?
 
-- **A.** Post a simple be-careful reminder sign at the plant
-- **B.** Add one more mirror to the truck cab
-- **C.** Install a slightly louder backup alarm
-- **D.** Separate foot traffic from the backing path
+- **A.** Aerated water conducts more electric current
+- **B.** Aerated water is much colder than still water
+- **C.** Aerated water has a stronger surface film
+- **D.** Aerated water gives a swimmer less buoyancy
 
-**Answer: D. Separate foot traffic from the backing path**
+**Answer: D. Aerated water gives a swimmer less buoyancy**
 
-Physically separating pedestrians from the vehicle path removes the hazard rather than relying on warnings.
+Air bubbles lower the density of the water, so a person floats poorly in an aeration basin.
 
 ### 237: Hazards during plant operations (easy)
 
-What hazard is created when flammable vapors collect in an unventilated pump room?
+Which vaccine-preventable disease can wounds exposed to soil or wastewater lead to?
 
-- **A.** A fire or explosion can occur
-- **B.** The indoor air quality improves
-- **C.** The ambient noise level drops
-- **D.** Equipment corrosion is reduced
+- **A.** Tetanus
+- **B.** Asthma
+- **C.** Arthritis
+- **D.** Diabetes
 
-**Answer: A. A fire or explosion can occur**
+**Answer: A. Tetanus**
 
-Accumulated flammable vapors can ignite, so ventilation and ignition-source control are required.
+Tetanus bacteria can enter through cuts. Operators should keep the shot up to date and clean wounds right away.
 
-### 238: Hazards during plant operations (medium)
+### 238: Hazards during plant operations (easy)
 
-A night-shift operator finds a floor grating missing over a deep channel. What is the best immediate response?
+Why should rings and loose clothing be avoided around rotating equipment?
 
-- **A.** Set one cone nearby and keep moving
-- **B.** Log it for the next day's work order
-- **C.** Step across it carefully and continue
-- **D.** Barricade the opening and warn others
+- **A.** They can set off vibration alarms
+- **B.** They can block the oil sight glass
+- **C.** They can scratch the shaft coating
+- **D.** They can catch and pull a worker in
 
-**Answer: D. Barricade the opening and warn others**
+**Answer: D. They can catch and pull a worker in**
 
-An open floor hole is a serious fall hazard; barricading and warning protect others until it is repaired.
+Loose clothing and jewelry can catch on shafts, belts, and couplings and draw a worker into the machine.
 
-### 239: Hazards during plant operations (easy)
+### 239: Hazards during plant operations (medium)
 
-Why is contact with raw screenings and grit a biological hazard to operators?
+What does a sulfur dioxide leak do to people nearby?
 
-- **A.** They are highly flammable when wet
-- **B.** They can carry disease-causing pathogens
-- **C.** They are typically extremely cold
-- **D.** They are usually strongly radioactive at the plant
+- **A.** It raises the oxygen level in the blood
+- **B.** It irritates the eyes, nose, and lungs
+- **C.** It causes skin to turn yellow within minutes
+- **D.** It dulls the sense of hearing for a time
 
-**Answer: B. They can carry disease-causing pathogens**
+**Answer: B. It irritates the eyes, nose, and lungs**
 
-Raw screenings and grit carry pathogens, so gloves, tools, and good hygiene are needed when handling them.
+Sulfur dioxide, used for dechlorination, is a toxic gas that irritates the eyes and breathing passages.
 
 ### 240: Hazards during plant operations (medium)
 
 An operator develops a skin rash after handling equipment splashed with wastewater. What practice best prevents recurrence?
 
-- **A.** Rinse the skin with plant effluent water
-- **B.** Apply chlorine solution to the bare skin
+- **A.** Rinse the skin with plant effluent
+- **B.** Apply chlorine solution to the skin
 - **C.** Wear gloves and wash skin after contact
-- **D.** Work faster to limit the contact time
+- **D.** Work faster to shorten the contact time
 
 **Answer: C. Wear gloves and wash skin after contact**
 
@@ -3126,50 +3126,50 @@ Wearing gloves and washing after contact limits pathogen exposure and prevents s
 
 ### 241: Hazards during plant operations (medium)
 
-Why is a chlorine gas release treated as an evacuate-upwind emergency?
+A chlorine leak occurs outdoors on a windy day. Which way should people move?
 
-- **A.** The gas raises the area oxygen level
-- **B.** The gas is inert and simply smells bad at the plant
-- **C.** The gas is toxic and corrosive to breathe
-- **D.** The gas will not react with any metal
+- **A.** Downwind and to lower ground
+- **B.** Downwind and to higher ground
+- **C.** Upwind and to higher ground
+- **D.** Upwind and to lower ground
 
-**Answer: C. The gas is toxic and corrosive to breathe**
+**Answer: C. Upwind and to higher ground**
 
-Chlorine gas is toxic and corrosive, so personnel evacuate upwind and follow the leak-response plan.
+Chlorine is heavier than air and drifts with the wind, so move upwind and uphill.
 
 ### 242: Hazards during plant operations (hard)
 
 A pump-room floor is wet and an electrical panel door is open nearby. Which hazard should the operator address first?
 
 - **A.** The shock hazard from water near live parts
-- **B.** The minor rise in the room temperature
-- **C.** The small drop in the pump efficiency
-- **D.** The slight extra humidity in the room air at the plant
+- **B.** The slow corrosion of the panel door
+- **C.** The small drop in pump efficiency
+- **D.** The added humidity in the room air
 
 **Answer: A. The shock hazard from water near live parts**
 
 Water near energized electrical parts creates a serious shock hazard that must be controlled first.
 
-### 243: Sampling and simple analysis (medium)
+### 243: Sampling and simple analysis (hard)
 
-An operator must collect an effluent sample for dissolved oxygen but the meter was not calibrated today. How should the result be treated?
+Which preservation step is used for a sample that will be tested for ammonia?
 
-- **A.** As fully reliable for the monthly report
-- **B.** As suspect until the meter is calibrated
-- **C.** As a direct replacement for the BOD test
-- **D.** As proof the process has clearly failed
+- **A.** Warm it and add sodium hydroxide to above pH 12
+- **B.** Cool it and add sulfuric acid to below pH 2
+- **C.** Freeze it in a clear glass bottle
+- **D.** Add sodium thiosulfate and leave it at room temperature
 
-**Answer: B. As suspect until the meter is calibrated**
+**Answer: B. Cool it and add sulfuric acid to below pH 2**
 
-Uncalibrated instrument data are uncertain and should be verified after calibration before being relied on.
+Ammonia samples are cooled to 6 C or less and acidified with sulfuric acid to below pH 2.
 
 ### 244: Sampling and simple analysis (medium)
 
 A permit requires a 24-hour flow-proportional composite for BOD. Why not use a single grab instead?
 
-- **A.** A grab is harder to collect than a composite at the plant
+- **A.** A grab is harder to collect than a composite
 - **B.** A grab reads higher than a composite does
-- **C.** A grab needs a larger sample volume overall
+- **C.** A grab needs a larger volume than a composite
 - **D.** A grab misses the day's flow and load variation
 
 **Answer: D. A grab misses the day's flow and load variation**
@@ -3180,10 +3180,10 @@ A grab captures one instant, while a flow-proportional composite reflects the da
 
 An operator collects a bacteriological sample in a bottle rinsed with tap water. Why is the result questionable?
 
-- **A.** Rinsing warms the sample before testing
+- **A.** Rinsing cools the bottle and slows growth
 - **B.** Rinsing can add organisms and bias the count
-- **C.** Rinsing dilutes the sample by half exactly
-- **D.** Rinsing adds chlorine residual to the sample
+- **C.** Rinsing leaves too little space for the sample
+- **D.** Rinsing removes the date from the label
 
 **Answer: B. Rinsing can add organisms and bias the count**
 
@@ -3193,10 +3193,10 @@ Bacteriological bottles must stay sterile; rinsing can introduce organisms that 
 
 What does comparing split samples sent to two labs primarily check?
 
-- **A.** The chlorine contact time in the tank at the plant
-- **B.** The plant's daily influent flow rate
+- **A.** The contact time in the chlorine tank
+- **B.** The daily flow through the plant
 - **C.** Agreement and accuracy between the labs
-- **D.** The digester's daily gas production
+- **D.** The holding time allowed for each test
 
 **Answer: C. Agreement and accuracy between the labs**
 
@@ -3204,24 +3204,24 @@ Split samples analyzed by two labs check whether results agree, supporting data 
 
 ### 247: Sampling and simple analysis (medium)
 
-An operator reads an effluent pH of 9.2 against a permit maximum of 9.0. What is the best next step?
+What is added to a bacteriological sample bottle when the effluent has been chlorinated?
 
-- **A.** Confirm with a calibrated meter and resample
-- **B.** Disregard it because grabs do not count
-- **C.** Report the limit value instead of the reading
-- **D.** Add acid to force the reading downward
+- **A.** Sodium thiosulfate
+- **B.** Copper sulfate
+- **C.** Sulfuric acid
+- **D.** Sodium hydroxide
 
-**Answer: A. Confirm with a calibrated meter and resample**
+**Answer: A. Sodium thiosulfate**
 
-A possible excursion should be confirmed with a calibrated meter and a resample before any conclusion.
+Sodium thiosulfate removes the chlorine residual so it does not keep killing organisms before the test.
 
 ### 248: Sampling and simple analysis (medium)
 
 Why must a sample for a specific test be preserved and held within its allowed holding time?
 
-- **A.** Holding time controls the lab fee charged
-- **B.** A longer hold lowers the reading value
-- **C.** Holding time sets the required sample size at the plant
+- **A.** The laboratory fee rises with each day
+- **B.** The reading becomes more exact with age
+- **C.** The sample volume shrinks with each hour
 - **D.** Results drift once the holding time is exceeded
 
 **Answer: D. Results drift once the holding time is exceeded**
@@ -3230,38 +3230,38 @@ Analytes change over time, so samples must be preserved and analyzed within meth
 
 ### 249: Sampling and simple analysis (medium)
 
-A composite sampler intake sits in a zone where solids settle. How does this bias the TSS result?
+What is the maximum holding time for a chlorine residual sample?
 
-- **A.** The result shows a higher dissolved oxygen at the plant
-- **B.** The result reads exactly correct anyway
-- **C.** The result matches a surface grab exactly
-- **D.** The result may not represent the true solids
+- **A.** Within 24 hours
+- **B.** Within 6 hours
+- **C.** Within 7 days
+- **D.** Within 15 minutes
 
-**Answer: D. The result may not represent the true solids**
+**Answer: D. Within 15 minutes**
 
-A non-representative intake skews solids data, so the intake should sit in well-mixed, representative flow.
+Chlorine residual changes quickly, so it is analyzed within 15 minutes of collection.
 
-### 250: Sampling and simple analysis (easy)
+### 250: Sampling and simple analysis (medium)
 
-What does a 30-minute settleometer test of mixed liquor help an operator judge quickly?
+A settleometer reads 250 mL/L after 30 minutes. What does that number mean?
 
-- **A.** The digester's daily biogas production
-- **B.** The exact bacterial count in the effluent at the plant
-- **C.** How the activated sludge settles and compacts
-- **D.** The influent daily flow rate at the plant
+- **A.** The clear layer fills 250 mL of each liter
+- **B.** Solids weigh 250 mg in each liter
+- **C.** Settled sludge fills 250 mL of each liter
+- **D.** Settling took 250 minutes to finish
 
-**Answer: C. How the activated sludge settles and compacts**
+**Answer: C. Settled sludge fills 250 mL of each liter**
 
-The settleometer gives a fast field indication of how mixed liquor settles, a useful process check.
+The reading is the volume of settled sludge in milliliters per liter of mixed liquor.
 
 ### 251: Sampling and simple analysis (medium)
 
 An operator notes the reagent for a test expired last month. How should today's results be viewed?
 
-- **A.** As reading higher than the true value
+- **A.** As valid if a second test gives the same value
 - **B.** As suspect until fresh reagent is used
-- **C.** As valid since the test still ran fine
-- **D.** As a substitute for a calibration check
+- **C.** As valid because the test still ran normally
+- **D.** As low by a fixed amount that can be added back
 
 **Answer: B. As suspect until fresh reagent is used**
 
@@ -3272,9 +3272,9 @@ Expired reagents can bias results, so data are suspect until the test is repeate
 Why record the exact time and location when collecting a grab sample?
 
 - **A.** To support a defensible, traceable record
-- **B.** To speed up the laboratory analysis
-- **C.** To raise the measured BOD result
-- **D.** To lower the required sample volume at the plant
+- **B.** To set the holding time for the sample
+- **C.** To choose which meter to use in the lab
+- **D.** To lower the volume needed for the test
 
 **Answer: A. To support a defensible, traceable record**
 
@@ -3284,36 +3284,36 @@ Complete time and location records support traceability and the defensibility of
 
 An effluent TSS result is far higher than the plant's recent trend with no process change noted. What should the operator do first?
 
-- **A.** Report the high value and take no action at the plant
-- **B.** Lower the reported number to the trend
-- **C.** Assume the whole process has failed now
+- **A.** Report the high value and take no action
+- **B.** Change the number to match the trend
+- **C.** Assume the whole process has failed
 - **D.** Check sampling and lab technique, then resample
 
 **Answer: D. Check sampling and lab technique, then resample**
 
 An outlier with no process explanation warrants checking technique and resampling before drawing conclusions.
 
-### 254: Sampling and simple analysis (easy)
+### 254: Sampling and simple analysis (medium)
 
-What is the main purpose of a chain-of-custody form for compliance samples?
+At what temperature is a BOD5 sample incubated?
 
-- **A.** To document who handled the sample and when
-- **B.** To log the plant's monthly energy demand
-- **C.** To schedule the plant's operator training at the plant
-- **D.** To record the daily chlorine chemical use
+- **A.** 20 C
+- **B.** 44.5 C
+- **C.** 4 C
+- **D.** 35 C
 
-**Answer: A. To document who handled the sample and when**
+**Answer: A. 20 C**
 
-A chain-of-custody form records sample handling from field to lab, supporting the data's legal defensibility.
+The five-day BOD test is incubated at 20 C in the dark.
 
 ### 255: Sampling and simple analysis (medium)
 
 An operator must sample a channel that is poorly mixed near the wall. Where is a more representative spot?
 
-- **A.** At the bottom where solids settle out
+- **A.** At the bottom, where solids settle
 - **B.** In the well-mixed flow away from the wall
-- **C.** In the stagnant corner behind a baffle
-- **D.** At the very surface near the still edge at the plant
+- **C.** In the quiet corner behind a baffle
+- **D.** At the surface near the still edge
 
 **Answer: B. In the well-mixed flow away from the wall**
 
@@ -3323,49 +3323,49 @@ A representative sample comes from well-mixed flow, not from stagnant edges or s
 
 Why is dissolved oxygen often measured in the field rather than hours later in the lab?
 
-- **A.** DO needs a five-day incubation to read at the plant
-- **B.** DO can only be read under lab lighting
+- **A.** DO needs a sterile bottle in the lab
+- **B.** DO needs five days before it can be read
 - **C.** DO changes quickly once a sample is held
-- **D.** DO requires a sterilized sample bottle
+- **D.** DO reads too high under laboratory lights
 
 **Answer: C. DO changes quickly once a sample is held**
 
 Dissolved oxygen exchanges with air and shifts biologically, so it is best measured promptly in the field.
 
-### 257: Sampling and simple analysis (easy)
+### 257: Sampling and simple analysis (medium)
 
-A lab tech reports a BOD result the same day the sample was taken. Why is that not valid?
+Why are BOD bottles kept in the dark during incubation?
 
-- **A.** BOD5 is computed from the pH value
-- **B.** BOD5 needs only an hour of settling at the plant
-- **C.** BOD5 is read instantly on a meter
-- **D.** BOD5 requires five days of incubation
+- **A.** To keep chlorine from forming
+- **B.** To keep the bottles from warming
+- **C.** To keep bacteria from using oxygen
+- **D.** To keep algae from making oxygen
 
-**Answer: D. BOD5 requires five days of incubation**
+**Answer: D. To keep algae from making oxygen**
 
-The BOD5 test measures oxygen use over five days of incubation, so a same-day value cannot be valid.
+Light would let algae in the sample produce oxygen, which would make the BOD result too low.
 
 ### 258: Sampling and simple analysis (easy)
 
-What does turbidity in an effluent sample indicate to the operator?
+What unit is used to report settleable solids from an Imhoff cone?
 
-- **A.** The dissolved oxygen concentration
-- **B.** Cloudiness from suspended particles
-- **C.** The exact pathogen count present
-- **D.** The total chlorine dose that was applied
+- **A.** Percent by weight
+- **B.** Milliliters per liter
+- **C.** Milligrams per liter
+- **D.** Standard units
 
-**Answer: B. Cloudiness from suspended particles**
+**Answer: B. Milliliters per liter**
 
-Turbidity measures cloudiness from suspended particles that scatter light, a quick clarity indicator.
+The cone measures the volume of solids that settles from one liter in one hour.
 
 ### 259: Sampling and simple analysis (hard)
 
 An operator must document a possible permit excursion found in a sample. What is the best practice?
 
-- **A.** Delete the result and recollect quietly at the plant
-- **B.** Average it away with other readings
+- **A.** Delete the result and collect again quietly
+- **B.** Average it with the results from last week
 - **C.** Record it accurately and follow reporting steps
-- **D.** Hold the data until the next quarter
+- **D.** Hold the data until the end of the quarter
 
 **Answer: C. Record it accurately and follow reporting steps**
 
@@ -3373,24 +3373,24 @@ Suspected excursions are recorded accurately and reported per the permit, not hi
 
 ### 260: Sampling and simple analysis (medium)
 
-Two aliquots of a composite were logged with the same clock time by mistake. Why does this matter?
+How long are solids normally allowed to settle in an Imhoff cone test?
 
-- **A.** The record no longer reflects actual timing
-- **B.** The pH reading becomes more accurate
-- **C.** The composite sample volume is doubled at the plant
-- **D.** The composite now equals a single grab
+- **A.** One hour
+- **B.** Eight hours
+- **C.** Five minutes
+- **D.** One day
 
-**Answer: A. The record no longer reflects actual timing**
+**Answer: A. One hour**
 
-Accurate timestamps are part of a defensible record; mislabeled times undermine the data's validity.
+The settleable solids test reads the volume settled after one hour. The cone is gently stirred near the end.
 
 ### 261: Sampling and simple analysis (medium)
 
 A grab sample for oil and grease is collected in a plastic bottle the method prohibits. Why is this a problem?
 
-- **A.** The plastic bottle holds too little sample
-- **B.** The plastic raises the sample temperature
-- **C.** The plastic adds chlorine to the sample
+- **A.** The bottle holds too little for the test
+- **B.** The bottle warms the sample too quickly
+- **C.** The bottle keeps the lid from sealing
 - **D.** The wrong container can bias the result
 
 **Answer: D. The wrong container can bias the result**
@@ -3399,25 +3399,25 @@ Methods specify container types because the wrong material can adsorb or alter t
 
 ### 262: Sampling and simple analysis (easy)
 
-Why is a representative sample essential for compliance reporting?
+What pH value is neutral?
 
-- **A.** Reported data must reflect the real discharge
-- **B.** Samples should be as small as possible at the plant
-- **C.** Samples should be taken only at night
-- **D.** The sample sets the plant's flow rate
+- **A.** 7.0
+- **B.** 0.0
+- **C.** 5.5
+- **D.** 14.0
 
-**Answer: A. Reported data must reflect the real discharge**
+**Answer: A. 7.0**
 
-Representative samples ensure the reported values truly reflect what the plant discharges to the receiving water.
+The pH scale runs from 0 to 14. Below 7 is acidic, above 7 is alkaline, and 7 is neutral.
 
 ### 263: Sampling and simple analysis (medium)
 
 An operator notices the sample refrigerator failed overnight and samples warmed. How should those samples be treated?
 
-- **A.** As reading lower than the true value
+- **A.** As usable if the results fall within the permit
 - **B.** As compromised; recollect where possible
-- **C.** As valid since they were collected right
-- **D.** As ready to report without any note
+- **C.** As valid because they were collected correctly
+- **D.** As fine for the tests with short holding times
 
 **Answer: B. As compromised; recollect where possible**
 
@@ -3427,10 +3427,10 @@ Samples that exceeded preservation temperature are compromised and should be rec
 
 What is the value of running a method blank alongside field samples?
 
-- **A.** It shortens the required holding time at the plant
-- **B.** It raises the measured sample result
+- **A.** It extends the holding time of the samples
+- **B.** It gives a higher and safer sample result
 - **C.** It checks for contamination in the process
-- **D.** It replaces the need for calibration
+- **D.** It replaces the calibration of the meter
 
 **Answer: C. It checks for contamination in the process**
 
@@ -3440,9 +3440,9 @@ A method blank reveals contamination introduced during handling or analysis, sup
 
 An operator sees water backing up ahead of a mechanically cleaned bar screen. What is the most likely cause?
 
-- **A.** The downstream pumps are oversized
-- **B.** The grit chamber was built too deep at the plant
-- **C.** The effluent weir is set too long
+- **A.** The downstream pumps are running too fast
+- **B.** The grit chamber is deeper than it should be
+- **C.** The effluent weir is longer than it should be
 - **D.** The screen is clogged or the rake has stalled
 
 **Answer: D. The screen is clogged or the rake has stalled**
@@ -3451,181 +3451,181 @@ A backup upstream of the screen usually means it is clogged or the cleaning mech
 
 ### 266: Preliminary and primary treatment (medium)
 
-Why is maintaining the design velocity in a grit channel important?
+What velocity is a gravity grit channel usually designed to hold?
 
-- **A.** It settles grit while passing organic solids
-- **B.** It thickens the primary sludge in the tank
-- **C.** It raises the final effluent chlorine level at the plant
-- **D.** It disinfects the incoming raw wastewater
+- **A.** About 1 foot per second
+- **B.** About 10 feet per second
+- **C.** About 5 feet per second
+- **D.** About 0.1 foot per second
 
-**Answer: A. It settles grit while passing organic solids**
+**Answer: A. About 1 foot per second**
 
-The proper channel velocity lets dense grit settle while lighter organics stay suspended and move on.
+About 1 foot per second lets sand and gravel settle while most organic solids stay suspended.
 
 ### 267: Preliminary and primary treatment (medium)
 
-A grit chamber is capturing excessive organic material with the grit. What adjustment usually helps?
+Wastewater moves through a grit channel at 2.5 feet per second. What is the likely result?
 
-- **A.** Stop the flow through it for hours
-- **B.** Lower the velocity toward zero flow
-- **C.** Restore the proper channel velocity
-- **D.** Add polymer into the grit channel
+- **A.** Organic solids settle with the grit
+- **B.** Scum builds up on the channel surface
+- **C.** Grit is carried through to later units
+- **D.** Grit settles sooner than designed
 
-**Answer: C. Restore the proper channel velocity**
+**Answer: C. Grit is carried through to later units**
 
-If velocity is too low, organics settle with the grit; restoring proper velocity corrects the separation.
+At high velocity the sand and grit do not have time to settle and pass to the next units.
 
 ### 268: Preliminary and primary treatment (medium)
 
-An operator finds heavy solids carrying over a primary clarifier weir during peak flow. What is the likely cause?
+What share of suspended solids does a primary clarifier usually remove?
 
-- **A.** The sludge pump is running too long at the plant
-- **B.** The surface overflow rate is too high now
-- **C.** The weir plate is mounted too low
-- **D.** The influent is too cold to settle
+- **A.** About 5 to 10 percent
+- **B.** About 50 to 65 percent
+- **C.** About 85 to 95 percent
+- **D.** About 20 to 30 percent
 
-**Answer: B. The surface overflow rate is too high now**
+**Answer: B. About 50 to 65 percent**
 
-High flow raises the overflow rate and shortens settling time, so solids escape over the weir.
+Primary clarifiers typically remove about 50 to 65 percent of suspended solids.
 
-### 269: Preliminary and primary treatment (easy)
+### 269: Preliminary and primary treatment (medium)
 
-What is the purpose of a scum baffle ahead of a clarifier's effluent weir?
+What share of BOD does a primary clarifier usually remove?
 
-- **A.** To hold floating material back for skimming
-- **B.** To meter the sludge withdrawal rate
-- **C.** To screen out heavy grit particles
-- **D.** To aerate the clarifier surface water at the plant
+- **A.** About 25 to 40 percent
+- **B.** About 60 to 75 percent
+- **C.** About 1 to 5 percent
+- **D.** About 85 to 95 percent
 
-**Answer: A. To hold floating material back for skimming**
+**Answer: A. About 25 to 40 percent**
 
-A scum baffle keeps floating material from passing over the weir so it can be collected and removed.
+Primary settling removes the BOD in settleable solids, usually about 25 to 40 percent of the total.
 
 ### 270: Preliminary and primary treatment (medium)
 
-A primary clarifier's sludge blanket is rising toward the weir. What is the best operator response?
+What detention time is typical for a primary clarifier?
 
-- **A.** Raise the effluent weir elevation
-- **B.** Increase sludge withdrawal from the tank
-- **C.** Reduce sludge pumping down to zero
-- **D.** Add polymer to the effluent launder at the plant
+- **A.** About 12 hours
+- **B.** About 2 hours
+- **C.** About 10 minutes
+- **D.** About 3 days
 
-**Answer: B. Increase sludge withdrawal from the tank**
+**Answer: B. About 2 hours**
 
-Increasing withdrawal lowers the blanket so solids do not approach and carry over the weir.
+Primary clarifiers are commonly designed for about 1.5 to 2.5 hours at average flow.
 
-### 271: Preliminary and primary treatment (easy)
+### 271: Preliminary and primary treatment (medium)
 
-Why is preliminary treatment placed ahead of primary clarifiers?
+How should collected screenings usually be handled?
 
-- **A.** To disinfect the flow before it settles at the plant
-- **B.** To thicken the sludge before pumping it
-- **C.** To protect downstream units from debris and grit
-- **D.** To cool the incoming raw wastewater
+- **A.** Ground up and added to the final effluent
+- **B.** Spread on the pond banks to dry in the sun
+- **C.** Drained, contained, and hauled to disposal
+- **D.** Stored beside the screen until month end
 
-**Answer: C. To protect downstream units from debris and grit**
+**Answer: C. Drained, contained, and hauled to disposal**
 
-Removing debris and grit first protects clarifiers, pumps, and piping from clogging and abrasion.
+Screenings carry pathogens and attract insects, so they are drained, covered, and removed for disposal.
 
-### 272: Preliminary and primary treatment (medium)
+### 272: Preliminary and primary treatment (easy)
 
-A comminutor jams and flow starts backing up at the headworks. What is the appropriate immediate action?
+What is the job of the sludge collector in a primary clarifier?
 
-- **A.** Close the plant inlet gate fully
-- **B.** Increase the influent pumping rate
-- **C.** Add chlorine ahead of the comminutor
-- **D.** Divert flow to the manual bar screen
+- **A.** To add air to the settled sludge
+- **B.** To mix the sludge with the influent
+- **C.** To lift floating scum over the weir
+- **D.** To move settled sludge to the hopper
 
-**Answer: D. Divert flow to the manual bar screen**
+**Answer: D. To move settled sludge to the hopper**
 
-Diverting to a backup bar screen keeps flow moving and solids captured while the comminutor is cleared.
+Flights or plows push settled sludge along the floor to a hopper, where it is pumped out.
 
 ### 273: Preliminary and primary treatment (medium)
 
-An operator wants a thicker primary sludge and less water pumped. What pumping approach helps?
+A primary sludge pump is started and the discharge soon runs clear. What does this tell the operator?
 
-- **A.** Pump less often to draw a denser blanket
-- **B.** Raise the clarifier weir elevation
-- **C.** Run the pump continuously at full speed at the plant
-- **D.** Add dilution water to the suction line
+- **A.** Pumping can stop because the thick sludge is out
+- **B.** The suction line is blocked by rags
+- **C.** Pumping should continue at a higher speed
+- **D.** The sludge blanket is close to the weir
 
-**Answer: A. Pump less often to draw a denser blanket**
+**Answer: A. Pumping can stop because the thick sludge is out**
 
-Timing withdrawals to pull a thicker blanket avoids pumping mostly water and improves sludge concentration.
+When the sludge thins to near water, the hopper has been emptied of thick sludge. More pumping only sends water to the digester.
 
 ### 274: Preliminary and primary treatment (medium)
 
-What problem can occur when a primary clarifier sits at very long detention during low overnight flow?
+Why is a sludge pump run at short, regular intervals instead of once a day?
 
-- **A.** The weir overflow rate climbs sharply at the plant
-- **B.** Grit begins carrying over the weir
-- **C.** Settled sludge can turn septic in the tank
-- **D.** Solids suddenly stop settling at all
+- **A.** It keeps the pump motor from running hot
+- **B.** It lets grit settle below the sludge hopper
+- **C.** It draws thick sludge before it turns septic
+- **D.** It keeps the pump motor from wearing evenly
 
-**Answer: C. Settled sludge can turn septic in the tank**
+**Answer: C. It draws thick sludge before it turns septic**
 
-Very long detention at low flow lets settled sludge go septic, releasing gas and causing odors.
+Frequent short pumping removes thick, fresh sludge and keeps solids from going septic or rising in the tank.
 
 ### 275: Preliminary and primary treatment (medium)
 
-A primary clarifier develops strong odors and gassy, floating sludge. What is the most likely cause?
+Gas bubbles lift clumps of dark sludge to the surface of a primary clarifier. What should the operator do?
 
-- **A.** The effluent weir is set far too long at the plant
-- **B.** Sludge is being held too long in the tank
-- **C.** The chlorine dose has grown too high
-- **D.** The influent is unusually cold today
+- **A.** Slow the collector so sludge rests longer
+- **B.** Remove sludge from the tank more often
+- **C.** Raise the level of the effluent weirs
+- **D.** Add grit to help the sludge settle
 
-**Answer: B. Sludge is being held too long in the tank**
+**Answer: B. Remove sludge from the tank more often**
 
-Holding sludge too long lets it go septic, producing gas that floats solids and causes odors.
+Gas forms when sludge stays in the tank too long and turns septic. More frequent removal keeps it fresh.
 
-### 276: Preliminary and primary treatment (easy)
+### 276: Preliminary and primary treatment (medium)
 
-Why are two primary clarifiers often run in parallel at a plant?
+What does an inlet baffle do in a primary clarifier?
 
-- **A.** To thicken the waste activated sludge at the plant
-- **B.** To double the chlorine contact time
-- **C.** To cool the incoming wastewater
-- **D.** To share flow and allow one to be serviced
+- **A.** It pushes sludge toward the hopper
+- **B.** It holds back scum at the effluent weir
+- **C.** It measures the flow into the tank
+- **D.** It slows and spreads the incoming flow
 
-**Answer: D. To share flow and allow one to be serviced**
+**Answer: D. It slows and spreads the incoming flow**
 
-Parallel units split the flow and let one stay in service while the other is cleaned or repaired.
+The inlet baffle breaks up the incoming jet so the flow spreads out and does not short-circuit.
 
 ### 277: Preliminary and primary treatment (medium)
 
-An operator notices one of two parallel clarifiers is receiving most of the flow. What should be checked first?
+One side of a clarifier weir has much more flow than the other. What is the likely cause?
 
-- **A.** The chlorine contact tank level
-- **B.** The final effluent pH reading
-- **C.** The digester gas system pressure at the plant
-- **D.** The flow-splitting structure and its gates
+- **A.** The influent is too warm
+- **B.** The scum trough is full
+- **C.** The sludge is too thin
+- **D.** The weir is not level
 
-**Answer: D. The flow-splitting structure and its gates**
+**Answer: D. The weir is not level**
 
-Uneven splitting usually traces to the distribution structure or gate settings, which should be rebalanced.
+An unlevel weir draws more flow at the low side, which causes short-circuiting there.
 
-### 278: Preliminary and primary treatment (easy)
+### 278: Preliminary and primary treatment (medium)
 
-What is the main function of a flow equalization basin ahead of treatment?
+Which flow measuring device uses a narrowed, open channel section?
 
-- **A.** To dampen peaks in flow and loading
-- **B.** To disinfect the raw influent flow
-- **C.** To remove dissolved salts from flow
-- **D.** To thicken the primary sludge stream
+- **A.** A Parshall flume
+- **B.** A magnetic flow meter
+- **C.** A Venturi meter
+- **D.** A propeller meter
 
-**Answer: A. To dampen peaks in flow and loading**
+**Answer: A. A Parshall flume**
 
-Equalization smooths flow and load swings so downstream processes operate more steadily and reliably.
+A Parshall flume narrows an open channel, and the water depth upstream shows the flow.
 
 ### 279: Preliminary and primary treatment (medium)
 
 A primary clarifier's collector mechanism trips offline. Why should the operator respond quickly?
 
-- **A.** The grit chamber will overflow at once
+- **A.** The grit chamber will fill up at once
 - **B.** The influent flow meter will stop reading
 - **C.** Settled sludge can pile up and go septic
-- **D.** The effluent will instantly over-chlorinate
+- **D.** The chlorine demand of the effluent will drop
 
 **Answer: C. Settled sludge can pile up and go septic**
 
@@ -3633,38 +3633,38 @@ Without the collector moving sludge to the hopper, solids compact and can turn s
 
 ### 280: Preliminary and primary treatment (easy)
 
-Why is even flow distribution to parallel clarifiers important?
+What is the main reason to exercise plant valves and gates on a schedule?
 
-- **A.** The chlorine dose can then be skipped
-- **B.** Each unit then settles within its design rate
-- **C.** Grit removal is no longer needed then
-- **D.** One unit can handle the whole plant flow at the plant
+- **A.** To lower the pressure in the piping
+- **B.** To keep them working when they are needed
+- **C.** To wash grit out of the channels
+- **D.** To keep the flow meter in calibration
 
-**Answer: B. Each unit then settles within its design rate**
+**Answer: B. To keep them working when they are needed**
 
-Splitting flow evenly keeps each clarifier within its design overflow rate for effective settling.
+Valves and gates that are left in one position can seize. Moving them on a schedule keeps them usable.
 
-### 281: Preliminary and primary treatment (easy)
+### 281: Preliminary and primary treatment (medium)
 
-What does the detention time in a primary clarifier describe?
+What should an operator check first when a centrifugal pump runs but moves no water?
 
-- **A.** How deep the grit settles in the tank
-- **B.** How fast the effluent weir overflows
-- **C.** How much chlorine is added to the flow at the plant
-- **D.** How long flow stays in the tank on average
+- **A.** Whether the motor is a larger size
+- **B.** Whether the discharge gauge is new
+- **C.** Whether the pump paint is peeling
+- **D.** Whether the pump has lost its prime
 
-**Answer: D. How long flow stays in the tank on average**
+**Answer: D. Whether the pump has lost its prime**
 
-Detention time is the average period water stays in the tank, which affects how well solids settle out.
+A pump with air in the casing or suction line cannot move water until it is primed again.
 
 ### 282: Preliminary and primary treatment (easy)
 
 An operator must dispose of screenings collected from the bar screen. Why handle them as a contaminated waste?
 
 - **A.** They carry pathogens and must be contained
-- **B.** They are a valuable recyclable material
-- **C.** They are inert and need no handling care at the plant
-- **D.** They can be returned to the raw influent
+- **B.** They are inert and need no special care
+- **C.** They must be returned to the influent flow
+- **D.** They can be composted on the plant grounds
 
 **Answer: A. They carry pathogens and must be contained**
 
@@ -3672,37 +3672,37 @@ Screenings carry pathogens and odors, so they are contained and disposed of as a
 
 ### 283: Preliminary and primary treatment (medium)
 
-A grit chamber's manual cleaning interval is being set. What determines how often grit must be removed?
+What happens if grit is left too long in a grit chamber before it is removed?
 
-- **A.** The final effluent chlorine residual
-- **B.** How quickly grit accumulates in it
-- **C.** The raw influent pH each morning
-- **D.** The digester daily gas production
+- **A.** The wastewater becomes too acidic to treat
+- **B.** The channel fills and grit passes downstream
+- **C.** The clarifier weirs rise out of level
+- **D.** The bar screen upstream runs more often
 
-**Answer: B. How quickly grit accumulates in it**
+**Answer: B. The channel fills and grit passes downstream**
 
-Cleaning frequency depends on how fast grit builds up, which varies with flow and influent characteristics.
+Built-up grit narrows the channel, raises the velocity, and lets grit carry through to pumps and tanks.
 
 ### 284: Preliminary and primary treatment (medium)
 
-Why does a sudden storm surge cause solids to wash through a primary clarifier?
+What does the packing on a pump shaft do?
 
-- **A.** The weirs are suddenly set too high
-- **B.** The grit chamber is far oversized
-- **C.** Higher flow shortens the settling time
-- **D.** The sludge becomes too thick to pump at the plant
+- **A.** It balances the weight of the impeller
+- **B.** It connects the shaft to the motor
+- **C.** It limits leakage along the shaft
+- **D.** It increases the speed of the shaft
 
-**Answer: C. Higher flow shortens the settling time**
+**Answer: C. It limits leakage along the shaft**
 
-Storm surges raise the overflow rate and cut detention time, so solids have less chance to settle.
+Packing seals the space around the shaft. A slow drip cools and lubricates it.
 
 ### 285: Preliminary and primary treatment (easy)
 
 What is the purpose of skimming scum from a primary clarifier surface regularly?
 
-- **A.** To return it into the raw influent flow
-- **B.** To raise the clarifier overflow rate
-- **C.** To seal the surface against odor release at the plant
+- **A.** To send it back to the influent channel
+- **B.** To raise the overflow rate of the tank
+- **C.** To hold odors under a sealed surface
 - **D.** To keep it from carrying into later stages
 
 **Answer: D. To keep it from carrying into later stages**
@@ -3713,10 +3713,10 @@ Floating scum is skimmed and removed so it does not carry over into secondary tr
 
 An operator sees grit appearing in the primary sludge and downstream pumps wearing fast. What is the likely cause?
 
-- **A.** The clarifier weir is set too high now at the plant
-- **B.** The disinfection dose is far too low
+- **A.** The clarifier weir is set higher than normal
+- **B.** The chlorine dose is set lower than normal
 - **C.** Grit is not being fully removed upstream
-- **D.** The digester is running too warm today
+- **D.** The digester is running warmer than normal
 
 **Answer: C. Grit is not being fully removed upstream**
 
@@ -3724,51 +3724,51 @@ Grit carrying past the grit chamber abrades downstream pumps, pointing to poor u
 
 ### 287: Preliminary and primary treatment (easy)
 
-What does a comminutor or grinder do at the headworks?
+What is the job of a bar screen's rake?
 
-- **A.** Shreds coarse solids into smaller pieces
-- **B.** Settles out grit by gravity in a channel
-- **C.** Meters the influent flow into the plant
-- **D.** Disinfects the incoming raw wastewater
+- **A.** To lift trapped debris off the bars
+- **B.** To cut debris into smaller pieces
+- **C.** To push debris through the bars
+- **D.** To press the bars closer together
 
-**Answer: A. Shreds coarse solids into smaller pieces**
+**Answer: A. To lift trapped debris off the bars**
 
-A comminutor shreds coarse solids so they pass downstream without clogging pumps and piping.
+The rake moves along the bars and lifts the screenings into a trough or container.
 
 ### 288: Preliminary and primary treatment (medium)
 
 An operator must take one of two parallel clarifiers out of service for repair. What should be done with the flow?
 
-- **A.** Hold the flow in the grit chamber
+- **A.** Hold the flow back in the grit chamber
 - **B.** Route the full flow to the remaining unit
-- **C.** Send the flow around both clarifiers at the plant
-- **D.** Shut the plant inlet gate for now
+- **C.** Send the flow around both of the clarifiers
+- **D.** Shut the plant inlet gate until it is fixed
 
 **Answer: B. Route the full flow to the remaining unit**
 
 With one clarifier down, flow is routed to the in-service unit, which must handle it within its limits.
 
-### 289: Preliminary and primary treatment (easy)
+### 289: Preliminary and primary treatment (medium)
 
-Why does removing grit early protect the plant's equipment?
+Why should bearings not be overfilled with grease?
 
-- **A.** Grit replaces the need for bar screening
-- **B.** Grit is abrasive and wears pumps and pipes
-- **C.** Grit raises the effluent chlorine residual
-- **D.** Grit increases the influent BOD loading
+- **A.** Extra grease raises the discharge pressure of the pump
+- **B.** Extra grease builds up heat and can damage seals
+- **C.** Extra grease thins out and lets the shaft speed up
+- **D.** Extra grease blocks the flow of water to the pump
 
-**Answer: B. Grit is abrasive and wears pumps and pipes**
+**Answer: B. Extra grease builds up heat and can damage seals**
 
-Grit is abrasive; early removal reduces wear on pumps, piping, and downstream mechanical equipment.
+Too much grease churns and overheats the bearing and can push the seals out. Follow the maker's amount and schedule.
 
 ### 290: Preliminary and primary treatment (medium)
 
 An operator notices the primary effluent is unusually cloudy with fine solids. What should be evaluated first?
 
-- **A.** The chlorine contact tank water level
-- **B.** The digester daily biogas production rate at the plant
+- **A.** The water level in the chlorine contact tank
+- **B.** The daily gas production from the digester
 - **C.** Clarifier loading and solids-removal performance
-- **D.** The raw influent sampling schedule
+- **D.** The schedule for sampling the influent
 
 **Answer: C. Clarifier loading and solids-removal performance**
 
@@ -3776,207 +3776,207 @@ Cloudy primary effluent points to a settling or loading issue in the clarifier t
 
 ### 291: Stabilization ponds (medium)
 
-A facultative pond turns grayish and odorous during a cold, cloudy stretch. What is the most likely cause?
+What are the layers of a facultative pond, from top to bottom?
 
-- **A.** A sudden drop in the organic loading
-- **B.** Excess chlorine residual within the pond at the plant
-- **C.** Too much dissolved oxygen at the surface
-- **D.** Reduced algae activity and more anaerobic conditions
+- **A.** Anaerobic, aerobic, facultative
+- **B.** Anaerobic, facultative, aerobic
+- **C.** Facultative, aerobic, anaerobic
+- **D.** Aerobic, facultative, anaerobic
 
-**Answer: D. Reduced algae activity and more anaerobic conditions**
+**Answer: D. Aerobic, facultative, anaerobic**
 
-Cold, low-light weather cuts algal oxygen production, shifting the pond toward anaerobic, odorous conditions.
+Sunlight, algae, and wind keep the top aerobic. The bottom sludge layer has no oxygen, and the middle can go either way.
 
-### 292: Stabilization ponds (easy)
+### 292: Stabilization ponds (medium)
 
-Why is pond water-level control important to treatment performance?
+Why does the pH in a pond often rise on a sunny afternoon?
 
-- **A.** It affects detention time and treatment
-- **B.** It sets the chlorine dose directly at the plant
-- **C.** It measures the influent BOD load
-- **D.** It controls the grit removal rate
+- **A.** Algae take up carbon dioxide from the water
+- **B.** Algae release acids into the water as they grow
+- **C.** Sunlight breaks ammonia down into nitrate
+- **D.** Warm water dissolves more carbon dioxide
 
-**Answer: A. It affects detention time and treatment**
+**Answer: A. Algae take up carbon dioxide from the water**
 
-Water level and depth influence detention time, which affects how completely the pond treats the waste.
+As algae use carbon dioxide during photosynthesis, less carbonic acid is left and the pH rises.
 
 ### 293: Stabilization ponds (medium)
 
-An operator sees thick floating algae mats drifting toward a pond outlet. Why manage them?
+When is the dissolved oxygen in a facultative pond usually at its lowest?
 
-- **A.** They can wash out and raise effluent solids
-- **B.** They lower the pond detention time
-- **C.** They disinfect the pond water directly at the plant
-- **D.** They add oxygen to the pond bottom
+- **A.** Just before sunrise
+- **B.** In mid-afternoon
+- **C.** Just after sunset
+- **D.** At noon
 
-**Answer: A. They can wash out and raise effluent solids**
+**Answer: A. Just before sunrise**
 
-Floating mats can break up and leave over the outlet, raising effluent TSS and BOD, so they are managed.
+Algae make no oxygen at night but keep using it, so the lowest reading comes near dawn.
 
 ### 294: Stabilization ponds (medium)
 
-What causes the daily swing of high daytime and low nighttime dissolved oxygen in a pond?
+What is a common depth for a facultative pond?
 
-- **A.** The influent flow pauses every night
-- **B.** Algae make oxygen by day and use it at night
-- **C.** Chlorine is added only in daylight hours
-- **D.** Grit settles faster in the warm daytime water
+- **A.** About 20 to 30 feet
+- **B.** About 3 to 6 feet
+- **C.** About 6 to 12 inches
+- **D.** About 12 to 18 feet
 
-**Answer: B. Algae make oxygen by day and use it at night**
+**Answer: B. About 3 to 6 feet**
 
-Daytime photosynthesis raises DO; at night algae and bacteria respire, drawing the DO level down.
+Facultative ponds are usually about 3 to 6 feet deep so light reaches the upper layer and sludge can settle below.
 
-### 295: Stabilization ponds (easy)
+### 295: Stabilization ponds (hard)
 
-Why are stabilization ponds often operated as cells in series?
+What is the advantage of being able to run pond cells in either series or parallel?
 
-- **A.** To add chlorine between the cells
-- **B.** To skip the need for any screening at the plant
-- **C.** To cool the influent much faster
-- **D.** To provide staged treatment and better removal
+- **A.** Sludge can be pumped out of all the cells each week
+- **B.** The influent no longer needs any preliminary treatment
+- **C.** The effluent no longer needs to be sampled and tested
+- **D.** Load can be spread in winter and staged in summer
 
-**Answer: D. To provide staged treatment and better removal**
+**Answer: D. Load can be spread in winter and staged in summer**
 
-Cells in series give staged treatment, improving overall removal compared with a single pond.
+Parallel operation spreads a heavy load across cells. Series operation gives a clearer effluent with fewer algae.
 
-### 296: Stabilization ponds (medium)
+### 296: Stabilization ponds (easy)
 
-An operator suspects short-circuiting in a large pond. What effect does short-circuiting have?
+How does wind help a facultative pond?
 
-- **A.** It increases the effective detention time
-- **B.** It removes all the grit instantly
-- **C.** It reduces the effective detention time
-- **D.** It raises the dissolved oxygen level
+- **A.** It lowers the pH of the bottom layer
+- **B.** It slows evaporation from the surface
+- **C.** It mixes the surface and adds oxygen
+- **D.** It holds algae in one corner
 
-**Answer: C. It reduces the effective detention time**
+**Answer: C. It mixes the surface and adds oxygen**
 
-Short-circuiting lets water bypass much of the pond, cutting effective detention and treatment.
+Wind mixes warm, oxygen-rich surface water with deeper water and adds some oxygen from the air.
 
 ### 297: Stabilization ponds (medium)
 
-A pond's embankment shows erosion and animal burrows near the waterline. Why fix this promptly?
+Why are pond banks often lined with rock or concrete at the water line?
 
-- **A.** It improves the pond detention time at the plant
-- **B.** It usefully increases algae growth
-- **C.** It raises the pond oxygen level
-- **D.** It can weaken the berm and cause leaks
+- **A.** To raise the temperature of the water
+- **B.** To make the pond easier to disinfect
+- **C.** To give algae a surface to grow on
+- **D.** To protect the banks from wave erosion
 
-**Answer: D. It can weaken the berm and cause leaks**
+**Answer: D. To protect the banks from wave erosion**
 
-Erosion and burrows weaken berms, risking seepage or failure, so they are repaired and controlled.
+Riprap or a hard lining takes the force of the waves and keeps the bank from washing away.
 
 ### 298: Stabilization ponds (easy)
 
-Why is adequate freeboard maintained on a stabilization pond?
+Why is trash and scum kept from collecting at the edge of a pond?
 
-- **A.** To speed up surface algae growth
-- **B.** To measure the daily influent flow
-- **C.** To contain waves and prevent overtopping
-- **D.** To raise the applied chlorine dose at the plant
+- **A.** It lowers the water level in the pond
+- **B.** It speeds the flow toward the outlet
+- **C.** It gives mosquitoes and flies a place to breed
+- **D.** It adds too much oxygen near the bank
 
-**Answer: C. To contain waves and prevent overtopping**
+**Answer: C. It gives mosquitoes and flies a place to breed**
 
-Freeboard is the height above the water that keeps waves or surges from overtopping the berm.
+Weeds, scum, and trash at the edge shelter insects and cause odors.
 
 ### 299: Stabilization ponds (medium)
 
-An operator notices rising effluent BOD from a pond series over several weeks. What should be evaluated first?
+What is the usual sign that a pond has too little sunlight reaching the water?
 
-- **A.** The organic loading and detention in the cells
-- **B.** The final effluent chlorine color
-- **C.** The grit chamber approach velocity at the plant
-- **D.** The digester daily gas production
+- **A.** Dissolved oxygen falls during the day
+- **B.** The pH climbs in the afternoon
+- **C.** The water turns a brighter green
+- **D.** The outlet flow rises above the inlet flow
 
-**Answer: A. The organic loading and detention in the cells**
+**Answer: A. Dissolved oxygen falls during the day**
 
-Rising pond effluent BOD points to loading or detention problems in the cells, which are checked first.
+Without light the algae make less oxygen, so daytime dissolved oxygen drops.
 
-### 300: Stabilization ponds (easy)
+### 300: Stabilization ponds (medium)
 
-What is a common visual sign of a healthy facultative pond?
+Why does a pond's effluent often carry more suspended solids in summer?
 
-- **A.** A black, septic-looking surface
-- **B.** A green color from active algae
-- **C.** A strong rotten-egg surface odor
-- **D.** A thick floating scum blanket
+- **A.** Grit settles more slowly in warm water
+- **B.** Algae grow well and leave with the effluent
+- **C.** The inlet flow stops during the hot months
+- **D.** The bottom sludge turns into gas and clears
 
-**Answer: B. A green color from active algae**
+**Answer: B. Algae grow well and leave with the effluent**
 
-A healthy green color shows an active algal population producing oxygen, a sign of good pond function.
+Algae count as suspended solids. Heavy summer growth raises the effluent TSS.
 
 ### 301: Stabilization ponds (medium)
 
-A pond's outlet draws water only from the surface. Why can this be a problem?
+How can an operator lower the amount of algae leaving a pond?
 
-- **A.** Only clear bottom water would discharge
-- **B.** It removes the need for disinfection
-- **C.** It raises the pond effective detention time at the plant
-- **D.** Floating algae and scum may leave in the effluent
+- **A.** Draw the effluent from the surface scum
+- **B.** Shorten the distance from inlet to outlet
+- **C.** Raise the organic load on the last cell
+- **D.** Draw the effluent from below the surface
 
-**Answer: D. Floating algae and scum may leave in the effluent**
+**Answer: D. Draw the effluent from below the surface**
 
-A surface-only draw can carry floating algae and scum out, raising effluent solids, so outlet depth matters.
+Most algae stay near the surface, so a baffled or submerged outlet draws clearer water.
 
 ### 302: Stabilization ponds (medium)
 
 Why is controlling weeds and vegetation around a pond's edge part of good operation?
 
-- **A.** It adds oxygen to the pond bottom layer at the plant
+- **A.** To add oxygen to the bottom layer
 - **B.** It limits pests and keeps flow paths open
-- **C.** It increases the pond detention time
-- **D.** It disinfects the pond water well
+- **C.** To lengthen the detention time
+- **D.** To raise the pH along the banks
 
 **Answer: B. It limits pests and keeps flow paths open**
 
 Edge vegetation shelters mosquitoes and rodents and can impede flow, so pond edges are kept clear.
 
-### 303: Stabilization ponds (easy)
+### 303: Stabilization ponds (medium)
 
-An operator wants a quick daily read on pond condition. What observations help most?
+A pond's outlet flow is much lower than its inlet flow, and evaporation is small. What should be suspected?
 
-- **A.** The grit hopper fill level
-- **B.** The bar screen debris loading
-- **C.** Color, odor, and surface appearance
-- **D.** The digester gas flow for the day at the plant
+- **A.** Too long a detention time in the pond
+- **B.** Too much oxygen in the upper layer
+- **C.** Seepage through the bottom or banks
+- **D.** Extra algae growth near the surface
 
-**Answer: C. Color, odor, and surface appearance**
+**Answer: C. Seepage through the bottom or banks**
 
-Daily checks of color, odor, and surface appearance give fast cues to how the pond is performing.
+When the losses are larger than evaporation, water may be leaking into the ground.
 
-### 304: Stabilization ponds (easy)
+### 304: Stabilization ponds (medium)
 
-What is the main pathogen-reduction mechanism in a long-detention stabilization pond?
+Ice covers a pond for several weeks. What should be expected when it melts?
 
-- **A.** Natural die-off over extended time
-- **B.** Instant chemical chlorination
-- **C.** Fine mechanical filtration of flow
-- **D.** Rapid grit settling by gravity
+- **A.** A period of odor as the pond recovers
+- **B.** A sharp drop in the sludge depth
+- **C.** A period of very high dissolved oxygen
+- **D.** A sharp rise in effluent chlorine
 
-**Answer: A. Natural die-off over extended time**
+**Answer: A. A period of odor as the pond recovers**
 
-Long detention, sunlight, and a hostile environment cause natural pathogen die-off in ponds over time.
+Ice blocks light and air, so the pond turns anaerobic. Odors are common in spring until algae return.
 
 ### 305: Stabilization ponds (medium)
 
-A pond system is overloaded and odors increase. What is the underlying cause of the odor?
+A pond receives far more industrial waste than usual and starts to smell. What is a sensible first step?
 
-- **A.** Too much dissolved oxygen at the surface at the plant
-- **B.** Excess chlorine residual in the water
-- **C.** An unusually low influent temperature
-- **D.** Anaerobic conditions from excess organic load
+- **A.** Drain the pond to the lowest level
+- **B.** Close the outlet and hold the flow
+- **C.** Cut down the plants along the banks
+- **D.** Send part of the load to other cells
 
-**Answer: D. Anaerobic conditions from excess organic load**
+**Answer: D. Send part of the load to other cells**
 
-Overloading overwhelms the aerobic zone, so anaerobic decomposition dominates and odors increase.
+Spreading the load to other cells, or recirculating good effluent, helps the overloaded cell recover.
 
 ### 306: Stabilization ponds (hard)
 
 An operator considers taking one pond cell offline for maintenance. Why plan the flow routing carefully first?
 
-- **A.** The offline cell keeps treating at full rate at the plant
-- **B.** Flow routing has no effect on treatment
+- **A.** The offline cell will keep treating at full rate
+- **B.** The flow through the other cells will not change
 - **C.** The remaining cells must handle the load and detention
-- **D.** Chlorine can then be fed into the cell
+- **D.** The sludge in the offline cell must stay wet
 
 **Answer: C. The remaining cells must handle the load and detention**
 
@@ -3984,168 +3984,168 @@ Removing a cell reduces treatment capacity, so routing must keep enough detentio
 
 ### 307: Anaerobic sludge digestion (medium)
 
-A digester's volatile acids are climbing while pH slowly falls. What does this usually indicate?
+What is the normal pH range in a healthy anaerobic digester?
 
-- **A.** The digester is becoming overloaded or upset
-- **B.** The biogas is too pure to burn
-- **C.** The sludge is now fully stabilized
-- **D.** The heating system is far too strong at the plant
+- **A.** About 6.8 to 7.2
+- **B.** About 5.2 to 6.2
+- **C.** About 4.0 to 5.0
+- **D.** About 8.5 to 9.5
 
-**Answer: A. The digester is becoming overloaded or upset**
+**Answer: A. About 6.8 to 7.2**
 
-Rising volatile acids with falling pH shows acid formers outpacing methane formers, a digester upset.
+Methane formers work best near neutral, about 6.8 to 7.2.
 
-### 308: Anaerobic sludge digestion (easy)
+### 308: Anaerobic sludge digestion (medium)
 
-What are the two broad microbial groups working in anaerobic digestion?
+At what temperature are most heated anaerobic digesters operated?
 
-- **A.** Nitrifiers and denitrifiers
-- **B.** Acid formers and methane formers
-- **C.** Aerobes and phototrophs
-- **D.** Algae and protozoa populations at the plant
+- **A.** About 120 F
+- **B.** About 95 F
+- **C.** About 160 F
+- **D.** About 60 F
 
-**Answer: B. Acid formers and methane formers**
+**Answer: B. About 95 F**
 
-Acid-forming bacteria make intermediates that methane-forming microbes then convert to biogas.
+Mesophilic digesters run at about 95 F, usually within a range of 90 to 100 F.
 
 ### 309: Anaerobic sludge digestion (medium)
 
-Methane formers are more sensitive than acid formers. Why does this matter during an upset?
+By how much should a digester's temperature be allowed to change in one day?
 
-- **A.** They produce the acids that cut gas yield at the plant
-- **B.** They thrive best at very low pH levels
-- **C.** They can be inhibited, letting acids build up
-- **D.** They work best with no digester heating
+- **A.** About 5 degrees F or less
+- **B.** About 10 degrees F or less
+- **C.** About 1 degree F or less
+- **D.** About 20 degrees F or less
 
-**Answer: C. They can be inhibited, letting acids build up**
+**Answer: C. About 1 degree F or less**
 
-If sensitive methane formers are inhibited, acids accumulate, pH drops, and the digester can sour.
+Methane formers are sensitive to change. Keep the temperature change to about 1 degree F a day.
 
-### 310: Anaerobic sludge digestion (easy)
+### 310: Anaerobic sludge digestion (medium)
 
-Why is steady temperature control important in a heated digester?
+What is the usual methane content of gas from a healthy digester?
 
-- **A.** It raises the final effluent pH at the plant
-- **B.** It keeps the microbes active and stable
-- **C.** It disinfects the biogas stream
-- **D.** It removes grit much faster
+- **A.** About 10 percent
+- **B.** About 65 percent
+- **C.** About 95 percent
+- **D.** About 35 percent
 
-**Answer: B. It keeps the microbes active and stable**
+**Answer: B. About 65 percent**
 
-Digestion microbes are temperature-sensitive, so a steady temperature keeps the process stable and productive.
+Digester gas is usually about 60 to 70 percent methane, with most of the rest carbon dioxide.
 
-### 311: Anaerobic sludge digestion (medium)
+### 311: Anaerobic sludge digestion (hard)
 
-A digester's gas production falls sharply over a few days. What should the operator check first?
+What test result usually gives the earliest warning of a digester upset?
 
-- **A.** Feed rate, temperature, and pH balance
-- **B.** The headworks bar screen loading
-- **C.** The final effluent chlorine residual at the plant
-- **D.** The grit chamber approach velocity
+- **A.** A rising volatile acids to alkalinity ratio
+- **B.** A drop in the volume of the supernatant
+- **C.** A falling pH in the digester sludge
+- **D.** A rise in the temperature of the sludge
 
-**Answer: A. Feed rate, temperature, and pH balance**
+**Answer: A. A rising volatile acids to alkalinity ratio**
 
-Gas output depends on steady feeding, temperature, and pH, so these are checked when production drops.
+The volatile acids to alkalinity ratio rises before the pH drops, so it gives the operator time to act.
 
-### 312: Anaerobic sludge digestion (easy)
+### 312: Anaerobic sludge digestion (medium)
 
-What does destruction of volatile solids in a digester indicate?
+What happens to the carbon dioxide content of digester gas when a digester starts to fail?
 
-- **A.** Grit was removed from the sludge
-- **B.** The effluent was fully disinfected
-- **C.** The pH was raised artificially
-- **D.** Organic solids were broken down
+- **A.** It drops to zero
+- **B.** It stays the same
+- **C.** It turns into oxygen
+- **D.** It rises
 
-**Answer: D. Organic solids were broken down**
+**Answer: D. It rises**
 
-Reduction of volatile solids shows the digester is stabilizing the sludge by breaking down organic matter.
+When methane formers slow down, less methane is made and the carbon dioxide share goes up.
 
 ### 313: Anaerobic sludge digestion (medium)
 
-An operator notices foaming with gas carryover in a digester. Why is this a concern?
+What is the purpose of the flame arrester on a digester gas line?
 
-- **A.** It lowers the digester temperature fast at the plant
-- **B.** It can foul gas lines and overflow solids
-- **C.** It improves the gas combustion quality
-- **D.** It raises the plant effluent chlorine
+- **A.** To remove water from the gas before it is burned
+- **B.** To stop a flame from traveling back to the digester
+- **C.** To light the waste gas burner when the pressure is low
+- **D.** To measure the heat value of the gas being burned
 
-**Answer: B. It can foul gas lines and overflow solids**
+**Answer: B. To stop a flame from traveling back to the digester**
 
-Digester foam can carry into gas piping and overflow structures, causing fouling and housekeeping problems.
+A flame arrester absorbs heat and stops a flame front from moving through the gas pipe.
 
 ### 314: Anaerobic sludge digestion (easy)
 
-Why is anaerobic digester gas handled as a fire and explosion hazard?
+What does the waste gas burner, or flare, do at a digester?
 
-- **A.** The gas raises dissolved oxygen
-- **B.** The gas is inert and harmless
-- **C.** The gas is heavier than grit
-- **D.** Methane is flammable in air
+- **A.** It adds pressure to the gas piping
+- **B.** It heats the sludge fed to the digester
+- **C.** It removes sulfur from the gas
+- **D.** It burns gas that is not being used
 
-**Answer: D. Methane is flammable in air**
+**Answer: D. It burns gas that is not being used**
 
-Methane forms flammable mixtures with air, so digester gas systems need strict ignition-source control.
+Extra gas is burned at the flare so methane is not released to the air.
 
 ### 315: Anaerobic sludge digestion (medium)
 
-A digester's temperature slowly drifts down several degrees. What is the likely effect on treatment?
+Why are sediment and condensate traps drained regularly on digester gas piping?
 
-- **A.** Faster and more complete digestion
-- **B.** Immediate disinfection of the effluent
-- **C.** Slower digestion and lower gas output
-- **D.** Higher grit removal in the chamber
+- **A.** To keep the gas from reaching the burner
+- **B.** To add moisture to the dry digester gas
+- **C.** To keep water from blocking the gas line
+- **D.** To raise the pressure under the cover
 
-**Answer: C. Slower digestion and lower gas output**
+**Answer: C. To keep water from blocking the gas line**
 
-Cooling slows microbial activity, reducing volatile-solids destruction and biogas production.
+Digester gas is wet. Water condenses in the pipes and can block gas flow if the traps are not drained.
 
-### 316: Anaerobic sludge digestion (easy)
+### 316: Anaerobic sludge digestion (medium)
 
-What is supernatant drawn from a digester?
+Which sample shows how much volatile solids a digester is destroying?
 
-- **A.** The clarified liquid layer above the sludge
-- **B.** The captured raw biogas stream
-- **C.** The disinfected final plant effluent at the plant
-- **D.** The settled grit held at the bottom
+- **A.** Volatile solids in the feed and digested sludge
+- **B.** Settleable solids in the raw influent
+- **C.** Chlorine residual in the supernatant
+- **D.** Dissolved oxygen in the feed and digested sludge
 
-**Answer: A. The clarified liquid layer above the sludge**
+**Answer: A. Volatile solids in the feed and digested sludge**
 
-Supernatant is the clarified liquid between the gas and the denser sludge, often returned for treatment.
+Comparing the volatile solids of the feed and the digested sludge gives the percent reduction.
 
-### 317: Anaerobic sludge digestion (medium)
+### 317: Anaerobic sludge digestion (hard)
 
-Why can returning strong digester supernatant to the plant head cause problems?
+What is the danger of drawing sludge from a fixed-cover digester faster than it is fed?
 
-- **A.** It raises the plant effluent clarity
-- **B.** It removes all the grit in the channel at the plant
-- **C.** It instantly lowers the influent flow
-- **D.** It adds BOD and solids load to the processes
+- **A.** The alkalinity can rise above the normal range
+- **B.** The sludge can become too thick to pump or mix
+- **C.** The pressure can rise and lift the cover off the tank
+- **D.** A vacuum can pull air in and form an explosive mix
 
-**Answer: D. It adds BOD and solids load to the processes**
+**Answer: D. A vacuum can pull air in and form an explosive mix**
 
-Strong supernatant adds BOD, solids, and nutrients back to the plant, loading the upstream processes.
+Lowering the level quickly creates a vacuum. Air drawn in can mix with methane or the cover can be damaged.
 
-### 318: Anaerobic sludge digestion (easy)
+### 318: Anaerobic sludge digestion (medium)
 
-Why is good mixing important in an anaerobic digester?
+What well-digested sludge looks and smells like which of these?
 
-- **A.** It keeps contents uniform for steady digestion
-- **B.** It screens out the large debris
-- **C.** It chlorinates the collected biogas
-- **D.** It adds oxygen for the digester microbes at the plant
+- **A.** Black, with a tarry or earthy odor
+- **B.** Light brown, with a rotten odor
+- **C.** Green, with a sharp chlorine odor
+- **D.** Gray, with a strong sour odor
 
-**Answer: A. It keeps contents uniform for steady digestion**
+**Answer: A. Black, with a tarry or earthy odor**
 
-Mixing distributes feed, heat, and microbes evenly, avoiding dead zones and keeping digestion stable.
+Well-digested sludge is dark, drains easily, and has a mild tarry odor. Sour gray sludge is poorly digested.
 
 ### 319: Anaerobic sludge digestion (medium)
 
 Feeding cold sludge to a heated digester can cause which problem?
 
-- **A.** A rise in the effluent chlorine demand
-- **B.** Faster grit settling in the headworks channel
+- **A.** A rise in the alkalinity of the sludge
+- **B.** A drop in the solids content of the feed
 - **C.** A temperature drop that slows the microbes
-- **D.** An immediate boost in biogas production
+- **D.** A sudden increase in the gas produced
 
 **Answer: C. A temperature drop that slows the microbes**
 
@@ -4153,23 +4153,23 @@ Cold feed lowers digester temperature and slows the temperature-sensitive microb
 
 ### 320: Anaerobic sludge digestion (medium)
 
-Why is anaerobic digester gas collected rather than released to the air?
+How is a digester that is turning sour usually treated first?
 
-- **A.** To thicken the plant primary sludge stream
-- **B.** To recover energy and control the hazard
-- **C.** To raise the plant final effluent pH
-- **D.** To remove grit from the raw influent
+- **A.** Drain the tank and refill it with effluent
+- **B.** Reduce the feed and check mixing and heat
+- **C.** Raise the feed and draw off more sludge
+- **D.** Add chlorine and stop the mixing
 
-**Answer: B. To recover energy and control the hazard**
+**Answer: B. Reduce the feed and check mixing and heat**
 
-Collected biogas is a usable fuel and a fire hazard, so it is captured for energy and safety rather than vented.
+Cutting the feed gives methane formers time to catch up. Lime or bicarbonate can be added for alkalinity.
 
 ### 321: Anaerobic sludge digestion (medium)
 
 A digester shows good gas output and stable pH with steady volatile-solids reduction. What does this indicate?
 
-- **A.** The methane formers have been inhibited
-- **B.** The digester is becoming badly overloaded
+- **A.** The methane formers are being inhibited
+- **B.** The digester is becoming overloaded
 - **C.** The digestion process is operating well
 - **D.** The sludge feed should be stopped now
 
@@ -4182,191 +4182,191 @@ Stable pH, steady gas, and good volatile-solids reduction together indicate a he
 An operator sees the digester gas pressure dropping and suspects a leak. Why act promptly?
 
 - **A.** Leaking methane is a fire and safety hazard
-- **B.** A leak cleans the gas piping safely
-- **C.** A leak improves the gas combustion
-- **D.** A leak raises the digester temperature at the plant
+- **B.** A leak removes moisture from the piping
+- **C.** A leak makes the gas burn less cleanly
+- **D.** A leak lets the sludge temperature rise
 
 **Answer: A. Leaking methane is a fire and safety hazard**
 
 A digester gas leak releases flammable methane, a fire and explosion hazard that must be addressed promptly.
 
-### 323: Anaerobic sludge digestion (easy)
+### 323: Anaerobic sludge digestion (medium)
 
-Why is the biogas from digestion often used to heat the digester itself?
+What does seed sludge do when a digester is started up?
 
-- **A.** It thickens the plant primary sludge
-- **B.** It recovers energy to maintain temperature
-- **C.** It removes grit from the raw influent
-- **D.** It disinfects the plant final effluent at the plant
+- **A.** It filters grit out of the first feed
+- **B.** It supplies methane-forming organisms
+- **C.** It lowers the pH to the working range
+- **D.** It supplies oxygen for the first week
 
-**Answer: B. It recovers energy to maintain temperature**
+**Answer: B. It supplies methane-forming organisms**
 
-Burning biogas to heat the digester recovers energy from the sludge and helps hold the process temperature.
+Digesting sludge from a healthy digester brings in methane formers, which grow slowly on their own.
 
-### 324: Disinfection (medium)
+### 324: Disinfection (easy)
 
-An operator applies chlorine but measures no residual after the contact tank. What does this most likely mean?
+Which form of chlorine is a pale yellow liquid often used at small plants?
 
-- **A.** The water is already fully disinfected at the plant
-- **B.** The contact time is far too long now
-- **C.** The sample was badly over-chlorinated
-- **D.** Demand is high, so the dose must increase
+- **A.** Calcium hypochlorite
+- **B.** Chlorine gas
+- **C.** Chlorine dioxide
+- **D.** Sodium hypochlorite
 
-**Answer: D. Demand is high, so the dose must increase**
+**Answer: D. Sodium hypochlorite**
 
-No residual means demand consumed all the chlorine, so the dose or contact must be increased.
+Sodium hypochlorite is liquid bleach. Calcium hypochlorite is a dry solid.
 
 ### 325: Disinfection (medium)
 
-A chlorine contact tank shows signs of short-circuiting. How does that affect disinfection?
+How does sodium hypochlorite change during long storage in a warm room?
 
-- **A.** Some flow gets less than the design contact time
-- **B.** The effluent pH rises sharply
-- **C.** All flow receives extra contact time at the plant
-- **D.** The chlorine demand drops to zero
+- **A.** It loses strength
+- **B.** It becomes acidic
+- **C.** It gains strength
+- **D.** It turns to a solid
 
-**Answer: A. Some flow gets less than the design contact time**
+**Answer: A. It loses strength**
 
-Short-circuiting lets part of the flow exit early with too little contact, weakening disinfection.
+Hypochlorite breaks down with time, heat, and light, so stock should be used fresh and kept cool.
 
-### 326: Disinfection (easy)
+### 326: Disinfection (medium)
 
-Why is adequate chlorine contact time important for disinfection?
+What is used to find a leak at a chlorine gas connection?
 
-- **A.** It thickens the sludge blanket layer
-- **B.** It settles the grit particles out
-- **C.** It raises the final effluent temperature
-- **D.** Pathogens need time to be inactivated
+- **A.** A magnet passed over the fitting
+- **B.** Soap bubbles made with bleach
+- **C.** A lit match held near the fitting
+- **D.** Vapor from an ammonia solution
 
-**Answer: D. Pathogens need time to be inactivated**
+**Answer: D. Vapor from an ammonia solution**
 
-Adequate contact time lets the disinfectant act on organisms, improving pathogen inactivation.
+Ammonia vapor makes a white cloud when it meets chlorine gas.
 
-### 327: Disinfection (medium)
+### 327: Disinfection (easy)
 
-Disinfection is poor despite a good residual, and effluent TSS is high. How do solids affect disinfection?
+What color is chlorine gas?
 
-- **A.** Particles shorten the contact time only
-- **B.** Particles add helpful dissolved oxygen
-- **C.** Particles can shield organisms from the disinfectant
-- **D.** Particles raise the measured chlorine residual at the plant
+- **A.** Dark red
+- **B.** Milky white
+- **C.** Greenish yellow
+- **D.** Pale sky blue
 
-**Answer: C. Particles can shield organisms from the disinfectant**
+**Answer: C. Greenish yellow**
 
-Suspended solids can shelter pathogens from the disinfectant, so solids control supports disinfection.
+Chlorine gas is greenish yellow, has a sharp odor, and is about 2.5 times heavier than air.
 
-### 328: Disinfection (medium)
+### 328: Disinfection (hard)
 
-Why is residual chlorine often removed before the effluent is discharged?
+What happens if too much sulfur dioxide is fed during dechlorination?
 
-- **A.** It adds chlorine back into the effluent at the plant
-- **B.** It is toxic to aquatic life in the receiving water
-- **C.** It raises the final effluent solids
-- **D.** It thickens the digested sludge
+- **A.** It can raise the chlorine residual of the effluent
+- **B.** It can lower the oxygen and pH of the effluent
+- **C.** It can raise the coliform count above the limit
+- **D.** It can turn the effluent a yellow color
 
-**Answer: B. It is toxic to aquatic life in the receiving water**
+**Answer: B. It can lower the oxygen and pH of the effluent**
 
-Residual chlorine harms aquatic life, so it is neutralized before discharge to meet permit toxicity limits.
+Extra sulfur dioxide or sulfite uses up dissolved oxygen and can lower the pH.
 
 ### 329: Disinfection (easy)
 
-Which type of chemical is commonly used to dechlorinate effluent before discharge?
+Which group of bacteria is used to judge how well effluent is disinfected?
 
-- **A.** Additional pressurized chlorine gas at the plant
-- **B.** Powdered activated carbon by itself
-- **C.** A sulfur-based chemical such as sulfur dioxide
-- **D.** Lime added for pH adjustment
+- **A.** Nitrifying bacteria
+- **B.** Sulfur bacteria
+- **C.** Coliform bacteria
+- **D.** Methane bacteria
 
-**Answer: C. A sulfur-based chemical such as sulfur dioxide**
+**Answer: C. Coliform bacteria**
 
-Dechlorination typically uses sulfur-based chemicals such as sulfur dioxide or sodium bisulfite.
+Coliforms are easy to test for and point to fecal contamination, so they are used as indicators.
 
 ### 330: Disinfection (medium)
 
-A UV disinfection system's lamp sleeves are coated with a film. How does this affect disinfection?
+What should an operator do before cleaning UV lamps in a channel?
 
-- **A.** More UV then reaches the water
-- **B.** It raises the free chlorine residual
-- **C.** It lengthens the effective contact time at the plant
-- **D.** Less UV reaches the water, lowering the dose
+- **A.** Raise the lamp output to full power
+- **B.** Add chlorine to the UV channel
+- **C.** Open the channel covers and look at the lamps
+- **D.** Turn off the power and lock it out
 
-**Answer: D. Less UV reaches the water, lowering the dose**
+**Answer: D. Turn off the power and lock it out**
 
-Fouling blocks UV transmission, lowering the delivered dose, so sleeves must be cleaned regularly.
+Lamps carry high voltage and UV light harms eyes and skin, so power is isolated first.
 
-### 331: Disinfection (easy)
+### 331: Disinfection (medium)
 
-Why does effluent UV transmittance matter for UV disinfection performance?
+What do UV lamps lose as they age?
 
-- **A.** It controls the grit channel velocity at the plant
-- **B.** It affects how far UV penetrates the water
-- **C.** It measures the activated sludge age
-- **D.** It directly sets the chlorine demand
+- **A.** Resistance, so the lamps run cooler
+- **B.** Output, so the dose delivered falls
+- **C.** Color, so the effluent turns clear
+- **D.** Weight, so the lamps begin to float
 
-**Answer: B. It affects how far UV penetrates the water**
+**Answer: B. Output, so the dose delivered falls**
 
-Low UV transmittance from cloudy or colored water cuts penetration and the effective dose delivered.
+UV output drops with hours of use. Lamps are replaced on a schedule before the dose is too low.
 
 ### 332: Disinfection (medium)
 
-An operator finds disinfection worsens whenever effluent turbidity spikes. What is the best long-term fix?
+What is combined chlorine residual?
 
-- **A.** Improve upstream solids and turbidity control
-- **B.** Reduce the UV lamp output level
-- **C.** Increase the final effluent flow rate at the plant
-- **D.** Lower the contact tank water level
+- **A.** Chlorine joined with ammonia as chloramines
+- **B.** Chlorine mixed with sulfur dioxide
+- **C.** Chlorine from two feed points in one tank
+- **D.** Chlorine gas dissolved under high pressure
 
-**Answer: A. Improve upstream solids and turbidity control**
+**Answer: A. Chlorine joined with ammonia as chloramines**
 
-Better upstream solids control improves both chlorine and UV disinfection reliability over the long term.
+When ammonia is present, chlorine forms chloramines. They disinfect, but more slowly than free chlorine.
 
-### 333: Disinfection (easy)
+### 333: Disinfection (medium)
 
-What does the chlorine residual measurement tell the operator?
+A chlorine contact tank has a layer of sludge on the bottom. Why should it be cleaned?
 
-- **A.** The digester daily gas volume
-- **B.** Disinfectant remains after demand is met
-- **C.** The influent daily BOD loading
-- **D.** The grit chamber approach velocity at the plant
+- **A.** The sludge lets the flow move more slowly
+- **B.** The sludge uses chlorine and cuts contact time
+- **C.** The sludge raises the chlorine residual reading
+- **D.** The sludge makes the tank hold more water
 
-**Answer: B. Disinfectant remains after demand is met**
+**Answer: B. The sludge uses chlorine and cuts contact time**
 
-Residual chlorine is what remains after demand, indicating disinfecting capacity is still available.
+Settled solids add chlorine demand, shelter bacteria, and take up tank volume.
 
 ### 334: Disinfection (medium)
 
-Chlorine use rises sharply though plant flow is steady. What is a plausible cause?
+Where should the chlorine residual sample for disinfection control be taken?
 
-- **A.** Higher demand from more organics or ammonia
-- **B.** The UV lamps are shining too brightly
-- **C.** The contact tank has grown too long
-- **D.** The effluent has simply become too clean at the plant
+- **A.** At the end of the contact tank
+- **B.** At the top of the storage tank
+- **C.** At the chlorine injection point
+- **D.** At the primary clarifier inlet
 
-**Answer: A. Higher demand from more organics or ammonia**
+**Answer: A. At the end of the contact tank**
 
-Increased organics, ammonia, or solids raise chlorine demand, so dose climbs to hold the same residual.
+The sample at the end of the contact period shows the residual left after the demand and contact time.
 
-### 335: Disinfection (easy)
+### 335: Disinfection (medium)
 
-Why is a serpentine, baffled chlorine contact tank preferred over an open basin?
+Why is chlorine mixed quickly with the effluent at the feed point?
 
-- **A.** It heats up the effluent stream
-- **B.** It removes grit particles by gravity
-- **C.** It mixes effluent back with the influent at the plant
-- **D.** It promotes plug flow and full contact time
+- **A.** To keep it from reaching ammonia
+- **B.** To let the solids settle sooner
+- **C.** To strip it out before discharge
+- **D.** To spread it through all of the flow
 
-**Answer: D. It promotes plug flow and full contact time**
+**Answer: D. To spread it through all of the flow**
 
-Baffling creates plug-flow conditions that reduce short-circuiting and help ensure the design contact time.
+Fast mixing brings chlorine into contact with organisms in the whole flow before the contact tank.
 
 ### 336: Disinfection (medium)
 
 Why is a continuous chlorine residual analyzer on the contact-tank effluent useful?
 
-- **A.** It controls the grit channel approach velocity
-- **B.** It measures the influent daily BOD load
+- **A.** It counts the bacteria left in the effluent
+- **B.** It measures the BOD of the influent each hour
 - **C.** It tracks disinfection in near real time
-- **D.** It records the digester daily gas volume
+- **D.** It records the gas made by the digester
 
 **Answer: C. It tracks disinfection in near real time**
 
@@ -4374,90 +4374,90 @@ A continuous residual analyzer gives near-real-time feedback so operators can ke
 
 ### 337: Disinfection (easy)
 
-What is the purpose of effluent disinfection at a treatment plant?
+Which device feeds liquid hypochlorite at a set rate?
 
-- **A.** To raise the final effluent BOD
-- **B.** To inactivate disease-causing organisms
-- **C.** To thicken the waste sludge stream
-- **D.** To remove grit from the final flow at the plant
+- **A.** An air lift pump
+- **B.** A chemical metering pump
+- **C.** A progressing cavity sludge pump
+- **D.** A centrifugal lift pump
 
-**Answer: B. To inactivate disease-causing organisms**
+**Answer: B. A chemical metering pump**
 
-Disinfection inactivates pathogens so the discharged effluent is safer for the receiving water.
+Metering pumps deliver small, repeatable volumes, so the chlorine dose can be set and adjusted.
 
 ### 338: Disinfection (medium)
 
-How is ultraviolet disinfection different from chlorination in how it works?
+What is one advantage of UV disinfection over chlorine?
 
-- **A.** UV uses light rather than a chemical
-- **B.** UV filters solids with fine screens
-- **C.** UV settles pathogens out by gravity
-- **D.** UV adds chlorine gas to the effluent
+- **A.** It leaves no toxic residual in the effluent
+- **B.** It keeps disinfecting after the discharge
+- **C.** It needs no electric power to operate
+- **D.** It works well in cloudy, high-solids effluent
 
-**Answer: A. UV uses light rather than a chemical**
+**Answer: A. It leaves no toxic residual in the effluent**
 
-UV disinfection uses light to damage organisms' genetic material rather than adding a chemical disinfectant.
+UV adds no chemical, so dechlorination is not needed. It does need clear water and power.
 
 ### 339: Disinfection (medium)
 
 An operator sees the chlorine residual swinging widely over a shift at steady flow. What should be checked first?
 
-- **A.** The grit hopper fill level
-- **B.** The digester gas production rate at the plant
-- **C.** The raw influent sampling times
+- **A.** The level in the grit hopper
+- **B.** The gas production rate of the digester
+- **C.** The sampling times for the influent
 - **D.** The chlorine feed control and mixing
 
 **Answer: D. The chlorine feed control and mixing**
 
 Erratic residual at steady flow often traces to feed-control or mixing problems that should be checked first.
 
-### 340: Disinfection (easy)
+### 340: Disinfection (hard)
 
-What is chlorine demand in a wastewater effluent?
+A coliform test shows a high count, but the chlorine residual was normal. What should be checked?
 
-- **A.** The flow through the contact tank
-- **B.** The chlorine left after the contact time at the plant
-- **C.** Chlorine consumed before a residual appears
-- **D.** The pH of the chlorinated water
+- **A.** Pond depth, weeds, and bank erosion
+- **B.** Digester pH, heat, and gas production
+- **C.** Contact time, mixing, and effluent solids
+- **D.** Grit removal, screening, and flow records
 
-**Answer: C. Chlorine consumed before a residual appears**
+**Answer: C. Contact time, mixing, and effluent solids**
 
-Chlorine demand is the amount consumed by reactions in the water before a measurable residual remains.
+A normal residual does not prove disinfection. Short-circuiting, poor mixing, or solids can protect organisms.
 
 ### 341: Disinfection (hard)
 
 A plant's dechlorination chemical feed fails and effluent residual chlorine rises. Why is this an urgent concern?
 
-- **A.** It improves the effluent clarity
-- **B.** It raises the effluent dissolved oxygen at the plant
-- **C.** It lowers the plant chemical cost
+- **A.** It makes the effluent look cloudy
+- **B.** It raises the effluent dissolved oxygen
+- **C.** It lowers the effluent bacteria count too far
 - **D.** Residual chlorine can harm the receiving water
 
 **Answer: D. Residual chlorine can harm the receiving water**
 
 A dechlorination failure lets toxic residual chlorine reach the receiving water, risking a permit violation.
 
-### 342: Disinfection (easy)
+### 342: Disinfection (medium)
 
-Why must gaseous chlorine be stored and handled with strict precautions?
+What should be done with the water spray at a leaking chlorine cylinder?
 
-- **A.** It is toxic and corrosive if released
-- **B.** It raises the room oxygen level
-- **C.** It will not react with any metals
-- **D.** It is a harmless, non-reactive gas at the plant
+- **A.** Keep water off the leak
+- **B.** Flood the floor with water
+- **C.** Fill the cylinder with water
+- **D.** Aim the water at the leak
 
-**Answer: A. It is toxic and corrosive if released**
+**Answer: A. Keep water off the leak**
 
-Chlorine gas is toxic and corrosive, so storage, handling, and leak-response planning require strict care.
+Water makes a chlorine leak worse because it forms acids that corrode the metal.
 
 ### 343: Disinfection (medium)
 
 An operator must verify disinfection is adequate during a high-flow event. Which factor is most at risk?
 
-- **A.** The raw influent screening rate
-- **B.** The grit chamber approach velocity at the plant
+- **A.** The headloss across the bar screen
+- **B.** The velocity in the grit chamber
 - **C.** The contact time as flow rises in the tank
-- **D.** The digester gas pressure reading
+- **D.** The gas pressure in the digester
 
 **Answer: C. The contact time as flow rises in the tank**
 
@@ -4465,51 +4465,51 @@ Higher flow shortens contact time in a fixed tank, putting disinfection most at 
 
 ### 344: Effluent disinfection and discharge limits (medium)
 
-An NPDES permit sets both a bacteria limit and a maximum residual chlorine limit. Why can meeting both be a balancing act?
+Under 40 CFR Part 133, what is the 30-day average limit for BOD5 from secondary treatment?
 
-- **A.** Using less chlorine meets both limits at once
-- **B.** Dose enough to disinfect, then dechlorinate the excess
-- **C.** Chlorine has no effect on either of the limits
-- **D.** Dosing more chlorine meets both limits at once at the plant
+- **A.** 45 mg/L
+- **B.** 30 mg/L
+- **C.** 60 mg/L
+- **D.** 10 mg/L
 
-**Answer: B. Dose enough to disinfect, then dechlorinate the excess**
+**Answer: B. 30 mg/L**
 
-Operators must dose enough to disinfect yet dechlorinate so residual stays under the toxicity limit.
+The federal secondary treatment standard is a 30-day average of 30 mg/L and a 7-day average of 45 mg/L.
 
 ### 345: Effluent disinfection and discharge limits (medium)
 
-Why does an NPDES permit cap total residual chlorine in the discharge?
+Under 40 CFR Part 133, what percent of BOD5 and TSS must secondary treatment normally remove?
 
-- **A.** Chlorine adds BOD to the receiving water at the plant
-- **B.** Chlorine removes dissolved oxygen demand
-- **C.** Chlorine raises the final effluent flow
-- **D.** Residual chlorine is toxic to aquatic life
+- **A.** 50 percent
+- **B.** 99 percent
+- **C.** 65 percent
+- **D.** 85 percent
 
-**Answer: D. Residual chlorine is toxic to aquatic life**
+**Answer: D. 85 percent**
 
-Permits limit residual chlorine because it is toxic to fish and aquatic organisms in the receiving water.
+The 30-day average percent removal must be at least 85 percent for BOD5 and for TSS.
 
-### 346: Effluent disinfection and discharge limits (easy)
+### 346: Effluent disinfection and discharge limits (medium)
 
-Under the Clean Water Act, what is the goal of effluent limits on pathogens?
+What effluent pH range does the federal secondary treatment standard allow?
 
-- **A.** To raise the plant's influent flow rate at the plant
-- **B.** To protect public health and receiving waters
-- **C.** To increase the plant's chemical sales
-- **D.** To thicken the plant's digested sludge
+- **A.** 6.5 to 7.5
+- **B.** 6.0 to 9.0
+- **C.** 5.0 to 7.0
+- **D.** 7.0 to 10.0
 
-**Answer: B. To protect public health and receiving waters**
+**Answer: B. 6.0 to 9.0**
 
-NPDES effluent limits protect human health and aquatic life in the waters that receive the treated discharge.
+40 CFR Part 133 requires the effluent pH to stay between 6.0 and 9.0.
 
 ### 347: Effluent disinfection and discharge limits (hard)
 
 A plant exceeds its effluent fecal coliform limit on one sample. What is the appropriate operator response?
 
 - **A.** Investigate the cause and follow reporting steps
-- **B.** Discard the sample and report a pass
-- **C.** Wait until the next quarter to review it at the plant
-- **D.** Average it with passing samples quietly
+- **B.** Discard the sample and report a passing result
+- **C.** Wait until the next quarter to look into it
+- **D.** Average it with samples that passed the limit
 
 **Answer: A. Investigate the cause and follow reporting steps**
 
@@ -4519,10 +4519,10 @@ A limit exceedance is investigated and reported per the permit, not hidden or av
 
 Why does a discharge monitoring report require accurate, complete data?
 
-- **A.** It controls the digester feeding rate
-- **B.** It schedules the operator training classes at the plant
+- **A.** It shows the energy used by each process
+- **B.** It lists the training that operators have finished
 - **C.** It is the legal record of permit compliance
-- **D.** It sets the plant's daily chemical order
+- **D.** It sets the plant's chemical order for the month
 
 **Answer: C. It is the legal record of permit compliance**
 
@@ -4532,9 +4532,9 @@ The discharge monitoring report is the legal compliance record, so its data must
 
 What is the purpose of an effluent limit in an NPDES permit?
 
-- **A.** To define the operator certification grade at the plant
-- **B.** To set the plant's internal energy budget
-- **C.** To schedule the plant maintenance work
+- **A.** To define the grade each operator must hold
+- **B.** To set the plant's yearly operating budget
+- **C.** To schedule the plant's maintenance work
 - **D.** To cap pollutants to protect the receiving water
 
 **Answer: D. To cap pollutants to protect the receiving water**
@@ -4546,9 +4546,9 @@ Effluent limits cap the pollutants a plant may discharge to protect the quality 
 A plant consistently meets its bacteria limit but trends near the chlorine residual cap. What is the best proactive step?
 
 - **A.** Optimize dechlorination to keep residual in check
-- **B.** Raise the chlorine dose well above demand at the plant
-- **C.** Ignore the trend until a violation occurs
-- **D.** Stop sampling the residual to avoid data
+- **B.** Raise the chlorine dose well above the demand
+- **C.** Take no action until a violation occurs
+- **D.** Stop sampling the residual to avoid a bad result
 
 **Answer: A. Optimize dechlorination to keep residual in check**
 
