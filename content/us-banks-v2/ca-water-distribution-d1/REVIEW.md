@@ -804,7 +804,7 @@ Which problem is typical at the end of a branched system?
 - **A.** Pressure runs higher than anywhere else
 - **B.** Water can stagnate and lose its chlorine residual
 - **C.** Flow reverses direction several times an hour
-- **D.** The pipe must be larger than in a looped layout
+- **D.** The pipe there must be larger than in a looped layout
 
 **Answer: B. Water can stagnate and lose its chlorine residual**
 
@@ -2346,27 +2346,27 @@ Cutting can release fibers that harm the lungs when inhaled, so methods that lim
 
 ### 181: Purpose of disinfection, chlorine demand, residual and total chlorine (easy)
 
-What is the primary goal of disinfecting drinking water in distribution?
+A small well system has no chlorinator, and a routine sample is E. coli-positive. What does disinfection protect customers from in this case?
 
-- **A.** To raise the water pressure
-- **B.** To color-code the supply
-- **C.** To remove the hardness minerals that scale pipe walls
-- **D.** To inactivate disease-causing microorganisms
+- **A.** Hard water scale in heaters
+- **B.** High pressure in the mains
+- **C.** Corrosion of copper plumbing
+- **D.** Illness from fecal organisms
 
-**Answer: D. To inactivate disease-causing microorganisms**
+**Answer: D. Illness from fecal organisms**
 
-Disinfection is used to inactivate pathogens; it is not a method for softening, pressurizing, or marking the water.
+E. coli points to fecal contamination. Disinfection inactivates organisms that can make people sick.
 
 ### 182: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
 
 How is chlorine demand best described in water treatment?
 
-- **A.** The pH of the water
-- **B.** The chlorine consumed before a residual remains
-- **C.** The reserve of chlorine gas that is stored on the plant site
-- **D.** The pressure in the feed line
+- **A.** The chlorine added during a main repair
+- **B.** The chlorine used up before a residual remains
+- **C.** The chlorine left at the end of the system
+- **D.** The chlorine stored at the plant for a week
 
-**Answer: B. The chlorine consumed before a residual remains**
+**Answer: B. The chlorine used up before a residual remains**
 
 Chlorine demand is the amount of chlorine used up by reactions before a measurable free residual is left.
 
@@ -2374,12 +2374,12 @@ Chlorine demand is the amount of chlorine used up by reactions before a measurab
 
 How is free chlorine residual best understood?
 
-- **A.** The chloride ion level
-- **B.** The total of every chlorine compound measured in the sample
-- **C.** The disinfecting chlorine still available in the water
-- **D.** The chlorine lost to demand
+- **A.** Chlorine that has turned into chloride
+- **B.** Chlorine already combined with ammonia
+- **C.** Chlorine still available to disinfect
+- **D.** Chlorine used up by iron in the pipe
 
-**Answer: C. The disinfecting chlorine still available in the water**
+**Answer: C. Chlorine still available to disinfect**
 
 Free chlorine residual is the portion still available to disinfect, distinct from combined or total chlorine.
 
@@ -2387,38 +2387,38 @@ Free chlorine residual is the portion still available to disinfect, distinct fro
 
 What does total chlorine represent in a sample?
 
-- **A.** The sum of free and combined chlorine present
-- **B.** The small fraction of chlorine bound as chloramine only
-- **C.** The raw dose applied
-- **D.** The chlorine demand value
+- **A.** Free chlorine plus combined chlorine
+- **B.** Free chlorine minus combined chlorine
+- **C.** The chlorine used up by the demand
+- **D.** The chlorine fed at the plant each day
 
-**Answer: A. The sum of free and combined chlorine present**
+**Answer: A. Free chlorine plus combined chlorine**
 
 Total chlorine is the sum of free available chlorine and combined chlorine such as chloramines.
 
 ### 185: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
 
-Why is contact time important when disinfecting water?
+A tank must give 30 minutes of contact time, but higher demand has cut it to 15. What can the operator raise to make up for it?
 
-- **A.** It meters the flow
-- **B.** The feed pump must warm up before it can run well
-- **C.** It sets the pipe diameter
-- **D.** Pathogens need time exposed to the disinfectant
+- **A.** The pH
+- **B.** The water temperature
+- **C.** The pipe diameter
+- **D.** The chlorine residual
 
-**Answer: D. Pathogens need time exposed to the disinfectant**
+**Answer: D. The chlorine residual**
 
-Disinfection depends on both residual concentration and the contact time pathogens are exposed to it.
+Contact time and residual work together. With half the time, about twice the residual gives the same disinfection.
 
 ### 186: Purpose of disinfection, chlorine demand, residual and total chlorine (medium)
 
 A new main is disinfected but the water smells strongly of chlorine. What step comes before returning it to use?
 
-- **A.** Lower the cover depth
-- **B.** Flush and, if needed, dechlorinate the main
-- **C.** Raise the applied dose to overcome the strong odor noticed
-- **D.** Paint the exposed fittings
+- **A.** Leave it closed until the next month
+- **B.** Flush it and dechlorinate the discharge
+- **C.** Add more chlorine until the smell fades
+- **D.** Open customer services to use the water
 
-**Answer: B. Flush and, if needed, dechlorinate the main**
+**Answer: B. Flush it and dechlorinate the discharge**
 
 High-chlorine water from disinfection is flushed and dechlorinated before the main is placed into service.
 
@@ -2426,12 +2426,12 @@ High-chlorine water from disinfection is flushed and dechlorinated before the ma
 
 Why is dechlorination used before discharging chlorinated flushing water?
 
-- **A.** To meter the discharge
-- **B.** To raise the water pH
-- **C.** To protect fish and aquatic life in receiving waters
-- **D.** To increase the chlorine residual that reaches the storm drain
+- **A.** To make the flushed water clearer
+- **B.** To save the chlorine for use in the next main
+- **C.** To protect fish and other aquatic life
+- **D.** To keep the storm drain from corroding
 
-**Answer: C. To protect fish and aquatic life in receiving waters**
+**Answer: C. To protect fish and other aquatic life**
 
 Chlorinated water is toxic to aquatic life, so it is dechlorinated before release to the environment.
 
@@ -2439,12 +2439,12 @@ Chlorinated water is toxic to aquatic life, so it is dechlorinated before releas
 
 What is the first step when disinfecting a storage reservoir after cleaning?
 
-- **A.** Apply chlorine to reach the target dose and contact time
-- **B.** Paint the exterior shell
-- **C.** Fill the reservoir and return it to service without testing
-- **D.** Remove the vent screens
+- **A.** Apply chlorine at the target dose
+- **B.** Lower the pressure in the zone
+- **C.** Take a coliform sample at once
+- **D.** Fill the tank and open the outlet
 
-**Answer: A. Apply chlorine to reach the target dose and contact time**
+**Answer: A. Apply chlorine at the target dose**
 
 A cleaned reservoir is chlorinated to a target dose and held for contact time, then tested before use.
 
@@ -2452,12 +2452,12 @@ A cleaned reservoir is chlorinated to a target dose and held for contact time, t
 
 Which condition increases the chlorine dose a water needs?
 
-- **A.** A higher content of reacting organic and inorganic matter
-- **B.** A supply that has already been fully treated and polished
-- **C.** Very cold clean water
-- **D.** A short clean pipe run
+- **A.** More organic matter and iron in the water
+- **B.** Less organic matter and iron in the water
+- **C.** A shorter time in the distribution system
+- **D.** A drop in the water temperature
 
-**Answer: A. A higher content of reacting organic and inorganic matter**
+**Answer: A. More organic matter and iron in the water**
 
 Water with more oxidizable organic and inorganic matter exerts a higher chlorine demand and needs a larger dose.
 
@@ -2465,12 +2465,12 @@ Water with more oxidizable organic and inorganic matter exerts a higher chlorine
 
 Why measure chlorine residual at points throughout distribution?
 
-- **A.** To locate buried valves
-- **B.** To set the pump speed
-- **C.** To confirm protection is holding across the system
-- **D.** To calculate the monthly water bill for each customer served
+- **A.** To check the depth of each main
+- **B.** To measure how fast the water is moving
+- **C.** To confirm protection across the system
+- **D.** To find which customers use the most water
 
-**Answer: C. To confirm protection is holding across the system**
+**Answer: C. To confirm protection across the system**
 
 Residual monitoring across the system confirms that disinfection is holding and flags areas losing protection.
 
@@ -2478,12 +2478,12 @@ Residual monitoring across the system confirms that disinfection is holding and 
 
 What is breakpoint chlorination?
 
-- **A.** A drop in line pressure
-- **B.** A planned break in feeding chlorine during low demand hours
-- **C.** A type of pipe joint
-- **D.** Dosing past the point where demand is satisfied
+- **A.** Stopping the dose when demand is low
+- **B.** Dosing just enough to form chloramines
+- **C.** Splitting the dose between two plants
+- **D.** Dosing past the point where demand is met
 
-**Answer: D. Dosing past the point where demand is satisfied**
+**Answer: D. Dosing past the point where demand is met**
 
 Breakpoint chlorination adds chlorine beyond the demand so a free available residual develops.
 
@@ -2491,12 +2491,12 @@ Breakpoint chlorination adds chlorine beyond the demand so a free available resi
 
 How does warm water generally affect chlorine residual in the mains?
 
-- **A.** Pipe diameter grows
-- **B.** Residual tends to decay faster in warmer water
-- **C.** Residual stays fixed regardless of the water temperature held
-- **D.** Pressure drops sharply
+- **A.** The residual turns into fluoride
+- **B.** The residual fades faster in warm water
+- **C.** The residual lasts longer in warm water
+- **D.** The residual is the same at any temperature
 
-**Answer: B. Residual tends to decay faster in warmer water**
+**Answer: B. The residual fades faster in warm water**
 
 Warmer water speeds chemical and biological reactions, so chlorine residual decays faster.
 
@@ -2504,12 +2504,12 @@ Warmer water speeds chemical and biological reactions, so chlorine residual deca
 
 Why is a well disinfected after new construction or repair?
 
-- **A.** To meter the draw
-- **B.** To inactivate organisms introduced during the work
-- **C.** To raise the yield the well can deliver to the system
-- **D.** To lower the water age
+- **A.** To seal the open space around the casing
+- **B.** To kill organisms brought in by the work
+- **C.** To remove sand from the well screen
+- **D.** To raise the water level in the casing
 
-**Answer: B. To inactivate organisms introduced during the work**
+**Answer: B. To kill organisms brought in by the work**
 
 Disinfection of a well after construction or repair inactivates organisms introduced during the work.
 
@@ -2517,12 +2517,12 @@ Disinfection of a well after construction or repair inactivates organisms introd
 
 What does a chlorine residual of zero at a sample point suggest?
 
-- **A.** The water there is certainly of the highest possible quality
-- **B.** The meter is new
-- **C.** Protection may be lost and the cause needs checking
-- **D.** The pressure is too high
+- **A.** The water is free of all bacteria there
+- **B.** The meter at that point has stopped
+- **C.** Protection may be lost, so find the cause
+- **D.** The dose at the plant is too high
 
-**Answer: C. Protection may be lost and the cause needs checking**
+**Answer: C. Protection may be lost, so find the cause**
 
 A zero residual suggests protection is lost at that point and warrants investigation of the cause.
 
@@ -2530,12 +2530,12 @@ A zero residual suggests protection is lost at that point and warrants investiga
 
 Which practice helps keep a residual at a distant dead end?
 
-- **A.** A routine flushing program that turns the water over
-- **B.** Raising the plant output
-- **C.** Permanently sealing the branch off from the rest of the grid
-- **D.** Removing the valve
+- **A.** Flushing on a regular schedule
+- **B.** Lowering the plant's chlorine dose
+- **C.** Closing the valve to the branch
+- **D.** Raising the pressure in the main
 
-**Answer: A. A routine flushing program that turns the water over**
+**Answer: A. Flushing on a regular schedule**
 
 Flushing turns over stagnant water at dead ends and helps restore a protective residual there.
 
@@ -2543,12 +2543,12 @@ Flushing turns over stagnant water at dead ends and helps restore a protective r
 
 Why is calcium hypochlorite handled carefully around organics?
 
-- **A.** It meters the dose
-- **B.** It lowers the pH sharply
-- **C.** It is an inert powder that poses no handling hazard at all
-- **D.** It is a strong oxidizer that can react and ignite
+- **A.** It is a gas that collects near the floor
+- **B.** It is a liquid that freezes very easily
+- **C.** It is a strong acid that can dissolve pipe
+- **D.** It is a strong oxidizer that can start a fire
 
-**Answer: D. It is a strong oxidizer that can react and ignite**
+**Answer: D. It is a strong oxidizer that can start a fire**
 
 Calcium hypochlorite is a strong oxidizer that can react with organics and cause fire, so it is stored carefully.
 
@@ -2556,12 +2556,12 @@ Calcium hypochlorite is a strong oxidizer that can react with organics and cause
 
 What is the benefit of chloramines as a distribution residual?
 
-- **A.** They raise system pressure
-- **B.** They end all sampling
-- **C.** They persist longer than free chlorine in long systems
-- **D.** They act instantly and so remove any need for contact time
+- **A.** They can be made on site at a low cost
+- **B.** They form without any ammonia
+- **C.** They last longer than free chlorine
+- **D.** They work faster than free chlorine
 
-**Answer: C. They persist longer than free chlorine in long systems**
+**Answer: C. They last longer than free chlorine**
 
 Chloramines are more stable than free chlorine, giving a longer-lasting residual in extensive systems.
 
@@ -2569,12 +2569,12 @@ Chloramines are more stable than free chlorine, giving a longer-lasting residual
 
 Why confirm a residual after a main is disinfected and refilled?
 
-- **A.** To verify disinfection before the main carries water
-- **B.** To slow the pump
-- **C.** To raise the cover
-- **D.** To document the hours the disinfection crew worked that day
+- **A.** To confirm that disinfection was adequate
+- **B.** To measure the pressure in the main
+- **C.** To find out how much the water weighs
+- **D.** To confirm that the pipe is the right size
 
-**Answer: A. To verify disinfection before the main carries water**
+**Answer: A. To confirm that disinfection was adequate**
 
 Confirming residual after disinfection verifies treatment before the main is returned to service.
 
@@ -2582,12 +2582,12 @@ Confirming residual after disinfection verifies treatment before the main is ret
 
 What happens if too little chlorine is applied to meet demand?
 
-- **A.** Pressure rises in the zone
-- **B.** The water becomes overdosed and corrosive to the mains
-- **C.** The meter stops
-- **D.** A protective free residual may not develop
+- **A.** The pipe may corrode faster
+- **B.** The water may turn too acidic
+- **C.** The pressure may drop
+- **D.** No lasting residual may form
 
-**Answer: D. A protective free residual may not develop**
+**Answer: D. No lasting residual may form**
 
 If the dose fails to meet demand, a free available residual may not form and protection is incomplete.
 
@@ -2595,12 +2595,12 @@ If the dose fails to meet demand, a free available residual may not form and pro
 
 How does organic matter affect disinfection byproduct formation?
 
-- **A.** More organic matter reliably lowers the byproducts formed
-- **B.** More organic matter tends to raise byproduct levels
-- **C.** It changes only pressure
-- **D.** It has no effect
+- **A.** More organic matter forms fewer byproducts
+- **B.** More organic matter forms more byproducts
+- **C.** Organic matter removes byproducts already formed
+- **D.** Organic matter has no part in the reaction
 
-**Answer: B. More organic matter tends to raise byproduct levels**
+**Answer: B. More organic matter forms more byproducts**
 
 Chlorine reacting with natural organic matter forms byproducts, so more organics tend to raise byproduct levels.
 
@@ -2608,12 +2608,12 @@ Chlorine reacting with natural organic matter forms byproducts, so more organics
 
 Why is the chlorine feed point chosen to allow mixing and contact?
 
-- **A.** So the dose disperses and gets adequate contact time
-- **B.** So the feed equipment stays near the billing office for access
-- **C.** To raise the pipe cover
-- **D.** To meter the flow
+- **A.** So the chlorine mixes and has time to work
+- **B.** So the chlorine leaves as gas before use
+- **C.** So the chlorine stays at the bottom of the pipe
+- **D.** So the chlorine reaches only large customers
 
-**Answer: A. So the dose disperses and gets adequate contact time**
+**Answer: A. So the chlorine mixes and has time to work**
 
 Feed points are placed to allow mixing and sufficient contact time for effective disinfection.
 
@@ -2621,12 +2621,12 @@ Feed points are placed to allow mixing and sufficient contact time for effective
 
 What is a sign of nitrification in a chloraminated system?
 
-- **A.** A rise in line pressure
-- **B.** Loss of residual along with rising nitrite
-- **C.** A larger pipe bore
-- **D.** A steady and unusually strong chloramine residual
+- **A.** Rising pressure with falling flow
+- **B.** Falling residual with rising nitrite
+- **C.** Falling turbidity with rising pH
+- **D.** Rising residual with falling nitrite
 
-**Answer: B. Loss of residual along with rising nitrite**
+**Answer: B. Falling residual with rising nitrite**
 
 Nitrification consumes the chloramine residual and raises nitrite, signaling bacterial activity in the system.
 
@@ -2634,12 +2634,12 @@ Nitrification consumes the chloramine residual and raises nitrite, signaling bac
 
 Why hold a disinfected main for a specified contact period?
 
-- **A.** To let the installation crew complete unrelated paperwork
-- **B.** To cool the pipe
-- **C.** To raise the pressure
-- **D.** To give the chlorine time to inactivate organisms
+- **A.** To let trapped air escape from the pipe
+- **B.** To bring the pressure up slowly
+- **C.** To let the joints dry and harden
+- **D.** To give the chlorine time to work
 
-**Answer: D. To give the chlorine time to inactivate organisms**
+**Answer: D. To give the chlorine time to work**
 
 The contact period gives chlorine time to inactivate organisms before the main is flushed and tested.
 
@@ -2647,77 +2647,77 @@ The contact period gives chlorine time to inactivate organisms before the main i
 
 What should be checked before superchlorinating a main near homes?
 
-- **A.** A way to raise the dose far above the planned target level
-- **B.** The meter brand
-- **C.** Plans to flush and dechlorinate the high-chlorine water
-- **D.** The paint on the hydrant
+- **A.** A plan to double the dose near the homes
+- **B.** A plan to send the water to the plant
+- **C.** A plan to flush and dechlorinate the water
+- **D.** A plan to raise the pressure overnight
 
-**Answer: C. Plans to flush and dechlorinate the high-chlorine water**
+**Answer: C. A plan to flush and dechlorinate the water**
 
 Before superchlorination near customers, crews plan to flush and dechlorinate the strong chlorine water safely.
 
 ### 205: Turbidity, pH and nitrate (easy)
 
-What does turbidity in water measure?
+A customer's glass of water is cloudy, then clears from the bottom up in a minute. What is the cause?
 
-- **A.** The cloudiness caused by suspended particles
-- **B.** The water pressure
-- **C.** The total amount of dissolved chlorine left in the water
-- **D.** The pipe age
+- **A.** Air bubbles
+- **B.** Too much chlorine
+- **C.** Suspended clay
+- **D.** Dissolved iron
 
-**Answer: A. The cloudiness caused by suspended particles**
+**Answer: A. Air bubbles**
 
-Turbidity is a measure of cloudiness from suspended particles; it is not a pressure or chlorine measurement.
+Air bubbles rise and leave the glass clear. Clay would settle slowly to the bottom instead.
 
 ### 206: Turbidity, pH and nitrate (medium)
 
-Why is high turbidity a concern for disinfection?
+A main break stirs up sediment and the water stays cloudy for hours. Why should the residual be checked too?
 
-- **A.** It meters flow
-- **B.** Particles can shield microorganisms from the disinfectant
-- **C.** It raises the pressure
-- **D.** Clear particles would instead raise the measured chlorine residual
+- **A.** Sediment can turn into chlorine
+- **B.** Sediment can use up the chlorine
+- **C.** Sediment can make the water softer
+- **D.** Sediment can raise the pressure
 
-**Answer: B. Particles can shield microorganisms from the disinfectant**
+**Answer: B. Sediment can use up the chlorine**
 
-Particles can shield microbes from disinfectant and exert demand, so turbidity interferes with disinfection.
+Stirred-up sediment adds chlorine demand and can shelter microbes, so both turbidity and residual are checked after a break.
 
 ### 207: Turbidity, pH and nitrate (easy)
 
 What does pH describe about water?
 
-- **A.** The flow velocity
-- **B.** The number of coliform colonies grown in a sample test
-- **C.** The pipe size
-- **D.** How acidic or basic the water is
+- **A.** How hard or soft it is
+- **B.** How clear or cloudy it is
+- **C.** How warm or cold it is
+- **D.** How acidic or basic it is
 
-**Answer: D. How acidic or basic the water is**
+**Answer: D. How acidic or basic it is**
 
 pH indicates how acidic or basic water is and influences corrosion and disinfection effectiveness.
 
 ### 208: Turbidity, pH and nitrate (medium)
 
-Why is nitrate in drinking water a health concern?
+What is the maximum contaminant level for nitrate, measured as nitrogen?
 
-- **A.** It raises the pressure
-- **B.** It slowly thickens the interior walls of the service pipe
-- **C.** It can harm infants by affecting oxygen in blood
-- **D.** It colors the water
+- **A.** 45 mg/L
+- **B.** 1 mg/L
+- **C.** 10 mg/L
+- **D.** 100 mg/L
 
-**Answer: C. It can harm infants by affecting oxygen in blood**
+**Answer: C. 10 mg/L**
 
-Nitrate is regulated because high levels can cause methemoglobinemia in infants by affecting blood oxygen.
+The limit is 10 mg/L as nitrogen. It protects infants, whose blood can lose the ability to carry oxygen.
 
 ### 209: Turbidity, pH and nitrate (medium)
 
 What is a common source of nitrate in groundwater?
 
-- **A.** Natural chlorine that is added during well construction
-- **B.** New pipe coatings
-- **C.** Fertilizer runoff and septic system seepage
-- **D.** High line pressure
+- **A.** Chlorine used in the well
+- **B.** Leaves on the ground surface
+- **C.** Fertilizer and septic systems
+- **D.** Rust from the well's steel casing
 
-**Answer: C. Fertilizer runoff and septic system seepage**
+**Answer: C. Fertilizer and septic systems**
 
 Nitrate often enters groundwater from fertilizer runoff and septic systems rather than from treatment chemicals.
 
@@ -2725,12 +2725,12 @@ Nitrate often enters groundwater from fertilizer runoff and septic systems rathe
 
 Which organisms do coliform tests serve as an indicator for?
 
-- **A.** The pipe material
-- **B.** The exact species of fish living in the source water
-- **C.** The pump efficiency
-- **D.** Possible presence of fecal contamination
+- **A.** Corrosion of the pipe
+- **B.** Too much hardness in the main
+- **C.** A low chlorine demand at the tap
+- **D.** Possible fecal contamination
 
-**Answer: D. Possible presence of fecal contamination**
+**Answer: D. Possible fecal contamination**
 
 Coliforms are indicator organisms whose presence suggests possible fecal contamination and a pathway for pathogens.
 
@@ -2738,12 +2738,12 @@ Coliforms are indicator organisms whose presence suggests possible fecal contami
 
 What does a positive coliform result indicate at a basic level?
 
-- **A.** Certain and immediate illness for everyone who drank it
-- **B.** A possible contamination pathway to investigate
-- **C.** A rise in pressure
-- **D.** A new meter fault
+- **A.** Each customer is certain to become ill
+- **B.** A pathway for contamination may exist
+- **C.** The laboratory used the wrong bottle
+- **D.** The water has too much chlorine
 
-**Answer: B. A possible contamination pathway to investigate**
+**Answer: B. A pathway for contamination may exist**
 
 A positive coliform sample signals a possible contamination pathway that must be investigated, not certain illness.
 
@@ -2751,12 +2751,12 @@ A positive coliform sample signals a possible contamination pathway that must be
 
 Why is a sanitary survey of a water source performed?
 
-- **A.** To identify risks that could contaminate the supply
-- **B.** To paint the wellhead
-- **C.** To set the pump curve
-- **D.** To measure the exact daily revenue the utility collects
+- **A.** To find risks that could pollute the supply
+- **B.** To measure the flow at each hydrant
+- **C.** To choose the paint for the storage tank
+- **D.** To set the price of water for the year
 
-**Answer: A. To identify risks that could contaminate the supply**
+**Answer: A. To find risks that could pollute the supply**
 
 A sanitary survey identifies potential contamination risks around a source so they can be corrected.
 
@@ -2764,12 +2764,12 @@ A sanitary survey identifies potential contamination risks around a source so th
 
 What is the hydrologic cycle?
 
-- **A.** The continuous movement of water through the environment
-- **B.** A pump test method
-- **C.** A schedule for routine flushing of each distribution zone
-- **D.** A billing cycle
+- **A.** Water moving through air, land and sea
+- **B.** Water moving through a pump and motor
+- **C.** Water moving from the plant out to homes
+- **D.** Water moving in and out of a tank
 
-**Answer: A. The continuous movement of water through the environment**
+**Answer: A. Water moving through air, land and sea**
 
 The hydrologic cycle is the ongoing movement of water through evaporation, precipitation, and runoff.
 
@@ -2777,12 +2777,12 @@ The hydrologic cycle is the ongoing movement of water through evaporation, preci
 
 Why does well depth matter for source protection?
 
-- **A.** It raises line pressure
-- **B.** It meters flow
-- **C.** Deeper aquifers are often better shielded from surface contamination
-- **D.** A deeper well mainly lowers the chlorine demand of its water
+- **A.** Deep aquifers need no well casing
+- **B.** Deep aquifers refill in one day
+- **C.** Deep aquifers are often better protected
+- **D.** Deep aquifers have warmer water pumps
 
-**Answer: C. Deeper aquifers are often better shielded from surface contamination**
+**Answer: C. Deep aquifers are often better protected**
 
 Deeper, confined aquifers are often better protected from surface contamination than shallow sources.
 
@@ -2790,12 +2790,12 @@ Deeper, confined aquifers are often better protected from surface contamination 
 
 What is unidirectional flushing designed to do?
 
-- **A.** Add chlorine to the tank
-- **B.** Reverse the direction of every service line in the area
-- **C.** Read the meters
-- **D.** Scour sediment by driving flow one way at high velocity
+- **A.** Drain the system slowly to save water
+- **B.** Push water both ways to mix the chlorine
+- **C.** Fill the storage tank from the bottom
+- **D.** Push water one way fast enough to scour the pipe
 
-**Answer: D. Scour sediment by driving flow one way at high velocity**
+**Answer: D. Push water one way fast enough to scour the pipe**
 
 Unidirectional flushing isolates segments and drives flow one direction at high velocity to scour sediment.
 
@@ -2803,10 +2803,10 @@ Unidirectional flushing isolates segments and drives flow one direction at high 
 
 Why can low pH water be a problem in distribution?
 
-- **A.** It ends sampling
+- **A.** It can raise the pressure inside the pipe
 - **B.** It can corrode pipe and release metals
-- **C.** It thickens the protective scale far too much
-- **D.** It raises stored volume
+- **C.** It can leave thick scale in the pipe
+- **D.** It can make chlorine stop working
 
 **Answer: B. It can corrode pipe and release metals**
 
@@ -2816,12 +2816,12 @@ Low pH water tends to be corrosive, dissolving pipe scale and releasing metals s
 
 What does a rise in source turbidity often prompt?
 
-- **A.** A new paint coat
-- **B.** Removal of all valves
-- **C.** An automatic increase in the pressure held in the system
-- **D.** A closer look at treatment and possible disinfection changes
+- **A.** A shorter route for the samplers
+- **B.** A higher system pressure
+- **C.** A lower chlorine dose
+- **D.** A closer look at treatment
 
-**Answer: D. A closer look at treatment and possible disinfection changes**
+**Answer: D. A closer look at treatment**
 
 A turbidity rise can signal a source change and prompts review of treatment and disinfection adequacy.
 
@@ -2829,12 +2829,12 @@ A turbidity rise can signal a source change and prompts review of treatment and 
 
 Which factor most affects how aggressive water is toward metal pipe?
 
-- **A.** The valve box color
-- **B.** The balance of pH and alkalinity
-- **C.** The hydrant spacing
-- **D.** The exact installation date stamped on the pipe barrel
+- **A.** Its flow and direction
+- **B.** Its pH and alkalinity
+- **C.** Its depth and pressure
+- **D.** Its color and any odor
 
-**Answer: B. The balance of pH and alkalinity**
+**Answer: B. Its pH and alkalinity**
 
 Corrosivity depends largely on pH and alkalinity, which govern the protective scale on pipe surfaces.
 
@@ -2842,12 +2842,12 @@ Corrosivity depends largely on pH and alkalinity, which govern the protective sc
 
 Why protect a wellhead from surface drainage?
 
-- **A.** To keep runoff and contaminants out of the well
-- **B.** To meter the draw
-- **C.** To cool the pump
-- **D.** To raise the pressure the well delivers to the mains
+- **A.** To keep runoff out of the well
+- **B.** To keep the well house dry inside
+- **C.** To keep the water level steady
+- **D.** To keep the pump from freezing
 
-**Answer: A. To keep runoff and contaminants out of the well**
+**Answer: A. To keep runoff out of the well**
 
 A protected wellhead keeps surface runoff and contaminants from entering the well and the aquifer.
 
@@ -2855,12 +2855,12 @@ A protected wellhead keeps surface runoff and contaminants from entering the wel
 
 What does nitrate testing of a new source help determine?
 
-- **A.** How much chlorine gas the site will need to store yearly
-- **B.** The pipe diameter
-- **C.** Whether the water meets the nitrate standard for use
-- **D.** The meter size
+- **A.** Whether the well is deep enough
+- **B.** Whether the pump is large enough
+- **C.** Whether the water is safe to use
+- **D.** Whether the pipe is thick enough
 
-**Answer: C. Whether the water meets the nitrate standard for use**
+**Answer: C. Whether the water is safe to use**
 
 Nitrate testing shows whether a source meets the drinking water standard before it is placed into use.
 
@@ -2868,12 +2868,12 @@ Nitrate testing shows whether a source meets the drinking water standard before 
 
 Why are pathogens, not just indicators, the ultimate concern?
 
-- **A.** They raise pressure
-- **B.** They color water
-- **C.** They are harmless microbes used only to calibrate meters
-- **D.** They are the organisms that actually cause disease
+- **A.** They are found in each sample
+- **B.** They are what makes water cloudy
+- **C.** They are easier to test for
+- **D.** They are what makes people sick
 
-**Answer: D. They are the organisms that actually cause disease**
+**Answer: D. They are what makes people sick**
 
 Pathogens are the disease-causing organisms; indicators like coliforms only signal a possible pathway for them.
 
@@ -2881,12 +2881,12 @@ Pathogens are the disease-causing organisms; indicators like coliforms only sign
 
 How does temperature affect biological activity in a source?
 
-- **A.** It changes only pressure
-- **B.** Warmer water tends to increase microbial activity
-- **C.** Warmer water reliably stops all microbial growth outright
-- **D.** It has no effect
+- **A.** Microbes die off in warm water
+- **B.** Microbes grow faster in warm water
+- **C.** Microbes grow faster in cold water
+- **D.** Microbes grow the same at any temperature
 
-**Answer: B. Warmer water tends to increase microbial activity**
+**Answer: B. Microbes grow faster in warm water**
 
 Warmer water generally increases microbial and chemical activity, affecting quality and disinfectant demand.
 
@@ -2894,12 +2894,12 @@ Warmer water generally increases microbial and chemical activity, affecting qual
 
 What is static pressure in a water main?
 
-- **A.** The weight of the pipe
-- **B.** The flow speed
-- **C.** The pressure measured when the water is not moving
-- **D.** The pressure read only during the peak fire-flow test event
+- **A.** The pressure at the pump suction
+- **B.** The pressure lost to friction
+- **C.** The pressure when water is not moving
+- **D.** The pressure while a hydrant is flowing
 
-**Answer: C. The pressure measured when the water is not moving**
+**Answer: C. The pressure when water is not moving**
 
 Static pressure is measured under no-flow conditions and differs from pressure read while water flows.
 
@@ -2908,9 +2908,9 @@ Static pressure is measured under no-flow conditions and differs from pressure r
 How does dynamic (residual) pressure compare with static pressure?
 
 - **A.** It is measured during flow and is usually lower
-- **B.** It ignores elevation
-- **C.** It is the pipe mass
-- **D.** It is measured during flow and is reliably higher than static
+- **B.** It is measured with no flow and is usually lower
+- **C.** It is measured with no flow and is usually higher
+- **D.** It is measured during flow and is usually higher
 
 **Answer: A. It is measured during flow and is usually lower**
 
@@ -2920,12 +2920,12 @@ Residual or dynamic pressure, read during flow, is normally lower than the no-fl
 
 About how much pressure does 100 feet of elevation produce?
 
-- **A.** About 10 psi
-- **B.** About 2 psi
-- **C.** About 43 psi from the elevation alone
-- **D.** About 100 psi matching the number of feet of height
+- **A.** 100 psi
+- **B.** 231 psi
+- **C.** 43 psi
+- **D.** 23 psi
 
-**Answer: C. About 43 psi from the elevation alone**
+**Answer: C. 43 psi**
 
 Each foot adds about 0.433 psi, so 100 feet of elevation yields roughly 43 psi of static pressure.
 
@@ -2933,12 +2933,12 @@ Each foot adds about 0.433 psi, so 100 feet of elevation yields roughly 43 psi o
 
 Why does a distribution system include storage?
 
-- **A.** To treat the raw source water before it is distributed
-- **B.** To equalize demand and provide a reserve
-- **C.** To meter use
-- **D.** To raise the water pH
+- **A.** To treat the raw water for a second time
+- **B.** To meet peak demand and hold a reserve
+- **C.** To take the place of pressure zones
+- **D.** To keep the pumps running all day
 
-**Answer: B. To equalize demand and provide a reserve**
+**Answer: B. To meet peak demand and hold a reserve**
 
 Storage equalizes varying demand and holds a reserve for peak use, fire flow, and emergencies.
 
@@ -2946,12 +2946,12 @@ Storage equalizes varying demand and holds a reserve for peak use, fire flow, an
 
 What causes water hammer in a main?
 
-- **A.** A rapid change in flow such as fast valve closure
-- **B.** Steady low demand
-- **C.** A slow, careful opening of a hydrant during flushing
-- **D.** A new coating
+- **A.** A fast change in flow
+- **B.** A small leak at a joint
+- **C.** A slow change in temperature
+- **D.** A long period of low use
 
-**Answer: A. A rapid change in flow such as fast valve closure**
+**Answer: A. A fast change in flow**
 
 Water hammer is a pressure surge from an abrupt flow change, such as closing a valve too quickly.
 
@@ -2959,12 +2959,12 @@ Water hammer is a pressure surge from an abrupt flow change, such as closing a v
 
 How does an elevated tank support system pressure?
 
-- **A.** It shrinks the pipe
-- **B.** It runs a pump without stopping through the night
-- **C.** It adds chlorine
-- **D.** Its water level provides a steady hydraulic head
+- **A.** The air above the water pushes it down
+- **B.** The weight of its steel pushes on the main
+- **C.** The pump inside it runs day and night
+- **D.** The height of its water gives steady pressure
 
-**Answer: D. Its water level provides a steady hydraulic head**
+**Answer: D. The height of its water gives steady pressure**
 
 An elevated tank's water surface elevation sets a stable hydraulic head that helps steady system pressure.
 
@@ -2972,12 +2972,12 @@ An elevated tank's water surface elevation sets a stable hydraulic head that hel
 
 Why keep velocity in mains within a reasonable range?
 
-- **A.** It colors the pipe
-- **B.** It sets the meter size
-- **C.** High velocity raises head loss and surge risk
-- **D.** Low velocity on its own improves the disinfection of the water
+- **A.** High velocity uses up the chlorine
+- **B.** High velocity makes the water too warm
+- **C.** High velocity adds friction and surge risk
+- **D.** High velocity lets sediment settle out
 
-**Answer: C. High velocity raises head loss and surge risk**
+**Answer: C. High velocity adds friction and surge risk**
 
 Excessive velocity increases friction head loss and the risk of surges when flow changes.
 
@@ -2985,12 +2985,12 @@ Excessive velocity increases friction head loss and the risk of surges when flow
 
 What is a pressure zone in a distribution system?
 
-- **A.** A single length of pipe that carries only fire flow
-- **B.** An area kept within a set pressure range by controls
-- **C.** A sampling bottle
-- **D.** A type of water meter
+- **A.** An area served by a single customer
+- **B.** An area kept within a set pressure range
+- **C.** An area that uses only water from wells
+- **D.** An area where the mains have no valves
 
-**Answer: B. An area kept within a set pressure range by controls**
+**Answer: B. An area kept within a set pressure range**
 
 A pressure zone is an area served within a target pressure range, created by elevation, valves, and pumps.
 
@@ -2998,12 +2998,12 @@ A pressure zone is an area served within a target pressure range, created by ele
 
 Why might a hilly service area need multiple pressure zones?
 
-- **A.** To keep pressures acceptable across different elevations
-- **B.** To end valve use
-- **C.** To let one pump serve every elevation without any help
-- **D.** To lower water age
+- **A.** To keep pressure safe at each elevation
+- **B.** To give each street its own meter
+- **C.** To keep the chlorine dose the same
+- **D.** To let the mains be made of steel
 
-**Answer: A. To keep pressures acceptable across different elevations**
+**Answer: A. To keep pressure safe at each elevation**
 
 Dividing hilly areas into zones keeps pressures within acceptable limits despite large elevation changes.
 
@@ -3011,12 +3011,12 @@ Dividing hilly areas into zones keeps pressures within acceptable limits despite
 
 What happens to static pressure as elevation increases above a source?
 
-- **A.** It increases steadily with greater height above the supply
-- **B.** It becomes negative
+- **A.** It increases
+- **B.** It rises, then falls
 - **C.** It stays the same
-- **D.** It decreases with greater height above the supply
+- **D.** It decreases
 
-**Answer: D. It decreases with greater height above the supply**
+**Answer: D. It decreases**
 
 Static pressure decreases as a point rises in elevation above the supplying water surface.
 
@@ -3024,12 +3024,12 @@ Static pressure decreases as a point rises in elevation above the supplying wate
 
 How does demand typically change during a day?
 
-- **A.** It peaks only at 3 a.m.
-- **B.** It stays perfectly level through the day and the night
-- **C.** It holds steady all week
-- **D.** It peaks in the morning and in the evening
+- **A.** It stays level through the whole day
+- **B.** It peaks at about three in the morning
+- **C.** It peaks only on weekend nights
+- **D.** It peaks in the morning and evening
 
-**Answer: D. It peaks in the morning and in the evening**
+**Answer: D. It peaks in the morning and evening**
 
 Daily demand usually peaks in the morning and evening, which storage and pumping must accommodate.
 
@@ -3037,12 +3037,12 @@ Daily demand usually peaks in the morning and evening, which storage and pumping
 
 Why is a looped layout generally preferred over dead ends?
 
-- **A.** It supplies demand from more than one direction
-- **B.** It stops disinfection
-- **C.** It costs far less per foot than any dead-end branch does
-- **D.** It needs no valves
+- **A.** Water can reach each area from two directions
+- **B.** Water loses more pressure on the way
+- **C.** Water flows to each area in one direction only
+- **D.** Water stays longer in the pipe before use
 
-**Answer: A. It supplies demand from more than one direction**
+**Answer: A. Water can reach each area from two directions**
 
 Looping feeds demand from multiple directions, improving reliability and reducing dead-end water-quality problems.
 
@@ -3050,12 +3050,12 @@ Looping feeds demand from multiple directions, improving reliability and reducin
 
 What does the hydraulic grade line show?
 
-- **A.** The pipe age
-- **B.** The depth at which the pipe is buried below the street
-- **C.** The energy level the flowing water would rise to
-- **D.** The chlorine level
+- **A.** The slope of the ground above the pipe
+- **B.** The depth of the pipe below the street
+- **C.** The level to which water would rise in a tube
+- **D.** The route of the pipe on the map
 
-**Answer: C. The energy level the flowing water would rise to**
+**Answer: C. The level to which water would rise in a tube**
 
 The hydraulic grade line represents the energy level, or elevation, to which flowing water would rise.
 
@@ -3063,12 +3063,12 @@ The hydraulic grade line represents the energy level, or elevation, to which flo
 
 Why can a sudden large demand lower pressure nearby?
 
-- **A.** It cools the pipe
-- **B.** Increased flow raises head loss and drops pressure
-- **C.** It adds chlorine
-- **D.** Increased flow instead raises pressure throughout the zone
+- **A.** More flow closes the check valves
+- **B.** More flow means more friction loss
+- **C.** More flow makes the tank rise
+- **D.** More flow means less friction loss
 
-**Answer: B. Increased flow raises head loss and drops pressure**
+**Answer: B. More flow means more friction loss**
 
 A large demand increases flow and head loss, which can lower pressure in the surrounding area.
 
@@ -3076,12 +3076,12 @@ A large demand increases flow and head loss, which can lower pressure in the sur
 
 What is the effect of a partly closed valve on downstream pressure?
 
-- **A.** It adds head loss and lowers downstream pressure
-- **B.** It adds residual
-- **C.** It meters the flow
-- **D.** It raises downstream pressure above the supply level
+- **A.** It lowers the pressure while water is flowing
+- **B.** It turns the flow in the other direction
+- **C.** It keeps the pressure the same at any flow
+- **D.** It raises the pressure while water is flowing
 
-**Answer: A. It adds head loss and lowers downstream pressure**
+**Answer: A. It lowers the pressure while water is flowing**
 
 A partly closed valve throttles flow, adding head loss and reducing downstream pressure.
 
@@ -3089,12 +3089,12 @@ A partly closed valve throttles flow, adding head loss and reducing downstream p
 
 Why are pressure readings logged at several locations?
 
-- **A.** To age the mains
-- **B.** To understand how pressure varies across the system
-- **C.** To set the pipe color
-- **D.** To calculate the revenue collected from each service area
+- **A.** To see how much chlorine is in use
+- **B.** To see how pressure varies in the system
+- **C.** To see how old each of the mains is
+- **D.** To see how much each customer pays
 
-**Answer: B. To understand how pressure varies across the system**
+**Answer: B. To see how pressure varies in the system**
 
 Logging pressures at several points shows how pressure varies and helps find problems across the system.
 
@@ -3102,12 +3102,12 @@ Logging pressures at several points shows how pressure varies and helps find pro
 
 What is backsiphonage?
 
-- **A.** A steady rise in the supply pressure during peak demand
-- **B.** A meter reading
-- **C.** Reverse flow caused by negative pressure in the main
-- **D.** A kind of pipe joint
+- **A.** Reverse flow caused by a customer's booster pump
+- **B.** Forward flow caused by a booster pump
+- **C.** Reverse flow caused by low main pressure
+- **D.** Forward flow caused by a tall tank
 
-**Answer: C. Reverse flow caused by negative pressure in the main**
+**Answer: C. Reverse flow caused by low main pressure**
 
 Backsiphonage is reverse flow drawn into the system by negative or reduced pressure.
 
@@ -3115,12 +3115,12 @@ Backsiphonage is reverse flow drawn into the system by negative or reduced press
 
 What is backpressure backflow?
 
-- **A.** A planned reduction in demand during the overnight hours
-- **B.** A valve type
-- **C.** A tank vent
-- **D.** Reverse flow when downstream pressure exceeds supply
+- **A.** Reverse flow when the main loses pressure
+- **B.** Forward flow when a customer opens a tap
+- **C.** Forward flow when a tank is refilling
+- **D.** Reverse flow when a customer's pressure is higher
 
-**Answer: D. Reverse flow when downstream pressure exceeds supply**
+**Answer: D. Reverse flow when a customer's pressure is higher**
 
 Backpressure backflow occurs when a connected system's pressure exceeds the supply and pushes water back.
 
@@ -3128,12 +3128,12 @@ Backpressure backflow occurs when a connected system's pressure exceeds the supp
 
 Which device protects against both backsiphonage and backpressure?
 
-- **A.** A single check valve placed at the service meter box
-- **B.** An air vent
-- **C.** A gate valve
-- **D.** A reduced-pressure principle backflow assembly
+- **A.** An atmospheric vacuum breaker
+- **B.** A pressure vacuum breaker assembly
+- **C.** A hose bibb vacuum breaker
+- **D.** A reduced-pressure principle assembly
 
-**Answer: D. A reduced-pressure principle backflow assembly**
+**Answer: D. A reduced-pressure principle assembly**
 
 The reduced-pressure principle assembly protects against both backsiphonage and backpressure.
 
@@ -3141,12 +3141,12 @@ The reduced-pressure principle assembly protects against both backsiphonage and 
 
 Why is an air gap a reliable backflow safeguard?
 
-- **A.** It meters flow
-- **B.** A physical separation leaves no path for reverse flow
-- **C.** It adds chlorine
-- **D.** A spring check reseats each time the pressure shifts
+- **A.** The gap filters the water as it falls
+- **B.** The gap leaves no path for reverse flow
+- **C.** The gap needs a test only every ten years
+- **D.** The gap adds pressure to the supply
 
-**Answer: B. A physical separation leaves no path for reverse flow**
+**Answer: B. The gap leaves no path for reverse flow**
 
 An air gap physically separates the supply from the receiving vessel, leaving no path for backflow.
 
@@ -3154,12 +3154,12 @@ An air gap physically separates the supply from the receiving vessel, leaving no
 
 When tapping a pressurized main for a service, what is important?
 
-- **A.** Using a tapping sleeve and valve to keep service on
-- **B.** Reading the meter
-- **C.** Painting the saddle
-- **D.** Shutting off the entire pressure zone before the tap
+- **A.** Using a tapping sleeve and valve
+- **B.** Lowering the chlorine dose
+- **C.** Cutting out a section of pipe
+- **D.** Draining the main for a mile
 
-**Answer: A. Using a tapping sleeve and valve to keep service on**
+**Answer: A. Using a tapping sleeve and valve**
 
 Wet taps use a tapping sleeve and valve so the main stays pressurized and in service during the connection.
 
@@ -3167,10 +3167,10 @@ Wet taps use a tapping sleeve and valve so the main stays pressurized and in ser
 
 Why confirm a cross-connection survey of a new customer?
 
-- **A.** To establish the monthly billing rate for the account
-- **B.** To age the pipe
+- **A.** To find the age of the customer's building
+- **B.** To find the size of the customer's yard
 - **C.** To find hazards that need backflow protection
-- **D.** To set the pump curve
+- **D.** To find how many people live on the property
 
 **Answer: C. To find hazards that need backflow protection**
 
@@ -3180,12 +3180,12 @@ A cross-connection survey finds hazards on the premises so proper backflow prote
 
 What is the purpose of a pressure-reducing valve on a main?
 
-- **A.** To add chlorine
-- **B.** To hold downstream pressure at a lower set point
-- **C.** To boost upstream pressure during firefighting operations
-- **D.** To meter use
+- **A.** To let water flow in both directions
+- **B.** To hold a lower pressure downstream
+- **C.** To hold a higher pressure downstream
+- **D.** To measure the flow to a zone
 
-**Answer: B. To hold downstream pressure at a lower set point**
+**Answer: B. To hold a lower pressure downstream**
 
 A pressure-reducing valve keeps downstream pressure at a steady lower set point to protect pipes and plumbing.
 
@@ -3193,12 +3193,12 @@ A pressure-reducing valve keeps downstream pressure at a steady lower set point 
 
 How does storage help meet fire-flow demand?
 
-- **A.** It supplies a large reserve volume during a fire
-- **B.** It increases the chlorine residual throughout the system
-- **C.** It lowers the pipe size
-- **D.** It ages the water
+- **A.** It supplies extra water during a fire
+- **B.** It raises the elevation of the hydrants
+- **C.** It makes the fire hoses lighter
+- **D.** It keeps the pumps from starting
 
-**Answer: A. It supplies a large reserve volume during a fire**
+**Answer: A. It supplies extra water during a fire**
 
 Storage provides a reserve volume that can meet high fire-flow rates beyond normal supply capacity.
 
@@ -3206,12 +3206,12 @@ Storage provides a reserve volume that can meet high fire-flow rates beyond norm
 
 Why is water age a design concern for storage and loops?
 
-- **A.** It raises pressure
-- **B.** Long detention reliably improves the taste of the water
-- **C.** Long detention lets residual decay and quality drop
-- **D.** It meters flow
+- **A.** Old water becomes colder
+- **B.** Old water gains pressure
+- **C.** Old water loses its residual
+- **D.** Old water removes scale
 
-**Answer: C. Long detention lets residual decay and quality drop**
+**Answer: C. Old water loses its residual**
 
 Long detention raises water age, allowing residual to decay and quality to decline, so designs limit it.
 
@@ -3219,12 +3219,12 @@ Long detention raises water age, allowing residual to decay and quality to decli
 
 What does adequate system pressure help prevent?
 
-- **A.** Valve exercising
-- **B.** The formation of any protective scale on the pipe wall
-- **C.** Meter overreading
-- **D.** Intrusion of contaminants through leaks and joints
+- **A.** Valves closing by themselves
+- **B.** Chlorine leaving through the meters
+- **C.** Scale forming inside the mains
+- **D.** Contaminants entering through leaks
 
-**Answer: D. Intrusion of contaminants through leaks and joints**
+**Answer: D. Contaminants entering through leaks**
 
 Maintaining positive pressure helps keep contaminants from being drawn in through leaks and joints.
 
@@ -3232,12 +3232,12 @@ Maintaining positive pressure helps keep contaminants from being drawn in throug
 
 Why avoid very high pressures in a distribution system?
 
-- **A.** They stress pipe and plumbing and raise leakage
-- **B.** They reliably improve the disinfection of the water supply
-- **C.** They lower the water age
-- **D.** They meter flow
+- **A.** It strains pipes and increases leaks
+- **B.** It lets the water become stagnant
+- **C.** It lowers the flow at each tap
+- **D.** It stops the meters from turning
 
-**Answer: A. They stress pipe and plumbing and raise leakage**
+**Answer: A. It strains pipes and increases leaks**
 
 Excessive pressure stresses pipes and fixtures and increases leakage, so pressures are kept within limits.
 
@@ -3245,12 +3245,12 @@ Excessive pressure stresses pipes and fixtures and increases leakage, so pressur
 
 What does a cross-tie between zones usually include?
 
-- **A.** A storage tank
-- **B.** A generator
-- **C.** A regulating or isolation valve to control the link
-- **D.** An open pipe with no valve joining the two zones
+- **A.** A pump that runs in both directions
+- **B.** A meter that has been removed
+- **C.** A valve to control the flow between them
+- **D.** A tank that is shared by both zones
 
-**Answer: C. A regulating or isolation valve to control the link**
+**Answer: C. A valve to control the flow between them**
 
 Cross-ties between zones use regulating or isolation valves to control flow between them.
 
@@ -3258,12 +3258,12 @@ Cross-ties between zones use regulating or isolation valves to control flow betw
 
 Why does a service connection include a shutoff?
 
-- **A.** To age the line
-- **B.** To raise the pressure delivered to that one customer
-- **C.** To add chlorine
-- **D.** To isolate the customer without affecting the main
+- **A.** To add chlorine for one customer
+- **B.** To raise the water pressure for one customer
+- **C.** To measure how much one customer uses
+- **D.** To shut off one customer without closing the main
 
-**Answer: D. To isolate the customer without affecting the main**
+**Answer: D. To shut off one customer without closing the main**
 
 A service shutoff lets crews isolate a single customer for work without shutting down the main.
 
@@ -3271,12 +3271,12 @@ A service shutoff lets crews isolate a single customer for work without shutting
 
 How does friction loss change with pipe length?
 
-- **A.** Longer pipe runs reliably reduce the friction loss
-- **B.** Longer pipe runs produce greater friction loss
-- **C.** It raises pressure
-- **D.** It has no effect
+- **A.** Longer pipe has less friction loss
+- **B.** Longer pipe has more friction loss
+- **C.** Friction loss depends only on color
+- **D.** Friction loss is the same at any length
 
-**Answer: B. Longer pipe runs produce greater friction loss**
+**Answer: B. Longer pipe has more friction loss**
 
 Friction head loss increases with the length of pipe the water travels through at a given flow.
 
@@ -3284,12 +3284,12 @@ Friction head loss increases with the length of pipe the water travels through a
 
 Why is pipe material matched to the soil and water it will see?
 
-- **A.** To skip valves
-- **B.** To make all installed pipe arrive in one uniform color
-- **C.** To limit corrosion and extend service life
-- **D.** To end flushing needs
+- **A.** To keep the pipe from being seen
+- **B.** To make each street use the same pipe
+- **C.** To limit corrosion and make the pipe last
+- **D.** To avoid the need for any valves in the street
 
-**Answer: C. To limit corrosion and extend service life**
+**Answer: C. To limit corrosion and make the pipe last**
 
 Matching material to corrosive soil and water chemistry limits corrosion and extends the pipe's service life.
 
@@ -3297,12 +3297,12 @@ Matching material to corrosive soil and water chemistry limits corrosion and ext
 
 What is a key property that makes ductile iron pipe common?
 
-- **A.** Very low cost per foot only
-- **B.** Strength and resistance to internal pressure
-- **C.** A clear see-through wall
-- **D.** A complete freedom from any need for corrosion control
+- **A.** It is safe from any kind of corrosion
+- **B.** It is strong and handles high pressure
+- **C.** It bends easily around tight corners
+- **D.** It is light enough for one person to carry
 
-**Answer: B. Strength and resistance to internal pressure**
+**Answer: B. It is strong and handles high pressure**
 
 Ductile iron is valued for strength and pressure resistance, though it still needs corrosion protection in bad soils.
 
@@ -3310,12 +3310,12 @@ Ductile iron is valued for strength and pressure resistance, though it still nee
 
 Why is PVC pipe widely used for distribution mains?
 
-- **A.** It conducts electricity so it is easy to locate by metal detector
-- **B.** It needs no fittings
-- **C.** It filters the water
-- **D.** It resists corrosion and is relatively light to handle
+- **A.** It is heavy and stays in place
+- **B.** It is made from recycled steel
+- **C.** It is found easily with a magnetic locator
+- **D.** It is light and does not corrode
 
-**Answer: D. It resists corrosion and is relatively light to handle**
+**Answer: D. It is light and does not corrode**
 
 PVC resists corrosion and is light to handle, but being nonmetallic it needs tracer wire for locating.
 
@@ -3323,51 +3323,51 @@ PVC resists corrosion and is light to handle, but being nonmetallic it needs tra
 
 What is the purpose of bedding beneath a new main?
 
-- **A.** To support the pipe evenly and spread loads
-- **B.** To color the pipe
-- **C.** To speed up the disinfection step before the main is used
-- **D.** To raise the water pH
+- **A.** To support the pipe evenly
+- **B.** To seal the pipe joints
+- **C.** To keep the water warm
+- **D.** To mark where the pipe lies underground
 
-**Answer: A. To support the pipe evenly and spread loads**
+**Answer: A. To support the pipe evenly**
 
 Bedding supports the pipe uniformly and distributes loads, reducing point stresses that cause breaks.
 
-### 257: Pipe materials and applications (medium)
+### 257: Pipe materials and applications (easy)
 
-Why is trench backfill compacted in layers?
+A repaired trench in a street has sunk two inches after a month. What was most likely done wrong?
 
-- **A.** To raise chlorine demand
-- **B.** To cause the installed pipe to float toward the surface
-- **C.** To limit later settlement that stresses the pipe
-- **D.** To skip bedding
+- **A.** The water pressure was too low
+- **B.** The main was laid too deep
+- **C.** The backfill was not compacted well
+- **D.** The chlorine dose was too high
 
-**Answer: C. To limit later settlement that stresses the pipe**
+**Answer: C. The backfill was not compacted well**
 
-Compacting backfill in lifts limits settlement that can stress the pipe and damage the surface above.
+Loose backfill settles under traffic. Placing it in thin layers and compacting each one prevents this.
 
-### 258: Pipe materials and applications (medium)
+### 258: Pipe materials and applications (easy)
 
-What does a thrust block resist at a fitting?
+Which fitting needs a thrust block or restrained joint?
 
-- **A.** The water pH change
-- **B.** The meter reading
-- **C.** The slow corrosion forming on the outside of the pipe
-- **D.** The thrust force that tends to push the fitting out
+- **A.** A corporation stop
+- **B.** A meter box
+- **C.** A straight coupling
+- **D.** A 90-degree bend
 
-**Answer: D. The thrust force that tends to push the fitting out**
+**Answer: D. A 90-degree bend**
 
-Thrust blocks transfer the thrust at bends, tees, and dead ends into undisturbed soil so fittings stay put.
+Water pressure pushes outward where flow changes direction, so bends, tees, caps and reducers must be held in place.
 
 ### 259: Pipe materials and applications (hard)
 
 Why are restrained joints used at some bends?
 
-- **A.** To hold fittings against thrust where blocks will not fit
-- **B.** To meter flow
-- **C.** To raise cover depth
-- **D.** To add a measured chlorine dose to the passing water
+- **A.** To hold the pipe where a block will not fit
+- **B.** To keep the pipe from touching the wet soil
+- **C.** To make the pipe easier to take apart
+- **D.** To let the pipe move freely in the trench
 
-**Answer: A. To hold fittings against thrust where blocks will not fit**
+**Answer: A. To hold the pipe where a block will not fit**
 
 Restrained joints resist thrust along the pipe where thrust blocks are impractical, keeping fittings in place.
 
@@ -3375,12 +3375,12 @@ Restrained joints resist thrust along the pipe where thrust blocks are impractic
 
 What should be confirmed before backfilling a new joint?
 
-- **A.** That the hydrant is painted
-- **B.** That the joint is assembled correctly and holds pressure
-- **C.** That the valve is gone
-- **D.** That the open trench has first been filled with water
+- **A.** That the hydrants have been opened
+- **B.** That it is put together correctly
+- **C.** That the trench has filled with water
+- **D.** That it has been painted on the outside of the bell
 
-**Answer: B. That the joint is assembled correctly and holds pressure**
+**Answer: B. That it is put together correctly**
 
 Crews confirm the joint is correctly assembled and leak-free before backfilling so a fault is not buried.
 
@@ -3388,38 +3388,38 @@ Crews confirm the joint is correctly assembled and leak-free before backfilling 
 
 Why are utility locates requested before excavation?
 
-- **A.** To meter the water used
-- **B.** To paint the curb
-- **C.** To raise the water pressure in the work area first
-- **D.** To avoid striking buried gas, electric, or other lines
+- **A.** To learn how old the street is
+- **B.** To raise the pressure in the main
+- **C.** To find the best soil for backfill
+- **D.** To avoid hitting buried utilities
 
-**Answer: D. To avoid striking buried gas, electric, or other lines**
+**Answer: D. To avoid hitting buried utilities**
 
 Locating buried utilities before digging prevents dangerous and costly strikes on other lines.
 
 ### 262: Pipe materials and applications (medium)
 
-What is the main purpose of a trench shield or shoring?
+A trench is 7 feet deep. Where must the spoil pile be kept?
 
-- **A.** To protect workers from a trench wall cave-in
-- **B.** To raise the water pressure inside the open main nearby
-- **C.** To meter the spoil
-- **D.** To cool the pipe
+- **A.** At least 2 feet from the edge
+- **B.** Right at the edge of the trench
+- **C.** On top of the trench shield
+- **D.** On the pipe in the trench
 
-**Answer: A. To protect workers from a trench wall cave-in**
+**Answer: A. At least 2 feet from the edge**
 
-Trench shields and shoring protect workers from cave-in, a leading cause of excavation fatalities.
+Soil near the edge adds weight that can cause a cave-in, and loose material can fall on workers. It is kept back at least 2 feet.
 
 ### 263: Pipe materials and applications (medium)
 
 Why is tracer wire installed with nonmetallic pipe?
 
-- **A.** To soften it
-- **B.** So crews can later locate the buried main
-- **C.** To disinfect the water
-- **D.** To raise the pressure rating of the plastic pipe installed
+- **A.** So the pipe can be heated in winter
+- **B.** So the pipe can be found later
+- **C.** So the pipe can bend more easily
+- **D.** So the pipe can carry electricity
 
-**Answer: B. So crews can later locate the buried main**
+**Answer: B. So the pipe can be found later**
 
 Tracer wire allows location of nonmetallic pipe, which cannot be found with standard metal detectors.
 
@@ -3427,12 +3427,12 @@ Tracer wire allows location of nonmetallic pipe, which cannot be found with stan
 
 What does material compatibility between pipe and fittings prevent?
 
-- **A.** Meter error
-- **B.** Any need to ever flush the completed pipeline again
-- **C.** Galvanic corrosion and premature joint failure
-- **D.** High water age
+- **A.** High chlorine demand
+- **B.** Low demand at night
+- **C.** Corrosion and joint failure
+- **D.** Loss of water pressure
 
-**Answer: C. Galvanic corrosion and premature joint failure**
+**Answer: C. Corrosion and joint failure**
 
 Matching compatible materials prevents galvanic corrosion and failures where dissimilar metals meet.
 
@@ -3440,12 +3440,12 @@ Matching compatible materials prevents galvanic corrosion and failures where dis
 
 Why is a new service line installed below the frost line?
 
-- **A.** To raise the pressure delivered to that customer tap
-- **B.** To color the line
-- **C.** To keep it from freezing in cold weather
-- **D.** To meter the flow
+- **A.** To keep it from floating
+- **B.** To keep it from rusting
+- **C.** To keep it from freezing
+- **D.** To raise the pressure
 
-**Answer: C. To keep it from freezing in cold weather**
+**Answer: C. To keep it from freezing**
 
 Placing the service below frost depth protects it from freezing, which could break the line and stop service.
 
@@ -3453,12 +3453,12 @@ Placing the service below frost depth protects it from freezing, which could bre
 
 What is a concern when connecting new pipe to old pipe?
 
-- **A.** Ensuring the new pipe is a clearly different color
-- **B.** Removing the valve
-- **C.** Lowering the cover
-- **D.** Matching joints and adapters for the two materials
+- **A.** Using the same color for both pipes
+- **B.** Raising the pressure before joining them
+- **C.** Laying the new pipe above the old one
+- **D.** Using the right adapter for both pipes
 
-**Answer: D. Matching joints and adapters for the two materials**
+**Answer: D. Using the right adapter for both pipes**
 
 Joining old and new pipe needs correct adapters and joints so the connection is sound and leak-free.
 
@@ -3466,12 +3466,12 @@ Joining old and new pipe needs correct adapters and joints so the connection is 
 
 Why flush a main after installation and disinfection?
 
-- **A.** To raise the cover
-- **B.** To remove sediment, air, and high-chlorine water
-- **C.** To age the water
-- **D.** To add a lasting chlorine residual to the storm drain
+- **A.** To test the strength of the joints
+- **B.** To clear sediment, air and strong chlorine
+- **C.** To cool the pipe before it is used
+- **D.** To raise the pressure in the new pipe
 
-**Answer: B. To remove sediment, air, and high-chlorine water**
+**Answer: B. To clear sediment, air and strong chlorine**
 
 Flushing clears sediment, air, and strong chlorine water so the main is ready for service.
 
@@ -3479,51 +3479,51 @@ Flushing clears sediment, air, and strong chlorine water so the main is ready fo
 
 What is the purpose of notifying customers before planned flushing?
 
-- **A.** So they expect possible discoloration and low pressure
-- **B.** To raise the plant output
-- **C.** So they can read and report their own meters that day
-- **D.** To age the main
+- **A.** So they expect discolored water
+- **B.** So they can read their own meters
+- **C.** So they can shut off their heaters for good
+- **D.** So they can store the flushed water
 
-**Answer: A. So they expect possible discoloration and low pressure**
+**Answer: A. So they expect discolored water**
 
 Notifying customers prepares them for temporary discoloration or pressure drops during flushing.
 
 ### 269: Pipe materials and applications (medium)
 
-Why is a temporary service line disinfected before use?
+A block will be fed by hoses and temporary pipe during a main replacement. What kind must be used?
 
-- **A.** To raise the pressure during the temporary connection
-- **B.** To protect customers while the permanent line is built
-- **C.** To meter the bypass
-- **D.** To cool the pipe
+- **A.** Any garden hose that is in good, clean condition
+- **B.** Hose and pipe certified for drinking water
+- **C.** Fire hose that has been hung to dry
+- **D.** Pipe left over from an irrigation job
 
-**Answer: B. To protect customers while the permanent line is built**
+**Answer: B. Hose and pipe certified for drinking water**
 
-Temporary lines are disinfected and tested like permanent mains so they do not introduce contamination.
+Materials in contact with drinking water must be certified to NSF/ANSI Standard 61, and the temporary line is disinfected before use.
 
 ### 270: Pipe materials and applications (medium)
 
-What hazard is linked to cutting dry asbestos-cement pipe?
+A crew must cut an old asbestos-cement main. Which method is safest?
 
-- **A.** Inhaling asbestos fibers released by the cutting
-- **B.** A sudden rise in the pressure within the cut pipe
-- **C.** Loss of chlorine residual
-- **D.** Meter overreading
+- **A.** Wet cutting with a hand tool
+- **B.** Dry cutting with a gas-powered saw
+- **C.** Breaking the pipe with a hammer
+- **D.** Grinding the pipe with a disc
 
-**Answer: A. Inhaling asbestos fibers released by the cutting**
+**Answer: A. Wet cutting with a hand tool**
 
-Cutting dry AC pipe can release asbestos fibers, so wet methods and respiratory protection are used.
+Keeping the pipe wet and avoiding power tools limits the release of fibers. Trained workers with respirators are also needed.
 
 ### 271: Pipe materials and applications (medium)
 
 Why is pipe stored and handled to avoid damage before install?
 
-- **A.** It changes the water color
-- **B.** Stored pipe gradually raises its own pressure rating
-- **C.** Nicks and cracks can lead to leaks or failures
-- **D.** It meters flow
+- **A.** Sunlight can raise its pressure rating
+- **B.** Scratches can make the water harder
+- **C.** Cracks and gouges can lead to leaks
+- **D.** Dust can change its diameter
 
-**Answer: C. Nicks and cracks can lead to leaks or failures**
+**Answer: C. Cracks and gouges can lead to leaks**
 
 Damage during storage and handling can cause leaks or failures after installation, so pipe is protected.
 
@@ -3531,12 +3531,12 @@ Damage during storage and handling can cause leaks or failures after installatio
 
 What does proper joint deflection within limits allow?
 
-- **A.** A faster meter reading
-- **B.** The pipe to carry twice its rated internal pressure
-- **C.** A lower water age
-- **D.** Gentle changes in alignment without extra fittings
+- **A.** A higher pressure in the pipe
+- **B.** A sharp turn without any support
+- **C.** A faster repair of a leak
+- **D.** A gentle curve without extra fittings
 
-**Answer: D. Gentle changes in alignment without extra fittings**
+**Answer: D. A gentle curve without extra fittings**
 
 Allowable joint deflection lets a pipeline follow gentle curves within limits without added fittings.
 
@@ -3544,12 +3544,12 @@ Allowable joint deflection lets a pipeline follow gentle curves within limits wi
 
 Why is dewatering used in a wet trench?
 
-- **A.** To meter the flow
-- **B.** To remove water so the pipe can be bedded and joined
-- **C.** To raise the chlorine residual in the surrounding soil
-- **D.** To paint the pipe
+- **A.** So the soil will become heavier
+- **B.** So the pipe has firm, dry bedding
+- **C.** So the chlorine will not be diluted by it
+- **D.** So the pipe can float into place
 
-**Answer: B. To remove water so the pipe can be bedded and joined**
+**Answer: B. So the pipe has firm, dry bedding**
 
 Dewatering removes groundwater so crews can bed and join pipe properly in a dry, stable trench.
 
@@ -3557,12 +3557,12 @@ Dewatering removes groundwater so crews can bed and join pipe properly in a dry,
 
 What is the role of a pipe saddle or service clamp?
 
-- **A.** To make a sound connection for a service tap
-- **B.** To reduce the pressure delivered to the whole main
-- **C.** To color it
-- **D.** To age the pipe
+- **A.** To make a sound connection for a tap
+- **B.** To hold the pipe up off the ground
+- **C.** To measure the flow in the pipe
+- **D.** To close off the end of a main
 
-**Answer: A. To make a sound connection for a service tap**
+**Answer: A. To make a sound connection for a tap**
 
 A saddle or clamp provides a sealed, supported point to tap a main for a service connection.
 
@@ -3570,12 +3570,12 @@ A saddle or clamp provides a sealed, supported point to tap a main for a service
 
 Why avoid sharp bends by using proper fittings?
 
-- **A.** To raise cover
-- **B.** To meter the flow
-- **C.** To limit head loss and stress at the change in direction
-- **D.** To make the pipeline a single uniform color throughout
+- **A.** To keep the water cool
+- **B.** To make the pipe easier to paint
+- **C.** To limit head loss and stress
+- **D.** To use less chlorine
 
-**Answer: C. To limit head loss and stress at the change in direction**
+**Answer: C. To limit head loss and stress**
 
 Proper fittings at direction changes limit head loss and mechanical stress compared with forcing a sharp bend.
 
@@ -3583,12 +3583,12 @@ Proper fittings at direction changes limit head loss and mechanical stress compa
 
 Why is the correct pressure class of pipe specified?
 
-- **A.** To meter flow
-- **B.** To age the water
-- **C.** To ensure every length of pipe weighs the same amount
-- **D.** To match the pipe strength to system pressures
+- **A.** So the pipe can be used without valves
+- **B.** So the pipe will need no bedding
+- **C.** So the pipe will be easy to see
+- **D.** So the pipe can handle the pressure
 
-**Answer: D. To match the pipe strength to system pressures**
+**Answer: D. So the pipe can handle the pressure**
 
 The pressure class is specified so the pipe's strength matches the operating and surge pressures it will see.
 
@@ -3596,12 +3596,12 @@ The pressure class is specified so the pipe's strength matches the operating and
 
 What does a leak at a joint often indicate?
 
-- **A.** A new meter
-- **B.** An improper assembly or a damaged gasket
-- **C.** Water that is simply too clean for the pipe material
-- **D.** High residual
+- **A.** A hydrant that is too close
+- **B.** A bad gasket or poor assembly
+- **C.** A chlorine dose that is too low
+- **D.** A meter that reads too high
 
-**Answer: B. An improper assembly or a damaged gasket**
+**Answer: B. A bad gasket or poor assembly**
 
 A leaking joint usually points to improper assembly or a damaged gasket that must be corrected.
 
@@ -3609,12 +3609,12 @@ A leaking joint usually points to improper assembly or a damaged gasket that mus
 
 Why confirm cover depth over a newly laid main?
 
-- **A.** To protect it from frost and surface loads
-- **B.** To meter use
-- **C.** To raise the water pressure that the main can hold
-- **D.** To color the pipe
+- **A.** To protect it from frost and traffic
+- **B.** To make sure the water stays warm
+- **C.** To raise the pressure it can carry
+- **D.** To keep it away from the sun
 
-**Answer: A. To protect it from frost and surface loads**
+**Answer: A. To protect it from frost and traffic**
 
 Adequate cover protects the main from freezing and from traffic or surface loads that could damage it.
 
@@ -3622,12 +3622,12 @@ Adequate cover protects the main from freezing and from traffic or surface loads
 
 What should be done if a buried main is exposed during other work?
 
-- **A.** Leave it uncovered so it is easy to find later
-- **B.** Raise the pressure
-- **C.** Remove the valve
-- **D.** Inspect and protect it before backfilling again
+- **A.** Leave it open so others can see it
+- **B.** Cover it at once without looking
+- **C.** Move it to the side of the trench
+- **D.** Check it and protect it before backfill
 
-**Answer: D. Inspect and protect it before backfilling again**
+**Answer: D. Check it and protect it before backfill**
 
 An exposed main is inspected and protected, then properly backfilled so it is not left vulnerable.
 
@@ -3635,12 +3635,12 @@ An exposed main is inspected and protected, then properly backfilled so it is no
 
 Why are mechanical joints used in some connections?
 
-- **A.** They permanently weld the two pipe ends into one piece
-- **B.** They meter the flow
-- **C.** They allow assembly and some movement at the joint
-- **D.** They add chlorine
+- **A.** They weld two pipes into a single piece
+- **B.** They are used without gaskets or bolts
+- **C.** They bolt up quickly and flex a little
+- **D.** They work only on plastic service lines
 
-**Answer: C. They allow assembly and some movement at the joint**
+**Answer: C. They bolt up quickly and flex a little**
 
 Mechanical joints bolt pipe and fittings together, allowing assembly and limited movement without welding.
 
@@ -3648,12 +3648,12 @@ Mechanical joints bolt pipe and fittings together, allowing assembly and limited
 
 How does soil type influence pipe selection and protection?
 
-- **A.** It sets the meter
-- **B.** It ages water
-- **C.** Aggressive soils call for corrosion protection or resistant pipe
-- **D.** Soil type has no real bearing on which pipe material gets chosen here
+- **A.** Wet soil calls for shorter pipe lengths
+- **B.** Rocky soil calls for no bedding
+- **C.** Corrosive soil calls for protected pipe
+- **D.** Sandy soil calls for a higher chlorine dose
 
-**Answer: C. Aggressive soils call for corrosion protection or resistant pipe**
+**Answer: C. Corrosive soil calls for protected pipe**
 
 Aggressive or corrosive soils require corrosion protection or corrosion-resistant pipe to ensure long life.
 
@@ -3661,12 +3661,12 @@ Aggressive or corrosive soils require corrosion protection or corrosion-resistan
 
 Why keep the interior of new pipe clean before assembly?
 
-- **A.** To meter flow
-- **B.** To raise the pressure rating of the finished pipeline
-- **C.** To age water
-- **D.** To avoid introducing contamination into the main
+- **A.** To raise the pressure rating
+- **B.** To make the joints slide together
+- **C.** To reduce the weight of the pipe
+- **D.** To keep contamination out of the main
 
-**Answer: D. To avoid introducing contamination into the main**
+**Answer: D. To keep contamination out of the main**
 
 Keeping pipe interiors clean during installation avoids introducing dirt and contamination into the main.
 
@@ -3674,12 +3674,12 @@ Keeping pipe interiors clean during installation avoids introducing dirt and con
 
 What is one benefit of standardized fittings and materials?
 
-- **A.** Easier repairs and reliable spare-part availability
-- **B.** An assurance that the pipe will rarely need flushing
-- **C.** A lower water age
-- **D.** A new meter
+- **A.** Repairs are easier and parts are on hand
+- **B.** Pipe can be laid without a trench
+- **C.** Water stays in the pipe for less time
+- **D.** Meters can be read from the street
 
-**Answer: A. Easier repairs and reliable spare-part availability**
+**Answer: A. Repairs are easier and parts are on hand**
 
 Standard fittings and materials make repairs easier and ensure compatible spare parts are available.
 
@@ -3687,12 +3687,12 @@ Standard fittings and materials make repairs easier and ensure compatible spare 
 
 Why are blowoffs placed at low points of a main?
 
-- **A.** To meter flow
-- **B.** To allow sediment and water to be drained out
-- **C.** To raise the pressure held at that low point of the line
-- **D.** To color pipe
+- **A.** So pressure can be raised
+- **B.** So sediment and water can be drained
+- **C.** So air can be let into the main
+- **D.** So customers can fill tanks
 
-**Answer: B. To allow sediment and water to be drained out**
+**Answer: B. So sediment and water can be drained**
 
 Blowoffs at low points let crews drain sediment and water from the main during maintenance.
 
@@ -3700,38 +3700,38 @@ Blowoffs at low points let crews drain sediment and water from the main during m
 
 Why is the alignment of a new main checked during installation?
 
-- **A.** To meter use
-- **B.** To keep it within the easement and clear of conflicts
-- **C.** To ensure the pipe is a different color from the old main
-- **D.** To age the water
+- **A.** To keep the pipe out of the shade
+- **B.** To stay in the easement and avoid conflicts
+- **C.** To keep the water flowing downhill to customers
+- **D.** To make the pipe as short as possible
 
-**Answer: B. To keep it within the easement and clear of conflicts**
+**Answer: B. To stay in the easement and avoid conflicts**
 
 Checking alignment keeps the main within its easement and clear of other utilities and structures.
 
 ### 286: Pipe materials and applications (medium)
 
-Why is a pressure test run on a new main before service?
+A new main loses pressure during its hydrostatic test. What should be done?
 
-- **A.** To read meters
-- **B.** To age the water
-- **C.** To confirm joints hold without excessive leakage
-- **D.** To add a chlorine residual to the surrounding soil
+- **A.** Put it in service and watch for leaks
+- **B.** Accept it if the pipe looks dry
+- **C.** Find and repair the leak, then test again
+- **D.** Raise the pressure until it holds
 
-**Answer: C. To confirm joints hold without excessive leakage**
+**Answer: C. Find and repair the leak, then test again**
 
-A hydrostatic pressure test confirms the main and its joints hold pressure without leakage beyond allowances.
+A main must pass the leakage test before it is disinfected and used. A failed test means that there is a leak or trapped air.
 
 ### 287: Valve types and applications (easy)
 
 What is the primary purpose of an isolation valve?
 
-- **A.** To relieve surges
-- **B.** To measure the water each customer uses monthly
-- **C.** To add chlorine
-- **D.** To shut off a section of main for work
+- **A.** To stop water from flowing backward
+- **B.** To hold a steady downstream pressure
+- **C.** To let air out of a main
+- **D.** To shut off a section of main
 
-**Answer: D. To shut off a section of main for work**
+**Answer: D. To shut off a section of main**
 
 Isolation valves shut off a section of main so crews can work while the rest of the system stays in service.
 
@@ -3739,12 +3739,12 @@ Isolation valves shut off a section of main so crews can work while the rest of 
 
 Why are valves exercised on a regular schedule?
 
-- **A.** To keep them operable when a shutdown is needed
-- **B.** To gradually raise the operating pressure across the system
-- **C.** To age water
-- **D.** To add residual
+- **A.** To be sure they work when needed
+- **B.** To raise the system pressure
+- **C.** To wear in the valve stem
+- **D.** To mix the chlorine held in the main
 
-**Answer: A. To keep them operable when a shutdown is needed**
+**Answer: A. To be sure they work when needed**
 
 Exercising valves keeps them from seizing so they will operate during planned or emergency shutdowns.
 
@@ -3752,12 +3752,12 @@ Exercising valves keeps them from seizing so they will operate during planned or
 
 What is a gate valve best suited for?
 
-- **A.** Metering water use
-- **B.** Fine throttling of flow over long periods of time
-- **C.** Adding chlorine
-- **D.** Full-open or full-closed isolation service
+- **A.** Letting air out of a main
+- **B.** Throttling flow for most of the day
+- **C.** Stopping reverse flow
+- **D.** Fully open or fully closed service
 
-**Answer: D. Full-open or full-closed isolation service**
+**Answer: D. Fully open or fully closed service**
 
 Gate valves are intended for full-open or full-closed isolation, not for throttling flow.
 
@@ -3765,51 +3765,51 @@ Gate valves are intended for full-open or full-closed isolation, not for throttl
 
 Which valve type is appropriate for throttling flow?
 
-- **A.** An air valve
+- **A.** A corporation stop
 - **B.** A swing check valve
-- **C.** A butterfly or globe valve made for partial opening
-- **D.** A standard gate valve left part way open for weeks
+- **C.** A globe or butterfly valve
+- **D.** A gate valve that is half open
 
-**Answer: C. A butterfly or globe valve made for partial opening**
+**Answer: C. A globe or butterfly valve**
 
 Butterfly and globe valves tolerate throttling, unlike gate valves meant for full-open or full-closed use.
 
 ### 291: Valve types and applications (medium)
 
-What does a check valve do on a pump discharge?
+A pump station's check valve sticks open when the pump stops. What will the operator notice?
 
-- **A.** It measures the total volume the pump delivered today
-- **B.** It prevents reverse flow when the pump stops
-- **C.** It adds chlorine
-- **D.** It cuts suction lift
+- **A.** The motor runs faster
+- **B.** The pump spins backward
+- **C.** The chlorine residual rises
+- **D.** The suction line fills with air
 
-**Answer: B. It prevents reverse flow when the pump stops**
+**Answer: B. The pump spins backward**
 
-A check valve prevents backflow through the pump when it shuts down, protecting the pump and system.
+Without a working check valve, water in the discharge main flows back through the pump and turns it in reverse.
 
 ### 292: Valve types and applications (medium)
 
-What is the function of an air-release valve on a main?
+An air-release valve on a main is hissing without a stop and spraying water. What should be done?
 
-- **A.** To vent air that collects at high points
-- **B.** To shut the whole main off for a planned repair job
-- **C.** To sample water
-- **D.** To reduce pressure
+- **A.** Isolate and clean or repair the valve
+- **B.** Remove the valve and cap the line for good
+- **C.** Raise the pressure until it seats
+- **D.** Wrap the valve with tape
 
-**Answer: A. To vent air that collects at high points**
+**Answer: A. Isolate and clean or repair the valve**
 
-Air-release valves vent air that collects at high points, preventing pockets that reduce capacity and cause surges.
+Grit under the seat or a damaged float keeps the valve from closing. It has an isolation valve so that it can be serviced.
 
 ### 293: Valve types and applications (medium)
 
 What is a dry-barrel hydrant designed to do in cold areas?
 
-- **A.** Boost pressure
-- **B.** Meter fire flow
-- **C.** Drain the barrel after use so it does not freeze
-- **D.** Store a reserve of chlorine for the surrounding mains
+- **A.** Close its valve at ground level
+- **B.** Heat its barrel with a small coil
+- **C.** Drain its barrel after each use
+- **D.** Keep its barrel full for a quick start
 
-**Answer: C. Drain the barrel after use so it does not freeze**
+**Answer: C. Drain its barrel after each use**
 
 A dry-barrel hydrant's valve is below frost line and the barrel drains, preventing freeze damage.
 
@@ -3817,12 +3817,12 @@ A dry-barrel hydrant's valve is below frost line and the barrel drains, preventi
 
 Why is a hydrant flow test performed?
 
-- **A.** To assess the available fire flow and residual pressure
-- **B.** To chlorinate the mains surrounding the tested hydrant site
-- **C.** To record billing
-- **D.** To test a generator
+- **A.** To find the fire flow that is available
+- **B.** To find the chlorine demand of the main
+- **C.** To find the age of the hydrant
+- **D.** To find who uses the most water each day
 
-**Answer: A. To assess the available fire flow and residual pressure**
+**Answer: A. To find the fire flow that is available**
 
 Flow tests find the fire flow and residual pressure available at a hydrant for fire-protection planning.
 
@@ -3830,12 +3830,12 @@ Flow tests find the fire flow and residual pressure available at a hydrant for f
 
 What does a pressure-regulating valve need during maintenance?
 
-- **A.** A new water meter
-- **B.** Inspection of the diaphragm, seat, and set point
-- **C.** A complete repainting of the outside of its body
-- **D.** A longer service line
+- **A.** A lower chlorine dose in that zone
+- **B.** A check of the diaphragm, seat and set point
+- **C.** A new coat of paint on the valve body
+- **D.** A longer pipe on the upstream side
 
-**Answer: B. Inspection of the diaphragm, seat, and set point**
+**Answer: B. A check of the diaphragm, seat and set point**
 
 PRV maintenance includes inspecting the diaphragm, seat, and verifying the pressure set point.
 
@@ -3843,12 +3843,12 @@ PRV maintenance includes inspecting the diaphragm, seat, and verifying the press
 
 What is a sign of abnormal centrifugal pump operation?
 
-- **A.** A perfectly steady output at the best efficiency point
-- **B.** A clean logbook
-- **C.** A locked and tagged starter
-- **D.** Unusual vibration, noise, or a swinging suction gauge
+- **A.** A steady discharge pressure
+- **B.** A slow drip at the packing
+- **C.** A cool, quiet motor
+- **D.** Unusual noise or vibration
 
-**Answer: D. Unusual vibration, noise, or a swinging suction gauge**
+**Answer: D. Unusual noise or vibration**
 
 Vibration, noise, or erratic gauges can indicate cavitation, air, or wear and signal abnormal operation.
 
@@ -3856,12 +3856,12 @@ Vibration, noise, or erratic gauges can indicate cavitation, air, or wear and si
 
 What causes cavitation in a pump?
 
-- **A.** Low suction pressure letting vapor bubbles form
-- **B.** A high and steady suction pressure held at the inlet
-- **C.** A cool night
-- **D.** A fully primed line
+- **A.** Low pressure on the suction side
+- **B.** High pressure on the suction side
+- **C.** A discharge valve that is open
+- **D.** A pump that is full of water
 
-**Answer: A. Low suction pressure letting vapor bubbles form**
+**Answer: A. Low pressure on the suction side**
 
 Cavitation occurs when suction pressure drops enough for vapor bubbles to form and collapse on the impeller.
 
@@ -3869,38 +3869,38 @@ Cavitation occurs when suction pressure drops enough for vapor bubbles to form a
 
 Why is a chemical feeder calibrated?
 
-- **A.** To color feed
-- **B.** To confirm it delivers the intended dose
-- **C.** To raise the pressure in the chemical storage room
-- **D.** To meter the main
+- **A.** To keep the storage room dry
+- **B.** To confirm that it feeds the right dose
+- **C.** To raise the strength of the chemical solution
+- **D.** To shorten the chemical feed line
 
-**Answer: B. To confirm it delivers the intended dose**
+**Answer: B. To confirm that it feeds the right dose**
 
 Calibrating a feeder confirms it delivers the intended chemical dose rather than too much or too little.
 
 ### 299: Valve types and applications (medium)
 
-Why is a standby generator tested under load?
+A standby generator starts during a test but stalls when the pumps switch on. What does this show?
 
-- **A.** To meter fuel use
-- **B.** To raise the pressure held in the distribution mains
-- **C.** To confirm it will carry the load in an outage
-- **D.** To age water
+- **A.** It has too much fuel in its tank
+- **B.** It is ready for a real power outage
+- **C.** It may be too small or need service
+- **D.** It should be tested without the pumps
 
-**Answer: C. To confirm it will carry the load in an outage**
+**Answer: C. It may be too small or need service**
 
-Load-testing a standby generator confirms it can actually carry the facility load during a power outage.
+A generator that fails under load will fail in an outage. The load test is meant to find this problem ahead of time.
 
 ### 300: Valve types and applications (medium)
 
 What is checked when inspecting a storage tank?
 
-- **A.** The pipe color
-- **B.** The meter brand
-- **C.** The exact revenue the tank generates for the utility
-- **D.** Coating condition, screens, hatches, and security
+- **A.** Pumps, motors, belts and bearings
+- **B.** Soil, bedding, gravel and fill
+- **C.** Billing, meters, maps and permits
+- **D.** Coating, screens, hatches and security
 
-**Answer: D. Coating condition, screens, hatches, and security**
+**Answer: D. Coating, screens, hatches and security**
 
 Tank inspections check coating, vents and screens, hatches, and security to protect stored water.
 
@@ -3908,12 +3908,12 @@ Tank inspections check coating, vents and screens, hatches, and security to prot
 
 Why is a water meter sized to expected flow?
 
-- **A.** To age water
-- **B.** To add chlorine
-- **C.** To raise the pressure delivered to the metered service
-- **D.** To measure accurately across the normal flow range
+- **A.** To make the meter easier to lift
+- **B.** To keep the water from freezing
+- **C.** To raise the customer's pressure
+- **D.** To measure well at the usual flows
 
-**Answer: D. To measure accurately across the normal flow range**
+**Answer: D. To measure well at the usual flows**
 
 A meter is sized to the expected flow so it reads accurately across the service's normal range.
 
@@ -3921,12 +3921,12 @@ A meter is sized to the expected flow so it reads accurately across the service'
 
 What is a reason to inspect mains and piping routinely?
 
-- **A.** To age pipe
-- **B.** To read meters
-- **C.** To find leaks, corrosion, and developing problems early
-- **D.** To raise the system pressure during the inspection itself
+- **A.** To change the direction of flow
+- **B.** To learn the names of customers
+- **C.** To find leaks and corrosion early
+- **D.** To raise the pressure during a routine check
 
-**Answer: C. To find leaks, corrosion, and developing problems early**
+**Answer: C. To find leaks and corrosion early**
 
 Routine inspection finds leaks, corrosion, and other problems early so they can be addressed before failure.
 
@@ -3934,12 +3934,12 @@ Routine inspection finds leaks, corrosion, and other problems early so they can 
 
 Why confirm a hydrant drains after flushing?
 
-- **A.** A barrel left full can freeze or turn stagnant
-- **B.** It ages water
-- **C.** Draining the barrel raises pressure across the system
-- **D.** It meters flow
+- **A.** Water left inside can freeze
+- **B.** Water left inside raises pressure
+- **C.** Water left inside can explode
+- **D.** Water left inside adds chlorine
 
-**Answer: A. A barrel left full can freeze or turn stagnant**
+**Answer: A. Water left inside can freeze**
 
 Confirming a dry-barrel hydrant drains prevents freezing and stagnant water that fouls the hydrant.
 
@@ -3947,12 +3947,12 @@ Confirming a dry-barrel hydrant drains prevents freezing and stagnant water that
 
 What can happen if a large valve is closed too fast?
 
-- **A.** Demand ends
-- **B.** A water-hammer surge can damage the main
-- **C.** The pipe grows
-- **D.** The chlorine residual rises sharply across the zone
+- **A.** The meter can run backward
+- **B.** Water hammer can break the main
+- **C.** The water can turn cloudy white
+- **D.** The chlorine residual can climb
 
-**Answer: B. A water-hammer surge can damage the main**
+**Answer: B. Water hammer can break the main**
 
 Closing a large valve quickly can cause a pressure surge that may damage pipes and fittings.
 
@@ -3960,64 +3960,64 @@ Closing a large valve quickly can cause a pressure surge that may damage pipes a
 
 Why is lubrication part of pump maintenance?
 
-- **A.** To reduce wear on bearings and moving parts
-- **B.** To meter flow
-- **C.** To raise the water pressure the pump can deliver
-- **D.** To add chlorine
+- **A.** To reduce wear on moving parts
+- **B.** To cool the water in the pump
+- **C.** To raise the discharge pressure
+- **D.** To seal the pump against leaks
 
-**Answer: A. To reduce wear on bearings and moving parts**
+**Answer: A. To reduce wear on moving parts**
 
 Proper lubrication reduces friction and wear on bearings and moving parts, extending equipment life.
 
-### 306: Valve types and applications (medium)
+### 306: Valve types and applications (easy)
 
-What does a thrust block near a hydrant resist?
+A hydrant is being set at the end of a branch. What goes behind it to keep it from moving?
 
-- **A.** The slow corrosion of the barrel exterior over time
-- **B.** The thrust that would push the hydrant or fitting
-- **C.** The meter reading
-- **D.** The water pH change
+- **A.** A plastic meter box
+- **B.** A concrete thrust block
+- **C.** A pile of loose gravel
+- **D.** A sheet of polyethylene
 
-**Answer: B. The thrust that would push the hydrant or fitting**
+**Answer: B. A concrete thrust block**
 
-A thrust block at a hydrant resists the thrust force that could push the hydrant or its fitting out of place.
+The block passes the push of the water to firm, undisturbed soil. Loose fill would give way.
 
 ### 307: Valve types and applications (easy)
 
 Why keep records of valve locations and conditions?
 
-- **A.** To age the pipe
-- **B.** To color valves
-- **C.** So customers can read their own meters more easily
-- **D.** So crews can find and operate them in an emergency
+- **A.** So the valves will not need exercise
+- **B.** So the pressure can be guessed
+- **C.** So customers can close them at night
+- **D.** So crews can find them in an emergency
 
-**Answer: D. So crews can find and operate them in an emergency**
+**Answer: D. So crews can find them in an emergency**
 
 Accurate valve records let crews locate and operate valves quickly during repairs and emergencies.
 
 ### 308: Valve types and applications (medium)
 
-What is a purpose of a storage tank vent screen?
+During a tank inspection, an operator finds a dead bird under a broken vent. What should be done?
 
-- **A.** To color the tank
-- **B.** To raise the pressure of the water held in the tank
-- **C.** To keep insects and animals out of the stored water
-- **D.** To meter overflow
+- **A.** Add fluoride and wait one week
+- **B.** Remove the bird and tell no one
+- **C.** Take the tank out of service and sample it
+- **D.** Close the vent and raise the level
 
-**Answer: C. To keep insects and animals out of the stored water**
+**Answer: C. Take the tank out of service and sample it**
 
-A screened vent keeps insects, birds, and vermin out of the tank while allowing it to breathe.
+Animals in a tank can contaminate the water. The tank is isolated, cleaned, disinfected and sampled, and the vent is repaired.
 
 ### 309: Valve types and applications (medium)
 
 Why inspect a pressure gauge for accuracy?
 
-- **A.** So operating decisions rely on correct readings
-- **B.** To meter the flow
-- **C.** So the gauge raises the pressure it is measuring
-- **D.** To age water
+- **A.** So decisions are based on true readings
+- **B.** So the gauge can be read from far away
+- **C.** So the gauge will raise the pressure in the line
+- **D.** So the gauge can measure the flow
 
-**Answer: A. So operating decisions rely on correct readings**
+**Answer: A. So decisions are based on true readings**
 
 A gauge is checked for accuracy so operators make decisions based on correct pressure readings.
 
@@ -4025,12 +4025,12 @@ A gauge is checked for accuracy so operators make decisions based on correct pre
 
 What is a common cause of a pump losing prime?
 
-- **A.** High residual
-- **B.** A new meter
-- **C.** Water that is far too clean for the impeller
-- **D.** Air entering the suction line or a leak
+- **A.** A motor that is wired correctly
+- **B.** A tank that is too full
+- **C.** Water leaking from the discharge line
+- **D.** Air leaking into the suction line
 
-**Answer: D. Air entering the suction line or a leak**
+**Answer: D. Air leaking into the suction line**
 
 Air entering the suction or a suction leak can cause a pump to lose prime and stop delivering water.
 
@@ -4038,12 +4038,12 @@ Air entering the suction or a suction leak can cause a pump to lose prime and st
 
 Why are safety devices on equipment inspected?
 
-- **A.** To raise the pressure delivered by the equipment
-- **B.** To confirm guards and shutoffs work before use
-- **C.** To meter output
-- **D.** To age parts
+- **A.** To make the equipment run faster than before
+- **B.** To confirm that guards and shutoffs work
+- **C.** To reduce the cost of the equipment
+- **D.** To see whether they need new paint
 
-**Answer: B. To confirm guards and shutoffs work before use**
+**Answer: B. To confirm that guards and shutoffs work**
 
 Inspecting guards, shutoffs, and interlocks confirms safety devices function before equipment is operated.
 
@@ -4051,12 +4051,12 @@ Inspecting guards, shutoffs, and interlocks confirms safety devices function bef
 
 Why is meter accuracy important to a utility?
 
-- **A.** It adds chlorine
-- **B.** It ages water
-- **C.** It affects fair billing and tracking water loss
-- **D.** It raises the pressure delivered to each customer tap
+- **A.** It affects the pressure in the main
+- **B.** It affects the chlorine demand
+- **C.** It affects billing and water loss records
+- **D.** It affects the taste of the water
 
-**Answer: C. It affects fair billing and tracking water loss**
+**Answer: C. It affects billing and water loss records**
 
 Accurate meters support fair billing and help the utility track and reduce water loss.
 
@@ -4064,12 +4064,12 @@ Accurate meters support fair billing and help the utility track and reduce water
 
 What should be done when a valve will not fully close?
 
-- **A.** Raise pumping
-- **B.** Isolate using the next working valves farther out
-- **C.** Remove the hydrant
-- **D.** Leave the section pressurized and take no action
+- **A.** Raise the pressure to seat the valve
+- **B.** Close the next valves farther out
+- **C.** Leave the section under pressure
+- **D.** Hammer on the stem until it moves
 
-**Answer: B. Isolate using the next working valves farther out**
+**Answer: B. Close the next valves farther out**
 
 If a valve will not seat, crews isolate using the next working valves to shut down the section safely.
 
@@ -4077,12 +4077,12 @@ If a valve will not seat, crews isolate using the next working valves to shut do
 
 Why is a hydrant inspected for proper operation?
 
-- **A.** To raise the pressure held in the surrounding mains
-- **B.** To color caps
-- **C.** To confirm it will deliver water when needed
-- **D.** To meter the flow
+- **A.** To raise the pressure in the main
+- **B.** To measure the chlorine dose
+- **C.** To be sure it will work in a fire
+- **D.** To see how old the street is
 
-**Answer: C. To confirm it will deliver water when needed**
+**Answer: C. To be sure it will work in a fire**
 
 Hydrant inspection confirms it operates and delivers water for firefighting when it is needed.
 
@@ -4090,12 +4090,12 @@ Hydrant inspection confirms it operates and delivers water for firefighting when
 
 Why follow the manufacturer's guidance for equipment service?
 
-- **A.** To raise the pressure the equipment can produce
-- **B.** To age the parts
-- **C.** To meter use
-- **D.** To maintain reliability and not void warranties
+- **A.** To make it run above its rating
+- **B.** To avoid writing down the work
+- **C.** To use parts from other brands
+- **D.** To keep it reliable and under warranty
 
-**Answer: D. To maintain reliability and not void warranties**
+**Answer: D. To keep it reliable and under warranty**
 
 Following manufacturer service guidance maintains reliability and preserves warranty coverage.
 
@@ -4103,12 +4103,12 @@ Following manufacturer service guidance maintains reliability and preserves warr
 
 What is a benefit of a preventive maintenance program?
 
-- **A.** Fewer failures through planned upkeep
-- **B.** A higher water age
-- **C.** An assurance that equipment will outlast the whole system
-- **D.** A new meter
+- **A.** Fewer sudden breakdowns
+- **B.** More hours of overtime
+- **C.** Fewer customers to serve
+- **D.** More spare parts to buy
 
-**Answer: A. Fewer failures through planned upkeep**
+**Answer: A. Fewer sudden breakdowns**
 
 Preventive maintenance reduces unexpected failures by servicing equipment on a planned schedule.
 
@@ -4116,12 +4116,12 @@ Preventive maintenance reduces unexpected failures by servicing equipment on a p
 
 What does abnormal motor temperature on a pump suggest?
 
-- **A.** A clean logbook
-- **B.** A possible electrical or mechanical problem to check
-- **C.** That the motor is operating at peak efficiency safely
-- **D.** A new gauge
+- **A.** A tank that is nearly full
+- **B.** An electrical or mechanical fault
+- **C.** A pump at its best efficiency
+- **D.** A valve that has been exercised
 
-**Answer: B. A possible electrical or mechanical problem to check**
+**Answer: B. An electrical or mechanical fault**
 
 An overheating motor can indicate overload, poor cooling, or a developing fault that needs checking.
 
@@ -4129,12 +4129,12 @@ An overheating motor can indicate overload, poor cooling, or a developing fault 
 
 Why is the set point of a PRV verified after service?
 
-- **A.** To raise the upstream pressure during the service call
-- **B.** To meter flow
-- **C.** To age water
-- **D.** To confirm it holds the intended downstream pressure
+- **A.** To confirm that it lets water flow back
+- **B.** To confirm that it adds enough chlorine
+- **C.** To confirm that it closes at night
+- **D.** To confirm that it holds the right pressure
 
-**Answer: D. To confirm it holds the intended downstream pressure**
+**Answer: D. To confirm that it holds the right pressure**
 
 Verifying the set point after service confirms the PRV holds the intended downstream pressure.
 
@@ -4142,12 +4142,12 @@ Verifying the set point after service confirms the PRV holds the intended downst
 
 Why are meter readings reviewed for sudden changes?
 
-- **A.** To spot leaks, theft, or meter faults
-- **B.** To add chlorine
-- **C.** To raise the pressure delivered to the service
-- **D.** To age pipe
+- **A.** To find leaks, theft or meter faults
+- **B.** To set the pressure for the street
+- **C.** To find the best paint for the meter
+- **D.** To choose which mains to flush
 
-**Answer: A. To spot leaks, theft, or meter faults**
+**Answer: A. To find leaks, theft or meter faults**
 
 Reviewing readings for sudden changes helps spot leaks, unauthorized use, or meter malfunctions.
 
@@ -4155,51 +4155,51 @@ Reviewing readings for sudden changes helps spot leaks, unauthorized use, or met
 
 Why keep spare parts for critical equipment on hand?
 
-- **A.** To color parts
-- **B.** To meter use
-- **C.** To restore service quickly after a failure
-- **D.** To raise the pressure the equipment delivers
+- **A.** To sell them at a profit
+- **B.** To avoid routine inspections
+- **C.** To make repairs quickly
+- **D.** To fill the empty storeroom
 
-**Answer: C. To restore service quickly after a failure**
+**Answer: C. To make repairs quickly**
 
 Stocking critical spares lets crews restore service quickly instead of waiting for parts after a failure.
 
-### 321: Safe Drinking Water Act (easy)
+### 321: Safe Drinking Water Act (medium)
 
-What is the main aim of the federal Safe Drinking Water Act?
+Who enforces the Safe Drinking Water Act for most California public water systems?
 
-- **A.** To map pipe color
-- **B.** To protect public health by regulating drinking water
-- **C.** To design pump stations
-- **D.** To set the retail price that utilities charge customers
+- **A.** The Coastal Commission
+- **B.** The State Water Resources Control Board
+- **C.** The Public Utilities Commission
+- **D.** The Department of Motor Vehicles
 
-**Answer: B. To protect public health by regulating drinking water**
+**Answer: B. The State Water Resources Control Board**
 
-The Safe Drinking Water Act protects public health by setting standards and oversight for drinking water.
+California has primacy, so the State Water Board's Division of Drinking Water enforces the rules for public water systems.
 
-### 322: Safe Drinking Water Act (medium)
+### 322: Safe Drinking Water Act (easy)
 
-What does a maximum contaminant level, or MCL, represent?
+A sample has 0.012 mg/L of arsenic and the limit is 0.010 mg/L. What does this mean?
 
-- **A.** The highest level of a contaminant allowed in water
-- **B.** The lowest pressure a system may deliver to a tap
-- **C.** A pump curve point
-- **D.** A pipe class
+- **A.** The result is above the limit
+- **B.** The result is below the limit
+- **C.** The result is exactly at the limit
+- **D.** The limit does not apply to arsenic
 
-**Answer: A. The highest level of a contaminant allowed in water**
+**Answer: A. The result is above the limit**
 
-An MCL is the highest level of a contaminant allowed in drinking water delivered to customers.
+0.012 is greater than 0.010, so the sample exceeds the maximum contaminant level and must be followed up as the rules require.
 
 ### 323: Safe Drinking Water Act (hard)
 
 What is the lead action level under the Lead and Copper Rule?
 
-- **A.** 0.15 mg/L measured at the treatment plant outlet
-- **B.** 15 mg/L at the tap
-- **C.** 1.5 mg/L at the source
-- **D.** 0.015 mg/L measured at the tap
+- **A.** 0.15 mg/L
+- **B.** 0.0015 mg/L
+- **C.** 1.3 mg/L
+- **D.** 0.015 mg/L
 
-**Answer: D. 0.015 mg/L measured at the tap**
+**Answer: D. 0.015 mg/L**
 
 The lead action level is 0.015 mg/L at the tap; exceeding it in enough samples triggers required actions.
 
@@ -4207,12 +4207,12 @@ The lead action level is 0.015 mg/L at the tap; exceeding it in enough samples t
 
 Why is a first-draw tap sample used for lead and copper?
 
-- **A.** It measures pressure
-- **B.** It captures the cleanest water after a long flush
-- **C.** It reflects metal that dissolved during standing water
-- **D.** It reads the meter
+- **A.** It shows metal that settled in the storage tank
+- **B.** It shows metal that came from the source water
+- **C.** It shows metal that dissolved while water stood
+- **D.** It shows metal that the filters did not remove
 
-**Answer: C. It reflects metal that dissolved during standing water**
+**Answer: C. It shows metal that dissolved while water stood**
 
 First-draw samples after water has stood capture lead and copper that dissolved from plumbing.
 
@@ -4220,77 +4220,77 @@ First-draw samples after water has stood capture lead and copper that dissolved 
 
 Why does the Total Coliform Rule require routine sampling?
 
-- **A.** To age the pipe
-- **B.** To calculate the monthly revenue of the water system
-- **C.** To watch for a pathway that contamination could take
-- **D.** To set the pump curve
+- **A.** To find which customers use the most water
+- **B.** To find the hardness of the water in each month
+- **C.** To find ways that contamination could enter
+- **D.** To find how long the water has been stored
 
-**Answer: C. To watch for a pathway that contamination could take**
+**Answer: C. To find ways that contamination could enter**
 
 Routine coliform sampling under the TCR watches for contamination pathways into the distributed water.
 
 ### 326: Safe Drinking Water Act (medium)
 
-What is the purpose of a written sample siting plan?
+A sampling tap named in the siting plan is torn out during a remodel. What should the system do?
 
-- **A.** To size the meter
-- **B.** To color valves
-- **C.** To set the retail water rate for each service account
-- **D.** To define where and how routine samples are taken
+- **A.** Use the store next door and tell no one
+- **B.** Take two samples at the office
+- **C.** Skip that sample from now on
+- **D.** Get the plan updated with a new approved site
 
-**Answer: D. To define where and how routine samples are taken**
+**Answer: D. Get the plan updated with a new approved site**
 
-A sample siting plan defines representative locations and procedures for routine bacteriological sampling.
+The plan lists the approved sites. A change must be made to the plan and accepted by the state before the new site is used.
 
-### 327: Safe Drinking Water Act (medium)
+### 327: Safe Drinking Water Act (hard)
 
-Why must a sample reach the lab within its holding time?
+A coliform sample taken at 9 a.m. Monday reaches the laboratory at 5 p.m. Tuesday. What should happen?
 
-- **A.** Results can become invalid if analysis is delayed
-- **B.** It changes the pipe color
-- **C.** It reads the meter
-- **D.** The sample gains pressure the longer it is held cold
+- **A.** It is rejected and a new sample is taken
+- **B.** It is frozen and tested later in the week
+- **C.** It is tested twice and averaged
+- **D.** It is tested and reported as usual
 
-**Answer: A. Results can become invalid if analysis is delayed**
+**Answer: A. It is rejected and a new sample is taken**
 
-Analyzing within the holding time keeps results valid, since quality changes if analysis is delayed too long.
+That is 32 hours, past the 30-hour holding time for drinking water coliform samples, so the result would not be valid.
 
-### 328: Safe Drinking Water Act (medium)
+### 328: Safe Drinking Water Act (easy)
 
-What is an acute violation for public notification purposes?
+Which finding must be told to the public within 24 hours?
 
-- **A.** A meter error
-- **B.** One posing an immediate risk that needs fast notice
-- **C.** A minor paperwork error with no customer notice needed
-- **D.** A pump fault
+- **A.** A missed safety meeting
+- **B.** E. coli in the drinking water
+- **C.** A meter reading that is late
+- **D.** Slightly hard water
 
-**Answer: B. One posing an immediate risk that needs fast notice**
+**Answer: B. E. coli in the drinking water**
 
-Acute violations pose an immediate health risk and require the fastest public notification.
+E. coli can make people ill after short exposure, so it needs a Tier 1 notice within 24 hours.
 
 ### 329: Safe Drinking Water Act (medium)
 
-What does an Injury and Illness Prevention Program establish?
+A crew finds that a ladder rung is loose and reports it. Which program covers finding and fixing hazards like this?
 
-- **A.** A pump test method
-- **B.** A schedule for raising the system operating pressure
-- **C.** A billing cycle
-- **D.** A written plan to find and correct workplace hazards
+- **A.** The Main Flushing Program
+- **B.** The Cross-Connection Control Program
+- **C.** The Meter Testing Program
+- **D.** The Injury and Illness Prevention Program
 
-**Answer: D. A written plan to find and correct workplace hazards**
+**Answer: D. The Injury and Illness Prevention Program**
 
-An IIPP is a written safety program to identify, evaluate, and correct workplace hazards under Cal-OSHA.
+Cal/OSHA requires every employer to have a written Injury and Illness Prevention Program for finding and correcting hazards.
 
 ### 330: Safe Drinking Water Act (easy)
 
 Why is lockout and tagout required before servicing equipment?
 
-- **A.** To secure stored energy so machines stay off during work
-- **B.** To meter the output
-- **C.** To age the parts
-- **D.** To raise the pressure the equipment can later produce
+- **A.** To keep machines off during the work
+- **B.** To keep the machine warm during a repair
+- **C.** To keep a record of the parts used
+- **D.** To keep tools from being borrowed
 
-**Answer: A. To secure stored energy so machines stay off during work**
+**Answer: A. To keep machines off during the work**
 
 Lockout and tagout secures hazardous energy so equipment cannot start while a worker services it.
 
@@ -4298,12 +4298,12 @@ Lockout and tagout secures hazardous energy so equipment cannot start while a wo
 
 What makes a space a permit-required confined space?
 
-- **A.** A large open area with easy exit on every side
-- **B.** A clean paint finish
-- **C.** Limited entry plus a hazard such as bad atmosphere
-- **D.** A new gauge
+- **A.** A low ceiling and a painted floor
+- **B.** A locked door and a window
+- **C.** Limited entry and a serious hazard
+- **D.** A single light and a ladder
 
-**Answer: C. Limited entry plus a hazard such as bad atmosphere**
+**Answer: C. Limited entry and a serious hazard**
 
 A permit-required confined space has limited entry and a hazard like a dangerous atmosphere or engulfment.
 
@@ -4311,64 +4311,64 @@ A permit-required confined space has limited entry and a hazard like a dangerous
 
 What is the first action before entering a confined space?
 
-- **A.** Read the meter
-- **B.** Test the atmosphere for oxygen and hazards
-- **C.** Seal the entry
-- **D.** Enter quickly and leave if anything feels wrong inside
+- **A.** Call the customer
+- **B.** Test the air
+- **C.** Turn on the pump
+- **D.** Carry in the tools
 
-**Answer: B. Test the atmosphere for oxygen and hazards**
+**Answer: B. Test the air**
 
 Entry begins with testing the atmosphere for oxygen level and toxic or flammable gases before anyone enters.
 
 ### 333: Safe Drinking Water Act (easy)
 
-Why are traffic cones, signs, and flaggers used in a roadway?
+A crew sets up cones for a lane closure. Where should the first warning sign be?
 
-- **A.** To protect the crew and the public from vehicles
-- **B.** To color the curb
-- **C.** To raise the water pressure in the work zone nearby
-- **D.** To meter the flow
+- **A.** Well ahead of the work area
+- **B.** On the back of the crew truck
+- **C.** Right beside the open trench
+- **D.** At the end of the work area
 
-**Answer: A. To protect the crew and the public from vehicles**
+**Answer: A. Well ahead of the work area**
 
-Traffic control devices protect workers and the public around a work zone in or near a roadway.
+Drivers need time to see the sign, slow down and move over before they reach the crew.
 
 ### 334: Safe Drinking Water Act (medium)
 
-Where does a worker find a chemical's hazards and required PPE?
+A drum in the chemical room has no label. What should an operator do?
 
-- **A.** On the pipe map
-- **B.** On the pump curve chart
-- **C.** On the safety data sheet for that chemical
-- **D.** On the monthly water bill sent to customers
+- **A.** Pour it into a labeled drum
+- **B.** Use a small amount as a test
+- **C.** Keep it closed and get it identified
+- **D.** Open it and smell the contents
 
-**Answer: C. On the safety data sheet for that chemical**
+**Answer: C. Keep it closed and get it identified**
 
-The safety data sheet lists a chemical's hazards, handling, and the personal protective equipment required.
+An unknown chemical is treated as hazardous. It is isolated until a trained person identifies it.
 
-### 335: Safe Drinking Water Act (medium)
+### 335: Safe Drinking Water Act (easy)
 
-Which fire extinguisher class suits energized electrical equipment?
+A motor control panel is on fire and the power is still on. Which extinguisher is safe to use?
 
-- **A.** A Class A extinguisher meant for ordinary combustibles
+- **A.** A water extinguisher
 - **B.** A garden hose
-- **C.** A sand bucket
-- **D.** A Class C extinguisher rated for electrical fires
+- **C.** One rated only for Class A fires
+- **D.** One rated for Class C fires
 
-**Answer: D. A Class C extinguisher rated for electrical fires**
+**Answer: D. One rated for Class C fires**
 
-Class C extinguishers are rated for fires involving energized electrical equipment.
+Class C agents do not conduct electricity. Water could shock the user and spread the damage.
 
 ### 336: Safe Drinking Water Act (medium)
 
 Why is an accident investigated after it occurs?
 
-- **A.** To bill the injured worker
-- **B.** To find causes and prevent a repeat
-- **C.** To raise the pressure in the affected main
-- **D.** To age records
+- **A.** To complete the monthly water report
+- **B.** To find the cause and prevent a repeat
+- **C.** To decide which worker should pay
+- **D.** To choose a new brand of tools
 
-**Answer: B. To find causes and prevent a repeat**
+**Answer: B. To find the cause and prevent a repeat**
 
 Accident investigations identify root causes so corrective actions can prevent similar incidents.
 
@@ -4376,77 +4376,77 @@ Accident investigations identify root causes so corrective actions can prevent s
 
 What is a typical element of an emergency response plan?
 
-- **A.** A schedule of the retail rates charged to customers
-- **B.** A paint chart
-- **C.** Procedures and contacts for likely emergencies
-- **D.** A single pump curve
+- **A.** Prices and suppliers for new equipment
+- **B.** Routes and times for meter reading
+- **C.** Contacts and steps for likely emergencies
+- **D.** Names and birthdays of all employees
 
-**Answer: C. Procedures and contacts for likely emergencies**
+**Answer: C. Contacts and steps for likely emergencies**
 
 An emergency response plan includes procedures, roles, and contacts for the emergencies a system may face.
 
 ### 338: Safe Drinking Water Act (medium)
 
-Why does a system divide service into pressure zones?
+Two pressure zones meet at a closed valve. What could happen if that valve is opened by mistake?
 
-- **A.** To raise the revenue collected from higher areas only
-- **B.** To keep pressures acceptable across elevations
-- **C.** To age mains
-- **D.** To end valve use
+- **A.** The upper zone could be overpressured
+- **B.** The lower zone could be overpressured
+- **C.** The meters could run backward
+- **D.** The chlorine residual could double
 
-**Answer: B. To keep pressures acceptable across elevations**
+**Answer: B. The lower zone could be overpressured**
 
-Pressure zones keep delivered pressures within acceptable limits across areas of differing elevation.
+Water from the higher zone would raise pressure in the lower one and could burst pipes and plumbing.
 
 ### 339: Safe Drinking Water Act (easy)
 
-What is preventive maintenance?
+Which task is an example of preventive maintenance?
 
-- **A.** Planned upkeep done before equipment fails
-- **B.** A billing method
-- **C.** Repair work done only after a breakdown occurs
-- **D.** A pipe color
+- **A.** Greasing pump bearings on schedule
+- **B.** Repairing a main that has broken
+- **C.** Replacing a pump after it has seized
+- **D.** Calling a contractor in an emergency
 
-**Answer: A. Planned upkeep done before equipment fails**
+**Answer: A. Greasing pump bearings on schedule**
 
-Preventive maintenance is planned, scheduled upkeep performed to prevent failures rather than react to them.
+Preventive maintenance is planned work done before a failure. The other tasks respond to something that has already failed.
 
 ### 340: Safe Drinking Water Act (medium)
 
 Why is asbestos-cement pipe cut with wet methods?
 
-- **A.** To read the meter
-- **B.** To color the pipe
-- **C.** To raise the pressure inside the pipe being cut
-- **D.** To limit release of harmful asbestos fibers
+- **A.** To make the pipe easier to bend
+- **B.** To wash chlorine from the pipe
+- **C.** To keep the saw blade from getting dull
+- **D.** To keep asbestos fibers out of the air
 
-**Answer: D. To limit release of harmful asbestos fibers**
+**Answer: D. To keep asbestos fibers out of the air**
 
 Wet cutting and proper PPE limit the release and inhalation of asbestos fibers from AC pipe.
 
 ### 341: Safe Drinking Water Act (medium)
 
-What is the role of OSHA and Cal-OSHA for a utility?
+A worker is asked to enter an unsafe trench. What does California safety law allow the worker to do?
 
-- **A.** To design the mains
-- **B.** To set the retail price of the water delivered
-- **C.** To map valves
-- **D.** To set and enforce workplace safety standards
+- **A.** Enter if a second worker goes in too
+- **B.** Enter if the job will take less than an hour
+- **C.** Refuse only with a doctor's note
+- **D.** Refuse the work and report the hazard
 
-**Answer: D. To set and enforce workplace safety standards**
+**Answer: D. Refuse the work and report the hazard**
 
-OSHA and Cal-OSHA set and enforce occupational safety and health standards that utilities must follow.
+Workers may refuse work that would expose them to a real hazard, and they are protected when they report it.
 
 ### 342: Safe Drinking Water Act (easy)
 
 Why keep records of safety training for operators?
 
-- **A.** To age the pipe
-- **B.** To document that required training was completed
-- **C.** To meter the flow
-- **D.** To raise the pressure delivered across the system
+- **A.** To show what the training cost
+- **B.** To show that the training was done
+- **C.** To take the place of the next class
+- **D.** To show which worker learned the fastest
 
-**Answer: B. To document that required training was completed**
+**Answer: B. To show that the training was done**
 
 Training records document that operators received required safety training and support compliance.
 
@@ -4454,12 +4454,12 @@ Training records document that operators received required safety training and s
 
 What does the copper action level address under the rule?
 
-- **A.** Corrosion releasing copper into tap water
-- **B.** The maximum pressure allowed in the distribution main
-- **C.** The pump curve
-- **D.** The pipe color
+- **A.** Copper that dissolves from plumbing
+- **B.** Copper that is added to control algae
+- **C.** Copper that is found in river sand
+- **D.** Copper that is lost from pump bearings
 
-**Answer: A. Corrosion releasing copper into tap water**
+**Answer: A. Copper that dissolves from plumbing**
 
 The copper action level, 1.3 mg/L at the tap, addresses corrosion that releases copper into drinking water.
 
@@ -4467,12 +4467,12 @@ The copper action level, 1.3 mg/L at the tap, addresses corrosion that releases 
 
 Why are sample bottles for bacteriological tests kept sterile?
 
-- **A.** To raise the pressure of the collected water sample
-- **B.** To color water
-- **C.** To keep outside organisms from skewing results
-- **D.** To read the meter
+- **A.** To keep the chlorine from fading
+- **B.** To keep the water at one temperature
+- **C.** To keep outside bacteria out of the sample
+- **D.** To keep the glass from breaking
 
-**Answer: C. To keep outside organisms from skewing results**
+**Answer: C. To keep outside bacteria out of the sample**
 
 Sterile bottles prevent outside organisms from contaminating the sample and skewing bacteriological results.
 
@@ -4480,12 +4480,12 @@ Sterile bottles prevent outside organisms from contaminating the sample and skew
 
 Why is public notification required for certain violations?
 
-- **A.** To inform customers of risks and needed actions
-- **B.** To color pipe
-- **C.** To size the meter
-- **D.** To raise the retail rate charged to each customer
+- **A.** So customers know the risk and what to do
+- **B.** So customers can take their own samples
+- **C.** So customers will use less water
+- **D.** So customers know who works at the utility
 
-**Answer: A. To inform customers of risks and needed actions**
+**Answer: A. So customers know the risk and what to do**
 
 Public notification informs customers of health risks and any actions they should take after a violation.
 
@@ -4493,12 +4493,12 @@ Public notification informs customers of health risks and any actions they shoul
 
 What is a benefit of a documented maintenance management system?
 
-- **A.** It assures equipment that rarely needs any repair
-- **B.** It tracks work so upkeep is not missed
-- **C.** A new meter
-- **D.** A higher water age
+- **A.** It keeps equipment from wearing out
+- **B.** It keeps scheduled work from being missed
+- **C.** It keeps the storeroom from filling up
+- **D.** It keeps the utility from needing staff
 
-**Answer: B. It tracks work so upkeep is not missed**
+**Answer: B. It keeps scheduled work from being missed**
 
 A maintenance management system tracks scheduled and completed work so upkeep is not overlooked.
 
@@ -4506,12 +4506,12 @@ A maintenance management system tracks scheduled and completed work so upkeep is
 
 Why confirm equipment is de-energized before electrical work?
 
-- **A.** To age the wiring
-- **B.** To raise the output the equipment can produce
-- **C.** To protect workers from shock and arc hazards
-- **D.** To meter the use
+- **A.** To reset the clock on the panel
+- **B.** To save power during the repair
+- **C.** To prevent shock and arc flash
+- **D.** To let the wires cool down enough to touch
 
-**Answer: C. To protect workers from shock and arc hazards**
+**Answer: C. To prevent shock and arc flash**
 
 Confirming de-energization protects workers from electric shock and arc-flash hazards during the work.
 
@@ -4519,12 +4519,12 @@ Confirming de-energization protects workers from electric shock and arc-flash ha
 
 Why are chemical storage areas ventilated and separated?
 
-- **A.** To raise the pressure in the chemical feed line
-- **B.** To meter the dose
-- **C.** To color drums
-- **D.** To limit hazardous reactions and exposure
+- **A.** To keep the labels from fading
+- **B.** To make deliveries take less time
+- **C.** To keep the chemicals warm
+- **D.** To limit dangerous reactions and fumes
 
-**Answer: D. To limit hazardous reactions and exposure**
+**Answer: D. To limit dangerous reactions and fumes**
 
 Proper ventilation and separation of incompatible chemicals limit hazardous reactions and worker exposure.
 
@@ -4532,38 +4532,38 @@ Proper ventilation and separation of incompatible chemicals limit hazardous reac
 
 What is the purpose of a confined-space attendant?
 
-- **A.** To monitor the entrant and summon rescue
-- **B.** To raise pressure
-- **C.** To speed up the entry paperwork for the crew
-- **D.** To read meters
+- **A.** To watch the entrant and call for help
+- **B.** To enter if the entrant is hurt
+- **C.** To carry tools down to the entrant
+- **D.** To write the monthly report
 
-**Answer: A. To monitor the entrant and summon rescue**
+**Answer: A. To watch the entrant and call for help**
 
 An attendant monitors the entrant and can summon trained rescue, which is essential for safe entry.
 
 ### 350: Safe Drinking Water Act (medium)
 
-Why are routine samples collected at representative sites?
+A system takes each coliform sample from the tap at its own office. Why is this a poor practice?
 
-- **A.** To age the pipe
-- **B.** To set the pump
-- **C.** So the utility can bill those sites at a higher rate
-- **D.** So results reflect conditions across the system
+- **A.** It wears out the office faucet
+- **B.** It makes the results come back too slowly
+- **C.** It uses too much water each month
+- **D.** It does not represent the whole system
 
-**Answer: D. So results reflect conditions across the system**
+**Answer: D. It does not represent the whole system**
 
-Sampling representative sites ensures results reflect system-wide conditions rather than one isolated point.
+Samples must come from sites across the system that are named in the approved siting plan.
 
 ### 351: Residual monitoring and dead-end management (medium)
 
 A D1 operator reads 0.05 mg/L free chlorine at a sample tap on a long dead-end main. What is the best first response?
 
-- **A.** Move the compliance sample point to the plant entry tap
-- **B.** Flush the dead-end leg to draw fresher chlorinated water in
-- **C.** Stop monitoring that leg until winter demand returns
-- **D.** Raise the plant chlorine dose for the whole system at once during the afternoon peak
+- **A.** Move the sample point to a busier street
+- **B.** Flush the dead end to bring in fresh water
+- **C.** Close the main until the residual returns
+- **D.** Double the chlorine dose fed at the plant
 
-**Answer: B. Flush the dead-end leg to draw fresher chlorinated water in**
+**Answer: B. Flush the dead end to bring in fresh water**
 
 A weak residual at a dead end is usually stale, aged water; flushing pulls in fresher water that still carries a disinfectant residual.
 
@@ -4571,12 +4571,12 @@ A weak residual at a dead end is usually stale, aged water; flushing pulls in fr
 
 A system that held 0.8 mg/L free chlorine now reads near zero at several taps after a hot week. What is the most likely cause?
 
-- **A.** The chlorine feed pump was set far above its normal rate
-- **B.** The lab switched to a far more sensitive test reagent
-- **C.** Warmer water sped up chlorine decay throughout the mains
-- **D.** A new high-chlorine source blended into the served area
+- **A.** Warm water raised the pressure in the mains
+- **B.** Warm water made the meters read low
+- **C.** Warm water made the chlorine fade faster
+- **D.** Warm water removed ammonia from the source
 
-**Answer: C. Warmer water sped up chlorine decay throughout the mains**
+**Answer: C. Warm water made the chlorine fade faster**
 
 Warmer water accelerates chlorine demand and decay, so residuals fall across the system in hot weather unless the dose is adjusted.
 
@@ -4584,12 +4584,12 @@ Warmer water accelerates chlorine demand and decay, so residuals fall across the
 
 Two taps in one pressure zone read very different free chlorine on the same morning. Which explanation fits best?
 
-- **A.** Water age differs between the two points in the zone
-- **B.** Both taps draw from an identical length of new pipe
-- **C.** The test reagent expired between the two measurements
-- **D.** The colder of the two taps holds a stronger residual
+- **A.** The water is older at one of the taps
+- **B.** The pressure is the same at both of the taps
+- **C.** The pipes are the same size and material
+- **D.** The taps were made by different companies
 
-**Answer: A. Water age differs between the two points in the zone**
+**Answer: A. The water is older at one of the taps**
 
 Chlorine residual drops as water ages in the pipe, so points with longer travel time or stagnation read lower even within one zone.
 
@@ -4597,12 +4597,12 @@ Chlorine residual drops as water ages in the pipe, so points with longer travel 
 
 Why does the State Water Board expect a detectable disinfectant residual throughout a chlorinated system?
 
-- **A.** It records the exact age of every length of main
-- **B.** It proves the source water meets the nitrate standard for the newly built area
-- **C.** It sets the pressure the system holds at each service
-- **D.** It shows disinfection is carried through to the customer
+- **A.** It shows that the meters are accurate
+- **B.** It shows that the water has no nitrate in it
+- **C.** It shows that the pressure is above 20 psi
+- **D.** It shows that disinfection reaches customers
 
-**Answer: D. It shows disinfection is carried through to the customer**
+**Answer: D. It shows that disinfection reaches customers**
 
 A carried-through residual is evidence that disinfection reaches the far points and gives early warning of contamination or excessive water age.
 
@@ -4610,12 +4610,12 @@ A carried-through residual is evidence that disinfection reaches the far points 
 
 An operator compares free and total chlorine at a tap. Which difference represents the combined chlorine present?
 
-- **A.** Total chlorine reading added to the free chlorine reading
-- **B.** Total chlorine reading minus the free chlorine reading
-- **C.** Free chlorine reading divided by the total chlorine value
-- **D.** Free chlorine reading minus the total chlorine reading
+- **A.** Total chlorine plus free chlorine
+- **B.** Total chlorine minus free chlorine
+- **C.** Chlorine dose minus total chlorine
+- **D.** Free chlorine minus total chlorine
 
-**Answer: B. Total chlorine reading minus the free chlorine reading**
+**Answer: B. Total chlorine minus free chlorine**
 
 Total chlorine is free plus combined; subtracting the free reading from the total leaves the combined portion.
 
@@ -4623,12 +4623,12 @@ Total chlorine is free plus combined; subtracting the free reading from the tota
 
 A chlorinated main shows strong total chlorine but almost no free chlorine. What does this most likely indicate?
 
-- **A.** The sample was over-diluted just before the free test
-- **B.** The free chlorine changed into a stronger disinfecting form
-- **C.** Ammonia or organics have tied the chlorine into combined forms
-- **D.** Afternoon sunlight at the tap raised only the total reading
+- **A.** The test kit is measuring fluoride
+- **B.** The chlorine dose is well past breakpoint
+- **C.** Ammonia has combined with the chlorine
+- **D.** The water has no chlorine demand left
 
-**Answer: C. Ammonia or organics have tied the chlorine into combined forms**
+**Answer: C. Ammonia has combined with the chlorine**
 
 When total is high but free is low, the chlorine is largely combined with ammonia or organics, which disinfects far more weakly than free chlorine.
 
@@ -4636,12 +4636,12 @@ When total is high but free is low, the chlorine is largely combined with ammoni
 
 Free chlorine residual trends downward over several days at one storage-fed zone. What should the operator suspect first?
 
-- **A.** Water in the storage tank is turning over too slowly
-- **B.** The customers are using far less water than metered
-- **C.** The chlorine analyzer simply needs a stronger light across the lower pressure zone
-- **D.** The pressure gauge at that zone is reading too high
+- **A.** The storage tank is turning over too slowly
+- **B.** The mains in the zone are too short
+- **C.** The storage tank is turning over too fast
+- **D.** The pressure in the zone is too high
 
-**Answer: A. Water in the storage tank is turning over too slowly**
+**Answer: A. The storage tank is turning over too slowly**
 
 Slow turnover lets stored water age and lose residual; short-circuiting or low turnover in a tank is a common cause of declining downstream residual.
 
@@ -4649,12 +4649,12 @@ Slow turnover lets stored water age and lose residual; short-circuiting or low t
 
 A customer reports a strong chlorine taste after the operator raised the dose to fix a residual problem. What is the balanced response?
 
-- **A.** Shut off disinfection at the plant until the taste complaint ends
-- **B.** Double the plant dose again to push the taste past complaint
-- **C.** Confirm the residual is adequate, then trim the dose toward target
-- **D.** Tell the customer the taste is unrelated to the chlorine dose
+- **A.** Stop feeding chlorine until the taste is gone
+- **B.** Tell the customer to boil the water
+- **C.** Check the residual, then trim the dose
+- **D.** Keep the dose where it is and close the file
 
-**Answer: C. Confirm the residual is adequate, then trim the dose toward target**
+**Answer: C. Check the residual, then trim the dose**
 
 The goal is a reliable residual without excessive taste; verify protection is adequate and reduce the dose toward the usual target rather than removing it.
 
@@ -4662,12 +4662,12 @@ The goal is a reliable residual without excessive taste; verify protection is ad
 
 Why is preliminary flushing of a newly laid main done before the disinfecting dose is applied?
 
-- **A.** It confirms the new pipe will hold its rated test pressure when demand was highest that day
-- **B.** It removes construction debris that would consume chlorine
-- **C.** It cools the new pipe so the chlorine reacts more slowly
-- **D.** It fills the main fast enough to skip the required soak
+- **A.** To raise the pressure before the leak test starts
+- **B.** To remove debris that would use up chlorine
+- **C.** To warm the pipe before chlorine is added
+- **D.** To check that the hydrants open fully
 
-**Answer: B. It removes construction debris that would consume chlorine**
+**Answer: B. To remove debris that would use up chlorine**
 
 Clearing soil and debris first lowers chlorine demand so the disinfectant contacts clean pipe walls and the target dose is not wasted.
 
@@ -4675,12 +4675,12 @@ Clearing soil and debris first lowers chlorine demand so the disinfectant contac
 
 After disinfecting a repaired main at high chlorine, why dechlorinate the water before releasing it to a storm drain?
 
-- **A.** Dechlorination is needed to make the water drinkable again
-- **B.** The storm drain requires a set chlorine level to stay clean
-- **C.** Chlorinated water would raise the pressure in the storm drain
-- **D.** High chlorine is toxic to fish and aquatic life in receiving water
+- **A.** Strong chlorine turns into sediment
+- **B.** Strong chlorine raises the creek level
+- **C.** Strong chlorine blocks storm drains
+- **D.** Strong chlorine is toxic to fish
 
-**Answer: D. High chlorine is toxic to fish and aquatic life in receiving water**
+**Answer: D. Strong chlorine is toxic to fish**
 
 California protects receiving waters, so super-chlorinated flushing water is dechlorinated to a safe level before discharge to avoid killing aquatic life.
 
@@ -4688,12 +4688,12 @@ California protects receiving waters, so super-chlorinated flushing water is dec
 
 An operator must disinfect a repaired section of main. Which sequence of steps is correct?
 
-- **A.** Flush, chlorinate for the contact time, test, dechlorinate, return
-- **B.** Dechlorinate first, chlorinate next, and skip the contact time
-- **C.** Pressure test using chlorinated water and leave it in the main
-- **D.** Chlorinate, return to service, then flush and test the residual based on the plant readings
+- **A.** Flush, chlorinate, hold, test, dechlorinate
+- **B.** Test, hold, chlorinate, dechlorinate, flush
+- **C.** Dechlorinate, flush, test, hold, chlorinate
+- **D.** Chlorinate, test, flush, hold, dechlorinate
 
-**Answer: A. Flush, chlorinate for the contact time, test, dechlorinate, return**
+**Answer: A. Flush, chlorinate, hold, test, dechlorinate**
 
 The accepted order clears debris, holds chlorine for the required contact, confirms results, then dechlorinates the discharge before the main returns to service.
 
@@ -4701,12 +4701,12 @@ The accepted order clears debris, holds chlorine for the required contact, confi
 
 A new main holds heavily chlorinated water for the required soak, but the end residual is far below target. Why?
 
-- **A.** The pressure gauge on the main was reading the wrong units
-- **B.** Remaining debris and demand in the main consumed the chlorine
-- **C.** The soak period ran far longer than any standard would allow
-- **D.** The chlorine grew stronger the longer it sat in the pipe
+- **A.** The main was made of the wrong plastic
+- **B.** Dirt left in the main used up the chlorine
+- **C.** The main was too large for the dose to mix
+- **D.** The water in the main was moving too fast
 
-**Answer: B. Remaining debris and demand in the main consumed the chlorine**
+**Answer: B. Dirt left in the main used up the chlorine**
 
 A large residual drop over the soak points to high chlorine demand from remaining debris or dirty pipe, so more flushing and redosing are usually needed.
 
@@ -4714,12 +4714,12 @@ A large residual drop over the soak points to high chlorine demand from remainin
 
 Before a disinfected main returns to service, which result should the operator confirm first?
 
-- **A.** A turbidity reading collected only at the plant entry
-- **B.** A combined chlorine value higher than the free chlorine during the afternoon peak
-- **C.** A satisfactory bacteriological sample taken after dechlorination
-- **D.** A pressure reading above the nearby storm-drain limit
+- **A.** A new entry on the system map
+- **B.** A chlorine reading of zero
+- **C.** A passing bacteriological sample
+- **D.** A pressure above 100 psi
 
-**Answer: C. A satisfactory bacteriological sample taken after dechlorination**
+**Answer: C. A passing bacteriological sample**
 
 Returning a main to service normally requires passing bacteriological (coliform) samples once the chlorine is neutralized to near distribution levels.
 
@@ -4727,12 +4727,12 @@ Returning a main to service normally requires passing bacteriological (coliform)
 
 Why is a well that has been opened for pump repair typically disinfected before returning to service?
 
-- **A.** Disinfection raises the volume of water the well will produce
-- **B.** Chlorine added to the casing lowers the static water level
-- **C.** The county bills a repaired well at a reduced water rate
-- **D.** Repair work can introduce contamination that must be inactivated
+- **A.** The work may have made the water much harder
+- **B.** The pump needs chlorine to start again
+- **C.** The casing needs chlorine to seal it
+- **D.** The work may have let bacteria in
 
-**Answer: D. Repair work can introduce contamination that must be inactivated**
+**Answer: D. The work may have let bacteria in**
 
 Opening a well for service can introduce bacteria from tools and surroundings; disinfection inactivates that contamination before use.
 
@@ -4740,12 +4740,12 @@ Opening a well for service can introduce bacteria from tools and surroundings; d
 
 An operator estimates the water volume in a well casing to set the disinfection dose. Why is that volume needed?
 
-- **A.** The water volume sets the pressure rating of the casing
-- **B.** The water volume fixes the pump horsepower that is required once the main is back online
-- **C.** The water volume determines the legal depth of the well
-- **D.** The chlorine dose depends on the gallons of water being treated
+- **A.** The dose depends on the pump's horsepower
+- **B.** The dose depends on the casing's color
+- **C.** The dose depends on the age of the well
+- **D.** The dose depends on the gallons treated
 
-**Answer: D. The chlorine dose depends on the gallons of water being treated**
+**Answer: D. The dose depends on the gallons treated**
 
 Chlorine dose in pounds depends on concentration and the gallons being treated, so the casing water volume must be estimated first.
 
@@ -4753,12 +4753,12 @@ Chlorine dose in pounds depends on concentration and the gallons being treated, 
 
 An operator raises the dose slowly and the residual rises, falls, then climbs again. The low point corresponds to what?
 
-- **A.** The analyzer losing its sensitivity at the mid-range dose
-- **B.** Chlorine forming combined compounds before the breakpoint
-- **C.** A drop in overall water demand during the test window
-- **D.** The residual converting into measurable turbidity units
+- **A.** The point where the water runs out of oxygen
+- **B.** The breakpoint, where chloramines are destroyed
+- **C.** The point where chlorine turns into a gas
+- **D.** The dose at which the test kit stops working
 
-**Answer: B. Chlorine forming combined compounds before the breakpoint**
+**Answer: B. The breakpoint, where chloramines are destroyed**
 
 The dip reflects chlorine reacting with ammonia to form chloramines; past the breakpoint, added chlorine shows as free residual again.
 
@@ -4766,12 +4766,12 @@ The dip reflects chlorine reacting with ammonia to form chloramines; past the br
 
 Why does disinfection depend on both the residual level and the contact time together?
 
-- **A.** Contact time matters only when the water pH is below about six
-- **B.** A high residual inactivates organisms the instant it is applied as the shift log recorded
-- **C.** Organisms need exposure to the disinfectant over a period of time
-- **D.** Time changes the residual into a combined form that acts faster
+- **A.** Water must have time to reach full pressure
+- **B.** Chlorine must have time to turn into ammonia
+- **C.** Organisms must be exposed for long enough
+- **D.** The residual must fall to zero before use
 
-**Answer: C. Organisms need exposure to the disinfectant over a period of time**
+**Answer: C. Organisms must be exposed for long enough**
 
 Inactivation is a product of concentration and time, so a short contact at a given residual may leave organisms viable even if the dose looks adequate.
 
@@ -4779,12 +4779,12 @@ Inactivation is a product of concentration and time, so a short contact at a giv
 
 A storage tank provides contact time, but tracer testing shows water short-circuits across it. What is the effect?
 
-- **A.** Effective contact time drops below the design value for the tank
-- **B.** Short-circuiting changes only the tank structural pressure rating
-- **C.** Effective contact time rises well beyond the tank design value
-- **D.** The residual leaving the tank is not affected by the flow path
+- **A.** The real contact time is less than designed
+- **B.** The tank fills in less time than before
+- **C.** The real contact time is more than designed
+- **D.** The chlorine residual leaving the tank doubles
 
-**Answer: A. Effective contact time drops below the design value for the tank**
+**Answer: A. The real contact time is less than designed**
 
 Short-circuiting lets some water leave with less than the intended contact time, lowering the effective CT and the inactivation that is achieved.
 
@@ -4792,12 +4792,12 @@ Short-circuiting lets some water leave with less than the intended contact time,
 
 A customer at the top of a hill reports very low pressure while downhill neighbors are fine. What is the most likely cause?
 
-- **A.** The disinfectant residual runs lower at the higher elevation
-- **B.** Higher elevation reduces the pressure available at that service
-- **C.** A larger water meter was installed at the hilltop home
-- **D.** The hilltop home was built with a smaller service line size
+- **A.** The home has a larger service line
+- **B.** The home is higher than its neighbors
+- **C.** The home is closer to the storage tank
+- **D.** The home uses less water than others
 
-**Answer: B. Higher elevation reduces the pressure available at that service**
+**Answer: B. The home is higher than its neighbors**
 
 Each foot of elevation gain costs about 0.43 psi, so homes high in a zone see lower pressure than those lower down on the same hydraulic grade.
 
@@ -4805,12 +4805,12 @@ Each foot of elevation gain costs about 0.43 psi, so homes high in a zone see lo
 
 California requires at least 20 psi at service connections under normal conditions. A zone reads 14 psi at peak. What does this mean?
 
-- **A.** Pressure standards do not apply to a small California system after the repair was finished
-- **B.** The zone comfortably exceeds the required minimum pressure
-- **C.** The zone is below the minimum and the cause needs investigation
-- **D.** The reading applies only during a fire-flow demand event
+- **A.** It matters only if a customer complains
+- **B.** It is normal for a zone during peak demand
+- **C.** It is too low, and the cause must be found
+- **D.** It is too high and needs a pressure reducer
 
-**Answer: C. The zone is below the minimum and the cause needs investigation**
+**Answer: C. It is too low, and the cause must be found**
 
 A reading of 14 psi is under the 20 psi normal minimum, so the operator must investigate causes such as undersized mains, closed valves, or high demand.
 
@@ -4818,38 +4818,38 @@ A reading of 14 psi is under the 20 psi normal minimum, so the operator must inv
 
 Several homes lose pressure only during the afternoon peak and recover at night. Which cause fits best?
 
-- **A.** Peak demand is drawing the hydraulic grade down in that area
-- **B.** A pressure-reducing valve failed fully open through the night
-- **C.** The customer water meters stop recording in afternoon hours
-- **D.** The ground elevation at those homes shifts during the day
+- **A.** Peak demand is adding friction loss
+- **B.** Night demand is filling the tanks
+- **C.** The mains are getting colder at night
+- **D.** The chlorine is being used up during the day
 
-**Answer: A. Peak demand is drawing the hydraulic grade down in that area**
+**Answer: A. Peak demand is adding friction loss**
 
 Pressure that sags at peak and recovers off-peak points to demand exceeding the capacity of mains or supply into that area at busy times.
 
 ### 372: Pressure standards and complaints (medium)
 
-A main gauge reads 65 psi at no flow and 48 psi during a nearby hydrant flow test. The 48 psi value is best described as what?
+During a hydrant test, a gauge on a nearby hydrant drops from 70 to 35 psi while water flows. What is the 35 psi called?
 
-- **A.** The surge pressure that water hammer briefly creates
-- **B.** The static pressure with the whole system at rest
-- **C.** The elevation head present at the gauge location
-- **D.** The dynamic, or residual, pressure under flowing conditions
+- **A.** Surge pressure
+- **B.** Static pressure
+- **C.** Atmospheric pressure
+- **D.** Residual pressure
 
-**Answer: D. The dynamic, or residual, pressure under flowing conditions**
+**Answer: D. Residual pressure**
 
-Static pressure is measured at no flow; the lower value seen while water moves is the dynamic or residual pressure caused by friction losses.
+Static pressure is read with no flow. Residual pressure is what remains in the main while the test hydrant is flowing.
 
 ### 373: Pressure standards and complaints (medium)
 
 Why does the operator record both static and residual pressure during a hydrant flow test?
 
-- **A.** The residual pressure alone fixes the elevation of that zone
-- **B.** The static pressure reading alone fixes the fire flow available based on the plant readings
-- **C.** The two readings are needed strictly for customer billing use
-- **D.** Together they show how much pressure is lost under flowing conditions
+- **A.** To see how deep the main is buried
+- **B.** To see how much chlorine is lost during flow
+- **C.** To see which hydrant is the oldest
+- **D.** To see how much pressure is lost during flow
 
-**Answer: D. Together they show how much pressure is lost under flowing conditions**
+**Answer: D. To see how much pressure is lost during flow**
 
 Comparing the resting static pressure with the lower flowing residual reveals the system's capacity to deliver flow without dropping below acceptable limits.
 
@@ -4857,12 +4857,12 @@ Comparing the resting static pressure with the lower flowing residual reveals th
 
 An operator closes a large valve quickly, hears a loud bang, and sees a pressure spike. What happened and what is the fix?
 
-- **A.** Water hammer from fast closure; operate the valve slowly next time
-- **B.** Normal operation noise; the practice needs no change at all
-- **C.** Cavitation from low flow; close the valve faster the next time
-- **D.** Air binding in the line; raise the pump speed during the closure
+- **A.** Water hammer, so close the valve slowly
+- **B.** Backflow, so remove the valve
+- **C.** Cavitation, so close the valve faster
+- **D.** Air binding, so leave the valve half open
 
-**Answer: A. Water hammer from fast closure; operate the valve slowly next time**
+**Answer: A. Water hammer, so close the valve slowly**
 
 Rapid valve closure stops moving water abruptly and creates a surge; operating valves slowly lets the flow change gradually and limits the spike.
 
@@ -4870,12 +4870,12 @@ Rapid valve closure stops moving water abruptly and creates a surge; operating v
 
 Repeated water-hammer surges in a zone can lead to which long-term problem?
 
-- **A.** Lower water age throughout all of the affected mains
-- **B.** Loosened joints and fatigue damage to the pipe and fittings
-- **C.** A lasting rise in the disinfectant residual at the taps during the afternoon peak
-- **D.** Higher accuracy in the water meters at each service
+- **A.** Lower water age in the mains
+- **B.** Loose joints and cracked pipe
+- **C.** Better mixing of the chlorine
+- **D.** Thicker scale inside the pipe
 
-**Answer: B. Loosened joints and fatigue damage to the pipe and fittings**
+**Answer: B. Loose joints and cracked pipe**
 
 Surge pressures stress joints, fittings, and appurtenances; repeated hammer can loosen joints and cause leaks or breaks over time.
 
@@ -4883,12 +4883,12 @@ Surge pressures stress joints, fittings, and appurtenances; repeated hammer can 
 
 A pump trips off under full flow and a surge follows. Which device is intended to limit that kind of surge?
 
-- **A.** A flushing hydrant located on the nearest system dead end
-- **B.** A customer-side pressure regulator installed at each home
-- **C.** A surge-control or relief feature on the pump discharge line
-- **D.** A water sampling station located at the plant entry tap
+- **A.** A tapping sleeve
+- **B.** A corporation stop
+- **C.** A surge relief valve
+- **D.** A curb stop
 
-**Answer: C. A surge-control or relief feature on the pump discharge line**
+**Answer: C. A surge relief valve**
 
 Surge from sudden pump stoppage is managed with surge relief or control devices on the discharge; customer regulators and hydrants do not control that transient.
 
@@ -4896,12 +4896,12 @@ Surge from sudden pump stoppage is managed with surge relief or control devices 
 
 A hospital dialysis unit is being connected to the main. Which backflow protection level fits this high-hazard use?
 
-- **A.** A reduced-pressure principle assembly rated for high hazard
-- **B.** A dual-check device fitted without any test ports
-- **C.** A simple vacuum breaker fitted on a nearby hose bibb once the main is back online
-- **D.** A single check valve installed at the service meter
+- **A.** A reduced-pressure assembly
+- **B.** A double check valve assembly
+- **C.** A single check valve
+- **D.** A hose bibb vacuum breaker
 
-**Answer: A. A reduced-pressure principle assembly rated for high hazard**
+**Answer: A. A reduced-pressure assembly**
 
 High-hazard connections where backflow could cause illness require the highest protection, the testable reduced-pressure principle assembly.
 
@@ -4909,12 +4909,12 @@ High-hazard connections where backflow could cause illness require the highest p
 
 An operator finds a garden hose left submerged in a tub of soapy water with the faucet open. Why is this a concern?
 
-- **A.** It raises the chlorine residual at that particular fixture
-- **B.** It increases the meter reading beyond the normal tariff
-- **C.** It improves the system pressure by adding more water into the mains
-- **D.** It is a cross-connection that could siphon contaminants into the pipes
+- **A.** Soap could be washed out of the tub too soon
+- **B.** The hose could raise the pressure in the house
+- **C.** The meter could stop while the hose is in use
+- **D.** Dirty water could be siphoned into the pipes
 
-**Answer: D. It is a cross-connection that could siphon contaminants into the pipes**
+**Answer: D. Dirty water could be siphoned into the pipes**
 
 A submerged hose is a classic cross-connection; a pressure drop could draw the contaminated water back through the hose into the drinking water plumbing.
 
@@ -4922,12 +4922,12 @@ A submerged hose is a classic cross-connection; a pressure drop could draw the c
 
 A double-check assembly protects a lawn irrigation line, but the site now injects fertilizer into it. What change is needed?
 
-- **A.** Replace it with a single check valve at the service meter
-- **B.** Upgrade to a reduced-pressure principle assembly for the hazard
-- **C.** Remove the assembly because irrigation is a low hazard
-- **D.** Leave it unchanged since injection lowers the hazard level as the shift log recorded
+- **A.** Replace it with a gate valve
+- **B.** Install a reduced-pressure assembly
+- **C.** Keep the double check and test it monthly
+- **D.** Remove it, since fertilizer is not a toxic material
 
-**Answer: B. Upgrade to a reduced-pressure principle assembly for the hazard**
+**Answer: B. Install a reduced-pressure assembly**
 
 Adding chemical injection raises the hazard to high; the connection then needs an RP assembly rather than a double-check.
 
@@ -4935,12 +4935,12 @@ Adding chemical injection raises the hazard to high; the connection then needs a
 
 How often does California cross-connection control practice require testable backflow assemblies to be tested?
 
-- **A.** Once every five years by any available utility worker
-- **B.** Only after a customer complaint has been received
-- **C.** At least once each year by a certified backflow tester
-- **D.** Each time the service water meter is read for billing
+- **A.** Once every five years
+- **B.** At the time it is installed
+- **C.** At least once a year
+- **D.** After a customer complains
 
-**Answer: C. At least once each year by a certified backflow tester**
+**Answer: C. At least once a year**
 
 Testable backflow assemblies are tested on installation and at least annually by a certified cross-connection control tester to confirm they still function.
 
@@ -4948,12 +4948,12 @@ Testable backflow assemblies are tested on installation and at least annually by
 
 A backflow assembly fails its annual test with the relief valve weeping continuously. What does the operator conclude?
 
-- **A.** The weeping is normal and requires no further attention
-- **B.** The assembly is not protecting the system and needs repair
-- **C.** The weeping shows the downstream pressure is far too low
-- **D.** The assembly passed because it is relieving some pressure across the lower pressure zone
+- **A.** It should be tested again in a year
+- **B.** It is not protecting the system and needs repair
+- **C.** It needs only a new cover to stop the drip
+- **D.** It passed, since water is leaving the valve
 
-**Answer: B. The assembly is not protecting the system and needs repair**
+**Answer: B. It is not protecting the system and needs repair**
 
 Continuous relief-valve discharge indicates a fouled or failed check; the assembly is not protecting and must be repaired and retested.
 
@@ -4961,38 +4961,38 @@ Continuous relief-valve discharge indicates a fouled or failed check; the assemb
 
 An operator taps a 2-inch service off a live 8-inch main. Why use a tapping sleeve and valve rather than cutting the main open?
 
-- **A.** It removes the need to disinfect the new service line
-- **B.** It makes the new service larger in diameter than the main
-- **C.** It raises the delivered pressure in the new service line
-- **D.** It lets the service be made while the main stays pressurized
+- **A.** The main does not need to be located
+- **B.** The service will need no shutoff valve
+- **C.** The tap can be made without a permit
+- **D.** Customers keep their water during the work
 
-**Answer: D. It lets the service be made while the main stays pressurized**
+**Answer: D. Customers keep their water during the work**
 
 A tapping sleeve and valve allow a new connection under pressure without taking the main out of service or depressurizing customers.
 
 ### 383: Service connections and layout (medium)
 
-A gridded, looped distribution layout is generally preferred over long dead-end branches because it does what?
+Two valves are closed for a main repair on a looped street, yet homes past the repair still have water. Why?
 
-- **A.** Feeds each area from more than one direction and limits stagnation
-- **B.** Lowers the chlorine dose the plant has to feed each day
-- **C.** Holds the same exact pressure at every point in the system when demand was highest that day
-- **D.** Removes the need for any system flushing program at all
+- **A.** Water reaches them from the other direction
+- **B.** Water is pumped in from the sewer
+- **C.** Water is stored in the customers' meters
+- **D.** Water flows through the closed valves
 
-**Answer: A. Feeds each area from more than one direction and limits stagnation**
+**Answer: A. Water reaches them from the other direction**
 
-Looped mains feed areas from multiple paths, improving reliability and reducing dead-end stagnation and water-age problems.
+A loop feeds each block from both ends, so a short section can be shut off with few customers out of service.
 
 ### 384: Storage and hydraulic grade (medium)
 
 An elevated tank sets the hydraulic grade for a zone. If its level drops sharply during fire flow, what happens to pressure?
 
-- **A.** Pressure stays fixed in the zone regardless of the tank level
-- **B.** Only the tank outlet pressure changes, not the zone pressure
-- **C.** Pressure falls across the zone as the grade line drops with it
-- **D.** Pressure rises throughout because the tank is working harder
+- **A.** Pressure stays the same at any level
+- **B.** Pressure depends only on pipe size
+- **C.** Pressure falls as the tank level drops
+- **D.** Pressure rises as the tank level falls
 
-**Answer: C. Pressure falls across the zone as the grade line drops with it**
+**Answer: C. Pressure falls as the tank level drops**
 
 An elevated tank's water level fixes the hydraulic grade; a falling level lowers the grade line and reduces pressure throughout the served zone.
 
@@ -5000,12 +5000,12 @@ An elevated tank's water level fixes the hydraulic grade; a falling level lowers
 
 Why keep storage in a distribution reservoir rather than sizing pumps to meet peak demand directly?
 
-- **A.** Storage removes the need for any disinfectant residual at all based on the plant readings
-- **B.** Storage takes the place of having separate pressure zones
-- **C.** Storage increases the nitrate removal achieved at the source
-- **D.** Storage meets peak and fire demand and lets pumps run steadily
+- **A.** Storage lets the utility skip disinfection
+- **B.** Storage keeps the pumps from ever starting
+- **C.** Storage makes the water in the mains colder
+- **D.** Storage covers peaks so pumps can run steadily
 
-**Answer: D. Storage meets peak and fire demand and lets pumps run steadily**
+**Answer: D. Storage covers peaks so pumps can run steadily**
 
 Reservoir storage supplies peak-hour and fire flows and equalizes pumping, so pumps can run at efficient steady rates instead of chasing every demand swing.
 
@@ -5013,12 +5013,12 @@ Reservoir storage supplies peak-hour and fire flows and equalizes pumping, so pu
 
 A pressure zone's tank cycles between set high and low levels through the day. Why is this cycling useful?
 
-- **A.** It fixes the chlorine residual at a single steady value
-- **B.** It balances supply against demand and keeps water turning over
-- **C.** It raises the delivered pressure above the design grade line
-- **D.** It allows the operator to skip scheduled valve exercising
+- **A.** It keeps the tank from filling
+- **B.** It keeps the stored water fresh
+- **C.** It cools the pumps between runs
+- **D.** It wears the coating evenly
 
-**Answer: B. It balances supply against demand and keeps water turning over**
+**Answer: B. It keeps the stored water fresh**
 
 Letting the tank fill and draw down balances pumping against demand and keeps water moving, which helps limit excessive water age in storage.
 
@@ -5026,12 +5026,12 @@ Letting the tank fill and draw down balances pumping against demand and keeps wa
 
 A hillside city is split into several pressure zones. Why use zones instead of one pressure for the whole city?
 
-- **A.** To remove the need for any distribution storage tanks
-- **B.** To let each home in the city use one common meter size
-- **C.** To keep pressures workable despite large changes in elevation
-- **D.** To raise the chlorine residual delivered at the hilltop during the afternoon peak
+- **A.** To let the high homes have more pressure
+- **B.** To avoid building any storage tanks
+- **C.** To keep pressure safe at each elevation
+- **D.** To keep each part of the city separate
 
-**Answer: C. To keep pressures workable despite large changes in elevation**
+**Answer: C. To keep pressure safe at each elevation**
 
 Pressure zones keep each area within workable limits; a single grade line over large elevation changes would leave some areas too low and others too high.
 
@@ -5039,12 +5039,12 @@ Pressure zones keep each area within workable limits; a single grade line over l
 
 A pressure-reducing valve separates a high zone from a low zone. If it sticks closed, what will the low-zone customers see?
 
-- **A.** A loss of pressure, and possibly no water, in the low zone
-- **B.** A sudden surge of high pressure out of the upper zone
-- **C.** An increase in the disinfectant residual at their taps
-- **D.** No change at all because the two zones work separately
+- **A.** Little or no water pressure
+- **B.** Very high water pressure
+- **C.** Cloudy water with air
+- **D.** Water with no chlorine
 
-**Answer: A. A loss of pressure, and possibly no water, in the low zone**
+**Answer: A. Little or no water pressure**
 
 A PRV stuck closed cuts off supply from the high zone, so the low zone it feeds loses pressure or goes dry until the valve is restored.
 
@@ -5052,12 +5052,12 @@ A PRV stuck closed cuts off supply from the high zone, so the low zone it feeds 
 
 An operator sets a PRV to deliver 55 psi to a low zone far below the supply zone. What risk remains if the valve fails open?
 
-- **A.** The customer meters in the low zone would stop recording
-- **B.** The low zone would quickly lose its disinfectant residual
-- **C.** Full upstream pressure could reach and damage low-zone plumbing
-- **D.** The supply zone above would gain pressure from the failure once the main is back online
+- **A.** The upper zone could lose its chlorine
+- **B.** Low pressure could let water flow backward
+- **C.** High pressure could damage plumbing
+- **D.** The tank in the low zone could run dry
 
-**Answer: C. Full upstream pressure could reach and damage low-zone plumbing**
+**Answer: C. High pressure could damage plumbing**
 
 If a PRV fails open, full upstream pressure reaches the lower zone; the large elevation difference can push pressures high enough to damage customer plumbing.
 
@@ -5065,12 +5065,12 @@ If a PRV fails open, full upstream pressure reaches the lower zone; the large el
 
 Why are altitude valves used on some elevated storage tanks?
 
-- **A.** To stop the tank overflowing once it reaches the full level
-- **B.** To lower the elevation of the zone's hydraulic grade line
-- **C.** To meter the volume of water that is sold from the tank
-- **D.** To raise the chlorine residual held within the storage tank
+- **A.** To stop the tank from overflowing
+- **B.** To measure the water that is sold
+- **C.** To add chlorine as the tank fills
+- **D.** To raise the tank to a new height
 
-**Answer: A. To stop the tank overflowing once it reaches the full level**
+**Answer: A. To stop the tank from overflowing**
 
 An altitude valve closes when the tank reaches its set full level, preventing overflow while still letting the tank supply the system on demand.
 
@@ -5078,12 +5078,12 @@ An altitude valve closes when the tank reaches its set full level, preventing ov
 
 A centrifugal pump runs but delivers little flow while the suction gauge shows high vacuum. What is the most likely cause?
 
-- **A.** Far too much water is entering the pump through the suction side
-- **B.** The motor happens to be turning in the correct rotation direction as the shift log recorded
-- **C.** The discharge valve was opened too far for the pump to handle
-- **D.** A plugged suction screen or closed suction valve is starving the pump
+- **A.** A motor that is turning at full speed
+- **B.** A tank that is full above the pump
+- **C.** A discharge valve that is wide open
+- **D.** A blocked suction line or closed suction valve
 
-**Answer: D. A plugged suction screen or closed suction valve is starving the pump**
+**Answer: D. A blocked suction line or closed suction valve**
 
 High suction vacuum with low flow points to restricted suction, such as a plugged screen or a partly closed suction valve starving the pump.
 
@@ -5091,12 +5091,12 @@ High suction vacuum with low flow points to restricted suction, such as a plugge
 
 A pump makes a rattling, gravel-like noise and gradually loses efficiency. Which condition does this suggest?
 
-- **A.** A disinfectant residual that is running too high in the water
-- **B.** Cavitation caused by insufficient pressure on the suction side
-- **C.** Normal break-in noise that the operator can disregard for now
-- **D.** An overfilled discharge line that is raising the pump pressure
+- **A.** Air leaving through the packing
+- **B.** Cavitation from low suction pressure
+- **C.** Water hammer from a fast valve
+- **D.** Overheating from high voltage
 
-**Answer: B. Cavitation caused by insufficient pressure on the suction side**
+**Answer: B. Cavitation from low suction pressure**
 
 The gravel sound is classic cavitation: vapor bubbles form at low suction pressure and collapse in the impeller, damaging it and cutting performance.
 
@@ -5104,12 +5104,12 @@ The gravel sound is classic cavitation: vapor bubbles form at low suction pressu
 
 A newly rewired pump spins but pushes almost no water. What should the operator check first?
 
-- **A.** Whether the disinfectant residual still meets the daily target across the lower pressure zone
-- **B.** Whether the motor rotation direction was reversed during rewiring
-- **C.** Whether any fire hydrants in the neighborhood were left open
-- **D.** Whether the master meter at the plant is reading accurately
+- **A.** Whether the packing drips at a slow rate
+- **B.** Whether the motor is turning the right way
+- **C.** Whether the tank has a vent screen
+- **D.** Whether the pump has been painted
 
-**Answer: B. Whether the motor rotation direction was reversed during rewiring**
+**Answer: B. Whether the motor is turning the right way**
 
 A centrifugal pump turning backward makes little flow and head; after rewiring, confirming the correct rotation direction is the first thing to check.
 
@@ -5117,12 +5117,12 @@ A centrifugal pump turning backward makes little flow and head; after rewiring, 
 
 A pump starts and stops rapidly, short-cycling on and off. Which cause is worth checking first?
 
-- **A.** A waterlogged pressure tank that has lost its cushion of air
-- **B.** A chlorine dose that was set slightly below the usual target
-- **C.** A looped main feeding that zone from two separate directions
-- **D.** A distribution reservoir that happens to be correctly sized
+- **A.** A pressure tank that has lost its air
+- **B.** A tank that is too large for the pump
+- **C.** A suction line that is too short
+- **D.** A pump that is running on a timer
 
-**Answer: A. A waterlogged pressure tank that has lost its cushion of air**
+**Answer: A. A pressure tank that has lost its air**
 
 Short cycling often traces to a pressure tank that has lost its air charge, so the control band fills too quickly and the pump cycles on and off repeatedly.
 
@@ -5130,12 +5130,12 @@ Short cycling often traces to a pressure tank that has lost its air charge, so t
 
 A duty pump and a standby pump share a wet well. Why exercise the standby pump even when it is not needed?
 
-- **A.** To increase the usable volume of water held in the wet well
-- **B.** To raise the disinfectant residual in the water while it is running when demand was highest that day
-- **C.** To confirm it will start and carry the load when the duty pump fails
-- **D.** To bring the pressure down during ordinary daytime operation
+- **A.** To give the duty pump a new motor
+- **B.** To use up its grease before the grease dries out
+- **C.** To be sure it will start when it is needed
+- **D.** To raise the level in the wet well
 
-**Answer: C. To confirm it will start and carry the load when the duty pump fails**
+**Answer: C. To be sure it will start when it is needed**
 
 A standby that sits idle may not start when it is called upon; periodic running confirms it is ready to take over if the duty pump trips offline.
 
@@ -5143,12 +5143,12 @@ A standby that sits idle may not start when it is called upon; periodic running 
 
 A pump's packing gland drips a small, steady stream while the shaft stays cool. How should the operator read this?
 
-- **A.** The pump has failed outright and must be shut down immediately
-- **B.** The drip is a sign that the discharge valve has been left closed
-- **C.** The drip shows the disinfectant residual is running far too high
-- **D.** A slight drip is normal, lubricating and cooling the packing and shaft
+- **A.** It shows that the shaft has cracked
+- **B.** It shows that the pump has lost its prime
+- **C.** It means the packing must be tightened hard
+- **D.** It is normal and cools the packing
 
-**Answer: D. A slight drip is normal, lubricating and cooling the packing and shaft**
+**Answer: D. It is normal and cools the packing**
 
 Compression packing is meant to weep slightly to lubricate and cool the shaft; a small steady drip is normal, while a dry gland overheats the shaft.
 
@@ -5156,12 +5156,12 @@ Compression packing is meant to weep slightly to lubricate and cool the shaft; a
 
 A motor driving a distribution pump trips on overload again and again. Which cause should be checked first?
 
-- **A.** A sample point that was sited too far away from the plant
-- **B.** A binding pump, reversed rotation, or a fault drawing excess current
-- **C.** A storage tank in the zone that happens to be nearly full
-- **D.** A disinfectant residual that is slightly below the daily target based on the plant readings
+- **A.** A suction valve that is fully open
+- **B.** A jammed pump or an electrical fault
+- **C.** A motor that is running too lightly
+- **D.** A discharge gauge that has a cracked glass
 
-**Answer: B. A binding pump, reversed rotation, or a fault drawing excess current**
+**Answer: B. A jammed pump or an electrical fault**
 
 Repeated overload trips point to the motor drawing excess current from a mechanical bind, wrong rotation, or an electrical fault, checked before unrelated causes.
 
@@ -5169,12 +5169,12 @@ Repeated overload trips point to the motor drawing excess current from a mechani
 
 Why log a pump's flow and pressure and compare them against its performance curve over time?
 
-- **A.** Logging the readings raises the disinfectant residual that is delivered
-- **B.** The performance curve sets the correct meter size for each customer
-- **C.** The comparison is used to fix the ground elevation of the pump itself
-- **D.** Declining output at a given pressure signals wear that needs attention
+- **A.** Falling output shows that the tank is full
+- **B.** Rising output shows that the motor is worn
+- **C.** Steady output shows that the gauge is stuck
+- **D.** Falling output shows that the pump is wearing
 
-**Answer: D. Declining output at a given pressure signals wear that needs attention**
+**Answer: D. Falling output shows that the pump is wearing**
 
 Tracking operating points against the pump curve reveals efficiency loss from worn impellers or wear rings, prompting maintenance before an outright failure.
 
@@ -5182,12 +5182,12 @@ Tracking operating points against the pump curve reveals efficiency loss from wo
 
 An operator finds a pump station flooded after a storm. Before restarting electrical equipment, what must be verified?
 
-- **A.** That the equipment is dry and safe and poses no electrocution hazard
-- **B.** That the disinfectant residual in the finished water has risen
-- **C.** That the zone storage tank is filled right up to the top with water
-- **D.** That the master meters kept recording all through the flooding
+- **A.** That it is dry and safe to energize
+- **B.** That the storage tank has been filled
+- **C.** That the chlorine residual has risen
+- **D.** That the storm has been reported
 
-**Answer: A. That the equipment is dry and safe and poses no electrocution hazard**
+**Answer: A. That it is dry and safe to energize**
 
 Energizing wet electrical equipment risks electrocution and equipment damage; it must be inspected, dried, and confirmed safe before being restarted.
 
@@ -5195,12 +5195,12 @@ Energizing wet electrical equipment risks electrocution and equipment damage; it
 
 A variable-frequency drive lets a pump match its output to demand. What operating benefit does this provide?
 
-- **A.** A lower minimum pressure that the distribution system must maintain at the far service tap
-- **B.** A higher disinfectant residual produced at the treatment plant tap
-- **C.** Steadier system pressure and energy savings compared with on-off cycling
-- **D.** A larger rated storage volume in the zone's distribution reservoir
+- **A.** A motor that needs no cooling
+- **B.** Higher pressure and more starts each hour
+- **C.** Steady pressure and lower energy use
+- **D.** A larger pump in a smaller building
 
-**Answer: C. Steadier system pressure and energy savings compared with on-off cycling**
+**Answer: C. Steady pressure and lower energy use**
 
 A VFD adjusts pump speed to track demand, holding pressure steadier and saving energy compared with running a fixed-speed pump on and off.
 
@@ -5208,12 +5208,12 @@ A VFD adjusts pump speed to track demand, holding pressure steadier and saving e
 
 An operator cannot seat a gate valve fully and water keeps passing through it. Which fault fits best?
 
-- **A.** The valve is painted the wrong color for the service it is on
-- **B.** The device is actually a check valve that was installed correctly
-- **C.** The downstream pressure is simply too low for this to matter at all
-- **D.** Debris or a worn seat is keeping the valve from closing tightly
+- **A.** A handwheel that is too large
+- **B.** A main with too little flow
+- **C.** A valve that opens to the left
+- **D.** Debris or a worn seat
 
-**Answer: D. Debris or a worn seat is keeping the valve from closing tightly**
+**Answer: D. Debris or a worn seat**
 
 A gate valve that will not shut off tight usually has debris or a worn or damaged seat or disc that keeps it from sealing against the flow.
 
@@ -5221,12 +5221,12 @@ A gate valve that will not shut off tight usually has debris or a worn or damage
 
 An operator needs a valve to throttle flow and control pressure, not merely open or shut. Which type suits this duty?
 
-- **A.** A gate valve pressed into service as a throttling device instead
-- **B.** A check valve that has been propped and left partly open on purpose
-- **C.** A globe or control valve that is designed for throttling service
-- **D.** A plug valve that someone decided to leave in a mid-travel position
+- **A.** A gate valve
+- **B.** A check valve
+- **C.** A globe valve
+- **D.** A curb stop
 
-**Answer: C. A globe or control valve that is designed for throttling service**
+**Answer: C. A globe valve**
 
 Globe and control valves are built to throttle; gate valves are meant for full-open or full-closed service and will wear or chatter if throttled.
 
@@ -5234,12 +5234,12 @@ Globe and control valves are built to throttle; gate valves are meant for full-o
 
 Why is a check valve installed on a pump discharge line?
 
-- **A.** To stop reverse flow back through the pump when it shuts down
-- **B.** To reduce the pressure that is delivered to customers downstream
-- **C.** To throttle the amount of flow leaving the pump during service
-- **D.** To vent trapped air out of the pump casing during each start
+- **A.** To stop backflow through the pump
+- **B.** To adjust the pump's flow rate
+- **C.** To slow the pump as it starts
+- **D.** To let air into the discharge line
 
-**Answer: A. To stop reverse flow back through the pump when it shuts down**
+**Answer: A. To stop backflow through the pump**
 
 A check valve allows flow in one direction, preventing water from running backward through the pump and causing reverse spin or water hammer when it stops.
 
@@ -5247,12 +5247,12 @@ A check valve allows flow in one direction, preventing water from running backwa
 
 During valve exercising, an operator logs the number of turns needed to close each valve. Why keep that record?
 
-- **A.** It sets the monthly water rate that will be charged to customers
-- **B.** It helps detect a valve that is partly open or slowly seizing over time
-- **C.** It determines which pipe material was used downstream of the valve
-- **D.** It is used to establish the exact ground elevation of the valve box
+- **A.** It shows how much water the valve has passed
+- **B.** It shows if a valve is not closing fully
+- **C.** It shows how deep the main is buried
+- **D.** It shows who was the last to work on the valve
 
-**Answer: B. It helps detect a valve that is partly open or slowly seizing over time**
+**Answer: B. It shows if a valve is not closing fully**
 
 Tracking turns-to-close reveals valves that no longer travel fully or are stiffening, flagging maintenance before an emergency closure is needed and fails.
 
@@ -5260,12 +5260,12 @@ Tracking turns-to-close reveals valves that no longer travel fully or are stiffe
 
 Why operate large valves slowly when isolating a section of main?
 
-- **A.** The speed of valve operation has no real effect on pressure
-- **B.** Slow operation raises the disinfectant residual near the valve across the lower pressure zone
-- **C.** Slow operation limits the surge and water hammer in the system
-- **D.** Fast operation actually improves the service life of the seat
+- **A.** To mix the chlorine
+- **B.** To save the operator's energy
+- **C.** To prevent water hammer
+- **D.** To keep the water from freezing
 
-**Answer: C. Slow operation limits the surge and water hammer in the system**
+**Answer: C. To prevent water hammer**
 
 Closing a large valve quickly stops the flow abruptly and causes a surge; slow operation changes the flow gradually and protects the system from water hammer.
 
@@ -5273,12 +5273,12 @@ Closing a large valve quickly stops the flow abruptly and causes a surge; slow o
 
 A pressure-reducing valve feeds a low zone, and its downstream pressure slowly climbs above setpoint over weeks. Likely cause?
 
-- **A.** The meters downstream of the valve are somehow reading in reverse
-- **B.** The valve must have been installed backward when it was brand new
-- **C.** The high supply zone above it is steadily losing all of its pressure
-- **D.** A worn or fouled PRV seat is letting flow pass above the setpoint
+- **A.** A zone that is using more water
+- **B.** A strainer that has been cleaned
+- **C.** A diaphragm that is brand new
+- **D.** A worn or dirty valve seat
 
-**Answer: D. A worn or fouled PRV seat is letting flow pass above the setpoint**
+**Answer: D. A worn or dirty valve seat**
 
 A PRV that lets downstream pressure creep up is usually passing because of a worn or debris-fouled seat, so it no longer holds the pressure it was set for.
 
@@ -5286,12 +5286,12 @@ A PRV that lets downstream pressure creep up is usually passing because of a wor
 
 An operator finds a buried, debris-filled valve box so the operating nut cannot be reached. What is the concern?
 
-- **A.** The valve is hard to operate quickly if an emergency isolation is needed
-- **B.** The buried valve is quietly adding disinfectant to the water main
-- **C.** A full valve box raises the pressure in the surrounding distribution
-- **D.** A debris-filled box lowers the water age in that part of the system
+- **A.** The valve will be hard to reach in an emergency
+- **B.** The valve will close by itself over time
+- **C.** The valve will raise the pressure in the street
+- **D.** The valve will add dirt to the water main
 
-**Answer: A. The valve is hard to operate quickly if an emergency isolation is needed**
+**Answer: A. The valve will be hard to reach in an emergency**
 
 A buried or debris-filled valve box delays emergency isolation; boxes are kept clean and clear so valves can be operated without delay when needed.
 
@@ -5299,38 +5299,38 @@ A buried or debris-filled valve box delays emergency isolation; boxes are kept c
 
 A dry-barrel hydrant is found holding water in its barrel in freezing weather. What does this suggest?
 
-- **A.** The hydrant is performing exactly the way it was designed to work
-- **B.** The drain is plugged, so the barrel is not draining after each use
-- **C.** The pressure in the main feeding the hydrant is far above normal
-- **D.** The hydrant barrel is meant to stay full of water through the winter
+- **A.** Its cap is too tight
+- **B.** Its drain is plugged
+- **C.** Its main has no pressure
+- **D.** Its paint is too thick
 
-**Answer: B. The drain is plugged, so the barrel is not draining after each use**
+**Answer: B. Its drain is plugged**
 
 A dry-barrel hydrant should drain after use; standing water means a plugged drain, which risks freeze damage and needs to be repaired before cold weather.
 
-### 409: Hydrants: flushing, testing, thrust (medium)
+### 409: Hydrants: flushing, testing, thrust (easy)
 
-Before flushing from a hydrant at high flow, why open and close the hydrant slowly?
+How should a hydrant be closed after flushing?
 
-- **A.** To keep the hydrant barrel brim full of water after flushing
-- **B.** To increase the fire flow that the hydrant is able to deliver later
-- **C.** To avoid the water hammer that a sudden change in flow would cause
-- **D.** To raise the disinfectant residual sitting inside the hydrant barrel
+- **A.** Quickly, then opened again
+- **B.** Halfway, so it can drain
+- **C.** Slowly, until the flow stops
+- **D.** Quickly, so that it seals tightly
 
-**Answer: C. To avoid the water hammer that a sudden change in flow would cause**
+**Answer: C. Slowly, until the flow stops**
 
-Opening or closing a hydrant quickly causes a surge; slow operation changes the flow gradually and protects the system from damaging water hammer.
+Fast closing sends a pressure surge through the main. Closing slowly also lets the barrel drain correctly.
 
 ### 410: Hydrants: flushing, testing, thrust (medium)
 
 A hydrant is installed at the end of a short branch off the main. Why is the hydrant branch restrained or blocked?
 
-- **A.** Blocking the branch lowers the age of water sitting in that short pipe
-- **B.** Restraining the branch raises the disinfectant residual at the hydrant for that part of the system
-- **C.** Restraint increases the amount of fire flow that the hydrant delivers
-- **D.** Internal pressure creates thrust that could push the hydrant off the main
+- **A.** The hydrant could rise when it is painted
+- **B.** Traffic noise could loosen the hydrant's bolts
+- **C.** Cold weather could pull the hydrant down
+- **D.** Water pressure could push the hydrant off
 
-**Answer: D. Internal pressure creates thrust that could push the hydrant off the main**
+**Answer: D. Water pressure could push the hydrant off**
 
 Internal pressure produces thrust at the hydrant tee and bends; restraint or thrust blocks keep the hydrant and its fittings from being pushed apart.
 
@@ -5338,12 +5338,12 @@ Internal pressure produces thrust at the hydrant tee and bends; restraint or thr
 
 During flushing, an operator watches until the discharge runs clear and the residual returns. Why monitor both?
 
-- **A.** Only the color of the discharged water matters during a flushing event
-- **B.** Clear water plus a restored residual shows the main has been well flushed
-- **C.** Only the residual value matters, and the clarity can simply be ignored
-- **D.** Flushing is timed by the wall clock rather than judged by the results
+- **A.** Together they show how deep the main is laid
+- **B.** Together they show that the main is clean
+- **C.** Together they show the size of the main
+- **D.** Together they show the age of the hydrant
 
-**Answer: B. Clear water plus a restored residual shows the main has been well flushed**
+**Answer: B. Together they show that the main is clean**
 
 Flushing continues until the discharge runs clear and a proper residual returns, showing sediment and stale water have been replaced with fresh water.
 
@@ -5351,12 +5351,12 @@ Flushing continues until the discharge runs clear and a proper residual returns,
 
 An operator records static pressure, residual pressure, and flow during a hydrant test. What are these data mainly used for?
 
-- **A.** Estimating the fire flow available in that part of the distribution system
-- **B.** Fixing the ground elevation of the zone's elevated storage tank
-- **C.** Determining the correct water meter size for each individual customer
-- **D.** Setting the chlorine dose that the treatment plant should feed each day at the far service tap
+- **A.** To estimate the available fire flow
+- **B.** To estimate the cost of the water
+- **C.** To estimate the age of the water
+- **D.** To estimate the chlorine demand
 
-**Answer: A. Estimating the fire flow available in that part of the distribution system**
+**Answer: A. To estimate the available fire flow**
 
 Hydrant flow-test data of static pressure, residual pressure, and flow are used to calculate the fire flow the system can provide at that location.
 
@@ -5364,12 +5364,12 @@ Hydrant flow-test data of static pressure, residual pressure, and flow are used 
 
 An operator sizing a meter for a small commercial site should match the meter to what?
 
-- **A.** The diameter of the largest transmission main in the whole system
-- **B.** The range of flows that the service is actually expected to see
-- **C.** The disinfectant residual measured at the nearest sampling tap
-- **D.** The ground elevation of the meter box at that particular site
+- **A.** The size of the building's front door
+- **B.** The flows that the site will use
+- **C.** The number of floors in the building
+- **D.** The color of the service pipe
 
-**Answer: B. The range of flows that the service is actually expected to see**
+**Answer: B. The flows that the site will use**
 
 Meters are selected for the flow range they will measure; an oversized meter under-registers low flows and an undersized one chokes high flows.
 
@@ -5377,12 +5377,12 @@ Meters are selected for the flow range they will measure; an oversized meter und
 
 A positive-displacement meter reads lower than actual use at a steady high flow. Which fault fits?
 
-- **A.** A worn measuring chamber is letting some water slip past uncounted
-- **B.** A brand-new measuring chamber is registering the flow perfectly
-- **C.** The meter was simply installed on a larger main than it is rated for
-- **D.** Air trapped in the line is lowering the register reading somehow
+- **A.** Water is slipping past a worn chamber
+- **B.** Water is being heated in the meter
+- **C.** The register has too many digits
+- **D.** Air is making the meter run fast
 
-**Answer: A. A worn measuring chamber is letting some water slip past uncounted**
+**Answer: A. Water is slipping past a worn chamber**
 
 A worn positive-displacement meter lets some water bypass the measuring element at higher flows, so it under-registers compared with the true usage.
 
@@ -5390,12 +5390,12 @@ A worn positive-displacement meter lets some water bypass the measuring element 
 
 Why are large meters tested and, when needed, rebuilt on a regular schedule?
 
-- **A.** Rebuilding a meter adds a disinfectant residual to the metered water
-- **B.** Scheduled testing changes the service line size feeding the customer
-- **C.** Meter accuracy drifts with wear, which affects revenue and water records
-- **D.** Testing the meters raises the pressure that is delivered downstream
+- **A.** Worn meters add metal to the water
+- **B.** Worn meters raise the main pressure
+- **C.** Worn meters read low and lose revenue
+- **D.** Worn meters read high and anger customers
 
-**Answer: C. Meter accuracy drifts with wear, which affects revenue and water records**
+**Answer: C. Worn meters read low and lose revenue**
 
 Meters wear and lose accuracy over time; periodic testing and repair keep billing and system water-balance data reliable for the utility.
 
@@ -5403,38 +5403,38 @@ Meters wear and lose accuracy over time; periodic testing and repair keep billin
 
 A chemical feed pump for sodium hypochlorite keeps losing prime and feeding erratically. Which cause is common here?
 
-- **A.** The pressure in the distribution main is running slightly above normal
-- **B.** A correctly calibrated flow meter is installed on the discharge piping
-- **C.** A fully charged standby generator is sitting ready beside the feed pump
-- **D.** Gas binding from hypochlorite off-gassing is collecting in the suction
+- **A.** The hypochlorite is freezing in the day tank
+- **B.** The chemical has become too strong
+- **C.** The main pressure is too low for the pump
+- **D.** Gas from the hypochlorite is trapped in the line
 
-**Answer: D. Gas binding from hypochlorite off-gassing is collecting in the suction**
+**Answer: D. Gas from the hypochlorite is trapped in the line**
 
 Sodium hypochlorite off-gasses, and the gas bubbles can bind a feed pump's suction, causing lost prime and erratic feed until it is vented or redesigned.
 
 ### 417: Meters, feeders and generators (medium)
 
-Why is a standby generator tested under load on a regular schedule?
+Which facts belong in the record of a standby generator test?
 
-- **A.** To raise the disinfectant residual in the water while the unit runs
-- **B.** To confirm it can actually carry the pumps during a real power outage
-- **C.** To change the readings recorded by the master meter at the plant
-- **D.** To lower the pressure in the distribution system during the test run across the lower pressure zone
+- **A.** Fuel price, brand and delivery driver
+- **B.** Date, load, run time and problems
+- **C.** Customers served and meters read
+- **D.** Weather, traffic and time of sunset
 
-**Answer: B. To confirm it can actually carry the pumps during a real power outage**
+**Answer: B. Date, load, run time and problems**
 
-A generator that starts but cannot carry the load is useless in an outage; periodic load testing confirms it will actually run the critical pumps and controls.
+A record of each test shows that the generator can carry the load and helps spot a problem that is getting worse.
 
 ### 418: Meters, feeders and generators (medium)
 
 A PRV station is rebuilt and the operator replaces the worn seat and diaphragm. Why does this matter?
 
-- **A.** Worn internal parts let the valve drift off the pressure it was set to hold
-- **B.** The work increases the diameter of the main just downstream of the valve
-- **C.** Replacing the parts changes the elevation of the whole pressure zone
-- **D.** Rebuilding the valve raises the disinfectant residual seen downstream
+- **A.** Worn parts let the pressure drift
+- **B.** New parts add chlorine to the water
+- **C.** New parts raise the upstream pressure
+- **D.** Worn parts make the valve heavier
 
-**Answer: A. Worn internal parts let the valve drift off the pressure it was set to hold**
+**Answer: A. Worn parts let the pressure drift**
 
 A PRV with a worn seat or diaphragm no longer holds its set pressure, so replacing those parts restores accurate pressure control to the zone it feeds.
 
@@ -5442,12 +5442,12 @@ A PRV with a worn seat or diaphragm no longer holds its set pressure, so replaci
 
 An operator calibrates the online chlorine analyzer against a verified standard each week. Why does this matter?
 
-- **A.** Calibrating the analyzer raises the pressure at the sampling point
-- **B.** Calibration changes the size of the meter installed at the plant
-- **C.** The calibration process adds chlorine into the sampled water stream when demand was highest that day
-- **D.** A drifting analyzer can hide a residual that is actually too low or too high
+- **A.** A faulty analyzer can raise the residual
+- **B.** A faulty analyzer can use up the chlorine
+- **C.** A faulty analyzer can lower the pressure
+- **D.** A faulty analyzer can hide a low residual
 
-**Answer: D. A drifting analyzer can hide a residual that is actually too low or too high**
+**Answer: D. A faulty analyzer can hide a low residual**
 
 A drifting analyzer can report a false residual, masking a disinfection problem; regular calibration against a standard keeps the readings trustworthy.
 
@@ -5455,12 +5455,12 @@ A drifting analyzer can report a false residual, masking a disinfection problem;
 
 During an inspection an operator finds an exposed river-crossing pipe with damaged coating and rusting steel. Best response?
 
-- **A.** Lower the chlorine dose at the plant to try to protect the steel pipe
-- **B.** Leave it alone, since an exposed crossing pipe needs no coating at all
-- **C.** Schedule recoating or repair before the corrosion weakens the pipe wall
-- **D.** Raise the system pressure to test how the rusted section holds up
+- **A.** Lower the river level around the pipe
+- **B.** Leave it, since the river keeps it cool
+- **C.** Schedule a new coating or a repair soon
+- **D.** Paint over the rust without cleaning it
 
-**Answer: C. Schedule recoating or repair before the corrosion weakens the pipe wall**
+**Answer: C. Schedule a new coating or a repair soon**
 
 Exposed metallic pipe relies on its coating to prevent corrosion; damaged coating is repaired or recoated before rust thins the wall and risks a failure.
 
@@ -5468,12 +5468,12 @@ Exposed metallic pipe relies on its coating to prevent corrosion; damaged coatin
 
 Why does an operator keep records of inspections, repairs, and valve operations?
 
-- **A.** To raise the operating pressure in the distribution mains over time
-- **B.** To track system condition and support planning and emergency response
-- **C.** To gradually change the meter sizes installed throughout the system
-- **D.** To add a disinfectant residual to the water in the distribution system
+- **A.** To show how busy each operator has been
+- **B.** To follow conditions and plan future work
+- **C.** To set the price that customers pay
+- **D.** To replace the need for further inspections
 
-**Answer: B. To track system condition and support planning and emergency response**
+**Answer: B. To follow conditions and plan future work**
 
 Good records show what has been inspected and repaired, help plan maintenance and replacement, and speed response during an emergency in the system.
 
@@ -5481,12 +5481,12 @@ Good records show what has been inspected and repaired, help plan maintenance an
 
 An operator finds system water loss rising while customer meters read normally. What should be investigated?
 
-- **A.** A new pressure zone that was recently drawn onto the system map
-- **B.** A rise in the disinfectant residual measured at the treatment plant for that part of the system
-- **C.** Unmetered leakage in mains or services that customer meters do not capture
-- **D.** A distribution storage tank that happens to be filled to the top
+- **A.** Pumps that are running at night
+- **B.** Meters that have been read twice
+- **C.** Leaks in the mains and services
+- **D.** Tanks that are filled too often
 
-**Answer: C. Unmetered leakage in mains or services that customer meters do not capture**
+**Answer: C. Leaks in the mains and services**
 
 When production exceeds metered use, the gap usually reflects leaks or unmetered flows, so a leak-detection and water-audit effort is the right response.
 
@@ -5494,12 +5494,12 @@ When production exceeds metered use, the gap usually reflects leaks or unmetered
 
 A storage tank inspection finds the overflow screen torn open. Why is that a problem?
 
-- **A.** It leaves an opening for birds, insects, or debris to get into the tank
-- **B.** It changes the rated storage volume that the tank can actually hold
-- **C.** It raises the disinfectant residual in the water held in the tank
-- **D.** It lowers the pressure that the storage tank can provide to the zone
+- **A.** Animals or debris can get into the tank
+- **B.** The overflow can add chlorine
+- **C.** The tank can fill faster than before
+- **D.** Water can leave the tank as steam
 
-**Answer: A. It leaves an opening for birds, insects, or debris to get into the tank**
+**Answer: A. Animals or debris can get into the tank**
 
 Intact screens on overflows and vents keep pests and debris out; a torn screen is a contamination pathway into the stored water that must be repaired.
 
@@ -5507,12 +5507,12 @@ Intact screens on overflows and vents keep pests and debris out; a torn screen i
 
 An operator notes heavy sediment on the floor of a distribution reservoir. What problem can this cause?
 
-- **A.** A rise in the structural pressure rating of the reservoir itself
-- **B.** A lasting increase in the water pressure throughout the served zone at the far service tap
-- **C.** A lower age of the water that is being delivered from the tank
-- **D.** Chlorine demand and taste-and-odor issues from the accumulated solids
+- **A.** Higher tank pressure
+- **B.** Lower pumping cost
+- **C.** Clearer finished water
+- **D.** Chlorine loss and bad taste
 
-**Answer: D. Chlorine demand and taste-and-odor issues from the accumulated solids**
+**Answer: D. Chlorine loss and bad taste**
 
 Accumulated sediment exerts chlorine demand and can harbor growth, contributing to residual loss and taste-and-odor complaints until the tank is cleaned.
 
@@ -5520,38 +5520,38 @@ Accumulated sediment exerts chlorine demand and can harbor growth, contributing 
 
 Tap-sampling results put the 90th-percentile lead level at 0.018 mg/L. Compared with the action level, what does this mean?
 
-- **A.** It is below the lead action level, so no further response is needed yet
-- **B.** It is simply a taste standard that carries no required operator action
-- **C.** It exceeds the 0.015 mg/L lead action level and triggers required actions
-- **D.** It meets the copper action level, which is set at 1.3 mg/L in the rule
+- **A.** It is below the action level
+- **B.** It is a coliform violation
+- **C.** It is above the action level
+- **D.** It is equal to the action level
 
-**Answer: C. It exceeds the 0.015 mg/L lead action level and triggers required actions**
+**Answer: C. It is above the action level**
 
 The lead action level is 0.015 mg/L at the 90th percentile; 0.018 exceeds it, requiring steps such as treatment review, public education, and service-line work.
 
 ### 426: Lead and Copper Rule (medium)
 
-Why are Lead and Copper Rule samples collected as first-draw water that sat in the plumbing for hours?
+A home's lead sample was taken right after the dishwasher ran. Why is it not a valid first-draw sample?
 
-- **A.** It captures the metal that dissolves into water standing in the plumbing
-- **B.** It reflects only the raw source-water quality before any treatment
-- **C.** It measures the disinfectant residual as it leaves the treatment plant for the newly built area
-- **D.** It is done to avoid counting any water drawn from the service line
+- **A.** The water had not stood in the pipes long enough
+- **B.** The water had been in the pipes for too many hours
+- **C.** The water had too much soap in it to be tested
+- **D.** The water was too cold for the test
 
-**Answer: A. It captures the metal that dissolves into water standing in the plumbing**
+**Answer: A. The water had not stood in the pipes long enough**
 
-First-draw, stagnant samples show the lead and copper that leach from plumbing and fixtures into water held in contact, which is the exposure of concern.
+First-draw samples need water that has stood in the plumbing for at least six hours, so running water spoils the sample.
 
 ### 427: Lead and Copper Rule (medium)
 
 A copper 90th-percentile result of 1.1 mg/L is reported. Relative to the copper action level, this result is what?
 
-- **A.** Above the copper action level and therefore out of compliance
-- **B.** Equal to the lead action level that is set at 0.015 mg/L
-- **C.** A direct violation of the drinking water turbidity standard
-- **D.** Below the copper action level, which the rule sets at 1.3 mg/L
+- **A.** Above the 1.3 mg/L action level
+- **B.** Equal to the lead action level
+- **C.** Above the secondary standard only
+- **D.** Below the 1.3 mg/L action level
 
-**Answer: D. Below the copper action level, which the rule sets at 1.3 mg/L**
+**Answer: D. Below the 1.3 mg/L action level**
 
 The copper action level is 1.3 mg/L at the 90th percentile; 1.1 is below it, so copper is within the action level for that monitoring period.
 
@@ -5559,12 +5559,12 @@ The copper action level is 1.3 mg/L at the 90th percentile; 1.1 is below it, so 
 
 A routine distribution sample comes back total coliform positive. Under the coliform rule, what must the system do?
 
-- **A.** Disregard the result unless three separate sites test positive at once while the pumps were running
-- **B.** Collect repeat samples at and near that site to confirm or rule it out
-- **C.** Switch the compliance sampling to the raw source water for a while
-- **D.** Immediately shut down the entire distribution system to all customers
+- **A.** Change the sample site
+- **B.** Collect repeat samples
+- **C.** Wait for the next month
+- **D.** Shut the system down
 
-**Answer: B. Collect repeat samples at and near that site to confirm or rule it out**
+**Answer: B. Collect repeat samples**
 
 A total coliform-positive routine sample triggers repeat sampling at the site and nearby locations to determine whether contamination is present and widespread.
 
@@ -5572,12 +5572,12 @@ A total coliform-positive routine sample triggers repeat sampling at the site an
 
 Why collect coliform samples from approved, representative sites listed on a written sample siting plan?
 
-- **A.** So the operator can raise the water pressure at those sampling sites
-- **B.** So the utility is able to bill those particular sites at a higher rate
-- **C.** So results reflect conditions across the system rather than one odd point
-- **D.** So the collected samples are allowed to skip the required holding time
+- **A.** So customers can read the samples
+- **B.** So the samples can be taken in one stop
+- **C.** So the results represent the whole system
+- **D.** So the best results can be chosen
 
-**Answer: C. So results reflect conditions across the system rather than one odd point**
+**Answer: C. So the results represent the whole system**
 
 A sample siting plan spreads monitoring across the system so bacteriological results represent the whole network rather than a single atypical location.
 
@@ -5585,12 +5585,12 @@ A sample siting plan spreads monitoring across the system so bacteriological res
 
 A coliform sample is collected in a bottle that still held rinse water with chlorine. How does this affect the result?
 
-- **A.** It has no real effect on the bacteriological result from that sample
-- **B.** It can suppress organisms and produce a falsely negative coliform result
-- **C.** It converts the sample into a lead-and-copper compliance test instead after the repair was finished
-- **D.** It raises the turbidity reading that the laboratory records for it
+- **A.** It could add bacteria and cause a false alarm
+- **B.** It could kill bacteria and hide a problem
+- **C.** It could change the color of the bottle
+- **D.** It could make the sample look cloudy
 
-**Answer: B. It can suppress organisms and produce a falsely negative coliform result**
+**Answer: B. It could kill bacteria and hide a problem**
 
 Chlorine left in the bottle keeps disinfecting after collection; coliform bottles contain a dechlorinating agent precisely to stop that and avoid false negatives.
 
@@ -5598,12 +5598,12 @@ Chlorine left in the bottle keeps disinfecting after collection; coliform bottle
 
 A distribution coliform sample must reach the lab within its holding time. Why does the holding time matter?
 
-- **A.** Organism counts change over time, so a late analysis is not reliable
-- **B.** The holding time sets the pressure in the line feeding the sample tap
-- **C.** The holding time is what determines the size of the sample bottle used
-- **D.** A longer hold before analysis raises the disinfectant residual present
+- **A.** Bacteria numbers change as time passes
+- **B.** Bacteria settle on the inside of the bottle's label
+- **C.** Bacteria can be seen after one day
+- **D.** Bacteria turn into chlorine with time
 
-**Answer: A. Organism counts change over time, so a late analysis is not reliable**
+**Answer: A. Bacteria numbers change as time passes**
 
 Bacteriological samples must be analyzed within a set holding time because microbial populations shift after collection, making late results invalid.
 
@@ -5611,12 +5611,12 @@ Bacteriological samples must be analyzed within a set holding time because micro
 
 Why does California specify sampling techniques such as removing aerators or flaming a tap for bacteriological samples?
 
-- **A.** To record the manufacture date of the sample bottle being used
-- **B.** To raise the disinfectant residual present at the sampling tap
-- **C.** To increase the water pressure at the point where the sample is drawn
-- **D.** To collect water representative of the main rather than of the fixture
+- **A.** To cool the tap before sampling
+- **B.** To make the faucet last longer
+- **C.** To make the water taste better
+- **D.** To sample the main and not the faucet
 
-**Answer: D. To collect water representative of the main rather than of the fixture**
+**Answer: D. To sample the main and not the faucet**
 
 Proper technique removes fixture contamination so the sample reflects water in the main; poor technique causes false positives that trigger needless response.
 
@@ -5624,12 +5624,12 @@ Proper technique removes fixture contamination so the sample reflects water in t
 
 A confirmed acute, health-based violation occurs, such as a fecal contamination finding. How fast must the public be notified?
 
-- **A.** Within 30 days by ordinary first-class mail to each customer
-- **B.** Only after three consecutive monthly violations are recorded
-- **C.** Within 24 hours, because it is a Tier 1 acute risk to public health
-- **D.** Within one year, reported only in the annual consumer report based on the plant readings
+- **A.** Within 30 days
+- **B.** Within one year
+- **C.** Within 24 hours
+- **D.** Within 72 hours
 
-**Answer: C. Within 24 hours, because it is a Tier 1 acute risk to public health**
+**Answer: C. Within 24 hours**
 
 Acute, serious risks (Tier 1) require public notification within 24 hours because they can cause immediate illness; lesser violations carry longer timelines.
 
@@ -5637,12 +5637,12 @@ Acute, serious risks (Tier 1) require public notification within 24 hours becaus
 
 What is the purpose of a maximum contaminant level set under the drinking water regulations?
 
-- **A.** A required disinfectant residual that each customer tap must show
-- **B.** A minimum flow rate that every fire hydrant is required to deliver
-- **C.** A target operating pressure that the distribution system must maintain
-- **D.** A legal, enforceable limit on a contaminant, set to protect public health
+- **A.** To list the chemicals used in treatment
+- **B.** To set the price of treated water
+- **C.** To suggest a goal that systems may ignore
+- **D.** To set an enforceable limit that protects health
 
-**Answer: D. A legal, enforceable limit on a contaminant, set to protect public health**
+**Answer: D. To set an enforceable limit that protects health**
 
 An MCL is the enforceable maximum concentration of a contaminant allowed in drinking water, set to protect health; it is not a pressure or flow value.
 
@@ -5650,12 +5650,12 @@ An MCL is the enforceable maximum concentration of a contaminant allowed in drin
 
 A small California system is told it is regulated by the State Water Board's Division of Drinking Water. What does that mean?
 
-- **A.** The operator follows state drinking water rules and reports to the Division
-- **B.** The rules apply just to wastewater handling and not to drinking water during the afternoon peak
-- **C.** The system is exempt from the usual water-quality monitoring rules
-- **D.** The operator reports water quality only to the local fire department
+- **A.** It must follow state rules and report to the state
+- **B.** It must be run by state employees
+- **C.** It must follow only its county's rules
+- **D.** It must buy its water from a state water project
 
-**Answer: A. The operator follows state drinking water rules and reports to the Division**
+**Answer: A. It must follow state rules and report to the state**
 
 In California, public water systems are overseen by the SWRCB Division of Drinking Water, which enforces monitoring, reporting, and water-quality rules.
 
@@ -5663,12 +5663,12 @@ In California, public water systems are overseen by the SWRCB Division of Drinki
 
 An operator must certify monthly monitoring reports to the state. Why is accurate, honest reporting essential?
 
-- **A.** The reports determine the fire-flow rating of each hydrant on the system
-- **B.** Regulators and the public rely on the data to judge whether water is safe
-- **C.** Reporting the data adds a disinfectant residual to the finished water
-- **D.** The reports set the operating pressure in each distribution zone
+- **A.** The state uses it to choose suppliers
+- **B.** Others rely on it to judge if water is safe
+- **C.** The state will print it in the newspaper
+- **D.** Others use it to set the operator's pay
 
-**Answer: B. Regulators and the public rely on the data to judge whether water is safe**
+**Answer: B. Others rely on it to judge if water is safe**
 
 Monitoring reports are the record regulators and customers use to judge safety; careless or falsified data undermines public health and is a serious violation.
 
@@ -5676,12 +5676,12 @@ Monitoring reports are the record regulators and customers use to judge safety; 
 
 A water system's annual Consumer Confidence Report is due to customers. What is its purpose?
 
-- **A.** To bill each customer for the volume of water that they actually used
-- **B.** To set the distribution pressure zones that will be used for the year once the main is back online
-- **C.** To record the number of turns needed to close each system valve
-- **D.** To inform customers about their water quality and any contaminants detected
+- **A.** To tell the state how many people work there
+- **B.** To tell customers when their bill is due
+- **C.** To tell operators how to treat the water
+- **D.** To tell customers about their water quality
 
-**Answer: D. To inform customers about their water quality and any contaminants detected**
+**Answer: D. To tell customers about their water quality**
 
 The CCR is an annual report to customers summarizing the source, detected contaminants, and compliance, helping the public understand their water quality.
 
@@ -5689,12 +5689,12 @@ The CCR is an annual report to customers summarizing the source, detected contam
 
 Chlorine gas and ammonia are being stored together in one room at a small plant. Why correct this?
 
-- **A.** The two chemicals can react dangerously and need to be kept apart
-- **B.** Storing them together raises the pressure in the distribution system
-- **C.** They have to be stored together for either one to disinfect properly
-- **D.** Separating the chemicals would lower the disinfectant residual produced
+- **A.** They can react and form toxic gases
+- **B.** They can freeze and break their containers
+- **C.** They can lose their labels in the same room
+- **D.** They can make each other weaker
 
-**Answer: A. The two chemicals can react dangerously and need to be kept apart**
+**Answer: A. They can react and form toxic gases**
 
 Incompatible chemicals such as chlorine and ammonia must be separated and ventilated; storing them together risks dangerous reactions and worker exposure.
 
@@ -5702,12 +5702,12 @@ Incompatible chemicals such as chlorine and ammonia must be separated and ventil
 
 Before working on an electrically driven pump, an operator applies lockout/tagout. What is the purpose?
 
-- **A.** To make sure the repair gets billed to the correct customer account
-- **B.** To keep the equipment de-energized so it will not start during the work
-- **C.** To increase the system pressure while the pump casing is opened up
-- **D.** To raise the disinfectant residual in the water during the repair work
+- **A.** To keep the pump from cooling
+- **B.** To keep the pump from starting
+- **C.** To keep the pump primed
+- **D.** To keep the pump room locked up
 
-**Answer: B. To keep the equipment de-energized so it will not start during the work**
+**Answer: B. To keep the pump from starting**
 
 Lockout/tagout isolates and secures energy so a machine will not be energized or start unexpectedly while a worker is servicing it, which prevents injury.
 
@@ -5715,12 +5715,12 @@ Lockout/tagout isolates and secures energy so a machine will not be energized or
 
 A sodium hypochlorite spill happens in the chemical storage room. What is an appropriate first response?
 
-- **A.** Disregard the spill, since sodium hypochlorite is a harmless substance
-- **B.** Rinse the spilled chemical straight into the nearest storm drain outside
-- **C.** Ventilate the room, use proper protective equipment, and contain the spill
-- **D.** Pour ammonia onto the hypochlorite to try to neutralize the spilled liquid while the pumps were running
+- **A.** Close the door and come back later
+- **B.** Cover it with acid and let it dry
+- **C.** Ventilate, wear protection and contain it
+- **D.** Hose it into the nearest storm drain
 
-**Answer: C. Ventilate the room, use proper protective equipment, and contain the spill**
+**Answer: C. Ventilate, wear protection and contain it**
 
 Chemical spills are handled using the facility safety plan with ventilation, correct PPE, and containment; hazardous chemicals are not simply flushed to a drain.
 
@@ -5728,12 +5728,12 @@ Chemical spills are handled using the facility safety plan with ventilation, cor
 
 Why must self-contained breathing apparatus be available where chlorine gas is used?
 
-- **A.** So workers can respond to or escape from a chlorine leak safely
-- **B.** To meter the amount of chlorine gas that is used each day
-- **C.** To increase the air pressure inside the chlorine storage room
-- **D.** To raise the chlorine dose fed during ordinary daily operation
+- **A.** So workers can breathe during a leak
+- **B.** So workers can skip the leak drill
+- **C.** So workers can feed chlorine faster
+- **D.** So workers can taste the air for gas
 
-**Answer: A. So workers can respond to or escape from a chlorine leak safely**
+**Answer: A. So workers can breathe during a leak**
 
 Chlorine gas is acutely hazardous, so appropriate respiratory protection such as SCBA must be available for workers to respond to or evacuate from a leak.
 
@@ -5741,12 +5741,12 @@ Chlorine gas is acutely hazardous, so appropriate respiratory protection such as
 
 Why are asbestos-cement pipe cutting and handling treated as a special hazard in the field?
 
-- **A.** AC pipe is rated to carry a much higher water pressure than other pipe after the repair was finished
-- **B.** Dry cutting can release asbestos fibers that are hazardous to breathe in
-- **C.** AC pipe raises the chlorine demand of the water flowing through it
-- **D.** AC pipe has to be kept warm in the trench to keep it from cracking
+- **A.** Dry cutting makes the pipe too hot
+- **B.** Dry cutting releases harmful fibers
+- **C.** Dry cutting dulls the pipe's edges
+- **D.** Dry cutting makes too much loud noise
 
-**Answer: B. Dry cutting can release asbestos fibers that are hazardous to breathe in**
+**Answer: B. Dry cutting releases harmful fibers**
 
 Cutting or breaking AC pipe can release airborne asbestos fibers, so wetting, proper tools, and controls are used to limit worker exposure during the work.
 
@@ -5754,12 +5754,12 @@ Cutting or breaking AC pipe can release airborne asbestos fibers, so wetting, pr
 
 An operator must enter a below-grade valve vault. Before entry into this permit-required space, what is required?
 
-- **A.** Enter quickly and test the air only if something clearly seems wrong
-- **B.** Rely on the vault having been left open to the air for about an hour
-- **C.** Skip any testing, since valve vaults are considered a low hazard
-- **D.** Test the atmosphere for oxygen and hazards and station an attendant
+- **A.** A dust mask and a flashlight
+- **B.** A hard hat and a radio
+- **C.** A ladder and a rope
+- **D.** Air testing and an attendant
 
-**Answer: D. Test the atmosphere for oxygen and hazards and station an attendant**
+**Answer: D. Air testing and an attendant**
 
 Permit-required confined-space entry requires atmospheric testing for oxygen, flammables, and toxics, plus an attendant and rescue arrangements before entry.
 
@@ -5767,12 +5767,12 @@ Permit-required confined-space entry requires atmospheric testing for oxygen, fl
 
 A trench for a main repair is 6 feet deep with vertical walls in ordinary soil. What does Cal/OSHA require?
 
-- **A.** That workers enter the open trench only one person at a single time
-- **B.** No protection at all, because the trench is still under eight feet deep
-- **C.** A protective system such as shoring, sloping, or a trench shield box
-- **D.** A single ladder placed in the trench with no other protection added
+- **A.** A shovel for each worker in the trench
+- **B.** A second ladder and a warning sign
+- **C.** Shoring, sloping or a trench shield
+- **D.** No protection until it is 8 feet deep
 
-**Answer: C. A protective system such as shoring, sloping, or a trench shield box**
+**Answer: C. Shoring, sloping or a trench shield**
 
 Trenches 5 feet or deeper generally require a protective system of sloping, shoring, or shielding to protect workers from a cave-in while they work.
 
@@ -5780,51 +5780,51 @@ Trenches 5 feet or deeper generally require a protective system of sloping, shor
 
 A crew will excavate near a busy street for a service repair. Which step protects both workers and the public?
 
-- **A.** Begin digging and add a few cones only if the traffic starts backing up
-- **B.** Rely on worker high-visibility vests as the single protective measure
-- **C.** Work at night, which removes the need for any traffic control setup
-- **D.** Set up traffic control following the MUTCD and Caltrans practice first
+- **A.** Start digging and add cones later
+- **B.** Ask drivers to use another street
+- **C.** Park the truck in the traffic lane
+- **D.** Set up traffic control first
 
-**Answer: D. Set up traffic control following the MUTCD and Caltrans practice first**
+**Answer: D. Set up traffic control first**
 
 Work in or near the roadway requires a proper traffic-control setup of signs, cones, and devices following MUTCD and Caltrans practice to keep everyone safe.
 
-### 446: Safety: confined space, trenching, traffic (easy)
+### 446: Safety: confined space, trenching, traffic (medium)
 
-Before any excavation, why does the operator arrange for underground utility marking?
+A crew needs to dig in a street on Thursday. When must they call 811 to have utilities marked?
 
-- **A.** To raise the water pressure available at the planned excavation site
-- **B.** To locate buried utilities and avoid striking gas, electric, or other lines
-- **C.** To make sure the excavation gets billed to the correct work account
-- **D.** To set the chlorine dose that will be used for the planned repair work
+- **A.** On the morning of the work
+- **B.** At least two working days before digging
+- **C.** Only if gas lines are visible
+- **D.** After the first foot has been dug
 
-**Answer: B. To locate buried utilities and avoid striking gas, electric, or other lines**
+**Answer: B. At least two working days before digging**
 
-Marking existing underground utilities before digging prevents strikes that could cause injury, service outages, or the release of hazardous materials.
+California law requires notice at least two working days before digging, not counting the day of the notice.
 
-### 447: Safety: confined space, trenching, traffic (easy)
+### 447: Safety: confined space, trenching, traffic (medium)
 
-Why does a small water system maintain a written Injury and Illness Prevention Program?
+How often should a crew hold short safety meetings, or tailgate talks, under a good safety program?
 
-- **A.** It is the document used to calculate the daily chlorine dose to feed
-- **B.** It sets the pressure standard that the distribution system must meet
-- **C.** Cal/OSHA requires a program to find and correct workplace hazards
-- **D.** It takes the place of the required confined-space atmospheric testing
+- **A.** Every five years with the plan update
+- **B.** Once, when an employee is hired
+- **C.** Often, and before jobs with new hazards
+- **D.** Only after someone has been injured
 
-**Answer: C. Cal/OSHA requires a program to find and correct workplace hazards**
+**Answer: C. Often, and before jobs with new hazards**
 
-California employers must keep an Injury and Illness Prevention Program that identifies hazards, trains workers, and documents corrective actions under Cal/OSHA.
+Short, regular talks keep hazards fresh in mind and give the crew a chance to raise concerns before the work starts.
 
 ### 448: Program and emergency response (medium)
 
 A main break floods a street and pressure in the area drops below 20 psi. Besides the repair, what step is commonly required?
 
-- **A.** Issue a precautionary or boil-water notice and sample after the repair
-- **B.** Raise the water rates in the affected area to help fund the repair work
-- **C.** Switch the whole system over to a combined chlorine residual for a week
-- **D.** Stop all compliance sampling until the pressure returns to normal again
+- **A.** Issue a notice and sample after the repair
+- **B.** Raise the chlorine and skip the sampling
+- **C.** Wait for a customer to report illness
+- **D.** Close the hydrants for the season
 
-**Answer: A. Issue a precautionary or boil-water notice and sample after the repair**
+**Answer: A. Issue a notice and sample after the repair**
 
 Loss of pressure can let contamination enter, so systems commonly issue precautionary notices and collect samples to confirm safety before lifting them.
 
@@ -5832,12 +5832,12 @@ Loss of pressure can let contamination enter, so systems commonly issue precauti
 
 During a planned shutdown, why plan the customer notification and valve sequencing well in advance?
 
-- **A.** To raise the disinfectant residual in the system during the shutdown work once the main is back online
-- **B.** To limit outages, hold pressure where possible, and protect water quality
-- **C.** To change the ground elevation of the pressure zone being isolated
-- **D.** To increase the rated diameter of the main that is being worked on
+- **A.** To keep the crew busy through the week
+- **B.** To limit outages and protect water quality
+- **C.** To let the main drain for several days
+- **D.** To avoid telling customers about the work
 
-**Answer: B. To limit outages, hold pressure where possible, and protect water quality**
+**Answer: B. To limit outages and protect water quality**
 
 Planning which valves to operate and notifying customers limits the outage area, keeps pressure up elsewhere, and reduces contamination and complaint risk.
 
@@ -5845,12 +5845,12 @@ Planning which valves to operate and notifying customers limits the outage area,
 
 A water system is required to keep an emergency response plan. What does such a plan help the operator do?
 
-- **A.** Set the normal day-to-day operating pressure for each of the zones
-- **B.** Decide what color each fire hydrant in the system should be painted
-- **C.** Take the place of routine water-quality monitoring across the system
-- **D.** Respond quickly and in an organized way to outages or contamination events
+- **A.** Avoid training new employees
+- **B.** Choose the next pipe supplier
+- **C.** Lower the cost of insurance
+- **D.** Respond quickly in an organized way
 
-**Answer: D. Respond quickly and in an organized way to outages or contamination events**
+**Answer: D. Respond quickly in an organized way**
 
 An emergency response plan prepares staff to act quickly and in coordination during outages, contamination, natural disasters, and other emergency events.
 
@@ -5858,12 +5858,12 @@ An emergency response plan prepares staff to act quickly and in coordination dur
 
 An operator holds a lower-grade certificate than the system's required grade for the chief operator role. What does this mean?
 
-- **A.** The operator may simply disregard the grade requirement for the role
-- **B.** Certification grade has no bearing on who can staff the operator roles as the shift log recorded
-- **C.** The system needs an operator certified at the grade that the role requires
-- **D.** A lower operator grade is what allows a higher system classification
+- **A.** The system may lower its own grade
+- **B.** The operator may stay chief until renewal
+- **C.** The system needs a chief with the right grade
+- **D.** The operator needs only a business license
 
-**Answer: C. The system needs an operator certified at the grade that the role requires**
+**Answer: C. The system needs a chief with the right grade**
 
 California requires operators certified at the grade matching the system's classification, so each role must be filled by an operator holding the required certificate.
 
@@ -5871,12 +5871,12 @@ California requires operators certified at the grade matching the system's class
 
 Why must water-system records such as monitoring results and plans be kept for the required periods?
 
-- **A.** They document compliance and support later investigations and planning
-- **B.** They raise the operating pressure throughout the distribution system
-- **C.** They add a disinfectant residual into the finished drinking water
-- **D.** They are what changes the meter size installed at each service
+- **A.** To show compliance and help with planning
+- **B.** To fill the space in the file room
+- **C.** To keep customers from asking questions
+- **D.** To replace samples that were missed
 
-**Answer: A. They document compliance and support later investigations and planning**
+**Answer: A. To show compliance and help with planning**
 
 Retained records prove compliance over time and are essential for regulatory review, trend analysis, and responding to incidents when they arise later.
 
@@ -5884,12 +5884,12 @@ Retained records prove compliance over time and are essential for regulatory rev
 
 An operator is unsure whether a monitoring result is a reportable violation. What is the responsible step?
 
-- **A.** Consult the state drinking water program for guidance before deciding
-- **B.** Assume that it is not a violation and move on without any follow-up
-- **C.** Change the recorded result to a passing value to avoid the paperwork
-- **D.** Quietly discard the result and simply resample at the site next year across the lower pressure zone
+- **A.** Ask the state drinking water program
+- **B.** Wait and see if it happens again
+- **C.** Change the result to a lower value
+- **D.** Leave it out of the monthly report
 
-**Answer: A. Consult the state drinking water program for guidance before deciding**
+**Answer: A. Ask the state drinking water program**
 
 When compliance status is unclear, the operator consults the regulating Division for guidance rather than guessing, discarding data, or altering a result.
 
@@ -5897,12 +5897,12 @@ When compliance status is unclear, the operator consults the regulating Division
 
 A ductile iron main is being installed in corrosive soil. Which measure helps protect it from the ground?
 
-- **A.** Pack large rocks tightly against the pipe to shield it from the soil
-- **B.** Leave the pipe bare so that the surrounding soil can coat it naturally
-- **C.** Wrap the pipe in a loose polyethylene encasement to limit soil contact
-- **D.** Raise the chlorine dose at the plant to protect the buried pipe wall
+- **A.** Lay it closer to the surface
+- **B.** Paint it with house paint
+- **C.** Wrap it in polyethylene
+- **D.** Fill it with sand first
 
-**Answer: C. Wrap the pipe in a loose polyethylene encasement to limit soil contact**
+**Answer: C. Wrap it in polyethylene**
 
 Polyethylene encasement loosely wrapped around ductile iron isolates it from aggressive soils, which reduces external corrosion on the buried pipe.
 
@@ -5910,12 +5910,12 @@ Polyethylene encasement loosely wrapped around ductile iron isolates it from agg
 
 During main installation, why is select bedding placed and compacted under and around the pipe?
 
-- **A.** It removes the need to disinfect the main before it is put in service
-- **B.** It supports the pipe evenly and prevents point loads that could crack it
-- **C.** It raises the operating water pressure inside the newly installed main
-- **D.** It increases the finished inside diameter of the pipe that is installed when demand was highest that day
+- **A.** To raise the water pressure in the pipe
+- **B.** To support the pipe along its whole length
+- **C.** To keep the pipe from being seen
+- **D.** To let the pipe slide in the trench
 
-**Answer: B. It supports the pipe evenly and prevents point loads that could crack it**
+**Answer: B. To support the pipe along its whole length**
 
 Proper bedding distributes loads and supports the pipe uniformly; without it, rocks or uneven ground create point loads that can crack or deform the pipe.
 
@@ -5923,12 +5923,12 @@ Proper bedding distributes loads and supports the pipe uniformly; without it, ro
 
 An operator connects new PVC pipe to an existing ductile iron main. What is the key concern at that joint?
 
-- **A.** Keeping the PVC pipe at a higher internal pressure than the iron pipe
-- **B.** Matching the colors of the two different pipe materials being joined
-- **C.** Adding extra chlorine only on the PVC side of the finished connection
-- **D.** Using the correct transition fitting and restraint so the joint stays tight
+- **A.** Using a longer length of pipe
+- **B.** Using the same color of pipe
+- **C.** Using more chlorine at the joint
+- **D.** Using the correct transition coupling
 
-**Answer: D. Using the correct transition fitting and restraint so the joint stays tight**
+**Answer: D. Using the correct transition coupling**
 
 Joining different materials needs the proper transition coupling and thrust restraint so the joint is sealed and held against movement under pressure.
 
@@ -5936,12 +5936,12 @@ Joining different materials needs the proper transition coupling and thrust rest
 
 Why are thrust blocks or restrained joints installed at bends, tees, and dead ends?
 
-- **A.** To raise the disinfectant residual right at the installed fittings based on the plant readings
-- **B.** To resist the thrust that pressure creates where flow changes direction
-- **C.** To mark the location of the fitting for the system mapping crew
-- **D.** To lower the age of water in that particular part of the system
+- **A.** Cold water shrinks the fitting there
+- **B.** Pressure pushes the fitting outward there
+- **C.** Chlorine is strongest at those places
+- **D.** Soil is softer in those places
 
-**Answer: B. To resist the thrust that pressure creates where flow changes direction**
+**Answer: B. Pressure pushes the fitting outward there**
 
 Internal pressure pushes outward wherever flow changes direction or stops, so thrust blocks or restrained joints keep the fittings from pulling apart.
 
@@ -5949,12 +5949,12 @@ Internal pressure pushes outward wherever flow changes direction or stops, so th
 
 A push-on joint on a new main leaks slightly at low test pressure. Which cause is most likely?
 
-- **A.** The age of the water standing in the new main is far too high already
-- **B.** The pipe diameter is simply too large for the main it was joined to
-- **C.** The gasket is pinched or rolled, or the pipe was not fully seated home
-- **D.** The disinfectant residual in the main is running too low at that joint
+- **A.** The pipe has a wall that is too thick
+- **B.** The pipe was laid in a trench that was too deep
+- **C.** The gasket is pinched or the pipe is not fully in
+- **D.** The water used in the test was too cold
 
-**Answer: C. The gasket is pinched or rolled, or the pipe was not fully seated home**
+**Answer: C. The gasket is pinched or the pipe is not fully in**
 
 Push-on joint leaks commonly come from a damaged, pinched, or displaced gasket, or a pipe not pushed fully into the bell, so the joint is reseated with a good gasket.
 
@@ -5962,12 +5962,12 @@ Push-on joint leaks commonly come from a damaged, pinched, or displaced gasket, 
 
 Why must a mechanical-joint fitting's bolts be tightened in an alternating cross pattern to the specified torque?
 
-- **A.** To seat the gland evenly and seal the joint without distorting it
-- **B.** To raise the pressure that the mechanical-joint fitting can hold
-- **C.** To add a disinfectant residual at the mechanical-joint connection during the afternoon peak
-- **D.** To increase the finished inside diameter of the installed fitting
+- **A.** To press the gasket evenly
+- **B.** To make the bolts easier to remove
+- **C.** To raise the pressure in the pipe
+- **D.** To keep the bolts from rusting
 
-**Answer: A. To seat the gland evenly and seal the joint without distorting it**
+**Answer: A. To press the gasket evenly**
 
 Tightening in an alternating pattern to the specified torque pulls the gland in evenly for a uniform seal; uneven tightening distorts the joint and leaks.
 
@@ -5975,12 +5975,12 @@ Tightening in an alternating pattern to the specified torque pulls the gland in 
 
 At a tee where a branch leaves a main under pressure, which force must the restraint resist?
 
-- **A.** Suction that pulls the branch back in toward the larger main
-- **B.** Only the dead weight of the water that is sitting in the branch
-- **C.** The disinfectant residual that is present at the tee connection
-- **D.** Thrust pushing outward in line with the branch leaving the main
+- **A.** A pull inward toward the valve
+- **B.** A lift upward out of the trench
+- **C.** A twist around the pipe
+- **D.** A push outward behind the tee
 
-**Answer: D. Thrust pushing outward in line with the branch leaving the main**
+**Answer: D. A push outward behind the tee**
 
 Pressure acting on the change of direction at a tee creates thrust along the branch, so restraint or a thrust block holds the fitting against that outward force.
 
@@ -5988,12 +5988,12 @@ Pressure acting on the change of direction at a tee creates thrust along the bra
 
 A restrained-joint system is chosen instead of concrete thrust blocks in a congested area. What is the advantage?
 
-- **A.** It removes the need to pressure test the main before it is put online
-- **B.** It raises the disinfectant residual at each of the restrained fittings
-- **C.** The pipe and joints resist the thrust without needing room for blocks
-- **D.** It lowers the operating pressure that the finished main can carry
+- **A.** It needs no testing before use
+- **B.** It needs no gaskets at the joints
+- **C.** It needs no room for concrete blocks
+- **D.** It needs no bedding under the pipe
 
-**Answer: C. The pipe and joints resist the thrust without needing room for blocks**
+**Answer: C. It needs no room for concrete blocks**
 
 Restrained joints lock the pipe and fittings together to resist thrust internally, which is useful where other utilities leave no room to pour thrust blocks.
 
@@ -6001,12 +6001,12 @@ Restrained joints lock the pipe and fittings together to resist thrust internall
 
 An operator uses a pipe locator but gets no signal over a known metallic main. What is a likely reason?
 
-- **A.** A broken or badly corroded section is interrupting the conductive path
-- **B.** The main is simply carrying too much pressure for a locator to work for the newly built area
-- **C.** The disinfectant residual in the water blocks the locator's signal
-- **D.** The locator being used will only work over nonmetallic plastic pipe
+- **A.** A break in the metal path
+- **B.** A main that is full of water
+- **C.** A pressure that is too high
+- **D.** A street that is too wide
 
-**Answer: A. A broken or badly corroded section is interrupting the conductive path**
+**Answer: A. A break in the metal path**
 
 Electronic locators follow a conductive path, so a break, bad joint, or heavy corrosion can interrupt the signal the locator reads over a metallic line.
 
@@ -6014,12 +6014,12 @@ Electronic locators follow a conductive path, so a break, bad joint, or heavy co
 
 After a main repair, why is the backfill compacted in layers, or lifts, rather than dumped in all at once?
 
-- **A.** It adds a disinfectant residual into the soil backfilled over the pipe
-- **B.** It increases the finished inside diameter of the repaired pipe section
-- **C.** It raises the operating water pressure inside the repaired main section
-- **D.** Compacting in lifts prevents the trench from settling under the road later
+- **A.** To make the trench wider
+- **B.** To let rain reach the pipe
+- **C.** To keep the pipe from freezing
+- **D.** To keep the street from settling
 
-**Answer: D. Compacting in lifts prevents the trench from settling under the road later**
+**Answer: D. To keep the street from settling**
 
 Placing and compacting backfill in lifts achieves uniform density and avoids voids that later settle, which causes pavement failures over the trench.
 
@@ -6027,12 +6027,12 @@ Placing and compacting backfill in lifts achieves uniform density and avoids voi
 
 A nonmetallic PVC main needs to be locatable in the future. What is commonly installed with it?
 
-- **A.** A pressure gauge buried alongside the pipe to help find it later on
-- **B.** A tracer wire laid along the pipe so a locator can follow it later
-- **C.** A chlorine feed point placed every hundred feet along the new main
-- **D.** A larger-diameter pipe so that the main will show up on ground radar
+- **A.** A second pipe
+- **B.** Tracer wire
+- **C.** Caution paint
+- **D.** Steel mesh
 
-**Answer: B. A tracer wire laid along the pipe so a locator can follow it later**
+**Answer: B. Tracer wire**
 
 Because plastic pipe does not conduct, a tracer wire is buried with it so a locator can energize the wire and follow the nonmetallic line in the future.
 
@@ -6040,12 +6040,12 @@ Because plastic pipe does not conduct, a tracer wire is buried with it so a loca
 
 An operator repairs a main with a clamp but notices the pipe wall nearby is thin and pitted. What is the best judgment?
 
-- **A.** Plan to replace the deteriorated section soon rather than trust the clamp
-- **B.** Treat the repair clamp as a permanent fix that needs no further follow-up across the lower pressure zone
-- **C.** Raise the system pressure afterward to test the thin, pitted pipe wall
-- **D.** Lower the plant chlorine dose to try to protect the thin pipe section
+- **A.** Plan to replace that section soon
+- **B.** Add a second clamp over the first
+- **C.** Raise the pressure to test the pipe
+- **D.** Mark the repair as permanent
 
-**Answer: A. Plan to replace the deteriorated section soon rather than trust the clamp**
+**Answer: A. Plan to replace that section soon**
 
 A clamp is a short-term fix, and thin, pitted pipe is likely to fail again, so the operator should schedule replacement of the deteriorated section of main.
 
@@ -6053,12 +6053,12 @@ A clamp is a short-term fix, and thin, pitted pipe is likely to fail again, so t
 
 Why is select, rock-free backfill placed immediately around a plastic water main?
 
-- **A.** Coarse rock backfill lowers the age of the water flowing in the main
-- **B.** Sharp rocks can gouge or point-load the plastic and lead to a failure
-- **C.** Rock-free backfill increases the finished inside diameter of the main
-- **D.** The rocks would raise the disinfectant residual inside the plastic main
+- **A.** Rocks can block the tracer wire
+- **B.** Rocks can gouge or crack the pipe
+- **C.** Rocks can change the water's taste
+- **D.** Rocks can make the pipe float
 
-**Answer: B. Sharp rocks can gouge or point-load the plastic and lead to a failure**
+**Answer: B. Rocks can gouge or crack the pipe**
 
 Plastic pipe is vulnerable to point loads and abrasion, so clean, fine bedding around it prevents the gouging and uneven loading that lead to leaks.
 
@@ -6066,12 +6066,12 @@ Plastic pipe is vulnerable to point loads and abrasion, so clean, fine bedding a
 
 A metallic main runs parallel to a new electrical duct bank. What corrosion concern should the operator note?
 
-- **A.** The adjacent duct bank increases the finished diameter of the water main
-- **B.** The duct bank running alongside lowers the chlorine demand of the water
-- **C.** The nearby electrical duct bank raises the water pressure in the main
-- **D.** Stray current or galvanic effects could speed up corrosion of the main
+- **A.** Pressure can damage the cables
+- **B.** Wires can add chlorine to the water
+- **C.** Heat from the wires can dissolve the lining
+- **D.** Stray current can speed up corrosion
 
-**Answer: D. Stray current or galvanic effects could speed up corrosion of the main**
+**Answer: D. Stray current can speed up corrosion**
 
 Nearby electrical infrastructure can introduce stray-current and galvanic corrosion risks, which the operator notes for corrosion monitoring and protection.
 
@@ -6079,12 +6079,12 @@ Nearby electrical infrastructure can introduce stray-current and galvanic corros
 
 An operator marks a newly installed main's location and depth on the system map. Why is this record important?
 
-- **A.** Recording it adds a disinfectant residual to the water in the new main
-- **B.** Marking the location raises the operating pressure inside the new main
-- **C.** Future crews can locate and avoid the main during other excavation work
-- **D.** The mapping record changes the meter size installed at nearby services
+- **A.** So the main will not need any repair
+- **B.** So customers can connect to it themselves
+- **C.** So crews can find it and avoid damage
+- **D.** So the pressure in it can be raised
 
-**Answer: C. Future crews can locate and avoid the main during other excavation work**
+**Answer: C. So crews can find it and avoid damage**
 
 Accurate as-built records of location and depth let future work locate the main, avoid strikes, and plan new connections without guesswork or delay.
 
@@ -6092,12 +6092,12 @@ Accurate as-built records of location and depth let future work locate the main,
 
 A service-line trench fills with groundwater during a repair. Before anyone works in it, what is appropriate?
 
-- **A.** Pour chlorine into the trench water to try to clear it out of the way based on the plant readings
-- **B.** Raise the system pressure to try to push the groundwater out of it
-- **C.** Work quickly down in the standing water without bothering to dewater
-- **D.** Dewater the trench and make sure its walls are protected from cave-in
+- **A.** Work quickly before the walls get soft
+- **B.** Fill it with gravel and work on top
+- **C.** Send in the smallest worker first
+- **D.** Pump the water out and protect the walls
 
-**Answer: D. Dewater the trench and make sure its walls are protected from cave-in**
+**Answer: D. Pump the water out and protect the walls**
 
 Water in a trench undermines the walls and raises cave-in risk, so the trench is dewatered and protected with a system before anyone is allowed to enter.
 
@@ -6105,12 +6105,12 @@ Water in a trench undermines the walls and raises cave-in risk, so the trench is
 
 Why is a new copper or plastic service line flushed before it is connected to the customer's plumbing?
 
-- **A.** To raise the disinfectant residual present inside the new service line
-- **B.** To clear debris and standing water before the line is put into service
-- **C.** To increase the finished inside diameter of the new service line itself
-- **D.** To lower the water pressure that will be delivered to the customer home
+- **A.** To test the strength of the meter
+- **B.** To clear out debris before it is used
+- **C.** To raise the pressure at the tap
+- **D.** To warm the line for the customer
 
-**Answer: B. To clear debris and standing water before the line is put into service**
+**Answer: B. To clear out debris before it is used**
 
 Flushing a new service clears cuttings, soil, and stagnant water so that debris and possible contamination are not carried into the customer's plumbing.
 
@@ -6118,12 +6118,12 @@ Flushing a new service clears cuttings, soil, and stagnant water so that debris 
 
 A temporary above-ground service line keeps water on during a main replacement. What protects water quality?
 
-- **A.** Skip disinfection of the temporary line because the setup is temporary
-- **B.** Keep the temporary line at a lower pressure than the main it replaces
-- **C.** Disinfect the temporary line and shield it from contamination and traffic
-- **D.** Leave the temporary line open at both of its ends so it stays cleaner
+- **A.** Use it without testing to save time
+- **B.** Lay it in the gutter where it is cool
+- **C.** Disinfect it and protect it from damage
+- **D.** Leave its ends open so that it can drain
 
-**Answer: C. Disinfect the temporary line and shield it from contamination and traffic**
+**Answer: C. Disinfect it and protect it from damage**
 
 A temporary service carries drinking water, so it is disinfected, kept protected from contamination, and shielded from vehicle damage while it is in use.
 
@@ -6131,12 +6131,12 @@ A temporary service carries drinking water, so it is disinfected, kept protected
 
 A dewatering pump discharges muddy trench water near a creek. Why route it to a settling area first?
 
-- **A.** To let sediment settle out so muddy water is not sent into the creek
-- **B.** To increase the operating pressure inside the dewatering discharge line
-- **C.** To raise the disinfectant residual present in the water of the creek
-- **D.** To meter the exact volume of water that is removed from the trench
+- **A.** To let the sediment settle out first
+- **B.** To let the water flow backward
+- **C.** To let the cold water warm up in the sun
+- **D.** To add oxygen for the fish
 
-**Answer: A. To let sediment settle out so muddy water is not sent into the creek**
+**Answer: A. To let the sediment settle out first**
 
 Discharging muddy trench water directly into a waterway harms it, so routing it through a settling area or control removes sediment before it leaves the site.
 
@@ -6144,12 +6144,12 @@ Discharging muddy trench water directly into a waterway harms it, so routing it 
 
 An operator must connect to an existing main whose pipe material is unknown. Why identify the material first?
 
-- **A.** The pipe material determines which pressure zone the main belongs in
-- **B.** The pipe material fixes the size of the meter installed at each service
-- **C.** The pipe material sets the chlorine dose fed at the treatment plant
-- **D.** Different pipe materials need matching couplings and restraint methods
+- **A.** Some materials change the water's color
+- **B.** The state sets the price by material
+- **C.** Some materials need no shutoff
+- **D.** Couplings must fit the pipe material
 
-**Answer: D. Different pipe materials need matching couplings and restraint methods**
+**Answer: D. Couplings must fit the pipe material**
 
 Fittings, gaskets, and restraint differ by pipe material and outside diameter, so knowing the existing material ensures a compatible, leak-free connection.
 
@@ -6157,12 +6157,12 @@ Fittings, gaskets, and restraint differ by pipe material and outside diameter, s
 
 A crew uncovers a main with several prior leak repairs clustered in one block. What does this suggest for planning?
 
-- **A.** That the block simply needs to be moved into a higher-pressure service zone
-- **B.** The disinfectant residual is running far too high in that one block of main
-- **C.** That block is a strong candidate for replacement rather than more spot repairs
-- **D.** That particular block contains the newest and best pipe in the whole system for the newly built area
+- **A.** The block has too many valves
+- **B.** The block needs a lower chlorine dose
+- **C.** The block should be considered for replacement
+- **D.** The block has the strongest pipe in the system
 
-**Answer: C. That block is a strong candidate for replacement rather than more spot repairs**
+**Answer: C. The block should be considered for replacement**
 
 A cluster of repeat repairs signals deteriorating pipe, so planning favors replacing that segment rather than continuing costly, short-lived spot repairs.
 
@@ -6170,12 +6170,12 @@ A cluster of repeat repairs signals deteriorating pipe, so planning favors repla
 
 Why are tracer-wire test stations brought up to the surface at intervals along a plastic main?
 
-- **A.** So the finished inside diameter of the plastic main can be increased
-- **B.** So crews can connect a locator to the wire and trace the pipe's path
-- **C.** So chlorine can be added to the main at each of those surface points
-- **D.** So nearby customers are able to read the water pressure at those points
+- **A.** So the pipe can be drained in winter
+- **B.** So a locator can be connected to the wire
+- **C.** So the wire can carry power to the valves and pumps
+- **D.** So water can be sampled from the main
 
-**Answer: B. So crews can connect a locator to the wire and trace the pipe's path**
+**Answer: B. So a locator can be connected to the wire**
 
 Access points to the tracer wire let a locator energize the wire and follow the nonmetallic pipe's path from the surface during future work.
 
@@ -6183,12 +6183,12 @@ Access points to the tracer wire let a locator energize the wire and follow the 
 
 A circumferential crack splits an older cast iron main during cold weather. Which factor commonly contributes?
 
-- **A.** Temperature change and ground movement stressing brittle, aged pipe
-- **B.** A disinfectant residual in the water that was running much too high
-- **C.** A water meter that was installed on the wrong customer's service
-- **D.** A distribution storage tank that happened to be filled to the top
+- **A.** Cold and ground movement stressing brittle pipe
+- **B.** Warm water making the pipe wall softer
+- **C.** Low demand making the pipe too full
+- **D.** Chlorine making the pipe wall thinner
 
-**Answer: A. Temperature change and ground movement stressing brittle, aged pipe**
+**Answer: A. Cold and ground movement stressing brittle pipe**
 
 Cold temperatures and ground movement stress brittle cast iron, and aged pipe with corrosion or beam loading is prone to circumferential cracks and breaks.
 
@@ -6196,12 +6196,12 @@ Cold temperatures and ground movement stress brittle cast iron, and aged pipe wi
 
 While repairing a main break, the operator keeps the excavation and pipe ends as clean as possible. Why?
 
-- **A.** Clean pipe ends raise the operating water pressure inside the main across the lower pressure zone
-- **B.** Dirt left in the main increases its finished inside pipe diameter
-- **C.** Keeping it clean lowers the age of the water flowing in that main
-- **D.** Dirt entering the open main could contaminate the public water supply
+- **A.** Dirt in the main can raise the pressure
+- **B.** Dirt in the main can stop the meters
+- **C.** Dirt in the main can warm the water
+- **D.** Dirt in the main can contaminate the water
 
-**Answer: D. Dirt entering the open main could contaminate the public water supply**
+**Answer: D. Dirt in the main can contaminate the water**
 
 An open main is a direct contamination pathway, so keeping the trench and pipe ends clean, plus disinfecting the repair, protects the water from soil contaminants.
 
@@ -6209,12 +6209,12 @@ An open main is a direct contamination pathway, so keeping the trench and pipe e
 
 Before returning a repaired main to full service, which combination of steps is appropriate?
 
-- **A.** Return it straight to service with no flushing or disinfection at all
-- **B.** Lower the chlorine dose fed at the plant before putting it back online
-- **C.** Flush the main, chlorinate the repair, and sample to confirm the quality
-- **D.** Raise the system pressure and skip any water-quality sampling steps
+- **A.** Paint, dry and backfill
+- **B.** Chlorinate and open at once
+- **C.** Flush, disinfect and sample
+- **D.** Drain, refill and bill
 
-**Answer: C. Flush the main, chlorinate the repair, and sample to confirm the quality**
+**Answer: C. Flush, disinfect and sample**
 
 Repairs are flushed and disinfected, and water quality is confirmed by sampling where required, before the main is returned to normal service for customers.
 
@@ -6222,12 +6222,12 @@ Repairs are flushed and disinfected, and water quality is confirmed by sampling 
 
 A main break causes a large pressure drop and possible back-siphonage in the area. Why is back-siphonage a concern?
 
-- **A.** Low or negative pressure can pull outside water into the mains through cross-connections
-- **B.** A low pressure in the main raises the disinfectant residual at the customer taps
-- **C.** Negative pressure in the main actually improves the quality of the delivered water
-- **D.** Back-siphonage increases the finished inside diameter of the affected pipe section when demand was highest that day
+- **A.** Dirty water can be pulled into the main
+- **B.** Clean water can be lost to the sewer
+- **C.** The meters can record too much water
+- **D.** The main can rise out of the ground
 
-**Answer: A. Low or negative pressure can pull outside water into the mains through cross-connections**
+**Answer: A. Dirty water can be pulled into the main**
 
 When pressure drops low or goes negative, unprotected cross-connections can let contaminated water be siphoned into the mains, which is why pressure loss triggers caution.
 
@@ -6235,12 +6235,12 @@ When pressure drops low or goes negative, unprotected cross-connections can let 
 
 Why is a tapping saddle or service clamp used when adding a small service to a larger main?
 
-- **A.** It removes the need to disinfect the newly installed customer service line
-- **B.** It gives a sealed, reinforced tap point on the existing main for the service
-- **C.** It raises the operating water pressure within the newly added service line
-- **D.** It increases the finished inside diameter of the larger main being tapped
+- **A.** To mark the main for locators
+- **B.** To give a strong, sealed connection
+- **C.** To raise the pressure in the service
+- **D.** To hold the trench wall up
 
-**Answer: B. It gives a sealed, reinforced tap point on the existing main for the service**
+**Answer: B. To give a strong, sealed connection**
 
 A tapping saddle or service clamp gives a sealed, structurally sound connection point on the main for the corporation stop and the new service line.
 
@@ -6248,12 +6248,12 @@ A tapping saddle or service clamp gives a sealed, structurally sound connection 
 
 An operator must shut down a main segment for repair. Which practice limits how many customers lose service?
 
-- **A.** Raise the system pressure first, and then isolate the segment afterward based on the plant readings
-- **B.** Close the nearest valves that isolate only the segment needing the repair
-- **C.** Close the plant discharge valve so that all flow in the system stops
-- **D.** Open every fire hydrant in the whole system before isolating the main
+- **A.** Close each customer's meter
+- **B.** Close the valves nearest to the break
+- **C.** Close the valve at the storage tank
+- **D.** Close the pumps for the whole system
 
-**Answer: B. Close the nearest valves that isolate only the segment needing the repair**
+**Answer: B. Close the valves nearest to the break**
 
 Isolating with the closest valves bounding the work keeps the outage to the smallest area, which well-maintained, regularly exercised valves make possible.
 
@@ -6261,12 +6261,12 @@ Isolating with the closest valves bounding the work keeps the outage to the smal
 
 Why verify that a main is fully drained before cutting into it for a repair?
 
-- **A.** Cutting into a pressurized or water-filled main is unsafe and uncontrolled
-- **B.** Draining the main lowers its rated inside pipe diameter during the repair
-- **C.** A drained main increases the age of the water that remains inside of it
-- **D.** A full main raises the disinfectant residual present in that section of pipe
+- **A.** Cutting a pressurized main is dangerous
+- **B.** Water in the main cools the saw
+- **C.** Water in the main seals the cut
+- **D.** Cutting a full main makes less noise
 
-**Answer: A. Cutting into a pressurized or water-filled main is unsafe and uncontrolled**
+**Answer: A. Cutting a pressurized main is dangerous**
 
 Cutting into a main still under pressure or full of water is hazardous and uncontrolled, so the segment is isolated and fully drained before the work begins.
 
@@ -6274,12 +6274,12 @@ Cutting into a main still under pressure or full of water is hazardous and uncon
 
 A newly connected main section will sit idle for weeks before customers are added. What quality step is prudent?
 
-- **A.** Raise the operating pressure inside the idle section while it waits in service
-- **B.** Leave it idle and then connect customers without doing any checks first
-- **C.** Lower the plant chlorine dose specifically for the idle section of main
-- **D.** Flush it and confirm the residual and bacteriological quality before use
+- **A.** Leave it full until the first complaint
+- **B.** Connect customers now and take a sample later
+- **C.** Raise the pressure for one day
+- **D.** Flush it and sample it before it is used
 
-**Answer: D. Flush it and confirm the residual and bacteriological quality before use**
+**Answer: D. Flush it and sample it before it is used**
 
 Water standing in an idle section ages and can lose residual, so flushing and confirming quality before adding customers protects them from stale water.
 
@@ -6287,12 +6287,12 @@ Water standing in an idle section ages and can lose residual, so flushing and co
 
 A contractor backfills a repair with the same clay soil and large clods that were dug out. What problem can result?
 
-- **A.** A rise in the disinfectant residual in the water inside the repaired main
-- **B.** A decrease in the age of the water that is flowing through the repair
-- **C.** Poor compaction and voids that cause the road to settle over the repair later
-- **D.** An increase in the rated operating pressure of the repaired main section
+- **A.** The new pipe may become much stronger
+- **B.** The soil may turn into gravel
+- **C.** The street may settle over the trench
+- **D.** The water may become harder
 
-**Answer: C. Poor compaction and voids that cause the road to settle over the repair later**
+**Answer: C. The street may settle over the trench**
 
 Backfilling with unsuitable material and poor compaction leaves voids that settle over time, causing pavement failures and exposing the repair to damage.
 
@@ -6300,38 +6300,38 @@ Backfilling with unsuitable material and poor compaction leaves voids that settl
 
 An operator performs unidirectional flushing instead of conventional open flushing. What is the main advantage?
 
-- **A.** It removes the need to have isolation valves anywhere in the system
-- **B.** It lowers the pressure that the flushing hydrant has to be able to give
-- **C.** It produces a higher scouring velocity while using less flushing water
-- **D.** It raises the disinfectant residual without needing to move any water
+- **A.** It can be done without any plan
+- **B.** It leaves the sediment in the pipe
+- **C.** It scours better and uses less water
+- **D.** It needs no valves to be closed
 
-**Answer: C. It produces a higher scouring velocity while using less flushing water**
+**Answer: C. It scours better and uses less water**
 
 Unidirectional flushing isolates segments and directs the flow one way, producing higher velocity and better scouring with less water than open flushing.
 
-### 486: Flushing and new-main return to service (easy)
+### 486: Flushing and new-main return to service (medium)
 
-Why does the operator notify affected customers before a planned flushing event?
+During flushing, several homes report brown water. What should customers be told?
 
-- **A.** Flushing can stir up sediment and cause temporary discolored water
-- **B.** Customers are required to open their taps to supply the flush water
-- **C.** Flushing permanently lowers the disinfectant residual in those mains
-- **D.** Giving notice is what raises the pressure during the flushing event
+- **A.** Run cold water until it clears
+- **B.** Shut off the water for a week
+- **C.** Boil the water and store it
+- **D.** Use hot water until it clears
 
-**Answer: A. Flushing can stir up sediment and cause temporary discolored water**
+**Answer: A. Run cold water until it clears**
 
-Flushing can disturb sediment and cause short-term discoloration, so advance notice lets customers avoid laundry and know the water is safe but cloudy.
+Flushing stirs up iron and sediment. Cold taps clear the service line, while hot water could draw sediment into the heater.
 
 ### 487: Flushing and new-main return to service (medium)
 
 A new main passed its pressure test but failed its first bacteriological sample. What is the appropriate next step?
 
-- **A.** Lower the overall system pressure and simply disregard the failed sample
-- **B.** Put the main into service anyway, since the pressure test already passed
-- **C.** Switch the new main over to a combined chlorine residual for a short time as the shift log recorded
-- **D.** Re-flush or redisinfect the main, then resample before placing it in service
+- **A.** Raise the pressure and test the joints
+- **B.** Put it in service and resample in a month
+- **C.** Dilute the sample and test it again
+- **D.** Flush or disinfect again and resample
 
-**Answer: D. Re-flush or redisinfect the main, then resample before placing it in service**
+**Answer: D. Flush or disinfect again and resample**
 
 A failed bacteriological sample means the main is not cleared, so the operator redisinfects or reflushes and resamples until it passes before service begins.
 
@@ -6339,12 +6339,12 @@ A failed bacteriological sample means the main is not cleared, so the operator r
 
 A main run of 1800 ft is built from standard pipe lengths. Why does the crew track the number of lengths installed?
 
-- **A.** It establishes the operating pressure zone that the new main belongs in
-- **B.** It helps confirm material use and locate joints for records and future work
-- **C.** It is used to set the chlorine dose that the plant should feed each day
-- **D.** It determines the size of the water meter installed at nearby services
+- **A.** To choose the color of the backfill
+- **B.** To confirm the materials and joint locations
+- **C.** To find the pressure inside the main
+- **D.** To set the speed of the pumps
 
-**Answer: B. It helps confirm material use and locate joints for records and future work**
+**Answer: B. To confirm the materials and joint locations**
 
 Tracking lengths installed supports material accounting and as-built records of joint locations, which help future locating, repairs, and connections.
 
@@ -6352,12 +6352,12 @@ Tracking lengths installed supports material accounting and as-built records of 
 
 Why is a new main pressure tested before it is disinfected and placed in service?
 
-- **A.** To lower the age of the water that will later flow through the main
-- **B.** To confirm the joints and pipe hold pressure without excessive leakage
-- **C.** To raise the disinfectant residual that will be present in the new main
-- **D.** To set the size of the water meters for the customers it will serve
+- **A.** To find the age of the pipe
+- **B.** To find leaks before the main is used
+- **C.** To find the chlorine demand of the soil
+- **D.** To find the best route for the main
 
-**Answer: B. To confirm the joints and pipe hold pressure without excessive leakage**
+**Answer: B. To find leaks before the main is used**
 
 A pressure test confirms the pipe and joints are sound and do not leak beyond the allowed amount before the main is disinfected and put into service.
 
@@ -6365,12 +6365,12 @@ A pressure test confirms the pipe and joints are sound and do not leak beyond th
 
 An operator sees nitrate rising in a well that serves a small CA system, nearing 10 mg/L as nitrogen. Why is this significant?
 
-- **A.** It shows that the disinfectant residual in the well water is far too high after the repair was finished
-- **B.** It approaches the pressure limit that the well pump is able to produce
-- **C.** It affects only the taste of the water and carries no health concern
-- **D.** It approaches the nitrate MCL, which is health-based, notably for infants
+- **A.** It will make the water too hard to use
+- **B.** It is close to a limit set for color
+- **C.** It will corrode the well casing
+- **D.** It is close to a limit that protects infants
 
-**Answer: D. It approaches the nitrate MCL, which is health-based, notably for infants**
+**Answer: D. It is close to a limit that protects infants**
 
 The nitrate MCL of 10 mg/L as nitrogen is health-based, notably for infants, so a well approaching it needs closer monitoring and a planned response.
 
@@ -6378,12 +6378,12 @@ The nitrate MCL of 10 mg/L as nitrogen is health-based, notably for infants, so 
 
 A sanitary survey finds the wellhead sits in a low spot that ponds water after rain. Why is this a concern?
 
-- **A.** Ponded surface water near the wellhead can carry contamination into it
-- **B.** Ponding around the wellhead raises the water pressure inside the casing
-- **C.** Ponding lowers the chlorine demand of the groundwater being pumped up
-- **D.** Ponding near the wellhead improves the overall yield of the well itself
+- **A.** Surface water could carry pollution into the well
+- **B.** Surface water could lift the pump out of the well
+- **C.** Standing water could cool the motor too much
+- **D.** Standing water could make the well too deep
 
-**Answer: A. Ponded surface water near the wellhead can carry contamination into it**
+**Answer: A. Surface water could carry pollution into the well**
 
 Wellheads should shed surface water, so ponding around the casing can carry contaminants toward the well and must be corrected by regrading or sealing it.
 
@@ -6391,12 +6391,12 @@ Wellheads should shed surface water, so ponding around the casing can carry cont
 
 Turbidity at a groundwater source suddenly spikes after heavy rain. What does this most likely suggest?
 
-- **A.** The disinfectant residual somehow rose within the aquifer after the rain
-- **B.** The master meter installed at the well head is now reading far too high
-- **C.** Surface water may be influencing the well, a possible GWUDI concern
-- **D.** The operating pressure in the distribution system increased after the rain
+- **A.** The well is drawing from deeper rock
+- **B.** The casing has become too tight
+- **C.** Surface water may be reaching the well
+- **D.** The pump is turning backward
 
-**Answer: C. Surface water may be influencing the well, a possible GWUDI concern**
+**Answer: C. Surface water may be reaching the well**
 
 A rain-driven turbidity spike in groundwater can indicate surface-water influence, which changes treatment and monitoring rules and warrants investigation.
 
@@ -6404,12 +6404,12 @@ A rain-driven turbidity spike in groundwater can indicate surface-water influenc
 
 Why is blending from two wells sometimes used when one source is high in a contaminant such as nitrate?
 
-- **A.** It removes the need to monitor the blended water for that contaminant
-- **B.** It raises the operating pressure that is delivered to the customers
-- **C.** It increases the contaminant level by combining the two water sources
-- **D.** It can bring the delivered concentration below the limit through dilution
+- **A.** To use up the nitrate in one well
+- **B.** To make the water easier to pump
+- **C.** To raise the total flow
+- **D.** To bring the mix below the limit
 
-**Answer: D. It can bring the delivered concentration below the limit through dilution**
+**Answer: D. To bring the mix below the limit**
 
 Blending a high-contaminant source with a cleaner one can bring the delivered concentration under the limit, though the blend must still be monitored to confirm it.
 
@@ -6417,12 +6417,12 @@ Blending a high-contaminant source with a cleaner one can bring the delivered co
 
 A new well will supply a system. Why is a sanitary seal installed around the casing?
 
-- **A.** To keep surface water and contaminants from entering along the casing
-- **B.** To lower the chlorine dose that the system needs to feed each day
-- **C.** To raise the yield of water that the completed well is able to produce
-- **D.** To increase the water pressure within the aquifer around the new well
+- **A.** To keep surface water out
+- **B.** To measure the water level
+- **C.** To hold the pump in place
+- **D.** To make the casing longer
 
-**Answer: A. To keep surface water and contaminants from entering along the casing**
+**Answer: A. To keep surface water out**
 
 A sanitary seal or annular grout blocks the pathway along the outside of the casing, preventing surface contamination from reaching the aquifer and the well.
 
@@ -6430,12 +6430,12 @@ A sanitary seal or annular grout blocks the pathway along the outside of the cas
 
 A customer complains of rusty water only in the mornings in an older neighborhood. What is the most likely source?
 
-- **A.** An increase in the distribution system pressure during the overnight hours
-- **B.** Corrosion products settling overnight in old iron mains and service pipes
-- **C.** A change in the accuracy of the water meter installed at that customer home
-- **D.** A sudden rise in the nitrate level of the source water feeding the area
+- **A.** Lime from the plant
+- **B.** Rust from old iron pipe
+- **C.** Air from a pump
+- **D.** Algae from the reservoir
 
-**Answer: B. Corrosion products settling overnight in old iron mains and service pipes**
+**Answer: B. Rust from old iron pipe**
 
 Red or rusty morning water usually comes from iron corrosion products that settle in old mains overnight and are stirred up with the first water use of the day.
 
@@ -6443,12 +6443,12 @@ Red or rusty morning water usually comes from iron corrosion products that settl
 
 Why is pH an important water-quality parameter for a distribution operator to track?
 
-- **A.** It determines the correct meter size to install at each customer service at the far service tap
-- **B.** It fixes the legal drilled depth of the system's groundwater wells
-- **C.** It affects both pipe corrosion and the strength of free chlorine disinfection
-- **D.** It sets the ground elevation of the zone's elevated storage tank
+- **A.** It affects the depth of the mains
+- **B.** It affects the pressure in the tanks
+- **C.** It affects corrosion and chlorine strength
+- **D.** It affects the color of the water meters
 
-**Answer: C. It affects both pipe corrosion and the strength of free chlorine disinfection**
+**Answer: C. It affects corrosion and chlorine strength**
 
 pH influences both the corrosivity of water toward pipes, including lead and copper release, and the strength of free chlorine, so operators track it closely.
 
@@ -6456,12 +6456,12 @@ pH influences both the corrosivity of water toward pipes, including lead and cop
 
 An operator reviews a lab report showing coliform absent with a disinfectant residual present at a distribution tap. What does this indicate?
 
-- **A.** Conditions at that point look satisfactory for that sampling event
-- **B.** A violation of the drinking water turbidity standard has occurred
-- **C.** The raw source water has exceeded the nitrate MCL for the system
-- **D.** The pressure at that sampling point dropped below 20 psi earlier
+- **A.** Conditions look good at that place and time
+- **B.** Conditions are good in the whole system for good
+- **C.** The laboratory should repeat the test
+- **D.** The chlorine dose should be cut in half
 
-**Answer: A. Conditions at that point look satisfactory for that sampling event**
+**Answer: A. Conditions look good at that place and time**
 
 Coliform absent together with a maintained residual is the expected satisfactory result for a routine distribution bacteriological sample at that time.
 
@@ -6469,12 +6469,12 @@ Coliform absent together with a maintained residual is the expected satisfactory
 
 A groundwater system operates without filtration. Why guard the source so carefully against contamination?
 
-- **A.** The quality of the source water has no effect on the finished water
-- **B.** Without a filter, protecting the source is a key barrier against pathogens
-- **C.** Guarding the source is what lowers the pressure in the served system
-- **D.** Filtration is added by itself once a well is drilled deep enough down for the newly built area
+- **A.** There is no meter to record the flow
+- **B.** There is no filter to stop pathogens
+- **C.** There is no tank to store the water
+- **D.** There is no pump to move the water
 
-**Answer: B. Without a filter, protecting the source is a key barrier against pathogens**
+**Answer: B. There is no filter to stop pathogens**
 
 For unfiltered groundwater, keeping the source clean is a primary barrier, since there is no filter to remove pathogens that enter the aquifer or wellhead.
 
@@ -6482,12 +6482,12 @@ For unfiltered groundwater, keeping the source clean is a primary barrier, since
 
 Why is turbidity in drinking water a concern beyond its effect on appearance?
 
-- **A.** Turbidity in the water raises the operating pressure in the distribution system
-- **B.** Turbidity in the water adds a disinfectant residual at the customer taps
-- **C.** Turbidity readings are what set the meter size at each customer service
-- **D.** Particles can shield pathogens from disinfection and flag treatment issues
+- **A.** Particles can lower the water pressure
+- **B.** Particles can make the water softer
+- **C.** Particles can stop leaks in the pipe
+- **D.** Particles can protect germs from chlorine
 
-**Answer: D. Particles can shield pathogens from disinfection and flag treatment issues**
+**Answer: D. Particles can protect germs from chlorine**
 
 Turbidity particles can shelter microorganisms from the disinfectant and often signal a treatment or source problem, so it is tracked as a health-related measure.
 
@@ -6495,12 +6495,12 @@ Turbidity particles can shelter microorganisms from the disinfectant and often s
 
 Coliform bacteria are monitored as indicator organisms. What does finding them in a sample indicate?
 
-- **A.** The disinfectant residual at that point is running above its daily target
-- **B.** The pressure in the main at that point dropped below 20 psi at some time
-- **C.** A pathway may exist for contamination to get into the distribution water
-- **D.** The meter at the sample site is reading higher than the true water use
+- **A.** Chlorine may have been fed for too long
+- **B.** The water may be too cold for customers
+- **C.** Contamination may have found a way in
+- **D.** The mains may be much larger than needed
 
-**Answer: C. A pathway may exist for contamination to get into the distribution water**
+**Answer: C. Contamination may have found a way in**
 
 Coliforms are indicator organisms, so finding them suggests a possible pathway for fecal or environmental contamination and triggers repeat sampling and review.
 
@@ -6508,38 +6508,38 @@ Coliforms are indicator organisms, so finding them suggests a possible pathway f
 
 After regional pumping increases, a well's static water level drops over a season. Why does the operator track static level?
 
-- **A.** The static level determines the layout of the system's pressure zones
-- **B.** The static level fixes the size of the water meter installed at the wellhead
-- **C.** A falling static level can signal aquifer stress that affects supply reliability
-- **D.** The static level is what sets the chlorine dose fed at the treatment plant
+- **A.** A steady level can stop the pump
+- **B.** A rising level can damage the storage tank
+- **C.** A falling level can warn of a supply problem
+- **D.** A falling level can raise the chlorine dose needed
 
-**Answer: C. A falling static level can signal aquifer stress that affects supply reliability**
+**Answer: C. A falling level can warn of a supply problem**
 
 Tracking static water level reveals aquifer drawdown and long-term supply trends, which affect how much water the well can reliably produce over time.
 
 ### 502: Chloramines and residual control (hard)
 
-A chloraminated system shows rising nitrite and falling residual in parts of the network. What problem does this point to?
+A chloraminated zone has old water and falling residual. Which lab result would confirm nitrification?
 
-- **A.** The free chlorine dose at the plant was set far too high by mistake after the repair was finished
-- **B.** The pressure in those mains has dropped below the 20 psi minimum
-- **C.** The customer meters in that area are under-registering the real use
-- **D.** Nitrification is happening in aged water and consuming the chloramine
+- **A.** Hardness is lower than normal
+- **B.** Fluoride is higher than normal
+- **C.** Turbidity is lower than normal
+- **D.** Nitrite is higher than normal
 
-**Answer: D. Nitrification is happening in aged water and consuming the chloramine**
+**Answer: D. Nitrite is higher than normal**
 
-Nitrification by bacteria converts excess ammonia to nitrite and consumes the chloramine residual; it is most common in warm, aged, chloraminated water.
+Nitrifying bacteria turn ammonia into nitrite, so rising nitrite along with a falling residual is the usual sign.
 
 ### 503: Chloramines and residual control (hard)
 
 An operator responds to lost chloramine residual in a zone by flushing and lowering water age. Why does this help?
 
-- **A.** Flushing the zone adds ammonia to the water that rebuilds the lost residual
-- **B.** Fresher water carries residual and limits the stagnation that feeds nitrifiers
-- **C.** Lowering the water age is what raises the pressure throughout the whole zone
-- **D.** Flushing the mains converts the chloramine directly into free chlorine again
+- **A.** It makes the old water warmer
+- **B.** It brings in fresh water with a residual
+- **C.** It adds nitrite that was missing
+- **D.** It lets the bacteria settle in the tank
 
-**Answer: B. Fresher water carries residual and limits the stagnation that feeds nitrifiers**
+**Answer: B. It brings in fresh water with a residual**
 
 Reducing water age removes stagnant water where chloramine decays and nitrifiers grow, so fresher chloraminated water restores a stable residual in the zone.
 
@@ -6547,12 +6547,12 @@ Reducing water age removes stagnant water where chloramine decays and nitrifiers
 
 A free-chlorine system temporarily raises its dose for a chlorine burn through the mains. What is the purpose?
 
-- **A.** To clear biofilm and restore the residual in areas where it had been lost
-- **B.** To lower the operating pressure throughout the system during the work for the customers on that street
-- **C.** To reduce the nitrate concentration in the water at the source wells
-- **D.** To convert the whole system over to chloramine on a permanent basis
+- **A.** To kill biofilm and restore the residual
+- **B.** To remove scale from water heaters
+- **C.** To find leaks by smell
+- **D.** To make the water taste stronger for a time
 
-**Answer: A. To clear biofilm and restore the residual in areas where it had been lost**
+**Answer: A. To kill biofilm and restore the residual**
 
 A temporary free-chlorine boost, or burn, oxidizes biofilm and restores a stable residual in areas where it had been lost, then the dose returns to normal.
 
@@ -6560,12 +6560,12 @@ A temporary free-chlorine boost, or burn, oxidizes biofilm and restores a stable
 
 Why measure chlorine residual at the entry point as well as out in the distribution system?
 
-- **A.** To determine the correct water meter size to install at the entry point
-- **B.** To compare what is applied with how much survives out to the customers
-- **C.** To set the operating pressure at the treatment plant entry point itself
-- **D.** To fix the legal drilled depth of the groundwater source wells supplying it
+- **A.** To see which operator took the sample
+- **B.** To see how much chlorine is lost on the way
+- **C.** To see how much water is lost on the way
+- **D.** To see how fast the meters turn
 
-**Answer: B. To compare what is applied with how much survives out to the customers**
+**Answer: B. To see how much chlorine is lost on the way**
 
 Entry-point and in-system readings together show how much residual is lost to demand and water age between the source and the customer's tap.
 
@@ -6573,12 +6573,12 @@ Entry-point and in-system readings together show how much residual is lost to de
 
 A well is dosed for disinfection, and the operator wants the chlorine to reach the full casing and water column. What helps?
 
-- **A.** Lowering the dose so that the small amount of chlorine lasts much longer
-- **B.** Leaving the water perfectly still for the shortest time that is possible
-- **C.** Adding all of the chlorine at the very top of the casing and leaving it there
-- **D.** Circulating or surging the water so the chlorinated water contacts all surfaces
+- **A.** Lowering the pump to the bottom
+- **B.** Pumping the well dry first
+- **C.** Leaving the water still for a week
+- **D.** Circulating the water in the casing
 
-**Answer: D. Circulating or surging the water so the chlorinated water contacts all surfaces**
+**Answer: D. Circulating the water in the casing**
 
 Mixing or surging distributes the chlorinated water throughout the well so all surfaces get contact, rather than leaving untreated pockets in the column.
 
@@ -6586,12 +6586,12 @@ Mixing or surging distributes the chlorinated water throughout the well so all s
 
 An operator finds the chlorine feed has stopped and the entry-point residual is falling toward zero. What is the priority?
 
-- **A.** Restore disinfection quickly and assess whether undisinfected water left the plant
-- **B.** Wait until the next scheduled shift to look into the stopped chemical feeder during the afternoon peak
-- **C.** Switch the compliance sample point to a downstream tap and keep monitoring
-- **D.** Raise the operating pressure in the system to make up for the lost residual
+- **A.** Restore the feed and check what was delivered
+- **B.** Wait for the next shift to look at it
+- **C.** Lower the alarm limit so that it stops
+- **D.** Close the sample tap until it recovers
 
-**Answer: A. Restore disinfection quickly and assess whether undisinfected water left the plant**
+**Answer: A. Restore the feed and check what was delivered**
 
 Loss of disinfection is a serious event, so the operator restores the feed at once and evaluates whether inadequately disinfected water entered the system.
 
@@ -6599,12 +6599,12 @@ Loss of disinfection is a serious event, so the operator restores the feed at on
 
 Why is disinfection contact time usually provided before the first customer rather than relying on time in the mains?
 
-- **A.** Because the system pressure tends to run higher up near the customers
-- **B.** Because the customer water meters are what record the disinfection contact time
-- **C.** So the required inactivation is achieved before the water is actually used
-- **D.** Because the mains themselves keep adding chlorine as the water travels along
+- **A.** So the first customer can test the water
+- **B.** So the mains can be made smaller
+- **C.** So the water is safe before anyone drinks it
+- **D.** So the chlorine is gone before anyone drinks it
 
-**Answer: C. So the required inactivation is achieved before the water is actually used**
+**Answer: C. So the water is safe before anyone drinks it**
 
 Disinfection contact must be met before the first service so pathogens are inactivated before anyone uses the water, not left to chance in the distribution mains.
 
@@ -6612,12 +6612,12 @@ Disinfection contact must be met before the first service so pathogens are inact
 
 A storage tank used for contact time has a baffle wall added inside it. What is the intended effect?
 
-- **A.** A longer, more uniform flow path that raises the effective contact time
-- **B.** A lower chlorine dose that the treatment plant then needs to feed daily
-- **C.** A larger rated storage volume held inside the existing tank structure
-- **D.** A higher operating pressure delivered from the tank out to the served zone
+- **A.** Water takes a longer path through the tank
+- **B.** Water leaves the tank from the top only
+- **C.** Water stays cooler inside the tank
+- **D.** Water takes a shorter path through the tank
 
-**Answer: A. A longer, more uniform flow path that raises the effective contact time**
+**Answer: A. Water takes a longer path through the tank**
 
 Baffling lengthens and evens the flow path through a tank, which reduces short-circuiting and raises the effective contact time available for disinfection.
 
@@ -6625,12 +6625,12 @@ Baffling lengthens and evens the flow path through a tank, which reduces short-c
 
 As water flows through a long, small-diameter main, pressure at the far end is lower than at the start. What accounts for this?
 
-- **A.** An increase in ground elevation that is simply present along every main
-- **B.** Friction losses along the length of pipe as the water moves through it
-- **C.** The disinfectant residual in the water gradually consuming the pressure
-- **D.** The water meter at the far end of the main adding flow resistance itself
+- **A.** Chlorine in the water
+- **B.** Friction in the pipe
+- **C.** Heat from the soil
+- **D.** Air in the meters
 
-**Answer: B. Friction losses along the length of pipe as the water moves through it**
+**Answer: B. Friction in the pipe**
 
 Moving water loses energy to friction along the pipe wall; the longer and smaller the pipe and the higher the flow, the greater the pressure drop at the end.
 
@@ -6638,12 +6638,12 @@ Moving water loses energy to friction along the pipe wall; the longer and smalle
 
 If the flow through a fixed pipe size is doubled, what happens to the friction loss along that pipe?
 
-- **A.** It falls to about half of the value it had before the flow increased
-- **B.** It drops down to very nearly zero once the flow has been doubled
-- **C.** It stays at exactly the same value it had before the flow was doubled
-- **D.** It increases sharply, rising to roughly four times its former value
+- **A.** It falls to about half as much
+- **B.** It stays about the same
+- **C.** It rises to about twice as much
+- **D.** It rises to about four times as much
 
-**Answer: D. It increases sharply, rising to roughly four times its former value**
+**Answer: D. It rises to about four times as much**
 
 Friction loss rises roughly with the square of velocity, so doubling the flow in a fixed pipe increases head loss by about four times rather than merely doubling it.
 
@@ -6651,12 +6651,12 @@ Friction loss rises roughly with the square of velocity, so doubling the flow in
 
 Why is a very high flushing velocity in a small main sometimes a concern, even though it scours well?
 
-- **A.** It permanently lowers the disinfectant residual in the main being flushed
-- **B.** There is no real downside to it, so the highest possible velocity is best
-- **C.** It can sharply raise friction losses and pull pressure down elsewhere nearby
-- **D.** It slowly increases the finished inside diameter of the small main over time
+- **A.** It can leave sediment in the pipe
+- **B.** It can make the water too warm
+- **C.** It can lower pressure in nearby areas
+- **D.** It can use too little water
 
-**Answer: C. It can sharply raise friction losses and pull pressure down elsewhere nearby**
+**Answer: C. It can lower pressure in nearby areas**
 
 Pushing extreme velocity through a small main causes large friction losses and can draw pressure down in nearby services, so velocity is balanced against effects.
 
@@ -6664,12 +6664,12 @@ Pushing extreme velocity through a small main causes large friction losses and c
 
 An operator converts a tank level of 90 feet of water above a service into an approximate pressure. Roughly what is it?
 
-- **A.** About 9 psi, since it takes roughly ten feet of water to make one psi
-- **B.** About 39 psi, since each foot of water height is worth about 0.43 psi
-- **C.** About 90 psi, because each foot of water height equals one full psi
-- **D.** About 210 psi, because each foot of water height is worth about 2.3 psi
+- **A.** 21 psi
+- **B.** 39 psi
+- **C.** 90 psi
+- **D.** 208 psi
 
-**Answer: B. About 39 psi, since each foot of water height is worth about 0.43 psi**
+**Answer: B. 39 psi**
 
 Water exerts about 0.43 psi per foot of height, so 90 feet of elevation head works out to roughly 39 psi of pressure at the lower point.
 
@@ -6677,12 +6677,12 @@ Water exerts about 0.43 psi per foot of height, so 90 feet of elevation head wor
 
 A neighborhood main struggles to hold pressure every summer evening when irrigation peaks. Which planning response fits best?
 
-- **A.** Lower the chlorine dose fed to the system during those summer evenings
-- **B.** Install smaller water meters at the homes to slow down customer usage
-- **C.** Drill the source wells deeper in order to add more pressure to the zone
-- **D.** Evaluate reinforcing or looping the main to meet the peak demand there
+- **A.** Lower the chlorine dose in summer
+- **B.** Remove the valves on that main
+- **C.** Ask the state to lower the minimum
+- **D.** Consider a larger main or a loop
 
-**Answer: D. Evaluate reinforcing or looping the main to meet the peak demand there**
+**Answer: D. Consider a larger main or a loop**
 
 Recurring peak-demand pressure sag points to inadequate main capacity, so reinforcing, paralleling, or looping the main is the right hydraulic fix for the area.
 
@@ -6690,12 +6690,12 @@ Recurring peak-demand pressure sag points to inadequate main capacity, so reinfo
 
 Why does an operator review the daily, or diurnal, demand curve for a pressure zone?
 
-- **A.** To choose the color that the pipe installed in the zone should be painted
-- **B.** To set the disinfectant residual in the zone to a single fixed daily value when demand was highest that day
-- **C.** To understand when peak and low flows occur and plan operations around them
-- **D.** To fix the ground elevation of each of the service connections in the zone
+- **A.** To know when to paint the tanks
+- **B.** To know which customers pay late
+- **C.** To know when flows are high and low
+- **D.** To know how deep the mains are
 
-**Answer: C. To understand when peak and low flows occur and plan operations around them**
+**Answer: C. To know when flows are high and low**
 
 The daily demand pattern shows the peak and minimum periods, which guides pump scheduling, tank cycling, and recognizing where capacity is being stressed.
 
@@ -6703,12 +6703,12 @@ The daily demand pattern shows the peak and minimum periods, which guides pump s
 
 Pressure across a zone briefly spikes when a large pump starts. What operating practice reduces this spike?
 
-- **A.** Use a soft starter or control valve to bring the pump up gradually
-- **B.** Start the large pump as quickly as it possibly can each single time
-- **C.** Lower the storage tank level in the zone before starting the pump
-- **D.** Close a valve somewhere downstream during the pump start sequence
+- **A.** Starting the pump gradually
+- **B.** Starting two pumps at once
+- **C.** Closing the tank valve first
+- **D.** Turning the pump off and on
 
-**Answer: A. Use a soft starter or control valve to bring the pump up gradually**
+**Answer: A. Starting the pump gradually**
 
 Bringing a large pump online gradually with a soft starter or control valve avoids the sudden pressure change that abrupt starts send through the system.
 
@@ -6716,12 +6716,12 @@ Bringing a large pump online gradually with a soft starter or control valve avoi
 
 During a fire-flow test, residual pressure drops to 25 psi while the required flow is delivered. How is this read?
 
-- **A.** The system has failed the test because any pressure drop is unacceptable
-- **B.** The system can supply that flow while staying above the 20 psi minimum
-- **C.** Fire flow demand has no minimum pressure that it is required to meet
-- **D.** The 25 psi value applies only to the system's normal daily demand
+- **A.** The flow is not available at any pressure
+- **B.** The flow is available with pressure above 20 psi
+- **C.** The pressure is much too high for a hydrant test
+- **D.** The test must be repeated at night
 
-**Answer: B. The system can supply that flow while staying above the 20 psi minimum**
+**Answer: B. The flow is available with pressure above 20 psi**
 
 Fire flow is acceptable if the system delivers the needed flow while residual pressure stays at or above the required minimum, commonly 20 psi, so 25 psi passes.
 
@@ -6729,12 +6729,12 @@ Fire flow is acceptable if the system delivers the needed flow while residual pr
 
 Why is dedicated fire-flow storage included when a distribution reservoir is sized?
 
-- **A.** To lower the operating pressure in the system during peak demand hours
-- **B.** To raise the disinfectant residual in the system during an actual fire
-- **C.** So large, brief fire demands are met without starving normal service use
-- **D.** To remove the need for any pumps at the groundwater source at all
+- **A.** So the tank does not need a vent
+- **B.** So a fire does not raise the chlorine dose needed
+- **C.** So a fire does not use up customers' supply
+- **D.** So the hydrants do not need testing
 
-**Answer: C. So large, brief fire demands are met without starving normal service use**
+**Answer: C. So a fire does not use up customers' supply**
 
 Reservoirs are sized to include fire-flow volume so that a short, heavy fire demand is met from storage without collapsing pressure to other customers nearby.
 
@@ -6742,12 +6742,12 @@ Reservoirs are sized to include fire-flow volume so that a short, heavy fire dem
 
 A hydrant flow test shows low available fire flow in a neighborhood. Which cause should the operator check first?
 
-- **A.** A disinfectant residual in that neighborhood that is running slightly low
-- **B.** A single water meter at one house that is reading higher than true usage
-- **C.** A distribution storage tank in the zone that happens to be filled to the top during the afternoon peak
-- **D.** A partly closed valve or an undersized, tuberculated main restricting the flow
+- **A.** A tank that is nearly full
+- **B.** A hydrant with new paint
+- **C.** A meter that reads high
+- **D.** A valve that is partly closed
 
-**Answer: D. A partly closed valve or an undersized, tuberculated main restricting the flow**
+**Answer: D. A valve that is partly closed**
 
 Low fire flow usually traces to restricted hydraulics such as a valve not fully open or an old, tuberculated, or undersized main, checked before water-quality causes.
 
@@ -6755,12 +6755,12 @@ Low fire flow usually traces to restricted hydraulics such as a valve not fully 
 
 An operator notices sputtering, air-laden water at a high point after a system shutdown. Which appurtenance addresses this?
 
-- **A.** An air-release or combination air valve installed at the system high point
-- **B.** A pressure-reducing valve installed right at the system's high point
-- **C.** A water sampling station placed at the high point of the system main
-- **D.** A blowoff valve placed at the lowest point in that part of the system
+- **A.** An air-release valve
+- **B.** A check valve
+- **C.** A curb stop
+- **D.** A blowoff valve at a low point
 
-**Answer: A. An air-release or combination air valve installed at the system high point**
+**Answer: A. An air-release valve**
 
 Air collects at system high points and must be vented, so an air-release or combination air valve at the high point lets the trapped air escape from the main.
 
@@ -6768,12 +6768,12 @@ Air collects at system high points and must be vented, so an air-release or comb
 
 Why are blowoff assemblies placed at the low points and dead ends of a distribution system?
 
-- **A.** To meter the volume of water that is used in that part of the system
-- **B.** To vent trapped air out of the high points elsewhere in the same system
-- **C.** To raise the operating water pressure at those low points and dead ends once the main is back online
-- **D.** To allow flushing and draining of the sediment that collects in those spots
+- **A.** To raise pressure at the end of the line
+- **B.** To hold up the end of the pipe
+- **C.** To let air out of the main
+- **D.** To flush out settled sediment
 
-**Answer: D. To allow flushing and draining of the sediment that collects in those spots**
+**Answer: D. To flush out settled sediment**
 
 Blowoffs at low points and dead ends let operators drain and flush the accumulated sediment and stale water that naturally gathers in those locations.
 
@@ -6781,12 +6781,12 @@ Blowoffs at low points and dead ends let operators drain and flush the accumulat
 
 Trapped air in a main can cause which operating problem during a flow test?
 
-- **A.** An increase in the rated inside pipe diameter of the affected main section
-- **B.** A permanent rise in the disinfectant residual in the water in that main
-- **C.** Erratic pressure readings and a reduced effective capacity of the pipe
-- **D.** A lower age of the water that is sitting in that section of the main
+- **A.** Warmer water at the hydrant
+- **B.** Steady gauges and higher flow
+- **C.** Jumping gauges and reduced flow
+- **D.** A much stronger chlorine smell
 
-**Answer: C. Erratic pressure readings and a reduced effective capacity of the pipe**
+**Answer: C. Jumping gauges and reduced flow**
 
 Air pockets reduce the effective cross-section and cause erratic pressures and surging, so trapped air is released before reliable testing or operation can occur.
 
@@ -6794,12 +6794,12 @@ Air pockets reduce the effective cross-section and cause erratic pressures and s
 
 Why does good system design space valves so any single main segment can be isolated with only a few closures?
 
-- **A.** It lowers the age of the water throughout the entire distribution system
-- **B.** It limits how many customers lose service while a repair is being made
-- **C.** It raises the disinfectant residual inside the isolated segment of main
-- **D.** It increases the operating pressure within the isolated segment of main
+- **A.** Larger pumps can be used
+- **B.** Fewer customers lose water in a repair
+- **C.** Fewer valves need to be exercised
+- **D.** Longer mains can be left without hydrants
 
-**Answer: B. It limits how many customers lose service while a repair is being made**
+**Answer: B. Fewer customers lose water in a repair**
 
 Adequate valve spacing lets operators isolate a small segment for repair, which keeps the number of affected customers and the size of the outage area small.
 
@@ -6807,12 +6807,12 @@ Adequate valve spacing lets operators isolate a small segment for repair, which 
 
 An operator collects a chlorine-residual sample and lets it sit in sunlight before reading it. How can this affect the result?
 
-- **A.** Sunlight can break down the chlorine and give a reading that is too low
-- **B.** Sunlight raises the measured residual well above the true value in it
-- **C.** Sunlight has no effect at all on the chlorine residual in the sample
-- **D.** Sunlight converts the free chlorine into a stronger disinfecting form
+- **A.** The reading may be too low
+- **B.** The reading may be too high
+- **C.** The sample may turn blue
+- **D.** The sample may turn acidic
 
-**Answer: A. Sunlight can break down the chlorine and give a reading that is too low**
+**Answer: A. The reading may be too low**
 
 Free chlorine is degraded by sunlight, so a sample left exposed before analysis can read lower than the residual that was actually present in the water.
 
@@ -6820,12 +6820,12 @@ Free chlorine is degraded by sunlight, so a sample left exposed before analysis 
 
 A service sits 100 feet below the supplying tank's water level, with little flow in the line. What static pressure is roughly present?
 
-- **A.** About 43 psi, from the elevation head above the service connection
-- **B.** About 100 psi, matching the number of feet of elevation difference
-- **C.** About 10 psi, treating ten feet of elevation as one psi of pressure
-- **D.** About 231 psi, from multiplying the feet of elevation by about 2.31
+- **A.** 43 psi
+- **B.** 100 psi
+- **C.** 23 psi
+- **D.** 231 psi
 
-**Answer: A. About 43 psi, from the elevation head above the service connection**
+**Answer: A. 43 psi**
 
 Static pressure comes from elevation head at roughly 0.43 psi per foot, so 100 feet above the service produces about 43 psi when there is little flow.
 

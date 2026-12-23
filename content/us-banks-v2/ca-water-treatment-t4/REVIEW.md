@@ -8,10 +8,10 @@ Correct answers are shown beneath each item. See README.md for scope, sources an
 
 Why does a supervisor require periodic verification of plant flow instruments against a reference?
 
-- **A.** It is the quickest way to raise the free chlorine residual carried into the system
-- **B.** It warms water
+- **A.** Flow meters lose their factory settings each time the power is cycled
+- **B.** Reference checks lower the head loss through the meter
 - **C.** Drift in a flow signal can bias dosing and compliance data
-- **D.** It sets billing
+- **D.** Verification replaces the need to record daily totals
 
 **Answer: C. Drift in a flow signal can bias dosing and compliance data**
 
@@ -21,12 +21,12 @@ Flow signals drive chemical dosing and reported volumes, so verification against
 
 A plant's reported treated volume disagrees with the sum of its finished-water meters. What should the operator investigate first?
 
-- **A.** A meter calibration or data-recording error in one of the streams
-- **B.** A cooler day
-- **C.** A paint defect
-- **D.** An actual change in the hardness of the finished water that the plant delivers
+- **A.** A meter calibration or data-recording error
+- **B.** A change in the hardness of the source water
+- **C.** A drop in chlorine demand across the clearwell
+- **D.** A leak in the raw-water intake pipe upstream of the plant
 
-**Answer: A. A meter calibration or data-recording error in one of the streams**
+**Answer: A. A meter calibration or data-recording error**
 
 A discrepancy between totals points to a meter calibration or recording error, so the operator reconciles the instruments and records.
 
@@ -34,12 +34,12 @@ A discrepancy between totals points to a meter calibration or recording error, s
 
 Why is redundant level instrumentation valued on a critical clearwell?
 
-- **A.** It raises the delivered water pressure at the customers downstream of the clearwell
-- **B.** A backup keeps level control and alarms working if one device fails
-- **C.** It cuts testing
-- **D.** It adds color
+- **A.** Two sensors double the speed of the level response
+- **B.** A backup keeps control and alarms working
+- **C.** A second sensor removes the need for calibration
+- **D.** The average of two sensors gives a higher usable volume
 
-**Answer: B. A backup keeps level control and alarms working if one device fails**
+**Answer: B. A backup keeps control and alarms working**
 
 Redundant level sensing keeps control and alarms functioning if one instrument fails, protecting disinfection contact time and overflow prevention.
 
@@ -47,9 +47,9 @@ Redundant level sensing keeps control and alarms functioning if one instrument f
 
 A steadily declining specific capacity across years signals the supervisor should plan for what?
 
-- **A.** A new paint coat
-- **B.** An immediate and permanent increase in the finished water hardness delivered
-- **C.** A warmer intake
+- **A.** A higher chlorine dose at the wellhead to raise yield
+- **B.** A larger pump to pull more water through the same screen
+- **C.** A longer pump run time to flush the formation clean
 - **D.** Well rehabilitation such as cleaning or redevelopment
 
 **Answer: D. Well rehabilitation such as cleaning or redevelopment**
@@ -60,12 +60,12 @@ A long decline in specific capacity indicates screen fouling or aquifer decline,
 
 Why is a step-drawdown test useful before deciding to rehabilitate a well?
 
-- **A.** It raises the free chlorine residual carried in the water the well produces
-- **B.** It separates well losses from aquifer losses in the drawdown
-- **C.** It warms water
-- **D.** It sets billing
+- **A.** It measures the static level in wells nearby
+- **B.** It separates well losses from aquifer losses
+- **C.** It gives the total depth of the sand in the well
+- **D.** It shows the best chlorine dose for shock treatment
 
-**Answer: B. It separates well losses from aquifer losses in the drawdown**
+**Answer: B. It separates well losses from aquifer losses**
 
 A step-drawdown test distinguishes head loss from well inefficiency versus aquifer response, guiding whether rehabilitation will help.
 
@@ -74,9 +74,9 @@ A step-drawdown test distinguishes head loss from well inefficiency versus aquif
 A well's sand production rises sharply after years of service. The supervisor should prioritize what?
 
 - **A.** Inspecting the screen and planning corrective work
-- **B.** Cutting all sampling
-- **C.** Raising the finished water hardness delivered to the served customers
-- **D.** Adding color
+- **B.** Adding a polymer to settle sand in the casing
+- **C.** Raising the pumping rate so the sand clears faster
+- **D.** Moving the flow meter to a point upstream of the sand
 
 **Answer: A. Inspecting the screen and planning corrective work**
 
@@ -86,9 +86,9 @@ Rising sand usually means a failing screen or gravel pack, so inspection and cor
 
 A groundwater source is evaluated for surface water influence mainly by looking for what?
 
-- **A.** A warmer casing
-- **B.** A paint color
-- **C.** A single fixed hardness value held steady through every season of the year
+- **A.** A slow decline in static level during dry years
+- **B.** A steady temperature that stays the same in all seasons
+- **C.** High hardness and dissolved solids through the year
 - **D.** Rapid responses in turbidity or microbes after rainfall
 
 **Answer: D. Rapid responses in turbidity or microbes after rainfall**
@@ -99,12 +99,12 @@ Groundwater under the influence of surface water shows rapid turbidity, temperat
 
 Why does a GWUDI determination change a system's treatment obligations?
 
-- **A.** It raises the finished water hardness delivered to the system's served customers
-- **B.** It cuts billing
-- **C.** It brings the source under surface water treatment requirements
-- **D.** It adds color
+- **A.** It moves the source to the secondary standards list
+- **B.** It limits the source to use as an emergency supply
+- **C.** It applies surface water treatment rules
+- **D.** It ends the need for a disinfectant residual
 
-**Answer: C. It brings the source under surface water treatment requirements**
+**Answer: C. It applies surface water treatment rules**
 
 A source found to be under surface water influence must meet surface water treatment requirements such as filtration and defined inactivation.
 
@@ -112,10 +112,10 @@ A source found to be under surface water influence must meet surface water treat
 
 A confined aquifer is generally better protected than a shallow unconfined one for what reason?
 
-- **A.** It is clearer
-- **B.** The confined water is naturally far softer and needs no treatment at all
+- **A.** Confined aquifers are recharged directly by rivers
+- **B.** Deeper water has a higher chlorine demand
 - **C.** Overlying confining layers limit surface contamination
-- **D.** It is warmer
+- **D.** Pressure in the aquifer kills microbes over time
 
 **Answer: C. Overlying confining layers limit surface contamination**
 
@@ -125,9 +125,9 @@ Confining layers restrict the downward movement of surface contamination, so a c
 
 During summer stratification, a supervisor selects an intake depth to avoid what?
 
-- **A.** A warmer pump
-- **B.** A paint defect
-- **C.** A single fixed hardness value that the plant must deliver to its customers
+- **A.** Water at the depth where light no longer reaches the intake
+- **B.** Middle-depth water that has low algae and turbidity
+- **C.** Warm surface water that has a high oxygen level
 - **D.** Oxygen-poor bottom water carrying iron, manganese, and odors
 
 **Answer: D. Oxygen-poor bottom water carrying iron, manganese, and odors**
@@ -138,12 +138,12 @@ Selecting intake depth during stratification avoids drawing oxygen-poor bottom w
 
 Reservoir turnover challenges a plant because mixing does what?
 
-- **A.** Adds color
-- **B.** Brings bottom water and its contaminants up through the column
-- **C.** Cuts billing
-- **D.** Permanently raises the delivered pressure at the customers' service taps
+- **A.** Traps algae in the cold layer at the bottom
+- **B.** Brings bottom water and its contaminants up
+- **C.** Lowers turbidity below the level needed for floc
+- **D.** Raises the alkalinity until coagulation stops
 
-**Answer: B. Brings bottom water and its contaminants up through the column**
+**Answer: B. Brings bottom water and its contaminants up**
 
 Turnover mixes the oxygen-poor bottom layer upward, releasing iron, manganese, and odor compounds that the plant must then treat.
 
@@ -152,9 +152,9 @@ Turnover mixes the oxygen-poor bottom layer upward, releasing iron, manganese, a
 Why does an operator track reservoir temperature profiles through the season?
 
 - **A.** They reveal stratification and when turnover is likely
-- **B.** They set the free chlorine residual the finished water will carry
-- **C.** They warm the water
-- **D.** They cut testing
+- **B.** They show how much water has evaporated each day
+- **C.** They set the hydraulic load for each filter
+- **D.** They indicate the hardness of the incoming streams
 
 **Answer: A. They reveal stratification and when turnover is likely**
 
@@ -164,10 +164,10 @@ Temperature profiles show when a reservoir is stratified and when turnover is li
 
 Why does a plant increase source monitoring during spring runoff?
 
-- **A.** The hardness of the finished water drops to zero during runoff events
-- **B.** Billing changes
+- **A.** Snowmelt raises hardness and conductivity to a yearly peak
+- **B.** Cold water holds less oxygen and becomes septic
 - **C.** Turbidity, organics, and pathogens can rise sharply then
-- **D.** Paint fades
+- **D.** Demand is at its highest point of the year
 
 **Answer: C. Turbidity, organics, and pathogens can rise sharply then**
 
@@ -177,12 +177,12 @@ Spring runoff can raise turbidity, organic loading, and pathogen risk, so added 
 
 A sudden rise in source total organic carbon most concerns the operator because it can do what?
 
-- **A.** Lower the delivered water pressure at every served customer tap
-- **B.** Cut billing
-- **C.** Add paint
-- **D.** Increase disinfection byproduct formation downstream
+- **A.** Raise the hardness of the finished water
+- **B.** Lower the chlorine demand across the plant
+- **C.** Speed the settling of clay in the basins
+- **D.** Increase byproduct formation
 
-**Answer: D. Increase disinfection byproduct formation downstream**
+**Answer: D. Increase byproduct formation**
 
 Higher source TOC raises the precursors that form disinfection byproducts, so the operator adjusts coagulation or the point of chlorination.
 
@@ -190,12 +190,12 @@ Higher source TOC raises the precursors that form disinfection byproducts, so th
 
 Why are source trends reviewed when planning seasonal treatment changes?
 
-- **A.** Patterns guide coagulant, oxidant, and monitoring decisions
-- **B.** They cut testing
-- **C.** They raise the finished water hardness delivered to the served customers
-- **D.** They add color
+- **A.** Patterns guide chemical and monitoring choices
+- **B.** Seasonal data show when the permit must be renewed
+- **C.** Past trends can stand in for daily jar testing
+- **D.** Trends fix the coagulant dose for the coming year
 
-**Answer: A. Patterns guide coagulant, oxidant, and monitoring decisions**
+**Answer: A. Patterns guide chemical and monitoring choices**
 
 Reviewing source trends lets the plant anticipate seasonal shifts and set coagulant, oxidant, and monitoring strategies ahead of time.
 
@@ -203,10 +203,10 @@ Reviewing source trends lets the plant anticipate seasonal shifts and set coagul
 
 Why does low source alkalinity complicate coagulation planning?
 
-- **A.** It cuts billing
+- **A.** Low alkalinity slows the pumps that feed the coagulant
 - **B.** Coagulation consumes alkalinity, so buffer may need adding
-- **C.** The low alkalinity water scours suspended floc out of the filter bed
-- **D.** It warms water
+- **C.** Low alkalinity makes metal coagulants insoluble in water
+- **D.** Low alkalinity raises pH as alum is added
 
 **Answer: B. Coagulation consumes alkalinity, so buffer may need adding**
 
@@ -217,9 +217,9 @@ Metal-salt coagulants consume alkalinity, so a low-alkalinity source may need ad
 A source high in hardness leads a utility to consider what treatment option?
 
 - **A.** Softening, if hardness affects use or scaling
-- **B.** Cutting all tests
-- **C.** Adding color
-- **D.** A permanent reduction in the plant's finished water pressure target value
+- **B.** Air stripping, if volatile organics are found
+- **C.** Fluoridation, if natural fluoride is too low
+- **D.** Aeration, if carbon dioxide needs to be removed
 
 **Answer: A. Softening, if hardness affects use or scaling**
 
@@ -229,10 +229,10 @@ High hardness can justify softening where scaling or customer use warrants it, s
 
 Why does a plant track source calcium carbonate stability indices?
 
-- **A.** They warm water
+- **A.** They set the backwash rate for the filters
 - **B.** They guide corrosion control and scaling decisions
-- **C.** They cut billing
-- **D.** They set the free chlorine residual the finished water carries to customers
+- **C.** They predict trihalomethane levels at the tap
+- **D.** They measure pathogens that survive disinfection
 
 **Answer: B. They guide corrosion control and scaling decisions**
 
@@ -242,9 +242,9 @@ Stability indices such as the Langelier Index indicate scaling or corrosive tend
 
 Why does a utility map potential contaminant sources in its watershed?
 
-- **A.** To add paint
-- **B.** To cut billing
-- **C.** To raise the finished water hardness delivered to the served customers
+- **A.** To replace the need for raw-water sampling
+- **B.** To choose the pipe material for the raw-water line
+- **C.** To estimate the yearly yield of the reservoir
 - **D.** To target protection where the greatest risks are
 
 **Answer: D. To target protection where the greatest risks are**
@@ -255,10 +255,10 @@ Mapping contaminant sources focuses source-protection effort and monitoring wher
 
 Upstream wastewater discharges most increase which concern for a downstream intake?
 
-- **A.** The paint life
-- **B.** The billing rate
+- **A.** Low temperature that slows down flocculation
+- **B.** Excess oxygen that causes air binding in filters
 - **C.** Pathogen and chemical loading reaching the plant
-- **D.** The finished water hardness delivered to the system's served customers
+- **D.** Low hardness that causes lead release at taps
 
 **Answer: C. Pathogen and chemical loading reaching the plant**
 
@@ -268,9 +268,9 @@ Upstream wastewater can add pathogens, nutrients, and chemicals, so a downstream
 
 A spill reported upstream of an intake should trigger what first action?
 
-- **A.** Add color
-- **B.** Raise the finished water hardness to offset whatever reaches the plant
-- **C.** Cut all testing
+- **A.** Backwash each filter and return it to service
+- **B.** Raise the coagulant dose and keep pumping
+- **C.** Wait for the monthly sample results to arrive
 - **D.** Assess the threat and protect the intake and plant
 
 **Answer: D. Assess the threat and protect the intake and plant**
@@ -281,12 +281,12 @@ A reported upstream spill prompts the operator to assess the threat and protect 
 
 A groundwater high in both iron and arsenic leads a planner toward what?
 
-- **A.** Added color
-- **B.** A process train that oxidizes iron and removes arsenic
-- **C.** Simple chlorination alone, which returns the metals to solution
-- **D.** Only softening
+- **A.** Plain sedimentation with a longer detention time
+- **B.** A process that removes both metals
+- **C.** Cation exchange softening with a sodium resin
+- **D.** Granular carbon followed by fluoridation
 
-**Answer: B. A process train that oxidizes iron and removes arsenic**
+**Answer: B. A process that removes both metals**
 
 Co-occurring iron and arsenic often favor an oxidation and adsorptive or coagulative removal train, since each contaminant needs an effective barrier.
 
@@ -294,12 +294,12 @@ Co-occurring iron and arsenic often favor an oxidation and adsorptive or coagula
 
 Why is aeration chosen ahead of some groundwater treatment trains?
 
-- **A.** It cuts billing
-- **B.** It raises the finished water hardness delivered to the served customers
-- **C.** It strips gases and begins oxidizing iron and manganese
-- **D.** It adds color
+- **A.** It inactivates viruses ahead of the filters
+- **B.** It adds the alkalinity needed for softening
+- **C.** It strips gases and starts to oxidize iron
+- **D.** It raises the density of the water for settling
 
-**Answer: C. It strips gases and begins oxidizing iron and manganese**
+**Answer: C. It strips gases and starts to oxidize iron**
 
 Aeration removes dissolved gases and starts oxidizing iron and manganese, conditioning the water for downstream filtration.
 
@@ -308,9 +308,9 @@ Aeration removes dissolved gases and starts oxidizing iron and manganese, condit
 A planner selects presedimentation for a turbid surface source to accomplish what?
 
 - **A.** Remove heavy solids before the main treatment process
-- **B.** Cut billing
-- **C.** Add color
-- **D.** Add the final disinfectant to the water before coagulation begins
+- **B.** Raise the alkalinity of low-buffered raw water
+- **C.** Remove dissolved organics that form byproducts
+- **D.** Inactivate viruses before the coagulant is added
 
 **Answer: A. Remove heavy solids before the main treatment process**
 
@@ -320,12 +320,12 @@ Presedimentation removes heavy, settleable solids early so downstream coagulatio
 
 A vulnerability assessment of a water system is intended to do what?
 
-- **A.** Fade the paint
-- **B.** Set the billing rate
-- **C.** Raise the finished water hardness delivered to the served customers
-- **D.** Identify threats and prioritize protective measures
+- **A.** Confirm that finished water meets each standard
+- **B.** Rank the operators by license grade and experience
+- **C.** Set the rates that customers pay for water
+- **D.** Identify and rank threats
 
-**Answer: D. Identify threats and prioritize protective measures**
+**Answer: D. Identify and rank threats**
 
 A vulnerability assessment identifies physical and operational threats so the utility can prioritize safeguards and emergency planning.
 
@@ -334,9 +334,9 @@ A vulnerability assessment identifies physical and operational threats so the ut
 Why are source and facility access controls part of a security program?
 
 - **A.** They deter tampering and intrusion at critical points
-- **B.** They add color
-- **C.** They cut testing
-- **D.** They raise the free chlorine residual carried into the distribution system
+- **B.** They let visitors tour the plant at any time
+- **C.** They replace the need for water quality monitoring
+- **D.** They lower the insurance value of the facility
 
 **Answer: A. They deter tampering and intrusion at critical points**
 
@@ -346,10 +346,10 @@ Access controls at sources, tanks, and plants deter tampering and intrusion, pro
 
 Evidence of forced entry at a wellhead should prompt what response?
 
-- **A.** Add color
+- **A.** Raise the chlorine dose and wait for the next sample
 - **B.** Secure the site, assess the water, and report the event
-- **C.** Raise the finished water hardness delivered to the served customers
-- **D.** Cut all testing
+- **C.** Repair the lock and keep the well in service
+- **D.** Flush the nearest hydrant and close the work order
 
 **Answer: B. Secure the site, assess the water, and report the event**
 
@@ -359,10 +359,10 @@ Signs of forced entry are treated as a security event, so the site is secured, t
 
 Why might a utility blend two sources seasonally?
 
-- **A.** To fade paint
-- **B.** To cut billing
+- **A.** To avoid monitoring at either one of the sources
+- **B.** To raise the hardness of the softer supply
 - **C.** To manage a contaminant or quality swing in one source
-- **D.** To permanently raise the delivered pressure at the customer taps
+- **D.** To keep both sets of pumps at the same speed
 
 **Answer: C. To manage a contaminant or quality swing in one source**
 
@@ -372,12 +372,12 @@ Blending lets a utility dilute a contaminant or balance quality when one source 
 
 A planner shifts to a cleaner source during an algal bloom for what reason?
 
-- **A.** To reduce taste, odor, and toxin loading on the plant
-- **B.** To add color
-- **C.** To raise the finished water hardness delivered to the served customers
-- **D.** To cut testing
+- **A.** To reduce taste, odor and toxins at the plant
+- **B.** To increase the light that reaches the filters
+- **C.** To raise the hardness of the finished water
+- **D.** To allow the plant to stop adding disinfectant
 
-**Answer: A. To reduce taste, odor, and toxin loading on the plant**
+**Answer: A. To reduce taste, odor and toxins at the plant**
 
 Switching to a less affected source during a bloom lowers the taste, odor, and toxin load the plant must treat, protecting finished-water quality.
 
@@ -385,12 +385,12 @@ Switching to a less affected source during a bloom lowers the taste, odor, and t
 
 Zeta potential is used in advanced coagulation to indicate what?
 
-- **A.** The exact free chlorine residual the finished water will carry
-- **B.** The pipe color
-- **C.** The water age
-- **D.** How well particle charges are neutralized for coagulation
+- **A.** How much chlorine the water will use
+- **B.** How quickly the filters are losing head
+- **C.** How much calcium is dissolved in the water
+- **D.** How well particle charges are neutralized
 
-**Answer: D. How well particle charges are neutralized for coagulation**
+**Answer: D. How well particle charges are neutralized**
 
 Zeta potential measures the residual surface charge on particles, so a value near zero indicates good charge neutralization for coagulation.
 
@@ -398,10 +398,10 @@ Zeta potential measures the residual surface charge on particles, so a value nea
 
 Van der Waals forces matter in coagulation because they do what?
 
-- **A.** Warm the water
+- **A.** Dissolve the coagulant before it can react
 - **B.** Attract destabilized particles so they can aggregate
-- **C.** Hold the suspended particles permanently apart in the water
-- **D.** Set billing
+- **C.** Repel like-charged particles so they stay apart
+- **D.** Lift light floc to the surface of the basin
 
 **Answer: B. Attract destabilized particles so they can aggregate**
 
@@ -411,10 +411,10 @@ Once charge repulsion is reduced, short-range Van der Waals attraction lets dest
 
 Why does an operator monitoring zeta potential adjust coagulant toward a target range?
 
-- **A.** It cuts billing
-- **B.** It warms water
+- **A.** A wide swing in charge improves disinfection
+- **B.** A high positive charge gives the longest filter runs
 - **C.** Near-zero charge gives the best particle aggregation
-- **D.** A strongly negative charge is the goal for rapid floc growth
+- **D.** A high negative charge makes particles settle fastest
 
 **Answer: C. Near-zero charge gives the best particle aggregation**
 
@@ -424,10 +424,10 @@ Driving zeta potential toward a small, near-zero value reduces repulsion so part
 
 Ballasted flocculation speeds settling by doing what?
 
-- **A.** Dissolving the floc so no sludge is ever produced in the basin
-- **B.** Cutting billing
+- **A.** Heating the water so that floc rises and is skimmed
+- **B.** Adding air bubbles that carry floc to the surface
 - **C.** Weighting floc with fine media so it settles fast
-- **D.** Warming the basin
+- **D.** Lowering the pH until the floc dissolves and re-forms
 
 **Answer: C. Weighting floc with fine media so it settles fast**
 
@@ -437,9 +437,9 @@ Ballasted flocculation adds fine media such as microsand that weights the floc, 
 
 Velocity gradient in a mixing basin describes what?
 
-- **A.** The pipe color
-- **B.** The speed at which treated water travels to the customers' taps
-- **C.** The water age
+- **A.** The speed at which floc sinks to the floor
+- **B.** The slope of the water surface in the basin
+- **C.** The change in temperature from inlet to outlet
 - **D.** The intensity of mixing applied to the water
 
 **Answer: D. The intensity of mixing applied to the water**
@@ -451,9 +451,9 @@ The velocity gradient quantifies mixing intensity, and it is set high for flash 
 Enhanced coagulation is optimized primarily to remove more of what?
 
 - **A.** Natural organic matter that forms disinfection byproducts
-- **B.** The water color only
-- **C.** The pipe scale
-- **D.** The dissolved calcium and magnesium that make up water hardness
+- **B.** Free chlorine left over from pre-oxidation
+- **C.** Dissolved nitrate from farm runoff in the watershed
+- **D.** Calcium hardness that forms scale in the mains
 
 **Answer: A. Natural organic matter that forms disinfection byproducts**
 
@@ -463,10 +463,10 @@ Enhanced coagulation targets natural organic matter, the precursor to disinfecti
 
 Lowering pH during enhanced coagulation generally does what to organic removal?
 
-- **A.** Stops the coagulant from forming any floc at all in the basin
+- **A.** Stops it because metal coagulants need high pH
 - **B.** Improves it within the coagulant's effective range
-- **C.** Warms the water
-- **D.** Cuts billing
+- **C.** Has no effect since organics carry no charge
+- **D.** Reverses it by turning organics into turbidity
 
 **Answer: B. Improves it within the coagulant's effective range**
 
@@ -476,10 +476,10 @@ Lowering pH into the coagulant's effective band generally improves removal of na
 
 A comprehensive performance evaluation of a plant assesses what?
 
-- **A.** The pipe color
-- **B.** The tank paint
+- **A.** How closely the plant's costs match its budget
+- **B.** How many customers the plant could serve in a drought
 - **C.** How well existing units perform against their potential
-- **D.** The monthly invoice amounts billed to the served customers
+- **D.** How well the operators score on license exams
 
 **Answer: C. How well existing units perform against their potential**
 
@@ -489,12 +489,12 @@ A comprehensive performance evaluation reviews design, operation, and maintenanc
 
 A filter profile analysis tracks turbidity during a run to reveal what?
 
-- **A.** The paint life
-- **B.** Ripening, stable operation, and the onset of breakthrough
-- **C.** The billing rate
-- **D.** The finished water hardness delivered to the served customers
+- **A.** The amount of coagulant lost to the sludge
+- **B.** Ripening, stable operation and breakthrough
+- **C.** The chlorine demand of the filtered water
+- **D.** The hardness removed by each layer of media
 
-**Answer: B. Ripening, stable operation, and the onset of breakthrough**
+**Answer: B. Ripening, stable operation and breakthrough**
 
 A filter profile follows effluent turbidity through the run, showing the ripening spike, stable operation, and the start of breakthrough.
 
@@ -503,9 +503,9 @@ A filter profile follows effluent turbidity through the run, showing the ripenin
 A filter assessment surveillance program is used mainly to do what?
 
 - **A.** Track filter performance over time and flag declines
-- **B.** Raise the finished water hardness delivered to the served customers
-- **C.** Add color
-- **D.** Cut all billing
+- **B.** Replace individual filter turbidity monitoring
+- **C.** Approve new filter media before it is bought
+- **D.** Set the chemical budget for the next fiscal year
 
 **Answer: A. Track filter performance over time and flag declines**
 
@@ -515,9 +515,9 @@ An assessment program trends individual filter performance so gradual declines a
 
 Operating an air scour system during backwash accomplishes what?
 
-- **A.** Adding the final disinfectant to the filtered water leaving the bed
-- **B.** Warming the media
-- **C.** Cutting billing
+- **A.** Cooling the media so that grains contract and shed solids
+- **B.** Drying the surface so that mudballs break apart
+- **C.** Adding oxygen that keeps the filtered water fresh
 - **D.** Agitating the bed to loosen deposits water alone leaves
 
 **Answer: D. Agitating the bed to loosen deposits water alone leaves**
@@ -528,10 +528,10 @@ Air scour agitates the media so trapped deposits and mud balls are loosened, let
 
 Filter media is scheduled for replacement based mainly on what?
 
-- **A.** The tank age
+- **A.** The chlorine residual measured in the filter effluent
 - **B.** Loss of depth, fouling, or degraded media condition
-- **C.** The pipe color
-- **D.** The monthly invoice totals billed to the served customers
+- **C.** The number of operators who have run the filter
+- **D.** A fixed calendar date set when the plant was built
 
 **Answer: B. Loss of depth, fouling, or degraded media condition**
 
@@ -541,9 +541,9 @@ Media is replaced when depth is lost, grains are fouled or degraded, or performa
 
 Filter porosity affects filtration because it governs what?
 
-- **A.** The paint life
-- **B.** The free chlorine residual the finished water carries to customers
-- **C.** The billing rate
+- **A.** The electrical charge on the underdrain
+- **B.** The strength of the filter's concrete walls
+- **C.** The amount of chlorine that the media absorbs
 - **D.** The pore space available to hold captured particles
 
 **Answer: D. The pore space available to hold captured particles**
@@ -555,9 +555,9 @@ Porosity sets the void space available to store captured solids and pass water, 
 Granular activated carbon removes dissolved organics mainly by what mechanism?
 
 - **A.** Adsorption onto the carbon's large internal surface
-- **B.** Dissolving the organics back into the finished water stream
-- **C.** Setting billing
-- **D.** Warming the water
+- **B.** Ion exchange with sodium on the carbon surface
+- **C.** Precipitation as a metal hydroxide on the carbon
+- **D.** Straining through gaps between the carbon grains
 
 **Answer: A. Adsorption onto the carbon's large internal surface**
 
@@ -567,12 +567,12 @@ GAC adsorbs dissolved organics, taste and odor compounds, and some contaminants 
 
 Breakthrough on a GAC contactor signals what to the operator?
 
-- **A.** The finished water hardness has risen above the plant target
-- **B.** The billing rate dropped
-- **C.** The carbon is nearing exhaustion and needs regeneration
-- **D.** The paint faded
+- **A.** The carbon has just been placed in service
+- **B.** The contactor is running below its design flow
+- **C.** The carbon is nearly used up
+- **D.** The influent organics have dropped to zero
 
-**Answer: C. The carbon is nearing exhaustion and needs regeneration**
+**Answer: C. The carbon is nearly used up**
 
 Rising effluent concentration shows the adsorption sites are filling, so the carbon is approaching exhaustion and is regenerated or replaced.
 
@@ -581,9 +581,9 @@ Rising effluent concentration shows the adsorption sites are filling, so the car
 A strong chemical oxidant such as ozone is applied in treatment to do what?
 
 - **A.** Oxidize organics, taste and odor, and some metals
-- **B.** Cut billing
-- **C.** Warm the water
-- **D.** Permanently soften the water by removing calcium ions
+- **B.** Add alkalinity so that less coagulant is used
+- **C.** Raise the calcium hardness ahead of softening
+- **D.** Leave a residual that lasts through the mains
 
 **Answer: A. Oxidize organics, taste and odor, and some metals**
 
@@ -593,12 +593,12 @@ Chemical oxidants such as ozone or permanganate oxidize organics, taste and odor
 
 Nitrate is difficult to remove by conventional treatment because it is what?
 
-- **A.** A suspended particle that filters out readily at the plant
-- **B.** A gas
-- **C.** A scale on pipe
-- **D.** Highly soluble and not removed by settling or filtration
+- **A.** A gas that escapes before it can be measured
+- **B.** Bound to clay that stays in suspension
+- **C.** Too large to pass through the filter media
+- **D.** Highly soluble and not settled or filtered
 
-**Answer: D. Highly soluble and not removed by settling or filtration**
+**Answer: D. Highly soluble and not settled or filtered**
 
 Nitrate is highly soluble and passes conventional settling and filtration, so ion exchange, reverse osmosis, or blending is used to control it.
 
@@ -606,12 +606,12 @@ Nitrate is highly soluble and passes conventional settling and filtration, so io
 
 Community water fluoridation is practiced primarily to achieve what?
 
-- **A.** A lower pipe scale
-- **B.** A warmer water
-- **C.** A controlled fluoride level that helps prevent tooth decay
-- **D.** A permanent increase in the finished water hardness delivered
+- **A.** A stronger residual at the ends of the system
+- **B.** A lower level of natural fluoride in the source
+- **C.** A fluoride level that helps prevent decay
+- **D.** A higher pH that limits corrosion in the mains
 
-**Answer: C. A controlled fluoride level that helps prevent tooth decay**
+**Answer: C. A fluoride level that helps prevent decay**
 
 Fluoridation maintains a controlled fluoride concentration shown to help prevent dental decay, within a target range set for health.
 
@@ -619,10 +619,10 @@ Fluoridation maintains a controlled fluoride concentration shown to help prevent
 
 Why is the fluoride feed controlled within a narrow target range?
 
-- **A.** It warms water
+- **A.** Excess fluoride causes the filters to lose head
 - **B.** Too little gives little benefit and too much risks fluorosis
-- **C.** It cuts billing
-- **D.** A higher dose permanently lowers the delivered water pressure
+- **C.** Low fluoride raises the lead level at taps
+- **D.** Fluoride reacts with chlorine and removes the residual
 
 **Answer: B. Too little gives little benefit and too much risks fluorosis**
 
@@ -632,10 +632,10 @@ Fluoride benefits occur within a narrow band, so the feed is controlled to stay 
 
 Why does a fluoridating plant verify fluoride feed with finished-water analysis?
 
-- **A.** To raise the finished water hardness delivered to the served customers
+- **A.** To see whether fluoride has lowered the hardness
 - **B.** To confirm the delivered level stays within the target
-- **C.** To cut testing
-- **D.** To add color
+- **C.** To calibrate the chlorine analyzer at the clearwell
+- **D.** To find out how much fluoride the filters removed
 
 **Answer: B. To confirm the delivered level stays within the target**
 
@@ -645,10 +645,10 @@ Finished-water fluoride analysis confirms the controlled level is maintained, cl
 
 Choosing the proper corrosion-control chemical depends mainly on what?
 
-- **A.** The monthly invoice totals billed to the served customers
-- **B.** The pipe color
+- **A.** The size of the storage tank and its location
+- **B.** The number of customers on each main
 - **C.** The water chemistry and the metals being protected
-- **D.** The tank age
+- **D.** The turbidity of the raw water at the intake
 
 **Answer: C. The water chemistry and the metals being protected**
 
@@ -659,9 +659,9 @@ Corrosion-control chemical selection depends on pH, alkalinity, and the plumbing
 Orthophosphate is selected for corrosion control because it does what?
 
 - **A.** Forms a protective film that limits metal release
-- **B.** Dissolves the existing scale to expose the bare pipe metal
-- **C.** Cuts billing
-- **D.** Warms water
+- **B.** Raises the pH until lead becomes a gas
+- **C.** Binds chlorine so that it can't attack the pipe
+- **D.** Removes dissolved oxygen from the water
 
 **Answer: A. Forms a protective film that limits metal release**
 
@@ -671,12 +671,12 @@ Orthophosphate forms a protective film on pipe interiors that limits lead and co
 
 Optimizing disinfection means balancing adequate CT against what?
 
-- **A.** The pipe color
-- **B.** The monthly invoice totals billed to the served customers
-- **C.** The tank age
-- **D.** The formation of regulated disinfection byproducts
+- **A.** The settling rate of floc in the basin
+- **B.** The hardness of the finished water in summer
+- **C.** The head loss that builds up in the filters
+- **D.** The formation of byproducts
 
-**Answer: D. The formation of regulated disinfection byproducts**
+**Answer: D. The formation of byproducts**
 
 Operators balance enough CT for pathogen inactivation against byproduct formation, since higher chlorine and contact can raise byproducts.
 
@@ -685,9 +685,9 @@ Operators balance enough CT for pathogen inactivation against byproduct formatio
 Moving the chlorination point later in the plant helps byproduct control for what reason?
 
 - **A.** Earlier steps remove organics before chlorine is added
-- **B.** It cuts billing
-- **C.** It permanently lowers the delivered pressure at the customer taps
-- **D.** It warms water
+- **B.** Filters remove the chlorine before it can react
+- **C.** Chlorine is stronger in water that has more turbidity
+- **D.** Later addition gives a longer contact time
 
 **Answer: A. Earlier steps remove organics before chlorine is added**
 
@@ -697,10 +697,10 @@ Delaying chlorination until after coagulation and settling leaves fewer organic 
 
 Sequestration controls low levels of iron and manganese by doing what?
 
-- **A.** Warming the water
+- **A.** Replacing them with sodium on a resin
 - **B.** Holding them in solution so they do not stain
-- **C.** Cutting billing
-- **D.** Oxidizing and filtering the metals out of the finished water
+- **C.** Stripping them to the air as a gas
+- **D.** Turning them into solids that the filters trap
 
 **Answer: B. Holding them in solution so they do not stain**
 
@@ -710,9 +710,9 @@ Sequestration uses a stabilizer to keep low iron and manganese in solution so th
 
 Manganese often needs a higher pH or stronger oxidant than iron because it does what?
 
-- **A.** Is already a settled solid in the raw source water
-- **B.** Cuts billing
-- **C.** Warms the water
+- **A.** Dissolves only when chlorine is present
+- **B.** Reacts with alkalinity before it meets the oxidant
+- **C.** Settles faster than iron in the basins
 - **D.** Oxidizes more slowly than iron under the same conditions
 
 **Answer: D. Oxidizes more slowly than iron under the same conditions**
@@ -723,10 +723,10 @@ Manganese resists oxidation more than iron, so its removal typically requires a 
 
 A key benefit of SCADA for a large plant's process control is what?
 
-- **A.** Lower billing
-- **B.** A lasting end to the need for any field sampling at the plant
+- **A.** Lower chemical prices from the plant's suppliers
+- **B.** Automatic approval of compliance reports
 - **C.** Centralized monitoring and control with trend data
-- **D.** Warmer water
+- **D.** Removal of the need for operators on shift
 
 **Answer: C. Centralized monitoring and control with trend data**
 
@@ -736,10 +736,10 @@ SCADA centralizes monitoring, control, alarms, and trend data, letting operators
 
 Why does a supervisor insist that SCADA setpoints be documented and change-controlled?
 
-- **A.** To add color
-- **B.** To cut testing
+- **A.** To keep the vendor from servicing the system
+- **B.** To shorten the time between backwashes
 - **C.** To keep control logic consistent and traceable
-- **D.** To raise the finished water hardness delivered to the served customers
+- **D.** To let each shift choose the values it prefers
 
 **Answer: C. To keep control logic consistent and traceable**
 
@@ -749,12 +749,12 @@ Documented, change-controlled setpoints keep process logic consistent and tracea
 
 A critical control loop should have what safeguard against a bad sensor signal?
 
-- **A.** A warmer room
-- **B.** Alarms and a fallback so a faulty signal does not misdirect it
-- **C.** A new paint coat
-- **D.** A single sensor with the fastest possible response time
+- **A.** A longer pipe between the sensor and the feed
+- **B.** Alarms and a fallback for a bad signal
+- **C.** A second operator who watches the screen at night
+- **D.** A faster pump that responds to each spike
 
-**Answer: B. Alarms and a fallback so a faulty signal does not misdirect it**
+**Answer: B. Alarms and a fallback for a bad signal**
 
 Alarm limits, signal validation, and a defined fallback keep a control loop from acting on a faulty sensor, protecting the process.
 
@@ -762,9 +762,9 @@ Alarm limits, signal validation, and a defined fallback keep a control loop from
 
 An online analyzer program maintains data quality mainly through what?
 
-- **A.** Warmer sample water
-- **B.** A single installation check performed when the unit is new
-- **C.** Lower billing
+- **A.** Averaging the readings over a full month
+- **B.** Replacing the sensor each time a reading changes
+- **C.** Setting the alarm limits wide enough to avoid calls
 - **D.** Scheduled calibration and comparison to grab samples
 
 **Answer: D. Scheduled calibration and comparison to grab samples**
@@ -775,12 +775,12 @@ Routine calibration, reagent management, and comparison to grab samples keep onl
 
 Why does an operator confirm an out-of-range online reading with a grab sample?
 
-- **A.** The analyzer may be fouled, drifting, or miscalibrated
-- **B.** It adds color
-- **C.** It cuts billing
-- **D.** The grab sample raises the finished water hardness delivered
+- **A.** The analyzer may be fouled or drifting
+- **B.** Online readings can't be stored as records
+- **C.** The analyzer shows only the daily average
+- **D.** Grab samples are required to reset the analyzer
 
-**Answer: A. The analyzer may be fouled, drifting, or miscalibrated**
+**Answer: A. The analyzer may be fouled or drifting**
 
 An online analyzer can foul or drift, so a grab-sample check confirms whether an out-of-range reading reflects the water or the instrument.
 
@@ -788,12 +788,12 @@ An online analyzer can foul or drift, so a grab-sample check confirms whether an
 
 A continuous turbidimeter used for compliance is validated against what?
 
-- **A.** The monthly invoice totals billed to the served customers
-- **B.** The tank age
-- **C.** The pipe color
-- **D.** A primary standard and periodic grab-sample checks
+- **A.** Tap water that has stood for a full day
+- **B.** The average of the raw-water readings
+- **C.** A color wheel read by two operators
+- **D.** A primary standard and grab samples
 
-**Answer: D. A primary standard and periodic grab-sample checks**
+**Answer: D. A primary standard and grab samples**
 
 A compliance turbidimeter is calibrated to a primary standard and checked against grab samples so its continuous record is defensible.
 
@@ -801,12 +801,12 @@ A compliance turbidimeter is calibrated to a primary standard and checked agains
 
 Why is a documented calibration schedule important for compliance instruments?
 
-- **A.** It warms water
-- **B.** It cuts billing
-- **C.** It keeps reported data accurate and auditable
-- **D.** It raises the free chlorine residual carried into the system
+- **A.** It extends the holding time of samples
+- **B.** It removes the need for grab samples
+- **C.** It keeps reported data accurate
+- **D.** It lets the plant sample less often
 
-**Answer: C. It keeps reported data accurate and auditable**
+**Answer: C. It keeps reported data accurate**
 
 Documented calibration keeps compliance instruments accurate and provides the records that demonstrate data reliability during an audit.
 
@@ -815,9 +815,9 @@ Documented calibration keeps compliance instruments accurate and provides the re
 A supervisor notices one analyzer's data trending away from the others over weeks. What is the likely step?
 
 - **A.** Schedule calibration or service for the drifting unit
-- **B.** Add color
-- **C.** Cut all testing
-- **D.** Raise the finished water hardness delivered to the served customers
+- **B.** Widen the alarm limits until the trend levels off
+- **C.** Average its data with the other analyzers
+- **D.** Change the chemical dose to match that analyzer
 
 **Answer: A. Schedule calibration or service for the drifting unit**
 
@@ -827,12 +827,12 @@ Gradual divergence from companion instruments points to drift, so the unit is sc
 
 Why are calibration records retained with the compliance data they support?
 
-- **A.** They add color
-- **B.** They demonstrate the data was produced by a sound instrument
-- **C.** They cut testing
-- **D.** They raise the finished water hardness delivered to customers
+- **A.** They let the plant discard the raw data
+- **B.** They show that the instrument was sound
+- **C.** They set the date for the next sanitary survey
+- **D.** They show how much each instrument cost
 
-**Answer: B. They demonstrate the data was produced by a sound instrument**
+**Answer: B. They show that the instrument was sound**
 
 Retained calibration records tie each reported value to a verified instrument, supporting the integrity and defensibility of compliance data.
 
@@ -840,10 +840,10 @@ Retained calibration records tie each reported value to a verified instrument, s
 
 Operating a pump near its best efficiency point mainly does what?
 
-- **A.** Raises the finished water hardness delivered to the served customers
+- **A.** Raises the head that the pump can develop
 - **B.** Lowers energy use and reduces wear on the pump
-- **C.** Cuts testing
-- **D.** Adds color
+- **C.** Lets the pump run without a check valve
+- **D.** Keeps the motor at its highest amperage
 
 **Answer: B. Lowers energy use and reduces wear on the pump**
 
@@ -853,12 +853,12 @@ Running near the best efficiency point minimizes energy use and mechanical stres
 
 Why does a utility analyze pump energy use as part of operations planning?
 
-- **A.** Energy use sets the finished water hardness delivered to customers
-- **B.** It cuts testing
-- **C.** Pumping is often the largest energy cost to optimize
-- **D.** It warms water
+- **A.** Energy use determines the disinfectant dose
+- **B.** Low energy use shows that a pump is worn
+- **C.** Pumping is often the largest energy cost
+- **D.** Pump energy sets the operator's license grade
 
-**Answer: C. Pumping is often the largest energy cost to optimize**
+**Answer: C. Pumping is often the largest energy cost**
 
 Pumping is typically the largest energy cost at a water utility, so analyzing it guides efficiency upgrades and scheduling to cut cost.
 
@@ -866,9 +866,9 @@ Pumping is typically the largest energy cost at a water utility, so analyzing it
 
 Variable-frequency drives help pump operation by doing what?
 
-- **A.** Cutting billing
-- **B.** Warming water
-- **C.** Permanently raising the delivered pressure at the customer taps
+- **A.** Turning alternating current off between starts
+- **B.** Raising the static head on the system
+- **C.** Holding the pump at full speed all day
 - **D.** Matching pump speed to demand to save energy
 
 **Answer: D. Matching pump speed to demand to save energy**
@@ -879,12 +879,12 @@ Variable-frequency drives adjust pump speed to match demand, reducing throttling
 
 Vibration analysis supports predictive maintenance by revealing what?
 
-- **A.** Developing faults such as imbalance or bearing wear
-- **B.** The finished water hardness delivered to the served customers
-- **C.** The paint life
-- **D.** The billing rate
+- **A.** Faults such as imbalance or bearing wear
+- **B.** The chlorine residual inside the pump casing
+- **C.** The hardness of scale inside the pipe
+- **D.** The depth of water above the pump intake
 
-**Answer: A. Developing faults such as imbalance or bearing wear**
+**Answer: A. Faults such as imbalance or bearing wear**
 
 Vibration analysis detects imbalance, misalignment, and bearing wear early, letting a utility plan repairs before an unexpected failure.
 
@@ -892,12 +892,12 @@ Vibration analysis detects imbalance, misalignment, and bearing wear early, lett
 
 Why does a reliability program trend bearing temperatures on key pumps?
 
-- **A.** Rising temperatures warn of lubrication or wear problems
-- **B.** They add color
-- **C.** Temperatures set the finished water hardness delivered to customers
-- **D.** They cut testing
+- **A.** Rising heat warns of lubrication or wear faults
+- **B.** Steady temperatures mean that oil isn't needed
+- **C.** Cool bearings show that the pump is overloaded
+- **D.** Bearing heat sets the flow through the pump
 
-**Answer: A. Rising temperatures warn of lubrication or wear problems**
+**Answer: A. Rising heat warns of lubrication or wear faults**
 
 Trending bearing temperatures flags lubrication failure or wear before a breakdown, supporting planned rather than emergency maintenance.
 
@@ -905,12 +905,12 @@ Trending bearing temperatures flags lubrication failure or wear before a breakdo
 
 Predictive maintenance differs from preventive maintenance by doing what?
 
-- **A.** Replacing every part on a strict calendar with no measurements
-- **B.** Timing service to measured condition rather than a fixed interval
-- **C.** Warming water
-- **D.** Cutting billing
+- **A.** Waiting for a failure before ordering parts
+- **B.** Timing service to the measured condition
+- **C.** Replacing parts on the same date each year
+- **D.** Assigning service to outside contractors
 
-**Answer: B. Timing service to measured condition rather than a fixed interval**
+**Answer: B. Timing service to the measured condition**
 
 Predictive maintenance uses condition data such as vibration and temperature to time service, rather than servicing on a fixed calendar alone.
 
@@ -918,10 +918,10 @@ Predictive maintenance uses condition data such as vibration and temperature to 
 
 A positive-displacement blower supplies process air for what common plant use?
 
-- **A.** Final disinfection of the water leaving the clearwell
-- **B.** Warming the water
+- **A.** Vacuum for the chlorine gas feed system
+- **B.** Carrier water for the chemical feed lines
 - **C.** Air scour of filters and aeration processes
-- **D.** Setting billing
+- **D.** Cooling for the plant's standby generator
 
 **Answer: C. Air scour of filters and aeration processes**
 
@@ -931,12 +931,12 @@ Blowers supply process air for uses such as filter air scour and aeration, so th
 
 Replacing a worn bearing or coupling on a blower is scheduled based on what?
 
-- **A.** The monthly invoice totals billed to the served customers
-- **B.** The pipe color
-- **C.** The tank age
-- **D.** Condition monitoring and the manufacturer's service data
+- **A.** The number of filters washed in a month
+- **B.** The color of the oil when it was purchased
+- **C.** The date that the operators' licenses expire
+- **D.** Condition monitoring and maker's data
 
-**Answer: D. Condition monitoring and the manufacturer's service data**
+**Answer: D. Condition monitoring and maker's data**
 
 Component replacement on a blower follows condition monitoring and manufacturer guidance, so wear is addressed before it causes failure.
 
@@ -944,12 +944,12 @@ Component replacement on a blower follows condition monitoring and manufacturer 
 
 Why is the inlet filter on a compressor maintained on a schedule?
 
-- **A.** It cuts billing
-- **B.** A clogged inlet starves the unit and raises its running temperature
-- **C.** A dirty inlet raises the finished water hardness delivered to customers
-- **D.** It adds color
+- **A.** A clogged inlet lets extra air into the tank
+- **B.** A clogged inlet makes the unit run hot
+- **C.** A clean inlet lowers the outlet pressure to zero
+- **D.** A dirty inlet cools the motor below its rating
 
-**Answer: B. A clogged inlet starves the unit and raises its running temperature**
+**Answer: B. A clogged inlet makes the unit run hot**
 
 A restricted inlet filter starves the compressor of air and raises temperatures and energy use, so it is serviced on a schedule.
 
@@ -957,12 +957,12 @@ A restricted inlet filter starves the compressor of air and raises temperatures 
 
 Why is a standby generator exercised under load on a schedule?
 
-- **A.** To cut testing
-- **B.** To add color
-- **C.** To raise the finished water hardness delivered to the served customers
-- **D.** To confirm it will start and carry the plant's critical load
+- **A.** To lower the plant's utility rate for the month
+- **B.** To charge the batteries in the control room
+- **C.** To use up fuel before the next delivery
+- **D.** To confirm it will carry the critical load
 
-**Answer: D. To confirm it will start and carry the plant's critical load**
+**Answer: D. To confirm it will carry the critical load**
 
 Scheduled load testing confirms the generator starts and carries the critical load during an outage, revealing fuel or control faults early.
 
@@ -970,10 +970,10 @@ Scheduled load testing confirms the generator starts and carries the critical lo
 
 A generator that starts but trips under load most likely has what kind of fault?
 
-- **A.** A scheduled change to the plant turbidity target that morning
-- **B.** A warmer room
+- **A.** A transfer switch that did not signal a start
+- **B.** A utility meter that is out of calibration
 - **C.** A fuel, governor, cooling, or overload problem
-- **D.** A paint defect
+- **D.** A battery too weak to turn the engine
 
 **Answer: C. A fuel, governor, cooling, or overload problem**
 
@@ -983,12 +983,12 @@ A generator that starts but cannot hold load points to a fuel, governor, cooling
 
 Why does an emergency plan specify generator fuel supply and runtime?
 
-- **A.** Critical treatment must continue through an extended outage
-- **B.** It cuts billing
-- **C.** The fuel supply sets the finished water hardness delivered
-- **D.** It adds color
+- **A.** Treatment must continue in a long outage
+- **B.** Generators run longer with less fuel in the tank
+- **C.** Fuel is cheaper when it is ordered in an emergency
+- **D.** Utilities restore power faster to plants with fuel
 
-**Answer: A. Critical treatment must continue through an extended outage**
+**Answer: A. Treatment must continue in a long outage**
 
 An emergency plan sizes fuel and runtime so disinfection and critical pumping continue through an extended outage, protecting public health.
 
@@ -996,9 +996,9 @@ An emergency plan sizes fuel and runtime so disinfection and critical pumping co
 
 Pacing a chemical feed to flow is used so that what happens?
 
-- **A.** The feed rate rises only when system pressure increases
-- **B.** The water warms
-- **C.** The billing changes
+- **A.** The chemical is used up by the end of each shift
+- **B.** The residual falls when the flow goes up
+- **C.** The pump runs at one speed all day long
 - **D.** The dose stays constant as the plant flow changes
 
 **Answer: D. The dose stays constant as the plant flow changes**
@@ -1009,10 +1009,10 @@ Flow-paced feed adjusts the feed rate with plant flow so the applied dose in mg/
 
 Why does a reliable chemical feed system include standby feed capacity?
 
-- **A.** It raises the finished water hardness delivered to the served customers
-- **B.** It cuts testing
+- **A.** A second feeder doubles the strength of the dose
+- **B.** Standby feeders remove the need for a day tank
 - **C.** A backup keeps dosing continuous if one feeder fails
-- **D.** It adds color
+- **D.** Extra capacity lets the plant skip calibration
 
 **Answer: C. A backup keeps dosing continuous if one feeder fails**
 
@@ -1022,12 +1022,12 @@ Standby feed equipment keeps critical dosing continuous if a feeder fails, prote
 
 Pairing a chemical analyzer with a feed loop supports what kind of control?
 
-- **A.** Feedback control that trims the dose to a measured result
-- **B.** Open-loop dosing that ignores the measured water quality
-- **C.** Lower billing
-- **D.** Warmer water
+- **A.** Feedback control that trims the dose
+- **B.** Manual control set by the operator each hour
+- **C.** On and off control based on tank level
+- **D.** Flow pacing with no check on the result
 
-**Answer: A. Feedback control that trims the dose to a measured result**
+**Answer: A. Feedback control that trims the dose**
 
 An analyzer closing a feedback loop lets the controller trim the dose toward a measured target such as residual, improving dosing accuracy.
 
@@ -1035,12 +1035,12 @@ An analyzer closing a feedback loop lets the controller trim the dose toward a m
 
 A preventive maintenance program is valued mainly because it does what?
 
-- **A.** Raises the finished water hardness delivered to the served customers
-- **B.** Reduces unexpected failures and extends equipment life
-- **C.** Cuts testing
-- **D.** Adds color
+- **A.** Removes the need for spare parts in stock
+- **B.** Reduces failures and extends equipment life
+- **C.** Lets operators work without written procedures
+- **D.** Keeps equipment running past its rated load
 
-**Answer: B. Reduces unexpected failures and extends equipment life**
+**Answer: B. Reduces failures and extends equipment life**
 
 Preventive maintenance services equipment on a schedule, reducing unexpected breakdowns and extending asset life across the plant.
 
@@ -1048,12 +1048,12 @@ Preventive maintenance services equipment on a schedule, reducing unexpected bre
 
 Why does a maintenance management system track work orders and histories?
 
-- **A.** They cut testing
-- **B.** They raise the finished water hardness delivered to customers
-- **C.** They add color
-- **D.** Patterns guide repair-or-replace and spare-parts decisions
+- **A.** Histories show the hardness of the source water
+- **B.** Work orders decide which operator gets promoted
+- **C.** Tracking lets the plant drop its asset list
+- **D.** Patterns guide repair and spare-parts choices
 
-**Answer: D. Patterns guide repair-or-replace and spare-parts decisions**
+**Answer: D. Patterns guide repair and spare-parts choices**
 
 A maintenance system records work orders and histories, revealing recurring faults and component life to guide repair, replacement, and spares.
 
@@ -1061,12 +1061,12 @@ A maintenance system records work orders and histories, revealing recurring faul
 
 Criticality ranking of equipment in a maintenance program helps a supervisor do what?
 
-- **A.** Cut testing
-- **B.** Raise the finished water hardness delivered to the served customers
-- **C.** Focus resources on assets whose failure matters most
-- **D.** Add color
+- **A.** Choose the order in which staff take leave
+- **B.** Give equal time to each item on the list
+- **C.** Focus on assets whose failure matters most
+- **D.** Set the residual at each point in the plant
 
-**Answer: C. Focus resources on assets whose failure matters most**
+**Answer: C. Focus on assets whose failure matters most**
 
 Ranking equipment by criticality focuses limited maintenance resources on the assets whose failure would most affect service or compliance.
 
@@ -1074,12 +1074,12 @@ Ranking equipment by criticality focuses limited maintenance resources on the as
 
 An asset management program helps a utility plan what?
 
-- **A.** The paint life
-- **B.** Repair and replacement before assets fail in service
-- **C.** The finished water hardness delivered to the served customers
-- **D.** The billing rate
+- **A.** The staff schedule for the coming month
+- **B.** Repair and replacement before failure
+- **C.** The daily chemical dose for each process
+- **D.** The sampling route for the distribution system
 
-**Answer: B. Repair and replacement before assets fail in service**
+**Answer: B. Repair and replacement before failure**
 
 Asset management tracks condition and expected life so the utility can plan and fund repair or replacement before failures disrupt service.
 
@@ -1087,12 +1087,12 @@ Asset management tracks condition and expected life so the utility can plan and 
 
 Why are large meters tested and calibrated on a schedule in an asset program?
 
-- **A.** They wear and under-register, affecting data and revenue
-- **B.** Calibration raises the delivered pressure at the customers' taps
-- **C.** It adds color
-- **D.** It cuts testing
+- **A.** They wear and read low, which loses revenue
+- **B.** They over-register and give water away
+- **C.** They raise the pressure on the customer's side
+- **D.** They stop reading when flows are steady
 
-**Answer: A. They wear and under-register, affecting data and revenue**
+**Answer: A. They wear and read low, which loses revenue**
 
 Large meters wear and tend to under-register, so scheduled testing keeps measurement accurate for operations, planning, and revenue.
 
@@ -1100,12 +1100,12 @@ Large meters wear and tend to under-register, so scheduled testing keeps measure
 
 Exercising distribution valves on a schedule mainly ensures what?
 
-- **A.** The billing rate
-- **B.** The paint life
-- **C.** They will operate when needed for isolation or emergencies
-- **D.** The finished water hardness delivered to the served customers
+- **A.** They hold a lower pressure in each zone
+- **B.** They no longer need to be shown on maps
+- **C.** They will work when they are needed
+- **D.** They add less head loss when they are open
 
-**Answer: C. They will operate when needed for isolation or emergencies**
+**Answer: C. They will work when they are needed**
 
 Regular valve exercising keeps valves operable so crews can isolate sections for repairs or emergencies without finding a seized valve.
 
@@ -1113,9 +1113,9 @@ Regular valve exercising keeps valves operable so crews can isolate sections for
 
 A laboratory quality control program mainly ensures what?
 
-- **A.** The billing rate
-- **B.** The paint life
-- **C.** The finished water hardness delivered to the served customers
+- **A.** Reports are printed in the required format
+- **B.** Tests cost less than at an outside lab
+- **C.** Samples are collected by the same person
 - **D.** Results are accurate, precise, and defensible
 
 **Answer: D. Results are accurate, precise, and defensible**
@@ -1126,10 +1126,10 @@ A QA/QC program uses blanks, duplicates, standards, and documentation so results
 
 Why does a lab analyze a method blank with a batch of samples?
 
-- **A.** To add color
+- **A.** To compare results from two analysts
 - **B.** To detect contamination introduced during analysis
-- **C.** To raise the finished water hardness delivered to the customers
-- **D.** To cut testing
+- **C.** To measure how much of the analyte was recovered
+- **D.** To set the wavelength of the instrument
 
 **Answer: B. To detect contamination introduced during analysis**
 
@@ -1140,9 +1140,9 @@ A method blank reveals contamination from reagents or glassware, so a high blank
 A duplicate sample is analyzed primarily to assess what?
 
 - **A.** The precision, or repeatability, of the measurement
-- **B.** The billing rate
-- **C.** The paint life
-- **D.** The finished water hardness delivered to the served customers
+- **B.** The strength of the preservative that was used
+- **C.** The contamination picked up in transport
+- **D.** The accuracy of the result against a true value
 
 **Answer: A. The precision, or repeatability, of the measurement**
 
@@ -1152,12 +1152,12 @@ Analyzing a duplicate shows how repeatable the measurement is, giving a check on
 
 A monitoring plan specifies sampling locations and timing to achieve what?
 
-- **A.** Results that represent the system and meet requirements
-- **B.** A permanent rise in the finished water hardness delivered
-- **C.** A lower billing rate
-- **D.** A fresh paint coat
+- **A.** Results that represent the whole system
+- **B.** Results that show the best water in the system
+- **C.** Results that come from the easiest taps to reach
+- **D.** Results that take the least time to analyze
 
-**Answer: A. Results that represent the system and meet requirements**
+**Answer: A. Results that represent the whole system**
 
 A monitoring plan sets where and when to sample so results represent the system and satisfy regulatory monitoring requirements.
 
@@ -1165,10 +1165,10 @@ A monitoring plan sets where and when to sample so results represent the system 
 
 Why is proper preservation and holding time part of a sampling plan?
 
-- **A.** It cuts testing
+- **A.** Holding times give the lab a chance to batch samples
 - **B.** Samples change over time, so limits keep results valid
-- **C.** Preservation raises the finished water hardness delivered
-- **D.** It adds color
+- **C.** Preservation makes the sample easier to pour
+- **D.** Limits let samples be mailed without a form
 
 **Answer: B. Samples change over time, so limits keep results valid**
 
@@ -1178,10 +1178,10 @@ Preservation and holding-time limits keep analytes stable so the measured result
 
 Chain of custody is maintained for a compliance sample to do what?
 
-- **A.** Cut testing
-- **B.** Raise the finished water hardness delivered to the customers
+- **A.** Preserve the sample until it reaches the lab
+- **B.** Shorten the time needed for analysis
 - **C.** Document handling so the result is defensible
-- **D.** Add color
+- **D.** Show which analyst has the most experience
 
 **Answer: C. Document handling so the result is defensible**
 
@@ -1191,9 +1191,9 @@ Chain of custody records each handoff so the compliance result can be defended a
 
 An ion-selective electrode measures fluoride by responding to what?
 
-- **A.** The sample warmth
-- **B.** The billing rate
-- **C.** The amount of suspended clay that scatters light in the cell
+- **A.** The light absorbed by fluoride complexes
+- **B.** The weight of fluoride left after drying
+- **C.** The color that forms with a reagent
 - **D.** The activity of fluoride ions in the sample
 
 **Answer: D. The activity of fluoride ions in the sample**
@@ -1204,12 +1204,12 @@ A fluoride ion-selective electrode develops a potential related to fluoride ion 
 
 Why is a buffer added before measuring fluoride with an ISE?
 
-- **A.** It raises the finished water hardness delivered to customers
-- **B.** It controls pH and ionic strength and frees bound fluoride
-- **C.** It adds color
-- **D.** It cuts testing
+- **A.** It adds fluoride so that low samples can be read
+- **B.** It sets pH and ionic strength and frees fluoride
+- **C.** It cools the sample to the reference temperature
+- **D.** It removes chlorine that would harm the probe
 
-**Answer: B. It controls pH and ionic strength and frees bound fluoride**
+**Answer: B. It sets pH and ionic strength and frees fluoride**
 
 A total ionic strength buffer fixes pH and ionic strength and releases complexed fluoride, so the electrode reads total fluoride accurately.
 
@@ -1217,9 +1217,9 @@ A total ionic strength buffer fixes pH and ionic strength and releases complexed
 
 Finished-water fluoride is verified against the optimal range to confirm what?
 
-- **A.** The billing rate
-- **B.** The finished water hardness delivered to the served customers
-- **C.** The paint life
+- **A.** Natural fluoride has been removed by the filters
+- **B.** The feeder has delivered the maximum dose
+- **C.** Hardness has not changed since the last test
 - **D.** The controlled level delivers benefit without excess
 
 **Answer: D. The controlled level delivers benefit without excess**
@@ -1230,12 +1230,12 @@ Comparing results to the optimal range confirms the controlled fluoride level pr
 
 Specific conductance is used as a quick indicator of what?
 
-- **A.** The dissolved ion content, tracking total dissolved solids
-- **B.** The sample warmth
-- **C.** The billing rate
-- **D.** The amount of suspended clay and silt in the sample
+- **A.** The dissolved ion content
+- **B.** The free chlorine available for disinfection
+- **C.** The organic carbon that forms byproducts
+- **D.** The turbidity caused by fine clay
 
-**Answer: A. The dissolved ion content, tracking total dissolved solids**
+**Answer: A. The dissolved ion content**
 
 Conductance rises with dissolved ions, so it gives a fast estimate of total dissolved solids once a site-specific factor is known.
 
@@ -1243,10 +1243,10 @@ Conductance rises with dissolved ions, so it gives a fast estimate of total diss
 
 The EC-to-TDS ratio is applied to estimate TDS from what measurement?
 
-- **A.** The pipe color
-- **B.** The monthly invoice totals billed to customers
+- **A.** A dried and weighed filter pad
+- **B.** A turbidity reading in NTU
 - **C.** A specific conductance reading
-- **D.** The tank age
+- **D.** A chlorine residual in mg/L
 
 **Answer: C. A specific conductance reading**
 
@@ -1256,9 +1256,9 @@ An empirical EC-to-TDS factor converts a specific conductance reading into an es
 
 Why is a conductance meter calibrated with a standard solution?
 
-- **A.** The standard raises the finished water hardness delivered
-- **B.** It adds color
-- **C.** It cuts testing
+- **A.** The solution cleans scale from the probe
+- **B.** The standard cools the cell to room temperature
+- **C.** The solution adds the ions the probe needs to work
 - **D.** A known standard sets the meter's accuracy
 
 **Answer: D. A known standard sets the meter's accuracy**
@@ -1269,10 +1269,10 @@ Calibrating against a conductance standard of known value corrects for cell and 
 
 True color is measured after doing what to the sample?
 
-- **A.** Warming the sample
+- **A.** Boiling it to drive off dissolved gases
 - **B.** Removing turbidity, usually by filtration
-- **C.** Adding a strong acid so the dissolved color precipitates
-- **D.** Setting the billing
+- **C.** Adding acid until the pH drops below 2
+- **D.** Chlorinating it to bleach out organics
 
 **Answer: B. Removing turbidity, usually by filtration**
 
@@ -1283,9 +1283,9 @@ True color is read after turbidity is removed by filtration or centrifugation, s
 Apparent color differs from true color because it includes what?
 
 - **A.** The contribution of suspended particles
-- **B.** The billing rate
-- **C.** The paint life
-- **D.** The finished water hardness delivered to the served customers
+- **B.** The change caused by adding a reagent
+- **C.** The background color of the glass cell
+- **D.** The effect of dissolved organics after filtering
 
 **Answer: A. The contribution of suspended particles**
 
@@ -1295,10 +1295,10 @@ Apparent color is measured on the unfiltered sample, so it includes both dissolv
 
 The platinum-cobalt scale is used to report what water property?
 
-- **A.** The paint life
-- **B.** The finished water hardness delivered to customers
+- **A.** Odor as a threshold number
+- **B.** Turbidity in nephelometric units
 - **C.** Color in standard color units
-- **D.** The billing rate
+- **D.** Hardness as calcium carbonate
 
 **Answer: C. Color in standard color units**
 
@@ -1309,9 +1309,9 @@ The platinum-cobalt scale provides standard color units against which a sample's
 The threshold odor number is determined by diluting a sample until what?
 
 - **A.** The odor is just barely detectable
-- **B.** The billing changes
-- **C.** The sample becomes clear of all suspended particles
-- **D.** The warmth drops
+- **B.** The chlorine residual reaches zero
+- **C.** The sample turns clear in the flask
+- **D.** The odor becomes too strong to describe
 
 **Answer: A. The odor is just barely detectable**
 
@@ -1321,12 +1321,12 @@ The threshold odor number is the dilution at which the odor is just detectable, 
 
 Why is odor analysis performed by trained panelists under controlled conditions?
 
-- **A.** It cuts testing
-- **B.** It adds color
-- **C.** Human perception varies, so a protocol improves consistency
-- **D.** The panel raises the finished water hardness delivered to customers
+- **A.** Panelists can measure the exact concentration
+- **B.** Untrained people are unable to smell chlorine
+- **C.** Perception varies, so a protocol is needed
+- **D.** Odor meters need several people to run them
 
-**Answer: C. Human perception varies, so a protocol improves consistency**
+**Answer: C. Perception varies, so a protocol is needed**
 
 Because odor perception varies among people, a controlled protocol and trained panelists make threshold odor results more consistent.
 
@@ -1334,12 +1334,12 @@ Because odor perception varies among people, a controlled protocol and trained p
 
 The membrane filtration method counts coliforms by doing what?
 
-- **A.** Drying residue
-- **B.** Culturing colonies retained on a filtered membrane
-- **C.** Timing settling
-- **D.** Measuring the light a filtered sample absorbs in a cell
+- **A.** Weighing the filter before and after drying
+- **B.** Culturing colonies retained on a filter
+- **C.** Measuring the light scattered by cells
+- **D.** Counting tubes that show gas production
 
-**Answer: B. Culturing colonies retained on a filtered membrane**
+**Answer: B. Culturing colonies retained on a filter**
 
 Membrane filtration passes a measured volume through a filter placed on selective media, and the retained coliform colonies are counted.
 
@@ -1347,12 +1347,12 @@ Membrane filtration passes a measured volume through a filter placed on selectiv
 
 A presumptive coliform result is confirmed for what reason?
 
-- **A.** To cut testing
-- **B.** To raise the finished water hardness delivered to customers
-- **C.** To add color
-- **D.** Some other organisms can mimic the presumptive reaction
+- **A.** The first test uses up all of the sample
+- **B.** The first test shows only viruses
+- **C.** The confirmed test gives a faster answer
+- **D.** Other organisms can mimic the reaction
 
-**Answer: D. Some other organisms can mimic the presumptive reaction**
+**Answer: D. Other organisms can mimic the reaction**
 
 Non-coliform organisms can give a presumptive reaction, so a confirmed test verifies that coliforms are actually present.
 
@@ -1360,9 +1360,9 @@ Non-coliform organisms can give a presumptive reaction, so a confirmed test veri
 
 Why is sterile technique essential throughout microbiological analysis?
 
-- **A.** Sterile technique raises the finished water hardness delivered
-- **B.** It adds color
-- **C.** It cuts testing
+- **A.** Sterile tools make colonies grow faster
+- **B.** Sterile bottles add nutrients to the sample
+- **C.** Contamination lowers the count below the true value
 - **D.** Contamination can produce false positive results
 
 **Answer: D. Contamination can produce false positive results**
@@ -1373,10 +1373,10 @@ Any contamination introduced during handling can cause false positives, so steri
 
 An alkalinity titration measures the result by adding what to a defined endpoint?
 
-- **A.** A billing code
+- **A.** Thiosulfate until the color disappears
 - **B.** Standardized acid to a color or pH endpoint
-- **C.** Warm water only
-- **D.** Standardized base to a fixed boiling point of the sample
+- **C.** Sodium hydroxide to a pH of 7
+- **D.** EDTA to a color change from red to blue
 
 **Answer: B. Standardized acid to a color or pH endpoint**
 
@@ -1386,10 +1386,10 @@ Alkalinity is measured by titrating with standard acid to a defined endpoint, wi
 
 A hardness titration with EDTA quantifies which ions?
 
-- **A.** The bicarbonate and carbonate supplying the alkalinity
-- **B.** Chloride only
+- **A.** Sodium and potassium
+- **B.** Iron and nitrate
 - **C.** Calcium and magnesium
-- **D.** Sodium only
+- **D.** Chloride and sulfate
 
 **Answer: C. Calcium and magnesium**
 
@@ -1400,9 +1400,9 @@ An EDTA titration complexes calcium and magnesium to an indicator endpoint, repo
 Why must a titration endpoint be clearly defined and consistently read?
 
 - **A.** The endpoint determines the reported result
-- **B.** It cuts testing
-- **C.** It adds color
-- **D.** The endpoint raises the finished water hardness delivered
+- **B.** The endpoint sets the volume of the sample
+- **C.** The reading fixes the strength of the titrant
+- **D.** A clear endpoint speeds the flow from the buret
 
 **Answer: A. The endpoint determines the reported result**
 
@@ -1412,10 +1412,10 @@ The endpoint marks reaction completion, so reading it consistently is essential 
 
 A benchtop turbidimeter is calibrated with what to stay accurate?
 
-- **A.** The tank age
-- **B.** The monthly invoice totals billed to the customers
+- **A.** A platinum-cobalt color standard
+- **B.** Distilled water that has been chlorinated
 - **C.** A Formazin or equivalent primary standard
-- **D.** The pipe color
+- **D.** A pH 7 buffer at room temperature
 
 **Answer: C. A Formazin or equivalent primary standard**
 
@@ -1425,12 +1425,12 @@ A turbidimeter is calibrated against Formazin or an equivalent primary standard 
 
 A pH meter calibration uses at least two buffers to establish what?
 
-- **A.** The slope and offset of the electrode response
-- **B.** The finished water hardness delivered to the served customers
-- **C.** The paint life
-- **D.** The billing rate
+- **A.** The slope and offset of the electrode
+- **B.** The temperature of the sample
+- **C.** The age of the reference electrode
+- **D.** The hardness of the test water
 
-**Answer: A. The slope and offset of the electrode response**
+**Answer: A. The slope and offset of the electrode**
 
 A two-point buffer calibration sets both the offset and the slope of the electrode across the measurement range for accurate readings.
 
@@ -1438,12 +1438,12 @@ A two-point buffer calibration sets both the offset and the slope of the electro
 
 Why are turbidimeter cells kept clean and handled only by the top?
 
-- **A.** Clean cells raise the finished water hardness delivered
-- **B.** Smudges and fingerprints scatter light and bias readings
-- **C.** They add color
-- **D.** They cut testing
+- **A.** Clean cells hold a larger sample volume
+- **B.** Smudges scatter light and bias readings
+- **C.** Smudges absorb the chlorine in the sample
+- **D.** Touching the glass warms the sample too much
 
-**Answer: B. Smudges and fingerprints scatter light and bias readings**
+**Answer: B. Smudges scatter light and bias readings**
 
 Fingerprints and smudges scatter stray light and raise readings, so cells are cleaned and handled by the top to keep results accurate.
 
@@ -1451,9 +1451,9 @@ Fingerprints and smudges scatter stray light and raise readings, so cells are cl
 
 The Safe Drinking Water Act primarily establishes what?
 
-- **A.** The monthly invoice amounts billed to served customers
-- **B.** The pipe color
-- **C.** The tank age
+- **A.** A program to license operators in each city
+- **B.** A fund that pays for private household wells
+- **C.** A limit on what utilities may charge for water
 - **D.** A framework of national standards for drinking water
 
 **Answer: D. A framework of national standards for drinking water**
@@ -1464,12 +1464,12 @@ The Safe Drinking Water Act sets the framework for national drinking water stand
 
 Amendments to the Safe Drinking Water Act have generally done what over time?
 
-- **A.** Warmed the water
-- **B.** Cut all billing
-- **C.** Added contaminants, rules, and source-protection programs
-- **D.** Permanently lowered the delivered pressure at customer taps
+- **A.** Moved enforcement from states to cities
+- **B.** Limited the act to systems with surface sources
+- **C.** Added contaminants, rules and programs
+- **D.** Removed most of the original standards
 
-**Answer: C. Added contaminants, rules, and source-protection programs**
+**Answer: C. Added contaminants, rules and programs**
 
 Successive amendments expanded regulated contaminants, added treatment rules, and strengthened source assessment and protection programs.
 
@@ -1478,9 +1478,9 @@ Successive amendments expanded regulated contaminants, added treatment rules, an
 Why must an operator understand the regulatory framework, not just daily tasks?
 
 - **A.** Compliance decisions depend on knowing the requirements
-- **B.** It cuts testing
-- **C.** It adds color
-- **D.** Knowing the framework raises the finished water hardness delivered
+- **B.** Operators write the standards for their own plants
+- **C.** Knowing the rules replaces the need for training
+- **D.** Regulations describe how to repair equipment
 
 **Answer: A. Compliance decisions depend on knowing the requirements**
 
@@ -1490,12 +1490,12 @@ Operators make compliance decisions, so understanding the governing rules and re
 
 A maximum contaminant level is best described as what?
 
-- **A.** The detection floor
-- **B.** An enforceable ceiling for a contaminant in delivered water
-- **C.** The source level
-- **D.** The average amount the plant removes on a typical day
+- **A.** The lowest level that a lab can detect
+- **B.** An enforceable limit in delivered water
+- **C.** The amount of a chemical added at the plant
+- **D.** A target that systems should try to reach
 
-**Answer: B. An enforceable ceiling for a contaminant in delivered water**
+**Answer: B. An enforceable limit in delivered water**
 
 An MCL is the enforceable maximum concentration of a contaminant allowed in delivered water, set to protect public health.
 
@@ -1503,9 +1503,9 @@ An MCL is the enforceable maximum concentration of a contaminant allowed in deli
 
 A maximum contaminant level goal differs from an MCL because it is what?
 
-- **A.** A paint rating
-- **B.** A billing figure
-- **C.** An enforceable ceiling identical to the MCL in every case
+- **A.** A level based on the cost of treatment
+- **B.** A limit that applies only to disinfectants
+- **C.** An enforceable limit set by each state
 - **D.** A health goal set without regard to feasibility
 
 **Answer: D. A health goal set without regard to feasibility**
@@ -1516,12 +1516,12 @@ An MCL goal is a non-enforceable, health-based target set without regard to cost
 
 Secondary standards address which kind of water qualities?
 
-- **A.** Aesthetic qualities such as taste, color, and staining
-- **B.** The pathogen levels that pose the greatest health risk
-- **C.** The billing rate
-- **D.** The paint life
+- **A.** Aesthetic qualities such as taste and color
+- **B.** Acute risks such as nitrate and E. coli
+- **C.** Long-term cancer risks from solvents
+- **D.** Radioactive elements found in deep wells
 
-**Answer: A. Aesthetic qualities such as taste, color, and staining**
+**Answer: A. Aesthetic qualities such as taste and color**
 
 Secondary standards cover aesthetic qualities such as taste, odor, color, and staining; in California they are also enforceable.
 
@@ -1529,9 +1529,9 @@ Secondary standards cover aesthetic qualities such as taste, odor, color, and st
 
 The surface water treatment rules require systems to achieve what?
 
-- **A.** A color limit
-- **B.** A single fixed hardness delivered to every customer tap
-- **C.** A pressure cap
+- **A.** The same turbidity in raw and finished water
+- **B.** A set level of hardness in finished water
+- **C.** Complete removal of organic carbon
 - **D.** Defined removal or inactivation of key pathogens
 
 **Answer: D. Defined removal or inactivation of key pathogens**
@@ -1542,10 +1542,10 @@ The surface water treatment rules require specified log removal or inactivation 
 
 Filtered-water turbidity limits in these rules serve mainly as what?
 
-- **A.** A billing figure
-- **B.** A paint rating
+- **A.** A direct count of viruses in the clearwell
+- **B.** A way to set the fluoride dose
 - **C.** A performance surrogate for pathogen removal
-- **D.** A direct measurement of the finished water chlorine residual
+- **D.** A measure of the hardness left after softening
 
 **Answer: C. A performance surrogate for pathogen removal**
 
@@ -1555,12 +1555,12 @@ Low filtered turbidity indicates effective particle removal, so turbidity limits
 
 Later amendments added specific attention to which pathogen?
 
-- **A.** A paint type
-- **B.** Cryptosporidium, which resists chlorine disinfection
-- **C.** A nuisance alga that only affects taste and odor
-- **D.** A billing code
+- **A.** Hepatitis A, which is removed by softening
+- **B.** Cryptosporidium, which resists chlorine
+- **C.** E. coli, which grows inside storage tanks
+- **D.** Legionella, which enters from raw sludge
 
-**Answer: B. Cryptosporidium, which resists chlorine disinfection**
+**Answer: B. Cryptosporidium, which resists chlorine**
 
 Amendments such as the enhanced and long-term rules added requirements targeting Cryptosporidium, which resists chlorine and needs barriers.
 
@@ -1568,10 +1568,10 @@ Amendments such as the enhanced and long-term rules added requirements targeting
 
 The coliform rules use coliform detection as what?
 
-- **A.** A paint rating
-- **B.** A direct measurement of the delivered water hardness
+- **A.** A count of the viruses in the source
+- **B.** Proof that a disease outbreak has begun
 - **C.** An indicator of possible contamination in the system
-- **D.** A billing figure
+- **D.** A measure of the chlorine residual in the mains
 
 **Answer: C. An indicator of possible contamination in the system**
 
@@ -1581,12 +1581,12 @@ The coliform rules use coliforms as an indicator that contamination or a sanitar
 
 The Revised Total Coliform Rule adds what emphasis over the original?
 
-- **A.** Finding and fixing sanitary defects through assessments
-- **B.** A permanent increase in the delivered water pressure
-- **C.** A fresh paint coat
-- **D.** A lower billing rate
+- **A.** Finding and fixing sanitary defects
+- **B.** Fining customers with cross-connections
+- **C.** Raising the number of routine samples to 100
+- **D.** Testing for viruses at each tap
 
-**Answer: A. Finding and fixing sanitary defects through assessments**
+**Answer: A. Finding and fixing sanitary defects**
 
 The Revised Total Coliform Rule adds a find-and-fix approach, requiring assessments and corrective action when triggers are met.
 
@@ -1594,12 +1594,12 @@ The Revised Total Coliform Rule adds a find-and-fix approach, requiring assessme
 
 A positive routine coliform sample triggers what under the rules?
 
-- **A.** An immediate rise in the finished water hardness delivered
-- **B.** A paint repair
-- **C.** A billing change
-- **D.** Repeat sampling and, if indicated, an assessment
+- **A.** An immediate shutdown of the plant
+- **B.** A change in the system's classification
+- **C.** A one-year break in routine sampling
+- **D.** Repeat sampling and possibly an assessment
 
-**Answer: D. Repeat sampling and, if indicated, an assessment**
+**Answer: D. Repeat sampling and possibly an assessment**
 
 A positive routine sample triggers repeat sampling and, when conditions are met, an assessment to find and correct the cause.
 
@@ -1607,12 +1607,12 @@ A positive routine sample triggers repeat sampling and, when conditions are met,
 
 The Lead and Copper Rule centers on which control strategy?
 
-- **A.** Filtering the raw source to remove dissolved lead
-- **B.** Corrosion control to limit metal release at taps
-- **C.** Added color
-- **D.** Metered flow
+- **A.** Filtering lead out at the treatment plant
+- **B.** Corrosion control to limit metal release
+- **C.** Blending until lead is below detection
+- **D.** Shutting off homes that have old plumbing
 
-**Answer: B. Corrosion control to limit metal release at taps**
+**Answer: B. Corrosion control to limit metal release**
 
 The rule relies on corrosion control, with tap monitoring, to limit lead and copper released from premise plumbing into drinking water.
 
@@ -1620,10 +1620,10 @@ The rule relies on corrosion control, with tap monitoring, to limit lead and cop
 
 Lead and copper monitoring under the rule is performed at what point?
 
-- **A.** The raw-water intake before any treatment begins
+- **A.** The plant's entry point to the system
 - **B.** Customer taps in targeted higher-risk homes
-- **C.** The billing office
-- **D.** The paint shop
+- **C.** Wells and intakes at the raw-water source
+- **D.** Storage tanks at the edge of the system
 
 **Answer: B. Customer taps in targeted higher-risk homes**
 
@@ -1633,12 +1633,12 @@ The rule requires sampling at customer taps, targeting higher-risk homes, since 
 
 Exceeding the lead action level requires a system to do what?
 
-- **A.** Take corrective steps such as treatment and public education
-- **B.** Cut all testing
-- **C.** Add color
-- **D.** Raise the finished water hardness delivered to the customers
+- **A.** Improve treatment and educate the public
+- **B.** Lower the pH of the finished water
+- **C.** Collect fewer samples in the next period
+- **D.** Stop serving water until levels fall
 
-**Answer: A. Take corrective steps such as treatment and public education**
+**Answer: A. Improve treatment and educate the public**
 
 Exceeding the action level triggers corrective steps that can include optimized corrosion control, public education, and line replacement.
 
@@ -1646,12 +1646,12 @@ Exceeding the action level triggers corrective steps that can include optimized 
 
 The disinfection byproducts rules limit what in finished water?
 
-- **A.** The paint life
-- **B.** The delivered water hardness at the customer taps
-- **C.** The billing rate
-- **D.** Disinfectant residuals and their regulated byproducts
+- **A.** Lead, copper and other plumbing metals
+- **B.** Hardness and total dissolved solids
+- **C.** Coliform bacteria and viruses
+- **D.** Disinfectants and their byproducts
 
-**Answer: D. Disinfectant residuals and their regulated byproducts**
+**Answer: D. Disinfectants and their byproducts**
 
 These rules cap disinfectant residuals and byproducts such as trihalomethanes and haloacetic acids to balance pathogen control and risk.
 
@@ -1659,12 +1659,12 @@ These rules cap disinfectant residuals and byproducts such as trihalomethanes an
 
 Byproduct compliance is often assessed as what kind of average?
 
-- **A.** A single reading taken once at the plant each year
-- **B.** A billing total
-- **C.** A running annual average at monitoring locations
-- **D.** A paint rating
+- **A.** The highest single result of the year
+- **B.** The median of all results since startup
+- **C.** A running annual average at each site
+- **D.** A daily average at the plant outlet
 
-**Answer: C. A running annual average at monitoring locations**
+**Answer: C. A running annual average at each site**
 
 Byproduct compliance is commonly based on a locational running annual average, so systems track results over time at each site.
 
@@ -1672,12 +1672,12 @@ Byproduct compliance is commonly based on a locational running annual average, s
 
 Why can lowering organic precursors help byproduct compliance?
 
-- **A.** It adds color
-- **B.** Fewer precursors mean less byproduct formation on chlorination
-- **C.** It cuts testing
-- **D.** It raises the finished water hardness delivered to customers
+- **A.** Less carbon increases the chlorine demand
+- **B.** Fewer precursors mean fewer byproducts
+- **C.** Fewer organics make the water colder in summer
+- **D.** Low organics raise the pH and stop the reaction
 
-**Answer: B. Fewer precursors mean less byproduct formation on chlorination**
+**Answer: B. Fewer precursors mean fewer byproducts**
 
 Removing organic precursors before chlorination leaves less material to form byproducts, which helps a system meet the byproduct limits.
 
@@ -1685,12 +1685,12 @@ Removing organic precursors before chlorination leaves less material to form byp
 
 The Groundwater Rule is aimed at controlling what risk?
 
-- **A.** Fecal contamination reaching groundwater systems
-- **B.** The paint life
-- **C.** The billing rate
-- **D.** The delivered water hardness at the customer taps
+- **A.** Fecal contamination of groundwater
+- **B.** Radon escaping into homes from tap water
+- **C.** Salt water entering coastal aquifers
+- **D.** Nitrate moving into shallow private wells
 
-**Answer: A. Fecal contamination reaching groundwater systems**
+**Answer: A. Fecal contamination of groundwater**
 
 The Groundwater Rule targets fecal contamination risk in groundwater systems, using assessments, monitoring, and corrective action.
 
@@ -1698,9 +1698,9 @@ The Groundwater Rule targets fecal contamination risk in groundwater systems, us
 
 A sanitary defect found at a groundwater source should prompt what?
 
-- **A.** A billing change
-- **B.** A paint repair
-- **C.** A rise in the finished water hardness delivered to customers
+- **A.** A notice that the well has passed inspection
+- **B.** A lower sampling frequency at the source
+- **C.** A higher pumping rate to flush the aquifer
 - **D.** Corrective action to protect the source and water
 
 **Answer: D. Corrective action to protect the source and water**
@@ -1711,12 +1711,12 @@ A sanitary defect is corrected to protect the source, since the Groundwater Rule
 
 California Waterworks Standards establish requirements for what?
 
-- **A.** The pipe color
-- **B.** The monthly invoice amounts billed to served customers
-- **C.** Design and operation of public water system facilities
-- **D.** The tank age
+- **A.** Rates that private utilities may charge
+- **B.** Wages and benefits for water system staff
+- **C.** Design and operation of water systems
+- **D.** Limits on discharges from sewage plants
 
-**Answer: C. Design and operation of public water system facilities**
+**Answer: C. Design and operation of water systems**
 
 The California Waterworks Standards set requirements for the design, construction, and operation of public water system facilities.
 
@@ -1724,12 +1724,12 @@ The California Waterworks Standards set requirements for the design, constructio
 
 Operator certification requirements exist mainly to ensure what?
 
-- **A.** A fresh paint coat
-- **B.** A lower billing rate
-- **C.** Qualified operators run treatment and distribution systems
-- **D.** A permanent increase in the delivered water pressure
+- **A.** Operators can work without supervision from day one
+- **B.** Each plant has the same number of staff
+- **C.** Qualified operators run the systems
+- **D.** Utilities can charge higher rates for water
 
-**Answer: C. Qualified operators run treatment and distribution systems**
+**Answer: C. Qualified operators run the systems**
 
 Operator certification ensures that people running treatment and distribution systems are trained and qualified to protect public health.
 
@@ -1737,12 +1737,12 @@ Operator certification ensures that people running treatment and distribution sy
 
 Why does a utility match certified operators to the grade of its facilities?
 
-- **A.** Regulations require operators certified at the facility's level
-- **B.** Higher-grade operators lower the finished water hardness
-- **C.** It adds color
-- **D.** It cuts testing
+- **A.** Rules require operators at that grade
+- **B.** Higher grades are paid from a separate fund
+- **C.** Lower-grade facilities need higher-grade staff
+- **D.** Matching grades lets the plant skip monitoring
 
-**Answer: A. Regulations require operators certified at the facility's level**
+**Answer: A. Rules require operators at that grade**
 
 Rules require that systems be operated by operators certified at the level matching the facility, so staffing is planned to that requirement.
 
@@ -1750,12 +1750,12 @@ Rules require that systems be operated by operators certified at the level match
 
 A written monitoring plan is maintained so that a system does what?
 
-- **A.** Adds color
-- **B.** Raises the finished water hardness delivered to the customers
-- **C.** Cuts all testing
-- **D.** Collects the required samples at the right times and places
+- **A.** Reports results without keeping records
+- **B.** Chooses the lab with the lowest price
+- **C.** Samples only where results are known to be good
+- **D.** Takes the right samples on time
 
-**Answer: D. Collects the required samples at the right times and places**
+**Answer: D. Takes the right samples on time**
 
 A monitoring plan specifies the samples, frequencies, and locations required, so the system reliably meets its monitoring obligations.
 
@@ -1763,10 +1763,10 @@ A monitoring plan specifies the samples, frequencies, and locations required, so
 
 Monitoring results are reported to the primacy agency for what reason?
 
-- **A.** To cut testing
+- **A.** To let the agency run the plant from its office
 - **B.** To demonstrate compliance and allow oversight
-- **C.** To raise the finished water hardness delivered to customers
-- **D.** To add color
+- **C.** To set the utility's budget for the next year
+- **D.** To take the place of public notification
 
 **Answer: B. To demonstrate compliance and allow oversight**
 
@@ -1776,10 +1776,10 @@ Systems report monitoring results so the primacy agency can verify compliance an
 
 Why does a supervisor review the monitoring schedule before each period?
 
-- **A.** To raise the finished water hardness delivered to customers
-- **B.** To add color
+- **A.** To move samples to the days with lower flow
+- **B.** To choose which results will be reported
 - **C.** To ensure no required sample or report is missed
-- **D.** To cut testing
+- **D.** To cut the number of samples below the minimum
 
 **Answer: C. To ensure no required sample or report is missed**
 
@@ -1789,12 +1789,12 @@ Reviewing the schedule ahead of each period prevents missed samples or reports, 
 
 Operating and compliance records are retained mainly to do what?
 
-- **A.** Raise the finished water hardness delivered to customers
-- **B.** Document compliance and support audits and planning
-- **C.** Add color
-- **D.** Cut testing
+- **A.** Free up space in the control room
+- **B.** Document compliance and support audits
+- **C.** Set the pay grade for each operator
+- **D.** Give customers a copy of each reading
 
-**Answer: B. Document compliance and support audits and planning**
+**Answer: B. Document compliance and support audits**
 
 Records document that monitoring and treatment met requirements and provide history for audits, planning, and troubleshooting.
 
@@ -1802,12 +1802,12 @@ Records document that monitoring and treatment met requirements and provide hist
 
 Why are records kept for the retention periods the rules specify?
 
-- **A.** It cuts testing
-- **B.** It adds color
-- **C.** Longer retention raises the finished water hardness delivered
-- **D.** Oversight and review may occur well after the event
+- **A.** The lab needs them to repeat old tests
+- **B.** Old records replace new monitoring
+- **C.** Records gain accuracy as they get older
+- **D.** Reviews may take place years later
 
-**Answer: D. Oversight and review may occur well after the event**
+**Answer: D. Reviews may take place years later**
 
 Rules set retention periods because audits, investigations, and trend reviews may occur long after the records were created.
 
@@ -1815,12 +1815,12 @@ Rules set retention periods because audits, investigations, and trend reviews ma
 
 Public notification timing is tied to what factor?
 
-- **A.** The severity and health risk of the situation
-- **B.** The billing rate
-- **C.** The paint life
-- **D.** The finished water hardness delivered to the customers
+- **A.** The health risk of the situation
+- **B.** The size of the utility's mailing list
+- **C.** The day of the week when it happened
+- **D.** The number of customers who complain
 
-**Answer: A. The severity and health risk of the situation**
+**Answer: A. The health risk of the situation**
 
 Notification timing depends on the seriousness of the violation or event, with the greatest health risks requiring the fastest notice.
 
@@ -1828,10 +1828,10 @@ Notification timing depends on the seriousness of the violation or event, with t
 
 A Consumer Confidence Report is provided to customers to do what?
 
-- **A.** Rate the paint
-- **B.** Set the pipe color
+- **A.** Announce the location of new water mains
+- **B.** Ask for permission to raise the chlorine dose
 - **C.** Inform them annually about their water quality
-- **D.** Bill them for the water that they used that year
+- **D.** Collect payment for past-due water bills
 
 **Answer: C. Inform them annually about their water quality**
 
@@ -1841,12 +1841,12 @@ The Consumer Confidence Report is an annual summary that informs customers about
 
 Why is accuracy emphasized in required public communications?
 
-- **A.** They add color
-- **B.** They cut testing
-- **C.** Accurate reports raise the finished water hardness delivered
-- **D.** Customers and regulators rely on them to be truthful
+- **A.** Customers may use them to calibrate meters
+- **B.** Regulators edit each notice before release
+- **C.** Accurate notices cost less to print
+- **D.** Customers rely on them to be truthful
 
-**Answer: D. Customers and regulators rely on them to be truthful**
+**Answer: D. Customers rely on them to be truthful**
 
 Public notifications and reports must be accurate because customers and regulators rely on them, and errors can mislead or erode trust.
 
@@ -1854,12 +1854,12 @@ Public notifications and reports must be accurate because customers and regulato
 
 Administering a compliance program mainly involves what?
 
-- **A.** Tracking requirements and completing monitoring and reports on time
-- **B.** Setting the plant coagulant dose from one fixed value each day
-- **C.** Metering flow
-- **D.** Adding color
+- **A.** Tracking requirements and reporting on time
+- **B.** Reviewing the pay of the operations staff
+- **C.** Selecting the pumps for the next expansion
+- **D.** Answering customer questions about bills
 
-**Answer: A. Tracking requirements and completing monitoring and reports on time**
+**Answer: A. Tracking requirements and reporting on time**
 
 A compliance program tracks all applicable requirements and ensures monitoring, recordkeeping, and reporting are completed accurately and on time.
 
@@ -1867,12 +1867,12 @@ A compliance program tracks all applicable requirements and ensures monitoring, 
 
 Why does a compliance calendar help a water system?
 
-- **A.** It raises the finished water hardness delivered to customers
-- **B.** It schedules every required task so deadlines are met
-- **C.** It cuts testing
-- **D.** It adds color
+- **A.** It shows which operator is on vacation
+- **B.** It schedules tasks so deadlines are met
+- **C.** It lowers the number of samples required
+- **D.** It records the results of each lab test
 
-**Answer: B. It schedules every required task so deadlines are met**
+**Answer: B. It schedules tasks so deadlines are met**
 
 A compliance calendar lays out every required sample, report, and deadline so the system meets its obligations without missed dates.
 
@@ -1880,12 +1880,12 @@ A compliance calendar lays out every required sample, report, and deadline so th
 
 A compliance program assigns responsibility for tasks to achieve what?
 
-- **A.** A lower billing rate
-- **B.** A permanent rise in the delivered pressure at the taps
-- **C.** Clear accountability so tasks are not overlooked
-- **D.** A fresh paint coat
+- **A.** A way to avoid outside inspections
+- **B.** A smaller number of required reports
+- **C.** Clear accountability for each task
+- **D.** Equal pay among the operations staff
 
-**Answer: C. Clear accountability so tasks are not overlooked**
+**Answer: C. Clear accountability for each task**
 
 Assigning each task to a responsible person creates accountability so required monitoring and reporting are not overlooked.
 
@@ -1894,9 +1894,9 @@ Assigning each task to a responsible person creates accountability so required m
 Primacy in drinking water regulation means what?
 
 - **A.** A state holds primary enforcement responsibility
-- **B.** Metered flow
-- **C.** A single utility serves every system in the state
-- **D.** Added color
+- **B.** A utility may choose which rules to follow
+- **C.** A city sets its own drinking water limits
+- **D.** EPA runs each water system in the state
 
 **Answer: A. A state holds primary enforcement responsibility**
 
@@ -1906,12 +1906,12 @@ Primacy means a state has been granted primary responsibility to enforce drinkin
 
 In California, Regional Water Quality Control Boards play what role relevant to source water?
 
-- **A.** Billing customers for the water their households use
-- **B.** Setting pipe color
-- **C.** Rating paint
-- **D.** Managing water quality and contamination sources in regions
+- **A.** Issuing licenses to water treatment operators
+- **B.** Setting federal limits for finished water
+- **C.** Billing customers of small water systems
+- **D.** Managing water quality in their regions
 
-**Answer: D. Managing water quality and contamination sources in regions**
+**Answer: D. Managing water quality in their regions**
 
 Regional Water Quality Control Boards manage regional water quality and address contamination sources that can affect drinking water sources.
 
@@ -1919,12 +1919,12 @@ Regional Water Quality Control Boards manage regional water quality and address 
 
 Why does an operator need to know which agency holds primacy?
 
-- **A.** It cuts testing
-- **B.** It determines the rules, reporting, and contacts that apply
-- **C.** It adds color
-- **D.** It raises the finished water hardness delivered to customers
+- **A.** It decides which brand of meter to install
+- **B.** It decides which rules and contacts apply
+- **C.** It determines the size of the filters
+- **D.** It sets the price of treatment chemicals
 
-**Answer: B. It determines the rules, reporting, and contacts that apply**
+**Answer: B. It decides which rules and contacts apply**
 
 Knowing the primacy agency tells the operator which requirements apply and where to report, which is essential for compliance.
 
@@ -1932,12 +1932,12 @@ Knowing the primacy agency tells the operator which requirements apply and where
 
 A sanitary survey is best described as what?
 
-- **A.** A billing audit
-- **B.** A laboratory test of the finished water hardness value
-- **C.** An on-site review of sources, facilities, and operations
-- **D.** A pump test
+- **A.** A review of the utility's bank records
+- **B.** A yearly test of water at customers' taps
+- **C.** An on-site review of the water system
+- **D.** A survey of customer opinions on taste
 
-**Answer: C. An on-site review of sources, facilities, and operations**
+**Answer: C. An on-site review of the water system**
 
 A sanitary survey is an on-site review of a system's sources, treatment, distribution, operation, and management to find deficiencies.
 
@@ -1945,12 +1945,12 @@ A sanitary survey is an on-site review of a system's sources, treatment, distrib
 
 Why does a utility promptly address sanitary survey findings?
 
-- **A.** It adds color
-- **B.** It cuts testing
-- **C.** Addressing them raises the finished water hardness delivered
-- **D.** Deficiencies can allow contamination or compromise treatment
+- **A.** Surveyors bill the utility for each open item
+- **B.** Findings expire when they are not answered
+- **C.** Fast repairs lower the number of customers
+- **D.** Deficiencies can let contamination in
 
-**Answer: D. Deficiencies can allow contamination or compromise treatment**
+**Answer: D. Deficiencies can let contamination in**
 
 Survey findings identify deficiencies, so acting on them removes conditions that could allow contamination or impair treatment.
 
@@ -1958,12 +1958,12 @@ Survey findings identify deficiencies, so acting on them removes conditions that
 
 Significant deficiencies identified in a survey generally require what?
 
-- **A.** A fresh paint coat
-- **B.** A corrective action plan and a schedule to fix them
-- **C.** A permanent rise in the delivered pressure at the taps
-- **D.** A lower billing rate
+- **A.** An end to monitoring until the repair is made
+- **B.** A corrective action plan and schedule
+- **C.** A public vote before any work can begin
+- **D.** A new operator in responsible charge
 
-**Answer: B. A corrective action plan and a schedule to fix them**
+**Answer: B. A corrective action plan and schedule**
 
 Significant deficiencies typically require the system to develop and carry out a corrective action plan on an agreed schedule.
 
@@ -1971,12 +1971,12 @@ Significant deficiencies typically require the system to develop and carry out a
 
 A source water assessment identifies what for a drinking water source?
 
-- **A.** Its delineated area and potential contaminating activities
-- **B.** The tank age
-- **C.** The pipe color
-- **D.** The monthly invoice amounts billed to customers
+- **A.** Its area and possible contaminant sources
+- **B.** The filter media best suited to it
+- **C.** The number of homes that it serves
+- **D.** Its price and the cost of pumping
 
-**Answer: A. Its delineated area and potential contaminating activities**
+**Answer: A. Its area and possible contaminant sources**
 
 A source water assessment delineates the source area and inventories potential contaminating activities, with a vulnerability analysis.
 
@@ -1984,12 +1984,12 @@ A source water assessment delineates the source area and inventories potential c
 
 Why is a completed source water assessment useful to a utility?
 
-- **A.** It raises the finished water hardness delivered to customers
-- **B.** It guides source protection and monitoring priorities
-- **C.** It adds color
-- **D.** It cuts testing
+- **A.** It takes the place of raw-water monitoring
+- **B.** It guides protection and monitoring
+- **C.** It lets the utility close its watershed gates
+- **D.** It sets the chlorine residual at the tap
 
-**Answer: B. It guides source protection and monitoring priorities**
+**Answer: B. It guides protection and monitoring**
 
 An assessment shows where contamination threats lie, guiding source-protection measures and focusing monitoring where risk is greatest.
 
@@ -1997,12 +1997,12 @@ An assessment shows where contamination threats lie, guiding source-protection m
 
 A source water assessment supports which long-term goal?
 
-- **A.** Protecting the source as a first barrier to contamination
-- **B.** Cutting testing
-- **C.** Adding color
-- **D.** Raising the finished water hardness delivered to customers
+- **A.** Protecting the source as the first barrier
+- **B.** Cutting the number of operators on shift
+- **C.** Replacing filtration with a longer pipeline
+- **D.** Lowering the hardness of treated water
 
-**Answer: A. Protecting the source as a first barrier to contamination**
+**Answer: A. Protecting the source as the first barrier**
 
 Protecting the source is the first barrier in the multiple-barrier approach, and the assessment underpins that source-protection effort.
 
@@ -2010,12 +2010,12 @@ Protecting the source is the first barrier in the multiple-barrier approach, and
 
 A watershed survey of a surface source is conducted to do what?
 
-- **A.** Cut testing
-- **B.** Raise the finished water hardness delivered to the customers
-- **C.** Identify land uses and contamination threats in the drainage area
-- **D.** Add color
+- **A.** Set the fees for boating and fishing
+- **B.** Measure the volume of water behind the dam
+- **C.** Identify threats in the drainage area
+- **D.** Find the best route for a new water main
 
-**Answer: C. Identify land uses and contamination threats in the drainage area**
+**Answer: C. Identify threats in the drainage area**
 
 A watershed survey inventories land uses and potential contamination sources in the drainage area so threats to the source can be managed.
 
@@ -2023,12 +2023,12 @@ A watershed survey inventories land uses and potential contamination sources in 
 
 A vulnerability assessment supports emergency planning by doing what?
 
-- **A.** Adding color
-- **B.** Cutting testing
-- **C.** Raising the finished water hardness delivered to customers
-- **D.** Identifying threats so safeguards can be prioritized
+- **A.** Confirming that each threat has been removed
+- **B.** Predicting the cost of treatment chemicals
+- **C.** Ranking staff by their years of service
+- **D.** Finding threats so they can be ranked
 
-**Answer: D. Identifying threats so safeguards can be prioritized**
+**Answer: D. Finding threats so they can be ranked**
 
 A vulnerability assessment identifies physical and operational threats, letting the utility prioritize safeguards and emergency response planning.
 
@@ -2037,9 +2037,9 @@ A vulnerability assessment identifies physical and operational threats, letting 
 Why does a utility repeat watershed surveys over time?
 
 - **A.** Land uses and threats in the watershed change
-- **B.** They cut testing
-- **C.** They add color
-- **D.** Repeating them raises the finished water hardness delivered
+- **B.** Old surveys are discarded by the state
+- **C.** Repeated surveys raise the source's yield
+- **D.** The reservoir's volume resets each year
 
 **Answer: A. Land uses and threats in the watershed change**
 
@@ -2049,9 +2049,9 @@ Land uses and contamination threats change, so periodic watershed surveys keep t
 
 Interpreting historical water use data helps a utility plan what?
 
-- **A.** The billing rate alone
-- **B.** The finished water hardness delivered to the served customers
-- **C.** The paint life
+- **A.** The pH setpoint for corrosion control
+- **B.** The brand of coagulant to purchase
+- **C.** The holding times for lab samples
 - **D.** Capacity, staffing, and future demand
 
 **Answer: D. Capacity, staffing, and future demand**
@@ -2062,10 +2062,10 @@ Historical use data reveals demand patterns and trends that inform capacity, sta
 
 A long upward trend in per-capita demand would prompt a planner to consider what?
 
-- **A.** A fresh paint coat
+- **A.** A change in the disinfectant that is used
 - **B.** Capacity expansion or conservation measures
-- **C.** A permanent reduction in the delivered water pressure
-- **D.** A warmer plant
+- **C.** Lower storage and fewer standby pumps
+- **D.** A reduction in the monitoring schedule
 
 **Answer: B. Capacity expansion or conservation measures**
 
@@ -2075,12 +2075,12 @@ A sustained rise in demand signals the need to plan capacity expansion, conserva
 
 A plant operations plan documents mainly what?
 
-- **A.** The pipe color
-- **B.** The monthly invoice amounts billed to served customers
-- **C.** How the plant is run and how upsets are handled
-- **D.** The pump brand
+- **A.** How the original contractor was chosen
+- **B.** How customers are billed each month
+- **C.** How the plant runs and handles upsets
+- **D.** How the city council sets its agenda
 
-**Answer: C. How the plant is run and how upsets are handled**
+**Answer: C. How the plant runs and handles upsets**
 
 An operations plan documents normal procedures, setpoints, and responses to upsets so the plant runs consistently and safely.
 
@@ -2088,9 +2088,9 @@ An operations plan documents normal procedures, setpoints, and responses to upse
 
 An operational site sampling plan defines what?
 
-- **A.** The billing rate
-- **B.** The paint life
-- **C.** The finished water hardness delivered to the served customers
+- **A.** What the plant will look like when expanded
+- **B.** Which chemicals will be bought each year
+- **C.** Who pays for the laboratory's equipment
 - **D.** Where, when, and how samples are collected
 
 **Answer: D. Where, when, and how samples are collected**
@@ -2101,12 +2101,12 @@ A site sampling plan sets the locations, timing, and methods for representative 
 
 Why is an operations plan valuable during a staffing transition?
 
-- **A.** It adds color
-- **B.** It cuts testing
-- **C.** It preserves consistent operation and transfers knowledge
-- **D.** It raises the finished water hardness delivered to customers
+- **A.** It removes the need for a shift log
+- **B.** It shows why the earlier staff left
+- **C.** It keeps operation consistent
+- **D.** It lets new staff work without training
 
-**Answer: C. It preserves consistent operation and transfers knowledge**
+**Answer: C. It keeps operation consistent**
 
 A written operations plan captures how the plant runs, so operation stays consistent and critical knowledge survives staff changes.
 
@@ -2114,12 +2114,12 @@ A written operations plan captures how the plant runs, so operation stays consis
 
 Evaluating facility performance relies mainly on what?
 
-- **A.** Counting the customers billed by the utility each month
-- **B.** Comparing operating data against targets and standards
-- **C.** The pipe color
-- **D.** The tank age
+- **A.** Asking customers how they rate the taste
+- **B.** Comparing data with targets and standards
+- **C.** Counting the years since the plant opened
+- **D.** Comparing the number of staff on each shift
 
-**Answer: B. Comparing operating data against targets and standards**
+**Answer: B. Comparing data with targets and standards**
 
 Performance evaluation compares operating data such as turbidity, residual, and removal against targets to judge how the plant performs.
 
@@ -2127,12 +2127,12 @@ Performance evaluation compares operating data such as turbidity, residual, and 
 
 Benchmarking a plant against peers helps a manager do what?
 
-- **A.** Identify improvement opportunities and set realistic goals
-- **B.** Raise the finished water hardness delivered to customers
-- **C.** Cut testing
-- **D.** Add color
+- **A.** Find improvements and set real goals
+- **B.** Copy the other plants' permits
+- **C.** Set the same water rates as neighboring cities
+- **D.** Avoid reviewing the plant's own data
 
-**Answer: A. Identify improvement opportunities and set realistic goals**
+**Answer: A. Find improvements and set real goals**
 
 Benchmarking against similar plants reveals where performance or cost can improve and helps set realistic, evidence-based goals.
 
@@ -2140,12 +2140,12 @@ Benchmarking against similar plants reveals where performance or cost can improv
 
 An operating budget for a treatment plant primarily plans what?
 
-- **A.** The pipe color
-- **B.** The tank age
-- **C.** The finished water hardness delivered to the served customers
-- **D.** The resources needed to run and maintain the plant
+- **A.** The bonds that will pay for a new plant
+- **B.** The samples needed for each month
+- **C.** The chemicals needed for one day's flow
+- **D.** The resources needed to run the plant
 
-**Answer: D. The resources needed to run and maintain the plant**
+**Answer: D. The resources needed to run the plant**
 
 An operating budget plans the staffing, chemicals, energy, and maintenance resources needed to run and maintain the plant for the period.
 
@@ -2154,9 +2154,9 @@ An operating budget plans the staffing, chemicals, energy, and maintenance resou
 Why does a manager separate operating costs from capital costs?
 
 - **A.** They are funded and planned differently
-- **B.** It adds color
-- **C.** It cuts testing
-- **D.** Separating them raises the finished water hardness delivered
+- **B.** Both must be spent in the same year
+- **C.** Operating costs are paid by the contractor
+- **D.** Capital costs are repeated every week
 
 **Answer: A. They are funded and planned differently**
 
@@ -2166,12 +2166,12 @@ Operating costs are recurring and capital costs are long-term investments, so th
 
 Life-cycle cost analysis helps a manager choose equipment by weighing what?
 
-- **A.** The tank age
-- **B.** Purchase, energy, and maintenance costs over its life
-- **C.** Only the lowest purchase price available at the time
-- **D.** The pipe color
+- **A.** The number of units sold in the last year
+- **B.** Purchase, energy and upkeep over its life
+- **C.** The lowest bid and the fastest delivery
+- **D.** The color, size and weight of each unit
 
-**Answer: B. Purchase, energy, and maintenance costs over its life**
+**Answer: B. Purchase, energy and upkeep over its life**
 
 Life-cycle costing weighs purchase, energy, and maintenance over the equipment's life, so the lowest long-term cost, not just price, guides the choice.
 
@@ -2179,10 +2179,10 @@ Life-cycle costing weighs purchase, energy, and maintenance over the equipment's
 
 A core principle of supervising operations staff is what?
 
-- **A.** Setting the plant coagulant dose personally every shift
-- **B.** Metering flow
+- **A.** Close control of each task with no delegation
+- **B.** Frequent changes in the shift schedule
 - **C.** Clear direction, training, and accountability
-- **D.** Adding color
+- **D.** Equal tasks for staff of all grades
 
 **Answer: C. Clear direction, training, and accountability**
 
@@ -2192,12 +2192,12 @@ Effective supervision provides clear direction, training, and accountability so 
 
 Why does a supervisor document staff training and certifications?
 
-- **A.** To add color
-- **B.** To confirm operators are qualified and meet requirements
-- **C.** To cut testing
-- **D.** To raise the finished water hardness delivered to customers
+- **A.** To replace the need for refresher courses
+- **B.** To confirm that operators are qualified
+- **C.** To shorten the time needed for shift change
+- **D.** To compare staff with those at other plants
 
-**Answer: B. To confirm operators are qualified and meet requirements**
+**Answer: B. To confirm that operators are qualified**
 
 Documenting training and certification confirms staff are qualified and that the system meets operator-certification requirements.
 
@@ -2206,9 +2206,9 @@ Documenting training and certification confirms staff are qualified and that the
 Cross-training operators supports a utility by doing what?
 
 - **A.** Keeping critical tasks covered during absences
-- **B.** Fading the paint
-- **C.** Permanently raising the delivered pressure at the taps
-- **D.** Cutting billing
+- **B.** Removing the need for written procedures
+- **C.** Cutting the staff needed on each shift in half
+- **D.** Letting operators choose their own tasks
 
 **Answer: A. Keeping critical tasks covered during absences**
 
@@ -2218,12 +2218,12 @@ Cross-training ensures critical operating tasks are covered during absences, vac
 
 Clear communication with customers during an event helps a utility do what?
 
-- **A.** Raise the finished water hardness delivered during the event
-- **B.** Cut testing
-- **C.** Add color
-- **D.** Maintain trust and give accurate protective guidance
+- **A.** Limit the number of calls from the media
+- **B.** Delay notice until all facts are known
+- **C.** Shift the cost of repairs to customers
+- **D.** Keep trust and give accurate guidance
 
-**Answer: D. Maintain trust and give accurate protective guidance**
+**Answer: D. Keep trust and give accurate guidance**
 
 Clear, accurate communication during an event maintains public trust and gives customers the guidance they need to stay safe.
 
@@ -2231,12 +2231,12 @@ Clear, accurate communication during an event maintains public trust and gives c
 
 Why does a utility prepare communication templates before an emergency?
 
-- **A.** They add color
-- **B.** They raise the finished water hardness delivered to customers
-- **C.** They allow fast, accurate notice when time is short
-- **D.** They cut testing
+- **A.** They keep customers from asking questions
+- **B.** They remove the need to contact the state
+- **C.** They allow fast, accurate notice
+- **D.** They let staff send notices without review
 
-**Answer: C. They allow fast, accurate notice when time is short**
+**Answer: C. They allow fast, accurate notice**
 
 Prepared templates let a utility issue fast, accurate notifications during an emergency when there is little time to draft new messages.
 
@@ -2244,10 +2244,10 @@ Prepared templates let a utility issue fast, accurate notifications during an em
 
 A written safety program is administered mainly to do what?
 
-- **A.** Add color
+- **A.** Record the hours worked by each employee
 - **B.** Set procedures and training that prevent injuries
-- **C.** Raise the finished water hardness delivered to customers
-- **D.** Cut testing
+- **C.** Assign blame after an accident occurs
+- **D.** Meet the insurance company's printing format
 
 **Answer: B. Set procedures and training that prevent injuries**
 
@@ -2257,12 +2257,12 @@ A safety program establishes procedures, training, and responsibilities that pre
 
 An emergency response plan is exercised with drills for what reason?
 
-- **A.** To raise the finished water hardness delivered to customers
-- **B.** To cut testing
-- **C.** To confirm staff can respond effectively under pressure
-- **D.** To add color
+- **A.** To use up supplies before they expire
+- **B.** To show the public that no risk exists
+- **C.** To confirm that staff respond well
+- **D.** To meet the monthly overtime target
 
-**Answer: C. To confirm staff can respond effectively under pressure**
+**Answer: C. To confirm that staff respond well**
 
 Drills test the emergency plan and build staff readiness, revealing gaps so the utility can respond effectively during a real event.
 
@@ -2270,12 +2270,12 @@ Drills test the emergency plan and build staff readiness, revealing gaps so the 
 
 Why does a safety program include job hazard analyses for key tasks?
 
-- **A.** They identify hazards and controls before work begins
-- **B.** They add color
-- **C.** They raise the finished water hardness delivered to customers
-- **D.** They cut testing
+- **A.** They find hazards before work begins
+- **B.** They are needed only after an injury
+- **C.** They replace personal protective equipment
+- **D.** They set the pay rate for risky jobs
 
-**Answer: A. They identify hazards and controls before work begins**
+**Answer: A. They find hazards before work begins**
 
 A job hazard analysis breaks a task into steps to identify hazards and set controls before the work begins, reducing the chance of injury.
 
@@ -2283,9 +2283,9 @@ A job hazard analysis breaks a task into steps to identify hazards and set contr
 
 A venturi meter infers the flow rate in a plant line from what measured quantity?
 
-- **A.** The cumulative count of rotations logged by an impeller set in the throat
-- **B.** The upstream valve position
-- **C.** The pipe wall temperature
+- **A.** The voltage made as water moves past magnets
+- **B.** The number of turns made by a rotor
+- **C.** The time for sound to cross the pipe
 - **D.** The pressure drop across its converging throat
 
 **Answer: D. The pressure drop across its converging throat**
@@ -2296,12 +2296,12 @@ A venturi relates the pressure difference between the inlet and the narrowed thr
 
 Why is a sharp-crested weir suited to measuring a small plant discharge?
 
-- **A.** It warms the stream
-- **B.** It strains the suspended solids from the discharge before it is gauged
-- **C.** It meters billing
-- **D.** It relates a readily measured head over the crest to flow
+- **A.** It measures the pressure inside a full pipe
+- **B.** It works only when the channel is submerged
+- **C.** It counts the solids that pass over the crest
+- **D.** It relates head over the crest to flow
 
-**Answer: D. It relates a readily measured head over the crest to flow**
+**Answer: D. It relates head over the crest to flow**
 
 A weir converts the head of water over its crest into a flow rate, which suits low open-channel flows.
 
@@ -2310,9 +2310,9 @@ A weir converts the head of water over its crest into a flow rate, which suits l
 A magnetic flow meter reads erratically after a pump change. What installation factor should the operator check first?
 
 - **A.** Proper grounding and a full pipe at the meter
-- **B.** A gradual seasonal rise in the temperature of the metered water
-- **C.** The billing code
-- **D.** The dial color
+- **B.** The hardness and color of the water
+- **C.** The number of valves on the suction side
+- **D.** The size of the discharge pump's motor
 
 **Answer: A. Proper grounding and a full pipe at the meter**
 
@@ -2322,10 +2322,10 @@ A magnetic meter needs good grounding and a full bore to read correctly, so thos
 
 A totalizer and a rate indicator on one flow meter differ in that the totalizer shows what?
 
-- **A.** The valve setting
-- **B.** The instantaneous speed at which the metered water is moving right now
+- **A.** The pressure at the meter's inlet
+- **B.** The present flow in gallons per minute
 - **C.** The accumulated volume passed over time
-- **D.** The water color
+- **D.** The highest flow reached during the day
 
 **Answer: C. The accumulated volume passed over time**
 
@@ -2335,12 +2335,12 @@ A totalizer sums the volume that has passed, while the rate indicator shows the 
 
 Why does an operator cross-check a SCADA flow value against a second independent signal?
 
-- **A.** To raise the chlorine residual carried to the far ends of the system
-- **B.** To catch a faulty transmitter before it biases dosing
-- **C.** To set billing
-- **D.** To tint the water
+- **A.** To double the amount of data that is stored
+- **B.** To catch a faulty transmitter early
+- **C.** To avoid the yearly calibration of both meters
+- **D.** To slow the chemical feed during peak flow
 
-**Answer: B. To catch a faulty transmitter before it biases dosing**
+**Answer: B. To catch a faulty transmitter early**
 
 Comparing a flow reading with an independent signal flags a faulty transmitter before it misleads dosing or reported volumes.
 
@@ -2348,12 +2348,12 @@ Comparing a flow reading with an independent signal flags a faulty transmitter b
 
 A radar level sensor is chosen over an ultrasonic unit on a tank for what advantage?
 
-- **A.** It warms the tank
-- **B.** It permanently removes the need to ever verify the tank level
-- **C.** It is largely unaffected by vapor, foam, or temperature layering
-- **D.** It cuts billing
+- **A.** It touches the liquid for a direct reading
+- **B.** It costs less than any contact sensor
+- **C.** Vapor and foam have little effect on it
+- **D.** It can also measure the chlorine residual
 
-**Answer: C. It is largely unaffected by vapor, foam, or temperature layering**
+**Answer: C. Vapor and foam have little effect on it**
 
 Radar level sensing is less affected by vapor, foam, and temperature layers than ultrasonic, so it suits difficult tank conditions.
 
@@ -2361,12 +2361,12 @@ Radar level sensing is less affected by vapor, foam, and temperature layers than
 
 A high-level float switch backs up a continuous level transmitter on a tank to do what?
 
-- **A.** Report the exact tank volume to three decimal places continuously
-- **B.** Trigger an alarm or shutoff if the transmitter fails
-- **C.** Warm the water
-- **D.** Set the billing
+- **A.** Give a more exact reading than the transmitter
+- **B.** Trigger an alarm if the transmitter fails
+- **C.** Pump the tank down when the power fails
+- **D.** Record the level trend for the historian
 
-**Answer: B. Trigger an alarm or shutoff if the transmitter fails**
+**Answer: B. Trigger an alarm if the transmitter fails**
 
 A backup float switch gives an independent high-level alarm or shutoff if the primary transmitter fails, preventing an overflow.
 
@@ -2375,9 +2375,9 @@ A backup float switch gives an independent high-level alarm or shutoff if the pr
 A submersible pressure transducer slowly reads a lower clearwell level over months with no real change. What is the likely cause?
 
 - **A.** Sensor drift that calls for recalibration
-- **B.** A cooler room
-- **C.** An actual slow loss of stored water that every site alarm missed
-- **D.** A new dial
+- **B.** A leak in the filter backwash line
+- **C.** Evaporation from the surface of the clearwell
+- **D.** A slow rise in the water's hardness
 
 **Answer: A. Sensor drift that calls for recalibration**
 
@@ -2387,9 +2387,9 @@ A gradual offset with no real level change points to transducer drift, so the de
 
 Well efficiency compares the theoretical drawdown to what?
 
-- **A.** The total installed horsepower of the well's lineshaft motor
-- **B.** The casing color
-- **C.** The billing cycle
+- **A.** The total depth of the drilled hole
+- **B.** The static level before the pump was installed
+- **C.** The rated capacity of the pump motor
 - **D.** The actual measured drawdown at the pumping rate
 
 **Answer: D. The actual measured drawdown at the pumping rate**
@@ -2400,12 +2400,12 @@ Well efficiency is the ratio of theoretical to actual drawdown, and a falling va
 
 Cascading water inside a well casing during pumping most likely indicates what?
 
-- **A.** A warmer motor
-- **B.** The pumping level has dropped near the pump intake
-- **C.** A sudden permanent rise in the hardness of the produced water
-- **D.** A new seal
+- **A.** The static level has risen above the casing
+- **B.** The pumping level is near the pump intake
+- **C.** The well has been grouted above the screen
+- **D.** The pump is turning in the wrong direction
 
-**Answer: B. The pumping level has dropped near the pump intake**
+**Answer: B. The pumping level is near the pump intake**
 
 Cascading means water falls into a lowered pumping level, a sign of over-pumping or declining yield that risks the pump.
 
@@ -2413,10 +2413,10 @@ Cascading means water falls into a lowered pumping level, a sign of over-pumping
 
 Rust-colored slime clogging a well screen points to which fouling mechanism?
 
-- **A.** A simple carbonate scale deposited from very hard water
-- **B.** A warmer aquifer
+- **A.** Calcium carbonate scale on the slots
+- **B.** Galvanic corrosion of the drop pipe
 - **C.** Iron bacteria biofouling of the screen
-- **D.** A paint failure
+- **D.** Fine sand packed behind the screen
 
 **Answer: C. Iron bacteria biofouling of the screen**
 
@@ -2426,12 +2426,12 @@ Reddish slime on a screen indicates iron bacteria biofouling, which is treated d
 
 An operator plans well rehabilitation for carbonate encrustation. Which approach targets that deposit?
 
-- **A.** Acid treatment to dissolve the mineral scale
-- **B.** A fresh coat of protective paint on the outer well casing
-- **C.** Warmer storage
-- **D.** A larger meter
+- **A.** Acid treatment to dissolve the scale
+- **B.** A strong chlorine dose to kill slime
+- **C.** Surging with a block and clean water
+- **D.** Replacing the pump with a larger unit
 
-**Answer: A. Acid treatment to dissolve the mineral scale**
+**Answer: A. Acid treatment to dissolve the scale**
 
 Acid treatment dissolves carbonate encrustation on a screen, so the method is matched to the kind of fouling present.
 
@@ -2439,9 +2439,9 @@ Acid treatment dissolves carbonate encrustation on a screen, so the method is ma
 
 A well pump's motor current climbs as the pumping level deepens over a season. Why?
 
-- **A.** The room cooled
-- **B.** The produced water has grown far softer over the season
-- **C.** The dial changed
+- **A.** The voltage rises as the water level falls
+- **B.** The motor cools better in deeper water
+- **C.** The pump delivers more flow at lower levels
 - **D.** The pump must lift water a greater total height
 
 **Answer: D. The pump must lift water a greater total height**
@@ -2452,12 +2452,12 @@ A deeper pumping level raises the total lift, so the pump works harder and the m
 
 Aquifer transmissivity describes which property?
 
-- **A.** The meter brand
-- **B.** The casing color
-- **C.** The single fixed temperature the aquifer holds through the whole year
-- **D.** How readily the aquifer transmits water through its thickness
+- **A.** How salty the water is at depth
+- **B.** How fast the pump can be started
+- **C.** How much water the aquifer holds per foot
+- **D.** How readily water moves through it
 
-**Answer: D. How readily the aquifer transmits water through its thickness**
+**Answer: D. How readily water moves through it**
 
 Transmissivity measures how readily an aquifer conveys water across its saturated thickness, which affects well yield and interference.
 
@@ -2465,10 +2465,10 @@ Transmissivity measures how readily an aquifer conveys water across its saturate
 
 Two nearby wells pumping together each show more drawdown than when pumped alone. What explains this?
 
-- **A.** A new gauge
-- **B.** A shared rise in the hardness of the water the wells produce
+- **A.** Their casings leak water to each other
+- **B.** Their motors share the same power supply
 - **C.** Their cones of depression overlap and interfere
-- **D.** A cooler season
+- **D.** Their screens are made of different metals
 
 **Answer: C. Their cones of depression overlap and interfere**
 
@@ -2478,10 +2478,10 @@ Overlapping cones of depression cause well interference, so each well sees extra
 
 Pumping a groundwater basin faster than it recharges over years is called what?
 
-- **A.** A warm spell
+- **A.** Conjunctive use with surface water
 - **B.** Overdraft, or mining, of the aquifer
-- **C.** A routine seasonal adjustment that has no long-term effect
-- **D.** A billing change
+- **C.** Artificial recharge of the aquifer
+- **D.** Safe yield of the basin
 
 **Answer: B. Overdraft, or mining, of the aquifer**
 
@@ -2492,9 +2492,9 @@ Withdrawing more than the long-term recharge mines the aquifer, lowering water l
 Why does a utility protect a groundwater recharge area?
 
 - **A.** Contaminants there can migrate into the aquifer
-- **B.** It tints water
-- **C.** Protection raises the pressure delivered to the farthest customers
-- **D.** It cuts billing
+- **B.** The pumps are usually located in that area
+- **C.** Recharge areas have the highest water pressure
+- **D.** Water leaves the aquifer at that point
 
 **Answer: A. Contaminants there can migrate into the aquifer**
 
@@ -2504,12 +2504,12 @@ The recharge area is where water enters the aquifer, so land uses and spills the
 
 The thermocline in a stratified reservoir is best described as what?
 
-- **A.** The layer of rapid temperature change between warm and cold water
-- **B.** The single warmest spot found right at the very bottom of the basin
-- **C.** The intake color
-- **D.** The billing tier
+- **A.** The layer where temperature changes quickly
+- **B.** The warm layer at the top of the reservoir
+- **C.** The cold layer that rests on the bottom
+- **D.** The mud that collects near the intake
 
-**Answer: A. The layer of rapid temperature change between warm and cold water**
+**Answer: A. The layer where temperature changes quickly**
 
 The thermocline is the zone of rapid temperature change separating the warm surface layer from the cold bottom layer.
 
@@ -2517,12 +2517,12 @@ The thermocline is the zone of rapid temperature change separating the warm surf
 
 Multiple intake ports at different depths let an operator do what during stratification?
 
-- **A.** Stop every taste and odor compound from forming in the basin
-- **B.** Draw from the depth with the best water quality
-- **C.** Lower billing
-- **D.** Warm the intake
+- **A.** Pump from all depths at the same rate
+- **B.** Draw from the depth with the best water
+- **C.** Raise the water level behind the dam
+- **D.** Keep the reservoir from losing heat
 
-**Answer: B. Draw from the depth with the best water quality**
+**Answer: B. Draw from the depth with the best water**
 
 Ports at several depths allow selective withdrawal, so the operator draws from the layer with the best quality as conditions change.
 
@@ -2530,10 +2530,10 @@ Ports at several depths allow selective withdrawal, so the operator draws from t
 
 Anoxic bottom water in a stratified reservoir most often releases what into solution?
 
-- **A.** A billing code
-- **B.** A fixed chlorine residual that protects the distribution system
+- **A.** Oxygen trapped under the ice in winter
+- **B.** Calcium and sodium from the dam's concrete
 - **C.** Iron and manganese from the bottom sediments
-- **D.** A warmer layer
+- **D.** Chlorine that was added upstream
 
 **Answer: C. Iron and manganese from the bottom sediments**
 
@@ -2543,12 +2543,12 @@ When the bottom layer loses oxygen, reducing conditions release iron and mangane
 
 Installing a reservoir aeration or mixing system is intended to do what?
 
-- **A.** Raise the delivered pressure at the customers' service taps
-- **B.** Cut testing
-- **C.** Tint the water
-- **D.** Prevent stratification and the water-quality problems it brings
+- **A.** Raise the reservoir's storage capacity
+- **B.** Increase evaporation from the surface
+- **C.** Remove sediment that has settled to the bottom
+- **D.** Prevent stratification and its problems
 
-**Answer: D. Prevent stratification and the water-quality problems it brings**
+**Answer: D. Prevent stratification and its problems**
 
 Destratification mixing keeps a reservoir from layering, limiting the anoxic bottom water that releases metals and odor compounds.
 
@@ -2556,12 +2556,12 @@ Destratification mixing keeps a reservoir from layering, limiting the anoxic bot
 
 A plant tracks UV254 absorbance on its source mainly as a surrogate for what?
 
-- **A.** The pipe color
-- **B.** The organic matter that forms disinfection byproducts
-- **C.** The number of coliform colonies that are present in the raw water
-- **D.** The billing rate
+- **A.** The bacteria that grow in storage tanks
+- **B.** The organics that form byproducts
+- **C.** The hardness that forms scale in heaters
+- **D.** The nitrate that comes from farm runoff
 
-**Answer: B. The organic matter that forms disinfection byproducts**
+**Answer: B. The organics that form byproducts**
 
 UV254 absorbance correlates with organic matter, giving a quick surrogate for the precursors that form disinfection byproducts.
 
@@ -2569,12 +2569,12 @@ UV254 absorbance correlates with organic matter, giving a quick surrogate for th
 
 A visible cyanobacterial bloom on a source reservoir should trigger what monitoring?
 
-- **A.** A warmer intake
-- **B.** A paint check
-- **C.** Testing for cyanotoxins and taste and odor compounds
-- **D.** An immediate rise in the hardness target for the finished water
+- **A.** Testing for hardness and alkalinity
+- **B.** Testing for radionuclides and nitrate
+- **C.** Testing for cyanotoxins and odor compounds
+- **D.** Testing for lead and copper at the intake
 
-**Answer: C. Testing for cyanotoxins and taste and odor compounds**
+**Answer: C. Testing for cyanotoxins and odor compounds**
 
 A cyanobacterial bloom prompts monitoring for cyanotoxins and taste and odor compounds so treatment can be adjusted.
 
@@ -2582,9 +2582,9 @@ A cyanobacterial bloom prompts monitoring for cyanotoxins and taste and odor com
 
 A sharp rise in source specific conductance near the coast most likely signals what?
 
-- **A.** A warmer day
-- **B.** A seasonal drop in the delivered water pressure downstream
-- **C.** A paint defect
+- **A.** A fresh coat of lining on the intake pipe
+- **B.** Rain diluting the aquifer after a storm
+- **C.** Algae using up the dissolved carbon dioxide
 - **D.** Saltwater intrusion into the supply
 
 **Answer: D. Saltwater intrusion into the supply**
@@ -2595,12 +2595,12 @@ A sudden conductance rise near the coast suggests saltwater intrusion, which rai
 
 Carbonate hardness is associated with which constituent of the water?
 
-- **A.** The bicarbonate and carbonate alkalinity present
-- **B.** The suspended clay that scatters light in a turbidimeter cell
-- **C.** The billing tier
-- **D.** The pipe color
+- **A.** The bicarbonate and carbonate present
+- **B.** The chloride and sulfate salts present
+- **C.** The sodium added during softening
+- **D.** The dissolved silica and iron present
 
-**Answer: A. The bicarbonate and carbonate alkalinity present**
+**Answer: A. The bicarbonate and carbonate present**
 
 Carbonate hardness is the portion balanced by carbonate and bicarbonate alkalinity, while noncarbonate hardness pairs with other anions.
 
@@ -2608,9 +2608,9 @@ Carbonate hardness is the portion balanced by carbonate and bicarbonate alkalini
 
 Why does a water with higher alkalinity resist a pH change during coagulation?
 
-- **A.** It removes the need to ever monitor pH again at the plant
-- **B.** It cuts billing
-- **C.** It warms water
+- **A.** It speeds up the hydrolysis of the coagulant
+- **B.** It lowers the temperature of the mixing basin
+- **C.** It removes the coagulant before it can react
 - **D.** It buffers the acidity the coagulant produces
 
 **Answer: D. It buffers the acidity the coagulant produces**
@@ -2621,10 +2621,10 @@ Alkalinity buffers the acidity released by metal-salt coagulants, so a higher-al
 
 The multiple-barrier approach to safe water begins with which barrier?
 
-- **A.** Painting the tanks
+- **A.** Filtering particles at the plant
 - **B.** Protecting the source from contamination
-- **C.** Warming the water
-- **D.** Issuing the monthly water bills to all of the served customers
+- **C.** Monitoring water at the customer's tap
+- **D.** Maintaining a residual in the mains
 
 **Answer: B. Protecting the source from contamination**
 
@@ -2634,12 +2634,12 @@ The multiple-barrier approach starts with source protection, then treatment, a d
 
 Why does a utility maintain an emergency interconnection with a neighboring system?
 
-- **A.** To supply water if its own source or plant fails
-- **B.** To raise the hardness delivered to its own customers each day
-- **C.** To tint water
-- **D.** To cut billing
+- **A.** To supply water if its own source fails
+- **B.** To sell excess water at a higher price
+- **C.** To raise the pressure during normal use
+- **D.** To avoid having its own storage tanks
 
-**Answer: A. To supply water if its own source or plant fails**
+**Answer: A. To supply water if its own source fails**
 
 An emergency interconnection lets a utility receive water from a neighbor if its source or treatment is lost, improving resilience.
 
@@ -2647,12 +2647,12 @@ An emergency interconnection lets a utility receive water from a neighbor if its
 
 A coagulant aid polymer improves floc mainly by doing what?
 
-- **A.** Dissolving the floc back into the treated water stream
-- **B.** Warming the basin
-- **C.** Bridging small particles into larger, stronger floc
-- **D.** Setting the billing
+- **A.** Lowering the water's viscosity
+- **B.** Raising the pH of the settled water
+- **C.** Bridging small particles into floc
+- **D.** Dissolving the metal hydroxide floc
 
-**Answer: C. Bridging small particles into larger, stronger floc**
+**Answer: C. Bridging small particles into floc**
 
 A high-molecular-weight polymer bridges destabilized particles into larger, tougher floc that settles and filters better.
 
@@ -2660,12 +2660,12 @@ A high-molecular-weight polymer bridges destabilized particles into larger, toug
 
 Flash or rapid mixing is applied right after coagulant addition to do what?
 
-- **A.** Cut billing
-- **B.** Warm the water
-- **C.** Add the final disinfectant well ahead of coagulation
-- **D.** Disperse the coagulant quickly before it reacts
+- **A.** Strip carbon dioxide from the raw water
+- **B.** Let the coagulant settle to the floor
+- **C.** Give floc time to grow to a large size
+- **D.** Disperse the coagulant before it reacts
 
-**Answer: D. Disperse the coagulant quickly before it reacts**
+**Answer: D. Disperse the coagulant before it reacts**
 
 Rapid mix disperses the coagulant uniformly in a second or two so charge neutralization happens before the chemistry is wasted.
 
@@ -2673,12 +2673,12 @@ Rapid mix disperses the coagulant uniformly in a second or two so charge neutral
 
 Tapering the mixing energy down through successive flocculation stages serves what purpose?
 
-- **A.** It sets billing
-- **B.** It permanently ends the need for any sedimentation basin
-- **C.** It grows floc without tearing the fragile aggregates apart
-- **D.** It warms the water
+- **A.** It heats the water evenly in each stage
+- **B.** It saves power by stopping the final mixer
+- **C.** It grows floc without tearing it apart
+- **D.** It keeps chlorine from escaping to the air
 
-**Answer: C. It grows floc without tearing the fragile aggregates apart**
+**Answer: C. It grows floc without tearing it apart**
 
 High energy first forms small floc, then lower energy lets it grow without shearing the fragile aggregates apart.
 
@@ -2686,12 +2686,12 @@ High energy first forms small floc, then lower energy lets it grow without shear
 
 Sweep-floc coagulation removes particles mainly by which mechanism?
 
-- **A.** Warming the water
-- **B.** Enmeshing them in a precipitating metal hydroxide
-- **C.** Holding the particles apart with a strong surface charge
-- **D.** Cutting billing
+- **A.** Dissolving them in a low-pH solution
+- **B.** Trapping them in a metal hydroxide
+- **C.** Repelling them with a strong like charge
+- **D.** Floating them to the top with fine air
 
-**Answer: B. Enmeshing them in a precipitating metal hydroxide**
+**Answer: B. Trapping them in a metal hydroxide**
 
 At higher doses a metal hydroxide precipitate forms and enmeshes particles, sweeping them down as it settles.
 
@@ -2699,12 +2699,12 @@ At higher doses a metal hydroxide precipitate forms and enmeshes particles, swee
 
 A streaming current monitor helps an operator do what?
 
-- **A.** Trim the coagulant dose toward charge neutralization
-- **B.** Warm the sample
-- **C.** Set the billing
-- **D.** Measure the finished water hardness delivered to customers
+- **A.** Trim the dose toward charge neutralization
+- **B.** Set the backwash rate for cold water
+- **C.** Record the turbidity of the finished water
+- **D.** Measure the flow through each filter
 
-**Answer: A. Trim the coagulant dose toward charge neutralization**
+**Answer: A. Trim the dose toward charge neutralization**
 
 A streaming current monitor tracks particle charge in near real time, helping the operator trim coagulant dose for good neutralization.
 
@@ -2712,12 +2712,12 @@ A streaming current monitor tracks particle charge in near real time, helping th
 
 Ferric coagulant is sometimes chosen over alum in cold water for what reason?
 
-- **A.** It cuts billing
-- **B.** It often forms a denser floc over a wider pH range
-- **C.** It tints the water
-- **D.** It warms the water as it reacts within the basin
+- **A.** It works without any rapid mixing
+- **B.** It forms dense floc over a wide pH range
+- **C.** It leaves no sludge in the basins
+- **D.** It adds alkalinity as it reacts
 
-**Answer: B. It often forms a denser floc over a wider pH range**
+**Answer: B. It forms dense floc over a wide pH range**
 
 Ferric salts often floc well across a wider pH range and in cold water, which can outperform alum under those conditions.
 
@@ -2725,9 +2725,9 @@ Ferric salts often floc well across a wider pH range and in cold water, which ca
 
 Cold water slows flocculation chiefly because it does what?
 
-- **A.** Sets billing
-- **B.** Removes the need to add any coagulant at all
-- **C.** Warms the basin
+- **A.** Lets floc settle before it is formed
+- **B.** Makes the particles lose their charge
+- **C.** Raises the alkalinity used by the coagulant
 - **D.** Raises viscosity and slows particle collisions
 
 **Answer: D. Raises viscosity and slows particle collisions**
@@ -2738,12 +2738,12 @@ Cold water is more viscous, slowing the particle collisions that build floc, so 
 
 Overdosing a metal coagulant can worsen clarity because it does what?
 
-- **A.** Restabilizes particles by reversing their charge
-- **B.** Cuts billing
-- **C.** Permanently softens the treated water in the basin
-- **D.** Warms the floc
+- **A.** Reverses the particles' charge
+- **B.** Hardens the water so that floc floats
+- **C.** Uses up the turbidity needed to form floc
+- **D.** Turns the floc into dissolved oxygen
 
-**Answer: A. Restabilizes particles by reversing their charge**
+**Answer: A. Reverses the particles' charge**
 
 Too much coagulant can reverse particle charge and restabilize the colloids, so clarity worsens rather than improves.
 
@@ -2751,12 +2751,12 @@ Too much coagulant can reverse particle charge and restabilize the colloids, so 
 
 Tube or plate settlers increase a basin's capacity by doing what?
 
-- **A.** Warming the basin
-- **B.** Dissolving the settled sludge so it need not be removed
-- **C.** Adding settling surface area in the same footprint
-- **D.** Setting billing
+- **A.** Adding chemical feed points along the basin
+- **B.** Raising the speed of the water in the basin
+- **C.** Adding settling area in the same space
+- **D.** Heating the water to lower its viscosity
 
-**Answer: C. Adding settling surface area in the same footprint**
+**Answer: C. Adding settling area in the same space**
 
 Inclined tubes or plates add effective settling area within the basin, letting it clarify more flow in the same footprint.
 
@@ -2764,10 +2764,10 @@ Inclined tubes or plates add effective settling area within the basin, letting i
 
 Surface overflow rate in a sedimentation basin relates flow to what?
 
-- **A.** The horsepower of the sludge collector drive motor
-- **B.** The billing tier
+- **A.** The basin's depth at the outlet weir
+- **B.** The volume of sludge on the floor
 - **C.** The basin's plan surface area
-- **D.** The water color
+- **D.** The total length of the outlet weir
 
 **Answer: C. The basin's plan surface area**
 
@@ -2777,12 +2777,12 @@ Surface overflow rate is flow divided by basin surface area, and particles settl
 
 In an upflow solids-contact clarifier, the sludge blanket serves what role?
 
-- **A.** It filters rising water by contact with existing floc
-- **B.** It adds the final disinfectant to the clarified water
-- **C.** It sets billing
-- **D.** It warms the water
+- **A.** It filters rising water through floc
+- **B.** It adds oxygen to the raw water
+- **C.** It measures the flow through the unit
+- **D.** It stores chlorine for contact time
 
-**Answer: A. It filters rising water by contact with existing floc**
+**Answer: A. It filters rising water through floc**
 
 Rising water passes through a suspended sludge blanket, and contact with existing floc helps capture new particles.
 
@@ -2790,9 +2790,9 @@ Rising water passes through a suspended sludge blanket, and contact with existin
 
 A high weir overflow rate at a basin's outlet can cause what problem?
 
-- **A.** A billing change
-- **B.** A permanent rise in the finished water hardness delivered
-- **C.** A warmer basin
+- **A.** A lower flow to the next process
+- **B.** A longer detention time than designed
+- **C.** Septic sludge at the inlet baffle
 - **D.** Carryover of light floc onto the filters
 
 **Answer: D. Carryover of light floc onto the filters**
@@ -2803,12 +2803,12 @@ Excessive weir loading pulls light floc up and over the launders, carrying solid
 
 Short-circuiting in a sedimentation basin reduces performance because it does what?
 
-- **A.** Cuts billing
-- **B.** Lets water reach the outlet in less than the design time
-- **C.** Permanently stops all floc from forming in the basin
-- **D.** Warms the water
+- **A.** Makes the floc too heavy to stay suspended
+- **B.** Lets water leave before the design time
+- **C.** Lets sludge build up at the inlet end
+- **D.** Raises the water level above the weirs
 
-**Answer: B. Lets water reach the outlet in less than the design time**
+**Answer: B. Lets water leave before the design time**
 
 Short-circuiting routes water to the outlet faster than the design detention, giving floc too little time to settle.
 
@@ -2816,9 +2816,9 @@ Short-circuiting routes water to the outlet faster than the design detention, gi
 
 A dual-media filter places coarse anthracite above fine sand to achieve what?
 
-- **A.** A warmer bed
-- **B.** A billing change
-- **C.** A single thin layer that clogs right at the surface
+- **A.** A lower backwash rate than sand alone needs
+- **B.** Removal of dissolved salts by the coal layer
+- **C.** Surface straining that keeps solids on top
 - **D.** Depth filtration that uses more of the bed
 
 **Answer: D. Depth filtration that uses more of the bed**
@@ -2829,12 +2829,12 @@ Coarser media on top and finer below lets particles penetrate deeper, using the 
 
 Mudballs forming in a filter bed are a sign of what?
 
-- **A.** Inadequate backwash leaving agglomerated media and solids
-- **B.** A perfectly clean bed that is ready for a long run
-- **C.** A warm room
-- **D.** A new dial
+- **A.** Backwash that leaves solids behind
+- **B.** A backwash rate that is too high
+- **C.** A chlorine residual that is too low
+- **D.** Media that was bought in the wrong size
 
-**Answer: A. Inadequate backwash leaving agglomerated media and solids**
+**Answer: A. Backwash that leaves solids behind**
 
 Mudballs are clumps of media and trapped solids left by poor backwash, and they reduce effective area and run length.
 
@@ -2842,12 +2842,12 @@ Mudballs are clumps of media and trapped solids left by poor backwash, and they 
 
 Running a filter to waste after backwash accomplishes what?
 
-- **A.** Warming the filtrate
-- **B.** Adding the final disinfectant to the ripening filtrate
-- **C.** Diverting the turbid ripening water from the clearwell
-- **D.** Setting billing
+- **A.** Raising the water level in the clearwell
+- **B.** Cooling the media before a new run
+- **C.** Diverting turbid ripening water
+- **D.** Testing the backwash pump at full flow
 
-**Answer: C. Diverting the turbid ripening water from the clearwell**
+**Answer: C. Diverting turbid ripening water**
 
 Filter-to-waste sends the higher-turbidity ripening water to waste until the filter settles, protecting finished-water quality.
 
@@ -2855,10 +2855,10 @@ Filter-to-waste sends the higher-turbidity ripening water to waste until the fil
 
 Air binding in a filter most commonly results from what?
 
-- **A.** A warmer room
+- **A.** A leak in the wall of the clearwell
 - **B.** Gases coming out of solution within the bed
-- **C.** A new gauge
-- **D.** A sudden drop in the hardness of the applied water
+- **C.** Chlorine gas released from the residual
+- **D.** Air pumped in during surface wash
 
 **Answer: B. Gases coming out of solution within the bed**
 
@@ -2868,12 +2868,12 @@ Dissolved gases released in the bed, often with negative head, blind parts of th
 
 Negative head develops in a gravity filter when what happens?
 
-- **A.** The dial resets
-- **B.** The room cools
-- **C.** Head loss exceeds the water depth above the media
-- **D.** The finished water hardness rises above the plant target
+- **A.** The raw water is colder than the filter
+- **B.** The clearwell fills above the underdrain
+- **C.** Head loss exceeds the water depth
+- **D.** The backwash pump runs too long
 
-**Answer: C. Head loss exceeds the water depth above the media**
+**Answer: C. Head loss exceeds the water depth**
 
 When head loss through a dirtying bed exceeds the water depth over it, pressure in the bed drops below atmospheric, risking air binding.
 
@@ -2881,9 +2881,9 @@ When head loss through a dirtying bed exceeds the water depth over it, pressure 
 
 A declining-rate filter differs from a constant-rate filter in that its flow does what?
 
-- **A.** Changes the billing
-- **B.** Holds exactly one fixed value for the whole run
-- **C.** Warms over the run
+- **A.** Reverses when head loss reaches its limit
+- **B.** Stays the same through the full run
+- **C.** Rises steadily as the filter clogs
 - **D.** Starts high when clean and tapers as it clogs
 
 **Answer: D. Starts high when clean and tapers as it clogs**
@@ -2894,10 +2894,10 @@ In declining-rate operation a clean filter takes more flow and the rate falls as
 
 Chloramine is often chosen as a distribution-system residual for what reason?
 
-- **A.** It cuts billing
+- **A.** It removes lead scale from old mains
 - **B.** It is more stable and forms fewer regulated byproducts
-- **C.** It disinfects far faster than free chlorine in the plant
-- **D.** It warms the water
+- **C.** It is stronger and acts faster than free chlorine
+- **D.** It needs no ammonia control in the system
 
 **Answer: B. It is more stable and forms fewer regulated byproducts**
 
@@ -2908,9 +2908,9 @@ Chloramine persists longer in the distribution system and forms fewer regulated 
 Free chlorine earns more inactivation credit than chloramine because it is what?
 
 - **A.** A stronger, faster-acting disinfectant
-- **B.** A product that stays far more stable in long mains
-- **C.** A warmer chemical
-- **D.** A cheaper billing option
+- **B.** A longer lasting and more stable residual
+- **C.** A compound that doesn't react with organics
+- **D.** A form that needs no contact time
 
 **Answer: A. A stronger, faster-acting disinfectant**
 
@@ -2920,12 +2920,12 @@ Free chlorine inactivates pathogens faster than chloramine, so it earns greater 
 
 Ultraviolet disinfection inactivates pathogens mainly by doing what?
 
-- **A.** Warming the water
-- **B.** Setting billing
-- **C.** Damaging their nucleic acids so they no longer reproduce
-- **D.** Leaving a lasting residual throughout the distribution mains
+- **A.** Coating them with a chlorine layer
+- **B.** Heating the water above 100 degrees F
+- **C.** Damaging their genetic material
+- **D.** Raising the pH inside the cell
 
-**Answer: C. Damaging their nucleic acids so they no longer reproduce**
+**Answer: C. Damaging their genetic material**
 
 UV light damages the DNA and RNA of microorganisms so they fail to reproduce, but it leaves no lasting residual in the system.
 
@@ -2933,9 +2933,9 @@ UV light damages the DNA and RNA of microorganisms so they fail to reproduce, bu
 
 Ozonating a bromide-bearing water raises concern about forming what byproduct?
 
-- **A.** A warmer stream
-- **B.** A billing code
-- **C.** A harmless general increase in the water's hardness
+- **A.** Chloroform, a type of trihalomethane
+- **B.** Nitrite, a product of nitrification
+- **C.** Chlorite, a byproduct of chlorine dioxide
 - **D.** Bromate, a regulated disinfection byproduct
 
 **Answer: D. Bromate, a regulated disinfection byproduct**
@@ -2946,10 +2946,10 @@ Ozone can oxidize bromide to bromate, a regulated byproduct, so bromide-bearing 
 
 Reverse osmosis is applied in treatment primarily to remove what?
 
-- **A.** Large settleable grit entering ahead of the basins
+- **A.** Large floc that escapes the clarifier
 - **B.** Dissolved salts and other dissolved contaminants
-- **C.** A billing tier
-- **D.** A warm layer
+- **C.** Sand and grit from the raw water
+- **D.** Dissolved gases such as oxygen and nitrogen
 
 **Answer: B. Dissolved salts and other dissolved contaminants**
 
@@ -2959,12 +2959,12 @@ Reverse osmosis forces water through a semipermeable membrane that rejects disso
 
 Packed-tower aeration is well suited to removing what from groundwater?
 
-- **A.** Volatile organic compounds and some dissolved gases
-- **B.** Suspended clay particles that cause raw-water turbidity
-- **C.** A warm layer
-- **D.** A billing code
+- **A.** Volatile organics and some gases
+- **B.** Calcium, magnesium and other hardness ions
+- **C.** Nitrate, sulfate and other dissolved salts
+- **D.** Giardia cysts and other protozoa
 
-**Answer: A. Volatile organic compounds and some dissolved gases**
+**Answer: A. Volatile organics and some gases**
 
 Air stripping in a packed tower transfers volatile organic compounds and gases such as radon from the water to the air.
 
@@ -2972,12 +2972,12 @@ Air stripping in a packed tower transfers volatile organic compounds and gases s
 
 Granular activated carbon is added to a plant specifically to control what?
 
-- **A.** Taste and odor compounds and some dissolved organics
-- **B.** The suspended grit entering at the plant headworks
-- **C.** A warm layer
-- **D.** A billing tier
+- **A.** Taste and odor compounds
+- **B.** Hardness and alkalinity in the raw water
+- **C.** Fluoride and nitrate from the source
+- **D.** Coliform bacteria in the clearwell
 
-**Answer: A. Taste and odor compounds and some dissolved organics**
+**Answer: A. Taste and odor compounds**
 
 GAC adsorbs taste and odor compounds and dissolved organics, so it is added where those are the treatment concern.
 
@@ -2985,12 +2985,12 @@ GAC adsorbs taste and odor compounds and dissolved organics, so it is added wher
 
 A centrifugal pump that rattles and loses output as suction conditions worsen is likely experiencing what?
 
-- **A.** A gradual rise in the hardness of the pumped water
-- **B.** Cavitation from insufficient net positive suction head
-- **C.** A new gauge
-- **D.** A warmer room
+- **A.** Water hammer from a closing valve
+- **B.** Cavitation from low suction head
+- **C.** Normal wear of the shaft packing
+- **D.** Overload from too much suction pressure
 
-**Answer: B. Cavitation from insufficient net positive suction head**
+**Answer: B. Cavitation from low suction head**
 
 Cavitation occurs when suction pressure drops too low and vapor bubbles form and collapse, causing noise, vibration, and lost output.
 
@@ -2998,12 +2998,12 @@ Cavitation occurs when suction pressure drops too low and vapor bubbles form and
 
 Why is there a practical limit to how high a centrifugal pump can lift water on its suction side?
 
-- **A.** The dial resets at height
-- **B.** The motor steadily warms the water as it is lifted upward
-- **C.** Atmospheric pressure can only push water up so far
-- **D.** Billing rises with lift
+- **A.** The check valve would open too slowly
+- **B.** The motor would overheat at greater heights
+- **C.** Air pressure can push water up only so far
+- **D.** Water becomes too heavy above that point
 
-**Answer: C. Atmospheric pressure can only push water up so far**
+**Answer: C. Air pressure can push water up only so far**
 
 Suction lift relies on atmospheric pressure pushing water into the pump, which limits practical suction lift regardless of pump size.
 
@@ -3011,12 +3011,12 @@ Suction lift relies on atmospheric pressure pushing water into the pump, which l
 
 A centrifugal pump gradually delivers less head at the same speed over years. A likely cause is what?
 
-- **A.** A steady rise in the hardness of the pumped water
-- **B.** A cooler motor
-- **C.** A new dial
-- **D.** Impeller and wear-ring erosion increasing internal slip
+- **A.** A discharge valve that has been opened wider
+- **B.** Suction pressure that has risen over time
+- **C.** A motor that is wired for higher voltage
+- **D.** Impeller and wear-ring erosion
 
-**Answer: D. Impeller and wear-ring erosion increasing internal slip**
+**Answer: D. Impeller and wear-ring erosion**
 
 Worn impellers and wear rings let more water slip back internally, so the pump produces less head at a given speed.
 
@@ -3024,12 +3024,12 @@ Worn impellers and wear rings let more water slip back internally, so the pump p
 
 A mechanical seal is chosen over packing on a pump mainly to do what?
 
-- **A.** Warm the bearing
-- **B.** Reduce leakage and routine adjustment at the shaft
-- **C.** Set the billing
-- **D.** Permanently remove the need to ever service the pump
+- **A.** Let water drip to cool the shaft
+- **B.** Reduce leakage at the shaft
+- **C.** Reduce the first cost of the pump
+- **D.** Raise the pump's flow at the same head
 
-**Answer: B. Reduce leakage and routine adjustment at the shaft**
+**Answer: B. Reduce leakage at the shaft**
 
 A mechanical seal limits shaft leakage and the routine gland adjustment packing needs, lowering maintenance and water loss.
 
@@ -3037,10 +3037,10 @@ A mechanical seal limits shaft leakage and the routine gland adjustment packing 
 
 An insulation resistance, or megger, test on a pump motor checks for what?
 
-- **A.** A new seal
-- **B.** A warmer room
+- **A.** A shaft that is out of alignment
+- **B.** Worn bearings at the drive end
 - **C.** Degraded winding insulation before a failure
-- **D.** The exact flow the pump will deliver today
+- **D.** Loose bolts between the motor and its base
 
 **Answer: C. Degraded winding insulation before a failure**
 
@@ -3050,12 +3050,12 @@ A megger test measures winding insulation resistance, flagging moisture or break
 
 Oil analysis on a pump gearbox is used to detect what?
 
-- **A.** Wear metals and contamination that signal internal wear
-- **B.** The finished water hardness delivered to customers
-- **C.** A new dial
-- **D.** A warmer room
+- **A.** Metals that signal internal wear
+- **B.** Low pressure at the pump suction
+- **C.** The age of the pump's paint
+- **D.** The hardness of the pumped water
 
-**Answer: A. Wear metals and contamination that signal internal wear**
+**Answer: A. Metals that signal internal wear**
 
 Analyzing gearbox oil for wear metals and contaminants reveals internal wear or lubrication problems before a breakdown.
 
@@ -3063,9 +3063,9 @@ Analyzing gearbox oil for wear metals and contaminants reveals internal wear or 
 
 A pump operates at the point where its pump curve meets what?
 
-- **A.** The billing tier
-- **B.** The single highest pressure the casing can take
-- **C.** The water color
+- **A.** The pump's shutoff head
+- **B.** The motor's rated speed line
+- **C.** The static level of the wet well
 - **D.** The system head curve of the piping
 
 **Answer: D. The system head curve of the piping**
@@ -3076,10 +3076,10 @@ A pump runs where its head-capacity curve intersects the system head curve, whic
 
 A centrifugal pump that spins but moves no water has most likely lost what?
 
-- **A.** Its paint coat
+- **A.** Its packing gland, letting water drip
 - **B.** Its prime, leaving air trapped in the casing
-- **C.** Its connection to the plant billing system
-- **D.** Its warm room
+- **C.** Its coupling guard, exposing the shaft
+- **D.** Its base bolts, letting the frame move
 
 **Answer: B. Its prime, leaving air trapped in the casing**
 
@@ -3089,12 +3089,12 @@ A centrifugal pump must be primed, so air trapped in the casing stops it from de
 
 Poor shaft alignment between a motor and pump most directly causes what?
 
-- **A.** A rise in the hardness of the pumped water
-- **B.** A new gauge
-- **C.** A warmer room
-- **D.** Vibration and premature bearing and coupling wear
+- **A.** Low voltage at the motor terminals
+- **B.** Scale buildup inside the casing
+- **C.** A higher flow than the pump's rating
+- **D.** Vibration and early bearing wear
 
-**Answer: D. Vibration and premature bearing and coupling wear**
+**Answer: D. Vibration and early bearing wear**
 
 Misalignment imposes cyclic loads that cause vibration and wear out bearings, couplings, and seals before their time.
 
@@ -3102,12 +3102,12 @@ Misalignment imposes cyclic loads that cause vibration and wear out bearings, co
 
 Reducing pump output with a variable-frequency drive saves energy over throttling a valve because it does what?
 
-- **A.** Lowers the energy the pump adds rather than wasting it
-- **B.** Permanently raises the delivered pressure at the taps
-- **C.** Warms the water
-- **D.** Cuts billing
+- **A.** Lowers the energy that the pump adds
+- **B.** Permanently raises the pressure at the taps
+- **C.** Keeps the motor at full speed and load
+- **D.** Moves the friction loss to the suction side
 
-**Answer: A. Lowers the energy the pump adds rather than wasting it**
+**Answer: A. Lowers the energy that the pump adds**
 
 A drive lowers the energy the pump imparts to match demand, while a throttling valve wastes energy as head loss across the valve.
 
@@ -3115,12 +3115,12 @@ A drive lowers the energy the pump imparts to match demand, while a throttling v
 
 A slamming check valve on pump shutdown points to what concern?
 
-- **A.** A new dial
-- **B.** A warmer pump
-- **C.** Water hammer from reverse flow closing it hard
-- **D.** A gradual rise in the hardness of the water
+- **A.** Low chlorine residual behind the valve
+- **B.** A pump that is too small for the system
+- **C.** Water hammer from reverse flow
+- **D.** Air trapped at the pump's discharge
 
-**Answer: C. Water hammer from reverse flow closing it hard**
+**Answer: C. Water hammer from reverse flow**
 
 A check valve that slams allows brief reverse flow before closing, producing water hammer that a slow-closing valve would prevent.
 
@@ -3128,12 +3128,12 @@ A check valve that slams allows brief reverse flow before closing, producing wat
 
 An air-release valve on a pipeline high point is installed to do what?
 
-- **A.** Add the final disinfectant right at the high point
-- **B.** Set the billing
-- **C.** Warm the pipe
-- **D.** Vent accumulated air that would restrict flow
+- **A.** Drain sediment from the low side
+- **B.** Hold a constant downstream pressure
+- **C.** Stop reverse flow when the pump stops
+- **D.** Vent air that would restrict flow
 
-**Answer: D. Vent accumulated air that would restrict flow**
+**Answer: D. Vent air that would restrict flow**
 
 Air collects at high points and throttles flow, so an air-release valve vents it to keep the line's capacity and avoid surges.
 
@@ -3141,12 +3141,12 @@ Air collects at high points and throttles flow, so an air-release valve vents it
 
 An altitude valve on a distribution tank is used to do what?
 
-- **A.** Warm the tank
-- **B.** Cut billing
-- **C.** Stop inflow when the tank reaches a set level
-- **D.** Raise the hardness of the stored water each day
+- **A.** Drain the tank when a leak is found
+- **B.** Add air to the water as the tank fills
+- **C.** Stop inflow when the tank is full
+- **D.** Raise the pressure below the tank
 
-**Answer: C. Stop inflow when the tank reaches a set level**
+**Answer: C. Stop inflow when the tank is full**
 
 An altitude valve closes to stop inflow when the tank reaches its set level, preventing overflow without constant operator action.
 
@@ -3154,12 +3154,12 @@ An altitude valve closes to stop inflow when the tank reaches its set level, pre
 
 A pressure-reducing valve in a distribution system is installed to do what?
 
-- **A.** Hold downstream pressure below a set maximum
-- **B.** Warm the main
-- **C.** Permanently remove the need to ever read meters
-- **D.** Set billing
+- **A.** Hold downstream pressure below a limit
+- **B.** Measure the flow into each zone
+- **C.** Raise pressure when demand is high
+- **D.** Release air from the top of the main
 
-**Answer: A. Hold downstream pressure below a set maximum**
+**Answer: A. Hold downstream pressure below a limit**
 
 A pressure-reducing valve throttles to keep downstream pressure at or below a target, protecting pipes and customer plumbing.
 
@@ -3167,12 +3167,12 @@ A pressure-reducing valve throttles to keep downstream pressure at or below a ta
 
 Why is the fail-safe position of a critical valve's actuator defined in advance?
 
-- **A.** So the valve raises the delivered pressure on failure
-- **B.** So a power or air loss leaves the process in a safe state
-- **C.** To cut billing
-- **D.** To warm the valve
+- **A.** So the valve moves faster in normal use
+- **B.** So a power or air loss leaves a safe state
+- **C.** So the actuator uses less power each day
+- **D.** So operators can open it by hand sooner
 
-**Answer: B. So a power or air loss leaves the process in a safe state**
+**Answer: B. So a power or air loss leaves a safe state**
 
 Defining whether a valve fails open or closed ensures a loss of power or air leaves the process in a safe, predictable state.
 
@@ -3180,10 +3180,10 @@ Defining whether a valve fails open or closed ensures a loss of power or air lea
 
 A diaphragm metering pump sets its dose chiefly by adjusting what?
 
-- **A.** The room temperature
-- **B.** The billing code
+- **A.** Pipe length and tank height
+- **B.** Motor voltage and water temperature
 - **C.** Stroke length and stroke frequency
-- **D.** The color of the chemical in the day tank
+- **D.** Suction pressure and chemical color
 
 **Answer: C. Stroke length and stroke frequency**
 
@@ -3193,12 +3193,12 @@ A diaphragm metering pump meters chemical by changing stroke length and frequenc
 
 A draw-down calibration cylinder on a metering pump lets an operator do what?
 
-- **A.** Warm the chemical
-- **B.** Measure the actual volume delivered over a timed interval
-- **C.** Raise the finished water hardness delivered to customers
-- **D.** Set the billing
+- **A.** Store a day's supply of the chemical
+- **B.** Measure the volume delivered over time
+- **C.** Mix the chemical to the right strength
+- **D.** Relieve pressure on the discharge line
 
-**Answer: B. Measure the actual volume delivered over a timed interval**
+**Answer: B. Measure the volume delivered over time**
 
 Timing how fast the pump empties a graduated cylinder gives the true delivered volume, which is compared to the dial setting.
 
@@ -3206,12 +3206,12 @@ Timing how fast the pump empties a graduated cylinder gives the true delivered v
 
 Carrier water at a chemical injection point serves what purpose?
 
-- **A.** Dilutes and carries the chemical into the main flow
-- **B.** Sets the billing
-- **C.** Warms the chemical
-- **D.** Adds the final disinfectant downstream of the point
+- **A.** Dilutes and carries the chemical
+- **B.** Cleans the storage tank between deliveries
+- **C.** Raises the strength of the chemical feed
+- **D.** Cools the pump's motor and gearbox
 
-**Answer: A. Dilutes and carries the chemical into the main flow**
+**Answer: A. Dilutes and carries the chemical**
 
 Carrier water dilutes the concentrated feed and sweeps it into the process stream for good mixing at the injection point.
 
@@ -3219,12 +3219,12 @@ Carrier water dilutes the concentrated feed and sweeps it into the process strea
 
 A gas chlorinator's vacuum regulator improves safety by doing what?
 
-- **A.** Raising the hardness of the treated water daily
-- **B.** Setting the billing
-- **C.** Warming the gas line
-- **D.** Keeping the chlorine under vacuum so a leak draws air in
+- **A.** Heating the gas so that it feeds faster
+- **B.** Mixing the gas with ammonia in the line
+- **C.** Raising the pressure so that leaks are heard
+- **D.** Keeping the gas under vacuum
 
-**Answer: D. Keeping the chlorine under vacuum so a leak draws air in**
+**Answer: D. Keeping the gas under vacuum**
 
 A vacuum regulator keeps chlorine gas under vacuum, so a break in the line draws air inward rather than releasing gas.
 
@@ -3232,12 +3232,12 @@ A vacuum regulator keeps chlorine gas under vacuum, so a break in the line draws
 
 A day tank on a bulk chemical system is used to do what?
 
-- **A.** Set billing
-- **B.** Warm the chemical
-- **C.** Permanently end the need to ever test the chemical
-- **D.** Hold a measured day's supply for controlled feed
+- **A.** Collect overflow from the clearwell
+- **B.** Store the full bulk delivery outdoors
+- **C.** Mix two chemicals before they are fed
+- **D.** Hold a measured supply for one day
 
-**Answer: D. Hold a measured day's supply for controlled feed**
+**Answer: D. Hold a measured supply for one day**
 
 A day tank holds a measured amount so feed is controlled and a bulk-tank failure does not dump excess chemical into the process.
 
@@ -3245,12 +3245,12 @@ A day tank holds a measured amount so feed is controlled and a bulk-tank failure
 
 An anti-siphon valve on a chemical feed line prevents what?
 
-- **A.** A warmer feed line
-- **B.** A rise in the hardness of the treated water
-- **C.** Uncontrolled siphoning of chemical into the main
-- **D.** A billing change
+- **A.** Air from entering at the pump's suction
+- **B.** Loss of prime when the tank is refilled
+- **C.** Siphoning of chemical into the main
+- **D.** Scale from forming at the injection point
 
-**Answer: C. Uncontrolled siphoning of chemical into the main**
+**Answer: C. Siphoning of chemical into the main**
 
 An anti-siphon device stops the process flow from siphoning chemical through an idle feeder into the water uncontrolled.
 
@@ -3258,12 +3258,12 @@ An anti-siphon device stops the process flow from siphoning chemical through an 
 
 Within a plant SCADA system, a programmable logic controller mainly does what?
 
-- **A.** Warms the panel
-- **B.** Executes control logic on field inputs and outputs
-- **C.** Bills the customers for the water that they use
-- **D.** Tints the water
+- **A.** Displays graphics for the operator on duty
+- **B.** Runs control logic on inputs and outputs
+- **C.** Stores years of trend data for reports
+- **D.** Prints the monthly compliance report
 
-**Answer: B. Executes control logic on field inputs and outputs**
+**Answer: B. Runs control logic on inputs and outputs**
 
 A PLC reads field sensors and drives outputs by running control logic, forming the local control layer of a SCADA system.
 
@@ -3272,9 +3272,9 @@ A PLC reads field sensors and drives outputs by running control logic, forming t
 A 4-20 mA instrument signal is favored because a reading of 0 mA indicates what?
 
 - **A.** A broken loop rather than a true zero value
-- **B.** A warmer room
-- **C.** A new dial
-- **D.** The finished water hardness delivered to customers
+- **B.** A process value at the top of its range
+- **C.** A sensor that has just been calibrated
+- **D.** A tank that has just been drained
 
 **Answer: A. A broken loop rather than a true zero value**
 
@@ -3284,10 +3284,10 @@ In a 4-20 mA loop the live zero is 4 mA, so 0 mA signals a broken wire or dead i
 
 Why does a supervisor prune nuisance alarms from an HMI?
 
-- **A.** It cuts billing
+- **A.** Fewer alarms let the plant run unattended
 - **B.** Too many alarms can mask the ones that matter
-- **C.** It warms the panel
-- **D.** Fewer alarms raise the delivered pressure at the taps
+- **C.** Alarms are allowed only on the day shift
+- **D.** Each alarm uses up the server's memory
 
 **Answer: B. Too many alarms can mask the ones that matter**
 
@@ -3298,9 +3298,9 @@ A flood of nuisance alarms causes fatigue and can hide a critical alarm, so alar
 A SCADA historian supports operations by doing what?
 
 - **A.** Storing trend data for analysis and reporting
-- **B.** Warming the servers
-- **C.** Setting the billing
-- **D.** Adding the final disinfectant on a fixed schedule
+- **B.** Blocking outside access to the network
+- **C.** Turning real-time data into control signals
+- **D.** Opening valves when a tank is low
 
 **Answer: A. Storing trend data for analysis and reporting**
 
@@ -3310,9 +3310,9 @@ A historian archives process data over time, letting operators trend performance
 
 An online pH probe reading steadily off from grab samples most likely needs what?
 
-- **A.** A new billing code
-- **B.** A warmer sample
-- **C.** A rise in the hardness target for the finished water
+- **A.** A higher acid dose to bring the reading down
+- **B.** A new alarm limit set to match the offset
+- **C.** A larger sample line to raise the flow
 - **D.** Cleaning and recalibration of the fouled probe
 
 **Answer: D. Cleaning and recalibration of the fouled probe**
@@ -3323,12 +3323,12 @@ A probe drifting away from grab samples is usually fouled or out of calibration,
 
 An automatic transfer switch at a plant does what during a utility outage?
 
-- **A.** Sets the billing
-- **B.** Raises the hardness delivered to the customers daily
-- **C.** Connects critical loads to the standby generator
-- **D.** Warms the switchgear
+- **A.** Charges the batteries in the control panel
+- **B.** Shuts down the plant until power returns
+- **C.** Connects key loads to the generator
+- **D.** Sends generator power back to the utility
 
-**Answer: C. Connects critical loads to the standby generator**
+**Answer: C. Connects key loads to the generator**
 
 An automatic transfer switch senses a utility outage and connects critical plant loads to the standby generator, then transfers back.
 
@@ -3337,9 +3337,9 @@ An automatic transfer switch senses a utility outage and connects critical plant
 Before servicing a pump motor's electrical connections, an operator must do what first?
 
 - **A.** Lock out and tag out the energy source
-- **B.** Warm the panel
-- **C.** Raise the finished water hardness delivered
-- **D.** Set the billing
+- **B.** Call the utility to lower the voltage
+- **C.** Close the discharge valve and drain the pump
+- **D.** Put on a hard hat and safety vest
 
 **Answer: A. Lock out and tag out the energy source**
 
@@ -3349,12 +3349,12 @@ Locking and tagging out the energy source ensures the equipment cannot be energi
 
 Surge and lightning protection on plant electronics is provided chiefly to do what?
 
-- **A.** Cut the billing
-- **B.** Warm the panel
-- **C.** Divert transient over-voltages away from equipment
-- **D.** Raise the delivered pressure at the customer taps
+- **A.** Balance the load among the three phases
+- **B.** Store power for use in an outage
+- **C.** Divert voltage spikes from equipment
+- **D.** Raise the voltage during a brownout
 
-**Answer: C. Divert transient over-voltages away from equipment**
+**Answer: C. Divert voltage spikes from equipment**
 
 Surge protection diverts transient over-voltages from lightning or switching to ground, protecting sensitive controls and instruments.
 
@@ -3362,9 +3362,9 @@ Surge protection diverts transient over-voltages from lightning or switching to 
 
 A standby generator's output is checked for voltage and frequency because sensitive controls need what?
 
-- **A.** A new billing tier
-- **B.** A warmer panel
-- **C.** A permanent rise in the finished water hardness
+- **A.** Power that rises and falls with demand
+- **B.** A lower frequency than motors require
+- **C.** More current than the utility can provide
 - **D.** Stable power within their rated range
 
 **Answer: D. Stable power within their rated range**
@@ -3375,12 +3375,12 @@ Sensitive electronics need voltage and frequency within range, so generator outp
 
 Why does an operator flush a sample tap before collecting a distribution sample?
 
-- **A.** To tint the water
-- **B.** To clear stagnant water so the sample represents the main
-- **C.** To warm the sample before it enters the bottle
-- **D.** To set the billing
+- **A.** To raise the chlorine residual in the line
+- **B.** To sample the main, not stagnant water
+- **C.** To cool the tap to the holding temperature
+- **D.** To add air so that bacteria can survive
 
-**Answer: B. To clear stagnant water so the sample represents the main**
+**Answer: B. To sample the main, not stagnant water**
 
 Flushing removes stagnant water sitting in the service line so the collected sample represents water in the main, not the tap.
 
@@ -3388,12 +3388,12 @@ Flushing removes stagnant water sitting in the service line so the collected sam
 
 A composite sample differs from a grab sample in that it does what?
 
-- **A.** Changes the billing
-- **B.** Is drawn in a single instant from one point
-- **C.** Warms over time
-- **D.** Combines portions taken over time into one sample
+- **A.** Is collected without a sample bottle
+- **B.** Is taken at one place and one moment
+- **C.** Contains water from several wells at once
+- **D.** Combines portions taken over time
 
-**Answer: D. Combines portions taken over time into one sample**
+**Answer: D. Combines portions taken over time**
 
 A composite blends aliquots collected over a period, giving an average, while a grab captures conditions at one instant.
 
@@ -3401,10 +3401,10 @@ A composite blends aliquots collected over a period, giving an average, while a 
 
 A sample for dissolved metals is preserved with acid to do what?
 
-- **A.** Add the final disinfectant to the collected sample
-- **B.** Set the billing
+- **A.** Kill bacteria that would use the metals
+- **B.** Lower the turbidity of the sample
 - **C.** Keep the metals in solution until analysis
-- **D.** Warm the sample
+- **D.** Turn the metals into a visible color
 
 **Answer: C. Keep the metals in solution until analysis**
 
@@ -3414,12 +3414,12 @@ Acidifying a metals sample keeps the metals dissolved and prevents adsorption to
 
 A bottle for a coliform sample contains sodium thiosulfate to do what?
 
-- **A.** Raise the hardness of the collected sample
-- **B.** Neutralize the chlorine residual at collection
-- **C.** Set the billing
-- **D.** Warm the sample
+- **A.** Feed the bacteria until the test begins
+- **B.** Neutralize chlorine at collection
+- **C.** Show the collector where to stop filling
+- **D.** Lower the pH so that spores can't grow
 
-**Answer: B. Neutralize the chlorine residual at collection**
+**Answer: B. Neutralize chlorine at collection**
 
 Sodium thiosulfate quenches the disinfectant residual at collection so continued disinfection does not bias the result.
 
@@ -3428,9 +3428,9 @@ Sodium thiosulfate quenches the disinfectant residual at collection so continued
 A Lead and Copper Rule tap sample is collected as a first-draw after what condition?
 
 - **A.** At least six hours of no water use at the tap
-- **B.** A warmer morning
-- **C.** A full day of continuous flushing at the tap
-- **D.** A new billing cycle
+- **B.** At least one day of normal household use
+- **C.** Two minutes of flushing at full flow
+- **D.** Removal and cleaning of the faucet screen
 
 **Answer: A. At least six hours of no water use at the tap**
 
@@ -3440,10 +3440,10 @@ A first-draw LCR sample follows a stagnation period of at least six hours, captu
 
 Why are microbiological samples analyzed within a short holding time?
 
-- **A.** The hardness rises as the sample sits
+- **A.** The bottles lose their seal after an hour
 - **B.** Organism counts change as the sample ages
-- **C.** The billing changes
-- **D.** The sample warms slowly
+- **C.** The lab must report results the same day
+- **D.** The incubator can be used only in the morning
 
 **Answer: B. Organism counts change as the sample ages**
 
@@ -3453,9 +3453,9 @@ Bacterial populations shift during storage, so a short holding time keeps the re
 
 A matrix spike is analyzed to evaluate what?
 
-- **A.** The finished water hardness delivered to customers
-- **B.** A warmer bench
-- **C.** A new billing code
+- **A.** How often the instrument is calibrated
+- **B.** How much sample was collected in the field
+- **C.** How clean the reagent water was
 - **D.** How the sample matrix affects analyte recovery
 
 **Answer: D. How the sample matrix affects analyte recovery**
@@ -3467,9 +3467,9 @@ Adding a known amount to a sample and measuring recovery shows whether the matri
 An instrument calibration curve relates the instrument response to what?
 
 - **A.** Known concentrations of prepared standards
-- **B.** The room color
-- **C.** The monthly invoice totals billed to customers
-- **D.** The tank age
+- **B.** The age of the lamp in the instrument
+- **C.** The time that each sample was run
+- **D.** The volume of the sample cell
 
 **Answer: A. Known concentrations of prepared standards**
 
@@ -3479,12 +3479,12 @@ A calibration curve plots instrument response against known standard concentrati
 
 A method detection limit defines what for an analysis?
 
-- **A.** The exact level present in every source water
-- **B.** A warmer bench
-- **C.** The lowest level reliably distinguished from zero
-- **D.** A billing tier
+- **A.** The legal limit for the contaminant
+- **B.** The highest level that can be measured
+- **C.** The lowest level that is not just noise
+- **D.** The average of all results for the year
 
-**Answer: C. The lowest level reliably distinguished from zero**
+**Answer: C. The lowest level that is not just noise**
 
 The method detection limit is the smallest concentration that can be reliably reported as different from a blank for that method.
 
@@ -3492,12 +3492,12 @@ The method detection limit is the smallest concentration that can be reliably re
 
 Plotting a daily check-standard result on a control chart lets a lab do what?
 
-- **A.** Set the billing
-- **B.** See drift or loss of control before it affects data
-- **C.** Raise the finished water hardness delivered
-- **D.** Warm the standard
+- **A.** Correct old data that was out of limits
+- **B.** See drift before it affects data
+- **C.** Skip the blanks for the rest of the week
+- **D.** Combine results from different methods
 
-**Answer: B. See drift or loss of control before it affects data**
+**Answer: B. See drift before it affects data**
 
 A control chart trends a repeated check standard, so an analyst spots drift or an out-of-control condition before it biases results.
 
@@ -3506,9 +3506,9 @@ A control chart trends a repeated check standard, so an analyst spots drift or a
 A laboratory analyzes a proficiency-testing sample to demonstrate what?
 
 - **A.** Its results agree with a known reference value
-- **B.** A new billing tier
-- **C.** A warmer bench
-- **D.** The finished water hardness delivered to customers
+- **B.** Its reagents came from an approved vendor
+- **C.** Its samples were collected on schedule
+- **D.** Its costs are lower than those of other labs
 
 **Answer: A. Its results agree with a known reference value**
 
@@ -3518,10 +3518,10 @@ A proficiency-testing sample of known value checks whether the lab's results are
 
 Why does an analyst check reagent expiration dates before a run?
 
-- **A.** They cut billing
-- **B.** They warm the bench
+- **A.** Dates show which analyst made the reagent
+- **B.** Fresh reagents make the test run faster
 - **C.** Degraded reagents can bias the result
-- **D.** Fresh reagents raise the delivered pressure at taps
+- **D.** Expired reagents can't be ordered again
 
 **Answer: C. Degraded reagents can bias the result**
 
@@ -3531,9 +3531,9 @@ Expired or degraded reagents can shift a measurement, so dates are checked and o
 
 In the DPD method, reading free chlorine before the second reagent distinguishes it from what?
 
-- **A.** A warmer sample
-- **B.** A billing tier
-- **C.** The suspended solids scattering light in the cell
+- **A.** The chloride left after the reaction
+- **B.** The turbidity that scatters light
+- **C.** The dissolved oxygen in the sample
 - **D.** The combined chlorine measured as total
 
 **Answer: D. The combined chlorine measured as total**
@@ -3544,12 +3544,12 @@ DPD develops color with free chlorine first; adding iodide then includes combine
 
 An amperometric titrator measures chlorine by detecting what?
 
-- **A.** A warmer cell
-- **B.** A current proportional to the chlorine present
-- **C.** A billing code
-- **D.** The color the sample turns inside a glass tube
+- **A.** A color that deepens with chlorine
+- **B.** A current that matches the chlorine
+- **C.** The weight of the solid that forms
+- **D.** The heat given off by the reaction
 
-**Answer: B. A current proportional to the chlorine present**
+**Answer: B. A current that matches the chlorine**
 
 An amperometric endpoint titration senses the current from chlorine, giving an accurate residual that avoids some color interferences.
 
@@ -3557,12 +3557,12 @@ An amperometric endpoint titration senses the current from chlorine, giving an a
 
 Oxidized manganese in a sample can bias a chlorine residual reading because it does what?
 
-- **A.** Sets the billing
-- **B.** Lowers the hardness value of the measured sample over time
-- **C.** Reacts like a disinfectant and reads as extra chlorine
-- **D.** Warms the sample
+- **A.** Turns the sample too dark to be read
+- **B.** Uses up the reagent and reads as zero
+- **C.** Reacts and reads as extra chlorine
+- **D.** Absorbs chlorine onto its surface
 
-**Answer: C. Reacts like a disinfectant and reads as extra chlorine**
+**Answer: C. Reacts and reads as extra chlorine**
 
 Oxidized manganese develops color or current like chlorine in some methods, so it can be mistaken for additional residual.
 
@@ -3570,12 +3570,12 @@ Oxidized manganese develops color or current like chlorine in some methods, so i
 
 Zeroing a colorimeter on a reagent blank before reading chlorine does what?
 
-- **A.** Warms the cell
-- **B.** Sets the billing
-- **C.** Raises the finished water hardness delivered to every served customer
-- **D.** Sets the instrument to read only the reagent's added color
+- **A.** Doubles the range of the instrument
+- **B.** Removes chlorine from the glass cell
+- **C.** Cools the meter to the sample's temperature
+- **D.** Sets the zero for the reagent's own color
 
-**Answer: D. Sets the instrument to read only the reagent's added color**
+**Answer: D. Sets the zero for the reagent's own color**
 
 Zeroing on a blank subtracts the sample's own color and the reagent background, so the reading reflects the analyte alone.
 
@@ -3584,9 +3584,9 @@ Zeroing on a blank subtracts the sample's own color and the reagent background, 
 Why is a chlorine residual measured promptly in the field rather than later at the lab?
 
 - **A.** The residual decays during transport and storage
-- **B.** The billing changes
-- **C.** The hardness changes a lot during transport
-- **D.** The sample warms slowly
+- **B.** Field tests don't need any reagents
+- **C.** The lab isn't allowed to test for chlorine
+- **D.** Chlorine grows stronger as it is shaken
 
 **Answer: A. The residual decays during transport and storage**
 
@@ -3596,12 +3596,12 @@ Chlorine residual decays with time and handling, so it is measured promptly on s
 
 A defined-substrate enzyme coliform test gives a positive result by producing what?
 
-- **A.** A warmer vial
-- **B.** A color or fluorescence change in the medium
-- **C.** A settled layer of grit in the bottom of the vial
-- **D.** A billing code
+- **A.** Colonies that can be counted by eye
+- **B.** A color or fluorescence change
+- **C.** Gas bubbles trapped in a small tube
+- **D.** A drop in the pH of the bottle
 
-**Answer: B. A color or fluorescence change in the medium**
+**Answer: B. A color or fluorescence change**
 
 Defined-substrate tests produce a color or fluorescence when target enzymes act on the medium, indicating coliforms or E. coli.
 
@@ -3609,12 +3609,12 @@ Defined-substrate tests produce a color or fluorescence when target enzymes act 
 
 A most-probable-number result reports coliforms as what?
 
-- **A.** A statistical estimate from multiple tube results
-- **B.** A billing tier
-- **C.** An exact direct count of each organism present
-- **D.** A warmer tube
+- **A.** An estimate based on statistics
+- **B.** The average weight of the colonies
+- **C.** An exact count of each living cell
+- **D.** A yes or no answer for the system
 
-**Answer: A. A statistical estimate from multiple tube results**
+**Answer: A. An estimate based on statistics**
 
 The most-probable-number method estimates density statistically from the pattern of positive tubes, rather than a direct count.
 
@@ -3622,12 +3622,12 @@ The most-probable-number method estimates density statistically from the pattern
 
 Why is incubation temperature and time controlled closely in coliform testing?
 
-- **A.** The billing changes
-- **B.** The hardness of the sample shifts with temperature
-- **C.** Target organisms grow correctly within a set window
-- **D.** The vial warms the room
+- **A.** The color reagent works only at night
+- **B.** Cooler samples give higher counts
+- **C.** Target organisms need a set window
+- **D.** Longer incubation removes false colonies
 
-**Answer: C. Target organisms grow correctly within a set window**
+**Answer: C. Target organisms need a set window**
 
 Coliform methods specify incubation temperature and time because growth and the test reaction depend on those conditions.
 
@@ -3635,12 +3635,12 @@ Coliform methods specify incubation temperature and time because growth and the 
 
 A rising heterotrophic plate count in the distribution system suggests what?
 
-- **A.** A billing code
-- **B.** A warmer main
-- **C.** A direct measurement of the delivered hardness
-- **D.** General bacterial regrowth, often with low residual
+- **A.** Raw sewage entering at the plant
+- **B.** Water that has become too hard
+- **C.** A main that has been recently disinfected
+- **D.** General regrowth, often with low residual
 
-**Answer: D. General bacterial regrowth, often with low residual**
+**Answer: D. General regrowth, often with low residual**
 
 A climbing HPC points to bacterial regrowth in the system, frequently where the disinfectant residual has fallen low.
 
@@ -3648,10 +3648,10 @@ A climbing HPC points to bacterial regrowth in the system, frequently where the 
 
 A nephelometric turbidimeter measures scattered light at what angle to the beam?
 
-- **A.** A warmer cell
-- **B.** Directly behind the sample vial from the source
+- **A.** One hundred eighty degrees, straight through
+- **B.** Forty-five degrees from the source
 - **C.** Ninety degrees from the incident light
-- **D.** A billing tier
+- **D.** Thirty degrees below the cell
 
 **Answer: C. Ninety degrees from the incident light**
 
@@ -3661,12 +3661,12 @@ A nephelometer reads light scattered at ninety degrees to the beam, the configur
 
 An ion-selective electrode is calibrated with two standards to establish what?
 
-- **A.** The finished water hardness delivered to customers
-- **B.** The electrode slope across the measuring range
-- **C.** A billing code
-- **D.** A warmer probe
+- **A.** The volume of sample to be used
+- **B.** The slope of the electrode
+- **C.** The turbidity of each standard
+- **D.** The age of the filling solution
 
-**Answer: B. The electrode slope across the measuring range**
+**Answer: B. The slope of the electrode**
 
 Two standards set the electrode's slope and offset so sample readings are accurate across the ion-activity range.
 
@@ -3674,12 +3674,12 @@ Two standards set the electrode's slope and offset so sample readings are accura
 
 A spectrophotometric method specifies a set wavelength because the analyte does what?
 
-- **A.** Absorbs light most strongly at that wavelength
-- **B.** Bills at that setting
-- **C.** Warms at that setting
-- **D.** Settles out of the sample at that wavelength
+- **A.** Absorbs light most strongly there
+- **B.** Changes into another compound there
+- **C.** Glows without a light source there
+- **D.** Settles out at any other wavelength
 
-**Answer: A. Absorbs light most strongly at that wavelength**
+**Answer: A. Absorbs light most strongly there**
 
 A method fixes the wavelength at the analyte's strong absorbance so the measured absorbance tracks concentration sensitively.
 
@@ -3687,12 +3687,12 @@ A method fixes the wavelength at the analyte's strong absorbance so the measured
 
 Why is a titrant standardized against a reference before use?
 
-- **A.** It warms the burette
-- **B.** It sets the billing
-- **C.** It raises the hardness of the titrated sample
-- **D.** Its exact concentration is needed for an accurate result
+- **A.** Standardizing makes the titrant react faster
+- **B.** The reference removes interference from iron
+- **C.** The titrant must match the sample's color
+- **D.** Its exact strength must be known
 
-**Answer: D. Its exact concentration is needed for an accurate result**
+**Answer: D. Its exact strength must be known**
 
 A titration result depends on the titrant's true concentration, so the titrant is standardized against a reference first.
 
@@ -3701,9 +3701,9 @@ A titration result depends on the titrant's true concentration, so the titrant i
 Class A volumetric glassware is used for standards preparation because it offers what?
 
 - **A.** Tight, certified volume tolerances
-- **B.** A permanently warmer solution held in the flask
-- **C.** A tinted solution
-- **D.** A lower billing tier
+- **B.** A lower price than plastic containers
+- **C.** Resistance to all acids and bases
+- **D.** Markings that are easier to read from far away
 
 **Answer: A. Tight, certified volume tolerances**
 
@@ -3713,12 +3713,12 @@ Class A glassware meets tight certified volume tolerances, so standards and dilu
 
 Some contaminants are regulated by a treatment technique rather than an MCL when what is true?
 
-- **A.** The water warms quickly
-- **B.** Reliable measurement at the level of concern is impractical
-- **C.** The contaminant is pleasant in taste to most of the customers
-- **D.** The billing is simple
+- **A.** The contaminant is found only in groundwater
+- **B.** Reliable measurement is impractical
+- **C.** The contaminant has no effect on health
+- **D.** The utility asks for a lower standard
 
-**Answer: B. Reliable measurement at the level of concern is impractical**
+**Answer: B. Reliable measurement is impractical**
 
 A treatment technique is set where measuring the contaminant reliably is impractical, requiring specified treatment instead of a numeric limit.
 
@@ -3726,12 +3726,12 @@ A treatment technique is set where measuring the contaminant reliably is impract
 
 The lead action level differs from an MCL in that exceeding it triggers what?
 
-- **A.** A new billing tier
-- **B.** A warmer plant
-- **C.** Required actions rather than an outright violation of a limit
-- **D.** An immediate rise in the hardness delivered to the customers
+- **A.** A switch to a different water source
+- **B.** A shutdown of the affected service lines
+- **C.** Required actions, not an MCL violation
+- **D.** A fine for each home that was sampled
 
-**Answer: C. Required actions rather than an outright violation of a limit**
+**Answer: C. Required actions, not an MCL violation**
 
 The lead action level is not an MCL; exceeding the 90th-percentile action level triggers corrosion control, education, and other steps.
 
@@ -3739,12 +3739,12 @@ The lead action level is not an MCL; exceeding the 90th-percentile action level 
 
 A variance or exemption under the drinking water rules does what for a system?
 
-- **A.** Warms the treated water
-- **B.** Lowers the monthly billing
-- **C.** Permanently removes the contaminant from the source water
-- **D.** Grants conditional time or relief to reach compliance
+- **A.** Lets it stop monitoring for the contaminant
+- **B.** Moves the violation to the wholesaler
+- **C.** Removes the limit for that system for good
+- **D.** Grants time or relief under conditions
 
-**Answer: D. Grants conditional time or relief to reach compliance**
+**Answer: D. Grants time or relief under conditions**
 
 A variance or exemption gives a system conditional time or relief to achieve compliance, with a schedule and protective requirements.
 
@@ -3753,9 +3753,9 @@ A variance or exemption gives a system conditional time or relief to achieve com
 Unregulated contaminant monitoring is conducted mainly to do what?
 
 - **A.** Gather occurrence data to inform future regulation
-- **B.** Tint the water
-- **C.** Bill the customers for any contaminants found in the water
-- **D.** Warm the samples
+- **B.** Check the accuracy of private labs
+- **C.** Find systems that should be fined
+- **D.** Replace the testing of regulated contaminants
 
 **Answer: A. Gather occurrence data to inform future regulation**
 
@@ -3765,12 +3765,12 @@ Unregulated contaminant monitoring collects national occurrence data that suppor
 
 Point-of-use or point-of-entry treatment may be accepted by a system under what condition?
 
-- **A.** As a billing convenience
-- **B.** Only after the source water has first been warmed up
-- **C.** As a way to raise the delivered hardness
-- **D.** As a managed compliance option meeting rule requirements
+- **A.** When the source meets all of the standards
+- **B.** When customers buy and service their own units
+- **C.** When the utility wants to end monitoring
+- **D.** When it is managed and meets the rule
 
-**Answer: D. As a managed compliance option meeting rule requirements**
+**Answer: D. When it is managed and meets the rule**
 
 Point-of-use or point-of-entry devices can serve as a compliance option when installed and managed to meet the rule's requirements.
 
@@ -3778,12 +3778,12 @@ Point-of-use or point-of-entry devices can serve as a compliance option when ins
 
 The surface water treatment rules set baseline treatment of at least what for Giardia and viruses?
 
-- **A.** A single warm-water holding step added at the plant
-- **B.** A simple billing adjustment
-- **C.** Defined log removal and inactivation credits
-- **D.** A fixed delivered hardness value
+- **A.** Fixed daily limits on hardness
+- **B.** A set number of samples per customer
+- **C.** Set log removal and inactivation
+- **D.** Equal numbers of filters and basins
 
-**Answer: C. Defined log removal and inactivation credits**
+**Answer: C. Set log removal and inactivation**
 
 The rules require treatment to achieve at least specified log removal and inactivation of Giardia and viruses through filtration and disinfection.
 
@@ -3791,12 +3791,12 @@ The rules require treatment to achieve at least specified log removal and inacti
 
 Under the interim enhanced rule, combined filter effluent turbidity must stay at or below what in most readings?
 
-- **A.** A warm-water temperature the plant sets each day
-- **B.** A low turbidity limit met in 95 percent of readings
-- **C.** A delivered hardness held at one value
-- **D.** A simple billing threshold
+- **A.** A level equal to the raw-water average
+- **B.** A low limit met in 95 percent of readings
+- **C.** A limit that applies on one day each year
+- **D.** A value chosen by each operator
 
-**Answer: B. A low turbidity limit met in 95 percent of readings**
+**Answer: B. A low limit met in 95 percent of readings**
 
 The rule caps combined filter effluent turbidity at a low value met in 95 percent of monthly readings, with a never-to-exceed maximum.
 
@@ -3804,12 +3804,12 @@ The rule caps combined filter effluent turbidity at a low value met in 95 percen
 
 Continuous individual filter turbidity monitoring was added mainly to do what?
 
-- **A.** Warm each filter
-- **B.** Raise the delivered pressure at the far customers' taps
-- **C.** Catch a single poor filter the combined value hides
-- **D.** Simplify billing
+- **A.** Replace the combined effluent reading
+- **B.** Lower the number of filters in service
+- **C.** Catch one poor filter among many
+- **D.** Measure the hardness leaving each filter
 
-**Answer: C. Catch a single poor filter the combined value hides**
+**Answer: C. Catch one poor filter among many**
 
 Monitoring each filter catches an underperforming filter that a blended combined-effluent value could otherwise mask.
 
@@ -3817,12 +3817,12 @@ Monitoring each filter catches an underperforming filter that a blended combined
 
 Under the long-term 2 rule, a system's source Cryptosporidium monitoring sets what?
 
-- **A.** A treatment bin that may require added barriers
-- **B.** A fixed delivered hardness
-- **C.** A warmer source water temperature each season
-- **D.** A billing category
+- **A.** A treatment bin that may add barriers
+- **B.** The chlorine dose for the full year
+- **C.** The number of staff needed on each shift
+- **D.** The rate that customers will be charged
 
-**Answer: A. A treatment bin that may require added barriers**
+**Answer: A. A treatment bin that may add barriers**
 
 Source Cryptosporidium results place a system in a treatment bin that may require additional treatment to control Cryptosporidium.
 
@@ -3830,12 +3830,12 @@ Source Cryptosporidium results place a system in a treatment bin that may requir
 
 Disinfection profiling and benchmarking are performed before a system does what?
 
-- **A.** Raises the delivered hardness to all of its customers
-- **B.** Changes its billing cycle
-- **C.** Warms the clearwell
-- **D.** Makes a significant change to its disinfection practice
+- **A.** Raises the water rate for its customers
+- **B.** Hires a new chief operator
+- **C.** Collects its yearly lead and copper samples
+- **D.** Changes its disinfection practice
 
-**Answer: D. Makes a significant change to its disinfection practice**
+**Answer: D. Changes its disinfection practice**
 
 Profiling and benchmarking ensure a system does not reduce microbial protection when it changes disinfection to control byproducts.
 
@@ -3843,10 +3843,10 @@ Profiling and benchmarking ensure a system does not reduce microbial protection 
 
 An unfiltered surface supply must meet strict criteria to do what?
 
-- **A.** Warm the source
+- **A.** Qualify as a groundwater system
 - **B.** Keep an allowed filtration avoidance status
-- **C.** Simplify the billing
-- **D.** Raise the hardness delivered to its customers daily
+- **C.** Serve water without monitoring turbidity
+- **D.** Avoid the need for any disinfection
 
 **Answer: B. Keep an allowed filtration avoidance status**
 
@@ -3856,12 +3856,12 @@ A few systems avoid filtration only by continuously meeting stringent source-pro
 
 The Stage 1 and Stage 2 byproduct rules set MCLs for which two byproduct groups?
 
-- **A.** Calcium and magnesium hardness present in the water
-- **B.** Warm water and cold water fractions
-- **C.** High and low billing tiers
-- **D.** Total trihalomethanes and five haloacetic acids
+- **A.** Bromate and chlorite
+- **B.** Lead and dissolved copper
+- **C.** Nitrate and nitrite
+- **D.** TTHM and haloacetic acids
 
-**Answer: D. Total trihalomethanes and five haloacetic acids**
+**Answer: D. TTHM and haloacetic acids**
 
 The byproduct rules set MCLs for total trihalomethanes and the sum of five haloacetic acids, among other regulated byproducts.
 
@@ -3869,12 +3869,12 @@ The byproduct rules set MCLs for total trihalomethanes and the sum of five haloa
 
 A maximum residual disinfectant level limits what in the distribution system?
 
-- **A.** The hardness delivered to all of the customers
-- **B.** The billing per customer
-- **C.** The level of the disinfectant residual itself
-- **D.** The warmth of the stored water
+- **A.** The dose of chlorine used at the intake
+- **B.** The byproducts formed in the raw water
+- **C.** The disinfectant residual itself
+- **D.** The amount of chlorine stored on site
 
-**Answer: C. The level of the disinfectant residual itself**
+**Answer: C. The disinfectant residual itself**
 
 An MRDL caps the disinfectant residual, such as chlorine or chloramine, to limit exposure while still maintaining disinfection.
 
@@ -3883,9 +3883,9 @@ An MRDL caps the disinfectant residual, such as chlorine or chloramine, to limit
 Chlorite is a regulated byproduct associated with which disinfectant?
 
 - **A.** Chlorine dioxide used for disinfection
-- **B.** A hardness feed system
-- **C.** A warm-water holding tank at the plant
-- **D.** A customer billing meter
+- **B.** Free chlorine used in the clearwell
+- **C.** Ozone used ahead of filtration
+- **D.** Ultraviolet light used after filtration
 
 **Answer: A. Chlorine dioxide used for disinfection**
 
@@ -3895,12 +3895,12 @@ Chlorite forms when chlorine dioxide is used, so its monitoring is tied to chlor
 
 An initial distribution system evaluation under Stage 2 was used to do what?
 
-- **A.** Warm the distribution water
-- **B.** Find the highest-byproduct sites for compliance monitoring
-- **C.** Raise the delivered pressure at the distant taps
-- **D.** Set the billing period
+- **A.** Locate leaks in the oldest mains
+- **B.** Find the sites with the highest byproducts
+- **C.** Choose the sites with the best water
+- **D.** Set the coagulant dose for the plant
 
-**Answer: B. Find the highest-byproduct sites for compliance monitoring**
+**Answer: B. Find the sites with the highest byproducts**
 
 The evaluation identified the locations with the highest byproduct levels so compliance monitoring would occur at worst-case sites.
 
@@ -3908,12 +3908,12 @@ The evaluation identified the locations with the highest byproduct levels so com
 
 A consecutive system that buys finished water still must manage what for byproducts?
 
-- **A.** The warmth of the purchased water
-- **B.** The wholesaler's billing software
-- **C.** Residual and byproduct levels within its own mains
-- **D.** The source selection made at the wholesaler's plant
+- **A.** The filter runs at the supplier's plant
+- **B.** The coagulant dose used by the wholesaler
+- **C.** Residual and byproducts in its own mains
+- **D.** The source water of its supplier
 
-**Answer: C. Residual and byproduct levels within its own mains**
+**Answer: C. Residual and byproducts in its own mains**
 
 A consecutive system must still control disinfectant residual and byproduct formation within its own distribution system.
 
@@ -3921,9 +3921,9 @@ A consecutive system must still control disinfectant residual and byproduct form
 
 Under the revised coliform rule, the acute MCL is based on the presence of what?
 
-- **A.** A billing trigger point
-- **B.** A hardness threshold value
-- **C.** A warm sample drawn at the customer tap
+- **A.** A low chlorine residual at one tap
+- **B.** Any total coliform in raw water
+- **C.** A high heterotrophic plate count
 - **D.** E. coli in the distribution system
 
 **Answer: D. E. coli in the distribution system**
@@ -3934,12 +3934,12 @@ The revised rule sets an E. coli-based MCL, since E. coli indicates likely fecal
 
 A Level 2 assessment under the coliform rule is more rigorous than a Level 1 because it does what?
 
-- **A.** Warms the sampled water
-- **B.** Responds to more serious or repeated contamination triggers
-- **C.** Raises the delivered hardness to all the customers
-- **D.** Changes the billing cycle
+- **A.** Is done by the customer who complained
+- **B.** Responds to repeated or more serious triggers
+- **C.** Must be finished within one hour
+- **D.** Looks only at the sample bottles
 
-**Answer: B. Responds to more serious or repeated contamination triggers**
+**Answer: B. Responds to repeated or more serious triggers**
 
 A Level 2 assessment addresses more serious or recurring triggers and is typically conducted by a party with greater expertise.
 
@@ -3948,9 +3948,9 @@ A Level 2 assessment addresses more serious or recurring triggers and is typical
 Repeat samples after a positive coliform result are collected where?
 
 - **A.** At and near the original positive site
-- **B.** At the billing office
-- **C.** Only at the treatment plant inlet point
-- **D.** At a warmer tap only
+- **B.** At the storage tank farthest away
+- **C.** At the plant's raw-water intake
+- **D.** At a site picked at random each time
 
 **Answer: A. At and near the original positive site**
 
@@ -3960,12 +3960,12 @@ Repeat samples are taken at the original site and nearby locations to determine 
 
 A coliform sample siting plan specifies what for a system?
 
-- **A.** The routine monitoring locations across the system
-- **B.** The warmth of each sample
-- **C.** The hardness delivered to each of the customers
-- **D.** The billing per site
+- **A.** The routine monitoring locations
+- **B.** The homes with lead service lines
+- **C.** The price of each sample
+- **D.** The names of the lab's analysts
 
-**Answer: A. The routine monitoring locations across the system**
+**Answer: A. The routine monitoring locations**
 
 A sample siting plan sets the routine locations representative of water throughout the distribution system for coliform monitoring.
 
@@ -3973,12 +3973,12 @@ A sample siting plan sets the routine locations representative of water througho
 
 A seasonal water system must do what under the coliform rule before serving water?
 
-- **A.** Change its billing tier
-- **B.** Warm its stored water
-- **C.** Raise the hardness delivered to its own customers
-- **D.** Complete start-up procedures such as flushing and sampling
+- **A.** Apply for a new source permit
+- **B.** Wait for the first positive sample
+- **C.** Raise its rates for the short season
+- **D.** Complete start-up flushing and sampling
 
-**Answer: D. Complete start-up procedures such as flushing and sampling**
+**Answer: D. Complete start-up flushing and sampling**
 
 A seasonal system follows a state-approved start-up procedure, including flushing and sampling, before it serves water to the public.
 
@@ -3986,12 +3986,12 @@ A seasonal system follows a state-approved start-up procedure, including flushin
 
 Lead and copper compliance is judged using which statistic of the tap samples?
 
-- **A.** The warmest single sample collected that round
-- **B.** The 90th-percentile value of the results
-- **C.** The single lowest result found
-- **D.** The billing average
+- **A.** The highest single result
+- **B.** The 90th-percentile result
+- **C.** The mean of all the results
+- **D.** The lowest result in each zone
 
-**Answer: B. The 90th-percentile value of the results**
+**Answer: B. The 90th-percentile result**
 
 Compliance is based on the 90th-percentile of tap results, so most samples fall below it while the upper tail is controlled.
 
@@ -3999,12 +3999,12 @@ Compliance is based on the 90th-percentile of tap results, so most samples fall 
 
 A system exceeding the lead action level after optimizing treatment may be required to do what?
 
-- **A.** Change the billing cycle
-- **B.** Warm the distribution mains
-- **C.** Replace lead service lines on a set schedule
-- **D.** Raise the hardness delivered to the customers
+- **A.** Lower the pH of the finished water
+- **B.** Shift monitoring to the raw water
+- **C.** Replace lead lines on a schedule
+- **D.** Close the plant for one full year
 
-**Answer: C. Replace lead service lines on a set schedule**
+**Answer: C. Replace lead lines on a schedule**
 
 Where treatment alone does not control lead, the rule can require lead service line replacement on a defined schedule.
 
@@ -4012,10 +4012,10 @@ Where treatment alone does not control lead, the rule can require lead service l
 
 Water quality parameters such as pH and orthophosphate are monitored under the rule to do what?
 
-- **A.** Set the billing period
+- **A.** Measure how well the filters remove lead
 - **B.** Confirm corrosion control is being maintained
-- **C.** Raise the delivered hardness to all customers
-- **D.** Warm the distributed water
+- **C.** Set the billing rate for each home
+- **D.** Replace lead samples at customers' taps
 
 **Answer: B. Confirm corrosion control is being maintained**
 
@@ -4025,12 +4025,12 @@ Monitoring water quality parameters confirms that optimized corrosion control is
 
 A corrosion control study under the rule is conducted to identify what?
 
-- **A.** The optimal corrosion control treatment for the water
-- **B.** The billing tier per home
-- **C.** The warmest point in the distribution system
-- **D.** The hardness to deliver to customers
+- **A.** The best corrosion control treatment
+- **B.** The lowest price for copper pipe
+- **C.** The homes with the highest water use
+- **D.** The best size for the clearwell
 
-**Answer: A. The optimal corrosion control treatment for the water**
+**Answer: A. The best corrosion control treatment**
 
 A corrosion control study evaluates options to identify and set the optimal corrosion control treatment for a system's water chemistry.
 
@@ -4038,12 +4038,12 @@ A corrosion control study evaluates options to identify and set the optimal corr
 
 An LCR tap sample may be invalidated only when what is shown?
 
-- **A.** The billing was late
-- **B.** The sample was warm
-- **C.** A documented sampling or laboratory error occurred
-- **D.** The result was simply higher than was desired
+- **A.** The sample came from an older home
+- **B.** The homeowner asks for it to be removed
+- **C.** A documented sampling or lab error
+- **D.** The result is higher than expected
 
-**Answer: C. A documented sampling or laboratory error occurred**
+**Answer: C. A documented sampling or lab error**
 
 A tap sample may be invalidated only with documented evidence of a sampling or analytical error, not merely an unwanted result.
 
@@ -4051,12 +4051,12 @@ A tap sample may be invalidated only with documented evidence of a sampling or a
 
 A total coliform-positive routine sample at a groundwater system can trigger what under the rule?
 
-- **A.** A warmer well casing
-- **B.** A rise in delivered hardness to the customers
-- **C.** A new billing tier
-- **D.** Source water monitoring for fecal indicators
+- **A.** A new permit for the treatment plant
+- **B.** A shutdown of each of the wells
+- **C.** Lead and copper sampling at schools
+- **D.** Source sampling for fecal indicators
 
-**Answer: D. Source water monitoring for fecal indicators**
+**Answer: D. Source sampling for fecal indicators**
 
 The Groundwater Rule can require triggered source water monitoring for fecal indicators after a distribution coliform-positive sample.
 
@@ -4064,12 +4064,12 @@ The Groundwater Rule can require triggered source water monitoring for fecal ind
 
 A groundwater system providing disinfection commonly must demonstrate what treatment level?
 
-- **A.** A fixed delivered hardness
-- **B.** A warm-water contact step added at the well
-- **C.** A single billing rate
-- **D.** 4-log inactivation or removal of viruses
+- **A.** 2-log removal of Cryptosporidium
+- **B.** 1-log removal of hardness
+- **C.** 3-log removal of nitrate
+- **D.** 4-log treatment of viruses
 
-**Answer: D. 4-log inactivation or removal of viruses**
+**Answer: D. 4-log treatment of viruses**
 
 Systems that disinfect groundwater commonly must provide and demonstrate 4-log treatment of viruses to meet the Groundwater Rule.
 
@@ -4077,12 +4077,12 @@ Systems that disinfect groundwater commonly must provide and demonstrate 4-log t
 
 Assessment source water monitoring under the rule is used to do what?
 
-- **A.** Raise the delivered pressure at the customer taps
-- **B.** Simplify the billing
-- **C.** Check whether a source shows fecal contamination
-- **D.** Warm the source
+- **A.** Measure how much water the well can yield
+- **B.** Replace the yearly customer report
+- **C.** Check a source for fecal contamination
+- **D.** Set the chlorine residual in the system
 
-**Answer: C. Check whether a source shows fecal contamination**
+**Answer: C. Check a source for fecal contamination**
 
 Assessment monitoring evaluates whether a groundwater source is subject to fecal contamination so corrective action can follow if needed.
 
@@ -4091,9 +4091,9 @@ Assessment monitoring evaluates whether a groundwater source is subject to fecal
 A significant deficiency found at a groundwater system requires what?
 
 - **A.** Corrective action on an agreed schedule
-- **B.** A billing change
-- **C.** A warmer well house
-- **D.** An increase in the delivered hardness value
+- **B.** A letter of apology to customers
+- **C.** A lower pumping rate for one month
+- **D.** A wait until the next sanitary survey
 
 **Answer: A. Corrective action on an agreed schedule**
 
@@ -4103,12 +4103,12 @@ A significant deficiency identified under the Groundwater Rule must be corrected
 
 A system that fails to collect a required sample must generally do what?
 
-- **A.** Warm the next sample
-- **B.** Report the monitoring violation to the primacy agency
-- **C.** Skip the next billing
-- **D.** Raise the delivered hardness to all its customers
+- **A.** Collect two samples in the next period
+- **B.** Report the monitoring violation
+- **C.** Leave the item off the monthly report
+- **D.** Use the result from the month before
 
-**Answer: B. Report the monitoring violation to the primacy agency**
+**Answer: B. Report the monitoring violation**
 
 A missed required sample is a monitoring violation that must be reported, since monitoring failures are violations even when water is safe.
 
@@ -4116,9 +4116,9 @@ A missed required sample is a monitoring violation that must be reported, since 
 
 A community water system must deliver its Consumer Confidence Report to customers by what?
 
-- **A.** The day a sample runs warm
-- **B.** A date tied to billing cycles
-- **C.** A warm day in the middle of summer only
+- **A.** A date chosen by the customers
+- **B.** The date of the next sanitary survey
+- **C.** The end of each calendar quarter
 - **D.** An annual deadline set by the rule
 
 **Answer: D. An annual deadline set by the rule**
@@ -4129,12 +4129,12 @@ Community systems must deliver the annual report to customers by the rule's dead
 
 After delivering the Consumer Confidence Report, a system certifies to the state that it did what?
 
-- **A.** Warmed the stored water
-- **B.** Changed the billing cycle
-- **C.** Distributed the report and that its content is correct
-- **D.** Raised the delivered hardness during that year
+- **A.** Corrected each violation in the report
+- **B.** Tested the water at each customer's home
+- **C.** Distributed the report with correct content
+- **D.** Collected a fee for each copy
 
-**Answer: C. Distributed the report and that its content is correct**
+**Answer: C. Distributed the report with correct content**
 
 Systems certify to the primacy agency that the report was distributed and that the information it contains is correct.
 
@@ -4142,12 +4142,12 @@ Systems certify to the primacy agency that the report was distributed and that t
 
 A monitoring waiver for a contaminant is granted based on what?
 
-- **A.** A history of non-detection and low vulnerability
-- **B.** A request to lower the billing
-- **C.** A warmer source water each passing season
-- **D.** A desire to tint the water
+- **A.** A record of non-detects and low risk
+- **B.** A long history of violations
+- **C.** A written request with no supporting data
+- **D.** A promise to test after five years
 
-**Answer: A. A history of non-detection and low vulnerability**
+**Answer: A. A record of non-detects and low risk**
 
 A monitoring waiver reduces frequency based on demonstrated non-detection and low susceptibility for that contaminant at the source.
 
@@ -4155,12 +4155,12 @@ A monitoring waiver reduces frequency based on demonstrated non-detection and lo
 
 Compositing samples from several sites is allowed for some analyses to do what?
 
-- **A.** Raise the delivered hardness to the customers
-- **B.** Reduce analytical cost while meeting the rule
-- **C.** Warm the samples
-- **D.** Change the billing
+- **A.** Hide a high result among low ones
+- **B.** Reduce lab cost within the rule
+- **C.** Extend the holding time of samples
+- **D.** Avoid naming the sites in the report
 
-**Answer: B. Reduce analytical cost while meeting the rule**
+**Answer: B. Reduce lab cost within the rule**
 
 Some rules permit compositing of samples to lower cost, with follow-up analysis of individual samples if the composite shows a problem.
 
@@ -4168,12 +4168,12 @@ Some rules permit compositing of samples to lower cost, with follow-up analysis 
 
 A cost-of-service rate study sets water rates to do what?
 
-- **A.** Tint the delivered water
-- **B.** Warm the water that is supplied
-- **C.** Raise the delivered hardness to all customers
-- **D.** Recover the cost of providing service fairly
+- **A.** Match the rates of the nearest city
+- **B.** Earn the largest profit allowed by law
+- **C.** Charge each customer the same amount
+- **D.** Recover the cost of service fairly
 
-**Answer: D. Recover the cost of providing service fairly**
+**Answer: D. Recover the cost of service fairly**
 
 A cost-of-service study allocates the utility's costs to customer classes so rates recover the cost of providing service equitably.
 
@@ -4182,9 +4182,9 @@ A cost-of-service study allocates the utility's costs to customer classes so rat
 A capital improvement plan helps a utility do what?
 
 - **A.** Schedule and fund major projects over years
-- **B.** Warm the stored finished water
-- **C.** Set the daily coagulant dose at the plant
-- **D.** Meter each of the customers
+- **B.** Order chemicals for the coming month
+- **C.** Assign operators to daily shifts
+- **D.** Collect overdue payments from customers
 
 **Answer: A. Schedule and fund major projects over years**
 
@@ -4194,12 +4194,12 @@ A capital improvement plan prioritizes and funds major rehabilitation and expans
 
 An asset management plan links asset condition to which decision?
 
-- **A.** The delivered hardness value each day
-- **B.** The billing software brand chosen
-- **C.** When to repair, replace, or reinvest in assets
-- **D.** The warmth of the finished water leaving the plant
+- **A.** Where to collect coliform samples
+- **B.** Which laboratory method to use
+- **C.** When to repair or replace assets
+- **D.** When to renew operator certificates
 
-**Answer: C. When to repair, replace, or reinvest in assets**
+**Answer: C. When to repair or replace assets**
 
 An asset management plan uses condition and criticality to guide repair, replacement, and reinvestment timing and funding.
 
@@ -4207,10 +4207,10 @@ An asset management plan uses condition and criticality to guide repair, replace
 
 Why does a well-run utility maintain financial reserves?
 
-- **A.** To tint the delivered water
+- **A.** To lower the value of the utility
 - **B.** To fund emergencies and planned replacements
-- **C.** To warm the stored water
-- **D.** To raise the delivered hardness every single year
+- **C.** To avoid having to set water rates
+- **D.** To raise staff pay at the end of the year
 
 **Answer: B. To fund emergencies and planned replacements**
 
@@ -4220,12 +4220,12 @@ Reserves let a utility cover emergencies and planned capital replacement without
 
 A formal competitive procurement process for major purchases promotes what?
 
-- **A.** A simpler billing tier system
-- **B.** A warmer plant environment for the operating staff each day
-- **C.** Fair pricing and accountability in public spending
-- **D.** A higher delivered hardness value
+- **A.** Lower quality at a higher price
+- **B.** Faster purchases with no paperwork
+- **C.** Fair prices and accountability
+- **D.** A single supplier for all needs
 
-**Answer: C. Fair pricing and accountability in public spending**
+**Answer: C. Fair prices and accountability**
 
 Competitive procurement promotes fair pricing, transparency, and accountability for the public funds a utility spends.
 
@@ -4233,12 +4233,12 @@ Competitive procurement promotes fair pricing, transparency, and accountability 
 
 Tracking key performance indicators lets a utility manager do what?
 
-- **A.** Warm the water that is supplied
-- **B.** Raise the delivered hardness to all customers
-- **C.** Tint the stored finished water
-- **D.** Measure performance against goals over time
+- **A.** Hide poor results from the board
+- **B.** Replace the need for an annual budget
+- **C.** Set the permit limits for the plant
+- **D.** Measure performance against goals
 
-**Answer: D. Measure performance against goals over time**
+**Answer: D. Measure performance against goals**
 
 Key performance indicators let a manager track operational and financial performance against goals and spot adverse trends early.
 
@@ -4246,12 +4246,12 @@ Key performance indicators let a manager track operational and financial perform
 
 A risk and resilience assessment under federal law evaluates what for a water system?
 
-- **A.** Threats to the system and its ability to withstand them
-- **B.** The hardness delivered to its own customers through the mains
-- **C.** The warmth of the stored water
-- **D.** The billing per account
+- **A.** Threats to the system and its resilience
+- **B.** The number of customers who pay on time
+- **C.** The training needs of new operators
+- **D.** The hardness of each water source
 
-**Answer: A. Threats to the system and its ability to withstand them**
+**Answer: A. Threats to the system and its resilience**
 
 A risk and resilience assessment examines malevolent and natural threats and the system's ability to withstand and recover from them.
 
@@ -4259,12 +4259,12 @@ A risk and resilience assessment examines malevolent and natural threats and the
 
 An emergency response plan is kept consistent with which assessment?
 
-- **A.** The monthly customer billing run totals
-- **B.** The system's risk and resilience assessment
-- **C.** The delivered hardness target
-- **D.** The warmth of the finished water
+- **A.** The laboratory's proficiency test
+- **B.** The risk and resilience assessment
+- **C.** The manufacturer's warranty terms
+- **D.** The utility's rate study
 
-**Answer: B. The system's risk and resilience assessment**
+**Answer: B. The risk and resilience assessment**
 
 The emergency response plan is built from and kept consistent with the risk and resilience assessment's identified threats.
 
@@ -4272,12 +4272,12 @@ The emergency response plan is built from and kept consistent with the risk and 
 
 Joining a water and wastewater mutual aid network helps a utility do what?
 
-- **A.** Lower its monthly billing
-- **B.** Get help from peer agencies during a disaster
-- **C.** Raise the delivered hardness to its customers
-- **D.** Warm its own stored water
+- **A.** Avoid writing its own emergency plan
+- **B.** Get help from peers in a disaster
+- **C.** Share its customers during a drought
+- **D.** Lower its yearly permit fees
 
-**Answer: B. Get help from peer agencies during a disaster**
+**Answer: B. Get help from peers in a disaster**
 
 A mutual aid network lets utilities share crews, equipment, and expertise to respond to and recover from disasters.
 
@@ -4285,9 +4285,9 @@ A mutual aid network lets utilities share crews, equipment, and expertise to res
 
 Why does a utility segregate its control network from its business network?
 
-- **A.** To raise the delivered hardness to the customers
-- **B.** To simplify the billing
-- **C.** To warm the control servers
+- **A.** To make the control screens load faster
+- **B.** To avoid backing up the control programs
+- **C.** To let vendors log in from anywhere
 - **D.** To limit how far a cyber intrusion can spread
 
 **Answer: D. To limit how far a cyber intrusion can spread**
@@ -4298,12 +4298,12 @@ Separating control and business networks limits the pathways by which a cyber in
 
 A continuity of operations plan prepares a utility to do what?
 
-- **A.** Keep essential functions running during a disruption
-- **B.** Warm the stored finished water
-- **C.** Change the billing cycle
-- **D.** Raise the delivered hardness to all customers
+- **A.** Keep key functions running
+- **B.** Move customers to another utility
+- **C.** Close its accounts at the end of the year
+- **D.** Shut down all services in a safe order
 
-**Answer: A. Keep essential functions running during a disruption**
+**Answer: A. Keep key functions running**
 
 A continuity plan identifies essential functions and the staff, facilities, and resources needed to maintain them during a disruption.
 
@@ -4311,10 +4311,10 @@ A continuity plan identifies essential functions and the staff, facilities, and 
 
 Entering a permit-required confined space such as a wet well requires what first?
 
-- **A.** Warming the confined space
-- **B.** Raising the delivered hardness to the customers
+- **A.** A written request from a customer
+- **B.** A full tank of fuel in the service truck
 - **C.** Atmospheric testing and an entry permit
-- **D.** Adjusting the billing
+- **D.** A second pump running in the well
 
 **Answer: C. Atmospheric testing and an entry permit**
 
@@ -4324,10 +4324,10 @@ A permit-required confined space entry requires atmospheric testing, ventilation
 
 Hydrogen sulfide is a particular hazard in confined spaces because it does what?
 
-- **A.** Raises the billing
+- **A.** Adds oxygen that feeds a fire
 - **B.** Is toxic and can deaden the sense of smell
-- **C.** Warms the surrounding air
-- **D.** Permanently softens the water within the space
+- **C.** Turns visible when it is concentrated
+- **D.** Rises quickly and leaves the space
 
 **Answer: B. Is toxic and can deaden the sense of smell**
 
@@ -4337,12 +4337,12 @@ Hydrogen sulfide is toxic and can quickly deaden the sense of smell, so detectio
 
 On detecting a chlorine gas leak, trained responders should do what?
 
-- **A.** Use proper respiratory protection and follow the plan
-- **B.** Adjust the billing
-- **C.** Warm the chlorine room
-- **D.** Raise the delivered hardness to the customers
+- **A.** Wear proper respirators and follow the plan
+- **B.** Open the doors and return to normal work
+- **C.** Spray water directly on the leaking cylinder
+- **D.** Enter quickly to close the valve by hand
 
-**Answer: A. Use proper respiratory protection and follow the plan**
+**Answer: A. Wear proper respirators and follow the plan**
 
 A chlorine leak is addressed with proper respiratory protection and the facility's emergency plan, keeping others upwind and away.
 
@@ -4350,12 +4350,12 @@ A chlorine leak is addressed with proper respiratory protection and the facility
 
 Self-contained breathing apparatus is required for a chlorine emergency because it does what?
 
-- **A.** Warms the responder
-- **B.** Lowers the hardness of the water that is nearby
-- **C.** Supplies clean air independent of the surroundings
-- **D.** Sets the billing
+- **A.** Warms the air for easier breathing
+- **B.** Filters chlorine out of the room's air
+- **C.** Supplies clean air to the user
+- **D.** Lets the user enter without training
 
-**Answer: C. Supplies clean air independent of the surroundings**
+**Answer: C. Supplies clean air to the user**
 
 SCBA provides a clean, independent air supply so a responder can work in an atmosphere that would otherwise be dangerous to breathe.
 
@@ -4363,9 +4363,9 @@ SCBA provides a clean, independent air supply so a responder can work in an atmo
 
 HAZWOPER training is required for workers who do what?
 
-- **A.** Read the monthly customer water meters
-- **B.** Warm the plant water
-- **C.** Prepare the billing
+- **A.** Read customer meters in winter
+- **B.** Mow the grass around plant buildings
+- **C.** Drive to the office each day
 - **D.** Respond to hazardous substance releases
 
 **Answer: D. Respond to hazardous substance releases**
@@ -4376,10 +4376,10 @@ HAZWOPER training prepares workers who handle or respond to hazardous substance 
 
 Arc-flash protective practices on plant switchgear guard against what?
 
-- **A.** A slow rise in the delivered hardness
+- **A.** A steady hum from the transformer
 - **B.** A sudden electrical arc's heat and blast
-- **C.** A warmer panel room
-- **D.** A billing error
+- **C.** Low voltage during a power sag
+- **D.** Water dripping on the outside of a panel
 
 **Answer: B. A sudden electrical arc's heat and blast**
 
@@ -4390,9 +4390,9 @@ Arc-flash practices and protective equipment guard workers from the intense heat
 Protecting workers in a deep pipe trench from a cave-in requires what?
 
 - **A.** Shoring, sloping, or a trench box
-- **B.** A new billing code
-- **C.** A rise in the delivered hardness
-- **D.** A warmer trench floor
+- **B.** A sign at each end of the work area
+- **C.** A spotter who watches from the truck
+- **D.** A ladder placed every 50 ft
 
 **Answer: A. Shoring, sloping, or a trench box**
 
@@ -4402,10 +4402,10 @@ Excavations deep enough to bury a worker require protective systems such as shor
 
 A heat illness prevention program for field crews provides what?
 
-- **A.** A simpler billing tier
-- **B.** A warmer work area
+- **A.** A longer shift with fewer breaks
+- **B.** Salt tablets in place of water
 - **C.** Water, rest, shade, and acclimatization
-- **D.** A higher delivered hardness value daily
+- **D.** Extra pay for work done in summer
 
 **Answer: C. Water, rest, shade, and acclimatization**
 
@@ -4415,12 +4415,12 @@ A heat illness prevention program supplies water, rest, shade, and gradual accli
 
 Why are chlorine and ammonia chemicals stored separately?
 
-- **A.** Mixing the two of them raises the delivered hardness
-- **B.** Storage warms the chemicals
-- **C.** Storage sets the billing
-- **D.** Mixing incompatible chemicals can release hazardous gas
+- **A.** Ammonia makes chlorine easier to store
+- **B.** Separate rooms save floor space
+- **C.** Chlorine freezes when it is near ammonia
+- **D.** Mixing them can release toxic gas
 
-**Answer: D. Mixing incompatible chemicals can release hazardous gas**
+**Answer: D. Mixing them can release toxic gas**
 
 Incompatible chemicals are segregated because an accidental mix can react to release hazardous gases or heat, endangering workers.
 
@@ -4428,12 +4428,12 @@ Incompatible chemicals are segregated because an accidental mix can react to rel
 
 A safety data sheet is consulted before handling a chemical to learn what?
 
-- **A.** Its hazards, protective equipment, and first aid
-- **B.** The warmth of the chemical
-- **C.** The billing per gallon
-- **D.** The delivered hardness provided to the customers
+- **A.** Its hazards, protection and first aid
+- **B.** The dose to use at each treatment step
+- **C.** The results of its last purity test
+- **D.** Its price, supplier and delivery date
 
-**Answer: A. Its hazards, protective equipment, and first aid**
+**Answer: A. Its hazards, protection and first aid**
 
 A safety data sheet gives a chemical's hazards, required protective equipment, handling, and first aid, so it is reviewed before use.
 
@@ -4441,10 +4441,10 @@ A safety data sheet gives a chemical's hazards, required protective equipment, h
 
 Secondary containment around a bulk chemical tank is provided to do what?
 
-- **A.** Warm the chemical storage tank
-- **B.** Raise the delivered hardness to the customers
+- **A.** Allow a second delivery to be unloaded
+- **B.** Keep the chemical at an even temperature
 - **C.** Catch a spill or leak before it spreads
-- **D.** Set the billing period
+- **D.** Hide the tank from public view
 
 **Answer: C. Catch a spill or leak before it spreads**
 
@@ -4454,10 +4454,10 @@ Secondary containment holds the contents of a failed tank or leak, keeping a spi
 
 An emergency eyewash and shower near a chemical area is provided for what?
 
-- **A.** A warmer work space nearby
+- **A.** Mixing a chemical with clean water
 - **B.** Immediate rinsing after a chemical exposure
-- **C.** A billing adjustment
-- **D.** A rise in the delivered hardness value
+- **C.** Testing the pressure in the water main
+- **D.** Washing tools at the end of a shift
 
 **Answer: B. Immediate rinsing after a chemical exposure**
 
@@ -4467,12 +4467,12 @@ An emergency eyewash and shower allow immediate rinsing of eyes or skin after a 
 
 A utility responds to a lawful public records request by doing what?
 
-- **A.** Warming the records room
-- **B.** Changing the billing cycle
-- **C.** Raising the delivered hardness to the customers
-- **D.** Providing disclosable records as the law requires
+- **A.** Refusing until a court order arrives
+- **B.** Asking for the reason before replying
+- **C.** Sending each record without any review
+- **D.** Providing the records that the law allows
 
-**Answer: D. Providing disclosable records as the law requires**
+**Answer: D. Providing the records that the law allows**
 
 A public agency provides disclosable records in response to a lawful request, within the timeframes public records law sets.
 
@@ -4480,12 +4480,12 @@ A public agency provides disclosable records in response to a lawful request, wi
 
 Why does a utility manager report compliance status to its governing board?
 
-- **A.** It sets the billing
-- **B.** Reporting raises the delivered hardness value
-- **C.** The board is accountable for the system's compliance
-- **D.** It warms the meeting room
+- **A.** Board members operate the plant at night
+- **B.** The board collects the compliance samples
+- **C.** The board is accountable for compliance
+- **D.** The board writes the state's regulations
 
-**Answer: C. The board is accountable for the system's compliance**
+**Answer: C. The board is accountable for compliance**
 
 Regular compliance reporting keeps the governing board, which is ultimately accountable, informed so it can support needed action.
 
@@ -4493,12 +4493,12 @@ Regular compliance reporting keeps the governing board, which is ultimately acco
 
 Receiving a notice of violation from the primacy agency should prompt what?
 
-- **A.** A warmer plant environment
-- **B.** A rise in delivered hardness to the customers
-- **C.** A new billing tier
-- **D.** A corrective action and response within the deadline
+- **A.** A wait until a second notice arrives
+- **B.** A new sample that replaces the old one
+- **C.** A change in the operator on duty
+- **D.** Corrective action within the deadline
 
-**Answer: D. A corrective action and response within the deadline**
+**Answer: D. Corrective action within the deadline**
 
 A notice of violation requires the system to take corrective action and respond within the agency's deadline to return to compliance.
 
@@ -4506,12 +4506,12 @@ A notice of violation requires the system to take corrective action and respond 
 
 The operator in responsible charge of a treatment plant is accountable for what?
 
-- **A.** The decisions affecting water quality and compliance
-- **B.** The hardness delivered on a given day
-- **C.** The warmth of the finished water leaving the plant
-- **D.** The billing software the office picks
+- **A.** Decisions on water quality and compliance
+- **B.** The accuracy of customers' home plumbing
+- **C.** The utility's bond rating and debt
+- **D.** The state's drinking water standards
 
-**Answer: A. The decisions affecting water quality and compliance**
+**Answer: A. Decisions on water quality and compliance**
 
 The operator in responsible charge makes and is accountable for the operational decisions that affect water quality and compliance.
 
@@ -4519,12 +4519,12 @@ The operator in responsible charge makes and is accountable for the operational 
 
 Why must a system ensure a properly certified operator is on duty as required?
 
-- **A.** Certified staff raise the delivered hardness value
-- **B.** Rules require certified operation of the facilities
-- **C.** It warms the plant environment
-- **D.** It lowers the monthly billing
+- **A.** Certified staff cost less per hour
+- **B.** Rules require certified operation
+- **C.** A certificate lets the plant skip sampling
+- **D.** Uncertified staff can't read gauges
 
-**Answer: B. Rules require certified operation of the facilities**
+**Answer: B. Rules require certified operation**
 
 Regulations require that facilities be operated by appropriately certified operators, so staffing is planned to keep coverage compliant.
 
@@ -4532,12 +4532,12 @@ Regulations require that facilities be operated by appropriately certified opera
 
 Why does a plant keep controlled, current versions of its procedures?
 
-- **A.** They set the customer billing
-- **B.** Staff must follow the correct, up-to-date method
-- **C.** They warm the plant environment
-- **D.** Current procedures raise the delivered hardness
+- **A.** Procedures expire when a pump is replaced
+- **B.** Staff must follow the current method
+- **C.** Each shift writes its own version
+- **D.** Old versions are needed for daily use
 
-**Answer: B. Staff must follow the correct, up-to-date method**
+**Answer: B. Staff must follow the current method**
 
 Document control ensures operators work from the current approved procedure, not a superseded copy, supporting consistent compliant operation.
 
@@ -4546,9 +4546,9 @@ Document control ensures operators work from the current approved procedure, not
 Designating a single spokesperson during a water emergency helps a utility do what?
 
 - **A.** Give the public consistent, accurate information
-- **B.** Change the billing cycle
-- **C.** Warm the press room area
-- **D.** Raise the delivered hardness to the customers
+- **B.** Delay all statements until repairs are finished
+- **C.** Answer each caller in person at the plant
+- **D.** Keep the public from learning of the event
 
 **Answer: A. Give the public consistent, accurate information**
 

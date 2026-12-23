@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "64acde9a49ad34d18f5dcda43d32abc35dc40edec4109d745e9a5e877b1e4969",
+  "sha256": "5be9d2ce1928dfa1686df16f381893a000de1bbed1293327166cf3f1dd6eeba6",
   "modules": {
     "California classification and certification rules": 37,
     "Safety practices": 55,
@@ -27,9 +27,9 @@
     "Wastewater math": 18
   },
   "difficulty": {
-    "easy": 219,
-    "medium": 268,
-    "hard": 13
+    "easy": 191,
+    "medium": 287,
+    "hard": 22
   },
   "topics": {
     "California classification and certification rules": 37,
@@ -61,8 +61,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0,
-      "shortestRate": 0.02857142857142857,
+      "longestRate": 0.3314285714285714,
+      "shortestRate": 0.1742857142857143,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

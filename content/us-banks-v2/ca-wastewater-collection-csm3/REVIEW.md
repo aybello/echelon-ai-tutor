@@ -8,10 +8,10 @@ Correct answers are shown beneath each item. See README.md for scope, sources an
 
 A supervisor reviews a main that blocks from grease every few months despite jetting. What program change fits best?
 
-- **A.** Stop cleaning the line to save crew hours
-- **B.** Reassign the whole crew permanently to a different part of the collection system
+- **A.** Raise the jetting pressure and keep the same yearly cycle
+- **B.** Wait for the next backup so the cause can be seen
 - **C.** Add targeted FOG source control and shorten the clean cycle
-- **D.** Replace the manhole covers along the street
+- **D.** Switch the main to root control and extend the clean cycle for a year
 
 **Answer: C. Add targeted FOG source control and shorten the clean cycle**
 
@@ -22,9 +22,9 @@ Repeat grease blockages call for addressing the FOG source and tightening the ma
 To judge whether a preventive maintenance program is working, which measure is most useful to track?
 
 - **A.** The overflow and repeat-blockage rate on cleaned lines
-- **B.** The total count of coffee breaks the crew takes across the week
-- **C.** The number of trucks parked at the yard
-- **D.** The color of paint used on the covers
+- **B.** The hours of overtime worked by the cleaning crews
+- **C.** The total feet of pipe cleaned by the crews each month
+- **D.** The number of work orders printed during the quarter
 
 **Answer: A. The overflow and repeat-blockage rate on cleaned lines**
 
@@ -34,9 +34,9 @@ Program effectiveness is read from outcomes such as fewer overflows and repeat b
 
 A supervisor sets cleaning frequencies across the system. What data should drive those intervals?
 
-- **A.** Whatever interval keeps every crew busy for the exact same number of hours each week
-- **B.** The alphabetical order of the street names
-- **C.** The age of the trucks assigned to the area
+- **A.** The date when each line was last seen on camera
+- **B.** The length of each line and the size of the crew assigned
+- **C.** The order in which the lines appear on the system map
 - **D.** Each line's history of blockages, grease, and roots
 
 **Answer: D. Each line's history of blockages, grease, and roots**
@@ -47,10 +47,10 @@ Risk-based intervals come from each segment's maintenance history, so trouble-pr
 
 Why does a lead coordinate root-control treatment with the mechanical cutting schedule?
 
-- **A.** It raises the pressure in the force main
+- **A.** Treating a year after cutting gives the best contact
 - **B.** Treating right after cutting slows the regrowth most
-- **C.** Coordinating the two is the step that resets the lift-station pump alternation cycle
-- **D.** It lets the crew skip the one-call locate
+- **C.** Treating and cutting must be done by different crews
+- **D.** Treating before cutting lets the roots dissolve in place
 
 **Answer: B. Treating right after cutting slows the regrowth most**
 
@@ -60,10 +60,10 @@ Applying a root-control agent soon after cutting treats the remaining roots whil
 
 A crew lead must decide whether a recurring blockage needs repair rather than more cleaning. What supports that call?
 
-- **A.** Whichever option keeps the maintenance budget line item unspent until the end of the year
+- **A.** A resident's report that the street smells after rain
 - **B.** CCTV showing a structural defect behind the blockage
-- **C.** The number of times the street has been swept
-- **D.** The brand of nozzle the crew prefers to use
+- **C.** A map showing that the segment is near a busy street
+- **D.** A record showing that two crews have cleaned it
 
 **Answer: B. CCTV showing a structural defect behind the blockage**
 
@@ -73,9 +73,9 @@ When inspection reveals a structural cause behind repeat blockages, the decision
 
 Why is odor and vector control treated as an ongoing program rather than a one-time fix?
 
-- **A.** Treating it once is the action that permanently recalibrates the crew's gas meter for good
-- **B.** It is required before any pipe can be cleaned
-- **C.** It lowers the slope the pipe was built to
+- **A.** Pests and odor are caused by the cleaning work itself
+- **B.** The products used in the program must be reapplied each day
+- **C.** State rules call for an odor test at each manhole weekly
 - **D.** Conditions that create odor and pests keep recurring
 
 **Answer: D. Conditions that create odor and pests keep recurring**
@@ -87,9 +87,9 @@ Septic conditions and harborage recur, so sulfide dosing, cleaning, and structur
 A supervisor evaluates whether to add hydraulic cleaning capacity. Which finding most justifies it?
 
 - **A.** A growing backlog of lines overdue for cleaning
-- **B.** The yard running low on marking paint
-- **C.** The office having recently repainted its interior walls a different shade
-- **D.** A single clean line with no history of issues
+- **B.** A drop in the number of customer calls during the winter
+- **C.** An increase in the miles driven by the current truck
+- **D.** A new truck model offered at a lower price than the last
 
 **Answer: A. A growing backlog of lines overdue for cleaning**
 
@@ -99,10 +99,10 @@ A rising backlog of overdue segments is evidence the program needs more cleaning
 
 Advanced trenching and shoring knowledge matters to a Grade 3 lead mainly for what reason?
 
-- **A.** Deciding the alphabetical filing order of the crew's completed work orders
-- **B.** Choosing the paint color for the lids
+- **A.** Signing the permit for the city's street inspector
+- **B.** Running the excavator in place of the regular operator
 - **C.** Directing safe, code-compliant excavation on repairs
-- **D.** Setting the chlorine dose at the plant
+- **D.** Setting the price for shoring in the yearly bid package
 
 **Answer: C. Directing safe, code-compliant excavation on repairs**
 
@@ -112,10 +112,10 @@ A supervisor directs excavation work and must ensure trenching and shoring meet 
 
 A FOG program targets grease at its source. Which action best reduces grease reaching the mains?
 
-- **A.** Cleaning the mains less often to save money
-- **B.** Lowering the slope of the affected sewers
+- **A.** Sending all residents a yearly notice about kitchen drains
+- **B.** Raising the flow in the mains to push the grease along
 - **C.** Inspecting and enforcing grease interceptors at food sites
-- **D.** Adding more bends to the pipe so grease has somewhere to collect and stay put
+- **D.** Asking restaurants to use hotter water when they wash
 
 **Answer: C. Inspecting and enforcing grease interceptors at food sites**
 
@@ -126,9 +126,9 @@ Controlling grease where it enters, through interceptor inspection and enforceme
 When a supervisor assigns odor complaints for investigation, what is the useful first diagnostic step?
 
 - **A.** Check for septic conditions and release points nearby
-- **B.** Repaint every manhole on the block
-- **C.** Replace the pumps at the nearest station
-- **D.** Assume the odor is unrelated to the sewer and close the complaint without any field check
+- **B.** Order a chemical feed system for the nearest lift station
+- **C.** Seal each manhole cover in the area with grout
+- **D.** Ask the callers to keep a diary for thirty days
 
 **Answer: A. Check for septic conditions and release points nearby**
 
@@ -138,10 +138,10 @@ Odor investigations start by looking for septic flow and the turbulence or venti
 
 A Grade 3 lead directs response to an active overflow reaching a creek. What is the first command priority?
 
-- **A.** File the certified report before acting
+- **A.** Collect water samples upstream and downstream of the spill
 - **B.** Stop and contain the flow and protect the waterway
-- **C.** Repaint the nearest manhole for tracking
-- **D.** Measure and record the pipe slope upstream before doing anything else at the scene
+- **C.** Call the media so that the public can avoid the creek
+- **D.** Complete the draft report before the crew leaves the yard
 
 **Answer: B. Stop and contain the flow and protect the waterway**
 
@@ -151,9 +151,9 @@ The incident lead first halts and contains the spill and protects surface water;
 
 Under California's statewide order, a Category 1 spill is distinguished mainly by what?
 
-- **A.** Happening on a private lateral that stays within the walls of one single building
-- **B.** Being fully contained inside a manhole
-- **C.** Occurring during a scheduled cleaning
+- **A.** Happening in wet weather when groundwater is high
+- **B.** Being larger than 1,000 gallons, wherever the sewage goes
+- **C.** Being caused by grease and not by roots or a broken pipe
 - **D.** Reaching surface water or a drainage channel to it
 
 **Answer: D. Reaching surface water or a drainage channel to it**
@@ -164,10 +164,10 @@ A Category 1 sanitary sewer overflow reaches surface waters or a drainage channe
 
 A spill reaches a storm drain that discharges to a creek. Where should the reported volume be counted?
 
-- **A.** As contained within the sewer system
+- **A.** As a private lateral spill, since the drain is on a street
 - **B.** As reaching surface water through the storm drain
-- **C.** As a private-side event that carries no agency reporting duty whatsoever
-- **D.** As fully recovered with no release
+- **C.** As two spills, one for the street and one for the drain
+- **D.** As contained on site, since it did not run over land
 
 **Answer: B. As reaching surface water through the storm drain**
 
@@ -177,9 +177,9 @@ Flow entering a storm drain that leads to a creek is treated as reaching surface
 
 Who certifies the agency's sanitary sewer overflow reports in CIWQS?
 
-- **A.** Any member of the public who calls in
-- **B.** A vendor sales representative visiting the yard that afternoon on an unrelated matter
-- **C.** The newest field crew member on shift
+- **A.** The crew leader who was first to arrive at the spill
+- **B.** The regional board inspector who is assigned to the city
+- **C.** Any employee who has a CIWQS password and a computer
 - **D.** An authorized legally responsible official or designee
 
 **Answer: D. An authorized legally responsible official or designee**
@@ -191,9 +191,9 @@ CIWQS reports are certified by the agency's legally responsible official or an a
 During a large spill, a lead sets up incident command. What does that structure provide?
 
 - **A.** Clear roles and coordinated direction of the response
-- **B.** A schedule that tells the office staff when to take their lunch during the event
-- **C.** A way to avoid reporting the spill
-- **D.** A method to raise the force-main pressure
+- **B.** A single crew that carries out each part of the work
+- **C.** A list of employees who may be disciplined for mistakes afterward
+- **D.** A way to avoid sending notices to outside agencies
 
 **Answer: A. Clear roles and coordinated direction of the response**
 
@@ -203,10 +203,10 @@ Incident command assigns clear roles and lines of direction so containment, clea
 
 A supervisor must estimate a completed spill's volume for the report. Which approach is defensible?
 
-- **A.** Round down to the smallest convenient number
-- **B.** Report whatever keeps it below a threshold
+- **A.** Use the average volume of all the spills in the past year
+- **B.** Use the capacity of the pipe that was blocked
 - **C.** Use duration and flow rate or a measured pooled area
-- **D.** Pick a figure at random so the paperwork can be finished and filed before the deadline
+- **D.** Use the largest number that the crew agrees on
 
 **Answer: C. Use duration and flow rate or a measured pooled area**
 
@@ -216,9 +216,9 @@ Defensible volume estimates come from flow rate and duration or from a measured 
 
 Why does a lead supervise bypass pumping during a main replacement?
 
-- **A.** To give the crew a reason to keep the generator running through the night for no cause
-- **B.** To test the chlorine residual on site
-- **C.** To raise the pressure in the broken pipe
+- **A.** To keep the old pipe wet until it can be removed
+- **B.** To lower the groundwater level around the open trench
+- **C.** To let the contractor test the new pipe under full flow
 - **D.** To keep flow moving and prevent an overflow
 
 **Answer: D. To keep flow moving and prevent an overflow**
@@ -229,12 +229,12 @@ A monitored bypass carries flow around the out-of-service segment so wastewater 
 
 A spill report is due within a short timeline for a Category 1 event. Why does the lead act quickly?
 
-- **A.** The report changes the slope of the pipe
-- **B.** Regulatory deadlines require prompt notification and draft reporting
-- **C.** Filing late is the step that recalibrates the agency's handheld gas detection meters
-- **D.** Quick filing raises the crew's hourly pay
+- **A.** Late reports have to be filed on paper with the county
+- **B.** Deadlines require prompt notice and a draft report
+- **C.** The state closes its database at the end of each week
+- **D.** Quick reports are used to set the agency's yearly fee
 
-**Answer: B. Regulatory deadlines require prompt notification and draft reporting**
+**Answer: B. Deadlines require prompt notice and a draft report**
 
 Category 1 spills carry short statutory notification and draft-report deadlines, so the responsible lead initiates reporting promptly.
 
@@ -243,9 +243,9 @@ Category 1 spills carry short statutory notification and draft-report deadlines,
 After a spill is contained, a lead verifies the data behind the response. Why is that verification important?
 
 - **A.** The certified report must rest on accurate figures
-- **B.** It sets the pump alternation at the station
-- **C.** It changes the paint color on the lids
-- **D.** Verifying it is the action that reassigns the crew to a different division permanently
+- **B.** The figures decide which crew will be sent to the next spill
+- **C.** The report is used to set the size of the replacement pipe
+- **D.** The data must match the volume estimated by the resident
 
 **Answer: A. The certified report must rest on accurate figures**
 
@@ -255,10 +255,10 @@ The certifying official attests to the report, so the volume, times, and actions
 
 A contingency plan covers an emergency bypass setup. What is the plan's main value during an event?
 
-- **A.** It raises the capacity of the gravity main
-- **B.** It removes the need to report the spill
+- **A.** The plan removes the need for a standby pump on site
+- **B.** In most cases the plan lets the agency skip notice to the state
 - **C.** Crews can act fast with pre-arranged equipment and steps
-- **D.** It lets the agency skip the one-call locate before any emergency digging
+- **D.** The plan shows how the main will be replaced afterward
 
 **Answer: C. Crews can act fast with pre-arranged equipment and steps**
 
@@ -268,10 +268,10 @@ A contingency plan pre-stages equipment, contacts, and procedures so the crew ca
 
 A lead compares point repair, lining, and open-cut for a defective segment. What mainly drives the choice?
 
-- **A.** The color chosen for the new pipe barrel
+- **A.** The method that was used on the last repair in the city
 - **B.** Defect extent, pipe condition, and site constraints
-- **C.** The alphabetical order of the street name
-- **D.** Whichever method the newest crew member has heard about most recently in passing
+- **C.** The age of the crew's equipment and the season of the year
+- **D.** The length of the contractor's warranty on past work
 
 **Answer: B. Defect extent, pipe condition, and site constraints**
 
@@ -281,12 +281,12 @@ The repair method follows from how extensive the defects are, the pipe's overall
 
 CCTV and condition data indicate widespread structural failure along a run. What does that support?
 
-- **A.** Painting the manholes a brighter color
-- **B.** Simply cleaning the line more frequently
-- **C.** Rehabilitation or replacement rather than more cleaning
-- **D.** Leaving the segment exactly as it is and revisiting the question several years from now
+- **A.** A yearly smoke test in place of more camera work
+- **B.** Cleaning with a larger nozzle at a higher pressure
+- **C.** Rehabilitation or replacement of the run
+- **D.** A lower priority until the pipe has failed
 
-**Answer: C. Rehabilitation or replacement rather than more cleaning**
+**Answer: C. Rehabilitation or replacement of the run**
 
 Pervasive structural defects point to lining or replacing the segment; continued cleaning will not restore a pipe that has lost integrity.
 
@@ -295,9 +295,9 @@ Pervasive structural defects point to lining or replacing the segment; continued
 How does a lead use SCADA trends from a lift station to make maintenance decisions?
 
 - **A.** Rising run times can flag I/I or a developing fault
-- **B.** They are used to choose which radio station the crew plays in the truck cab
-- **C.** They decide the filing order of work orders
-- **D.** The trends set the paint color for the lids
+- **B.** Run times show how much grease is in the wet well
+- **C.** Steady run times show that the force main is blocked
+- **D.** Falling run times show that the pumps are wearing out
 
 **Answer: A. Rising run times can flag I/I or a developing fault**
 
@@ -307,9 +307,9 @@ SCADA run-time and level trends reveal added inflow or a developing mechanical p
 
 A CMMS report shows several segments overdue for inspection. How should a lead act on it?
 
-- **A.** Reassign the segments to a neighboring agency without telling anyone about the change
-- **B.** Ignore it until the next budget year
-- **C.** Delete the overdue entries from the system
+- **A.** Assign the overdue segments to the newest employee
+- **B.** Wait for the next report to see if the list gets shorter
+- **C.** Close the overdue items so that the report is up to date
 - **D.** Reprioritize and schedule the overdue segments
 
 **Answer: D. Reprioritize and schedule the overdue segments**
@@ -320,10 +320,10 @@ A CMMS overdue report is used to reprioritize and schedule the lagging work so i
 
 Why does a lead rely on GIS and historical records when planning a rehabilitation project?
 
-- **A.** They set the chlorine dose at the plant
-- **B.** They raise the pressure in the force main
+- **A.** They show the current flow and the depth of sewage
+- **B.** They list the contractors who are likely to bid
 - **C.** They show pipe age, material, and failure history
-- **D.** They determine the exact wording that must appear on the crew's printed timesheets
+- **D.** They give the exact cost of the new pipe
 
 **Answer: C. They show pipe age, material, and failure history**
 
@@ -333,9 +333,9 @@ GIS and historical records reveal where old, failure-prone pipe is, so rehabilit
 
 A lead evaluates whether to pothole before a repair dig in a congested corridor. What justifies potholing?
 
-- **A.** Giving the crew busywork to fill out an otherwise open shift that day
-- **B.** Choosing the color code for the new pipe
-- **C.** Lowering the slope the pipe was built to
+- **A.** Meeting the rule that each trench needs two holes
+- **B.** Finding the soil type for the pavement design
+- **C.** Speeding up the excavation by using a larger bucket
 - **D.** Confirming utility depths to avoid a strike
 
 **Answer: D. Confirming utility depths to avoid a strike**
@@ -347,9 +347,9 @@ Potholing exposes and confirms the depth of crossing utilities so the repair exc
 A segment's condition grade worsens across successive inspections. What does that trend indicate?
 
 - **A.** Deterioration that should move it up the repair list
-- **B.** That the inspection should simply be stopped so the grade stops dropping on paper
-- **C.** That the camera needs a new paint job
-- **D.** That the pipe is improving on its own
+- **B.** A line that is being cleaned more often than needed
+- **C.** Normal settling that needs no change to the plan
+- **D.** A change in the camera's resolution between the runs
 
 **Answer: A. Deterioration that should move it up the repair list**
 
@@ -359,10 +359,10 @@ A worsening condition grade over time shows active deterioration, which raises t
 
 Why does a lead document the basis for a repair-versus-replace decision?
 
-- **A.** It changes the slope of the repaired pipe
+- **A.** It lets the crew start work before funding is approved
 - **B.** It supports the capital plan and withstands later review
-- **C.** It is what decides the brand of coffee kept stocked in the field office
-- **D.** It sets the pump alternation at the station
+- **C.** It keeps the public from asking about the repair
+- **D.** It takes the place of the design drawings for the project
 
 **Answer: B. It supports the capital plan and withstands later review**
 
@@ -373,9 +373,9 @@ Documenting the condition data and reasoning behind a decision supports the capi
 A SCADA alarm shows a wet well high while one pump is offline for service. What should the lead direct?
 
 - **A.** Bring the standby pump online and send a crew
-- **B.** Repaint the station control panel
-- **C.** Leave both pumps down and wait to see whether the level falls back on its own overnight
-- **D.** Ignore it until the serviced pump returns
+- **B.** Raise the high-level alarm so that it stops sounding
+- **C.** Close the influent gate and wait for the pump to return
+- **D.** Turn off the alarm and check the station the next morning
 
 **Answer: A. Bring the standby pump online and send a crew**
 
@@ -385,10 +385,10 @@ With a pump out of service and the level rising, the lead brings the standby pum
 
 A lead chooses between a full bypass and partial flow control for a midday repair on a busy main. What drives the choice?
 
-- **A.** The crew's seniority list
+- **A.** The color of the locate marks and the depth of the main
 - **B.** The flow volume and how long the line is out
-- **C.** The color of the repair truck
-- **D.** Whichever option lets the crew finish before their scheduled lunch break regardless of the flow
+- **C.** The number of cones on the truck and the crew's lunch time
+- **D.** The age of the pipe and the name of the street
 
 **Answer: B. The flow volume and how long the line is out**
 
@@ -398,10 +398,10 @@ The decision rests on the flow the line carries and how long it will be out of s
 
 A lead must sequence three graded defects for repair. What ordering is sound?
 
-- **A.** Whichever defect sits closest to the maintenance yard so the crew saves travel time that day
-- **B.** Newest pipe first regardless of grade
+- **A.** Least severe first, so that more repairs get finished
+- **B.** Newest defect first, then by the date of the video
 - **C.** Worst structural risk first, then by severity
-- **D.** Alphabetical by the street name
+- **D.** Shortest segment first, then by distance from the yard
 
 **Answer: C. Worst structural risk first, then by severity**
 
@@ -411,36 +411,36 @@ Defects are sequenced by structural risk and severity so the ones most likely to
 
 Before a crew digs to repair a main in a utility corridor, what must the lead confirm is done?
 
-- **A.** The repair truck washed and fueled
-- **B.** The manhole lids repainted
-- **C.** A memo circulated to the office naming each worker who will be on the crew for the day
+- **A.** That the street has been repaved within the last year
+- **B.** That the main has been filled with water and tested
+- **C.** That the spoil pile has been covered with a tarp
 - **D.** A one-call locate with utilities marked
 
 **Answer: D. A one-call locate with utilities marked**
 
 The lead confirms the one-call locate is complete and utilities are marked before excavation so the dig does not strike a buried line.
 
-### 33: Repair/replacement decisions and computerized systems (medium)
+### 33: Repair/replacement decisions and computerized systems (hard)
 
-A lead evaluates whether a recurring odor complaint reflects a real system problem. What is the useful approach?
+A force main discharges to a gravity manhole that has heavy corrosion. What change upstream helps most?
 
-- **A.** Close the complaint without a field visit
-- **B.** Check for septic conditions and release points
-- **C.** Assume it comes from outside the sewer and refer the resident to a different public agency
-- **D.** Repaint the nearby manhole covers
+- **A.** Raise the wet well level to store sewage for longer
+- **B.** Limit sulfide by dosing or shortening detention time
+- **C.** Close the air release valves along the force main
+- **D.** Slow the pumps so that sewage spends more time in the main
 
-**Answer: B. Check for septic conditions and release points**
+**Answer: B. Limit sulfide by dosing or shortening detention time**
 
-The lead investigates septic conditions and sulfide release points in the area before concluding, rather than dismissing a recurring complaint.
+Long detention in a force main makes sulfide. Chemical dosing or moving sewage through faster cuts the gas released at the discharge.
 
 ### 34: Repair/replacement decisions and computerized systems (hard)
 
 A lead sets preventive maintenance intervals across many crews. What makes the schedule effective?
 
-- **A.** The alphabetical order of the streets
-- **B.** Equal time on every line in the system
+- **A.** Intervals set by the order in which streets were built
+- **B.** One fixed interval so that each crew has the same workload
 - **C.** Risk-based intervals matched to each line's history
-- **D.** Whatever sequence keeps each crew exactly the same distance from the maintenance yard all week
+- **D.** Intervals that change with the number of staff on duty
 
 **Answer: C. Risk-based intervals matched to each line's history**
 
@@ -451,9 +451,9 @@ An effective program sets risk-based intervals so trouble-prone lines get freque
 A lead plans the annual CCTV program. What should set the inspection priorities?
 
 - **A.** Pipe age, criticality, and known problem history
-- **B.** The order the trucks happen to be parked
-- **C.** The color of the manhole lids on each street
-- **D.** Whichever neighborhood has most recently complained the loudest about any issue at all
+- **B.** The streets that are due to be repaved for appearance
+- **C.** The order in which the manholes are numbered on the map
+- **D.** The lines that are the easiest to reach by truck
 
 **Answer: A. Pipe age, criticality, and known problem history**
 
@@ -463,9 +463,9 @@ Inspection priorities come from pipe age, how critical the line is, and its prob
 
 Condition assessment uses a standardized grading scale. Why does a lead insist crews apply it consistently?
 
-- **A.** So the camera runs at a higher resolution
-- **B.** So the video files take up less storage space
-- **C.** So the crew can finish each inspection faster and move on to the next street sooner
+- **A.** So that the video can be played on any computer
+- **B.** So that each report uses the same number of pages
+- **C.** So that crews can finish each run in the same amount of time
 - **D.** So defects are ranked and compared across the system
 
 **Answer: D. So defects are ranked and compared across the system**
@@ -476,10 +476,10 @@ A consistent grading standard lets defects be compared and prioritized system-wi
 
 A CCTV inspection is being used to resolve a recurring customer backup. What is the camera's role here?
 
-- **A.** Setting the slope the pipe was built to
+- **A.** Showing the customer how the main was cleaned
 - **B.** Locating the defect or blockage causing the backups
-- **C.** Recording how many vehicles pass over the pipe during the inspection run each hour
-- **D.** Measuring the chlorine residual in the flow
+- **C.** Setting the price of the claim for the damage
+- **D.** Measuring how much grease has built up in the home's lateral
 
 **Answer: B. Locating the defect or blockage causing the backups**
 
@@ -489,10 +489,10 @@ CCTV pinpoints the defect, root mass, or deposit behind the repeated backups so 
 
 A lead evaluates whether to upgrade aging CCTV equipment. Which factor most supports replacement?
 
-- **A.** The vendor having recently moved its sales office to a new building across town
-- **B.** A single successful inspection last month
+- **A.** A small rise in the price of replacement bulbs
+- **B.** A request from the crew for a lighter carrying case
 - **C.** Frequent breakdowns and poor image quality on runs
-- **D.** The camera being a slightly older color
+- **D.** A new color on the latest model from the supplier
 
 **Answer: C. Frequent breakdowns and poor image quality on runs**
 
@@ -503,9 +503,9 @@ Recurring breakdowns and degraded image quality that compromise inspections just
 Why does a lead have crews record sonde-located positions during CCTV runs?
 
 - **A.** So defects can be found and dug to precisely later
-- **B.** So the office can decide which manhole lid to repaint first the following season
-- **C.** So the truck burns less diesel on the route
-- **D.** So the video runs at a higher frame rate
+- **B.** So the flow at that point can be measured from above
+- **C.** So the camera's battery life can be tracked over time
+- **D.** So the crew can drive back to the manhole more easily
 
 **Answer: A. So defects can be found and dug to precisely later**
 
@@ -515,9 +515,9 @@ Sonde-located positions tie each defect to a surface point and depth, letting re
 
 A lead reviews CCTV coding submitted by a crew and finds inconsistent defect grades. What is the right response?
 
-- **A.** Average the inconsistent grades together into a single number and file that instead
-- **B.** Accept it since the work is already done
-- **C.** Delete the inspection and skip the segment
+- **A.** Average the grades from the two inspections
+- **B.** Accept the grades because the crew saw the pipe first
+- **C.** Change the grades in the office without telling the crew
 - **D.** Retrain the crew and recode to the standard
 
 **Answer: D. Retrain the crew and recode to the standard**
@@ -528,10 +528,10 @@ Inconsistent coding is corrected by retraining and recoding to the adopted stand
 
 Smoke and dye testing are planned to find sources of inflow. What does a lead expect these to reveal?
 
-- **A.** The resale value of the equipment the crew is using on the testing project
+- **A.** The depth of the sewer below the pavement
 - **B.** Defects and cross-connections admitting surface water
-- **C.** The chlorine demand of the wastewater
-- **D.** The exact age of each buried pipe
+- **C.** Grease deposits on the crown of the main
+- **D.** The exact age and material of each pipe segment in the basin
 
 **Answer: B. Defects and cross-connections admitting surface water**
 
@@ -541,10 +541,10 @@ Smoke and dye testing expose cracks, bad connections, and illicit tie-ins where 
 
 Why does a lead schedule CCTV after cleaning rather than before on a fouled line?
 
-- **A.** Cleaning charges the camera's battery pack
-- **B.** The camera will only run in a dirty pipe
+- **A.** The jetter leaves a coating that makes the pipe brighter
+- **B.** Cleaning raises the water level so the camera can float
 - **C.** A clean pipe wall lets the camera see true defects
-- **D.** Cleaning first is what sets the reporting category for any spill found during the run
+- **D.** The camera has to be warmed by the cleaning water
 
 **Answer: C. A clean pipe wall lets the camera see true defects**
 
@@ -554,9 +554,9 @@ Debris and grease hide the wall, so cleaning first lets the camera record the tr
 
 A condition-assessment program produces a backlog of graded defects. How does a lead turn that into action?
 
-- **A.** Repaint the covers over the worst segments
-- **B.** Hold the grades until the pipe fails so the repair can be billed as an emergency instead
-- **C.** Store the grades and take no further action
+- **A.** Repair the mild defects first since they cost less
+- **B.** Send each defect to the contractor in the order it was found
+- **C.** File the grades and wait for the next inspection cycle
 - **D.** Rank by severity and feed repairs into the plan
 
 **Answer: D. Rank by severity and feed repairs into the plan**
@@ -568,9 +568,9 @@ Graded defects are ranked by severity and fed into the maintenance and capital p
 A lead must justify the CCTV program's budget to management. Which measure best demonstrates its value?
 
 - **A.** Defects found and overflows avoided through early repair
-- **B.** The number of hours the trucks idle
-- **C.** The count of inspections cancelled due to rain over the course of the past year
-- **D.** The brand of camera the crew prefers
+- **B.** The number of hours that the camera truck was on the road
+- **C.** The number of employees who are trained to use the camera
+- **D.** The size of the video files stored on the agency's server
 
 **Answer: A. Defects found and overflows avoided through early repair**
 
@@ -580,9 +580,9 @@ The program's value is shown by defects caught and overflows prevented through e
 
 A crew reports a CCTV crawler repeatedly losing traction on a greasy invert. What should the lead direct?
 
-- **A.** Replace the manhole frame on that segment
-- **B.** Switch the office filing system over to a new color scheme before anything else happens
-- **C.** Keep inspecting and ignore the lost footage
+- **A.** Lower the camera's lights so the grease does not glare
+- **B.** Note the segment as impassable and close the work order
+- **C.** Increase the crawler's speed to get past the grease
 - **D.** Clean the line first, then reinspect with proper wheels
 
 **Answer: D. Clean the line first, then reinspect with proper wheels**
@@ -593,10 +593,10 @@ A crawler slipping on grease gives unreliable footage, so the lead directs clean
 
 Why does a lead keep CCTV inspection records linked to the GIS asset for each segment?
 
-- **A.** So the truck uses less fuel on the route
+- **A.** So the crew can find the manhole without using a map
 - **B.** So condition history travels with the mapped asset
-- **C.** So the crew can decide which street to sweep first the following morning
-- **D.** So the video plays back at double speed
+- **C.** So the camera's settings can be copied to the next job
+- **D.** So the video can be deleted once it is five years old
 
 **Answer: B. So condition history travels with the mapped asset**
 
@@ -606,12 +606,12 @@ Linking inspection records to the GIS asset keeps each segment's condition histo
 
 A lead sets a standard for how CCTV defects are documented. What does a good standard specify?
 
-- **A.** The brand of coffee the office keeps stocked for visiting vendors and inspectors
-- **B.** The lunch schedule for the inspection crew
-- **C.** Defect type, severity grade, location, and clock position
-- **D.** The color of the inspection truck
+- **A.** The crew's opinion of how long the pipe will last
+- **B.** The cost of the repair and the contractor's name
+- **C.** Defect type, severity, and location
+- **D.** The weather, the time of day, and the truck used
 
-**Answer: C. Defect type, severity grade, location, and clock position**
+**Answer: C. Defect type, severity, and location**
 
 A documentation standard fixes defect type, severity, location, and orientation so records are consistent and usable across crews and over time.
 
@@ -619,12 +619,12 @@ A documentation standard fixes defect type, severity, location, and orientation 
 
 A new condition-assessment tool is proposed to the lead. What should drive the decision to adopt it?
 
-- **A.** Whether it improves accuracy, comparability, or efficiency
-- **B.** Whether its case is a nicer color
-- **C.** Whether adopting it lets the agency skip the one-call locate before digging a repair
-- **D.** Whether the vendor is located nearby
+- **A.** Whether it improves accuracy or efficiency
+- **B.** Whether it was used by a neighboring agency last year
+- **C.** Whether the sales team can deliver it this month
+- **D.** Whether it comes with a longer printed manual
 
-**Answer: A. Whether it improves accuracy, comparability, or efficiency**
+**Answer: A. Whether it improves accuracy or efficiency**
 
 A new tool is adopted when it measurably improves the accuracy, comparability, or efficiency of the program, not for cosmetic or unrelated reasons.
 
@@ -632,10 +632,10 @@ A new tool is adopted when it measurably improves the accuracy, comparability, o
 
 A lead advises on buying a new combination truck. Which factor should weigh most in the recommendation?
 
-- **A.** Whichever unit the salesperson says is on sale this particular week regardless of fit
-- **B.** The color options offered for the cab
+- **A.** The lowest purchase price among the bids received
+- **B.** The brand used by the last agency that the lead worked for
 - **C.** Fit to the system's pipe sizes and workload
-- **D.** Which dealer is closest to the office
+- **D.** The largest tank offered, whatever the size of the streets
 
 **Answer: C. Fit to the system's pipe sizes and workload**
 
@@ -645,10 +645,10 @@ Equipment recommendations rest on how well a unit matches the system's pipe size
 
 Why does a lead supervise a vehicle and equipment maintenance program rather than leave it ad hoc?
 
-- **A.** It sets the chlorine dose at the plant
+- **A.** The program is needed to set the drivers' work hours
 - **B.** Scheduled upkeep prevents failures and keeps units available
-- **C.** It raises the resale value of the pipe
-- **D.** An ad-hoc approach is what recalibrates the crew's handheld gas detection meters
+- **C.** The program lets operators skip their daily checks
+- **D.** The program keeps the units at the yard more often
 
 **Answer: B. Scheduled upkeep prevents failures and keeps units available**
 
@@ -658,9 +658,9 @@ A managed preventive-maintenance program keeps vehicles and equipment reliable a
 
 A pneumatic plug will be used to isolate a line during a supervised repair. What control must the lead ensure?
 
-- **A.** The crew stands directly downstream of it
-- **B.** The plug is left unrestrained so it can seat itself naturally under the line pressure
-- **C.** The plug is painted to match the pipe
+- **A.** The plug is removed before anyone enters the manhole
+- **B.** The plug is watched from the downstream pipe by a worker
+- **C.** The plug is inflated to the highest pressure it can hold under test
 - **D.** The plug is restrained and the downstream area kept clear
 
 **Answer: D. The plug is restrained and the downstream area kept clear**
@@ -672,9 +672,9 @@ An inflated plug can blow out under head, so it is physically restrained and the
 A lead must decide how to allocate specialized nozzles across crews. What should guide that?
 
 - **A.** The pipe sizes and cleaning problems each crew faces
-- **B.** The color coding on the nozzle cases
-- **C.** Whichever crew asks last on any given morning gets whatever nozzles happen to be left
-- **D.** The seniority of the crew leads alone
+- **B.** The number of nozzles that came with each truck
+- **C.** The distance between each crew's area and the yard
+- **D.** The seniority of the operators who now work on each crew
 
 **Answer: A. The pipe sizes and cleaning problems each crew faces**
 
@@ -684,10 +684,10 @@ Specialized nozzles are matched to the pipe sizes and the grease, root, or debri
 
 Why does a lead ensure gas-detection meters are on a calibration and bump-test schedule?
 
-- **A.** The schedule is what decides the color the agency paints its service trucks each year
-- **B.** Calibration sets the slope of the pipe
+- **A.** The schedule shows which crew uses the meters most
+- **B.** A scheduled test makes the battery last for longer
 - **C.** An unverified meter can fail to warn of a real hazard
-- **D.** Testing raises the pump's discharge head
+- **D.** Calibration is needed so that alarms can be silenced between uses
 
 **Answer: C. An unverified meter can fail to warn of a real hazard**
 
@@ -695,25 +695,25 @@ Meters are life-safety equipment; a documented calibration and bump-test schedul
 
 ### 54: Equipment acquisition, supervision and plugs (medium)
 
-A lead reviews whether to rent or buy a bypass pump used a few times a year. What supports renting?
+What should a lead confirm before relying on a rented bypass pump for a shutdown?
 
-- **A.** The belief that buying gear is cheaper than renting it in any situation
-- **B.** The crew preferring the rental logo
-- **C.** The rental being a different color
-- **D.** Low annual use that does not justify ownership costs
+- **A.** That it was used by another agency in the past month
+- **B.** That it can be returned to the supplier on the same day if needed
+- **C.** That it is the same brand as the agency's own pumps
+- **D.** That it is tested, sized for peak flow, and has a backup
 
-**Answer: D. Low annual use that does not justify ownership costs**
+**Answer: D. That it is tested, sized for peak flow, and has a backup**
 
-Equipment used only occasionally often favors renting, since low utilization may not justify the purchase, storage, and upkeep of owning it.
+A rented unit must carry the peak flow at the needed head. Test it before the plug goes in and have a standby ready.
 
 ### 55: Equipment acquisition, supervision and plugs (medium)
 
 A lead supervises hand and power tool use on crews. What is the main safety aim of that oversight?
 
 - **A.** Tools are maintained and used by the safe methods
-- **B.** The crew finishes faster each day
-- **C.** The tools are sorted by color
-- **D.** The tools are stored in the order the crew members were originally hired
+- **B.** Tools are used by one worker from start to finish
+- **C.** Tools are replaced at the end of each fiscal year
+- **D.** Tools are stored in the order they were purchased
 
 **Answer: A. Tools are maintained and used by the safe methods**
 
@@ -723,12 +723,12 @@ Supervising tool use keeps tools maintained and ensures crews follow safe operat
 
 A lead writes specifications for new trench-protection equipment. What must the specs capture?
 
-- **A.** The brand of coffee the supplier should include with the delivery of the equipment
-- **B.** The depths and soil conditions the equipment must handle
-- **C.** The names of the crew who will use it
-- **D.** The exact color of the steel shields
+- **A.** The color and weight of the panels
+- **B.** The depths and soils the equipment must handle
+- **C.** The brand that the crews say they like the most
+- **D.** The number of workers who will be trained to use it
 
-**Answer: B. The depths and soil conditions the equipment must handle**
+**Answer: B. The depths and soils the equipment must handle**
 
 Specifications for protective systems state the depths and soil loading the equipment must withstand so the purchase suits the agency's trenches.
 
@@ -736,10 +736,10 @@ Specifications for protective systems state the depths and soil loading the equi
 
 Why does a lead track equipment utilization across the fleet?
 
-- **A.** It determines the alphabetical order in which completed work orders are filed each week
-- **B.** It sets the chlorine dose at the plant
+- **A.** It replaces the need for preventive maintenance
+- **B.** It sets the drivers' pay for the following year
 - **C.** It informs repair, replacement, and purchasing decisions
-- **D.** It raises the slope the pipe was built to
+- **D.** It shows which vehicle has the lowest mileage
 
 **Answer: C. It informs repair, replacement, and purchasing decisions**
 
@@ -749,9 +749,9 @@ Tracking how much each unit is used informs when to repair or replace it and whe
 
 A lead evaluates a persistent hydraulic fault on a jetter reported by several crews. What is the sound first step?
 
-- **A.** Reassign the jetter to a crew that has not yet complained about the fault at all
-- **B.** Repaint the unit and return it to service
-- **C.** Keep running it until it fails outright
+- **A.** Order a new jetter without looking at the fault
+- **B.** Rotate the jetter to a crew that has not used it
+- **C.** Raise the operating pressure to make up for the loss
 - **D.** Have it diagnosed and repaired before further use
 
 **Answer: D. Have it diagnosed and repaired before further use**
@@ -762,10 +762,10 @@ A recurring fault is diagnosed and repaired before the unit goes back out, since
 
 A lead must ensure crews can operate new equipment safely. What should precede its field use?
 
-- **A.** A memo reassigning the crew's parking spaces at the maintenance yard
+- **A.** A signed form that says the operator feels ready
 - **B.** Documented training on safe operation and limits
-- **C.** A press release about the purchase
-- **D.** A repaint of the older fleet units
+- **C.** A week of use on the easiest jobs in the schedule
+- **D.** An email with a link to the supplier's web page
 
 **Answer: B. Documented training on safe operation and limits**
 
@@ -775,12 +775,12 @@ Operators receive documented training on safe operation and the equipment's limi
 
 Why does a lead keep spare critical parts for key equipment on hand?
 
-- **A.** Downtime is reduced when a common failure can be fixed fast
-- **B.** Keeping spares is what determines the chlorine dose fed at the downstream plant
-- **C.** Spares raise the resale value of the pipe
-- **D.** Spares set the pump alternation cycle
+- **A.** A common failure can then be fixed fast
+- **B.** Spare parts are needed to keep the warranty valid
+- **C.** Spare parts raise the resale value of the equipment
+- **D.** Spare parts let the crew skip scheduled service
 
-**Answer: A. Downtime is reduced when a common failure can be fixed fast**
+**Answer: A. A common failure can then be fixed fast**
 
 Stocking common spare parts lets crews restore key equipment quickly after a predictable failure, reducing downtime and missed work.
 
@@ -788,10 +788,10 @@ Stocking common spare parts lets crews restore key equipment quickly after a pre
 
 A combination truck's debris tank fills during a large cleaning job. What should the lead have crews do?
 
-- **A.** Drive the full tank faster to disposal to make up for the time that was lost
-- **B.** Keep vacuuming until the tank overflows
+- **A.** Raise the vacuum so that more debris can be packed in
+- **B.** Let the liquid drain to the gutter and keep working
 - **C.** Offload at an approved site before resuming work
-- **D.** Add water to the tank to make more room
+- **D.** Move the debris to a neighboring manhole by hose
 
 **Answer: C. Offload at an approved site before resuming work**
 
@@ -802,9 +802,9 @@ A full debris tank cannot pick up more, so crews offload at an approved disposal
 A lead oversees GIS and finds field crews reporting map errors informally. What process should be put in place?
 
 - **A.** A red-line correction workflow that updates the GIS
-- **B.** A rule that field notes are discarded
-- **C.** A policy to repaint covers instead
-- **D.** A plan to reprint the old paper maps weekly and set the digital system aside
+- **B.** A yearly meeting where crews describe the errors they recall
+- **C.** A rule that crews keep corrections on their own paper maps
+- **D.** A policy that changes are made only when a project is bid
 
 **Answer: A. A red-line correction workflow that updates the GIS**
 
@@ -814,9 +814,9 @@ A formal red-line workflow captures field-verified corrections and feeds them in
 
 How does a lead use mapping to plan and route a week of cleaning work?
 
-- **A.** Pick streets in alphabetical order only
-- **B.** Choose whichever lids are the brightest color
-- **C.** Send each crew to the farthest point from the yard first thing every single morning
+- **A.** Assign segments in the order that they were installed
+- **B.** Give each crew segments from every part of the city
+- **C.** Choose the shortest segments first wherever they are
 - **D.** Sequence nearby segments to cut travel and overlap
 
 **Answer: D. Sequence nearby segments to cut travel and overlap**
@@ -827,10 +827,10 @@ Mapping lets the lead sequence nearby, due segments into efficient routes that c
 
 A lead evaluates collection-system data to decide where to focus resources. What does good data analysis reveal?
 
-- **A.** The order in which the streets were originally named when the town was founded
+- **A.** The segments with the clearest camera video
 - **B.** Clusters of failures and high-risk segments
-- **C.** The paint color of each manhole lid
-- **D.** The brand of truck used in each zone
+- **C.** The crews with the highest number of work orders
+- **D.** The streets where residents call the office most
 
 **Answer: B. Clusters of failures and high-risk segments**
 
@@ -840,9 +840,9 @@ Analyzing failure, overflow, and condition data reveals where problems cluster a
 
 Why does a lead recommend updates (red-lining) to the GIS after construction?
 
-- **A.** It sets the chlorine dose at the plant
-- **B.** Red-lining raises the pressure in the main
-- **C.** Red-lining the GIS is the action that reassigns the crew to a different division for good
+- **A.** The GIS needs new files to stay within its storage limit
+- **B.** The design drawings must be kept as the official record
+- **C.** The contractor is paid by the number of updates
 - **D.** The as-built layout must replace the design assumptions
 
 **Answer: D. The as-built layout must replace the design assumptions**
@@ -854,9 +854,9 @@ Construction often differs from design, so the GIS is red-lined to the as-built 
 A lead compares two data sources that disagree on a pipe's diameter. Which generally governs?
 
 - **A.** The verified as-built or field-measured record
-- **B.** Whatever a long-tenured employee happens to recall about the line from years ago
-- **C.** An old hand sketch with no survey
-- **D.** Whichever file was created most recently
+- **B.** The source that the most employees have used
+- **C.** The source that was printed on larger paper
+- **D.** The source that shows the larger pipe diameter
 
 **Answer: A. The verified as-built or field-measured record**
 
@@ -866,10 +866,10 @@ Verified as-built and field-measured records govern over unverified or casual so
 
 A lead uses GIS to identify critical mains for a resilience plan. What makes a main critical?
 
-- **A.** A brightly painted nearby manhole lid
+- **A.** Small size, shallow depth, and low traffic above
 - **B.** Large size, deep burial, or no easy redundancy
-- **C.** A short length and shallow depth
-- **D.** The street above it having been most recently repaved by the public works department
+- **C.** A recent installation date and smooth pipe walls
+- **D.** A location close to the agency's main office
 
 **Answer: B. Large size, deep burial, or no easy redundancy**
 
@@ -879,10 +879,10 @@ Critical mains are large, deep, or lack redundancy, so a failure would be severe
 
 Why does a lead integrate CMMS work history with GIS for planning?
 
-- **A.** It makes the map a brighter color
-- **B.** It raises the slope the pipe was built to
+- **A.** Work history shows which streets need new pavement
+- **B.** Location data show how long each worker took on a job
 - **C.** Maintenance history and location together reveal problem areas
-- **D.** Integrating them is the step that sets the overtime pay rate for the field crews
+- **D.** The two together take the place of inspections
 
 **Answer: C. Maintenance history and location together reveal problem areas**
 
@@ -892,10 +892,10 @@ Joining maintenance history to mapped location shows which areas repeatedly need
 
 A lead finds the GIS missing several recently added service laterals. What is the correct response?
 
-- **A.** Leave the records as they are indefinitely
+- **A.** Copy the laterals from the original design drawings
 - **B.** Field-verify and add them with correct attributes
-- **C.** Delete the segment from the system
-- **D.** Reprint the old paper maps and stop maintaining the digital asset records altogether
+- **C.** Leave them out because laterals are private property
+- **D.** Wait until all of the laterals in the city are found
 
 **Answer: B. Field-verify and add them with correct attributes**
 
@@ -905,12 +905,12 @@ Missing assets are field-verified and added with accurate attributes so the GIS 
 
 A lead routes an emergency crew using mobile GIS during a night blockage. What advantage does that give?
 
-- **A.** It changes the slope the pipe was built to
-- **B.** It removes the requirement to call the one-call center before any emergency excavation
-- **C.** Current asset data and access points guide a fast response
-- **D.** It raises the water pressure at the hydrant
+- **A.** It lets the crew enter the manhole without a permit
+- **B.** It shows what caused the blockage before arrival
+- **C.** Asset data and access points speed the response
+- **D.** It tells the crew how long the repair will take
 
-**Answer: C. Current asset data and access points guide a fast response**
+**Answer: C. Asset data and access points speed the response**
 
 Mobile GIS shows current pipe sizes, flow direction, and access so the responding crew reaches the right spot and sets up cleaning quickly.
 
@@ -918,12 +918,12 @@ Mobile GIS shows current pipe sizes, flow direction, and access so the respondin
 
 A lead wants to reduce wet-weather overflows and uses GIS to target work. What should the mapping highlight?
 
-- **A.** The newest pipe with no issue history
-- **B.** The lids painted the brightest colors
-- **C.** The streets that are closest to the administrative office building downtown
-- **D.** Segments with high I/I and past wet-weather spills
+- **A.** Segments with the fewest service connections
+- **B.** Segments that were cleaned in the past month
+- **C.** Segments in areas where no rain gauge exists
+- **D.** Segments with high I/I and past storm spills
 
-**Answer: D. Segments with high I/I and past wet-weather spills**
+**Answer: D. Segments with high I/I and past storm spills**
 
 Targeting I/I reduction uses mapping to highlight segments with high infiltration and inflow and a history of wet-weather overflows for rehabilitation.
 
@@ -931,12 +931,12 @@ Targeting I/I reduction uses mapping to highlight segments with high infiltratio
 
 A lead reviews construction plans for a sewer project and spots a conflict with an existing utility. What should the lead do?
 
-- **A.** Flag it and recommend a design change before construction
-- **B.** Approve the plans without comment
-- **C.** Wait until the conflict is struck during construction and then deal with it as an emergency
-- **D.** Repaint the affected manhole covers
+- **A.** Flag it and recommend a design change
+- **B.** Wait for the contractor to find it during the dig
+- **C.** Ask the other utility to move its line at once
+- **D.** Tell the crew to build it as drawn and adjust later
 
-**Answer: A. Flag it and recommend a design change before construction**
+**Answer: A. Flag it and recommend a design change**
 
 A supervisor who spots a design conflict flags it and recommends a modification before construction, avoiding a costly or dangerous field conflict later.
 
@@ -944,12 +944,12 @@ A supervisor who spots a design conflict flags it and recommends a modification 
 
 Why is a Grade 3 lead asked to provide input to capital improvement projects?
 
-- **A.** It sets the chlorine dose at the plant
-- **B.** It raises the pressure in the force main
-- **C.** Field knowledge of failures and access improves the design
-- **D.** The lead's input is what determines the paint color applied to the new manhole frames
+- **A.** The lead has the authority to approve the final design
+- **B.** The lead must decide which contractor wins the bid
+- **C.** Field knowledge of failures improves the design
+- **D.** The lead is needed to draw the profile sheets
 
-**Answer: C. Field knowledge of failures and access improves the design**
+**Answer: C. Field knowledge of failures improves the design**
 
 Operations leads know where lines fail and where access is hard, so their input helps shape capital projects that are maintainable and effective.
 
@@ -957,12 +957,12 @@ Operations leads know where lines fail and where access is hard, so their input 
 
 A lead evaluates a proposed pipe material substitution on a project. What governs whether it is acceptable?
 
-- **A.** Which supplier is nearest the office
-- **B.** Whichever material lets the contractor finish a few days sooner regardless of performance
-- **C.** Whether it is a more pleasing color
-- **D.** Whether it meets the specified strength and service needs
+- **A.** Whether it has the same color as the existing pipe
+- **B.** Whether the contractor has used it on another job
+- **C.** Whether it can be delivered sooner than the original
+- **D.** Whether it meets the specified strength
 
-**Answer: D. Whether it meets the specified strength and service needs**
+**Answer: D. Whether it meets the specified strength**
 
 A substitution is acceptable only if it meets the specified strength, corrosion, and service requirements; convenience or cost alone does not justify it.
 
@@ -971,9 +971,9 @@ A substitution is acceptable only if it meets the specified strength, corrosion,
 On a plan-and-profile sheet, why does a lead check the profile against known field conditions?
 
 - **A.** To catch elevation or slope conflicts before building
-- **B.** To set the crew's lunch schedule
-- **C.** To decide the alphabetical order the completed drawings will be filed in afterward
-- **D.** To pick the color of the new pipe
+- **B.** To count the houses that will connect to the line
+- **C.** To estimate how many workers will be needed
+- **D.** To learn the name of the engineer who signed the sheet
 
 **Answer: A. To catch elevation or slope conflicts before building**
 
@@ -983,12 +983,12 @@ Checking the designed elevations and slopes against known field conditions catch
 
 A specification calls for acceptance testing of new pipe. Why does a lead ensure these tests happen?
 
-- **A.** Running the tests is the step that reassigns the inspection crew to a new division
-- **B.** They confirm the pipe is round and tight before acceptance
-- **C.** They raise the slope the pipe was built to
-- **D.** They set the chlorine dose at the plant
+- **A.** They prove that the contractor paid for the pipe
+- **B.** They confirm the pipe is round and tight
+- **C.** They set the date when the pipe must be replaced
+- **D.** They show how much flow the pipe will carry each day
 
-**Answer: B. They confirm the pipe is round and tight before acceptance**
+**Answer: B. They confirm the pipe is round and tight**
 
 Acceptance tests such as mandrel and air or water tests confirm the installed pipe meets deflection and leakage limits before it is accepted.
 
@@ -996,9 +996,9 @@ Acceptance tests such as mandrel and air or water tests confirm the installed pi
 
 A lead provides input on facility record drawings before a design. What is the value of that input?
 
-- **A.** The input is what decides the brand of coffee stocked in the design consultant's office
-- **B.** It raises the resale value of the pipe
-- **C.** It sets the pump alternation at the station
+- **A.** The contractor can then skip the field inspection
+- **B.** The design can then be finished without a survey
+- **C.** The drawings can then be reused for another project later on
 - **D.** Known deficiencies can be corrected in the new design
 
 **Answer: D. Known deficiencies can be corrected in the new design**
@@ -1007,25 +1007,25 @@ Sharing known deficiencies and field conditions lets the designer correct proble
 
 ### 78: Construction plans, specifications and CIP input (medium)
 
-Why does a lead confirm that construction red-lines are turned into final as-builts?
+A contractor's record drawings show pipe lengths that do not add up to the manhole spacing. What should the lead do?
 
-- **A.** Confirming it is what determines the overtime pay rate for the construction inspectors
-- **B.** Future crews depend on accurate as-built records
-- **C.** It sets the chlorine dose at the plant
-- **D.** Red-lines raise the pressure in the main
+- **A.** File them and note the problem in the shift log for later use
+- **B.** Return them for correction before final acceptance
+- **C.** Correct the lengths by guessing at the error
+- **D.** Accept them because the pipe is already buried
 
-**Answer: B. Future crews depend on accurate as-built records**
+**Answer: B. Return them for correction before final acceptance**
 
-Red-lines must become final as-builts so the long-term record is accurate; crews years later rely on those drawings to locate and work on the line.
+Record drawings become the permanent record. Errors are cheapest to fix while the contractor is still under contract.
 
 ### 79: Construction plans, specifications and CIP input (hard)
 
 A lead reviews a CIP priority list for collection-system projects. What should rank a project high?
 
-- **A.** The project being nearest to where the agency's senior managers happen to live
-- **B.** The street having the shortest name
+- **A.** A low cost, whatever the condition of the pipe
+- **B.** A simple design that can be finished within a week or two
 - **C.** Severe condition, overflow risk, or critical service
-- **D.** The pipe being the newest in the system
+- **D.** A location close to the homes of the board members
 
 **Answer: C. Severe condition, overflow risk, or critical service**
 
@@ -1036,37 +1036,37 @@ Projects rank high when the pipe is in severe condition, poses overflow risk, or
 A lead interprets a detail for a manhole rehabilitation on a plan set. Why follow the standard detail?
 
 - **A.** It fixes the accepted dimensions and materials
-- **B.** It sets the resale price of removed pipe
-- **C.** It records the inspectors' names
-- **D.** It assigns the specific color code painted on the finished manhole lid afterward
+- **B.** It shows the flow that the manhole will receive
+- **C.** It lists the workers who are approved for the job
+- **D.** It lowers the price that the contractor may charge
 
 **Answer: A. It fixes the accepted dimensions and materials**
 
 Standard details fix the agency's accepted dimensions and materials, so following them keeps the rehabilitated structure consistent and sound.
 
-### 81: Construction plans, specifications and CIP input (hard)
+### 81: Construction plans, specifications and CIP input (medium)
 
-A lead evaluates whether a proposed alignment leaves room to maintain the line. Why does maintainability matter in design review?
+A design places a sewer in a narrow back-lot easement with no vehicle access. What should the lead recommend?
 
-- **A.** It raises the slope the pipe was built to
-- **B.** It changes the color of the backfill
-- **C.** Maintainability is the factor that sets the chlorine residual carried in the finished line
-- **D.** Poor access raises long-term cleaning and repair costs
+- **A.** Add more laterals so that it can be flushed
+- **B.** Use a smaller pipe that needs less space
+- **C.** Bury it deeper so that it is out of the way
+- **D.** Move it to a street or widen the access
 
-**Answer: D. Poor access raises long-term cleaning and repair costs**
+**Answer: D. Move it to a street or widen the access**
 
-An alignment that crews cannot easily access drives up long-term cleaning and repair costs, so maintainability is weighed during design review.
+Lines that trucks cannot reach are hard to clean and repair. Changing the route during design costs far less than living with it.
 
 ### 82: Construction plans, specifications and CIP input (hard)
 
 A lead checks stationing and invert data on a plan before a tie-in. Why is that check important?
 
-- **A.** Checking it is the action that recalibrates the crew's handheld gas detection meter
-- **B.** It sets the crew's parking assignments
-- **C.** A wrong elevation can leave the new line without proper fall
-- **D.** It picks the paint color for the lid
+- **A.** A wrong elevation affects the price of the pavement
+- **B.** A wrong elevation makes the pipe wall wear unevenly
+- **C.** A wrong elevation can leave the line without fall
+- **D.** A wrong elevation changes the material that is needed
 
-**Answer: C. A wrong elevation can leave the new line without proper fall**
+**Answer: C. A wrong elevation can leave the line without fall**
 
 Confirming stationing and invert elevations ensures the new connection has the proper slope and fall, avoiding a flat or reverse-grade tie-in.
 
@@ -1075,9 +1075,9 @@ Confirming stationing and invert elevations ensures the new connection has the p
 A lead reviews specifications and finds a missing bedding requirement. Why raise it before construction?
 
 - **A.** Improper support can lead to settling and cracked pipe
-- **B.** It sets the pump alternation at the station
-- **C.** It changes the paint color of the lid
-- **D.** Raising it is the step that reassigns the design engineer to a different project team
+- **B.** A missing requirement means that a new permit is needed
+- **C.** A missing requirement lowers the slope of the pipe
+- **D.** A missing requirement makes the pipe harder to clean
 
 **Answer: A. Improper support can lead to settling and cracked pipe**
 
@@ -1087,10 +1087,10 @@ Bedding supports the pipe against loads; a missing or wrong bedding spec risks s
 
 A lead compares a plan's assumed flows to current SCADA and metering data. Why make that comparison?
 
-- **A.** It raises the resale value of the pipe
+- **A.** The plan must match the SCADA screen layout exactly
 - **B.** Design flows should reflect real system conditions
-- **C.** It sets the chlorine dose at the plant
-- **D.** The comparison is what determines the filing order of the project's paper drawings
+- **C.** Metering data are needed to choose the pipe's color
+- **D.** Design flows are used to bill the customers in the area
 
 **Answer: B. Design flows should reflect real system conditions**
 
@@ -1100,9 +1100,9 @@ Comparing assumed design flows with measured data checks that the project is siz
 
 A lead provides schematics and known deficiencies ahead of a project design. What outcome does this support?
 
-- **A.** A faster lunch rotation for the office
-- **B.** A design chosen mainly because it uses the fewest sheets of paper to print and file
-- **C.** A brighter color scheme for the plan sheets
+- **A.** A shorter design schedule with fewer drawings
+- **B.** A project that can be built without inspection
+- **C.** A design that needs no review by the operations staff
 - **D.** A design that avoids repeating known field problems
 
 **Answer: D. A design that avoids repeating known field problems**
@@ -1114,9 +1114,9 @@ Providing schematics and a list of known deficiencies lets the designer avoid re
 A lead must decide whether to trust a GIS layer that conflicts with a recent field survey. Which governs?
 
 - **A.** The field-surveyed record over the older layer
-- **B.** Whichever layer is a brighter color
-- **C.** The oldest layer in the system
-- **D.** Whatever a long-tenured employee happens to recall about the line from many years earlier
+- **B.** The GIS layer, because it is stored on the server
+- **C.** The older layer, because more people have used it
+- **D.** The average of the two positions on the map
 
 **Answer: A. The field-surveyed record over the older layer**
 
@@ -1126,12 +1126,12 @@ A current field survey governs over an older or unverified GIS layer, so the lea
 
 Why does a lead require crews to fully attribute new assets added to the GIS?
 
-- **A.** They set the slope the pipe was built to
-- **B.** Complete attributes make the data useful for planning
-- **C.** Full attributes raise the water pressure
-- **D.** Full attributes are what decide the color the agency paints its service trucks for the coming year
+- **A.** Attributes are needed to print the map in color
+- **B.** Full attributes make the data useful for planning
+- **C.** Partial attributes make the map load too slowly
+- **D.** Attributes tell the crew who built the asset
 
-**Answer: B. Complete attributes make the data useful for planning**
+**Answer: B. Full attributes make the data useful for planning**
 
 Size, material, depth, and install data make a new GIS asset useful for planning and analysis, so crews attribute it completely when adding it.
 
@@ -1139,10 +1139,10 @@ Size, material, depth, and install data make a new GIS asset useful for planning
 
 A lead uses GIS to plan a condition-assessment campaign. What should the mapping prioritize?
 
-- **A.** The newest pipe with no issue history
-- **B.** The lids painted the brightest color
+- **A.** Newer segments that are still under warranty
+- **B.** Segments that are the closest to the main office
 - **C.** Older, critical, and failure-prone segments
-- **D.** The segments that happen to sit closest to the agency's administrative headquarters downtown
+- **D.** Segments with the most recent camera video
 
 **Answer: C. Older, critical, and failure-prone segments**
 
@@ -1150,25 +1150,25 @@ Mapping prioritizes older, critical, and failure-prone segments so limited inspe
 
 ### 89: Construction plans, specifications and CIP input (hard)
 
-A plan shows a tie-in to an existing main at a shallow invert. Why does the lead check the existing invert data?
+A plan ties a new 8-inch sewer into a manhole with an existing 12-inch outlet. How are the crowns usually set?
 
-- **A.** It sets the paint color for the lid
-- **B.** It picks the crew's lunch order
-- **C.** Checking it is the action that reassigns the design engineer to a separate project team
-- **D.** A wrong invert can leave the new line without fall
+- **A.** Match the inverts, whatever the pipe sizes are
+- **B.** Set the new pipe's crown below the outlet invert
+- **C.** Set the new pipe at the level of the bench
+- **D.** Match the crowns, or set the new pipe higher
 
-**Answer: D. A wrong invert can leave the new line without fall**
+**Answer: D. Match the crowns, or set the new pipe higher**
 
-Confirming the existing invert ensures the new line ties in with proper slope and fall, avoiding a flat or reverse-grade connection.
+Matching crowns keeps the larger pipe from backing flow into the smaller one when it runs full.
 
 ### 90: Construction plans, specifications and CIP input (medium)
 
 A lead reviews a rehabilitation project's acceptance tests. Why insist the tests are performed?
 
 - **A.** They confirm the rehab meets the specified limits
-- **B.** Performing them is what determines the alphabetical filing order of the project's record drawings
-- **C.** They set the chlorine dose at the plant
-- **D.** They raise the slope the pipe was built to
+- **B.** They measure how much flow the basin will have
+- **C.** They show that the contractor finished on the planned date
+- **D.** They let the agency pay a lower price for the liner
 
 **Answer: A. They confirm the rehab meets the specified limits**
 
@@ -1178,12 +1178,12 @@ Acceptance tests confirm the rehabilitated pipe meets the specified deflection, 
 
 A lead provides input on a capital project's phasing. What field knowledge most improves the plan?
 
-- **A.** The color scheme of the plan sheets
-- **B.** Access constraints and seasonal flow conditions
-- **C.** The order the streets were named
-- **D.** The brand of coffee that is stocked in the design consultant's downtown office building
+- **A.** The names of the residents along the route
+- **B.** Access limits and seasonal flow
+- **C.** The number of drawings in the plan set
+- **D.** The brand of the pipe used in the area
 
-**Answer: B. Access constraints and seasonal flow conditions**
+**Answer: B. Access limits and seasonal flow**
 
 Knowledge of access limits and seasonal flows helps phase the work so construction avoids high-flow periods and difficult access windows.
 
@@ -1191,10 +1191,10 @@ Knowledge of access limits and seasonal flows helps phase the work so constructi
 
 Two as-builts for the same reach disagree on pipe material. How should a lead resolve it before a repair?
 
-- **A.** Order parts for both materials and let the crew decide which to use once they are down in the trench
-- **B.** Use whichever was drawn first
+- **A.** Ask the contractor to choose the material
+- **B.** Use the newer drawing because it was printed later
 - **C.** Field-verify the material before ordering parts
-- **D.** Pick the record that is a nicer color
+- **D.** Order parts for both materials and return one set
 
 **Answer: C. Field-verify the material before ordering parts**
 
@@ -1202,40 +1202,40 @@ When records disagree on material, the lead has crews field-verify before orderi
 
 ### 93: Construction plans, specifications and CIP input (medium)
 
-A lead oversees red-lining of a completed project. Why must red-lines become formal as-builts promptly?
+What is the best way to store as-built drawings so that crews can use them at night?
 
-- **A.** Crews depend on accurate records for future work
-- **B.** They set the pump alternation cycle
-- **C.** Converting them promptly is what decides the color that the new manhole lids are going to be painted
-- **D.** Red-lines raise the pressure in the main
+- **A.** Scan them and link them to assets in the GIS
+- **B.** Send a copy to each worker's home address
+- **C.** Save them in a folder named by contractor
+- **D.** Keep the paper set in the engineer's office at all times
 
-**Answer: A. Crews depend on accurate records for future work**
+**Answer: A. Scan them and link them to assets in the GIS**
 
-Prompt conversion of red-lines to as-builts keeps the permanent record accurate so future crews can locate and work on the line correctly.
+Linked digital records can be opened from the truck at any hour, which speeds emergency repairs.
 
-### 94: Construction plans, specifications and CIP input (hard)
+### 94: Construction plans, specifications and CIP input (medium)
 
-A lead evaluates whether a proposed alignment can be maintained by agency crews. Why weigh maintainability?
+A plan shows manholes 800 feet apart on an 8-inch sewer. What concern should the lead raise?
 
-- **A.** It raises the slope the pipe was built to
-- **B.** Poor access raises lifetime cleaning and repair cost
-- **C.** Maintainability is the factor that sets the chlorine residual that will be carried in the finished line
-- **D.** It changes the color of the backfill
+- **A.** The slope will be too steep between manholes
+- **B.** Cleaning and camera equipment may not reach
+- **C.** The covers will be too heavy for the traffic
+- **D.** The pipe will carry more flow than designed
 
-**Answer: B. Poor access raises lifetime cleaning and repair cost**
+**Answer: B. Cleaning and camera equipment may not reach**
 
-An alignment crews cannot easily reach drives up lifetime cleaning and repair costs, so maintainability is weighed during the lead's design review.
+Spacing on small sewers is usually 300 to 500 feet so hoses, rods, and cameras can cover the whole run.
 
 ### 95: Safety programs, incident investigation and lockout/tagout (hard)
 
 A Grade 3 lead is responsible for the Injury and Illness Prevention Program. What does that responsibility include?
 
-- **A.** Filing the program away unread until an inspector happens to ask the agency to produce it
-- **B.** Choosing the paint color for the trucks
-- **C.** Ensuring the program is implemented and kept current
-- **D.** Setting the chlorine dose at the plant
+- **A.** Writing the state's workplace safety rules
+- **B.** Paying for the medical care of injured employees
+- **C.** Seeing that the program is carried out and current
+- **D.** Approving the budget for the whole agency
 
-**Answer: C. Ensuring the program is implemented and kept current**
+**Answer: C. Seeing that the program is carried out and current**
 
 Leading the IIPP means ensuring its elements are implemented, trained, and kept up to date, not merely keeping a document on a shelf.
 
@@ -1243,9 +1243,9 @@ Leading the IIPP means ensuring its elements are implemented, trained, and kept 
 
 After a near-miss in a trench, a lead investigates. What is the main purpose of the investigation?
 
-- **A.** Record the event so it can be used later to discipline the least senior worker present
-- **B.** Repaint the trench box a new color
-- **C.** Assign blame and close the matter
+- **A.** Record how long the work was delayed
+- **B.** Prepare the insurance claim for the damage
+- **C.** Decide which worker should be disciplined
 - **D.** Find the causes and prevent a recurrence
 
 **Answer: D. Find the causes and prevent a recurrence**
@@ -1256,12 +1256,12 @@ An incident or near-miss investigation identifies the root causes and the correc
 
 Why does a lead ensure lockout/tagout procedures are followed on pump and gate work?
 
-- **A.** To raise the discharge pressure of the pump
-- **B.** Following them is the step that reassigns the crew to a different lift station permanently
-- **C.** To keep equipment from energizing while crews service it
-- **D.** To set the slope the pipe was built to
+- **A.** To save electricity while the station is shut down
+- **B.** To keep the pump from losing its prime
+- **C.** To keep equipment from starting during service
+- **D.** To let two crews work on the station at once
 
-**Answer: C. To keep equipment from energizing while crews service it**
+**Answer: C. To keep equipment from starting during service**
 
 LOTO keeps energy sources isolated so equipment cannot start while a worker services it, which protects crews during pump, gate, and valve work.
 
@@ -1269,12 +1269,12 @@ LOTO keeps energy sources isolated so equipment cannot start while a worker serv
 
 A lead develops part of the collection-system safety procedures. What should those procedures be based on?
 
-- **A.** The actual hazards crews face and the applicable rules
-- **B.** The color scheme of the agency logo
-- **C.** The alphabetical order of the crew names
-- **D.** Whatever makes the shortest possible document regardless of the hazards involved
+- **A.** The hazards crews face and the rules that apply
+- **B.** The training budget that is left for the year
+- **C.** The procedures used by a private contractor
+- **D.** The preferences of the longest-serving workers
 
-**Answer: A. The actual hazards crews face and the applicable rules**
+**Answer: A. The hazards crews face and the rules that apply**
 
 Safety procedures are built around the real hazards of the work, confined space, traffic, excavation, and the applicable Cal-OSHA rules, not convenience.
 
@@ -1282,12 +1282,12 @@ Safety procedures are built around the real hazards of the work, confined space,
 
 A lead documents a workplace injury and its corrective actions. Why is this documentation important?
 
-- **A.** It determines the brand of coffee the field office keeps stocked for the crews
-- **B.** It drives prevention and meets recordkeeping duties
-- **C.** It changes the slope of the repaired pipe
-- **D.** It sets the pump alternation at the station
+- **A.** It shows that the supervisor was not at fault
+- **B.** It drives prevention and meets legal duties
+- **C.** It sets the worker's pay during recovery
+- **D.** It takes the place of a report to the state
 
-**Answer: B. It drives prevention and meets recordkeeping duties**
+**Answer: B. It drives prevention and meets legal duties**
 
 Documenting injuries and corrective actions supports prevention, tracks trends, and meets the agency's recordkeeping and reporting obligations.
 
@@ -1295,9 +1295,9 @@ Documenting injuries and corrective actions supports prevention, tracks trends, 
 
 A lead finds a crew improvising a confined-space entry without the full procedure. What is the right action?
 
-- **A.** Note it quietly for the annual review
-- **B.** Let the entry finish and plan to mention the shortcut at some later safety meeting
-- **C.** Allow it since the crew is experienced
+- **A.** Ask them to work faster to limit the time inside
+- **B.** Join the entry to make sure it goes well
+- **C.** Let them finish and discuss it at the next meeting
 - **D.** Stop the entry and require the full permit process
 
 **Answer: D. Stop the entry and require the full permit process**
@@ -1308,12 +1308,12 @@ An entry missing required steps is stopped immediately and redone under the full
 
 Why does a lead ensure hazards are identified before each job, not just discussed once a year?
 
-- **A.** Annual-only review is what recalibrates the crew's handheld gas detection meters
-- **B.** A yearly talk covers every future condition
-- **C.** It lowers the slope the pipe was built to
-- **D.** Conditions change, so each site needs its own assessment
+- **A.** Hazards are the same at each site in the system
+- **B.** A yearly talk is allowed only for office staff
+- **C.** Daily checks take the place of written procedures
+- **D.** Conditions change, so each site needs a check
 
-**Answer: D. Conditions change, so each site needs its own assessment**
+**Answer: D. Conditions change, so each site needs a check**
 
 Each job site has its own traffic, atmosphere, utility, and excavation hazards, so a pre-job assessment is done each time rather than relying on one yearly talk.
 
@@ -1321,38 +1321,38 @@ Each job site has its own traffic, atmosphere, utility, and excavation hazards, 
 
 A lead assigns responsibility for a tailgate safety program. What is its main value to the crews?
 
-- **A.** Short, task-specific safety reviews before the day's work
-- **B.** A method to raise the force-main pressure
-- **C.** A way to record each worker's parking spot
-- **D.** A chance to decide which radio station plays in the truck during the shift
+- **A.** Short safety reviews matched to the day's work
+- **B.** A sign-in sheet that proves workers arrived on time
+- **C.** A monthly lecture on the agency's personnel rules
+- **D.** A chance to plan the crew's vacation schedule
 
-**Answer: A. Short, task-specific safety reviews before the day's work**
+**Answer: A. Short safety reviews matched to the day's work**
 
 A tailgate program delivers brief, task-specific safety reviews at the start of work so crews address the day's actual hazards before they begin.
 
 ### 103: Safety programs, incident investigation and lockout/tagout (medium)
 
-A lead ensures corrective actions from a safety audit are tracked to completion. Why track them?
+What does a lead look at to decide if a safety audit's corrections worked?
 
-- **A.** Tracking raises the resale value of the pipe
-- **B.** Open items left unresolved can cause the next incident
-- **C.** It sets the chlorine dose at the plant
-- **D.** Tracking them is what decides the alphabetical filing order of the crew's timesheets
+- **A.** The date on which everyone signed the audit report
+- **B.** Field checks that show the hazard is controlled
+- **C.** The number of pages in the audit report
+- **D.** The cost of the consultant who ran the audit
 
-**Answer: B. Open items left unresolved can cause the next incident**
+**Answer: B. Field checks that show the hazard is controlled**
 
-Audit findings only improve safety if the corrective actions are completed, so a lead tracks open items to closure rather than letting them lapse.
+Closing an item on paper is not enough. A field check shows that the fix is in place and being used.
 
 ### 104: Safety programs, incident investigation and lockout/tagout (hard)
 
 A lead reviews whether crews have the right PPE for a sulfide-prone entry. What drives the PPE selection?
 
-- **A.** Whichever gear happens to be left in the truck at the start of that particular shift
-- **B.** The cost of the cheapest option
-- **C.** The hazards identified by atmospheric monitoring and the task
-- **D.** The color the crew prefers
+- **A.** The price of the cartridges on the market
+- **B.** The age of the respirators in the storeroom
+- **C.** The hazards found by air monitoring and the task
+- **D.** The type of traffic control used at the manhole
 
-**Answer: C. The hazards identified by atmospheric monitoring and the task**
+**Answer: C. The hazards found by air monitoring and the task**
 
 PPE is selected to match the hazards the monitoring and task reveal, such as respiratory protection for sulfide, not cost or convenience alone.
 
@@ -1361,9 +1361,9 @@ PPE is selected to match the hazards the monitoring and task reveal, such as res
 A lead must ensure safety responsibilities are clear during a complex repair. Why assign roles in advance?
 
 - **A.** Clear roles prevent confusion and gaps during the work
-- **B.** It raises the slope the pipe was built to
-- **C.** It sets the paint color for the lids
-- **D.** Assigning roles is the action that reassigns the crew to a different division for good
+- **B.** Assigned roles let the crew skip the safety meeting each day
+- **C.** Assigned roles are needed for the payroll system
+- **D.** Assigned roles let one person do two jobs at once
 
 **Answer: A. Clear roles prevent confusion and gaps during the work**
 
@@ -1373,12 +1373,12 @@ Assigning entrant, attendant, traffic, and supervisory roles in advance prevents
 
 A lead sees repeated minor injuries from one task across the crews. What does that pattern call for?
 
-- **A.** Repainting the equipment used for the task
-- **B.** Ignoring it since each injury was minor
-- **C.** Analyzing the task and changing the method or tools
-- **D.** Rotating the task to the newest workers so the experienced ones avoid the injuries
+- **A.** Moving the task to a crew with no injuries
+- **B.** Giving a warning to each worker who was injured
+- **C.** Studying the task and changing how it is done
+- **D.** Waiting to see if the injuries stop next year
 
-**Answer: C. Analyzing the task and changing the method or tools**
+**Answer: C. Studying the task and changing how it is done**
 
 A cluster of similar injuries signals a systemic problem with the task, so the lead analyzes it and changes the method, tools, or training to fix it.
 
@@ -1386,12 +1386,12 @@ A cluster of similar injuries signals a systemic problem with the task, so the l
 
 A lead oversees a confined-space program. What must the lead ensure is available before entries?
 
-- **A.** A supply of fresh paint for the frames of the manholes being entered that day
-- **B.** Tested gear, trained personnel, and a rescue plan
-- **C.** A spare set of manhole covers
-- **D.** A list of the crew's home addresses
+- **A.** A second manhole that can be used as an exit
+- **B.** Tested gear, trained staff, and a rescue plan
+- **C.** A spare truck, a camera, and a jetter on site
+- **D.** A written note from each worker's doctor
 
-**Answer: B. Tested gear, trained personnel, and a rescue plan**
+**Answer: B. Tested gear, trained staff, and a rescue plan**
 
 A confined-space program ensures calibrated equipment, trained entrant, attendant, and supervisor, and a workable rescue plan are ready before entries.
 
@@ -1399,12 +1399,12 @@ A confined-space program ensures calibrated equipment, trained entrant, attendan
 
 Why does a lead ensure gas monitors used for entries are calibrated and in good order?
 
-- **A.** Calibrating them is what determines the color the service trucks are painted
-- **B.** It raises the pump's discharge head
-- **C.** Calibration sets the slope of the pipe
-- **D.** Faulty monitors can read safe when the air is hazardous
+- **A.** Monitors in good order let one person work alone
+- **B.** Calibrated monitors do not need to be bump tested
+- **C.** Monitors that are overdue make a louder alarm
+- **D.** A faulty monitor can read safe in bad air
 
-**Answer: D. Faulty monitors can read safe when the air is hazardous**
+**Answer: D. A faulty monitor can read safe in bad air**
 
 Monitors are the crew's warning of a hazardous atmosphere, so a lead ensures they are calibrated and functional before they are relied on for entry.
 
@@ -1412,12 +1412,12 @@ Monitors are the crew's warning of a hazardous atmosphere, so a lead ensures the
 
 A lead evaluates whether the confined-space rescue arrangement is adequate. What must it provide?
 
-- **A.** A method to skip atmospheric testing
-- **B.** A faster way to lower tools
-- **C.** A reason to keep the ventilation blower switched off to conserve its fuel supply
-- **D.** Prompt retrieval or rescue without a second entrant at risk
+- **A.** A second entrant who waits inside the space
+- **B.** A phone number for the nearest fire station
+- **C.** A ladder that reaches the bottom of the manhole
+- **D.** Prompt retrieval that puts no one else at risk
 
-**Answer: D. Prompt retrieval or rescue without a second entrant at risk**
+**Answer: D. Prompt retrieval that puts no one else at risk**
 
 Rescue arrangements must allow prompt retrieval, ideally non-entry, so a rescuer is not sent into the same hazard; the lead verifies this before entries.
 
@@ -1425,12 +1425,12 @@ Rescue arrangements must allow prompt retrieval, ideally non-entry, so a rescuer
 
 A lead reviews entry permits after a shift. What is the lead checking for?
 
-- **A.** Hazards, readings, and controls were recorded and correct
-- **B.** The permits were filed before the crew left so the yard could be locked up on time
-- **C.** The crew signed in alphabetical order
-- **D.** The permits are printed in color
+- **A.** Hazards, readings, and controls are recorded
+- **B.** The crew used the same permit for each site
+- **C.** The entry took less time than was planned
+- **D.** The permits were typed and filed by date
 
-**Answer: A. Hazards, readings, and controls were recorded and correct**
+**Answer: A. Hazards, readings, and controls are recorded**
 
 Reviewing permits confirms that hazards, atmospheric readings, ventilation, and controls were properly recorded and that the entry was done correctly.
 
@@ -1438,12 +1438,12 @@ Reviewing permits confirms that hazards, atmospheric readings, ventilation, and 
 
 Why does a lead ensure each confined-space role is trained and competent?
 
-- **A.** Training them is what reassigns the crew to a different lift station for good
-- **B.** Entrant, attendant, and supervisor duties protect the entrant
-- **C.** Training sets the chlorine dose at the plant
-- **D.** It raises the slope the pipe was built to
+- **A.** Trained workers may enter before the air is tested
+- **B.** Each role has duties that protect the entrant
+- **C.** Trained roles take the place of an entry permit
+- **D.** Training is needed for the entry supervisor alone
 
-**Answer: B. Entrant, attendant, and supervisor duties protect the entrant**
+**Answer: B. Each role has duties that protect the entrant**
 
 Each role, entrant, attendant, and supervisor, has duties that keep the entrant safe, so a lead ensures all are trained and competent before entries.
 
@@ -1451,12 +1451,12 @@ Each role, entrant, attendant, and supervisor, has duties that keep the entrant 
 
 A lead finds a crew planning to enter without continuous monitoring. What should the lead require?
 
-- **A.** No monitoring if the crew feels confident
-- **B.** Monitoring only after the entrant reports feeling unwell inside the space
-- **C.** Continuous atmospheric monitoring throughout the entry
-- **D.** A single reading taken only at the start
+- **A.** A longer talk before the entry begins
+- **B.** A note on the permit that the air was clear
+- **C.** Continuous air monitoring during the entry
+- **D.** A second reading at the end of the entry
 
-**Answer: C. Continuous atmospheric monitoring throughout the entry**
+**Answer: C. Continuous air monitoring during the entry**
 
 Atmospheres can change during work, so continuous monitoring is required throughout the entry rather than a single reading at the start.
 
@@ -1464,12 +1464,12 @@ Atmospheres can change during work, so continuous monitoring is required through
 
 A lead ensures ventilation is set up correctly for a deep manhole entry. Why does placement matter?
 
-- **A.** Poorly placed ducting leaves pockets of hazardous air
-- **B.** It raises the water pressure at the hydrant
-- **C.** Placement is what decides the alphabetical filing order of the entry permits afterward
-- **D.** It sets the slope of the pipe below
+- **A.** Poor placement leaves pockets of bad air
+- **B.** Ducting must be moved each time the meter beeps
+- **C.** Ducting should end just inside the manhole ring
+- **D.** Ducting near the top makes the blower run hotter
 
-**Answer: A. Poorly placed ducting leaves pockets of hazardous air**
+**Answer: A. Poor placement leaves pockets of bad air**
 
 Ventilation must deliver fresh air to where the entrant works; poorly placed ducting can leave unventilated pockets of hazardous atmosphere.
 
@@ -1477,9 +1477,9 @@ Ventilation must deliver fresh air to where the entrant works; poorly placed duc
 
 Why does a lead ensure a trained attendant stays posted during every entry?
 
-- **A.** The attendant repaints the manhole frame while the entrant is working below
-- **B.** The attendant files the crew's timesheets
-- **C.** The attendant drives the truck to the next job
+- **A.** The attendant signs the permit at the end of the day
+- **B.** The attendant enters if the entrant needs a tool
+- **C.** The attendant drives the truck to the next site
 - **D.** The attendant monitors conditions and starts rescue if needed
 
 **Answer: D. The attendant monitors conditions and starts rescue if needed**
@@ -1490,12 +1490,12 @@ A trained attendant stays outside, monitors the entrant and conditions, keeps co
 
 A lead assesses confined-space equipment needs for the coming year. What justifies replacing a retrieval winch?
 
-- **A.** A single successful use last month
-- **B.** Its color no longer matching the trucks
-- **C.** Wear or damage that could cause it to fail in a rescue
-- **D.** The vendor having recently changed the model's name without changing the device
+- **A.** A cable that is longer than the manhole is deep
+- **B.** A newer model with a brighter color
+- **C.** Wear or damage that could cause it to fail
+- **D.** A handle that is stiff on cold mornings
 
-**Answer: C. Wear or damage that could cause it to fail in a rescue**
+**Answer: C. Wear or damage that could cause it to fail**
 
 Life-safety gear is replaced when wear or damage could cause failure during a rescue; cosmetic or naming changes are not valid reasons.
 
@@ -1503,10 +1503,10 @@ Life-safety gear is replaced when wear or damage could cause failure during a re
 
 A lead develops entry procedures referencing Cal-OSHA confined-space rules. Why anchor procedures to the regulation?
 
-- **A.** Citing the regulation is what determines the brand of the crew's work gloves
+- **A.** The regulation applies only to outside contractors
 - **B.** Compliance protects workers and meets legal duties
-- **C.** It raises the pump's discharge head
-- **D.** The regulation sets the pipe's slope
+- **C.** The regulation sets the price of the equipment
+- **D.** The regulation shortens the time needed for entry
 
 **Answer: B. Compliance protects workers and meets legal duties**
 
@@ -1516,10 +1516,10 @@ Anchoring procedures to the Cal-OSHA confined-space standard keeps the program c
 
 A lead reviews a sulfide-heavy manhole scheduled for entry. What is the prudent requirement?
 
-- **A.** Skip monitoring since sulfide is expected
-- **B.** Prop the cover and let the space clear by itself over the next several days before entry
+- **A.** Send the most experienced worker in to look first
+- **B.** Leave the cover off overnight and enter at dawn
 - **C.** Ventilate, monitor, and plan rescue before any entry
-- **D.** Enter quickly to limit exposure time
+- **D.** Enter quickly before the gas has time to build up in the space
 
 **Answer: C. Ventilate, monitor, and plan rescue before any entry**
 
@@ -1529,12 +1529,12 @@ A known sulfide hazard requires ventilation, continuous monitoring, appropriate 
 
 A lead must certify that an entry team is ready. What combination confirms readiness?
 
-- **A.** Matching uniforms and a full fuel tank
-- **B.** Trained roles, calibrated meters, ventilation, and rescue ready
-- **C.** A posted permit and a painted frame
-- **D.** A clear weather forecast and a nearby parking space for the service truck
+- **A.** A signed permit, a full truck, and a clear sky
+- **B.** Trained roles, tested meters, and rescue ready
+- **C.** Two entrants, one radio, and a spare battery
+- **D.** An experienced crew that has entered it before
 
-**Answer: B. Trained roles, calibrated meters, ventilation, and rescue ready**
+**Answer: B. Trained roles, tested meters, and rescue ready**
 
 Readiness is confirmed by trained roles, calibrated monitors, working ventilation, and a rescue arrangement, which together make the entry safe.
 
@@ -1542,12 +1542,12 @@ Readiness is confirmed by trained roles, calibrated monitors, working ventilatio
 
 A lead finds the confined-space team has no way to communicate with the entrant. What must be corrected?
 
-- **A.** The permit color should be changed
-- **B.** The crew should enter in pairs instead
-- **C.** The entry should proceed if the entrant promises to shout loudly if trouble arises
-- **D.** Reliable communication must be established before entry
+- **A.** The entrant should climb out every five minutes
+- **B.** The attendant should go in to talk with the entrant
+- **C.** The work should be done by a shorter person
+- **D.** Reliable communication with the entrant
 
-**Answer: D. Reliable communication must be established before entry**
+**Answer: D. Reliable communication with the entrant**
 
 Reliable communication between entrant and attendant is required so distress is noticed and rescue begins promptly; it is established before entry.
 
@@ -1555,12 +1555,12 @@ Reliable communication between entrant and attendant is required so distress is 
 
 Why does a lead oversee the effectiveness of the confined-space team over time?
 
-- **A.** Drills and reviews keep skills sharp and gaps visible
-- **B.** Overseeing them is what decides which radio station plays in the truck each shift
-- **C.** It sets the chlorine dose at the plant
-- **D.** Oversight raises the resale value of the pipe
+- **A.** Drills keep skills sharp and show the gaps
+- **B.** Drills take the place of testing the equipment
+- **C.** Reviews are used to choose who works on weekends
+- **D.** Oversight lets the team skip its yearly training
 
-**Answer: A. Drills and reviews keep skills sharp and gaps visible**
+**Answer: A. Drills keep skills sharp and show the gaps**
 
 Periodic drills and reviews keep entry and rescue skills current and reveal gaps, so the lead oversees the team's readiness rather than assuming it.
 
@@ -1568,12 +1568,12 @@ Periodic drills and reviews keep entry and rescue skills current and reveal gaps
 
 A Grade 3 lead applies comprehensive SSMP knowledge. What does the SSMP require the agency to maintain?
 
-- **A.** Programs for operation, maintenance, capacity, and spill response
-- **B.** A single map of the system
-- **C.** A daily log of the chlorine dose fed at the downstream treatment plant
-- **D.** A monthly payroll report
+- **A.** Programs for operation, capacity, and spills
+- **B.** A yearly list of the residents who had backups
+- **C.** A plan to replace each sewer within ten years
+- **D.** A contract with one cleaning company
 
-**Answer: A. Programs for operation, maintenance, capacity, and spill response**
+**Answer: A. Programs for operation, capacity, and spills**
 
 The SSMP requires a set of programs, operations and maintenance, capacity assurance, design standards, and overflow response, that the agency maintains.
 
@@ -1581,12 +1581,12 @@ The SSMP requires a set of programs, operations and maintenance, capacity assura
 
 Under the statewide WDR, why must the agency track and report its overflows?
 
-- **A.** Tracking them is what determines the color the agency paints its service trucks
-- **B.** To demonstrate performance and drive corrective action
-- **C.** To set the chlorine dose at the plant
-- **D.** To raise the pressure in the force main
+- **A.** To avoid having to inspect its older pipes
+- **B.** To show performance and guide correction
+- **C.** To set the monthly sewer rate for each customer
+- **D.** To let other agencies copy its cleaning schedule
 
-**Answer: B. To demonstrate performance and drive corrective action**
+**Answer: B. To show performance and guide correction**
 
 The WDR requires tracking and reporting of overflows so performance is transparent and the agency and regulators can target corrective action.
 
@@ -1594,12 +1594,12 @@ The WDR requires tracking and reporting of overflows so performance is transpare
 
 A lead participates in an SSMP audit. What is the audit's purpose?
 
-- **A.** To decide the alphabetical order the crew's completed work orders are filed in
-- **B.** To set the pump alternation cycle
-- **C.** To check the programs are effective and up to date
-- **D.** To repaint the manhole covers
+- **A.** To renew the agency's business license
+- **B.** To replace the camera inspection program
+- **C.** To check that programs are effective and current
+- **D.** To set the salaries of the collection staff
 
-**Answer: C. To check the programs are effective and up to date**
+**Answer: C. To check that programs are effective and current**
 
 An SSMP audit evaluates whether the plan's programs are being implemented, are effective, and are current, and it identifies updates that are needed.
 
@@ -1607,12 +1607,12 @@ An SSMP audit evaluates whether the plan's programs are being implemented, are e
 
 A lead identifies illicit connections adding flow to the sanitary system. What is the correct action?
 
-- **A.** Ignore them since they only add a little flow during the dry part of the year
-- **B.** Repaint the affected manholes
-- **C.** Permit them as a normal part of the system
-- **D.** Document them and pursue their removal or correction
+- **A.** Block the lateral until the owner calls
+- **B.** Charge a fee and leave the connection in place
+- **C.** Record them and allow them if the flow is small
+- **D.** Document them and pursue their removal
 
-**Answer: D. Document them and pursue their removal or correction**
+**Answer: D. Document them and pursue their removal**
 
 Illicit connections such as storm sources are documented and removed or corrected, since they add inflow and work against the overflow-reduction goal.
 
@@ -1620,9 +1620,9 @@ Illicit connections such as storm sources are documented and removed or correcte
 
 Why does a lead apply Right-to-Know and SDS requirements to chemical use?
 
-- **A.** The requirements decide the brand of coffee stocked in the field office for visitors
-- **B.** SDS sheets set the slope of the pipe
-- **C.** They raise the pump's discharge head
+- **A.** The rule applies only to laboratory chemicals
+- **B.** Chemicals are cheaper when the SDS is on file
+- **C.** The SDS tells the crew where to buy the product at a low price
 - **D.** Crews must know chemical hazards and the right PPE
 
 **Answer: D. Crews must know chemical hazards and the right PPE**
@@ -1633,12 +1633,12 @@ Right-to-Know and SDS rules ensure crews understand the hazards, handling, and P
 
 A lead ensures the agency complies with confined-space, traffic, and discharge regulations. Why centralize this oversight?
 
-- **A.** Consistent compliance reduces risk and regulatory exposure
-- **B.** It sets the chlorine dose at the plant
-- **C.** It raises the resale value of the pipe
-- **D.** Centralizing it is what reassigns the crew to a different division permanently
+- **A.** Consistent compliance lowers risk
+- **B.** Central oversight removes the need for training
+- **C.** Central oversight lets each crew write its own rules
+- **D.** Central oversight cuts the number of inspections
 
-**Answer: A. Consistent compliance reduces risk and regulatory exposure**
+**Answer: A. Consistent compliance lowers risk**
 
 A lead overseeing compliance across programs keeps practices consistent and current, reducing safety risk and the agency's regulatory exposure.
 
@@ -1646,10 +1646,10 @@ A lead overseeing compliance across programs keeps practices consistent and curr
 
 A lead provides input to an SSMP update after a series of wet-weather overflows. What should the update address?
 
-- **A.** The color scheme of the plan document
+- **A.** The staff phone list and the office floor plan
 - **B.** Capacity and I/I reduction in the affected basins
-- **C.** The order in which the agency's divisions are listed on the organization chart
-- **D.** The parking layout at the maintenance yard
+- **C.** The number of vehicles in the maintenance fleet this year
+- **D.** The color code used on the system map
 
 **Answer: B. Capacity and I/I reduction in the affected basins**
 
@@ -1659,12 +1659,12 @@ Wet-weather overflows point to capacity and inflow-and-infiltration problems, so
 
 A lead must keep current on laws affecting public sewer maintenance. Why does staying current matter?
 
-- **A.** The laws set the paint color for the lids
-- **B.** They raise the slope the pipe was built to
-- **C.** Requirements change and non-compliance carries consequences
-- **D.** Staying current is what determines the alphabetical filing order of the work orders
+- **A.** New laws apply only to agencies built after they pass
+- **B.** Old rules stay in force until a crew is fined
+- **C.** Rules change and violations carry penalties
+- **D.** Changes are sent to each worker by the state
 
-**Answer: C. Requirements change and non-compliance carries consequences**
+**Answer: C. Rules change and violations carry penalties**
 
 Regulations evolve, and non-compliance brings enforcement and liability, so a lead tracks changes to keep the agency's practices lawful and current.
 
@@ -1672,10 +1672,10 @@ Regulations evolve, and non-compliance brings enforcement and liability, so a le
 
 A lead reviews the agency's spill-reporting practice against the statewide order. What is being verified?
 
-- **A.** That the reports are printed in color
+- **A.** That the crews arrived at each spill within an hour
 - **B.** That categories, timelines, and records meet the requirements
-- **C.** That the reports are filed only after the end of each calendar year to batch them
-- **D.** That the crew signs them alphabetically
+- **C.** That the spills were smaller than those last year
+- **D.** That the reports were written by the same person
 
 **Answer: B. That categories, timelines, and records meet the requirements**
 
@@ -1685,12 +1685,12 @@ Reviewing practice against the order verifies that spill categories, notificatio
 
 Why does a lead ensure hazardous materials are stored and disposed of per the SDS and regulations?
 
-- **A.** Improper handling risks crews, the public, and the environment
-- **B.** Proper storage is what decides the color the agency paints its new service trucks
-- **C.** It raises the pressure in the force main
-- **D.** It sets the pump alternation at the station
+- **A.** Improper handling puts crews and the public at risk
+- **B.** Storage rules apply only to amounts over 1,000 gallons
+- **C.** Safe storage lets the product last past its expiry date
+- **D.** Proper disposal lets the agency sell the leftover product
 
-**Answer: A. Improper handling risks crews, the public, and the environment**
+**Answer: A. Improper handling puts crews and the public at risk**
 
 Following SDS and regulatory requirements for storage and disposal protects crews, the public, and the environment from chemical hazards and violations.
 
@@ -1698,10 +1698,10 @@ Following SDS and regulatory requirements for storage and disposal protects crew
 
 A lead evaluates whether the agency's illicit-discharge program is effective. What measure helps?
 
-- **A.** The number of trucks in the fleet
-- **B.** The number of memos circulated about the program during the year regardless of results
+- **A.** More inspections written up during the summer
+- **B.** A higher sewer rate for each connected home
 - **C.** Reduced inflow and fewer wet-weather overflows over time
-- **D.** The color of the manhole covers
+- **D.** A larger number of new connections to the sewer
 
 **Answer: C. Reduced inflow and fewer wet-weather overflows over time**
 
@@ -1711,9 +1711,9 @@ Program effectiveness shows up as reduced inflow and fewer wet-weather overflows
 
 A lead trains crews on which regulatory record to start at a spill scene. Which belongs on that record?
 
-- **A.** The paint color of the nearest lid
-- **B.** The résumés of the crew members who happened to respond to the event
-- **C.** The crew's lunch order for the day
+- **A.** The cost of cleanup and the name of the insurer
+- **B.** The resident's opinion of the response
+- **C.** The crew's names, the truck number, and the mileage for the day
 - **D.** Time, location, estimated volume, cause, and response
 
 **Answer: D. Time, location, estimated volume, cause, and response**
@@ -1724,10 +1724,10 @@ The spill record captures time, location, estimated volume, cause, and response 
 
 A lead oversees a work-zone setup on a busy arterial. What standard governs the cone and sign layout?
 
-- **A.** The bedding class that happened to be listed in the specification for the pipe being repaired
+- **A.** The instructions printed on the cones
 - **B.** The MUTCD and the agency's traffic standards
-- **C.** The pump curve at the lift station
-- **D.** The spill form kept in the truck
+- **C.** The crew's past practice on that street
+- **D.** The size of the truck that will be parked there
 
 **Answer: B. The MUTCD and the agency's traffic standards**
 
@@ -1738,9 +1738,9 @@ Temporary traffic control follows the MUTCD and agency standards, which set adva
 A lead reviews a night work-zone plan. What control grows most important after dark?
 
 - **A.** Reflective and lighted devices and work-zone lighting
-- **B.** Brightly dyed trench bedding
-- **C.** A louder jetter nozzle
-- **D.** A larger printed scale drawn across the face of the agency's paper collection-system map sheet
+- **B.** A larger crew that can finish the job sooner
+- **C.** A shorter taper that takes less time to set
+- **D.** A radio in each worker's vehicle
 
 **Answer: A. Reflective and lighted devices and work-zone lighting**
 
@@ -1750,12 +1750,12 @@ At night, reflective and lighted devices plus adequate lighting make the setup a
 
 A lead must protect flaggers on a high-speed road. What does that require?
 
-- **A.** A grout pump and a loaded hopper staged right beside them for sealing the next manhole
-- **B.** A clipboard and a cup of coffee
-- **C.** A camera and a locating sonde
-- **D.** High-visibility gear, sight lines, and an escape path
+- **A.** A crew member who stands next to the flagger
+- **B.** A louder whistle, a chair, and a second flag
+- **C.** A position in the lane where drivers will slow
+- **D.** High-visibility gear and an escape path
 
-**Answer: D. High-visibility gear, sight lines, and an escape path**
+**Answer: D. High-visibility gear and an escape path**
 
 Flaggers need high-visibility apparel, good sight distance, and a planned escape path so they can signal traffic and get clear of errant vehicles.
 
@@ -1763,10 +1763,10 @@ Flaggers need high-visibility apparel, good sight distance, and a planned escape
 
 A lead sees a work-zone taper that drivers keep cutting through. What change fits best?
 
-- **A.** Remove the cones to open the lane
-- **B.** Assign a crew member to stand out in the open lane and wave the oncoming vehicles back by hand
+- **A.** Remove some cones so that drivers have more room
+- **B.** Park a truck at the start of the open lane
 - **C.** Lengthen the taper and improve advance warning
-- **D.** Repaint the lane a new color
+- **D.** Shorten the taper and move it closer to the crew
 
 **Answer: C. Lengthen the taper and improve advance warning**
 
@@ -1777,9 +1777,9 @@ A taper drivers cut through is usually too short or poorly signed, so the lead l
 Why does a lead require advance warning signs ahead of a work zone?
 
 - **A.** Drivers need time to slow and merge safely
-- **B.** They test the gas meter before entry
-- **C.** The signs store the crew's tools
-- **D.** The signs are the items that set the invert elevation marked on the survey stakes at the site
+- **B.** Signs tell drivers which agency is doing the work
+- **C.** Signs are needed to close the job to the public
+- **D.** Signs take the place of cones on slow streets
 
 **Answer: A. Drivers need time to slow and merge safely**
 
@@ -1789,10 +1789,10 @@ Advance warning gives approaching drivers time to understand the condition and s
 
 A lead sets traffic-control responsibilities for a multi-crew job. Why assign them in advance?
 
-- **A.** It raises the pressure in the force main
-- **B.** It sets the chlorine dose at the plant
+- **A.** Assigned roles let the zone be set without a plan
+- **B.** Each worker can then leave when their part is done
 - **C.** Clear roles keep the zone set up and maintained
-- **D.** Assigning them is what decides the alphabetical order in which the work orders are filed each week
+- **D.** One crew can then skip the safety talk
 
 **Answer: C. Clear roles keep the zone set up and maintained**
 
@@ -1802,9 +1802,9 @@ Assigning who sets, monitors, and adjusts the traffic control keeps the zone cor
 
 A lead ensures SDS information is available wherever chemicals are used. Why is on-site access important?
 
-- **A.** On-site access is the thing that determines the color the agency paints its new service trucks
-- **B.** They raise the pump's discharge head
-- **C.** SDS sheets set the slope of the pipe
+- **A.** The SDS is needed to start the chemical pump
+- **B.** The SDS shows the crew how much product is left
+- **C.** The SDS must be handed to each resident nearby
 - **D.** Crews can act fast on a hazard or exposure
 
 **Answer: D. Crews can act fast on a hazard or exposure**
@@ -1815,36 +1815,36 @@ On-site SDS access lets crews quickly check hazards, PPE, and first aid if a che
 
 A lead reviews heat-illness prevention for summer field work. What must the program provide?
 
-- **A.** Shorter water breaks to finish sooner
+- **A.** A rule that work stops at noon in the summer
 - **B.** Water, shade, rest, and monitoring for symptoms
-- **C.** Heavier PPE worn through the afternoon
-- **D.** A faster work pace so the crew can beat the hottest part of the day during each afternoon shift
+- **C.** A bonus for crews that finish early on hot days
+- **D.** A set of rain gear for each worker on the crew
 
 **Answer: B. Water, shade, rest, and monitoring for symptoms**
 
 Heat-illness prevention provides water, shade, rest, and symptom monitoring so workers do not progress to heat exhaustion or heat stroke on the job.
 
-### 141: Regulations, WDR, SSMP and hazard communication (hard)
+### 141: Regulations, WDR, SSMP and hazard communication (medium)
 
-A lead investigates a chemical exposure incident. What is the main purpose of the investigation?
+A worker was splashed with a root-control product. What should the lead check first in the follow-up?
 
-- **A.** Find the cause and prevent a recurrence
-- **B.** Record it so it can be used later to discipline the least senior worker who was present
-- **C.** Repaint the chemical storage area
-- **D.** Assign blame and close the file
+- **A.** That the worker received the care listed in the SDS
+- **B.** That the container was returned to the supplier
+- **C.** That the work order was closed on the same day
+- **D.** That the product was used up before the shift ended
 
-**Answer: A. Find the cause and prevent a recurrence**
+**Answer: A. That the worker received the care listed in the SDS**
 
-An exposure investigation identifies the cause and the corrective actions needed to prevent a recurrence, protecting crews on future jobs.
+Medical care comes first. The SDS lists first aid and whether a doctor is needed. Then the cause is investigated.
 
 ### 142: Regulations, WDR, SSMP and hazard communication (medium)
 
 A lead ensures bloodborne-pathogen protections for crews handling wastewater. What does that include?
 
-- **A.** A new paint scheme for the trucks
-- **B.** A shorter lunch rotation
+- **A.** A yearly blood test paid for by each worker
+- **B.** A rule that only two workers on each crew may touch sewage
 - **C.** Training, PPE, hygiene, and an exposure response
-- **D.** A policy that assigns the dirtiest tasks only to the newest members of the crew on each shift
+- **D.** A supply of cough medicine in each truck
 
 **Answer: C. Training, PPE, hygiene, and an exposure response**
 
@@ -1854,9 +1854,9 @@ Bloodborne-pathogen protection includes training, PPE, hygiene facilities, and a
 
 A lead finds crews unsure what hazards a new odor-control chemical poses. What resolves that quickly?
 
-- **A.** Have the crew try a small amount on skin to see whether it causes any noticeable irritation
-- **B.** Call the vendor's billing department
-- **C.** Guess based on the chemical's color
+- **A.** Look at the color of the container's label
+- **B.** Ask the driver who delivered the product
+- **C.** Put a small amount in the line and watch how it reacts
 - **D.** Review the SDS for hazards, PPE, and handling
 
 **Answer: D. Review the SDS for hazards, PPE, and handling**
@@ -1867,10 +1867,10 @@ The SDS states the chemical's hazards, required PPE, handling, and first aid, so
 
 A lead must keep the agency compliant as traffic-control rules change. Why track regulatory updates?
 
-- **A.** The rules set the slope the pipe was built to
+- **A.** Older setups cost more to put in place each day
 - **B.** Outdated setups can be unsafe and noncompliant
-- **C.** Tracking them is what decides the brand of coffee that is kept stocked in the field office for the crews
-- **D.** They raise the pump's discharge head
+- **C.** Updated rules let crews use fewer warning signs
+- **D.** New rules apply only to state highways
 
 **Answer: B. Outdated setups can be unsafe and noncompliant**
 
@@ -1880,49 +1880,49 @@ Traffic-control requirements evolve, so a lead tracks updates to keep work-zone 
 
 A lead reviews a tailgate safety topic schedule. What makes the topics effective?
 
-- **A.** They match the specific hazards of upcoming work
-- **B.** They use the longest titles possible
-- **C.** They are listed alphabetically
-- **D.** They are chosen so the meeting ends as quickly as possible regardless of the day's actual tasks
+- **A.** They match the hazards of upcoming work
+- **B.** They cover the agency's history and awards
+- **C.** They are read from the same page each week
+- **D.** They last at least one hour each morning
 
-**Answer: A. They match the specific hazards of upcoming work**
+**Answer: A. They match the hazards of upcoming work**
 
 Tailgate topics work best when they match the real hazards of the upcoming tasks, so crews address what they will actually face that day.
 
 ### 146: Regulations, WDR, SSMP and hazard communication (medium)
 
-A lead ensures corrective actions from an incident are tracked to completion. Why does tracking matter?
+A lead finds the same trench violation at two sites in one month. What does this point to?
 
-- **A.** Tracking them is what decides the alphabetical filing order of the crew's weekly timesheets
-- **B.** It sets the chlorine dose at the plant
-- **C.** Tracking raises the resale value of the pipe
-- **D.** Open items left undone can cause the next incident
+- **A.** A need for fewer trench inspections
+- **B.** A trench box that is the wrong color
+- **C.** Bad luck that is unlikely to happen again
+- **D.** A weakness in training or supervision
 
-**Answer: D. Open items left undone can cause the next incident**
+**Answer: D. A weakness in training or supervision**
 
-Corrective actions improve safety only once completed, so the lead tracks them to closure rather than letting incident findings lapse unresolved.
+A repeat of the same violation suggests a system problem. Look at training, planning, and equipment supply.
 
-### 147: Regulations, WDR, SSMP and hazard communication (hard)
+### 147: Regulations, WDR, SSMP and hazard communication (medium)
 
-A lead assesses respiratory protection for a sulfide-heavy entry. What drives the selection?
+What must a worker have before using an air-purifying respirator on the job?
 
-- **A.** Whichever respirator happens to be left in the truck at the start of the shift on that particular morning
-- **B.** The color the crew prefers
-- **C.** The hazards the atmospheric monitoring identifies
-- **D.** The cheapest option available
+- **A.** Two years of field experience
+- **B.** A signed work order and a tailgate talk
+- **C.** Medical clearance and a fit test
+- **D.** A supervisor's verbal approval
 
-**Answer: C. The hazards the atmospheric monitoring identifies**
+**Answer: C. Medical clearance and a fit test**
 
-Respiratory protection is matched to the hazards the monitoring reveals, such as a sulfide atmosphere, under the agency's written respirator program.
+OSHA's respirator rule calls for a medical evaluation, a fit test, and training before use.
 
 ### 148: Records, reports and asset condition (hard)
 
 A lead prepares a statistical report on collection-system activities for management. What should it summarize?
 
-- **A.** The number of pages the report itself runs to once it is printed and bound
+- **A.** The price of each tool that was bought
 - **B.** Work completed, overflows, and performance trends
-- **C.** The paint colors used on the trucks
-- **D.** The crew's preferred lunch spots
+- **C.** The names and home addresses of the field crews and their pay
+- **D.** The daily weather and the traffic on each route
 
 **Answer: B. Work completed, overflows, and performance trends**
 
@@ -1932,9 +1932,9 @@ A management report summarizes work completed, overflows, response times, and pe
 
 A lead reports on the condition of the agency's assets. What data supports that report?
 
-- **A.** The color of the manhole lids
-- **B.** The number of coffee breaks taken across the crews during the reporting period
-- **C.** The order the trucks are parked in
+- **A.** The purchase orders for new trucks and tools
+- **B.** The number of employees who passed a test
+- **C.** The opinions of the crew leaders about each street
 - **D.** Graded CCTV results and maintenance history
 
 **Answer: D. Graded CCTV results and maintenance history**
@@ -1945,10 +1945,10 @@ Asset-condition reporting rests on graded inspection results and maintenance his
 
 Why does a lead research historical maintenance and property records before a project?
 
-- **A.** It raises the pressure in the force main
+- **A.** The records tell the contractor how much to bid
 - **B.** Past work and easements inform the approach and access
-- **C.** It sets the chlorine dose at the plant
-- **D.** Researching them is what reassigns the crew to a different lift station for good
+- **C.** The records show how the weather will affect the planned job
+- **D.** The records take the place of a site visit
 
 **Answer: B. Past work and easements inform the approach and access**
 
@@ -1958,12 +1958,12 @@ Historical maintenance and property records reveal past repairs, recurring probl
 
 A lead must prepare records for a regulatory agency. Why does accuracy matter so much here?
 
-- **A.** Regulators and the agency rely on and act on the figures
-- **B.** Accurate records raise the resale value of the pipe
-- **C.** They set the pump alternation at the station
-- **D.** Accuracy is what decides the brand of coffee kept stocked for visiting inspectors
+- **A.** Regulators rely on the figures and act on them
+- **B.** Accurate records shorten the report by several pages
+- **C.** The agency is graded on the style of the writing
+- **D.** Small errors are fixed by the regulator before use
 
-**Answer: A. Regulators and the agency rely on and act on the figures**
+**Answer: A. Regulators rely on the figures and act on them**
 
 Regulatory records are relied on and acted upon, so accuracy is essential; errors can mislead decisions and create compliance and liability problems.
 
@@ -1971,10 +1971,10 @@ Regulatory records are relied on and acted upon, so accuracy is essential; error
 
 A lead analyzes maintenance records and finds one basin generating most overflows. How should that finding be used?
 
-- **A.** Close the records so the pattern does not draw attention from the agency's management
-- **B.** Spread the budget evenly and ignore it
+- **A.** Raise the sewer rate for the homes in that basin only
+- **B.** Move the crews away from that basin for a year
 - **C.** Target inspection and rehabilitation in that basin
-- **D.** Repaint the covers in that basin
+- **D.** Report the basin as an unusual case and move on
 
 **Answer: C. Target inspection and rehabilitation in that basin**
 
@@ -1984,10 +1984,10 @@ A basin producing most overflows is targeted for focused inspection and rehabili
 
 A lead keeps records of permits, easements, and as-builts current. Why does that recordkeeping matter to crews?
 
-- **A.** The records set the slope the pipe was built to
-- **B.** They raise the pump's discharge head
+- **A.** Permits show which crew has the best safety record this year
+- **B.** Easements list the tools needed for each repair
 - **C.** Crews rely on them to locate lines and access rights
-- **D.** Keeping them is what determines the radio station played in the truck during the shift
+- **D.** As-builts tell the crew when the pipe will fail
 
 **Answer: C. Crews rely on them to locate lines and access rights**
 
@@ -1997,9 +1997,9 @@ Current permit, easement, and as-built records let crews find lines and confirm 
 
 A lead compiles an annual summary of maintenance activities. What is its main use?
 
-- **A.** Setting the crew's parking assignments
-- **B.** Deciding the paint color for the trucks
-- **C.** Filling pages so the report looks substantial regardless of what the numbers show
+- **A.** Meeting the word count that management asked for
+- **B.** Listing the vacation days used by each employee
+- **C.** Replacing the work orders that were filed
 - **D.** Showing program performance and informing next year's plan
 
 **Answer: D. Showing program performance and informing next year's plan**
@@ -2010,12 +2010,12 @@ An annual summary documents what the program accomplished and informs the next y
 
 A resident files a claim after a backup damaged their home. How should a lead handle the investigation?
 
-- **A.** Repaint the manhole and close the file
-- **B.** Gather records and determine the cause fairly and promptly
-- **C.** Delay the response until the resident gives up and drops the claim on their own
-- **D.** Deny the claim without any review
+- **A.** Tell the resident that the agency is not responsible
+- **B.** Gather records and determine the cause fairly
+- **C.** Wait for the resident's lawyer to call first
+- **D.** Offer a payment on the spot to close the matter
 
-**Answer: B. Gather records and determine the cause fairly and promptly**
+**Answer: B. Gather records and determine the cause fairly**
 
 A damage claim is investigated fairly and promptly using records and field findings to determine the cause, which supports a sound and defensible response.
 
@@ -2024,9 +2024,9 @@ A damage claim is investigated fairly and promptly using records and field findi
 Before a planned shutdown affecting several homes, what should a lead ensure happens?
 
 - **A.** Residents are notified in advance of the work and impacts
-- **B.** Residents are asked to vacate the entire neighborhood for the duration of the work
-- **C.** Residents are billed for the notice
-- **D.** No notice is given until it is over
+- **B.** Residents are given the crew's personal phone numbers
+- **C.** Residents are asked to sign a waiver of all claims
+- **D.** Residents are told after the work so they do not worry about it
 
 **Answer: A. Residents are notified in advance of the work and impacts**
 
@@ -2036,12 +2036,12 @@ Advance notice to affected residents about the work and its impacts is good prac
 
 A lead must coordinate a repair with another agency whose line crosses the work. Why coordinate in advance?
 
-- **A.** To set the chlorine dose at the plant
-- **B.** Coordinating is what decides the alphabetical filing order of the project documents
-- **C.** To avoid conflicts and protect both systems during work
-- **D.** To raise the pressure in the force main
+- **A.** To delay the work until the next budget year
+- **B.** To have the other agency's crew do the digging
+- **C.** To avoid conflicts and protect both systems
+- **D.** To let the other agency pay for the whole repair
 
-**Answer: C. To avoid conflicts and protect both systems during work**
+**Answer: C. To avoid conflicts and protect both systems**
 
 Coordinating with the other agency in advance prevents conflicts, protects both systems, and keeps each utility informed during the shared work area.
 
@@ -2050,9 +2050,9 @@ Coordinating with the other agency in advance prevents conflicts, protects both 
 A lead evaluates the customer-service program and finds complaints often go unanswered. What change fits?
 
 - **A.** A tracked process so every complaint is logged and closed
-- **B.** A policy to route all complaints to voicemail and review them once a year
-- **C.** Fewer staff assigned to answer calls
-- **D.** Repainting the office a new color
+- **B.** A separate list kept by each person who answers
+- **C.** A recording that asks callers to try again later
+- **D.** A rule that only written complaints are accepted
 
 **Answer: A. A tracked process so every complaint is logged and closed**
 
@@ -2062,10 +2062,10 @@ A tracked process that logs each complaint and follows it to resolution ensures 
 
 Why does a lead ensure property owners are notified of service interruptions?
 
-- **A.** It raises the pump's discharge head
+- **A.** It moves the duty for damage to the owners
 - **B.** It lets them prepare and maintains public trust
-- **C.** Notifying them is what determines the color the agency paints its service trucks
-- **D.** Notice sets the slope the pipe was built to
+- **C.** It is the only way to get into their yards
+- **D.** It lets the agency charge a fee for the notice from now on
 
 **Answer: B. It lets them prepare and maintains public trust**
 
@@ -2075,9 +2075,9 @@ Notifying owners of interruptions lets them prepare and preserves public trust, 
 
 A lead must communicate with a state agency about a recurring problem in the system. What makes that communication effective?
 
-- **A.** A brighter color on the cover sheet
-- **B.** Withholding the problem until the agency discovers it on its own during an audit
-- **C.** A longer document with more pages
+- **A.** A request that the state take over the repair
+- **B.** A phone call with no written follow-up
+- **C.** A long history of each repair since the system was built
 - **D.** Clear facts, data, and the actions being taken
 
 **Answer: D. Clear facts, data, and the actions being taken**
@@ -2088,12 +2088,12 @@ Effective communication with a regulator presents clear facts, supporting data, 
 
 A lead resolves a dispute over whether a backup was the agency's or the owner's responsibility. What settles it?
 
-- **A.** Whoever argues the loudest on the phone
-- **B.** Field findings showing where the blockage occurred
-- **C.** Whichever answer lets the agency close the file the fastest regardless of the evidence
-- **D.** The color of the nearest manhole lid
+- **A.** The resident's statement about where it began
+- **B.** Field findings on where the blockage was
+- **C.** The crew's guess on the way to the site
+- **D.** The age of the house and the size of the lot
 
-**Answer: B. Field findings showing where the blockage occurred**
+**Answer: B. Field findings on where the blockage was**
 
 The location of the blockage, main side or private lateral, determined from field findings, settles responsibility fairly and on the evidence.
 
@@ -2101,10 +2101,10 @@ The location of the blockage, main side or private lateral, determined from fiel
 
 A lead plans, prioritizes, and assigns the crew's work for the week. What should drive those assignments?
 
-- **A.** The color of the trucks each crew drives
-- **B.** The alphabetical order of the crew names
+- **A.** The wishes of the most senior crew member
+- **B.** The order in which the requests were received that week
 - **C.** Due dates, risk, and the skills each task needs
-- **D.** Whichever assignment keeps the lead from having to talk with the crew that day
+- **D.** The distance of each job from the office
 
 **Answer: C. Due dates, risk, and the skills each task needs**
 
@@ -2114,12 +2114,12 @@ Work is assigned by priority, due dates, risk, and the skills each task requires
 
 A new employee is onboarding to field crews. What should the lead ensure is covered first?
 
-- **A.** The seating chart used in the administrative office across town
-- **B.** The history of the agency's logo
-- **C.** The office file color-coding system
-- **D.** Safety practices like confined space and traffic control
+- **A.** The names of the managers in each division
+- **B.** The agency's budget process and purchasing rules
+- **C.** The history of the system and its older pipes
+- **D.** Confined space and traffic safety
 
-**Answer: D. Safety practices like confined space and traffic control**
+**Answer: D. Confined space and traffic safety**
 
 Onboarding leads with life-safety practices, confined space, traffic, and excavation, because those hazards are present from the new worker's first day.
 
@@ -2128,9 +2128,9 @@ Onboarding leads with life-safety practices, confined space, traffic, and excava
 A lead gives an employee constructive feedback after a mistake. What makes the feedback effective?
 
 - **A.** It is specific, timely, and focused on improvement
-- **B.** It avoids mentioning the mistake at all so the employee does not feel criticized
-- **C.** It is delivered loudly in front of the crew
-- **D.** It is saved for the annual review months later
+- **B.** It focuses on the employee's personality
+- **C.** It is saved for the yearly review and kept general
+- **D.** It is given in front of the crew as an example
 
 **Answer: A. It is specific, timely, and focused on improvement**
 
@@ -2141,9 +2141,9 @@ Effective feedback is specific, timely, and aimed at improvement, so the employe
 Why does a lead evaluate and document employee performance?
 
 - **A.** It guides development and supports fair personnel decisions
-- **B.** It raises the slope the pipe was built to
-- **C.** Evaluating them is what decides the brand of coffee stocked in the field office
-- **D.** It sets the chlorine dose at the plant
+- **B.** It is needed to publish a ranking of the crew
+- **C.** It takes the place of the training program
+- **D.** It lets the lead avoid talking with the employee
 
 **Answer: A. It guides development and supports fair personnel decisions**
 
@@ -2153,9 +2153,9 @@ Performance evaluation guides training and development and supports fair, defens
 
 A lead must develop a training plan for the crew. What should the plan be built around?
 
-- **A.** The color of the training binders
-- **B.** The alphabetical order of the topics
-- **C.** Whatever training happens to be free that month regardless of what the crew needs
+- **A.** The topics that the lead finds most interesting
+- **B.** The courses with the lowest price and shortest time
+- **C.** The plan that was used at another agency
 - **D.** The skills, certifications, and hazards of the work
 
 **Answer: D. The skills, certifications, and hazards of the work**
@@ -2166,10 +2166,10 @@ A training plan is built around the skills and certifications the work requires 
 
 A lead notices a skilled worker is disengaged and less productive. What is a sound first response?
 
-- **A.** Discipline them immediately without asking
+- **A.** Issue a written warning before asking any questions at all
 - **B.** Talk with them to understand the cause and re-engage
-- **C.** Ignore it and hope the behavior corrects itself over the next several months
-- **D.** Reassign them to the farthest route
+- **C.** Wait for the yearly review to raise the matter
+- **D.** Give the worker's tasks to others without comment
 
 **Answer: B. Talk with them to understand the cause and re-engage**
 
@@ -2179,10 +2179,10 @@ A sound first step is a direct, respectful conversation to understand what chang
 
 A lead participates in investigating a possible policy violation. What principle should guide it?
 
-- **A.** Decide the outcome before the review
-- **B.** Reach whatever conclusion lets the matter be closed with the least paperwork possible
+- **A.** Decide on the outcome and then collect the facts
+- **B.** Keep the employee from giving their side
 - **C.** Gather facts fairly before reaching a conclusion
-- **D.** Base it on seniority alone
+- **D.** Rely on what most of the crew believes happened
 
 **Answer: C. Gather facts fairly before reaching a conclusion**
 
@@ -2193,9 +2193,9 @@ A fair investigation gathers the facts and gives the employee a fair process bef
 A lead mentors a crew member preparing for a certification exam. What support is most useful?
 
 - **A.** Guidance on the content and on-the-job practice
-- **B.** A reassignment that keeps them away from the actual work the exam will cover
-- **C.** A new paint job on their assigned truck
-- **D.** A promise to take the exam for them
+- **B.** Time off from field work for the whole year
+- **C.** A copy of the questions from the last exam
+- **D.** A promise of a promotion if the exam is passed the first time
 
 **Answer: A. Guidance on the content and on-the-job practice**
 
@@ -2205,10 +2205,10 @@ Mentoring supports the candidate with guidance on the exam content and relevant 
 
 A lead develops key performance indicators for the maintenance program. What makes a KPI useful?
 
-- **A.** It uses the longest possible name
+- **A.** It is the same one that other agencies use
 - **B.** It ties to a goal and can be measured over time
-- **C.** It is printed in a bright color
-- **D.** It is chosen because it looks favorable no matter how the program performs
+- **C.** It is easy to collect and makes the group look good
+- **D.** It changes each month to keep the staff interested
 
 **Answer: B. It ties to a goal and can be measured over time**
 
@@ -2218,10 +2218,10 @@ A useful KPI connects to a program goal and is measurable and trackable over tim
 
 A lead uses a CMMS to manage maintenance work. What does the CMMS mainly help with?
 
-- **A.** Raising the pressure in the force main
-- **B.** Deciding the color the agency paints its new service trucks for the coming year
+- **A.** Measuring the flow in the main during a storm
+- **B.** Billing the customers for their monthly use
 - **C.** Scheduling, assigning, and tracking work and history
-- **D.** Setting the chlorine dose at the plant
+- **D.** Drawing the profile sheets for new sewer projects in the area
 
 **Answer: C. Scheduling, assigning, and tracking work and history**
 
@@ -2231,12 +2231,12 @@ A CMMS schedules, assigns, and tracks maintenance work and builds the asset hist
 
 A lead assists in preparing the annual budget and work plan. What should the request be grounded in?
 
-- **A.** The color scheme of the budget document
-- **B.** The alphabetical order of the line items
-- **C.** Whatever number is most likely to be approved without anyone asking questions about it
-- **D.** Projected workload, condition needs, and resource gaps
+- **A.** The budget of a nearby agency of similar size
+- **B.** Last year's total with a small percent added
+- **C.** The highest amount that was approved in the past
+- **D.** Workload, condition needs, and resource gaps
 
-**Answer: D. Projected workload, condition needs, and resource gaps**
+**Answer: D. Workload, condition needs, and resource gaps**
 
 A sound budget request is grounded in projected workload, condition-driven needs, and resource gaps, so the funding matches what the program must do.
 
@@ -2244,10 +2244,10 @@ A sound budget request is grounded in projected workload, condition-driven needs
 
 A lead identifies a process improvement that could cut repeat blockages. How should it be evaluated before rollout?
 
-- **A.** Adopt it everywhere at once with no testing
+- **A.** Adopt it at once so that the savings start early
 - **B.** Pilot it, measure results, and compare to current practice
-- **C.** Roll it out quietly so that no one can measure whether it actually worked or not
-- **D.** Reject it because it is unfamiliar
+- **C.** Wait for another agency to publish its results
+- **D.** Ask the crews to vote on it at a meeting
 
 **Answer: B. Pilot it, measure results, and compare to current practice**
 
@@ -2257,12 +2257,12 @@ A process change is piloted and measured against current practice so its real ef
 
 Why does a lead track resource needs such as staffing, equipment, and materials?
 
-- **A.** Tracking sets the slope the pipe was built to
-- **B.** Tracking them is what determines the alphabetical filing order of the work orders
-- **C.** So shortfalls are identified and funded before they stall work
-- **D.** It raises the pump's discharge head
+- **A.** So the lead can show that the crew is overworked
+- **B.** So each crew gets the same amount of equipment
+- **C.** So shortfalls are funded before work stalls
+- **D.** So the budget can be spent before the year ends
 
-**Answer: C. So shortfalls are identified and funded before they stall work**
+**Answer: C. So shortfalls are funded before work stalls**
 
 Tracking staffing, equipment, and material needs lets a lead identify and fund shortfalls before they slow or stop the maintenance program.
 
@@ -2270,9 +2270,9 @@ Tracking staffing, equipment, and material needs lets a lead identify and fund s
 
 A lead reviews KPIs and sees response times climbing over several months. What does that trend prompt?
 
-- **A.** Repainting the response trucks
-- **B.** Lowering the target so the climbing numbers appear to meet the goal again
-- **C.** Deleting the KPI so the trend disappears
+- **A.** Leaving the KPI out of the next monthly report
+- **B.** Asking crews to record shorter response times
+- **C.** Changing the target so that the KPI looks better to managers
 - **D.** Investigating causes such as staffing or workload
 
 **Answer: D. Investigating causes such as staffing or workload**
@@ -2284,9 +2284,9 @@ A worsening KPI prompts investigation into causes such as staffing, workload, or
 As lead, you review a cleaning schedule that treats every line on the same yearly cycle. How should you refine it?
 
 - **A.** Shift to a risk-based cycle that cleans trouble lines more often
-- **B.** Hand the whole schedule to the newest crew member to rebuild it from the ground up alone
-- **C.** Clean all lines twice as often to be safe
-- **D.** Stop scheduled cleaning and wait for blockages
+- **B.** Clean each line twice a year so that all get equal attention
+- **C.** Keep the yearly cycle but use a larger nozzle on each line
+- **D.** Stop scheduled cleaning and respond to backups as they occur
 
 **Answer: A. Shift to a risk-based cycle that cleans trouble lines more often**
 
@@ -2296,12 +2296,12 @@ A risk-based schedule focuses crews on segments that foul fastest and eases off 
 
 A FOG program is not reducing grease blockages in a restaurant district. As supervisor, what is the best first step?
 
-- **A.** Double the jetting frequency and leave the program as it is
-- **B.** Review inspection and enforcement data to find non-compliant sources
-- **C.** Remove the district from the cleaning schedule
-- **D.** Send a letter to every resident in the city asking them to pour less grease down drains
+- **A.** Double the jetting pressure in the whole district for a month
+- **B.** Review enforcement data to find violators
+- **C.** Send all restaurants the same reminder letter as last year
+- **D.** Move the cleaning crews to the district and end the program
 
-**Answer: B. Review inspection and enforcement data to find non-compliant sources**
+**Answer: B. Review enforcement data to find violators**
 
 Checking the program's inspection and enforcement records identifies the grease sources driving the blockages so effort targets the actual problem.
 
@@ -2309,9 +2309,9 @@ Checking the program's inspection and enforcement records identifies the grease 
 
 You must decide whether to keep cleaning a segment or recommend rehabilitation. Which data best informs that call?
 
-- **A.** The color of the manhole covers on the segment
-- **B.** The crew's preferred cleaning method
-- **C.** The number of parked cars on the street above the segment during the daytime hours
+- **A.** The number of hours the cleaning crew has spent on the segment
+- **B.** The resale value of the homes along the street above the pipe
+- **C.** The age of the pipe taken from the original drawing alone
 - **D.** CCTV condition grades combined with the blockage history
 
 **Answer: D. CCTV condition grades combined with the blockage history**
@@ -2322,12 +2322,12 @@ Pairing graded CCTV condition with the repeat-blockage history shows whether a s
 
 A root-control contractor proposes a foam herbicide near a creek. Before approving, what must you verify?
 
-- **A.** That the product is approved for the setting and applied per its label
-- **B.** That the crew prefers foam over mechanical cutting
-- **C.** That the treatment will raise the measured flow velocity in the treated pipe segment
-- **D.** That the foam is a bright, easily seen color
+- **A.** That it is approved there and applied per its label
+- **B.** That the creek is dry during the week when the work is planned
+- **C.** That the foam will be applied at twice the rate on the label
+- **D.** That the contractor has the lowest price of the three bidders
 
-**Answer: A. That the product is approved for the setting and applied per its label**
+**Answer: A. That it is approved there and applied per its label**
 
 Approving a chemical near surface water requires confirming it is label-approved for that use and applied correctly to protect the receiving water.
 
@@ -2335,10 +2335,10 @@ Approving a chemical near surface water requires confirming it is label-approved
 
 Your crews report rising odor complaints along a force-main discharge. What program response addresses the cause?
 
-- **A.** Repaint the discharge manhole a darker color
-- **B.** Reduce the number of odor complaint logs kept
+- **A.** Raise the wet-well level so that the pumps start less often
+- **B.** Seal the discharge manhole and stop using that vent location
 - **C.** Add chemical dosing or aeration upstream to curb septicity
-- **D.** Instruct crews to leave the discharge manhole cover off so the gas can vent to the air
+- **D.** Clean the force main's discharge manhole with hot water
 
 **Answer: C. Add chemical dosing or aeration upstream to curb septicity**
 
@@ -2349,9 +2349,9 @@ Odor at a force-main discharge comes from sulfide in septic flow, so dosing or a
 A preventive-maintenance program's effectiveness is questioned by management. Which measure best demonstrates its value?
 
 - **A.** A downward trend in blockages and overflows on treated lines
-- **B.** The total gallons of water used by the jetters
-- **C.** The number of trucks in the fleet
-- **D.** The average age of the operators assigned to the cleaning crews each year
+- **B.** A higher count of cleaning work orders closed each month
+- **C.** A lower number of complaints about the noise of the trucks in the area
+- **D.** A larger budget approved for the program each year
 
 **Answer: A. A downward trend in blockages and overflows on treated lines**
 
@@ -2361,12 +2361,12 @@ A falling blockage and overflow rate on maintained lines directly shows the prev
 
 Two crews clean the same footage but one reports far more recovered debris. As lead, how do you interpret this?
 
-- **A.** The lighter-debris crew worked harder
-- **B.** The heavier-debris crew should be reassigned to office duty for the rest of the quarter
-- **C.** The heavier-debris line likely needs a shorter cleaning interval
-- **D.** Both lines are equally clean and need no change
+- **A.** The heavier-debris line should be dropped from the program
+- **B.** The amount of debris shows only how long the crew worked
+- **C.** The heavier-debris line may need more frequent cleaning
+- **D.** The crew with less debris did not use the jetter correctly
 
-**Answer: C. The heavier-debris line likely needs a shorter cleaning interval**
+**Answer: C. The heavier-debris line may need more frequent cleaning**
 
 More recovered material points to a faster-fouling segment, so the data supports tightening that line's interval rather than treating both the same.
 
@@ -2374,10 +2374,10 @@ More recovered material points to a faster-fouling segment, so the data supports
 
 You are setting the order of work for a week of preventive cleaning. Which segments take priority?
 
-- **A.** The segments whose manhole covers were most recently repainted by the crew
+- **A.** Lines in new subdivisions that have not had a cleaning yet
 - **B.** Lines with a history of overflows or near-capacity flow
-- **C.** The lines closest to the maintenance yard
-- **D.** The lines with the newest pipe material
+- **C.** Lines that are the closest to where the trucks are parked
+- **D.** Lines that were cleaned most recently and are easy to finish
 
 **Answer: B. Lines with a history of overflows or near-capacity flow**
 
@@ -2387,12 +2387,12 @@ Prioritizing lines that have overflowed or run near capacity puts limited crew t
 
 A supervisor evaluates whether to add a night cleaning shift in a commercial corridor. What justifies it?
 
-- **A.** Night work is simply cheaper to schedule
-- **B.** The corridor's manholes are easier to repaint under artificial lighting at night
-- **C.** The crew prefers working after dark
-- **D.** Daytime flows and traffic make effective cleaning difficult there
+- **A.** Operators on the night shift are paid at a lower base rate
+- **B.** The jetter pump makes higher pressure in the cooler night air
+- **C.** Cleaning at night removes the need for traffic control
+- **D.** Daytime flow and traffic make cleaning difficult there
 
-**Answer: D. Daytime flows and traffic make effective cleaning difficult there**
+**Answer: D. Daytime flow and traffic make cleaning difficult there**
 
 High daytime flow and traffic can prevent effective cleaning, so shifting to low-flow night hours can justify the added shift for that corridor.
 
@@ -2400,12 +2400,12 @@ High daytime flow and traffic can prevent effective cleaning, so shifting to low
 
 Your root-control records show one main regrows roots within three months each time. What change do you direct?
 
-- **A.** Convert the gravity main into a pressurized force main at the next budget cycle
-- **B.** Replace the manhole frame at that location
-- **C.** Pair mechanical cutting with an approved root treatment and tighten the cycle
-- **D.** Cut the roots once a year instead
+- **A.** Switch the main from root cutting to a yearly smoke test
+- **B.** Remove the main from the root list since cutting is not working
+- **C.** Pair cutting with root treatment and shorten the cycle
+- **D.** Cut the roots more often and stop using any chemical treatment
 
-**Answer: C. Pair mechanical cutting with an approved root treatment and tighten the cycle**
+**Answer: C. Pair cutting with root treatment and shorten the cycle**
 
 Rapid regrowth means cutting alone is not enough, so directing combined chemical treatment and a shorter interval slows the roots and stretches the clean.
 
@@ -2413,10 +2413,10 @@ Rapid regrowth means cutting alone is not enough, so directing combined chemical
 
 A crew proposes skipping a hard-to-access easement line because cleaning is slow there. How do you respond as lead?
 
-- **A.** Drop it from the program to save time
+- **A.** Approve the skip because the easier lines have more footage
 - **B.** Keep it scheduled and plan access and equipment to reach it
-- **C.** Clean it only after it overflows
-- **D.** Tell the property owner the agency no longer maintains the easement line crossing their land
+- **C.** Let the property owner decide when the line needs cleaning
+- **D.** Move the line to the end of the list for the next five years
 
 **Answer: B. Keep it scheduled and plan access and equipment to reach it**
 
@@ -2427,9 +2427,9 @@ Hard-access lines still fail and spill, so the supervisor keeps them scheduled a
 You review a CMMS report and see several work orders closed with no findings recorded. Why is this a problem to correct?
 
 - **A.** Missing findings weaken the condition history used for planning
-- **B.** It means the crews cleaned too thoroughly
-- **C.** It changes the paint color the agency uses on its service-truck fleet going forward
-- **D.** Blank findings make the report print faster
+- **B.** The crew will not be paid until the crew has filled in each blank on the form
+- **C.** The system will reopen each order after thirty days
+- **D.** Closed orders without findings use up storage in the system
 
 **Answer: A. Missing findings weaken the condition history used for planning**
 
@@ -2439,9 +2439,9 @@ Work orders closed without recorded findings leave gaps in the asset history, so
 
 A new CMMS is being rolled out to the collection crews. What is the supervisor's key role in the rollout?
 
-- **A.** Limit the system to office staff only
-- **B.** Keep the old paper logs as the record and set the new system aside for now
-- **C.** Choose the color scheme of the software screens
+- **A.** Keep the old paper forms as the official record for the crews
+- **B.** Let each crew choose which fields they want to complete
+- **C.** Write the software code and set up the agency's servers
 - **D.** Ensure crews are trained and the data entered is accurate and consistent
 
 **Answer: D. Ensure crews are trained and the data entered is accurate and consistent**
@@ -2452,12 +2452,12 @@ The value of a CMMS depends on trained crews entering accurate, consistent data,
 
 SCADA trends at a lift station show gradually rising run times over months. As lead, what does this suggest and what do you direct?
 
-- **A.** That the SCADA clock has drifted and the trend is not worth investigating
-- **B.** Immediate replacement of the whole station
-- **C.** Take no action, since run time has no meaning
-- **D.** Possible wear or fouling; schedule inspection and performance testing
+- **A.** A meter error; delete the older readings and start a new trend
+- **B.** A normal change in the season; reset the alarm to a higher level
+- **C.** Falling influent flow; lengthen the time between inspections
+- **D.** Possible wear or fouling; inspect and test the pumps
 
-**Answer: D. Possible wear or fouling; schedule inspection and performance testing**
+**Answer: D. Possible wear or fouling; inspect and test the pumps**
 
 Climbing run times can mean impeller wear, a fouling force main, or rising flows, so the lead directs inspection and pump testing to find the cause.
 
@@ -2465,10 +2465,10 @@ Climbing run times can mean impeller wear, a fouling force main, or rising flows
 
 You direct an excavation to replace a failed main section in a busy street. Which plan element most protects the crew?
 
-- **A.** A tarp laid over the excavated spoil pile
+- **A.** A longer work shift so that the trench can be closed the same day
 - **B.** An engineered protective system matched to the soil and depth
-- **C.** A single cone set at each end of the trench
-- **D.** A promise from the crew to finish the dig before the afternoon traffic builds up
+- **C.** A larger spoil pile placed close to the trench for backfilling
+- **D.** A second excavator parked at the edge to steady the wall
 
 **Answer: B. An engineered protective system matched to the soil and depth**
 
@@ -2478,12 +2478,12 @@ An engineered shoring or shielding system matched to the soil class and depth is
 
 A segment shows a sag holding standing water plus several open joints on CCTV. As lead, which remedy fits the defect pattern?
 
-- **A.** A heavier manhole cover at each end
-- **B.** A fresh coat of paint on the upstream manhole frame and no other work
-- **C.** Replacement or point repair to correct grade and seal joints
-- **D.** A routine jetting pass on the usual cycle
+- **A.** A flexible liner that follows the sag and the open joints
+- **B.** A shorter cleaning cycle with a larger jetting nozzle
+- **C.** Replacement or repair that corrects grade and seals joints
+- **D.** Root cutting followed by a heavier dose of root foam
 
-**Answer: C. Replacement or point repair to correct grade and seal joints**
+**Answer: C. Replacement or repair that corrects grade and seals joints**
 
 A sag with open joints is a structural and grade problem, so correcting the line by replacement or point repair addresses it where cleaning cannot.
 
@@ -2491,12 +2491,12 @@ A sag with open joints is a structural and grade problem, so correcting the line
 
 You weigh pipe bursting against open-cut for replacing a deteriorated 10-inch main under a paved arterial. What favors bursting?
 
-- **A.** Less surface disruption and faster restoration under the arterial
-- **B.** It usually costs less than an open-cut dig here
-- **C.** It avoids the need to notify any residents along the affected block of the project
-- **D.** It lets you skip the required utility locate
+- **A.** Less surface disruption and faster restoration
+- **B.** Better access to the soil around the pipe for testing
+- **C.** The ability to correct a sag in the old pipe's grade
+- **D.** Lower cost when many laterals must be dug up and rejoined
 
-**Answer: A. Less surface disruption and faster restoration under the arterial**
+**Answer: A. Less surface disruption and faster restoration**
 
 Bursting replaces the pipe through small pits with little surface disruption, which is a strong advantage under a busy paved arterial versus open-cut.
 
@@ -2504,10 +2504,10 @@ Bursting replaces the pipe through small pits with little surface disruption, wh
 
 A consultant recommends CIPP lining for a cracked but structurally sound run. As lead reviewing the recommendation, what do you confirm fits the method?
 
-- **A.** The pipe has fully collapsed and lost its line
-- **B.** A larger diameter is needed on that run
+- **A.** The host pipe has collapsed and will be opened by the liner as it cures
+- **B.** The run is free of laterals and has not been cleaned before
 - **C.** The host pipe holds shape and the defect suits a cured liner
-- **D.** The surface above must stay open to traffic during the entire curing process
+- **D.** The liner will add slope where the pipe has settled
 
 **Answer: C. The host pipe holds shape and the defect suits a cured liner**
 
@@ -2518,9 +2518,9 @@ CIPP suits a pipe that still holds its shape with sealable defects; a collapsed 
 Your condition data lets you rank many defects for a limited repair budget. Which defects do you fund first?
 
 - **A.** Flow-restricting structural defects that risk an overflow
-- **B.** Faded paint on manhole lids
-- **C.** Cosmetic surface marks on newer pipe
-- **D.** Minor root films on lines that are already on the routine cleaning schedule
+- **B.** Defects that were logged first, in the order of the date
+- **C.** Defects on the shortest segments, to finish more repairs in the year
+- **D.** Defects near public buildings, whatever the grade
 
 **Answer: A. Flow-restricting structural defects that risk an overflow**
 
@@ -2530,10 +2530,10 @@ Funding the structural, flow-restricting defects first targets the ones most lik
 
 A lift-station pump shows rising vibration on monthly readings compared with its baseline. What maintenance strategy does this reflect, and what do you direct?
 
-- **A.** Run-to-failure; wait for the pump to quit
+- **A.** Reactive maintenance; wait until the pump trips on overload
 - **B.** Predictive maintenance; schedule service before failure
-- **C.** Cosmetic upkeep; repaint the pump housing
-- **D.** Reactive billing; adjust the monthly sewer rate charged to customers in the area
+- **C.** Corrective maintenance; replace the pump with a larger model
+- **D.** Preventive maintenance; change the oil at the yearly date
 
 **Answer: B. Predictive maintenance; schedule service before failure**
 
@@ -2543,12 +2543,12 @@ Tracking vibration against a baseline to act before failure is predictive mainte
 
 You must decide materials for a main replacement in a corrosive, high-sulfide reach. Which choice best resists the environment?
 
-- **A.** Whatever pipe is cheapest on hand
-- **B.** Unlined concrete left bare at the crown
-- **C.** The same material as the failed pipe, chosen to match the look of the old line
-- **D.** A corrosion-resistant pipe or lining suited to sulfide exposure
+- **A.** Ductile iron with a cement lining and no coating
+- **B.** Unlined concrete with a thicker wall at the crown
+- **C.** Corrugated steel with a galvanized finish
+- **D.** A corrosion-resistant pipe or lining
 
-**Answer: D. A corrosion-resistant pipe or lining suited to sulfide exposure**
+**Answer: D. A corrosion-resistant pipe or lining**
 
 Specifying corrosion-resistant pipe or lining for a high-sulfide reach prevents the crown attack that destroyed the old pipe, unlike bare concrete.
 
@@ -2556,10 +2556,10 @@ Specifying corrosion-resistant pipe or lining for a high-sulfide reach prevents 
 
 A GIS-linked asset record flags a segment as both old and high-consequence if it fails. How should that influence your plan?
 
-- **A.** Remove it from the asset system
+- **A.** Move it to the end of the list until it shows a defect
 - **B.** Raise its inspection priority and consider it for capital renewal
-- **C.** Leave it out of the capital plan until after it has already failed in service
-- **D.** Lower its priority because it is old
+- **C.** Clean it once and record it as being in good condition
+- **D.** Remove it from the plan because it has lasted this long
 
 **Answer: B. Raise its inspection priority and consider it for capital renewal**
 
@@ -2569,12 +2569,12 @@ Age combined with high failure consequence argues for closer inspection and earl
 
 Your crew finds a repair is larger than the work order described once the pipe is exposed. As lead on call, what is the right action?
 
-- **A.** Reassess scope and resources and update the plan before proceeding
-- **B.** Backfill and leave the larger defect for later
-- **C.** Proceed exactly as written and ignore the new finding
-- **D.** Order the crew to finish within the original hour estimate regardless of the conditions found
+- **A.** Reassess the scope and resources before going on
+- **B.** Close the trench and wait for the next scheduled visit
+- **C.** Finish the repair as written and note the change later
+- **D.** Let the crew decide how far to extend the work
 
-**Answer: A. Reassess scope and resources and update the plan before proceeding**
+**Answer: A. Reassess the scope and resources before going on**
 
 Field conditions that exceed the planned scope require reassessing resources and the plan so the repair is done correctly and safely, not forced to the old estimate.
 
@@ -2582,12 +2582,12 @@ Field conditions that exceed the planned scope require reassessing resources and
 
 Historical maintenance and property records are researched before a planned replacement. What is the main benefit?
 
-- **A.** They decide which radio channel the crew uses to reach dispatch during the job
-- **B.** They fix the chlorine dose at the plant
-- **C.** They set the crew's overtime pay rate
-- **D.** They reveal prior repairs, conflicts, and access issues to plan around
+- **A.** They give the current flow in the pipe to be replaced
+- **B.** They let the project skip the utility locate request
+- **C.** They show how much the contractor will charge for the job
+- **D.** They reveal past repairs, conflicts, and access issues
 
-**Answer: D. They reveal prior repairs, conflicts, and access issues to plan around**
+**Answer: D. They reveal past repairs, conflicts, and access issues**
 
 Reviewing past repairs, utility conflicts, and access constraints lets the lead plan a replacement that avoids repeating old problems and surprises.
 
@@ -2595,12 +2595,12 @@ Reviewing past repairs, utility conflicts, and access constraints lets the lead 
 
 You compare life-cycle cost of repeated point repairs versus one replacement on a failing run. What makes replacement the better value here?
 
-- **A.** Replacement avoids the need to ever inspect the segment again in the future
-- **B.** Replacement tends to cost less than repair
-- **C.** Recurring repair and overflow costs exceed a single renewal
-- **D.** The crew prefers replacement work
+- **A.** The run is located in a street that will be repaved
+- **B.** The point repairs were made by the agency's own crews
+- **C.** Recurring repairs cost more than a single renewal
+- **D.** The replacement can be paid for in a single budget year
 
-**Answer: C. Recurring repair and overflow costs exceed a single renewal**
+**Answer: C. Recurring repairs cost more than a single renewal**
 
 When the running cost of repeated repairs and overflows exceeds the cost of one renewal, replacement is the sounder long-term value for that failing run.
 
@@ -2608,10 +2608,10 @@ When the running cost of repeated repairs and overflows exceeds the cost of one 
 
 A SCADA alarm history shows frequent high-level alarms at one station during storms. As lead, what does this indicate about the system?
 
-- **A.** The storms are unrelated to the collection system and need no response
+- **A.** The force main is losing pressure through a leak
 - **B.** Wet-weather inflow is overwhelming the station's capacity
-- **C.** The station needs its panel repainted
-- **D.** The alarm set point is simply too low
+- **C.** The alarm float is set too low for the size of the wet well
+- **D.** The pumps are too large for the station's dry-weather flow
 
 **Answer: B. Wet-weather inflow is overwhelming the station's capacity**
 
@@ -2621,10 +2621,10 @@ Repeated storm-time high-level alarms point to inflow and infiltration overwhelm
 
 You oversee a contractor installing a replacement main. Which inspection step confirms the new pipe is acceptable before backfill?
 
-- **A.** Confirm the pipe color matches the old pipe
-- **B.** Count the number of residents watching the work from the sidewalk nearby
+- **A.** Read the contractor's daily log and approve the payment
+- **B.** Compare the price of the pipe with the bid amount
 - **C.** Verify line, grade, joints, and required acceptance tests
-- **D.** Check that the crew finished before noon
+- **D.** Check that the trench was dug on the date in the schedule
 
 **Answer: C. Verify line, grade, joints, and required acceptance tests**
 
@@ -2634,12 +2634,12 @@ Verifying line, grade, joint integrity, and the specified acceptance tests befor
 
 A computerized work-order system lets you assign and track crew tasks. How does this most help you supervise the program?
 
-- **A.** It picks the paint color for the agency's next new service-truck order
-- **B.** It sets the slope the pipe was built to
-- **C.** It raises the water pressure at the hydrants
-- **D.** It shows workload, status, and history to balance and plan work
+- **A.** It records the location of each worker during breaks
+- **B.** It takes the place of inspections done by the supervisor
+- **C.** It lets crews choose the work that they would like to do
+- **D.** It shows workload, status, and history for planning
 
-**Answer: D. It shows workload, status, and history to balance and plan work**
+**Answer: D. It shows workload, status, and history for planning**
 
 A work-order system gives the supervisor visibility into workload, status, and history, which supports balanced assignments and data-driven planning.
 
@@ -2647,12 +2647,12 @@ A work-order system gives the supervisor visibility into workload, status, and h
 
 You must justify replacing an aging segment to management. Which evidence package is most persuasive?
 
-- **A.** Condition grades, failure history, and life-cycle cost comparison
-- **B.** A photo of the crew standing by the truck
-- **C.** A statement that the pipe simply looks old from the surface above it
-- **D.** The segment's street name and length only
+- **A.** Condition grades, failure history, and life-cycle cost
+- **B.** The age of the segment and the opinions of nearby residents
+- **C.** The purchase price of new pipe from three suppliers
+- **D.** A list of the other agencies that have replaced their sewers
 
-**Answer: A. Condition grades, failure history, and life-cycle cost comparison**
+**Answer: A. Condition grades, failure history, and life-cycle cost**
 
 Condition data, failure history, and a life-cycle cost comparison make an objective, defensible case for renewal, which a surface impression does not.
 
@@ -2660,12 +2660,12 @@ Condition data, failure history, and a life-cycle cost comparison make an object
 
 A replacement project will interrupt service to several blocks. As lead, what coordination step protects customers and compliance?
 
-- **A.** Begin work with no notice to save time
-- **B.** Notify affected customers and plan flow handling to prevent spills
-- **C.** Rely on residents to notice the work themselves
-- **D.** Shut the segment down and let flow back up until the new pipe is ready for service
+- **A.** Finish the design and announce the work once it has begun
+- **B.** Notify customers and plan how flow will be handled
+- **C.** Shut off the water to the blocks until the pipe is replaced
+- **D.** Ask residents to call the contractor if they have a backup
 
-**Answer: B. Notify affected customers and plan flow handling to prevent spills**
+**Answer: B. Notify customers and plan how flow will be handled**
 
 Notifying customers and planning bypass or flow handling keeps service and compliance intact during the shutdown, preventing backups and surprises.
 
@@ -2673,12 +2673,12 @@ Notifying customers and planning bypass or flow handling keeps service and compl
 
 A Category 1 sanitary sewer overflow reaches a creek. As the responder in charge, what is your immediate operational priority?
 
-- **A.** Stop or contain the flow and keep it from the receiving water
-- **B.** Repaint the overflowing manhole for tracking
-- **C.** Measure the upstream pipe slope before taking any containment action at the site
-- **D.** Begin writing the final report before acting
+- **A.** Stop or contain the flow and protect the creek
+- **B.** Call the pipe supplier and begin the permanent repair
+- **C.** Notify the public that the creek is safe to use again
+- **D.** Measure the spill and enter the report into CIWQS on site
 
-**Answer: A. Stop or contain the flow and keep it from the receiving water**
+**Answer: A. Stop or contain the flow and protect the creek**
 
 The first priority is halting or containing the overflow and protecting the receiving water; documentation and analysis follow once flow is controlled.
 
@@ -2686,12 +2686,12 @@ The first priority is halting or containing the overflow and protecting the rece
 
 You must enter a spill into CIWQS after the event. What makes the entry defensible to regulators?
 
-- **A.** Only the operator's name and the date
-- **B.** A note that the spill was too small to bother estimating its actual volume
-- **C.** An accurate volume estimate with the basis and response times recorded
-- **D.** A rounded guess with no supporting basis
+- **A.** A rounded volume that matches the figure used on the last report
+- **B.** An entry made by the most senior person on duty that day
+- **C.** An accurate volume with its basis and response times
+- **D.** A statement that the spill was smaller than most others
 
-**Answer: C. An accurate volume estimate with the basis and response times recorded**
+**Answer: C. An accurate volume with its basis and response times**
 
 A defensible CIWQS entry shows a reasoned volume estimate with its basis and the response timeline, which is what regulators expect to see documented.
 
@@ -2699,12 +2699,12 @@ A defensible CIWQS entry shows a reasoned volume estimate with its basis and the
 
 As lead, you oversee containment of a 5,000-gallon spill flowing toward a storm drain. Which setup best captures the flow?
 
-- **A.** Let it run to the drain and clean up afterward
-- **B.** Spread soil over the spilled sewage on the pavement and leave it to soak in overnight
-- **C.** Hose the sewage into the inlet to clear the street
-- **D.** Plug or dam the storm-drain inlet and pump recovered flow back to the sewer
+- **A.** Open the next upstream manhole and flush with clean water
+- **B.** Place cones around the spill and wait for a vacuum truck
+- **C.** Spread sand along the street and let the sewage soak in
+- **D.** Dam the drain inlet and pump the sewage back to the sewer
 
-**Answer: D. Plug or dam the storm-drain inlet and pump recovered flow back to the sewer**
+**Answer: D. Dam the drain inlet and pump the sewage back to the sewer**
 
 Blocking the inlet and pumping captured flow back into the sewer keeps the spill out of the storm system and recovers it, which limits harm to waters of the state.
 
@@ -2712,12 +2712,12 @@ Blocking the inlet and pumping captured flow back into the sewer keeps the spill
 
 Your agency must notify the state within a set time after a qualifying spill. What drives whether the short notification clock applies?
 
-- **A.** The paint color of the affected manhole
-- **B.** The number of vehicles that passed the site during the response that day
-- **C.** The spill category, volume, and whether it reached surface water
-- **D.** The operator's seniority on the crew
+- **A.** The cost of the cleanup and who will pay for the damage
+- **B.** The cause of the blockage and the age of the pipe
+- **C.** The volume and whether it reached surface water
+- **D.** The name of the crew leader and the time of the shift change
 
-**Answer: C. The spill category, volume, and whether it reached surface water**
+**Answer: C. The volume and whether it reached surface water**
 
 Notification timelines turn on the spill's category and volume and whether it reached waters of the state, so those facts determine which clock applies.
 
@@ -2725,12 +2725,12 @@ Notification timelines turn on the spill's category and volume and whether it re
 
 You direct a bypass pumping setup during a prolonged main repair. What is the supervisor's key reliability safeguard?
 
-- **A.** A single pump run until it quits
-- **B.** A backup pump and monitoring so flow continues if one unit fails
-- **C.** Pumping only during the daytime shift
-- **D.** A plan to let flow back up overnight and resume bypassing each morning
+- **A.** A larger discharge hose with a smooth inside surface
+- **B.** A backup pump and constant monitoring
+- **C.** A sign that asks residents to use less water during the work
+- **D.** A single new pump that has been rented for the job
 
-**Answer: B. A backup pump and monitoring so flow continues if one unit fails**
+**Answer: B. A backup pump and constant monitoring**
 
 A standby pump and active monitoring keep flow moving if the primary unit fails, preventing an overflow during the extended bypass the repair requires.
 
@@ -2738,12 +2738,12 @@ A standby pump and active monitoring keep flow moving if the primary unit fails,
 
 After a spill, you verify the field data before certifying the report. Why is this verification step important?
 
-- **A.** Verification sets the crew's pay for the response
-- **B.** It decides the color code painted on the repaired section of the main afterward
-- **C.** It changes the slope of the repaired pipe
-- **D.** Inaccurate volumes or times can misclassify the event and misreport it
+- **A.** The report will be rejected if the numbers are not rounded
+- **B.** The volume must be the same as the estimate given to the press
+- **C.** The insurance company sets its payment by the report's date
+- **D.** Wrong volumes or times can misclassify the event
 
-**Answer: D. Inaccurate volumes or times can misclassify the event and misreport it**
+**Answer: D. Wrong volumes or times can misclassify the event**
 
 Checking the volume estimate and the response times before certification ensures the event is classified and reported correctly, which the rules require.
 
@@ -2751,12 +2751,12 @@ Checking the volume estimate and the response times before certification ensures
 
 A storm overwhelms several stations at once. As incident lead, how do you direct limited crews?
 
-- **A.** Prioritize sites by overflow risk and consequence to receiving waters
-- **B.** Hold crews at the yard until the storm ends
-- **C.** Assign crews strictly in alphabetical order of the street names of the stations
-- **D.** Send all crews to the nearest site together
+- **A.** Rank the sites by overflow risk and effect on water
+- **B.** Begin with the site that is the closest to the yard
+- **C.** Handle the sites in the order in which the alarms came in
+- **D.** Send one worker to each site so that all are covered
 
-**Answer: A. Prioritize sites by overflow risk and consequence to receiving waters**
+**Answer: A. Rank the sites by overflow risk and effect on water**
 
 Directing crews first to the sites where an overflow is most likely and most damaging makes the best use of limited resources during a multi-site event.
 
@@ -2764,12 +2764,12 @@ Directing crews first to the sites where an overflow is most likely and most dam
 
 You brief a new operator on the agency's spill emergency response plan. What is the plan's core purpose?
 
-- **A.** To record the resale value of the agency's response equipment and vehicles
-- **B.** To set the plant's chlorine feed rate
-- **C.** To list the crew's vacation schedule
-- **D.** To guide a fast, organized response that limits harm and meets reporting duties
+- **A.** To record the training hours of each member of the crew
+- **B.** To describe how the sewer system will be rebuilt after a storm
+- **C.** To list the residents who must pay for damage from a spill
+- **D.** To guide a fast, organized response that limits harm
 
-**Answer: D. To guide a fast, organized response that limits harm and meets reporting duties**
+**Answer: D. To guide a fast, organized response that limits harm**
 
 A spill response plan exists to organize a prompt response that contains the spill, protects the public and waters, and meets the notification and reporting duties.
 
@@ -2777,12 +2777,12 @@ A spill response plan exists to organize a prompt response that contains the spi
 
 A contained spill is fully recovered with none reaching a drain. How does this affect the response obligations versus a spill reaching water?
 
-- **A.** It requires no cleanup or record at all
-- **B.** It requires rebuilding the whole segment to a steeper slope before service resumes
-- **C.** It carries lesser notification duties but still requires cleanup and documentation
-- **D.** It requires the same strict clock as a spill reaching water
+- **A.** It carries the same duties as a spill that reaches a creek
+- **B.** It must be reported as a Category 1 event within two hours
+- **C.** It has lighter notice duties but still needs a record
+- **D.** It ends all duties, so that no record of the event is needed
 
-**Answer: C. It carries lesser notification duties but still requires cleanup and documentation**
+**Answer: C. It has lighter notice duties but still needs a record**
 
 A small fully contained and recovered spill has lesser notification duties than one reaching surface water, yet cleanup and documentation are still required.
 
@@ -2790,12 +2790,12 @@ A small fully contained and recovered spill has lesser notification duties than 
 
 You coordinate with Cal-OES and the regional board during a large spill. Why is early, accurate reporting to them important?
 
-- **A.** It lowers the agency's monthly water bill
-- **B.** It meets legal notification duties and supports a coordinated response
-- **C.** It determines the paint color used on the response trucks for the event
-- **D.** It sets the pump alternation at the station
+- **A.** It lets those agencies take over the cleanup from the crew
+- **B.** It meets legal duties and supports a joint response
+- **C.** It keeps the agency's name out of the news
+- **D.** It removes the need for a certified report later on
 
-**Answer: B. It meets legal notification duties and supports a coordinated response**
+**Answer: B. It meets legal duties and supports a joint response**
 
 Prompt, accurate notification to the proper agencies meets the legal requirement and lets the broader response, such as water-contact warnings, proceed on good information.
 
@@ -2803,12 +2803,12 @@ Prompt, accurate notification to the proper agencies meets the legal requirement
 
 During cleanup you must decide when the affected area is restored. What standard guides that decision?
 
-- **A.** Recovery and disinfection to remove pathogens from the public area
-- **B.** The crew's shift ending for the day
-- **C.** The area drying on its own in the sun
-- **D.** The next scheduled repainting of the manhole lids in that neighborhood
+- **A.** Recovery and disinfection of the public area
+- **B.** Residents have stopped calling about the odor in the area
+- **C.** The surface looks dry and the crew has no more work orders
+- **D.** Two days have passed since the spill was stopped
 
-**Answer: A. Recovery and disinfection to remove pathogens from the public area**
+**Answer: A. Recovery and disinfection of the public area**
 
 Cleanup is complete when the spilled material is recovered and the area disinfected so pathogens are not left where the public has contact, not merely when it dries.
 
@@ -2816,12 +2816,12 @@ Cleanup is complete when the spilled material is recovered and the area disinfec
 
 You review spill trends and see a cluster of blockage-caused overflows in one basin. As lead, what proactive step follows?
 
-- **A.** Remove the basin from the asset system
-- **B.** Stop reporting spills from that basin
-- **C.** Target that basin with inspection and a tighter cleaning cycle
-- **D.** Assume the cluster is coincidence and make no change to the maintenance plan
+- **A.** Raise the high-level alarms at the stations in that basin
+- **B.** Report the basin's spills as one event to save time
+- **C.** Inspect that basin and tighten its cleaning cycle
+- **D.** Wait for one more year of data before taking any action
 
-**Answer: C. Target that basin with inspection and a tighter cleaning cycle**
+**Answer: C. Inspect that basin and tighten its cleaning cycle**
 
 A cluster of blockage-caused overflows signals a maintenance gap, so focusing inspection and more frequent cleaning on that basin prevents the next spill.
 
@@ -2829,12 +2829,12 @@ A cluster of blockage-caused overflows signals a maintenance gap, so focusing in
 
 You are planning the agency's annual CCTV program with limited crew hours. Which lines do you inspect first?
 
-- **A.** High-consequence and older lines, and those with blockage history
-- **B.** The lines whose street names come first in the alphabet for easy tracking
-- **C.** The lines with the newest covers
-- **D.** The lines nearest the maintenance yard
+- **A.** Older, high-consequence, and problem lines
+- **B.** The lines along the streets with the least traffic
+- **C.** The shortest lines, to finish the largest number of segments
+- **D.** The newest lines, to record how they looked when installed
 
-**Answer: A. High-consequence and older lines, and those with blockage history**
+**Answer: A. Older, high-consequence, and problem lines**
 
 Targeting older, high-consequence, and trouble-prone lines first gets the most risk reduction from limited inspection hours, which is sound program planning.
 
@@ -2842,12 +2842,12 @@ Targeting older, high-consequence, and trouble-prone lines first gets the most r
 
 Your CCTV crews use a standardized defect-coding standard. Why does the program require a recognized standard rather than free notes?
 
-- **A.** It makes the video files smaller on disk
-- **B.** It fixes the paint color used on the agency's inspection trucks each year
-- **C.** It lets crews skip cleaning before inspection
-- **D.** It makes condition grades consistent and comparable across crews and years
+- **A.** It lets the camera record for a longer time on each run
+- **B.** It makes the reports shorter so that they are quicker to file
+- **C.** It keeps the crews from having to watch the full video
+- **D.** It makes grades comparable across crews and years
 
-**Answer: D. It makes condition grades consistent and comparable across crews and years**
+**Answer: D. It makes grades comparable across crews and years**
 
 A recognized coding standard produces consistent, comparable grades across crews and time, which is what lets the agency rank defects and plan rehabilitation reliably.
 
@@ -2855,12 +2855,12 @@ A recognized coding standard produces consistent, comparable grades across crews
 
 Reviewing CCTV footage, you must decide which findings become capital projects. What distinguishes a capital defect from a maintenance item?
 
-- **A.** The clarity of the video image
-- **B.** A structural defect threatening integrity versus routine debris to clean
-- **C.** The time of day the inspection crew recorded the run on the segment
-- **D.** The brand of camera used
+- **A.** A defect found by a contractor versus one found by a crew
+- **B.** A structural defect versus debris that can be cleaned
+- **C.** A defect found this year versus one that was found last year
+- **D.** A defect near a manhole versus one in the middle of the pipe
 
-**Answer: B. A structural defect threatening integrity versus routine debris to clean**
+**Answer: B. A structural defect versus debris that can be cleaned**
 
 Structural defects that threaten the pipe's integrity drive capital renewal, while grease, roots, and debris are maintenance items, so the distinction sets the response.
 
@@ -2868,12 +2868,12 @@ Structural defects that threaten the pipe's integrity drive capital renewal, whi
 
 A crew's inspection report shows defects but no accurate footage distances. As lead, why do you send them back?
 
-- **A.** The report prints better with distances
-- **B.** Distances decide which manhole gets repainted first on the route
-- **C.** Repair crews rely on accurate distance data to find each defect
-- **D.** Distances change the pipe's slope
+- **A.** The report will not open in the system without the footage
+- **B.** The footage shows how fast the camera was moving
+- **C.** Repair crews need the distance to find each defect
+- **D.** The crews must be paid for the full length of the segment
 
-**Answer: C. Repair crews rely on accurate distance data to find each defect**
+**Answer: C. Repair crews need the distance to find each defect**
 
 Without reliable distance measurements, a repair crew cannot find the defects again, so accurate footage data is required before the inspection record is accepted.
 
@@ -2881,12 +2881,12 @@ Without reliable distance measurements, a repair crew cannot find the defects ag
 
 You evaluate whether to upgrade the CCTV crawlers. Which basis best supports the purchase to management?
 
-- **A.** The color options available on the new units
-- **B.** Downtime, repair costs, and inspection backlog the new units would reduce
-- **C.** A statement that the old crawlers simply look worn on the outside
-- **D.** The crew's preference for a newer brand
+- **A.** The number of agencies that have bought the same model
+- **B.** Downtime, repair costs, and the inspection backlog
+- **C.** The crews' wish to have the newest equipment in the area
+- **D.** A comparison of the colors and sizes offered by each maker
 
-**Answer: B. Downtime, repair costs, and inspection backlog the new units would reduce**
+**Answer: B. Downtime, repair costs, and the inspection backlog**
 
 Justifying the upgrade with downtime, repair cost, and backlog data ties the purchase to program performance, which is more persuasive than preference or appearance.
 
@@ -2895,9 +2895,9 @@ Justifying the upgrade with downtime, repair cost, and backlog data ties the pur
 A CCTV run must inspect a surcharged line that will not drain. What do you direct before inspecting?
 
 - **A.** Reduce or divert flow so the invert is visible for grading
-- **B.** Repaint the upstream manhole frame before the crawler is launched into the line
-- **C.** Inspect through the water and grade it sound
-- **D.** Raise the camera resolution to see through the flow
+- **B.** Grade the pipe from the last inspection's notes
+- **C.** Raise the camera on a float and view the crown alone
+- **D.** Speed up the crawler so that it gets through before it stalls
 
 **Answer: A. Reduce or divert flow so the invert is visible for grading**
 
@@ -2907,12 +2907,12 @@ Flow covering the invert hides defects, so the lead directs flow reduction or di
 
 Your program pairs CCTV with condition grading to build a repair list. How does this most help capital planning?
 
-- **A.** It lowers the cost of the inspection trucks
-- **B.** It sets the plant's chlorine dose
-- **C.** It chooses the paint scheme for the agency's administrative offices
-- **D.** It ranks defects by severity so projects are prioritized objectively
+- **A.** It lets each project be paid for from the operating budget
+- **B.** It shows which contractor should be given each of the repairs
+- **C.** It sets the same priority for each defect that is found
+- **D.** It ranks defects by severity so projects can be ordered
 
-**Answer: D. It ranks defects by severity so projects are prioritized objectively**
+**Answer: D. It ranks defects by severity so projects can be ordered**
 
 Grading the CCTV findings by severity produces an objective, ranked repair list, which lets the agency build and defend its capital program on condition data.
 
@@ -2920,10 +2920,10 @@ Grading the CCTV findings by severity produces an objective, ranked repair list,
 
 A sonde-located defect cannot be found by the surface locator after the sonde is confirmed powered. What else do you have the crew verify?
 
-- **A.** That the manhole cover is freshly painted
-- **B.** That the office finished filing the previous day's inspection paperwork before this run
+- **A.** That the manhole cover has been put back in place
+- **B.** That the cable drum has been set to zero
 - **C.** That the locator is tuned to the sonde's frequency
-- **D.** That the pipe is made of PVC
+- **D.** That the camera lens has been focused on the defect
 
 **Answer: C. That the locator is tuned to the sonde's frequency**
 
@@ -2933,10 +2933,10 @@ A locator reads the sonde only when set to its transmitting frequency, so after 
 
 You set a quality check on inspection videos before they enter the asset system. Which data must tie each video to its asset?
 
-- **A.** The crew's lunch time for the day
+- **A.** The camera model, the lens type, and the light setting
 - **B.** Upstream and downstream manhole IDs, direction, date, and segment
-- **C.** The number of homes the inspected main serves along the block
-- **D.** The color of the inspection truck
+- **C.** The street name, the nearest house, and the weather
+- **D.** The operator's name, start time, and lunch break
 
 **Answer: B. Upstream and downstream manhole IDs, direction, date, and segment**
 
@@ -2946,9 +2946,9 @@ Linking each video to the manhole IDs, flow direction, date, and segment ensures
 
 A smoke test your crew runs reveals smoke at a storm grate down the block. As lead, how do you classify and act on this?
 
-- **A.** A gas leak to report to the fire department
-- **B.** A buried potable line that the one-call crew located accurately earlier that morning
-- **C.** A sound, separated storm drain in good condition
+- **A.** A leak in the smoke blower that needs to be repaired
+- **B.** A water main break that must be shut off right away
+- **C.** A normal vent for the sanitary sewer that needs no action from the crew
 - **D.** A cross-connection to document and schedule for correction
 
 **Answer: D. A cross-connection to document and schedule for correction**
@@ -2959,12 +2959,12 @@ Smoke from the sanitary test showing in the storm system reveals a cross-connect
 
 You must choose between smoke testing and dye testing to confirm one suspected illegal connection. Which do you direct and why?
 
-- **A.** Dye testing, since it confirms whether that specific connection reaches the sewer
-- **B.** Smoke testing, since it confirms a single connection precisely
-- **C.** Both at once on every line in the basin regardless of which connection is suspected
-- **D.** Neither, since CCTV already shows connections
+- **A.** Dye testing, since it can trace that one connection
+- **B.** Smoke testing, since it shows each defect on the street
+- **C.** Neither one, since a camera run would find the tap faster
+- **D.** Either one, since both give the same kind of evidence
 
-**Answer: A. Dye testing, since it confirms whether that specific connection reaches the sewer**
+**Answer: A. Dye testing, since it can trace that one connection**
 
 Dye introduced at the suspected source and watched for downstream confirms that particular connection, which is more precise than smoke for a single suspect tie-in.
 
@@ -2972,10 +2972,10 @@ Dye introduced at the suspected source and watched for downstream confirms that 
 
 A CCTV crawler repeatedly loses steering on long runs while video stays clear. As lead, what fault do you have the crew pursue?
 
-- **A.** The combination truck idling too low for the cab radio to work properly
-- **B.** Too much chlorine in the wastewater
+- **A.** A pipe with a slope that is too flat for the crawler
+- **B.** A dirty lens that needs to be washed in clean water before each run
 - **C.** A degraded control cable or connector on the long tether
-- **D.** The pipe being made of clay
+- **D.** A low light level that makes the pipe hard to see
 
 **Answer: C. A degraded control cable or connector on the long tether**
 
@@ -2985,12 +2985,12 @@ Clear video with failing control on a long run points to a cable or connector fa
 
 Condition data shows a basin's pipes are mostly graded fair with a few severe. How do you structure the response?
 
-- **A.** Repaint every manhole in the basin before addressing any of the pipe defects found
-- **B.** Schedule the severe defects for repair and monitor the fair ones
-- **C.** Replace the whole basin at once
-- **D.** Ignore the severe defects since most are fair
+- **A.** Regrade the severe defects until they match the others
+- **B.** Repair the severe defects and monitor the fair ones
+- **C.** Repair the fair segments first because there are more of them
+- **D.** Replace all of the pipes in the basin as one large project
 
-**Answer: B. Schedule the severe defects for repair and monitor the fair ones**
+**Answer: B. Repair the severe defects and monitor the fair ones**
 
 Repairing the severe defects while monitoring the fair majority matches the response to the condition data, spending capital where failure risk is real.
 
@@ -2998,12 +2998,12 @@ Repairing the severe defects while monitoring the fair majority matches the resp
 
 You are asked how the CCTV program reduces overflows. What is the clearest explanation?
 
-- **A.** It finds defects early so repairs happen before a failure causes a spill
-- **B.** It raises the flow velocity in inspected pipes
-- **C.** It changes the color code painted on the covers of the inspected manholes
-- **D.** It increases the water used for cleaning
+- **A.** It finds defects early, before they cause a spill
+- **B.** It measures the flow so that pumps can be sized correctly
+- **C.** It shows residents that the agency has modern equipment
+- **D.** It cleans the pipes while the camera is moving through them
 
-**Answer: A. It finds defects early so repairs happen before a failure causes a spill**
+**Answer: A. It finds defects early, before they cause a spill**
 
 CCTV reveals developing defects early, so they can be repaired before they fail and cause an overflow, which is how inspection reduces spills.
 
@@ -3011,9 +3011,9 @@ CCTV reveals developing defects early, so they can be repaired before they fail 
 
 A crew wants to inspect a lateral too small for the tracked crawler. What equipment do you direct them to use?
 
-- **A.** The combination truck's vacuum hose lowered into the lateral to look around inside
-- **B.** A jetting nozzle with no camera at all
-- **C.** The large crawler forced into the lateral
+- **A.** A smoke blower with a small hose fitting
+- **B.** A larger crawler with a brighter light head
+- **C.** The same crawler with its wheels taken off
 - **D.** A push camera on a flexible rod sized for the lateral
 
 **Answer: D. A push camera on a flexible rod sized for the lateral**
@@ -3024,12 +3024,12 @@ A push camera on a flexible rod reaches small-diameter laterals a tracked crawle
 
 You review an inspector's grades and suspect inconsistency between crews. How do you address it as program lead?
 
-- **A.** Let each crew use its own grading scale
-- **B.** Stop grading defects altogether
-- **C.** Assign grading to the single most senior operator and drop the coding standard
-- **D.** Calibrate crews against the coding standard with sample reviews
+- **A.** Use the grades from the crew that finishes the most footage
+- **B.** Assign all of the inspections to one operator from now on
+- **C.** Remove the grades and keep the videos alone
+- **D.** Calibrate the crews against the coding standard
 
-**Answer: D. Calibrate crews against the coding standard with sample reviews**
+**Answer: D. Calibrate the crews against the coding standard**
 
 Reviewing sample inspections against the coding standard calibrates the crews so grades stay consistent, which protects the integrity of the condition data.
 
@@ -3037,10 +3037,10 @@ Reviewing sample inspections against the coding standard calibrates the crews so
 
 A worker must work just downstream of an inflated pneumatic plug during a repair you are supervising. What control do you require?
 
-- **A.** The plug over-inflated for a tighter seal
-- **B.** The plug's safety tether removed to work faster
+- **A.** The plug pumped above its rating so that it will not slip
+- **B.** The worker tied to the plug so that both move together
 - **C.** The plug secured and monitored, with pressure kept within its rating
-- **D.** A second worker seated on the plug inside the pipe to help hold it in position
+- **D.** A second worker standing beside the first to give warning
 
 **Answer: C. The plug secured and monitored, with pressure kept within its rating**
 
@@ -3050,12 +3050,12 @@ A plug holds back head and can blow out, so the lead requires it restrained, mon
 
 You are specifying a new combination truck for the fleet. Which basis best supports the specification to management?
 
-- **A.** The cleaning workload, pipe sizes, and reliability the unit must meet
-- **B.** The brand the neighboring agency happens to use
-- **C.** The color the crew would like the truck painted
-- **D.** A statement that the current truck simply looks outdated next to newer models
+- **A.** The workload, pipe sizes, and reliability needed
+- **B.** The truck bought by the largest agency in the region
+- **C.** The features listed in the supplier's sales brochure
+- **D.** The color, seat type, and radio that the crews asked for
 
-**Answer: A. The cleaning workload, pipe sizes, and reliability the unit must meet**
+**Answer: A. The workload, pipe sizes, and reliability needed**
 
 Specifying the truck to the actual workload, pipe range, and reliability needs ties the purchase to the program's requirements rather than preference or appearance.
 
@@ -3063,12 +3063,12 @@ Specifying the truck to the actual workload, pipe range, and reliability needs t
 
 You advise engineers on equipment for a new lift station. What operations knowledge is most valuable to contribute?
 
-- **A.** The crew's weekly schedule
-- **B.** Access, maintainability, and past failure modes from similar stations
-- **C.** The preferred paint color for the building
-- **D.** The resale value of the agency's current inspection camera equipment
+- **A.** The electrical design of the plant's main switchboard
+- **B.** Access, upkeep needs, and past failures
+- **C.** The names of the contractors who may bid on the work
+- **D.** The sewer rate that will be needed to pay for it
 
-**Answer: B. Access, maintainability, and past failure modes from similar stations**
+**Answer: B. Access, upkeep needs, and past failures**
 
 Sharing access, maintainability, and known failure modes from similar stations helps the designer avoid repeating problems, which is the operator's key contribution.
 
@@ -3076,12 +3076,12 @@ Sharing access, maintainability, and known failure modes from similar stations h
 
 A pneumatic plug will hold back flow during a longer repair under your supervision. Why do you post a watch and recheck pressure?
 
-- **A.** The watch raises the main's flow rate
-- **B.** Checking pressure sets the pipe's slope
-- **C.** The watch decides which manhole on the route is opened first each morning
-- **D.** Pressure can drift and a slipping plug would release the held flow
+- **A.** The watch is needed to keep the public from seeing the plug
+- **B.** The plug must be inflated a little more every hour
+- **C.** The pressure shows how much flow is in the downstream pipe
+- **D.** Pressure can drift and the plug could slip
 
-**Answer: D. Pressure can drift and a slipping plug would release the held flow**
+**Answer: D. Pressure can drift and the plug could slip**
 
 A plug under head can lose pressure or shift over time and release a dangerous surge, so a posted watch and periodic pressure checks keep the repair safe.
 
@@ -3089,12 +3089,12 @@ A plug under head can lose pressure or shift over time and release a dangerous s
 
 You oversee trench-protection equipment used across several crews. What ensures each crew uses it safely?
 
-- **A.** Training and verification that crews know setup, use, and rated limits
-- **B.** Painting the equipment a bright color so it is easy to spot in the yard
-- **C.** Letting crews improvise setups as needed
-- **D.** Assigning it to whichever crew is nearest
+- **A.** Training and checks on setup, use, and rated limits
+- **B.** A yearly count of the panels stored in the yard
+- **C.** A rule that the same crew uses the equipment each time
+- **D.** A label on the shield that shows the maker's phone number
 
-**Answer: A. Training and verification that crews know setup, use, and rated limits**
+**Answer: A. Training and checks on setup, use, and rated limits**
 
 Confirming every crew is trained on proper setup, use, and the rated limits of the protective equipment is what keeps its use safe across the program.
 
@@ -3102,10 +3102,10 @@ Confirming every crew is trained on proper setup, use, and the rated limits of t
 
 A crew reports a recurring hydraulic failure on a tool across multiple jobs. As supervisor, what is the right response?
 
-- **A.** Discard the tool with no analysis
+- **A.** Record the failure and give the crew a different task
 - **B.** Investigate the root cause and repair or replace before further use
-- **C.** Keep using it and tolerate the failures
-- **D.** Reassign the tool to a different crew without fixing the underlying fault at all
+- **C.** Send it back to the crew with a note to handle it gently
+- **D.** Replace the hose again with the same type as before
 
 **Answer: B. Investigate the root cause and repair or replace before further use**
 
@@ -3115,36 +3115,36 @@ Recurring failures warrant finding and correcting the root cause, then repairing
 
 You must set a replacement schedule for aging jetter nozzles and hoses. What basis best guides it?
 
-- **A.** The resale value of the combination truck that carries them on the route
-- **B.** The crew's personal preferences
+- **A.** The color and shape of the wear marks on the hose
+- **B.** The date on which the budget was approved each year
 - **C.** Wear data and failure history against hours of use
-- **D.** The color of the hoses
+- **D.** The number of nozzles left on the shelf in the shop
 
 **Answer: C. Wear data and failure history against hours of use**
 
 Basing replacement on wear data and failure history against usage keeps reliable equipment in service and retires worn items before they fail in the field.
 
-### 241: Equipment acquisition, supervision and plugs (medium)
+### 241: Equipment acquisition, supervision and plugs (hard)
 
-A supervisor evaluates whether to buy or rent a specialized bypass pump used a few times a year. What favors renting here?
+A supervisor compares two bypass pumps with the same flow rating. What else must match the job?
 
-- **A.** The crew prefers owning all equipment
-- **B.** Rented pumps tend to be more reliable than owned ones
-- **C.** Renting removes the need to train crews on how to operate the pump safely
-- **D.** Low annual use makes ownership and upkeep hard to justify
+- **A.** The color of the pump's control panel
+- **B.** The year in which the pump was built
+- **C.** The number of wheels on the trailer
+- **D.** The head the pump makes at that flow
 
-**Answer: D. Low annual use makes ownership and upkeep hard to justify**
+**Answer: D. The head the pump makes at that flow**
 
-When a specialized unit is used only a few times a year, its purchase and upkeep cost is hard to justify, so renting for those jobs can be the better value.
+A pump must deliver the needed flow at the total head of the bypass line, including lift and friction. Check its curve.
 
 ### 242: Equipment acquisition, supervision and plugs (medium)
 
 You review a crew's pre-trip inspection habits and find checks are skipped. Why do you correct this as lead?
 
-- **A.** The checks set the pipe's slope
+- **A.** The checks are used to count the hours that each crew worked that week
 - **B.** Skipped checks let faults go unseen until they cause a failure
-- **C.** Pre-trip checks raise the truck's resale value
-- **D.** The checks decide which manhole on the route is opened first that day
+- **C.** Skipped checks lower the number of miles the truck can go
+- **D.** Trucks that are not checked have to be sold sooner
 
 **Answer: B. Skipped checks let faults go unseen until they cause a failure**
 
@@ -3154,12 +3154,12 @@ Pre-trip inspections catch developing faults before they cause an unsafe failure
 
 A new nozzle technology is proposed for the jetting program. Before adopting it fleet-wide, what do you do?
 
-- **A.** Trial it on representative lines and evaluate results before committing
-- **B.** Reject it without any evaluation
-- **C.** Adopt it only for the trucks painted the agency's newest color scheme
-- **D.** Buy it for the whole fleet right away
+- **A.** Trial it on typical lines and evaluate the results
+- **B.** Ask the supplier for a list of other customers who like it
+- **C.** Use it first on the oldest and weakest pipe in the system
+- **D.** Order it for each crew so that the old ones can be sold
 
-**Answer: A. Trial it on representative lines and evaluate results before committing**
+**Answer: A. Trial it on typical lines and evaluate the results**
 
 Trialing new equipment on representative work and evaluating the results before a fleet-wide purchase manages cost and confirms the benefit is real.
 
@@ -3167,12 +3167,12 @@ Trialing new equipment on representative work and evaluating the results before 
 
 You supervise rigging for pulling a heavy pump from a wet well. Which practice most reduces struck-by and crushing risk?
 
-- **A.** Let a worker ride the load up to guide it
-- **B.** Swing the load over the crew to save steps
-- **C.** Keep crews clear of the load path and use a tagline within the rating
-- **D.** Lift at the longest reach of the boom regardless of the posted load chart
+- **A.** Have a worker hold the pump steady as it leaves the hatch
+- **B.** Raise the pump as fast as the hoist will allow
+- **C.** Keep crews clear of the load and use a tagline
+- **D.** Stand directly beneath the pump to watch for swinging
 
-**Answer: C. Keep crews clear of the load path and use a tagline within the rating**
+**Answer: C. Keep crews clear of the load and use a tagline**
 
 Keeping workers out from under the suspended load and steadying it with a tagline, within the rated capacity, prevents the struck-by and crushing injuries the lift risks.
 
@@ -3180,10 +3180,10 @@ Keeping workers out from under the suspended load and steadying it with a taglin
 
 A crew asks to use a trench shield beyond its rated depth to finish a deep repair. How do you respond?
 
-- **A.** Tell the crew to dig the trench walls back by hand until the shield fits the depth safely
+- **A.** Add a second ladder and let the crew continue
 - **B.** Refuse and provide a system rated for the depth and soil
-- **C.** Allow it if the crew works quickly
-- **D.** Allow it since the job is nearly done
+- **C.** Allow it if the soil looks dry on the day of the work
+- **D.** Allow it if the crew agrees to finish within an hour or two
 
 **Answer: B. Refuse and provide a system rated for the depth and soil**
 
@@ -3193,10 +3193,10 @@ A shield used beyond its rating can fail and let the trench collapse, so the lea
 
 You are asked to standardize gas-detection meters across crews. What program benefit does standardization give?
 
-- **A.** A way to skip bump testing because the meters all match each other now
-- **B.** Lower cost regardless of meter quality
+- **A.** Fewer batteries to keep on the shelves in the shop
+- **B.** The ability to skip bump tests because the meters match
 - **C.** Consistent calibration, training, and reliable readings across crews
-- **D.** A single color for all the meters
+- **D.** A lower price that comes from buying a single large order
 
 **Answer: C. Consistent calibration, training, and reliable readings across crews**
 
@@ -3206,12 +3206,12 @@ Standard meters let the agency run consistent calibration and training and trust
 
 A crew damages a camera by dropping it at launch. As supervisor, what is the systemic fix beyond the repair?
 
-- **A.** Reinforce safe launch procedure and retraining to prevent recurrence
-- **B.** Buy a cheaper camera next time
-- **C.** Stop inspecting that line so the camera is not launched there again
-- **D.** Blame the crew and take no further action
+- **A.** Reinforce the safe launch procedure and retrain
+- **B.** Charge the crew for the damage and record the cost
+- **C.** Limit camera work to the most senior operator
+- **D.** Buy a second camera so that a spare is ready to use
 
-**Answer: A. Reinforce safe launch procedure and retraining to prevent recurrence**
+**Answer: A. Reinforce the safe launch procedure and retrain**
 
 Beyond fixing the camera, reinforcing the safe launch procedure and retraining the crew addresses the cause so the costly drop does not happen again.
 
@@ -3219,12 +3219,12 @@ Beyond fixing the camera, reinforcing the safe launch procedure and retraining t
 
 You evaluate adding a second vacuum truck to cut a cleaning backlog. What evidence best supports the request?
 
-- **A.** The color scheme the new truck could have
-- **B.** The crew's wish for a newer vehicle
-- **C.** A statement that the current truck looks old parked beside newer fleet vehicles
-- **D.** The backlog size and the footage per truck the second unit would clear
+- **A.** A letter from the supplier with a discount for two trucks
+- **B.** The age of the first truck and the number of its owners
+- **C.** A count of the days when the first truck was washed
+- **D.** The backlog and the footage a second truck could clear
 
-**Answer: D. The backlog size and the footage per truck the second unit would clear**
+**Answer: D. The backlog and the footage a second truck could clear**
 
 Quantifying the backlog and the additional footage a second truck would clear ties the request to program output, which is a stronger case than preference or looks.
 
@@ -3232,10 +3232,10 @@ Quantifying the backlog and the additional footage a second truck would clear ti
 
 As GIS steward, you receive field red-lines showing a lateral not in the system. How should the correction be handled?
 
-- **A.** Repaint the printed legend on the archived map sheet to invent a symbol for the lateral
-- **B.** Discard it because the GIS is treated as final
+- **A.** Enter it at once with no check of the location
+- **B.** Reject it because field sketches are not to scale
 - **C.** Verify and incorporate the update so the GIS reflects the field
-- **D.** Dig up the lateral to match the old GIS
+- **D.** Save it in a folder until the next yearly map printing
 
 **Answer: C. Verify and incorporate the update so the GIS reflects the field**
 
@@ -3245,12 +3245,12 @@ Verified field corrections are incorporated so the GIS matches reality, keeping 
 
 You use GIS to route a week of cleaning crews efficiently. Which data most improves the routing?
 
-- **A.** The names of the residents living along each planned segment of the route
-- **B.** Segment locations, sizes, and maintenance history together
-- **C.** The age of the crew members assigned
-- **D.** The color of each manhole cover
+- **A.** Rainfall totals, soil types, and tree species
+- **B.** Segment location, size, and maintenance history
+- **C.** Crew names, start times, and truck numbers
+- **D.** Street names, zip codes, and property values
 
-**Answer: B. Segment locations, sizes, and maintenance history together**
+**Answer: B. Segment location, size, and maintenance history**
 
 Combining location, size, and maintenance history lets the lead route crews to group nearby priority work efficiently, which is the point of data-driven routing.
 
@@ -3258,9 +3258,9 @@ Combining location, size, and maintenance history lets the lead route crews to g
 
 A GIS query flags segments cleaned more than four times this year. How do you use that view as lead?
 
-- **A.** Assume the repeat cleaning is normal and leave those segments as they are
-- **B.** Remove them from the GIS
-- **C.** Clean them even more often with no inspection
+- **A.** Lower the jetting pressure to protect the pipe
+- **B.** Move them to a crew that cleans at a faster pace
+- **C.** Remove them from the list since they have been cleaned enough
 - **D.** Target them for CCTV to find a structural or capacity cause
 
 **Answer: D. Target them for CCTV to find a structural or capacity cause**
@@ -3271,12 +3271,12 @@ Filtering for repeat-maintenance segments surfaces lines with a likely structura
 
 You evaluate collection-system data to decide where to focus next year's work. Which analysis is most useful?
 
-- **A.** Overlaying condition, flow, and failure history to find priority areas
-- **B.** Listing the pipe colors on the map
-- **C.** Tallying how many map sheets the agency has printed over the past decade
-- **D.** Counting the total number of manholes in the system
+- **A.** Overlaying condition, flow, and failure history
+- **B.** Averaging the condition grades across the whole city
+- **C.** Counting the number of pages in the inspection reports
+- **D.** Listing the segments in the order in which they were built
 
-**Answer: A. Overlaying condition, flow, and failure history to find priority areas**
+**Answer: A. Overlaying condition, flow, and failure history**
 
 Overlaying condition, flow, and failure data reveals the areas of greatest need, which is the analysis that should drive where the program focuses next.
 
@@ -3284,9 +3284,9 @@ Overlaying condition, flow, and failure data reveals the areas of greatest need,
 
 A GIS attribute lists many segments with unknown pipe material. Why is closing that data gap a priority for you?
 
-- **A.** Material changes the map's scale
-- **B.** The blank fields decide the color of the agency's next service-truck order
-- **C.** Unknown fields make the map print slower
+- **A.** Material decides which crew is allowed to open the manhole
+- **B.** Material shows how many people are served by the line
+- **C.** Material sets the sewer rate for the homes on the line
 - **D.** Material affects cleaning method, corrosion risk, and repair planning
 
 **Answer: D. Material affects cleaning method, corrosion risk, and repair planning**
@@ -3297,10 +3297,10 @@ Knowing pipe material drives how crews clean, assess corrosion risk, and plan re
 
 You oversee red-lining of GIS after construction projects. What is the risk if red-lines are not entered promptly?
 
-- **A.** The agency must repaint its service trucks to a new color scheme
+- **A.** The plans will need to be signed a second time
 - **B.** Crews work from outdated records and may misjudge the field
-- **C.** The pipe slope changes on the ground
-- **D.** The map file becomes too small to open
+- **C.** The contractor will have to rebuild the pipe
+- **D.** The GIS will delete the project after a set time
 
 **Answer: B. Crews work from outdated records and may misjudge the field**
 
@@ -3310,12 +3310,12 @@ Delayed red-lines leave the GIS outdated, so crews may dig or plan from wrong in
 
 A mobile GIS lets field crews view assets and submit corrections. How does this most help the program you oversee?
 
-- **A.** It keeps records current and speeds accurate field decisions
-- **B.** It sets the slope the pipes were built to
-- **C.** It raises the water pressure at the hydrants
-- **D.** It removes the legal duty to call the one-call center before excavation begins
+- **A.** It keeps records current and speeds field decisions
+- **B.** It removes the need for a GIS steward at the agency
+- **C.** It lets the crews skip the closeout of their work orders
+- **D.** It gives supervisors the exact location of each worker
 
-**Answer: A. It keeps records current and speeds accurate field decisions**
+**Answer: A. It keeps records current and speeds field decisions**
 
 Mobile GIS puts current data in crews' hands and captures corrections immediately, keeping records accurate and supporting faster, better field decisions.
 
@@ -3323,12 +3323,12 @@ Mobile GIS puts current data in crews' hands and captures corrections immediatel
 
 You compare two map sources that disagree on a manhole's location before dispatching a dig. Which governs and why?
 
-- **A.** The nearest resident's memory of where the lid used to sit before repaving
-- **B.** Whichever sheet was printed most recently
-- **C.** The verified as-built or survey, because it is checked against ground truth
-- **D.** The older of the two sources
+- **A.** The source that places the manhole nearer to the street
+- **B.** The larger map, because its symbols are easier to read
+- **C.** The verified survey or as-built record
+- **D.** The newer printout, because it has the most recent date
 
-**Answer: C. The verified as-built or survey, because it is checked against ground truth**
+**Answer: C. The verified survey or as-built record**
 
 A verified as-built or field survey governs over an unverified source because it is checked against the ground, so the dig is placed to the survey.
 
@@ -3336,9 +3336,9 @@ A verified as-built or field survey governs over an unverified source because it
 
 You use GIS flow-direction and size data to plan a jetting campaign. Why pull this before the crews go out?
 
-- **A.** So the agency knows which radio station to play in the service-truck cabs
-- **B.** So the manhole covers can be recolored
-- **C.** So the overtime rate is set for the night shift
+- **A.** So the crews know which residents to notify by mail
+- **B.** So the supervisor can tell how deep the pipe is buried in the street
+- **C.** So the crews can finish without opening any manholes
 - **D.** So crews bring the right nozzles and set up with the flow
 
 **Answer: D. So crews bring the right nozzles and set up with the flow**
@@ -3349,10 +3349,10 @@ Knowing flow direction and pipe size lets crews bring matched nozzles and set up
 
 A GIS layer shows install years across a basin. How does that inform your inspection plan?
 
-- **A.** Install year has no bearing on inspection
-- **B.** Newer segments are inspected first
+- **A.** Install years show which segments have the most flow
+- **B.** Newer segments are inspected first to set a baseline
 - **C.** Older segments move up the inspection priority
-- **D.** The oldest segment sets the chlorine dose fed at the plant each month
+- **D.** Install years are used only to value the assets
 
 **Answer: C. Older segments move up the inspection priority**
 
@@ -3362,10 +3362,10 @@ Age flags pipe nearing the end of its service life, so older segments rise in in
 
 You present a GIS-based heat map of overflow history to management. What decision does it best support?
 
-- **A.** How many business cards to print for staff
+- **A.** How much each customer should be charged for a spill
 - **B.** Where to target capital renewal and preventive maintenance
-- **C.** Which color to paint the manhole covers
-- **D.** What radio station the field crews should listen to during their shifts
+- **C.** Which of the crews should be given an award for its work that year
+- **D.** What time of day the crews should start their shift
 
 **Answer: B. Where to target capital renewal and preventive maintenance**
 
@@ -3375,12 +3375,12 @@ An overflow heat map shows where failures concentrate, supporting decisions on w
 
 A crew reports the GIS shows a main where the field shows none. As steward, what do you direct?
 
-- **A.** Field-verify, then correct the GIS to match confirmed conditions
-- **B.** Leave both records as they are and let the next crew sort out the discrepancy later
-- **C.** Trust the GIS and ignore the field report
-- **D.** Dig along the mapped line until a pipe is found
+- **A.** Field-verify and then correct the GIS
+- **B.** Leave the GIS alone because it came from the plans
+- **C.** Ask the crew to dig until the main has been found
+- **D.** Delete the main from the GIS as soon as they call
 
-**Answer: A. Field-verify, then correct the GIS to match confirmed conditions**
+**Answer: A. Field-verify and then correct the GIS**
 
 Discrepancies are field-verified and the GIS corrected to confirmed conditions, so the records stay trustworthy rather than carrying a known error forward.
 
@@ -3388,12 +3388,12 @@ Discrepancies are field-verified and the GIS corrected to confirmed conditions, 
 
 You must decide how often to reconcile the CMMS work history with the GIS asset records. Why does reconciliation matter?
 
-- **A.** It sets the paint color used on the covers of the manholes system-wide
-- **B.** It keeps maintenance history tied to the correct assets for planning
-- **C.** It changes the slope of the pipes
-- **D.** It makes both systems print faster
+- **A.** It shows which employees are entering the most data
+- **B.** It keeps work history tied to the right assets
+- **C.** It frees up space on the server for new video files
+- **D.** It lets the agency print fewer maps for the crews
 
-**Answer: B. It keeps maintenance history tied to the correct assets for planning**
+**Answer: B. It keeps work history tied to the right assets**
 
 Reconciling work history with the asset records keeps each segment's maintenance tied to the right pipe, so planning and reporting rest on coherent data.
 
@@ -3401,12 +3401,12 @@ Reconciling work history with the asset records keeps each segment's maintenance
 
 You review a sewer replacement design and suggest changes from an operations view. Which input most improves the design?
 
-- **A.** Access for maintenance, known trouble spots, and past failures
-- **B.** The resale value of the pipe being removed from the old alignment
-- **C.** The preferred color of the new manhole lids
-- **D.** The crew's lunch schedule during construction
+- **A.** Maintenance access and past trouble spots
+- **B.** The color of the pipe and the brand of the covers
+- **C.** The names of the contractors who may bid on the project
+- **D.** The structural design of the bridge above the sewer
 
-**Answer: A. Access for maintenance, known trouble spots, and past failures**
+**Answer: A. Maintenance access and past trouble spots**
 
 Operations input on maintenance access, trouble spots, and past failures helps the designer avoid building in problems, which is the lead's most valuable contribution.
 
@@ -3414,12 +3414,12 @@ Operations input on maintenance access, trouble spots, and past failures helps t
 
 A profile sheet shows a proposed sewer crossing under a water main. What design requirement do you confirm is met?
 
-- **A.** That the crew finishes the crossing by noon
-- **B.** That the pipe colors match at the crossing
-- **C.** That the residents on the block are told which supplier provided the pipe
-- **D.** The required vertical separation, with casing if specified
+- **A.** A sewer joint placed directly below the water main
+- **B.** The same trench for both pipes to lower the cost
+- **C.** A thinner pipe wall to keep the two pipes apart
+- **D.** The required vertical separation
 
-**Answer: D. The required vertical separation, with casing if specified**
+**Answer: D. The required vertical separation**
 
 Sewer-water crossings require specified separation and sometimes casing so a sewer leak cannot contaminate the potable main, so the lead confirms that detail.
 
@@ -3427,12 +3427,12 @@ Sewer-water crossings require specified separation and sometimes casing so a sew
 
 You provide input to prepare a capital improvement project. Which contribution from operations is most useful?
 
-- **A.** The names of the residents who live nearest the project site
-- **B.** The color scheme for the project signage
-- **C.** Condition data and failure history that justify and scope the project
-- **D.** The crew's preferred start date
+- **A.** A list of the streets that the crews would like repaved
+- **B.** A sketch of the pipe drawn by the newest crew member
+- **C.** Condition data and failure history for the project
+- **D.** The date when the last project was finished in the area
 
-**Answer: C. Condition data and failure history that justify and scope the project**
+**Answer: C. Condition data and failure history for the project**
 
 Condition data and failure history justify the project and help scope it correctly, which is the operations contribution that most strengthens the capital plan.
 
@@ -3440,12 +3440,12 @@ Condition data and failure history justify the project and help scope it correct
 
 A record drawing conflicts with field conditions during a project you oversee. How is the conflict resolved?
 
-- **A.** Rework the field installation to match the old drawing regardless of the new conditions
-- **B.** Bury the difference and leave the record alone
-- **C.** Halt the whole project permanently
-- **D.** Red-line the drawing to the actual field condition for the as-built
+- **A.** Ask the contractor to draw a new plan from memory
+- **B.** Move the pipe so that it matches the approved drawing
+- **C.** Leave the drawing as it is, since it has been approved
+- **D.** Red-line the drawing to the actual condition
 
-**Answer: D. Red-line the drawing to the actual field condition for the as-built**
+**Answer: D. Red-line the drawing to the actual condition**
 
 Conflicts are red-lined onto the drawing so the as-built reflects reality, keeping future crews and designers working from accurate records.
 
@@ -3453,10 +3453,10 @@ Conflicts are red-lined onto the drawing so the as-built reflects reality, keepi
 
 A specification sets a pipe class and joint type for a replacement. Why do you confirm materials match the spec before installation?
 
-- **A.** The spec sets the crew's break schedule
+- **A.** Materials that match the spec can be installed without bedding
 - **B.** Off-spec materials may not meet the strength or watertightness required
-- **C.** The listed class changes the map's scale
-- **D.** The spec decides the paint color applied to the agency's service trucks
+- **C.** Off-spec materials have to be returned at the agency's cost
+- **D.** Matching materials let the crew skip the acceptance tests
 
 **Answer: B. Off-spec materials may not meet the strength or watertightness required**
 
@@ -3466,12 +3466,12 @@ Confirming the specified class and joint ensures the installation carries the de
 
 You evaluate a bid that proposes a pipe material different from the specification. What is the right first step?
 
-- **A.** Assess whether the substitute meets the performance the spec requires
-- **B.** Accept it because it is cheaper
-- **C.** Reject it without reading the proposal
-- **D.** Tell the bidder to match the color of the existing pipe and approve it on that basis
+- **A.** Assess whether it meets the performance required
+- **B.** Accept it if it is the lowest price among all of the bids
+- **C.** Reject it at once because it does not match the documents
+- **D.** Ask the bidder to install a trial length at no charge
 
-**Answer: A. Assess whether the substitute meets the performance the spec requires**
+**Answer: A. Assess whether it meets the performance required**
 
 Evaluating whether the proposed substitute meets the specified performance requirements is the proper first step before accepting or rejecting a material change.
 
@@ -3479,12 +3479,12 @@ Evaluating whether the proposed substitute meets the specified performance requi
 
 A plan set's general notes state governing standards and testing. Why do you ensure crews read them before work?
 
-- **A.** They list the addresses of nearby residents
-- **B.** They record the diesel the service truck burned on the previous job
-- **C.** They define the rules, materials, and acceptance tests for the project
-- **D.** They set the plant's chlorine feed schedule
+- **A.** They list the wage that each worker will be paid
+- **B.** They take the place of the safety plan for the job
+- **C.** They define the rules, materials, and tests
+- **D.** They show the detailed layout of each manhole
 
-**Answer: C. They define the rules, materials, and acceptance tests for the project**
+**Answer: C. They define the rules, materials, and tests**
 
 General notes lay out the governing standards, materials, and acceptance tests, so ensuring crews read them keeps the work built to the correct requirements.
 
@@ -3492,36 +3492,36 @@ General notes lay out the governing standards, materials, and acceptance tests, 
 
 A profile shows the hydraulic grade line above the pipe crown at one reach of a proposed design. What does that tell you to question?
 
-- **A.** Whether the residents on that block were notified of the project in advance
-- **B.** Whether the pipe there will run dry at all times
-- **C.** Whether that reach will surcharge under the design flow
-- **D.** Whether the map was printed at the wrong scale
+- **A.** Whether the ground above the pipe is too low
+- **B.** Whether the pipe will be empty in dry weather
+- **C.** Whether that reach will surcharge
+- **D.** Whether the pipe is too steep for the design flow
 
-**Answer: C. Whether that reach will surcharge under the design flow**
+**Answer: C. Whether that reach will surcharge**
 
 A grade line above the crown means the pipe would flow full and under pressure there, so the lead questions whether that reach surcharges under the design flow.
 
-### 270: Construction plans, specifications and CIP input (medium)
+### 270: Construction plans, specifications and CIP input (hard)
 
-You coordinate a project that will take a segment out of service. What planning step protects compliance and customers?
+A 24-hour shutdown is planned on a trunk sewer. Which test of the plan is most valuable?
 
-- **A.** Rely on residents noticing the construction and calling to ask about it themselves
-- **B.** Let flow back up until the new pipe is ready
-- **C.** Begin work with no notice to save time
-- **D.** Plan bypass or flow handling and notify affected customers
+- **A.** A phone survey of customers after the work
+- **B.** A review of the plan by the newest employee
+- **C.** A meeting with the supplier about the invoice and terms
+- **D.** A trial run of the bypass before the pipe is cut
 
-**Answer: D. Plan bypass or flow handling and notify affected customers**
+**Answer: D. A trial run of the bypass before the pipe is cut**
 
-Planning flow handling and notifying customers keeps service and compliance intact during the shutdown, preventing backups and complaints the project could cause.
+Running the bypass at peak flow shows leaks, low capacity, and backup needs while the old pipe can still carry flow.
 
 ### 271: Construction plans, specifications and CIP input (medium)
 
 A detail sheet specifies a drop connection at a deep manhole in the design. Why is a drop connection used there?
 
 - **A.** To bring a high inlet down to the invert without scouring splash
-- **B.** To vent the sewer gases from the manhole out into the open air above the street
-- **C.** To store storm flow for later release
-- **D.** To meter the flow through the structure
+- **B.** To keep the inlet pipe full so that air stays out
+- **C.** To let crews enter the manhole without using a ladder
+- **D.** To slow the flow so that solids settle in the base
 
 **Answer: A. To bring a high inlet down to the invert without scouring splash**
 
@@ -3531,12 +3531,12 @@ A drop connection lowers flow from a high inlet to the manhole invert without th
 
 You check that new pipe passes a mandrel and air test before acceptance on a project. What do these tests confirm?
 
-- **A.** The crew worked the scheduled hours
-- **B.** The pipe is round within limits and holds pressure as specified
-- **C.** The pipe was laid to the steeper of the two allowable design slopes
-- **D.** The pipe is the specified color
+- **A.** The pipe has the slope shown on the profile sheet
+- **B.** The pipe is round and holds pressure as specified
+- **C.** The pipe is made of the material that was specified
+- **D.** The pipe has been cleaned and is free of roots
 
-**Answer: B. The pipe is round within limits and holds pressure as specified**
+**Answer: B. The pipe is round and holds pressure as specified**
 
 A mandrel pull confirms the pipe is round within the deflection limit and an air test confirms it holds pressure, verifying the installation before acceptance.
 
@@ -3544,12 +3544,12 @@ A mandrel pull confirms the pipe is round within the deflection limit and an air
 
 Stationing on a plan marks distance along the alignment. How do you use stationing when directing a repair to a plan-located defect?
 
-- **A.** To read the internal pressure in the pipe
-- **B.** To send the crew to the precise point measured along the route
-- **C.** To identify the pipe's manufacturer
-- **D.** To set the voltage supplied to the downstream lift-station pump motor
+- **A.** To tell the crew how deep the defect is below the street
+- **B.** To send the crew to the exact point along the route
+- **C.** To estimate how long the repair will take
+- **D.** To give the crew the elevation of the manhole rim
 
-**Answer: B. To send the crew to the precise point measured along the route**
+**Answer: B. To send the crew to the exact point along the route**
 
 Stationing ties a feature to a precise distance along the alignment, so the lead uses it to direct the crew to the exact point of a plan-located defect.
 
@@ -3557,12 +3557,12 @@ Stationing ties a feature to a precise distance along the alignment, so the lead
 
 A capital plan must sequence several renewal projects over years. Which basis best orders them as the operations lead?
 
-- **A.** The alphabetical order of the street names
-- **B.** The order the projects were first drawn
-- **C.** Failure risk and consequence, balanced against budget and coordination
-- **D.** The preference of whichever crew will do the work on each project
+- **A.** The order in which the projects were first suggested
+- **B.** The projects with the lowest cost, one after another
+- **C.** Failure risk and consequence, weighed with the budget
+- **D.** The projects in the areas with the most customers
 
-**Answer: C. Failure risk and consequence, balanced against budget and coordination**
+**Answer: C. Failure risk and consequence, weighed with the budget**
 
 Ordering renewals by failure risk and consequence, balanced with budget and coordination, directs capital to the greatest need, which is the sound basis for sequencing.
 
@@ -3570,12 +3570,12 @@ Ordering renewals by failure risk and consequence, balanced with budget and coor
 
 A near miss occurs when a trench wall slumps but no one is hurt. As supervisor, why do you investigate it fully?
 
-- **A.** Because near misses carry no useful information
-- **B.** To raise the resale value of the shoring equipment involved in the event
-- **C.** To assign blame and close the matter quickly
-- **D.** To find and correct the hazard before it causes an injury next time
+- **A.** To show the insurance company that no claim is needed
+- **B.** To complete the form before the end of the day
+- **C.** To decide which worker was at fault for the slump
+- **D.** To find and correct the hazard before it hurts someone
 
-**Answer: D. To find and correct the hazard before it causes an injury next time**
+**Answer: D. To find and correct the hazard before it hurts someone**
 
 Investigating a near miss finds the hazard that nearly caused harm so it can be corrected before the next event injures someone, which is the point of the review.
 
@@ -3584,9 +3584,9 @@ Investigating a near miss finds the hazard that nearly caused harm so it can be 
 You lead the IIPP for the collection group. Which element most directly reduces repeat incidents?
 
 - **A.** Hazard identification with correction and follow-up verification
-- **B.** More frequent repainting of the equipment
-- **C.** A rule that only senior staff may report hazards to the supervisor
-- **D.** A longer list of safety rules posted in the yard
+- **B.** A prize for the crew that reports the fewest hazards
+- **C.** A yearly review of the safety budget by management
+- **D.** A poster in each building that lists the safety rules
 
 **Answer: A. Hazard identification with correction and follow-up verification**
 
@@ -3596,9 +3596,9 @@ Identifying hazards, correcting them, and verifying the fix closes the loop that
 
 A pump will be serviced while its control is in auto. As the authorized supervisor, what do you require before hands go in?
 
-- **A.** The selector switched from lead to lag
-- **B.** A note taped to the panel and work begun
-- **C.** A verbal agreement among the crew not to start the pump during the service work
+- **A.** The wet well pumped down and the alarm switched off
+- **B.** The control turned to manual with a worker watching the panel
+- **C.** The supervisor's word that the pump will not start
 - **D.** Lockout/tagout isolating and verifying the energy is off
 
 **Answer: D. Lockout/tagout isolating and verifying the energy is off**
@@ -3609,10 +3609,10 @@ Lockout/tagout isolates and verifies the energy is off so the pump cannot start 
 
 You investigate an injury and must find the root cause, not just the immediate act. Why does root-cause analysis matter?
 
-- **A.** It determines the paint color used on the equipment involved in the incident
-- **B.** It assigns fault faster to one worker
+- **A.** Root causes are needed to close the insurance claim
+- **B.** The immediate act is the only cause the state will accept
 - **C.** Correcting the underlying cause prevents similar injuries recurring
-- **D.** It shortens the report to a single line
+- **D.** The root cause shows how much the injury will cost
 
 **Answer: C. Correcting the underlying cause prevents similar injuries recurring**
 
@@ -3622,12 +3622,12 @@ Root-cause analysis finds the underlying conditions so they can be corrected, wh
 
 A worker left a lock on a panel and is now unreachable. Under the procedure, how may the lock be removed?
 
-- **A.** By the newest apprentice on shift
-- **B.** By a documented controlled removal after verifying no one is exposed
-- **C.** By the equipment vendor directing the removal over the telephone from out of state
-- **D.** By any crew member who needs the equipment
+- **A.** By cutting it as soon as the equipment is needed
+- **B.** By a documented removal after checks that no one is exposed
+- **C.** By the shift leader once the worker's shift has ended
+- **D.** By the next worker on the crew who has a key that fits the lock
 
-**Answer: B. By a documented controlled removal after verifying no one is exposed**
+**Answer: B. By a documented removal after checks that no one is exposed**
 
 The procedure allows a controlled, documented removal of an absent worker's lock only after confirming the worker is not exposed, protecting anyone who might still be at risk.
 
@@ -3635,12 +3635,12 @@ The procedure allows a controlled, documented removal of an absent worker's lock
 
 You develop safety procedures for a new trenchless repair method. What makes the procedures effective?
 
-- **A.** They address the method's specific hazards with controls and training
-- **B.** They are written for the office staff rather than the crews who do the work
-- **C.** They are kept brief by leaving out the hazards
-- **D.** They are copied word for word from another task
+- **A.** They address the method's specific hazards
+- **B.** They are written after the first job is finished
+- **C.** They are short enough to fit on a single card
+- **D.** They are copied from the maker's sales literature
 
-**Answer: A. They address the method's specific hazards with controls and training**
+**Answer: A. They address the method's specific hazards**
 
 Effective procedures address the specific hazards of the method with the controls and training to manage them, not generic text that omits the real risks.
 
@@ -3648,9 +3648,9 @@ Effective procedures address the specific hazards of the method with the control
 
 A supervisor reviews accident trends and sees repeated strains from manual lifting. What corrective action fits?
 
-- **A.** Ignore the trend since no one was seriously hurt
-- **B.** Tell crews to lift faster to finish sooner
-- **C.** Reassign the affected crew to office work for the remainder of the fiscal year
+- **A.** Give each worker a back belt and a warning
+- **B.** Assign the lifting tasks to the strongest workers
+- **C.** Limit heavy lifting to the first hour of the shift
 - **D.** Provide lifting aids and training and adjust the task design
 
 **Answer: D. Provide lifting aids and training and adjust the task design**
@@ -3661,36 +3661,36 @@ Repeated lifting strains call for engineering and training controls such as lift
 
 You must ensure lockout/tagout is followed across several crews. What verification gives you confidence it is working?
 
-- **A.** Periodic audits of LOTO use against the written procedure
-- **B.** Trusting that crews follow it without any checks
-- **C.** Asking the crews once a year whether they like the procedure as written
-- **D.** Counting the number of locks purchased
+- **A.** Periodic audits against the written procedure
+- **B.** A signed statement from each worker once a year
+- **C.** A low number of questions about the procedure
+- **D.** A count of the locks that are kept in the storeroom
 
-**Answer: A. Periodic audits of LOTO use against the written procedure**
+**Answer: A. Periodic audits against the written procedure**
 
 Periodic audits of actual lockout/tagout practice against the written procedure verify compliance and surface gaps, giving the supervisor real assurance it is working.
 
 ### 283: Safety programs, incident investigation and lockout/tagout (medium)
 
-A tailgate safety program is part of your group's routine. What makes a tailgate meeting effective rather than a formality?
+How can a lead tell whether crews understood a tailgate talk?
 
-- **A.** Reading the same generic notice every day
-- **B.** Holding it only when a senior manager happens to be visiting the yard
-- **C.** Reviewing the specific hazards and controls for that day's tasks
-- **D.** Keeping it to a signature with no discussion
+- **A.** Check that each of them signed the attendance sheet
+- **B.** Count the number of handouts left on the table
+- **C.** Ask them to explain the hazard and the control
+- **D.** See if the talk ended within the planned time
 
-**Answer: C. Reviewing the specific hazards and controls for that day's tasks**
+**Answer: C. Ask them to explain the hazard and the control**
 
-An effective tailgate reviews the particular hazards and controls for the day's work so the crew starts prepared, unlike a rote reading that conveys nothing new.
+Having workers explain it in their own words, or show it on the job, tells the lead more than a signature.
 
 ### 284: Safety programs, incident investigation and lockout/tagout (medium)
 
 You investigate a confined-space incident and find the gas meter had not been bump tested. What systemic correction follows?
 
-- **A.** Replace the entrant and take no further action
+- **A.** Buy a new gas meter for the crew that had the incident
 - **B.** Enforce a calibration and bump-test schedule with records
-- **C.** Buy more meters without changing the testing practice that failed in the first place
-- **D.** Stop all confined-space entries permanently
+- **C.** Let the crews test the meter after the entry is done
+- **D.** Remind the crews to test the meter when they have time
 
 **Answer: B. Enforce a calibration and bump-test schedule with records**
 
@@ -3700,12 +3700,12 @@ Enforcing a documented calibration and bump-test schedule corrects the system th
 
 A safety audit finds crews storing an odor-control chemical without the SDS on site. Why do you correct this?
 
-- **A.** Crews need the SDS for safe handling and emergency response
-- **B.** The SDS makes the storage area look tidier
-- **C.** The SDS sets the slope of the pipe
-- **D.** The SDS determines the paint color of the chemical storage cabinet
+- **A.** Crews need it for safe handling and emergencies
+- **B.** The SDS is needed to order more of the product
+- **C.** The chemical will lose strength without its SDS
+- **D.** The SDS shows how the odor complaint was solved
 
-**Answer: A. Crews need the SDS for safe handling and emergency response**
+**Answer: A. Crews need it for safe handling and emergencies**
 
 The SDS gives crews the hazards, PPE, handling, and first-aid information they need to use the chemical safely and respond to exposure, so it must be available on site.
 
@@ -3713,12 +3713,12 @@ The SDS gives crews the hazards, PPE, handling, and first-aid information they n
 
 You must ensure traffic-safety plans for your crews meet the MUTCD. Why is conformance important beyond passing an audit?
 
-- **A.** It makes the plans print faster
-- **B.** Correct work-zone setups protect crews and the public from traffic
-- **C.** It decides the color of the agency's service-truck fleet
-- **D.** It changes the slope of the pipe being repaired
+- **A.** Setups that match the MUTCD take less time to remove
+- **B.** Correct setups protect the crew and the public
+- **C.** Conformance lowers the cost of the cones and signs
+- **D.** The MUTCD lets crews close a road without a permit
 
-**Answer: B. Correct work-zone setups protect crews and the public from traffic**
+**Answer: B. Correct setups protect the crew and the public**
 
 MUTCD-conforming setups give drivers proper warning and clear paths, protecting the crew and the public, which is why conformance matters beyond the audit.
 
@@ -3726,12 +3726,12 @@ MUTCD-conforming setups give drivers proper warning and clear paths, protecting 
 
 A crew reports a persistent near miss with vehicles entering a work zone. As lead, what is the corrective response?
 
-- **A.** Move the crew's break area farther from the work zone and make no other change
-- **B.** Tell the crew to work faster so they finish before incidents
-- **C.** Strengthen the traffic-control setup and review it against the MUTCD
-- **D.** Accept the near misses as normal for street work
+- **A.** Move the job to the weekend without changing the setup
+- **B.** Ask the crew to stand closer together in the zone
+- **C.** Strengthen the setup and check it against the MUTCD
+- **D.** Finish the job faster by leaving out the warning signs
 
-**Answer: C. Strengthen the traffic-control setup and review it against the MUTCD**
+**Answer: C. Strengthen the setup and check it against the MUTCD**
 
 Repeated intrusions call for strengthening the work-zone setup and checking it against the MUTCD so the controls actually protect the crew, which addresses the hazard.
 
@@ -3739,12 +3739,12 @@ Repeated intrusions call for strengthening the work-zone setup and checking it a
 
 You assign roles for a confined-space entry your crews will perform. Why must the entrant, attendant, and supervisor each know their duties?
 
-- **A.** The roles are interchangeable during the entry
-- **B.** The roles decide the paint color of the manhole being entered that day
-- **C.** Only the entrant's role actually matters
-- **D.** Each role has safety-critical duties that a compliant entry depends on
+- **A.** The duties are the same, so any one of them can be absent
+- **B.** The permit is valid only if all three are supervisors
+- **C.** The duties are needed to work out each person's pay
+- **D.** Each role has duties that a safe entry depends on
 
-**Answer: D. Each role has safety-critical duties that a compliant entry depends on**
+**Answer: D. Each role has duties that a safe entry depends on**
 
 A compliant entry depends on the entrant, attendant, and supervisor each performing their defined, safety-critical duties, so the lead confirms each knows their role.
 
@@ -3752,12 +3752,12 @@ A compliant entry depends on the entrant, attendant, and supervisor each perform
 
 You review whether your group's safety training is current. Which gap most increases risk if left unaddressed?
 
-- **A.** An unpainted sign on the door of the training room at the yard
-- **B.** Lapsed confined-space or gas-monitoring training for active crews
-- **C.** A missing copy of last year's picnic schedule
-- **D.** An out-of-date list of the training room's chairs
+- **A.** A late refresher on the agency's phone system
+- **B.** Lapsed confined-space or gas-monitor training
+- **C.** A missed class on using the work order software
+- **D.** Out-of-date knowledge of the agency's vacation policy
 
-**Answer: B. Lapsed confined-space or gas-monitoring training for active crews**
+**Answer: B. Lapsed confined-space or gas-monitor training**
 
 Lapsed confined-space or gas-monitoring training leaves active crews doing high-hazard work without current competency, which is the gap that most raises risk.
 
@@ -3766,9 +3766,9 @@ Lapsed confined-space or gas-monitoring training leaves active crews doing high-
 A worker reports a hazard on private property while servicing an easement. How should your procedure have them handle it?
 
 - **A.** Control it and report it so it is tracked and corrected
-- **B.** Remove the owner's fence so the crew can reach the easement line more quickly
-- **C.** Ignore it because it is not agency property
-- **D.** Leave the site for the rest of the day
+- **B.** Fix it at once without telling a supervisor
+- **C.** Leave it alone, since it is not on the agency's land in any case
+- **D.** Tell the owner to fix it and make no record of it
 
 **Answer: A. Control it and report it so it is tracked and corrected**
 
@@ -3778,12 +3778,12 @@ Hazards found on an easement are controlled and reported under the procedure so 
 
 As entry supervisor, you confirm the space is ready before authorizing a manhole entry. Which condition must be verified first?
 
-- **A.** The street name is posted on the permit
-- **B.** The crew agrees on where to eat lunch after the entry is finished
-- **C.** Atmospheric tests, ventilation, and rescue arrangements are in place
-- **D.** The cover was recently repainted
+- **A.** The work order has been printed and signed by the crew
+- **B.** The traffic outside the manhole is lighter than usual
+- **C.** Air tests, ventilation, and rescue are in place
+- **D.** The entrant has done the same job in the past year
 
-**Answer: C. Atmospheric tests, ventilation, and rescue arrangements are in place**
+**Answer: C. Air tests, ventilation, and rescue are in place**
 
 Authorizing entry requires verifying the atmosphere is tested and safe, ventilation is running, and rescue is arranged, which are the life-safety conditions the supervisor checks.
 
@@ -3791,9 +3791,9 @@ Authorizing entry requires verifying the atmosphere is tested and safe, ventilat
 
 You ensure gas-detection equipment is ready for your entry teams. What practice keeps the readings trustworthy?
 
-- **A.** Using the meters until they visibly fail
-- **B.** Matching the meter's case color to the crew's assigned truck for identification
-- **C.** Sharing one meter among all crews untested
+- **A.** A quick look at the battery light before each use
+- **B.** A yearly calibration with no checks in between
+- **C.** A new meter bought for each crew every spring
 - **D.** A documented calibration and bump-test schedule before use
 
 **Answer: D. A documented calibration and bump-test schedule before use**
@@ -3804,38 +3804,38 @@ A documented calibration and bump-test schedule keeps meter readings trustworthy
 
 Atmospheric testing before entry follows a set order. As supervisor, which order do you confirm the crew uses?
 
-- **A.** Flammables, then toxics, then oxygen
-- **B.** Toxics, then oxygen, then flammables
+- **A.** Flammable gas, then toxics, then oxygen
+- **B.** Toxics, then oxygen, then flammable gas
 - **C.** Oxygen, then flammable gas, then toxics
-- **D.** Any order, as long as one reading is taken somewhere in the space before entry
+- **D.** Toxics, then flammable gas, then oxygen
 
 **Answer: C. Oxygen, then flammable gas, then toxics**
 
 Oxygen is tested first because the combustible and toxic sensors need adequate oxygen to read correctly, then flammable gas, then toxics, which the supervisor confirms.
 
-### 294: Confined space oversight (medium)
+### 294: Confined space oversight (hard)
 
-A space tests safe, but conditions could change during the entry. What control do you require throughout?
+What should a lead require if a crew must weld inside a manhole?
 
-- **A.** Continuous monitoring and ventilation for the whole entry
-- **B.** A promise to retest the following day after the work is finished
-- **C.** A single reading taken only at the start
-- **D.** Monitoring only if the entrant asks for it
+- **A.** A hot work permit plus ventilation and air testing
+- **B.** A plug in the vent so that heat stays in the space
+- **C.** A longer ladder and a second set of tools
+- **D.** A lower light level so that sparks can be seen
 
-**Answer: A. Continuous monitoring and ventilation for the whole entry**
+**Answer: A. A hot work permit plus ventilation and air testing**
 
-Continuous monitoring and ventilation for the duration catch a hazard that develops after entry, since a safe start can change as sludge is stirred or flow surges.
+Welding adds ignition, fumes, and oxygen loss to the space. It calls for a hot work permit along with the entry permit.
 
 ### 295: Confined space oversight (medium)
 
 You evaluate your confined-space rescue capability. Which arrangement best protects entrants in a deep manhole?
 
-- **A.** A plan to call for help and wait at the surface
-- **B.** A second worker ready to climb down unprotected
-- **C.** A longer lunch break scheduled so the crew is rested before the entry begins
-- **D.** A non-entry retrieval system with a tripod and winch rigged at the opening
+- **A.** A rescue team that is on call from the next city
+- **B.** A second worker who waits at the bottom of the ladder
+- **C.** A radio that the entrant can use to call the office
+- **D.** A tripod and winch rigged for non-entry retrieval
 
-**Answer: D. A non-entry retrieval system with a tripod and winch rigged at the opening**
+**Answer: D. A tripod and winch rigged for non-entry retrieval**
 
 A non-entry retrieval system lets the attendant hoist the entrant out from the surface without a rescuer entering, which best protects entrants in a deep manhole.
 
@@ -3843,10 +3843,10 @@ A non-entry retrieval system lets the attendant hoist the entrant out from the s
 
 An entry permit is being completed for your crew. What must it document before the entry proceeds?
 
-- **A.** The color the manhole frame was last painted by the maintenance crew
+- **A.** The history of the pipe since it was installed
 - **B.** The hazards, atmospheric results, ventilation, and rescue plan
-- **C.** The truck's current registration number
-- **D.** The crew's preferred radio station
+- **C.** The names of the residents who live near the manhole
+- **D.** The cost of the work and the account to be charged
 
 **Answer: B. The hazards, atmospheric results, ventilation, and rescue plan**
 
@@ -3856,10 +3856,10 @@ The permit documents the hazards, atmospheric readings, ventilation, and rescue 
 
 You observe an attendant leave the opening to help carry tools during an entry. Why do you stop this?
 
-- **A.** The attendant is allowed to enter to help lift
+- **A.** The attendant must keep the tools from being stolen
 - **B.** The attendant must stay to monitor the entrant and order rescue
-- **C.** Carrying tools is the attendant's main duty
-- **D.** The attendant should drive the truck to the next job during the entry
+- **C.** The attendant's pay depends on staying at the opening
+- **D.** The attendant must be ready to go in and help
 
 **Answer: B. The attendant must stay to monitor the entrant and order rescue**
 
@@ -3869,12 +3869,12 @@ The attendant must remain at the opening watching the entrant and conditions and
 
 A respiratory hazard is possible in a space your crew will enter. Under what program must respirator use be managed?
 
-- **A.** A written respiratory protection program with fit testing and medical review
-- **B.** The printed legend in the corner of the agency's collection-system map sheet
-- **C.** The pump manufacturer's equipment warranty
-- **D.** An informal verbal agreement among the crew
+- **A.** A written program with fit tests and medical review
+- **B.** The instructions printed on the respirator's packaging
+- **C.** A box of masks that is kept in the truck for all to share
+- **D.** A verbal agreement between the lead and each worker
 
-**Answer: A. A written respiratory protection program with fit testing and medical review**
+**Answer: A. A written program with fit tests and medical review**
 
 Respirator use is managed under a written program covering selection, fit testing, medical review, and maintenance, which is required when a respiratory hazard may be present.
 
@@ -3882,9 +3882,9 @@ Respirator use is managed under a written program covering selection, fit testin
 
 You review why a manhole that tested safe can turn unsafe mid-entry. What explanation do you give the crew?
 
-- **A.** The changing daylight overhead shifts the gas level inside the manhole during the day
-- **B.** The permit vents the gas on a timer
-- **C.** Testing the air uses up the oxygen in the space
+- **A.** The entrant's body heat makes the air expand
+- **B.** The meter loses its accuracy after the first ten minutes
+- **C.** The blower draws the oxygen out of the manhole
 - **D.** Stirring sludge or a flow surge can release trapped gas
 
 **Answer: D. Stirring sludge or a flow surge can release trapped gas**
@@ -3895,12 +3895,12 @@ Disturbing settled solids or a surge of upstream flow can release sulfide or dis
 
 A crew wants to enter quickly because the first reading looked clear. Why do you still require full pre-entry steps?
 
-- **A.** The steps matter only when a manager happens to be watching the crew that day on site
-- **B.** The steps apply only to deep manholes
-- **C.** A single clear reading does not replace ventilation, permit, and standby rescue
-- **D.** One reading is enough if it looks good
+- **A.** The first reading is used only to test the battery
+- **B.** The permit must be mailed to the state before the entry
+- **C.** One clear reading does not replace the other controls
+- **D.** A clear reading has to be confirmed by a second crew
 
-**Answer: C. A single clear reading does not replace ventilation, permit, and standby rescue**
+**Answer: C. One clear reading does not replace the other controls**
 
 A clear first reading does not ensure the atmosphere stays safe or that rescue is ready, so the full permit, ventilation, and standby are still required before entry.
 
@@ -3908,12 +3908,12 @@ A clear first reading does not ensure the atmosphere stays safe or that rescue i
 
 You find a crew used a retrieval line that was frayed. What is the correct supervisory response?
 
-- **A.** Tape the frayed section and keep using it
-- **B.** Reassign the retrieval line to a different crew without inspecting or repairing it
-- **C.** Remove it from service and supply sound, inspected rescue equipment
-- **D.** Allow its use since it held this time
+- **A.** Keep it as a spare in case the new line is delayed
+- **B.** Ask the crew to be more careful the next time
+- **C.** Remove it and supply sound, inspected gear
+- **D.** Tape the worn part and use it for shallow entries
 
-**Answer: C. Remove it from service and supply sound, inspected rescue equipment**
+**Answer: C. Remove it and supply sound, inspected gear**
 
 A frayed retrieval line can fail in a rescue, so it is removed from service and replaced with sound, inspected equipment to keep the retrieval system reliable.
 
@@ -3921,10 +3921,10 @@ A frayed retrieval line can fail in a rescue, so it is removed from service and 
 
 You standardize confined-space procedures across shifts. Why does consistency matter for safety?
 
-- **A.** It makes the procedure document shorter
+- **A.** Shifts can then share a single permit for the whole week
 - **B.** Every crew then follows the same verified steps regardless of shift
-- **C.** It changes the slope of the pipes entered
-- **D.** It sets the paint color used on the covers of the manholes being entered
+- **C.** New workers can then enter without any training
+- **D.** Each shift can then choose the steps that suit it
 
 **Answer: B. Every crew then follows the same verified steps regardless of shift**
 
@@ -3934,12 +3934,12 @@ Consistent procedures mean every crew on every shift follows the same verified, 
 
 A deep manhole entry needs a tripod and winch set over the opening. What is its primary safety role?
 
-- **A.** To power the forced-air ventilation blower running during the entry
-- **B.** To measure the pipe slope below the manhole
-- **C.** To block the traffic lane beside the work zone
-- **D.** To anchor a retrieval line so the attendant can hoist the entrant out
+- **A.** To keep vehicles away from the open manhole
+- **B.** To hold the ventilation duct above the opening
+- **C.** To lower tools and parts to the entrant
+- **D.** To anchor a line that can hoist the entrant out
 
-**Answer: D. To anchor a retrieval line so the attendant can hoist the entrant out**
+**Answer: D. To anchor a line that can hoist the entrant out**
 
 The tripod and winch anchor the retrieval line so the attendant can lift the entrant out quickly in an emergency without entering, which is their primary safety role.
 
@@ -3947,12 +3947,12 @@ The tripod and winch anchor the retrieval line so the attendant can lift the ent
 
 You audit entry permits and find several with blank atmospheric readings. Why is this a serious finding?
 
-- **A.** Entries proceeded without verifying the atmosphere was safe
-- **B.** Blank fields make the permits easier to file
-- **C.** Readings change the slope of the pipe entered
-- **D.** Readings decide the color the manhole frame is painted afterward
+- **A.** Entries went ahead with no proof of safe air
+- **B.** Blank permits have to be thrown away and rewritten
+- **C.** The state will bill the agency for each blank line
+- **D.** The entrants may have used a meter without a memory
 
-**Answer: A. Entries proceeded without verifying the atmosphere was safe**
+**Answer: A. Entries went ahead with no proof of safe air**
 
 Blank atmospheric readings mean entries may have proceeded without confirming a safe atmosphere, a serious life-safety gap the audit must drive to correction.
 
@@ -3960,12 +3960,12 @@ Blank atmospheric readings mean entries may have proceeded without confirming a 
 
 You oversee implementation of the agency's SSMP. What is the plan's overall purpose?
 
-- **A.** A daily log of the chlorine dose fed at the downstream treatment plant
-- **B.** A monthly payroll report for the crews
-- **C.** A comprehensive set of programs to operate the system and reduce overflows
-- **D.** A single map of the collection system
+- **A.** A map that shows where new sewers will be built
+- **B.** A contract that sets the duties of the cleaning crews
+- **C.** A set of programs to run the system and limit spills
+- **D.** A yearly report that lists the agency's assets by age
 
-**Answer: C. A comprehensive set of programs to operate the system and reduce overflows**
+**Answer: C. A set of programs to run the system and limit spills**
 
 The SSMP is the agency's comprehensive set of operation, maintenance, capacity, and response programs required to manage the system and reduce overflows.
 
@@ -3973,12 +3973,12 @@ The SSMP is the agency's comprehensive set of operation, maintenance, capacity, 
 
 Your agency must comply with the statewide WDR general order for sanitary sewer systems. What is the order's central aim?
 
-- **A.** Setting chlorine limits for drinking water
-- **B.** Preventing and reducing sanitary sewer overflows with consistent reporting
-- **C.** Approving building permits for new tracts
-- **D.** Licensing the firms that manufacture and sell collection-system pumps
+- **A.** Setting the rates that agencies may charge for sewer service
+- **B.** Preventing overflows and requiring consistent reports
+- **C.** Requiring each agency to replace its oldest pipes first
+- **D.** Licensing the operators who work on sewer systems
 
-**Answer: B. Preventing and reducing sanitary sewer overflows with consistent reporting**
+**Answer: B. Preventing overflows and requiring consistent reports**
 
 The statewide order is built to prevent and reduce sanitary sewer overflows and to require consistent reporting and management, which is its central aim.
 
@@ -3986,12 +3986,12 @@ The statewide order is built to prevent and reduce sanitary sewer overflows and 
 
 You provide input into an SSMP audit. Which contribution best strengthens the audit?
 
-- **A.** Evidence of program performance such as cleaning, inspection, and spill trends
-- **B.** The crew's schedule preferences for audit week
-- **C.** The preferred color scheme for the audit binder
-- **D.** The resale value of the agency's inspection equipment and its fleet of service vehicles
+- **A.** Evidence such as cleaning, inspection, and spill trends
+- **B.** A copy of the plan with new page numbers and a new cover
+- **C.** A list of the employees who attended the last audit
+- **D.** An opinion that the program is running well
 
-**Answer: A. Evidence of program performance such as cleaning, inspection, and spill trends**
+**Answer: A. Evidence such as cleaning, inspection, and spill trends**
 
 Evidence of actual program performance, such as cleaning and inspection records and spill trends, strengthens the audit by showing whether the SSMP works in practice.
 
@@ -3999,9 +3999,9 @@ Evidence of actual program performance, such as cleaning and inspection records 
 
 An inspector finds roof downspouts and a sump piped into a sanitary lateral. How do you classify and act on this as lead?
 
-- **A.** A permitted connection the agency wants to keep
-- **B.** A required backflow device fitted to the building's private sewer lateral
-- **C.** A normal part of the sanitary design
+- **A.** A private drain that falls outside the agency's rules
+- **B.** A storm system defect to be passed on to the county
+- **C.** A source of infiltration that should be sealed with grout
 - **D.** An illicit connection adding inflow, to be documented and removed
 
 **Answer: D. An illicit connection adding inflow, to be documented and removed**
@@ -4012,12 +4012,12 @@ Stormwater sources tied to the sanitary sewer are illicit connections that add i
 
 You apply knowledge of regulations governing illegal connections during an I/I investigation. Why does removing such connections support compliance?
 
-- **A.** They are specifically encouraged by the statewide general order for sewer systems
-- **B.** They improve treatment downstream
-- **C.** They lower the station's pumping cost
-- **D.** They add clear-water inflow that raises wet-weather overflow risk
+- **A.** They bring oxygen that speeds up corrosion
+- **B.** They add grease that hardens on the walls of the main
+- **C.** They lower the flow so that solids settle in the pipe
+- **D.** They add clear water that raises overflow risk
 
-**Answer: D. They add clear-water inflow that raises wet-weather overflow risk**
+**Answer: D. They add clear water that raises overflow risk**
 
 Illegal stormwater connections add inflow that uses capacity and raises wet-weather overflow risk, so removing them supports the order's overflow-reduction goal.
 
@@ -4025,12 +4025,12 @@ Illegal stormwater connections add inflow that uses capacity and raises wet-weat
 
 You train crews on hazard communication for chemicals they handle. What must the program ensure workers can do?
 
-- **A.** Match the chemical container color to the service truck assigned to the crew
-- **B.** Find and use the SDS to handle chemicals and respond to exposure safely
-- **C.** Memorize the chemical's resale price
-- **D.** Identify the pipe's slope from the label
+- **A.** Decide which chemicals the agency should purchase
+- **B.** Use the SDS to handle chemicals and respond safely
+- **C.** Recite the full text of the regulation from memory
+- **D.** Mix products safely without looking at the labels
 
-**Answer: B. Find and use the SDS to handle chemicals and respond to exposure safely**
+**Answer: B. Use the SDS to handle chemicals and respond safely**
 
 Hazard communication ensures workers can locate and use the SDS to handle chemicals safely and respond to exposure, which is the program's required outcome.
 
@@ -4038,12 +4038,12 @@ Hazard communication ensures workers can locate and use the SDS to handle chemic
 
 Your SSMP includes a spill emergency response element. What does regulators expect that element to demonstrate?
 
-- **A.** A planned, practiced response that contains spills and meets reporting duties
-- **B.** The plant's chlorine feed rate
-- **C.** The crew's vacation schedule for the year
-- **D.** The resale value of the agency's response vehicles and its specialized equipment
+- **A.** A practiced response that contains and reports spills
+- **B.** A list of the past spills with the names of those at fault
+- **C.** A plan that promises no spill will ever reach water
+- **D.** A budget that covers the cost of any size of spill
 
-**Answer: A. A planned, practiced response that contains spills and meets reporting duties**
+**Answer: A. A practiced response that contains and reports spills**
 
 The response element must show a planned, practiced approach that contains spills, protects the public and waters, and meets notification and reporting duties.
 
@@ -4051,12 +4051,12 @@ The response element must show a planned, practiced approach that contains spill
 
 You assess whether excess I/I threatens compliance in a basin. Which finding most supports a capacity concern?
 
-- **A.** A single dry-weather odor complaint
-- **B.** The age of the operators assigned to clean the basin's lines
-- **C.** Wet-weather flows approaching or exceeding pipe capacity
-- **D.** A slightly faded manhole cover in the basin
+- **A.** A large number of new manhole covers in the basin
+- **B.** A steady flow that is the same in all seasons
+- **C.** Wet-weather flows close to pipe capacity
+- **D.** Dry-weather flows that are low in the early morning
 
-**Answer: C. Wet-weather flows approaching or exceeding pipe capacity**
+**Answer: C. Wet-weather flows close to pipe capacity**
 
 Wet-weather flows nearing or exceeding capacity indicate I/I is threatening the basin's ability to carry flow, which is the finding that supports a capacity concern.
 
@@ -4064,12 +4064,12 @@ Wet-weather flows nearing or exceeding capacity indicate I/I is threatening the 
 
 You decide which routine activity best supports the SSMP's overflow-prevention goal. Which do you prioritize?
 
-- **A.** Scheduled cleaning and root and grease control on problem lines
-- **B.** Printing extra business cards for the administrative staff
-- **C.** Repainting the exterior of the agency office
-- **D.** Buying new furniture for the break room
+- **A.** Scheduled cleaning and root control on problem lines
+- **B.** Recording the names of new customers in the basin
+- **C.** Repainting the lift stations and trimming the grass
+- **D.** Holding meetings with other agencies in the region
 
-**Answer: A. Scheduled cleaning and root and grease control on problem lines**
+**Answer: A. Scheduled cleaning and root control on problem lines**
 
 Scheduled cleaning and root and grease control on trouble-prone lines prevent the blockages behind most overflows, directly serving the SSMP's prevention goal.
 
@@ -4077,12 +4077,12 @@ Scheduled cleaning and root and grease control on trouble-prone lines prevent th
 
 Regulators ask how your agency verifies SSMP effectiveness. What answer demonstrates a working program?
 
-- **A.** Updating the SSMP only when told to
-- **B.** Measuring the program by the number of trucks the agency owns and operates
-- **C.** Keeping the SSMP document in a locked drawer
-- **D.** Tracking spill and blockage trends and adjusting programs accordingly
+- **A.** Showing that each employee has a copy of the plan
+- **B.** Stating that there have been few complaints this year
+- **C.** Pointing to the date on which the plan was adopted
+- **D.** Tracking spill trends and adjusting the programs
 
-**Answer: D. Tracking spill and blockage trends and adjusting programs accordingly**
+**Answer: D. Tracking spill trends and adjusting the programs**
 
 Tracking spill and blockage trends and adjusting the programs in response demonstrates the SSMP is actively managed and effective, which is what regulators look for.
 
@@ -4090,12 +4090,12 @@ Tracking spill and blockage trends and adjusting the programs in response demons
 
 You update the SSMP after a system change. Why is keeping it current a compliance matter, not just good practice?
 
-- **A.** Updating it changes the slope of the pipes
-- **B.** A current SSMP prints faster
-- **C.** An outdated SSMP no longer reflects how the system is actually managed
-- **D.** The update sets the paint color used on the agency's service trucks
+- **A.** An outdated SSMP makes the agency's permit expire at once
+- **B.** An outdated SSMP has to be resubmitted with a new fee
+- **C.** An outdated SSMP does not show how the system is run
+- **D.** An outdated SSMP can be used only for training new staff
 
-**Answer: C. An outdated SSMP no longer reflects how the system is actually managed**
+**Answer: C. An outdated SSMP does not show how the system is run**
 
 The SSMP must reflect how the system is actually operated and maintained, so keeping it current is a compliance matter because an outdated plan no longer does that.
 
@@ -4103,12 +4103,12 @@ The SSMP must reflect how the system is actually operated and maintained, so kee
 
 A new illicit discharge of industrial waste is suspected in your system. What is the correct regulatory-minded response?
 
-- **A.** Ignore it unless an overflow occurs
-- **B.** Investigate the source and apply the ordinance governing illicit discharges
-- **C.** Dilute it with clean water at the next manhole
-- **D.** Tell the downstream plant it is their problem to deal with from now on
+- **A.** Wait to see if the waste causes a blockage downstream
+- **B.** Investigate the source and apply the ordinance
+- **C.** Dilute it with clean water before it reaches the plant
+- **D.** Ask nearby businesses to stop work for the day
 
-**Answer: B. Investigate the source and apply the ordinance governing illicit discharges**
+**Answer: B. Investigate the source and apply the ordinance**
 
 Investigating the source and enforcing the ordinance that governs illicit discharges is the correct response, protecting the system and meeting regulatory obligations.
 
@@ -4116,12 +4116,12 @@ Investigating the source and enforcing the ordinance that governs illicit discha
 
 You prepare an analytical report on collection-system activities for management. What makes the report most useful for decisions?
 
-- **A.** The resale value of each vehicle in the fleet listed individually
-- **B.** Trends in cleaning, inspection, and spills tied to outcomes
-- **C.** A raw list of every work order with no analysis
-- **D.** The crew's lunch locations for the quarter
+- **A.** A summary of the weather for each month
+- **B.** Trends in cleaning, inspection, and spills
+- **C.** A detailed list of each work order closed in the year
+- **D.** Photos of the crews at work in different seasons
 
-**Answer: B. Trends in cleaning, inspection, and spills tied to outcomes**
+**Answer: B. Trends in cleaning, inspection, and spills**
 
 A report that shows trends in the key activities tied to outcomes supports decisions, whereas an unanalyzed data dump leaves management to interpret raw numbers.
 
@@ -4129,61 +4129,61 @@ A report that shows trends in the key activities tied to outcomes supports decis
 
 You report on the condition of system assets to support the capital plan. Which basis makes the report credible?
 
-- **A.** Graded condition data from inspections and failure history
-- **B.** The number of manhole covers repainted during the year
-- **C.** A statement that the pipes look old from the street
-- **D.** The crew's general impression without records
+- **A.** Graded inspection data and failure history
+- **B.** The number of assets listed in the inventory
+- **C.** The estimates made when the pipes were first installed
+- **D.** The opinions of the employees who have retired
 
-**Answer: A. Graded condition data from inspections and failure history**
+**Answer: A. Graded inspection data and failure history**
 
 Credible asset-condition reporting rests on graded inspection data and failure history, which is objective, rather than impressions or unrelated activity counts.
 
 ### 319: Records, reports and asset condition (medium)
 
-You research historical maintenance and property records before scoping a project. Why is this research valuable?
+A replacement project crosses a railroad. What should the lead arrange long before work starts?
 
-- **A.** It fixes the chlorine dose at the plant
-- **B.** It decides the radio channel the crew uses during the work
-- **C.** It sets the crew's overtime pay for the project
-- **D.** It reveals past repairs, easements, and conflicts to plan around
+- **A.** A lower bid price from the pipe supplier
+- **B.** A change in the train schedule by phone
+- **C.** A second crew to watch for passing trains
+- **D.** A permit and safety rules from the railroad
 
-**Answer: D. It reveals past repairs, easements, and conflicts to plan around**
+**Answer: D. A permit and safety rules from the railroad**
 
-Researching past repairs, easements, and known conflicts lets the lead scope the project to avoid repeating problems and surprises, which is the value of the record search.
+Railroads require permits, insurance, flagging, and special methods such as a cased bore. Approval can take many months.
 
 ### 320: Records, reports and asset condition (medium)
 
 A statistical report on operations is requested by management. What is the supervisor's role in producing it?
 
-- **A.** Delegate it fully with no review of the result
-- **B.** Produce only the total number of work orders with no breakdown or context
+- **A.** Write the report without looking at the data
+- **B.** Send the raw data to management with no comment
 - **C.** Ensure the underlying data is accurate and the analysis is sound
-- **D.** Pick the font and colors of the report cover
+- **D.** Choose figures that support the group's budget request
 
 **Answer: C. Ensure the underlying data is accurate and the analysis is sound**
 
 The supervisor ensures the data is accurate and the analysis sound so the report supports decisions, which matters more than its appearance or a bare total.
 
-### 321: Records, reports and asset condition (easy)
+### 321: Records, reports and asset condition (medium)
 
-You maintain records of permits, easements, and as-builts for the group. Why keep them accurate and accessible?
+A crew cannot reach a manhole because the gate code has changed. What should the lead's records include to prevent this?
 
-- **A.** They set the electric rate for the pumps
-- **B.** They control the running speed of the lift-station pump motors
-- **C.** Crews rely on them to locate lines and confirm access rights
-- **D.** They are needed only by newly hired staff
+- **A.** The date when the fence was first installed
+- **B.** The names of all the past property owners
+- **C.** Current access details and contacts for each site
+- **D.** A photo of the manhole from the original project files
 
-**Answer: C. Crews rely on them to locate lines and confirm access rights**
+**Answer: C. Current access details and contacts for each site**
 
-Accurate, accessible permit, easement, and as-built records let crews find lines and confirm access rights quickly, which is vital in routine and emergency work.
+Easement records should hold gate codes, keys, contacts, and access limits, and be updated when they change.
 
 ### 322: Records, reports and asset condition (medium)
 
 A segment's record shows repeated emergency responses over two years. How do you use that history?
 
-- **A.** Clean it less often to save crew hours
-- **B.** Assume the history is coincidence and leave the segment's plan unchanged
-- **C.** Remove it from the asset records
+- **A.** Remove the segment from the emergency list to save space
+- **B.** Ask the residents to report problems less often
+- **C.** Send the same crew each time, since they know the segment
 - **D.** Flag it for inspection and possible capital renewal
 
 **Answer: D. Flag it for inspection and possible capital renewal**
@@ -4194,10 +4194,10 @@ A record of repeated emergencies flags a chronic problem, so the lead uses it to
 
 You set a standard for how crews close out work orders. Which requirement most improves the asset history?
 
-- **A.** Note only whether the crew finished before the end of the shift
+- **A.** Close all of the orders together at the end of the month
 - **B.** Record the segment, method, findings, and time on every closeout
-- **C.** Leave findings blank to close orders faster
-- **D.** Record only the operator's name
+- **C.** Record only the time, since the rest is on the map
+- **D.** Write a long story of the day for each work order
 
 **Answer: B. Record the segment, method, findings, and time on every closeout**
 
@@ -4208,9 +4208,9 @@ Requiring the segment, method, findings, and time on every closeout builds a com
 Management asks for the agency's annual overflow performance. Which records support that report?
 
 - **A.** Logged spill events with volumes, causes, and corrective actions
-- **B.** The purchase orders for routine office supplies over the year
-- **C.** The truck-wash schedule kept by the yard
-- **D.** The crew's collected lunch receipts for the year
+- **B.** Invoices for the pipe that was bought during the year
+- **C.** Maps of the areas where new homes are being built
+- **D.** Payroll sheets that show overtime during the winter
 
 **Answer: A. Logged spill events with volumes, causes, and corrective actions**
 
@@ -4220,12 +4220,12 @@ Annual overflow performance is reported from the logged spill records, including
 
 You find two crews record findings in different formats. Why do you standardize the format?
 
-- **A.** A single format makes the records print faster
-- **B.** Consistent records can be compared and rolled up for planning
-- **C.** The format decides the color of the covers on the manholes recorded
-- **D.** The format changes the slope of the pipes
+- **A.** One format makes each report the same number of pages
+- **B.** Consistent records can be compared for planning
+- **C.** One format lets the crews finish their notes sooner
+- **D.** Different formats are not accepted by the map software
 
-**Answer: B. Consistent records can be compared and rolled up for planning**
+**Answer: B. Consistent records can be compared for planning**
 
 Standardizing the record format lets findings from different crews be compared and aggregated for planning, which inconsistent formats prevent.
 
@@ -4233,12 +4233,12 @@ Standardizing the record format lets findings from different crews be compared a
 
 A resident disputes that a backup was the agency's fault after your crew cleared the main. How do you handle it professionally?
 
-- **A.** Explain the findings, document the response, and refer private-side issues appropriately
-- **B.** Tell the resident the downstream treatment plant is the party truly at fault here
-- **C.** Insist the agency bears no responsibility and end the call
-- **D.** Offer an immediate cash settlement to close the dispute
+- **A.** Explain the findings and document the response
+- **B.** Ask the crew to settle it with the resident on site
+- **C.** Agree with the resident to keep them from complaining
+- **D.** Tell the resident that the agency does not discuss causes
 
-**Answer: A. Explain the findings, document the response, and refer private-side issues appropriately**
+**Answer: A. Explain the findings and document the response**
 
 Explaining the findings, documenting the response, and correctly referring any private-side issue handles the dispute professionally and keeps the record straight.
 
@@ -4246,10 +4246,10 @@ Explaining the findings, documenting the response, and correctly referring any p
 
 You coordinate a repair with another agency whose utility crosses your work. Why is early coordination important?
 
-- **A.** It raises the resale value of the agency trucks
-- **B.** It decides the paint color used on the covers of the manholes involved
+- **A.** It lets the first agency to dig set the rules for both
+- **B.** It moves the cost of the work to the other agency
 - **C.** It prevents conflicts and keeps both utilities safe during the work
-- **D.** It sets the slope the pipe is rebuilt to
+- **D.** It is required only when the other utility is a gas line
 
 **Answer: C. It prevents conflicts and keeps both utilities safe during the work**
 
@@ -4259,9 +4259,9 @@ Coordinating early with the other utility prevents conflicts and strikes and kee
 
 A cluster of odor complaints comes from one neighborhood over a month. As lead, what does the pattern tell you to do?
 
-- **A.** Assume the complaints are unrelated and take no action on the pattern
-- **B.** Stop logging complaints from that neighborhood
-- **C.** Tell residents the odor is impossible
+- **A.** Clean a different basin so that the odor moves away
+- **B.** Tell callers that sewers have an odor in warm weather
+- **C.** Send the residents a form to rate the strength of the odor
 - **D.** Investigate the lines there for septicity or a defect
 
 **Answer: D. Investigate the lines there for septicity or a defect**
@@ -4272,12 +4272,12 @@ A cluster of odor complaints points to a localized cause such as septic flow or 
 
 You must notify property owners before planned work that interrupts service. What makes the notification effective?
 
-- **A.** A request that residents leave town for the full duration of the planned work
-- **B.** No notice at all to save effort
-- **C.** A vague note with no dates or contact
-- **D.** Clear information on the timing, impact, and whom to contact
+- **A.** A long description of how the pipe will be repaired
+- **B.** A promise that there will be no noise during the work
+- **C.** A notice in small print on the back of the sewer bill
+- **D.** Clear timing, impact, and contact details
 
-**Answer: D. Clear information on the timing, impact, and whom to contact**
+**Answer: D. Clear timing, impact, and contact details**
 
 Effective notification tells owners the timing, the impact, and whom to contact, so they can prepare, which a vague or absent notice does not accomplish.
 
@@ -4285,10 +4285,10 @@ Effective notification tells owners the timing, the impact, and whom to contact,
 
 A complaint-tracking system logs every public contact. How does this most help you manage the program?
 
-- **A.** The log is kept strictly for the use of the billing office alone
+- **A.** The log shows which residents should be ignored
 - **B.** Patterns reveal recurring problems and guide where to inspect
-- **C.** Logged complaints change the slope of the pipe
-- **D.** The log sets the pump alternation at the stations
+- **C.** The log takes the place of returning the calls
+- **D.** The count of contacts is used to set the staff's pay
 
 **Answer: B. Patterns reveal recurring problems and guide where to inspect**
 
@@ -4298,12 +4298,12 @@ Tracking complaints reveals clusters and recurring problems that point to lines 
 
 You evaluate the effectiveness of the customer-service program. Which measure best reflects it?
 
-- **A.** The number of newsletters printed that year
-- **B.** The color scheme of the service counter
-- **C.** Response times and resolution rates for complaints and service calls
-- **D.** The age of the staff answering the phones during business hours
+- **A.** The number of forms that were printed in the year
+- **B.** The number of staff who answer the phones each day
+- **C.** Response times and resolution rates for calls
+- **D.** The length of the greeting used on each call
 
-**Answer: C. Response times and resolution rates for complaints and service calls**
+**Answer: C. Response times and resolution rates for calls**
 
 Response times and resolution rates for complaints and service calls measure whether the program serves the public well, which is the effectiveness the lead evaluates.
 
@@ -4312,9 +4312,9 @@ Response times and resolution rates for complaints and service calls measure whe
 A reporter arrives during a spill response and asks your crew questions. What do you direct the crew to do?
 
 - **A.** Refer the reporter to the designated agency spokesperson
-- **B.** Deny that any spill is occurring
-- **C.** Order the reporter off the public street where the response is underway at once
-- **D.** Give a detailed technical briefing on the spot
+- **B.** Ask the reporter to leave the public sidewalk
+- **C.** Show the reporter the draft of the spill report
+- **D.** Give their own view of what caused the spill
 
 **Answer: A. Refer the reporter to the designated agency spokesperson**
 
@@ -4324,12 +4324,12 @@ Crews refer media to the designated spokesperson so public information is accura
 
 You handle a claim from a resident for damage from a backup. What is the correct first step as lead?
 
-- **A.** Tell the resident the matter is closed and no claim will be considered at all
-- **B.** Document the facts and route the claim through the agency's process
-- **C.** Deny the claim without any review
-- **D.** Approve the claim on the spot
+- **A.** Send the crew back to clean the resident's home
+- **B.** Document the facts and use the agency's process
+- **C.** Deny the claim until the resident hires a lawyer
+- **D.** Offer an amount that seems fair and close the claim
 
-**Answer: B. Document the facts and route the claim through the agency's process**
+**Answer: B. Document the facts and use the agency's process**
 
 Documenting the facts and routing the claim through the agency's established process is the correct first step, protecting both the resident and the agency.
 
@@ -4337,9 +4337,9 @@ Documenting the facts and routing the claim through the agency's established pro
 
 You assign a crew to a complex repair involving confined-space entry. What must your assignment ensure first?
 
-- **A.** The resale value of the equipment used
-- **B.** The crew's preferred lunch hour that day
-- **C.** The paint color recently applied to the covers of the manholes on the route
+- **A.** The repair can be finished before the lunch break
+- **B.** The crew has the newest truck available that day
+- **C.** The most senior worker is the one who enters
 - **D.** Trained entrant and attendant and a rescue plan are in place
 
 **Answer: D. Trained entrant and attendant and a rescue plan are in place**
@@ -4350,12 +4350,12 @@ A confined-space assignment must first ensure a trained entrant and attendant an
 
 A crew member lacks confidence with a new shoring system. As supervisor, how do you respond?
 
-- **A.** Tell the worker to use it and learn on the job
-- **B.** Assign the task to that worker without any training
-- **C.** Arrange hands-on training before the worker uses it in the field
-- **D.** Send the worker home and leave the shoring task undone on the schedule that day
+- **A.** Tell them to follow what the others on the crew do
+- **B.** Move them to a crew that does not use shoring
+- **C.** Arrange hands-on training before field use
+- **D.** Give them the manual and send them out the next day
 
-**Answer: C. Arrange hands-on training before the worker uses it in the field**
+**Answer: C. Arrange hands-on training before field use**
 
 Arranging hands-on training before field use ensures the worker can set up and use the protective system safely rather than learning it during a live dig.
 
@@ -4364,9 +4364,9 @@ Arranging hands-on training before field use ensures the worker can set up and u
 You coach an employee whose work quality has slipped. What approach best supports improvement?
 
 - **A.** Give specific, constructive feedback and a clear path to improve
-- **B.** Ignore it and hope it improves on its own
-- **C.** Reassign the worker to office duty for a year without any feedback at all
-- **D.** Criticize the worker publicly in front of the crew
+- **B.** Wait to see if the quality improves without a talk
+- **C.** Give the harder tasks to someone else for good
+- **D.** Compare the employee with the best worker on the crew
 
 **Answer: A. Give specific, constructive feedback and a clear path to improve**
 
@@ -4376,12 +4376,12 @@ Specific, constructive feedback with a clear improvement path supports the emplo
 
 You plan, prioritize, and assign the week's work for your crews. Which goal guides a sound assignment?
 
-- **A.** Scheduling the work in the alphabetical order of the street names involved
-- **B.** Matching skills and resources to priority work safely and efficiently
-- **C.** Giving every crew exactly the same task
-- **D.** Assigning the hardest work to the newest staff
+- **A.** Finishing the easiest work before the hard jobs
+- **B.** Matching skills and resources to priority work
+- **C.** Giving each crew the same number of jobs every day
+- **D.** Sending the largest crew to the nearest location
 
-**Answer: B. Matching skills and resources to priority work safely and efficiently**
+**Answer: B. Matching skills and resources to priority work**
 
 Matching crew skills and resources to the priority work, done safely and efficiently, is the goal of sound assignment, not uniform or arbitrary allocation.
 
@@ -4389,12 +4389,12 @@ Matching crew skills and resources to the priority work, done safely and efficie
 
 A new operator joins the collection crew. What is the supervisor's role in onboarding?
 
-- **A.** Leave the new operator to figure the job out unaided
-- **B.** Hand over the equipment manuals and expect self-teaching with no guidance at all
-- **C.** Provide training, mentoring, and clear expectations for safe work
-- **D.** Assign only paperwork for the first year
+- **A.** Let the operator learn by watching for the first year
+- **B.** Leave the training to the personnel office
+- **C.** Provide training, mentoring, and clear expectations
+- **D.** Give them a full workload to see how they cope
 
-**Answer: C. Provide training, mentoring, and clear expectations for safe work**
+**Answer: C. Provide training, mentoring, and clear expectations**
 
 Onboarding includes training, mentoring, and setting clear expectations so the new operator works safely and competently, which the supervisor provides.
 
@@ -4402,12 +4402,12 @@ Onboarding includes training, mentoring, and setting clear expectations so the n
 
 You identify a safety training need across the group. What is the next supervisory step?
 
-- **A.** Tell crews to be more careful and move on
-- **B.** Reduce the number of crews so fewer people need the training in the first place
-- **C.** Wait for an incident to force the issue
-- **D.** Support development of a training program to close the gap
+- **A.** Post a notice that describes the training need
+- **B.** Wait until an incident shows that training is urgent
+- **C.** Ask each worker to find a class in their own time
+- **D.** Support a training program to close the gap
 
-**Answer: D. Support development of a training program to close the gap**
+**Answer: D. Support a training program to close the gap**
 
 Identifying a training gap leads the supervisor to support developing a program that closes it, addressing the need proactively rather than waiting for an incident.
 
@@ -4416,9 +4416,9 @@ Identifying a training gap leads the supervisor to support developing a program 
 You participate in investigating a possible violation of agency policy by an employee. How should you conduct it?
 
 - **A.** Fairly and factually, documenting findings per agency procedure
-- **B.** By deciding the outcome before gathering any of the relevant facts at all
-- **C.** By assuming guilt and skipping the review
-- **D.** By ignoring it to avoid conflict
+- **B.** Privately, with no notes kept of the interviews
+- **C.** Quickly, using what coworkers say about the employee
+- **D.** Openly, with updates given to the whole crew
 
 **Answer: A. Fairly and factually, documenting findings per agency procedure**
 
@@ -4426,27 +4426,27 @@ A policy investigation is conducted fairly and factually with documented finding
 
 ### 341: Training, supervision and leadership (medium)
 
-You mentor an operator preparing for a higher certification. What support is most valuable from you as lead?
+A crew member failed a certification exam by a few points. What is the lead's most useful help?
 
-- **A.** Discouraging the operator from advancing
-- **B.** Telling the operator the certification has no value for their work at all
-- **C.** Taking the exam on the operator's behalf
-- **D.** Guidance on the content and opportunities to apply skills on the job
+- **A.** Tell them to retake it at once without studying
+- **B.** Give them the questions that others remember
+- **C.** Ask the testing body to change the passing score for them
+- **D.** Review the weak areas and plan study and practice
 
-**Answer: D. Guidance on the content and opportunities to apply skills on the job**
+**Answer: D. Review the weak areas and plan study and practice**
 
-Guiding the operator through the content and giving on-the-job chances to apply the skills best supports their advancement, which is the lead's constructive role.
+Score reports show the weak subjects. Targeted study with field practice on those subjects gives the best chance.
 
 ### 342: Training, supervision and leadership (medium)
 
 A crew consistently skips a step in a maintenance procedure. What is the right supervisory response?
 
-- **A.** Coach the crew on the correct procedure and why it matters
-- **B.** Reassign the whole crew to a different yard without explaining the issue to them
-- **C.** Ignore it since the work still gets done
-- **D.** Note it only in the annual review months later
+- **A.** Coach the crew on the procedure and its purpose
+- **B.** Do the step for them so that the record is complete
+- **C.** Remove the step from the procedure to match the crew
+- **D.** Report the crew to management before talking to them
 
-**Answer: A. Coach the crew on the correct procedure and why it matters**
+**Answer: A. Coach the crew on the procedure and its purpose**
 
 Coaching the crew on the correct procedure and its purpose corrects the practice promptly and keeps the work safe and consistent, which is the right response.
 
@@ -4454,10 +4454,10 @@ Coaching the crew on the correct procedure and its purpose corrects the practice
 
 You develop KPIs for the collection program. Which indicator most directly reflects the program's core goal?
 
-- **A.** The color of the trucks in the fleet
-- **B.** The number of coffee breaks taken per shift
+- **A.** The total hours of training held during the quarter
+- **B.** The number of trucks available at the start of a shift
 - **C.** The rate of sanitary sewer overflows per mile of main
-- **D.** The average distance crews drive between the yard and the job sites each day
+- **D.** The number of phone calls answered by the office
 
 **Answer: C. The rate of sanitary sewer overflows per mile of main**
 
@@ -4467,10 +4467,10 @@ Overflows per mile of main ties directly to the program's purpose of preventing 
 
 A KPI is being tracked but never reviewed or acted on. As lead, why is that a problem to fix?
 
-- **A.** The KPI sets the paint color for the next truck order regardless of review
+- **A.** A KPI that is not reviewed costs more to collect
 - **B.** A KPI only drives improvement when results are reviewed and acted on
-- **C.** Tracking alone changes the pipe slope
-- **D.** An unreviewed KPI still prints on the report
+- **C.** A KPI has to be shared with other agencies to be valid
+- **D.** A KPI must be replaced once it has been tracked for a year
 
 **Answer: B. A KPI only drives improvement when results are reviewed and acted on**
 
@@ -4480,12 +4480,12 @@ A KPI guides improvement only if someone reviews it and acts on the trend, so on
 
 You identify a process improvement to cut rework on repairs. What is the sound way to adopt it?
 
-- **A.** Roll it out everywhere before any testing
-- **B.** Reject all changes to the current process
-- **C.** Adopt it only on the trucks painted the agency's newest color scheme
-- **D.** Pilot the change, measure results, then standardize if it helps
+- **A.** Tell all crews to start using it on the same day
+- **B.** Write it into the procedures and test it later
+- **C.** Wait until each crew has asked for the change
+- **D.** Pilot it, measure results, then standardize it
 
-**Answer: D. Pilot the change, measure results, then standardize if it helps**
+**Answer: D. Pilot it, measure results, then standardize it**
 
 Piloting a change, measuring the result, and standardizing it only if it helps manages risk and confirms the improvement is real before full adoption.
 
@@ -4493,12 +4493,12 @@ Piloting a change, measuring the result, and standardizing it only if it helps m
 
 You assist in preparing the annual collection-system budget. Which input from operations is most important?
 
-- **A.** Workload, equipment needs, and condition-driven repair priorities
-- **B.** The preferred font for the budget document
-- **C.** The resale value of the office furniture in the administration building
-- **D.** The crew's vacation preferences for the year
+- **A.** Workload, equipment needs, and repair priorities
+- **B.** The prices that other agencies paid the year before
+- **C.** The preferred brand of each piece of equipment
+- **D.** The number of vacation days owed to the staff
 
-**Answer: A. Workload, equipment needs, and condition-driven repair priorities**
+**Answer: A. Workload, equipment needs, and repair priorities**
 
 Workload, equipment needs, and condition-driven repair priorities ground the budget in what the system actually requires, which is operations' key contribution.
 
@@ -4506,10 +4506,10 @@ Workload, equipment needs, and condition-driven repair priorities ground the bud
 
 A CMMS is used to track and assign work activities. How does this most support planning and budgeting?
 
-- **A.** It raises the water pressure at the hydrants
+- **A.** It sets the sewer rate that customers will be charged
 - **B.** It quantifies workload and costs to justify resources
-- **C.** It sets the slope the pipes were built to
-- **D.** It decides the radio station the crews listen to during their shifts
+- **C.** It approves purchases without a supervisor's review
+- **D.** It tells the board which projects they must fund
 
 **Answer: B. It quantifies workload and costs to justify resources**
 
@@ -4519,10 +4519,10 @@ A CMMS quantifies workload, labor, and costs, which supports resource requests a
 
 You assess program resource needs for next year. Which analysis best supports your staffing request?
 
-- **A.** The number of parking spaces at the yard
-- **B.** The color scheme used on the agency's public website homepage
+- **A.** The number of employees at an agency twice the size
+- **B.** The oldest job descriptions that are still on file
 - **C.** Backlog, workload trends, and the footage crews can complete
-- **D.** The age of the oldest truck in the fleet
+- **D.** The number of applicants for the last job opening
 
 **Answer: C. Backlog, workload trends, and the footage crews can complete**
 
@@ -4532,9 +4532,9 @@ Analyzing backlog, workload trends, and crew productivity shows how much staffin
 
 A process-improvement idea comes from a frontline crew. As lead, how should you treat it?
 
-- **A.** Adopt it with no evaluation at all
-- **B.** Dismiss it because it came from the field
-- **C.** Forward it to the office and take no further action on it ever again
+- **A.** Adopt it at once so that the crew stays motivated
+- **B.** Thank the crew and explain that managers make changes
+- **C.** Send it to a consultant before talking with the crew
 - **D.** Evaluate it on merit and pilot it if promising
 
 **Answer: D. Evaluate it on merit and pilot it if promising**
@@ -4546,9 +4546,9 @@ Good improvements often come from the crews doing the work, so the lead evaluate
 You track a KPI showing rising emergency call-outs versus planned work. What does the trend suggest?
 
 - **A.** Reactive work is crowding out preventive maintenance
-- **B.** The program is performing better than planned
-- **C.** The crews are simply choosing to work more overtime for the extra pay involved
-- **D.** The KPI is meaningless and should be dropped
+- **B.** Crews are getting faster at closing emergency jobs than before
+- **C.** Residents are calling about smaller problems
+- **D.** Planned work has been finished ahead of schedule
 
 **Answer: A. Reactive work is crowding out preventive maintenance**
 

@@ -1,0 +1,36 @@
+{
+  "releaseKey": "california-expansion-20261223",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-23",
+  "limits": "AI written and AI reviewed. Rule questions compared with official text on 2026-12-23. No human subject-matter review.",
+  "total": 925,
+  "banks": [
+    {
+      "key": "ca-water-treatment-t1",
+      "live": 280,
+      "added": 220,
+      "total": 500,
+      "sha256": "3060e98bf944e876e3cb2f9743127ad2fb2cdb4a54210392ffa30f6b8238cd7d"
+    },
+    {
+      "key": "ca-water-distribution-d1",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "d9cd8838627a24ede0610f99326d549b601d8ca7b453319e5f5d1716027f35ed"
+    },
+    {
+      "key": "ca-wastewater-treatment",
+      "live": 250,
+      "added": 250,
+      "total": 500,
+      "sha256": "793e4518dc9bbc72726f066f4ee69b043c0d0f9461ab93a87ad94bbc706e3aa3"
+    },
+    {
+      "key": "ca-wastewater-collection-csm1",
+      "live": 295,
+      "added": 205,
+      "total": 500,
+      "sha256": "3a2a787323beeb9639be3569b207167c8df5d077a201fea62f7a8db6ad400410"
+    }
+  ]
+}

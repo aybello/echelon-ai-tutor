@@ -203,7 +203,7 @@ Sand entering a long-clear well suggests the screen or gravel pack has deteriora
 
 Which process returns water vapor to the air from plant leaves?
 
-- **A.** Infiltration
+- **A.** Deep infiltration
 - **B.** Transpiration
 - **C.** Percolation
 - **D.** Runoff
@@ -257,7 +257,7 @@ Compared with surface water, groundwater typically carries what?
 
 - **A.** More algae and floating debris
 - **B.** Higher levels of suspended silt
-- **C.** Wider daily swings in temperature
+- **C.** Wider daily swings in water temperature
 - **D.** Higher levels of dissolved minerals
 
 **Answer: D. Higher levels of dissolved minerals**
@@ -424,7 +424,7 @@ Cryptosporidium oocysts are tough and are carried into streams from animal and h
 
 Which sight on a reservoir is a visual sign of possible contamination?
 
-- **A.** Light ripples across the surface on a breezy day
+- **A.** Light ripples across the surface on a warm, breezy day
 - **B.** A green mat of algae spreading across the surface
 - **C.** Clear water over the intake structure
 - **D.** A gradual rise in level after snowmelt
@@ -479,7 +479,7 @@ Why can an algal bloom in a source reservoir be a problem beyond its looks?
 - **A.** Some blooms release toxins and taste-and-odor compounds
 - **B.** It improves clarity by settling solids to the bottom
 - **C.** It lowers the hardness of the water in the lake
-- **D.** It consumes the microbes that cause disease in people
+- **D.** Blooms use up the microbes that cause disease in most people
 
 **Answer: A. Some blooms release toxins and taste-and-odor compounds**
 
@@ -658,7 +658,7 @@ Chlorine gas is compressed into a liquid in the cylinder and vaporizes as gas is
 
 Which common chlorine product is a dry solid sold as granules or tablets with a high available chlorine content?
 
-- **A.** Sodium hypochlorite
+- **A.** Sodium hypochlorite liquid
 - **B.** Chloramine
 - **C.** Chlorine dioxide
 - **D.** Calcium hypochlorite
@@ -984,7 +984,7 @@ Balanced pH and alkalinity make the water less aggressive toward pipe materials,
 Raising pH too high for corrosion control has what downside for free-chlorine disinfection?
 
 - **A.** Chloramines form from the added chemical
-- **B.** The pipe lining dissolves faster than before
+- **B.** The pipe lining dissolves much faster than before
 - **C.** Free chlorine turns into a weaker disinfectant
 - **D.** Chlorine demand drops to zero in the mains
 
@@ -1140,7 +1140,7 @@ Short-term copper exposure at high levels irritates the stomach. Nitrate is link
 Nitrate above its limit mainly threatens which group, and how?
 
 - **A.** Adults, by damaging the hearing over the years
-- **B.** Older adults, by weakening the bones over time
+- **B.** Older adults, by slowly weakening the bones over time
 - **C.** Infants, by reducing the blood's oxygen capacity
 - **D.** Children, by causing tooth decay in the enamel
 
@@ -1258,7 +1258,7 @@ After a worn feeder diaphragm is replaced, what should be done before the feeder
 
 - **A.** Recalibrate it, since output may differ from before
 - **B.** Lower the solution strength for the first day
-- **C.** Drain the day tank and refill with fresh chemical
+- **C.** Drain the day tank and refill it with fresh chemical
 - **D.** Raise the length-of-travel setting to compensate
 
 **Answer: A. Recalibrate it, since output may differ from before**
@@ -1426,7 +1426,7 @@ Extra amperage means the motor is working harder, which can come from binding pa
 What does a gear reducer between a motor and a feeder or mixer do?
 
 - **A.** Stops the shaft turning backward
-- **B.** Converts alternating current to direct current
+- **B.** Converts alternating current into direct current
 - **C.** Changes the speed and torque of the driven shaft
 - **D.** Protects the motor from overloads
 
@@ -1519,7 +1519,7 @@ How does a meter with no moving parts and a coil around the pipe sense flow?
 - **A.** By voltage made as water moves through the field
 - **B.** By the speed of a spinning rotor
 - **C.** By the change in water temperature
-- **D.** By the pressure difference across a narrowing
+- **D.** By the difference in pressure across a narrow section
 
 **Answer: A. By voltage made as water moves through the field**
 
@@ -1584,7 +1584,7 @@ What does the word head mean when describing water pressure?
 - **A.** Height of water column giving that pressure
 - **B.** Flow rate at the end of the pipe outlet
 - **C.** Power needed to turn the pump shaft
-- **D.** Total weight of the water held in a pipe
+- **D.** Total weight of the water held in a length of pipe
 
 **Answer: A. Height of water column giving that pressure**
 
@@ -1661,7 +1661,7 @@ Why is a tap usually run to waste for a short time before a routine distribution
 
 - **A.** To raise the line pressure so the bottle fills faster
 - **B.** To clear water that sat in the fitting and service line
-- **C.** To warm the water to the temperature of the laboratory
+- **C.** To warm the water to the temperature of the laboratory bench
 - **D.** To use up the preservative placed in the sample bottle
 
 **Answer: B. To clear water that sat in the fitting and service line**
@@ -1828,7 +1828,7 @@ Buffers have known pH values. Checking the meter against them corrects its slope
 
 What does a turbidimeter measure in a water sample?
 
-- **A.** The mass of dissolved salts present in the solution
+- **A.** The mass of dissolved salts that is present in the solution
 - **B.** The amount of light scattered by suspended particles
 - **C.** The chlorine demand that the water would exert
 - **D.** The color produced by dissolved organic compounds
@@ -1893,7 +1893,7 @@ Iron and manganese give a metallic flavor even at modest levels and can stain fi
 
 Water smells strongly like a swimming pool even though the free chlorine is low. What is a likely source?
 
-- **A.** Dissolved calcium and magnesium at high levels
+- **A.** Dissolved calcium and magnesium at very high levels
 - **B.** Chloramines or other combined chlorine compounds
 - **C.** Hydrogen sulfide gas released in the pipe
 - **D.** High pH caused by the caustic soda feed
@@ -2179,7 +2179,7 @@ Oocysts tolerate normal chlorine doses, so physical removal through good filtrat
 
 Which illness is a typical waterborne disease concern from fecal contamination?
 
-- **A.** Nerve damage from lead in old plumbing
+- **A.** Nerve damage from lead in old household plumbing
 - **B.** Mottled teeth from excess fluoride
 - **C.** Liver damage from a spilled solvent
 - **D.** Gastroenteritis with diarrhea and cramps
@@ -2372,16 +2372,16 @@ Both readings start from a measuring point at the wellhead, but a sounding conti
 
 ### 183: Measuring static and pumping levels (easy)
 
-When is the static water level of a well measured?
+A well's water stands 40 feet down with the pump off and 65 feet down while pumping. What is the drawdown?
 
-- **A.** At the moment the pump reaches steady operation
-- **B.** Whenever the well head pressure gauge reads zero
-- **C.** During the first minute of pumping, when the level first drops
-- **D.** After the pump has been off long enough for the level to recover
+- **A.** 40 feet
+- **B.** 65 feet
+- **C.** 105 feet
+- **D.** 25 feet
 
-**Answer: D. After the pump has been off long enough for the level to recover**
+**Answer: D. 25 feet**
 
-Static level is the resting water level with no pumping influence. The pumping level is read while the pump is running.
+Drawdown is the pumping level minus the static level: 65 feet - 40 feet = 25 feet.
 
 ### 184: Measuring static and pumping levels (hard)
 
@@ -2489,16 +2489,16 @@ Some analytes stick to certain plastics or react with certain glass, and many ne
 
 ### 192: Sample container selection (easy)
 
-A bacteriological bottle is supplied with a small amount of sodium thiosulfate. What is it for?
+Which container is normally used to collect a coliform sample?
 
-- **A.** It lowers the sample pH so the bottle stays sterile
-- **B.** It preserves the sample's chlorine reading for later checking
-- **C.** It neutralizes chlorine so microbes in the sample survive until testing
-- **D.** It adds nutrients that help bacteria grow for easier counting
+- **A.** A rinsed soda bottle with a new cap
+- **B.** A metal can that has been wiped dry
+- **C.** A sterile bottle supplied by the laboratory
+- **D.** A clean drinking glass from the kitchen
 
-**Answer: C. It neutralizes chlorine so microbes in the sample survive until testing**
+**Answer: C. A sterile bottle supplied by the laboratory**
 
-Chlorine in a sample would keep killing bacteria during transport and give a falsely good result. The agent removes it at collection.
+The bottle must be sterile, or bacteria already in it could cause a false positive result.
 
 ### 193: Free and total chlorine readings (easy)
 
@@ -2552,18 +2552,18 @@ An operator reads a standard of known value in the same matched cell used for sa
 
 A standard shows whether the colorimeter is reading accurately. Matched cells keep cell differences from adding error.
 
-### 197: pH meter use and sample analysis (easy)
+### 197: pH meter use and sample analysis (medium)
 
-Why is a pH meter calibrated with buffer solutions before samples are read?
+Which two buffers would suit a plant whose samples run from pH 7.4 to 8.6?
 
-- **A.** Buffers clean chlorine residue from the probe glass
-- **B.** Buffers coat the probe so it responds faster to samples
-- **C.** Buffers of known pH let the meter be adjusted to read true
-- **D.** Buffers remove the sample's alkalinity before it is read
+- **A.** pH 10 and pH 12
+- **B.** pH 4 and pH 7
+- **C.** pH 7 and pH 10
+- **D.** pH 2 and pH 4
 
-**Answer: C. Buffers of known pH let the meter be adjusted to read true**
+**Answer: C. pH 7 and pH 10**
 
-Calibration compares the probe to known values. Without it the readings could drift away from the true pH.
+The buffers should bracket the expected results. All of these samples fall between pH 7 and pH 10.
 
 ### 198: pH meter use and sample analysis (medium)
 
@@ -2741,7 +2741,7 @@ What does the gravel pack placed around a well screen do?
 - **A.** It holds back fine formation sand while passing water
 - **B.** It records the depth to water during pumping
 - **C.** It raises the water pressure inside the casing
-- **D.** It seals the annular space against surface water at the plant
+- **D.** It seals the annular space against surface water
 
 **Answer: A. It holds back fine formation sand while passing water**
 
@@ -2751,7 +2751,7 @@ A graded gravel pack around the screen retains fine aquifer material while letti
 
 Why is a sanitary well seal fitted at the top of a well casing?
 
-- **A.** It holds the screen at the correct depth below at the plant
+- **A.** It holds the screen at the correct depth
 - **B.** It raises the specific capacity of the well
 - **C.** It keeps surface water and debris out of the casing
 - **D.** It meters the water level during pumping
@@ -2765,11 +2765,11 @@ A sanitary seal closes the casing top around the pump piping so contaminated sur
 An operator measures depth to water with a wetted-tape method. How is the reading obtained?
 
 - **A.** The wetted length is added to the total depth of the well
-- **B.** The tape is read at the moment the pump reaches full speed at the sample tap
-- **C.** The wetted length is subtracted from the tape held at the measuring point
+- **B.** The tape is read at the moment the pump reaches full speed
+- **C.** Subtract the wetted length from the held tape mark
 - **D.** The tape is read where it first touches the casing wall
 
-**Answer: C. The wetted length is subtracted from the tape held at the measuring point**
+**Answer: C. Subtract the wetted length from the held tape mark**
 
 In the wetted-tape method, chalk marks the wetted portion, and the depth to water equals the hold-point reading minus the wetted length.
 
@@ -2803,12 +2803,12 @@ At the same pumping rate, greater drawdown means more head is lost, which points
 
 After a pump is serviced, a well's specific capacity returns close to its original value. What does this most likely mean?
 
-- **A.** The aquifer has recharged faster than before at the sample tap
+- **A.** The aquifer has recharged faster than before
 - **B.** The screen openings have enlarged with use
 - **C.** The static water level has permanently risen
-- **D.** The earlier loss came from a pump problem, not the aquifer
+- **D.** The loss came from the pump, not the aquifer
 
-**Answer: D. The earlier loss came from a pump problem, not the aquifer**
+**Answer: D. The loss came from the pump, not the aquifer**
 
 Recovery of specific capacity after pump service points to the pump, not the well or aquifer, as the earlier cause of reduced performance.
 
@@ -2816,7 +2816,7 @@ Recovery of specific capacity after pump service points to the pump, not the wel
 
 Which process moves surface water downward through soil toward the water table?
 
-- **A.** Runoff flowing across the ground surface at the plant
+- **A.** Runoff flowing across the ground surface
 - **B.** Infiltration and percolation through the soil
 - **C.** Evaporation from the open water surface
 - **D.** Transpiration from the leaves of plants
@@ -2831,10 +2831,10 @@ What describes a confined aquifer?
 
 - **A.** A surface stream that recharges nearby wells
 - **B.** A dry zone of rock that yields no usable water
-- **C.** A shallow layer whose upper surface is the water table once the dose is set
-- **D.** A water-bearing layer held under pressure between low-permeability layers
+- **C.** A shallow layer whose upper surface is the water table
+- **D.** A layer under pressure between tight layers
 
-**Answer: D. A water-bearing layer held under pressure between low-permeability layers**
+**Answer: D. A layer under pressure between tight layers**
 
 A confined aquifer lies between confining beds and is under pressure, so water in a well can rise above the top of the aquifer.
 
@@ -2856,7 +2856,7 @@ Such a source can carry surface pathogens like Giardia, so it may be subject to 
 Why can a well in fractured rock respond quickly to surface rainfall?
 
 - **A.** Fractures can carry recharge rapidly with little filtration
-- **B.** Fractured rock removes all contaminants before they travel at the plant
+- **B.** Fractured rock removes contaminants before they travel to a well
 - **C.** Fractures seal off the well from any surface water
 - **D.** Fractured rock holds water far longer than sand does
 
@@ -2868,7 +2868,7 @@ Solution-enlarged or open fractures can transmit storm recharge and any contamin
 
 Which raw-water property usually varies more in surface water than in groundwater?
 
-- **A.** Dissolved mineral content from rock contact at the plant
+- **A.** Dissolved mineral content from contact with rock
 - **B.** Temperature and turbidity over short periods
 - **C.** Depth to the top of the water body
 - **D.** Age of the water since it fell as rain
@@ -2881,7 +2881,7 @@ Surface water responds quickly to weather, so its temperature and turbidity swin
 
 Why does deep groundwater often carry little dissolved oxygen?
 
-- **A.** Pumping removes the oxygen before the water is tested at the plant
+- **A.** Pumping removes the oxygen before the water is tested
 - **B.** Oxygen does not dissolve in water below the ground
 - **C.** Minerals in the rock release oxygen into the water
 - **D.** Oxygen is consumed as water moves slowly through the ground
@@ -2894,7 +2894,7 @@ Oxygen in recharge is used up by reactions and organisms as water moves slowly u
 
 A surface source shows a seasonal rise in color and organic matter each autumn. What is the most likely source?
 
-- **A.** Dissolved calcium from limestone in the channel at the plant
+- **A.** Dissolved calcium from limestone in the stream channel
 - **B.** Road salt applied on nearby winter roads
 - **C.** Decaying leaves and plant matter in the watershed
 - **D.** Iron scale flaking from the intake piping
@@ -2910,7 +2910,7 @@ Which constituent is typically higher in groundwater than in a nearby surface st
 - **A.** Dissolved hardness from minerals in the rock
 - **B.** Suspended silt stirred up by rainfall
 - **C.** Algae growing in sunlight at the surface
-- **D.** Floating organic debris from the watershed at the plant
+- **D.** Floating organic debris washed from the watershed
 
 **Answer: A. Dissolved hardness from minerals in the rock**
 
@@ -2918,16 +2918,16 @@ Groundwater's long contact with rock dissolves calcium and magnesium, so hardnes
 
 ### 225: Alkalinity, hardness and hard water problems (medium)
 
-Why does low-alkalinity water make pH harder to control at a plant?
+A plant adds alum to low-alkalinity water and the pH drops sharply. What can be added to restore the alkalinity?
 
-- **A.** It raises the pH on its own as it sits in the basin
-- **B.** It has little buffering, so small chemical changes swing the pH
-- **C.** It contains more calcium that resists any pH change
-- **D.** It holds the pH steady no matter what chemical is added at the plant
+- **A.** Activated carbon
+- **B.** Lime or soda ash
+- **C.** More alum
+- **D.** Fluoride
 
-**Answer: B. It has little buffering, so small chemical changes swing the pH**
+**Answer: B. Lime or soda ash**
 
-With little buffering capacity, a small overfeed or underfeed of an acid or base moves the pH noticeably, so control is harder.
+Alum uses up alkalinity. Lime or soda ash puts it back and brings the pH up to a range where good floc can form.
 
 ### 226: Alkalinity, hardness and hard water problems (easy)
 
@@ -2946,7 +2946,7 @@ Calcium and magnesium precipitate as scale that builds up in pipes, water heater
 
 A water has high alkalinity but low hardness. Which source best explains that combination?
 
-- **A.** Calcium sulfate dissolved from gypsum at the plant
+- **A.** Calcium sulfate dissolved from gypsum
 - **B.** Magnesium chloride from road salt
 - **C.** Sodium bicarbonate dissolved in the water
 - **D.** Suspended clay carried by runoff
@@ -2986,7 +2986,7 @@ Nitrogen from fertilizer and septic waste converts to nitrate, which moves readi
 Why are Giardia and Cryptosporidium a special concern in surface water?
 
 - **A.** They grow rapidly in warm finished-water storage tanks
-- **B.** They form only when chlorine reacts with organic matter at the plant
+- **B.** They form only when chlorine reacts with organic matter
 - **C.** Their cysts and oocysts resist disinfection and come from waste
 - **D.** They dissolve in water and are removed by softening
 
@@ -3000,7 +3000,7 @@ Which raw-water contaminant most often comes from natural rock and sediment rath
 
 - **A.** Pesticide residues from crop spraying
 - **B.** Lead dissolving from household plumbing
-- **C.** Nitrate leaching from fertilized farmland at the plant
+- **C.** Nitrate leaching from fertilized farmland
 - **D.** Arsenic dissolved from certain geologic formations
 
 **Answer: D. Arsenic dissolved from certain geologic formations**
@@ -3050,12 +3050,12 @@ Blue-green color and staining point to copper dissolving from plumbing under cor
 
 Why is a sudden change in raw-water temperature at an intake worth noting?
 
-- **A.** It shows the disinfectant residual has risen during the run
+- **A.** It shows the disinfectant residual has risen
 - **B.** It usually means the intake pump has failed
 - **C.** It confirms the hardness has dropped sharply
-- **D.** It can signal a new source influence or seasonal turnover
+- **D.** It can signal a new source or turnover
 
-**Answer: D. It can signal a new source influence or seasonal turnover**
+**Answer: D. It can signal a new source or turnover**
 
 A quick temperature shift can indicate a surface-water influence, stratification breakdown or turnover, each of which can change treatment needs.
 
@@ -3078,7 +3078,7 @@ After a storage tank is cleaned and recoated, why is a disinfection step perform
 
 - **A.** Workers and tools can leave organisms on the surfaces
 - **B.** Disinfection removes the scale left on the walls
-- **C.** The coating needs chlorine to finish curing properly at the plant
+- **C.** The coating needs chlorine before it can finish curing properly
 - **D.** It raises the tank's storage capacity for summer
 
 **Answer: A. Workers and tools can leave organisms on the surfaces**
@@ -3092,7 +3092,7 @@ An operator finds the vent screen on a finished-water reservoir torn open. Why i
 - **A.** It improves air exchange and water quality
 - **B.** It increases the chlorine residual in the tank
 - **C.** It can let insects, birds or debris enter the stored water
-- **D.** It lowers the water pressure delivered to customers at the plant
+- **D.** It lowers the water pressure delivered to customers
 
 **Answer: C. It can let insects, birds or debris enter the stored water**
 
@@ -3105,7 +3105,7 @@ Which finding at a well site most clearly suggests unauthorized access rather th
 - **A.** Weeds growing along the perimeter fence line
 - **B.** A cut padlock and pry marks on the well-house door
 - **C.** A slow drip at the pump packing gland
-- **D.** A faded chart on the recorder from last month at the plant
+- **D.** A faded chart on the recorder from last month
 
 **Answer: B. A cut padlock and pry marks on the well-house door**
 
@@ -3115,7 +3115,7 @@ Cut locks and pry marks indicate forced entry, while a packing drip, a faded cha
 
 After a well is disinfected, why is it flushed before a bacteriological sample is collected?
 
-- **A.** To raise the chlorine residual in the sample bottle at the plant
+- **A.** To raise the chlorine residual in the sample bottle itself
 - **B.** To lower the static water level before sampling
 - **C.** To warm the sample to room temperature first
 - **D.** To remove the high chlorine that would skew the test
@@ -3128,7 +3128,7 @@ Flushing clears the heavy disinfection chlorine so the sample reflects the well'
 
 Which material in raw water contributes to turbidity?
 
-- **A.** Dissolved carbon dioxide gas in the water at the plant
+- **A.** Dissolved carbon dioxide gas in the water
 - **B.** Dissolved calcium and magnesium minerals
 - **C.** Dissolved sodium chloride from road salt
 - **D.** Fine clay, silt and suspended organic particles
@@ -3141,7 +3141,7 @@ Turbidity comes from suspended particles such as clay, silt and organic matter t
 
 Why does a sudden turbidity rise at a surface intake matter for the whole plant?
 
-- **A.** It increases the hardness delivered to customers at the plant
+- **A.** It increases the hardness delivered to customers
 - **B.** It raises the particle and pathogen load through treatment
 - **C.** It lowers the chlorine demand of the raw water
 - **D.** It has no effect once the water is filtered
@@ -3163,24 +3163,24 @@ Besides soil particles, which living material can raise the turbidity of a reser
 
 Living and dead microorganisms such as algae are suspended particles that scatter light and add to turbidity, unlike dissolved substances.
 
-### 244: What causes turbidity (medium)
+### 244: What causes turbidity (easy)
 
-Why is turbidity removed before disinfection rather than after?
+Two samples have the same chlorine dose. One is cloudy and one is clear. Which needs more contact time or chlorine for the same safety?
 
-- **A.** Particles speed up the disinfectant's action on microbes at the plant
-- **B.** Particles convert the disinfectant into a stronger form
-- **C.** Particles can shield microorganisms from the disinfectant
-- **D.** Particles raise the disinfectant residual in the water
+- **A.** The clear one
+- **B.** Neither needs any
+- **C.** The cloudy one
+- **D.** Both need the same
 
-**Answer: C. Particles can shield microorganisms from the disinfectant**
+**Answer: C. The cloudy one**
 
-Microorganisms embedded in or on particles are poorly reached by disinfectant, so particles are removed first to make disinfection effective.
+Particles in cloudy water shelter organisms and use up some of the chlorine, so disinfection is less effective.
 
 ### 245: Interpreting turbidity information (medium)
 
 An individual filter's turbidity rises near the end of its run while head loss is still below the limit. How should this be read?
 
-- **A.** Head loss must peak before any breakthrough occurs at the plant
+- **A.** Head loss must peak before any breakthrough occurs
 - **B.** The filter is simply ripening after its backwash
 - **C.** Particle breakthrough may end the run before head loss
 - **D.** The rise shows the filter is working better now
@@ -3196,7 +3196,7 @@ Why can the combined filter effluent reading look acceptable while one filter pe
 - **A.** Cleaner filters dilute the poor filter's output in the blend
 - **B.** The combined meter reads only the worst filter
 - **C.** The blend equals the highest single filter reading
-- **D.** Combined readings exaggerate small individual changes at the plant
+- **D.** Combined readings exaggerate small individual changes
 
 **Answer: A. Cleaner filters dilute the poor filter's output in the blend**
 
@@ -3220,11 +3220,11 @@ Air bubbles scatter light like particles and cause a falsely high reading, which
 Why is low finished-water turbidity important beyond appearance?
 
 - **A.** It raises the hardness delivered to customers
-- **B.** It confirms the water holds no dissolved metals when demand is high
+- **B.** It confirms the water holds no dissolved metals
 - **C.** It increases the chlorine demand of the water
-- **D.** It supports effective disinfection and indicates good filtration
+- **D.** It helps disinfection and shows good filtration
 
-**Answer: D. It supports effective disinfection and indicates good filtration**
+**Answer: D. It helps disinfection and shows good filtration**
 
 Low turbidity reflects good particle removal and supports disinfection, since particles can shield microorganisms from the disinfectant.
 
@@ -3235,7 +3235,7 @@ Why is calcium hypochlorite stored away from organic materials and moisture?
 - **A.** It reacts with air to form a harmless white powder
 - **B.** It is a strong oxidizer that can react and release heat
 - **C.** It loses chlorine mainly when it is kept too dry
-- **D.** It becomes stronger when it absorbs water from the air at the plant
+- **D.** It becomes stronger as it absorbs more water from the air
 
 **Answer: B. It is a strong oxidizer that can react and release heat**
 
@@ -3247,7 +3247,7 @@ How does feeding sodium hypochlorite usually affect pH compared with chlorine ga
 
 - **A.** It tends to raise pH, while gas tends to lower it
 - **B.** It lowers pH to the same degree as the gas
-- **C.** It tends to lower pH more than the gas does at the plant
+- **C.** It tends to lower pH more than the gas does
 - **D.** It leaves pH unchanged, while gas raises it
 
 **Answer: A. It tends to raise pH, while gas tends to lower it**
@@ -3256,29 +3256,29 @@ Sodium hypochlorite solution is alkaline and tends to raise pH, whereas chlorine
 
 ### 251: Chlorine compounds and forms (medium)
 
-Why does a sodium hypochlorite solution lose strength during storage?
+A plant buys enough hypochlorite for six months and stores it outdoors in summer. What problem should be expected?
 
-- **A.** It soaks into the plastic of the storage tank
-- **B.** It absorbs water and becomes more concentrated
-- **C.** It slowly decomposes, faster in heat and light
-- **D.** Its sodium settles out as a solid sludge
+- **A.** The solution will freeze in the tank
+- **B.** The solution will be stronger than its label
+- **C.** The solution will be weaker than its label
+- **D.** The solution will turn into chlorine gas
 
-**Answer: C. It slowly decomposes, faster in heat and light**
+**Answer: C. The solution will be weaker than its label**
 
-Hypochlorite decomposes over time, and warmth and light speed the loss, so cool shaded storage and fresh deliveries help maintain strength.
+Hypochlorite breaks down over time and faster in heat and sunlight. Smaller, fresher deliveries kept cool hold their strength.
 
 ### 252: Chlorine chemistry and disinfectant properties (medium)
 
-As the pH of chlorinated water rises, what happens to disinfection by free chlorine?
+At which pH does free chlorine disinfect best?
 
-- **A.** It speeds up as more shifts to hypochlorous acid
-- **B.** It converts free chlorine into chloramine on its own at the plant
-- **C.** It halts once the water pH climbs past neutral
-- **D.** It slows as more shifts to the weaker hypochlorite ion
+- **A.** 7.5
+- **B.** 9.5
+- **C.** 8.5
+- **D.** 6.5
 
-**Answer: D. It slows as more shifts to the weaker hypochlorite ion**
+**Answer: D. 6.5**
 
-Higher pH favors the hypochlorite ion over the stronger hypochlorous acid, so free chlorine disinfects more slowly at the same residual.
+At a lower pH more of the chlorine is hypochlorous acid, which is the stronger form.
 
 ### 253: Chlorine chemistry and disinfectant properties (hard)
 
@@ -3287,7 +3287,7 @@ Why does a chloramine residual persist farther into a distribution system than f
 - **A.** It is a weaker oxidizer, so it reacts and fades more slowly
 - **B.** It converts to free chlorine as it travels outward
 - **C.** It dissolves less and settles along the pipe walls
-- **D.** It is a stronger oxidizer that resists any reaction at the plant
+- **D.** It is a stronger oxidizer that resists any reaction
 
 **Answer: A. It is a weaker oxidizer, so it reacts and fades more slowly**
 
@@ -3295,68 +3295,68 @@ Chloramines are weaker, less reactive oxidizers, so they survive longer in the m
 
 ### 254: Chlorine chemistry and disinfectant properties (easy)
 
-Which form of free chlorine is the most effective disinfectant?
+Household bleach contains the same disinfectant that many small plants feed. What is it?
 
-- **A.** The chloride ion left after reaction
-- **B.** Monochloramine formed with ammonia
-- **C.** Hypochlorous acid in the water
-- **D.** The hypochlorite ion in solution
+- **A.** Chlorine dioxide
+- **B.** Monochloramine
+- **C.** Sodium hypochlorite
+- **D.** Calcium hypochlorite
 
-**Answer: C. Hypochlorous acid in the water**
+**Answer: C. Sodium hypochlorite**
 
-Hypochlorous acid is the strongest free-chlorine disinfecting form; the hypochlorite ion is weaker and chloride has no disinfecting power.
+Bleach and liquid pool chlorine are both sodium hypochlorite solutions. Plants use certified products of a known strength.
 
 ### 255: Breakpoint chlorination (medium)
 
-On a breakpoint curve, why does the residual fall before rising again?
+Which substance in raw water makes breakpoint chlorination necessary?
 
-- **A.** Alkalinity is neutralizing the chlorine as dose rises at the plant
-- **B.** Added chlorine is destroying chloramines formed earlier
-- **C.** Free chlorine is converting into combined chlorine
-- **D.** Chlorine gas is escaping from the water surface
+- **A.** Calcium
+- **B.** Ammonia
+- **C.** Silica
+- **D.** Oxygen
 
-**Answer: B. Added chlorine is destroying chloramines formed earlier**
+**Answer: B. Ammonia**
 
-Past the hump, additional chlorine oxidizes the chloramines formed earlier, so the residual dips before free chlorine begins to accumulate.
+Ammonia combines with chlorine to form chloramines. Enough chlorine must be added to destroy them before a free residual remains.
 
-### 256: Breakpoint chlorination (medium)
+### 256: Breakpoint chlorination (easy)
 
-Once the dose passes the breakpoint, what form does additional chlorine mostly take?
+A plant feeds 3.0 mg/L of chlorine and the demand is 2.2 mg/L. What residual remains?
 
-- **A.** Added chloride demand from salts
-- **B.** Unreacted ammonia left in the water
-- **C.** Combined chlorine in the chloramine form
-- **D.** Free chlorine residual in the water
+- **A.** 5.2 mg/L
+- **B.** 2.2 mg/L
+- **C.** 1.4 mg/L
+- **D.** 0.8 mg/L
 
-**Answer: D. Free chlorine residual in the water**
+**Answer: D. 0.8 mg/L**
 
-Beyond the breakpoint, ammonia and chloramines have been oxidized, so each added increment remains as free chlorine residual.
+Residual equals dose minus demand: 3.0 - 2.2 = 0.8 mg/L.
 
 ### 257: Chlorine demand and residual (medium)
 
-At an unchanged dose, the chlorine residual falls while demand rises. What is the most likely cause?
+Which change would raise the chlorine demand of raw water?
 
-- **A.** The filter run has become longer than usual
-- **B.** The feed pump is delivering above its set rate
-- **C.** The source water has become cleaner than before at the plant
-- **D.** More reactive material has entered the raw water
+- **A.** A lower flow through the plant
+- **B.** A switch to a deeper, cleaner intake
+- **C.** A drop in water temperature overnight
+- **D.** Leaves and algae washing in after a storm
 
-**Answer: D. More reactive material has entered the raw water**
+**Answer: D. Leaves and algae washing in after a storm**
 
-More organics, ammonia or metals in the water consume chlorine, raising demand and lowering the residual at the same dose.
+Organic matter reacts with chlorine, so more of it means that more chlorine is used before a residual remains.
 
-### 258: Chlorine demand and residual (easy)
+### 258: Chlorine demand and residual (medium)
 
-Why is a disinfectant residual kept in the distribution system?
+A sample from a far end of the system shows no chlorine residual. What should the operator do first?
 
-- **A.** To remove particles that passed the filters
-- **B.** To raise the pressure in distant mains
-- **C.** To keep protecting water after it leaves the plant
-- **D.** To soften the water before it reaches the tap at the plant
+- **A.** Raise the fluoride feed rate
+- **B.** Close the nearest storage tank
+- **C.** Flush the area and test again
+- **D.** Shut down the treatment plant
 
-**Answer: C. To keep protecting water after it leaves the plant**
+**Answer: C. Flush the area and test again**
 
-A residual continues to guard against microbial regrowth or small intrusions after the water leaves the plant, though it does not soften or filter.
+Flushing brings in fresher water. If the residual does not return, the cause must be found, such as a dead end or contamination.
 
 ### 259: Chlorine demand and residual (medium)
 
@@ -3365,7 +3365,7 @@ A plant's chlorine demand jumps after a storm raises raw-water organics. How sho
 - **A.** Switch to measuring only the applied dose
 - **B.** Increase the dose to maintain the target residual
 - **C.** Hold the dose and accept a lower residual
-- **D.** Stop chlorination until the organics settle at the plant
+- **D.** Stop chlorination until the organics settle
 
 **Answer: B. Increase the dose to maintain the target residual**
 
@@ -3378,7 +3378,7 @@ Why can raising the chlorine dose to be extra cautious cause problems?
 - **A.** It can increase byproducts and exceed the disinfectant limit
 - **B.** It lowers the pH enough to corrode the filters
 - **C.** It shortens the contact time in the clearwell
-- **D.** It shifts chlorine into a stronger oxidizing form at the plant
+- **D.** It shifts chlorine into a stronger oxidizing form
 
 **Answer: A. It can increase byproducts and exceed the disinfectant limit**
 
@@ -3388,7 +3388,7 @@ Overdosing can form more trihalomethanes and haloacetic acids and can push the r
 
 How does an operator reduce disinfection byproduct formation while keeping disinfection effective?
 
-- **A.** Hold a higher free chlorine residual in the mains at the plant
+- **A.** Hold a higher free chlorine residual out in the mains
 - **B.** Add chlorine earlier to the untreated raw water
 - **C.** Lengthen chlorine contact with the raw water
 - **D.** Remove more organic precursors before chlorination
@@ -3414,7 +3414,7 @@ Soft, acidic water with little buffering dissolves metal and protective films, w
 
 Why can joining copper and galvanized steel pipe speed up corrosion?
 
-- **A.** The joint strips the chlorine residual from the water at the plant
+- **A.** The joint strips the chlorine residual from flowing water
 - **B.** The joint adds turbulence that scours the pipe wall
 - **C.** Dissimilar metals form a galvanic cell that attacks one
 - **D.** The joint shifts the water pH toward neutral
@@ -3425,29 +3425,29 @@ Two different metals in contact in water act like a battery, and the more active
 
 ### 264: pH adjustment for corrosion control (medium)
 
-What is the main goal of adjusting pH and alkalinity for corrosion control?
+Lime is fed for corrosion control and its feeder stops overnight. Which reading would change first at the plant outlet?
 
-- **A.** To make the water less aggressive toward pipe materials
-- **B.** To make the water taste noticeably sweeter
-- **C.** To strip dissolved metals out at the treatment plant at the plant
-- **D.** To dissolve existing scale and leave the pipe bare
+- **A.** The pH would fall
+- **B.** The fluoride would fall
+- **C.** The turbidity would rise
+- **D.** The pH would rise
 
-**Answer: A. To make the water less aggressive toward pipe materials**
+**Answer: A. The pH would fall**
 
-Balanced pH and alkalinity reduce how aggressively the water attacks pipe and fixtures, limiting metal release to customers.
+Lime raises pH and alkalinity. When the feed stops, the outlet pH drops, which is why it is monitored and alarmed.
 
 ### 265: pH adjustment for corrosion control (easy)
 
-Which chemical is commonly used to raise pH for corrosion control?
+A plant's water is slightly acidic and corrodes pipe. Which change in pH is wanted?
 
-- **A.** Caustic soda added at the plant
-- **B.** Chlorine gas fed for disinfection
-- **C.** Alum fed as a coagulant aid
-- **D.** Carbon dioxide used for recarbonation
+- **A.** A higher pH
+- **B.** The same pH with less calcium
+- **C.** A lower pH
+- **D.** A pH that changes each day
 
-**Answer: A. Caustic soda added at the plant**
+**Answer: A. A higher pH**
 
-Caustic soda (sodium hydroxide) is a strong base that raises pH, while alum, chlorine gas and carbon dioxide tend to lower it.
+Raising the pH makes the water less aggressive toward metal pipe and fixtures.
 
 ### 266: pH adjustment for corrosion control (hard)
 
@@ -3456,7 +3456,7 @@ A plant feeding caustic soda considers pushing pH higher than target. Why might 
 - **A.** The higher pH would corrode the pipe lining much faster
 - **B.** The chlorine demand in the mains would drop sharply
 - **C.** More free chlorine would exist as the weaker hypochlorite ion
-- **D.** Chloramines would form on their own from the caustic soda at the plant
+- **D.** Chloramines would form on their own from the caustic soda
 
 **Answer: C. More free chlorine would exist as the weaker hypochlorite ion**
 
@@ -3464,16 +3464,16 @@ At higher pH, free chlorine favors the weaker hypochlorite ion, so disinfection 
 
 ### 267: Taste and odor (medium)
 
-An earthy or musty taste appears in a surface supply during warm weather. What is the most likely source?
+A reservoir smells earthy during a warm week. Which test or check would best confirm the cause?
 
-- **A.** Elevated sodium from the bedrock
-- **B.** Excess carbonate alkalinity in the source
-- **C.** Dissolved calcium and magnesium hardness
-- **D.** Compounds released by algae and microbes
+- **A.** A check of the main pressure
+- **B.** A fluoride reading
+- **C.** A hardness titration
+- **D.** An algae count under a microscope
 
-**Answer: D. Compounds released by algae and microbes**
+**Answer: D. An algae count under a microscope**
 
-Certain algae and soil microbes release earthy-musty compounds detectable at very low levels, unlike hardness, alkalinity or sodium.
+Certain algae and bacteria release earthy compounds, so finding them in quantity points to the source of the odor.
 
 ### 268: Taste and odor (medium)
 
@@ -3490,16 +3490,16 @@ Activated carbon adsorbs dissolved taste-and-odor compounds, which settling and 
 
 ### 269: Taste and odor (medium)
 
-A chlorinous, swimming-pool odor appears while free chlorine is low. What is the likely cause?
+A main in a dead-end street smells of chlorine, yet free chlorine is only 0.1 mg/L. What is the usual first step?
 
-- **A.** Dissolved calcium and magnesium at high levels at the plant
-- **B.** High pH from an overfeed of caustic soda
-- **C.** Hydrogen sulfide released within the main
-- **D.** Combined chlorine compounds such as chloramines
+- **A.** Lower the plant pH
+- **B.** Close the hydrant
+- **C.** Add more ammonia
+- **D.** Flush the dead end
 
-**Answer: D. Combined chlorine compounds such as chloramines**
+**Answer: D. Flush the dead end**
 
-A strong chlorinous odor with little free chlorine usually comes from chloramines formed when chlorine reacts with ammonia or organics.
+Old water in a dead end can hold combined chlorine, which smells strong. Flushing brings in fresh water with a free residual.
 
 ### 270: Recognizing iron and manganese problems (easy)
 
@@ -3508,7 +3508,7 @@ A customer reports black staining of laundry and fixtures. Which constituent is 
 - **A.** Calcium forming white scale
 - **B.** Manganese oxidizing to dark particles
 - **C.** Air bubbles clouding the water
-- **D.** Copper corroding from the plumbing at the plant
+- **D.** Copper corroding from the home plumbing
 
 **Answer: B. Manganese oxidizing to dark particles**
 
@@ -3521,7 +3521,7 @@ Well water is clear at the tap but turns rust-colored in an open glass. What exp
 - **A.** Dissolved iron oxidizes to rust particles in air
 - **B.** Algae grow once the water meets light
 - **C.** Chlorine overfeed colors the water brown
-- **D.** Hardness scale precipitates as the water warms at the plant
+- **D.** Hardness scale precipitates when the water is warmed
 
 **Answer: A. Dissolved iron oxidizes to rust particles in air**
 
@@ -3529,66 +3529,66 @@ Ferrous iron dissolved in oxygen-poor well water oxidizes to reddish ferric part
 
 ### 272: Best available technology and health effects (medium)
 
-In drinking water rules, what does best available technology mean?
+A small system must remove arsenic and wants a proven method. Where should it look first?
 
-- **A.** The least costly process available on the market at the plant
-- **B.** Whatever treatment a plant already operates
-- **C.** A method regulators identify as able to meet a limit
-- **D.** The newest equipment sold to water utilities
+- **A.** The method used by a nearby swimming pool
+- **B.** The equipment that is already in storage
+- **C.** The best available technologies named in the rule
+- **D.** The cheapest filter sold at a hardware store
 
-**Answer: C. A method regulators identify as able to meet a limit**
+**Answer: C. The best available technologies named in the rule**
 
-A best available technology is one regulators recognize as demonstrated to meet a contaminant limit, with cost considered, not simply new or cheap.
+Regulations list best available technologies for many contaminants. These have been shown to meet the limit.
 
-### 273: Best available technology and health effects (medium)
+### 273: Best available technology and health effects (easy)
 
-Nitrate above its limit is of greatest concern to which group, and why?
+A well tests at 12 mg/L nitrate as nitrogen, above the limit of 10. Who should not drink the water?
 
-- **A.** Children, because it causes tooth decay in enamel at the plant
-- **B.** Older adults, because it weakens bones over time
-- **C.** Infants, because it can reduce the blood's oxygen capacity
-- **D.** Adults, because it damages hearing over years
+- **A.** People with tooth fillings
+- **B.** Adults who exercise often
+- **C.** Infants most of all
+- **D.** People who own water softeners
 
-**Answer: C. Infants, because it can reduce the blood's oxygen capacity**
+**Answer: C. Infants most of all**
 
-Nitrate can cause methemoglobinemia in infants by reducing the blood's oxygen-carrying capacity, so it is a special concern for young babies.
+High nitrate can reduce the ability of an infant's blood to carry oxygen, so it is treated as an acute risk.
 
-### 274: Best available technology and health effects (easy)
+### 274: Best available technology and health effects (medium)
 
-What long-term health concern is associated with lead in drinking water?
+A home has lead service pipe. Which simple step lowers the lead in a glass of drinking water?
 
-- **A.** Hearing loss from mineral buildup
-- **B.** A shortage of oxygen in infants' blood at the plant
-- **C.** Mottling of tooth enamel in children
-- **D.** Harm to nervous-system and brain development
+- **A.** Leave the glass standing for an hour
+- **B.** Boil the water for one minute
+- **C.** Use hot water from the tap instead
+- **D.** Run the cold tap for a few minutes first
 
-**Answer: D. Harm to nervous-system and brain development**
+**Answer: D. Run the cold tap for a few minutes first**
 
-Lead is a neurotoxin that affects nervous-system development, especially in children, unlike nitrate or fluoride effects.
+Water that has stood in the pipe holds the most lead. Flushing brings in fresh water. Boiling does not remove lead.
 
 ### 275: Chemical feeder types and components (medium)
 
-Why is an anti-siphon valve installed on a chemical feed line entering a low-pressure point?
+Chemical is found in a pump's discharge line after the pump was off all night. What should be checked?
 
-- **A.** To let the operator trim the feed rate by hand
-- **B.** To stop chemical from siphoning in when the pump is off
-- **C.** To speed up priming after the day tank runs dry
-- **D.** To smooth out the pulses created by each stroke at the plant
+- **A.** The room thermostat
+- **B.** The anti-siphon valve
+- **C.** The day tank label
+- **D.** The motor's nameplate
 
-**Answer: B. To stop chemical from siphoning in when the pump is off**
+**Answer: B. The anti-siphon valve**
 
-A low-pressure injection point can draw chemical through a stopped pump, so an anti-siphon valve prevents unintended siphoning.
+If the anti-siphon valve fails, low pressure at the injection point can pull chemical from the tank while the pump is off.
 
 ### 276: Chemical feeder types and components (easy)
 
 Which feeder meters a dry chemical such as lime from a hopper?
 
-- **A.** A volumetric or gravimetric dry feeder
-- **B.** A vacuum-regulated gas feeder at the plant
+- **A.** A volumetric or gravimetric feeder
+- **B.** A vacuum-regulated gas feeder
 - **C.** A peristaltic tube pump
 - **D.** A diaphragm metering pump
 
-**Answer: A. A volumetric or gravimetric dry feeder**
+**Answer: A. A volumetric or gravimetric feeder**
 
 Dry feeders meter powder or granules from a hopper by screw, belt or weight, whereas pumps and gas feeders handle liquids and gases.
 
@@ -3597,7 +3597,7 @@ Dry feeders meter powder or granules from a hopper by screw, belt or weight, whe
 What do the suction and discharge check valves on a metering pump accomplish together?
 
 - **A.** They regulate the pressure the pump can reach
-- **B.** They set how far the diaphragm travels per stroke at the plant
+- **B.** They set how far the diaphragm travels on each stroke
 - **C.** They make each stroke move liquid in one direction
 - **D.** They display the level remaining in the day tank
 
@@ -3611,84 +3611,84 @@ Why is a chemical feeder recalibrated after a worn diaphragm is replaced?
 
 - **A.** Delivery can change, so the setting must be reverified
 - **B.** The new part feeds exactly like the old one did
-- **C.** Calibration lowers the strength of the chemical fed at the plant
+- **C.** Calibration lowers the strength of the chemical fed
 - **D.** Calibration drains air from the day tank piping
 
 **Answer: A. Delivery can change, so the setting must be reverified**
 
 A new component can slightly change delivery, so a fresh calibration confirms the setting still produces the intended feed rate.
 
-### 279: Feeder calibration, adjustment and replacement (hard)
+### 279: Feeder calibration, adjustment and replacement (easy)
 
-A feeder delivers less than its last calibration at the same setting. Which cause is most likely?
+A feed pump runs, but its output is low. The suction strainer is covered with grit. What should be done?
 
-- **A.** Extra liquid left standing in the day tank
-- **B.** Worn check valves or a tired diaphragm
-- **C.** A stronger chemical solution in the day tank
-- **D.** A feed line that was trimmed slightly shorter
+- **A.** Replace the pump motor
+- **B.** Clean the strainer and check the output again
+- **C.** Raise the stroke to its highest setting
+- **D.** Add water to the day tank
 
-**Answer: B. Worn check valves or a tired diaphragm**
+**Answer: B. Clean the strainer and check the output again**
 
-Worn valves or a fatigued diaphragm let liquid slip back and reduce the volume delivered, unlike a change in solution strength.
+A blocked strainer starves the pump. After it is cleaned, a drawdown test confirms that the feed is back to normal.
 
 ### 280: Feeder calibration, adjustment and replacement (medium)
 
-How does increasing both the stroke length and the speed of a metering pump affect its output?
+An operator must double a feed pump's dose. The pump is at 40 percent stroke and full speed. What setting should be tried?
 
-- **A.** Output rises with length but falls with speed
-- **B.** Output stays flat because pressure sets the rate
-- **C.** Output falls because the pump has less fill time at the plant
-- **D.** Output rises because more liquid moves per minute
+- **A.** 60 percent stroke
+- **B.** 40 percent stroke
+- **C.** 20 percent stroke
+- **D.** 80 percent stroke
 
-**Answer: D. Output rises because more liquid moves per minute**
+**Answer: D. 80 percent stroke**
 
-Longer strokes move more per stroke and faster speed gives more strokes per minute, so increasing either raises output.
+Output rises in step with stroke length, so doubling 40 percent gives 80 percent. A drawdown test should confirm it.
 
 ### 281: Pump types and uses (easy)
 
-Which pump type is most common for moving large water flows at moderate pressure?
+Which pump would be the best choice to move finished water from the clearwell to a hilltop tank?
 
-- **A.** A peristaltic tube pump
-- **B.** A progressive cavity pump
-- **C.** A reciprocating piston pump at the sample tap
-- **D.** A centrifugal pump with a spinning impeller
+- **A.** A diaphragm metering pump
+- **B.** A hand pump
+- **C.** A peristaltic pump
+- **D.** A centrifugal pump
 
-**Answer: D. A centrifugal pump with a spinning impeller**
+**Answer: D. A centrifugal pump**
 
-Centrifugal pumps provide smooth high flow at moderate pressure with a rotating impeller, which suits most water-plant service.
+Centrifugal pumps move large, steady flows and are the usual choice for high-service pumping.
 
-### 282: Pump types and uses (easy)
+### 282: Pump types and uses (medium)
 
-A pressure zone at the edge of a system runs low during peak demand. Which equipment is typically used to correct it?
+What happens to a centrifugal pump's flow as its discharge valve is slowly closed?
 
-- **A.** A totalizing meter on the zone supply main
-- **B.** A static mixer installed in the storage tank
-- **C.** A booster pump that raises pressure in the zone
-- **D.** An air-release valve at the system high point at the plant
+- **A.** The flow stays the same
+- **B.** The flow reverses
+- **C.** The flow decreases
+- **D.** The flow increases
 
-**Answer: C. A booster pump that raises pressure in the zone**
+**Answer: C. The flow decreases**
 
-A booster pump adds pressure where elevation, distance or demand would otherwise leave the pressure too low in a zone.
+Closing the valve adds head loss, so the pump delivers less water at a higher discharge pressure.
 
-### 283: Pump types and uses (medium)
+### 283: Pump types and uses (easy)
 
-Which pump is set below the water surface in a well to lift water to the surface?
+A submersible well pump must be pulled for repair. What must be done before anyone touches the wiring?
 
-- **A.** A self-priming end-suction pump
-- **B.** A submersible turbine pump
-- **C.** A peristaltic metering pump
-- **D.** A horizontal split-case pump
+- **A.** Fill the casing with clean water
+- **B.** Shut off and lock out the power
+- **C.** Start the pump to clear the pipe
+- **D.** Lower the water level in the well
 
-**Answer: B. A submersible turbine pump**
+**Answer: B. Shut off and lock out the power**
 
-A submersible turbine pump sits in the well with its motor downhole, avoiding the suction-lift limits that surface pumps face.
+Locking out the power keeps the pump from starting and protects the crew from electric shock.
 
 ### 284: Pump components and replacement (medium)
 
 What is the role of the volute casing in a centrifugal pump?
 
 - **A.** It slows the water and converts speed into pressure
-- **B.** It filters grit from the water entering the pump at the plant
+- **B.** It filters grit from the water that is entering the pump
 - **C.** It seals the shaft where it exits the casing
 - **D.** It spins to give the water its initial velocity
 
@@ -3696,38 +3696,38 @@ What is the role of the volute casing in a centrifugal pump?
 
 The volute collects water leaving the impeller, slows it, and converts that velocity into discharge pressure.
 
-### 285: Pump components and replacement (hard)
+### 285: Pump components and replacement (medium)
 
-Why do replaceable wear rings matter in a centrifugal pump?
+A pump's flow has slowly dropped, though its speed is unchanged. Which worn part could be the cause?
 
-- **A.** They let the impeller slide freely on the shaft at the plant
-- **B.** They clamp the two casing halves together
-- **C.** They protect the motor from an overload fault
-- **D.** They keep close clearance so less water slips back
+- **A.** The coupling guard
+- **B.** The base plate
+- **C.** The nameplate
+- **D.** The wear rings
 
-**Answer: D. They keep close clearance so less water slips back**
+**Answer: D. The wear rings**
 
-Wear rings maintain a tight clearance; as they wear, more water recirculates to suction and efficiency falls, so the rings are renewed.
+Worn rings leave a wide gap that lets water slip back to the suction side, so less leaves the pump.
 
 ### 286: Pump components and replacement (medium)
 
-An operator sees a light, steady drip at a pump's packing gland. Why is a small drip acceptable there?
+A pump's packing gland is smoking and has no drip. What should the operator do?
 
-- **A.** It flushes grit out of the pump suction line
-- **B.** The leakage lubricates and cools the turning shaft
-- **C.** It confirms the pump has finished priming itself
-- **D.** It relieves surplus pressure at the discharge side
+- **A.** Increase the pump speed
+- **B.** Loosen the gland until it drips slowly
+- **C.** Tighten the gland until it stops smoking
+- **D.** Pour cold water on the motor
 
-**Answer: B. The leakage lubricates and cools the turning shaft**
+**Answer: B. Loosen the gland until it drips slowly**
 
-A little packing leakage lubricates and cools the shaft; a bone-dry or smoking gland is the warning sign instead.
+Packing that is too tight runs dry and burns. A slow, steady drip cools and lubricates the shaft.
 
 ### 287: Normal and abnormal pump operation, motors and gearboxes (medium)
 
 A centrifugal pump makes a sound like gravel passing through it. What does this suggest?
 
 - **A.** Packing that has been tightened too far
-- **B.** Air escaping from a high point in the line at the plant
+- **B.** Air escaping from a high point in the line
 - **C.** Cavitation from vapor bubbles collapsing inside
 - **D.** A normal condition for a well-primed pump
 
@@ -3735,31 +3735,31 @@ A centrifugal pump makes a sound like gravel passing through it. What does this 
 
 A rattling, gravel-like noise is typical of cavitation, where vapor bubbles form and collapse, which can pit the impeller.
 
-### 288: Normal and abnormal pump operation, motors and gearboxes (hard)
+### 288: Normal and abnormal pump operation, motors and gearboxes (easy)
 
-A pump motor draws much higher current than usual at its normal flow. What does this suggest?
+What should an operator read to see how hard a pump motor is working?
 
-- **A.** Something is overloading the motor or pump
-- **B.** The suction water level has risen sharply
-- **C.** The pump is running more efficiently now
-- **D.** The motor is running cooler than normal
+- **A.** The amperage
+- **B.** The water temperature
+- **C.** The pump's serial number
+- **D.** The tank level
 
-**Answer: A. Something is overloading the motor or pump**
+**Answer: A. The amperage**
 
-Higher amperage means the motor is working harder, from binding parts, a clogged pump or an electrical fault.
+Motor current rises with load. Comparing it with the nameplate rating shows if the motor is overloaded.
 
-### 289: Normal and abnormal pump operation, motors and gearboxes (medium)
+### 289: Normal and abnormal pump operation, motors and gearboxes (easy)
 
-What does a gear reducer between a motor and a mixer accomplish?
+A flocculator's gearbox is low on oil. What is the likely result if it is not refilled?
 
-- **A.** It protects the motor from any overload fault
-- **B.** It lowers speed and raises torque at the driven shaft
-- **C.** It stops the shaft from ever turning backward
-- **D.** It converts alternating current to direct current
+- **A.** The water becomes oily
+- **B.** The gears overheat and wear
+- **C.** The motor runs backward
+- **D.** The paddles speed up
 
-**Answer: B. It lowers speed and raises torque at the driven shaft**
+**Answer: B. The gears overheat and wear**
 
-A gear reducer lowers output speed and increases torque so the driven equipment turns at a useful rate.
+Oil lubricates and cools the gears. Running low causes heat, noise and early failure.
 
 ### 290: Valve types and uses (easy)
 
@@ -3776,29 +3776,29 @@ A gate valve gives straight-through flow when open and is meant for isolation; u
 
 ### 291: Valve types and uses (medium)
 
-Where is an air-release valve usually installed on a pipeline?
+Milky water clears from the bottom up in a glass after a main repair. What does this show?
 
-- **A.** At high points where air collects
-- **B.** At low points where sediment gathers
-- **C.** At the pump suction inlet
-- **D.** Beside each chemical injection quill
+- **A.** Trapped air in the main
+- **B.** Too much chlorine
+- **C.** Sand from a broken main
+- **D.** Calcium in the water
 
-**Answer: A. At high points where air collects**
+**Answer: A. Trapped air in the main**
 
-Air rises to high points in a pipeline, where a release valve vents it so trapped air does not restrict flow.
+Tiny air bubbles rise and clear. Air can be released through hydrants and air valves after a repair.
 
-### 292: Valve types and uses (medium)
+### 292: Valve types and uses (easy)
 
-Which valve uses a disc turned a quarter turn to open or close the line?
+Which valve lets water flow in one direction only?
 
 - **A.** A gate valve
-- **B.** A swing check valve
-- **C.** A butterfly valve
-- **D.** A globe valve
+- **B.** A globe valve
+- **C.** A check valve
+- **D.** A ball valve
 
-**Answer: C. A butterfly valve**
+**Answer: C. A check valve**
 
-A butterfly valve has a shaft-mounted disc in the pipe center that moves from closed to open with a quarter turn.
+A check valve closes when flow tries to reverse, such as when a pump stops.
 
 ### 293: Water meter types and reading (easy)
 
@@ -3807,7 +3807,7 @@ A totalizing meter reads a running volume that only increases. How is the volume
 - **A.** Subtract the earlier reading from the later one
 - **B.** Multiply the reading by the hours elapsed
 - **C.** Divide the reading by the average flow rate
-- **D.** Add the reading to the minimum recorded flow
+- **D.** Add the reading to the lowest flow that was recorded
 
 **Answer: A. Subtract the earlier reading from the later one**
 
@@ -3826,109 +3826,109 @@ Which meter senses flow from a voltage produced as water moves through a magneti
 
 A magnetic meter produces a voltage proportional to velocity as conductive water moves through its field, with no parts in the flow.
 
-### 295: Water meter types and reading (medium)
+### 295: Water meter types and reading (easy)
 
-A meter register is marked with a times-ten multiplier. How is the volume found from the digits?
+A meter reads 452 and its register is marked x100. How many gallons have passed?
 
-- **A.** Add ten to the digits shown
-- **B.** Divide the digits shown by ten
-- **C.** Read the digits exactly as shown
-- **D.** Multiply the digits shown by ten
+- **A.** 452 gallons
+- **B.** 4,520 gallons
+- **C.** 552 gallons
+- **D.** 45,200 gallons
 
-**Answer: D. Multiply the digits shown by ten**
+**Answer: D. 45,200 gallons**
 
-The multiplier states how many units each register digit represents, so the reading is scaled by multiplying the digits by ten.
+Multiply the reading by the factor: 452 x 100 = 45,200 gallons.
 
 ### 296: Pressure gauges and head (medium)
 
-What does a standard pressure gauge reading of zero psi indicate?
+A pressure gauge reads 10 psi with the line shut off and drained. What does this show?
 
-- **A.** That the gauge has failed and reads false
-- **B.** That the pipe holds no water at all
-- **C.** Pressure equal to the surrounding air pressure
-- **D.** That a full vacuum is present in the pipe
+- **A.** The line has a small leak
+- **B.** The line is still full of water
+- **C.** The gauge is out of calibration
+- **D.** The pump is running backward
 
-**Answer: C. Pressure equal to the surrounding air pressure**
+**Answer: C. The gauge is out of calibration**
 
-A gauge reads pressure above the atmosphere, so zero means the pressure equals the surrounding air, not that the pipe is empty.
+With no pressure in the line the gauge should read zero, so it needs to be recalibrated or replaced.
 
-### 297: Pressure gauges and head (easy)
+### 297: Pressure gauges and head (medium)
 
-What does the term head mean when describing water pressure?
+A tank's water surface is 100 feet above a tap. About what pressure will the tap have with no flow?
 
-- **A.** The height of a water column producing that pressure
-- **B.** The flow rate leaving the end of a pipe
-- **C.** The total weight of water held in a pipe at the plant
-- **D.** The power needed to turn the pump shaft
+- **A.** 43 psi
+- **B.** 100 psi
+- **C.** 231 psi
+- **D.** 23 psi
 
-**Answer: A. The height of a water column producing that pressure**
+**Answer: A. 43 psi**
 
-Head expresses pressure as an equivalent height of water in feet, which makes comparing pressure to elevation differences easy.
+Each foot of water gives 0.433 psi, so 100 feet gives about 43 psi.
 
 ### 298: Pressure gauges and head (medium)
 
-How does a common Bourdon-tube pressure gauge sense pressure?
+Which gauge reads pressure below atmospheric pressure, such as on a pump suction?
 
-- **A.** A spring-loaded plug opens and closes rapidly
-- **B.** A diaphragm heats and expands with pressure
-- **C.** A float rises in a column of water inside
-- **D.** A curved tube tends to straighten as pressure rises
+- **A.** A thermometer
+- **B.** A rotameter
+- **C.** A standard water pressure gauge
+- **D.** A compound or vacuum gauge
 
-**Answer: D. A curved tube tends to straighten as pressure rises**
+**Answer: D. A compound or vacuum gauge**
 
-A Bourdon-tube gauge uses a curved tube that straightens slightly under pressure and moves the pointer through linkage.
+A compound gauge shows both pressure and vacuum, so it is often used on the suction side of a pump.
 
-### 299: Basic SCADA components (hard)
+### 299: Basic SCADA components (medium)
 
-A level transmitter sends a 4-to-20 milliamp signal that varies with tank level. How is this signal classified?
+A pump starts when a float switch closes. What kind of signal does the switch send?
 
-- **A.** As a discrete on-or-off input
-- **B.** As an alarm setpoint value
-- **C.** As an analog input to the controller
-- **D.** As a digital output from the controller
+- **A.** A radio voice signal
+- **B.** A pressure pulse
+- **C.** An on-off signal
+- **D.** A changing 4 to 20 mA signal
 
-**Answer: C. As an analog input to the controller**
+**Answer: C. An on-off signal**
 
-A signal that varies continuously with the measured value and enters the controller is an analog input, unlike on-or-off discrete signals.
+A switch has only two states, so its signal is discrete, or on-off. A level transmitter would send a changing signal.
 
-### 300: Basic SCADA components (medium)
+### 300: Basic SCADA components (easy)
 
-What does a programmable logic controller do within a SCADA system?
+What does the operator's computer screen in a SCADA system mainly show?
 
-- **A.** It supplies backup power to field instruments
-- **B.** It reads field inputs and runs control logic locally
-- **C.** It displays long-term trend graphs to operators
-- **D.** It stores the plant's laboratory records for years
+- **A.** The chemical formulas of the reagents
+- **B.** Current levels, flows, pressures and alarms
+- **C.** The hourly pay of each operator
+- **D.** The names of customers with unpaid bills
 
-**Answer: B. It reads field inputs and runs control logic locally**
+**Answer: B. Current levels, flows, pressures and alarms**
 
-A PLC reads sensor inputs, applies its program and drives outputs to equipment; the operator display is a separate SCADA component.
+The screen, or human-machine interface, shows live values and alarms and lets the operator control equipment.
 
 ### 301: Sampling sites and collection (medium)
 
-Why is a distribution tap flushed briefly before a routine sample is collected?
+Before filling a coliform bottle, why should the operator remove the faucet's aerator?
 
-- **A.** To clear water that stood in the fitting and service line
-- **B.** To raise the line pressure so the bottle fills faster
-- **C.** To warm the sample to the laboratory temperature
-- **D.** To use up the preservative in the sample bottle
+- **A.** It can hold bacteria and debris
+- **B.** It can break the bottle
+- **C.** It can add too much chlorine
+- **D.** It can cool the sample
 
-**Answer: A. To clear water that stood in the fitting and service line**
+**Answer: A. It can hold bacteria and debris**
 
-Water standing in the tap and short piping may differ from main water, so flushing draws in fresh, representative water.
+Screens and aerators trap particles where bacteria grow, which could contaminate the sample.
 
-### 302: Sampling sites and collection (easy)
+### 302: Sampling sites and collection (medium)
 
-Which tap best represents water in a distribution main for sampling?
+How full should a coliform sample bottle be filled?
 
-- **A.** A tap downstream of a household softener
-- **B.** A hose bib with a garden hose attached
-- **C.** A leaking swivel faucet with a spray head
-- **D.** A clean tap fed directly by the main
+- **A.** About one-quarter full
+- **B.** To the brim, with no air space
+- **C.** Until it overflows for one minute
+- **D.** To the line, with some air space left
 
-**Answer: D. A clean tap fed directly by the main**
+**Answer: D. To the line, with some air space left**
 
-A clean fixture fed straight from the main gives unaltered water, while hoses and treatment devices change what the sample contains.
+At least 100 mL is needed, and the air space lets the laboratory shake the sample to mix it.
 
 ### 303: Sampling sites and collection (medium)
 
@@ -3958,237 +3958,237 @@ The chain-of-custody record lists each person who possessed the sample and each 
 
 ### 305: Chain of custody, containers and holding times (medium)
 
-Why does a bacteriological sample bottle for chlorinated water contain a dechlorinating agent?
+A coliform bottle has a white powder or a few drops of liquid inside when it arrives. What should the operator do?
 
-- **A.** To add nutrients that help any bacteria multiply
-- **B.** To preserve the chlorine residual for a later reading
-- **C.** To stop residual chlorine from killing microbes after collection
-- **D.** To clear turbidity so colonies are easier to see
+- **A.** Replace it with bleach
+- **B.** Rinse it out before sampling
+- **C.** Leave it in the bottle
+- **D.** Shake it out and dry the bottle
 
-**Answer: C. To stop residual chlorine from killing microbes after collection**
+**Answer: C. Leave it in the bottle**
 
-Residual chlorine would keep disinfecting in the bottle and hide organisms, so the agent neutralizes it at the moment of collection.
+The powder or liquid is sodium thiosulfate, which stops the chlorine from acting after the sample is taken.
 
-### 306: Chain of custody, containers and holding times (hard)
+### 306: Chain of custody, containers and holding times (easy)
 
-Why are many samples chilled and delivered within a set holding time?
+A cooler of samples arrives warm at the laboratory. Why might the results be rejected?
 
-- **A.** To concentrate the analyte for easier detection
-- **B.** To slow chemical and biological changes before analysis
-- **C.** To sterilize the sample so no change can occur
-- **D.** To let suspended particles settle before testing
+- **A.** The labels may have become unreadable
+- **B.** The samples may have changed on the way
+- **C.** The bottles may have become heavier
+- **D.** The chlorine may have turned into fluoride
 
-**Answer: B. To slow chemical and biological changes before analysis**
+**Answer: B. The samples may have changed on the way**
 
-Chilling and prompt delivery slow the reactions and biological activity that would otherwise change the measured value as a sample ages.
+Many samples must stay cold, because heat speeds up bacterial growth and chemical change.
 
 ### 307: Well sampling and laboratory chemical hazards (medium)
 
-Why is a well purged before a groundwater sample is collected?
+How does an operator know when a well has been purged long enough for sampling?
 
-- **A.** Moving water disinfects the sample tap first
-- **B.** Purging lowers the discharge pressure for sampling
-- **C.** Purging cools the pump motor during the test
-- **D.** Water standing in the casing may differ from aquifer water
+- **A.** The discharge hose stops leaking
+- **B.** The pump motor feels warm to the touch
+- **C.** The water level returns to static
+- **D.** The temperature and pH hold steady
 
-**Answer: D. Water standing in the casing may differ from aquifer water**
+**Answer: D. The temperature and pH hold steady**
 
-Water that has sat in the casing can gain metals or lose gases, so purging draws in fresh aquifer-representative water.
+Steady readings show that the stale water in the casing is gone and fresh aquifer water is flowing.
 
-### 308: Well sampling and laboratory chemical hazards (hard)
+### 308: Well sampling and laboratory chemical hazards (easy)
 
-Where should a tap be placed to sample groundwater before any treatment?
+A plant wants to know how well its filters are working. Where should the sample be taken?
 
-- **A.** Near the wellhead, ahead of treatment and storage
-- **B.** At the lowest point of a distribution main
-- **C.** On the finished-water line at the plant
-- **D.** After the storage tank and booster pump
+- **A.** From the filter effluent
+- **B.** From a customer's kitchen
+- **C.** From the backwash tank
+- **D.** From the raw water intake
 
-**Answer: A. Near the wellhead, ahead of treatment and storage**
+**Answer: A. From the filter effluent**
 
-A tap upstream of treatment and storage gives water unchanged by chemicals or standing time, keeping the sample tied to the well.
+A sample taken right after the filter shows what the filter has done, before other steps change the water.
 
 ### 309: Well sampling and laboratory chemical hazards (easy)
 
-Where does an operator find the hazards and first-aid steps for a laboratory reagent?
+A laboratory chemical has no label. What should the operator do with it?
 
-- **A.** In the instrument calibration log
-- **B.** On a sample's chain-of-custody form
-- **C.** On the reagent's safety data sheet
-- **D.** In the regulator's sampling schedule
+- **A.** Smell it to find out what it is
+- **B.** Pour it down the sink with water
+- **C.** Set it aside safely and do not use it
+- **D.** Mix it with a known chemical to test it
 
-**Answer: C. On the reagent's safety data sheet**
+**Answer: C. Set it aside safely and do not use it**
 
-A safety data sheet lists a chemical's hazards, protective equipment and first aid, which sample and instrument records do not provide.
+An unlabeled chemical is an unknown hazard. It should be isolated and disposed of properly.
 
-### 310: Chlorine analysis and colorimeters (medium)
+### 310: Chlorine analysis and colorimeters (easy)
 
-Why is a chlorine sample analyzed promptly after collection?
+Which sample test should be done in the field right after collection?
 
-- **A.** The sample absorbs chlorine from the air over time
-- **B.** Warm samples darken the reagent color on standing
-- **C.** The reagent grows stronger once the bottle opens
-- **D.** Chlorine fades, so a delayed reading would be low
+- **A.** Total hardness test
+- **B.** Iron
+- **C.** Nitrate
+- **D.** Chlorine residual
 
-**Answer: D. Chlorine fades, so a delayed reading would be low**
+**Answer: D. Chlorine residual**
 
-Chlorine is reactive and is lost over time, so a delayed reading would understate the residual present when the sample was taken.
+Chlorine is lost quickly to air, light and reactions in the water, so it is tested on the spot.
 
-### 311: Chlorine analysis and colorimeters (medium)
+### 311: Chlorine analysis and colorimeters (easy)
 
-Why is an approved method with fresh reagents used for compliance chlorine readings?
+A DPD reagent packet expired last year. What is the risk of using it?
 
-- **A.** To remove all color and turbidity from the sample
-- **B.** To make the results comparable and defensible
-- **C.** To let the instrument skip its calibration check
-- **D.** To keep the residual from changing in the bottle
+- **A.** The water could turn acidic
+- **B.** The chlorine reading could be wrong
+- **C.** The bottle could dissolve
+- **D.** The sample could catch on fire
 
-**Answer: B. To make the results comparable and defensible**
+**Answer: B. The chlorine reading could be wrong**
 
-A recognized method with good reagents makes results comparable and defensible, though it does not control the residual or replace calibration.
+Old reagent may not develop its full color, which can make the residual look lower than it is.
 
-### 312: Chlorine analysis and colorimeters (easy)
+### 312: Chlorine analysis and colorimeters (medium)
 
-What does a total chlorine measurement include?
+A sample has 1.5 mg/L total chlorine and 1.1 mg/L free chlorine. What is the combined chlorine?
 
-- **A.** Free chlorine plus combined chlorine
-- **B.** Only the combined chlorine present
-- **C.** The chlorine dose fed at the plant
-- **D.** The chloride content of the sample
+- **A.** 0.4 mg/L
+- **B.** 1.1 mg/L
+- **C.** 1.5 mg/L
+- **D.** 2.6 mg/L
 
-**Answer: A. Free chlorine plus combined chlorine**
+**Answer: A. 0.4 mg/L**
 
-Total chlorine is the sum of free and combined chlorine, so subtracting free from total gives the combined residual.
+Combined chlorine is total minus free: 1.5 - 1.1 = 0.4 mg/L.
 
-### 313: pH analysis (medium)
+### 313: pH analysis (easy)
 
-Why is a pH meter calibrated with buffer solutions before use?
+A pH meter is checked in a pH 7.0 buffer and reads 7.6. What should be done?
 
-- **A.** Known buffer values let the meter be set to read true
-- **B.** Buffers remove the sample's alkalinity first
-- **C.** Buffers coat the probe so it responds faster
-- **D.** Buffers clean chlorine residue from the glass
+- **A.** Calibrate it before testing samples
+- **B.** Use it, since 7.6 is close enough
+- **C.** Subtract 0.6 from each result by hand
+- **D.** Test the samples twice and average them
 
-**Answer: A. Known buffer values let the meter be set to read true**
+**Answer: A. Calibrate it before testing samples**
 
-Buffers of known pH let the meter's slope and offset be adjusted so sample readings are accurate rather than drifting.
+A meter that does not read the buffer correctly will not read samples correctly, so it must be calibrated first.
 
-### 314: pH analysis (medium)
+### 314: pH analysis (easy)
 
-How does a sample at pH 5 compare in acidity with a sample at pH 6?
+Water changes from pH 7 to pH 9. How has it changed?
 
-- **A.** It is about twice as acidic
-- **B.** It is about one-tenth as acidic
-- **C.** It is about ten times more acidic
-- **D.** It is about five times more acidic
+- **A.** It has become more acidic
+- **B.** It has become neutral
+- **C.** It has become more basic
+- **D.** It has become harder
 
-**Answer: C. It is about ten times more acidic**
+**Answer: C. It has become more basic**
 
-The pH scale is logarithmic, so each whole unit is a tenfold change in hydrogen-ion activity, and lower pH is more acidic.
+Values above 7 are basic. Each whole number is a tenfold change, so pH 9 is 100 times more basic than pH 7.
 
 ### 315: pH analysis (easy)
 
-An operator must raise finished-water pH for corrosion control. Which chemical is the usual choice for that job?
+A plant feeds soda ash to finished water. Which daily reading shows that the feed is working?
 
-- **A.** Carbon dioxide gas fed into the water
-- **B.** Chlorine gas dissolved for disinfection
-- **C.** Alum fed as a coagulant upstream
-- **D.** Caustic soda added as sodium hydroxide
+- **A.** Color
+- **B.** Turbidity
+- **C.** Fluoride
+- **D.** pH
 
-**Answer: D. Caustic soda added as sodium hydroxide**
+**Answer: D. pH**
 
-Caustic soda is a strong base that raises pH, while carbon dioxide, chlorine gas and alum all tend to lower it.
+Soda ash raises pH and alkalinity, so a falling pH warns that the feed has dropped or stopped.
 
-### 316: Turbidity analysis (easy)
+### 316: Turbidity analysis (medium)
 
-Why is a turbidity cell wiped clean and inspected before a reading?
+A turbidity sample from a cold tap fogs the outside of the cell. What should the operator do?
 
-- **A.** Smudges react with the water and shift its pH
-- **B.** Fingerprints and scratches can bias the light reading
-- **C.** Scratches change the sample's temperature during the test
-- **D.** Marks change the calibration stored in the meter
+- **A.** Heat the cell over a flame
+- **B.** Wipe the cell dry and read it at once
+- **C.** Read it through the fog
+- **D.** Add a drop of soap to the sample
 
-**Answer: B. Fingerprints and scratches can bias the light reading**
+**Answer: B. Wipe the cell dry and read it at once**
 
-A turbidimeter measures scattered light, so marks, dirt and scratches on the glass can scatter or absorb light and bias the reading.
+Moisture on the glass scatters light and makes the reading too high.
 
 ### 317: Turbidity analysis (medium)
 
-Why should a turbidity sample be read soon after it is collected?
+Before a turbidity reading, how should the sample be mixed?
 
-- **A.** The glass cell absorbs particles over time
-- **B.** Chlorine fades and lowers the particle count
-- **C.** Dissolved gases escape and clear the sample
-- **D.** Particles can settle or clump as the sample ages
+- **A.** Let it stand for an hour
+- **B.** Stir it with a metal spoon
+- **C.** Shake it hard until it foams
+- **D.** Turn the bottle over gently
 
-**Answer: D. Particles can settle or clump as the sample ages**
+**Answer: D. Turn the bottle over gently**
 
-Suspended particles can settle, clump or break apart on standing, so prompt reading keeps the result representative of the source.
+Gentle inversion spreads the particles evenly without adding air bubbles, which would raise the reading.
 
 ### 318: Turbidity analysis (medium)
 
-What does a nephelometric turbidimeter actually measure?
+A turbidimeter's lamp has burned out and been replaced. What must be done before it is used for reports?
 
-- **A.** The mass of residue left after drying the sample
-- **B.** Light scattered at an angle by suspended particles
-- **C.** The color produced by dissolved organic matter
-- **D.** The chlorine demand the water would exert
+- **A.** Clean the sample bottles
+- **B.** Calibrate it with standards
+- **C.** Let it warm up overnight
+- **D.** Test it with tap water
 
-**Answer: B. Light scattered at an angle by suspended particles**
+**Answer: B. Calibrate it with standards**
 
-A nephelometer measures light scattered sideways by particles; more particles scatter more light and give a higher NTU value.
+A new lamp can change the amount of light, so the meter must be recalibrated with turbidity standards.
 
 ### 319: Hardness and taste and odor analysis (easy)
 
-Which dissolved pair is mainly responsible for water hardness?
+A customer sees white scale on a shower head. Which test would explain it best?
 
-- **A.** Calcium and magnesium ions
-- **B.** Sodium and potassium ions
-- **C.** Nitrate and phosphate ions
-- **D.** Chloride and sulfate ions
+- **A.** Hardness
+- **B.** Chlorine residual
+- **C.** Nitrate
+- **D.** Coliform
 
-**Answer: A. Calcium and magnesium ions**
+**Answer: A. Hardness**
 
-Hardness comes chiefly from dissolved calcium and magnesium picked up from rock such as limestone and dolomite.
+Calcium carbonate scale comes from hard water, so a hardness test shows how much calcium and magnesium is present.
 
 ### 320: Hardness and taste and odor analysis (medium)
 
-Which dissolved metal most commonly gives water a metallic taste?
+A customer near a new subdivision reports water that tastes like metal after a weekend away. What is a likely cause?
 
-- **A.** Bicarbonate dissolved in the water
-- **B.** Silica dissolved in the water
-- **C.** Iron dissolved in the water
-- **D.** Calcium dissolved in the water
+- **A.** Algae grew in the water heater
+- **B.** Fluoride settled in the service line pipe
+- **C.** Water stood in the home's metal pipes
+- **D.** Chlorine built up in the main
 
-**Answer: C. Iron dissolved in the water**
+**Answer: C. Water stood in the home's metal pipes**
 
-Iron, like manganese, imparts a metallic flavor at modest levels and can stain fixtures, while calcium and bicarbonate have little taste.
+Standing water dissolves small amounts of copper, iron or zinc from plumbing. Flushing the tap usually clears it.
 
 ### 321: Hardness and taste and odor analysis (medium)
 
-A strong chlorinous smell appears though free chlorine is low. What is a likely source?
+Which test helps explain a strong swimming-pool smell in tap water?
 
-- **A.** Combined chlorine compounds in the water
-- **B.** High pH from the caustic soda feed
-- **C.** Hydrogen sulfide released in the main
-- **D.** Dissolved hardness minerals at high levels
+- **A.** Free and total chlorine
+- **B.** Sodium and chloride
+- **C.** Iron and manganese
+- **D.** Hardness and alkalinity
 
-**Answer: A. Combined chlorine compounds in the water**
+**Answer: A. Free and total chlorine**
 
-Combined chlorine compounds such as chloramines often cause a strong chlorinous smell even when the free chlorine residual is low.
+A low free reading with a higher total reading shows combined chlorine, which causes the pool smell.
 
 ### 322: Microbiological analysis (medium)
 
-Why are coliform bacteria used as indicators in drinking water?
+A routine sample is coliform-positive but E. coli-negative. What does this mean?
 
-- **A.** They are harder to detect than true pathogens
-- **B.** They show the chlorine residual has risen too high
-- **C.** Their presence signals that contamination may have entered
-- **D.** They cause most waterborne illness directly
+- **A.** The water needs more fluoride
+- **B.** The laboratory has made an error
+- **C.** Something may be letting bacteria in
+- **D.** The water contains sewage
 
-**Answer: C. Their presence signals that contamination may have entered**
+**Answer: C. Something may be letting bacteria in**
 
-Coliforms are easy to detect and indicate that outside material may have entered the water, so a positive result calls for follow-up.
+Coliforms show that a pathway may exist. E. coli would be a stronger sign of fecal contamination.
 
 ### 323: Microbiological analysis (easy)
 
@@ -4196,7 +4196,7 @@ A lab returns a presence/absence coliform result for a routine sample. What does
 
 - **A.** The identity of each organism in the sample
 - **B.** Whether coliforms were detected, without a count
-- **C.** The chlorine residual remaining in the bottle
+- **C.** The chlorine residual that remained in the sample bottle
 - **D.** The precise number of coliforms per 100 mL
 
 **Answer: B. Whether coliforms were detected, without a count**
@@ -4205,16 +4205,16 @@ A presence/absence test gives only a yes-or-no for coliforms in the portion test
 
 ### 324: Microbiological analysis (medium)
 
-Which pair of organisms resists ordinary disinfection and is a surface-water concern?
+Which organism is a bacterium that can cause serious illness from contaminated water?
 
-- **A.** Salmonella and Shigella
-- **B.** Legionella and Pseudomonas
-- **C.** Norovirus and rotavirus
-- **D.** Giardia and Cryptosporidium
+- **A.** Giardia
+- **B.** Hepatitis A
+- **C.** Cryptosporidium
+- **D.** E. coli O157:H7
 
-**Answer: D. Giardia and Cryptosporidium**
+**Answer: D. E. coli O157:H7**
 
-Giardia and Cryptosporidium form cysts and oocysts that resist normal chlorine doses, so filtration is an important barrier for surface water.
+E. coli O157:H7 is a bacterium. Giardia and Cryptosporidium are protozoa, and hepatitis A is a virus.
 
 ### 325: Microbiological analysis (easy)
 
@@ -4222,7 +4222,7 @@ Why is a sterile technique used when collecting a sample for a coliform test?
 
 - **A.** It raises the chlorine residual held in the bottle
 - **B.** Added organisms would produce a false positive result
-- **C.** It keeps the sample pH from drifting during transit
+- **C.** It keeps the sample pH from drifting while it is in transit
 - **D.** It concentrates the bacteria for easier counting
 
 **Answer: B. Added organisms would produce a false positive result**
@@ -4231,29 +4231,29 @@ Introducing organisms during collection would cause a false positive, so the bot
 
 ### 326: Unit processes and water quality reports (easy)
 
-In a conventional surface-water plant, which sequence lists the main steps in order?
+Which step in a conventional plant comes right after flocculation?
 
-- **A.** Sedimentation, coagulation, disinfection, flocculation, filtration
-- **B.** Disinfection, coagulation, filtration, flocculation, sedimentation
-- **C.** Filtration, sedimentation, flocculation, coagulation, disinfection
-- **D.** Coagulation, flocculation, sedimentation, filtration, disinfection
+- **A.** Disinfection
+- **B.** Rapid mixing
+- **C.** Filtration
+- **D.** Sedimentation
 
-**Answer: D. Coagulation, flocculation, sedimentation, filtration, disinfection**
+**Answer: D. Sedimentation**
 
-Chemicals mix in first, floc grows and settles, the remainder is filtered, and disinfection protects the finished water.
+Floc that has grown in the flocculation basin settles out in the sedimentation basin before the filters.
 
 ### 327: Unit processes and water quality reports (medium)
 
-A water quality report lists turbidity at 0.08 NTU and pH at 7.6. How should these be read together?
+A daily log shows filtered turbidity of 0.05, 0.06, 0.05 and 0.42 NTU at four-hour intervals. What should the operator do?
 
-- **A.** The water is very cloudy and strongly acidic
-- **B.** The water is very clear and strongly acidic
-- **C.** The water is very clear and slightly basic
-- **D.** The water is very cloudy and slightly basic
+- **A.** Average the four and record 0.15 NTU
+- **B.** Cross out the 0.42 as a mistake
+- **C.** Look into the 0.42 reading at once
+- **D.** Wait for next week's readings
 
-**Answer: C. The water is very clear and slightly basic**
+**Answer: C. Look into the 0.42 reading at once**
 
-A turbidity of 0.08 NTU means very few particles, and a pH of 7.6 is slightly above neutral, so slightly basic.
+A sudden jump could mean filter breakthrough or a meter fault. It must be checked and recorded as it was read.
 
 ### 328: Unit processes and water quality reports (medium)
 
@@ -4270,42 +4270,42 @@ Sedimentation lets floc settle by gravity, reducing the solids load that reaches
 
 ### 329: Standards, MCLs and Waterworks Standards (medium)
 
-An operator sorts two standards, one for health and one for taste and color. Which pairing is correct?
+Which of these has a secondary standard?
 
-- **A.** Both count as primary because both reach customers
-- **B.** The health-based one is secondary; the aesthetic one primary
-- **C.** The health-based one is primary; the aesthetic one secondary
-- **D.** Both count as secondary because neither is enforced
+- **A.** Nitrate
+- **B.** Arsenic
+- **C.** Color
+- **D.** E. coli
 
-**Answer: C. The health-based one is primary; the aesthetic one secondary**
+**Answer: C. Color**
 
-Primary standards address health effects, and secondary standards address aesthetic qualities such as taste, color and staining.
+Color affects how water looks, so its limit is secondary. Arsenic, nitrate and E. coli affect health and have primary limits.
 
 ### 330: Standards, MCLs and Waterworks Standards (easy)
 
-What does a maximum contaminant level specify?
+A contaminant's limit is 0.010 mg/L and the sample result is 0.008 mg/L. Is the water in compliance?
 
-- **A.** The highest concentration of a contaminant allowed in delivered water
-- **B.** The concentration found in the raw source water
-- **C.** The lowest level a laboratory instrument can reliably detect in a sample
-- **D.** The average amount the plant removes each day
+- **A.** Yes, since the result is below the limit
+- **B.** It depends on the taste of the water
+- **C.** No, since some of it was detected
+- **D.** No, since the result is just above the limit
 
-**Answer: A. The highest concentration of a contaminant allowed in delivered water**
+**Answer: A. Yes, since the result is below the limit**
 
-An MCL is an enforceable ceiling for a contaminant in finished drinking water, set to protect public health.
+A result below the maximum contaminant level complies, though a result close to the limit should be watched.
 
 ### 331: Standards, MCLs and Waterworks Standards (medium)
 
-What is the general purpose of the California Waterworks Standards?
+Which California rules set requirements for wells, tanks and water mains?
 
-- **A.** To describe the exam topics for each operator grade
-- **B.** To set minimum requirements for facility design and operation
-- **C.** To list every contaminant for the annual report
-- **D.** To give safe handling rules for plant chemicals
+- **A.** The Clean Air Act
+- **B.** The Waterworks Standards
+- **C.** The California Building Code
+- **D.** The California Vehicle Code
 
-**Answer: B. To set minimum requirements for facility design and operation**
+**Answer: B. The Waterworks Standards**
 
-The Waterworks Standards set minimum design, construction and operation requirements so public water systems reliably deliver safe water.
+The California Waterworks Standards in Title 22 cover the design and construction of water system facilities.
 
 ### 332: Reports, notification and records (easy)
 
@@ -4320,44 +4320,44 @@ A customer asks for a yearly summary of the water's source and what was detected
 
 The Consumer Confidence Report summarizes the source, detected contaminants and how the water compares with standards each year.
 
-### 333: Reports, notification and records (medium)
+### 333: Reports, notification and records (easy)
 
-Why does a water system issue public notification for certain events?
+Which event calls for the fastest public notice?
 
-- **A.** To inform customers of a possible health risk or violation
-- **B.** To ask customers to vote on water rate changes
-- **C.** To advertise plant improvements the utility made
-- **D.** To collect opinions on the taste of the water
+- **A.** E. coli found in the drinking water
+- **B.** Slightly high iron
+- **C.** A late monthly report
+- **D.** A change in the billing address
 
-**Answer: A. To inform customers of a possible health risk or violation**
+**Answer: A. E. coli found in the drinking water**
 
-Public notification lets people take protective steps when there is a possible risk or a rule violation that could affect them.
+E. coli is an acute risk to health, so customers must be told within 24 hours.
 
 ### 334: Reports, notification and records (medium)
 
-Why are monitoring and operating records kept over time?
+How should a mistake in a written operating log be corrected?
 
-- **A.** They replace the need to collect later samples
-- **B.** They let the operator skip routine equipment checks
-- **C.** They exist only so the utility can set its rates
-- **D.** They show compliance and reveal trends and problems
+- **A.** Cover it with correction fluid and write over it
+- **B.** Leave it alone and tell the next shift
+- **C.** Tear out the page and rewrite the whole day
+- **D.** Draw one line through it, correct it and initial it
 
-**Answer: D. They show compliance and reveal trends and problems**
+**Answer: D. Draw one line through it, correct it and initial it**
 
-Good records prove required work was done and help spot water-quality changes before they become violations.
+A single line keeps the first entry readable and shows who made the change, so the record can still be trusted.
 
-### 335: Named drinking water rules (hard)
+### 335: Named drinking water rules (easy)
 
-Which rule-and-concern pairing is correct?
+Which rule limits trihalomethanes in drinking water?
 
-- **A.** Total Coliform Rule with lead at the customer tap
-- **B.** Groundwater Rule with turbidity from the plant filters after a storm
-- **C.** Disinfectants and Disinfection Byproducts Rule with trihalomethanes
-- **D.** Surface Water Treatment Rule with nitrate in wells
+- **A.** The Lead and Copper Rule
+- **B.** The Revised Total Coliform Rule
+- **C.** The Disinfection Byproducts Rule
+- **D.** The Total Coliform Rule
 
-**Answer: C. Disinfectants and Disinfection Byproducts Rule with trihalomethanes**
+**Answer: C. The Disinfection Byproducts Rule**
 
-The byproducts rule addresses compounds such as trihalomethanes that form when disinfectants react with organic matter.
+Trihalomethanes form when chlorine reacts with organic matter, so they are covered by the disinfection byproducts rules.
 
 ### 336: Named drinking water rules (medium)
 
@@ -4372,18 +4372,18 @@ A system samples at customers' taps and tunes its corrosion control. Which rule 
 
 Lead and copper usually enter at the tap from plumbing, so the rule emphasizes corrosion control and tap sampling at homes.
 
-### 337: Named drinking water rules (medium)
+### 337: Named drinking water rules (easy)
 
-What does the Surface Water Treatment Rule require of surface sources?
+A town switches from a deep well to a river. Which treatment step will it most likely need to add?
 
-- **A.** A seal on wells against surface flooding
-- **B.** A set schedule for flushing system hydrants
-- **C.** A cap on the chlorine dose fed at the plant
-- **D.** Disinfection and generally filtration of the water
+- **A.** Softening
+- **B.** Aeration
+- **C.** Fluoridation
+- **D.** Filtration
 
-**Answer: D. Disinfection and generally filtration of the water**
+**Answer: D. Filtration**
 
-Surface water carries pathogens, so the rule requires disinfection and generally filtration unless strict avoidance criteria are met.
+Surface water carries particles and pathogens, so it generally must be filtered as well as disinfected.
 
 ### 338: Named drinking water rules (medium)
 
@@ -4400,16 +4400,16 @@ The rule uses coliform results as an indicator that the system may be open to co
 
 ### 339: Pathogens, violations and corrective action (medium)
 
-A system confirms it has violated a drinking water standard. What is a sound general response?
+An operator finds that last month's coliform sample was never taken. What is the right action?
 
-- **A.** Wait for the next sample to see if it repeats
-- **B.** Find the cause, correct it, and notify as required
-- **C.** Notify the regulator but delay customer notice
-- **D.** Treat it as a lab error and resample quietly
+- **A.** Write in a result from another month
+- **B.** Report the missed sample as required
+- **C.** Take two samples and change one date
+- **D.** Wait for the state to ask about it
 
-**Answer: B. Find the cause, correct it, and notify as required**
+**Answer: B. Report the missed sample as required**
 
-A violation calls for investigating and fixing the cause and meeting the notice and reporting duties rather than waiting or delaying.
+A missed sample is a monitoring violation. False records are far more serious and can cost an operator the certificate.
 
 ### 340: Pathogens, violations and corrective action (easy)
 
@@ -4424,90 +4424,90 @@ A trainee asks how to classify Giardia and Cryptosporidium among waterborne orga
 
 Giardia and Cryptosporidium are protozoa whose cysts and oocysts resist some disinfectants, so filtration is an important barrier.
 
-### 341: Pathogens, violations and corrective action (hard)
+### 341: Pathogens, violations and corrective action (medium)
 
-Why do operators watch Cryptosporidium closely in surface water?
+Which treatment works on Cryptosporidium when chlorine does not?
 
-- **A.** Its presence turns the water a visible green
-- **B.** Its cells multiply quickly in the contact basin
-- **C.** Its toxins survive even after the water is boiled
-- **D.** Its oocysts resist chlorine, so filtration matters
+- **A.** Aeration and storage
+- **B.** Fluoride and a higher alum dose
+- **C.** Lime and soda ash
+- **D.** Filtration and ultraviolet light
 
-**Answer: D. Its oocysts resist chlorine, so filtration matters**
+**Answer: D. Filtration and ultraviolet light**
 
-Cryptosporidium oocysts tolerate normal chlorine doses, so physical removal by good filtration is the key control.
+Good filtration removes oocysts, and ultraviolet light inactivates them. Normal chlorine doses have little effect.
 
-### 342: Safe work habits, hazards and PPE (medium)
+### 342: Safe work habits, hazards and PPE (easy)
 
-Why must protective equipment be chosen for the specific hazard present?
+An operator will pour liquid caustic soda. Which gear is needed?
 
-- **A.** Heavier gear protects against any hazard equally
-- **B.** Rules require identical gear for every task
-- **C.** The wrong gear may give little real protection
-- **D.** Protective gear mainly keeps work clothing clean
+- **A.** Ear plugs and leather boots
+- **B.** Safety glasses with cloth work gloves
+- **C.** Goggles, face shield, gloves and apron
+- **D.** A dust mask and a hard hat
 
-**Answer: C. The wrong gear may give little real protection**
+**Answer: C. Goggles, face shield, gloves and apron**
 
-PPE must match the hazard, such as splash goggles for liquid chemicals or hearing protection for loud equipment, or it may not protect.
+Caustic soda burns skin and eyes, so splash protection that resists the chemical is needed.
 
-### 343: Safe work habits, hazards and PPE (medium)
+### 343: Safe work habits, hazards and PPE (easy)
 
-What should an operator do about a damaged rung on a tank access ladder?
+An operator must climb a 20-foot fixed ladder to a tank hatch. What should be done first?
 
-- **A.** Mark the rung with paint and keep using it
-- **B.** Take it out of service and report it for repair
-- **C.** Wrap the rung with tape and continue work
-- **D.** Use it carefully since only one rung is bad
+- **A.** Climb quickly to finish before dark
+- **B.** Inspect the ladder and fall protection
+- **C.** Remove the safety cage for more room
+- **D.** Carry the tools up in one hand
 
-**Answer: B. Take it out of service and report it for repair**
+**Answer: B. Inspect the ladder and fall protection**
 
-A damaged ladder is a fall hazard, so it should be removed from use and reported for proper repair rather than patched.
+Rungs, anchors and fall protection are checked before each climb. Tools are raised with a rope or carried in a belt.
 
 ### 344: Safe work habits, hazards and PPE (easy)
 
-Which condition is an unsafe situation an operator should correct and report?
+A coupling guard was left off a running pump after a repair. What should the operator do?
 
-- **A.** A wet, unmarked floor beside a running pump
-- **B.** A clear, dry walkway between two basins
-- **C.** A labeled chemical stored in its proper area
-- **D.** A guard fitted correctly over a coupling
+- **A.** Shut the pump down and refit the guard
+- **B.** Refit the guard while the shaft is turning
+- **C.** Hang a sign and leave the pump running
+- **D.** Tell others to stay to the left side
 
-**Answer: A. A wet, unmarked floor beside a running pump**
+**Answer: A. Shut the pump down and refit the guard**
 
-A wet, unmarked floor near equipment is a slip and electrical hazard that should be cleaned, marked and reported.
+An open rotating coupling can catch clothing or a hand. The guard goes back on only after the pump is stopped and locked out.
 
-### 345: Chemical hazards, SDS and compressed gas (medium)
+### 345: Chemical hazards, SDS and compressed gas (easy)
 
-Why are chlorine and ammonia products stored apart from each other?
+A delivery of acid arrives and the only open space is beside the bleach tank. What should be done?
 
-- **A.** They cancel each other's strength while in storage
-- **B.** Contact can release toxic gas or form harmful compounds
-- **C.** They give off a similar odor that confuses staff
-- **D.** They need different temperatures to remain stable
+- **A.** Put a wooden board between them
+- **B.** Store the acid in a separate area
+- **C.** Store them together for one night
+- **D.** Place the acid on top of the bleach tank
 
-**Answer: B. Contact can release toxic gas or form harmful compounds**
+**Answer: B. Store the acid in a separate area**
 
-Incompatible chemicals can react dangerously, so separate storage prevents mixing from leaks and the release of hazardous gas.
+Acid mixed with bleach gives off toxic chlorine gas, so the two are kept apart with separate containment.
 
 ### 346: Chemical hazards, SDS and compressed gas (easy)
 
-What information does a safety data sheet provide for a chemical?
+Which part of a safety data sheet should be read right after a chemical splash?
 
-- **A.** The daily dose the plant should feed
-- **B.** The purchase price and the delivery schedule
-- **C.** Hazards, handling, storage, first aid and spill steps
-- **D.** The lab method used to measure it in water
+- **A.** Shelf life
+- **B.** Transport information
+- **C.** First-aid measures
+- **D.** Supplier's address
 
-**Answer: C. Hazards, handling, storage, first aid and spill steps**
+**Answer: C. First-aid measures**
 
-A safety data sheet lists a chemical's hazards and safe-handling, storage, first-aid and spill information for workers.
+The first-aid section gives the steps to take after contact with skin or eyes, or after breathing the chemical.
 
 ### 347: Chemical hazards, SDS and compressed gas (medium)
 
 An operator stores a spare chlorine cylinder in the chemical room. Which handling practice is correct?
 
 - **A.** Place it beside a heater to keep the gas warm
-- **B.** Lay it on its side on the floor for stability
+- **B.** Lay it on its side on the floor so that it is stable
 - **C.** Remove the valve cap so it is ready for use
 - **D.** Stand it upright and secure it against tipping
 
@@ -4528,31 +4528,31 @@ Why is a tank or vault often treated as a permit-required confined space?
 
 A permit space is hard to enter or exit and may have low oxygen or toxic gas, so entry is controlled by a written permit and precautions.
 
-### 349: Confined space, electrical safety and lockout (easy)
+### 349: Confined space, electrical safety and lockout (medium)
 
-What is the purpose of lockout/tagout before servicing a pump?
+Two mechanics work on the same pump. How many locks should be on the disconnect?
 
-- **A.** To keep the equipment from starting during the work
-- **B.** To record the hours the pump has run
-- **C.** To mark the pump as ready for a quick restart
-- **D.** To show the pump was lubricated that day
+- **A.** Two, one from each mechanic
+- **B.** One, shared by both of them
+- **C.** One, from the senior mechanic
+- **D.** No lock, if a tag is in place
 
-**Answer: A. To keep the equipment from starting during the work**
+**Answer: A. Two, one from each mechanic**
 
-Locks and tags isolate energy sources so the machine cannot start unexpectedly and injure the worker during maintenance.
+Each person applies a lock, so the pump cannot be energized until both have finished and removed theirs.
 
 ### 350: Confined space, electrical safety and lockout (easy)
 
-Why is water near electrical equipment a serious hazard?
+An operator must reset a breaker while standing on a wet floor. What is the safest choice?
 
-- **A.** It insulates the wiring and improves safety
-- **B.** It makes the equipment run faster than normal
-- **C.** It conducts current and raises the shock risk
-- **D.** It cools the wiring and slows the current
+- **A.** Ask someone else to stand in the water
+- **B.** Wear leather gloves and stay on the wet floor
+- **C.** Dry the floor or use an insulated mat first
+- **D.** Reset it quickly with one hand
 
-**Answer: C. It conducts current and raises the shock risk**
+**Answer: C. Dry the floor or use an insulated mat first**
 
-Wet conditions lower resistance so a person can receive a serious shock, which is why electrical equipment is kept dry.
+Water lowers the body's resistance to current and makes a shock more severe.
 
 ### 351: Coagulation, flocculation and sedimentation control (medium)
 
@@ -4650,7 +4650,7 @@ Sedimentation drops out most of the floc so filters receive a lighter solids loa
 Tapered flocculation uses decreasing mixing energy from the first to the last stage. Why?
 
 - **A.** It lowers the coagulant dose the plant needs
-- **B.** Later stages add more energy to settle the floc
+- **B.** Later stages add more energy so that the floc settles
 - **C.** Strong mixing builds floc, gentle mixing keeps it
 - **D.** It shortens the flocculation basin detention
 
@@ -4701,7 +4701,7 @@ Rapid head loss usually means the filter is catching more solids than it should,
 
 Why does the operator filter to waste after backwashing a filter?
 
-- **A.** To cool the washed filter media before service
+- **A.** To cool the washed filter media before it is used
 - **B.** To rinse disinfectant out of the clean media
 - **C.** To keep ripening turbidity out of finished water
 - **D.** To raise the filter head loss before the run
@@ -4717,7 +4717,7 @@ A filter backwash does not fully clean the media and mudballs form over time. Wh
 - **A.** Filter run times that are far too short
 - **B.** Backwash rate too low to fluidize the media
 - **C.** A turbidimeter reading that drifts high
-- **D.** Backwash rate so high it floats media out
+- **D.** Backwash rate so high that it floats media out
 
 **Answer: B. Backwash rate too low to fluidize the media**
 
@@ -4753,12 +4753,12 @@ Head loss rises as the filter captures floc, which is normal and tells the opera
 
 A surface plant must meet a Giardia log inactivation but its measured CT is below target at cold water and low pH. What raises CT fastest without new equipment?
 
-- **A.** Switch the online turbidimeter to a new range
-- **B.** Raise the chlorine residual or the contact time
-- **C.** Lower the clearwell level to speed throughput
-- **D.** Raise the plant flow rate to add turbulence
+- **A.** Change the range of the turbidimeter
+- **B.** Raise the chlorine residual or contact time
+- **C.** Lower the clearwell level to speed the flow
+- **D.** Raise the plant flow to add turbulence
 
-**Answer: B. Raise the chlorine residual or the contact time**
+**Answer: B. Raise the chlorine residual or contact time**
 
 CT equals residual times contact time, so raising either the disinfectant concentration or the contact time increases inactivation.
 
@@ -4766,12 +4766,12 @@ CT equals residual times contact time, so raising either the disinfectant concen
 
 Finished water TTHM results trend upward toward the 0.080 mg/L MCL over several quarters. Which operational change most directly lowers them?
 
-- **A.** Reduce organic precursors before chlorination
-- **B.** Increase the filtration rate through the beds
-- **C.** Raise the chlorine dose at the clearwell
-- **D.** Shorten the finished water storage time less
+- **A.** Remove organic matter before chlorination
+- **B.** Raise the filtration rate
+- **C.** Raise the chlorine dose fed at the clearwell
+- **D.** Hold finished water in storage longer
 
-**Answer: A. Reduce organic precursors before chlorination**
+**Answer: A. Remove organic matter before chlorination**
 
 Trihalomethanes form when chlorine reacts with organic precursors, so removing organics upstream lowers byproduct formation.
 
@@ -4779,7 +4779,7 @@ Trihalomethanes form when chlorine reacts with organic precursors, so removing o
 
 Why might a system switch from free chlorine to chloramines for distribution?
 
-- **A.** Chloramines remove turbidity within the filters
+- **A.** Chloramines remove more turbidity within the filters
 - **B.** Chloramines raise the finished water pH sharply
 - **C.** Chloramines form fewer byproducts and last longer
 - **D.** Chloramines disinfect much faster at the plant
@@ -4792,7 +4792,7 @@ Chloramine is a weaker but more stable residual that forms fewer trihalomethanes
 
 A plant's CT credit depends on the clearwell baffling factor. A poorly baffled clearwell most likely means what?
 
-- **A.** The measured chlorine residual rises on its own
+- **A.** The measured chlorine residual rises without any feed
 - **B.** Short-circuiting lowers the effective contact time
 - **C.** The raw water turbidity falls much faster
 - **D.** The required CT value drops on its own too
@@ -4870,12 +4870,12 @@ A saturator relies on contact with the salt bed, so a low level or caked bed giv
 
 A reservoir develops a seasonal taste-and-odor episode from an algae bloom. Which source-control action best suits a T1 operator?
 
-- **A.** Shift the intake depth to draw better water
-- **B.** Raise the plant flow rate to dilute the odor
-- **C.** Stop chlorination until the algae bloom clears
-- **D.** Lower the clearwell chlorine residual to zero
+- **A.** Move the intake depth to draw better water
+- **B.** Raise the plant flow to dilute the odor
+- **C.** Stop chlorination until the bloom has ended
+- **D.** Lower the chlorine residual to zero
 
-**Answer: A. Shift the intake depth to draw better water**
+**Answer: A. Move the intake depth to draw better water**
 
 A multi-level intake lets the operator draw from a depth with fewer algae and less odor, easing the treatment burden.
 
@@ -4912,7 +4912,7 @@ An intake screen shows a rising differential pressure over a week. What does thi
 - **A.** The reservoir water level has risen sharply
 - **B.** Debris is blinding the screen and needs cleaning
 - **C.** The clearwell chlorine residual is too high
-- **D.** The finished water demand has suddenly dropped
+- **D.** The demand for finished water has suddenly dropped
 
 **Answer: B. Debris is blinding the screen and needs cleaning**
 
@@ -5000,12 +5000,12 @@ Red and black staining is typical of dissolved iron and manganese, which are oxi
 
 To treat a groundwater with moderate iron and manganese at a small system, which approach is most common?
 
-- **A.** Raise the finished water fluoride level
-- **B.** Blend it with a higher-iron second well
-- **C.** Add a coagulant to lower the pH sharply
-- **D.** Oxidize the metals and filter the solids
+- **A.** Raise the fluoride dose
+- **B.** Blend it with a well that has more iron
+- **C.** Add acid to lower the pH
+- **D.** Oxidize the metals and filter them out
 
-**Answer: D. Oxidize the metals and filter the solids**
+**Answer: D. Oxidize the metals and filter them out**
 
 Iron and manganese are oxidized to insoluble forms by chlorine or aeration and then removed by filtration.
 
@@ -5028,7 +5028,7 @@ A system exceeds the lead action level at customer taps. Which treatment change 
 
 - **A.** Adjust pH and alkalinity to control corrosion
 - **B.** Lower the finished water pH toward acidic
-- **C.** Increase the plant flow rate quite sharply
+- **C.** Increase the plant flow rate by a large amount
 - **D.** Raise the chlorine dose fed at the plant
 
 **Answer: A. Adjust pH and alkalinity to control corrosion**
@@ -5040,7 +5040,7 @@ Lead usually enters at household plumbing, so optimizing corrosion control throu
 Why does low-pH, low-alkalinity water tend to be corrosive in the distribution system?
 
 - **A.** It thickens the pipe wall scale
-- **B.** It raises the chlorine residual too high
+- **B.** It raises the chlorine residual to a high level
 - **C.** It dissolves metals from pipes and solder
 - **D.** It increases the water temperature
 
@@ -5052,12 +5052,12 @@ Soft, low-pH water is aggressive and leaches lead and copper from plumbing, whic
 
 A plant has a short-term taste-and-odor event and cannot change its intake. Which treatment chemical is commonly added?
 
-- **A.** Extra fluoride at the clearwell outlet
-- **B.** Sodium added to raise the hardness
-- **C.** Powdered activated carbon before filtration
-- **D.** A second coagulant aid dose by itself
+- **A.** Extra fluoride at the clearwell
+- **B.** Sodium chloride
+- **C.** Powdered activated carbon
+- **D.** A second coagulant
 
-**Answer: C. Powdered activated carbon before filtration**
+**Answer: C. Powdered activated carbon**
 
 Powdered activated carbon adsorbs taste-and-odor compounds and is dosed upstream of filtration during such episodes.
 
@@ -5089,36 +5089,36 @@ A rotten-egg smell indicates hydrogen sulfide, treated by aeration or oxidation 
 
 ### 392: Breakpoint chlorination and residual (hard)
 
-During breakpoint chlorination the residual rises, then falls, then rises again. What does the dip represent?
+Which reading tells an operator that a plant is past the breakpoint?
 
-- **A.** The raw flow meter reading drifting low
-- **B.** Chlorine destroying chloramines and demand
-- **C.** The filters catching extra floc particles
-- **D.** The pH climbing above its target point
+- **A.** Total chlorine is zero
+- **B.** Free chlorine is almost equal to total chlorine
+- **C.** Total chlorine is much higher than free chlorine
+- **D.** Free chlorine is zero
 
-**Answer: B. Chlorine destroying chloramines and demand**
+**Answer: B. Free chlorine is almost equal to total chlorine**
 
-Past the dip, added chlorine oxidizes chloramines and other demand before a free chlorine residual builds.
+Past the breakpoint, most of the residual is free chlorine and little combined chlorine remains.
 
-### 393: Breakpoint chlorination and residual (medium)
+### 393: Breakpoint chlorination and residual (hard)
 
-Why does a plant aim to feed past the breakpoint when using free chlorine?
+A well has 0.5 mg/L of ammonia. About how much chlorine is needed to reach breakpoint, using a 10 to 1 ratio?
 
-- **A.** To lower the plant flow rate
-- **B.** To raise the water pH to neutral
-- **C.** To leave a free chlorine residual
-- **D.** To cut the fluoride feed in half
+- **A.** 50 mg/L
+- **B.** 0.05 mg/L
+- **C.** 5 mg/L
+- **D.** 0.5 mg/L
 
-**Answer: C. To leave a free chlorine residual**
+**Answer: C. 5 mg/L**
 
-Feeding past breakpoint satisfies demand and leaves a free chlorine residual, which disinfects more strongly than combined forms.
+At 10 parts of chlorine to 1 part of ammonia, 0.5 x 10 = 5 mg/L.
 
 ### 394: Softening and stabilization (medium)
 
 A lime-softening plant produces water that deposits scale in the distribution mains. What finishing step prevents this?
 
 - **A.** Recarbonation to stabilize the water
-- **B.** Extra fluoride added at the plant
+- **B.** Extra fluoride added at the plant outlet
 - **C.** A higher coagulant dose upstream
 - **D.** A faster rate through the filters
 
@@ -5172,7 +5172,7 @@ Why might a plant add a pre-oxidant at the intake?
 - **A.** To control algae and oxidize iron early
 - **B.** To lower the finished water hardness
 - **C.** To replace the main disinfection step
-- **D.** To raise the sedimentation basin level
+- **D.** To raise the level of the settling basin
 
 **Answer: A. To control algae and oxidize iron early**
 
@@ -5196,7 +5196,7 @@ The clearwell dose maintains the disinfectant residual over the required contact
 A clearwell level swings low during peak demand and the operator worries about CT. Why does a low level matter?
 
 - **A.** It increases the filter run length a lot
-- **B.** It raises the free chlorine residual too high
+- **B.** It raises the free chlorine residual far too high
 - **C.** It lowers the raw water turbidity reading
 - **D.** Less volume cuts the disinfection contact time
 
@@ -5273,7 +5273,7 @@ Anoxic bottom water dissolves iron and manganese and builds taste-and-odor compo
 
 A reservoir turns over in fall and the whole water column mixes. What should the plant expect?
 
-- **A.** A permanent drop in the raw turbidity
+- **A.** A permanent drop in raw water turbidity
 - **B.** A rise in the finished water fluoride
 - **C.** No change in the treatment demand
 - **D.** A short spell of worse raw water quality
@@ -5287,7 +5287,7 @@ Turnover mixes poor-quality bottom water through the column, briefly raising tre
 Why does a multi-level intake help during stratification?
 
 - **A.** It lets the operator draw the best layer
-- **B.** It lowers the coagulation chemical use
+- **B.** It lowers the use of coagulation chemicals
 - **C.** It raises the reservoir water level
 - **D.** It lowers the overall plant flow rate
 
@@ -5315,7 +5315,7 @@ What is a key goal of a source water protection program?
 - **A.** Reduce contaminants entering the supply
 - **B.** Replace the plant disinfection step
 - **C.** Lower the finished water pressure
-- **D.** Raise the plant flow during droughts
+- **D.** Raise the plant flow during dry summers
 
 **Answer: A. Reduce contaminants entering the supply**
 
@@ -5419,7 +5419,7 @@ Why is a surface source generally treated as higher-risk than a protected deep a
 - **A.** It is more exposed to pathogens and runoff
 - **B.** It holds much more dissolved fluoride
 - **C.** It has a higher raw storage volume
-- **D.** It has a lower average water temperature
+- **D.** It has a lower average temperature all year
 
 **Answer: A. It is more exposed to pathogens and runoff**
 
@@ -5457,25 +5457,25 @@ Why does a utility keep more than one approved source when possible?
 
 - **A.** To raise the monthly water billing rate
 - **B.** To add fluoride to the water faster
-- **C.** To lower the distribution plant pressure
+- **C.** To lower the pressure in the distribution system
 - **D.** To keep water flowing if one source fails
 
 **Answer: D. To keep water flowing if one source fails**
 
 Multiple approved sources give redundancy so the system keeps delivering safe water if one source is lost.
 
-### 421: Turbidity, organics and seasonal risk (medium)
+### 421: Turbidity, organics and seasonal risk (easy)
 
-Why is raw water turbidity a concern for disinfection, not just filtration?
+Raw water turbidity doubles after a storm. Which filter effect should the operator expect?
 
-- **A.** Particles can shield pathogens from disinfectant
-- **B.** Turbidity raises the finished water pressure
-- **C.** Turbidity lowers the needed chlorine dose
-- **D.** Turbidity adds fluoride into the water
+- **A.** Shorter filter runs
+- **B.** Longer filter runs
+- **C.** Lower head loss
+- **D.** Cleaner backwash water
 
-**Answer: A. Particles can shield pathogens from disinfectant**
+**Answer: A. Shorter filter runs**
 
-Particles can shelter pathogens from disinfectant, so turbidity must be controlled for disinfection to be reliable.
+More solids reach the filters, so they load up faster and need backwashing sooner.
 
 ### 422: Turbidity, organics and seasonal risk (medium)
 
@@ -5533,38 +5533,38 @@ Source type determines whether filtration is required and what monitoring applie
 
 An operator's benchtop turbidimeter reads higher than the online unit on the same water. What should be checked first?
 
-- **A.** Whether the raw water intake pump is running at its rated capacity
+- **A.** The age of the online unit's display screen
 - **B.** The calibration and the cleanliness of the cells
-- **C.** The clearwell overflow weir
-- **D.** The distribution system pressure
+- **C.** The time of day when the sample was taken
+- **D.** The size of the bottle used for the sample
 
 **Answer: B. The calibration and the cleanliness of the cells**
 
 A mismatch between turbidimeters usually traces to calibration drift or dirty cells, so those are verified first.
 
-### 427: Turbidity measurement and calibration (medium)
+### 427: Turbidity measurement and calibration (easy)
 
-Why are turbidimeter sample cells kept clean and unscratched?
+A turbidity cell has a deep scratch that will not wipe off. What should the operator do?
 
-- **A.** Clean cells lower the measured pH
-- **B.** Clean cells add chlorine to the sample
-- **C.** Scratches and film scatter light and skew the reading
-- **D.** Clean cells slightly raise the sample water temperature during the test
+- **A.** Read the sample twice
+- **B.** Turn up the lamp
+- **C.** Replace the cell
+- **D.** Fill the scratch with paint
 
-**Answer: C. Scratches and film scatter light and skew the reading**
+**Answer: C. Replace the cell**
 
-Light scattering from scratches or film biases turbidity high, so cells are kept clean and handled by the top.
+A scratch scatters light and gives a false high reading, so a damaged cell should not be used.
 
 ### 428: Turbidity measurement and calibration (medium)
 
 Why is a turbidimeter verified against a known standard?
 
-- **A.** To confirm the reading stays accurate
-- **B.** To add fluoride to the check
-- **C.** To record the daily water production total used for customer billing
-- **D.** To warm up the sample cell
+- **A.** To confirm that the reading is accurate
+- **B.** To warm the lamp to its working temperature
+- **C.** To clean the lens before the next sample
+- **D.** To set the alarm level for the filters
 
-**Answer: A. To confirm the reading stays accurate**
+**Answer: A. To confirm that the reading is accurate**
 
 Checking against a known standard confirms the turbidimeter is accurate so reported values can be trusted.
 
@@ -5572,12 +5572,12 @@ Checking against a known standard confirms the turbidimeter is accurate so repor
 
 A plant uses the DPD method for chlorine. Why read free chlorine first and then total?
 
-- **A.** Both readings are taken at the raw intake before any dosing is started
-- **B.** Total is read before the free value
-- **C.** Free reads first, then reagent gives total
-- **D.** The DPD test uses a dry cell
+- **A.** Free chlorine turns into total chlorine with time
+- **B.** The total reading must be made on a new day
+- **C.** A second reagent is added for the total reading
+- **D.** The free reading uses up the whole sample
 
-**Answer: C. Free reads first, then reagent gives total**
+**Answer: C. A second reagent is added for the total reading**
 
 DPD shows free chlorine first; adding more reagent converts combined chlorine so the second reading gives total.
 
@@ -5585,51 +5585,51 @@ DPD shows free chlorine first; adding more reagent converts combined chlorine so
 
 A DPD free chlorine grab result comes back lower than the online analyzer. What is a likely cause?
 
-- **A.** A delay before testing let the residual decay
-- **B.** The grab sample was collected and tested right at the sampling tap
-- **C.** The analyzer reads in different units
-- **D.** The reagent was added twice
+- **A.** The sample stood too long before it was tested
+- **B.** The sample was tested as soon as it was taken
+- **C.** The sample cell was too clean
+- **D.** The sample came from the same tap as the analyzer
 
-**Answer: A. A delay before testing let the residual decay**
+**Answer: A. The sample stood too long before it was tested**
 
 Chlorine residual decays with time, so a delay between sampling and testing gives a lower grab result than the online reading.
 
-### 431: Chlorine residual testing (medium)
+### 431: Chlorine residual testing (easy)
 
-Why must a chlorine sample be tested quickly after collection?
+Why should a chlorine sample be kept out of direct sunlight before it is tested?
 
-- **A.** The sample must sit for an hour in a dark cabinet before testing
-- **B.** The reagent expires in minutes
-- **C.** The sample needs to warm up first
-- **D.** Residual decays and the reading drifts low
+- **A.** Sunlight adds chlorine
+- **B.** Sunlight cools the sample
+- **C.** Sunlight turns the water hard
+- **D.** Sunlight breaks down chlorine
 
-**Answer: D. Residual decays and the reading drifts low**
+**Answer: D. Sunlight breaks down chlorine**
 
-Chlorine residual is unstable and falls over time, so it is measured right away to reflect true conditions.
+Sunlight destroys free chlorine quickly, so the reading would be lower than the water in the pipe.
 
-### 432: Bacteriological sampling (medium)
+### 432: Bacteriological sampling (easy)
 
-An operator collects a coliform sample from a chlorinated supply. Why does the bottle contain sodium thiosulfate?
+Who normally supplies the bottles for compliance coliform samples?
 
-- **A.** It adds nutrients for growth
-- **B.** It neutralizes chlorine so it stops killing bacteria
-- **C.** The bottle must first be rinsed three times with the sample water
-- **D.** It raises the sample pH
+- **A.** The nearest hardware store
+- **B.** The accredited laboratory
+- **C.** The customer whose tap is sampled
+- **D.** The chemical supplier
 
-**Answer: B. It neutralizes chlorine so it stops killing bacteria**
+**Answer: B. The accredited laboratory**
 
-Thiosulfate quenches the chlorine residual so the result reflects bacteria present, not chlorine acting inside the bottle.
+The laboratory supplies sterile bottles that already contain a dechlorinating agent.
 
 ### 433: Bacteriological sampling (medium)
 
 Why is a coliform sample tap disinfected and run before the sample is drawn?
 
-- **A.** To warm the sample line
-- **B.** The sample is poured from one clean bottle into another before testing
-- **C.** To keep tap contamination out of the sample
-- **D.** To add chlorine to the tap
+- **A.** To cool the water before the bottle is filled
+- **B.** To raise the chlorine residual in the sample
+- **C.** To keep bacteria on the tap out of the sample
+- **D.** To save time when the bottle is labeled
 
-**Answer: C. To keep tap contamination out of the sample**
+**Answer: C. To keep bacteria on the tap out of the sample**
 
 Clearing and disinfecting the tap and running water first keeps faucet contamination from biasing the result.
 
@@ -5637,12 +5637,12 @@ Clearing and disinfecting the tap and running water first keeps faucet contamina
 
 A routine coliform sample is total coliform positive. What is the required next step?
 
-- **A.** Collect repeat samples around that site
-- **B.** Raise the plant fluoride dose
-- **C.** Ignore it until next month
-- **D.** Immediately shut the entire system down and drain every distribution main
+- **A.** Collect repeat samples
+- **B.** Wait for the next monthly sample
+- **C.** Change to a different laboratory
+- **D.** Drain the whole distribution system
 
-**Answer: A. Collect repeat samples around that site**
+**Answer: A. Collect repeat samples**
 
 A positive triggers repeat sampling at and near the site to confirm and locate the problem under the coliform rules.
 
@@ -5650,38 +5650,38 @@ A positive triggers repeat sampling at and near the site to confirm and locate t
 
 Why are bacteriological samples held cold and processed within the holding time?
 
-- **A.** Delay adds turbidity
-- **B.** Samples can be stored at room temperature for several days with no effect
-- **C.** Cold raises the chlorine residual
-- **D.** Warmth and delay change the bacterial count
+- **A.** Bacteria grow only when the sample is cold
+- **B.** Bacteria sink to the bottom of the bottle
+- **C.** Bacteria use up the chlorine in the sample
+- **D.** Bacteria numbers change with heat and time
 
-**Answer: D. Warmth and delay change the bacterial count**
+**Answer: D. Bacteria numbers change with heat and time**
 
 Bacteria grow or die with time and warmth, so samples are iced and analyzed within the method holding time.
 
 ### 436: pH, temperature and jar testing (medium)
 
-Why is a pH meter calibrated with buffers before use?
+After use, how should a pH electrode be stored?
 
-- **A.** To add chlorine to the check
-- **B.** To keep the measured pH accurate
-- **C.** To warm the electrode up
-- **D.** To bring the reading into line with known buffer values across the range
+- **A.** In strong acid
+- **B.** In the maker's storage solution
+- **C.** In distilled water
+- **D.** Dry, wrapped in a clean paper towel
 
-**Answer: B. To keep the measured pH accurate**
+**Answer: B. In the maker's storage solution**
 
-Buffers of known pH set the meter so sample readings are accurate, which matters for coagulation and corrosion control.
+The glass bulb must stay wet in the right solution. Distilled water or drying out damages the electrode.
 
 ### 437: pH, temperature and jar testing (medium)
 
 An operator runs a jar test. What does the best jar tell the operator?
 
-- **A.** The exact chlorine residual that will leave the clearwell after contact
-- **B.** The distribution pressure zone
-- **C.** The finished water fluoride level
-- **D.** The coagulant dose to try at the plant
+- **A.** The chlorine dose needed at the clearwell
+- **B.** The amount of sludge in the basins
+- **C.** The number of filters needed that day
+- **D.** The coagulant dose to try in the plant
 
-**Answer: D. The coagulant dose to try at the plant**
+**Answer: D. The coagulant dose to try in the plant**
 
 The jar with the best floc and clearest settled water indicates the coagulant dose to apply at full scale.
 
@@ -5689,12 +5689,12 @@ The jar with the best floc and clearest settled water indicates the coagulant do
 
 Jar tests give good floc but the plant still shows poor settling. What should the operator check?
 
-- **A.** Whether plant mixing matches the jar test
-- **B.** The customer billing cycle
-- **C.** The pipe color code
-- **D.** Whether the laboratory turbidimeter is a recent model or an older unit
+- **A.** Whether the plant's mixing matches the jar test
+- **B.** Whether the finished water tank is full
+- **C.** Whether the filters were washed that morning
+- **D.** Whether the jars were made of clear glass or plastic
 
-**Answer: A. Whether plant mixing matches the jar test**
+**Answer: A. Whether the plant's mixing matches the jar test**
 
 Jar results translate only if plant rapid mix and flocculation energy match the test, so mixing conditions are checked.
 
@@ -5702,10 +5702,10 @@ Jar results translate only if plant rapid mix and flocculation energy match the 
 
 Why does the operator record sample temperature with lab results?
 
-- **A.** It picks the pipe size
+- **A.** Temperature changes the size of the bottle
 - **B.** Temperature affects reactions and readings
-- **C.** The sample must be frozen solid before any analysis can be performed
-- **D.** It sets the billing rate
+- **C.** Temperature shows which laboratory was used
+- **D.** Temperature shows how old the sample is
 
 **Answer: B. Temperature affects reactions and readings**
 
@@ -5715,10 +5715,10 @@ Temperature affects disinfection, coagulation, and many measurements, so it is r
 
 What is the purpose of running a method blank in the lab?
 
-- **A.** To raise the sample pH
-- **B.** To warm the reagents
+- **A.** To check the age of the sample bottle
+- **B.** To check the strength of the sample
 - **C.** To check for contamination in the procedure
-- **D.** To replace the need for any field sample collection during that quarter
+- **D.** To check how fast the analyst can work
 
 **Answer: C. To check for contamination in the procedure**
 
@@ -5728,12 +5728,12 @@ A blank carries no analyte, so a positive result reveals contamination from reag
 
 Why does a lab run duplicate samples periodically?
 
-- **A.** To warm the instrument
-- **B.** To check the precision of the results
-- **C.** To make the monthly compliance report look more complete for the state
-- **D.** To add fluoride
+- **A.** To use up the extra sample
+- **B.** To check how closely results repeat
+- **C.** To check the color of the test reagent
+- **D.** To replace the method blank
 
-**Answer: B. To check the precision of the results**
+**Answer: B. To check how closely results repeat**
 
 Duplicates show how repeatable a measurement is, giving a check on precision and analyst technique.
 
@@ -5741,12 +5741,12 @@ Duplicates show how repeatable a measurement is, giving a check on precision and
 
 An operator rounds a result before comparing it to an MCL. Why follow the reporting rule exactly?
 
-- **A.** To warm the sample
-- **B.** So every lab in the state can bill one flat rate for the testing done
-- **C.** To raise turbidity
-- **D.** So the compliance decision stays consistent
+- **A.** So the laboratory can skip its own quality checks
+- **B.** So the result will look lower than it is
+- **C.** So each result ends in an even number
+- **D.** So compliance is decided the same way each time
 
-**Answer: D. So the compliance decision stays consistent**
+**Answer: D. So compliance is decided the same way each time**
 
 Rounding and reporting conventions keep compliance determinations consistent and defensible against the MCL.
 
@@ -5754,12 +5754,12 @@ Rounding and reporting conventions keep compliance determinations consistent and
 
 Why is a chain-of-custody form used for compliance samples?
 
-- **A.** To let the operator skip the holding time on the bacteriological sample
-- **B.** To warm the cooler
-- **C.** To document handling from sampling to result
-- **D.** To add chlorine
+- **A.** To show how much the test will cost
+- **B.** To show what the result is expected to be
+- **C.** To show who had the sample from start to finish
+- **D.** To show how the bottle was cleaned
 
-**Answer: C. To document handling from sampling to result**
+**Answer: C. To show who had the sample from start to finish**
 
 Chain of custody records who handled the sample and when, supporting the integrity of a compliance result.
 
@@ -5767,12 +5767,12 @@ Chain of custody records who handled the sample and when, supporting the integri
 
 What does a known-addition or spike recovery test check?
 
-- **A.** Whether the method measures the analyte right
-- **B.** The pipe material color
-- **C.** Whether the plant can raise its flow during peak summer demand periods
-- **D.** The billing cycle
+- **A.** Whether the method recovers the right amount
+- **B.** Whether the analyst can read the label
+- **C.** Whether the sample is safe to drink
+- **D.** Whether the bottle was filled to the top
 
-**Answer: A. Whether the method measures the analyte right**
+**Answer: A. Whether the method recovers the right amount**
 
 Spiking a sample with a known amount and measuring recovery checks that the method captures the analyte accurately.
 
@@ -5780,9 +5780,9 @@ Spiking a sample with a known amount and measuring recovery checks that the meth
 
 Why must lab reagents be checked for expiration before use?
 
-- **A.** Expired reagents perform the same as fresh ones in nearly every test
-- **B.** They raise the sample pressure
-- **C.** They need to be frozen first
+- **A.** Old reagents work faster than new ones
+- **B.** Old reagents raise the water temperature
+- **C.** Old reagents change the bottle's color
 - **D.** Old reagents can give wrong results
 
 **Answer: D. Old reagents can give wrong results**
@@ -5793,12 +5793,12 @@ Degraded reagents can bias results high or low, so expiration dates are checked 
 
 An operator must collect a representative entry-point sample. Where should it be taken?
 
-- **A.** From the raw intake before any treatment chemicals have been added
-- **B.** From the sample tap after the water is treated
-- **C.** From a customer hose bibb
-- **D.** From the storage tank roof
+- **A.** A tap on the raw water line near the intake
+- **B.** A tap after treatment, before distribution
+- **C.** A tap on the filter backwash line
+- **D.** A tap at a home in the middle of town
 
-**Answer: B. From the sample tap after the water is treated**
+**Answer: B. A tap after treatment, before distribution**
 
 An entry-point sample is taken after treatment where water enters distribution, so it reflects finished water quality.
 
@@ -5807,9 +5807,9 @@ An entry-point sample is taken after treatment where water enters distribution, 
 Why is a service line flushed before some distribution samples are taken?
 
 - **A.** To collect water that represents the main
-- **B.** To warm the sample
-- **C.** To capture the standing water sitting in the service line overnight
-- **D.** To add fluoride
+- **B.** To collect sediment from the service line
+- **C.** To collect water that has stood overnight
+- **D.** To collect the hottest water at the tap
 
 **Answer: A. To collect water that represents the main**
 
@@ -5819,12 +5819,12 @@ For many samples the line is flushed so the result represents the main rather th
 
 Two samples from the same tap give very different turbidity. What is a likely explanation?
 
-- **A.** The pH meter was off
-- **B.** The MCL changed overnight
-- **C.** Sampling technique or cell handling differed
-- **D.** The distribution main was replaced between the two sample collections
+- **A.** The bottles had different labels
+- **B.** The turbidity limit was changed
+- **C.** The sampling or cell handling was different
+- **D.** The water main was replaced in between
 
-**Answer: C. Sampling technique or cell handling differed**
+**Answer: C. The sampling or cell handling was different**
 
 Inconsistent technique, air bubbles, or dirty cells cause turbidity scatter between replicate grab samples.
 
@@ -5832,12 +5832,12 @@ Inconsistent technique, air bubbles, or dirty cells cause turbidity scatter betw
 
 Why does an operator label samples with time, date, and location?
 
-- **A.** So results tie back to real conditions
-- **B.** To raise the pH
-- **C.** So the samples can later be sold to another water system for its reuse
-- **D.** To warm the bottle
+- **A.** So each result can be tied to its source
+- **B.** So the sample does not need to be cooled
+- **C.** So the bottles can be used again
+- **D.** So the laboratory can set its price
 
-**Answer: A. So results tie back to real conditions**
+**Answer: A. So each result can be tied to its source**
 
 Complete labeling links each result to the exact point and moment sampled, essential for interpretation and compliance.
 
@@ -5845,12 +5845,12 @@ Complete labeling links each result to the exact point and moment sampled, essen
 
 A lab result looks impossible next to the online reading. What is the best first action?
 
-- **A.** Lower the fluoride
-- **B.** Raise the plant flow
-- **C.** Report the lab value to the state as final without any further review
-- **D.** Recheck the method and recollect the sample
+- **A.** Turn off the online analyzer
+- **B.** Change the result to match the online reading
+- **C.** Report the result and take no other action
+- **D.** Check the method and take a new sample
 
-**Answer: D. Recheck the method and recollect the sample**
+**Answer: D. Check the method and take a new sample**
 
 An implausible result is verified by rechecking technique and resampling before it is reported, to avoid a lab error.
 
@@ -5858,12 +5858,12 @@ An implausible result is verified by rechecking technique and resampling before 
 
 Why are grab and composite samples used for different purposes?
 
-- **A.** Grab samples warm faster
-- **B.** Each captures water quality a different way
-- **C.** Composites raise the pH
-- **D.** Composite samples are collected only during the night shift at the plant
+- **A.** One needs a bottle and the other does not
+- **B.** One shows a moment and the other an average
+- **C.** One is for lakes and the other for wells
+- **D.** One is for hot water and the other for cold
 
-**Answer: B. Each captures water quality a different way**
+**Answer: B. One shows a moment and the other an average**
 
 A grab shows one moment while a composite blends a period, so the choice depends on what the monitoring must show.
 
@@ -5871,12 +5871,12 @@ A grab shows one moment while a composite blends a period, so the choice depends
 
 What does a rising trend in finished water turbidity results tell the operator?
 
-- **A.** The pipe color changed
-- **B.** The laboratory is scheduled to close for the holidays the following week
-- **C.** Filter or coagulation performance may be slipping
-- **D.** The billing cycle changed
+- **A.** The customers are using less water
+- **B.** The filters are cleaner than they were
+- **C.** The filters or coagulation may be getting worse
+- **D.** The laboratory has changed its hours
 
-**Answer: C. Filter or coagulation performance may be slipping**
+**Answer: C. The filters or coagulation may be getting worse**
 
 A steady climb in finished turbidity points to weakening filtration or coagulation and prompts investigation.
 
@@ -5884,12 +5884,12 @@ A steady climb in finished turbidity points to weakening filtration or coagulati
 
 Why is it important to use the correct sample bottle and preservative?
 
-- **A.** Any clean container from the shop will serve for each regulated analysis
-- **B.** It warms the sample
-- **C.** The wrong bottle can invalidate the result
-- **D.** It adds turbidity
+- **A.** The wrong bottle can lower the cost
+- **B.** The wrong bottle can cool the sample
+- **C.** The wrong bottle can spoil the result
+- **D.** The wrong bottle can speed up the test
 
-**Answer: C. The wrong bottle can invalidate the result**
+**Answer: C. The wrong bottle can spoil the result**
 
 Different analyses need specific bottles and preservatives, so using the wrong one can make a compliance result invalid.
 
@@ -5897,12 +5897,12 @@ Different analyses need specific bottles and preservatives, so using the wrong o
 
 An operator reads a chlorine residual of 0.05 mg/L at a far point in the system. What does this low value suggest?
 
-- **A.** The residual is nearly used up out there
-- **B.** The feed pump failed
-- **C.** The MCL was lowered
-- **D.** A brand-new water main was installed at that location earlier that day
+- **A.** The chlorine is nearly used up there
+- **B.** The water in that area is too cold
+- **C.** The main in that area was just installed
+- **D.** The chlorine dose at the plant is too high
 
-**Answer: A. The residual is nearly used up out there**
+**Answer: A. The chlorine is nearly used up there**
 
 A very low residual at a system extremity shows the disinfectant is nearly consumed, prompting flushing or a dosing review.
 
@@ -5910,12 +5910,12 @@ A very low residual at a system extremity shows the disinfectant is nearly consu
 
 Why does an operator compare today's results against historical ranges?
 
-- **A.** To warm the samples
-- **B.** To spot changes that need action
-- **C.** To add fluoride
-- **D.** To decide which customers should receive a higher monthly water bill
+- **A.** To avoid taking the next sample
+- **B.** To spot a change that needs action
+- **C.** To predict next year's budget
+- **D.** To choose the results that look best
 
-**Answer: B. To spot changes that need action**
+**Answer: B. To spot a change that needs action**
 
 Comparing to the normal range flags unusual results early so the operator can investigate before a problem grows.
 
@@ -5923,12 +5923,12 @@ Comparing to the normal range flags unusual results early so the operator can in
 
 A centrifugal pump runs but delivers little flow and the suction gauge reads a deep vacuum. What is the likely cause?
 
-- **A.** The pump is oversized for its motor
-- **B.** The motor is drawing far less current than its nameplate rating now
-- **C.** The discharge pressure is too high
-- **D.** A clogged suction line or closed suction valve
+- **A.** A tank that is full on the suction side
+- **B.** A discharge valve that is wide open
+- **C.** A motor that is running too fast
+- **D.** A clogged or closed suction line
 
-**Answer: D. A clogged suction line or closed suction valve**
+**Answer: D. A clogged or closed suction line**
 
 High suction vacuum with low flow points to a restricted suction, such as a clogged strainer or a partly closed valve.
 
@@ -5936,10 +5936,10 @@ High suction vacuum with low flow points to a restricted suction, such as a clog
 
 A pump loses prime repeatedly and flow drops to zero. Which cause should the operator check first?
 
-- **A.** The fluoride pump has stalled
+- **A.** A motor that is larger than needed
 - **B.** An air leak on the suction side
-- **C.** The discharge check valve was recently replaced with a brand-new unit
-- **D.** The motor is overheating fast
+- **C.** A coat of paint on the pump casing
+- **D.** A new check valve on the discharge
 
 **Answer: B. An air leak on the suction side**
 
@@ -5949,12 +5949,12 @@ Air entering the suction side breaks prime, so suction joints, packing, and valv
 
 Cavitation is slowly damaging a pump impeller. What condition causes cavitation?
 
-- **A.** The water is too cold to pump
-- **B.** The motor turns a little slowly
-- **C.** The discharge valve is held wide open during the entire run each day
-- **D.** Low suction pressure vaporizing the water
+- **A.** A motor speed that is too slow
+- **B.** Water that is too cold
+- **C.** Discharge pressure that is too low
+- **D.** Suction pressure that is too low
 
-**Answer: D. Low suction pressure vaporizing the water**
+**Answer: D. Suction pressure that is too low**
 
 When suction pressure drops below the water vapor pressure, bubbles form and collapse, pitting the impeller.
 
@@ -5963,9 +5963,9 @@ When suction pressure drops below the water vapor pressure, bubbles form and col
 Why is a centrifugal pump usually primed before it is started?
 
 - **A.** It moves water poorly when full of air
-- **B.** It raises the water pH
-- **C.** The motor must reach full nameplate speed before any water enters it
-- **D.** It cools the discharge pipe
+- **B.** It will not start until the tank is empty
+- **C.** It needs water to turn the motor's fan
+- **D.** It needs water to lubricate the coupling
 
 **Answer: A. It moves water poorly when full of air**
 
@@ -5975,10 +5975,10 @@ A centrifugal pump cannot develop head on air, so it is primed with water before
 
 A pump's bearings run hot and noisy. What maintenance issue does this suggest?
 
-- **A.** The fluoride feed is high
-- **B.** The pump is delivering more flow than its curve allows at that head
+- **A.** A motor that has just been cleaned
+- **B.** A suction tank that is too full
 - **C.** Poor lubrication or worn bearings
-- **D.** The suction tank is too full
+- **D.** A discharge gauge that reads low
 
 **Answer: C. Poor lubrication or worn bearings**
 
@@ -5988,12 +5988,12 @@ Hot, noisy bearings usually mean inadequate lubrication, contamination, or wear,
 
 An operator must confirm a metering pump's actual output. What procedure gives the true feed rate?
 
-- **A.** Reading the pump dial and assuming it matches the real output exactly
-- **B.** A draw-down test from a calibration cylinder
-- **C.** Weighing the day tank once
-- **D.** Checking the motor speed only
+- **A.** A look at the setting on the pump's dial
+- **B.** A drawdown test with a calibration cylinder
+- **C.** A count of the bags of chemical left in storage
+- **D.** A check of the motor's nameplate speed
 
-**Answer: B. A draw-down test from a calibration cylinder**
+**Answer: B. A drawdown test with a calibration cylinder**
 
 Timing the drop in a calibration cylinder gives the real volume fed per minute, which may differ from the dial setting.
 
@@ -6001,12 +6001,12 @@ Timing the drop in a calibration cylinder gives the real volume fed per minute, 
 
 A chemical metering pump runs but feeds no chemical. What should the operator check first?
 
-- **A.** The clearwell is overfull
-- **B.** The motor is too large
-- **C.** A vapor lock or airbound feed head
-- **D.** The plant flow meter is reading higher than it did the previous week
+- **A.** A flow meter that reads too high
+- **B.** A chemical that is too fresh
+- **C.** Air trapped in the pump head
+- **D.** A clearwell that is too full
 
-**Answer: C. A vapor lock or airbound feed head**
+**Answer: C. Air trapped in the pump head**
 
 A gas-bound or airlocked feed head stops a metering pump from moving liquid, so it is bled and primed first.
 
@@ -6014,12 +6014,12 @@ A gas-bound or airlocked feed head stops a metering pump from moving liquid, so 
 
 Why is a day tank's level logged for a chemical feed system?
 
-- **A.** To raise the pH
-- **B.** To decide which customers pay a higher water rate for that month
-- **C.** To warm the chemical
-- **D.** To track real usage and catch feed errors
+- **A.** To decide the price of the chemical
+- **B.** To keep the chemical at the right strength
+- **C.** To know when to paint the tank
+- **D.** To track use and catch feed errors
 
-**Answer: D. To track real usage and catch feed errors**
+**Answer: D. To track use and catch feed errors**
 
 Comparing day-tank drawdown to expected usage reveals feed pump problems or leaks before they affect water quality.
 
@@ -6027,12 +6027,12 @@ Comparing day-tank drawdown to expected usage reveals feed pump problems or leak
 
 An operator switches a chlorine feed from gas to on-site hypochlorite. What operating difference should be expected?
 
-- **A.** Hypochlorite loses strength in storage over time
-- **B.** Hypochlorite fails to disinfect the water
-- **C.** Hypochlorite raises turbidity
-- **D.** Hypochlorite still needs a ton-cylinder scale and a gas scrubber room
+- **A.** Hypochlorite loses strength in storage
+- **B.** Hypochlorite works only at high temperatures
+- **C.** Hypochlorite is hard to feed with a pump
+- **D.** Hypochlorite must be stored in ton cylinders
 
-**Answer: A. Hypochlorite loses strength in storage over time**
+**Answer: A. Hypochlorite loses strength in storage**
 
 Sodium hypochlorite degrades in storage, so stock is rotated and dosing is adjusted, unlike pressurized chlorine gas.
 
@@ -6040,12 +6040,12 @@ Sodium hypochlorite degrades in storage, so stock is rotated and dosing is adjus
 
 A chlorine gas leak is detected in the feed room. What is the operator's correct first response?
 
-- **A.** Follow the plan and stay upwind of the area
-- **B.** Add more chlorine to mask it
-- **C.** Open the room windows slowly
-- **D.** Walk straight into the room to close the valve without any breathing gear
+- **A.** Stay upwind and follow the emergency plan
+- **B.** Spray the leak with water
+- **C.** Open the door and wait inside
+- **D.** Go in and close the valve at once
 
-**Answer: A. Follow the plan and stay upwind of the area**
+**Answer: A. Stay upwind and follow the emergency plan**
 
 Chlorine is a toxic, heavy gas, so responders stay upwind and use the emergency plan and proper equipment before entry.
 
@@ -6053,12 +6053,12 @@ Chlorine is a toxic, heavy gas, so responders stay upwind and use the emergency 
 
 Why is a chlorine cylinder secured upright and chained in place?
 
-- **A.** The cylinder should be laid on its side so the liquid draws out faster
-- **B.** To raise its pressure
-- **C.** To stop it falling and shearing a valve
-- **D.** To keep it cold
+- **A.** To keep the gas from settling at the bottom of the tank
+- **B.** To keep the cylinder cool
+- **C.** To keep it from falling and breaking the valve
+- **D.** To keep the label facing the operator
 
-**Answer: C. To stop it falling and shearing a valve**
+**Answer: C. To keep it from falling and breaking the valve**
 
 Securing cylinders upright and chained prevents tipping, which could shear the valve and release a large gas volume.
 
@@ -6066,12 +6066,12 @@ Securing cylinders upright and chained prevents tipping, which could shear the v
 
 A chlorinator shows erratic feed and the operator suspects a nearly empty cylinder. What sign supports this?
 
-- **A.** The ton-cylinder scale reads above its full tare weight today somehow
-- **B.** The water pH suddenly rises
-- **C.** The turbidity drops to zero
-- **D.** Frost on the cylinder and a falling feed
+- **A.** A feed rate that rises while the scale reads full
+- **B.** A cylinder that feels warm to the touch
+- **C.** A residual that keeps climbing in the clearwell
+- **D.** A feed rate that drops while the scale reads near empty
 
-**Answer: D. Frost on the cylinder and a falling feed**
+**Answer: D. A feed rate that drops while the scale reads near empty**
 
 As a cylinder empties, the withdrawal strains and the body may frost, while the scale shows the dropping weight.
 
@@ -6079,12 +6079,12 @@ As a cylinder empties, the withdrawal strains and the body may frost, while the 
 
 Why does an operator exercise plant valves on a schedule?
 
-- **A.** To cool the pipe
-- **B.** To keep them from seizing when needed
-- **C.** To raise the flow rate
-- **D.** The valves must be replaced with new bodies after each single operation
+- **A.** To clean the inside of the pipe
+- **B.** To keep them from seizing
+- **C.** To wear in the valve seats
+- **D.** To raise the pressure in the plant
 
-**Answer: B. To keep them from seizing when needed**
+**Answer: B. To keep them from seizing**
 
 Operating valves periodically keeps them from seizing so they work in an emergency or for isolation during maintenance.
 
@@ -6092,12 +6092,12 @@ Operating valves periodically keeps them from seizing so they work in an emergen
 
 A SCADA turbidity alarm trips but a grab sample reads normal. What should the operator suspect first?
 
-- **A.** The turbidity MCL was lowered by the state overnight without any notice
-- **B.** A sensor or signal fault at the analyzer
-- **C.** The storage tank is empty
-- **D.** The pump is oversized
+- **A.** A filter that has lost all of its media
+- **B.** A fault in the analyzer or its signal
+- **C.** A shortage of coagulant in storage
+- **D.** A change in the state's turbidity limit
 
-**Answer: B. A sensor or signal fault at the analyzer**
+**Answer: B. A fault in the analyzer or its signal**
 
 When the field grab disagrees with SCADA, the operator checks the analyzer and signal path for a sensor or calibration fault.
 
@@ -6105,12 +6105,12 @@ When the field grab disagrees with SCADA, the operator checks the analyzer and s
 
 Why are online analyzers calibrated and compared to grab samples?
 
-- **A.** To keep their readings trustworthy for control
-- **B.** To let the plant run with no operator present during every weekend shift
-- **C.** To add fluoride
-- **D.** To warm the sensors
+- **A.** To be sure their readings can be trusted
+- **B.** To let the plant run without any operators
+- **C.** To make the readings look steadier
+- **D.** To avoid keeping a daily log
 
-**Answer: A. To keep their readings trustworthy for control**
+**Answer: A. To be sure their readings can be trusted**
 
 Periodic calibration and grab comparisons confirm online instruments stay accurate enough to run the plant and report values.
 
@@ -6118,12 +6118,12 @@ Periodic calibration and grab comparisons confirm online instruments stay accura
 
 A SCADA screen freezes but the plant keeps running. What should the operator do?
 
-- **A.** Shut every pump off at once
-- **B.** Ignore the frozen screen
-- **C.** Switch to local control and monitor by hand
-- **D.** Assume the process is fine and leave the plant fully unattended overnight
+- **A.** Shut off the power to each pump
+- **B.** Keep using the numbers on the screen
+- **C.** Go to local control and check by hand
+- **D.** Leave the plant and wait for a repair
 
-**Answer: C. Switch to local control and monitor by hand**
+**Answer: C. Go to local control and check by hand**
 
 If the control display fails, the operator reverts to local control and manual monitoring to keep the process safe.
 
@@ -6131,12 +6131,12 @@ If the control display fails, the operator reverts to local control and manual m
 
 Why does a plant keep critical alarms on a backup annunciator or dialer?
 
-- **A.** So the state can read the plant records without any formal data request
-- **B.** To add chlorine
-- **C.** To warm the panel
-- **D.** So operators learn of problems when away
+- **A.** So the alarms can be turned off during the night
+- **B.** So the alarms record the water use
+- **C.** So fewer operators need a certificate
+- **D.** So operators hear about trouble when away
 
-**Answer: D. So operators learn of problems when away**
+**Answer: D. So operators hear about trouble when away**
 
 Backup alarming notifies staff of failures during unmanned hours so they can respond before water quality suffers.
 
@@ -6144,12 +6144,12 @@ Backup alarming notifies staff of failures during unmanned hours so they can res
 
 Why does a plant follow a written preventive maintenance schedule?
 
-- **A.** To lower the pH
-- **B.** To raise the billing rate
-- **C.** To make sure every pump runs continuously without ever being shut off
-- **D.** To prevent failures and extend equipment life
+- **A.** To avoid keeping repair records
+- **B.** To use up the spare parts in storage
+- **C.** To keep each pump running without any stops
+- **D.** To prevent failures and make equipment last
 
-**Answer: D. To prevent failures and extend equipment life**
+**Answer: D. To prevent failures and make equipment last**
 
 Scheduled servicing catches wear before it causes failures, keeping equipment reliable and extending its service life.
 
@@ -6157,12 +6157,12 @@ Scheduled servicing catches wear before it causes failures, keeping equipment re
 
 Why are equipment run-times and maintenance actions logged?
 
-- **A.** To publish each operator's daily work hours on the public website
-- **B.** To plan service and spot developing trouble
-- **C.** To raise pressure
-- **D.** To warm the records
+- **A.** To show which operator works the hardest
+- **B.** To plan service and spot trouble early
+- **C.** To replace the maker's instructions
+- **D.** To set the price of the equipment
 
-**Answer: B. To plan service and spot developing trouble**
+**Answer: B. To plan service and spot trouble early**
 
 Run-time and maintenance records support scheduling, warranty claims, and early detection of problems from trends.
 
@@ -6170,12 +6170,12 @@ Run-time and maintenance records support scheduling, warranty claims, and early 
 
 An operator finds the O&M manual out of date after an equipment upgrade. What should be done?
 
-- **A.** Update the manual to match the new equipment
-- **B.** Discard the manual since the operators remember all the procedures anyway
-- **C.** Lower the fluoride
-- **D.** Raise the plant flow
+- **A.** Update it to match the new equipment
+- **B.** Throw it out and rely on memory
+- **C.** Give it to the equipment supplier
+- **D.** Keep using it until the next upgrade
 
-**Answer: A. Update the manual to match the new equipment**
+**Answer: A. Update it to match the new equipment**
 
 The O&M manual is kept current so procedures match installed equipment and new staff can operate safely.
 
@@ -6183,10 +6183,10 @@ The O&M manual is kept current so procedures match installed equipment and new s
 
 Why are finished water storage tanks inspected and cleaned periodically?
 
-- **A.** To warm the water
-- **B.** To raise the pH
+- **A.** To raise the pressure in the mains
+- **B.** To make room for more fluoride
 - **C.** To remove sediment and find coating damage
-- **D.** The tank must be drained fully every single day before the morning shift
+- **D.** To make the water warmer in winter
 
 **Answer: C. To remove sediment and find coating damage**
 
@@ -6197,9 +6197,9 @@ Periodic inspection removes sediment and finds coating or structural problems be
 Over years, filter media is lost during backwashing. What maintenance step restores performance?
 
 - **A.** Add media and check the bed depth
-- **B.** Raise the backwash rate for good
-- **C.** Lower the plant pH
-- **D.** Replace the entire plant clearwell with a larger storage tank instead
+- **B.** Remove more media to level the bed
+- **C.** Stop backwashing until the media returns
+- **D.** Raise the backwash rate for good
 
 **Answer: A. Add media and check the bed depth**
 
@@ -6209,12 +6209,12 @@ Media gradually lost in backwash is topped off to the design depth so filtration
 
 A filter shows cracks in the media surface and mud balls. What does this indicate about maintenance?
 
-- **A.** The feed pump is too large
-- **B.** The backwash is not cleaning the bed well
-- **C.** The filter was given new media during the previous scheduled maintenance week
-- **D.** The clearwell is too small
+- **A.** The coagulant dose is just right
+- **B.** The backwash is not cleaning the bed
+- **C.** The filter media is brand new
+- **D.** The filter is running too slowly
 
-**Answer: B. The backwash is not cleaning the bed well**
+**Answer: B. The backwash is not cleaning the bed**
 
 Cracks and mud balls mean backwash is not scouring the bed, so the rate, air scour, or surface wash is reviewed.
 
@@ -6222,12 +6222,12 @@ Cracks and mud balls mean backwash is not scouring the bed, so the rate, air sco
 
 Why is the filter underdrain inspected during a media change?
 
-- **A.** To warm the media
-- **B.** To add fluoride
-- **C.** To confirm even flow and no blockages
-- **D.** The underdrain must be coated with chlorine paste before the media returns
+- **A.** To check the level of the clearwell
+- **B.** To check the chlorine dose
+- **C.** To check for even flow and no blockages
+- **D.** To check the color of the new media
 
-**Answer: C. To confirm even flow and no blockages**
+**Answer: C. To check for even flow and no blockages**
 
 A sound underdrain gives even backwash and filtration, so it is checked for blockages or damage while media is out.
 
@@ -6235,12 +6235,12 @@ A sound underdrain gives even backwash and filtration, so it is checked for bloc
 
 After a planned shutdown an operator restarts a surface plant. What must be verified before sending water out?
 
-- **A.** The pipe color matches
-- **B.** The billing cycle restarted
-- **C.** The clearwell is drained right down before any treated water is produced
-- **D.** Turbidity and residual meet limits first
+- **A.** The clearwell has been drained
+- **B.** The raw water pump has cooled down
+- **C.** The customers have been sent their bills
+- **D.** Turbidity and residual meet the limits
 
-**Answer: D. Turbidity and residual meet limits first**
+**Answer: D. Turbidity and residual meet the limits**
 
 On restart the operator confirms filtration turbidity and disinfection residual meet limits before distributing water.
 
@@ -6248,12 +6248,12 @@ On restart the operator confirms filtration turbidity and disinfection residual 
 
 Why does a plant test its standby generator under load regularly?
 
-- **A.** To raise the pH
-- **B.** To be sure it carries the plant in an outage
-- **C.** The generator should be started once a year for only a few seconds total
-- **D.** To warm the fuel
+- **A.** To lower the cost of electricity
+- **B.** To be sure it can carry the plant
+- **C.** To use up old fuel before it is replaced
+- **D.** To give the main pumps a rest
 
-**Answer: B. To be sure it carries the plant in an outage**
+**Answer: B. To be sure it can carry the plant**
 
 Exercising the generator under load confirms it will actually power critical equipment during a real power failure.
 
@@ -6261,10 +6261,10 @@ Exercising the generator under load confirms it will actually power critical equ
 
 During a power flicker the plant trips offline and does not auto-restart. What should be checked?
 
-- **A.** The pipe color code
-- **B.** The billing date
+- **A.** The level of coagulant in the tank
+- **B.** The date of the last sanitary survey
 - **C.** The transfer switch and restart sequence
-- **D.** The water MCL values that the state publishes each year in its report
+- **D.** The chlorine residual in the mains
 
 **Answer: C. The transfer switch and restart sequence**
 
@@ -6274,12 +6274,12 @@ Failure to resume after a power event points to the transfer switch, control log
 
 Why is a slow, controlled startup used after filling an empty main or basin?
 
-- **A.** To add chlorine
-- **B.** The system should be filled as fast as possible to save the operator time
-- **C.** To warm the water
-- **D.** To avoid air pockets and pressure surges
+- **A.** To keep the pumps from being primed
+- **B.** To save water during the first hour
+- **C.** To let the chlorine rise to the top
+- **D.** To avoid trapped air and pressure surges
 
-**Answer: D. To avoid air pockets and pressure surges**
+**Answer: D. To avoid trapped air and pressure surges**
 
 Filling slowly lets trapped air escape and avoids surges that can damage pipe and equipment or cause water hammer.
 
@@ -6287,12 +6287,12 @@ Filling slowly lets trapped air escape and avoids surges that can damage pipe an
 
 Settled water quality drifts worse over a shift. What is the best control approach?
 
-- **A.** Make small dose changes and watch the response
-- **B.** Ignore it until the lab reports
-- **C.** Shut the plant down and wait for the next shift to handle the drift itself
-- **D.** Double every chemical at once
+- **A.** Make small dose changes and watch the result
+- **B.** Shut the plant down until the water has cleared
+- **C.** Double each of the chemical doses at once
+- **D.** Wait for the next shift to handle it
 
-**Answer: A. Make small dose changes and watch the response**
+**Answer: A. Make small dose changes and watch the result**
 
 Gradual, monitored adjustments correct a drift without overshooting, which small steps and close observation achieve.
 
@@ -6300,12 +6300,12 @@ Gradual, monitored adjustments correct a drift without overshooting, which small
 
 Why does an operator keep spare parts for critical pumps and feeders on hand?
 
-- **A.** The state requires one identical spare for every bolt in the plant building
-- **B.** To raise the pH
-- **C.** To warm the shelf
-- **D.** To restore service quickly after a failure
+- **A.** To avoid doing routine maintenance
+- **B.** To sell them when prices rise
+- **C.** To meet a rule on storeroom size
+- **D.** To return equipment to service quickly
 
-**Answer: D. To restore service quickly after a failure**
+**Answer: D. To return equipment to service quickly**
 
 Keeping critical spares lets the operator repair key equipment fast, limiting downtime that could threaten delivery.
 
@@ -6313,12 +6313,12 @@ Keeping critical spares lets the operator repair key equipment fast, limiting do
 
 A plant runs one duty pump and one standby. Why alternate them periodically?
 
-- **A.** To raise turbidity
-- **B.** To share wear and keep both ready
-- **C.** To warm the motors
-- **D.** The standby pump must be kept drained and disconnected at all times instead
+- **A.** To raise the discharge pressure
+- **B.** To share the wear and keep both ready
+- **C.** To keep one of them drained
+- **D.** To use twice as much power
 
-**Answer: B. To share wear and keep both ready**
+**Answer: B. To share the wear and keep both ready**
 
 Alternating duty and standby pumps evens the wear and confirms the standby works when the duty unit fails.
 
@@ -6327,9 +6327,9 @@ Alternating duty and standby pumps evens the wear and confirms the standby works
 A finished water pump short-cycles on and off rapidly. What is a likely cause?
 
 - **A.** A waterlogged pressure tank or bad switch
-- **B.** The fluoride is high
-- **C.** The pH is too low
-- **D.** The plant produces far more water than the whole service area can use
+- **B.** A motor that runs on three phases
+- **C.** A main that has too few customers
+- **D.** A pump that is too small for the job
 
 **Answer: A. A waterlogged pressure tank or bad switch**
 
@@ -6339,12 +6339,12 @@ Rapid cycling usually means a waterlogged hydropneumatic tank or a faulty pressu
 
 Why is lockout/tagout followed before a pump is opened for service?
 
-- **A.** The pump must be left energized so it can be tested quickly during the work
-- **B.** To warm the motor
-- **C.** To isolate energy and protect the worker
-- **D.** To add chlorine
+- **A.** To keep the pump primed during the repair
+- **B.** To keep other crews from borrowing tools
+- **C.** To keep the machine from starting on a worker
+- **D.** To keep a record of the parts used
 
-**Answer: C. To isolate energy and protect the worker**
+**Answer: C. To keep the machine from starting on a worker**
 
 Lockout/tagout isolates electrical and hydraulic energy so the pump cannot start and injure the worker during service.
 
@@ -6352,12 +6352,12 @@ Lockout/tagout isolates electrical and hydraulic energy so the pump cannot start
 
 An operator plans maintenance that takes one filter offline. What should be checked about the others?
 
-- **A.** They can carry the flow within their rate
-- **B.** The billing cycle is open
-- **C.** The clearwell must be emptied before the filter is taken out of service
-- **D.** The pipe color is correct
+- **A.** They can carry the flow without going over their rate
+- **B.** They have the same number of hours in service
+- **C.** They have all been painted in the past year
+- **D.** They can be shut off at the same time
 
-**Answer: A. They can carry the flow within their rate**
+**Answer: A. They can carry the flow without going over their rate**
 
 Before removing a filter, the operator confirms the others can handle the flow without exceeding their filtration rate.
 
@@ -6365,12 +6365,12 @@ Before removing a filter, the operator confirms the others can handle the flow w
 
 Why does an operator document every process change during a shift?
 
-- **A.** To warm the log
-- **B.** So the records can be sold to a neighboring utility for its own training use
-- **C.** To raise the pH
-- **D.** So the next shift understands what was done
+- **A.** So the changes can be hidden from the state
+- **B.** So the supervisor can skip the daily visit
+- **C.** So the plant can use fewer chemicals
+- **D.** So the next shift knows what was done
 
-**Answer: D. So the next shift understands what was done**
+**Answer: D. So the next shift knows what was done**
 
 Logging changes gives the next shift and any investigator a clear record of what was adjusted and why.
 
@@ -6378,12 +6378,12 @@ Logging changes gives the next shift and any investigator a clear record of what
 
 A surface plant's combined filter effluent exceeds 1 NTU in a single reading. Under the SWTR, what does this represent?
 
-- **A.** A normal startup condition
-- **B.** A turbidity limit exceedance to report
-- **C.** A billing adjustment event
-- **D.** A routine reading needing no action since the monthly average is still fine
+- **A.** A chlorine residual violation
+- **B.** A turbidity exceedance that must be reported
+- **C.** A sign that the filters are too slow
+- **D.** A normal reading for a clean filter
 
-**Answer: B. A turbidity limit exceedance to report**
+**Answer: B. A turbidity exceedance that must be reported**
 
 Combined filter effluent above 1 NTU breaches the maximum limit and must be reported and investigated under surface water rules.
 
@@ -6391,12 +6391,12 @@ Combined filter effluent above 1 NTU breaches the maximum limit and must be repo
 
 The SWTR turbidity value of 0.3 NTU for conventional filtration must be met how?
 
-- **A.** During the night shift hours
-- **B.** In every single reading taken during the entire calendar year without fail
-- **C.** In at least 95% of readings each month
-- **D.** Just in the annual report
+- **A.** In the yearly average of all readings
+- **B.** In at least half of all the monthly readings
+- **C.** In at least 95 percent of monthly readings
+- **D.** In one reading at the end of each month
 
-**Answer: C. In at least 95% of readings each month**
+**Answer: C. In at least 95 percent of monthly readings**
 
 The 0.3 NTU limit must be met in at least 95% of the readings taken each month for conventional treatment.
 
@@ -6404,12 +6404,12 @@ The 0.3 NTU limit must be met in at least 95% of the readings taken each month f
 
 Finished water TTHM locational running annual average reaches 0.082 mg/L. What does this indicate?
 
-- **A.** An exceedance of the 0.080 mg/L TTHM MCL
-- **B.** A turbidity violation
-- **C.** A pressure problem
-- **D.** A result safely under the MCL with a wide margin left for the year
+- **A.** It is above the 0.080 mg/L limit
+- **B.** It is a turbidity violation
+- **C.** It is too low to disinfect
+- **D.** It is well below the limit
 
-**Answer: A. An exceedance of the 0.080 mg/L TTHM MCL**
+**Answer: A. It is above the 0.080 mg/L limit**
 
 The TTHM MCL is a locational running annual average of 0.080 mg/L, so 0.082 is an exceedance to address.
 
@@ -6417,12 +6417,12 @@ The TTHM MCL is a locational running annual average of 0.080 mg/L, so 0.082 is a
 
 How is the TTHM MCL expressed for compliance?
 
-- **A.** As a daily grab result
-- **B.** As a single highest reading taken anywhere in the system that quarter
-- **C.** As a one-time test
-- **D.** As a running annual average by location
+- **A.** The result of one sample each day
+- **B.** The highest single result in the year
+- **C.** The average of the raw water results
+- **D.** A running annual average at each site
 
-**Answer: D. As a running annual average by location**
+**Answer: D. A running annual average at each site**
 
 Disinfection byproduct MCLs are locational running annual averages, so compliance uses averaged quarterly results, not one spike.
 
@@ -6430,12 +6430,12 @@ Disinfection byproduct MCLs are locational running annual averages, so complianc
 
 Nitrate is regulated as an acute contaminant. Why does an exceedance trigger fast public notice?
 
-- **A.** It raises the water pressure
-- **B.** It slowly stains plumbing fixtures over many years of normal exposure
-- **C.** It can cause acute harm to infants quickly
-- **D.** It lowers the turbidity
+- **A.** It lowers the water pressure
+- **B.** It stains fixtures over many years
+- **C.** It can harm infants quickly
+- **D.** It gives the water a bad color
 
-**Answer: C. It can cause acute harm to infants quickly**
+**Answer: C. It can harm infants quickly**
 
 Nitrate above 10 mg/L as N can cause acute illness in infants, so an exceedance requires prompt public notification.
 
@@ -6443,38 +6443,38 @@ Nitrate above 10 mg/L as N can cause acute illness in infants, so an exceedance 
 
 A plant confirms an acute MCL violation posing an immediate health risk. Which notification tier and timing applies?
 
-- **A.** Tier 2 within a year
-- **B.** Tier 1, within twenty-four hours
-- **C.** Tier 3, folded into the annual consumer confidence report to customers
+- **A.** Tier 3, within one year
+- **B.** Tier 1, within 24 hours
+- **C.** Tier 2, within 30 days
 - **D.** No notice is needed
 
-**Answer: B. Tier 1, within twenty-four hours**
+**Answer: B. Tier 1, within 24 hours**
 
 Acute violations are Tier 1 and require public notice as soon as practical, within 24 hours, due to the immediate risk.
 
-### 497: Public notification and reporting (medium)
+### 497: Public notification and reporting (easy)
 
-What is the main purpose of a Consumer Confidence Report?
+Who must receive a community water system's yearly Consumer Confidence Report?
 
-- **A.** To tell customers about their water quality
-- **B.** To warm the water
-- **C.** To set the billing rate
-- **D.** To replace the need for any compliance monitoring during that same year
+- **A.** The system's own customers
+- **B.** The county health officer
+- **C.** The treatment plant's operators
+- **D.** Customers who have complained
 
-**Answer: A. To tell customers about their water quality**
+**Answer: A. The system's own customers**
 
-The annual CCR informs customers about the source, detected contaminants, and compliance, supporting the right to know.
+Community systems deliver the report to their customers each year and also send a copy to the state.
 
 ### 498: Public notification and reporting (medium)
 
 Why must a system report monitoring results to the state on schedule?
 
-- **A.** So the utility can avoid collecting any samples in the following quarter
-- **B.** So compliance can be tracked and verified
-- **C.** To raise the pH
-- **D.** To warm the records
+- **A.** So the utility can stop its sampling
+- **B.** So the state can check compliance
+- **C.** So the laboratory can be paid
+- **D.** So the plant can raise its rates
 
-**Answer: B. So compliance can be tracked and verified**
+**Answer: B. So the state can check compliance**
 
 Timely reporting lets the state verify the system is meeting monitoring and MCL requirements and spot violations early.
 
@@ -6482,10 +6482,10 @@ Timely reporting lets the state verify the system is meeting monitoring and MCL 
 
 An operator misses a required monthly sample. What kind of violation can result?
 
-- **A.** A turbidity exceedance that quietly clears itself after one repeat sample
-- **B.** A pressure violation
+- **A.** A maximum contaminant level violation
+- **B.** A cross-connection violation
 - **C.** A monitoring or reporting violation
-- **D.** A billing error only
+- **D.** A waterworks design violation
 
 **Answer: C. A monitoring or reporting violation**
 
@@ -6495,12 +6495,12 @@ Failing to monitor or report on schedule is itself a violation, separate from an
 
 Why are water system records kept for the required retention period?
 
-- **A.** To raise turbidity
-- **B.** To warm the files
-- **C.** To let the operator discard any result that looks inconvenient later on
-- **D.** To support compliance review and history
+- **A.** To fill the utility's storage space
+- **B.** To keep the laboratory from being changed
+- **C.** To let operators remove poor results
+- **D.** To support later review of compliance
 
-**Answer: D. To support compliance review and history**
+**Answer: D. To support later review of compliance**
 
 Retaining records for the set period supports audits, trend review, and demonstrates compliance over time.
 
@@ -6508,12 +6508,12 @@ Retaining records for the set period supports audits, trend review, and demonstr
 
 Why must a treatment plant be operated by a certified operator of the proper grade?
 
-- **A.** To ensure competent, accountable operation
-- **B.** To raise the pH
-- **C.** To let the plant run itself without any trained person on call at all
-- **D.** To warm the office
+- **A.** To have a qualified person make the decisions
+- **B.** To avoid visits from state inspectors
+- **C.** To let the plant run without any records
+- **D.** To allow lower chlorine doses
 
-**Answer: A. To ensure competent, accountable operation**
+**Answer: A. To have a qualified person make the decisions**
 
 Certification confirms the operator has the knowledge and accountability for the plant's complexity and public health role.
 
@@ -6521,12 +6521,12 @@ Certification confirms the operator has the knowledge and accountability for the
 
 A T1 operator is offered duties at a larger, higher-grade plant. What governs whether they may serve as chief?
 
-- **A.** Whoever happens to be available that week regardless of their certification
-- **B.** The billing cycle
-- **C.** The grade required for that plant's class
-- **D.** The pipe color code
+- **A.** The number of years since high school
+- **B.** The number of shifts the plant has open
+- **C.** The grade required for the plant's class
+- **D.** The distance the operator lives from the plant
 
-**Answer: C. The grade required for that plant's class**
+**Answer: C. The grade required for the plant's class**
 
 The chief operator must hold at least the grade matching the plant's classification, so a T1 cannot serve as chief of a higher class.
 
@@ -6534,12 +6534,12 @@ The chief operator must hold at least the grade matching the plant's classificat
 
 Why do operators complete continuing education to renew certification?
 
-- **A.** To add fluoride
-- **B.** To let them skip the renewal fee owed to the state certification program
-- **C.** To warm the classroom
-- **D.** To keep skills current with changing rules
+- **A.** To earn a contractor's license
+- **B.** To avoid paying the renewal fee
+- **C.** To skip the exam for the next grade
+- **D.** To keep skills up to date
 
-**Answer: D. To keep skills current with changing rules**
+**Answer: D. To keep skills up to date**
 
 Continuing education keeps operators current with evolving regulations, technology, and practice as a renewal condition.
 
@@ -6547,12 +6547,12 @@ Continuing education keeps operators current with evolving regulations, technolo
 
 A shift operator meets a situation beyond their certification and experience. What is the right action?
 
-- **A.** Shut off the alarms
-- **B.** Notify a higher-grade operator for direction
-- **C.** Proceed alone and change major processes based on a guess about the cause
-- **D.** Ignore the condition
+- **A.** Turn off the alarms and keep working
+- **B.** Call a higher-grade operator for direction
+- **C.** Guess at the cause and make a large change
+- **D.** Wait until the shift ends
 
-**Answer: B. Notify a higher-grade operator for direction**
+**Answer: B. Call a higher-grade operator for direction**
 
 When a situation exceeds their scope, the operator escalates to a higher-grade operator rather than guessing at major changes.
 
@@ -6560,10 +6560,10 @@ When a situation exceeds their scope, the operator escalates to a higher-grade o
 
 Why does a plant maintain a staffing and coverage plan?
 
-- **A.** To warm the office
+- **A.** So the plant can run with no one on call
 - **B.** So a qualified operator is on duty as required
-- **C.** To raise the pH
-- **D.** So the plant can be left with no certified operator for long stretches
+- **C.** So overtime is paid to one person
+- **D.** So each operator works the same hours
 
 **Answer: B. So a qualified operator is on duty as required**
 
@@ -6573,12 +6573,12 @@ A coverage plan ensures a properly certified operator is responsible for the pla
 
 Why does a system follow an approved sample siting plan?
 
-- **A.** To warm the bottles
-- **B.** So the operator can pick just the cleanest tap in town for each month
-- **C.** To raise turbidity
-- **D.** So samples represent the whole system fairly
+- **A.** So the samples can be taken in one hour
+- **B.** So the samples come from the cleanest taps
+- **C.** So the samples can be left out of reports
+- **D.** So the samples represent the whole system
 
-**Answer: D. So samples represent the whole system fairly**
+**Answer: D. So the samples represent the whole system**
 
 A siting plan spreads sampling across the system so results represent conditions everywhere, not one favorable spot.
 
@@ -6586,12 +6586,12 @@ A siting plan spreads sampling across the system so results represent conditions
 
 Why is the monitoring frequency higher for some contaminants than others?
 
-- **A.** The state assigns identical monitoring to every contaminant in each system
-- **B.** The billing cycle sets it
-- **C.** Risk and variability set the frequency
-- **D.** The pipe color decides it
+- **A.** The color of the water sets the frequency
+- **B.** The size of the bottle sets the frequency
+- **C.** Risk and past results set the frequency
+- **D.** The operator's schedule sets the frequency
 
-**Answer: C. Risk and variability set the frequency**
+**Answer: C. Risk and past results set the frequency**
 
 Monitoring frequency reflects the health risk and how much a contaminant varies, so riskier or variable ones are tested more.
 
@@ -6599,12 +6599,12 @@ Monitoring frequency reflects the health risk and how much a contaminant varies,
 
 A groundwater system wants to reduce nitrate monitoring after years of low results. What decides if it can?
 
-- **A.** The state's rules and the system's history
-- **B.** The pipe material type
-- **C.** The storage tank color
-- **D.** The operator's own choice to stop sampling whenever results look fine
+- **A.** State rules and the system's past results
+- **B.** The cost of the laboratory test
+- **C.** The age of the well pump
+- **D.** The operator's own judgment on site
 
-**Answer: A. The state's rules and the system's history**
+**Answer: A. State rules and the system's past results**
 
 Monitoring reductions follow state waiver rules based on demonstrated history, not an operator's unilateral choice.
 
@@ -6612,12 +6612,12 @@ Monitoring reductions follow state waiver rules based on demonstrated history, n
 
 Why must a system sample at an approved entry point to the distribution system?
 
-- **A.** To add fluoride
-- **B.** So results reflect the water delivered
-- **C.** To warm the tap
-- **D.** So the operator can report raw source quality as if it were finished water
+- **A.** So the sample needs no preservative
+- **B.** So the result shows what is delivered
+- **C.** So the sample can be taken indoors
+- **D.** So the result shows only the raw water
 
-**Answer: B. So results reflect the water delivered**
+**Answer: B. So the result shows what is delivered**
 
 Entry-point sampling captures finished water as delivered, which is what compliance with treatment standards is based on.
 
@@ -6625,9 +6625,9 @@ Entry-point sampling captures finished water as delivered, which is what complia
 
 An operator is unsure which monitoring applies after adding a new source. What should they do first?
 
-- **A.** Assume the old schedule still covers the new source without any review
-- **B.** Raise the plant flow
-- **C.** Lower the pH
+- **A.** Keep the old schedule until a violation occurs
+- **B.** Sample the new source once and stop
+- **C.** Copy the schedule of a nearby system
 - **D.** Contact the state for the required schedule
 
 **Answer: D. Contact the state for the required schedule**
@@ -6638,12 +6638,12 @@ A new source can change monitoring requirements, so the operator confirms the ap
 
 A high-hazard industrial customer connects to the main. What backflow protection is appropriate?
 
-- **A.** An air gap or reduced-pressure assembly
-- **B.** No protection is needed
-- **C.** A single hose-bibb vacuum breaker left on the outside tap by itself
-- **D.** A closed gate valve
+- **A.** A reduced-pressure assembly or air gap
+- **B.** A single check valve
+- **C.** A hose bibb vacuum breaker
+- **D.** A gate valve that is kept closed
 
-**Answer: A. An air gap or reduced-pressure assembly**
+**Answer: A. A reduced-pressure assembly or air gap**
 
 High-hazard connections require the strongest protection, an air gap or reduced-pressure principle assembly, against backflow.
 
@@ -6651,12 +6651,12 @@ High-hazard connections require the strongest protection, an air gap or reduced-
 
 Why are backflow prevention assemblies tested on a set schedule?
 
-- **A.** To let the owner remove the assembly once it passes a single first test
-- **B.** To raise the pH
-- **C.** To confirm they still stop reverse flow
-- **D.** To warm the device
+- **A.** To measure how much water they pass
+- **B.** To clean the inside of the meter
+- **C.** To confirm that they still stop backflow
+- **D.** To raise the pressure of the customer's water
 
-**Answer: C. To confirm they still stop reverse flow**
+**Answer: C. To confirm that they still stop backflow**
 
 Assemblies can fail over time, so periodic testing by a certified tester confirms they still prevent backflow.
 
@@ -6664,12 +6664,12 @@ Assemblies can fail over time, so periodic testing by a certified tester confirm
 
 Under the lead and copper rule, why are samples taken at customer taps?
 
-- **A.** Lead usually enters at household plumbing
-- **B.** The tap raises the pH
-- **C.** The tap is warmer than the main
-- **D.** The main carries far more lead than a home service line ever could carry
+- **A.** Most lead comes from household plumbing
+- **B.** Most lead comes from the storage tanks
+- **C.** Most lead comes from the treatment plant
+- **D.** Most lead comes from the source water
 
-**Answer: A. Lead usually enters at household plumbing**
+**Answer: A. Most lead comes from household plumbing**
 
 Lead and copper leach mostly from home plumbing and fixtures, so first-draw tap samples best reveal the exposure.
 
@@ -6677,12 +6677,12 @@ Lead and copper leach mostly from home plumbing and fixtures, so first-draw tap 
 
 A system exceeds the copper action level at taps. What does the rule emphasize as the response?
 
-- **A.** Lower the fluoride dose
-- **B.** Replace every customer's indoor copper plumbing at the utility's expense
-- **C.** Raise the plant flow rate
-- **D.** Optimize corrosion control treatment
+- **A.** Replace the storage tanks
+- **B.** Raise the chlorine dose
+- **C.** Lower the pH of the water
+- **D.** Improve corrosion control
 
-**Answer: D. Optimize corrosion control treatment**
+**Answer: D. Improve corrosion control**
 
 An action level exceedance drives optimized corrosion control and public education rather than immediate plumbing replacement.
 
@@ -6690,10 +6690,10 @@ An action level exceedance drives optimized corrosion control and public educati
 
 Why does a utility keep an inventory of service line materials?
 
-- **A.** To raise turbidity
-- **B.** To decide which streets should be billed at a higher monthly water rate
+- **A.** To measure the length of the mains
+- **B.** To decide which customers must pay more
 - **C.** To find and manage lead service lines
-- **D.** To warm the records
+- **D.** To choose the color of new meters
 
 **Answer: C. To find and manage lead service lines**
 
@@ -6703,12 +6703,12 @@ Knowing where lead service lines are lets the utility prioritize corrosion contr
 
 An operator must handle a new treatment chemical. Where is the first place to check its hazards?
 
-- **A.** A coworker's memory of how the last delivery was handled years ago
-- **B.** The safety data sheet for that chemical
-- **C.** The billing records
-- **D.** The pipe color chart
+- **A.** The invoice from the supplier
+- **B.** The chemical's safety data sheet
+- **C.** The plant's monthly report
+- **D.** The label on a different product
 
-**Answer: B. The safety data sheet for that chemical**
+**Answer: B. The chemical's safety data sheet**
 
 The safety data sheet lists hazards, protective equipment, and first aid, so it is consulted before handling a chemical.
 
@@ -6716,12 +6716,12 @@ The safety data sheet lists hazards, protective equipment, and first aid, so it 
 
 Why is personal protective equipment matched to the specific chemical task?
 
-- **A.** One pair of gloves protects against every chemical in the plant equally
-- **B.** It warms the worker
-- **C.** Different chemicals pose different hazards
-- **D.** It raises the pH
+- **A.** Each operator has a favorite brand
+- **B.** Each job must use different colors
+- **C.** Each chemical has its own hazards
+- **D.** Each shift must wear the same gear
 
-**Answer: C. Different chemicals pose different hazards**
+**Answer: C. Each chemical has its own hazards**
 
 PPE is selected for the chemical's hazards, since gloves or goggles that suit one chemical may fail against another.
 
@@ -6729,12 +6729,12 @@ PPE is selected for the chemical's hazards, since gloves or goggles that suit on
 
 Why is a permit required before entering a plant confined space?
 
-- **A.** To warm the space
-- **B.** To control the atmosphere and entry hazards
-- **C.** To let one worker enter alone with no attendant or atmospheric testing
-- **D.** To add chlorine
+- **A.** To allow one person to work alone
+- **B.** To control the hazards of the entry
+- **C.** To record the time the work will take
+- **D.** To show the space has been cleaned
 
-**Answer: B. To control the atmosphere and entry hazards**
+**Answer: B. To control the hazards of the entry**
 
 A permit-required confined space can hold a dangerous atmosphere, so entry follows testing, ventilation, and an attendant.
 
@@ -6742,12 +6742,12 @@ A permit-required confined space can hold a dangerous atmosphere, so entry follo
 
 Before confined-space entry an operator's meter reads 19% oxygen. What does this indicate?
 
-- **A.** An oxygen-deficient atmosphere to correct
-- **B.** A safe reading that clears the space for immediate unprotected entry now
-- **C.** A turbidity problem
-- **D.** A billing issue
+- **A.** Too little oxygen for a safe entry
+- **B.** A normal level of oxygen
+- **C.** Too much oxygen, with a fire risk
+- **D.** A sign that the meter is turned off
 
-**Answer: A. An oxygen-deficient atmosphere to correct**
+**Answer: A. Too little oxygen for a safe entry**
 
 Oxygen below the safe range of about 19.5% signals an oxygen-deficient atmosphere, so the space is ventilated and retested.
 
@@ -6755,12 +6755,12 @@ Oxygen below the safe range of about 19.5% signals an oxygen-deficient atmospher
 
 Why does a plant keep emergency eyewash and showers near chemical areas?
 
-- **A.** To add fluoride
-- **B.** To store the operator's personal belongings during the work shift safely
-- **C.** To warm the water
-- **D.** To flush chemicals from eyes and skin fast
+- **A.** To cool the room in summer
+- **B.** To wash tools after a repair
+- **C.** To supply drinking water to the crew
+- **D.** To rinse chemicals off quickly
 
-**Answer: D. To flush chemicals from eyes and skin fast**
+**Answer: D. To rinse chemicals off quickly**
 
 Immediate flushing limits injury from chemical splashes, so eyewash and showers are placed near chemical handling points.
 
@@ -6768,10 +6768,10 @@ Immediate flushing limits injury from chemical splashes, so eyewash and showers 
 
 A chemical spill occurs at the plant. What should the operator's response plan prioritize first?
 
-- **A.** Lower the pH
-- **B.** Finish the shift paperwork before dealing with the spilled material at all
+- **A.** Take photographs before warning anyone
+- **B.** Finish the paperwork for the shift
 - **C.** Protect people and contain the spill
-- **D.** Raise the plant flow
+- **D.** Wash the spill down the nearest drain
 
 **Answer: C. Protect people and contain the spill**
 
@@ -6781,12 +6781,12 @@ The response plan protects personnel first, then contains the spill and notifies
 
 Why does a water system maintain an emergency response plan?
 
-- **A.** To warm the office
-- **B.** To respond fast to outages and contamination
-- **C.** To raise turbidity
-- **D.** To let the operator improvise each emergency without any prior preparation
+- **A.** To replace the daily operating log
+- **B.** To respond quickly to an emergency
+- **C.** To decide who gets overtime
+- **D.** To avoid training new employees
 
-**Answer: B. To respond fast to outages and contamination**
+**Answer: B. To respond quickly to an emergency**
 
 A written plan lets staff respond quickly and consistently to outages, contamination, and natural disasters.
 
@@ -6794,12 +6794,12 @@ A written plan lets staff respond quickly and consistently to outages, contamina
 
 After an earthquake a CA operator suspects main breaks and loss of pressure. What is a key concern?
 
-- **A.** Low pressure allowing contamination intrusion
-- **B.** A pipe color mismatch
-- **C.** A billing cycle delay
-- **D.** A small rise in the finished water fluoride level over the next few weeks
+- **A.** Low pressure can let contamination in
+- **B.** Shaking can make the water harder
+- **C.** Shaking can use up the fluoride
+- **D.** High pressure can burst the storage tanks
 
-**Answer: A. Low pressure allowing contamination intrusion**
+**Answer: A. Low pressure can let contamination in**
 
 Pressure loss can let contaminants enter the mains, so the operator restores pressure and may issue a boil-water notice.
 
@@ -6807,12 +6807,12 @@ Pressure loss can let contaminants enter the mains, so the operator restores pre
 
 A storm knocks out power and the plant runs on generator with limited fuel. What should the operator prioritize?
 
-- **A.** Lower the turbidity limit
-- **B.** Raise the fluoride dose
-- **C.** Run every nonessential device to use the fuel before it can go stale
-- **D.** Keep disinfection and critical pumping running
+- **A.** Equipment that uses the most fuel
+- **B.** Yard lighting and gate openers
+- **C.** Office lights and air conditioning
+- **D.** Disinfection and critical pumps
 
-**Answer: D. Keep disinfection and critical pumping running**
+**Answer: D. Disinfection and critical pumps**
 
 With limited backup power the operator keeps disinfection and essential pumping going to protect safe water delivery.
 
@@ -6820,12 +6820,12 @@ With limited backup power the operator keeps disinfection and essential pumping 
 
 Why does a plant coordinate its emergency plan with local responders?
 
-- **A.** So help and communication are ready in a crisis
-- **B.** To warm the plan
-- **C.** So the utility can shift all responsibility for water quality onto the city
-- **D.** To add chlorine
+- **A.** So help and communication are ready
+- **B.** So the plan can be kept secret
+- **C.** So the utility has no role in the response
+- **D.** So the city will pay for repairs
 
-**Answer: A. So help and communication are ready in a crisis**
+**Answer: A. So help and communication are ready**
 
 Coordinating with responders and officials speeds help and public communication during a water emergency.
 

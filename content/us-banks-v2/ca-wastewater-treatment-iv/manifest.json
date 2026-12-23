@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "f5ed7e8ff33ad94e624bdf04c5501a36b3a52df3bd813c3f17008dc9833f3a3d",
+  "sha256": "090fbd32582d0b68a87b9ee6f47570846ff014d75a84e6ae65a089350211f132",
   "modules": {
     "Safety practices and safety-program development": 32,
     "Sampling and wastewater analysis": 30,
@@ -33,8 +33,9 @@
     "Pumping efficiency and infiltration": 19
   },
   "difficulty": {
-    "medium": 337,
-    "hard": 163
+    "medium": 346,
+    "hard": 151,
+    "easy": 3
   },
   "topics": {
     "Safety practices and safety-program development": 32,
@@ -70,8 +71,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0,
-      "shortestRate": 0.017142857142857144,
+      "longestRate": 0.32285714285714284,
+      "shortestRate": 0.037142857142857144,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

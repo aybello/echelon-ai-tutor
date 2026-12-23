@@ -14,7 +14,7 @@
   "file": "questions/bank-750.json",
   "count": 750,
   "calculations": 225,
-  "sha256": "35d21632e4556ea19dd32d8f92136f575d675ed34589ab3505eedb83bca1f0cf",
+  "sha256": "23e72e18eaebd0874ab24c01161ca987c6cb5dd7ccb6b5c22316a0696856d0c0",
   "modules": {
     "Disinfection": 117,
     "Water Quality and water source": 70,
@@ -24,9 +24,9 @@
     "Drinking water regulations, management and safety": 90
   },
   "difficulty": {
-    "easy": 121,
-    "medium": 527,
-    "hard": 102
+    "easy": 124,
+    "medium": 523,
+    "hard": 103
   },
   "topics": {
     "Purpose of disinfection, chlorine demand, residual and total chlorine": 31,
@@ -137,8 +137,8 @@
     ],
     "answerCues": {
       "conceptualCount": 525,
-      "longestRate": 0.2361904761904762,
-      "shortestRate": 0.07809523809523809,
+      "longestRate": 0.3219047619047619,
+      "shortestRate": 0.10857142857142857,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

@@ -1,0 +1,40 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-water-treatment-t1",
+  "label": "California Water Treatment Operator, Grade T1 — Independent Practice",
+  "live": {
+    "count": 280,
+    "sha256": "58d3d95fe1dc6607271b6ed7e46d3a155dcedd203d0ca636339f981d9938dbaf"
+  },
+  "file": "questions/addendum-281-500.json",
+  "numberRange": {
+    "start": 281,
+    "end": 500
+  },
+  "count": 220,
+  "calculations": 76,
+  "fullBankCount": 500,
+  "sha256": "3060e98bf944e876e3cb2f9743127ad2fb2cdb4a54210392ffa30f6b8238cd7d",
+  "modules": {
+    "Source water": 51,
+    "Laboratory procedures": 37,
+    "Water treatment processes": 54,
+    "Operation and maintenance": 41,
+    "Regulations, administrative duties and safety": 37
+  },
+  "difficulty": {
+    "easy": 32,
+    "medium": 139,
+    "hard": 49
+  },
+  "answerPositions": [
+    55,
+    55,
+    55,
+    55
+  ],
+  "cues": {
+    "longestRate": 0.3263888888888889,
+    "shortestRate": 0.08333333333333333
+  }
+}

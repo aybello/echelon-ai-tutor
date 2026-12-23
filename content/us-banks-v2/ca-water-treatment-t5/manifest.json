@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "b17fb386792c505ab88ec2ae28a1db489d5ca3e677bdae0ada002f7d113c33de",
+  "sha256": "8bb15a24677091a5ab81c575d7fb375c1821c1f2e91ad28a0f03166ae938dc1d",
   "modules": {
     "Source water": 60,
     "Water treatment processes": 98,
@@ -23,9 +23,9 @@
     "Regulations, administrative duties and safety": 207
   },
   "difficulty": {
-    "hard": 209,
-    "medium": 272,
-    "easy": 19
+    "hard": 236,
+    "medium": 249,
+    "easy": 15
   },
   "topics": {
     "Source water assessment and vulnerability": 3,
@@ -109,8 +109,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.3171428571428571,
-      "shortestRate": 0.12285714285714286,
+      "longestRate": 0.32,
+      "shortestRate": 0.15428571428571428,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

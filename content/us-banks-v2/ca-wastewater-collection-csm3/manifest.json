@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "60f15d88aaac60505cc6c79661b5adb143607b6f7735948cec88ad554187b7f1",
+  "sha256": "50275d09640d9b67b6daa468737cf331a33b4ee4a6657488efd5ff3afc3deefb",
   "modules": {
     "Operations and maintenance": 124,
     "Tools and equipment": 83,
@@ -25,8 +25,8 @@
   },
   "difficulty": {
     "hard": 152,
-    "medium": 314,
-    "easy": 34
+    "medium": 315,
+    "easy": 33
   },
   "topics": {
     "Supervising cleaning, preventive maintenance and root/FOG control": 25,
@@ -61,8 +61,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.08,
-      "shortestRate": 0,
+      "longestRate": 0.16285714285714287,
+      "shortestRate": 0.3342857142857143,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

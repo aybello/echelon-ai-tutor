@@ -8,10 +8,10 @@ Correct answers are shown beneath each item. See README.md for scope, sources an
 
 What does the CT concept combine to judge disinfection?
 
-- **A.** The water temperature and the meter size
-- **B.** The feed pump output and the storage volume
+- **A.** The storage volume and the pumping rate
+- **B.** The chlorine dose and the cost of the chemical
 - **C.** The residual concentration and contact time
-- **D.** The pipe diameter and the system pressure
+- **D.** The total chlorine and the ammonia level
 
 **Answer: C. The residual concentration and contact time**
 
@@ -34,10 +34,10 @@ Inactivation slows as temperature falls, so a higher CT, more residual or more c
 
 Why does a supervisor track detention time through storage?
 
-- **A.** Detention sets the pressure rating of the main
+- **A.** Contact time sets the pressure in the tank
 - **B.** Contact time affects the CT actually delivered
-- **C.** Detention fixes the meter size at the service
-- **D.** Detention sets the scale used on the system map
+- **C.** Contact time decides how often meters are read
+- **D.** Contact time changes the hardness of the water
 
 **Answer: B. Contact time affects the CT actually delivered**
 
@@ -45,25 +45,25 @@ Usable contact time depends on how water moves through storage, so detention beh
 
 ### 4: Disinfection chemistry, CT and contact time (hard)
 
-How does pH influence free chlorine disinfection strength?
+Raising pH for corrosion control weakens free chlorine. How can the operator in charge keep protection the same?
 
-- **A.** Lower pH favors stronger hypochlorous acid
-- **B.** The pH has no effect on disinfection strength
-- **C.** Lower pH favors the weaker hypochlorite ion
-- **D.** Higher pH removes both chlorine forms at once
+- **A.** Hold a higher residual or a longer contact time
+- **B.** Cut the residual so that less chlorine is wasted
+- **C.** Lower the water temperature before chlorination
+- **D.** Move the sample tap closer to the feed point
 
-**Answer: A. Lower pH favors stronger hypochlorous acid**
+**Answer: A. Hold a higher residual or a longer contact time**
 
-Lower pH shifts free chlorine toward hypochlorous acid, the stronger form, so pH is managed where disinfection margin is tight.
+More of the chlorine is hypochlorite at high pH, so the required CT goes up.
 
 ### 5: Disinfection chemistry, CT and contact time (hard)
 
 Why is contact time protected when a plant raises output?
 
-- **A.** Higher output on its own raises the CT delivered
+- **A.** Higher output raises the pH past its limit
 - **B.** Shorter detention can lower the CT delivered
-- **C.** Higher output lowers the chlorine demand
-- **D.** Output has no effect on the contact time
+- **C.** Higher output turns free chlorine to chloramine
+- **D.** Higher output cools the water in the basin
 
 **Answer: B. Shorter detention can lower the CT delivered**
 
@@ -74,28 +74,54 @@ At higher flow, water spends less time in contact, which can lower delivered CT,
 Why does a manager watch chlorine demand trends at the source?
 
 - **A.** Rising demand can erode residual and the CT
-- **B.** Rising demand raises the pressure at the tap
-- **C.** Rising demand lowers the meter size needed
-- **D.** Rising demand sets the scale used on a map
+- **B.** Rising demand can raise the pressure in the zone
+- **C.** Falling demand makes more by-products form
+- **D.** Steady demand means the analyzer has failed
 
 **Answer: A. Rising demand can erode residual and the CT**
 
 A rising demand consumes more chlorine, cutting the residual and CT, so the trend warns a manager to adjust dose or treatment.
 
-### 7: Chloramination management and nitrification (hard)
+### 7: Disinfection chemistry, CT and contact time (hard)
 
-Why is the chlorine-to-ammonia ratio managed in a chloraminated system?
+For a given required CT, lowering the contact time means the residual concentration must be set how?
 
-- **A.** It removes the need to monitor downstream residual
-- **B.** It lowers the mineral hardness of the water
-- **C.** It raises the pressure available at connections
-- **D.** It favors stable monochloramine over problem forms
+- **A.** Unchanged because CT is fixed
+- **B.** Zero because time controls alone
+- **C.** Lower to keep the product the same
+- **D.** Higher to keep the product the same
 
-**Answer: D. It favors stable monochloramine over problem forms**
+**Answer: D. Higher to keep the product the same**
 
-Holding the ratio near target favors monochloramine and limits dichloramine and nitrification that cause odors and residual loss.
+Because CT is the product of C and T, less contact time requires a higher concentration for equal credit.
 
-### 8: Chloramination management and nitrification (hard)
+### 8: Disinfection chemistry, CT and contact time (hard)
+
+Two groundwater zones are to be joined, one with free chlorine and one with chloramine. What is the main concern?
+
+- **A.** Mixing can turn hardness minerals into regulated by-products
+- **B.** Mixing can stop meters from registering the flow correctly
+- **C.** Mixing can lower the residual through breakpoint reactions
+- **D.** Mixing can raise the pressure past the pipe's design rating
+
+**Answer: C. Mixing can lower the residual through breakpoint reactions**
+
+Free chlorine meeting chloramine can shift the ratio toward breakpoint, which destroys residual and causes odors.
+
+### 9: Disinfection chemistry, CT and contact time (medium)
+
+Which record best shows that a new main met its disinfection requirement?
+
+- **A.** The invoice for the chlorine and the names of the pipe layers
+- **B.** The pump run hours at the station that supplied the new main
+- **C.** A photo of clear water at the flushing hydrant with the date
+- **D.** Starting and ending residuals, contact time and lab results
+
+**Answer: D. Starting and ending residuals, contact time and lab results**
+
+The dose, hold time and passing bacteriological results together prove the main was disinfected as required.
+
+### 10: Chloramination management and nitrification (hard)
 
 What distribution condition most often triggers nitrification?
 
@@ -108,4451 +134,4425 @@ What distribution condition most often triggers nitrification?
 
 Nitrifying bacteria thrive in warm, stagnant, low-residual zones, so managers watch age and residual to prevent nitrification.
 
-### 9: Chloramination management and nitrification (hard)
+### 11: Chloramination management and nitrification (hard)
 
 Which monitoring result points to developing nitrification?
 
-- **A.** Rising residual with a falling nitrite level in service
+- **A.** Rising nitrite with falling chloramine residual
 - **B.** Falling nitrite with a rising residual level
 - **C.** Steady residual with a steady nitrite level
-- **D.** Rising nitrite with falling chloramine residual
+- **D.** Rising residual with a falling nitrite level in service
 
-**Answer: D. Rising nitrite with falling chloramine residual**
+**Answer: A. Rising nitrite with falling chloramine residual**
 
 Nitrification consumes chloramine and releases nitrite, so rising nitrite alongside a falling residual is an early warning sign.
 
-### 10: Chloramination management and nitrification (hard)
+### 12: Chloramination management and nitrification (hard)
 
 Which response helps a manager control a nitrification episode?
 
-- **A.** Extending the detention time in storage
-- **B.** Blending in a higher-organic source water
-- **C.** A breakpoint or targeted flushing of affected zones
-- **D.** Lowering the residual fed into the system
+- **A.** Blending in a higher-organic source water
+- **B.** A breakpoint or targeted flushing of affected zones
+- **C.** Lowering the residual fed into the system
+- **D.** Extending the detention time in storage
 
-**Answer: C. A breakpoint or targeted flushing of affected zones**
+**Answer: B. A breakpoint or targeted flushing of affected zones**
 
 Flushing to remove old water and a temporary free-chlorine burn help control nitrification and restore a stable residual.
 
-### 11: Chloramination management and nitrification (medium)
+### 13: Chloramination management and nitrification (medium)
 
 Why is storage turnover managed in a chloraminated system?
 
-- **A.** Stagnant storage lets residual decay and nitrify
-- **B.** Turnover sets the meter size at the service
-- **C.** Turnover lowers the chlorine demand of water
-- **D.** Turnover raises the pressure rating of the tank in service
+- **A.** Full tanks turn free ammonia into nitrogen gas
+- **B.** Stagnant storage lets residual decay and nitrify
+- **C.** Turnover raises the hardness of stored water
+- **D.** Fresh water makes the tank coating last longer
 
-**Answer: A. Stagnant storage lets residual decay and nitrify**
+**Answer: B. Stagnant storage lets residual decay and nitrify**
 
 Poor turnover leaves old water that loses residual and can nitrify, so managers cycle storage to keep water fresh.
 
-### 12: Disinfection by-products: formation and control (hard)
-
-Which compounds are the regulated chlorination by-products?
-
-- **A.** Iron and manganese oxides from the pipe
-- **B.** Trihalomethanes and haloacetic acid groups
-- **C.** Nitrate and nitrite from the ammonia feed in service
-- **D.** Carbonate and bicarbonate hardness forms
-
-**Answer: B. Trihalomethanes and haloacetic acid groups**
-
-Regulated by-products are the trihalomethane and haloacetic acid groups, which form when chlorine reacts with organic matter.
-
-### 13: Disinfection by-products: formation and control (hard)
-
-How are regulated by-products judged against the limit?
-
-- **A.** By a single grab sample from the plant
-- **B.** By a locational running annual average
-- **C.** By a field color reading at a hydrant
-- **D.** By a conductivity reading from a tank
-
-**Answer: B. By a locational running annual average**
-
-Compliance is judged against a locational running annual average at monitoring sites, not a single grab sample result.
-
 ### 14: Disinfection by-products: formation and control (medium)
+
+Which organic measurement best predicts how much by-product a water can form?
+
+- **A.** Total hardness
+- **B.** Total alkalinity
+- **C.** Total organic carbon
+- **D.** Total dissolved solids
+
+**Answer: C. Total organic carbon**
+
+Natural organic carbon supplies the precursors that react with chlorine to form TTHM and HAA5.
+
+### 15: Disinfection by-products: formation and control (medium)
 
 Which strategy reduces by-products at the source of the problem?
 
-- **A.** Holding finished water longer in storage
+- **A.** Raising the free chlorine far above demand
 - **B.** Blending in water with more organic matter
-- **C.** Removing organic precursors before chlorination
-- **D.** Raising the free chlorine far above demand
+- **C.** Holding finished water longer in storage
+- **D.** Removing organic precursors before chlorination
 
-**Answer: C. Removing organic precursors before chlorination**
+**Answer: D. Removing organic precursors before chlorination**
 
 Removing organic precursors before chlorination leaves less material for chlorine to react with, lowering by-product formation.
 
-### 15: Disinfection by-products: formation and control (hard)
-
-Why might a manager move the system to a chloramine residual?
-
-- **A.** Chloramine inactivates organisms far faster in service
-- **B.** Chloramine raises the pressure at the tap
-- **C.** Chloramine lowers the demand of the source
-- **D.** Chloramine forms fewer regulated by-products
-
-**Answer: D. Chloramine forms fewer regulated by-products**
-
-Many systems carry a chloramine residual in distribution because it forms fewer regulated by-products than free chlorine does.
-
 ### 16: Disinfection by-products: formation and control (hard)
 
-Where does a manager expect the highest by-product levels?
+What should be in place before a system starts feeding ammonia?
 
-- **A.** In old water far from the treatment point
-- **B.** In the deepest buried trunk main sections
-- **C.** At the entry point where chlorine is applied
-- **D.** In fast-moving looped mains near the source
+- **A.** Tested feed controls and a nitrification plan
+- **B.** A shorter list of routine sampling locations
+- **C.** A larger set of customer meters in each zone
+- **D.** A lower water temperature in the storage tanks
 
-**Answer: A. In old water far from the treatment point**
+**Answer: A. Tested feed controls and a nitrification plan**
 
-By-products keep forming while a residual contacts organics, so the oldest water in far, low-flow zones tends to show the highest levels.
+Poor ammonia control causes taste, odor and nitrification problems. Controls and response limits come first.
 
-### 17: Disinfection by-products: formation and control (medium)
+### 17: Disinfection by-products: formation and control (hard)
 
-What does a rising by-product trend prompt a manager to review?
+HAA5 is lower at the system's far edge than at mid-system, while TTHM keeps rising. What can explain this?
 
-- **A.** Precursors, dose and age of delivered water
-- **B.** The meter size installed at each service
-- **C.** The printed scale used on the system map
-- **D.** The pressure rating of the system valves in service
+- **A.** Bacteria can break down HAA5 where residual is low
+- **B.** The lab reports HAA5 and TTHM in different units
+- **C.** TTHM is removed by the pumps at mid-system stations
+- **D.** HAA5 turns into lead as the water travels in pipes
 
-**Answer: A. Precursors, dose and age of delivered water**
+**Answer: A. Bacteria can break down HAA5 where residual is low**
 
-An upward trend signals more precursors, higher dose or longer detention, so a manager reviews those before levels near the limit.
+HAA5 can biodegrade in warm, low-residual water, while TTHM continues to form with time.
 
 ### 18: Disinfection by-products: formation and control (hard)
 
-Why is water age central to by-product management?
+By-products jump after a wildfire in the watershed. What is the likely cause?
 
-- **A.** Older water holds less organic matter here
-- **B.** Older water carries a far higher pressure
-- **C.** More time in contact forms more by-products
-- **D.** Older water lowers the demand at the source
+- **A.** Lower pressure in the distribution mains
+- **B.** Less sunlight reaching the storage tanks
+- **C.** More organic carbon washed into the source
+- **D.** Fewer customers using water in the evening
 
-**Answer: C. More time in contact forms more by-products**
+**Answer: C. More organic carbon washed into the source**
 
-By-product formation grows with contact time, so managing storage turnover and dead ends to limit water age controls the levels.
+Ash and soil runoff add precursors. Treatment and monitoring may need to change for several seasons.
 
-### 19: Disinfectant selection, standards and practice (medium)
+### 19: Disinfection by-products: formation and control (medium)
 
-Which factor leads the selection of a distribution disinfectant?
+A model predicts water age of nine days in one area. What is a practical first use of that result?
 
-- **A.** The paint color of the chemical building in service
-- **B.** The inactivation and residual system needs
-- **C.** The height of the fence around storage
-- **D.** The brand of gauge on the feed line
+- **A.** Report a violation for each of the homes there
+- **B.** Aim residual and by-product checks at that area
+- **C.** Remove the area's hydrants so that less is wasted
+- **D.** Raise the area's pressure to the pipe's limit
 
-**Answer: B. The inactivation and residual system needs**
+**Answer: B. Aim residual and by-product checks at that area**
 
-Disinfectant choice starts with required inactivation and residual persistence, then weighs by-products, cost and safety.
+Model results guide field checks. Measured data confirm whether action is needed.
 
 ### 20: Disinfectant selection, standards and practice (medium)
 
-Why would a manager choose chloramine for a large system?
+Which factor leads the selection of a distribution disinfectant?
 
-- **A.** It inactivates resistant organisms far faster in service
-- **B.** It raises the pressure available at the tap
-- **C.** It lowers the chlorine demand of the source
-- **D.** It holds residual through long detention mains
+- **A.** The disinfectant with the shortest delivery time
+- **B.** The disinfectant used most widely in other states
+- **C.** The disinfectant that has the lowest unit price
+- **D.** The inactivation and residual system needs
 
-**Answer: D. It holds residual through long detention mains**
+**Answer: D. The inactivation and residual system needs**
 
-Chloramine is more stable than free chlorine, so it carries a residual deeper into large systems with long detention times.
+Disinfectant choice starts with required inactivation and residual persistence, then weighs by-products, cost and safety.
 
 ### 21: Disinfectant selection, standards and practice (medium)
 
-Which standard governs disinfection of new and repaired mains?
+Why would a manager choose chloramine for a large system?
 
-- **A.** The AWWA standard for water main disinfection
-- **B.** The map legend for distribution symbols
-- **C.** The water rate schedule for the service area in service
-- **D.** The budget approved for the fiscal year
+- **A.** It holds residual through long detention mains
+- **B.** It removes the need for nitrification checks
+- **C.** It gives the fastest kill at the entry point
+- **D.** It is the cheapest chemical to feed at a plant
 
-**Answer: A. The AWWA standard for water main disinfection**
+**Answer: A. It holds residual through long detention mains**
 
-AWWA C651 sets accepted methods for disinfecting new and repaired mains and for confirming the result before return to service.
+Chloramine is more stable than free chlorine, so it carries a residual deeper into large systems with long detention times.
 
-### 22: Disinfectant selection, standards and practice (medium)
+### 22: Disinfectant selection, standards and practice (hard)
 
-What confirms a disinfected main may return to service?
+A repaired tank is ready to refill. Which AWWA standard should the disinfection plan follow?
 
-- **A.** A strong residual during the contact period
-- **B.** A pressure test that holds for several hours in service
-- **C.** Clear water leaving the flushing hydrant
-- **D.** Passing bacteriological samples after flushing
+- **A.** C651
+- **B.** C600
+- **C.** C900
+- **D.** C652
 
-**Answer: D. Passing bacteriological samples after flushing**
+**Answer: D. C652**
 
-After the disinfectant is flushed out, passing coliform samples show the main is safe; a held residual or clear water alone do not.
+C652 covers storage facilities. C651 covers mains, C600 covers ductile iron installation and C900 covers PVC pipe.
 
 ### 23: Disinfectant selection, standards and practice (hard)
 
 Why does a manager confirm CT compliance after changing operations?
 
-- **A.** A change lowers the meter size at a service
-- **B.** A change sets the scale used on the map
+- **A.** A change can cancel the last lab certification
+- **B.** A change can shorten the life of the DPD reagent
 - **C.** A change can alter residual or contact time
-- **D.** A change raises the pressure rating of valves
+- **D.** A change can alter the way that meters are read
 
 **Answer: C. A change can alter residual or contact time**
 
 Operational changes can shift residual or detention and thus the delivered CT, so a manager verifies the disinfection margin afterward.
 
-### 24: Hydraulic gradient and system analysis (hard)
+### 24: Disinfectant selection, standards and practice (medium)
+
+You select AWWA-standard procedures for disinfecting a new main. Why follow the standard rather than improvise?
+
+- **A.** It raises the pressure rating of the disinfected main
+- **B.** It sets proven dose, contact and testing steps for safety
+- **C.** It lowers the chlorine demand exerted by the new pipe in the distribution system
+- **D.** It fixes the meter size used on the new service lines
+
+**Answer: B. It sets proven dose, contact and testing steps for safety**
+
+AWWA disinfection standards set proven dose, contact and clearance steps, so following them gives a defensible, safe result.
+
+### 25: Disinfectant selection, standards and practice (hard)
+
+An operator runs a dose series on ammonia-bearing groundwater at fixed pH and contact time. Total residual rises, then drops to a minimum as dose increases. Beyond that minimum, free residual rises steadily. What does the final rise indicate?
+
+- **A.** The dose is in the initial demand zone, and added chlorine is being consumed by reductants.
+- **B.** The dose has passed breakpoint, and added chlorine is building free residual.
+- **C.** The dose is before breakpoint, and added chlorine is building combined residual.
+- **D.** The dose is approaching breakpoint, and added chlorine is mainly destroying chloramines.
+
+**Answer: B. The dose has passed breakpoint, and added chlorine is building free residual.**
+
+The drop reflects destruction of combined residual as breakpoint is approached. The rise in free residual beyond the minimum shows that additional dose is now accumulating mainly as free chlorine.
+
+### 26: Disinfectant selection, standards and practice (medium)
+
+A tank reaches its normal high level each day, but the level falls very little before refilling. The outlet residual is consistently below the inlet residual. What operating condition best explains the pattern?
+
+- **A.** A stable high level shows that most stored water is well mixed.
+- **B.** A fast daily refill shows that most stored water is freshly supplied.
+- **C.** A small daily drawdown leaves much of the stored water in place.
+- **D.** A large daily drawdown replaces much of the stored water each day.
+
+**Answer: C. A small daily drawdown leaves much of the stored water in place.**
+
+A tank can fill to its normal level while exchanging very little of its stored volume. Low turnover increases water age and can reduce disinfectant residual.
+
+### 27: Disinfectant selection, standards and practice (hard)
+
+Chlorine residual falls after a switch to an older hypochlorite batch. Water flow is steady, a pump output check confirms the expected gallons per hour, and the sample method checks out. What would best test whether aging stock lowered the actual dose?
+
+- **A.** Measure available chlorine in the stock solution and compare it with feed assumptions.
+- **B.** Repeat the pump output check and compare it with the expected volumetric feed rate.
+- **C.** Measure contact basin outlet residual and compare it with the same day's target.
+- **D.** Review treated-water flow records and compare them with the pump pacing settings.
+
+**Answer: A. Measure available chlorine in the stock solution and compare it with feed assumptions.**
+
+The same gallons per hour can deliver less chlorine mass if the stock has degraded. Measuring stock strength tests that explanation directly.
+
+### 28: Disinfectant selection, standards and practice (hard)
+
+When disinfecting a new main by the continuous-feed method, chlorinated water is held in the pipe for how long before testing?
+
+- **A.** At least 1 hour of contact time
+- **B.** At least 5 minutes of contact time
+- **C.** At least 2 weeks of contact time
+- **D.** At least 24 hours of contact time
+
+**Answer: D. At least 24 hours of contact time**
+
+AWWA C651 commonly uses a 24-hour hold, then confirms an adequate residual and bacteriological safety.
+
+### 29: Disinfectant selection, standards and practice (hard)
+
+You review a disinfection plan for a main repair in which the pipe stayed under pressure and was never opened to trench water. What does good practice call for?
+
+- **A.** Treat the repair as a new main and repeat the hydrostatic test
+- **B.** Close the main for two days and collect a full set of samples
+- **C.** Swab the exposed parts with hypochlorite and check the residual
+- **D.** Fill the whole pressure zone with a 300 mg/L chlorine slug
+
+**Answer: C. Swab the exposed parts with hypochlorite and check the residual**
+
+AWWA C651 scales the response to the risk. A controlled repair under positive pressure needs less than a depressurized break.
+
+### 30: Disinfectant selection, standards and practice (hard)
+
+A system may raise residuals above the usual maximum to fight contamination after a main break. What do California rules require when it does?
+
+- **A.** A new domestic water supply permit
+- **B.** Immediate notice to the State Board
+- **C.** A 30-day comment period for customers
+- **D.** A vote of the governing board first
+
+**Answer: B. Immediate notice to the State Board**
+
+Title 22, section 64533.5 allows it to protect public health, but the system must notify the State Board immediately.
+
+### 31: Hydraulic gradient and system analysis (hard)
 
 What does the hydraulic grade line represent in a system?
 
-- **A.** The pressure rating stamped on each valve in service
-- **B.** The energy level of water along pipe route
-- **C.** The age of each main shown on the map
-- **D.** The chlorine residual at each sample tap
+- **A.** The elevation of the ground above the pipe route
+- **B.** The depth of the pipe below the ground surface
+- **C.** The top of the groundwater next to the pipe
+- **D.** The level water would rise to along the pipe route
 
-**Answer: B. The energy level of water along pipe route**
+**Answer: D. The level water would rise to along the pipe route**
 
 The hydraulic grade line shows the elevation of the energy, mostly pressure plus elevation head, along the route, and its slope is head loss per length.
 
-### 25: Hydraulic gradient and system analysis (hard)
+### 32: Hydraulic gradient and system analysis (hard)
 
 How is the slope of the hydraulic gradient related to head loss?
 
-- **A.** It falls as the pipe roughness increases
-- **B.** It equals head loss divided by the length
-- **C.** It equals the head loss times the diameter
-- **D.** It is unrelated to the friction in the pipe
+- **A.** It equals head loss divided by the length
+- **B.** It equals the flow divided by the pipe area
+- **C.** It equals the velocity divided by the time
+- **D.** It equals the pressure times the pipe length
 
-**Answer: B. It equals head loss divided by the length**
+**Answer: A. It equals head loss divided by the length**
 
 The gradient slope is head loss per unit length, so a steeper gradient means more friction loss along that run of pipe.
 
-### 26: Hydraulic gradient and system analysis (hard)
+### 33: Hydraulic gradient and system analysis (hard)
 
 Why does a manager analyze the hydraulic gradient of a system?
 
-- **A.** It sets the printed scale used on the map
-- **B.** It fixes the meter size at each connection
+- **A.** It shows where the soil will corrode the pipe
+- **B.** It shows how quickly chlorine decays in storage
 - **C.** It reveals weak-pressure areas and bottlenecks
-- **D.** It sets the chlorine dose fed at the plant
+- **D.** It shows which customers have the oldest meters
 
 **Answer: C. It reveals weak-pressure areas and bottlenecks**
 
 Reviewing the gradient shows where pressure runs low and which mains restrict flow, guiding reinforcement and operation decisions.
 
-### 27: Hydraulic gradient and system analysis (hard)
+### 34: Hydraulic gradient and system analysis (hard)
 
 What does a steep hydraulic gradient along a main indicate?
 
-- **A.** High head loss from friction or undersized pipe
-- **B.** A smooth, oversized pipe with little friction in service
-- **C.** A main that carries no flow at that time
-- **D.** A rise in the chlorine residual along it
+- **A.** Low demand and water that is nearly standing still
+- **B.** High head loss from friction or undersized pipe
+- **C.** A smooth pipe wall with very little friction
+- **D.** A pipe that is oversized for the flow it carries
 
-**Answer: A. High head loss from friction or undersized pipe**
+**Answer: B. High head loss from friction or undersized pipe**
 
 A steep gradient means large head loss over distance, typically from high flow, roughened pipe or an undersized main needing attention.
 
-### 28: Demand analysis and storage planning (medium)
+### 35: Hydraulic gradient and system analysis (hard)
+
+As ORC you compare the hydraulic grade line against ground elevation along a route. What are you checking for?
+
+- **A.** Points where pressure falls too low to serve customers
+- **B.** Points where the soil is too soft to hold a block
+- **C.** Points where the main crosses another utility line
+- **D.** Points where the chlorine residual will be lowest
+
+**Answer: A. Points where pressure falls too low to serve customers**
+
+Where the grade line nears the ground, available pressure is low, so the manager checks for points that cannot serve demand.
+
+### 36: Hydraulic gradient and system analysis (hard)
+
+A gradient analysis shows adequate head but low pressure at a hilltop service. What explains it?
+
+- **A.** The pump at the station has lost its suction prime
+- **B.** The hilltop meter is reading slower than it should
+- **C.** The gradient was drawn from the wrong flow direction
+- **D.** The high ground elevation leaves little pressure there
+
+**Answer: D. The high ground elevation leaves little pressure there**
+
+Pressure is head minus elevation, so a high hilltop leaves little pressure even when the hydraulic grade line is adequate.
+
+### 37: Hydraulic gradient and system analysis (hard)
+
+A hydraulic model matches pressures at average demand but underpredicts head loss along one corridor during high-flow tests. Metered demands and tank levels agree with test conditions. What is the best next step before changing network-wide roughness values?
+
+- **A.** Reallocate average demands across the entire zone to match the corridor pressures.
+- **B.** Adjust modeled tank elevations to reproduce the observed corridor pressure difference.
+- **C.** Verify corridor valve status, pipe connectivity, and localized restrictions against field conditions.
+- **D.** Reduce roughness coefficients throughout the network to match the high-flow test pressures.
+
+**Answer: C. Verify corridor valve status, pipe connectivity, and localized restrictions against field conditions.**
+
+A localized mismatch that grows with flow can reflect a restriction or connectivity error, and systemwide calibration changes may mask the problem.
+
+### 38: Hydraulic gradient and system analysis (hard)
+
+Two elevated tanks in the same pressure zone have similar nominal capacity. During low demand, one cycles daily but the other stays nearly full. The idle tank is connected through a long branch and has a different operating elevation. What should drive changes to the controls?
+
+- **A.** Use each tank's average residual to select which tank fills first each day.
+- **B.** Use total zone storage volume to set identical time-based drawdown schedules.
+- **C.** Use nominal capacities to assign the tanks equal shares of the zone demand.
+- **D.** Use measured tank levels and hydraulic grade under changing flows to coordinate cycling.
+
+**Answer: D. Use measured tank levels and hydraulic grade under changing flows to coordinate cycling.**
+
+The tanks exchange water according to their hydraulic grades and connecting head losses, so comparable capacity does not imply comparable cycling.
+
+### 39: Hydraulic gradient and system analysis (medium)
+
+What does wellhead protection planning try to prevent?
+
+- **A.** Contamination in the area that feeds the well
+- **B.** Loss of water from the storage tank overflow
+- **C.** Overuse of electricity by the well pump
+- **D.** Damage to the casing from freezing weather
+
+**Answer: A. Contamination in the area that feeds the well**
+
+A plan maps the recharge area and manages possible sources such as fuel tanks and septic systems.
+
+### 40: Demand analysis and storage planning (medium)
 
 What does maximum daily demand drive in system planning?
 
-- **A.** The scale printed on the system map
-- **B.** The paint color of the storage facility
-- **C.** The meter size at a single connection
-- **D.** The sizing of source supply and storage
+- **A.** The chlorine dose that is fed on a normal day
+- **B.** The sizing of source supply and storage
+- **C.** The size of the monthly bill sent to customers
+- **D.** The number of samples that the lab can process
 
-**Answer: D. The sizing of source supply and storage**
+**Answer: B. The sizing of source supply and storage**
 
 Maximum daily demand, the largest one-day use, is a core figure for sizing source capacity and distribution storage.
 
-### 29: Demand analysis and storage planning (medium)
+### 41: Demand analysis and storage planning (medium)
 
 Why is peak hour demand important to a supervisor?
 
-- **A.** It sets the meter size at each service
-- **B.** It sets the pressure rating of each valve
-- **C.** It sets pumping and distribution capacity
-- **D.** It sets the chlorine dose fed at the plant
+- **A.** It sets the depth at which mains are buried
+- **B.** It sets pumping and distribution capacity
+- **C.** It sets the yearly volume of water to be bought
+- **D.** It sets the number of coliform samples needed
 
-**Answer: C. It sets pumping and distribution capacity**
+**Answer: B. It sets pumping and distribution capacity**
 
 Peak hour demand, the busiest-hour rate, determines the pumping and pipe capacity needed to hold pressure during the daily peak.
 
-### 30: Demand analysis and storage planning (medium)
+### 42: Demand analysis and storage planning (medium)
 
 How does a manager use per-capita demand in planning?
 
-- **A.** To fix the meter size at each connection
-- **B.** To estimate total demand from population
-- **C.** To set the printed scale used on maps
-- **D.** To set the pressure rating of the mains
+- **A.** To estimate the pressure at the highest service
+- **B.** To estimate the time a valve takes to close
+- **C.** To estimate total demand from population
+- **D.** To estimate the remaining life of a main
 
-**Answer: B. To estimate total demand from population**
+**Answer: C. To estimate total demand from population**
 
 Per-capita demand multiplied by population gives an estimate of total system demand, a building block of supply and storage planning.
 
-### 31: Demand analysis and storage planning (medium)
+### 43: Demand analysis and storage planning (medium)
 
-Which purpose does distribution storage serve in planning?
+A 1-million-gallon tank must stay above 60 percent for fire reserve. How much can be used for daily equalization?
 
-- **A.** Lowering the delivered pressure in mains
-- **B.** Raising the chlorine demand of the water in service
-- **C.** Replacing any need for booster pumping
-- **D.** Equalizing supply and holding fire reserve
+- **A.** 1,000,000 gallons
+- **B.** 60,000 gallons
+- **C.** 600,000 gallons
+- **D.** 400,000 gallons
 
-**Answer: D. Equalizing supply and holding fire reserve**
+**Answer: D. 400,000 gallons**
 
-Storage equalizes supply against demand, provides fire flow and emergency reserve, and helps hold pressure during peak periods.
+40 percent of 1,000,000 gallons is 400,000 gallons. The rest is held for fire and emergencies.
 
-### 32: Head loss, capacity and pressure analysis (hard)
+### 44: Demand analysis and storage planning (hard)
 
-How does internal corrosion in an aging main affect head loss?
+You size storage to cover equalization, fire and emergency reserve. Which demand sets the equalization portion?
 
-- **A.** Roughened, narrowed pipe raises head loss
-- **B.** Smoother, wider pipe lowers head loss
-- **C.** Corrosion lowers head loss over time
-- **D.** Corrosion has no effect on head loss
+- **A.** The swing between peak and average day demand
+- **B.** The total water that is sold over an average year
+- **C.** The volume needed for a fire of the longest duration
+- **D.** The supply that is needed when a source is offline
 
-**Answer: A. Roughened, narrowed pipe raises head loss**
+**Answer: A. The swing between peak and average day demand**
 
-Corrosion deposits and tuberculation roughen and narrow the bore, so friction and head loss rise and carrying capacity falls.
+Equalization storage covers the difference between peak demand and the steadier supply, so the demand swing sets that portion.
 
-### 33: Head loss, capacity and pressure analysis (hard)
+### 45: Demand analysis and storage planning (hard)
+
+A growing zone's maximum day demand now approaches source capacity. As ORC, what does this trigger in planning?
+
+- **A.** Cutting the number of routine samples in that zone
+- **B.** Evaluating added source, storage or capacity upgrades
+- **C.** Lowering the tank levels to raise the water velocity
+- **D.** Waiting for demand to fall in the following winter
+
+**Answer: B. Evaluating added source, storage or capacity upgrades**
+
+Maximum day demand nearing source capacity signals the need to plan added source, storage or capacity upgrades.
+
+### 46: Demand analysis and storage planning (medium)
+
+Why does an elevated tank floating on the system stabilize pressure during peaks?
+
+- **A.** It feeds stored water as demand exceeds the supply rate
+- **B.** It raises the chlorine demand of the delivered water during routine operation
+- **C.** It lowers the water temperature held in the tank
+- **D.** It replaces all booster pumping in the zone
+
+**Answer: A. It feeds stored water as demand exceeds the supply rate**
+
+An elevated tank feeds stored water when demand outruns supply, holding pressure through the peak, then refills off-peak.
+
+### 47: Demand analysis and storage planning (medium)
+
+A long-residence storage zone develops weak residuals and elevated TTHM, while nearby zones served by the same finished water remain stable. Which operating change best addresses a likely shared cause?
+
+- **A.** Delay tank drawdown to keep the stored water level more stable.
+- **B.** Raise the tank operating level to increase stored water volume.
+- **C.** Improve tank turnover to reduce water age in the affected zone.
+- **D.** Reduce tank cycling to keep more water in reserve between withdrawals.
+
+**Answer: C. Improve tank turnover to reduce water age in the affected zone.**
+
+Long residence time can contribute to disinfectant decay and continued TTHM formation. Better turnover targets water age rather than treating the two trends separately.
+
+### 48: Demand analysis and storage planning (medium)
+
+A new transmission main will supply a growing zone, but first-year demand is expected to be far below design demand. What should the operating plan emphasize during that period?
+
+- **A.** Verify design capacity with peak-flow testing and hold the starting flow pattern steady.
+- **B.** Set initial booster output from ultimate demand and track station energy performance.
+- **C.** Set initial tank levels from buildout projections and track monthly systemwide demand.
+- **D.** Use predicted water age and field residual trends to plan targeted turnover measures.
+
+**Answer: D. Use predicted water age and field residual trends to plan targeted turnover measures.**
+
+A main sized for future flow can have long travel times under initial demand, so field residual trends should inform targeted measures to maintain turnover.
+
+### 49: Demand analysis and storage planning (hard)
+
+A utility receives two storage-reserve estimates for the same pressure zone. One uses the tanks' full physical volumes; the other counts water that can be delivered while the highest services maintain the planned emergency pressure. What basis should the manager use?
+
+- **A.** Count water above the outlet elevations under the average-day demand conditions.
+- **B.** Count daily refill volume under the normal pump and source availability conditions.
+- **C.** Count hydraulically deliverable storage under the governing demand and outage conditions.
+- **D.** Count tank volume below overflow under the normal pressure-zone operating conditions.
+
+**Answer: C. Count hydraulically deliverable storage under the governing demand and outage conditions.**
+
+Physical volume may include water that is inaccessible or supplies insufficient head, so emergency planning should use deliverable storage for the scenario being evaluated.
+
+### 50: Head loss, capacity and pressure analysis (hard)
 
 What does a falling C-factor tell a manager about a main?
 
-- **A.** The pressure rating is slowly increasing
-- **B.** Capacity is rising as the wall smooths
-- **C.** Capacity is dropping as wall roughens
-- **D.** The pipe diameter is slowly increasing
+- **A.** Capacity is steady because the diameter is fixed
+- **B.** Capacity is dropping as wall roughens
+- **C.** Capacity depends on the soil around the main
+- **D.** Capacity is growing as the pipe wall wears smooth
 
-**Answer: C. Capacity is dropping as wall roughens**
+**Answer: B. Capacity is dropping as wall roughens**
 
 A lower C-factor means a rougher interior and lower carrying capacity, flagging a main for cleaning, lining or replacement.
 
-### 34: Head loss, capacity and pressure analysis (hard)
+### 51: Head loss, capacity and pressure analysis (medium)
 
-Why does pressure drop as velocity rises in a flowing main?
+A fire pump draws hard on a small main and pressure falls below zero at a high point. What is the danger?
 
-- **A.** Velocity has no effect on the pressure
-- **B.** Pressure energy converts to velocity energy
-- **C.** Higher velocity raises the pressure in step
-- **D.** Pressure and velocity rise together exactly
+- **A.** Contaminated water may be drawn into the main
+- **B.** The water may turn to ice at the high point
+- **C.** The chlorine may become too strong downstream
+- **D.** The main may gain capacity and stay that way
 
-**Answer: B. Pressure energy converts to velocity energy**
+**Answer: A. Contaminated water may be drawn into the main**
 
-As velocity increases, some pressure energy converts to velocity energy, so the pressure in the flowing pipe tends to drop.
+Negative pressure can pull in groundwater or water from customer plumbing. Fire flow limits are set to prevent it.
 
-### 35: Head loss, capacity and pressure analysis (medium)
+### 52: Head loss, capacity and pressure analysis (medium)
 
 Why does a supervisor study pressure across the zones?
 
-- **A.** Low or high pressure points need correction
-- **B.** Pressure sets the scale used on the map
-- **C.** Pressure sets the chlorine dose at the plant
-- **D.** Pressure fixes the meter size at a service
+- **A.** Pressure readings take the place of flow meters
+- **B.** Pressure readings show the hardness of the water
+- **C.** Pressure readings set the coliform sample count
+- **D.** Low or high pressure points need correction
 
-**Answer: A. Low or high pressure points need correction**
+**Answer: D. Low or high pressure points need correction**
 
 Mapping pressure across zones reveals areas that run too low or too high so the supervisor can plan corrections and operation changes.
 
-### 36: Pump analysis, curves and efficiency (hard)
+### 53: Head loss, capacity and pressure analysis (hard)
+
+A district inlet shows a higher minimum night flow after an operating schedule increased night pressure. Verified customer night use is unchanged. With tank levels stable, the excess flow disappears when pressure is restored to its previous setting. Which explanation best fits?
+
+- **A.** A lower hydraulic grade increased the inlet's forward flow
+- **B.** A newly opened service increased steady overnight consumption
+- **C.** A tank began filling during the higher-pressure period
+- **D.** Existing leaks discharged more under the higher pressure
+
+**Answer: D. Existing leaks discharged more under the higher pressure**
+
+Leak discharge tends to increase with pressure. The reversible flow change and stable storage and customer use support pressure-sensitive leakage rather than a new constant use.
+
+### 54: Pump analysis, curves and efficiency (hard)
 
 What does a centrifugal pump curve let a manager read?
 
-- **A.** The water temperature over time
-- **B.** The residual along a distribution main
-- **C.** The pressure rating of the pipe used
-- **D.** The head a pump makes at a given flow
+- **A.** The amount of vibration at each of the bearings
+- **B.** The head a pump makes at a given flow
+- **C.** The speed at which the packing will wear out
+- **D.** The number of hours the pump can run each day
 
-**Answer: D. The head a pump makes at a given flow**
+**Answer: B. The head a pump makes at a given flow**
 
 A pump curve plots head against flow, so a manager can read the head produced at a given flow and locate the operating point.
 
-### 37: Pump analysis, curves and efficiency (hard)
-
-What is the operating point of a pump in a system?
-
-- **A.** Where the suction pressure falls to zero
-- **B.** Where the discharge valve is fully shut
-- **C.** Where pump curve meets the system curve
-- **D.** Where the motor reaches its top speed
-
-**Answer: C. Where pump curve meets the system curve**
-
-The operating point is where the pump curve crosses the system head curve, setting the head and flow the pump actually delivers.
-
-### 38: Pump analysis, curves and efficiency (hard)
+### 55: Pump analysis, curves and efficiency (hard)
 
 Why does running far from the best efficiency point matter?
 
-- **A.** It sets the scale used on the system map
-- **B.** It lowers the pressure rating of valves
-- **C.** It raises the chlorine residual in water
-- **D.** It wastes energy and wears pump faster
+- **A.** It wastes energy and wears pump faster
+- **B.** It makes the pump deliver its rated flow
+- **C.** It lowers the voltage supplied to the motor
+- **D.** It raises the static head the system must meet
 
-**Answer: D. It wastes energy and wears pump faster**
+**Answer: A. It wastes energy and wears pump faster**
 
 Operating well away from the best efficiency point raises energy use, vibration and wear, so managers keep pumps near that point.
 
-### 39: Pump analysis, curves and efficiency (hard)
+### 56: Pump analysis, curves and efficiency (hard)
 
 Why does a manager track pump efficiency over time?
 
-- **A.** Falling efficiency raises cost and signals wear
-- **B.** Efficiency sets the printed scale on a map
-- **C.** Efficiency sets the pressure rating of valves in service
-- **D.** Efficiency fixes the meter size at a service
+- **A.** Steady efficiency means the meter needs repair
+- **B.** Rising efficiency means the bearings are failing
+- **C.** Falling efficiency raises cost and signals wear
+- **D.** Falling efficiency shows that demand has dropped
 
-**Answer: A. Falling efficiency raises cost and signals wear**
+**Answer: C. Falling efficiency raises cost and signals wear**
 
 Declining efficiency means more energy per unit pumped and often developing wear, so the trend guides maintenance and energy decisions.
 
-### 40: Pump analysis, curves and efficiency (medium)
+### 57: Pump analysis, curves and efficiency (medium)
 
 How does a manager match a pump to its duty?
 
-- **A.** By ignoring the system head curve
-- **B.** By fitting curve to needed head and flow
-- **C.** By choosing the largest pump on the shelf
-- **D.** By matching its color to the station
+- **A.** By matching the size of the pump it replaces
+- **B.** By picking the pump with the highest shutoff head
+- **C.** By choosing the pump with the largest motor
+- **D.** By fitting curve to needed head and flow
 
-**Answer: B. By fitting curve to needed head and flow**
+**Answer: D. By fitting curve to needed head and flow**
 
 Selecting a pump whose curve meets the system head and flow near its best efficiency point gives reliable, economical service.
 
-### 41: Pump analysis, curves and efficiency (hard)
+### 58: Pump analysis, curves and efficiency (hard)
 
-Why is suction condition important to a pumping station?
+A pump needs 18 feet of net positive suction head, and the site provides 15 feet. What will happen?
 
-- **A.** Suction fixes the meter size at a service
-- **B.** Low suction pressure can cause cavitation
-- **C.** Low suction raises the discharge pressure
-- **D.** Suction sets the pressure rating of pipe
+- **A.** The pump will cavitate at that flow
+- **B.** The pump will use no power at start-up
+- **C.** The pump will run above its rated flow
+- **D.** The pump will turn in the wrong direction
 
-**Answer: B. Low suction pressure can cause cavitation**
+**Answer: A. The pump will cavitate at that flow**
 
-If suction pressure falls too low, vapor forms and the pump cavitates, so adequate net positive suction head is maintained.
+Available suction head must exceed what the pump requires. The shortfall lets vapor bubbles form.
 
-### 42: Pump and motor maintenance management (medium)
+### 59: Pump analysis, curves and efficiency (hard)
 
-Why does a supervisor keep pump run-time and output records?
+A pump runs far right of its best efficiency point and energy use climbs. As ORC, what do you direct?
 
-- **A.** Records raise the pressure available in zones in service
-- **B.** Records lower the chlorine demand of water
-- **C.** Trends guide maintenance and detect wear early
-- **D.** Records set the scale used on the system map
+- **A.** Close the suction valve partway to cut the flow back
+- **B.** Trim or resize to move operation toward best efficiency
+- **C.** Raise the tank level to add load to the pump motor
+- **D.** Add a second pump to push the first further right
 
-**Answer: C. Trends guide maintenance and detect wear early**
+**Answer: B. Trim or resize to move operation toward best efficiency**
 
-Logging run time and performance shows gradual decline, helping schedule maintenance and detect developing problems early.
+Operating near best efficiency uses the least energy per volume, so the manager moves the duty point toward it.
 
-### 43: Pump and motor maintenance management (hard)
+### 60: Pump analysis, curves and efficiency (hard)
 
-When would a crew megger-test a motor under a program?
+A duty point sits left of best efficiency and the pump runs hot at low flow. What risk do you manage?
 
-- **A.** To read the residual at a sample tap
-- **B.** To measure the flow a pump delivers
-- **C.** To set the downstream pressure of a main
-- **D.** To check winding insulation resistance
+- **A.** Water hammer from the check valve closing too slowly
+- **B.** Corrosion from chlorine building up in the casing
+- **C.** Overheating and recirculation from running at low flow
+- **D.** Overspeed from the loss of load on the motor shaft
 
-**Answer: D. To check winding insulation resistance**
+**Answer: C. Overheating and recirculation from running at low flow**
 
-A megohmmeter test checks winding insulation resistance, so it is scheduled to catch moisture or insulation breakdown before failure.
+Running well below best efficiency causes recirculation and heating, so the manager addresses the low-flow operating point.
 
-### 44: Pump and motor maintenance management (hard)
+### 61: Pump analysis, curves and efficiency (hard)
 
-Why is three-phase balance checked on station motors?
+A well flow meter shows a sudden rise, but the receiving tank fills at its usual rate with unchanged outflow. What should be investigated first?
 
-- **A.** Unbalance overheats and shortens motor life
-- **B.** Balance fixes the meter size at a service in service
-- **C.** Balance raises the discharge pressure
-- **D.** Balance sets the pressure rating of pipe
+- **A.** Whether falling levels made the well start more
+- **B.** Whether higher production raised the tank fill rate
+- **C.** Whether the meter reads higher than the actual flow
+- **D.** Whether lower outflow offset the higher production
 
-**Answer: A. Unbalance overheats and shortens motor life**
+**Answer: C. Whether the meter reads higher than the actual flow**
 
-Unbalanced voltage or current between phases causes excess heat and torque pulsing, so balance is checked to protect the motor.
+With outflow unchanged, a true higher inflow would fill the tank faster, so the mismatch calls for checking the indicated flow against another measurement.
 
-### 45: Pump and motor maintenance management (medium)
+### 62: Pump analysis, curves and efficiency (hard)
+
+A compound meter is used where the flow does what over time?
+
+- **A.** Varies widely between low and high rates
+- **B.** Occurs during fire events
+- **C.** Stays nearly constant all day
+- **D.** Reverses direction several times each day
+
+**Answer: A. Varies widely between low and high rates**
+
+Compound meters use two elements to stay accurate across both small and large flows at one service.
+
+### 63: Pump analysis, curves and efficiency (hard)
+
+A vertical turbine pump's flow has dropped. The well level and speed are normal, and the drop began after sand was seen. What is likely?
+
+- **A.** A tank that is too full
+- **B.** A low chlorine residual
+- **C.** A rise in the static level
+- **D.** Worn impellers and bowls
+
+**Answer: D. Worn impellers and bowls**
+
+Sand cuts the running clearances inside the bowls, so more water slips past the impellers.
+
+### 64: Pump and motor maintenance management (medium)
+
+How should lubrication of pump motors be managed?
+
+- **A.** By using one grease for each machine on site
+- **B.** By the maker's type, amount and interval
+- **C.** By greasing when the bearing begins to squeal
+- **D.** By adding grease until it leaks from the seal
+
+**Answer: B. By the maker's type, amount and interval**
+
+Too much grease or mixed types can ruin a bearing as surely as too little.
+
+### 65: Pump and motor maintenance management (medium)
 
 What is the aim of a predictive maintenance program?
 
-- **A.** To run equipment until it breaks down
-- **B.** To act on condition data before failures
-- **C.** To raise the chlorine residual in mains in service
-- **D.** To set the scale used on the system map
+- **A.** To cut the maintenance staff to one shift
+- **B.** To repair equipment once it stops running
+- **C.** To act on condition data before failures
+- **D.** To replace parts on fixed dates whatever their state
 
-**Answer: B. To act on condition data before failures**
+**Answer: C. To act on condition data before failures**
 
 Predictive maintenance uses condition data such as vibration and temperature to intervene before failure, reducing unplanned outages.
 
-### 46: Pump and motor maintenance management (medium)
+### 66: Pump and motor maintenance management (hard)
 
-Why is pump alignment confirmed after reinstallation?
+A pump that was rebuilt last month now vibrates at start-up only. What should be checked?
 
-- **A.** Misalignment causes vibration and early wear
-- **B.** Alignment sets the residual held in a main
-- **C.** Alignment fixes the pressure rating of pipe in service
-- **D.** Alignment sets the meter size at a service
+- **A.** The chlorine residual and the tank coating thickness
+- **B.** The billing records and the customer meter readings
+- **C.** The well permit and the source assessment date
+- **D.** The foundation bolts and the discharge valve timing
 
-**Answer: A. Misalignment causes vibration and early wear**
+**Answer: D. The foundation bolts and the discharge valve timing**
 
-After reassembly, alignment is rechecked because a misaligned shaft vibrates and overloads bearings, seals and couplings.
+Loose bolts and hydraulic shock at start both cause brief vibration that fades at steady flow.
 
-### 47: Pump and motor maintenance management (hard)
+### 67: Pump and motor maintenance management (hard)
 
-What does a drop in pump output at the same speed suggest?
+A low megger reading comes back on a motor your crew dried out. What does the result tell you?
 
-- **A.** A properly closed discharge valve
-- **B.** A correctly maintained pump at rated output
-- **C.** Wear, a clog or a developing fault
-- **D.** A normal response to cooler water
+- **A.** Insulation is sound and the motor can be started
+- **B.** Insulation is still compromised and the motor is not ready
+- **C.** Bearings are worn and the shaft needs to be replaced
+- **D.** Voltage is too high for the motor to be connected
 
-**Answer: C. Wear, a clog or a developing fault**
+**Answer: B. Insulation is still compromised and the motor is not ready**
 
-Lower output at the same speed suggests impeller wear, a partial clog or another developing fault that warrants inspection.
+Low insulation resistance means moisture or failing insulation remains, so the motor is not energized until it recovers.
 
-### 48: Power requirements, efficiency and generators (hard)
+### 68: Pump and motor maintenance management (medium)
+
+You set a predictive-maintenance program at pump stations. Which practice fits that approach?
+
+- **A.** Infrared and vibration monitoring to catch faults early
+- **B.** Running pumps to failure and holding spares ready
+- **C.** Repainting the casings and labeling each control panel
+- **D.** Changing parts on the same date whatever their state
+
+**Answer: A. Infrared and vibration monitoring to catch faults early**
+
+Infrared and vibration monitoring are predictive maintenance, catching developing faults before they cause failure.
+
+### 69: Pump and motor maintenance management (easy)
+
+A hoist drops a pump onto the maintenance floor, but no one is injured. What should the superintendent require after the area is made safe?
+
+- **A.** Document the near miss and investigate the failed safeguards
+- **B.** Record the equipment damage and handle it as routine maintenance
+- **C.** Track the repair cost and close the event after inspection
+- **D.** Review the event during the next scheduled performance appraisal
+
+**Answer: A. Document the near miss and investigate the failed safeguards**
+
+A near miss can expose failed safeguards even when nobody is hurt. Investigating it gives management a chance to prevent a more serious event.
+
+### 70: Pump and motor maintenance management (hard)
+
+A chemical feed skid repeatedly trips on a leak-detection interlock while the floor looks dry, and operators propose bypassing it with hourly rounds. What should the superintendent require?
+
+- **A.** Remove the interlock and rely on the next scheduled inspection of the tank
+- **B.** Extend the alarm delay and compare trips across shifts
+- **C.** Use a safe alternative while the interlock fault is investigated
+- **D.** Permit the bypass during staffed hours with logged rounds
+
+**Answer: C. Use a safe alternative while the interlock fault is investigated**
+
+A dry floor does not prove a false trip, and hourly rounds cannot match an interlock's immediate response, so the fault is investigated rather than bypassed.
+
+### 71: Pump and motor maintenance management (medium)
+
+A pump overhaul will continue across a shift change under group lockout. What should the supervisor confirm about the handoff?
+
+- **A.** The incoming crew keeps the pump selector in off as its primary protection
+- **B.** The lockout transfer maintains protection for workers through the shift change
+- **C.** The outgoing crew clears its locks before the incoming crew takes control
+- **D.** The incoming crew treats the signed work order as its lockout record
+
+**Answer: B. The lockout transfer maintains protection for workers through the shift change**
+
+Shift changes must not create a gap in energy-control protection. The group lockout transfer must keep each exposed worker protected through the handoff.
+
+### 72: Pump and motor maintenance management (medium)
+
+A hypochlorite pump display indicates normal feed, but operators suspect it delivers less solution while injecting into the pressurized main. Which check most directly verifies actual delivery?
+
+- **A.** Check indicated pump speed against the motor nameplate rating.
+- **B.** Check the commanded stroke rate on the feed controller display.
+- **C.** Compare current day-tank level with the previous delivery record.
+- **D.** Measure solution drawdown over time under normal discharge pressure.
+
+**Answer: D. Measure solution drawdown over time under normal discharge pressure.**
+
+Drawdown over a measured interval shows the volume actually fed under operating conditions. A displayed setting indicates the command, not the delivered output.
+
+### 73: Pump and motor maintenance management (hard)
+
+A high-speed pressure logger near a booster station records a sharp drop followed by several rapidly fading oscillations just after a pump loses power. The tank level barely changes. What best explains the trace?
+
+- **A.** A steady friction loss from an increase in district demand
+- **B.** A hydraulic transient from a sudden change in velocity
+- **C.** A gradual loss of static head from tank drawdown
+- **D.** A persistent head loss from a partly closed discharge valve
+
+**Answer: B. A hydraulic transient from a sudden change in velocity**
+
+An abrupt change in flow velocity can launch pressure waves that reflect through the piping and decay. Steady friction loss or tank drawdown would not produce that brief oscillating trace.
+
+### 74: Pump and motor maintenance management (hard)
+
+What does low amperage with no flow from a submersible pump suggest?
+
+- **A.** A broken shaft or a pump that has lost water
+- **B.** A voltage that is far too low
+- **C.** A motor that is jammed by sand
+- **D.** A cable that is too large for the motor
+
+**Answer: A. A broken shaft or a pump that has lost water**
+
+Little current means little load. The motor is turning but isn't lifting water.
+
+### 75: Power requirements, efficiency and generators (hard)
 
 Why does a manager weigh pump and motor efficiency together?
 
-- **A.** Both set the pressure rating of the pipe
-- **B.** Both set the scale used on the system map
-- **C.** Both fix the meter size at a connection
-- **D.** Both set the energy drawn per unit pumped
+- **A.** Both set the chlorine used at the station
+- **B.** Both set the pressure rating of the mains
+- **C.** Both set the energy drawn per unit pumped
+- **D.** Both set the number of operators on duty
 
-**Answer: D. Both set the energy drawn per unit pumped**
+**Answer: C. Both set the energy drawn per unit pumped**
 
 Wire-to-water efficiency combines motor and pump efficiency and sets the energy used per unit pumped, a key cost driver to manage.
 
-### 49: Power requirements, efficiency and generators (hard)
+### 76: Power requirements, efficiency and generators (hard)
 
 How does an oversized motor running lightly loaded perform?
 
-- **A.** It raises the pressure rating of the pipe
-- **B.** It lowers the chlorine demand of water
-- **C.** It often runs at lower power factor and efficiency
-- **D.** It still runs at its full rated efficiency
+- **A.** It turns faster and raises the pump output
+- **B.** It uses the same power as it does at full load
+- **C.** It runs hotter and trips on overload each day
+- **D.** It often runs at lower power factor and efficiency
 
-**Answer: C. It often runs at lower power factor and efficiency**
+**Answer: D. It often runs at lower power factor and efficiency**
 
 A motor running well below its rated load often drops in efficiency and power factor, so motors are sized to their actual duty.
 
-### 50: Power requirements, efficiency and generators (medium)
+### 77: Power requirements, efficiency and generators (medium)
 
 Why is a standby generator sized to the loads it must carry?
 
-- **A.** It must set the meter size at a service
-- **B.** It must start and run essential equipment
-- **C.** It must set the scale used on the map
-- **D.** It must raise the pressure rating of pipe
+- **A.** It must start and run essential equipment
+- **B.** It must run the station and also sell spare power
+- **C.** It must match the size of the storage tank
+- **D.** It must cost less than one year of utility power
 
-**Answer: B. It must start and run essential equipment**
+**Answer: A. It must start and run essential equipment**
 
 A standby generator is sized to start and carry the essential loads, since an undersized unit cannot keep critical equipment running.
 
-### 51: Power requirements, efficiency and generators (medium)
+### 78: Power requirements, efficiency and generators (hard)
 
-Why is a generator exercised under load on a schedule?
+A station's generator starts, but voltage sags and the pump will not run. What is a likely cause?
 
-- **A.** To confirm it starts and carries load when needed
-- **B.** To raise the pressure available in a zone
-- **C.** To lower the chlorine demand of water
-- **D.** To set the meter size at a service
+- **A.** The storage tank is too full for the pump to start
+- **B.** The check valve is letting water move forward
+- **C.** The fuel tank is mounted too close to the engine
+- **D.** The generator is too small for the starting load
 
-**Answer: A. To confirm it starts and carries load when needed**
+**Answer: D. The generator is too small for the starting load**
 
-Regular exercise under load confirms the generator will start and perform during an outage, when it is most needed.
+Motors draw several times their running current at start. A soft starter or larger unit may be needed.
 
-### 52: Power requirements, efficiency and generators (hard)
+### 79: Power requirements, efficiency and generators (hard)
 
 What does power factor describe at a pump station?
 
-- **A.** The pressure rating of the station valves
-- **B.** The residual held in the nearby main
-- **C.** The meter size used at a service line
-- **D.** How effectively supplied power does work
+- **A.** How much head a pump makes for each kilowatt
+- **B.** How effectively supplied power does work
+- **C.** How fast the current changes when a motor starts
+- **D.** How many hours a motor has run since its repair
 
-**Answer: D. How effectively supplied power does work**
+**Answer: B. How effectively supplied power does work**
 
 Power factor describes how much of the supplied power does useful work, and a low factor can raise cost and strain equipment.
 
-### 53: SCADA, monitoring and control (medium)
+### 80: Power requirements, efficiency and generators (hard)
 
-What does SCADA provide to a distribution manager?
+You evaluate a pump's power requirement to budget energy. Which factor raises the power needed for the same flow?
 
-- **A.** A coating that shields steel from rust
-- **B.** A barrier against cross-connections
-- **C.** A chemical feed needing no calibration
-- **D.** Remote monitoring and control of equipment
+- **A.** A higher water level in the supply reservoir
+- **B.** A larger discharge pipe with a smoother wall
+- **C.** A higher total head the pump must work against
+- **D.** A warmer water temperature in the suction pipe
 
-**Answer: D. Remote monitoring and control of equipment**
+**Answer: C. A higher total head the pump must work against**
 
-SCADA gathers data from remote sites and lets staff monitor and control pumps, tanks and valves from a central point.
+Power rises with the head the pump works against at a given flow, so higher head means higher energy use to pump it.
 
-### 54: SCADA, monitoring and control (medium)
+### 81: Power requirements, efficiency and generators (medium)
 
-How does a manager use SCADA trend data?
+A plant plans to update its control software so that a standby pump starts under different conditions. What should management require before putting the change into service?
 
-- **A.** To set the pressure rating of the valves
-- **B.** To spot developing problems before failure
-- **C.** To lower the chlorine demand of the water
-- **D.** To replace the calibration of field sensors
+- **A.** Approve the vendor's test report and update drawings after the rollout
+- **B.** Install during low demand and evaluate startup behavior during routine operation
+- **C.** Retain the old settings for recovery and brief operators at shift change
+- **D.** Review startup hazards, define acceptance criteria, and brief affected operators
 
-**Answer: B. To spot developing problems before failure**
+**Answer: D. Review startup hazards, define acceptance criteria, and brief affected operators**
 
-Trends reveal gradual changes such as a falling tank level or rising pump run time, letting staff act before a failure occurs.
+A change review identifies new hazards and defines how the revised behavior will be accepted before operators rely on it. Operator briefing helps ensure the change is understood in practice.
 
-### 55: SCADA, monitoring and control (hard)
+### 82: Power requirements, efficiency and generators (medium)
+
+An operator compares system inlet volume with metered customer use over a shift when the system's tanks finish at higher levels than they started. How should the net storage increase be treated in the balance?
+
+- **A.** Subtract the storage gain from the inlet volume.
+- **B.** Subtract the storage gain from metered customer use.
+- **C.** Add the storage gain to the inlet volume.
+- **D.** Record the storage gain as apparent water loss.
+
+**Answer: A. Subtract the storage gain from the inlet volume.**
+
+Some incoming water remains in the tanks. Subtracting the net storage gain from inflow prevents retained water from being mistaken for a distribution loss.
+
+### 83: Power requirements, efficiency and generators (medium)
+
+An operator uses the control screen to stop a booster pump before a mechanic begins internal work. What should the supervisor require before releasing the equipment for maintenance?
+
+- **A.** A dispatch note instructing operators to avoid starting the pump
+- **B.** Verified hazardous-energy isolation under the lockout/tagout program
+- **C.** A test showing that the remote start command is disabled
+- **D.** A control screen indication that the booster pump is stopped
+
+**Answer: B. Verified hazardous-energy isolation under the lockout/tagout program**
+
+A stopped indication or disabled command does not establish physical energy isolation. The lockout/tagout program addresses unexpected startup and other hazardous energy.
+
+### 84: Power requirements, efficiency and generators (medium)
+
+A station has a duty and a standby chlorine feed pump. Which maintenance check best shows the standby unit can serve as a backup?
+
+- **A.** Verify the stroke setting matches the duty pump setting
+- **B.** Verify the selector switch indicates standby mode
+- **C.** Verify chemical delivery under normal discharge pressure
+- **D.** Verify the motor turns with the pump head disconnected
+
+**Answer: C. Verify chemical delivery under normal discharge pressure**
+
+A delivery check under normal discharge pressure shows that the standby pump can actually feed chemical under operating conditions. Motor movement or matching settings do not confirm delivery.
+
+### 85: Power requirements, efficiency and generators (hard)
+
+Two identical centrifugal pumps share a discharge header. Starting the second pump increases station flow, but by much less than the first pump's output. Both pumps are operating normally. What explains the result?
+
+- **A.** Each parallel pump maintains its first-pump flow rate
+- **B.** Higher combined flow lowers friction in the discharge main
+- **C.** Higher combined flow requires more system head
+- **D.** Each parallel pump adds its head to the other's
+
+**Answer: C. Higher combined flow requires more system head**
+
+A parallel pump adds capacity at a shared head. As discharge increases, system friction rises and the pumps settle at a new operating point rather than doubling flow.
+
+### 86: Power requirements, efficiency and generators (medium)
+
+A station's power bill shows a large demand charge. What operating change addresses it?
+
+- **A.** Raise the discharge pressure during the afternoon
+- **B.** Stagger pump starts and shift pumping off peak
+- **C.** Run each of the pumps together for a shorter time
+- **D.** Keep the storage tanks full at the start of the night
+
+**Answer: B. Stagger pump starts and shift pumping off peak**
+
+Demand charges follow the highest load in a billing period. Avoiding overlap lowers that peak.
+
+### 87: SCADA, monitoring and control (hard)
 
 Why are SCADA alarm limits set with care?
 
-- **A.** Too-tight or too-loose limits cause nuisance or missed alarms
-- **B.** Alarm limits set the scale used on maps
-- **C.** Alarm limits lower the chlorine demand
-- **D.** Alarm limits raise the pressure available across a zone
+- **A.** Poor limits cause nuisance or missed alarms
+- **B.** Limits set the speed at which pumps can turn
+- **C.** Limits take the place of operator rounds
+- **D.** Limits decide how often the server is backed up
 
-**Answer: A. Too-tight or too-loose limits cause nuisance or missed alarms**
+**Answer: A. Poor limits cause nuisance or missed alarms**
 
 Alarm limits set too tightly flood staff with nuisance alarms, while loose limits miss real events, so they are tuned to the process.
 
-### 56: SCADA, monitoring and control (hard)
+### 88: SCADA, monitoring and control (hard)
 
 Why is SCADA data validated before it drives a decision?
 
-- **A.** Validation sets the scale used on a map
-- **B.** Validation lowers the chlorine demand
-- **C.** A faulty sensor can give misleading reading
-- **D.** Validation raises the pressure in a zone in service
+- **A.** A faulty sensor shuts down the pump station
+- **B.** A correct reading wears out the sensor faster
+- **C.** A data check raises the speed of the network
+- **D.** A faulty sensor can give misleading reading
 
-**Answer: C. A faulty sensor can give misleading reading**
+**Answer: D. A faulty sensor can give misleading reading**
 
 A drifting or failed sensor can mislead, so readings are checked against grab samples or redundant signals before acting on them.
 
-### 57: SCADA, monitoring and control (medium)
+### 89: SCADA, monitoring and control (medium)
 
 Why does a manager review SCADA security and access?
 
-- **A.** Security lowers the chlorine demand
-- **B.** Security sets the scale used on a map
-- **C.** Security raises the pressure in a zone
+- **A.** Access reviews replace the backup radio system
+- **B.** Access control makes the screens load faster
+- **C.** Security settings change the sensor calibration
 - **D.** Control systems need protection from misuse
 
 **Answer: D. Control systems need protection from misuse**
 
 SCADA controls critical equipment, so access control and cyber protection are managed to keep the system safe from misuse or attack.
 
-### 58: Corrosion control and condition management (medium)
+### 90: SCADA, monitoring and control (hard)
 
-What does a cathodic protection system control on a steel tank?
+As ORC you set SCADA alarm limits for tank levels and residuals. What is the goal of setting them?
 
-- **A.** Corrosion of submerged steel surfaces
-- **B.** The chlorine residual within the tank
-- **C.** The pressure the tank is able to hold
-- **D.** The meter size used at the service
+- **A.** To prompt a response before a limit becomes a violation
+- **B.** To lower the number of operators needed on each shift
+- **C.** To keep a record of the hours that each pump has run
+- **D.** To stop the public from seeing the system's results
 
-**Answer: A. Corrosion of submerged steel surfaces**
+**Answer: A. To prompt a response before a limit becomes a violation**
 
-Cathodic protection reduces corrosion of submerged steel by applying a current that makes the protected metal a cathode.
+Alarm limits prompt action before an excursion becomes a violation, so they are set inside the compliance boundaries.
 
-### 59: Corrosion control and condition management (hard)
+### 91: SCADA, monitoring and control (hard)
 
-How does an impressed-current system differ from a sacrificial anode?
+A level sensor fails, and the screen holds the last good value. What control feature would reveal this?
 
-- **A.** It uses a more active metal that corrodes
-- **B.** It drives protective current from power source
-- **C.** It relies only on a surface coating
-- **D.** It raises the water pH to stop corrosion
+- **A.** A printed copy of the monthly report
+- **B.** A faster pump at the supply station
+- **C.** An alarm for a signal that stops changing
+- **D.** A larger screen in the control room
 
-**Answer: B. It drives protective current from power source**
+**Answer: C. An alarm for a signal that stops changing**
 
-An impressed-current system supplies protective current from an external power source, rather than relying on a consumable anode.
+A stale-data or rate-of-change alarm shows when a reading is frozen instead of steady.
 
-### 60: Corrosion control and condition management (medium)
+### 92: SCADA, monitoring and control (medium)
 
-Why is coating condition inspected on storage tanks?
+For the same month, a system records more water entering distribution than it can account for through metered use, known unmetered use, and changes in storage. What should the operator infer?
 
-- **A.** Coating failure raises the tank pressure
-- **B.** Coating failure lowers the chlorine demand in service
-- **C.** Coating failure leads to corrosion and damage
-- **D.** Coating failure sets the meter size
+- **A.** The gap measures customer meter underregistration directly.
+- **B.** The gap may reflect leakage, meter error, or missing records.
+- **C.** The gap measures leakage from the distribution mains directly.
+- **D.** The gap reflects a net increase in stored water volume.
 
-**Answer: C. Coating failure leads to corrosion and damage**
+**Answer: B. The gap may reflect leakage, meter error, or missing records.**
 
-Coating breakdown exposes steel to corrosion that shortens tank life and can affect water quality, so condition is checked on a schedule.
+An unexplained water balance can include real losses such as leaks and apparent losses such as meter or record errors. The difference does not identify a single cause.
 
-### 61: Corrosion control and condition management (hard)
+### 93: SCADA, monitoring and control (hard)
+
+An elevated tank's level rises and falls on its usual daily schedule, but residual near the bottom stays lower than near the top. A temperature profile shows a persistent difference between the layers. What conclusion best fits both observations?
+
+- **A.** The tank cycles in level while some layers exchange slowly
+- **B.** The tank receives water faster because its outlet is restricted
+- **C.** The tank loses residual evenly throughout its stored volume
+- **D.** The tank mixes well because its level changes each day
+
+**Answer: A. The tank cycles in level while some layers exchange slowly**
+
+Daily level changes show that water enters and leaves, not that the full volume mixes. Persistent temperature and residual differences indicate slow exchange between layers.
+
+### 94: SCADA, monitoring and control (medium)
+
+A supervisor is reviewing a low-residual alarm that coincided with a pump changeover. Which log entries would best show whether the changeover interrupted disinfection?
+
+- **A.** Weekly chemical deliveries and pump purchase dates
+- **B.** Daily finished-water totals and clearwell inspection dates
+- **C.** Time-stamped residual readings and chemical feed status
+- **D.** Shift staffing records and monthly electricity readings
+
+**Answer: C. Time-stamped residual readings and chemical feed status**
+
+Time-stamped residual and feed records let the supervisor compare when the residual fell with when the feeder changed status.
+
+### 95: SCADA, monitoring and control (medium)
+
+Operators acknowledge dozens of recurring low-value alarms each shift. A significant process alarm was recently missed in the queue. What should the manager prioritize?
+
+- **A.** Require faster acknowledgment and retain the existing alarm priorities and settings
+- **B.** Make audible signals louder while retaining the current alarm configuration
+- **C.** Route the existing alarm stream to management for additional acknowledgment support
+- **D.** Review alarm priorities and correct the sources of recurring nuisance alarms
+
+**Answer: D. Review alarm priorities and correct the sources of recurring nuisance alarms**
+
+Alarm overload can make an important alarm hard to distinguish from routine noise. Reviewing priorities and addressing nuisance alarms targets the cause of the missed signal.
+
+### 96: SCADA, monitoring and control (medium)
+
+A low clearwell level alarm sounds, but the control-room trend shows a flat reading. What is the best initial interpretation?
+
+- **A.** The clearwell is low because the alarm takes priority
+- **B.** The level condition is unresolved and needs a separate check
+- **C.** The alarm is faulty because the trend shows no change
+- **D.** The level is stable because the displayed trend is flat
+
+**Answer: B. The level condition is unresolved and needs a separate check**
+
+A flat trend can reflect a stale signal, and the alarm alone does not establish the actual level. A separate reliable indication helps distinguish a process problem from an instrument issue.
+
+### 97: SCADA, monitoring and control (hard)
+
+At one tank, the indicated level jumps upward while the inlet meter shows no inflow and the outlet meter shows continued outflow. Pump status and nearby pressure readings are unchanged. Which finding best reconciles the observations?
+
+- **A.** The tank is likely filling as system pressure decreases nearby.
+- **B.** The tank is likely gaining volume from the indicated outlet flow.
+- **C.** The level is likely rising because the water surface is stabilizing.
+- **D.** The level indication is likely faulty or affected by its signal path.
+
+**Answer: D. The level indication is likely faulty or affected by its signal path.**
+
+With no indicated inflow and continuing outflow, the tank should lose volume. The lack of a corroborating hydraulic change makes the level measurement a stronger suspect than a real rise.
+
+### 98: SCADA, monitoring and control (medium)
+
+Which spare parts should a critical station keep on hand?
+
+- **A.** Parts with long lead times whose failure stops service
+- **B.** Parts that were replaced during the most recent overhaul
+- **C.** Parts that are used at stations with several standby pumps
+- **D.** Parts with the lowest price in the supplier's catalog
+
+**Answer: A. Parts with long lead times whose failure stops service**
+
+Stock is chosen by consequence and delivery time, not by price or habit.
+
+### 99: Corrosion control and condition management (hard)
 
 Why does a manager plan corrosion control across the system?
 
-- **A.** It sets the scale used on the system map
-- **B.** It raises the pressure available at taps
+- **A.** It lowers the number of coliform samples due
+- **B.** It keeps the storage tanks from overflowing
 - **C.** It protects assets and limits metal in water
-- **D.** It lowers the chlorine demand of water
+- **D.** It raises the water pressure at high services
 
 **Answer: C. It protects assets and limits metal in water**
 
 A corrosion-control plan protects pipe and tank assets and limits release of lead and copper, supporting both asset life and water quality.
 
-### 62: Corrosion control and condition management (hard)
+### 100: Corrosion control and condition management (hard)
 
 What guides the choice between coating, anodes and inhibitors?
 
-- **A.** The asset type, exposure and water chemistry
-- **B.** The brand of gauge on the feed line
-- **C.** The paint color chosen for the station
-- **D.** The scale printed on the system map
+- **A.** The age and training level of the repair crew
+- **B.** The asset type, exposure and water chemistry
+- **C.** The color, brand and price of the pipe used
+- **D.** The number of customers that a main serves
 
-**Answer: A. The asset type, exposure and water chemistry**
+**Answer: B. The asset type, exposure and water chemistry**
 
 Corrosion-control methods are chosen by asset type, exposure and water chemistry, often combining coatings, cathodic protection and inhibitors.
 
-### 63: Wells and inspection program management (hard)
+### 101: Corrosion control and condition management (hard)
+
+A condition assessment ranks mains for replacement. Which factor most signals a main near end of life?
+
+- **A.** A steady flow capacity and very few customer calls
+- **B.** A valve that takes more turns than its neighbors do
+- **C.** A history of frequent breaks and falling carrying capacity
+- **D.** A cement lining and a recent coat of outside paint
+
+**Answer: C. A history of frequent breaks and falling carrying capacity**
+
+Frequent breaks and declining capacity mark a main near end of life, so a condition program ranks such mains for replacement.
+
+### 102: Corrosion control and condition management (hard)
+
+As ORC you plan corrosion control after lead and copper rose at taps. Which measure targets the cause?
+
+- **A.** Raising the chlorine dose to form a protective film
+- **B.** Adjusting water chemistry to make it less corrosive
+- **C.** Replacing the water meters at each of the homes tested
+- **D.** Flushing hydrants more often close to the plant
+
+**Answer: B. Adjusting water chemistry to make it less corrosive**
+
+Corrosive water releases lead and copper, so adjusting chemistry toward a less corrosive condition targets the cause.
+
+### 103: Corrosion control and condition management (medium)
+
+A tank inspection finds the coating has failed on 40 percent of the interior. What should be planned?
+
+- **A.** Paint over the water line from a boat
+- **B.** Add more chlorine to protect the steel
+- **C.** Raise the water level to cover the bare steel
+- **D.** Drain, blast and recoat with an approved coating
+
+**Answer: D. Drain, blast and recoat with an approved coating**
+
+Coatings must be certified for drinking water contact, and the tank is disinfected and tested afterward.
+
+### 104: Corrosion control and condition management (medium)
+
+A plant changes its corrosion-control treatment. The operator wants to compare average metal loss before and after the change under similar flow and exposure conditions. Which measurement best fits?
+
+- **A.** Weight loss of matched metal coupons
+- **B.** Difference in peak distribution turbidity
+- **C.** Change in bulk-water saturation index
+- **D.** Change in finished-water alkalinity
+
+**Answer: A. Weight loss of matched metal coupons**
+
+Coupon weight loss over a documented exposure period provides a direct measure of average metal loss under the test conditions.
+
+### 105: Corrosion control and condition management (hard)
+
+A step tracer test at a storage tank uses a constant tracer concentration at the inlet, then switches to tracer-free water. Compared with a fully mixed model using the same flow, tank volume, and tracer input, the outlet reaches 50% of the inlet tracer concentration sooner and stays above 1% of that concentration longer after the switch. Which hydraulic condition best explains both results?
+
+- **A.** A fast flow path to the outlet with slow exchange in part of the tank
+- **B.** Delayed flow to the outlet followed by rapid flushing of stored water
+- **C.** First-in, first-out flow through nearly the full stored volume
+- **D.** Uniform mixing and exchange throughout the tank's working volume
+
+**Answer: A. A fast flow path to the outlet with slow exchange in part of the tank**
+
+The earlier rise relative to the fully mixed model indicates that some incoming water takes a fast path to the outlet. The longer washout indicates that a poorly flushed part of the tank releases tracer slowly.
+
+### 106: Corrosion control and condition management (hard)
+
+A Chemical feed pump repeatedly trips on a protective interlock after a sensor replacement. Demand is rising, and a supervisor proposes bypassing the interlock before the cause is known. What should the lead operator recommend?
+
+- **A.** Reset the trip repeatedly and record each restart
+- **B.** Suspend the trip while the replacement sensor settles
+- **C.** Bypass the protection and watch the feed rate locally
+- **D.** Keep the protection active and use an approved contingency
+
+**Answer: D. Keep the protection active and use an approved contingency**
+
+The recurring trip may indicate a real process hazard or a fault that requires evaluation. An approved contingency preserves protection while the cause is investigated.
+
+### 107: Corrosion control and condition management (hard)
+
+A finished-water tank tracer study shows a sharp early peak at the outlet followed by a long tail, with little level change. What does that indicate?
+
+- **A.** Water exits strictly in order of arrival time
+- **B.** Some inflow reaches the outlet quickly while other water exchanges slowly
+- **C.** Water in the tank is stratified and the new inflow has not reached the outlet
+- **D.** The inlet blends fully before any water leaves
+
+**Answer: B. Some inflow reaches the outlet quickly while other water exchanges slowly**
+
+The early peak shows a short path to the outlet, and the long tail shows some water remains in slowly exchanged regions, indicating mixed flow with short-circuiting.
+
+### 108: Corrosion control and condition management (hard)
+
+Why is a dielectric fitting sometimes used where copper meets a steel or iron pipe?
+
+- **A.** To keep lead solder from touching the water
+- **B.** To make the joint easier to take apart for repairs
+- **C.** To break the metal-to-metal electrical path
+- **D.** To allow the joint to move as the pipe expands
+
+**Answer: C. To break the metal-to-metal electrical path**
+
+A dielectric union isolates the metals electrically, reducing galvanic corrosion at the connection.
+
+### 109: Corrosion control and condition management (hard)
+
+What is the correct air-to-water range in many hydropneumatic tanks?
+
+- **A.** About one third air and two thirds water
+- **B.** About equal parts of air and chlorine
+- **C.** About one tenth air and nine tenths water
+- **D.** About nine tenths air and one tenth water
+
+**Answer: A. About one third air and two thirds water**
+
+Too little air makes the pump cycle often. Too much air can let air enter the mains.
+
+### 110: Wells and inspection program management (hard)
 
 What does well abandonment require under the rules?
 
-- **A.** A lower pressure rating on a valve
-- **B.** A higher residual in the nearest main
-- **C.** A larger meter on the nearest service
-- **D.** Proper sealing and a permit for work
+- **A.** Locking the well cap and stopping the power bill
+- **B.** Proper sealing and a permit for work
+- **C.** Filling the casing with loose soil from the site
+- **D.** Removing the pump and leaving the casing open
 
-**Answer: D. Proper sealing and a permit for work**
+**Answer: B. Proper sealing and a permit for work**
 
 Abandoning a well requires sealing it to approved standards under a permit so it cannot become a contamination pathway to the aquifer.
 
-### 64: Wells and inspection program management (hard)
+### 111: Wells and inspection program management (hard)
 
 Why are gravel packing and screen depth important in a well?
 
-- **A.** They lower the chlorine demand of water
-- **B.** They control sand entry and the well yield
-- **C.** They set the meter size at the wellhead
-- **D.** They raise the pressure rating of the pump
+- **A.** They keep surface water out at the well head
+- **B.** They set the voltage that the pump motor needs
+- **C.** They control sand entry and the well yield
+- **D.** They decide the distance between nearby wells
 
-**Answer: B. They control sand entry and the well yield**
+**Answer: C. They control sand entry and the well yield**
 
 Proper gravel pack and screen placement admit water while keeping sand out, protecting the pump and sustaining the well yield.
 
-### 65: Wells and inspection program management (medium)
-
-Why is a sanitary seal required on a well casing?
-
-- **A.** To measure the depth to water in it
-- **B.** To lower the chlorine demand of water
-- **C.** To keep surface water and contaminants out
-- **D.** To raise the yield the well can produce in service
-
-**Answer: C. To keep surface water and contaminants out**
-
-A sanitary seal closes the top of the casing around the pump column so surface water and contaminants cannot enter the well.
-
-### 66: Wells and inspection program management (medium)
+### 112: Wells and inspection program management (medium)
 
 Why does a manager run a scheduled inspection program?
 
-- **A.** To raise the pressure available in zones in service
-- **B.** To lower the chlorine demand of water
-- **C.** To set the scale used on the system map
+- **A.** To meet the utility's advertising commitments
+- **B.** To replace the need for keeping asset records
+- **C.** To give idle crews work during slow seasons
 - **D.** To find defects before they cause failures
 
 **Answer: D. To find defects before they cause failures**
 
 A scheduled inspection program finds coating, corrosion, security and mechanical defects before they lead to failures or violations.
 
-### 67: Wells and inspection program management (medium)
+### 113: Wells and inspection program management (medium)
 
-What is confirmed when a thrust restraint is inspected?
+What should a site inspector check before a new main is backfilled?
 
-- **A.** That it raises the service pressure
-- **B.** That it can hold thrust pressure makes
-- **C.** That it lowers the chlorine demand
-- **D.** That it measures the flow at the fitting
+- **A.** Truck weight, fuel use and driver's hours
+- **B.** Bedding, joints, restraint and pipe condition
+- **C.** Billing, meters, rates and customer accounts
+- **D.** Tank level, pump speed and chlorine stock
 
-**Answer: B. That it can hold thrust pressure makes**
+**Answer: B. Bedding, joints, restraint and pipe condition**
 
-A restraint is inspected to confirm it is sized and installed to hold the thrust produced by internal pressure at the fitting.
+Defects are cheap to fix while the pipe is exposed. As-built measurements are also taken at this time.
 
-### 68: Wells and inspection program management (hard)
+### 114: Wells and inspection program management (hard)
 
 Why is well abandonment permitting a management concern?
 
 - **A.** An unsealed well can contaminate aquifer
-- **B.** An unsealed well raises the system pressure
-- **C.** An unsealed well sets the meter size
-- **D.** An unsealed well lowers the chlorine demand
+- **B.** An unsealed well can overload the power supply
+- **C.** An unsealed well can raise the price of water
+- **D.** An unsealed well can lower the river upstream
 
 **Answer: A. An unsealed well can contaminate aquifer**
 
 An improperly abandoned well is a direct path for surface contamination into the aquifer, so sealing under permit is a compliance duty.
 
-### 69: Safe Drinking Water Act and penalties (medium)
+### 115: Wells and inspection program management (hard)
 
-What is the purpose of the Safe Drinking Water Act?
+A well shows declining specific capacity over several years. What does this trend indicate?
 
-- **A.** To protect public health through water system rules
-- **B.** To set the water rates charged to customers
-- **C.** To schedule the exercise of system valves
-- **D.** To design the layout of distribution mains
+- **A.** An increase in the pump's speed over the same years
+- **B.** A rise in the static level from recent heavy recharge
+- **C.** A drop in the hardness of the water being pumped
+- **D.** Clogging or wear reducing the well's yield per foot of drawdown
 
-**Answer: A. To protect public health through water system rules**
+**Answer: D. Clogging or wear reducing the well's yield per foot of drawdown**
 
-The SDWA establishes national standards and oversight for public water systems to protect public health.
+Falling specific capacity signals screen clogging or pump wear, so the well is scheduled for rehabilitation or testing.
 
-### 70: Safe Drinking Water Act and penalties (hard)
+### 116: Wells and inspection program management (medium)
 
-What can serious non-compliance bring to a system?
+Several overdue valve inspections were marked complete, but the records contain no field observations. What supervisory change would best help distinguish completed inspections from administrative closeouts?
 
-- **A.** A change to the scale used on maps
-- **B.** A drop in the chlorine demand of water
-- **C.** Enforcement actions and monetary penalties
-- **D.** A rise in the pressure available at taps in service
+- **A.** Group valves by service area and review the order of assignments
+- **B.** Assign new due dates and review the number closed each week
+- **C.** Require valve condition notes and review a sample of records
+- **D.** Assign one crew per route and review travel time by area
 
-**Answer: C. Enforcement actions and monetary penalties**
+**Answer: C. Require valve condition notes and review a sample of records**
 
-Serious or repeated non-compliance can bring enforcement orders and penalties, on top of required public notification of the violation.
+Condition notes document what the crew observed, and spot checks give the supervisor a way to verify the quality of the work records.
 
-### 71: Safe Drinking Water Act and penalties (medium)
+### 117: Wells and inspection program management (easy)
 
-Why does a manager maintain reporting and recordkeeping?
+A backflow assembly is due for a performance test. Why is a visual inspection of the assembly insufficient?
 
-- **A.** It sets the scale used on the system map
-- **B.** It documents compliance and supports oversight
-- **C.** It lowers the chlorine demand of the water
-- **D.** It raises the pressure available in the system
+- **A.** It does not show whether the assembly is accessible
+- **B.** It does not identify the nominal assembly body size
+- **C.** It does not identify the assembly's installed orientation
+- **D.** It does not measure how the internal valves seal
 
-**Answer: B. It documents compliance and supports oversight**
+**Answer: D. It does not measure how the internal valves seal**
 
-Records and reports show that monitoring and standards are met and give the state the basis for oversight and enforcement.
+An assembly can look sound externally while an internal check leaks. A performance test evaluates whether the assembly functions as designed.
 
-### 72: Safe Drinking Water Act and penalties (hard)
+### 118: Wells and inspection program management (medium)
+
+A gas detector in a well-site feed room is past its calibration date. How should the operator treat its readings until it is calibrated?
+
+- **A.** As valid when the display reads steady
+- **B.** As unreliable until calibration is completed
+- **C.** As a backup that needs no calibration
+- **D.** As accurate because the unit still powers on
+
+**Answer: B. As unreliable until calibration is completed**
+
+An instrument past its calibration date may not read accurately, so its readings are not trusted until it is calibrated.
+
+### 119: Wells and inspection program management (hard)
+
+A submersible motor draws well above its rated current. What should be suspected?
+
+- **A.** A broken shaft between stages
+- **B.** A closed valve on the discharge line
+- **C.** Sand binding or a failing bearing
+- **D.** A pump that is out of the water
+
+**Answer: C. Sand binding or a failing bearing**
+
+Extra friction loads the motor, so current rises. A closed valve on most submersibles lowers the current.
+
+### 120: Safe Drinking Water Act and penalties (medium)
+
+How should an operator in charge respond when a filed report is found to contain an error?
+
+- **A.** Correct it promptly and tell the State Board
+- **B.** Fix it in next year's report without a note
+- **C.** Delete the original so that one copy remains
+- **D.** Leave it, since the deadline has already passed
+
+**Answer: A. Correct it promptly and tell the State Board**
+
+Honest, prompt correction protects the public and the system's credibility. The original is kept.
+
+### 121: Safe Drinking Water Act and penalties (hard)
 
 What does primary enforcement authority mean for a state?
 
-- **A.** The state designs the treatment process
-- **B.** The state sets the rates charged to customers
-- **C.** The state owns the distribution facilities
-- **D.** The state oversees and enforces the rules
+- **A.** The state pays for repairs that the rules require
+- **B.** The state oversees and enforces the rules
+- **C.** The state may set limits weaker than federal ones
+- **D.** The state owns the systems within its borders
 
-**Answer: D. The state oversees and enforces the rules**
+**Answer: B. The state oversees and enforces the rules**
 
 A state with primacy administers and enforces the drinking water program for its systems under agreement with the federal program.
 
-### 73: Safe Drinking Water Act and penalties (medium)
+### 122: Safe Drinking Water Act and penalties (medium)
 
 Why does a manager respond quickly to a notice of violation?
 
-- **A.** It raises the pressure available at each tap
-- **B.** Timelines for correction and notice begin at once
-- **C.** It lowers the chlorine demand of water
-- **D.** It sets the scale used on the system map
+- **A.** Timelines for correction and notice begin at once
+- **B.** The lab must repeat each test within the hour
+- **C.** The state repairs the problem at its own cost
+- **D.** The notice expires if it is ignored for a week
 
-**Answer: B. Timelines for correction and notice begin at once**
+**Answer: A. Timelines for correction and notice begin at once**
 
 A notice of violation starts required correction and public-notification timelines, so a prompt, documented response limits penalties and risk.
 
-### 74: MCLs and recognizing violations (medium)
+### 123: Safe Drinking Water Act and penalties (hard)
 
-What is a maximum contaminant level under the rules?
+A continued serious violation goes uncorrected despite notices. What is the likely escalation path?
 
-- **A.** The highest level of a contaminant allowed
-- **B.** The highest pressure a main is rated for
-- **C.** The highest chlorine dose a system may feed
-- **D.** The largest meter allowed on a service
+- **A.** From violation directly to a rate increase approval for that part of the system
+- **B.** From enforcement toward a lower monitoring burden
+- **C.** From notices toward formal enforcement and penalties
+- **D.** From penalties back to a simple reminder letter
 
-**Answer: A. The highest level of a contaminant allowed**
+**Answer: C. From notices toward formal enforcement and penalties**
 
-An MCL is the enforceable upper limit on a contaminant in water delivered to the public, set to protect health.
+Uncorrected serious violations escalate from notices to formal enforcement and penalties under the SDWA framework.
 
-### 75: MCLs and recognizing violations (medium)
+### 124: Safe Drinking Water Act and penalties (medium)
 
-How does a primary MCL differ from a secondary one?
+A supervisor notices that workers prop open a guard to save time. What is the best response?
 
-- **A.** Both set the same limit for different items
-- **B.** A primary covers taste, a secondary protects health in service
-- **C.** A primary protects health, secondary covers aesthetics
-- **D.** A secondary is enforced, a primary advisory
+- **A.** Place a sign next to the guard and move on
+- **B.** Report it at the next yearly safety meeting
+- **C.** Allow it if production targets are being met
+- **D.** Stop the practice and fix the reason for it
 
-**Answer: C. A primary protects health, secondary covers aesthetics**
+**Answer: D. Stop the practice and fix the reason for it**
 
-Primary MCLs are health-based and enforceable; secondary standards address taste, odor and appearance and are non-enforceable.
+The bypass is a hazard now. Finding out why it is done leads to a fix that lasts.
 
-### 76: MCLs and recognizing violations (hard)
+### 125: Safe Drinking Water Act and penalties (hard)
+
+An overflow pipe on a finished-water tank should terminate in what manner?
+
+- **A.** With an air gap and a screened, flap-protected outlet
+- **B.** With a normally closed valve that staff open during an overflow
+- **C.** Connected to a customer service
+- **D.** Hard-piped into a sanitary sewer
+
+**Answer: A. With an air gap and a screened, flap-protected outlet**
+
+The overflow must prevent backflow and pest entry, so it discharges through an air gap with screening.
+
+### 126: Safe Drinking Water Act and penalties (hard)
+
+What is the California MCL for uranium in drinking water?
+
+- **A.** 5 pCi/L
+- **B.** 80 pCi/L
+- **C.** 30 pCi/L
+- **D.** 20 pCi/L
+
+**Answer: D. 20 pCi/L**
+
+California sets uranium at 20 pCi/L. The federal limit is written in mass units, as 30 micrograms per liter.
+
+### 127: MCLs and recognizing violations (hard)
 
 How does a manager recognize an averaging-based MCL violation?
 
-- **A.** By checking the field color at a hydrant
-- **B.** By reading the tank conductivity level
-- **C.** By reading a single grab sample result
-- **D.** By comparing running average to limit
+- **A.** By reading the tank conductivity level
+- **B.** By comparing running average to limit
+- **C.** By checking the field color at a hydrant
+- **D.** By reading a single grab sample result
 
-**Answer: D. By comparing running average to limit**
+**Answer: B. By comparing running average to limit**
 
 Many MCLs are judged on a running annual average, so a manager compares that average, not one sample, against the limit.
 
-### 77: MCLs and recognizing violations (hard)
+### 128: MCLs and recognizing violations (hard)
 
 What does an acute violation mean for notification?
 
-- **A.** It triggers fastest public notice tier
-- **B.** It is a paperwork error with no action
-- **C.** It falls in the slowest notice category
-- **D.** It needs only an annual summary report
+- **A.** It falls in the slowest notice category
+- **B.** It needs only an annual summary report
+- **C.** It triggers fastest public notice tier
+- **D.** It is a paperwork error with no action
 
-**Answer: A. It triggers fastest public notice tier**
+**Answer: C. It triggers fastest public notice tier**
 
 An acute violation poses an immediate health risk, so it falls in the tier requiring the fastest public notification.
 
-### 78: MCLs and recognizing violations (medium)
+### 129: MCLs and recognizing violations (medium)
 
 Why does a manager track results approaching an MCL?
 
-- **A.** It raises the pressure available at taps
-- **B.** It sets the scale used on the map
-- **C.** It lowers the chlorine demand of water
-- **D.** Early action can prevent a violation
+- **A.** Early action can prevent a violation
+- **B.** A rising trend lowers the MCL for that system
+- **C.** Early action lets the system stop sampling
+- **D.** A result near the MCL has to be thrown out
 
-**Answer: D. Early action can prevent a violation**
+**Answer: A. Early action can prevent a violation**
 
 Watching results trend toward a limit lets a manager adjust treatment or operation before an actual violation and notification occur.
 
-### 79: Disinfection by-product rule compliance (hard)
+### 130: MCLs and recognizing violations (hard)
 
-What does the Disinfection By-Product Rule require?
+A single sample exceeds a limit that is judged on an average. How do you determine whether a violation occurred?
 
-- **A.** Replacing all dead-end mains in a system
-- **B.** Monitoring and reporting against by-product MCLs
-- **C.** A backflow device on every service line
-- **D.** Raising the chlorine dose beyond breakpoint
+- **A.** By discarding any single result above the limit
+- **B.** By treating the single sample as an automatic violation at the monitoring site
+- **C.** By raising the dose until the next sample is lower
+- **D.** By applying the result to the rule's compliance averaging
 
-**Answer: B. Monitoring and reporting against by-product MCLs**
+**Answer: D. By applying the result to the rule's compliance averaging**
 
-The rule sets monitoring, sampling, reporting and MCLs for regulated by-products so their levels are tracked and controlled.
+Many MCLs are judged on an averaging basis, so the ORC applies the rule's calculation before declaring a violation.
 
-### 80: Disinfection by-product rule compliance (hard)
+### 131: MCLs and recognizing violations (hard)
 
-How is by-product compliance determined under the rule?
+What is the federal MCL for combined radium-226 and radium-228?
 
-- **A.** By a tank conductivity measurement
-- **B.** By a field color reading at a hydrant
-- **C.** By locational running annual average
-- **D.** By a single sample from the clearwell
+- **A.** 50 pCi/L
+- **B.** 15 pCi/L
+- **C.** 5 pCi/L
+- **D.** 30 pCi/L
 
-**Answer: C. By locational running annual average**
+**Answer: C. 5 pCi/L**
 
-Compliance uses a locational running annual average at approved monitoring sites compared to the MCL, not a single grab sample.
+Combined radium is limited to 5 pCi/L. Gross alpha is limited to 15 pCi/L and uranium to 30 micrograms per liter.
 
-### 81: Disinfection by-product rule compliance (hard)
+### 132: Disinfection by-product rule compliance (hard)
+
+At one site, four quarterly HAA5 results are 0.050, 0.070, 0.066 and 0.062 mg/L. What is the compliance finding?
+
+- **A.** One quarter is above the limit, so it passes
+- **B.** Average of 0.062 mg/L exceeds the limit
+- **C.** Only the latest result counts toward the limit
+- **D.** Average of 0.055 mg/L meets the limit
+
+**Answer: B. Average of 0.062 mg/L exceeds the limit**
+
+The sum is 0.248 and the average is 0.062 mg/L, above the 0.060 mg/L limit for HAA5.
+
+### 133: Disinfection by-product rule compliance (hard)
 
 Why does a manager map by-product sample sites carefully?
 
-- **A.** Sites fix the meter size at a service
-- **B.** Sites set the pressure rating of valves
-- **C.** Sites set the scale used on the map
-- **D.** Sites must represent high-formation locations
+- **A.** Sites must represent high-formation locations
+- **B.** Sites must represent the water leaving a plant
+- **C.** Sites must be at the homes of utility staff
+- **D.** Sites must be close to the laboratory's route
 
-**Answer: D. Sites must represent high-formation locations**
+**Answer: A. Sites must represent high-formation locations**
 
 Monitoring sites are chosen to represent locations of high by-product formation so the running average reflects real exposure.
 
-### 82: Disinfection by-product rule compliance (medium)
+### 134: Disinfection by-product rule compliance (medium)
 
 Which operational change can lower reported by-products?
 
-- **A.** Reducing water age and organic precursors
-- **B.** Holding finished water longer in storage in service
-- **C.** Raising the dose far beyond the demand
-- **D.** Blending a higher-organic source water
+- **A.** Blending a higher-organic source water
+- **B.** Raising the dose far beyond the demand
+- **C.** Reducing water age and organic precursors
+- **D.** Holding finished water longer in storage in service
 
-**Answer: A. Reducing water age and organic precursors**
+**Answer: C. Reducing water age and organic precursors**
 
 Lowering water age and removing organic precursors reduce by-product formation, which lowers the reported running average.
 
-### 83: Lead and Copper Rule compliance (hard)
+### 135: Disinfection by-product rule compliance (medium)
 
-What does the Lead and Copper Rule use to judge action?
+A system wants to move a by-product sample site. What should it do first?
 
-- **A.** A field pH reading at a hydrant
-- **B.** A ninetieth-percentile level from tap samples
-- **C.** A turbidity reading from a tank
-- **D.** A single first-draw sample from the plant tap
+- **A.** Drop the old site when its average gets too high
+- **B.** Get agreement from the State Board on the plan
+- **C.** Sample both sites and report the lower result
+- **D.** Move the site and mention it in the next report
 
-**Answer: B. A ninetieth-percentile level from tap samples**
+**Answer: B. Get agreement from the State Board on the plan**
 
-The rule compares the ninetieth-percentile first-draw tap result to the action level to decide whether action is required.
+Sites are part of an approved monitoring plan. Changing one without review can hide a problem.
 
-### 84: Lead and Copper Rule compliance (hard)
+### 136: Disinfection by-product rule compliance (medium)
+
+An operator discovers that a required monitoring result was entered under the wrong sample location in the electronic record. What should the supervisor require?
+
+- **A.** Replace the entry and retain the corrected report as the record
+- **B.** Add the result under the correct location and leave the incorrect entry active
+- **C.** Wait until the reporting period closes before correcting the sample location
+- **D.** Correct the location through a documented change that preserves the audit trail
+
+**Answer: D. Correct the location through a documented change that preserves the audit trail**
+
+A documented correction makes the record accurate while preserving what changed and why. Overwriting the entry or leaving conflicting active entries weakens traceability.
+
+### 137: Disinfection by-product rule compliance (medium)
+
+A lab report lists the distribution site ID for one location but the street address for another. What should the operator do before assigning the result to a monitoring location?
+
+- **A.** Assign the result to the listed address and retain the site ID in the file.
+- **B.** Assign the result to the site scheduled first and annotate the report accordingly.
+- **C.** Assign the result to the listed site ID and record the address as a comment.
+- **D.** Reconcile the site ID with field records and resolve the discrepancy with the lab.
+
+**Answer: D. Reconcile the site ID with field records and resolve the discrepancy with the lab.**
+
+A defensible site assignment is supported by sampling records and resolution of the discrepancy. Guessing can put the result in the wrong locational running annual average.
+
+### 138: Disinfection by-product rule compliance (medium)
+
+A supervisor assigns a qualified operator to investigate an intermittent well alarm. Which instruction provides the clearest basis for follow-up?
+
+- **A.** Specify the alarm history, asset number, and location
+- **B.** Specify the usual shift rounds, route, and start time
+- **C.** Specify the expected result, deadline, and reporting point
+- **D.** Specify the work sequence, equipment, and staffing needs
+
+**Answer: C. Specify the expected result, deadline, and reporting point**
+
+The expected result, deadline, and reporting point tell the operator what to deliver and when the supervisor should check progress.
+
+### 139: Lead and Copper Rule compliance (hard)
 
 How does a manager recognize a lead or copper exceedance?
 
-- **A.** A tank conductivity reading rises a little
-- **B.** A field color reading looks slightly off
-- **C.** The ninetieth-percentile result passes action level
-- **D.** A single routine sample shows any detection
+- **A.** The ninetieth-percentile result passes action level
+- **B.** A tank conductivity reading rises a little
+- **C.** A single routine sample shows any detection
+- **D.** A field color reading looks slightly off
 
-**Answer: C. The ninetieth-percentile result passes action level**
+**Answer: A. The ninetieth-percentile result passes action level**
 
 An exceedance occurs when the ninetieth-percentile of valid samples passes the action level, triggering required follow-up actions.
 
-### 85: Lead and Copper Rule compliance (hard)
+### 140: Lead and Copper Rule compliance (medium)
 
-What follows an action-level exceedance for lead?
+Which water parameters are tracked to show that corrosion control is working?
 
-- **A.** A change to the scale used on maps
-- **B.** A rise in the chlorine residual fed
-- **C.** Public education and corrosion-control steps
-- **D.** An immediate shutdown of the full water system
+- **A.** Nitrate, nitrite and turbidity
+- **B.** pH, alkalinity and inhibitor residual
+- **C.** Flow, pressure and tank level
+- **D.** Color, odor and total coliform
 
-**Answer: C. Public education and corrosion-control steps**
+**Answer: B. pH, alkalinity and inhibitor residual**
 
-An exceedance triggers public education, water-quality and corrosion-control actions, and possibly service-line work, within set timelines.
+These parameters show whether the water leaving treatment and at taps stays inside the approved range.
 
-### 86: Lead and Copper Rule compliance (hard)
+### 141: Lead and Copper Rule compliance (hard)
 
 Why are first-draw samples from high-risk sites required?
 
-- **A.** They lower the chlorine demand of water
+- **A.** They reflect the chlorine level at the plant
 - **B.** They reflect metal released by standing water
-- **C.** They raise the pressure available at taps
-- **D.** They set the scale used on the map
+- **C.** They reflect the hardness of flushed water
+- **D.** They reflect the quality of water in the main
 
 **Answer: B. They reflect metal released by standing water**
 
 First-draw samples after stagnation at high-risk sites capture metal released from plumbing, so results reflect true corrosion risk.
 
-### 87: Lead and Copper Rule compliance (medium)
+### 142: Lead and Copper Rule compliance (hard)
 
-How does corrosion control support lead-copper compliance?
+A corrosion inhibitor feed failed for two weeks. What is the main risk?
 
-- **A.** It limits metal dissolving into water
-- **B.** It lowers the organic precursors present
-- **C.** It sets the scale used on the map
-- **D.** It raises the pressure available at taps
+- **A.** Metal release may rise as the film breaks down
+- **B.** Hardness may fall as scale is carried away
+- **C.** Bacteria may vanish as phosphate is used up
+- **D.** Pressure may climb as the pipes grow smooth
 
-**Answer: A. It limits metal dissolving into water**
+**Answer: A. Metal release may rise as the film breaks down**
 
-Optimized corrosion control forms a protective film and holds water chemistry so less lead and copper dissolve into the water.
+Protective films need steady feed. The program should restore it, notify as required and check tap levels.
 
-### 88: Lead and Copper Rule compliance (hard)
+### 143: Lead and Copper Rule compliance (hard)
 
 Why does a manager track corrosion-control treatment limits?
 
-- **A.** It sets the scale used on the map
-- **B.** It raises the pressure available at taps in service
-- **C.** It lowers the chlorine demand of water
+- **A.** Staying in range lets the system skip notices
+- **B.** Staying in range lowers the cost of pumping
+- **C.** Staying in range keeps the water free of bacteria
 - **D.** Staying in optimal range keeps metals low
 
 **Answer: D. Staying in optimal range keeps metals low**
 
 Corrosion-control treatment has optimal water-quality parameters, and holding them keeps lead and copper release low for compliance.
 
-### 89: Coliform monitoring and assessment (hard)
+### 144: Lead and Copper Rule compliance (medium)
 
-What triggers an assessment under the coliform rules?
+A federal rule sets a treatment technique instead of a numeric limit for a contaminant. How does the operator document compliance?
 
-- **A.** A meter replaced at a service connection point
-- **B.** A residual within the normal range
-- **C.** A valve exercised on a set schedule
-- **D.** A pattern of total-coliform-positive samples
+- **A.** By showing a contaminant target picked by plant staff
+- **B.** By showing a result below a secondary guideline value
+- **C.** By showing the required treatment performance was met
+- **D.** By showing customers received the annual quality report
 
-**Answer: D. A pattern of total-coliform-positive samples**
+**Answer: C. By showing the required treatment performance was met**
 
-Total-coliform-positive results beyond set limits trigger an assessment to find and correct the sanitary defect behind them.
+A treatment technique is enforceable and requires meeting specified treatment or performance criteria rather than a concentration limit.
 
-### 90: Coliform monitoring and assessment (hard)
+### 145: Lead and Copper Rule compliance (hard)
+
+Lead and Copper Rule tap samples are collected in what manner?
+
+- **A.** After flushing the tap for ten minutes
+- **B.** From the treatment plant clearwell
+- **C.** In the afternoon while water is in heavy use
+- **D.** First-draw after water has stood several hours
+
+**Answer: D. First-draw after water has stood several hours**
+
+First-draw samples after at least six hours of stagnation capture metals that leached from plumbing.
+
+### 146: Lead and Copper Rule compliance (hard)
+
+An operator will transfer a flammable solvent between containers indoors. What practice reduces the fire and static risk?
+
+- **A.** Bond and ground the containers and control ignition sources
+- **B.** Pour quickly in a closed room to limit vapor spread
+- **C.** Keep the lids off both containers during the pour
+- **D.** Wear rubber gloves and store the containers on a dry wood pallet
+
+**Answer: A. Bond and ground the containers and control ignition sources**
+
+Bonding and grounding control static during flammable-liquid transfer, and ignition sources must be managed to reduce fire risk.
+
+### 147: Coliform monitoring and assessment (hard)
 
 What does a level-one assessment aim to do?
 
-- **A.** Find and fix cause of positives
-- **B.** Shut down the whole system at once
-- **C.** Raise the residual above the MRDL
-- **D.** Change the scale used on the map
+- **A.** Rank the staff who collected the samples
+- **B.** Find and fix the likely cause of the positives
+- **C.** Prove that the laboratory made an error
+- **D.** Set the water rates for the affected zone
 
-**Answer: A. Find and fix cause of positives**
+**Answer: B. Find and fix the likely cause of the positives**
 
 A level-one assessment reviews the system to identify and correct the likely cause of coliform-positive results.
 
-### 91: Coliform monitoring and assessment (medium)
+### 148: Coliform monitoring and assessment (medium)
 
-Why are repeat samples collected after a positive?
+A routine sample is coliform-positive. Where are California's repeat samples normally taken?
 
-- **A.** To set the scale used on the map
-- **B.** To lower the chlorine demand of water
-- **C.** To confirm and locate the contamination
-- **D.** To raise the pressure available at taps
+- **A.** The plant clearwell and the raw water intake
+- **B.** Three taps chosen at random in a different zone
+- **C.** The original tap and nearby taps up and down stream
+- **D.** The homes of the staff who took the first sample
 
-**Answer: C. To confirm and locate the contamination**
+**Answer: C. The original tap and nearby taps up and down stream**
 
-Repeat samples at and near the positive site confirm the result and help locate the source before and during an assessment.
+Sampling the same tap and close neighbors on each side helps show whether the problem is in the main.
 
-### 92: Coliform monitoring and assessment (hard)
+### 149: Coliform monitoring and assessment (hard)
 
 What is an E. coli positive treated as under the rules?
 
 - **A.** A reading caused by normal residual
 - **B.** A serious result needing urgent response
-- **C.** A routine result needing no action
-- **D.** A harmless result from high turbidity in service
+- **C.** A harmless result from high turbidity in service
+- **D.** A routine result needing no action
 
 **Answer: B. A serious result needing urgent response**
 
 An E. coli positive signals fecal contamination and a possible acute risk, so it triggers urgent response and notification.
 
-### 93: Public notification requirements (hard)
+### 150: Coliform monitoring and assessment (hard)
+
+A plant's first-aid case count falls after a new safety program starts, but several repeat chemical splash near misses remain open in the tracking system. What should the superintendent use to judge whether splash risk is falling?
+
+- **A.** Training attendance totals for crews that handle corrosive chemicals
+- **B.** Monthly comparisons of first-aid case rates adjusted for staffing changes
+- **C.** Field checks confirming that corrective actions address repeat splash conditions
+- **D.** Average time from initial report to entry in the tracking system
+
+**Answer: C. Field checks confirming that corrective actions address repeat splash conditions**
+
+Injury counts can fall even while the underlying exposure persists. Field verification tests whether corrective actions actually control the conditions behind repeated near misses.
+
+### 151: Coliform monitoring and assessment (hard)
+
+A field DPD test shows a higher free chlorine residual just as a source change introduces oxidized manganese, a known positive interference for the method. What check best tests whether the increase is real?
+
+- **A.** Compare a fresh sample using a validated method that addresses manganese interference.
+- **B.** Compare the free chlorine reading with the pump setting used before the source change.
+- **C.** Compare the free chlorine reading with a total chlorine result from the same kit.
+- **D.** Repeat the same DPD test on a fresh sample using a second kit of the same type.
+
+**Answer: A. Compare a fresh sample using a validated method that addresses manganese interference.**
+
+Repeating a method can reproduce a systematic interference. A validated measurement that accounts for manganese can help separate an actual chlorine increase from test bias.
+
+### 152: Coliform monitoring and assessment (hard)
+
+After a main break and pressure loss, an operator finds normal free chlorine at a nearby tap. Why is that reading insufficient to rule out a contamination concern?
+
+- **A.** It does not establish whether upstream storage levels were stable
+- **B.** It does not establish whether the main regained its normal flow
+- **C.** It does not establish whether the feed pump was calibrated
+- **D.** It does not establish whether intrusion occurred during depressurization
+
+**Answer: D. It does not establish whether intrusion occurred during depressurization**
+
+A residual reading describes the sampled water at one place and time. It does not exclude localized intrusion during a pressure loss or replace the applicable follow-up.
+
+### 153: Coliform monitoring and assessment (medium)
+
+A sample is positive for E. coli. When must a California system contact the State Board?
+
+- **A.** After a second lab confirms it
+- **B.** By the end of the day it is told
+- **C.** When the monthly report is sent
+- **D.** Within ten working days
+
+**Answer: B. By the end of the day it is told**
+
+Title 22, section 64426 requires contact by the end of the day the system is notified, then an investigation within 24 hours.
+
+### 154: Public notification requirements (hard)
 
 Which event requires the fastest tier of public notification?
 
 - **A.** An acute risk such as an E. coli finding
-- **B.** A minor secondary-standard exceedance in service
-- **C.** A routine valve-exercise record
-- **D.** A late monthly monitoring report
+- **B.** A routine valve-exercise record
+- **C.** A late monthly monitoring report
+- **D.** A minor secondary-standard exceedance in service
 
 **Answer: A. An acute risk such as an E. coli finding**
 
 Acute risks, such as an E. coli positive or an acute nitrate exceedance, require the fastest public-notification tier.
 
-### 94: Public notification requirements (hard)
+### 155: Public notification requirements (hard)
 
 What must the required public-notification language include?
 
-- **A.** Chiefly the date the sample was taken
-- **B.** Just the name of the water system here
+- **A.** The lab's address and the method detection limit
+- **B.** The violation, the staff involved and the cost
 - **C.** The violation, risk and steps to take
-- **D.** Only the meter reading for the month
+- **D.** The system's budget and its rate schedule
 
 **Answer: C. The violation, risk and steps to take**
 
 Required notices state the violation, its health significance, the population at risk and what consumers should do.
 
-### 95: Public notification requirements (hard)
+### 156: Public notification requirements (hard)
 
 Which notification paths does a system use for an acute event?
 
-- **A.** A single notice in the next yearly summary
+- **A.** A posting inside the treatment plant
 - **B.** A note left at the treatment gate
-- **C.** A posting inside the treatment plant
+- **C.** A single notice in the next yearly summary
 - **D.** Broadcast and other fast, broad-reach methods
 
 **Answer: D. Broadcast and other fast, broad-reach methods**
 
 Acute notices use fast, broad methods such as broadcast media, so the affected public is reached quickly.
 
-### 96: Public notification requirements (medium)
+### 157: Public notification requirements (medium)
 
 Why is the notification timeline set by severity?
 
-- **A.** All violations share one notice timeline
-- **B.** Greater risk requires faster public notice
-- **C.** Timelines depend on the pipe material used
+- **A.** Greater risk requires faster public notice
+- **B.** Timelines depend on the pipe material used
+- **C.** All violations share one notice timeline
 - **D.** Greater risk needs slower public notice
 
-**Answer: B. Greater risk requires faster public notice**
+**Answer: A. Greater risk requires faster public notice**
 
 Notification tiers scale with risk, so the most serious, acute violations require the quickest notice and lesser ones allow more time.
 
-### 97: Public notification requirements (medium)
+### 158: Public notification requirements (medium)
 
 Why does a manager keep records of notifications issued?
 
-- **A.** They lower the chlorine demand of water
-- **B.** They raise the pressure available at taps
-- **C.** They set the scale used on the map
-- **D.** They document compliance with the rule
+- **A.** They let the system skip its next notice
+- **B.** They document compliance with the rule
+- **C.** They show how many customers paid on time
+- **D.** They replace the lab reports for the period
 
-**Answer: D. They document compliance with the rule**
+**Answer: B. They document compliance with the rule**
 
 Keeping copies and proof of distribution documents that required notices were issued on time, which the state reviews for compliance.
 
-### 98: Public notification requirements (medium)
+### 159: Public notification requirements (medium)
 
 What must a notice avoid to meet the rule?
 
-- **A.** Leaving out the health risk or the actions
-- **B.** Stating the date the problem was found
-- **C.** Describing the steps being taken to fix it
-- **D.** Including the system contact information
+- **A.** Describing the steps being taken to fix it
+- **B.** Including the system contact information
+- **C.** Leaving out the health risk or the actions
+- **D.** Stating the date the problem was found
 
-**Answer: A. Leaving out the health risk or the actions**
+**Answer: C. Leaving out the health risk or the actions**
 
 A notice must not omit the health risk or protective actions, since the rule requires clear, complete information for the public.
 
-### 99: Monitoring and sampling program management (medium)
-
-Why does a system run a sample siting plan?
-
-- **A.** To lower the chlorine demand of the water
-- **B.** To set the meter size at each connection
-- **C.** To collect representative samples at set sites
-- **D.** To raise the pressure available at each tap in service
-
-**Answer: C. To collect representative samples at set sites**
-
-A siting plan fixes where routine samples are taken so results represent water quality across the distribution system.
-
-### 100: Monitoring and sampling program management (medium)
-
-Why are holding times and preservation enforced?
-
-- **A.** Preservation lowers the pressure in a main
-- **B.** Results stay valid only if analyzed in time
-- **C.** Holding longer raises the measured residual
-- **D.** Holding times set the scale used on a map
-
-**Answer: B. Results stay valid only if analyzed in time**
-
-Many analytes change after collection, so holding times and preservatives keep the laboratory result representative of the water.
-
-### 101: Monitoring and sampling program management (hard)
-
-Why does a manager track the monitoring schedule closely?
-
-- **A.** A missed sample raises the system pressure
-- **B.** A missed sample sets the scale on a map
-- **C.** A missed sample is itself reportable violation
-- **D.** A missed sample lowers the chlorine demand
-
-**Answer: C. A missed sample is itself reportable violation**
-
-Failure to monitor on schedule is a reportable violation in itself, so managers track due dates to stay in compliance.
-
-### 102: Monitoring and sampling program management (medium)
-
-Why are sample results reviewed before reporting?
-
-- **A.** To raise the pressure available at taps in service
-- **B.** To catch errors and confirm data are valid
-- **C.** To lower the chlorine demand of water
-- **D.** To set the scale used on the map
-
-**Answer: B. To catch errors and confirm data are valid**
-
-Reviewing results before reporting catches sampling or laboratory errors so the state receives valid, defensible data.
-
-### 103: Monitoring and sampling program management (medium)
-
-What does a quality-assurance plan support for monitoring?
-
-- **A.** A new scale printed on the system map
-- **B.** A lower chlorine demand in the water
-- **C.** A higher pressure available at each tap
-- **D.** Consistent, defensible sampling and analysis
-
-**Answer: D. Consistent, defensible sampling and analysis**
-
-A quality-assurance and quality-control plan keeps sampling and analysis consistent and defensible, supporting reliable compliance data.
-
-### 104: Operator certification and oversight (easy)
-
-What does operator certification confirm about staff?
-
-- **A.** They meet state rules for the grade held
-- **B.** They designed the water treatment plant
-- **C.** They set the rates charged to customers
-- **D.** They own the system distribution facilities
-
-**Answer: A. They meet state rules for the grade held**
-
-Certification shows an operator has met the education, experience and examination requirements for the grade held.
-
-### 105: Operator certification and oversight (medium)
-
-Why must a system have a properly certified chief operator?
-
-- **A.** Rules require certified staff for system class
-- **B.** Certification sets the scale on a map
-- **C.** Certification lowers the chlorine demand
-- **D.** Certification raises the pressure at taps
-
-**Answer: A. Rules require certified staff for system class**
-
-Regulations require that a system of a given class be operated by staff holding the matching certification grade.
-
-### 106: Operator certification and oversight (medium)
-
-Why does a supervisor track staff certification renewals?
-
-- **A.** Renewal lowers the chlorine demand of water
-- **B.** Renewal sets the scale used on the map
-- **C.** Renewal raises the pressure available at taps
-- **D.** Lapsed certification can place system out of compliance
-
-**Answer: D. Lapsed certification can place system out of compliance**
-
-If required certifications lapse, the system may be out of compliance, so a supervisor tracks renewal and continuing-education deadlines.
-
-### 107: Emergency response and vulnerability (medium)
-
-What is a core element of an emergency response plan?
-
-- **A.** A list of chlorine doses by season
-- **B.** Roles, procedures and contacts for events
-- **C.** A layout of future distribution mains
-- **D.** A schedule of rates charged to customers in service
-
-**Answer: B. Roles, procedures and contacts for events**
-
-An emergency response plan sets out roles, procedures and contacts for responding to events and restoring safe service.
-
-### 108: Emergency response and vulnerability (hard)
-
-What does a vulnerability assessment identify?
-
-- **A.** The meter size to install at a service
-- **B.** The scale to use on the system map
-- **C.** Weak points an event or attack could exploit
-- **D.** The rates to charge each customer class
-
-**Answer: C. Weak points an event or attack could exploit**
-
-A vulnerability assessment finds the physical and operational weak points of a system so protective measures can be planned.
-
-### 109: Emergency response and vulnerability (medium)
-
-Why are staff trained and drilled on the response plan?
-
-- **A.** So they act correctly and quickly in an event
-- **B.** So they lower the chlorine demand of water
-- **C.** So they set the scale used on the map
-- **D.** So they raise the pressure available in zones
-
-**Answer: A. So they act correctly and quickly in an event**
-
-Training and drills prepare staff to carry out assigned roles quickly and correctly, which limits harm and speeds recovery.
-
-### 110: Emergency response and vulnerability (medium)
-
-What does damage assessment support after an event?
-
-- **A.** Setting the scale used on the map
-- **B.** Planning repairs and recovery sequence
-- **C.** Lowering the chlorine demand of water
-- **D.** Raising the pressure available at taps
-
-**Answer: B. Planning repairs and recovery sequence**
-
-Damage assessment catalogs what failed and how badly, guiding the order and resources of repair and recovery work.
-
-### 111: Emergency response and vulnerability (medium)
-
-Why does a manager know the system pressure zones in a crisis?
-
-- **A.** To lower the chlorine demand of water
-- **B.** To set the rates for each customer class in service
-- **C.** To isolate an area and keep broad service
-- **D.** To set the scale used on the map
-
-**Answer: C. To isolate an area and keep broad service**
-
-Knowing pressure zones lets a manager isolate a problem area and keep service to the rest of the system during an event.
-
-### 112: Emergency response and vulnerability (hard)
-
-Which standards guide disinfection after contamination of a line?
-
-- **A.** The water rate schedule for the area
-- **B.** The map legend for the symbols used
-- **C.** The annual operating budget figures
-- **D.** AWWA disinfection standards and plan
-
-**Answer: D. AWWA disinfection standards and plan**
-
-AWWA disinfection standards and the emergency plan direct the isolation, flushing, disinfection and sampling after contamination.
-
-### 113: Emergency response and vulnerability (medium)
-
-Why is mutual aid part of emergency planning?
-
-- **A.** It sets the scale used on the map
-- **B.** Outside help can be for large events
-- **C.** It raises the pressure available at taps
-- **D.** It lowers the chlorine demand of water
-
-**Answer: B. Outside help can be for large events**
-
-Mutual-aid agreements arrange equipment, supplies and staff from other agencies when an event exceeds a system own resources.
-
-### 114: Future planning and capital management (hard)
-
-What does long-term water availability planning address?
-
-- **A.** Whether supply will meet future demand
-- **B.** The scale printed on system maps
-- **C.** The paint color of future tanks
-- **D.** The meter size at each connection
-
-**Answer: A. Whether supply will meet future demand**
-
-Long-term planning weighs projected demand against supply so a system can secure or develop enough water for the future.
-
-### 115: Future planning and capital management (hard)
-
-What does a capital improvement plan schedule?
-
-- **A.** The exercise schedule for the valves
-- **B.** The daily chlorine dose fed at a plant
-- **C.** The scale printed on the system map
-- **D.** Major projects and their funding over years
-
-**Answer: D. Major projects and their funding over years**
-
-A capital improvement plan lays out major projects and their funding over a multi-year horizon to keep assets adequate and reliable.
-
-### 116: Future planning and capital management (hard)
-
-Why is capital replacement planning important for mains?
-
-- **A.** New mains lower the chlorine demand
-- **B.** New mains raise the pressure at every tap in service
-- **C.** Aging mains must be renewed before they fail
-- **D.** New mains set the scale used on maps
-
-**Answer: C. Aging mains must be renewed before they fail**
-
-Mains have a finite life, so planned replacement renews them before failures drive up emergency repairs and water loss.
-
-### 117: Future planning and capital management (hard)
-
-How does a manager estimate future water needs?
-
-- **A.** From the meter brand at the services
-- **B.** From the scale printed on the maps
-- **C.** From the paint color of the tanks
-- **D.** From population growth and per-capita use
-
-**Answer: D. From population growth and per-capita use**
-
-Future needs are estimated from projected population and land use multiplied by per-capita demand, with allowances for peaking and loss.
-
-### 118: Future planning and capital management (medium)
-
-Why is asset-condition data used in capital planning?
-
-- **A.** It sets the scale used on the map
-- **B.** It shows which assets need renewal first
-- **C.** It lowers the chlorine demand of water
-- **D.** It raises the pressure available at taps
-
-**Answer: B. It shows which assets need renewal first**
-
-Condition and age data rank which assets are nearest failure, so capital funds target the highest-priority renewals first.
-
-### 119: Future planning and capital management (medium)
-
-Why does a manager tie planning to the budget cycle?
-
-- **A.** Planning lowers the chlorine demand
-- **B.** Planning raises the pressure at taps
-- **C.** Projects need funding secured in advance
-- **D.** Planning sets the scale used on maps
-
-**Answer: C. Projects need funding secured in advance**
-
-Capital projects need funding committed through the budget process, so planning aligns project timing with the budget cycle.
-
-### 120: Maintenance plan management (medium)
-
-What does a maintenance plan organize for a system?
-
-- **A.** Predictive, preventive and corrective work
-- **B.** The rates charged to the customers
-- **C.** The layout of the distribution mains
-- **D.** The chlorine dose fed to each zone
-
-**Answer: A. Predictive, preventive and corrective work**
-
-A maintenance plan organizes predictive, preventive and corrective activities to keep facilities reliable and compliant.
-
-### 121: Maintenance plan management (medium)
-
-What does a valve exercise program accomplish?
-
-- **A.** It lowers the chlorine demand of water
-- **B.** It keeps valves operable and locatable
-- **C.** It measures the flow passing each main
-- **D.** It raises the pressure delivered to users
-
-**Answer: B. It keeps valves operable and locatable**
-
-Exercising valves confirms they open and close and keeps them from seizing, so sections can be isolated when needed.
-
-### 122: Maintenance plan management (medium)
-
-What does a hydrant testing program confirm?
-
-- **A.** Hydrants deliver needed flow and pressure
-- **B.** Hydrants set the pressure rating of a valve
-- **C.** Hydrants measure the flow in a main
-- **D.** Hydrants lower the chlorine demand
-
-**Answer: A. Hydrants deliver needed flow and pressure**
-
-Hydrant flow testing verifies hydrants can deliver the flow and residual pressure that fire protection requires.
-
-### 123: Maintenance plan management (medium)
-
-Why does a manager keep a maintenance management system?
-
-- **A.** It sets the scale used on the map
-- **B.** It lowers the chlorine demand of water
-- **C.** It schedules work and records asset history
-- **D.** It raises the pressure available at taps in service
-
-**Answer: C. It schedules work and records asset history**
-
-A computerized maintenance management system schedules work orders and records asset history, supporting planning and compliance.
-
-### 124: Safety plan, IIPP and OSHA (medium)
-
-What does an injury and illness prevention program do?
-
-- **A.** It sets the rates charged to customers in service
-- **B.** It fixes the chlorine dose at a plant
-- **C.** It schedules the exercise of valves
-- **D.** It finds, controls and documents hazards
-
-**Answer: D. It finds, controls and documents hazards**
-
-An IIPP establishes how an employer finds, evaluates, controls and documents workplace hazards and trains employees on safety.
-
-### 125: Safety plan, IIPP and OSHA (hard)
-
-What does developing a safety plan require of a manager?
-
-- **A.** Assessing hazards and setting controls and training
-- **B.** Raising the pressure available at the service taps
-- **C.** Setting the scale used on the map
-- **D.** Lowering the chlorine demand of water
-
-**Answer: A. Assessing hazards and setting controls and training**
-
-Developing a safety plan means identifying hazards, setting controls, assigning responsibilities and training staff to the procedures.
-
-### 126: Safety plan, IIPP and OSHA (hard)
-
-Before entry into a permit-required confined space, what is needed?
-
-- **A.** A higher residual in the nearby main
-- **B.** A lower pressure rating on a valve
-- **C.** A larger meter on the affected service
-- **D.** Atmospheric testing and entry controls in place
-
-**Answer: D. Atmospheric testing and entry controls in place**
-
-Confined-space entry requires atmospheric testing, ventilation and attendant and rescue provisions before anyone enters.
-
-### 127: Safety plan, IIPP and OSHA (hard)
-
-What does trench cave-in protection require beyond five feet?
-
-- **A.** A lower rating on the next valve
-- **B.** Shoring, shielding or proper sloping
-- **C.** A larger meter on the service line
-- **D.** A higher residual in the nearby main
-
-**Answer: B. Shoring, shielding or proper sloping**
-
-Trenches at or beyond that depth need a protective system of shoring, shielding or sloping to guard against cave-in.
-
-### 128: Safety plan, IIPP and OSHA (medium)
-
-Why does OSHA require injury and corrective-action records?
-
-- **A.** They lower the chlorine demand of water
-- **B.** They set the scale used on the map
-- **C.** They document hazards and the response
-- **D.** They raise the pressure available at taps
-
-**Answer: C. They document hazards and the response**
-
-Injury and corrective-action records document workplace hazards and the response, supporting oversight and continual improvement.
-
-### 129: Safety plan, IIPP and OSHA (medium)
-
-Why does a manager investigate a safety incident?
-
-- **A.** To find the cause and prevent a repeat
-- **B.** To raise the pressure available at taps
-- **C.** To set the scale used on the map
-- **D.** To lower the chlorine demand of water
-
-**Answer: A. To find the cause and prevent a repeat**
-
-Investigating an incident identifies the root cause so corrective actions can prevent a recurrence and improve the safety program.
-
-### 130: Water conservation planning (hard)
-
-What does a water audit compare for a system?
-
-- **A.** The chlorine dose against the demand
-- **B.** The pressure at two sample points
-- **C.** The scale used on two system maps
-- **D.** Water produced against water accounted for
-
-**Answer: D. Water produced against water accounted for**
-
-A water audit compares the volume produced with the volume billed and otherwise accounted for, to quantify losses in the system.
-
-### 131: Water conservation planning (hard)
-
-What does a high unaccounted-for water figure suggest?
-
-- **A.** A fall in the system pressure zones
-- **B.** A perfectly tight, efficient system
-- **C.** Leakage, metering error or unbilled use
-- **D.** A rise in the chlorine residual
-
-**Answer: C. Leakage, metering error or unbilled use**
-
-A large gap between produced and accounted-for water points to real losses from leaks and apparent losses from metering or unbilled use.
-
-### 132: Water conservation planning (hard)
-
-Why does a manager track the water loss rate over time?
-
-- **A.** A rising rate lowers the chlorine demand
-- **B.** A rising rate signals leaks or metering issues
-- **C.** A rising rate sets the scale on a map
-- **D.** A rising rate raises the pressure at taps
-
-**Answer: B. A rising rate signals leaks or metering issues**
-
-Trending the loss rate flags growing leakage or metering problems so the manager can target leak detection and meter repair.
-
-### 133: Water conservation planning (medium)
-
-Which action reduces real water losses in a system?
-
-- **A.** An active leak detection and repair program
-- **B.** Blending a higher-organic source
-- **C.** Holding water longer in storage
-- **D.** Raising the chlorine dose at the plant
-
-**Answer: A. An active leak detection and repair program**
-
-An active leak detection and repair program finds and fixes leaks, directly cutting real losses and the cost of lost water.
-
-### 134: Water conservation planning (medium)
-
-How does energy conservation fit water system management?
-
-- **A.** It sets the scale used on the map
-- **B.** It raises the chlorine demand of water
-- **C.** Efficient pumping and off-peak use cut costs
-- **D.** It lowers the pressure rating of valves
-
-**Answer: C. Efficient pumping and off-peak use cut costs**
-
-Pumping is a major energy cost, so efficient pumps and off-peak operation lower energy use and operating cost for the system.
-
-### 135: Water loss, condition and planning (medium)
-
-What does an active leak detection program reduce?
-
-- **A.** The scale printed on the system map
-- **B.** Real water losses from undetected leaks
-- **C.** The chlorine demand of the source water
-- **D.** The pressure rating of the system valves
-
-**Answer: B. Real water losses from undetected leaks**
-
-An active leak detection program finds hidden leaks so they can be repaired, cutting real losses and the cost of lost water.
-
-### 136: Water loss, condition and planning (hard)
-
-Why does a manager prioritize mains for replacement?
-
-- **A.** The paint color of the valve covers in service
-- **B.** The brand of meter at each service
-- **C.** The scale printed on the system map
-- **D.** Break history and condition rank worst
-
-**Answer: D. Break history and condition rank worst**
-
-Break history, age, material and condition rank which mains are nearest failure so replacement funds target the highest-risk pipe.
-
-### 137: Water loss, condition and planning (medium)
-
-How does pipe material choice affect long-term cost?
-
-- **A.** It fixes the meter size at a service
-- **B.** It sets the scale used on the map
-- **C.** It sets the chlorine dose at the plant in service
-- **D.** Corrosion resistance and life drive cost
-
-**Answer: D. Corrosion resistance and life drive cost**
-
-Material corrosion resistance and service life, not just first cost, drive long-term cost, so selection weighs the life-cycle view.
-
-### 138: Water loss, condition and planning (medium)
-
-What does flow demand set for a section of main?
-
-- **A.** The pressure rating stamped on it
-- **B.** The meter size at each service
-- **C.** The capacity the pipe must provide
-- **D.** The residual held within the section
-
-**Answer: C. The capacity the pipe must provide**
-
-Flow demand is the rate a section must carry for customer and fire needs, which sets the pipe size required for that run.
-
-### 139: Water loss, condition and planning (medium)
-
-Why is main condition assessment part of asset management?
-
-- **A.** It guides renewal before costly failures
-- **B.** It sets the scale used on the map
-- **C.** It raises the pressure available at taps
-- **D.** It lowers the chlorine demand of water
-
-**Answer: A. It guides renewal before costly failures**
-
-Assessing main condition, by break records and inspection, guides planned renewal before failures drive emergency cost and water loss.
-
-### 140: Water loss, condition and planning (medium)
-
-Why does a manager track main break frequency?
-
-- **A.** Rising breaks set the scale on a map
-- **B.** Rising breaks signal pipe nearing end of life
-- **C.** Rising breaks lower the chlorine demand
-- **D.** Rising breaks raise the pressure at taps
-
-**Answer: B. Rising breaks signal pipe nearing end of life**
-
-A rising break rate on a main signals it is nearing the end of its service life, moving it up the replacement priority list.
-
-### 141: Water loss, condition and planning (medium)
-
-Why plan mains work with other buried utilities?
-
-- **A.** It lowers the chlorine demand of water
-- **B.** Coordination cuts cost and surface disruption
-- **C.** It sets the scale used on the map
-- **D.** It raises the pressure available at taps
-
-**Answer: B. Coordination cuts cost and surface disruption**
-
-Coordinating mains projects with other utilities and paving reduces repeated excavation, cost and disruption to the public.
-
-### 142: Water loss, condition and planning (medium)
-
-How does tuberculation affect a main capacity over time?
-
-- **A.** It roughens wall and lowers capacity
-- **B.** It smooths the wall and raises capacity
-- **C.** It raises the pressure rating of pipe
-- **D.** It has no effect on carrying capacity
-
-**Answer: A. It roughens wall and lowers capacity**
-
-Tuberculation roughens and narrows the bore, raising head loss and lowering carrying capacity, which may call for cleaning or lining.
-
-### 143: Water loss, condition and planning (hard)
-
-Which rehabilitation option restores an old main without full replacement?
-
-- **A.** Raising the chlorine dose at the plant
-- **B.** Blending a higher-organic source
-- **C.** Holding water longer in storage
-- **D.** Cleaning and lining the existing pipe
-
-**Answer: D. Cleaning and lining the existing pipe**
-
-Cleaning and lining removes deposits and restores a smooth interior, extending a main service life without full replacement.
-
-### 144: Corrosivity and Langelier interpretation (hard)
-
-What does the Langelier Index predict about a water?
-
-- **A.** Its pressure rating in a main
-- **B.** Its exact chlorine demand at a tap
-- **C.** Whether it tends to scale or to corrode
-- **D.** Its meter size at a service line
-
-**Answer: C. Whether it tends to scale or to corrode**
-
-The Langelier Saturation Index predicts whether a water tends to deposit protective scale or to dissolve it and corrode metal.
-
-### 145: Corrosivity and Langelier interpretation (hard)
-
-How does a manager interpret a negative Langelier Index?
-
-- **A.** The water tends to deposit protective scale
-- **B.** The water stays safe from corrosion then
-- **C.** The index has no bearing on corrosion
-- **D.** The water tends to be corrosive and dissolve scale
-
-**Answer: D. The water tends to be corrosive and dissolve scale**
-
-A negative index indicates undersaturation, so the water tends to dissolve calcium carbonate and be corrosive, prompting treatment review.
-
-### 146: Corrosivity and Langelier interpretation (hard)
-
-How does corrosion relate to lead and copper at the tap?
-
-- **A.** Corrosive water dissolves metal from plumbing
-- **B.** Corrosive water removes lead from plumbing in service
-- **C.** Corrosion lowers the lead at the tap
-- **D.** Corrosion has no effect on tap metals
-
-**Answer: A. Corrosive water dissolves metal from plumbing**
-
-Corrosive water dissolves lead and copper from plumbing and solder, so corrosion control is central to keeping tap levels low.
-
-### 147: Corrosivity and Langelier interpretation (hard)
-
-Which adjustment shifts water toward a protective balance?
-
-- **A.** Lowering pH well below the saturation point
-- **B.** Raising pH and alkalinity toward saturation
-- **C.** Removing all alkalinity from the water
-- **D.** Holding the water at a very low pH
-
-**Answer: B. Raising pH and alkalinity toward saturation**
-
-Raising pH and alkalinity toward calcium carbonate saturation shifts the index positive, favoring a thin protective scale over corrosion.
-
-### 148: Corrosivity and Langelier interpretation (hard)
-
-Why does a manager interpret the index with other data?
-
-- **A.** The index on its own sets the meter size
-- **B.** The index by itself sets the pressure at taps
-- **C.** Scaling and corrosion depend on more than one factor
-- **D.** The index alone sets the scale on maps
-
-**Answer: C. Scaling and corrosion depend on more than one factor**
-
-The index is a directional indicator, so a manager weighs it with pH, alkalinity, temperature and lead-copper results before acting.
-
-### 149: Corrosivity and Langelier interpretation (hard)
-
-Which treatment is used to control distribution corrosion?
-
-- **A.** Lowering the pressure rating of the mains
-- **B.** Adjusting pH and alkalinity or adding inhibitor
-- **C.** Changing the scale used on the system map
-- **D.** Raising the chlorine dose beyond breakpoint
-
-**Answer: B. Adjusting pH and alkalinity or adding inhibitor**
-
-Corrosion control adjusts pH and alkalinity or adds a corrosion inhibitor to form a protective film and limit metal release.
-
-### 150: Contaminants and source monitoring (medium)
-
-What is a common source of organic contaminants?
-
-- **A.** Iron released from inside the pipe wall
-- **B.** Chlorine fed during the disinfection step in service
-- **C.** Runoff and decaying natural organic matter
-- **D.** Air drawn in through a tank vent
-
-**Answer: C. Runoff and decaying natural organic matter**
-
-Organic contaminants commonly enter from runoff and decaying natural organic material, which also serve as by-product precursors.
-
-### 151: Contaminants and source monitoring (medium)
-
-What is a common source of inorganic contaminants?
-
-- **A.** Minerals and metals from source geology
-- **B.** Suspended organic matter from runoff
-- **C.** Air drawn in through a tank vent
-- **D.** Chlorine fed during the disinfection step
-
-**Answer: A. Minerals and metals from source geology**
-
-Inorganic contaminants such as arsenic or nitrate come from the geology of the source and from corrosion of pipes and fittings.
-
-### 152: Contaminants and source monitoring (medium)
-
-Why is high nitrate a particular health concern?
-
-- **A.** It raises the hardness of the water
-- **B.** It lowers the pressure held in a main
-- **C.** It raises the chlorine demand sharply in service
-- **D.** It poses serious risk to young infants
-
-**Answer: D. It poses serious risk to young infants**
-
-High nitrate is especially dangerous to infants, so it carries a health-based MCL and is watched closely at vulnerable sources.
-
-### 153: Contaminants and source monitoring (medium)
-
-Why does a manager monitor inorganic constituents at a source?
-
-- **A.** They set the scale used on the map
-- **B.** Many carry health-based MCLs to meet
-- **C.** They fix the meter size at a service
-- **D.** They set the pressure available at taps
-
-**Answer: B. Many carry health-based MCLs to meet**
-
-Constituents such as arsenic and nitrate carry health-based MCLs, so they are monitored at the source against those limits.
-
-### 154: Contaminants and source monitoring (medium)
-
-Why does a manager track source water quality trends?
-
-- **A.** Trends warn of contamination before it worsens
-- **B.** Trends set the scale used on the map
-- **C.** Trends raise the pressure available at taps in service
-- **D.** Trends lower the chlorine demand of water
-
-**Answer: A. Trends warn of contamination before it worsens**
-
-Trending source quality warns of contamination or changing conditions early, so treatment and monitoring can be adjusted in time.
-
-### 155: Groundwater, aquifers and protection (hard)
-
-What do aquifer characteristics influence for a supply?
-
-- **A.** The meter size used at the wellhead
-- **B.** The pressure rating of the pump
-- **C.** The yield and quality well can give
-- **D.** The chlorine demand of the water
-
-**Answer: C. The yield and quality well can give**
-
-Aquifer properties such as transmissivity and storage govern how much water a well can yield and often its quality, guiding supply planning.
-
-### 156: Groundwater, aquifers and protection (hard)
-
-What is the cone of depression around a pumping well?
-
-- **A.** The sanitary seal at the casing top
-- **B.** The vent that admits air to the well in service
-- **C.** The gravel pack around the screen
-- **D.** The lowered water surface from pumping
-
-**Answer: D. The lowered water surface from pumping**
-
-Pumping draws the water table down around the well into a cone shape, the cone of depression, within its zone of influence.
-
-### 157: Groundwater, aquifers and protection (hard)
-
-Why is the zone of influence around a well protected?
-
-- **A.** Contamination in it can reach the well
-- **B.** It sets the chlorine demand of water
-- **C.** It fixes the meter size at the wellhead
-- **D.** It sets the pressure the well delivers
-
-**Answer: A. Contamination in it can reach the well**
-
-The zone of influence is the area a pumping well draws from, so contamination within it can reach the well and must be managed.
-
-### 158: Groundwater, aquifers and protection (medium)
-
-Why are well setback requirements set in the rules?
-
-- **A.** To raise the yield the well can produce
-- **B.** To keep wells away from contamination sources
-- **C.** To lower the chlorine demand of water
-- **D.** To set the meter size at the wellhead
-
-**Answer: B. To keep wells away from contamination sources**
-
-Setback rules keep wells away from septic systems and other sources, protecting the groundwater supply from contamination.
-
-### 159: Groundwater, aquifers and protection (hard)
-
-What does a declining aquifer level signal to a manager?
-
-- **A.** A change to the scale used on maps
-- **B.** A rise in the pressure available at taps in service
-- **C.** A supply may need management or new sources
-- **D.** A fall in the chlorine demand of water
-
-**Answer: C. A supply may need management or new sources**
-
-A persistent drop in aquifer level warns that withdrawals may exceed recharge, prompting conservation, recharge or new supply planning.
-
-### 160: Groundwater, aquifers and protection (medium)
-
-Why does a manager track static and pumping water levels?
-
-- **A.** Trends lower the chlorine demand of water
-- **B.** Trends raise the pressure available at taps
-- **C.** Trends set the scale used on the map
-- **D.** Trends reveal aquifer health and well performance
-
-**Answer: D. Trends reveal aquifer health and well performance**
-
-Tracking static and pumping levels over time reveals aquifer decline and loss of well capacity, guiding maintenance and supply decisions.
-
-### 161: Sanitary survey and source assessment (hard)
-
-What does a sanitary survey review for a system?
-
-- **A.** The scale printed on the system maps
-- **B.** Sources, facilities and operations for risks
-- **C.** The layout of future distribution mains
-- **D.** The water rates charged to customers
-
-**Answer: B. Sources, facilities and operations for risks**
-
-A sanitary survey reviews the sources, facilities, operation and management of a system to find risks to water quality.
-
-### 162: Sanitary survey and source assessment (medium)
-
-Why does a manager prepare for a sanitary survey?
-
-- **A.** Findings can require corrective actions
-- **B.** Preparation sets the scale on maps
-- **C.** Preparation lowers the chlorine demand
-- **D.** Preparation raises the pressure at taps
-
-**Answer: A. Findings can require corrective actions**
-
-A sanitary survey can produce findings and required corrective actions, so a manager keeps records and facilities ready for the review.
-
-### 163: Sanitary survey and source assessment (medium)
-
-What does a sanitary survey finding typically lead to?
-
-- **A.** A rise in the pressure available at taps
-- **B.** A change to the scale used on maps
-- **C.** A fall in the chlorine demand of water
-- **D.** A corrective action with a due date
-
-**Answer: D. A corrective action with a due date**
-
-A deficiency found in a survey is documented with a corrective action and schedule the system must complete to stay in compliance.
-
-### 164: Sanitary survey and source assessment (medium)
-
-Why are source protection measures part of source assessment?
-
-- **A.** They raise the pressure available at taps
-- **B.** They set the scale used on the map
-- **C.** They keep contamination away from supply
-- **D.** They lower the chlorine demand of water
-
-**Answer: C. They keep contamination away from supply**
-
-Source assessment identifies contamination threats so protection measures, such as setbacks and land-use controls, can guard the supply.
-
-### 165: Sanitary survey and source assessment (medium)
-
-Why does a manager recognize potential contamination sources?
-
-- **A.** Early recognition allows protective action
-- **B.** It lowers the chlorine demand of water
-- **C.** It raises the pressure available at taps in service
-- **D.** It sets the scale used on the map
-
-**Answer: A. Early recognition allows protective action**
-
-Recognizing nearby contamination sources lets a manager act, through protection, monitoring or treatment, before they reach the supply.
-
-### 166: Water main, well and tank disinfection practice (easy)
-
-Why is a new main flushed before a disinfectant is applied?
-
-- **A.** To cool the pipe wall before the chlorine is added
-- **B.** To wash out debris that would exert chlorine demand
-- **C.** To pressure-test the joints for leaks before filling
-- **D.** To fill the line to a level the feed pump can reach
-
-**Answer: B. To wash out debris that would exert chlorine demand**
-
-Preliminary flushing clears construction debris, so less chlorine is lost to demand and it contacts clean pipe surfaces.
-
-### 167: Water main, well and tank disinfection practice (medium)
-
-Which standard governs disinfecting new and repaired mains?
-
-- **A.** The operating budget set for the fiscal year in service
-- **B.** The map legend for the distribution symbols
-- **C.** The water rate schedule for the service area
-- **D.** The AWWA standard for water main disinfection
-
-**Answer: D. The AWWA standard for water main disinfection**
-
-AWWA C651 sets accepted methods for disinfecting new and repaired mains and for confirming the result before return to service.
-
-### 168: Water main, well and tank disinfection practice (easy)
-
-Why is heavily chlorinated flushing water dechlorinated before discharge?
-
-- **A.** To add more volume to the flow at the storm drain
-- **B.** To improve the taste of the discharged water
-- **C.** To protect aquatic life in the receiving water
-- **D.** To raise the chlorine residual left in the main
-
-**Answer: C. To protect aquatic life in the receiving water**
-
-Strongly chlorinated discharge can harm fish and aquatic organisms, so the chlorine is neutralized before it reaches a creek or drain.
-
-### 169: Water main, well and tank disinfection practice (medium)
-
-What confirms a well may return to service after disinfection?
-
-- **A.** Clear water that is seen leaving the well head
-- **B.** A strong residual measured during the contact
-- **C.** A pressure test on the well held several hours
-- **D.** Passing bacteriological samples taken after flushing
-
-**Answer: D. Passing bacteriological samples taken after flushing**
-
-After the disinfectant is flushed out, passing bacteriological samples show the well is safe; a held residual or clear water alone do not.
-
-### 170: Water main, well and tank disinfection practice (hard)
-
-Why is a storage tank cleaned of sediment before it is disinfected?
-
-- **A.** Sediment makes the solution settle before walls
-- **B.** Sediment exerts demand and can shelter organisms
-- **C.** Sediment adds the hardness that blocks chlorine
-- **D.** Sediment turns the chlorine into a staining form
-
-**Answer: B. Sediment exerts demand and can shelter organisms**
-
-Deposits consume chlorine and shield organisms, so surfaces are cleaned first for the disinfectant to reach them during contact.
-
-### 171: Water main, well and tank disinfection practice (hard)
-
-Why does a crew vent high points when disinfecting a main or tank?
-
-- **A.** Trapped air leaves surface dry and out of contact
-- **B.** Trapped air raises the velocity and cuts contact
-- **C.** Trapped air lets chlorine escape and cuts the dose
-- **D.** Trapped air consumes chlorine faster than water
-
-**Answer: A. Trapped air leaves surface dry and out of contact**
-
-Where air holds water back, the surface stays dry and out of contact, so venting high points lets the disinfectant reach it.
-
-### 172: Water main, well and tank disinfection practice (medium)
-
-Why is the chlorine solution circulated in a well being disinfected?
-
-- **A.** To lower the chlorine demand within the aquifer
-- **B.** To raise the water level for the contact period
-- **C.** To spread it over casing and the pump column
-- **D.** To cool the pump motor before it is restarted
-
-**Answer: C. To spread it over casing and the pump column**
-
-Circulating distributes the chlorine over the casing, screen and pump column so every wetted surface receives contact.
-
-### 173: Pressure, velocity and surge analysis (medium)
-
-What is water hammer in a distribution system?
-
-- **A.** A slow pressure loss from a hidden main leak
-- **B.** A steady vibration from an unbalanced pump
-- **C.** A rise in turbidity after a main is flushed
-- **D.** A pressure surge from sudden change in flow
-
-**Answer: D. A pressure surge from sudden change in flow**
-
-Water hammer is a surge produced when flow changes abruptly, such as a valve closing fast, and it can damage pipe and fittings.
-
-### 174: Pressure, velocity and surge analysis (medium)
-
-Which practice reduces water hammer when a large valve is closed?
-
-- **A.** Closing the valve as fast as it can be turned
-- **B.** Leaving the valve partly open through its service
-- **C.** Operating the valve slowly and in a steady way
-- **D.** Operating the valve only during the peak hour
-
-**Answer: C. Operating the valve slowly and in a steady way**
-
-Slow valve operation lets flow change gradually, limiting the pressure surge that produces water hammer and protects the mains.
-
-### 175: Pressure, velocity and surge analysis (hard)
-
-Why does a manager map minimum pressures across the system?
-
-- **A.** To set the chlorine dose fed at the treatment plant
-- **B.** To confirm each zone stays above the required minimum
-- **C.** To set the printed scale used on the system map
-- **D.** To fix the meter size used at each service connection
-
-**Answer: B. To confirm each zone stays above the required minimum**
-
-Mapping minimum pressures shows where the system risks dropping below the required minimum, guiding reinforcement and operation decisions.
-
-### 176: CT and contact-time management (hard)
-
-As operator in responsible charge, you must raise inactivation without raising the dose. Which lever do you direct?
-
-- **A.** Increase the contact time credited before the first customer
-- **B.** Narrow the mains so the flow velocity rises
-- **C.** Change the field reagent used for the residual test in the distribution system
-- **D.** Lower the clearwell level to cut detention
-
-**Answer: A. Increase the contact time credited before the first customer**
-
-CT is residual times time, so directing more credited contact time raises inactivation when the applied dose is held.
-
-### 177: CT and contact-time management (hard)
-
-Two systems report the same CT, one at high residual briefly, one at low residual longer. How should you treat their exposures?
-
-- **A.** As near zero for the low-residual system
-- **B.** As comparable, since CT combines residual and time
-- **C.** As far higher for the brief high-residual system across the service area
-- **D.** As unrelated to the inactivation achieved
-
-**Answer: B. As comparable, since CT combines residual and time**
-
-Because CT is residual multiplied by time, a short high residual can match a longer low residual in exposure.
-
-### 178: CT and contact-time management (hard)
-
-You review a clearwell baffling change that shortened effective contact time. What must you confirm about CT afterward?
-
-- **A.** That the map scale still matches field distances
-- **B.** That the service meters still register low flows
-- **C.** That the credited CT still meets the inactivation target
-- **D.** That the chlorine demand of the source water fell under normal operating conditions
-
-**Answer: C. That the credited CT still meets the inactivation target**
-
-Shortened contact time lowers CT, so the manager confirms the credited CT still meets the inactivation requirement.
-
-### 179: CT and contact-time management (medium)
-
-Cold winter water lowers inactivation at your plant. As ORC, what program change compensates?
-
-- **A.** Hold more residual or contact time while temperatures are low
-- **B.** Reduce the residual because cold water disinfects faster at the affected location
-- **C.** Shorten detention because cold water reacts quickly
-- **D.** Switch the lab to a cold-water-only method
-
-**Answer: A. Hold more residual or contact time while temperatures are low**
-
-Disinfection slows in cold water, so the manager directs added residual or contact time through the cold season.
-
-### 180: CT and contact-time management (hard)
-
-A tracer study revises the contact time credit downward at a tank. What follows for the disinfection program?
-
-- **A.** The chlorine demand of the stored water is lowered
-- **B.** The printed map scale is corrected
-- **C.** The service pressure in the zone is raised
-- **D.** The credited CT is recalculated against the target
-
-**Answer: D. The credited CT is recalculated against the target**
-
-A tracer study sets the real contact time, so the credited CT is recomputed and compared against the inactivation target.
-
-### 181: Chloramination program management and nitrification (hard)
-
-Your chloraminated storage shows falling residual, rising nitrite and rising heterotrophic counts. What program response fits?
-
-- **A.** Raise turnover and consider a temporary free-chlorine conversion
-- **B.** Reduce the frequency of residual monitoring
-- **C.** Lower the chlorine-to-ammonia ratio further still during routine operation
-- **D.** Raise the stored volume to hold a larger reserve
-
-**Answer: A. Raise turnover and consider a temporary free-chlorine conversion**
-
-Nitrification calls for faster turnover and often a periodic free-chlorine burn to oxidize nitrifiers and restore control.
-
-### 182: Chloramination program management and nitrification (hard)
-
-As ORC you set a nitrification action plan. Which early indicator triggers the first response step?
-
-- **A.** An increase in the diameter of a transmission main
-- **B.** A rising source pressure during the overnight hours
-- **C.** A declining chloramine residual with rising nitrite
-- **D.** A drop in the number of services on a route
-
-**Answer: C. A declining chloramine residual with rising nitrite**
-
-Falling residual with rising nitrite is an early nitrification signal, so the action plan keys its first steps to that trend.
-
-### 183: Chloramination program management and nitrification (hard)
-
-You manage the chlorine-to-ammonia feed to favor monochloramine. What most governs which species forms?
-
-- **A.** Lowering the contact time at the feed point
-- **B.** Raising the water temperature before the feed
-- **C.** Feeding ammonia at the far edge of the system throughout the pressure zone
-- **D.** Holding the feed ratio within the target range
-
-**Answer: D. Holding the feed ratio within the target range**
-
-The feed ratio governs which chloramine species forms, so the program holds it near target to favor monochloramine.
-
-### 184: Chloramination program management and nitrification (hard)
-
-Why does your chloramine program monitor free ammonia alongside residual?
-
-- **A.** Free ammonia strengthens the disinfecting power of chloramine
-- **B.** Excess free ammonia feeds nitrifying bacteria downstream
-- **C.** Free ammonia lowers the chlorine demand of the source
-- **D.** Free ammonia raises the pressure at the connections
-
-**Answer: B. Excess free ammonia feeds nitrifying bacteria downstream**
-
-Unreacted ammonia feeds nitrifiers, so tracking it lets the manager catch conditions that lead to nitrification.
-
-### 185: Chloramination program management and nitrification (hard)
-
-A seasonal free-chlorine conversion is scheduled each spring in your chloraminated system. What is its purpose?
-
-- **A.** To flush sediment from the distribution mains
-- **B.** To oxidize nitrifiers and restore disinfection control
-- **C.** To dechlorinate discharge and protect aquatic life for that part of the system
-- **D.** To size the chemical feed equipment for the year
-
-**Answer: B. To oxidize nitrifiers and restore disinfection control**
-
-A periodic free-chlorine burn oxidizes nitrifying bacteria and restores control in a chloraminated system.
-
-### 186: Disinfection by-product control decisions (hard)
-
-By-products read highest at far dead ends in summer. As ORC, which control do you direct first?
-
-- **A.** Raise the plant dose to oxidize the by-products formed
-- **B.** Switch the by-product laboratory method to another test in day-to-day operation
-- **C.** Replace the service meters near the monitoring sites
-- **D.** Reduce water age there through flushing and storage turnover
-
-**Answer: D. Reduce water age there through flushing and storage turnover**
-
-By-products track water age, so reducing age through flushing and turnover is the first control a manager directs.
-
-### 187: Disinfection by-product control decisions (hard)
-
-You weigh converting to chloramine to cut regulated by-products. What trade-off must you plan for?
-
-- **A.** A more persistent residual but added nitrification risk
-- **B.** A higher by-product yield than free chlorine gives
-- **C.** A faster-acting residual with no monitoring needed
-- **D.** A lower residual that will not reach the system edge within the service area
-
-**Answer: A. A more persistent residual but added nitrification risk**
-
-Chloramine lowers by-products and persists longer but raises nitrification risk, which the program must manage.
-
-### 188: Disinfection by-product control decisions (hard)
-
-A locational running annual average approaches the by-product MCL. What does your program do with the trend?
-
-- **A.** Install a backflow assembly at each affected service
-- **B.** Replace every dead-end main across the whole system
-- **C.** Act to lower water age before the average exceeds the limit
-- **D.** Raise the chlorine dose well past the breakpoint demand at the monitoring site
-
-**Answer: C. Act to lower water age before the average exceeds the limit**
-
-Approaching the MCL calls for action to lower water age and by-product formation before the average exceeds the limit.
-
-### 189: Disinfection by-product control decisions (medium)
-
-Which source-side step best reduces by-product formation across the system?
-
-- **A.** Raising the dose beyond the breakpoint demand level
-- **B.** Blending in a source with higher organic content
-- **C.** Holding treated water longer in distribution storage along the affected route
-- **D.** Removing organic precursors before chlorine is applied
-
-**Answer: D. Removing organic precursors before chlorine is applied**
-
-Removing precursors before chlorination leaves less material for chlorine to react with, lowering by-product formation.
-
-### 190: Disinfectant selection, standards and practice (medium)
-
-A deep system loses free-chlorine residual before its edge. As ORC, which change best holds a residual there?
-
-- **A.** Lower the plant dose to slow the residual decay
-- **B.** Convert to chloramine for a more persistent residual
-- **C.** Switch the field residual test to a new reagent under the current program
-- **D.** Shorten the clearwell detention at the plant
-
-**Answer: B. Convert to chloramine for a more persistent residual**
-
-Chloramine persists longer than free chlorine, so it holds a residual deeper into systems with long detention.
-
-### 191: Disinfectant selection, standards and practice (medium)
-
-You select AWWA-standard procedures for disinfecting a new main. Why follow the standard rather than improvise?
-
-- **A.** It sets proven dose, contact and testing steps for safety
-- **B.** It raises the pressure rating of the disinfected main
-- **C.** It fixes the meter size used on the new service lines
-- **D.** It lowers the chlorine demand exerted by the new pipe in the distribution system
-
-**Answer: A. It sets proven dose, contact and testing steps for safety**
-
-AWWA disinfection standards set proven dose, contact and clearance steps, so following them gives a defensible, safe result.
-
-### 192: Disinfectant selection, standards and practice (medium)
-
-Turbidity rises in finished water and measured inactivation falls. What links the two for your program?
-
-- **A.** Particles lower the chlorine demand of the treated water across the service area
-- **B.** Particles lengthen the contact time within the clearwell
-- **C.** Particles shield organisms from contact with the disinfectant
-- **D.** Particles raise the hypochlorous acid fraction present
-
-**Answer: C. Particles shield organisms from contact with the disinfectant**
-
-Particles can shield organisms, so turbidity reduces the effectiveness of a residual and is controlled in the program.
-
-### 193: Disinfectant selection, standards and practice (medium)
-
-A new hypochlorite batch gives a weaker residual at the same pump setting. What does your program account for?
-
-- **A.** The day tank was mixed at a higher solution strength
-- **B.** Hypochlorite loses available chlorine as it is stored
-- **C.** The suction line drew a fresher and stronger batch
-- **D.** The downstream pressure returned to its normal value under normal operating conditions
-
-**Answer: B. Hypochlorite loses available chlorine as it is stored**
-
-Hypochlorite decays in storage, so the program accounts for strength loss when setting the feed for a target dose.
-
-### 194: Disinfectant selection, standards and practice (medium)
-
-Why does your program track the free fraction with a DPD method rather than total alone?
-
-- **A.** Free chlorine is the fast-acting fraction that protects water
-- **B.** Total chlorine is read with a different reagent and scale at the affected location
-- **C.** Free chlorine appears later in the test color sequence
-- **D.** Total chlorine reflects only the combined chlorine forms
-
-**Answer: A. Free chlorine is the fast-acting fraction that protects water**
-
-The free fraction is the stronger disinfectant, so the program tracks it to judge the protection actually available.
-
-### 195: Water main, well and tank disinfection practice (medium)
-
-A new main's far-end residual drops below target before the hold ends. What do you direct the crew to do?
-
-- **A.** Lower the fill rate and leave the dose unchanged
-- **B.** Switch to the tablet method partway through the hold during routine operation
-- **C.** Add chlorine, restore the target, then time the full hold
-- **D.** Shorten the hold to match the lower residual reached
-
-**Answer: C. Add chlorine, restore the target, then time the full hold**
-
-A valid hold needs the target residual maintained, so the crew restores it and times the full contact period.
-
-### 196: Water main, well and tank disinfection practice (hard)
-
-A high point in a main being disinfected will not fill. Why clear the air before timing the hold?
-
-- **A.** The pocket raises velocity and shortens contact time
-- **B.** The pocket lowers the dose at the far downstream end throughout the pressure zone
-- **C.** The pocket consumes chlorine faster than water does
-- **D.** The dry surface there receives no disinfectant contact
-
-**Answer: D. The dry surface there receives no disinfectant contact**
-
-Air holds water back, leaving a dry uncontacted surface, so the high point is vented before the hold is timed.
-
-### 197: Water main, well and tank disinfection practice (medium)
-
-Before a disinfected main returns to service, which result clears it for use?
-
-- **A.** Clear water seen leaving the flushing hydrant
-- **B.** A strong residual measured during the contact period
-- **C.** A pressure test on the main that holds several hours for that part of the system
-- **D.** Satisfactory coliform samples collected after flushing
-
-**Answer: D. Satisfactory coliform samples collected after flushing**
-
-Passing bacteriological samples after flushing clear the main; a held residual or clear water alone do not establish safety.
-
-### 198: Water main, well and tank disinfection practice (hard)
-
-A storage reservoir is cleaned of floor sediment before disinfecting. Why require that step?
-
-- **A.** Sediment makes the solution settle before reaching walls
-- **B.** Sediment adds the hardness that then blocks chlorine action in day-to-day operation
-- **C.** Sediment exerts demand and can shelter organisms from chlorine
-- **D.** Sediment turns chlorine into a wall-staining compound
-
-**Answer: C. Sediment exerts demand and can shelter organisms from chlorine**
-
-Deposits consume chlorine and shield organisms, so surfaces are cleaned first for the disinfectant to reach them.
-
-### 199: Water main, well and tank disinfection practice (medium)
-
-After a pump is pulled and reset, the well is disinfected. What risk does that address?
-
-- **A.** The oil on the column breeds bacteria in the aquifer within the service area
-- **B.** Tools and the pump column can carry surface organisms in
-- **C.** Resetting the pump lowered the static water level
-- **D.** Pulling the pump drew treated water down the casing
-
-**Answer: B. Tools and the pump column can carry surface organisms in**
-
-Equipment lowered into a well can introduce surface bacteria, so disinfection treats that possible contamination.
-
-### 200: Water main, well and tank disinfection practice (easy)
-
-Heavily chlorinated flush water must be discharged to a creek. What step comes first?
-
-- **A.** Dechlorinating it to protect the receiving environment
-- **B.** Warming the water before it enters the storm drain
-- **C.** Raising the residual further to speed the discharge at the monitoring site
-- **D.** Measuring the discharge flow at a service meter
-
-**Answer: A. Dechlorinating it to protect the receiving environment**
-
-Strong chlorine harms aquatic life, so the water is dechlorinated before release to a creek or storm drain.
-
-### 201: Water main, well and tank disinfection practice (medium)
-
-Why is the water volume in a well determined before disinfecting it?
-
-- **A.** The chlorine needed for a target dose depends on volume
-- **B.** The solution strength is set by the depth to water
-- **C.** The residual after flushing is set by the pump size along the affected route
-- **D.** The contact time is fixed by the casing diameter
-
-**Answer: A. The chlorine needed for a target dose depends on volume**
-
-Chlorine for a stated dose follows from the water volume, so casing diameter and water depth are determined first.
-
-### 202: Hydraulic gradient and system analysis (hard)
-
-You plot the hydraulic grade line between two points to study a low-pressure complaint. What does its slope represent?
-
-- **A.** The chlorine demand exerted along that pipe run under the current program
-- **B.** The pressure rating of the pipe along that run
-- **C.** The head loss per unit length along that pipe run
-- **D.** The map scale used to draw that pipe run
-
-**Answer: C. The head loss per unit length along that pipe run**
-
-The hydraulic grade line's slope is the head loss per length, so a steep slope points to excessive friction on that run.
-
-### 203: Hydraulic gradient and system analysis (hard)
-
-A steep hydraulic gradient appears on an old main feeding a high-demand area. What does this most likely indicate?
-
-- **A.** A surplus of capacity on that section of main in the distribution system
-- **B.** Excessive head loss from a roughened or undersized main
-- **C.** A rise in the pressure rating of that main
-- **D.** A fall in the chlorine demand of the water
-
-**Answer: B. Excessive head loss from a roughened or undersized main**
-
-A steep gradient means large head loss per length, pointing to a roughened, tuberculated or undersized main.
-
-### 204: Hydraulic gradient and system analysis (hard)
-
-As ORC you compare the hydraulic grade line against ground elevation along a route. What are you checking for?
-
-- **A.** Points where the map legend is mislabeled
-- **B.** Points where the chlorine residual rises too high across the service area
-- **C.** Points where the meter size is set incorrectly
-- **D.** Points where pressure falls too low to serve customers
-
-**Answer: D. Points where pressure falls too low to serve customers**
-
-Where the grade line nears the ground, available pressure is low, so the manager checks for points that cannot serve demand.
-
-### 205: Hydraulic gradient and system analysis (hard)
-
-A gradient analysis shows adequate head but low pressure at a hilltop service. What explains it?
-
-- **A.** The high ground elevation leaves little pressure there
-- **B.** The valley water has a lower chlorine demand
-- **C.** The hilltop meter was installed at the wrong angle under normal operating conditions
-- **D.** The hilltop main carries a larger inside diameter
-
-**Answer: A. The high ground elevation leaves little pressure there**
-
-Pressure is head minus elevation, so a high hilltop leaves little pressure even when the hydraulic grade line is adequate.
-
-### 206: Demand analysis and storage planning (hard)
-
-You size storage to cover equalization, fire and emergency reserve. Which demand sets the equalization portion?
-
-- **A.** The minimum night demand drawing down storage
-- **B.** The per-capita demand used only for planning
-- **C.** The pressure rating of the storage tank shell
-- **D.** The swing between peak and average day demand
-
-**Answer: D. The swing between peak and average day demand**
-
-Equalization storage covers the difference between peak demand and the steadier supply, so the demand swing sets that portion.
-
-### 207: Demand analysis and storage planning (hard)
-
-A growing zone's maximum day demand now approaches source capacity. As ORC, what does this trigger in planning?
-
-- **A.** Lowering the chlorine demand of the delivered water at the affected location
-- **B.** Evaluating added source, storage or capacity upgrades
-- **C.** Raising the pressure rating of the existing valves
-- **D.** Rescaling the printed distribution system map
-
-**Answer: B. Evaluating added source, storage or capacity upgrades**
-
-Maximum day demand nearing source capacity signals the need to plan added source, storage or capacity upgrades.
-
-### 208: Demand analysis and storage planning (medium)
-
-Why does an elevated tank floating on the system stabilize pressure during peaks?
-
-- **A.** It raises the chlorine demand of the delivered water during routine operation
-- **B.** It replaces all booster pumping in the zone
-- **C.** It feeds stored water as demand exceeds the supply rate
-- **D.** It lowers the water temperature held in the tank
-
-**Answer: C. It feeds stored water as demand exceeds the supply rate**
-
-An elevated tank feeds stored water when demand outruns supply, holding pressure through the peak, then refills off-peak.
-
-### 209: Demand analysis and storage planning (medium)
-
-You estimate future demand from population and per-capita use for a planning year. What figure does per-capita use provide?
-
-- **A.** The number of services on one supply main
-- **B.** Average daily use per person to scale total demand
-- **C.** The highest flow a single service can deliver throughout the pressure zone
-- **D.** The reserve storage required for one zone
-
-**Answer: B. Average daily use per person to scale total demand**
-
-Per-capita use is average daily use per person, used with population to estimate total future demand in planning.
-
-### 210: Head loss, capacity and pressure analysis (medium)
-
-An old unlined main carries less than its design flow at rated pressure. What is the usual cause you investigate?
-
-- **A.** A chlorine residual in the main that steadily rose for that part of the system
-- **B.** A main that gained inside diameter as it aged
-- **C.** Tuberculation that roughened the wall and raised head loss
-- **D.** A pump pressure rating that rose over the years
-
-**Answer: C. Tuberculation that roughened the wall and raised head loss**
-
-Tuberculation roughens and narrows the bore, raising head loss, so an aged main carries less than its design flow.
-
-### 211: Head loss, capacity and pressure analysis (hard)
-
-How does internal corrosion in a main relate to head loss over its service life?
-
-- **A.** Corrosion has no relationship to the head loss
-- **B.** Corrosion smooths the wall and lowers the head loss in day-to-day operation
-- **C.** Head loss falls as corrosion narrows the pipe bore
-- **D.** Roughening from corrosion raises friction and head loss
-
-**Answer: D. Roughening from corrosion raises friction and head loss**
-
-Corrosion roughens and narrows the bore, so friction and head loss rise as a main corrodes over its service life.
-
-### 212: Head loss, capacity and pressure analysis (hard)
-
-A capacity study shows a transmission main is undersized for projected flow. What does sizing to flow demand ensure?
-
-- **A.** Enough capacity to deliver the required flow at adequate pressure
-- **B.** A smaller meter size at each service connection
-- **C.** A lower chlorine demand exerted by the delivered water within the service area
-- **D.** A reduced pressure rating needed for the new pipe
-
-**Answer: A. Enough capacity to deliver the required flow at adequate pressure**
-
-Sizing a main to its flow-demand requirement ensures it can carry the needed flow at adequate pressure as demand grows.
-
-### 213: Head loss, capacity and pressure analysis (medium)
-
-Why does an operator watch for abnormally high pressure when analyzing a zone?
-
-- **A.** High pressure stresses mains and drives leaks and breaks
-- **B.** High pressure raises the detention time in storage
-- **C.** High pressure cuts the meter accuracy to zero
-- **D.** High pressure lowers the chlorine demand of the water at the monitoring site
-
-**Answer: A. High pressure stresses mains and drives leaks and breaks**
-
-Excess pressure stresses pipe, joints and fittings and drives leaks and breaks, so it is kept within a safe band.
-
-### 214: Pressure, velocity and surge analysis (hard)
-
-A pump station trips offline and a surge is recorded in the mains. What control reduces such surges?
-
-- **A.** Leaving the pump discharge throttled at all times along the affected route
-- **B.** Closing valves as fast as possible on a trip
-- **C.** Raising the chlorine dose at the station
-- **D.** Slower valve and pump operation plus surge protection
-
-**Answer: D. Slower valve and pump operation plus surge protection**
-
-Surges come from abrupt flow changes, so slower operation and surge protection reduce the pressure transients on a trip.
-
-### 215: Pressure, velocity and surge analysis (hard)
-
-As water speeds through a constriction, pressure there drops. What does this relationship let you diagnose?
-
-- **A.** A rise in pressure wherever the velocity increases
-- **B.** A chlorine demand that changes with the velocity
-- **C.** Local pressure loss tied to high velocity at the restriction
-- **D.** A velocity that has no effect on the local pressure under the current program
-
-**Answer: C. Local pressure loss tied to high velocity at the restriction**
-
-As velocity rises, pressure energy converts to velocity energy, so a local pressure drop flags a high-velocity restriction.
-
-### 216: Pressure, velocity and surge analysis (hard)
-
-A check valve slams at pump shutdown and a surge travels the mains. What problem is this, and how is it reduced?
-
-- **A.** A bearing failure, reduced by better shaft alignment
-- **B.** Water hammer, reduced with slow-closing or cushioned checks
-- **C.** A turbidity rise, reduced by slower system filling
-- **D.** A leak dropping pressure, reduced by raising the dose in the distribution system
-
-**Answer: B. Water hammer, reduced with slow-closing or cushioned checks**
-
-A slamming check lets flow reverse abruptly, causing water hammer, which slow-closing or cushioned check valves reduce.
-
-### 217: Pump analysis, curves and efficiency (hard)
-
-A pump runs far right of its best efficiency point and energy use climbs. As ORC, what do you direct?
-
-- **A.** Raise the chlorine dose fed at that station
-- **B.** Cycle the pump on and off more frequently
-- **C.** Trim or resize to move operation toward best efficiency
-- **D.** Throttle the discharge harder to force more head across the service area
-
-**Answer: C. Trim or resize to move operation toward best efficiency**
-
-Operating near best efficiency uses the least energy per volume, so the manager moves the duty point toward it.
-
-### 218: Pump analysis, curves and efficiency (hard)
-
-Two curves cross where a pump curve meets the system curve. What does that intersection give you?
-
-- **A.** The flow and head at which the pump actually runs
-- **B.** The map scale used on the station drawing
-- **C.** The chlorine dose required at that station
-- **D.** The pressure rating of the discharge valve under normal operating conditions
-
-**Answer: A. The flow and head at which the pump actually runs**
-
-The operating point is where the pump and system curves meet, giving the flow and head the pump will deliver.
-
-### 219: Pump analysis, curves and efficiency (hard)
-
-You compare two pumps for a tall zone needing high head at modest flow. Which choice fits the duty?
-
-- **A.** A high-flow low-head pump for a flat transfer line at the affected location
-- **B.** A high-head pump sized for that lift at modest flow
-- **C.** A small chemical metering pump for a fixed dose
-- **D.** A sump pump intended for dewatering a trench
-
-**Answer: B. A high-head pump sized for that lift at modest flow**
-
-Matching the pump to the application means a high-head unit for a tall lift, not a high-flow low-head transfer pump.
-
-### 220: Pump analysis, curves and efficiency (hard)
-
-A pump's measured efficiency has fallen over several years at the same duty point. What does this trend suggest?
-
-- **A.** A normal response to cooler water temperature
-- **B.** A correctly maintained pump at its rated output
-- **C.** A fully closed isolation valve on the discharge during routine operation
-- **D.** Wear in the impeller and wear rings reducing efficiency
-
-**Answer: D. Wear in the impeller and wear rings reducing efficiency**
-
-Falling efficiency at the same duty point points to internal wear, prompting inspection and overhaul planning.
-
-### 221: Pump analysis, curves and efficiency (hard)
-
-Why read a pump curve before approving an impeller trim?
-
-- **A.** The trim sets the chlorine demand of the pumped water
-- **B.** The trim fixes the pressure rating of the discharge valve
-- **C.** The trim shifts the curve and the resulting flow and head
-- **D.** The trim determines the meter size on the discharge main
-
-**Answer: C. The trim shifts the curve and the resulting flow and head**
-
-Trimming an impeller shifts the curve, changing head and flow, so the curve is read before a trim is chosen.
-
-### 222: Pump analysis, curves and efficiency (hard)
-
-A duty point sits left of best efficiency and the pump runs hot at low flow. What risk do you manage?
-
-- **A.** A surplus of flow far beyond the rated capacity throughout the pressure zone
-- **B.** A rise in the chlorine residual at the station
-- **C.** A drop in the discharge pressure to zero head
-- **D.** Overheating and recirculation from running at low flow
-
-**Answer: D. Overheating and recirculation from running at low flow**
-
-Running well below best efficiency causes recirculation and heating, so the manager addresses the low-flow operating point.
-
-### 223: Pump and motor maintenance management (hard)
-
-A motor is pulled after a flooded wet well. Why require a megger test before you authorize restart?
-
-- **A.** To fix the pressure rating of the discharge valve
-- **B.** To confirm winding insulation resistance is safe to energize
-- **C.** To measure the discharge pressure the pump will make for that part of the system
-- **D.** To set the pump alignment with the motor shaft
-
-**Answer: B. To confirm winding insulation resistance is safe to energize**
-
-A megohmmeter reads winding insulation resistance, so the manager requires it to confirm a flooded motor is safe to energize.
-
-### 224: Pump and motor maintenance management (hard)
-
-A low megger reading comes back on a motor your crew dried out. What does the result tell you?
-
-- **A.** Insulation is still compromised and the motor is not ready
-- **B.** The motor is dry and cleared for immediate restart
-- **C.** The reading is normal for a healthy winding
-- **D.** The fault lies only in the discharge pressure gauge in day-to-day operation
-
-**Answer: A. Insulation is still compromised and the motor is not ready**
-
-Low insulation resistance means moisture or failing insulation remains, so the motor is not energized until it recovers.
-
-### 225: Pump and motor maintenance management (medium)
-
-You set a predictive-maintenance program at pump stations. Which practice fits that approach?
-
-- **A.** Repairing equipment only after it has failed
-- **B.** Infrared and vibration monitoring to catch faults early
-- **C.** Flushing mains to clear accumulated sediment within the service area
-- **D.** Pressure-testing a main before returning it
-
-**Answer: B. Infrared and vibration monitoring to catch faults early**
-
-Infrared and vibration monitoring are predictive maintenance, catching developing faults before they cause failure.
-
-### 226: Pump and motor maintenance management (medium)
-
-Why does your program log pump run hours and output over time?
-
-- **A.** The log raises the pressure available in the zone
-- **B.** The hours set the pressure rating of the main valve at the monitoring site
-- **C.** Trends reveal wear and guide maintenance and overhaul timing
-- **D.** The log lowers the chlorine demand of the water
-
-**Answer: C. Trends reveal wear and guide maintenance and overhaul timing**
-
-Logging run time and output reveals decline, so the manager schedules maintenance and overhauls before failures occur.
-
-### 227: Pump and motor maintenance management (medium)
-
-After a coupling change, a pump vibrates and seals wear fast. What root cause do you direct the crew to check?
-
-- **A.** Shaft misalignment between the pump and the motor
-- **B.** A valve pressure rating that is too low
-- **C.** A chlorine dose set too high at the station along the affected route
-- **D.** A map scale drawn at the wrong ratio
-
-**Answer: A. Shaft misalignment between the pump and the motor**
-
-Misalignment loads bearings and seals unevenly, causing vibration and early wear, so alignment is checked and corrected.
-
-### 228: Pump and motor maintenance management (hard)
-
-A packed stuffing box runs dry and the shaft overheats. Why does your standard allow a small drip?
-
-- **A.** The leak raises the discharge pressure of the pump under the current program
-- **B.** The drip lowers the chlorine demand of the water
-- **C.** The flow measures the total output of the pump
-- **D.** The flow lubricates and cools the packing and shaft
-
-**Answer: D. The flow lubricates and cools the packing and shaft**
-
-A controlled drip keeps packing and shaft lubricated and cool; packing run dry overheats and scores the shaft.
-
-### 229: Power requirements, efficiency and generators (hard)
-
-You evaluate a pump's power requirement to budget energy. Which factor raises the power needed for the same flow?
-
-- **A.** A higher chlorine residual in the pumped water
-- **B.** A higher total head the pump must work against
-- **C.** A lower total head the pump must work against
-- **D.** A larger service meter on the discharge main
-
-**Answer: B. A higher total head the pump must work against**
-
-Power rises with the head the pump works against at a given flow, so higher head means higher energy use to pump it.
-
-### 230: Power requirements, efficiency and generators (hard)
-
-A more efficient pump is proposed to cut energy cost at a station. How does higher efficiency lower cost?
-
-- **A.** More head is produced without any added input power
-- **B.** The chlorine demand of the pumped water is reduced
-- **C.** Less input power is needed for the same water horsepower
-- **D.** The service meter registers a smaller delivered volume in the distribution system
-
-**Answer: C. Less input power is needed for the same water horsepower**
-
-Higher efficiency means less brake horsepower, and thus less energy, for the same water horsepower delivered.
-
-### 231: Power requirements, efficiency and generators (medium)
-
-Why is a standby generator exercised under load on a schedule?
-
-- **A.** To confirm it starts and carries the load when needed
-- **B.** To measure the flow passing the service meter
-- **C.** To lower the chlorine demand of the stored water
-- **D.** To raise the working pressure available in the zone across the service area
-
-**Answer: A. To confirm it starts and carries the load when needed**
-
-Regular exercise under load confirms the unit starts and performs during an outage, when it is most needed.
-
-### 232: Power requirements, efficiency and generators (hard)
-
-You size a standby generator for a pump station. Which requirement drives the sizing?
-
-- **A.** The pressure rating of the downstream valves
-- **B.** The chlorine residual held in the nearest tank under normal operating conditions
-- **C.** The printed scale used on the system map
-- **D.** The starting and running load of the connected equipment
-
-**Answer: D. The starting and running load of the connected equipment**
-
-A generator must carry the starting and running load of its equipment, so that load drives the capacity selected.
-
-### 233: Power requirements, efficiency and generators (medium)
-
-Before a storm you check a standby generator. Which items confirm it will perform?
-
-- **A.** The fuel, coolant, oil and transfer-switch action
-- **B.** The printed scale used on the system map
-- **C.** The pressure rating of the downstream valves at the affected location
-- **D.** The chlorine residual in the nearest tank
-
-**Answer: A. The fuel, coolant, oil and transfer-switch action**
-
-Start-up checks cover fuel, fluids and the transfer switch so the unit will start and transfer load reliably.
-
-### 234: SCADA, monitoring and control (hard)
-
-SCADA trends show a tank level falling while one station's run time climbs. What does the pattern tell you?
-
-- **A.** A change in the pressure rating of the valves
-- **B.** A properly performing station needing no attention
-- **C.** A reason to stop calibrating the field sensors
-- **D.** A developing problem such as pump wear or a leak
-
-**Answer: D. A developing problem such as pump wear or a leak**
-
-Rising run time with falling level points to lost capacity, such as pump wear or a leak, that trends reveal before failure.
-
-### 235: SCADA, monitoring and control (hard)
-
-As ORC you set SCADA alarm limits for tank levels and residuals. What is the goal of setting them?
-
-- **A.** To replace the need for any field verification
-- **B.** To prompt a response before a limit becomes a violation
-- **C.** To lower the chlorine demand of the delivered water
-- **D.** To raise the pressure available in each pressure zone during routine operation
-
-**Answer: B. To prompt a response before a limit becomes a violation**
-
-Alarm limits prompt action before an excursion becomes a violation, so they are set inside the compliance boundaries.
-
-### 236: SCADA, monitoring and control (medium)
-
-An in-line residual analyzer trends high against grab samples all week. What is the first step you direct?
-
-- **A.** Raise the plant dose to match the analyzer reading
-- **B.** Replace the mains along the sampled route
-- **C.** Calibrate the analyzer against a known standard
-- **D.** Lower the sample line flow to the analyzer cell
-
-**Answer: C. Calibrate the analyzer against a known standard**
-
-Drift between an analyzer and grab samples points to calibration, so the analyzer is checked against a known standard first.
-
-### 237: SCADA, monitoring and control (medium)
-
-An RTU at a remote site stops reporting to SCADA during a storm. What has most likely failed?
-
-- **A.** The communication link or the remote terminal unit
-- **B.** The sacrificial anode protecting a buried tank
-- **C.** The thrust block restraining a bend in the piping throughout the pressure zone
-- **D.** The pressure-reducing valve on a service line
-
-**Answer: A. The communication link or the remote terminal unit**
-
-An RTU gathers field signals and passes them on, so loss of reporting points to the RTU or its communication link.
-
-### 238: SCADA, monitoring and control (medium)
-
-Why does your program verify a SCADA reading with a field grab sample before acting on it?
-
-- **A.** To raise the residual value the sensor is reporting
-- **B.** To change the calibration standard currently in use for that part of the system
-- **C.** To confirm the instrument against an independent measurement
-- **D.** To lower the flow passing through the sample line
-
-**Answer: C. To confirm the instrument against an independent measurement**
-
-A grab sample by an accepted method confirms the sensor reads correctly before a decision is based on its value.
-
-### 239: Corrosion control and condition management (medium)
-
-A tank coating inspection finds widespread rust blistering. As ORC, why act on the finding promptly?
-
-- **A.** Corrosion increases the chlorine residual in the tank
-- **B.** Corrosion lowers the detention time of the stored water
-- **C.** Corrosion raises the delivered pressure the tank can hold
-- **D.** Corrosion can degrade water quality and shorten tank life
-
-**Answer: D. Corrosion can degrade water quality and shorten tank life**
-
-Coating failure leads to corrosion that degrades water quality and shortens service life, so it is addressed on a schedule.
-
-### 240: Corrosion control and condition management (medium)
-
-You review a rectifier log for an impressed-current system on a buried main. What does the output confirm?
-
-- **A.** That the chlorine residual in the main is on target
-- **B.** That protective current is still reaching the steel
-- **C.** That the service meters are registering correctly
-- **D.** That the map scale matches the field distances
-
-**Answer: B. That protective current is still reaching the steel**
-
-A rectifier drives impressed current, so its logged output confirms the structure is still receiving corrosion protection.
-
-### 241: Corrosion control and condition management (hard)
-
-A condition assessment ranks mains for replacement. Which factor most signals a main near end of life?
-
-- **A.** A recent rise in the pressure rating of the pipe
-- **B.** A history of frequent breaks and falling carrying capacity
-- **C.** A drop in the chlorine demand of the water in it in day-to-day operation
-- **D.** A change to the meter size on its service taps
-
-**Answer: B. A history of frequent breaks and falling carrying capacity**
-
-Frequent breaks and declining capacity mark a main near end of life, so a condition program ranks such mains for replacement.
-
-### 242: Corrosion control and condition management (hard)
-
-Dissimilar metals are joined in a wet main and one corrodes quickly. What process drives this?
-
-- **A.** A change in the meter size on the service line
-- **B.** A rise in the pressure rating at the joined section within the service area
-- **C.** A galvanic cell in which the more active metal corrodes
-- **D.** A fall in the chlorine demand across the joint
-
-**Answer: C. A galvanic cell in which the more active metal corrodes**
-
-Dissimilar metals in water form a galvanic cell, and the more active metal corrodes, so joints are chosen to avoid it.
-
-### 243: Corrosion control and condition management (hard)
-
-As ORC you plan corrosion control after lead and copper rose at taps. Which measure targets the cause?
-
-- **A.** Rescaling the distribution system map
-- **B.** Replacing the service meters at affected homes
-- **C.** Raising the chlorine residual at the system edge at the monitoring site
-- **D.** Adjusting water chemistry to make it less corrosive
-
-**Answer: D. Adjusting water chemistry to make it less corrosive**
-
-Corrosive water releases lead and copper, so adjusting chemistry toward a less corrosive condition targets the cause.
-
-### 244: Wells and inspection program management (hard)
-
-A well shows declining specific capacity over several years. What does this trend indicate?
-
-- **A.** Clogging or wear reducing the well's yield per foot of drawdown
-- **B.** A larger casing diameter than when drilled
-- **C.** A rising aquifer level raising the well yield along the affected route
-- **D.** A lower chlorine demand in the groundwater
-
-**Answer: A. Clogging or wear reducing the well's yield per foot of drawdown**
-
-Falling specific capacity signals screen clogging or pump wear, so the well is scheduled for rehabilitation or testing.
-
-### 245: Wells and inspection program management (hard)
-
-You oversee abandonment of an old well. Why do permit and sealing requirements apply?
-
-- **A.** A sealed abandonment keeps the old bore from contaminating the aquifer
-- **B.** Sealing sets the meter size at the new wellhead
-- **C.** Sealing raises the yield of nearby active wells
-- **D.** Sealing lowers the chlorine demand of the groundwater under the current program
-
-**Answer: A. A sealed abandonment keeps the old bore from contaminating the aquifer**
-
-An unsealed abandoned well is a contamination pathway, so permit and sealing requirements protect the aquifer.
-
-### 246: Wells and inspection program management (hard)
-
-A new well's gravel pack and screen depth are specified in the design. Why do these details matter?
-
-- **A.** They fix the pressure rating of the discharge main
-- **B.** They control sand production and the well's yield
-- **C.** They set the chlorine residual the well will carry
-- **D.** They determine the service meter size at the well
-
-**Answer: B. They control sand production and the well's yield**
-
-Proper gravel packing and screen depth control sand entry and yield, so they are set and verified during well construction.
-
-### 247: Wells and inspection program management (medium)
-
-A sanitary seal is inspected at a well casing. What does a sound seal accomplish?
-
-- **A.** It lowers the chlorine demand of the groundwater in the distribution system
-- **B.** It measures the depth to water in the casing
-- **C.** It raises the water yield the well can produce
-- **D.** It keeps surface water and contaminants out of the well
-
-**Answer: D. It keeps surface water and contaminants out of the well**
-
-A sanitary seal closes the casing around the pump column so surface water and contaminants cannot enter the well.
-
-### 248: Wells and inspection program management (medium)
-
-You set the inspection schedule for storage tanks. Which items does a tank inspection confirm?
-
-- **A.** A lower chlorine demand exerted by the water
-- **B.** A higher working pressure held inside the tank across the service area
-- **C.** Secure hatches, intact vent screens and coating condition
-- **D.** A measured rise in the tank water level
-
-**Answer: C. Secure hatches, intact vent screens and coating condition**
-
-Tank inspections confirm secure hatches, screened vents and coating condition so the stored water stays protected.
-
-### 249: Wells and inspection program management (hard)
-
-Why does your program verify three-phase balance on pump motors during inspection?
-
-- **A.** Unbalanced phases overheat windings and shorten motor life
-- **B.** Phase balance sets the valve pressure rating
-- **C.** Phase balance fixes the scale on the system map
-- **D.** Balanced phases raise the chlorine residual in the mains under normal operating conditions
-
-**Answer: A. Unbalanced phases overheat windings and shorten motor life**
-
-Unbalanced phase currents overheat windings and shorten life, so phase balance is verified on three-phase motors.
-
-### 250: Safe Drinking Water Act and penalties (hard)
-
-A system keeps missing a correction deadline for a known violation. Under the SDWA, what can the state impose?
-
-- **A.** A reduction in the chlorine demand of the water
-- **B.** A change to the printed scale on the system map
-- **C.** Enforcement actions and penalties for continued non-compliance
-- **D.** An automatic increase in the system working pressure at the affected location
-
-**Answer: C. Enforcement actions and penalties for continued non-compliance**
-
-The SDWA provides for enforcement and penalties when a system fails to return to compliance, escalating with severity.
-
-### 251: Safe Drinking Water Act and penalties (medium)
-
-As ORC you brief the board on why SDWA recordkeeping must stay current. What is the reason?
-
-- **A.** The records set the scale used on the system map
-- **B.** The records lower the chlorine demand of the water
-- **C.** The records raise the pressure available in the system during routine operation
-- **D.** The records prove compliance and support state oversight
-
-**Answer: D. The records prove compliance and support state oversight**
-
-Records and reports demonstrate that monitoring and standards are met and give the state the basis for oversight.
-
-### 252: Safe Drinking Water Act and penalties (medium)
-
-What is the fundamental purpose of the Safe Drinking Water Act?
-
-- **A.** To design the physical layout of distribution mains
-- **B.** To protect public health by regulating public water systems
-- **C.** To set the water rates that are charged to customers throughout the pressure zone
-- **D.** To schedule the exercise of system isolation valves
-
-**Answer: B. To protect public health by regulating public water systems**
-
-The SDWA establishes national standards and oversight for public water systems to protect public health.
-
-### 253: Safe Drinking Water Act and penalties (hard)
-
-A continued serious violation goes uncorrected despite notices. What is the likely escalation path?
-
-- **A.** From enforcement toward a lower monitoring burden
-- **B.** From notices toward formal enforcement and penalties
-- **C.** From penalties back to a simple reminder letter
-- **D.** From violation directly to a rate increase approval for that part of the system
-
-**Answer: B. From notices toward formal enforcement and penalties**
-
-Uncorrected serious violations escalate from notices to formal enforcement and penalties under the SDWA framework.
-
-### 254: Safe Drinking Water Act and penalties (medium)
-
-Why does an ORC maintain reporting timelines as a managed program rather than ad hoc?
-
-- **A.** Timelines raise the pressure available in the system in day-to-day operation
-- **B.** Timelines set the meter size at each connection
-- **C.** Timelines lower the chlorine demand of the water
-- **D.** Missed timelines are themselves reportable violations
-
-**Answer: D. Missed timelines are themselves reportable violations**
-
-Reporting deadlines are enforceable, and a missed one is itself a violation, so the ORC manages them as a program.
-
-### 255: MCLs and recognizing violations (medium)
-
-A contaminant reads above its enforceable health limit on the compliance average. What has the system incurred?
-
-- **A.** A secondary standard exceedance only
-- **B.** A monitoring schedule change only
-- **C.** A primary MCL violation
-- **D.** A normal excursion requiring no action
-
-**Answer: C. A primary MCL violation**
-
-An MCL is the enforceable upper limit for a contaminant in delivered water, so exceeding a primary MCL is a violation.
-
-### 256: MCLs and recognizing violations (medium)
-
-Customers report a metallic taste while every health limit is met. Which standard is likely exceeded?
-
-- **A.** A secondary standard for taste and appearance
-- **B.** The maximum residual disinfectant level for chlorine
-- **C.** A primary MCL that protects against a health risk
-- **D.** The total coliform rule sampling requirement
-
-**Answer: A. A secondary standard for taste and appearance**
-
-Secondary standards address taste, odor and appearance and are not health-based, matching an aesthetic complaint within limits.
-
-### 257: MCLs and recognizing violations (medium)
-
-A running annual average chlorine level exceeds the MRDL. What does the MRDL limit?
-
-- **A.** The under-registration of low service flows
-- **B.** The loss of system pressure during peak demand use
-- **C.** The corrosion of mains caused by the disinfectant
-- **D.** Consumer exposure to the disinfectant itself
-
-**Answer: D. Consumer exposure to the disinfectant itself**
-
-The MRDL caps the running average chlorine delivered, limiting exposure to the disinfectant rather than a contaminant.
-
-### 258: MCLs and recognizing violations (hard)
-
-As ORC you classify a result as an acute violation. What does that classification signify?
-
-- **A.** A reading that falls within the normal range
-- **B.** An immediate health risk calling for the fastest notice
-- **C.** A routine result that needs no further action within the service area
-- **D.** A minor paperwork error with no health effect
-
-**Answer: B. An immediate health risk calling for the fastest notice**
-
-An acute violation poses an immediate health risk, so it triggers the shortest public-notification timeline.
-
-### 259: MCLs and recognizing violations (hard)
-
-A single sample exceeds a limit that is judged on an average. How do you determine whether a violation occurred?
-
-- **A.** By raising the dose until the next sample is lower
-- **B.** By discarding any single result above the limit
-- **C.** By applying the result to the rule's compliance averaging
-- **D.** By treating the single sample as an automatic violation at the monitoring site
-
-**Answer: C. By applying the result to the rule's compliance averaging**
-
-Many MCLs are judged on an averaging basis, so the ORC applies the rule's calculation before declaring a violation.
-
-### 260: Disinfection by-product rule compliance (hard)
-
-A locational running annual average for a by-product exceeds its MCL. What has the system incurred?
-
-- **A.** A violation of the by-product rule MCL
-- **B.** A normal operating excursion requiring no action
-- **C.** A monitoring adjustment with no reportable result
-- **D.** A secondary standard exceedance for appearance only
-
-**Answer: A. A violation of the by-product rule MCL**
-
-Exceeding the by-product MCL on the locational running annual average is a rule violation, triggering reporting and notification.
-
-### 261: Disinfection by-product rule compliance (hard)
-
-As ORC you design by-product monitoring. Why are sites chosen at representative high-age locations?
-
-- **A.** They set the meter size used at those sites
-- **B.** They raise the pressure available at those sites along the affected route
-- **C.** They lower the chlorine demand of the water
-- **D.** They capture the highest expected by-product levels
-
-**Answer: D. They capture the highest expected by-product levels**
-
-By-products peak in older water, so monitoring at representative high-age sites captures the system's worst-case levels.
-
-### 262: Disinfection by-product rule compliance (hard)
-
-A by-product result trends toward its MCL across quarters. What does your program do with the trend?
-
-- **A.** Raise the chlorine dose well past the breakpoint under the current program
-- **B.** Install a backflow assembly at each service
-- **C.** Act to lower water age before the average exceeds the limit
-- **D.** Replace every dead-end main across the system
-
-**Answer: C. Act to lower water age before the average exceeds the limit**
-
-Approaching the MCL calls for action to lower water age and by-product formation before the average exceeds the limit.
-
-### 263: Disinfection by-product rule compliance (medium)
-
-Under the by-product rule, what reporting does a monitoring result require?
-
-- **A.** Installing an air gap at each service connection
-- **B.** Reporting results to the state on the rule's schedule
-- **C.** Raising the residual beyond the breakpoint demand in the distribution system
-- **D.** Replacing the mains along the sampled route
-
-**Answer: B. Reporting results to the state on the rule's schedule**
-
-The by-product rule sets monitoring and reporting requirements, so results are reported to the state on schedule.
-
-### 264: Lead and Copper Rule compliance (hard)
-
-Lead results exceed the action level at more than ten percent of the required sites. As ORC, what does the rule direct?
-
-- **A.** Corrosion-control review and public-education steps
-- **B.** Raising the chlorine residual beyond the MRDL cap
-- **C.** An immediate shutdown of the whole distribution system
-- **D.** Replacing the meters at the sampled connections
-
-**Answer: A. Corrosion-control review and public-education steps**
-
-Exceeding the lead action level triggers corrosion-control and public-education steps under the rule, not a shutdown.
-
-### 265: Lead and Copper Rule compliance (hard)
-
-How do you recognize a Lead and Copper Rule exceedance from a sampling round?
-
-- **A.** Any single first-draw sample is above the action level across the service area
-- **B.** The average of all samples is below the action level
-- **C.** The ninetieth-percentile result is above the action level
-- **D.** A repeat sample comes back free of lead and copper
-
-**Answer: C. The ninetieth-percentile result is above the action level**
-
-The rule compares the ninetieth-percentile result to the action level, so that value determines an exceedance, not one sample.
-
-### 266: Lead and Copper Rule compliance (hard)
-
-Why must lead and copper samples be first-draw from targeted high-risk sites?
-
-- **A.** They capture water that sat in lead-bearing plumbing
-- **B.** They lower the pressure delivered to the sampled home
-- **C.** They raise the chlorine residual measured at the tap
-- **D.** They change the meter size used at that connection
-
-**Answer: A. They capture water that sat in lead-bearing plumbing**
-
-First-draw samples at high-risk sites capture water that contacted lead-bearing plumbing, as the rule requires.
-
-### 267: Lead and Copper Rule compliance (medium)
-
-A lead action-level exceedance requires informing customers. Which rule governs that step?
-
-- **A.** The water rate schedule for the service area
-- **B.** The map legend showing the system symbols
-- **C.** The annual operating budget for the fiscal year
-- **D.** The Lead and Copper Rule public-education requirements
-
-**Answer: D. The Lead and Copper Rule public-education requirements**
-
-The Lead and Copper Rule requires public education after an action-level exceedance so customers can reduce exposure.
-
-### 268: Lead and Copper Rule compliance (hard)
-
-As ORC you plan the response to elevated lead at taps. Which measure targets the cause rather than a symptom?
-
-- **A.** Replacing the meter at each affected connection
-- **B.** Optimizing corrosion control to reduce metal release
-- **C.** Flushing each affected home once and closing the case
-- **D.** Raising the residual at the system edge
-
-**Answer: B. Optimizing corrosion control to reduce metal release**
-
-Corrosive water releases lead, so optimizing corrosion control targets the cause, while one-time flushing only treats a symptom.
-
-### 269: Coliform monitoring and assessment (hard)
-
-A routine coliform sample is positive. As ORC, what does the rule direct before any conclusion?
-
-- **A.** Shutting the whole distribution system down at once
-- **B.** Raising the chlorine residual beyond the MRDL cap
-- **C.** Replacing the meter located at the sample point
-- **D.** Collecting repeat samples to confirm and locate the problem
-
-**Answer: D. Collecting repeat samples to confirm and locate the problem**
-
-A positive routine sample triggers repeat sampling to confirm the result and find the source before further action.
-
-### 270: Coliform monitoring and assessment (hard)
-
-Repeated coliform positives trigger an assessment of the system. What is that assessment meant to find?
-
-- **A.** A way to lower the chlorine demand of the water
-- **B.** Sanitary defects or conditions that let contamination in
-- **C.** A way to raise the pressure available at the taps
-- **D.** A new printed scale for the system map
-
-**Answer: B. Sanitary defects or conditions that let contamination in**
-
-An assessment looks for sanitary defects and conditions behind the positives so corrective action can address the cause.
-
-### 271: Coliform monitoring and assessment (medium)
-
-Why does your siting plan fix the locations for routine coliform samples?
-
-- **A.** So the pressure available at each tap is raised
-- **B.** So the chlorine demand of the water is lowered
-- **C.** So results represent water quality across the whole system
-- **D.** So the meter size at each connection is set
-
-**Answer: C. So results represent water quality across the whole system**
-
-A siting plan fixes sampling locations so routine results represent water quality across the distribution system.
-
-### 272: Coliform monitoring and assessment (hard)
-
-A positive sample is presumptive and not yet confirmed. Why not act as if contamination is proven?
-
-- **A.** Confirmation is needed before conclusions are drawn
-- **B.** A presumptive result tends to overstate the true risk
-- **C.** A confirmed result is less reliable than a presumptive one
-- **D.** A confirmed result needs no reporting to the state
-
-**Answer: A. Confirmation is needed before conclusions are drawn**
-
-A presumptive positive suggests organisms may be present; a confirmatory step is needed before acting on the result.
-
-### 273: Public notification requirements (hard)
-
-An acute violation requires the fastest public notice. What governs the wording an ORC must use?
-
-- **A.** The map legend showing the system symbols
-- **B.** The annual operating budget for the coming year
-- **C.** The rule's required public-notification language for that tier
-- **D.** The water rate schedule set for the service area under normal operating conditions
-
-**Answer: C. The rule's required public-notification language for that tier**
-
-Public-notification rules prescribe required language and content by violation tier, so the ORC follows that language.
-
-### 274: Public notification requirements (hard)
+### 160: Public notification requirements (hard)
 
 A boil-water notice must reach customers quickly and widely. Which element do the rules address besides content?
 
-- **A.** The pressure rating of the mains in the affected area
-- **B.** The chlorine demand exerted by the source water
-- **C.** The meter size installed at each affected service
+- **A.** The price of the bottled water sold in the area
+- **B.** The name of the reporter who should cover the event
+- **C.** The rate relief that affected customers will be given
 - **D.** The notification paths such as broadcast, print and electronic
 
 **Answer: D. The notification paths such as broadcast, print and electronic**
 
 Notification rules set both the required content and the delivery paths, so an acute notice reaches customers quickly.
 
-### 275: Public notification requirements (medium)
-
-As ORC you must notify the public of a health-based violation. What sets how fast the notice must go out?
-
-- **A.** The tier and severity of the violation
-- **B.** The pressure available in the affected zone
-- **C.** The chlorine demand of the delivered water
-- **D.** The scale printed on the system map
-
-**Answer: A. The tier and severity of the violation**
-
-Notification timelines scale with the tier and severity of the violation, with acute risks requiring the fastest notice.
-
-### 276: Public notification requirements (hard)
+### 161: Public notification requirements (hard)
 
 Why do notification rules prescribe specific language rather than leaving wording to the utility?
 
-- **A.** To set the meter size at each service connection
+- **A.** To make each notice as short as it possibly can be
 - **B.** To ensure the notice is clear, accurate and not misleading
-- **C.** To lower the chlorine demand of the delivered water
-- **D.** To raise the pressure available at the customer taps
+- **C.** To let the utility leave out the cause of the problem
+- **D.** To keep customers from calling the utility office
 
 **Answer: B. To ensure the notice is clear, accurate and not misleading**
 
 Prescribed language keeps notices clear, accurate and consistent so the public understands the risk and what to do.
 
-### 277: Public notification requirements (medium)
+### 162: Public notification requirements (medium)
 
 A violation is not acute but still health-based. How does its notification differ from an acute one?
 
 - **A.** It allows a longer, though still defined, notification window
-- **B.** It needs no public notification of any kind
-- **C.** It requires faster notice than an acute violation does
-- **D.** It is handled only in the next annual report
+- **B.** It is handled only in the next annual report
+- **C.** It needs no public notification of any kind
+- **D.** It requires faster notice than an acute violation does
 
 **Answer: A. It allows a longer, though still defined, notification window**
 
 Non-acute health-based violations allow a longer defined window than acute ones, which demand the fastest notice.
 
-### 278: Monitoring and sampling program management (medium)
+### 163: Public notification requirements (easy)
 
-A courier delay will push a sample past its holding time. As ORC, why does this matter to compliance?
+A system is updating its public notification plan. What should determine which notification tier applies to a drinking water event?
 
-- **A.** The delay lowers the pressure in the sampled main
-- **B.** The delay changes the scale used on the system map
-- **C.** The analyte can change, making the result unrepresentative
-- **D.** The delay raises the chlorine residual in the sample
+- **A.** The number of customers served at the affected location
+- **B.** The department assigned to investigate the occurrence
+- **C.** The cost of correcting the underlying operational problem
+- **D.** The urgency associated with the violation or situation
 
-**Answer: C. The analyte can change, making the result unrepresentative**
+**Answer: D. The urgency associated with the violation or situation**
 
-Many analytes change after collection, so exceeding holding times makes the laboratory result invalid for compliance.
+Public notification is tiered by urgency. Staffing assignments and repair costs do not determine the tier.
 
-### 279: Monitoring and sampling program management (medium)
+### 164: Public notification requirements (medium)
 
-A required sample for the period was never collected. What kind of violation is this?
+A community water system learns that an event requires public notification. A supervisor suggests covering it in the next annual Consumer Confidence Report. What should guide the operator's response?
 
-- **A.** An acute health-based violation of a primary MCL
-- **B.** A monitoring and reporting violation
-- **C.** A normal result needing no reporting at all
-- **D.** A secondary standard exceedance for appearance
+- **A.** Use the next annual report date to determine timing
+- **B.** Use the end of corrective work to determine timing
+- **C.** Use the applicable notification tier to determine timing
+- **D.** Use the next billing cycle to determine timing
 
-**Answer: B. A monitoring and reporting violation**
+**Answer: C. Use the applicable notification tier to determine timing**
 
-Failing to collect a required sample is a monitoring and reporting violation, distinct from a health-based MCL violation.
+Public notification timing depends on the urgency tier. The annual Consumer Confidence Report serves a different purpose and does not set the deadline for an event notice.
 
-### 280: Monitoring and sampling program management (medium)
+### 165: Public notification requirements (medium)
 
-Why does an ORC manage the sampling schedule as a tracked program?
+During an inspection, a system presents a copy of a required public notice. What additional record best shows when and how that notice was issued?
 
-- **A.** The schedule lowers the chlorine demand of the water
-- **B.** The schedule raises the pressure available in the system
-- **C.** The schedule sets the meter size at each connection
-- **D.** Missed or late samples are reportable compliance failures
+- **A.** A distribution record with the release date and delivery method
+- **B.** A sampling record with the collection date and result
+- **C.** A revision record with the draft date and staff reviewer
+- **D.** A contact directory with the names of notification staff
 
-**Answer: D. Missed or late samples are reportable compliance failures**
+**Answer: A. A distribution record with the release date and delivery method**
 
-Monitoring deadlines are enforceable, and missed samples are violations, so the ORC tracks the schedule as a program.
+A copy shows what the notice said. The release date and delivery method document when and how it was distributed.
 
-### 281: Monitoring and sampling program management (medium)
+### 166: Public notification requirements (medium)
 
-Your program sets preservation and holding-time controls for samples. What do these protect?
+A Tier 2 violation is found on March 1. By when must a California system notify customers unless an extension is approved?
 
-- **A.** The validity of the laboratory result for compliance
-- **B.** The pressure available at each sample tap
-- **C.** The meter size installed at the sample site
-- **D.** The chlorine demand exerted by the water
+- **A.** Within 90 days
+- **B.** Within 30 days
+- **C.** Within 24 hours
+- **D.** Within one year
 
-**Answer: A. The validity of the laboratory result for compliance**
+**Answer: B. Within 30 days**
 
-Preservation and holding times keep the analyte stable so the result remains valid for compliance decisions.
+Title 22, section 64463.4 requires notice as soon as possible within 30 days, repeated every three months while it lasts.
 
-### 282: Monitoring and sampling program management (medium)
+### 167: Monitoring and sampling program management (medium)
 
-How should an ORC document that monitoring and reporting requirements were met?
+A split sample gives very different results at two certified labs. What should the operator in charge do?
 
-- **A.** With a higher pressure reading in each zone
-- **B.** With an updated printed scale on the system map
-- **C.** With a lower chlorine demand in the finished water
-- **D.** With records and reports that support state oversight
+- **A.** Average the two numbers and report the result
+- **B.** Stop using both of the labs for the whole year
+- **C.** Use the lower number and drop the higher one
+- **D.** Review methods and handling, then resample
 
-**Answer: D. With records and reports that support state oversight**
+**Answer: D. Review methods and handling, then resample**
 
-Records and reports document that monitoring and standards were met and give the state the basis for oversight.
+The cause may be method, contamination or handling. Results are not chosen because they look better.
 
-### 283: Operator certification and oversight (medium)
+### 168: Monitoring and sampling program management (hard)
+
+Why does a manager track the monitoring schedule closely?
+
+- **A.** A missed sample is the lab's responsibility
+- **B.** A missed sample counts as a passing result
+- **C.** A missed sample is itself reportable violation
+- **D.** A missed sample can be made up in any later year
+
+**Answer: C. A missed sample is itself reportable violation**
+
+Failure to monitor on schedule is a reportable violation in itself, so managers track due dates to stay in compliance.
+
+### 169: Monitoring and sampling program management (medium)
+
+Why are sample results reviewed before reporting?
+
+- **A.** To delay the report until the next quarter
+- **B.** To give customers a chance to dispute them
+- **C.** To remove results that are above the limit
+- **D.** To catch errors and confirm data are valid
+
+**Answer: D. To catch errors and confirm data are valid**
+
+Reviewing results before reporting catches sampling or laboratory errors so the state receives valid, defensible data.
+
+### 170: Monitoring and sampling program management (medium)
+
+What does a quality-assurance plan support for monitoring?
+
+- **A.** Lower limits for the contaminants tested
+- **B.** Consistent, defensible sampling and analysis
+- **C.** Faster repair of the online analyzers
+- **D.** Fewer sample sites in the outer zones
+
+**Answer: B. Consistent, defensible sampling and analysis**
+
+A quality-assurance and quality-control plan keeps sampling and analysis consistent and defensible, supporting reliable compliance data.
+
+### 171: Monitoring and sampling program management (medium)
+
+The State Board asks for proof that sampling followed the plan. What best provides it?
+
+- **A.** Chain-of-custody forms matched to the site plan
+- **B.** A photo of the sample bottles on the shelf
+- **C.** A calendar with the sampling days circled
+- **D.** A signed letter that describes the usual routine
+
+**Answer: A. Chain-of-custody forms matched to the site plan**
+
+Custody records tie each result to a place, time and person, which can be compared with the approved plan.
+
+### 172: Monitoring and sampling program management (medium)
+
+A field blank handled during the sampling route contains the same target analyte detected in several distribution samples. The laboratory method blank is clean. What should the supervisor investigate first?
+
+- **A.** Instrument drift during laboratory analysis of the batch
+- **B.** A network-wide increase in the target analyte
+- **C.** Contamination from field handling or sampling supplies
+- **D.** A loss of analyte during transport to the laboratory
+
+**Answer: C. Contamination from field handling or sampling supplies**
+
+A detection in the field blank but not in the method blank points toward contamination introduced during field handling, though it does not identify the exact source.
+
+### 173: Monitoring and sampling program management (medium)
+
+An experienced operator repeatedly leaves a required check undocumented at shift change. What should the supervisor do first?
+
+- **A.** Reassign the log entries to another operator for a week
+- **B.** Add the missing entries for the operator and note the correct times
+- **C.** Schedule a refresher on the instrument for everyone
+- **D.** Discuss the missed entries privately and clarify expectations
+
+**Answer: D. Discuss the missed entries privately and clarify expectations**
+
+A private discussion addresses the specific omissions and helps determine whether expectations or the handoff process need clarification.
+
+### 174: Monitoring and sampling program management (medium)
+
+A designated bacteriological sampling faucet has been replaced by a swivel faucet with an aerator and a history of leaks. What is the best sampling decision?
+
+- **A.** Collect from the new faucet through its aerator to reflect household use.
+- **B.** Collect from an attached hose where the running flow appears steady.
+- **C.** Coordinate use of a suitable alternate tap consistent with the sampling plan.
+- **D.** Collect from the sink basin after the faucet has run steadily.
+
+**Answer: C. Coordinate use of a suitable alternate tap consistent with the sampling plan.**
+
+A suitable sampling tap reduces the risk that fixture contamination will affect the result. An alternate site should be consistent with the system's sampling plan.
+
+### 175: Monitoring and sampling program management (hard)
+
+If a sample result exceeds a monitoring requirement, the utility's first obligation is usually to do what?
+
+- **A.** Resample until a passing result is obtained
+- **B.** Confirm the result and notify as required
+- **C.** Average the result with the earlier samples
+- **D.** Wait for the next scheduled sampling period
+
+**Answer: B. Confirm the result and notify as required**
+
+Operators confirm results and follow public-notification and reporting rules on the required timeline.
+
+### 176: Operator certification and oversight (medium)
+
+Why must a system have a properly certified chief operator?
+
+- **A.** Rules require certified staff for system class
+- **B.** Certified staff can waive the monitoring rules
+- **C.** Certification lowers the utility's insurance rate
+- **D.** Rules let a chief operator set the MCLs
+
+**Answer: A. Rules require certified staff for system class**
+
+Regulations require that a system of a given class be operated by staff holding the matching certification grade.
+
+### 177: Operator certification and oversight (medium)
+
+Why does a supervisor track staff certification renewals?
+
+- **A.** Renewals set the number of samples required
+- **B.** Lapsed certification can place system out of compliance
+- **C.** Lapsed certification lowers the system's class
+- **D.** Renewals are the only training operators get
+
+**Answer: B. Lapsed certification can place system out of compliance**
+
+If required certifications lapse, the system may be out of compliance, so a supervisor tracks renewal and continuing-education deadlines.
+
+### 178: Operator certification and oversight (medium)
 
 A D4-certified operator serves as operator in responsible charge. What does that role carry?
 
-- **A.** Ownership of the system's physical facilities
-- **B.** Responsibility for the treatment plant design across the whole service area
-- **C.** Accountability for the system's operational decisions and compliance
-- **D.** Authority to set the customer water rates
+- **A.** Freedom from the need to renew a certificate
+- **B.** Authority to change state limits in an emergency
+- **C.** Accountability for system operation and compliance
+- **D.** Ownership of the system's pumps, mains and storage
 
-**Answer: C. Accountability for the system's operational decisions and compliance**
+**Answer: C. Accountability for system operation and compliance**
 
 The ORC holds accountability for operational decisions and compliance at the certified level, a role tied to the grade.
 
-### 284: Operator certification and oversight (easy)
+### 179: Operator certification and oversight (medium)
 
-A newly hired operator holds a valid D4 distribution certificate. What does the credential demonstrate?
+A contractor's crew ignores the plant's lockout rules. What should the supervisor do?
 
-- **A.** That the operator designed the water treatment process
-- **B.** That the operator met the state requirements for the grade
-- **C.** That the operator sets the rates charged to customers
-- **D.** That the operator owns the distribution facilities
+- **A.** Stop the work until the rules are followed
+- **B.** Let the crew finish and write a report
+- **C.** Ask the plant's staff to work around them
+- **D.** Send the bill back to the contractor
 
-**Answer: B. That the operator met the state requirements for the grade**
+**Answer: A. Stop the work until the rules are followed**
 
-Certification shows the operator has met the education, experience and examination requirements for the grade held.
+The host has a duty to control hazards and can stop unsafe work.
 
-### 285: Operator certification and oversight (medium)
+### 180: Operator certification and oversight (medium)
 
-Why must a system staff positions at the certification grade the state requires?
+What is a treatment technique requirement?
 
-- **A.** Higher grades set the meter size at each connection
-- **B.** Operating below the required grade is itself a violation
-- **C.** Higher grades lower the chlorine demand of the water
-- **D.** Higher grades raise the pressure available in the system
+- **A.** A design that has won an engineering award
+- **B.** A chemical that is listed by brand name
+- **C.** A test that each new operator has to pass
+- **D.** A required process used in place of an MCL
 
-**Answer: B. Operating below the required grade is itself a violation**
+**Answer: D. A required process used in place of an MCL**
 
-Certification regulations require staffing at the system's grade, so operating below it is a compliance violation.
+When a contaminant is hard to measure, the rule requires a treatment process and performance limits.
 
-### 286: Emergency response and vulnerability (hard)
+### 181: Operator certification and oversight (medium)
 
-A utility ranks which assets would most disrupt service if lost or attacked. What process is this?
+A distribution system serves 60,000 people. Which California class applies before any points are added?
 
-- **A.** A vulnerability assessment of the system
-- **B.** A map symbol legend update
-- **C.** A water rate study for the service area
-- **D.** A routine valve exercise program
+- **A.** D4
+- **B.** D5
+- **C.** D3
+- **D.** D2
 
-**Answer: A. A vulnerability assessment of the system**
+**Answer: A. D4**
 
-A vulnerability assessment identifies critical assets and threats so the utility can prioritize protection and response.
+Title 22, section 64413.3 classes 50,001 through 5 million as D4. Points for complexity can raise the class by one level.
 
-### 287: Emergency response and vulnerability (medium)
+### 182: Operator certification and oversight (medium)
 
-During a contamination event the ORC opens a document for roles and contacts. Which document is it?
+Under California rules, what certificate must the chief operator of a D4 distribution system hold?
 
-- **A.** The annual operating budget
-- **B.** The water rate schedule
-- **C.** The map symbol legend
-- **D.** The emergency response plan
+- **A.** D3
+- **B.** D2
+- **C.** D4
+- **D.** D5
 
-**Answer: D. The emergency response plan**
+**Answer: C. D4**
 
-An emergency response plan sets out roles, procedures and contacts for responding to events and restoring safe service.
+Table 63770-A requires a chief operator at the system's own class. Shift operators at a D4 system need at least D3.
 
-### 288: Emergency response and vulnerability (medium)
+### 183: Emergency response and vulnerability (medium)
 
-Why does an ORC train personnel on emergency procedures before an event occurs?
+What is the first question to settle when a large main break is reported at 2 a.m.?
 
-- **A.** So the printed scale on the system map is corrected
-- **B.** So the chlorine demand of the source water is lowered
-- **C.** So the response is fast and organized when an event hits
-- **D.** So the pressure rating of the system valves is raised
+- **A.** Which contractor paved the street above it
+- **B.** Which budget line will pay for the new pipe
+- **C.** Which customers have paid their latest bill
+- **D.** Which valves will isolate it with the least harm
 
-**Answer: C. So the response is fast and organized when an event hits**
+**Answer: D. Which valves will isolate it with the least harm**
 
-Training staff in advance means roles and steps are understood, so the response is fast and coordinated during an event.
+Fast isolation limits damage, saves water and helps keep pressure in the rest of the system.
 
-### 289: Emergency response and vulnerability (medium)
+### 184: Emergency response and vulnerability (medium)
 
-After a flood recedes, a crew performs damage assessment and recovery planning. What is its goal?
+Why is mutual aid part of emergency planning?
 
-- **A.** To change the scale printed on the system map
-- **B.** To lower the chlorine demand of the source water
-- **C.** To raise the pressure available throughout the system
-- **D.** To identify damage and plan restoration of safe service
+- **A.** Outside help removes the need for a local plan
+- **B.** Outside help can be for large events
+- **C.** Mutual aid lets a system stop testing its water
+- **D.** Outside crews may work with no supervision
 
-**Answer: D. To identify damage and plan restoration of safe service**
+**Answer: B. Outside help can be for large events**
 
-Damage assessment and recovery planning identify what failed and set the sequence for restoring safe, reliable service.
+Mutual-aid agreements arrange equipment, supplies and staff from other agencies when an event exceeds a system own resources.
 
-### 290: Future planning and capital management (hard)
+### 185: Emergency response and vulnerability (medium)
 
-A utility forecasts demand twenty years out to plan supply. Which input scales total future demand?
+After repairing a main break, operators find that pressure records suggest nearby services briefly lost positive pressure. What should guide the response beyond the pipe repair?
 
-- **A.** Projected population times per-capita use
-- **B.** The present pressure rating of the system valves
-- **C.** The current chlorine demand of the source water
-- **D.** The printed scale on the distribution map
+- **A.** Use the volume of escaped water to determine the scope of sanitary follow-up.
+- **B.** Assess the affected area and coordinate sanitary follow-up and notification decisions.
+- **C.** Use the restored pressure readings to determine when sanitary follow-up can end.
+- **D.** Use the visible break footprint to determine which customers need follow-up.
 
-**Answer: A. Projected population times per-capita use**
+**Answer: B. Assess the affected area and coordinate sanitary follow-up and notification decisions.**
 
-Future demand is estimated from projected population and per-capita use, the basis for long-term supply planning.
+Loss of positive pressure can permit intrusion beyond the excavation, so the response should reflect the hydraulic exposure and applicable public health requirements.
 
-### 291: Future planning and capital management (hard)
+### 186: Emergency response and vulnerability (medium)
 
-As ORC you build a capital replacement program. Which assets rank highest for replacement?
+Which element makes an emergency action plan work in practice?
 
-- **A.** Those with the largest printed map symbols
-- **B.** Those with frequent failures and remaining short service life
-- **C.** Those with the highest chlorine residual nearby throughout the affected pressure zone
-- **D.** Those recently installed and performing well
+- **A.** A single copy kept in the manager's desk
+- **B.** A plan written by a vendor with no staff input
+- **C.** A plan that is updated after each emergency
+- **D.** Regular drills with a review after each one
 
-**Answer: B. Those with frequent failures and remaining short service life**
+**Answer: D. Regular drills with a review after each one**
 
-A capital program ranks aging, failure-prone assets with little remaining life highest for planned replacement.
+Drills find gaps in contacts, equipment and training before a real event.
 
-### 292: Future planning and capital management (hard)
+### 187: Emergency response and vulnerability (medium)
 
-Why does long-term water-availability planning matter for a growing system?
+After an extended emergency shift, an operator has twice misread a chemical feed setpoint and is assigned another adjustment. What should the shift lead do?
 
-- **A.** It raises the pressure available at the taps today
-- **B.** It lowers the chlorine demand of the source water
-- **C.** Supply must be secured before demand outpaces it
-- **D.** It sets the meter size at each service connection
+- **A.** Reassign the adjustment and address the operator's fatigue
+- **B.** Move the adjustment to a quieter control station
+- **C.** Keep the assignment and review the entry after the adjustment
+- **D.** Keep the assignment and ask for a slower readback
 
-**Answer: C. Supply must be secured before demand outpaces it**
+**Answer: A. Reassign the adjustment and address the operator's fatigue**
 
-Long-term planning secures supply before growth outpaces it, avoiding shortfalls that emergency measures cannot fix.
+Repeated reading errors during an extended shift indicate a current fitness-for-duty concern. Reassignment addresses the immediate risk, while a later review would occur after the adjustment.
 
-### 293: Future planning and capital management (medium)
+### 188: Emergency response and vulnerability (hard)
 
-A capital improvement plan schedules major projects over many years. What is its main purpose?
+A water main pressure loss occurs near a reported cross-connection. Pressure has recovered, and the disinfectant residual at a distant tank is normal. What should the distribution lead conclude?
 
-- **A.** To rescale the printed distribution system map
-- **B.** To lower the chlorine demand of the delivered water
-- **C.** To fund and sequence replacement and expansion in time
-- **D.** To raise the pressure rating of the system valves
+- **A.** Record the event as a hydraulic issue pending taste complaints
+- **B.** Clear the affected area using the distant tank residual
+- **C.** Evaluate possible intrusion and activate the applicable response plan
+- **D.** Close the incident because normal operating pressure has returned
 
-**Answer: C. To fund and sequence replacement and expansion in time**
+**Answer: C. Evaluate possible intrusion and activate the applicable response plan**
 
-A capital improvement plan sequences and funds major replacement and expansion so needs are met in a planned order.
+Restored pressure and a distant residual do not show what happened at the cross-connection during the pressure loss. The potential intrusion warrants evaluation under the response plan.
 
-### 294: Future planning and capital management (hard)
+### 189: Emergency response and vulnerability (hard)
 
-An ORC estimates future needs to justify a new source. What does that estimate rest on?
+After a report is filed, staff find a correctly identified sample entered with a wrong decimal, changing the compliance conclusion. What response best preserves record integrity?
 
-- **A.** The present pressure available in each zone
-- **B.** The current chlorine demand of the water
-- **C.** The scale printed on the system map
-- **D.** Growth projections and historical demand trends
+- **A.** Add the corrected value as a new sample and recalculate the average
+- **B.** Remove the entry and record it as a missed sample for the period
+- **C.** Delete the sample from the database, note the reason in the log, and collect a new one
+- **D.** Preserve the original, document the correction, and address it with the agency
 
-**Answer: D. Growth projections and historical demand trends**
+**Answer: D. Preserve the original, document the correction, and address it with the agency**
 
-Estimating future needs rests on growth projections and demand history, the evidence used to justify new supply.
+A traceable correction preserves what was reported and why it changed; a transcription error is neither a new sample nor a missed sample.
 
-### 295: Maintenance plan management (easy)
+### 190: Emergency response and vulnerability (easy)
 
-A system schedules predictive, preventive and corrective work in one document. What is it?
+A fixed chlorine-gas detector alarms near the feed room, but the plant's chlorine residual is steady. How should the shift lead interpret the alarm?
 
-- **A.** A distribution system map
-- **B.** A system maintenance plan
-- **C.** A water rate schedule
-- **D.** A public notification notice
+- **A.** Treat it as feed underdelivery and review the residual trend first.
+- **B.** Treat it as a possible release and follow the site emergency plan.
+- **C.** Treat it as a ventilation warning rather than a possible chlorine release.
+- **D.** Treat it as detector drift because the treated-water residual is steady.
 
-**Answer: B. A system maintenance plan**
+**Answer: B. Treat it as a possible release and follow the site emergency plan.**
 
-A maintenance plan organizes predictive, preventive and corrective activities to keep facilities reliable and compliant.
+The detector measures chlorine in air, while the residual test measures chlorine in water. A steady water residual does not rule out a gas release.
 
-### 296: Maintenance plan management (medium)
+### 191: Emergency response and vulnerability (medium)
 
-As ORC you require a valve-exercise program. What does it accomplish for operations?
+After training on a new chemical feed unit, a supervisor wants evidence that an operator can recognize when to stop work. Which evaluation best tests that skill?
 
-- **A.** It keeps isolation valves operable and locatable for outages
-- **B.** It lowers the chlorine demand of the treated water
-- **C.** It measures the flow passing through each main
-- **D.** It raises the pressure delivered to the customers
+- **A.** Present a simulated abnormal condition and ask the operator to explain the response
+- **B.** Review the signed training record and confirm the operator attended the full session
+- **C.** Have the operator describe the normal readings from the previous operating shift
+- **D.** Ask the operator to identify the feed unit model and locate its maintenance manual
 
-**Answer: A. It keeps isolation valves operable and locatable for outages**
+**Answer: A. Present a simulated abnormal condition and ask the operator to explain the response**
 
-Exercising valves keeps them operable and locatable, so sections can be isolated quickly during a break.
+A simulated abnormal condition tests whether the operator can apply stop-work criteria, not just recall routine information or document attendance.
 
-### 297: Maintenance plan management (medium)
+### 192: Emergency response and vulnerability (medium)
 
-A hydrant testing program runs each year. What does it confirm for the system?
+A lead operator wants next month's reviewer to distinguish routine well fluctuations from an intentional change in operation. Which log entry would be most useful?
 
-- **A.** That hydrants deliver the flow and pressure fire service needs
-- **B.** That hydrants set the pressure rating of a valve
-- **C.** That hydrants measure the flow within the main
-- **D.** That hydrants lower the chlorine demand in the branch
+- **A.** Date, prior monthly average, and scheduled service date
+- **B.** Date, shift assignment, and name of the well inspected
+- **C.** Time, reason, and readings before and after the change
+- **D.** Time, work order number, and initials of the operator
 
-**Answer: A. That hydrants deliver the flow and pressure fire service needs**
+**Answer: C. Time, reason, and readings before and after the change**
 
-Hydrant flow testing verifies hydrants can deliver the flow and residual pressure that fire protection requires.
+The time and reason identify the intervention, while the before-and-after readings document its effect.
 
-### 298: Maintenance plan management (medium)
+### 193: Emergency response and vulnerability (hard)
 
-Why does an ORC keep maintenance records across the asset's life?
+Which emergency repair kit is used for 150-lb chlorine cylinders?
 
-- **A.** They lower the chlorine demand of the finished water
-- **B.** They reveal recurring problems and guide replacement timing
-- **C.** They set the meter size installed at each service
-- **D.** They raise the pressure available within the system
+- **A.** Kit D
+- **B.** Kit A
+- **C.** Kit B
+- **D.** Kit C
 
-**Answer: B. They reveal recurring problems and guide replacement timing**
+**Answer: B. Kit A**
 
-A maintenance history reveals recurring problems and remaining service life, supporting repair and replacement decisions.
+The Chlorine Institute Kit A fits 100 and 150-lb cylinders, Kit B fits ton containers and Kit C fits tank cars.
 
-### 299: Maintenance plan management (medium)
+### 194: Emergency response and vulnerability (hard)
 
-A maintenance plan shifts a pump station from run-to-failure to scheduled service. What benefit is expected?
+A worker collapses in a permit-required vault. The attendant is not trained or equipped for entry rescue. What is the attendant's responsibility?
 
-- **A.** A higher chlorine residual carried in the mains
-- **B.** A lower pressure rating on the system valves
-- **C.** A higher demand placed on the water source
-- **D.** Fewer unplanned outages and lower emergency repair cost
+- **A.** Activate the planned rescue response and remain outside
+- **B.** Enter the vault with a coworker watching from above
+- **C.** Ventilate the vault and enter when the monitor clears
+- **D.** Send the nearest operator inside and notify the supervisor
 
-**Answer: D. Fewer unplanned outages and lower emergency repair cost**
+**Answer: A. Activate the planned rescue response and remain outside**
 
-Scheduled service replaces wear items and catches faults early, cutting unplanned outages and emergency repair cost.
+The attendant should summon the designated rescue capability rather than attempt an entry rescue for which they are not trained or equipped. An improvised entry can create a second victim.
 
-### 300: Safety plan, IIPP and OSHA (medium)
+### 195: Future planning and capital management (hard)
 
-As ORC you develop and implement a written safety plan. What is its core function?
+What does long-term water availability planning address?
 
-- **A.** To fix the chlorine dose fed at the plant
-- **B.** To set the rates charged to the customers
-- **C.** To find, evaluate and correct workplace hazards systematically
-- **D.** To schedule the exercise of the system valves during routine system operation
+- **A.** Whether customers will pay their bills on time
+- **B.** Whether staff will be on duty over a holiday
+- **C.** Whether supply will meet future demand
+- **D.** Whether the pumps will start in cold weather
 
-**Answer: C. To find, evaluate and correct workplace hazards systematically**
+**Answer: C. Whether supply will meet future demand**
 
-A safety plan, built on the IIPP, systematically finds, evaluates and corrects hazards and trains staff, which the ORC implements.
+Long-term planning weighs projected demand against supply so a system can secure or develop enough water for the future.
 
-### 301: Safety plan, IIPP and OSHA (medium)
+### 196: Future planning and capital management (hard)
 
-Why does a utility keep OSHA injury and illness records over time?
+What does a capital improvement plan schedule?
 
-- **A.** They set the meter size installed at each service
-- **B.** They lower the chlorine demand of the finished water
-- **C.** They raise the pressure available within the system
-- **D.** They document safety performance and meet reporting rules
+- **A.** Daily rounds and the operators who do them
+- **B.** Yearly reviews and the staff who are due them
+- **C.** Monthly samples and the labs that test them
+- **D.** Major projects and their funding over years
 
-**Answer: D. They document safety performance and meet reporting rules**
+**Answer: D. Major projects and their funding over years**
 
-Recordkeeping documents injuries and illnesses, meeting OSHA reporting rules and guiding safety improvements.
+A capital improvement plan lays out major projects and their funding over a multi-year horizon to keep assets adequate and reliable.
 
-### 302: Safety plan, IIPP and OSHA (hard)
+### 197: Future planning and capital management (hard)
 
-A worker must enter a trench seven feet deep in loose soil. What does your safety plan require first?
+Why is capital replacement planning important for mains?
 
-- **A.** A larger meter on the affected service line
-- **B.** A protective system such as shoring or sloping
-- **C.** A lower pressure rating on the adjacent valve
-- **D.** A higher chlorine residual in the nearby water main
+- **A.** New mains are needed each time a rate changes
+- **B.** Aging mains gain strength as scale builds up
+- **C.** Old mains must be removed after 20 years
+- **D.** Aging mains must be renewed before they fail
 
-**Answer: B. A protective system such as shoring or sloping**
+**Answer: D. Aging mains must be renewed before they fail**
 
-Trenches at or beyond five feet need a protective system to guard against cave-in, a leading cause of excavation deaths.
+Mains have a finite life, so planned replacement renews them before failures drive up emergency repairs and water loss.
 
-### 303: Safety plan, IIPP and OSHA (hard)
+### 198: Future planning and capital management (medium)
 
-Before a crew enters a permit-required confined space, what must be done?
+A long-range forecast proves 20 percent too high after ten years. What is the best planning response?
 
-- **A.** The atmosphere is tested and controls are in place
-- **B.** The meter at the service connection is replaced
-- **C.** The chlorine residual in the nearby main is raised
-- **D.** The scale used on the system map is rechecked
+- **A.** Build the full plan, since it was already approved
+- **B.** Stop making forecasts, since they are often wrong
+- **C.** Update the forecast and delay projects not yet needed
+- **D.** Raise water use so that it matches the forecast
 
-**Answer: A. The atmosphere is tested and controls are in place**
+**Answer: C. Update the forecast and delay projects not yet needed**
+
+Plans are revised with real data. Phasing keeps customers from paying for capacity too soon.
+
+### 199: Future planning and capital management (medium)
+
+Why is asset-condition data used in capital planning?
+
+- **A.** It shows how the staff should be scheduled
+- **B.** It shows which assets need renewal first
+- **C.** It shows what the customers are willing to pay
+- **D.** It shows which assets cost the most when new
+
+**Answer: B. It shows which assets need renewal first**
+
+Condition and age data rank which assets are nearest failure, so capital funds target the highest-priority renewals first.
+
+### 200: Future planning and capital management (medium)
+
+Why does a manager tie planning to the budget cycle?
+
+- **A.** Projects need funding secured in advance
+- **B.** Budgets may be spent on whatever is left over
+- **C.** Projects must be finished before they are funded
+- **D.** Planning is not allowed once a budget passes
+
+**Answer: A. Projects need funding secured in advance**
+
+Capital projects need funding committed through the budget process, so planning aligns project timing with the budget cycle.
+
+### 201: Future planning and capital management (medium)
+
+A capital project will be delayed by one year. What should the operator in charge do about the old asset?
+
+- **A.** Set interim repairs, checks and a backup plan
+- **B.** Remove it from the asset list until next year
+- **C.** Run it harder to make the most of its last year
+- **D.** Stop maintaining it, since it will be replaced
+
+**Answer: A. Set interim repairs, checks and a backup plan**
+
+The risk stays until the project is done. Interim measures keep service safe during the delay.
+
+### 202: Future planning and capital management (medium)
+
+How many continuing education hours does a D4 operator need for each California renewal?
+
+- **A.** 12 contact hours
+- **B.** 16 contact hours
+- **C.** 36 contact hours
+- **D.** 24 contact hours
+
+**Answer: C. 36 contact hours**
+
+Table 63840-A lists 36 hours for D4 and D5. No more than a quarter may be safety courses.
+
+### 203: Maintenance plan management (medium)
+
+Why does a manager keep a maintenance management system?
+
+- **A.** It sets the pressure in each of the zones
+- **B.** It schedules work and records asset history
+- **C.** It takes the place of certified operators
+- **D.** It keeps the utility's laboratory accredited
+
+**Answer: B. It schedules work and records asset history**
+
+A computerized maintenance management system schedules work orders and records asset history, supporting planning and compliance.
+
+### 204: Maintenance plan management (medium)
+
+Electrical and mechanical crews plan to work on the same pump. Each crew assumes the other is managing hazardous-energy isolation. What should the superintendent require before authorizing the work?
+
+- **A.** A shared work order listing the tasks and designated restart time
+- **B.** Separate crew approvals based on each foreman's customary isolation practice
+- **C.** A maintenance supervisor's signature accepting isolation responsibility for both crews
+- **D.** A coordinated isolation plan with accountability for the affected workers
+
+**Answer: D. A coordinated isolation plan with accountability for the affected workers**
+
+Coordinated energy control resolves gaps between crews and makes responsibility for worker protection clear. A work order or signature by itself does not establish that protection.
+
+### 205: Maintenance plan management (medium)
+
+A crew is scheduled for strenuous outdoor work during a heat advisory. The work can be rescheduled, and several crew members are new to the assignment. What is the strongest supervisory decision?
+
+- **A.** Move the work to cooler conditions and reassess crew readiness
+- **B.** Keep the afternoon work and assign the new staff lighter duties
+- **C.** Retain the schedule and ask staff to report early symptoms
+- **D.** Keep the work schedule and rely on additional drinking water
+
+**Answer: A. Move the work to cooler conditions and reassess crew readiness**
+
+Reducing heat exposure is preferable when the work can be moved. Reviewing crew readiness also accounts for differences in acclimatization and workload.
+
+### 206: Maintenance plan management (hard)
+
+A maintenance injury recurs after the first investigation attributed a similar event to inattention and required refresher training. What should the manager do differently in the follow-up investigation?
+
+- **A.** Add a supervisor sign-off and track the number of briefings conducted
+- **B.** Repeat the refresher course and compare completion rates among work groups
+- **C.** Increase disciplinary consequences and review the employees' prior safety records
+- **D.** Examine work design and failed safeguards, then verify corrective action effectiveness
+
+**Answer: D. Examine work design and failed safeguards, then verify corrective action effectiveness**
+
+A repeat event suggests that the earlier action may have missed underlying conditions or failed barriers. Corrective actions should be tested for risk reduction, not judged only by completion.
+
+### 207: Maintenance plan management (easy)
+
+What does a records retention schedule give a water system?
+
+- **A.** How often each filter should be backwashed
+- **B.** How long each type of record must be kept
+- **C.** How many copies of a permit may be printed
+- **D.** How soon a customer must pay the water bill
+
+**Answer: B. How long each type of record must be kept**
+
+Different records have different required periods. The schedule keeps staff from discarding them too early.
+
+### 208: Maintenance plan management (medium)
+
+An overnight round includes a remote booster station with poor cell reception. The utility requires check-ins for lone work. What should the supervisor verify before assigning the round?
+
+- **A.** The operator can complete the round ahead of schedule
+- **B.** The operator knows which coworker will review the log
+- **C.** The check-in method works and missed contacts trigger escalation
+- **D.** The station alarm reaches the control room during equipment failures
+
+**Answer: C. The check-in method works and missed contacts trigger escalation**
+
+A lone-worker plan needs a reliable means of contact and a defined response if contact is missed. An equipment alarm does not establish that the operator is safe.
+
+### 209: Maintenance plan management (medium)
+
+An emergency repair extends past dusk, and drivers begin braking late at the work zone. What should the supervisor do before work resumes?
+
+- **A.** Assign another worker to watch traffic while retaining the layout
+- **B.** Reassess device visibility and advance warning for nighttime traffic
+- **C.** Add high-visibility garments while retaining the existing traffic layout
+- **D.** Move the warning signs closer to the crew to highlight the repair
+
+**Answer: B. Reassess device visibility and advance warning for nighttime traffic**
+
+The change in light and driver behavior calls for reassessing whether motorists can see and respond to the traffic controls in time.
+
+### 210: Maintenance plan management (medium)
+
+Two shifts keep recording free chlorine results in different log columns, even after a general reminder. Which supervisory response best addresses the recurring error?
+
+- **A.** Add a supervisor signature line and keep the current entry instructions.
+- **B.** Assign one shift to transfer the readings into a separate daily log.
+- **C.** Review the expected entry with both shifts and check their next logs.
+- **D.** Ask each shift to keep its format and compare the records monthly.
+
+**Answer: C. Review the expected entry with both shifts and check their next logs.**
+
+Direct coaching resolves uncertainty about where the result belongs. Checking the next entries shows whether the correction carried over to both shifts.
+
+### 211: Maintenance plan management (medium)
+
+An operator has passed a fit test for one model of tight-fitting respirator, but the storeroom supplies a different model of the same size. What should the operator do?
+
+- **A.** Use the new model for brief tasks
+- **B.** Use the new model after a seal check
+- **C.** Use the new model after a strap adjustment
+- **D.** Use a model covered by the fit test
+
+**Answer: D. Use a model covered by the fit test**
+
+A fit test applies to the specific facepiece tested, including its make, model, style, and size. A user seal check does not replace fit testing for a different model.
+
+### 212: Maintenance plan management (medium)
+
+A crew installs a replacement valve several feet from the location shown on the existing system map. Which closeout action will help the next crew find and identify it during an outage?
+
+- **A.** Update the asset map and record the verified location under the valve ID
+- **B.** File the design sheet and highlight the originally planned valve location
+- **C.** Attach the valve invoice and reference the purchase order in the repair file
+- **D.** Enter the added excavation footage and revise the crew's daily labor totals
+
+**Answer: A. Update the asset map and record the verified location under the valve ID**
+
+The next crew needs the actual installed location tied to the right asset. The design location and purchasing records do not establish where the valve ended up.
+
+### 213: Safety plan, IIPP and OSHA (hard)
+
+What does developing a safety plan require of a manager?
+
+- **A.** Assessing hazards and setting controls and training
+- **B.** Waiting for the first injury and reviewing it
+- **C.** Asking each worker to write their own rules
+- **D.** Buying insurance and posting the policy
+
+**Answer: A. Assessing hazards and setting controls and training**
+
+Developing a safety plan means identifying hazards, setting controls, assigning responsibilities and training staff to the procedures.
+
+### 214: Safety plan, IIPP and OSHA (hard)
+
+Before entry into a permit-required confined space, what is needed?
+
+- **A.** A verbal approval and a flashlight for the entrant
+- **B.** A chlorine residual test and a pressure check
+- **C.** A hard hat, gloves and a second entrant inside
+- **D.** Atmospheric testing and entry controls in place
+
+**Answer: D. Atmospheric testing and entry controls in place**
 
 Confined-space entry requires atmospheric testing, ventilation and attendant and rescue provisions before anyone enters.
 
-### 304: Safety plan, IIPP and OSHA (hard)
+### 215: Safety plan, IIPP and OSHA (medium)
 
-Pump equipment must be serviced safely under your program. What does lockout and tagout accomplish?
+Who must inspect a trench each day before crews enter?
 
-- **A.** It measures the flow leaving the pump
-- **B.** It raises the discharge pressure of the pump
-- **C.** It keeps the equipment de-energized during service
-- **D.** It lowers the chlorine demand of the water
+- **A.** A state inspector
+- **B.** The delivery driver
+- **C.** A competent person
+- **D.** The newest worker
 
-**Answer: C. It keeps the equipment de-energized during service**
+**Answer: C. A competent person**
 
-Lockout and tagout isolates and secures energy sources so equipment cannot start while a worker is servicing it.
+A competent person can spot hazards and has authority to stop work. Inspections repeat after rain or other changes.
 
-### 305: Safety plan, IIPP and OSHA (medium)
+### 216: Safety plan, IIPP and OSHA (medium)
+
+Which sign suggests a safety plan is not working in the field?
+
+- **A.** Training records are complete and up to date
+- **B.** The same hazard appears in several inspections
+- **C.** Supervisors join crews on their job sites
+- **D.** Workers report hazards during their meetings
+
+**Answer: B. The same hazard appears in several inspections**
+
+A repeated finding means corrections are not being made or are not solving the cause.
+
+### 217: Safety plan, IIPP and OSHA (medium)
+
+Why does a manager investigate a safety incident?
+
+- **A.** To lower the count of incidents reported
+- **B.** To close the file before the shift ends
+- **C.** To find the cause and prevent a repeat
+- **D.** To decide which worker will be dismissed
+
+**Answer: C. To find the cause and prevent a repeat**
+
+Investigating an incident identifies the root cause so corrective actions can prevent a recurrence and improve the safety program.
+
+### 218: Safety plan, IIPP and OSHA (medium)
 
 What distinguishes implementing a safety plan from merely writing one?
 
-- **A.** A higher pressure rating on the system valves under normal operating conditions
-- **B.** A longer document with more printed sections
-- **C.** Training, enforcement and recordkeeping put it into practice
-- **D.** A lower chlorine demand in the finished water
+- **A.** Training, enforcement and recordkeeping put it into practice
+- **B.** Sending a copy to the state and filing the receipt
+- **C.** Printing and binding it for each of the job sites
+- **D.** Having the governing board vote on it once a year
 
-**Answer: C. Training, enforcement and recordkeeping put it into practice**
+**Answer: A. Training, enforcement and recordkeeping put it into practice**
 
 Implementation means training staff, enforcing procedures and keeping records, not just producing a written document.
 
-### 306: Water conservation planning (hard)
+### 219: Safety plan, IIPP and OSHA (hard)
 
-A utility conducts a water audit to find non-revenue water. What does the audit compare?
+Utility workers and a contractor are servicing the same booster pump. The contractor plans to restore power when its work is finished, while the utility crew will still be working. What should the utility supervisor establish?
 
-- **A.** The map scale against the measured field distances
-- **B.** The chlorine demand of the source against the finished water
-- **C.** The pressure in each zone against its design value
-- **D.** Water produced against water billed and otherwise accounted for
+- **A.** Separate work tickets with a shared target time for pump restart
+- **B.** A coordinated lockout arrangement that protects workers across both crews
+- **C.** Contractor control of restart after the utility signs the work order
+- **D.** Utility control of the start switch while the contractor controls isolation
 
-**Answer: D. Water produced against water billed and otherwise accounted for**
+**Answer: B. A coordinated lockout arrangement that protects workers across both crews**
 
-A water audit compares water produced to water billed and accounted for, revealing apparent and real losses.
+The crews must coordinate energy control so one crew's completion does not expose the other to unexpected startup. Scheduling and start-switch control do not provide that protection.
 
-### 307: Water conservation planning (hard)
+### 220: Safety plan, IIPP and OSHA (easy)
 
-As ORC you compute a water loss rate for the system. What does a rising loss rate point to?
+An operator sees a coworker preparing to clear a jam through a damaged machine guard. What should the superintendent expect the operator to do?
 
-- **A.** A rising pressure rating on the system valves
-- **B.** Growing leakage or metering and billing inaccuracy
-- **C.** A falling chlorine demand in the source water
-- **D.** A change in the printed scale on the system map
+- **A.** Ask the coworker to proceed more slowly until maintenance arrives
+- **B.** Observe the task and report the damaged guard afterward
+- **C.** Record the guard defect for review at the next safety meeting
+- **D.** Stop the task and alert the supervisor to the hazard
 
-**Answer: B. Growing leakage or metering and billing inaccuracy**
+**Answer: D. Stop the task and alert the supervisor to the hazard**
 
-A rising loss rate signals more leakage or metering and billing error, directing where audits and leak detection should focus.
+An immediate stop prevents exposure while the hazard is evaluated. A later report does not protect the employee doing the work now.
 
-### 308: Water conservation planning (hard)
+### 221: Safety plan, IIPP and OSHA (easy)
+
+A contractor crew will work beside operating treatment equipment. The foreman presents records showing that the crew completed general safety training. What should the plant supervisor require before releasing the work?
+
+- **A.** A signed statement assigning hazard communication to the contractor
+- **B.** A review of the contractor's injury rates and insurance coverage
+- **C.** A site briefing on plant hazards and coordination responsibilities
+- **D.** A copy of prior training records for the plant project file
+
+**Answer: C. A site briefing on plant hazards and coordination responsibilities**
+
+General safety training does not address hazards unique to the plant or explain how the crew will coordinate with operators during the work.
+
+### 222: Safety plan, IIPP and OSHA (medium)
+
+A crew requests approval to enter a permit-required valve vault. The rescue service named on the permit is unavailable during the work window. What should the manager decide?
+
+- **A.** Approve entry with added communication checks for the entrant
+- **B.** Approve entry with a supervisor serving as the attendant
+- **C.** Approve a shorter entry window to limit the crew's exposure
+- **D.** Defer entry until a qualified rescue arrangement is confirmed
+
+**Answer: D. Defer entry until a qualified rescue arrangement is confirmed**
+
+Shorter exposure and closer supervision do not replace rescue capability. Entry should wait until an appropriate rescue arrangement has been confirmed.
+
+### 223: Safety plan, IIPP and OSHA (medium)
+
+A utility introduces a new pump removal method and wants to identify hazards before anyone is hurt. How should the operator use routine workplace inspections and job hazard analyses?
+
+- **A.** Review recent injury reports before crews begin, and use routine inspections to check housekeeping around the pump.
+- **B.** Inspect equipment and work areas on a schedule, and analyze each step of the new task before crews begin.
+- **C.** Analyze each step before crews begin, and schedule workplace inspections when operators report a change in conditions.
+- **D.** Inspect equipment and work areas on a schedule, and analyze task steps after crews report a near miss.
+
+**Answer: B. Inspect equipment and work areas on a schedule, and analyze each step of the new task before crews begin.**
+
+Routine inspections identify unsafe workplace conditions, while a job hazard analysis identifies hazards and needed controls at each step of the new task.
+
+### 224: Safety plan, IIPP and OSHA (medium)
+
+A utility is cross-training operators for equipment servicing and chemical unloading. What training process best supports a decision to authorize an operator for either duty?
+
+- **A.** Set training requirements by duty, observe the operator perform each assigned task safely, and record the evaluator's findings.
+- **B.** Set training requirements by duty, review the operator's course attendance, and record completed classes as evidence of competence.
+- **C.** Use a common safety course, administer a written quiz, and use the score to authorize both duties.
+- **D.** Set training requirements by duty, discuss each procedure with the operator, and record the operator's self-assessment of readiness.
+
+**Answer: A. Set training requirements by duty, observe the operator perform each assigned task safely, and record the evaluator's findings.**
+
+Training should address the hazards and controls of each assigned duty. A documented performance check shows that the operator can apply those controls on the job.
+
+### 225: Safety plan, IIPP and OSHA (medium)
+
+After a utility merges two field crews, operators receive conflicting assignments and safety follow-ups are delayed. How should the manager redesign reporting relationships and supervisory spans?
+
+- **A.** Have both supervisors direct both crews and rotate responsibility for resolving assignment conflicts each week.
+- **B.** Assign each operator a primary supervisor and size crew assignments by workload, risk, and geographic coverage.
+- **C.** Assign work through dispatch and rotate safety oversight among supervisors according to daily availability.
+- **D.** Assign each operator a primary supervisor and divide crews into equal headcounts across service areas.
+
+**Answer: B. Assign each operator a primary supervisor and size crew assignments by workload, risk, and geographic coverage.**
+
+A primary supervisor clarifies who sets priorities and follows up. A manageable span depends on the work, its risks, and crew locations as well as headcount.
+
+### 226: Safety plan, IIPP and OSHA (medium)
+
+A contractor will apply a solvent coating inside a plant building while operators work nearby. What should the supervisor arrange before work begins?
+
+- **A.** File the coating specifications and set acceptance test criteria
+- **B.** Collect the contractor's injury record and review past trends
+- **C.** Exchange hazard information and coordinate controls for the shared area
+- **D.** Ask the contractor to work at night so that the plant's operators need no briefing
+
+**Answer: C. Exchange hazard information and coordinate controls for the shared area**
+
+Shared-worksite hazard communication covers chemicals brought in by contractors as well as existing hazards, so hazards and controls are coordinated.
+
+### 227: Safety plan, IIPP and OSHA (medium)
+
+Two regulators' letters give different due dates for the same report. What should the manager do?
+
+- **A.** Ask for written clarification and meet the earlier date
+- **B.** Wait until one of the two dates has passed
+- **C.** Pick the later date, since it allows more time to finish
+- **D.** Send no report until the letters agree
+
+**Answer: A. Ask for written clarification and meet the earlier date**
+
+Written clarification protects the utility, and the earlier date avoids a violation in the meantime.
+
+### 228: Safety plan, IIPP and OSHA (medium)
+
+What must be included in a respiratory protection program?
+
+- **A.** A list of brands sold in local stores
+- **B.** A record of the weather on days of use
+- **C.** A spare mask for each visitor to the plant
+- **D.** Medical evaluation, fit testing and training
+
+**Answer: D. Medical evaluation, fit testing and training**
+
+OSHA requires a written program with those elements when respirators are required.
+
+### 229: Safety plan, IIPP and OSHA (medium)
+
+How can a manager check that safety training has changed work habits?
+
+- **A.** Compare the length of this year's class with last
+- **B.** Watch tasks in the field against the procedure
+- **C.** Count the names on the sign-in sheet from class
+- **D.** Ask the trainer how the class seemed to go
+
+**Answer: B. Watch tasks in the field against the procedure**
+
+Direct observation shows whether people use what they were taught.
+
+### 230: Safety plan, IIPP and OSHA (medium)
+
+What is the best response to repeated backflow test failures at a hospital?
+
+- **A.** Remove the device and note the location
+- **B.** Accept the device if water use is low
+- **C.** Require repair and retest by a set date
+- **D.** Wait until the next yearly test
+
+**Answer: C. Require repair and retest by a set date**
+
+A hospital is a high hazard. The utility must enforce repair or shut off the service.
+
+### 231: Safety plan, IIPP and OSHA (medium)
+
+During a records review, an operator finds a transcription error and confirms the correct value on the original instrument record. Which correction best preserves the audit trail?
+
+- **A.** Retain the original entry and document the correction, source, date, and initials.
+- **B.** Keep the original entry and explain the difference at the next shift meeting.
+- **C.** Enter the corrected value in the shift log and leave the report as submitted.
+- **D.** Replace the original entry and retain the corrected value in the monthly summary.
+
+**Answer: A. Retain the original entry and document the correction, source, date, and initials.**
+
+A traceable correction shows what changed, why the corrected value is supported, and who made the change. It also preserves the original entry for review.
+
+### 232: Safety plan, IIPP and OSHA (hard)
+
+A traffic diversion moves heavy trucks closer to a protected trench. The detour meets the traffic plan, but the trench evaluation assumed trucks would be farther away. What is the best supervisory decision?
+
+- **A.** Assign extra spotters and retain the existing trench evaluation
+- **B.** Continue trench work because the detour meets the traffic plan
+- **C.** Limit worker time in the trench while keeping the detour in place
+- **D.** Hold trench entry pending evaluation of the revised vehicle loading
+
+**Answer: D. Hold trench entry pending evaluation of the revised vehicle loading**
+
+Traffic controls and trench protection address different hazards. The closer truck route changes the loading assumptions and calls for a new trench evaluation.
+
+### 233: Safety plan, IIPP and OSHA (medium)
+
+New crew members enter different valve position codes for the same field condition. The codes are defined on the work order form. What should the supervisor do to check whether the crew can use them consistently?
+
+- **A.** Have the crew code the same field examples and discuss any differences
+- **B.** Ask the next shift to review older entries and flag gaps in the log
+- **C.** Assign each employee a different route and compare completed work totals
+- **D.** Send the crew another copy of the form and confirm that it arrived
+
+**Answer: A. Have the crew code the same field examples and discuss any differences**
+
+Using the same examples reveals whether employees interpret the codes the same way and lets the supervisor resolve misunderstandings directly.
+
+### 234: Safety plan, IIPP and OSHA (hard)
+
+A permit covers visual inspection inside a clearwell. After acceptable atmospheric readings are recorded, the crew proposes applying a solvent-based coating during the same entry. What should the entry supervisor require?
+
+- **A.** Increase reading frequency and continue under the visual inspection authorization
+- **B.** Add a coating notation to the permit and retain the original controls
+- **C.** Shorten the entry period and keep the inspection ventilation arrangement
+- **D.** Suspend the task change until coating hazards and permit controls are reevaluated
+
+**Answer: D. Suspend the task change until coating hazards and permit controls are reevaluated**
+
+Coating can introduce vapor and ignition hazards that were not evaluated for visual inspection. Acceptable initial readings describe the atmosphere at the time of testing, not the conditions during different work.
+
+### 235: Safety plan, IIPP and OSHA (hard)
+
+A plant plans to switch to a more concentrated form of the same acid at an adjusted feed rate for the same finished pH. What review should the supervisor require first?
+
+- **A.** Review sampling frequency and update the control chart
+- **B.** Reassess transfer equipment, exposure controls, and spill readiness
+- **C.** Order a smaller first delivery and compare the two acids in the monthly report
+- **D.** Confirm finished pH and verify the feed pump calibration
+
+**Answer: B. Reassess transfer equipment, exposure controls, and spill readiness**
+
+The finished-water target does not establish that handling the stronger product carries the same risks, so equipment and worker protections are reviewed first.
+
+### 236: Safety plan, IIPP and OSHA (hard)
+
+Two crews are servicing equipment under a group lockout. One crew finishes, but the other is still working. What condition governs restoration of energy?
+
+- **A.** The first crew signs off and the remaining crew receives notice
+- **B.** The two crew leads agree the finished equipment can run
+- **C.** Each exposed worker is accounted for and protections are properly cleared
+- **D.** The control room verifies the start controls are still in stop
+
+**Answer: C. Each exposed worker is accounted for and protections are properly cleared**
+
+Group lockout must protect each exposed worker until that worker is clear and the required release conditions are met. One crew finishing does not permit reenergization.
+
+### 237: Safety plan, IIPP and OSHA (hard)
+
+For a water main repair next to a building footing, the crew confirms that the trench shield is rated for the trench conditions, properly installed, and long enough to protect the full work area. Which safety issue still needs to be evaluated before digging beside the footing?
+
+- **A.** Whether the excavation could undermine the footing
+- **B.** Whether the shield is rated for the trench conditions
+- **C.** Whether the shield is installed in the proper position
+- **D.** Whether the shield extends across the full work area
+
+**Answer: A. Whether the excavation could undermine the footing**
+
+A trench shield protects workers inside it during a cave-in but does not support the building footing. Before digging beside the footing, evaluate whether removing soil could undermine it.
+
+### 238: Safety plan, IIPP and OSHA (hard)
+
+During an outage, a crew plans to power a booster station's installed wiring with a portable generator. What prevents generator power from reaching utility lines that a line crew expects to be de-energized?
+
+- **A.** A generator breaker sized for the station load
+- **B.** A surge protector at the station service panel
+- **C.** Transfer equipment that isolates the utility supply
+- **D.** A grounding electrode installed at the generator
+
+**Answer: C. Transfer equipment that isolates the utility supply**
+
+Properly configured transfer equipment separates the utility supply from the generator source. Grounding and overcurrent protection do not prevent backfeed through a connected supply path.
+
+### 239: Safety plan, IIPP and OSHA (hard)
+
+A California system's plan calls for a 7-foot trench that workers will enter. What does Cal/OSHA require of the employer before the work?
+
+- **A.** A burn permit
+- **B.** A diving plan
+- **C.** A noise survey
+- **D.** A trench permit
+
+**Answer: D. A trench permit**
+
+Title 8, section 341 covers trenches 5 feet or deeper that a person must enter. Some employers hold an annual permit.
+
+### 240: Water conservation planning (hard)
+
+What does a water audit compare for a system?
+
+- **A.** Water used this year against last year's rainfall
+- **B.** Water produced against water accounted for
+- **C.** Water stored against the tank's total volume
+- **D.** Water treated against the plant's design flow
+
+**Answer: B. Water produced against water accounted for**
+
+A water audit compares the volume produced with the volume billed and otherwise accounted for, to quantify losses in the system.
+
+### 241: Water conservation planning (hard)
+
+What does a high unaccounted-for water figure suggest?
+
+- **A.** Low chlorine use or a higher tank level
+- **B.** Leakage, metering error or unbilled use
+- **C.** Accurate metering and very little leakage
+- **D.** Customers who have cut their water use
+
+**Answer: B. Leakage, metering error or unbilled use**
+
+A large gap between produced and accounted-for water points to real losses from leaks and apparent losses from metering or unbilled use.
+
+### 242: Water conservation planning (hard)
+
+Why does a manager track the water loss rate over time?
+
+- **A.** A steady rate means that no leaks exist
+- **B.** A rising rate shows that customers use more
+- **C.** A rising rate signals leaks or metering issues
+- **D.** A falling rate means the meters are failing
+
+**Answer: C. A rising rate signals leaks or metering issues**
+
+Trending the loss rate flags growing leakage or metering problems so the manager can target leak detection and meter repair.
+
+### 243: Water conservation planning (medium)
+
+Which action reduces real water losses in a system?
+
+- **A.** Prosecuting customers who take water illegally
+- **B.** Correcting billing errors in the office
+- **C.** Replacing slow customer meters with new ones
+- **D.** An active leak detection and repair program
+
+**Answer: D. An active leak detection and repair program**
+
+An active leak detection and repair program finds and fixes leaks, directly cutting real losses and the cost of lost water.
+
+### 244: Water conservation planning (medium)
+
+A drought order asks for a 15 percent cut in use. What should the plan track first?
+
+- **A.** Use by customer class against a baseline
+- **B.** The age of the pumps in each zone
+- **C.** The number of drought signs put on display
+- **D.** The chlorine dose used in each month
+
+**Answer: A. Use by customer class against a baseline**
+
+A baseline by class shows who is saving and where outreach or limits are needed.
+
+### 245: Water conservation planning (hard)
 
 Why does an ORC track water production costs over time?
 
-- **A.** They inform rate-setting and reveal rising energy or chemical use
-- **B.** They set the meter size installed at each service
-- **C.** They raise the pressure available in each zone
-- **D.** They lower the chlorine demand of the delivered water across the whole service area
+- **A.** They guide rate-setting and reveal rising energy use
+- **B.** They determine how many samples the state requires
+- **C.** They set the certification grade of the operators
+- **D.** They show which customers have a leak in their home
 
-**Answer: A. They inform rate-setting and reveal rising energy or chemical use**
+**Answer: A. They guide rate-setting and reveal rising energy use**
 
 Tracking production costs informs rate-setting and flags rising energy or chemical use that erodes efficiency.
 
-### 309: Water conservation planning (hard)
+### 246: Water loss, condition and planning (hard)
 
-Which conservation measure most directly reduces real water loss?
+How is a step test used to find leakage in a zone?
 
-- **A.** A public campaign to shorten customer showers
-- **B.** A leak detection and repair program on the mains
-- **C.** A change to the printed distribution map scale
-- **D.** A rate increase applied to every customer class
+- **A.** Walk the route in steps and look for wet soil
+- **B.** Close valves in order and watch the night flow
+- **C.** Raise the pressure in steps until a pipe breaks
+- **D.** Lower the chlorine in steps and test each tap
 
-**Answer: B. A leak detection and repair program on the mains**
+**Answer: B. Close valves in order and watch the night flow**
 
-Real losses are physical leakage, so a leak detection and repair program on the mains most directly reduces them.
+The drop in flow when a section is closed shows how much water that section was using or losing.
 
-### 310: Water conservation planning (hard)
+### 247: Water loss, condition and planning (hard)
 
-An energy-conservation review targets pump stations. Which practice conserves the most energy?
+Why does a manager prioritize mains for replacement?
 
-- **A.** Throttling every pump hard against its discharge
-- **B.** Raising the chlorine dose at each station
-- **C.** Operating pumps near their best efficiency point
-- **D.** Cycling pumps on and off as often as possible
+- **A.** The newest and the longest mains rank worst
+- **B.** The mains with the most valves rank worst
+- **C.** Pipe color and street name rank the worst
+- **D.** Break history and condition rank worst
 
-**Answer: C. Operating pumps near their best efficiency point**
+**Answer: D. Break history and condition rank worst**
 
-Operating near best efficiency and avoiding needless throttling and cycling conserves energy at pump stations.
+Break history, age, material and condition rank which mains are nearest failure so replacement funds target the highest-risk pipe.
 
-### 311: Water conservation planning (hard)
+### 248: Water loss, condition and planning (medium)
 
-A conservation plan sets a target to cut non-revenue water. Which pair of actions supports that target?
+How does pipe material choice affect long-term cost?
 
-- **A.** A new map scale and relabeled symbols
-- **B.** More flushing and larger service meters
-- **C.** Higher pressure and faster valve closure
-- **D.** Leak detection and meter accuracy improvement
+- **A.** The color of the pipe wall drives the cost
+- **B.** The brand name on the pipe drives the cost
+- **C.** Corrosion resistance and life drive cost
+- **D.** The weight of the pipe sets its yearly cost
 
-**Answer: D. Leak detection and meter accuracy improvement**
+**Answer: C. Corrosion resistance and life drive cost**
 
-Non-revenue water falls through leak detection and better meter accuracy, the core actions a conservation plan directs.
+Material corrosion resistance and service life, not just first cost, drive long-term cost, so selection weighs the life-cycle view.
 
-### 312: Additional disinfection program decisions (medium)
+### 249: Water loss, condition and planning (medium)
 
-A residual trend drifts down across the system over a month with no main breaks. As ORC, what do you investigate first?
+Why is main condition assessment part of asset management?
 
-- **A.** Rising demand or water age consuming the residual
-- **B.** A sudden rise in the source supply pressure
-- **C.** A cooler water temperature at the plant only
-- **D.** A larger diameter installed on the trunk mains
+- **A.** It guides renewal before costly failures
+- **B.** It tells customers when to expect a rate cut
+- **C.** It sets the chlorine dose for older mains
+- **D.** It replaces the need for a system map
 
-**Answer: A. Rising demand or water age consuming the residual**
+**Answer: A. It guides renewal before costly failures**
 
-A gradual system-wide residual decline usually reflects rising demand or water age, which the manager investigates first.
+Assessing main condition, by break records and inspection, guides planned renewal before failures drive emergency cost and water loss.
 
-### 313: Additional disinfection program decisions (hard)
+### 250: Water loss, condition and planning (medium)
 
-You set the free-chlorine target at the plant to hold a residual at the system edge. What governs the target you choose?
+Why does a manager track main break frequency?
 
-- **A.** The pressure rating of the mains along the route
-- **B.** The demand and travel time out to the farthest point
-- **C.** The meter size installed at the farthest service
-- **D.** The printed scale used on the system map
+- **A.** Falling breaks signal that valves are failing
+- **B.** Steady breaks signal that a main is oversized
+- **C.** Rising breaks signal pipe nearing end of life
+- **D.** Rising breaks signal a drop in demand
 
-**Answer: B. The demand and travel time out to the farthest point**
+**Answer: C. Rising breaks signal pipe nearing end of life**
 
-The plant target is set so a residual survives the demand and travel time out to the farthest customer.
+A rising break rate on a main signals it is nearing the end of its service life, moving it up the replacement priority list.
 
-### 314: Additional disinfection program decisions (medium)
+### 251: Water loss, condition and planning (medium)
 
-A monitoring site at a dead end repeatedly shows the lowest residual. What program step addresses it?
+Why plan mains work with other buried utilities?
 
-- **A.** A scheduled flushing routine to restore circulation there
-- **B.** A higher pressure rating for the dead-end main
-- **C.** A rate increase applied to customers on that street
-- **D.** A larger printed symbol for that site on the map
+- **A.** Coordination lets pipes share a joint trench
+- **B.** Coordination lets crews skip utility locates
+- **C.** Coordination removes the need for permits
+- **D.** Coordination cuts cost and surface disruption
 
-**Answer: A. A scheduled flushing routine to restore circulation there**
+**Answer: D. Coordination cuts cost and surface disruption**
 
-Residual lags at stagnant dead ends, so a scheduled flushing routine restores circulation and a measurable residual.
+Coordinating mains projects with other utilities and paving reduces repeated excavation, cost and disruption to the public.
 
-### 315: Additional disinfection program decisions (medium)
+### 252: Water loss, condition and planning (hard)
 
-Why does your disinfection program log daily residuals at fixed points?
+Which rehabilitation option restores an old main without full replacement?
 
-- **A.** The log sets the meter size used at each connection
-- **B.** The log lowers the chlorine demand of the source water
-- **C.** Trends catch developing demand or decay before a failure
-- **D.** The log raises the pressure available in the service area
+- **A.** Wrapping the outside of the pipe with tape
+- **B.** Cleaning and lining the existing pipe
+- **C.** Raising the pressure in the existing pipe
+- **D.** Closing the pipe and feeding it from both ends
 
-**Answer: C. Trends catch developing demand or decay before a failure**
+**Answer: B. Cleaning and lining the existing pipe**
 
-A residual log reveals trends, so the manager can act on rising demand or decay before a point falls out of compliance.
+Cleaning and lining removes deposits and restores a smooth interior, extending a main service life without full replacement.
 
-### 316: Administering compliance and budgets (hard)
+### 253: Water loss, condition and planning (medium)
 
-An ORC builds the operating budget for the coming year. Which items belong in an O&M budget?
+The asset manager can replace one of four similar-age mains. Which main has the strongest risk-based case for replacement?
 
-- **A.** The printed scale used on the distribution map
-- **B.** The chlorine residual held in the storage tanks throughout the affected pressure zone
-- **C.** The pressure rating stamped on each valve
-- **D.** Labor, chemicals, energy, supplies and professional services
+- **A.** A good-condition main that is a secondary feed to a hospital.
+- **B.** A repeatedly failing main that is the primary feed to a hospital.
+- **C.** A similarly failing main in a loop with several alternate feeds.
+- **D.** A lightly deteriorated main beneath a low-traffic street with alternate feeds.
 
-**Answer: D. Labor, chemicals, energy, supplies and professional services**
+**Answer: B. A repeatedly failing main that is the primary feed to a hospital.**
 
-An O&M budget covers recurring costs such as labor, chemicals, energy, supplies and services needed to run the system.
+Risk-based prioritization combines likelihood and consequence of failure, making repeated failures on a critical feed a stronger concern than age alone.
 
-### 317: Administering compliance and budgets (hard)
+### 254: Water loss, condition and planning (medium)
 
-Why does an ORC separate capital costs from operating costs in the budget?
+How should a manager choose which mains to replace first?
 
-- **A.** Capital lowers the chlorine demand of the water
-- **B.** The split rescales the printed system map
-- **C.** Capital funds long-lived assets while O&M funds yearly operation
-- **D.** Operating costs raise the pressure rating of valves during routine system operation
+- **A.** Date of the last rate increase
+- **B.** Number of valves painted that year
+- **C.** Closest distance to the city hall
+- **D.** Break history and effect of failure
 
-**Answer: C. Capital funds long-lived assets while O&M funds yearly operation**
+**Answer: D. Break history and effect of failure**
 
-Capital budgets fund long-lived assets and O&M funds recurring operation, so separating them supports sound financial planning.
+Risk-based ranking combines likelihood and consequence.
 
-### 318: Administering compliance and budgets (medium)
+### 255: Water loss, condition and planning (hard)
 
-A compliance calendar tracks every monitoring and reporting deadline. What does managing it prevent?
+Which finding makes a main a poor candidate for cement mortar lining?
 
-- **A.** A fall in the chlorine demand of the source water
-- **B.** A rise in the pressure available across the system
-- **C.** A change to the scale printed on the system map
-- **D.** Missed deadlines that are themselves reportable violations
+- **A.** The pipe has rust deposits inside
+- **B.** The pipe carries drinking water
+- **C.** The pipe wall is structurally weak
+- **D.** The pipe has a low C factor
 
-**Answer: D. Missed deadlines that are themselves reportable violations**
+**Answer: C. The pipe wall is structurally weak**
 
-A compliance calendar prevents missed monitoring and reporting deadlines, each of which is a reportable violation.
+Lining improves flow and water quality but adds little strength.
 
-### 319: Administering compliance and budgets (medium)
+### 256: Water loss, condition and planning (hard)
 
-An ORC must certify that CDPH water-quality regulations were followed. What supports that certification?
+Break counts rose after a utility began tracking service-line leaks in the same category as main breaks. The supervisor wants to know whether main reliability actually worsened. Which comparison best answers that question?
 
-- **A.** Complete monitoring records and compliance documentation
-- **B.** A higher pressure reading in each pressure zone
-- **C.** A lower chlorine demand in the finished water
-- **D.** An updated printed scale on the system map
+- **A.** Main breaks per mile of main in each period using the same main-break definition
+- **B.** Repair labor hours per work order in each period using completed crew time sheets
+- **C.** All leak reports per active connection in each period using the current combined category
+- **D.** Main repair material costs per mile in each period using current warehouse prices
 
-**Answer: A. Complete monitoring records and compliance documentation**
+**Answer: A. Main breaks per mile of main in each period using the same main-break definition**
 
-Complete monitoring and compliance records support the ORC's certification that water-quality regulations were met.
+Keeping the event definition consistent prevents a reporting change from looking like a reliability change. A per-mile rate also accounts for changes in the amount of main in service.
 
-### 320: Water loss, condition and replacement planning (hard)
+### 257: Water loss, condition and planning (hard)
 
-A condition assessment ranks mains for replacement. Which history most flags a main near end of life?
+A well station delivers low flow. Gauges just upstream and downstream of a discharge valve read nearly the same at no flow, but the pressure drop across the valve is much greater than normal while pumping. What does this pattern point to?
 
-- **A.** A change to the meter size on its service taps
-- **B.** Frequent breaks and declining carrying capacity
-- **C.** A recent rise in the pressure rating of the pipe
-- **D.** A drop in the chlorine demand of the water in it
+- **A.** A downstream tank imposing higher system pressure
+- **B.** A worn impeller producing less total pump head
+- **C.** A falling aquifer level increasing the lift required
+- **D.** A partly closed or obstructed discharge valve
 
-**Answer: B. Frequent breaks and declining carrying capacity**
+**Answer: D. A partly closed or obstructed discharge valve**
 
-Frequent breaks and falling capacity mark a main near end of life, so the condition program ranks it high for replacement.
+An unusually large pressure drop between taps that bracket the valve during flow points to excess resistance at the valve. Static readings can equalize even when the valve restricts flow.
 
-### 321: Water loss, condition and replacement planning (hard)
+### 258: Corrosivity and Langelier interpretation (hard)
 
-As ORC you target real water loss in the distribution system. Which program most directly cuts it?
+How does a manager interpret a negative Langelier Index?
 
-- **A.** A change to the printed distribution map scale
-- **B.** A leak detection and repair program on the mains
-- **C.** A rate increase applied to every customer class
-- **D.** A public campaign to shorten customer showers
+- **A.** The index has no bearing on corrosion
+- **B.** The water tends to be corrosive and dissolve scale
+- **C.** The water stays safe from corrosion then
+- **D.** The water tends to deposit protective scale
 
-**Answer: B. A leak detection and repair program on the mains**
+**Answer: B. The water tends to be corrosive and dissolve scale**
 
-Real losses are physical leakage, so a leak detection and repair program on the mains most directly reduces them.
+A negative index indicates undersaturation, so the water tends to dissolve calcium carbonate and be corrosive, prompting treatment review.
 
-### 322: Water loss, condition and replacement planning (hard)
+### 259: Corrosivity and Langelier interpretation (hard)
 
-A main shows a dropping C-factor and rising breaks over years. What does this combination indicate?
+Which adjustment shifts water toward a protective balance?
 
-- **A.** A rise in the pressure rating of that main
-- **B.** A fall in the chlorine demand of the water
-- **C.** Aging and corrosion pointing toward replacement
-- **D.** A surplus of capacity on that section of main
+- **A.** Holding the water at a very low pH
+- **B.** Removing all alkalinity from the water
+- **C.** Raising pH and alkalinity toward saturation
+- **D.** Lowering pH well below the saturation point
 
-**Answer: C. Aging and corrosion pointing toward replacement**
+**Answer: C. Raising pH and alkalinity toward saturation**
 
-A falling C-factor with rising breaks signals aging and corrosion, directing the main toward the replacement program.
+Raising pH and alkalinity toward calcium carbonate saturation shifts the index positive, favoring a thin protective scale over corrosion.
 
-### 323: Water loss, condition and replacement planning (hard)
+### 260: Corrosivity and Langelier interpretation (hard)
 
-Why does an ORC weigh pipe material against soil conditions when planning replacement?
+Why does a manager interpret the index with other data?
 
-- **A.** Aggressive soils can corrode some materials and shorten life
-- **B.** The material fixes the pressure available to customers
-- **C.** The material sets the chlorine residual the pipe carries
-- **D.** The material determines the printed map scale used
+- **A.** Scaling and corrosion depend on more than one factor
+- **B.** Scaling depends on the price of the chemicals
+- **C.** The index measures bacteria and not corrosion
+- **D.** The index is a legal limit that must be reported
 
-**Answer: A. Aggressive soils can corrode some materials and shorten life**
+**Answer: A. Scaling and corrosion depend on more than one factor**
 
-Aggressive soils corrode some materials, so matching pipe material to soil conditions extends service life in replacement planning.
+The index is a directional indicator, so a manager weighs it with pH, alkalinity, temperature and lead-copper results before acting.
 
-### 324: Water loss, condition and replacement planning (hard)
-
-A leak survey finds most loss on a few old cast-iron mains. What does this focus support?
-
-- **A.** Raising the pressure across the whole system
-- **B.** Lowering the chlorine demand of the source water
-- **C.** Rescaling the printed distribution system map
-- **D.** Prioritizing those mains in the replacement program
-
-**Answer: D. Prioritizing those mains in the replacement program**
-
-Concentrated loss on specific old mains supports prioritizing them for replacement, directing capital where losses are greatest.
-
-### 325: Water loss, condition and replacement planning (medium)
-
-How does tuberculation in an aging main affect its hydraulic capacity?
-
-- **A.** It raises the pressure rating of the affected pipe
-- **B.** It narrows the bore and roughens the wall, cutting capacity
-- **C.** It increases the chlorine residual carried in the water
-- **D.** It smooths the wall and raises the carrying capacity
-
-**Answer: B. It narrows the bore and roughens the wall, cutting capacity**
-
-Tuberculation reduces the effective diameter and roughens the surface, so friction rises and carrying capacity falls.
-
-### 326: Water loss, condition and replacement planning (hard)
-
-A restrained-joint design is specified where a thrust block will not hold. Why is it chosen?
-
-- **A.** It resists thrust where poor soil blocks a conventional block
-- **B.** It lowers the chlorine demand exerted by the water
-- **C.** It measures the flow passing through the fitting
-- **D.** It raises the pressure the pipe is able to carry
-
-**Answer: A. It resists thrust where poor soil blocks a conventional block**
-
-Restrained joints lock pipe to resist thrust where poor soil or tight space make a conventional thrust block impractical.
-
-### 327: Water loss, condition and replacement planning (medium)
-
-As ORC you review allowable leak loss after a main pressure test. What do the records document?
-
-- **A.** That the chlorine demand of the water fell
-- **B.** That the meter size at each service changed
-- **C.** That the joints met the acceptance limit for leakage
-- **D.** That the pressure available in the system rose
-
-**Answer: C. That the joints met the acceptance limit for leakage**
-
-Pressure-test records show the tested main lost no more than the allowed amount, documenting that the joints are sound.
-
-### 328: Water loss, condition and replacement planning (medium)
-
-Why does an ORC notify customers before a planned main shutdown and flush?
-
-- **A.** Flushing raises the pressure at every one of the service taps
-- **B.** Flushing lowers the chlorine demand exerted by the source
-- **C.** Flushing changes the meter size used at each connection
-- **D.** Flushing can briefly discolor water, which they should expect
-
-**Answer: D. Flushing can briefly discolor water, which they should expect**
-
-Flushing can stir sediment and discolor water briefly, so advance notice lets customers plan around it.
-
-### 329: Corrosivity and Langelier interpretation (hard)
-
-A source's Langelier Index is calculated as strongly negative. As ORC, how do you interpret it?
-
-- **A.** The water carries a high residual to the system edge
-- **B.** The water is scale-forming and protects the pipe
-- **C.** The water is neutral and needs no corrosion control
-- **D.** The water is corrosive and tends to dissolve metal
-
-**Answer: D. The water is corrosive and tends to dissolve metal**
-
-A negative Langelier Index indicates corrosive, metal-dissolving water, prompting corrosion-control measures.
-
-### 330: Corrosivity and Langelier interpretation (hard)
-
-After a source change the Langelier Index turns positive. What do you expect in the system?
-
-- **A.** A tendency to deposit scale rather than dissolve metal
-- **B.** A higher chlorine residual at the system edge
-- **C.** More corrosive water releasing lead and copper
-- **D.** No change to the metals released at the taps
-
-**Answer: A. A tendency to deposit scale rather than dissolve metal**
-
-A positive index indicates scale-forming water, less likely to dissolve metals than corrosive, negative-index water.
-
-### 331: Corrosivity and Langelier interpretation (hard)
-
-Lead and copper rose at taps and the index is negative. Which corrosion-control goal fits?
-
-- **A.** Making the water more corrosive to clear deposits
-- **B.** Shifting the water toward a less corrosive, slightly scaling condition
-- **C.** Raising the residual to offset the metal release
-- **D.** Leaving the chemistry unchanged and flushing taps under normal operating conditions
-
-**Answer: B. Shifting the water toward a less corrosive, slightly scaling condition**
-
-Corrosive water releases metals, so corrosion control shifts chemistry toward a less corrosive, slightly scale-forming condition.
-
-### 332: Corrosivity and Langelier interpretation (hard)
+### 261: Corrosivity and Langelier interpretation (hard)
 
 Why does an ORC interpret the Langelier Index rather than rely on pH alone?
 
-- **A.** It reports the pressure available at the taps
-- **B.** It measures only the chlorine demand of the water
-- **C.** It combines pH, alkalinity, hardness and temperature effects
-- **D.** It fixes the meter size at each service connection
+- **A.** It shows how much head is lost to pipe friction
+- **B.** It measures the coliform risk and the turbidity
+- **C.** It gives the chlorine dose in place of a residual test
+- **D.** It combines pH, alkalinity, hardness and temperature effects
 
-**Answer: C. It combines pH, alkalinity, hardness and temperature effects**
+**Answer: D. It combines pH, alkalinity, hardness and temperature effects**
 
 The index integrates pH, alkalinity, calcium and temperature, giving a fuller corrosion picture than pH alone.
 
-### 333: Corrosivity and Langelier interpretation (hard)
+### 262: Corrosivity and Langelier interpretation (easy)
 
-Customers on one street report blue-green staining with elevated copper. What does this point to?
+A coastal utility sees conductivity rise in a supply well while turbidity remains low. Which follow-up result would best support concern about saltwater mixing?
 
-- **A.** A high chlorine residual reaching the customer taps
-- **B.** Corrosive water dissolving copper from household plumbing
-- **C.** A larger meter size needed at those service connections
-- **D.** A low working pressure available only to those customers
+- **A.** An increase in suspended clay
+- **B.** An increase in dissolved oxygen
+- **C.** An increase in dissolved chloride
+- **D.** An increase in total organic carbon
 
-**Answer: B. Corrosive water dissolving copper from household plumbing**
+**Answer: C. An increase in dissolved chloride**
 
-Corrosive water dissolves copper from plumbing, producing blue-green staining and elevated copper at the tap.
+Chloride is a major ion in seawater. Rising chloride supports the saltwater-mixing hypothesis, although other chloride sources should also be considered.
 
-### 334: Corrosivity and Langelier interpretation (hard)
+### 263: Corrosivity and Langelier interpretation (medium)
 
-How are corrosion in the system and lead-copper levels related?
+A groundwater system reports a negative Langelier Saturation Index for finished water. What conclusion is supported by that result?
 
-- **A.** Corrosive water dissolves lead and copper into the water
-- **B.** Corrosion raises the chlorine residual at the customer tap
-- **C.** Corrosion increases the meter size needed at a service
-- **D.** Corrosion lowers the pressure available to customers only
+- **A.** The water is causing uniform corrosion of steel
+- **B.** The water is undersaturated with calcium carbonate
+- **C.** The water is releasing copper from service lines
+- **D.** The water is depositing calcium carbonate scale
 
-**Answer: A. Corrosive water dissolves lead and copper into the water**
+**Answer: B. The water is undersaturated with calcium carbonate**
 
-Corrosion dissolves metals from pipe and plumbing, so corrosive water tends to raise lead and copper at the tap.
+A negative index indicates undersaturation with respect to calcium carbonate. The index does not directly measure metal corrosion or release.
 
-### 335: Contaminants and source monitoring (medium)
+### 264: Corrosivity and Langelier interpretation (medium)
 
-Nitrate rises at a well near farmland and septic systems. What is the likely source?
+An operator asks how an orthophosphate corrosion inhibitor differs from a chemical added chiefly to raise pH. What is orthophosphate used to do?
 
-- **A.** Air drawn inward through the storage tank vent screen
-- **B.** Chlorine added during the disinfection step at the well
-- **C.** Iron released from the inside of the distribution pipe
-- **D.** Fertilizer and wastewater seeping into the groundwater
+- **A.** Promote protective films on metal surfaces
+- **B.** Remove dissolved calcium before distribution
+- **C.** Strip dissolved carbon dioxide from water
+- **D.** Raise alkalinity to stabilize the finished pH
 
-**Answer: D. Fertilizer and wastewater seeping into the groundwater**
+**Answer: A. Promote protective films on metal surfaces**
 
-Nitrate commonly enters groundwater from fertilizer and septic or wastewater sources, and high levels are a health concern.
+Orthophosphate can help form or maintain protective films on susceptible plumbing materials, reducing metal release when the treatment is appropriate for the water.
 
-### 336: Contaminants and source monitoring (medium)
+### 265: Corrosivity and Langelier interpretation (hard)
 
-Why is elevated nitrate a particular health concern an ORC monitors closely?
+A blended groundwater supply meets its pH target when it leaves the plant, but pH falls overnight at a dead end. Free chlorine remains near the plant value, alkalinity is nearly unchanged, and dissolved carbon dioxide is higher. Which interpretation best fits these findings?
 
-- **A.** It lowers the working pressure held within the service mains
-- **B.** It raises the chlorine demand of the delivered water sharply
-- **C.** It poses a serious risk to very young bottle-fed infants
-- **D.** It increases the mineral hardness found in the delivered water
+- **A.** Acid production is consuming a substantial fraction of the water's alkalinity.
+- **B.** Calcium carbonate precipitation is removing substantial alkalinity from the water.
+- **C.** Carbon dioxide accumulation is shifting carbonate equilibrium in the dead end.
+- **D.** A drop in plant alkali feed is reaching the dead end ahead of the plant sample.
 
-**Answer: C. It poses a serious risk to very young bottle-fed infants**
+**Answer: C. Carbon dioxide accumulation is shifting carbonate equilibrium in the dead end.**
 
-High nitrate is especially dangerous to infants, so it carries a health-based MCL and is watched at vulnerable sources.
+Higher dissolved carbon dioxide can depress pH without materially changing total alkalinity. The nearly unchanged alkalinity argues against substantial acid consumption of the buffer or carbonate precipitation.
 
-### 337: Contaminants and source monitoring (hard)
+### 266: Corrosivity and Langelier interpretation (hard)
 
-A well shows a synthetic organic compound traced to a nearby industrial site. What category is this?
+After aeration, a groundwater sample's pH rises while alkalinity and hardness remain essentially unchanged. Which mechanism best explains those results?
 
-- **A.** An organic contaminant from an industrial source
-- **B.** A disinfection by-product formed in the mains
-- **C.** A hardness mineral deposited as pipe scale
-- **D.** An inorganic mineral dissolved from the aquifer rock
+- **A.** Loss of dissolved carbon dioxide to air
+- **B.** Dissolution of calcium carbonate into water
+- **C.** Precipitation of dissolved calcium carbonate
+- **D.** Oxidation of dissolved iron by oxygen
 
-**Answer: A. An organic contaminant from an industrial source**
+**Answer: A. Loss of dissolved carbon dioxide to air**
 
-Synthetic organic compounds from industrial activity are organic contaminants, distinct from inorganic minerals or by-products.
+Carbon dioxide loss shifts the carbonate equilibrium and raises pH without materially changing alkalinity or hardness. Calcium carbonate precipitation would lower both.
 
-### 338: Contaminants and source monitoring (hard)
+### 267: Contaminants and source monitoring (hard)
 
-A well shows elevated arsenic drawn from the aquifer. What category is this contaminant?
+A well's hexavalent chromium has been rising. Which California limit applies?
 
-- **A.** An organic solvent from a surface industrial spill
-- **B.** A coliform indicator organism from surface runoff
-- **C.** An inorganic contaminant from the geological source
-- **D.** A disinfection by-product formed during chlorination
+- **A.** 0.30 mg/L
+- **B.** 4.0 mg/L
+- **C.** 0.080 mg/L
+- **D.** 0.010 mg/L
 
-**Answer: C. An inorganic contaminant from the geological source**
+**Answer: D. 0.010 mg/L**
 
-Arsenic is a naturally occurring inorganic contaminant from geology, distinct from organic compounds or by-products.
+California set a primary MCL of 10 micrograms per liter for hexavalent chromium in 2024.
 
-### 339: Contaminants and source monitoring (hard)
+### 268: Contaminants and source monitoring (medium)
+
+Why does a manager track source water quality trends?
+
+- **A.** Trends replace the samples that rules require
+- **B.** Trends warn of contamination before it worsens
+- **C.** Trends show how much each customer will use
+- **D.** Trends set the pump speed for the next day
+
+**Answer: B. Trends warn of contamination before it worsens**
+
+Trending source quality warns of contamination or changing conditions early, so treatment and monitoring can be adjusted in time.
+
+### 269: Contaminants and source monitoring (hard)
 
 As ORC you design source monitoring for a new well. What should the program reflect?
 
-- **A.** The meter size installed at the wellhead
-- **B.** The pressure rating of the mains near the well
-- **C.** The printed scale used on the system map
+- **A.** The contaminants that cost the least to analyze
+- **B.** The contaminants customers mention most often
+- **C.** The contaminants found in the nearest river
 - **D.** The contaminants the source geology and land use suggest
 
 **Answer: D. The contaminants the source geology and land use suggest**
 
 Source monitoring targets the contaminants that the local geology and surrounding land use make likely, focusing the program.
 
-### 340: Contaminants and source monitoring (medium)
+### 270: Contaminants and source monitoring (medium)
 
-Heterotrophic plate counts climb in a low-turnover area with little residual. What does the trend suggest?
+A utility blends water from two wells. Each well has stable chemistry, but blended-water conductivity varies as pumping schedules change. Which check best tests whether operating changes explain the variation?
 
-- **A.** An increase in the working pressure at the services there
-- **B.** A loss of disinfectant residual and general regrowth there
-- **C.** A perfectly normal condition for that part of the system
-- **D.** A change in the meter size matched to those service lines
+- **A.** Compare blend conductivity with a simple average of the two source conductivities
+- **B.** Compare blend conductivity with simultaneous flow records and source conductivities
+- **C.** Compare blend conductivity with monthly totals for combined wellfield production
+- **D.** Compare blend conductivity with the run time of the larger pump
 
-**Answer: B. A loss of disinfectant residual and general regrowth there**
+**Answer: B. Compare blend conductivity with simultaneous flow records and source conductivities**
 
-Rising heterotrophic counts with low residual indicate regrowth and declining water quality in a stagnant area.
+If the wells have different conductivities, changes in their relative flows can shift the blended reading. Simultaneous flow and conductivity data test that explanation more directly than totals or run time.
 
-### 341: Groundwater, aquifers and protection (hard)
+### 271: Contaminants and source monitoring (medium)
+
+Two wells feed a common header before treatment. A supervisor wants to determine which well contributes elevated raw-water iron. Which sampling points best answer that question?
+
+- **A.** The common header upstream and downstream of treatment
+- **B.** Each treatment train outlet before finished storage
+- **C.** Each well discharge upstream of the common header
+- **D.** Two distribution taps served by the finished main
+
+**Answer: C. Each well discharge upstream of the common header**
+
+Sampling each discharge before the flows combine preserves each well's iron concentration and makes the contributions distinguishable.
+
+### 272: Contaminants and source monitoring (hard)
+
+Two distribution branches receive the same finished water and have comparable water age and temperature. Verified free residual drops sharply in an older unlined iron branch but holds in a parallel lined branch. Bench samples from the common inlet show little decay. Where should the operator focus the investigation?
+
+- **A.** On pipe-wall demand and deposits in the older branch.
+- **B.** On a reduced chlorine feed rate at the treatment plant.
+- **C.** On greater bulk-water demand leaving the treatment plant.
+- **D.** On greater bulk-water decay from longer travel in both branches.
+
+**Answer: A. On pipe-wall demand and deposits in the older branch.**
+
+Low decay in the bench samples and good residual in the lined branch argue against a common bulk-water problem. The localized loss points toward reactions at the older pipe wall or in its deposits.
+
+### 273: Contaminants and source monitoring (hard)
+
+A pumping test is stopped, and the water level recovers very slowly. What does this suggest?
+
+- **A.** A storage tank that is too small
+- **B.** A pump with too many stages
+- **C.** Low transmissivity or limited recharge
+- **D.** High transmissivity and strong recharge
+
+**Answer: C. Low transmissivity or limited recharge**
+
+Recovery data show how readily the aquifer supplies water to the well.
+
+### 274: Contaminants and source monitoring (hard)
+
+A nitrate level above its drinking-water limit is especially a concern for whom?
+
+- **A.** Adults over sixty-five years old
+- **B.** Industrial process water users
+- **C.** Outdoor lawn irrigation users
+- **D.** Infants under six months of age
+
+**Answer: D. Infants under six months of age**
+
+High nitrate can cause methemoglobinemia in infants, so its MCL protects this sensitive group.
+
+### 275: Contaminants and source monitoring (hard)
+
+Two finished-water iron samples read lower than usual. In the same analytical run, a known iron check standard also reads low, but the reagent blank is acceptable. What should the operator do before changing treatment?
+
+- **A.** Investigate the low recovery and confirm results with acceptable quality checks.
+- **B.** Accept the lower sample readings because the reagent blank was acceptable.
+- **C.** Increase the reported sample values by the reagent blank reading.
+- **D.** Reduce the treatment dose because both finished-water samples agree.
+
+**Answer: A. Investigate the low recovery and confirm results with acceptable quality checks.**
+
+An acceptable blank checks for background contamination but does not demonstrate accurate recovery. A low check-standard result calls the sample readings into question.
+
+### 276: Groundwater, aquifers and protection (hard)
+
+What do aquifer characteristics influence for a supply?
+
+- **A.** The chlorine dose that a tank will hold
+- **B.** The yield and quality well can give
+- **C.** The certification grade the operator needs
+- **D.** The color code used on the well's piping
+
+**Answer: B. The yield and quality well can give**
+
+Aquifer properties such as transmissivity and storage govern how much water a well can yield and often its quality, guiding supply planning.
+
+### 277: Groundwater, aquifers and protection (hard)
+
+What does a declining aquifer level signal to a manager?
+
+- **A.** A supply may need management or new sources
+- **B.** A pump that is delivering less than its rating
+- **C.** A supply that has begun to recharge quickly
+- **D.** A well screen that has just been cleaned
+
+**Answer: A. A supply may need management or new sources**
+
+A persistent drop in aquifer level warns that withdrawals may exceed recharge, prompting conservation, recharge or new supply planning.
+
+### 278: Groundwater, aquifers and protection (medium)
+
+Why does a manager track static and pumping water levels?
+
+- **A.** Trends tell when the casing was installed
+- **B.** Trends reveal how deep the next well should go
+- **C.** Trends reveal aquifer health and well performance
+- **D.** Trends show the chlorine demand of the well
+
+**Answer: C. Trends reveal aquifer health and well performance**
+
+Tracking static and pumping levels over time reveals aquifer decline and loss of well capacity, guiding maintenance and supply decisions.
+
+### 279: Groundwater, aquifers and protection (hard)
 
 An ORC reviews aquifer characteristics before relying on a new source. Why do these matter?
 
-- **A.** They affect yield, water quality and vulnerability to contamination
-- **B.** They set the pressure rating of the mains near the well across the whole service area
-- **C.** They fix the meter size installed at the wellhead
-- **D.** They determine the printed scale on the system map
+- **A.** They set the certification grade that staff will need
+- **B.** They affect yield, quality and risk of contamination
+- **C.** They fix the pressure in the distribution mains
+- **D.** They decide the rate class of each new customer
 
-**Answer: A. They affect yield, water quality and vulnerability to contamination**
+**Answer: B. They affect yield, quality and risk of contamination**
 
 Aquifer characteristics such as transmissivity, confinement and recharge affect yield, quality and how readily contamination reaches the well.
 
-### 342: Groundwater, aquifers and protection (hard)
+### 280: Groundwater, aquifers and protection (hard)
 
 A confined aquifer is compared with an unconfined one for a supply well. How do they differ in protection?
 
-- **A.** Confinement raises the chlorine demand of the water
-- **B.** An unconfined aquifer is better protected from the surface throughout the affected pressure zone
-- **C.** Both are equally shielded from surface contamination
-- **D.** A confining layer shields a confined aquifer from surface contamination
+- **A.** Both of them are equally open to surface spills
+- **B.** An unconfined aquifer is sealed off by a clay cap
+- **C.** A confined aquifer sits closer to the ground surface
+- **D.** A confining layer helps shield it from surface spills
 
-**Answer: D. A confining layer shields a confined aquifer from surface contamination**
+**Answer: D. A confining layer helps shield it from surface spills**
 
 A confining layer above a confined aquifer slows surface contamination, so it is generally better protected than an unconfined one.
 
-### 343: Groundwater, aquifers and protection (hard)
+### 281: Groundwater, aquifers and protection (medium)
 
-Why is the zone of influence around a well protected from contamination?
+A new septic system is proposed 60 feet from an active supply well. What should the operator in charge do?
 
-- **A.** It sets the working pressure the well is able to deliver
-- **B.** Contamination within it can be drawn into the pumping well
-- **C.** It determines the service meter size used at the wellhead
-- **D.** It fixes the chlorine demand exerted by the groundwater
+- **A.** Object and raise it with the permitting agency
+- **B.** Raise the well's chlorine dose and accept it
+- **C.** Wait to see whether nitrate begins to climb
+- **D.** Lower the pump so that it draws deeper water
 
-**Answer: B. Contamination within it can be drawn into the pumping well**
+**Answer: A. Object and raise it with the permitting agency**
 
-The zone of influence is the area a pumping well draws from, so contamination within it can reach the well.
+Preventing the hazard is better than treating it. Sewage sources need safe distance from wells.
 
-### 344: Groundwater, aquifers and protection (hard)
+### 282: Groundwater, aquifers and protection (easy)
 
-A new well site must meet setback distances from hazards. Why do well location requirements exist?
+A utility compares two aquifers with similar current water quality. Which feature makes an aquifer more vulnerable to rapid water-quality changes after heavy rain?
 
-- **A.** To lower the chlorine demand exerted by the groundwater
-- **B.** To raise the yield the new well is able to produce
-- **C.** To keep the well away from sources that could contaminate it
-- **D.** To set the service meter size used at the wellhead
+- **A.** An intact clay layer separating it from shallow soil
+- **B.** A distant recharge area with a long flow path
+- **C.** A thick shale bed overlying the water-bearing zone
+- **D.** Open fractures connecting it to surface recharge
 
-**Answer: C. To keep the well away from sources that could contaminate it**
+**Answer: D. Open fractures connecting it to surface recharge**
 
-Well location requirements set setbacks from septic systems, tanks and other hazards so contamination is less likely to reach the well.
+Connected fractures can carry recent recharge rapidly into the aquifer, leaving less time for contaminants to attenuate before reaching wells.
 
-### 345: Groundwater, aquifers and protection (hard)
+### 283: Groundwater, aquifers and protection (medium)
 
-A well's specific capacity has declined over several years. What does this indicate to the ORC?
+Two nearby wells perform as expected when operated separately. When both run, their pumping water levels fall farther than expected, then recover when either well stops. What is the most likely cause?
 
-- **A.** A larger casing diameter than when the well was drilled
-- **B.** A rising aquifer level that raised the well yield
-- **C.** A lower chlorine demand in the groundwater supply
-- **D.** Screen clogging or pump wear reducing yield per foot of drawdown
+- **A.** Restriction at the common discharge header
+- **B.** Seasonal decline in regional aquifer recharge
+- **C.** Overlap of the wells' cones of depression
+- **D.** Fouling of the two wells' intake screens
 
-**Answer: D. Screen clogging or pump wear reducing yield per foot of drawdown**
+**Answer: C. Overlap of the wells' cones of depression**
 
-Falling specific capacity signals screen clogging or pump wear, prompting well rehabilitation or testing.
+Overlapping cones of depression increase drawdown when the wells operate together. The rapid response when either well stops supports interference rather than a seasonal decline.
 
-### 346: Groundwater, aquifers and protection (medium)
+### 284: Groundwater, aquifers and protection (medium)
 
-Why does an ORC protect surface grading and seals around a wellhead?
+A well's static water level is near its historical baseline, but it now takes more drawdown to maintain the same discharge rate. Nearby observation wells show little regional change. Which investigation should take priority?
 
-- **A.** Runoff can carry contaminants toward the well if not diverted
-- **B.** Grading raises the working pressure available at the well
-- **C.** Grading increases the yield that the well can produce
-- **D.** Seals lower the chlorine demand exerted by the water
+- **A.** Evaluate friction losses in the discharge main.
+- **B.** Evaluate localized losses near the well screen.
+- **C.** Evaluate seasonal recharge across the basin.
+- **D.** Evaluate water losses from distribution mains.
 
-**Answer: A. Runoff can carry contaminants toward the well if not diverted**
+**Answer: B. Evaluate localized losses near the well screen.**
 
-Surface runoff can carry bacteria and chemicals toward a well, so grading and seals keep it away from the casing.
+More drawdown at the same flow means the well's specific capacity has declined. Stable static and observation levels make well-specific losses, such as screen fouling, a stronger initial lead.
 
-### 347: Sanitary survey and source assessment (hard)
+### 285: Groundwater, aquifers and protection (medium)
 
-A state sanitary survey is scheduled for the system. What does the survey evaluate?
+A system plans to blend its existing well supply with a new well that has lower alkalinity and higher chloride. What should the operator evaluate before making the change permanent?
 
-- **A.** The pressure available at the service connections during routine system operation
-- **B.** Source, facilities, operation and management for sanitary defects
-- **C.** The chlorine residual held at the sample taps
-- **D.** The printed scale used on the system map
+- **A.** How the blend affects storage through increased water density
+- **B.** How the blend affects pH stability and corrosion control
+- **C.** How the blend changes the fixed-speed pump curve
+- **D.** How the blend changes recharge rates at nearby wells
 
-**Answer: B. Source, facilities, operation and management for sanitary defects**
+**Answer: B. How the blend affects pH stability and corrosion control**
 
-A sanitary survey reviews source, facilities, operation and management to find sanitary defects and ensure safe operation.
+Lower alkalinity can weaken pH buffering, and changes in chloride can affect corrosion. The blend should be evaluated against the system's existing corrosion-control strategy.
 
-### 348: Sanitary survey and source assessment (hard)
+### 286: Groundwater, aquifers and protection (medium)
 
-As ORC you prepare for a sanitary survey. Why know the survey requirements in advance?
+After a planned increase in the share of water from a second source, hardness rises at several taps in the receiving zone. Which check best tests whether the blend change explains the findings?
 
-- **A.** So the pressure available in each zone is raised
-- **B.** So the chlorine demand of the source water is lowered
-- **C.** So deficiencies are found and corrected before the review
-- **D.** So the printed scale on the system map is corrected
+- **A.** Compare hardness from both sources with the blend history for that zone
+- **B.** Compare the zone's latest hardness readings with daily pump start counts
+- **C.** Compare the affected zone's readings with its recent customer call totals
+- **D.** Compare hardness at the zone taps with water temperatures from last summer
 
-**Answer: C. So deficiencies are found and corrected before the review**
+**Answer: A. Compare hardness from both sources with the blend history for that zone**
 
-Knowing the requirements lets the ORC find and correct deficiencies before the survey, reducing findings and risk.
+A blend change can shift hardness if the sources differ in hardness. Source results and zone blend records show whether the direction and timing of the shift fit that explanation.
 
-### 349: Sanitary survey and source assessment (medium)
+### 287: Groundwater, aquifers and protection (medium)
+
+An analyst splits a well-mixed distribution sample into two portions and analyzes both by the same method. The results differ much more than expected. Which aspect of data quality is directly in question?
+
+- **A.** Accuracy against a known reference value
+- **B.** Representativeness of the sampling location
+- **C.** Integrity of the sample custody record
+- **D.** Precision of the analytical measurements
+
+**Answer: D. Precision of the analytical measurements**
+
+Duplicate portions share the same source water, so their disagreement points to poor repeatability in handling or measurement.
+
+### 288: Groundwater, aquifers and protection (hard)
+
+After storms, one well shows brief raw-water turbidity spikes while nearby wells in the same confined aquifer remain clear. The well cap and vent are intact, but construction records show incomplete grout placement. Which route best fits the evidence?
+
+- **A.** Deep groundwater entering through the screened interval
+- **B.** Regional recharge moving through the confined aquifer
+- **C.** Shallow water moving along the casing exterior
+- **D.** Stormwater entering through the protected well vent
+
+**Answer: C. Shallow water moving along the casing exterior**
+
+A gap in the annular seal can let shallow water bypass the confining layer along the outside of the casing, producing a rapid response at one well.
+
+### 289: Groundwater, aquifers and protection (medium)
+
+What should well records keep for the life of the well?
+
+- **A.** The price of electricity for each month
+- **B.** The names of customers served by the well
+- **C.** The brand of paint used on the pump house
+- **D.** Driller's log, construction and pumping data
+
+**Answer: D. Driller's log, construction and pumping data**
+
+These records guide pump selection, repairs, rehabilitation and plugging.
+
+### 290: Groundwater, aquifers and protection (hard)
+
+What does a well efficiency of 50 percent mean?
+
+- **A.** Half of the drawdown is lost at the well
+- **B.** The pump runs for half of each day
+- **C.** Half of the water is lost to leaks
+- **D.** Half of the screen is above water
+
+**Answer: A. Half of the drawdown is lost at the well**
+
+Efficiency compares theoretical aquifer drawdown with the actual drawdown in the well.
+
+### 291: Groundwater, aquifers and protection (medium)
+
+A shallow well becomes turbid within hours of heavy rain, but a nearby deeper well stays clear. Which interpretation is most useful for deciding what to investigate?
+
+- **A.** The shallow well may be drawing older groundwater during the storm
+- **B.** The shallow well may have a rapid pathway from the surface
+- **C.** The deeper well may have greater contact with the runoff
+- **D.** The deeper well may receive more sediment during the storm
+
+**Answer: B. The shallow well may have a rapid pathway from the surface**
+
+A rapid storm-linked change suggests a possible short pathway from the surface, such as entry near the wellhead or through a highly permeable formation.
+
+### 292: Groundwater, aquifers and protection (medium)
+
+Two wells tap one aquifer. How can a manager reduce their interference?
+
+- **A.** Raise both pumps to the same depth
+- **B.** Use the same brand of pump in both
+- **C.** Space the pumping in time or distance
+- **D.** Chlorinate both wells each day
+
+**Answer: C. Space the pumping in time or distance**
+
+Interference depends on distance, rate and time. Alternating wells lowers combined drawdown.
+
+### 293: Groundwater, aquifers and protection (hard)
+
+In a step-drawdown test, drawdown per gpm increases sharply at higher pumping rates. The test interpretation accounts for elapsed pumping time. Which conclusion best fits the pattern?
+
+- **A.** A fixed water-level offset grows in proportion to the rate
+- **B.** Regional static head rises as the pumping rate increases
+- **C.** Nonlinear well losses become more important at higher rates
+- **D.** Screen entrance resistance decreases as the pumping rate increases
+
+**Answer: C. Nonlinear well losses become more important at higher rates**
+
+If drawdown per unit of flow increases with rate, part of the head loss is rising faster than flow. This is consistent with nonlinear losses near or within the well.
+
+### 294: Sanitary survey and source assessment (hard)
+
+What does a sanitary survey review for a system?
+
+- **A.** Water rates, billing and customer service
+- **B.** Staff pay, benefits and shift schedules
+- **C.** Bond ratings, debt and insurance limits
+- **D.** Sources, facilities and operations for risks
+
+**Answer: D. Sources, facilities and operations for risks**
+
+A sanitary survey reviews the sources, facilities, operation and management of a system to find risks to water quality.
+
+### 295: Sanitary survey and source assessment (medium)
+
+Why does a manager prepare for a sanitary survey?
+
+- **A.** Findings decide which customers are served
+- **B.** Findings can require corrective actions
+- **C.** Findings can lower the price of electricity
+- **D.** Findings remove the need for more sampling
+
+**Answer: B. Findings can require corrective actions**
+
+A sanitary survey can produce findings and required corrective actions, so a manager keeps records and facilities ready for the review.
+
+### 296: Sanitary survey and source assessment (medium)
+
+What does a sanitary survey finding typically lead to?
+
+- **A.** A corrective action with a due date
+- **B.** A fee that is refunded at the next survey
+- **C.** A public vote on whether to fix the defect
+- **D.** An automatic change in the system's MCLs
+
+**Answer: A. A corrective action with a due date**
+
+A deficiency found in a survey is documented with a corrective action and schedule the system must complete to stay in compliance.
+
+### 297: Sanitary survey and source assessment (medium)
+
+Why are source protection measures part of source assessment?
+
+- **A.** They keep contamination away from supply
+- **B.** They set the hours that the pumps may run
+- **C.** They remove contaminants already in the water
+- **D.** They raise the yield of each of the wells
+
+**Answer: A. They keep contamination away from supply**
+
+Source assessment identifies contamination threats so protection measures, such as setbacks and land-use controls, can guard the supply.
+
+### 298: Sanitary survey and source assessment (medium)
+
+Why does a manager recognize potential contamination sources?
+
+- **A.** Early recognition lowers the static level
+- **B.** Early recognition allows protective action
+- **C.** Early recognition ends the utility's liability
+- **D.** Early recognition removes the need to sample
+
+**Answer: B. Early recognition allows protective action**
+
+Recognizing nearby contamination sources lets a manager act, through protection, monitoring or treatment, before they reach the supply.
+
+### 299: Sanitary survey and source assessment (medium)
 
 A sanitary survey flags an unprotected wellhead. Why act on that finding promptly?
 
-- **A.** It lowers the chlorine demand exerted by the water
-- **B.** It is a direct pathway for contamination to reach the source
-- **C.** It changes the printed scale used on the system map
-- **D.** It raises the working pressure available at the well
+- **A.** It is a paperwork gap in the operator's logbook
+- **B.** It is a cosmetic defect that lowers property value
+- **C.** It is a sign that the well pump is oversized
+- **D.** It is a direct pathway for contamination to reach the source
 
-**Answer: B. It is a direct pathway for contamination to reach the source**
+**Answer: D. It is a direct pathway for contamination to reach the source**
 
 An unprotected wellhead is a contamination pathway, so a survey finding there is corrected promptly to protect the source.
 
-### 350: Sanitary survey and source assessment (medium)
+### 300: Sanitary survey and source assessment (medium)
 
-Why does an ORC recognize potential sources of contamination during a source assessment?
+An operator sees that two bench instruments give different readings on the same sample and wants to find which is biased. What step helps most?
 
-- **A.** So the meter size at each service is set
-- **B.** So the chlorine demand of the water is lowered
-- **C.** So the pressure available at the taps is raised under normal operating conditions
-- **D.** So protective measures can be targeted before contamination occurs
+- **A.** Record both values and change no settings
+- **B.** Trust the newer instrument without a check
+- **C.** Check both against a known reference standard
+- **D.** Average the two readings and use the midpoint
 
-**Answer: D. So protective measures can be targeted before contamination occurs**
+**Answer: C. Check both against a known reference standard**
 
-Identifying potential contamination sources lets the system target protection before a source is affected.
+Comparing each instrument against a known standard reveals which one is biased, whereas averaging can hide a real error.
+
+### 301: Sanitary survey and source assessment (hard)
+
+A required compliance sample was missed last month. A replacement sample collected this month meets the applicable standard. How should the operator handle the missed sample?
+
+- **A.** Omit the missed event from the summary and retain the laboratory report
+- **B.** Close the missed event after adding the acceptable replacement result
+- **C.** Assign the new result to last month and retain its collection date
+- **D.** Document the missed event and evaluate reporting and notice obligations
+
+**Answer: D. Document the missed event and evaluate reporting and notice obligations**
+
+A later result does not show that monitoring occurred during the missed period. The operator should preserve accurate records and determine which reporting or public notice requirements apply.
+
+### 302: Water main, well and tank disinfection practice (hard)
+
+What dose range does shock chlorination of a well usually use?
+
+- **A.** About 1 to 4 mg/L in the well water
+- **B.** About 50 to 200 mg/L in the well water
+- **C.** About 5,000 to 10,000 mg/L in the well
+- **D.** About 0.2 to 0.5 mg/L in the well water
+
+**Answer: B. About 50 to 200 mg/L in the well water**
+
+Shock doses are far above normal residuals. The water is pumped to waste and sampled before use.
+
+### 303: Water main, well and tank disinfection practice (hard)
+
+A main was filled at 25 mg/L for disinfection. After 24 hours, AWWA practice looks for what least free chlorine residual?
+
+- **A.** 10 mg/L
+- **B.** 1 mg/L
+- **C.** 0.2 mg/L
+- **D.** 100 mg/L
+
+**Answer: A. 10 mg/L**
+
+In the continuous-feed method, at least 10 mg/L should remain after a 24-hour hold.
+
+### 304: Water main, well and tank disinfection practice (hard)
+
+Frost forms on a 150-lb chlorine cylinder during heavy feed. What does this indicate?
+
+- **A.** The cylinder was overfilled with chlorine at the supplier
+- **B.** The valve packing is leaking liquid chlorine to the room
+- **C.** Gas is being withdrawn faster than the liquid can vaporize
+- **D.** The room is too warm for chlorine to stay as a liquid
+
+**Answer: C. Gas is being withdrawn faster than the liquid can vaporize**
+
+Withdrawing gas too fast chills the liquid. Frost means the withdrawal rate is too high (about 40 lb/day is the usual limit for a 150-lb cylinder), so more cylinders should be connected through a manifold.
+
+### 305: Water main, well and tank disinfection practice (hard)
+
+What does the fusible plug on a chlorine cylinder do?
+
+- **A.** Seals the valve while it is in storage
+- **B.** Shows when the cylinder is empty
+- **C.** Melts and relieves pressure in high heat
+- **D.** Slows the feed rate during cold weather
+
+**Answer: C. Melts and relieves pressure in high heat**
+
+The plug melts at about 158 to 165 degrees F, which keeps the cylinder from bursting in a fire.
+
+### 306: Water main, well and tank disinfection practice (medium)
+
+After a tank is cleaned and disinfected, the crew wants to drain the strong solution to a creek. What do you require?
+
+- **A.** Discharge at night, when fewer people are nearby
+- **B.** Dilution in the creek during the next rainstorm
+- **C.** A second dose of chlorine to protect the creek
+- **D.** Dechlorination and a check of discharge permits
+
+**Answer: D. Dechlorination and a check of discharge permits**
+
+Chlorine is toxic to fish at low levels. Discharges to surface water fall under Regional or State Board permits.
+
+### 307: Pressure, velocity and surge analysis (hard)
+
+A pressure wave travels at about 4,000 ft/s in a main. Why does this matter when setting valve closing time?
+
+- **A.** Closing time depends on water color
+- **B.** Longer mains need slower closing
+- **C.** Longer mains need faster closing
+- **D.** Closing time depends on the pipe's age
+
+**Answer: B. Longer mains need slower closing**
+
+A closure faster than the wave's round trip gives the full surge. The longer the main, the longer that trip.
+
+### 308: Pressure, velocity and surge analysis (hard)
+
+Why does a manager map minimum pressures across the system?
+
+- **A.** To confirm each zone stays above the required minimum
+- **B.** To confirm that mains are all the same diameter
+- **C.** To confirm that each zone uses the same amount
+- **D.** To confirm that pumps are running at full speed
+
+**Answer: A. To confirm each zone stays above the required minimum**
+
+Mapping minimum pressures shows where the system risks dropping below the required minimum, guiding reinforcement and operation decisions.
+
+### 309: Pressure, velocity and surge analysis (hard)
+
+A pump station trips offline and a surge is recorded in the mains. What control reduces such surges?
+
+- **A.** Faster valve closure plus a higher pump speed
+- **B.** Slower valve and pump operation plus surge protection
+- **C.** Lower tank levels plus a smaller discharge pipe
+- **D.** Larger customer meters plus a longer flushing time
+
+**Answer: B. Slower valve and pump operation plus surge protection**
+
+Surges come from abrupt flow changes, so slower operation and surge protection reduce the pressure transients on a trip.
+
+### 310: Pressure, velocity and surge analysis (hard)
+
+A check valve slams at pump shutdown and a surge travels the mains. What problem is this, and how is it reduced?
+
+- **A.** Cavitation, reduced by lowering the suction level
+- **B.** Back-siphonage, reduced by adding an air gap
+- **C.** Water hammer, reduced with slow-closing or cushioned checks
+- **D.** Nitrification, reduced by turning the tank over
+
+**Answer: C. Water hammer, reduced with slow-closing or cushioned checks**
+
+A slamming check lets flow reverse abruptly, causing water hammer, which slow-closing or cushioned check valves reduce.
+
+### 311: Pressure, velocity and surge analysis (medium)
+
+A district inlet meter is consistently above a calibrated reference at low flows but agrees near its normal daytime rate. How would this affect an assessment based on minimum night flow?
+
+- **A.** It could shift the smallest recorded flow into daytime
+- **B.** It could make the district's measured peak flow low
+- **C.** It could hide some of the district's nighttime losses
+- **D.** It could exaggerate the district's apparent nighttime losses
+
+**Answer: D. It could exaggerate the district's apparent nighttime losses**
+
+An inlet meter that reads high at low flow makes the unexplained night inflow appear greater than it really is.
+
+### 312: Pressure, velocity and surge analysis (medium)
+
+Which change lowers leakage quickly across a whole zone?
+
+- **A.** Reducing excess pressure
+- **B.** Raising the tank level
+- **C.** Adding more chlorine
+- **D.** Closing half of the service lines
+
+**Answer: A. Reducing excess pressure**
+
+Leak flow depends on pressure, so pressure management reduces both leakage and breaks.
+
+### 313: Pressure, velocity and surge analysis (hard)
+
+What does a wellhead protection area based on a five-year time of travel mean?
+
+- **A.** The well has to be replaced after five years
+- **B.** Water inside it can reach the well in five years
+- **C.** Rain takes five years to reach the land in the area
+- **D.** The permit for the well lasts for five years
+
+**Answer: B. Water inside it can reach the well in five years**
+
+The boundary shows how far a contaminant could move toward the well in that time.
+
+### 314: CT and contact-time management (hard)
+
+A tall tank keeps adequate total volume, but its outlet residual drops after several hot, low-demand days. Temperature profiles show persistent layering through the daily level cycle. What is the strongest management response?
+
+- **A.** Evaluate effective mixing and exchange together with changes to the operating band.
+- **B.** Evaluate a higher inlet residual while retaining the same level cycle.
+- **C.** Evaluate a higher normal water level to increase the tank's available volume.
+- **D.** Evaluate a larger inlet pipe to improve the tank's peak refill capacity.
+
+**Answer: A. Evaluate effective mixing and exchange together with changes to the operating band.**
+
+Persistent stratification can isolate part of the stored water from ordinary cycling, so the remedy must address exchange within the tank as well as bulk turnover.
+
+### 315: Chloramination program management and nitrification (hard)
+
+A seasonal free-chlorine conversion is scheduled each spring in your chloraminated system. What is its purpose?
+
+- **A.** To flush sediment from the distribution mains
+- **B.** To size the chemical feed equipment for the year
+- **C.** To oxidize nitrifiers and restore disinfection control
+- **D.** To dechlorinate discharge and protect aquatic life for that part of the system
+
+**Answer: C. To oxidize nitrifiers and restore disinfection control**
+
+A periodic free-chlorine burn oxidizes nitrifying bacteria and restores control in a chloraminated system.
+
+### 316: Chloramination program management and nitrification (hard)
+
+A plant stores 2,500 lb or more of chlorine gas in one process. Which federal program may apply?
+
+- **A.** EPA's Energy Star program
+- **B.** The Lead and Copper Rule
+- **C.** The Consumer Confidence Rule
+- **D.** EPA's Risk Management Program
+
+**Answer: D. EPA's Risk Management Program**
+
+The RMP threshold for chlorine is 2,500 lb. OSHA's process safety threshold is 1,500 lb.
+
+### 317: Chloramination program management and nitrification (hard)
+
+After a feed upset, a colorimetric DPD test briefly flashes pink and then reads near zero. A properly diluted split sample gives a stable reading that, after correction, is far above the kit's undiluted range. What explains the first result?
+
+- **A.** High sample turbidity increased the DPD color and biased the reading high.
+- **B.** A low free residual limited color formation and confirmed the near-zero reading.
+- **C.** Excess chlorine bleached the DPD color and biased the reading low.
+- **D.** Combined chlorine developed slowly and biased the reading high.
+
+**Answer: C. Excess chlorine bleached the DPD color and biased the reading low.**
+
+Very high chlorine can bleach the DPD color, producing a misleadingly low reading. The corrected result from an in-range dilution supports that interpretation.
+
+### 318: Chloramination program management and nitrification (hard)
+
+What does a zero chlorine residual with positive bacteria results most strongly suggest?
+
+- **A.** A lab error, since bacteria need chlorine present
+- **B.** A normal result in an area with high water age
+- **C.** A well-disinfected area with a dirty sample tap
+- **D.** A contamination event needing prompt response
+
+**Answer: D. A contamination event needing prompt response**
+
+Loss of residual together with bacterial detections is a serious signal of contamination and demands action.
+
+### 319: Chloramination program management and nitrification (hard)
+
+In warm weather, a chloraminated tank develops a falling residual, decreasing free ammonia, and rising nitrite. Which process best explains these changes together?
+
+- **A.** Nitrification by microorganisms that oxidize ammonia
+- **B.** Chloramine formation from newly added ammonia
+- **C.** Free chlorine decay from intermittent sunlight exposure
+- **D.** Nitrite dilution by incoming lower-nitrite water
+
+**Answer: A. Nitrification by microorganisms that oxidize ammonia**
+
+Ammonia-oxidizing microorganisms consume ammonia and produce nitrite. Rising nitrite along with falling ammonia and chloramine residual is a characteristic sign of nitrification.
+
+### 320: Chloramination program management and nitrification (hard)
+
+A chlorine booster station overfeeds, and a tap reads 9 mg/L. What should the operator in charge direct first?
+
+- **A.** Add ammonia at the nearest customer's tap
+- **B.** Stop the feed, isolate the area and flush
+- **C.** Keep the feed running and sample tomorrow
+- **D.** Raise the zone pressure to dilute the dose
+
+**Answer: B. Stop the feed, isolate the area and flush**
+
+The source of the overdose is stopped, then high-chlorine water is removed and customers are protected.
+
+### 321: Chloramination program management and nitrification (hard)
+
+Total chlorine is steady, but monochloramine falls and free ammonia rises at a tank. What do you suspect?
+
+- **A.** A sample that was tested much too quickly
+- **B.** Early chloramine decay ahead of nitrification
+- **C.** A chlorine overfeed at the treatment plant
+- **D.** A breakpoint reaction that has run to its end
+
+**Answer: B. Early chloramine decay ahead of nitrification**
+
+Decaying chloramine releases ammonia, which can feed nitrifiers. Acting before nitrite rises is easier than after.
+
+### 322: Chloramination program management and nitrification (hard)
+
+How should a program judge whether a free-chlorine conversion worked in a chloraminated system?
+
+- **A.** Customers report a stronger odor for several months
+- **B.** Pumps use less power for the rest of that season
+- **C.** Nitrite falls and residuals hold after switching back
+- **D.** By-products rise and stay high after switching back
+
+**Answer: C. Nitrite falls and residuals hold after switching back**
+
+The conversion is meant to knock back nitrifiers. Stable chloramine and low nitrite afterward show it did.
+
+### 323: Disinfection by-product control decisions (hard)
+
+A locational running annual average approaches the by-product MCL. What does your program do with the trend?
+
+- **A.** Act to lower water age before the average exceeds the limit
+- **B.** Replace every dead-end main across the whole system
+- **C.** Raise the chlorine dose well past the breakpoint demand at the monitoring site
+- **D.** Install a backflow assembly at each affected service
+
+**Answer: A. Act to lower water age before the average exceeds the limit**
+
+Approaching the MCL calls for action to lower water age and by-product formation before the average exceeds the limit.
+
+### 324: Disinfection by-product control decisions (medium)
+
+A distribution site has one quarterly TTHM result above 0.080 mg/L, but its calculated locational running annual average remains below that value. Which interpretation is correct?
+
+- **A.** The site has exceeded the TTHM MCL because the quarterly sample sets compliance.
+- **B.** The systemwide average must be calculated before the site's compliance can be determined.
+- **C.** The result should be compared with the HAA5 limit before evaluating TTHM compliance.
+- **D.** The site has not exceeded the TTHM MCL, but the result warrants investigation.
+
+**Answer: D. The site has not exceeded the TTHM MCL, but the result warrants investigation.**
+
+The TTHM MCL is evaluated as a locational running annual average, so an elevated quarter merits follow-up but does not by itself establish an MCL exceedance.
+
+### 325: Disinfection by-product control decisions (hard)
+
+A warm-season TTHM locational running annual average exceeds 0.080 mg/L at a low-flow edge of the system. Low residual has also occurred there, and the plant is meeting required disinfection performance. What is the best corrective strategy?
+
+- **A.** Address the violation and reduce plant contact time while retaining current storage cycles.
+- **B.** Address the violation and reduce local water age while preserving required disinfection.
+- **C.** Address the violation and shift the sample to a better-circulated nearby main.
+- **D.** Address the violation and increase finished-water chlorine while retaining current storage cycles.
+
+**Answer: B. Address the violation and reduce local water age while preserving required disinfection.**
+
+Excessive water age can increase TTHM formation while residual declines, so reducing age can address the local cause while the utility meets disinfection and violation-response obligations.
+
+### 326: Disinfection by-product control decisions (hard)
+
+A utility proposes reducing the finished-water chlorine setpoint to improve TTHM results. Summer water age is high in a remote zone, and winter primary disinfection operates closer to its required CT. What should management assess before approving the change?
+
+- **A.** Winter CT margin and summer residual persistence in the remote zone.
+- **B.** Summer CT margin and winter residual persistence in the remote zone.
+- **C.** Winter plant outlet residual and summer systemwide average TTHM alone.
+- **D.** Winter bulk chlorine use and summer residual at the plant outlet.
+
+**Answer: A. Winter CT margin and summer residual persistence in the remote zone.**
+
+The proposal must protect both the primary disinfection barrier under limiting winter conditions and residual persistence where summer water age is high. Those constraints need not occur at the same time or place.
+
+### 327: Disinfection by-product control decisions (hard)
+
+After a tank mixing retrofit, tracer tests show more uniform mixing. Over several days of low demand, metered inflow and outflow each total a small fraction of the tank's stored volume. The inlet chlorine residual stays steady, but the outlet residual declines. Which interpretation best fits?
+
+- **A.** Mixing improved, and rapid turnover kept the stored water fresh.
+- **B.** Mixing improved, but a declining inlet residual lowered the outlet residual.
+- **C.** Mixing improved, but slow turnover allowed the stored water to age.
+- **D.** Mixing remained poor, leaving pockets of older water in the tank.
+
+**Answer: C. Mixing improved, but slow turnover allowed the stored water to age.**
+
+The tracer tests show how evenly water mixes inside the tank, while the metered flows show how much water is replaced. With little replacement, chlorine residual can decline as the stored water ages.
+
+### 328: Disinfection by-product control decisions (medium)
+
+A plant is checking the labels on its locational running annual average report. Which pair of federal MCLs should appear next to the disinfection byproduct results?
+
+- **A.** TTHM at 0.060 mg/L and HAA5 at 0.080 mg/L
+- **B.** TTHM at 0.080 mg/L and HAA5 at 0.080 mg/L
+- **C.** TTHM at 0.060 mg/L and HAA5 at 0.060 mg/L
+- **D.** TTHM at 0.080 mg/L and HAA5 at 0.060 mg/L
+
+**Answer: D. TTHM at 0.080 mg/L and HAA5 at 0.060 mg/L**
+
+The MCL is 0.080 mg/L for TTHM and 0.060 mg/L for HAA5, each evaluated as a locational running annual average.
+
+### 329: Additional disinfection program decisions (medium)
+
+A residual trend drifts down across the system over a month with no main breaks. As ORC, what do you investigate first?
+
+- **A.** A drop in the organic matter present in the source
+- **B.** Falling water temperature that slows chlorine decay
+- **C.** A higher tank turnover that brings in fresher water
+- **D.** Rising demand or water age consuming the residual
+
+**Answer: D. Rising demand or water age consuming the residual**
+
+A gradual system-wide residual decline usually reflects rising demand or water age, which the manager investigates first.
+
+### 330: Additional disinfection program decisions (hard)
+
+You set the free-chlorine target at the plant to hold a residual at the system edge. What governs the target you choose?
+
+- **A.** The demand and travel time out to the farthest point
+- **B.** The number of customers who live near the plant
+- **C.** The pressure rating of the pumps at the plant
+- **D.** The highest dose that the feed pump can deliver
+
+**Answer: A. The demand and travel time out to the farthest point**
+
+The plant target is set so a residual survives the demand and travel time out to the farthest customer.
+
+### 331: Additional disinfection program decisions (medium)
+
+A monitoring site at a dead end repeatedly shows the lowest residual. What program step addresses it?
+
+- **A.** A higher plant dose for all of the pressure zones
+- **B.** A scheduled flushing routine to restore circulation there
+- **C.** A new sample site on a looped main close by
+- **D.** A smaller sample bottle that is easier to fill
+
+**Answer: B. A scheduled flushing routine to restore circulation there**
+
+Residual lags at stagnant dead ends, so a scheduled flushing routine restores circulation and a measurable residual.
+
+### 332: Additional disinfection program decisions (medium)
+
+A sudden loss of chlorine residual at a monitoring point should prompt the operator to do what?
+
+- **A.** Close the main valves and drain the affected zone
+- **B.** Log the reading and compare it at the next monthly review
+- **C.** Investigate for contamination or high demand
+- **D.** Recalibrate each analyzer before taking any action
+
+**Answer: C. Investigate for contamination or high demand**
+
+A disappearing residual can signal contamination, a cross-connection, or a problem that needs prompt attention.
+
+### 333: Additional disinfection program decisions (medium)
+
+A dead-end main has acceptable pressure but a much lower chlorine residual than the nearby looped main. The few customers on the dead end use little water. What is the most likely reason?
+
+- **A.** High static pressure speeds chlorine loss at the tap.
+- **B.** Slow turnover gives chlorine more time to decay.
+- **C.** High peak velocity shortens travel time to the tap.
+- **D.** Frequent flow reversal increases mixing with fresh water.
+
+**Answer: B. Slow turnover gives chlorine more time to decay.**
+
+Low demand at a dead end can leave water in the main for longer periods. Chlorine can be consumed during that extra residence time even when pressure is adequate.
+
+### 334: Additional disinfection program decisions (hard)
+
+What is chlorate in bulk bleach an indicator of?
+
+- **A.** Age and decay of the bleach
+- **B.** High strength of the bleach
+- **C.** Iron in the storage tank
+- **D.** Low pH of the raw water
+
+**Answer: A. Age and decay of the bleach**
+
+Hypochlorite breaks down to chlorate over time, faster when it is warm and strong.
+
+### 335: Additional disinfection program decisions (hard)
+
+Why might residual be boosted at a remote point in a large system?
+
+- **A.** To meet the CT required at the treatment plant
+- **B.** To lower the water age in the storage tanks
+- **C.** To remove iron that enters the mains
+- **D.** To offset decay over long travel distances
+
+**Answer: D. To offset decay over long travel distances**
+
+Booster chlorination restores residual that has decayed with water age far from the treatment plant.
+
+### 336: Additional disinfection program decisions (hard)
+
+What is the slug method of main disinfection?
+
+- **A.** Placing one tablet at the far end of the main
+- **B.** Filling the main with hot water for one hour
+- **C.** Moving a strong chlorine dose slowly down the pipe
+- **D.** Flushing the main with untreated river water
+
+**Answer: C. Moving a strong chlorine dose slowly down the pipe**
+
+About 100 mg/L moves through so that each point has at least 3 hours of contact.
+
+### 337: Additional disinfection program decisions (medium)
+
+You must choose where to add a booster chlorination site. Which data matter most?
+
+- **A.** Residual, water age and demand by location
+- **B.** Meter brand, billing date and rate class
+- **C.** Pump age, motor size and paint condition
+- **D.** Pipe color, street width and soil type
+
+**Answer: A. Residual, water age and demand by location**
+
+The best site lifts low residuals without overdosing nearby customers. That depends on decay and flow paths.
+
+### 338: Additional disinfection program decisions (medium)
+
+A subdivision's mains sit unused for months before homes are occupied. What do you plan?
+
+- **A.** A higher main pressure so that the water stays fresh
+- **B.** Closing the mains and leaving the strong chlorine inside
+- **C.** Regular flushing and residual checks until demand builds
+- **D.** One flush on the day that the last home is occupied
+
+**Answer: C. Regular flushing and residual checks until demand builds**
+
+Unused mains lose residual and grow stale. Planned turnover keeps the water acceptable until customers use it.
+
+### 339: Administering compliance and budgets (hard)
+
+Power prices rise 12 percent, and last year's pumping cost was $250,000. With the same use, what should be budgeted?
+
+- **A.** $262,000
+- **B.** $253,000
+- **C.** $310,000
+- **D.** $280,000
+
+**Answer: D. $280,000**
+
+$250,000 x 1.12 = $280,000.
+
+### 340: Administering compliance and budgets (hard)
+
+Why does an ORC separate capital costs from operating costs in the budget?
+
+- **A.** Capital costs are repeated each month and O&M once
+- **B.** Capital funds long-lived assets while O&M funds yearly operation
+- **C.** Operating costs are paid by the state and capital by users
+- **D.** Capital costs are hidden from auditors and O&M is not
+
+**Answer: B. Capital funds long-lived assets while O&M funds yearly operation**
+
+Capital budgets fund long-lived assets and O&M funds recurring operation, so separating them supports sound financial planning.
+
+### 341: Administering compliance and budgets (medium)
+
+As ORC you must certify that State Water Board water-quality regulations were followed. What supports that certification?
+
+- **A.** Complete monitoring records and compliance documentation
+- **B.** A letter from the largest customer on the system
+- **C.** The system's rate schedule and its annual budget
+- **D.** A verbal statement from the operators on shift
+
+**Answer: A. Complete monitoring records and compliance documentation**
+
+Complete monitoring and compliance records support the ORC's certification that water-quality regulations were met.
+
+### 342: Administering compliance and budgets (medium)
+
+The compliance officer plans to leave before the next review cycle. Which records handoff best preserves the basis for earlier compliance determinations?
+
+- **A.** Transfer final determinations, staff assignments, and the latest monitoring schedule.
+- **B.** Transfer signed summaries, reporting contacts, and the calendar for upcoming reviews.
+- **C.** Transfer trend charts, operating targets, and a list of plant improvement projects.
+- **D.** Transfer source records, calculation methods, and the rationale for resolved exceptions.
+
+**Answer: D. Transfer source records, calculation methods, and the rationale for resolved exceptions.**
+
+Source records, methods, and exception decisions let a successor reconstruct prior determinations. Summaries and schedules are useful but do not preserve the evidence and reasoning behind those determinations.
+
+### 343: Administering compliance and budgets (medium)
+
+A shift change occurs while a temporary operating restriction is in effect. Which handoff practice best reduces the risk of the incoming shift lifting the restriction prematurely?
+
+- **A.** Record the restriction and let the incoming operator choose when it expires
+- **B.** Record the restriction, its release criteria, and the incoming operator's acknowledgment
+- **C.** Review current readings and leave restriction details in the maintenance file
+- **D.** Record the expected repair time and use it as the release point
+
+**Answer: B. Record the restriction, its release criteria, and the incoming operator's acknowledgment**
+
+A good handoff gives the incoming operator both the restriction and the conditions for lifting it. An estimated repair time is not evidence those conditions have been met.
+
+### 344: Administering compliance and budgets (medium)
+
+How long must a California system keep its chemical analysis records?
+
+- **A.** At least 3 years
+- **B.** At least 1 year
+- **C.** At least 10 years
+- **D.** At least 5 years
+
+**Answer: C. At least 10 years**
+
+Title 22, section 64470 requires 10 years for chemical analyses and 5 years for microbiological and turbidity results.
+
+### 345: Water loss, condition and replacement planning (hard)
+
+Why does an ORC weigh pipe material against soil conditions when planning replacement?
+
+- **A.** Loose soils make the water in the main lose chlorine
+- **B.** Aggressive soils raise the pressure inside the main
+- **C.** Dry soils make each pipe material last equally long
+- **D.** Aggressive soils can corrode some materials and shorten life
+
+**Answer: D. Aggressive soils can corrode some materials and shorten life**
+
+Aggressive soils corrode some materials, so matching pipe material to soil conditions extends service life in replacement planning.
+
+### 346: Water loss, condition and replacement planning (medium)
+
+A supervisor has funding to inspect one of four comparable isolation valves this month. Repair crews would need three of the valves to isolate routine neighborhood branches. The fourth is needed to isolate a hospital feed during an emergency. Which scheduling decision best accounts for the consequences of valve failure?
+
+- **A.** Inspect the hospital-feed valve first because it serves a critical facility
+- **B.** Inspect the oldest valve first because it has been in service the longest
+- **C.** Inspect the easiest valve first because it frees time for other tasks
+- **D.** Inspect the nearest valve first because it takes less crew travel time
+
+**Answer: A. Inspect the hospital-feed valve first because it serves a critical facility**
+
+When condition and failure likelihood are comparable, the consequence of failure should drive the priority. An inoperable valve on the hospital feed could complicate an emergency isolation at a critical facility.
+
+### 347: Water loss, condition and replacement planning (medium)
+
+A replacement main has passed its pressure test, but the supervisor has not confirmed that the applicable sanitary acceptance requirements have been met. What should determine whether the main is released for service?
+
+- **A.** Confirmation that new valves operate and the as-built drawings are filed
+- **B.** Confirmation that required disinfection and bacteriological acceptance criteria have been met
+- **C.** Confirmation that pressure testing was successful and the repair ticket was signed
+- **D.** Confirmation that the contractor has completed backfill and surface restoration
+
+**Answer: B. Confirmation that required disinfection and bacteriological acceptance criteria have been met**
+
+A successful pressure test verifies hydraulic integrity, not sanitary acceptability. The main should meet the applicable disinfection and bacteriological acceptance criteria before release.
+
+### 348: Water loss, condition and replacement planning (hard)
+
+What is the usual reason that a pressure-reducing valve hunts, or cycles up and down?
+
+- **A.** Its body is larger than the pipe it's bolted to
+- **B.** Its inlet pressure is higher than its outlet pressure
+- **C.** Its speed or pilot controls are out of adjustment
+- **D.** Its strainer has just been cleaned
+
+**Answer: C. Its speed or pilot controls are out of adjustment**
+
+An unstable pilot, trapped air or low flow makes the valve overcorrect. Speed controls are adjusted to steady it.
+
+### 349: Water loss, condition and replacement planning (hard)
+
+Several buildings in one block get intermittent low pressure at peak demand. A temporary gauge on the upstream side of a normally open isolation valve stays steady while one just downstream registers a sharp drop. What is the best first focus for the investigation?
+
+- **A.** Inspect individual building regulators and compare their outlet pressure settings
+- **B.** Verify the valve's actual position and check for a restriction at that location
+- **C.** Review tank level controls and investigate low storage levels during peak demand
+- **D.** Review source pump setpoints and investigate low discharge pressure at the station
+
+**Answer: B. Verify the valve's actual position and check for a restriction at that location**
+
+A demand-dependent pressure difference between nearby gauges on opposite sides of the valve points to a local restriction. Stable pressure on the upstream side makes a systemwide supply shortage a weaker first explanation.
+
+### 350: Water loss, condition and replacement planning (hard)
+
+A booster control upgrade raises pump discharge pressure during peaks, but pressure at the critical high-elevation service does not improve. Simultaneous readings show the extra pressure is lost across a short main segment. What is the best next action?
+
+- **A.** Lower the zone tank's operating level during peak demand
+- **B.** Add usable storage upstream of the booster discharge header
+- **C.** Raise the booster setpoint until the critical pressure improves
+- **D.** Investigate a localized restriction in the high-loss segment
+
+**Answer: D. Investigate a localized restriction in the high-loss segment**
+
+The synchronized readings locate the added loss. Checking for a throttled valve or other local restriction addresses the bottleneck rather than adding more head upstream.
 
 ### 351: Dosage, CT and volume math (medium)
 
