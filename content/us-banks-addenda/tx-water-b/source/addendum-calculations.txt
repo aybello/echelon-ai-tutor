@@ -1,0 +1,7 @@
+# TCEQ need-to-know gap items: construction, maintenance and laboratory math. Numbered after the original 250.
+@Water utility math|TXWNTK|Water utility math (Class B)
+A crew excavates 250 ft of trench 3.5 ft wide and 6 ft deep. Using 27 cubic feet per cubic yard, how many cubic yards of soil are removed?|Length times width times depth, divided by 27|250*3.5*6/27|cu yd|1|5250.0,32.4,1944.4|m
+A 12-inch (1 ft) main 2,000 ft long will be disinfected at 25 mg/L. Using 3.14, 7.48 gal per cubic foot and 8.34, how many pounds of chlorine are needed?|Pipe volume in gallons divided by 1,000,000, times dose, times 8.34|3.14*0.5*0.5*2000*7.48/1000000*25*8.34|lb|2|24.49,9.79,0.61|h
+A 100-mL sample needs 4.2 mL of 0.02 N sulfuric acid to reach the total alkalinity endpoint. Using mL titrant times normality times 50,000, divided by mL sample, what is the alkalinity as CaCO3?|Titrant volume times normality times 50,000, divided by sample volume|4.2*0.02*50000/100|mg/L|0|84,21,420|m
+How many mL of a 1,000 mg/L stock standard are needed to make 500 mL of a 2.0 mg/L working standard?|Final concentration times final volume, divided by stock concentration|2.0*500/1000|mL|1|10.0,0.5,250.0|m
+A 50-mL sample uses 9.0 mL of EDTA titrant, where 1 mL equals 1.0 mg of CaCO3. Using mL titrant times 1,000, divided by mL sample, what is the total hardness?|Titrant volume times 1,000, divided by sample volume|9.0*1000/50|mg/L as CaCO3|0|90,450,18|m

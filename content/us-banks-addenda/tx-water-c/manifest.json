@@ -1,0 +1,67 @@
+{
+  "version": "2026-12-12-independent-practice-v2",
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-c",
+  "state": "TX",
+  "stream": "water-treatment-and-distribution",
+  "label": "Texas Water Operator General Practice — Class C-Level Topics",
+  "numberRange": {
+    "start": 1,
+    "end": 273,
+    "status": "proposed-not-reserved-in-production"
+  },
+  "purpose": "Original independent general practice covering groundwater, surface-water treatment, distribution, disinfection, water utility mathematics, and selected Texas licensing and federal drinking-water concepts. Class C-level is a study-depth descriptor, not a separate combined Texas license or exam. Not an official exam, answer key, or claim of complete exam alignment.",
+  "file": "questions/bank-273.json",
+  "count": 273,
+  "calculations": 78,
+  "sha256": "97db96920b6a950950a8d443a6d5b376a9746077a6b9f4eecf21d1cc3c03dff7",
+  "modules": {
+    "Rules, licensing and records": 28,
+    "Safety and operator responsibilities": 28,
+    "Source water and general water quality": 27,
+    "Groundwater systems": 32,
+    "Surface water treatment": 37,
+    "Storage and distribution": 37,
+    "Disinfection": 41,
+    "Water utility math": 43
+  },
+  "difficulty": {
+    "easy": 62,
+    "medium": 171,
+    "hard": 40
+  },
+  "topics": {
+    "Rules, licensing and records (Class C depth)": 28,
+    "Safety and operator responsibilities (Class C depth)": 28,
+    "Source water and general water quality (Class C depth)": 27,
+    "Groundwater systems (Class C depth)": 27,
+    "Surface water treatment (Class C depth)": 27,
+    "Storage and distribution (Class C depth)": 29,
+    "Disinfection (Class C depth)": 29,
+    "Groundwater systems calculations (Class C)": 5,
+    "Surface water treatment calculations (Class C)": 10,
+    "Storage and distribution calculations (Class C)": 8,
+    "Disinfection calculations (Class C)": 12,
+    "Water utility math (Class C)": 43
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "count": 273,
+    "calculations": 78,
+    "answerPositions": [
+      68,
+      68,
+      69,
+      68
+    ],
+    "answerCues": {
+      "conceptualCount": 195,
+      "longestRate": 0.18974358974358974,
+      "shortestRate": 0.26666666666666666,
+      "longTells": [],
+      "shortTells": [],
+      "qualifierTells": []
+    }
+  }
+}

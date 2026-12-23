@@ -1,0 +1,5 @@
+# TCEQ need-to-know gap items: construction and maintenance math. Numbered after the original 250.
+@Water utility math|TXWNTK|Water utility math (Class C)
+A crew digs a trench 120 ft long, 3 ft wide and 5 ft deep to replace a main. Using 27 cubic feet per cubic yard, how many cubic yards of soil are removed?|Length times width times depth, divided by 27|120*3*5/27|cu yd|1|1800.0,200.0,13.3|m
+A new 8-inch (0.667 ft) main is 1,500 ft long. Using 3.14 for pi and 7.48 gal per cubic foot, how many gallons does the main hold?|Pi times the square of half the diameter in feet, times length, times gallons per cubic foot|3.14*(0.667/2)*(0.667/2)*1500*7.48|gal|0|15674,524,980|m
+A new main holding 3,920 gal will be disinfected at 25 mg/L. Using 8.34, how many pounds of chlorine are needed?|Volume in million gallons times dose times 8.34|0.00392*25*8.34|lb|2|8.17,0.33,2.04|m
