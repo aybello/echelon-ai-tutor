@@ -76,6 +76,8 @@ test("a state page lists only its own courses, then explains each stream", async
   expect(state).toBeDefined();
   await mockServices(page);
   await page.goto(`/us/states/${state.slug}`);
+  // evaluateAll reads at once, so wait for the page to draw its courses first.
+  await expect(page.locator("#courses [data-course-key]").first()).toBeVisible();
   const listed=await page.locator("#courses [data-course-key]").evaluateAll(cards=>cards.map(card=>card.getAttribute("data-course-key")));
   expect(listed.sort()).toEqual([...new Set([...matchedUSCourses(state),...independentUSPracticeCourses(state)].map(course=>course.courseKey))].sort());
   await expect(page.locator("#exam-details [data-program]")).toHaveCount(4);
