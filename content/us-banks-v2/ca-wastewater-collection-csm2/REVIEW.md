@@ -8,10 +8,10 @@ Correct answers are shown beneath each item. See README.md for scope, sources an
 
 A crew must cut heavy roots from a 10-inch clay sewer main. Which mechanical tool suits the job best?
 
-- **A.** A float gauge hung down in the downstream lid
-- **B.** A smoke blower staged over at the upstream manhole lid
+- **A.** A sewer ball sized to the pipe
+- **B.** A bucket machine with a sand bucket
 - **C.** A powered rodder carrying a root saw head
-- **D.** A rubber plunger worked in on a hand pole
+- **D.** A high-velocity jetter with a grease nozzle
 
 **Answer: C. A powered rodder carrying a root saw head**
 
@@ -21,9 +21,9 @@ A powered rodder drives a root saw through the line to shear intruding roots, wh
 
 A continuous rodder keeps stalling and the rod bows as the operator feeds it in. What does this most likely mean?
 
-- **A.** The downstream lid was left seated on its frame
-- **B.** The line is already clear and the task is finished
-- **C.** The feed reel is turning the rod faster than the drive motor can handle
+- **A.** The rod is worn thin and spinning too freely in the pipe
+- **B.** The line is empty and the cutter has no load
+- **C.** The engine speed is too low for the rod size
 - **D.** A firm blockage or tight bend is resisting the rod
 
 **Answer: D. A firm blockage or tight bend is resisting the rod**
@@ -34,10 +34,10 @@ Bowing and stalling under feed pressure show the rod is meeting an obstruction o
 
 Why might a crew pick a bucket machine over jetting for a badly silted large-diameter sewer?
 
-- **A.** It works from one lid with a small crew
+- **A.** It leaves the grit in place and restores the slope
 - **B.** It drags out heavy grit that flushing leaves behind
-- **C.** It saves a bit of water versus a balling run
-- **D.** It physically removes sand and grit that a stream of water alone will not lift and carry
+- **C.** It needs access to only one of the two manholes
+- **D.** It cleans the pipe wall better than a high-pressure jet
 
 **Answer: B. It drags out heavy grit that flushing leaves behind**
 
@@ -48,9 +48,9 @@ A bucket machine pulls a scoop through the pipe to haul out heavy sand and grit 
 What is the basic purpose of a sewer rodding operation on a gravity main?
 
 - **A.** To break up or cut a blockage and restore flow
-- **B.** To build up enough internal pressure to test the pipe section for hidden leaks
-- **C.** To record the slope between two manholes
-- **D.** To line the pipe with a cured resin sleeve
+- **B.** To seal leaking joints without digging
+- **C.** To measure the slope of the pipe between manholes
+- **D.** To add a protective coating to the pipe wall
 
 **Answer: A. To break up or cut a blockage and restore flow**
 
@@ -60,10 +60,10 @@ Rodding feeds a flexible rod with a tool head into the line to clear roots or de
 
 A known trouble line is cleaned on a fixed three-month cycle. What program does that schedule reflect?
 
-- **A.** A customer billing cycle the finance office runs on a quarterly basis
+- **A.** An emergency response plan for spills
 - **B.** A preventive maintenance cycle on a problem line
-- **C.** A full capital replacement of the segment
-- **D.** A one-time emergency repair of a pipe
+- **C.** A capital replacement plan for old mains
+- **D.** A corrective repair program for failed pipe in the system
 
 **Answer: B. A preventive maintenance cycle on a problem line**
 
@@ -74,9 +74,9 @@ Cleaning a recurring problem segment on a set interval before it blocks is sched
 A high-velocity jetter is cleaning a grease-fouled main. How does it move the loosened debris?
 
 - **A.** Rear-angled jets wash the debris to the downstream lid
-- **B.** A chilled gas is injected that freezes the grease so the crew can lift it out whole
-- **C.** Forward jets push debris out the upstream end
-- **D.** A foam fills the line and dissolves the grease
+- **B.** Spinning blades grind the debris into fine grit
+- **C.** Forward jets push the debris to the upstream lid of the segment
+- **D.** Suction at the nozzle draws debris into the hose
 
 **Answer: A. Rear-angled jets wash the debris to the downstream lid**
 
@@ -86,10 +86,10 @@ Backward-facing jets propel the nozzle upstream and scour the walls, flushing ma
 
 During a jetting run the downstream return flow stops while pump pressure climbs. What is the likeliest cause?
 
-- **A.** The hose reached the next cleaned-out lid
-- **B.** The truck's water tank was just topped off
+- **A.** The nozzle has worn out and is using too much water than usual
+- **B.** The hose reel has reached the end of its length
 - **C.** The nozzle has met a blockage and flow is backing up
-- **D.** One of the traffic cones at the far end was nudged aside by a passing vehicle
+- **D.** The line has a steeper slope than the map shows
 
 **Answer: C. The nozzle has met a blockage and flow is backing up**
 
@@ -99,9 +99,9 @@ A pressure rise with no return means water is stacking behind an obstruction the
 
 Why does the crew watch the downstream manhole closely during high-pressure jetting?
 
-- **A.** The main system pressure gauge happens to be mounted inside that manhole
-- **B.** Jetting pulls the air from the structure
-- **C.** The jetter nozzle is visible from that lid alone
+- **A.** The nozzle is launched from the downstream side of the segment
+- **B.** The water pressure is highest at that manhole
+- **C.** The hose can be measured there more accurately
 - **D.** Flow and debris surge there and may back up or spill
 
 **Answer: D. Flow and debris surge there and may back up or spill**
@@ -113,9 +113,9 @@ Loosened material and wash water reach the downstream structure fast and can sur
 In a balling operation on a small main, what does the sewer ball actually do?
 
 - **A.** It narrows the flow so water scours the pipe walls
-- **B.** It seals the pipe for good against infiltration
-- **C.** It forces a charge of compressed air into the line so the crew can check it for leaks
-- **D.** It tows a CCTV camera along the invert
+- **B.** It grinds up roots as it turns against the wall of the pipe
+- **C.** It measures the inside diameter as it moves
+- **D.** It plugs the pipe so that crews can enter it
 
 **Answer: A. It narrows the flow so water scours the pipe walls**
 
@@ -125,9 +125,9 @@ A sewer ball partly blocks the bore so the water squeezing past speeds up and sc
 
 Why is upstream flow brought under control before hydraulic cleaning begins?
 
-- **A.** Flow control lowers the price of the water
-- **B.** It is a precaution that applies to pressurized force mains and not to gravity sewers
-- **C.** It keeps the camera lens from fogging up
+- **A.** The jetter works best in a pipe that is flowing full
+- **B.** The upstream crew needs time to set out cones
+- **C.** The cleaning water must stay free of sewage
 - **D.** A surge of flow could spill past the crew downstream
 
 **Answer: D. A surge of flow could spill past the crew downstream**
@@ -138,10 +138,10 @@ Cleaning can release a wave of water and debris, so managing upstream flow preve
 
 A jetter and a sewer ball are both on the truck. What is the main difference in how they clean a main?
 
-- **A.** The jetter lines the pipe; the ball seals joints
+- **A.** The jetter works by suction; the ball works by weight
 - **B.** The jetter sprays water back; the ball dams the flow
-- **C.** The jetter cuts roots; the ball reads the slope
-- **D.** The jetter measures the depth of flow while the ball simply vents the sewer gas out
+- **C.** The jetter cuts with blades; the ball cuts with chains
+- **D.** The jetter needs flow in the pipe; the ball needs a dry pipe
 
 **Answer: B. The jetter sprays water back; the ball dams the flow**
 
@@ -151,10 +151,10 @@ A jet nozzle uses high-pressure rear jets to scour and pull debris, while a ball
 
 Roots return within months after each cutting on one main. Which added step slows regrowth the most?
 
-- **A.** Setting a brand-new cast-iron cover down onto the affected manhole frame
-- **B.** Raising the manhole frame up to grade
+- **A.** Flushing the main with hot water each week
+- **B.** Raising the jetting pressure on the next cleaning cycle for the main
 - **C.** Applying an approved root-control agent after cutting
-- **D.** Shifting the crew onto a night shift
+- **D.** Adding a second manhole at the upstream end
 
 **Answer: C. Applying an approved root-control agent after cutting**
 
@@ -164,10 +164,10 @@ A root-inhibiting foam or herbicide applied after cutting treats the remaining r
 
 Why do pipe joints and lateral connections tend to be where roots first intrude?
 
-- **A.** They are the segments built of ductile iron
+- **A.** They sit closest to the surface of the street
 - **B.** They offer small gaps and moisture that roots seek
-- **C.** They are the structures that carry only storm runoff and no sanitary flow at all
-- **D.** They sit at the highest point in the run
+- **C.** They carry the fastest flow in the sewer
+- **D.** They hold the most grease for roots to feed on in the pipe
 
 **Answer: B. They offer small gaps and moisture that roots seek**
 
@@ -178,9 +178,9 @@ Roots follow moisture to the small openings at joints and lateral taps, which is
 Residents smell rotten eggs near a manhole downstream of a long force main. What is the probable source?
 
 - **A.** Hydrogen sulfide let off where the main turns to gravity
-- **B.** Landfill methane rising through the street base
-- **C.** Fresh enamel paint that was recently applied to the manhole frame and is still curing
-- **D.** Chlorine gas drifting from a nearby water main
+- **B.** Chlorine left over from the treatment plant
+- **C.** Solvent vapor from paint used on the manhole
+- **D.** Methane made by grease in the laterals upstream
 
 **Answer: A. Hydrogen sulfide let off where the main turns to gravity**
 
@@ -190,9 +190,9 @@ Septic flow in a force main makes hydrogen sulfide, which is stripped out by tur
 
 Which approach helps limit hydrogen sulfide odor and concrete corrosion in a collection system?
 
-- **A.** Cutting back the number of scheduled cleaning crews that cover the problem area each week
-- **B.** Leaving the covers off so gas can vent
-- **C.** Reducing the pipe slope to slow the flow
+- **A.** Slowing the flow so that solids can settle
+- **B.** Raising wet-well levels to hold sewage longer in the station
+- **C.** Closing manhole vents to trap the gas inside
 - **D.** Dosing chemicals or adding air to curb septic flow
 
 **Answer: D. Dosing chemicals or adding air to curb septic flow**
@@ -203,10 +203,10 @@ Chemical addition or aeration keeps the wastewater fresher, limiting the sulfide
 
 Why is managing rodents and insects treated as part of collection maintenance?
 
-- **A.** Insects are relied upon to help break down the grease that collects along the pipe walls
-- **B.** Vectors speed up the flow in the pipe
+- **A.** Pest control is needed before each camera run
+- **B.** Pests slow the flow by nesting inside the pipes
 - **C.** Debris-filled structures can harbor disease-carrying pests
-- **D.** Pests help seal a loose manhole cover
+- **D.** Pests are the main cause of cracked pipe joints
 
 **Answer: C. Debris-filled structures can harbor disease-carrying pests**
 
@@ -216,9 +216,9 @@ Open or debris-laden structures shelter rodents and insects, so controlling them
 
 An inspection shows a manhole channel worn flat with grit on the bench. What repair fits best?
 
-- **A.** Tie a storm-drain line into the structure so surface water can pass through it too
-- **B.** Grout the structure solid to seal it
-- **C.** Pull the frame and cover off for good
+- **A.** Fit a new gasket between the cone and the barrel
+- **B.** Raise the frame to match the street surface
+- **C.** Line the upstream pipe with a cured-in-place liner to the outlet
 - **D.** Rebench and reshape the invert channel to the outlet
 
 **Answer: D. Rebench and reshape the invert channel to the outlet**
@@ -230,9 +230,9 @@ Rebuilding the channel and bench guides flow smoothly to the outlet and keeps gr
 A homeowner's lateral backs up near the property line while the city main runs clear. Where does responsibility usually sit?
 
 - **A.** With the property owner for the private lateral
-- **B.** With the state water board, directly
-- **C.** With the downstream plant operator
-- **D.** With the local electric utility that happens to serve power to the street
+- **B.** With the city, since the lateral ties to its main
+- **C.** With the treatment plant that receives the flow
+- **D.** With the contractor who built the city main
 
 **Answer: A. With the property owner for the private lateral**
 
@@ -242,10 +242,10 @@ The run from the building to the main connection is normally the owner's private
 
 Why are catch basins and their leads inspected as part of a maintenance program?
 
-- **A.** They hold the level controls and the motor starters for the lift-station pumps nearby
-- **B.** They feed drinking water to the homes
+- **A.** Leads must be kept full to block sewer gas
+- **B.** Leads carry sewage that must be sampled monthly by the crew
 - **C.** Trapped grit and trash can plug lines and foul water
-- **D.** They form the start of every force main
+- **D.** Basins hold the water used to jet the sewers
 
 **Answer: C. Trapped grit and trash can plug lines and foul water**
 
@@ -255,10 +255,10 @@ Catch basins gather grit and debris that can clog connected lines and carry poll
 
 What is the first routine check when a manhole is opened for maintenance work?
 
-- **A.** Repainting the frame before any entry
+- **A.** Checking the steps for rust and loose bolts in the barrel
 - **B.** Testing the air for toxic gas and low oxygen
-- **C.** Writing down the street name and the nearest address on the top of the work order form
-- **D.** Measuring the diameter of the cover
+- **C.** Photographing the channel and the bench
+- **D.** Measuring the flow with a portable meter
 
 **Answer: B. Testing the air for toxic gas and low oxygen**
 
@@ -268,10 +268,10 @@ Before anyone works at or enters an open manhole, the atmosphere is tested, sinc
 
 Grade-adjustment rings are set between a manhole cone and its frame mainly to do what?
 
-- **A.** Seal the base against groundwater
-- **B.** Hold the cast-iron climbing steps firmly against the inside of the barrel wall
+- **A.** Seal the joint between two barrel sections
+- **B.** Hold the channel at the design slope
 - **C.** Bring the frame up to the finished road grade
-- **D.** Steer incoming flow toward the outlet
+- **D.** Give the crew a place to stand during entry into the structure
 
 **Answer: C. Bring the frame up to the finished road grade**
 
@@ -281,10 +281,10 @@ Adjustment rings let a crew raise the frame to the finished pavement grade so th
 
 A CCTV run shows a spot where the pipe wall is gone and bare soil shows behind it. How is this classified?
 
-- **A.** A minor root intrusion that the regular maintenance cleaning program already handles
+- **A.** An inflow source needing a smoke test
 - **B.** A structural defect needing repair or replacement
-- **C.** A routine grease deposit to be jetted
-- **D.** A normal pipe joint needing no action
+- **C.** A maintenance defect needing a routine cleaning with the jetter
+- **D.** A construction feature with no action needed
 
 **Answer: B. A structural defect needing repair or replacement**
 
@@ -295,9 +295,9 @@ Soil visible through a missing wall is a structural failure; the pipe has lost i
 An operator must rank several defects for repair priority. Which finding is the most urgent?
 
 - **A.** A collapse restricting flow and risking a backup
-- **B.** A faded paint mark on a manhole lid
-- **C.** A thin grease film on the pipe crown
-- **D.** A light surface scratch found on a short run of newer PVC pipe wall
+- **B.** A tap that sticks into the pipe by half an inch or so
+- **C.** A light coating of grease along the pipe crown
+- **D.** A hairline crack with no leakage or movement
 
 **Answer: A. A collapse restricting flow and risking a backup**
 
@@ -307,9 +307,9 @@ A flow-restricting collapse can trigger an overflow, making it far more time-cri
 
 What tool fixes the surface position of a defect that CCTV finds underground?
 
-- **A.** A flow meter clamped to the force main
-- **B.** A slope level set on the frame rim
-- **C.** A chlorine residual test kit of the type kept on hand at the treatment plant
+- **A.** A smoke blower set over the nearest manhole
+- **B.** A dye tablet dropped at the upstream manhole
+- **C.** A pressure gauge on the jetter hose reel
 - **D.** A camera sonde tracked by a surface locator
 
 **Answer: D. A camera sonde tracked by a surface locator**
@@ -321,9 +321,9 @@ The camera's sonde puts out a signal a surface locator follows, marking where th
 Why does the crew log the footage distance and a clock position for each defect?
 
 - **A.** So a repair crew can find and orient to the spot
-- **B.** Because the crawler motor needs it to run
-- **C.** So the stored video file ends up smaller
-- **D.** To set the high-level and low-level alarm points over at the lift-station control panel
+- **B.** So the video file can be stored in less space
+- **C.** So the camera can be returned to the same speed as before
+- **D.** So the pipe material can be read from the log
 
 **Answer: A. So a repair crew can find and orient to the spot**
 
@@ -333,10 +333,10 @@ Recording the distance from the manhole and the clock position lets a later crew
 
 A crew will dig a 7-ft-deep trench in loose sandy soil to replace broken pipe. What is required before entry?
 
-- **A.** A quick radio call made to the office to let the dispatcher know the dig has started
+- **A.** A wider trench with straight, unsupported walls on both sides
 - **B.** A protective system such as shoring or a trench box
-- **C.** A plastic tarp over the excavated spoil
-- **D.** A single caution cone at each trench end
+- **C.** A ladder placed at one end of the trench only
+- **D.** Two workers in the trench at all times
 
 **Answer: B. A protective system such as shoring or a trench box**
 
@@ -346,10 +346,10 @@ Trenches 5 ft or deeper generally need a protective system; loose sand calls for
 
 How far back from the trench edge should the excavated spoil pile be kept?
 
-- **A.** Right at the lip of the trench to save room
-- **B.** Down inside the trench by the crew
+- **A.** At the edge, so it is close for backfilling
+- **B.** One foot back from the edge of the trench
 - **C.** At least two feet back from the edge
-- **D.** Only on the far sidewalk directly across the street from where the crew is working
+- **D.** Ten feet back on the side away from traffic only
 
 **Answer: C. At least two feet back from the edge**
 
@@ -359,9 +359,9 @@ Keeping spoil set back lightens the load at the edge that could cave the wall an
 
 Before excavating to reach a sewer, what must the crew confirm about nearby utilities?
 
-- **A.** That the exposed pipe will be made of PVC
-- **B.** That the weather will stay dry all week
-- **C.** That the downstream treatment plant has been taken fully offline for the duration
+- **A.** That the property owner has seen the plans
+- **B.** That the utility maps are less than a year old
+- **C.** That a camera has been run through each utility in the area
 - **D.** That buried lines were marked by a one-call locate
 
 **Answer: D. That buried lines were marked by a one-call locate**
@@ -372,10 +372,10 @@ Marking buried utilities through the one-call (USA) process keeps the dig from s
 
 Workers stay inside a trench box rather than reach past its walls for what reason?
 
-- **A.** The soil just beyond the edge of the box is known to be solid, stable bedrock throughout
+- **A.** The box keeps ground water out of the trench
 - **B.** The box guards only the space within its walls
-- **C.** The steel box carries a live electric charge
-- **D.** The box blocks the camera signal to the lid
+- **C.** The box may slide if the weight is uneven
+- **D.** The box walls carry the load of the new pipe and the backfill
 
 **Answer: B. The box guards only the space within its walls**
 
@@ -385,10 +385,10 @@ A trench shield protects the volume it encloses; reaching or stepping past it ex
 
 A short isolated crack is found in sound PVC main with no soil loss around it. Which trenchless fix suits it?
 
-- **A.** Raising every manhole along the street
-- **B.** Converting the whole gravity line into a pressurized force main with a pump added
+- **A.** Pipe bursting between the two manholes
+- **B.** A chemical root treatment of the joint
 - **C.** A cured-in-place point liner set over the crack
-- **D.** A full open-cut dig-out of the block
+- **D.** A full open-cut replacement of the segment and its joints
 
 **Answer: C. A cured-in-place point liner set over the crack**
 
@@ -399,9 +399,9 @@ A point CIPP liner seals a localized defect from inside without excavating the w
 What does the pipe-bursting method do to the old pipe being replaced?
 
 - **A.** Breaks it outward as a new pipe is pulled through
-- **B.** Packs the old barrel with sand and grout and then leaves it fully in place, abandoned
-- **C.** Coats its inner wall with a thin paint
-- **D.** Lifts it out of the ground in one piece
+- **B.** Cuts it into sections that are pulled out by hand
+- **C.** Coats it with a resin that hardens in place
+- **D.** Cleans it so that a camera can be passed through
 
 **Answer: A. Breaks it outward as a new pipe is pulled through**
 
@@ -411,9 +411,9 @@ Pipe bursting fractures the old pipe outward and draws a new pipe into the space
 
 When coupling a replacement section of pipe, why does the torque on the band matter?
 
-- **A.** Torque on the coupling band is something that only ever matters on pressurized force mains
-- **B.** More torque on the band speeds up the flow
-- **C.** Band torque is what sets the pipe slope
+- **A.** Torque must match the pressure in the water main
+- **B.** Torque sets the slope of the new pipe section
+- **C.** Too much lets the pipe turn and too little bends it
 - **D.** Too little leaks and too much can crack the joint
 
 **Answer: D. Too little leaks and too much can crack the joint**
@@ -425,9 +425,9 @@ Coupling bands are tightened to the specified torque: too loose leaks and too ti
 Which pipe material is most prone to crown corrosion from hydrogen sulfide in sewers?
 
 - **A.** Unlined concrete exposed in the air space
-- **B.** Solid-wall PVC used on a small main
-- **C.** High-density polyethylene liner pipe
-- **D.** Vitrified clay pipe set on a gravity sewer and resting on a well-compacted bedding
+- **B.** PVC pipe carrying flow at half depth
+- **C.** Vitrified clay pipe laid on a steep slope
+- **D.** Polyethylene pipe used in a force main
 
 **Answer: A. Unlined concrete exposed in the air space**
 
@@ -437,10 +437,10 @@ Sulfuric acid formed from sulfide gas attacks the cement in unlined concrete at 
 
 After a dig-up repair in a street, which step returns the site to service condition?
 
-- **A.** Leaving the trench open for the next crew
-- **B.** Filling the hole with loose, unpacked topsoil
+- **A.** Jetting the line to remove the loose soil
+- **B.** Marking the repair with green locate paint
 - **C.** Compacting the backfill and repaving the surface
-- **D.** Painting the newly installed buried pipe a bright color so future crews can spot it easily
+- **D.** Leaving the trench open until the soil dries out for a week
 
 **Answer: C. Compacting the backfill and repaving the surface**
 
@@ -450,9 +450,9 @@ Proper restoration compacts the backfill in lifts and restores the pavement so t
 
 A duty pump at a lift station starts and stops every minute in dry weather. What is the likely cause?
 
-- **A.** The force main was swapped for a bigger pipe
-- **B.** The wet well is far oversized for the site
-- **C.** The standby emergency generator happens to be running its scheduled weekly load test
+- **A.** The force main has a hole near the discharge into the street
+- **B.** The backup generator is running on test
+- **C.** The pump is too small for the flow
 - **D.** The start and stop float levels are set too close
 
 **Answer: D. The start and stop float levels are set too close**
@@ -463,10 +463,10 @@ Floats set with too small a gap make the pump short-cycle and wear the motor; wi
 
 What does a pump curve tell the operator about the pump?
 
-- **A.** The price of power by the time of day
+- **A.** The hours it has run since the last overhaul
 - **B.** The flow it delivers against the head it fights
-- **C.** The chemical dose needed for odor
-- **D.** The slope of the upstream gravity sewer line that happens to feed the wet well
+- **C.** The size of the wet well it is meant to serve with water
+- **D.** The number of starts allowed in each hour
 
 **Answer: B. The flow it delivers against the head it fights**
 
@@ -476,10 +476,10 @@ A pump curve plots delivered flow against total head, showing how output falls a
 
 A SCADA screen shows the wet well rising while both pumps read as running. What should be suspected first?
 
-- **A.** That the clock inside the SCADA control panel has simply drifted a few minutes off time
-- **B.** That the inflow to the station has ceased
+- **A.** A generator that switched on during a test
+- **B.** A drop in the influent flow to the station
 - **C.** A clog or shut valve so the pumps move no flow
-- **D.** That the force main is empty and needs priming
+- **D.** A start float that is set too far below the inlet
 
 **Answer: C. A clog or shut valve so the pumps move no flow**
 
@@ -490,9 +490,9 @@ If the level climbs while the pumps run, flow is not leaving: a clogged impeller
 Why do many lift stations alternate lead and lag pumps?
 
 - **A.** To even out run time and keep a standby ready
-- **B.** To run both pumps at all hours of the day
-- **C.** To get rid of any need to build wet-well storage capacity at the station at all
-- **D.** To step up the voltage fed to the motors
+- **B.** To double the flow leaving the wet well
+- **C.** To let the wet well fill above its alarm level
+- **D.** To keep the force main full of air
 
 **Answer: A. To even out run time and keep a standby ready**
 
@@ -502,10 +502,10 @@ Alternating the lead pump balances wear between units and keeps the second pump 
 
 What job does the check valve on a pump's discharge piping do?
 
-- **A.** It meters the flow leaving the station
+- **A.** It vents trapped air from the pump casing
 - **B.** It stops pumped flow from draining back at shutdown
-- **C.** It sets the exact wet-well level at which the station's lead pump is told to start
-- **D.** It vents built-up sewer gas to the air
+- **C.** It measures the flow leaving the station
+- **D.** It sets the level at which the pump starts
 
 **Answer: B. It stops pumped flow from draining back at shutdown**
 
@@ -515,9 +515,9 @@ A discharge check valve closes when the pump stops so the column of liquid in th
 
 Air collecting at the high point of a force main most directly causes what effect?
 
-- **A.** A steady drop in the wet-well temperature
-- **B.** A lower electrical load drawn by the pump motor because the pump works less hard
-- **C.** Faster settling of grit in the wet well
+- **A.** A faster flow that wears the pipe wall
+- **B.** A steady drop in the wet well level
+- **C.** A lower head for the pump to work against in the station
 - **D.** Added resistance that cuts the delivered flow
 
 **Answer: D. Added resistance that cuts the delivered flow**
@@ -529,9 +529,9 @@ An air pocket at a high point acts like a partial blockage, raising head loss so
 Why is a wet well cleaned of grease and grit on a schedule?
 
 - **A.** Buildup fouls the floats and pumps and skews levels
-- **B.** A grease layer improves the pump seal
-- **C.** Cleaning raises the force-main pressure
-- **D.** Grit coating the wet-well walls will make the float switches read a good deal higher
+- **B.** Buildup makes the force main drain backward
+- **C.** Buildup raises the pH of the stored sewage
+- **D.** Buildup lowers the electrical voltage at the pump during a start
 
 **Answer: A. Buildup fouls the floats and pumps and skews levels**
 
@@ -541,10 +541,10 @@ Grease and grit coat level sensors and foul impellers, causing clogs and false r
 
 A sewer overflow is discharging to a street that drains toward a creek. What is the responder's first priority?
 
-- **A.** Measure the pipe slope on the segment just upstream of the overflowing manhole
+- **A.** Flush the street with a fire hose
 - **B.** Stop or contain the flow and keep it from the creek
-- **C.** Fill out the final report before acting
-- **D.** Repaint the nearest manhole lid for tracking
+- **C.** Collect a sample and send it to the laboratory that same day
+- **D.** Photograph the area and complete the report
 
 **Answer: B. Stop or contain the flow and keep it from the creek**
 
@@ -554,9 +554,9 @@ The first objective is to halt or contain the overflow and protect surface water
 
 Under California's statewide rules, which overflow carries the shortest notification timeline?
 
-- **A.** A scheduled cleaning with no overflow
-- **B.** A private-side backup that stays fully inside the walls of a single building
-- **C.** A one-gallon seep contained in a manhole
+- **A.** A small spill that is fully recovered on pavement
+- **B.** A spill found and stopped inside a wet well
+- **C.** A private lateral spill that stays in a yard
 - **D.** A larger spill that reaches surface water
 
 **Answer: D. A larger spill that reaches surface water**
@@ -567,10 +567,10 @@ Bigger spills that reach waters of the state carry the tightest notification dea
 
 A crew contains a 300-gallon overflow on pavement before it reaches a storm drain. What follows containment?
 
-- **A.** Hose the sewage down into the drain inlet
-- **B.** Leave the area alone to dry on its own
+- **A.** Let it dry and sweep the solids to the curb for the sweeper
+- **B.** Wash it into the gutter with clean water
 - **C.** Recover the sewage and disinfect the soiled area
-- **D.** Cover the spilled material over with a layer of soil and then move on to the next job
+- **D.** Cover it with soil until the next workday
 
 **Answer: C. Recover the sewage and disinfect the soiled area**
 
@@ -580,10 +580,10 @@ After containment, crews recover the spilled sewage and clean and disinfect the 
 
 Why must a spill's volume be estimated as closely as possible?
 
-- **A.** It decides the slope to rebuild the sewer to
+- **A.** It decides which nozzle is used in the cleanup after a spill
 - **B.** It sets the reporting category and response due
-- **C.** It fixes the operator's hourly pay rate
-- **D.** It assigns the particular color code that will be painted on the repaired pipe barrel
+- **C.** It shows which crew was first to arrive
+- **D.** It sets the size of the pipe to be installed
 
 **Answer: B. It sets the reporting category and response due**
 
@@ -593,10 +593,10 @@ The estimated volume, and whether it reached surface water, drive the spill cate
 
 What is the purpose of setting up an emergency bypass during a main repair?
 
-- **A.** Lifting the manhole frame up so it ends level with the newly finished road grade
-- **B.** Raising the pressure in the broken pipe
+- **A.** Keeping the new pipe wet while it cures
+- **B.** Lowering the slope of the main being repaired
 - **C.** Routing flow around the work to prevent a spill
-- **D.** Testing the chlorine residual at the site
+- **D.** Raising the pressure so the repair can be tested
 
 **Answer: C. Routing flow around the work to prevent a spill**
 
@@ -606,9 +606,9 @@ A bypass pumps or diverts flow around the out-of-service pipe so wastewater keep
 
 A containment uses sandbags and a portable pump at a downstream manhole. What is the pump's job?
 
-- **A.** Inflating the pneumatic plugs in the line
-- **B.** Supplying the electrical power that runs the CCTV camera and its crawler through the pipe
-- **C.** Adding clean water to dilute the spill
+- **A.** Filling the trench so that it does not collapse at the edges
+- **B.** Supplying clean water to the jetter tank
+- **C.** Lowering the groundwater around the manhole
 - **D.** Returning captured sewage to the sewer past the break
 
 **Answer: D. Returning captured sewage to the sewer past the break**
@@ -620,9 +620,9 @@ The portable pump moves contained flow back into the system beyond the failure, 
 Before launching a CCTV crawler into a main, why is the line usually cleaned first?
 
 - **A.** Debris and grease hide the wall and mask defects
-- **B.** Cleaning is what charges the camera battery
-- **C.** The crawler is designed so that it will only float along inside a clean, debris-free water line
-- **D.** A dirty line wrecks the sonde for good
+- **B.** The crawler needs a dry pipe to move at all
+- **C.** The camera must be calibrated against clean pipe
+- **D.** The cable is too short for a line with debris
 
 **Answer: A. Debris and grease hide the wall and mask defects**
 
@@ -632,9 +632,9 @@ A jetting or rodding pass clears grease and debris so the camera can read the pi
 
 A CCTV picture is clear but the footage counter will not advance as the crawler moves. What should be checked?
 
-- **A.** The chlorine residual measured in the line
-- **B.** The level of diesel fuel remaining in the tank of the combination inspection truck
-- **C.** The elevation stamped on the frame rim
+- **A.** The lens focus and the light brightness
+- **B.** The slope shown on the system map
+- **C.** The tire pressure on the camera van
 - **D.** The distance encoder or cable-measuring system
 
 **Answer: D. The distance encoder or cable-measuring system**
@@ -645,10 +645,10 @@ Defect locations depend on an accurate count, so a counter that will not advance
 
 What is the purpose of a camera-mounted sonde during a pipe inspection?
 
-- **A.** It measures the pH of the wastewater
-- **B.** It is fitted with a small blade that cuts through roots as the camera rolls past them
+- **A.** It lights up the joints for a clearer image
+- **B.** It records the sound of leaks in the wall
 - **C.** It lets a surface locator mark the camera position
-- **D.** It sprays tracer dye ahead of the lens
+- **D.** It measures the thickness of the pipe wall
 
 **Answer: C. It lets a surface locator mark the camera position**
 
@@ -658,10 +658,10 @@ The sonde emits a locatable signal so a crew above ground can pinpoint where the
 
 In coding CCTV results, what does a standardized condition grade describe?
 
-- **A.** The pay grade of the operator on shift
+- **A.** The time it took to inspect the segment
 - **B.** The severity of a defect on a set scale
-- **C.** The brand of camera that captured it
-- **D.** The time of day that the inspection crew happened to carry out the particular run
+- **C.** The number of times the line was cleaned
+- **D.** The skill level of the camera operator
 
 **Answer: B. The severity of a defect on a set scale**
 
@@ -671,12 +671,12 @@ Condition grading rates each defect on a consistent severity scale so inspection
 
 Smoke rises from a yard during a neighborhood smoke test. What does that most likely reveal?
 
-- **A.** A defect or illicit tie-in letting inflow into the sewer
-- **B.** A cleanout cap out in the yard that is properly seated and sealed against the weather
-- **C.** A gas leak from the home's furnace vent
-- **D.** A buried potable line under the yard
+- **A.** A defect or illicit tie-in to the sewer
+- **B.** A manhole that has been sealed too tightly
+- **C.** A sewer that is flowing full at that point that evening
+- **D.** A water main leaking into the soil nearby
 
-**Answer: A. A defect or illicit tie-in letting inflow into the sewer**
+**Answer: A. A defect or illicit tie-in to the sewer**
 
 Smoke escaping at the ground, a drain, or a downspout shows a path where surface water can enter the sewer, such as a break or illicit tap.
 
@@ -684,9 +684,9 @@ Smoke escaping at the ground, a drain, or a downspout shows a path where surface
 
 Dye testing is chosen over smoke testing when the crew wants to confirm what?
 
-- **A.** The number of vehicles passing on the street directly above the line each day
-- **B.** The exact manufacture age of the pipe
-- **C.** The chlorine demand of the wastewater
+- **A.** How deep the main is below the street
+- **B.** How many defects there are in a whole basin
+- **C.** Whether the soil is too wet for smoke testing in the yard
 - **D.** Whether one suspected connection reaches the sewer
 
 **Answer: D. Whether one suspected connection reaches the sewer**
@@ -697,10 +697,10 @@ Introducing dye at a suspected source and watching for it in the sewer confirms 
 
 Why is a CCTV crawler's cable kept clean and inspected between runs?
 
-- **A.** The outer jacket color of the cable has to be matched to the material of the pipe
-- **B.** Clean cable raises the water pressure
+- **A.** A dirty cable changes the footage counter to meters
+- **B.** A clean cable makes the crawler run faster
 - **C.** Grit and kinks damage it and cause signal loss
-- **D.** A dirty cable changes the slope reading
+- **D.** A dirty cable makes the video file larger
 
 **Answer: C. Grit and kinks damage it and cause signal loss**
 
@@ -710,10 +710,10 @@ The cable carries power, video, and control; abrasion, grit, and kinks degrade i
 
 What is logged with a new inspection video so it ties to the right asset?
 
-- **A.** The brand and roast of the coffee the crew happened to bring along to the job site
+- **A.** The name of the owner at the nearest address
 - **B.** The manhole IDs, direction, date, and segment
-- **C.** The paint color on the truck body
-- **D.** Only the time the crew took its lunch
+- **C.** The pressure used in the last cleaning run
+- **D.** The weather, the crew size, and the truck number
 
 **Answer: B. The manhole IDs, direction, date, and segment**
 
@@ -724,9 +724,9 @@ Linking the video to the upstream and downstream manhole IDs, direction, date, a
 A combination (jet/vacuum) truck is being readied for a shift. Which item belongs on the pre-trip check?
 
 - **A.** The water level, fuel, hydraulics, hoses, and boom
-- **B.** The chlorine feed rate at the plant
-- **C.** The toner level in the office printer
-- **D.** The outstanding balance currently owed on the city's monthly municipal water bill
+- **B.** The sewer slope, the pipe material, and the flow
+- **C.** The street map, the work order, and the lunch break
+- **D.** The spill report, the permit, and the budget
 
 **Answer: A. The water level, fuel, hydraulics, hoses, and boom**
 
@@ -736,12 +736,12 @@ A pre-trip check of water, fuel, hydraulics, hoses, and the boom keeps the combi
 
 A sonde-equipped camera reports a defect but the surface locator reads nothing above it. What is checked first?
 
-- **A.** Whether the office has finished filing the paperwork from the crew's previous inspection run
-- **B.** Whether the pipe is made of clay
-- **C.** Whether the manhole lid is painted
-- **D.** Whether the sonde is powered on and set to the right frequency
+- **A.** Whether the manhole cover is made of iron
+- **B.** Whether the pipe is made of clay or plastic or plastic pipe nearby
+- **C.** Whether the camera light is bright enough
+- **D.** Whether the sonde is on and set to the right frequency
 
-**Answer: D. Whether the sonde is powered on and set to the right frequency**
+**Answer: D. Whether the sonde is on and set to the right frequency**
 
 A locator reads the sonde only when the sonde is energized and tuned to the locator's frequency, so that pairing is verified before anything else.
 
@@ -749,10 +749,10 @@ A locator reads the sonde only when the sonde is energized and tuned to the loca
 
 Why does an inspection crew note water level and flow during a CCTV run?
 
-- **A.** Flow depth decides the cover's paint color
+- **A.** Flow data are used to set the camera's focus before each run
 - **B.** Heavy flow can hide the invert and bury defects
-- **C.** The flow level sets the truck's fuel use
-- **D.** The depth of flow in the pipe is what determines the overtime rate paid for the shift
+- **C.** Low flow makes the crawler lose its signal
+- **D.** Water level shows the age of the pipe
 
 **Answer: B. Heavy flow can hide the invert and bury defects**
 
@@ -763,9 +763,9 @@ Deep or fast flow can submerge the invert and obscure cracks and deposits, so co
 Minor repairs on CCTV gear, like replacing a worn crawler wheel, matter because of what?
 
 - **A.** Worn wheels slip and skew the footage and steering
-- **B.** New wheels raise the camera's resolution
-- **C.** Swapping a crawler wheel is the step that recalibrates the gas meter carried by the crew
-- **D.** Fresh wheels change the pipe's measured slope
+- **B.** Worn wheels make the camera image darker
+- **C.** Worn wheels change the defect codes in the log that is saved
+- **D.** Worn wheels raise the voltage in the cable
 
 **Answer: A. Worn wheels slip and skew the footage and steering**
 
@@ -775,10 +775,10 @@ Worn or slipping wheels cause the crawler to drift or misreport distance, so tim
 
 A pneumatic plug blocks a line for a repair. Why is working downstream of an unsecured plug dangerous?
 
-- **A.** The plug gives off chlorine gas as it inflates
-- **B.** The plug will reach out and sever the control cable running to the inspection camera
+- **A.** The plug can stick to the pipe and block the line
+- **B.** The plug can heat up and melt the pipe wall
 - **C.** Pressure can blow it out and send a sudden surge
-- **D.** The plug drops the oxygen in the pipe fast
+- **D.** The plug can shrink and let in clean air
 
 **Answer: C. Pressure can blow it out and send a sudden surge**
 
@@ -789,9 +789,9 @@ An inflated plug holds back head; if it slips or blows out, the backed-up flow s
 A hydraulic hand tool loses power partway through a repair. What is the first thing to check?
 
 - **A.** The hydraulic fluid level and the hose couplings
-- **B.** The step spacing inside the manhole
-- **C.** The spill response report form that the crew had started filling out earlier at the site
-- **D.** The inside diameter of the pipe
+- **B.** The depth of the trench where it is used
+- **C.** The length of time since the last repair
+- **D.** The color code on the tool's safety label
 
 **Answer: A. The hydraulic fluid level and the hose couplings**
 
@@ -801,9 +801,9 @@ Loss of power in a hydraulic tool usually traces to low fluid or a loose or leak
 
 Why are heavy vehicles and their defects reported promptly by the crew?
 
-- **A.** Reporting a defect is the step that improves the fuel economy of the vehicle over time
-- **B.** Prompt reports raise the truck's resale price
-- **C.** A report takes the place of operator training
+- **A.** Faults must be confirmed by two crews first
+- **B.** Reports are needed to lower the insurance cost for the truck
+- **C.** Reports let the driver skip the daily check
 - **D.** Unreported faults can cause failures and unsafe use
 
 **Answer: D. Unreported faults can cause failures and unsafe use**
@@ -814,10 +814,10 @@ Catching and reporting equipment faults early prevents breakdowns and unsafe fie
 
 What is the correct way to raise a load with a boom near a working crew?
 
-- **A.** Swing the load over the crew to save steps
+- **A.** Pass it over the crew at a slow, even speed
 - **B.** Keep crew clear of the load path and steady it
-- **C.** Lift at the very longest reach of the boom, whatever the posted load rating says
-- **D.** Let a worker ride the load up to be quick
+- **C.** Let the crew guide it with their hands
+- **D.** Have a worker ride the load to keep it level as it rises
 
 **Answer: B. Keep crew clear of the load path and steady it**
 
@@ -827,10 +827,10 @@ Keeping people out from under a suspended load and steadying it with a tagline p
 
 A trench shield or shoring system is rated for what condition?
 
-- **A.** Any depth as long as it stays painted
-- **B.** A single fixed water temperature
+- **A.** The number of workers who may stand inside it
+- **B.** The weight of the pipe that can be stored in it
 - **C.** A maximum depth and soil load it can withstand
-- **D.** One narrow depth range, and only for use down in rock rather than in any soil
+- **D.** The time that it may be left in the ground
 
 **Answer: C. A maximum depth and soil load it can withstand**
 
@@ -840,10 +840,10 @@ Shields and shoring are engineered for a maximum depth and soil loading; using t
 
 Why are hand and power tools kept clean and sharp on a collection crew?
 
-- **A.** Clean tools change the slope of the pipe
+- **A.** Clean tools are easier to count at the end of a shift
 - **B.** Dull or fouled tools are less safe and work poorly
-- **C.** Sharp tools lower a reported spill category
-- **D.** Keeping the tools clean is the action that resets the lift-station pump alternation cycle
+- **C.** Sharp tools need less training to use
+- **D.** Clean tools do not need to be inspected
 
 **Answer: B. Dull or fouled tools are less safe and work poorly**
 
@@ -854,9 +854,9 @@ Well-kept tools cut and grip as intended and are less likely to slip or bind, wh
 A grout pump used for sealing a manhole stops delivering material. Which cause is checked first?
 
 - **A.** A plugged hose or hopper, or grout that has set
-- **B.** The name printed on the street sign
-- **C.** The color of the stop/slow paddle that the flagger is holding at the end of the zone
-- **D.** The footage shown on the camera counter
+- **B.** A blown fuse in the nearest street light
+- **C.** A water tank that has been filled too full
+- **D.** A manhole wall that is too smooth for grout to stick to it
 
 **Answer: A. A plugged hose or hopper, or grout that has set**
 
@@ -866,9 +866,9 @@ A grout pump that stops usually has a plugged line or hopper, or material that h
 
 Why is a confined-space blower and its ducting inspected before use?
 
-- **A.** The ducting run is what determines the spill reporting category for the agency that day
-- **B.** A clean blower raises the pipe's flow rate
-- **C.** The blower sets the slope of the sewer
+- **A.** The blower must match the size of the ladder
+- **B.** The duct color shows how clean the air is
+- **C.** A new duct must be used for each entry
 - **D.** Damaged duct or a weak blower will not clear bad air
 
 **Answer: D. Damaged duct or a weak blower will not clear bad air**
@@ -879,10 +879,10 @@ Ventilation only protects entrants if the blower moves enough air and the duct i
 
 A worker must operate trench-protection equipment on site. What qualifies them to do so?
 
-- **A.** The longest length of service on the crew
-- **B.** Owning a personal set of hand tools
+- **A.** At least ten years of experience on a crew
+- **B.** A driver's license and a high-visibility vest for the site
 - **C.** Training on its safe setup, use, and rated limits
-- **D.** Simply holding a current and valid driver's license issued by the state
+- **D.** A written note from the equipment supplier
 
 **Answer: C. Training on its safe setup, use, and rated limits**
 
@@ -893,9 +893,9 @@ Operating protective equipment safely requires training on its correct setup, us
 Why does a crew check tire condition and fluid levels on equipment each shift?
 
 - **A.** Daily checks catch wear before it causes a failure
-- **B.** The checks reset the pump alternation
-- **C.** The checks set the planned trench depth
-- **D.** Doing the daily check is what decides which manhole on the route gets opened up first
+- **B.** Daily checks take the place of yearly service
+- **C.** Daily checks are used to set the crew's schedule for the week
+- **D.** Daily checks show how far the truck was driven
 
 **Answer: A. Daily checks catch wear before it causes a failure**
 
@@ -905,10 +905,10 @@ Pre-shift inspection of tires and fluids finds developing problems early so equi
 
 Why must lifting slings and chains be inspected before a heavy lift?
 
-- **A.** A clean sling raises the truck's capacity
+- **A.** A dirty sling can leave marks on the pump
 - **B.** A frayed or cracked sling can fail under the load
-- **C.** The color coding on the sling has to be matched to the material of the pipe being set
-- **D.** Inspection sets the taper of the work zone
+- **C.** A long sling can slow the lift down
+- **D.** A sling must match the color of the hoist
 
 **Answer: B. A frayed or cracked sling can fail under the load**
 
@@ -918,9 +918,9 @@ Rigging that is worn, frayed, or cracked can part under load and drop it, so sli
 
 A combination truck's water tank runs low mid-job. What is the safe response before continuing to jet?
 
-- **A.** Switch to a nozzle with a wider spray fan
-- **B.** Jet at higher pressure to use less water
-- **C.** Keep right on jetting until the pump finally loses its prime and shuts itself down
+- **A.** Switch to a smaller nozzle and keep going
+- **B.** Lower the pressure and finish the run
+- **C.** Pump sewage from the manhole into the tank of the truck
 - **D.** Refill the water supply before resuming the run
 
 **Answer: D. Refill the water supply before resuming the run**
@@ -931,10 +931,10 @@ Running the pump dry damages it, so the crew refills the water supply before res
 
 A vacuum (combination) truck's debris tank is nearly full on a cleaning job. What should the crew do?
 
-- **A.** Simply drive the full tank faster to the disposal site to make up for the lost time
-- **B.** Keep vacuuming until it overflows the tank
+- **A.** Leave the solids beside the manhole for pickup
+- **B.** Raise the vacuum to pack in more debris
 - **C.** Offload the debris at an approved site before more work
-- **D.** Add water to the tank to make more room
+- **D.** Drain the liquid to the nearest storm drain
 
 **Answer: C. Offload the debris at an approved site before more work**
 
@@ -945,9 +945,9 @@ A full debris tank cannot pick up more, so the crew offloads at an approved disp
 Why does a crew carry spare nozzles of different sizes on the jetting truck?
 
 - **A.** Different pipe sizes and jobs call for different nozzles
-- **B.** Carrying the spares is the step that keeps the hydraulic oil in the system from overheating
-- **C.** Spare nozzles raise the truck's water capacity
-- **D.** Extra nozzles change the slope of the pipe
+- **B.** A nozzle may be used on only one job a day
+- **C.** Spare nozzles are needed to balance the hose reel
+- **D.** Each worker must use a nozzle of their own
 
 **Answer: A. Different pipe sizes and jobs call for different nozzles**
 
@@ -957,12 +957,12 @@ Matching the nozzle to the pipe diameter and the cleaning task gives effective s
 
 A CCTV crawler stalls on a lip at a pipe joint. What equipment feature helps it pass the offset?
 
-- **A.** A brighter lamp on the camera head
-- **B.** A second sonde on the crawler body
-- **C.** Larger wheels or a carriage sized to the pipe
-- **D.** A wider spray fan on a jetting nozzle carried on a separate truck altogether
+- **A.** A brighter light on the camera head
+- **B.** A longer cable on the crawler's reel
+- **C.** Larger wheels or a wider carriage
+- **D.** A sonde that sends a stronger signal
 
-**Answer: C. Larger wheels or a carriage sized to the pipe**
+**Answer: C. Larger wheels or a wider carriage**
 
 Oversized wheels or a pipe-matched carriage raise the camera over small offsets and lips so the crawler can pass a joint without hanging up.
 
@@ -970,9 +970,9 @@ Oversized wheels or a pipe-matched carriage raise the camera over small offsets 
 
 Why does a jetting crew keep the hose moving rather than hold the nozzle in one spot?
 
-- **A.** It raises the hydraulic pressure
-- **B.** Holding the nozzle still is the action that recalibrates the crew's handheld gas meter
-- **C.** It keeps the water tank from draining
+- **A.** A moving hose keeps the tank from freezing
+- **B.** A moving nozzle keeps the pump from priming
+- **C.** A stalled nozzle uses less water than it should
 - **D.** A stalled nozzle can cut or score the pipe wall
 
 **Answer: D. A stalled nozzle can cut or score the pipe wall**
@@ -983,10 +983,10 @@ A nozzle left firing in one place concentrates the jets and can erode or hole th
 
 A root saw and a flexible rod are staged for a job. Why match the cutter to the pipe size?
 
-- **A.** Matching the cutter size is what sets the finished slope the repaired pipe is rebuilt to
+- **A.** The cutter size sets the length of rod needed
 - **B.** It scours the full bore without jamming
-- **C.** The truck burns less diesel fuel
-- **D.** The rod feeds faster down the lid
+- **C.** A large cutter leaves more space for the rod
+- **D.** A small cutter spins too slowly to reach the roots
 
 **Answer: B. It scours the full bore without jamming**
 
@@ -996,10 +996,10 @@ A cutter sized to the pipe scours the full bore and will neither jam against the
 
 On a sewer map, an arrow drawn along a gravity main most commonly shows what?
 
-- **A.** The exact property line of the parcel that the buried main happens to cross
-- **B.** The depth of the pipe below the grade
+- **A.** The direction in which crews must drive
+- **B.** The direction of the slope of the street above it
 - **C.** The direction wastewater flows in that pipe
-- **D.** The date the pipe was first installed
+- **D.** The order in which the pipes were built
 
 **Answer: C. The direction wastewater flows in that pipe**
 
@@ -1010,9 +1010,9 @@ A flow-direction arrow tells the operator which way wastewater moves, which guid
 A manhole on a map is labeled with two inverts and a rim elevation. What can the operator work out?
 
 - **A.** The slope and the drop through the structure
-- **B.** The daily volume of vehicle traffic passing on the street above the structure
-- **C.** The chlorine residual in the line
-- **D.** The age of the manhole frame
+- **B.** The number of homes connected upstream
+- **C.** The age and material of the structure
+- **D.** The flow and velocity in the outlet pipe at that point
 
 **Answer: A. The slope and the drop through the structure**
 
@@ -1022,9 +1022,9 @@ Rim and invert elevations give the depth and let the operator compute slope betw
 
 A field crew finds a lateral tie-in not shown on the GIS map. What is the correct response?
 
-- **A.** Ignore it since the map is treated as final
-- **B.** Repaint the printed legend on the corner of the map sheet to show a new symbol for it
-- **C.** Dig the lateral out to match the old map
+- **A.** Leave it off the record because it is private property
+- **B.** Cap the lateral until the owner calls
+- **C.** Mark the lateral with paint and move on
 - **D.** Record its location and submit a map correction
 
 **Answer: D. Record its location and submit a map correction**
@@ -1035,10 +1035,10 @@ Field-verified features missing from the map are documented and sent in as corre
 
 Why does an up-to-date system map matter during an after-hours blockage call?
 
-- **A.** It fixes the electric rate for the pumps
+- **A.** It tells the crew the cause of the blockage
 - **B.** It shows sizes, flow direction, and access points
-- **C.** It lists the operator's vacation days
-- **D.** It records the brand and color of the paint that was last used on the manhole lids
+- **C.** It shows which residents have called before
+- **D.** It takes the place of testing the manhole air before an entry
 
 **Answer: B. It shows sizes, flow direction, and access points**
 
@@ -1048,10 +1048,10 @@ A current map lets the responding crew find the nearest access and know pipe siz
 
 A GIS attribute reads VCP for a pipe segment. How should the crew plan the cleaning?
 
-- **A.** Assume it carries storm runoff rather than any sanitary wastewater flow
-- **B.** Treat it as flexible plastic that resists roots
+- **A.** Treat it as concrete with a corroded crown
+- **B.** Treat it as flexible plastic with tight joints and no roots
 - **C.** Treat it as brittle clay with root-prone joints
-- **D.** Assume it is a pressurized force main
+- **D.** Treat it as steel with a risk of rust
 
 **Answer: C. Treat it as brittle clay with root-prone joints**
 
@@ -1061,9 +1061,9 @@ VCP is vitrified clay: hard but brittle with many short joints where roots enter
 
 A printed map uses a scale of one inch to one hundred feet. What does that let a crew do?
 
-- **A.** Work out the chlorine dose that the line is going to need over the coming month
-- **B.** Count the homes the main serves
-- **C.** Read the internal pressure in the pipe
+- **A.** Learn the pipe diameter from the line width shown on the map
+- **B.** Read the slope of each pipe from the map
+- **C.** Find the depth of each manhole on the map
 - **D.** Estimate real distances by measuring on the map
 
 **Answer: D. Estimate real distances by measuring on the map**
@@ -1074,10 +1074,10 @@ A stated map scale lets a crew convert a measured map distance into a real-world
 
 Two maps disagree on a manhole's location. Which source generally governs for a field repair?
 
-- **A.** Whichever sheet was printed most recently
+- **A.** The map that has been in use for the longest time
 - **B.** The verified as-built or field-surveyed record
-- **C.** A hand sketch with no survey behind it
-- **D.** Whatever the nearest resident happens to remember about where the lid used to be
+- **C.** The map with the larger scale and clearer print
+- **D.** The map that shows the shorter distance
 
 **Answer: B. The verified as-built or field-surveyed record**
 
@@ -1088,9 +1088,9 @@ As-built and field-surveyed records are the most reliable, so a verified survey 
 A GIS layer shows pipe diameters along a route. Why is that useful before a jetting job?
 
 - **A.** It tells the crew which nozzle and hose to bring
-- **B.** It decides the color the pipe is marked
-- **C.** It sets the overtime rate for night work
-- **D.** It takes the place of testing the atmosphere in the manhole before the crew sets up
+- **B.** It shows how much debris is in the pipe
+- **C.** It tells the crew how deep the manholes are on the route
+- **D.** It gives the date of the last cleaning
 
 **Answer: A. It tells the crew which nozzle and hose to bring**
 
@@ -1100,10 +1100,10 @@ Knowing the pipe diameter ahead lets the crew bring the right nozzle, hose size,
 
 A map legend marks a symbol for a cleanout. Why does a crew note cleanout locations before work?
 
-- **A.** They mark the edge of the service area
+- **A.** They mark the places where spills have occurred
 - **B.** They give access points for rodding or jetting
-- **C.** They show where a force main turns to gravity
-- **D.** They indicate the single deepest point along the entire length of the sewer segment
+- **C.** They show where the public main ends
+- **D.** They show where the pipe changes material
 
 **Answer: B. They give access points for rodding or jetting**
 
@@ -1114,9 +1114,9 @@ Cleanouts give crews an access point to insert cleaning tools into a lateral or 
 A crew reads a map showing a sewer easement across private property. What does the easement give the agency?
 
 - **A.** The right to access and maintain the line
-- **B.** Ownership of the house on the parcel
-- **C.** The right to bill the owner for repairs
-- **D.** The authority to reroute the public street that runs above the easement strip
+- **B.** Ownership of the land above the sewer
+- **C.** The right to build a road across the lot
+- **D.** The right to use the property for parking
 
 **Answer: A. The right to access and maintain the line**
 
@@ -1126,10 +1126,10 @@ A recorded easement gives the agency the right to enter the described strip to a
 
 A crew uses a mobile GIS tablet in the field instead of a paper map. What advantage does that give?
 
-- **A.** It raises the water pressure at the hydrant
-- **B.** It changes the slope the pipe was built to
+- **A.** It works without any training for the crew
+- **B.** It removes the need to verify field conditions on the site
 - **C.** It can show current data and accept field updates
-- **D.** It removes the requirement to call the one-call center in before any digging
+- **D.** It measures the flow in the pipe below
 
 **Answer: C. It can show current data and accept field updates**
 
@@ -1139,12 +1139,12 @@ A mobile GIS shows the latest asset data and lets crews log corrections on the s
 
 A GIS record lists a pipe's install year as part of its attributes. Why is the install year useful?
 
-- **A.** The year sets the overtime pay for the crew
-- **B.** The year decides the paddle color for traffic
-- **C.** The install year of the pipe is what sets the required chlorine dose for the segment
-- **D.** Older pipe may need closer inspection and more care
+- **A.** Older pipe tends to have a larger diameter
+- **B.** Older pipe is mostly made of plastic
+- **C.** Older pipe does not need a locate request
+- **D.** Older pipe may need closer inspection
 
-**Answer: D. Older pipe may need closer inspection and more care**
+**Answer: D. Older pipe may need closer inspection**
 
 Age helps flag pipe that may be nearing the end of its service life and warrant more frequent inspection, so install year informs planning.
 
@@ -1153,9 +1153,9 @@ Age helps flag pipe that may be nearing the end of its service life and warrant 
 On a plan-and-profile sheet, what does the profile view add that the plan view does not?
 
 - **A.** The vertical elevations and slope along the pipe
-- **B.** The names of the nearby residents
-- **C.** The paint color for the pipe material
-- **D.** The seven-day weather forecast posted for the stretch of road being worked
+- **B.** The names of the streets above the pipe
+- **C.** The property lines beside the sewer
+- **D.** The position of each lateral along the street above the sewer
 
 **Answer: A. The vertical elevations and slope along the pipe**
 
@@ -1165,9 +1165,9 @@ The profile is a side view showing elevations and slope, while the plan is the o
 
 A spec calls for a specified bedding class under a new sewer. What does that bedding requirement control?
 
-- **A.** The route that the CCTV crawler cable is supposed to follow through the finished pipe
-- **B.** The brand stamped on the cover
-- **C.** The color the backfill is dyed
+- **A.** How the pipe ends are joined together
+- **B.** How many manholes are placed along the line
+- **C.** How fast the wastewater flows in the pipe
 - **D.** How the pipe is supported against settling and cracks
 
 **Answer: D. How the pipe is supported against settling and cracks**
@@ -1178,12 +1178,12 @@ Bedding class defines the material and placement that support the pipe so loads 
 
 Before a sewer project is designed, crews are asked for input. What knowledge helps the designer most?
 
-- **A.** The field office's daily coffee order
-- **B.** Known trouble spots, access limits, and past failures
-- **C.** The names of the project's engineers
-- **D.** The particular shade of color used across the agency's whole service-truck fleet
+- **A.** The number of trucks the agency owns
+- **B.** Known trouble spots and access limits
+- **C.** The price of materials at local suppliers in the area
+- **D.** The names of the residents on each street
 
-**Answer: B. Known trouble spots, access limits, and past failures**
+**Answer: B. Known trouble spots and access limits**
 
 Crews that maintain the line know where it blocks, where access is hard, and what has failed, which helps the designer avoid repeat problems.
 
@@ -1191,12 +1191,12 @@ Crews that maintain the line know where it blocks, where access is hard, and wha
 
 A record drawing differs from what a crew finds in the field during a repair. How is this handled?
 
-- **A.** Halt all project work permanently at once
-- **B.** Bury the difference and leave it off record
-- **C.** Red-line the drawing to show the actual conditions
-- **D.** Dig and rework the field installation so that it comes to match the original drawing
+- **A.** Discard the drawing and work from memory about it
+- **B.** Rebuild the sewer to match the drawing
+- **C.** Red-line it to show the actual conditions
+- **D.** Leave the drawing and tell the next crew
 
-**Answer: C. Red-line the drawing to show the actual conditions**
+**Answer: C. Red-line it to show the actual conditions**
 
 Differences are red-lined onto the record drawing so the as-built reflects reality and keeps future crews and designers working from facts.
 
@@ -1204,10 +1204,10 @@ Differences are red-lined onto the record drawing so the as-built reflects reali
 
 What does a detail sheet in a construction plan set usually give?
 
-- **A.** A roster of all the agency's employees
-- **B.** The city's full annual operating budget
+- **A.** The daily work schedule for the crew
+- **B.** A list of the bidders for the project
 - **C.** Enlarged views of parts like a manhole or tap
-- **D.** The seven-day weather forecast posted for the neighborhood being worked that week
+- **D.** A street map of the whole city
 
 **Answer: C. Enlarged views of parts like a manhole or tap**
 
@@ -1217,9 +1217,9 @@ Detail sheets zoom in on specific items, such as a manhole base or a service con
 
 A profile shows a proposed sewer crossing beneath a water main. Why does that crossing detail matter?
 
-- **A.** It names the particular supplier that will provide the marking paint for the project
-- **B.** It fixes the operator's weekly schedule
-- **C.** It lists the resale value of the sewer pipe
+- **A.** It decides which agency pays for the repair
+- **B.** It sets the pressure used to test the sewer
+- **C.** It shows which pipe is the older of the two
 - **D.** It sets the required separation from the water main
 
 **Answer: D. It sets the required separation from the water main**
@@ -1230,12 +1230,12 @@ Sewer-water crossings require specified separation and sometimes casing so a sew
 
 Specs list a required pipe stiffness and joint type. Why confirm materials match the spec on a repair?
 
-- **A.** The listed materials change the map scale
-- **B.** Off-spec materials may not meet strength or seal needs
-- **C.** The specification sheet is what decides the paint color applied to the service truck
-- **D.** The spec sets the crew's lunch schedule
+- **A.** Matching materials do not need to be tested
+- **B.** Off-spec pipe may not meet strength or seal needs
+- **C.** Off-spec materials are hard to show on a system map
+- **D.** Matching materials have the lowest price
 
-**Answer: B. Off-spec materials may not meet strength or seal needs**
+**Answer: B. Off-spec pipe may not meet strength or seal needs**
 
 Using the specified pipe class and joint ensures the repair meets strength and watertightness needs; off-spec substitutes can fail or leak.
 
@@ -1244,9 +1244,9 @@ Using the specified pipe class and joint ensures the repair meets strength and w
 A construction note calls for compaction of backfill in lifts. Why is placing backfill in lifts specified?
 
 - **A.** Thin layers compact evenly and resist settling
-- **B.** Lifts make the pipe flow at higher velocity
-- **C.** Lifts set the reporting category of a spill
-- **D.** Placing the backfill in thin lifts is the step that raises the chlorine residual carried in the line
+- **B.** Thick layers cost more to deliver
+- **C.** Thin layers keep the trench walls from drying out too fast
+- **D.** Thin layers let the pipe move into place
 
 **Answer: A. Thin layers compact evenly and resist settling**
 
@@ -1256,9 +1256,9 @@ Compacting backfill in shallow lifts lets each layer be densified fully, which p
 
 A plan shows a stationing line such as 12+50 along the sewer. What does stationing let a crew do?
 
-- **A.** Set the exact operating voltage that is supplied to the lift-station pump motor
-- **B.** Read the internal pressure in the pipe
-- **C.** Identify the maker of the pipe material
+- **A.** Count the manholes in the drainage basin
+- **B.** Read the elevation of the ground surface
+- **C.** Find the pressure in the pipe at that point on the route
 - **D.** Pinpoint a location measured along the route
 
 **Answer: D. Pinpoint a location measured along the route**
@@ -1270,9 +1270,9 @@ Stationing marks distance along the alignment, so a crew can tie a defect or fit
 A specification references a standard drawing for a manhole. Why follow the standard drawing on a repair?
 
 - **A.** It defines the accepted dimensions and materials
-- **B.** It assigns the specific color code that will be painted on the finished manhole lid
-- **C.** It sets the resale price of removed pipe
-- **D.** It records the names of the site inspectors
+- **B.** It shows the condition of the old manhole
+- **C.** It gives the lowest-cost repair method
+- **D.** It lists the workers approved to build it
 
 **Answer: A. It defines the accepted dimensions and materials**
 
@@ -1282,10 +1282,10 @@ A standard drawing fixes the agency's accepted dimensions and materials for a st
 
 A crew receives an as-built showing a lateral at a stationed depth. How does that help the dig?
 
-- **A.** It records the color the backfill is dyed
+- **A.** It tells the owner's name and address
 - **B.** It guides where and how deep to excavate
-- **C.** It fully removes the need to request a one-call utility locate before the digging starts
-- **D.** It sets the overtime pay for the crew
+- **C.** It gives the flow that the lateral carries
+- **D.** It shows how old the lateral is
 
 **Answer: B. It guides where and how deep to excavate**
 
@@ -1295,10 +1295,10 @@ An as-built showing the lateral's position and depth guides the excavation, thou
 
 A detail shows a drop connection into a manhole. Why is a drop connection used at some manholes?
 
-- **A.** To meter the flow through the structure
-- **B.** To vent the hydrogen sulfide and other sewer gases out into the open atmosphere
+- **A.** To let two crews work at the same time
+- **B.** To trap grit before it reaches the outlet
 - **C.** To bring a high inlet down without steep scour
-- **D.** To store extra storm flow for later release
+- **D.** To hold back flow during a storm
 
 **Answer: C. To bring a high inlet down without steep scour**
 
@@ -1308,10 +1308,10 @@ A drop connection lowers flow from a high incoming pipe to the manhole invert wi
 
 A plan set includes general notes and specifications. Why does a crew read the general notes first?
 
-- **A.** They record the amount of diesel fuel that the service truck burned on the previous job
-- **B.** They set the plant's chlorine feed schedule
+- **A.** They give the total cost of the project
+- **B.** They show the exact depth of each pipe
 - **C.** They state the governing rules and standards
-- **D.** They list the addresses of the residents
+- **D.** They list the phone numbers of the crew and the inspector
 
 **Answer: C. They state the governing rules and standards**
 
@@ -1321,9 +1321,9 @@ General notes state the governing standards, materials, and requirements for the
 
 A map and a profile are used together to locate a buried defect. What does combining the two give the crew?
 
-- **A.** The traffic count on the street above
-- **B.** The chlorine residual at the defect
-- **C.** The current resale value of the section of pipe that is scheduled to be replaced
+- **A.** The pipe material and its wall thickness at that point
+- **B.** The cost and the length of the repair
+- **C.** The date and the cause of the defect
 - **D.** Both the plan position and the depth to dig to
 
 **Answer: D. Both the plan position and the depth to dig to**
@@ -1334,10 +1334,10 @@ The plan gives the horizontal position and the profile gives the elevation and d
 
 A profile sheet shows the hydraulic grade line above the pipe crown at one point. What does that show?
 
-- **A.** The map was printed at a wrong scale
+- **A.** The pipe is empty and out of service
 - **B.** The pipe is surcharged and under pressure there
-- **C.** A grade line drawn above the crown means the segment there has simply run dry everywhere
-- **D.** The pipe is empty at that spot
+- **C.** The pipe is flowing about half full
+- **D.** The pipe has been laid on too steep a slope in that reach
 
 **Answer: B. The pipe is surcharged and under pressure there**
 
@@ -1348,9 +1348,9 @@ When the hydraulic grade line rises above the crown, the pipe is full and under 
 Why does a crew compare an as-built to field GPS coordinates before a dig?
 
 - **A.** To confirm the line's true position before digging
-- **B.** Comparing the two is the step that fixes the chlorine residual carried in the line that day
-- **C.** To set the pump alternation cycle
-- **D.** To pick the paint color for the lid
+- **B.** To learn who drew the first set of plans
+- **C.** To find the elevation of the treatment plant from the site
+- **D.** To set the clock on the GPS receiver
 
 **Answer: A. To confirm the line's true position before digging**
 
@@ -1360,10 +1360,10 @@ Checking the as-built against field coordinates confirms where the pipe actually
 
 A spec sets a maximum deflection for flexible pipe. Why is deflection limited on new pipe?
 
-- **A.** It changes the backfill color
-- **B.** It makes the flow run uphill
+- **A.** Deflection lets the joints seal too tightly when it is warm
+- **B.** Deflection makes the pipe weigh more
 - **C.** Excess deflection can crack pipe or open joints
-- **D.** Limiting the deflection is the action that resets the reporting category of a spill event
+- **D.** Deflection raises the slope of the pipe
 
 **Answer: C. Excess deflection can crack pipe or open joints**
 
@@ -1373,10 +1373,10 @@ Flexible pipe is allowed a small deflection; beyond it the pipe can crack, the l
 
 On a map, a dashed line marks an easement apart from the street right-of-way. Why note that boundary?
 
-- **A.** It shows the depth of the pipe
+- **A.** The pipe material changes at that line
 - **B.** Access and digging rights differ outside it
-- **C.** It lists the age of the main
-- **D.** The dashed easement line is the thing that determines the nozzle size the crew should bring
+- **C.** The flow direction reverses at that line on the map
+- **D.** The locate rules do not apply outside it
 
 **Answer: B. Access and digging rights differ outside it**
 
@@ -1387,9 +1387,9 @@ The easement defines where the agency may lawfully access and work, which differ
 A plan note requires a mandrel or air test on new pipe. What does such a test confirm?
 
 - **A.** The pipe meets deflection or leakage limits
-- **B.** A mandrel or air test is the procedure that sets the finished slope the pipe was laid to
-- **C.** The pipe is the right color
-- **D.** The crew worked set hours
+- **B.** The pipe is free of odor before it is used in service
+- **C.** The pipe carries the design flow each day
+- **D.** The pipe was made in an approved factory
 
 **Answer: A. The pipe meets deflection or leakage limits**
 
@@ -1399,9 +1399,9 @@ Acceptance tests such as a mandrel pull or an air test verify the installed pipe
 
 Why keep red-lined field changes until the official as-built is updated?
 
-- **A.** They set the plant's chlorine dose
-- **B.** Keeping the red-lines on hand is what decides which manhole along the route is opened first
-- **C.** They raise the pipe's resale value
+- **A.** They replace the need for a project inspector
+- **B.** They are used to order the next pipe delivery
+- **C.** They show how many hours the crew worked
 - **D.** They hold the true layout for the next crew
 
 **Answer: D. They hold the true layout for the next crew**
@@ -1412,10 +1412,10 @@ Red-lined markups capture real conditions until the formal as-built catches up, 
 
 A pump will be pulled for impeller service at a lift station. What must happen to its power first?
 
-- **A.** Switch the pump's control selector over from the lead position to the lag position
-- **B.** Tape a note on the panel and start work
+- **A.** Ask the operator to watch the control panel
+- **B.** Hang a warning sign on the wet well hatch
 - **C.** Lock out and tag out the disconnect to isolate it
-- **D.** Leave the power on so it can be bump-tested
+- **D.** Turn the selector switch to the off position
 
 **Answer: C. Lock out and tag out the disconnect to isolate it**
 
@@ -1425,9 +1425,9 @@ Lockout/tagout isolates and secures the energy so the pump cannot start while ha
 
 Who is normally authorized to remove a lockout/tagout device from equipment?
 
-- **A.** The equipment vendor giving step-by-step directions to the crew over the telephone
-- **B.** Any passerby who needs the machine
-- **C.** The newest member of the crew on shift
+- **A.** Any worker who needs the equipment
+- **B.** The first worker to finish the job
+- **C.** The supervisor at the end of each shift
 - **D.** The worker who applied it, under the procedure
 
 **Answer: D. The worker who applied it, under the procedure**
@@ -1438,10 +1438,10 @@ LOTO devices are removed under the written procedure, normally by the person who
 
 Why does a collection crew follow safe-work procedures even on a routine task?
 
-- **A.** Procedures apply to new hires only
+- **A.** Routine work is the only work that is inspected
 - **B.** Routine work still holds gas, traffic, and cave-in risk
-- **C.** The written procedures are the thing that raises the discharge flow rate of the pump
-- **D.** Routine tasks carry no real hazards
+- **C.** Routine work takes longer than special jobs
+- **D.** Procedures are needed to fill in the work order
 
 **Answer: B. Routine work still holds gas, traffic, and cave-in risk**
 
@@ -1452,9 +1452,9 @@ Collection work exposes crews to toxic gas, traffic, and excavation hazards even
 A supervisor sees a worker about to enter a trench with no protective system. What is the right action?
 
 - **A.** Stop the entry and fix the hazard before any work
-- **B.** Note it for next year's review
-- **C.** Ask the worker to simply hurry up and climb back out as fast as they are able to
-- **D.** Allow it since the task will be quick
+- **B.** Ask the worker to finish quickly and get out of the trench
+- **C.** Write a note for the next safety meeting
+- **D.** Watch the worker and stand by to help
 
 **Answer: A. Stop the entry and fix the hazard before any work**
 
@@ -1464,9 +1464,9 @@ An unprotected trench entry is an imminent hazard, so the competent person stops
 
 What is the purpose of a hazard assessment at the start of a job?
 
-- **A.** To fix the pump's discharge pressure
-- **B.** To record the hourly pay for the crew
-- **C.** To pick which radio station will be played inside the cab of the service truck
+- **A.** To decide which crew member is in charge for the day
+- **B.** To estimate how much the job will cost
+- **C.** To record the time that the crew arrived
 - **D.** To find the risks and set controls before work
 
 **Answer: D. To find the risks and set controls before work**
@@ -1477,10 +1477,10 @@ A pre-job hazard assessment identifies traffic, atmosphere, utility, and cave-in
 
 A worker finds a hazard on private property while servicing an easement line. What should they do?
 
-- **A.** Ignore it since it is not city property
-- **B.** Tear out the property owner's fence so the crew can reach the easement line faster
+- **A.** Leave it because it is not on public land after all
+- **B.** Ask the neighbor to deal with the hazard
 - **C.** Control it and report it under the procedure
-- **D.** Leave the job site for the rest of the day
+- **D.** Fix it without telling anyone about it
 
 **Answer: C. Control it and report it under the procedure**
 
@@ -1491,9 +1491,9 @@ Hazards found while working an easement are controlled and reported under the ag
 Why is traffic one of the most serious hazards facing collection crews?
 
 - **A.** Crews work in and beside live traffic lanes
-- **B.** Traffic passing by is the condition that lowers the reporting category of any spill that occurs
-- **C.** Traffic raises the flow rate in the sewer
-- **D.** Vehicles supply the power for the tools
+- **B.** Traffic raises the temperature of the street
+- **C.** Traffic noise makes it hard to use the radio
+- **D.** Traffic slows the delivery of materials
 
 **Answer: A. Crews work in and beside live traffic lanes**
 
@@ -1503,10 +1503,10 @@ Much collection work happens in streets where passing vehicles are a top struck-
 
 A near-miss happens when a tool slips during a repair but no one is hurt. Why report the near-miss?
 
-- **A.** Reporting the near-miss is the step that changes the finished slope of the repaired pipe
+- **A.** It must be sent to the tool manufacturer
 - **B.** It flags a hazard to fix before someone is hurt
-- **C.** Reporting it raises the resale value of the tool
-- **D.** A report takes the place of the repair itself
+- **C.** It is needed before the tool can be replaced at the store
+- **D.** It shows which worker should be disciplined
 
 **Answer: B. It flags a hazard to fix before someone is hurt**
 
@@ -1517,9 +1517,9 @@ A near-miss reveals a hazard that nearly caused harm; reporting it lets the crew
 A manhole is a permit-required confined space mainly because it has which traits?
 
 - **A.** Limited entry and a possible hazardous atmosphere
-- **B.** Wide doorways and steady fresh air
-- **C.** A posted street name and a seated cover
-- **D.** A fire hydrant that happens to be standing somewhere nearby on the same block
+- **B.** A round shape and a heavy iron cover
+- **C.** A depth of more than 20 feet and a ladder
+- **D.** A location in a street with heavy traffic
 
 **Answer: A. Limited entry and a possible hazardous atmosphere**
 
@@ -1529,9 +1529,9 @@ A permit-required confined space has restricted entry and can hold a hazardous a
 
 In what order are atmospheric hazards tested before a confined-space entry?
 
-- **A.** Toxics first, then oxygen, then flammables
-- **B.** Flammables first, then oxygen, then toxics
-- **C.** In any order at all, provided that at least a single reading is taken somewhere in the space
+- **A.** Toxics first, then flammable gas, then oxygen
+- **B.** Flammable gas first, then toxics, then oxygen
+- **C.** Any order, as long as all three are tested
 - **D.** Oxygen first, then flammable gas, then toxics
 
 **Answer: D. Oxygen first, then flammable gas, then toxics**
@@ -1542,10 +1542,10 @@ Meters read oxygen first because combustible and toxic sensors need adequate oxy
 
 An entrant is in a manhole when the attendant's meter alarms for high hydrogen sulfide. What is correct?
 
-- **A.** Reach over and silence the alarm on the meter and let the entrant keep on working
-- **B.** Have the entrant hold a breath and finish
+- **A.** Reset the meter and watch for a second alarm
+- **B.** Lower a respirator and let the work continue
 - **C.** Evacuate the entrant and wait until it is safe
-- **D.** Send a second worker down to help out
+- **D.** Send a second worker down to check the reading
 
 **Answer: C. Evacuate the entrant and wait until it is safe**
 
@@ -1555,10 +1555,10 @@ An alarm means the atmosphere is unsafe, so the entrant is evacuated and entry s
 
 What is the attendant's main duty during a confined-space entry?
 
-- **A.** Drive the truck to the following job
+- **A.** Enter the space if the entrant needs help
 - **B.** Monitor the entrant and order evacuation if needed
-- **C.** Enter the space to help lift tools
-- **D.** Head off to complete the crew's weekly payroll paperwork back at the field office
+- **C.** Direct traffic and keep the public away
+- **D.** Fill in the work order while the crew works
 
 **Answer: B. Monitor the entrant and order evacuation if needed**
 
@@ -1568,10 +1568,10 @@ The attendant stays outside, watches the entrant and conditions, keeps communica
 
 Continuous forced-air ventilation is run during a manhole entry for what reason?
 
-- **A.** To dry out the interior pipe walls
+- **A.** To cool the equipment used in the manhole
 - **B.** To hold the atmosphere within safe limits
-- **C.** To speed up the flow in the sewer
-- **D.** To keep the battery inside the crew's handheld gas-detection meter fully recharged
+- **C.** To keep the entrant from hearing the traffic
+- **D.** To dry the walls before they are coated
 
 **Answer: B. To hold the atmosphere within safe limits**
 
@@ -1582,9 +1582,9 @@ Mechanical ventilation supplies fresh air and dilutes hazardous gas throughout t
 Why must gas-detection meters be bump-tested and calibrated on schedule?
 
 - **A.** An uncalibrated meter may read safe when it is not
-- **B.** Calibrating the meter is the step that changes the measured depth of the manhole structure
-- **C.** Testing raises the pump's discharge head
-- **D.** Calibration sets the slope of the pipe
+- **B.** An uncalibrated meter will not switch on
+- **C.** Testing is needed to turn the alarm sound off between uses
+- **D.** Calibration makes the battery last longer
 
 **Answer: A. An uncalibrated meter may read safe when it is not**
 
@@ -1594,12 +1594,12 @@ A meter that is not verified may fail to warn of a real hazard, so bump tests an
 
 A non-entry rescue system is rigged at a manhole entry. What does it make possible?
 
-- **A.** Lowering the heavier tools in faster
-- **B.** Running the inspection camera and its crawler from the surface without any entry
-- **C.** Skipping the atmospheric testing step
-- **D.** Pulling the entrant out from above, without a rescuer entering
+- **A.** Lowering tools down to the entrant
+- **B.** Leaving the opening for short breaks
+- **C.** Working in the space for a full shift
+- **D.** Pulling the entrant out from above
 
-**Answer: D. Pulling the entrant out from above, without a rescuer entering**
+**Answer: D. Pulling the entrant out from above**
 
 A retrieval system of harness and tripod winch lets the attendant pull the entrant out from the surface, so a second worker need not enter to help.
 
@@ -1607,10 +1607,10 @@ A retrieval system of harness and tripod winch lets the attendant pull the entra
 
 What must be completed and posted before each permit-required confined-space entry?
 
-- **A.** A current truck registration card
-- **B.** A purchase order covering the next batch of utility-marking paint for the agency
+- **A.** A traffic plan signed by the city engineer
+- **B.** A map that shows the nearest hospital only
 - **C.** An entry permit listing hazards, tests, and controls
-- **D.** A customer satisfaction survey
+- **D.** A list of the tools that will be used
 
 **Answer: C. An entry permit listing hazards, tests, and controls**
 
@@ -1620,9 +1620,9 @@ The entry permit records the hazards, atmospheric readings, ventilation, and res
 
 Which roles must each know their duties for a compliant confined-space entry?
 
-- **A.** The vendor, the customer, and the press
-- **B.** The truck driver, the field cook, and the painter assigned to the maintenance yard
-- **C.** The mayor, the clerk, and the auditor
+- **A.** The owner, the contractor, and the engineer on the job
+- **B.** The operator, the mechanic, and the clerk
+- **C.** The driver, the flagger, and the inspector
 - **D.** The entrant, the attendant, and the supervisor
 
 **Answer: D. The entrant, the attendant, and the supervisor**
@@ -1634,9 +1634,9 @@ A compliant entry assigns and trains an entrant, an attendant, and an entry supe
 Respiratory protection in a confined space is governed by what kind of program?
 
 - **A.** A written respiratory protection program
-- **B.** An informal spoken crew agreement
-- **C.** The pump manufacturer's warranty
-- **D.** The printed legend in the corner of the agency's collection system map sheet
+- **B.** A one-time talk given when a worker is hired
+- **C.** A supplier's guide to choosing cartridges
+- **D.** A rule that each worker buys their own mask
 
 **Answer: A. A written respiratory protection program**
 
@@ -1646,10 +1646,10 @@ Respirator use is managed under a written program covering selection, fit testin
 
 Why can a manhole that tested safe turn unsafe during the entry?
 
-- **A.** Testing the air uses up all the oxygen
+- **A.** The meter becomes less accurate as it warms
 - **B.** Stirring sediment or a flow surge can release gas
-- **C.** The posted permit vents gas on a timer
-- **D.** The changing daylight overhead is what shifts the gas concentration inside the space
+- **C.** Sunlight through the opening uses up the oxygen
+- **D.** The blower pushes traffic exhaust out of the space
 
 **Answer: B. Stirring sediment or a flow surge can release gas**
 
@@ -1659,10 +1659,10 @@ Disturbing sludge or a surge of upstream flow can release trapped sulfide or pus
 
 A crew sets a tripod and winch over a deep manhole before entry. What is its role?
 
-- **A.** To measure the pipe slope below
-- **B.** To block the traffic lane beside the work
+- **A.** To hold the manhole cover while work is done
+- **B.** To support the blower above the opening
 - **C.** To anchor a retrieval line for a fast rescue
-- **D.** To supply the electrical power that drives the forced-air ventilation blower on site
+- **D.** To mark the manhole so that drivers can see it
 
 **Answer: C. To anchor a retrieval line for a fast rescue**
 
@@ -1673,9 +1673,9 @@ The tripod and winch anchor the retrieval line so the attendant can lift the ent
 An oxygen reading below the safe limit shows up on the meter before entry. What does it mean?
 
 - **A.** The space is oxygen-deficient and must be ventilated
-- **B.** The flow of wastewater into the manhole from upstream has, for the moment, stopped
-- **C.** The pipe below is too steep to enter
-- **D.** The meter battery just reached full charge
+- **B.** The reading is normal for a deep manhole
+- **C.** The space holds too much oxygen for safe work
+- **D.** The meter is reading the air above the space
 
 **Answer: A. The space is oxygen-deficient and must be ventilated**
 
@@ -1685,10 +1685,10 @@ A low oxygen reading means the atmosphere will not support safe entry, so the sp
 
 Why is communication kept constant between the entrant and the attendant during an entry?
 
-- **A.** So the backfill behind the repair gets placed and compacted in thinner, even lifts
-- **B.** So the station's two pumps alternate
+- **A.** So the meter readings can be averaged
+- **B.** So the attendant can take a break when needed
 - **C.** So trouble is caught and help is sent at once
-- **D.** So the stored entry video runs longer
+- **D.** So the entrant can report the job's progress
 
 **Answer: C. So trouble is caught and help is sent at once**
 
@@ -1698,9 +1698,9 @@ Continuous communication lets the attendant notice distress or a changing condit
 
 Before any excavation, when must a crew contact the regional one-call (USA) center?
 
-- **A.** Only when the dig is deeper than ten feet
-- **B.** After a buried line has already been struck
-- **C.** Only on weekends, when the traffic on the street above the work is at its lightest
+- **A.** After the first foot of soil is removed
+- **B.** On the same day, once the crew is on site
+- **C.** Only if the dig is deeper than five feet
 - **D.** In advance, with the required notice
 
 **Answer: D. In advance, with the required notice**
@@ -1711,10 +1711,10 @@ The one-call center is notified the required working days before digging so each
 
 After utilities are marked, a colored paint line across the dig area tells the crew what?
 
-- **A.** The exact invert of the sewer below
+- **A.** The exact depth of the buried line
 - **B.** The approximate location of a buried line
-- **C.** The parcel's property tax boundary
-- **D.** The depth of the groundwater table measured below the surface of the work site
+- **C.** The edge of the area the crew may excavate
+- **D.** The owner of the property on each side
 
 **Answer: B. The approximate location of a buried line**
 
@@ -1724,12 +1724,12 @@ Locate marks show a buried line's approximate horizontal position, so crews hand
 
 What does a specific paint or flag color mean in the uniform locate marking system?
 
-- **A.** The shift number of the locate crew
-- **B.** The age of the pavement over the line
-- **C.** The specific calendar print date shown in the corner of the current system map sheet
-- **D.** A particular buried utility such as gas or electric
+- **A.** The age of the utility that was marked
+- **B.** The depth range of the buried utility
+- **C.** The company that placed the marks
+- **D.** A utility type, such as gas or electric
 
-**Answer: D. A particular buried utility such as gas or electric**
+**Answer: D. A utility type, such as gas or electric**
 
 The uniform color code assigns each color to a utility type, such as red for electric and yellow for gas, so the marks read consistently.
 
@@ -1737,10 +1737,10 @@ The uniform color code assigns each color to a utility type, such as red for ele
 
 A crew digging finds an unmarked line that no utility called in. What should they do?
 
-- **A.** Assume the unmarked line is abandoned and simply keep right on digging past it
+- **A.** Mark it on the map and keep digging
 - **B.** Stop, protect it, and get it identified first
-- **C.** Cut through it to stay on schedule
-- **D.** Cover it back over and move along
+- **C.** Cut into it to see what it carries
+- **D.** Cover it and dig around the other side
 
 **Answer: B. Stop, protect it, and get it identified first**
 
@@ -1750,12 +1750,12 @@ An unmarked line is treated as live, so work stops and the line is protected and
 
 Why is the one-call locate a legal and safety matter, not just a courtesy?
 
-- **A.** Striking gas or electric lines can kill and bring liability
-- **B.** It sets the station's pump alternation
-- **C.** Calling it in is the step that changes the printed scale on the agency's map sheet
-- **D.** It only affects the monthly water bill
+- **A.** Striking a gas or electric line can kill
+- **B.** The call sets the price of the excavation
+- **C.** The call lets the crew skip hand digging
+- **D.** The call is needed to get a parking permit near the marks
 
-**Answer: A. Striking gas or electric lines can kill and bring liability**
+**Answer: A. Striking a gas or electric line can kill**
 
 Hitting an unmarked energized or gas line can cause fatal injuries and legal liability, so the one-call locate is required by law before digging.
 
@@ -1763,10 +1763,10 @@ Hitting an unmarked energized or gas line can cause fatal injuries and legal lia
 
 A crew sets up a work zone in a travel lane. What governs the layout of cones, signs, and tapers?
 
-- **A.** The pump curve at the lift station
-- **B.** The spill reporting form in the truck
+- **A.** The crew leader's judgment on that day
+- **B.** The size of the truck and its light bar on the job
 - **C.** The MUTCD and the agency's traffic standards
-- **D.** The bedding class that happened to be listed in the specification for the pipe
+- **D.** The width of the manhole and its depth
 
 **Answer: C. The MUTCD and the agency's traffic standards**
 
@@ -1776,9 +1776,9 @@ Temporary traffic control follows the MUTCD and agency standards, which set adva
 
 What is the purpose of the advance warning area ahead of a work zone?
 
-- **A.** To test the gas meter before an entry
-- **B.** To hold the marking stakes that show where the sewer invert elevation was surveyed
-- **C.** To store the crew's tools for the day
+- **A.** To hold the excavated soil away from the trench
+- **B.** To mark the exact spot where work is under way
+- **C.** To give the crew a place to park and store tools
 - **D.** To warn drivers so they slow and merge in time
 
 **Answer: D. To warn drivers so they slow and merge in time**
@@ -1790,9 +1790,9 @@ The advance warning area uses signs ahead of the work so drivers understand the 
 A flagger directs one-way traffic past a work zone. What gear is expected of them?
 
 - **A.** High-visibility clothing and a stop/slow paddle
-- **B.** A clipboard and a cup of coffee
-- **C.** A camera and a locating sonde
-- **D.** A grout pump and its loaded hopper of sealing material ready for the next manhole
+- **B.** A hard hat and a pair of leather gloves
+- **C.** A whistle and a red cloth to wave
+- **D.** A radio and a copy of the traffic plan
 
 **Answer: A. High-visibility clothing and a stop/slow paddle**
 
@@ -1802,10 +1802,10 @@ Flaggers wear high-visibility clothing and use a stop/slow paddle so drivers can
 
 Why are cones and tubes spaced along a taper instead of bunched together?
 
-- **A.** To signal to the rest of the crew the exact minute that the scheduled lunch break starts
+- **A.** To keep drivers from seeing the crew
 - **B.** To steer drivers gradually around the work
-- **C.** To mark the slope of the repaired pipe
-- **D.** To use up the spare cones on the truck
+- **C.** To mark the location of buried utilities under the street
+- **D.** To save cones when supplies are short
 
 **Answer: B. To steer drivers gradually around the work**
 
@@ -1815,12 +1815,12 @@ A taper of evenly spaced devices leads traffic smoothly away from the work space
 
 A work zone is being set up at night. What traffic-control measure grows in importance after dark?
 
-- **A.** A louder nozzle fitted to the jetter
-- **B.** Brightly dyed bedding in the trench
-- **C.** Reflective and lighted devices visible in the dark
-- **D.** A larger printed scale across the face of the agency's paper collection system map
+- **A.** A shorter taper so the lane opens sooner
+- **B.** A larger crew to finish more quickly
+- **C.** Reflective and lighted devices
+- **D.** A louder horn on the work truck
 
-**Answer: C. Reflective and lighted devices visible in the dark**
+**Answer: C. Reflective and lighted devices**
 
 At night, reflective and lighted devices plus adequate work-zone lighting make the setup and the workers visible to drivers, cutting crash risk.
 
@@ -1829,9 +1829,9 @@ At night, reflective and lighted devices plus adequate work-zone lighting make t
 Where should workers on foot stand relative to moving traffic in a work zone?
 
 - **A.** On the protected side, clear of the live lane
-- **B.** Out in the open lane to watch for cars
-- **C.** Behind the flagger, facing away
-- **D.** Standing right on top of the painted lane line that divides the open travel lanes
+- **B.** Between the taper and the first warning sign
+- **C.** Behind a parked car in the open lane
+- **D.** Next to the live lane, facing away from traffic
 
 **Answer: A. On the protected side, clear of the live lane**
 
@@ -1841,10 +1841,10 @@ Workers stay within the protected space, away from live traffic, using the buffe
 
 A driver ignores the cones and enters the closed lane toward the crew. What is the first priority?
 
-- **A.** Walk out and pick up and reset the nearest knocked-over cone before doing anything else
+- **A.** Move the cones back into a straight line along the taper
 - **B.** Warn the crew to move clear to safety at once
-- **C.** Write down the car's color for a report
-- **D.** Finish the current pipe coupling first
+- **C.** Wave the driver toward the open manhole
+- **D.** Write down the license plate number
 
 **Answer: B. Warn the crew to move clear to safety at once**
 
@@ -1854,9 +1854,9 @@ Worker safety comes first, so the crew is warned and moves clear; documenting th
 
 At what trench depth does a protective system generally become required?
 
-- **A.** Twenty feet, regardless of the soil
-- **B.** Only once standing water has begun to collect in the bottom of the excavation
-- **C.** Two feet in any type of soil
+- **A.** Three feet, unless the soil is wet
+- **B.** Ten feet, unless the trench is very short
+- **C.** Eight feet, unless a ladder is in place
 - **D.** Five feet, unless the trench is in stable rock
 
 **Answer: D. Five feet, unless the trench is in stable rock**
@@ -1867,10 +1867,10 @@ Protective systems are generally required at five feet or more, except in stable
 
 Who determines the soil type and the right protective system for a trench?
 
-- **A.** The newest apprentice on the crew
-- **B.** The nearest resident at the curb
+- **A.** The worker with the most years on the crew and the most training
+- **B.** The driver who delivers the shoring
 - **C.** A competent person trained to classify hazards
-- **D.** A dispatcher giving directions to the field crew over the radio from the office
+- **D.** The property owner beside the trench
 
 **Answer: C. A competent person trained to classify hazards**
 
@@ -1881,9 +1881,9 @@ A competent person, trained and authorized, classifies the soil and picks slopin
 A Safety Data Sheet is read before using an odor-control chemical. What does it provide?
 
 - **A.** Hazards, PPE, handling, and first-aid guidance
-- **B.** The resale price of the chemical
-- **C.** The printed scale found in the corner of the agency's collection system map sheet
-- **D.** The type of fuel the truck burns
+- **B.** The price, the supplier, and the delivery date
+- **C.** The list of crews trained to use it
+- **D.** The mixing ratio for each size of sewer
 
 **Answer: A. Hazards, PPE, handling, and first-aid guidance**
 
@@ -1893,10 +1893,10 @@ An SDS lists a product's hazards, required PPE, safe handling and storage, and f
 
 Why are collection workers trained on bloodborne pathogens?
 
-- **A.** Pathogens raise the flow in the pipe
-- **B.** The training fixes the sewer slope
+- **A.** Training is needed to handle locked equipment
+- **B.** Pathogens are found only in hospital sewers
 - **C.** Wastewater can carry infectious agents
-- **D.** The subject is one that applies to the office administrative staff all by themselves
+- **D.** Training takes the place of gloves and goggles
 
 **Answer: C. Wastewater can carry infectious agents**
 
@@ -1906,9 +1906,9 @@ Raw wastewater can hold infectious organisms, so training covers exposure contro
 
 A crew works a long summer afternoon in full PPE. Which heat-illness step applies?
 
-- **A.** Push the crew to work at a much faster pace so the job is done before the heat peaks
-- **B.** Skip water breaks to finish sooner
-- **C.** Take off the PPE to cool down fast
+- **A.** Give one long break at the end of the shift
+- **B.** Take off all PPE when the heat gets too high
+- **C.** Finish the job faster to shorten the exposure to the sun
 - **D.** Provide water, rest, and shade and watch for signs
 
 **Answer: D. Provide water, rest, and shade and watch for signs**
@@ -1919,10 +1919,10 @@ Heat-illness prevention calls for water, rest, and shade and watching for early 
 
 A worker gets wastewater splashed into their eyes during a repair. What is the immediate first-aid step?
 
-- **A.** Wait to see if the irritation passes
+- **A.** Apply eye drops and return to work
 - **B.** Flush the eyes with clean water right away
-- **C.** Finish the current pipe-coupling task before taking any time to rinse the eyes out
-- **D.** Rub the eyes with a gloved hand
+- **C.** Wait to see if any redness develops
+- **D.** Rub the eyes with a clean dry cloth
 
 **Answer: B. Flush the eyes with clean water right away**
 
@@ -1932,10 +1932,10 @@ Prompt flushing with clean water dilutes and removes the contaminant from the ey
 
 California's statewide requirements for sanitary sewer systems aim mainly to do what?
 
-- **A.** Set chlorine limits for drinking water
-- **B.** License the companies that build and sell sewage pumps to public agencies
+- **A.** Set the rates that agencies charge for service
+- **B.** Set the pipe sizes used in new subdivisions
 - **C.** Reduce sanitary sewer overflows and require reporting
-- **D.** Approve permits for housing tracts
+- **D.** License the workers who clean and repair sewers
 
 **Answer: C. Reduce sanitary sewer overflows and require reporting**
 
@@ -1945,12 +1945,12 @@ The statewide order for sanitary sewer systems is built to prevent and reduce ov
 
 A Sewer System Management Plan (SSMP) is best described as what?
 
-- **A.** A plan of programs to run the system and limit spills
-- **B.** A daily log of the chlorine dose that is fed at the downstream treatment plant
-- **C.** A monthly crew payroll report
-- **D.** A single map of the collection system
+- **A.** A plan of programs to limit spills
+- **B.** A yearly budget for vehicles and equipment
+- **C.** A contract for the repair of damaged mains
+- **D.** A map of the sewer system with pipe sizes
 
-**Answer: A. A plan of programs to run the system and limit spills**
+**Answer: A. A plan of programs to limit spills**
 
 The SSMP is the agency's comprehensive plan of operation, maintenance, capacity, and spill-response programs required to manage the system well.
 
@@ -1958,10 +1958,10 @@ The SSMP is the agency's comprehensive plan of operation, maintenance, capacity,
 
 An inspector finds a roof downspout and a sump piped into a sanitary lateral. How is this classified?
 
-- **A.** A required backflow-prevention device fitted onto the building's private sewer lateral
+- **A.** A structural defect that needs a liner
 - **B.** An illicit connection adding inflow, to be removed
-- **C.** A permitted connection the agency wants
-- **D.** A normal part of the sanitary design
+- **C.** A normal private lateral with no action needed by the agency
+- **D.** An infiltration defect in the public main
 
 **Answer: B. An illicit connection adding inflow, to be removed**
 
@@ -1971,9 +1971,9 @@ Stormwater sources such as downspouts and sumps tied to the sanitary sewer are i
 
 Why does excess inflow and infiltration matter under the system's regulatory goals?
 
-- **A.** It lowers the pumping cost
-- **B.** It improves downstream treatment
-- **C.** It is one of the specific conditions that the statewide general order expressly requires
+- **A.** It lowers the level in the wet wells
+- **B.** It dilutes the sewage and improves treatment
+- **C.** It cools the sewage and stops odors
 - **D.** It uses capacity and raises the storm overflow risk
 
 **Answer: D. It uses capacity and raises the storm overflow risk**
@@ -1984,9 +1984,9 @@ Clear water entering the sewer uses capacity meant for wastewater and can trigge
 
 Which maintenance activity most directly supports the spill-prevention goal?
 
-- **A.** Printing up an extra run of business cards for the agency's administrative staff
-- **B.** Buying new chairs for the office
-- **C.** Repainting the outside of the office
+- **A.** Filing work orders by street name
+- **B.** Raising the pressure in each force main
+- **C.** Painting manhole covers in high-traffic streets and at crossings
 - **D.** Scheduled cleaning and root control on problem lines
 
 **Answer: D. Scheduled cleaning and root control on problem lines**
@@ -1997,10 +1997,10 @@ Routine cleaning and root and grease control on trouble-prone lines directly pre
 
 A crew will enter a manhole on a hot, still day. Why ventilate even if the first gas test reads clear?
 
-- **A.** Running the blower on a hot day is the step that recharges the crew's gas meter battery
-- **B.** Ventilation sets the pipe slope
+- **A.** Ventilation takes the place of a second test
+- **B.** The blower is needed to keep the meter dry
 - **C.** Conditions can change and gas can build up
-- **D.** The blower cools the station pump motor
+- **D.** The first test uses up the oxygen in the space
 
 **Answer: C. Conditions can change and gas can build up**
 
@@ -2010,10 +2010,10 @@ A clear first reading can change as work stirs sludge or the flow shifts, so con
 
 A worker's meter reads rising hydrogen sulfide as they approach an open manhole. What is the right move?
 
-- **A.** Pull the meter to stop the alarm
+- **A.** Hold the meter higher to lower the reading on the display
 - **B.** Stay back and ventilate before getting closer
-- **C.** Lean in fast to read the meter
-- **D.** Approaching faster to finish the reading is the action that clears the gas from the space
+- **C.** Hold their breath and check the channel
+- **D.** Close the cover and report it the next day
 
 **Answer: B. Stay back and ventilate before getting closer**
 
@@ -2024,9 +2024,9 @@ A rising reading warns of a hazardous atmosphere, so the worker keeps clear and 
 Why does a confined-space team hold a pre-entry briefing before opening the manhole?
 
 - **A.** To assign roles and review hazards and rescue
-- **B.** To set the pump curve
-- **C.** To decide the lunch order
-- **D.** Holding the briefing beforehand is the step that raises the discharge head of the station pump
+- **B.** To fill the time while the meter warms up in fresh air
+- **C.** To choose who will drive the truck back
+- **D.** To agree on when the crew will take lunch
 
 **Answer: A. To assign roles and review hazards and rescue**
 
@@ -2036,9 +2036,9 @@ A pre-entry briefing confirms the entrant, attendant, and supervisor roles, the 
 
 A tailgate safety meeting is held at the start of a shift. What is its main purpose?
 
-- **A.** To collect the timesheets
-- **B.** Holding the tailgate meeting is the action that sets the chlorine dose fed over at the plant
-- **C.** To assign the parking spots
+- **A.** To plan the crew's vacation schedule
+- **B.** To give awards for work done last week by the crew
+- **C.** To collect time sheets from the crew
 - **D.** To review the day's hazards and safe methods
 
 **Answer: D. To review the day's hazards and safe methods**
@@ -2049,10 +2049,10 @@ A short tailgate meeting reviews the specific hazards and safe procedures for th
 
 Why are accurate maintenance records kept for every cleaning and repair?
 
-- **A.** They take the place of the map sheet
+- **A.** They take the place of field inspections of the system
 - **B.** They support planning, reporting, and trends
-- **C.** They are what decides the exact shade of paint color that is used on the station pumps
-- **D.** They set the plant's chlorine dose
+- **C.** They are needed only if a spill occurs
+- **D.** They set the slope of new sewer lines
 
 **Answer: B. They support planning, reporting, and trends**
 
@@ -2062,10 +2062,10 @@ Complete records show what was done, where, and when, which supports scheduling,
 
 A line cleaned four times this year keeps blocking. What does that maintenance history suggest?
 
-- **A.** It needs a new cover set level to the road grade
-- **B.** It is a segment in good structural condition that calls for no further follow-up at all
+- **A.** It should be cleaned with less pressure
+- **B.** It should be removed from the schedule
 - **C.** It is a candidate for CCTV and possible repair
-- **D.** It should be cleaned less often
+- **D.** It needs a larger map symbol
 
 **Answer: C. It is a candidate for CCTV and possible repair**
 
@@ -2076,9 +2076,9 @@ A record of repeat blockages flags a structural or capacity problem, so the next
 What belongs in a work-order closeout for a completed cleaning job?
 
 - **A.** The segment, method, findings, and time spent
-- **B.** The personal phone of the mayor
-- **C.** The full purchase price that the agency originally paid for the service truck used
-- **D.** The home address of the operator
+- **B.** The names of residents who watched the work
+- **C.** The price of the fuel used that day
+- **D.** The weather, the traffic, and the crew's names only
 
 **Answer: A. The segment, method, findings, and time spent**
 
@@ -2088,10 +2088,10 @@ Closing a work order records the segment cleaned, the method, any defects found,
 
 Why are easement and as-built records kept current and accessible?
 
-- **A.** They are the records that control the running speed of the lift-station pump motor
+- **A.** Crews use them to choose their work hours
 - **B.** Crews use them to locate and reach lines
-- **C.** They set the electric rate for pumps
-- **D.** They are needed by new hires alone
+- **C.** Residents use them to pay their bills
+- **D.** Inspectors use them to set speed limits
 
 **Answer: B. Crews use them to locate and reach lines**
 
@@ -2101,12 +2101,12 @@ Accurate easement and as-built records let crews quickly find access rights and 
 
 A supervisor must report the agency's overflow performance for the year. Which records support it?
 
-- **A.** The crew's collected lunch receipts
-- **B.** The purchase orders placed for routine office supplies over the course of the year
-- **C.** Logged spill events with volumes, causes, and responses
-- **D.** The truck-wash schedule for the year
+- **A.** Purchase orders for pipe and fittings
+- **B.** Maps of the streets cleaned each month
+- **C.** Logged spill volumes, causes, and responses
+- **D.** Training certificates for the field crews each month in the district
 
-**Answer: C. Logged spill events with volumes, causes, and responses**
+**Answer: C. Logged spill volumes, causes, and responses**
 
 Reporting overflow performance draws on the logged spill records, including dates, volumes, causes, and corrective actions, as required.
 
@@ -2115,9 +2115,9 @@ Reporting overflow performance draws on the logged spill records, including date
 Condition data from CCTV is stored in the asset system mainly to do what?
 
 - **A.** Prioritize repairs and plan capital work
-- **B.** Set the office thermostat
-- **C.** Decide the particular color that the agency's next new service truck is going to be painted
-- **D.** Pick the flagger's weekly schedule
+- **B.** Set the working hours of the camera crew
+- **C.** Choose the brand of the next camera
+- **D.** Show residents where their laterals are
 
 **Answer: A. Prioritize repairs and plan capital work**
 
@@ -2127,9 +2127,9 @@ Storing graded condition data lets the agency rank defects, plan rehabilitation,
 
 A resident calls that sewage is backing up into their home. What is the professional first step?
 
-- **A.** Promise a cash refund over the phone
-- **B.** Hang up on the caller and set the call aside to be dealt with sometime next week
-- **C.** Tell the resident the city bears no blame
+- **A.** Ask the resident to pour hot water in the drain and wait an hour
+- **B.** Say that a crew will come on the next workday
+- **C.** Tell the resident to call a plumber first
 - **D.** Collect the details and send a crew to check the main
 
 **Answer: D. Collect the details and send a crew to check the main**
@@ -2140,10 +2140,10 @@ The responder gathers the address and symptoms and sends a crew to find whether 
 
 Before planned maintenance that may interrupt service, what is good practice toward residents?
 
-- **A.** Request that all the affected residents leave town for the full duration of the work
+- **A.** Notify them only if someone complains
 - **B.** Notify them ahead about the work and its impacts
-- **C.** Hold off on any word until it is done
-- **D.** Bill them a fee for the advance notice
+- **C.** Start early so that few people notice
+- **D.** Leave a bill at each door after the work
 
 **Answer: B. Notify them ahead about the work and its impacts**
 
@@ -2153,10 +2153,10 @@ Advance notice of planned work and its impacts lets residents prepare and heads 
 
 A caller is angry about an odor near their home. How should the worker handle the call?
 
-- **A.** Flatly deny that the agency owns or is responsible for any sewers in that neighborhood
-- **B.** Transfer the call from desk to desk
+- **A.** Ask the caller to write a letter instead
+- **B.** Explain that odors are normal near sewers
 - **C.** Listen, log the complaint, and explain next steps
-- **D.** Argue that the odor is impossible
+- **D.** Transfer the call until someone else answers the phone
 
 **Answer: C. Listen, log the complaint, and explain next steps**
 
@@ -2167,9 +2167,9 @@ Handling complaints tactfully means listening, recording the details, and explai
 Why is it important to log and track every sewer complaint from the public?
 
 - **A.** Patterns in complaints can reveal a system problem
-- **B.** Logged complaints change the pipe slope
-- **C.** The complaint log is a record that is maintained strictly for the use of the billing office
-- **D.** The logs set the pump alternation cycle
+- **B.** Tracked complaints do not need a reply
+- **C.** Complaints show which residents call too often in a year
+- **D.** Complaints are needed to set the sewer rate
 
 **Answer: A. Patterns in complaints can reveal a system problem**
 
@@ -2179,9 +2179,9 @@ Tracking complaints can reveal clusters, such as repeated odors or backups in on
 
 A member of the public asks a field crew what they are doing at an open manhole. What is appropriate?
 
-- **A.** Tell them to phone the governor's office
-- **B.** Ignore them and keep working silently
-- **C.** Invite the curious passerby to climb down into the open manhole for a closer look
+- **A.** Ignore them and keep on working
+- **B.** Ask them to hold the hose for a moment
+- **C.** Invite them to look into the manhole
 - **D.** Briefly explain the work and keep them back
 
 **Answer: D. Briefly explain the work and keep them back**
@@ -2192,10 +2192,10 @@ A brief, courteous explanation keeps good relations, and keeping the public back
 
 When a service call turns out to be the owner's private lateral, what should the crew say?
 
-- **A.** Place all of the blame for the backup onto the staff at the downstream treatment plant
-- **B.** Tell the owner little and drive away
+- **A.** Tell them to wait until the next cleaning cycle
+- **B.** Say that the line looks fine and leave the site for that street
 - **C.** Explain the responsibility and suggest a plumber
-- **D.** Repair the private lateral at city cost
+- **D.** Offer to clear it for cash after work
 
 **Answer: C. Explain the responsibility and suggest a plumber**
 
@@ -2205,9 +2205,9 @@ Clearly explaining that the private lateral is the owner's responsibility, and t
 
 Why does a crew lead confirm a work order's details before dispatching the crew?
 
-- **A.** Confirming the order is the step that raises the discharge head of the lift-station pump
-- **B.** Checking it changes the pipe material
-- **C.** Confirming it sets the chlorine dose
+- **A.** The scope decides who drives the truck
+- **B.** The printed work order has to match the map scale
+- **C.** The crew is paid by the number of details
 - **D.** A wrong location or scope sends the crew astray
 
 **Answer: D. A wrong location or scope sends the crew astray**
@@ -2219,9 +2219,9 @@ Confirming the location, access, and scope keeps the crew from wasted trips and 
 A new combination truck is being put into service. What should precede crews operating it?
 
 - **A.** Training on its safe operation and upkeep
-- **B.** A repaint of the rest of the fleet
-- **C.** An across-the-board increase to the monthly water rate charged to every customer
-- **D.** A press release to the local paper
+- **B.** A full year of use by one operator
+- **C.** A new set of maps for the glove box
+- **D.** A press release that shows the new truck to the public
 
 **Answer: A. Training on its safe operation and upkeep**
 
@@ -2231,10 +2231,10 @@ Operators are trained on the safe operation and maintenance of new machinery bef
 
 When planning a day's cleaning schedule, why group the work geographically?
 
-- **A.** It sets the pump curve at the station
+- **A.** It makes each segment easier to clean
 - **B.** It cuts travel time and keeps the crew productive
-- **C.** It is the practice that raises the slope of each pipe that gets cleaned that day
-- **D.** It changes the category of a spill
+- **C.** It gives each crew the same number of manholes to clean each day
+- **D.** It lets the crew skip the daily truck check
 
 **Answer: B. It cuts travel time and keeps the crew productive**
 
@@ -2244,12 +2244,12 @@ Routing nearby jobs together reduces drive time and lets the crew finish more wo
 
 A supervisor assigns materials and tools for each job in advance. What problem does that prevent?
 
-- **A.** Crews arriving without the parts the job needs
-- **B.** The map changing its printed scale
-- **C.** The pumps failing to alternate
-- **D.** The handheld gas-detection meter slowly drifting out of its factory calibration setting
+- **A.** Crews arriving without needed parts
+- **B.** Crews finishing the job too early
+- **C.** Crews using the same tools twice
+- **D.** Crews working in each other's area
 
-**Answer: A. Crews arriving without the parts the job needs**
+**Answer: A. Crews arriving without needed parts**
 
 Determining materials, supplies, and tools ahead keeps crews from being sent out missing what the job needs, avoiding delays and return trips.
 
@@ -2257,10 +2257,10 @@ Determining materials, supplies, and tools ahead keeps crews from being sent out
 
 Why is cross-training crew members on several tasks useful to a collection program?
 
-- **A.** It lowers the invert of the sewer
-- **B.** It changes the statewide rules
+- **A.** It lowers the pay needed for each worker
+- **B.** It removes the need for written procedures
 - **C.** It keeps work covered when staff are out
-- **D.** It is the step that removes any need for the agency to keep written maintenance records
+- **D.** It lets one worker do a job meant for three
 
 **Answer: C. It keeps work covered when staff are out**
 
@@ -2270,12 +2270,12 @@ Cross-trained staff can cover absences and emergencies, keeping cleaning, inspec
 
 A new worker is being onboarded to field crews. What should the training emphasize first?
 
-- **A.** The history of the agency logo
-- **B.** The page layout and ordering of the equipment vendor's printed parts catalog
-- **C.** The office file color-coding system
-- **D.** Safety practices like confined space and traffic
+- **A.** How to file complaints from the public
+- **B.** How to order parts from the storeroom
+- **C.** How to read the agency's yearly budget
+- **D.** Confined space and traffic safety
 
-**Answer: D. Safety practices like confined space and traffic**
+**Answer: D. Confined space and traffic safety**
 
 Field onboarding leads with the life-safety practices, confined space, traffic control, and excavation, because those hazards are present from day one.
 
@@ -2283,10 +2283,10 @@ Field onboarding leads with the life-safety practices, confined space, traffic c
 
 A rodding machine's rod snaps part-way down a clay main. What is the safe first step before retrieving it?
 
-- **A.** Raise the downstream plug and flush the line hard
+- **A.** Send a camera in to photograph the broken end
 - **B.** Stop the drive and relieve the stored tension on the rod
-- **C.** Send a worker into the upstream manhole to grab the broken rod end by hand right away
-- **D.** Feed in more rod to drive the break through
+- **C.** Attach a longer rod and push the broken piece downstream
+- **D.** Pull the rods back by hand while the drive is still turning
 
 **Answer: B. Stop the drive and relieve the stored tension on the rod**
 
@@ -2296,10 +2296,10 @@ A snapped rod holds stored tension that can whip, so the drive is stopped and te
 
 A crew picks a chain flail for a 15-inch main heavy with hardened grease and scale. Why does the flail suit this job?
 
-- **A.** It sprays a warm foam that is meant to dissolve the grease layer without any scraping at all
+- **A.** The flail needs no water and no flow control to work
 - **B.** Spinning chains scrape the full pipe wall clear of hard buildup
-- **C.** It reads the slope between the two manholes
-- **D.** It seals the pipe so water pressure can build
+- **C.** The flail breaks clay joints open so that grease drains out from the joints
+- **D.** The flail melts grease with heat from friction on the wall
 
 **Answer: B. Spinning chains scrape the full pipe wall clear of hard buildup**
 
@@ -2307,27 +2307,27 @@ A chain flail spins knockers or chains that mechanically scour hardened grease a
 
 ### 178: Mechanical cleaning of gravity sewers (medium)
 
-An operator must choose between a bucket machine and a rodder for a line packed with settled sand. Which fits better and why?
+How does a crew size a sewer ball or tire for a balling run?
 
-- **A.** The bucket machine, since it hauls heavy grit out of the pipe
-- **B.** The rodder, since it vacuums grit to the truck
-- **C.** The rodder, since it dissolves sand on contact
-- **D.** The bucket machine, because it floods the line with enough water to carry every bit of the sand away
+- **A.** It should match the inside diameter of the pipe
+- **B.** It should be larger than the manhole opening
+- **C.** It should be half the inside diameter of the pipe
+- **D.** It should match the diameter of the lateral
 
-**Answer: A. The bucket machine, since it hauls heavy grit out of the pipe**
+**Answer: A. It should match the inside diameter of the pipe**
 
-A bucket machine drags a scoop through the line to physically remove heavy settled grit that a rod would only push around.
+The ball must nearly fill the pipe so that water squeezes past it at high speed and scours the walls.
 
 ### 179: Mechanical cleaning of gravity sewers (medium)
 
 Why does a crew set up at both manholes when running a powered rodder through a segment?
 
-- **A.** To record the install year of the segment
-- **B.** To make sure the two lift-station pumps keep alternating on their normal schedule
-- **C.** To raise the water pressure inside the pipe
-- **D.** To feed and retrieve the rod and watch for debris at each end
+- **A.** To hold the rod at the same height at both ends
+- **B.** To keep the public from seeing the open manhole
+- **C.** To let two crews clean the same segment at once
+- **D.** To feed the rod and watch for debris at each end
 
-**Answer: D. To feed and retrieve the rod and watch for debris at each end**
+**Answer: D. To feed the rod and watch for debris at each end**
 
 Working both ends lets the crew feed and recover the rod and catch material pushed to the downstream manhole before it moves on.
 
@@ -2335,10 +2335,10 @@ Working both ends lets the crew feed and recover the rod and catch material push
 
 A balling run is planned on a small grease-fouled main. What condition must the crew control for it to work?
 
-- **A.** A fully dry pipe with no flow at all
-- **B.** A pressurized force main feeding the segment
+- **A.** A dry pipe so that the ball rolls evenly along the invert
+- **B.** A downstream plug so that water rises over the ball
 - **C.** Enough upstream flow to build scouring velocity past the ball
-- **D.** A downstream manhole that has been grouted shut so the line holds a steady internal pressure
+- **D.** A steady wind through the manholes to push the ball
 
 **Answer: C. Enough upstream flow to build scouring velocity past the ball**
 
@@ -2348,12 +2348,12 @@ A ball cleans by forcing flow to speed up past it, so the crew needs controlled 
 
 What is a basic limitation of mechanical rodding compared with high-velocity jetting?
 
-- **A.** It can be run on pressurized force mains while the pumps keep running at full output
-- **B.** It needs no operator at the reel
-- **C.** It clears a path but may leave wall debris a jet would flush
-- **D.** It uses far more water per run
+- **A.** It damages the pipe wall more than a jet does
+- **B.** It needs a larger water supply than a jetter
+- **C.** It may leave debris on the pipe wall
+- **D.** It works only in pipes that are flowing full
 
-**Answer: C. It clears a path but may leave wall debris a jet would flush**
+**Answer: C. It may leave debris on the pipe wall**
 
 A rod bores through a blockage but can leave grease and grit on the wall, while a jet both cuts and flushes the loosened material downstream.
 
@@ -2361,9 +2361,9 @@ A rod bores through a blockage but can leave grease and grit on the wall, while 
 
 A jetter is cleaning uphill and return flow at the downstream manhole suddenly turns black and heavy. What does this indicate?
 
-- **A.** The pipe is already clean and the run is done
-- **B.** The downstream manhole cover has been set level with the newly paved road surface
-- **C.** The water tank on the truck has just been refilled
+- **A.** The water tank has run dry and is drawing in air
+- **B.** The upstream manhole has been covered by traffic
+- **C.** The nozzle has broken through the pipe wall into soil
 - **D.** The nozzle has reached and is breaking up a packed blockage
 
 **Answer: D. The nozzle has reached and is breaking up a packed blockage**
@@ -2375,9 +2375,9 @@ A surge of dark, heavy return flow means the jet has hit and is dislodging a pac
 Why does a jetting crew usually start at the downstream manhole and work upstream?
 
 - **A.** Loosened debris then washes back toward the crew's pickup point
-- **B.** It keeps the camera crawler from ever needing its larger set of wheels on the job
-- **C.** It lets the nozzle climb faster on the slope
-- **D.** It raises the pressure at the pump
+- **B.** The upstream manhole must stay closed during cleaning
+- **C.** The hose is easier to lift from the lower manhole
+- **D.** The jetter pump works better at the lower elevation
 
 **Answer: A. Loosened debris then washes back toward the crew's pickup point**
 
@@ -2387,10 +2387,10 @@ Starting downstream means gravity and the return flow carry loosened material ba
 
 A high-velocity nozzle keeps backing up the hose on its own before the crew feeds it. What is the likely cause?
 
-- **A.** The pipe is a force main under pressure
+- **A.** The hose is too heavy for the reel to hold in place
 - **B.** The rear jets are angled too far back, overdriving the nozzle
-- **C.** The water tank is nearly empty
-- **D.** The traffic-control taper upstream was set with the cones spaced a little too far apart
+- **C.** The front jet is blocked, so the nozzle turns around
+- **D.** The tank is too full, so the pump cuts in and out
 
 **Answer: B. The rear jets are angled too far back, overdriving the nozzle**
 
@@ -2400,12 +2400,12 @@ Rear jets angled too steeply drive the nozzle upstream faster than intended; a n
 
 After a jetting pass, the crew makes a second slower pass over the same segment. Why?
 
-- **A.** It is done so the combination truck burns through its remaining diesel before returning
-- **B.** A finishing pass flushes loosened debris the first pass left behind
-- **C.** It sets the slope the pipe was built to
-- **D.** It recharges the jetter's hydraulic battery
+- **A.** A second pass cools the nozzle before storage
+- **B.** A second pass flushes out loosened debris
+- **C.** A second pass lets the crew count the joints
+- **D.** A second pass is needed to dry the pipe wall
 
-**Answer: B. A finishing pass flushes loosened debris the first pass left behind**
+**Answer: B. A second pass flushes out loosened debris**
 
 A slower finishing pass carries off the grease and grit the cutting pass loosened, leaving the line clear rather than loaded with mobilized debris.
 
@@ -2413,12 +2413,12 @@ A slower finishing pass carries off the grease and grit the cutting pass loosene
 
 A jetter must clean a line known to have a partly open cleanout at a house. What risk does the crew manage?
 
-- **A.** The pipe changing material from clay to PVC
-- **B.** The nozzle freezing solid inside the pipe
-- **C.** Water and debris surging up through the cleanout onto the property
-- **D.** The downstream treatment plant losing its chlorine supply during the cleaning run
+- **A.** The cleanout cap being pulled into the main
+- **B.** The house drains losing the water in their traps
+- **C.** Water surging up through the cleanout
+- **D.** The jetter hose turning into the lateral by itself during the run
 
-**Answer: C. Water and debris surging up through the cleanout onto the property**
+**Answer: C. Water surging up through the cleanout**
 
 High jetting pressure can blow water and debris up an open cleanout, so the crew locates it and controls pressure to avoid a surcharge onto the property.
 
@@ -2426,12 +2426,12 @@ High jetting pressure can blow water and debris up an open cleanout, so the crew
 
 Why is water-tank capacity a planning factor for a long jetting run?
 
-- **A.** Running the pump dry damages it, so supply is matched to the run
-- **B.** The water level in the tank is what fixes the spill reporting category for the shift
-- **C.** A fuller tank raises the nozzle's cutting angle
-- **D.** Tank level sets the pipe's flow direction
+- **A.** Running the pump dry damages it
+- **B.** A large tank lets the crew skip flow control
+- **C.** A full tank is needed to keep the truck steady
+- **D.** Tank size sets the angle of the jets on the nozzle
 
-**Answer: A. Running the pump dry damages it, so supply is matched to the run**
+**Answer: A. Running the pump dry damages it**
 
 The jetter draws from the onboard tank, so the crew plans refills to the segment length because losing prime and running the pump dry will damage it.
 
@@ -2439,12 +2439,12 @@ The jetter draws from the onboard tank, so the crew plans refills to the segment
 
 A main on a tree-lined street blocks with roots every spring despite yearly cutting. What program change helps most?
 
-- **A.** Stop cleaning the line to save crew hours
-- **B.** Replace the cast-iron covers with heavier covers so the roots have a harder time pushing in
-- **C.** Raise every manhole frame to road grade
-- **D.** Cut, then apply an approved root-control agent and shorten the cycle
+- **A.** Raise the jetting pressure and keep the yearly schedule
+- **B.** Switch to camera inspection and stop the root cutting
+- **C.** Remove every tree on the street before next spring
+- **D.** Cut, treat with a root-control agent, and shorten the cycle
 
-**Answer: D. Cut, then apply an approved root-control agent and shorten the cycle**
+**Answer: D. Cut, treat with a root-control agent, and shorten the cycle**
 
 Pairing mechanical cutting with a root-control chemical and a tighter interval treats the regrowth, which repeated cutting alone does not slow.
 
@@ -2453,9 +2453,9 @@ Pairing mechanical cutting with a root-control chemical and a tighter interval t
 Residents report sewer odor from a yard cleanout only on hot afternoons. What is the most likely driver?
 
 - **A.** Warm, slow flow turning septic and releasing hydrogen sulfide
-- **B.** A potable water line leaking under the yard
-- **C.** A storm drain nearby that carries only clean rainwater and no sanitary flow whatsoever
-- **D.** Fresh paint curing on the cleanout cap
+- **B.** Cold groundwater entering through cracks in the pipe
+- **C.** A high flow that scours grease from the wall
+- **D.** Heavy rain washing soil into the lateral
 
 **Answer: A. Warm, slow flow turning septic and releasing hydrogen sulfide**
 
@@ -2465,9 +2465,9 @@ Heat speeds the biology that strips oxygen from slow flow, producing hydrogen su
 
 Why does hydrogen sulfide corrosion concentrate at the crown of a concrete sewer rather than the invert?
 
-- **A.** The crown is the newest part of the pipe wall
-- **B.** The invert carries more current
-- **C.** The crown is the single point where the pipe slope is steepest along the whole run
+- **A.** Sediment on the invert shields it from the sewage
+- **B.** The flow at the invert is too fast for acid to form
+- **C.** The crown is thinner than the rest of the pipe
 - **D.** Gas above the flow forms acid that attacks the exposed crown
 
 **Answer: D. Gas above the flow forms acid that attacks the exposed crown**
@@ -2478,12 +2478,12 @@ Sulfide gas released above the waterline oxidizes to sulfuric acid on moist expo
 
 A lift station's wet well gives off strong odor after sitting full during a low-flow night. What operating change reduces it?
 
-- **A.** Lower the pump start level so the well stays fuller
-- **B.** Exercise the pumps more often so flow does not sit and go septic
-- **C.** Paint the inside of the wet well a lighter color so the stored wastewater stays cooler overnight
-- **D.** Shut the ventilation to trap the odor inside
+- **A.** Close the vent so that the odor stays inside
+- **B.** Exercise the pumps so flow does not turn septic
+- **C.** Run a single pump for the whole night at low speed
+- **D.** Raise the start level so more sewage is stored
 
-**Answer: B. Exercise the pumps more often so flow does not sit and go septic**
+**Answer: B. Exercise the pumps so flow does not turn septic**
 
 Letting flow stand lets it turn septic and make sulfide; cycling the pumps more often keeps it fresher and cuts the odor it gives off.
 
@@ -2491,10 +2491,10 @@ Letting flow stand lets it turn septic and make sulfide; cycling the pumps more 
 
 Why are debris and standing water removed from catch basins as a vector-control step?
 
-- **A.** A clean catch basin is what resets the lift station's lead and lag pump rotation
-- **B.** Debris in a basin changes the pipe's slope
+- **A.** Standing water freezes and lifts the basin's frame
+- **B.** Debris in the basin blocks the smoke from a smoke test
 - **C.** Trapped water and trash breed mosquitoes and shelter rodents
-- **D.** Clean basins raise the main's flow velocity
+- **D.** Standing water dissolves the concrete in the basin
 
 **Answer: C. Trapped water and trash breed mosquitoes and shelter rodents**
 
@@ -2505,9 +2505,9 @@ Stagnant water and debris in a basin host mosquito larvae and draw rodents, so c
 A crew considers a chemical root treatment near a creek. What must they confirm first?
 
 - **A.** That the product is approved for use and applied per its label
-- **B.** That the creek is downhill of the manhole
-- **C.** That the roots are from oak rather than pine
-- **D.** That the treatment will raise the measured flow velocity in the treated pipe segment
+- **B.** That the creek is deep enough to dilute the product
+- **C.** That the crew has a boat to reach the far bank
+- **D.** That the roots are from trees on public land
 
 **Answer: A. That the product is approved for use and applied per its label**
 
@@ -2517,12 +2517,12 @@ Root-control chemicals are used only where approved and strictly per label, espe
 
 A manhole inspection finds the bench cracked and sewage ponding on it. What does this condition promote if left?
 
-- **A.** A lower hydrogen sulfide level in the pipe
-- **B.** A higher flow velocity through the structure
-- **C.** A cleaner invert channel that needs far less attention from the maintenance crew
-- **D.** Solids settling and odor as flow no longer sweeps across the bench
+- **A.** Better mixing that keeps grease from forming
+- **B.** Extra flow capacity as sewage is stored on the bench
+- **C.** Faster drying of the channel between storms
+- **D.** Settled solids and odor on the bench
 
-**Answer: D. Solids settling and odor as flow no longer sweeps across the bench**
+**Answer: D. Settled solids and odor on the bench**
 
 A damaged bench lets flow pond rather than sweep to the channel, so solids settle and go septic, which is why the bench is repaired and reshaped.
 
@@ -2530,10 +2530,10 @@ A damaged bench lets flow pond rather than sweep to the channel, so solids settl
 
 Groundwater is seen weeping through a manhole wall joint during a dry-weather inspection. How is this classified?
 
-- **A.** A sign the downstream pump station has lost power and backed water up the line
-- **B.** An illicit connection the agency approved
+- **A.** Condensation forming on a cool concrete wall
+- **B.** Inflow entering through a direct surface connection
 - **C.** Infiltration entering through a defect, adding clear flow
-- **D.** A normal feature of a sound manhole
+- **D.** Exfiltration leaving the sewer through a joint
 
 **Answer: C. Infiltration entering through a defect, adding clear flow**
 
@@ -2543,10 +2543,10 @@ Clear water entering through a wall or joint defect is infiltration; it adds flo
 
 A lateral backs up at a house, and the cleanout shows water standing to the rim. Where is the blockage most likely?
 
-- **A.** In the public main well upstream
+- **A.** In the public main, one manhole upstream
 - **B.** Downstream of the cleanout, between it and the main
-- **C.** In the home's interior vent stack
-- **D.** In the treatment plant headworks several miles down the collection system from the house
+- **C.** Upstream of the cleanout, inside the house plumbing
+- **D.** In the roof vent above the bathroom
 
 **Answer: B. Downstream of the cleanout, between it and the main**
 
@@ -2556,10 +2556,10 @@ Water standing at the cleanout means flow is blocked downstream of that point, t
 
 Why is a raised, grassed-over manhole in an easement a maintenance concern?
 
-- **A.** A raised frame raises the pipe's flow rate
-- **B.** A hidden manhole is the device that controls the station's pump alternation cycle
+- **A.** Grass roots will grow through the cast iron cover
+- **B.** The cover is lighter when it is covered with soil
 - **C.** A buried frame is hard to find and access in an emergency
-- **D.** Grass over a frame improves the pipe slope
+- **D.** The added height lets storm water flow in faster
 
 **Answer: C. A buried frame is hard to find and access in an emergency**
 
@@ -2570,9 +2570,9 @@ A manhole lost under grade and vegetation delays access during a blockage or spi
 A catch-basin lead is found half full of compacted silt. What is the direct consequence for the system?
 
 - **A.** Reduced capacity that can back water up during a storm
-- **B.** A lower risk of any surface flooding nearby
-- **C.** A cleaner connected sanitary main that needs no grit removal for the rest of the year
-- **D.** A faster flow velocity in the connected main
+- **B.** Higher water quality in the storm drain outlet
+- **C.** Less odor because the silt absorbs the gas
+- **D.** Faster flow that scours the inside of the lead
 
 **Answer: A. Reduced capacity that can back water up during a storm**
 
@@ -2582,36 +2582,36 @@ Silt packed in the lead cuts the cross-section available for flow, so the basin 
 
 A manhole frame rocks under traffic and the seal to the cone is broken. What two problems does this create?
 
-- **A.** A steeper pipe slope through the structure
+- **A.** Better ventilation and a quieter road surface
 - **B.** Inflow through the gap and a failing frame that can drop
-- **C.** A quieter street surface that needs no repair for several more years of heavy use
-- **D.** Higher downstream chlorine demand only
+- **C.** Higher groundwater and more roots in the barrel
+- **D.** Faster flow in the main and more grease in the channel channel below
 
 **Answer: B. Inflow through the gap and a failing frame that can drop**
 
 A loose frame lets surface water in through the broken seal and can shift or drop under load, so it is reset and sealed to the cone promptly.
 
-### 200: Manhole, lateral and catch-basin maintenance (hard)
+### 200: Manhole, lateral and catch-basin maintenance (medium)
 
-A homeowner asks a crew to clear a lateral blockage on the private side of the cleanout. How should the crew respond?
+What does a two-way cleanout allow a crew to do?
 
-- **A.** Clear it at agency cost without any discussion
-- **B.** Tell the owner the main is surely at fault
-- **C.** Climb down the nearest public manhole and begin rodding the city main upstream of the house instead
-- **D.** Explain the private lateral is the owner's responsibility
+- **A.** Clean the lateral and the main at once from the street
+- **B.** Drain storm water into the lateral
+- **C.** Measure the flow in both directions
+- **D.** Rod toward the house or toward the main
 
-**Answer: D. Explain the private lateral is the owner's responsibility**
+**Answer: D. Rod toward the house or toward the main**
 
-The lateral past the cleanout is private, so the crew explains responsibility and refers the owner to a plumber rather than working private pipe.
+A two-way cleanout has fittings that direct tools upstream or downstream from one access point.
 
 ### 201: Locating and assessing pipe defects (medium)
 
 A CCTV run logs a joint where the pipe ends are offset and roots enter the gap. What defect type is this and its usual cause?
 
 - **A.** An offset joint from ground movement, now a root entry point
-- **B.** A deliberate inspection port that the original installer cut into the pipe during construction
-- **C.** A fresh factory seam in new pipe
-- **D.** A grease deposit from kitchen waste
+- **B.** A cracked crown from corrosion, now open to soil
+- **C.** A factory defect in the bell, now sealed by roots
+- **D.** A sag from poor bedding, now holding water
 
 **Answer: A. An offset joint from ground movement, now a root entry point**
 
@@ -2621,10 +2621,10 @@ Offset joints come from settlement or ground movement and open a gap where roots
 
 An operator reviews footage showing standing water filling the invert for a long stretch on a line with uniform slope. What does this suggest?
 
-- **A.** That the camera lens is simply fogged
+- **A.** A steep section that speeds up the flow
 - **B.** A downstream sag or belly holding water in the pipe
-- **C.** That the pipe is a pressurized force main
-- **D.** That the inspection truck is low on the diesel fuel needed to drive the crawler forward
+- **C.** An empty pipe with groundwater on the outside
+- **D.** A camera lens that is set at the wrong angle
 
 **Answer: B. A downstream sag or belly holding water in the pipe**
 
@@ -2634,12 +2634,12 @@ A pool over a stretch of otherwise even pipe points to a sag or belly where the 
 
 Why does a crew grade defects by severity rather than just note that they exist?
 
-- **A.** So the agency knows which color to repaint the manhole lids along the route
-- **B.** So the stored video files take up less space
-- **C.** So the pipe's slope can be recalculated
-- **D.** So limited repair funds go to the defects that risk failure first
+- **A.** So the video can be stored under a shorter name
+- **B.** So the camera operator can finish the log faster
+- **C.** So each defect can be repaired in the order found
+- **D.** So repair money goes to the riskiest defects first
 
-**Answer: D. So limited repair funds go to the defects that risk failure first**
+**Answer: D. So repair money goes to the riskiest defects first**
 
 Severity grading ranks defects so the worst, most failure-prone ones are repaired first when budgets and crews are limited.
 
@@ -2647,12 +2647,12 @@ Severity grading ranks defects so the worst, most failure-prone ones are repaire
 
 A push camera shows a clear pipe but the crew suspects a leak not visible on video. What added test confirms a leak path?
 
-- **A.** A repaint of the upstream manhole frame
-- **B.** A tally of how many vehicles pass over the pipe on the street during the inspection shift
-- **C.** An air or water pressure test on the isolated segment
-- **D.** A louder nozzle on the jetting truck
+- **A.** A flow measurement at the nearest manhole
+- **B.** A check of the pipe material on the map
+- **C.** An air or water pressure test of the segment
+- **D.** A second push camera run at a slower speed
 
-**Answer: C. An air or water pressure test on the isolated segment**
+**Answer: C. An air or water pressure test of the segment**
 
 CCTV shows visible defects, but a pressure test on an isolated reach reveals leakage the camera cannot see by checking whether the segment holds pressure.
 
@@ -2660,9 +2660,9 @@ CCTV shows visible defects, but a pressure test on an isolated reach reveals lea
 
 A defect is logged at a clock position of six o'clock. Where on the pipe is it, and why note that?
 
-- **A.** Outside the pipe in the soil
-- **B.** At the crown, well above the flowing invert
-- **C.** On the truck's control screen rather than anywhere inside the actual pipe being inspected
+- **A.** At the springline, so the crew checks the joints for offsets
+- **B.** At the crown, so the crew looks for corrosion
+- **C.** At the lateral tap, so the crew calls the owner
 - **D.** At the invert, so the repair crew knows where to work
 
 **Answer: D. At the invert, so the repair crew knows where to work**
@@ -2673,12 +2673,12 @@ Clock positions orient defects on the pipe wall; six o'clock is the invert, so r
 
 A CCTV inspection is ordered after a segment blocked three times in a year. What is the main purpose of inspecting now?
 
-- **A.** To lower the segment's install-year value
-- **B.** To find whether a structural defect, not just debris, drives the blocks
-- **C.** To reset the station's pump rotation
-- **D.** To decide the paint color for the next batch of the agency's service trucks
+- **A.** To prove that the crew had cleaned it correctly
+- **B.** To see if a structural defect drives the blocks
+- **C.** To update the length of the segment on the map
+- **D.** To find out how much grease was removed
 
-**Answer: B. To find whether a structural defect, not just debris, drives the blocks**
+**Answer: B. To see if a structural defect drives the blocks**
 
 Repeated blockages can mean a root intrusion, offset, or sag rather than ordinary debris, so CCTV identifies the cause before choosing repair or cleaning.
 
@@ -2686,12 +2686,12 @@ Repeated blockages can mean a root intrusion, offset, or sag rather than ordinar
 
 A crew exposes a sewer in a 6-ft trench and water begins seeping in at the base, softening the wall. What hazard rises and what is the response?
 
-- **A.** Slope rises, so steepen the pipe grade
-- **B.** Odor rises, so seal the manhole covers
-- **C.** Cave-in risk rises, so dewater and reassess the protective system
-- **D.** Traffic risk rises, so move all the warning cones from the trench over to the far sidewalk
+- **A.** Fire risk rises, so test the trench for gas
+- **B.** Traffic risk rises, so add more cones to the taper
+- **C.** Cave-in risk rises, so dewater and recheck the shoring
+- **D.** Noise risk rises, so shut the pumps down
 
-**Answer: C. Cave-in risk rises, so dewater and reassess the protective system**
+**Answer: C. Cave-in risk rises, so dewater and recheck the shoring**
 
 Water seeping in weakens the trench wall and raises cave-in risk, so the crew dewaters and the competent person reassesses the protection before anyone works.
 
@@ -2699,12 +2699,12 @@ Water seeping in weakens the trench wall and raises cave-in risk, so the crew de
 
 Why is the soil type classified before a crew picks sloping versus shoring for a repair trench?
 
-- **A.** Soil strength sets the safe slope angle and the support needed
-- **B.** Soil color decides the cover paint
-- **C.** Soil type is what determines which radio channel the crew uses to reach dispatch
-- **D.** Soil type sets the pipe's flow direction
+- **A.** Soil strength sets the safe slope and support
+- **B.** Soil type shows which utilities are in the area
+- **C.** Soil type decides how many workers may enter
+- **D.** Soil type sets the price of the backfill material
 
-**Answer: A. Soil strength sets the safe slope angle and the support needed**
+**Answer: A. Soil strength sets the safe slope and support**
 
 Soil class governs how steeply a wall can be laid back and whether shoring or a shield is needed, so it is determined before the protective system is chosen.
 
@@ -2712,9 +2712,9 @@ Soil class governs how steeply a wall can be laid back and whether shoring or a 
 
 A repair trench must stay open overnight in a street. What is the correct safety step?
 
-- **A.** Backfill it loosely without compaction
-- **B.** Leave it fully open and unmarked for speed
-- **C.** Park the combination truck directly over the open trench so the crew can resume faster at dawn
+- **A.** Cover the trench with a tarp and leave the site
+- **B.** Leave the cones out and remove the warning signs
+- **C.** Fill the trench with water to support the walls
 - **D.** Secure the excavation with barriers and proper lighting
 
 **Answer: D. Secure the excavation with barriers and proper lighting**
@@ -2725,10 +2725,10 @@ An open trench left overnight is barricaded, covered or plated, and lighted so t
 
 A crew will enter a trench next to an existing parallel gas line that was marked. What added precaution applies?
 
-- **A.** Cut the gas line to move it aside
-- **B.** Assume the gas line is empty because the sanitary sewer beside it carries no pressure at all
+- **A.** Ask the gas company to shut off the whole street
+- **B.** Wet the soil so that the gas line will be easier to see
 - **C.** Hand-dig near the marks and support the exposed line
-- **D.** Dig faster with the machine to clear it
+- **D.** Dig with the machine from the other side of the line
 
 **Answer: C. Hand-dig near the marks and support the exposed line**
 
@@ -2738,10 +2738,10 @@ Near marked utilities crews pothole and hand-dig to avoid a strike and support a
 
 Spoil from a repair trench is piled right at the edge and a worker notices the wall bulging. What does the spoil placement contribute to?
 
-- **A.** A lower hydrogen sulfide level in the pipe
+- **A.** Lower ground pressure that lets the wall relax
 - **B.** Added surface load at the edge that can trigger a cave-in
-- **C.** A steeper finished pipe slope
-- **D.** A cleaner work zone that needs no further attention from the competent person on site
+- **C.** Faster drainage that dries the soil too quickly
+- **D.** A shorter digging distance that weakens the shoring
 
 **Answer: B. Added surface load at the edge that can trigger a cave-in**
 
@@ -2751,12 +2751,12 @@ A spoil pile at the lip loads the trench wall and can cave it, so spoil is kept 
 
 A short section of VCP main has a single circumferential crack but sound surrounding soil. Why might a cured-in-place point liner be chosen over open-cut?
 
-- **A.** It seals the defect from inside with little surface disruption
-- **B.** It converts the gravity line into a force main
-- **C.** It raises the pipe's slope to speed flow
-- **D.** It lets the crew skip the required one-call locate because no real digging is involved
+- **A.** It seals the crack with little surface disruption
+- **B.** It works without cleaning the pipe beforehand for the full run
+- **C.** It makes the pipe larger than it was before
+- **D.** It needs no inspection after it has cured
 
-**Answer: A. It seals the defect from inside with little surface disruption**
+**Answer: A. It seals the crack with little surface disruption**
 
 A point CIPP liner repairs a localized crack from within the pipe without a long excavation, which suits an isolated defect in otherwise stable ground.
 
@@ -2764,12 +2764,12 @@ A point CIPP liner repairs a localized crack from within the pipe without a long
 
 A crew compares pipe bursting with CIPP lining for a deteriorated segment. When does bursting have the clear advantage?
 
-- **A.** When added pipe capacity is wanted, since a larger pipe can be pulled in
-- **B.** When the only goal is to coat a thin resin layer over an otherwise sound pipe wall
-- **C.** When the surface must stay fully undisturbed at both pits
-- **D.** When no new pipe is available
+- **A.** When a larger pipe is wanted in the same path
+- **B.** When the laterals must stay connected during the work
+- **C.** When the old pipe is sound and needs a thin coating
+- **D.** When there is a sharp bend in the middle of the run
 
-**Answer: A. When added pipe capacity is wanted, since a larger pipe can be pulled in**
+**Answer: A. When a larger pipe is wanted in the same path**
 
 Bursting fractures the old pipe and pulls in a new one that can be the same size or larger, so it is chosen when more capacity is desired, unlike a liner.
 
@@ -2777,38 +2777,38 @@ Bursting fractures the old pipe and pulls in a new one that can be the same size
 
 While coupling two pipe materials of different diameters, which fitting lets the crew make the joint watertight?
 
-- **A.** A standard same-size band only
-- **B.** A transition coupling sized for both pipe outside diameters
-- **C.** A cured-in-place liner pulled the full length of the run between the two manholes
-- **D.** A length of flexible garden hose
+- **A.** A rigid sleeve made for the larger pipe
+- **B.** A transition coupling for both diameters
+- **C.** A steel clamp with no rubber liner
+- **D.** A bell joint packed with dry cement
 
-**Answer: B. A transition coupling sized for both pipe outside diameters**
+**Answer: B. A transition coupling for both diameters**
 
 A transition (reducing) coupling is made to seal across two different pipe sizes or materials, giving a watertight joint where a same-size band would not fit.
 
-### 215: Pipe repair, materials and trenchless methods (medium)
+### 215: Pipe repair, materials and trenchless methods (hard)
 
-Why does a crew confirm the pipe class and joint type against the specification before installing a repair section?
+A new pipe section is stamped SDR 35. What does the number describe?
 
-- **A.** The spec sets the crew's break schedule
-- **B.** The specification is what decides the paint color applied to the agency service trucks
-- **C.** The listed class changes the map scale
-- **D.** Off-spec pipe may not meet the strength or watertightness required
+- **A.** The length of the pipe section in inches
+- **B.** The strength of the pipe's gasket in pounds
+- **C.** The highest pressure the pipe can hold in psi when it is new
+- **D.** The ratio of outside diameter to wall thickness
 
-**Answer: D. Off-spec pipe may not meet the strength or watertightness required**
+**Answer: D. The ratio of outside diameter to wall thickness**
 
-Using the specified class and joint ensures the repair carries the design loads and stays tight; a weaker substitute can deflect, crack, or leak later.
+SDR is the standard dimension ratio. A lower number means a thicker wall for the same diameter.
 
 ### 216: Pipe repair, materials and trenchless methods (medium)
 
 A ductile-iron force-main section must be cut to length in the field. What practice protects the pipe and the crew?
 
-- **A.** Score it once and snap it over a knee
-- **B.** Let the pipe hang unsupported off the trench edge while a worker cuts straight down through it
-- **C.** Mark, support, and cut square with the proper saw and PPE
-- **D.** Heat it with a torch until it parts
+- **A.** Break it with a hammer along a chalk line
+- **B.** Heat it until it softens and then bend it
+- **C.** Mark, support, and cut it square with a saw
+- **D.** Cut it from the inside with a root saw head
 
-**Answer: C. Mark, support, and cut square with the proper saw and PPE**
+**Answer: C. Mark, support, and cut it square with a saw**
 
 Cutting iron pipe calls for support, a square mark, the right powered saw, and PPE so the cut is clean and the pipe does not drop or bind on the blade.
 
@@ -2816,10 +2816,10 @@ Cutting iron pipe calls for support, a square mark, the right powered saw, and P
 
 After a dig-up repair, the crew backfills and the pavement later settles into a dip. What backfill error most likely caused it?
 
-- **A.** Backfill compacted in thin lifts as specified
-- **B.** Painting the buried pipe before the trench was closed back up over the new section
+- **A.** Backfill placed in thin lifts and compacted fully
+- **B.** Backfill made from imported granular material
 - **C.** Backfill placed in thick lifts and not compacted properly
-- **D.** Use of the specified bedding stone
+- **D.** Backfill that was tested before the paving
 
 **Answer: C. Backfill placed in thick lifts and not compacted properly**
 
@@ -2829,9 +2829,9 @@ Settlement usually traces to backfill dumped in deep lifts without adequate comp
 
 A lift station alarms on high wet-well level while the SCADA screen shows the lead pump running and drawing low amps. What does the low amp draw suggest?
 
-- **A.** The motor is overloaded and about to trip
-- **B.** The station's standby generator has taken over the full electrical load for the site
-- **C.** The force main pressure is far too high
+- **A.** The pump is working harder than normal against a high head
+- **B.** The voltage is too high for the size of the motor
+- **C.** The motor bearings are failing and adding drag
 - **D.** The pump is running but moving little flow, as in a clog or air lock
 
 **Answer: D. The pump is running but moving little flow, as in a clog or air lock**
@@ -2840,40 +2840,40 @@ A pump that runs but pulls low current is doing little work, pointing to a clogg
 
 ### 219: Pumps, force mains and SCADA basics (hard)
 
-Both pumps at a duplex station are running yet the wet well keeps rising in dry weather. What should be checked at the discharge side?
+What does a pump's shutoff head describe?
 
-- **A.** The paint on the control panel
-- **B.** A closed or stuck discharge valve or a blocked force main
-- **C.** The upstream gravity sewer's slope
-- **D.** Whether the inspection crew remembered to refuel the combination truck earlier in the day
+- **A.** The depth at which the pump turns off
+- **B.** The highest head it makes at zero flow
+- **C.** The head at which it is most efficient
+- **D.** The pressure in the wet well at startup
 
-**Answer: B. A closed or stuck discharge valve or a blocked force main**
+**Answer: B. The highest head it makes at zero flow**
 
-If both pumps run and level still climbs, flow is not leaving; a shut or stuck discharge valve or a force-main obstruction is the likely cause.
+With the discharge valve closed, the pump makes its highest head and moves no water. Running this way overheats it.
 
-### 220: Pumps, force mains and SCADA basics (medium)
+### 220: Pumps, force mains and SCADA basics (hard)
 
-A new operator asks why the pumps alternate lead and lag automatically. What is the operational reason?
+A lift station pump's discharge pressure is normal, but the flow meter reads low. What is a likely cause?
 
-- **A.** It balances run-time wear and keeps a rested backup ready
-- **B.** It sets the exact minute that the crew's tailgate safety meeting begins each morning
-- **C.** It doubles the voltage to the motors
-- **D.** It removes the need for a wet well
+- **A.** The impeller is worn or partly clogged
+- **B.** The force main is shorter than designed
+- **C.** The wet well is larger than needed
+- **D.** The check valve is held fully open
 
-**Answer: A. It balances run-time wear and keeps a rested backup ready**
+**Answer: A. The impeller is worn or partly clogged**
 
-Alternating the duty pump evens wear across both units and keeps the second pump available as a standby, improving station reliability.
+A worn or ragged impeller moves less water. Comparing flow, pressure, and amps with the pump curve shows the loss.
 
 ### 221: Pumps, force mains and SCADA basics (medium)
 
 A pump curve shows that as the discharge head rises, the delivered flow falls. How does an operator use this relationship?
 
-- **A.** To set the chlorine dose at the plant
-- **B.** To predict how flow drops if the force main fouls and head climbs
-- **C.** To choose the paint for the pumps
-- **D.** To decide how many warning signs the traffic-control setup needs on the street above
+- **A.** To choose the color of the pump's housing
+- **B.** To predict the flow when the head rises
+- **C.** To set the time of day when the pump should run
+- **D.** To find the depth of the wet well from the flow
 
-**Answer: B. To predict how flow drops if the force main fouls and head climbs**
+**Answer: B. To predict the flow when the head rises**
 
 Reading the curve, an operator anticipates that added head from a fouling main or a partly closed valve reduces delivered flow, prompting investigation.
 
@@ -2881,12 +2881,12 @@ Reading the curve, an operator anticipates that added head from a fouling main o
 
 Air collects at a high point in a force main and delivered flow slowly drops. What device addresses this?
 
-- **A.** An air-release valve at the high point to bleed trapped air
-- **B.** A larger wet well
-- **C.** A check valve at the pump only
-- **D.** A second set of warning cones placed along the taper of the street work zone upstream
+- **A.** An air-release valve at the high point
+- **B.** A check valve at the low point of the line
+- **C.** A pressure gauge at the pump's suction side
+- **D.** A flow meter at the end of the force main
 
-**Answer: A. An air-release valve at the high point to bleed trapped air**
+**Answer: A. An air-release valve at the high point**
 
 An air-release valve at the high point vents accumulated air that otherwise acts like a partial blockage and cuts the flow the main can carry.
 
@@ -2894,12 +2894,12 @@ An air-release valve at the high point vents accumulated air that otherwise acts
 
 A check valve on a pump discharge is suspected of leaking back. What symptom would the crew expect?
 
-- **A.** A steady rise in wet-well temperature
-- **B.** A lower chlorine demand downstream
-- **C.** The street traffic over the force main slowing during the afternoon commute hours
-- **D.** The pump short-cycling as liquid drains back after each stop
+- **A.** The motor running hotter with each long cycle
+- **B.** The wet well staying empty between the cycles
+- **C.** The alarm sounding when the pump is turned off
+- **D.** The pump short-cycling as liquid drains back
 
-**Answer: D. The pump short-cycling as liquid drains back after each stop**
+**Answer: D. The pump short-cycling as liquid drains back**
 
 A failing check valve lets the force-main column run back into the wet well at shutoff, refilling it and making the pump start again sooner than it should.
 
@@ -2907,10 +2907,10 @@ A failing check valve lets the force-main column run back into the wet well at s
 
 A 200-gallon overflow reaches a gutter flowing toward a storm drain. After stopping the flow, which step most reduces harm to waters of the state?
 
-- **A.** Leave it to evaporate on the pavement
-- **B.** Measure the upstream pipe slope before doing anything else about the material on the ground
+- **A.** Wait for the sewage to dry before cleaning it
+- **B.** Mark the drain with paint and leave the scene
 - **C.** Block the storm-drain inlet and recover the spilled sewage
-- **D.** Hose the sewage into the inlet to clear the street
+- **D.** Wash the sewage into the drain with extra water
 
 **Answer: C. Block the storm-drain inlet and recover the spilled sewage**
 
@@ -2920,10 +2920,10 @@ Keeping the spill out of the storm drain and recovering it prevents it from reac
 
 Why does the responder record the spill start time as closely as possible?
 
-- **A.** It fixes the color code that will be painted on the repaired section of the main
-- **B.** It decides the pipe's rebuild slope
+- **A.** It gives the temperature at the time of the spill
+- **B.** It decides which worker writes the report
 - **C.** It drives the volume estimate and the reporting timeline
-- **D.** It sets the operator's pay rate
+- **D.** It shows how fast the crew drove to the site
 
 **Answer: C. It drives the volume estimate and the reporting timeline**
 
@@ -2933,38 +2933,38 @@ The start time, with the flow rate, yields the volume estimate and the time span
 
 A small overflow is fully contained in a manhole and recovered with none reaching a drain. How does this differ in duties from a spill reaching a creek?
 
-- **A.** It requires the whole segment to be rebuilt to a steeper slope before service resumes
-- **B.** A contained spill carries lesser notification duties than one reaching water
-- **C.** It carries the same strict timeline as a creek spill
-- **D.** It needs no cleanup at all
+- **A.** A contained spill is treated as an illegal discharge
+- **B.** A contained spill carries lighter notification duties
+- **C.** A contained spill needs a longer public notice period
+- **D.** A contained spill must be reported to more agencies
 
-**Answer: B. A contained spill carries lesser notification duties than one reaching water**
+**Answer: B. A contained spill carries lighter notification duties**
 
 Spills that reach waters of the state carry the tightest notification requirements, while a small fully contained and recovered event has lesser obligations.
 
 ### 227: Spill response, categories and reporting (medium)
 
-A crew sets up an emergency bypass around a failed main. What is the bypass meant to prevent during the repair?
+What must be in place before an emergency bypass pump is left running overnight?
 
-- **A.** A delay in repainting the manhole lids along the affected block of the street
-- **B.** A rise in the downstream chlorine residual
-- **C.** A change in the pipe's installed slope
-- **D.** An upstream backup and overflow while the pipe is out of service
+- **A.** A camera to record the pump's nameplate
+- **B.** A second crew to clean the segment
+- **C.** A permit to raise the flow in the main
+- **D.** A person or alarm to detect a failure
 
-**Answer: D. An upstream backup and overflow while the pipe is out of service**
+**Answer: D. A person or alarm to detect a failure**
 
-A bypass carries flow around the out-of-service segment so wastewater keeps moving and does not back up and overflow upstream while crews repair the pipe.
+If a bypass pump stops, sewage backs up quickly. Monitoring and a standby unit keep a failure from becoming a spill.
 
 ### 228: CCTV inspection equipment and data (medium)
 
 A CCTV crawler's video is sharp but the image rolls and the steering lags intermittently. Which subsystem is the likely fault?
 
-- **A.** The control cable or its connector carrying power and signal
-- **B.** The pipe's installed slope
-- **C.** The spill-reporting form the crew started filling out earlier in the shift
-- **D.** The water tank level on the truck
+- **A.** The control cable or its connector
+- **B.** The van's fuel system, which is running low
+- **C.** The pipe wall, which is rougher than normal
+- **D.** The camera lens, which has lost its focus
 
-**Answer: A. The control cable or its connector carrying power and signal**
+**Answer: A. The control cable or its connector**
 
 Rolling video with laggy control points to a degraded cable or connector, since the same tether carries the crawler's power, video, and steering signals.
 
@@ -2972,9 +2972,9 @@ Rolling video with laggy control points to a degraded cable or connector, since 
 
 During an inspection the crawler's lights dim and the camera browns out when climbing a grade. What is the probable cause?
 
-- **A.** Too much chlorine in the wastewater
-- **B.** The pipe being made of clay
-- **C.** The combination truck idling at too low an engine speed for the radio to work
+- **A.** A pipe that is darker than the last segment of pipe viewed
+- **B.** A camera lens that needs to be cleaned
+- **C.** A crawler that is too light for the grade
 - **D.** A voltage drop over a long or damaged cable run
 
 **Answer: D. A voltage drop over a long or damaged cable run**
@@ -2985,12 +2985,12 @@ Lights that dim under load on a long run point to voltage drop from cable length
 
 Why does the crew verify the footage counter against a known manhole-to-manhole distance before trusting defect locations?
 
-- **A.** To raise the camera's image resolution
-- **B.** To confirm the distance encoder is accurate for locating repairs
-- **C.** To decide which of the two station pumps should be designated as the lead pump
-- **D.** To set the pipe's flow direction
+- **A.** To find out how fast the crawler can travel
+- **B.** To confirm that defect distances are accurate
+- **C.** To decide which manhole should be opened first
+- **D.** To check that the video has the right date
 
-**Answer: B. To confirm the distance encoder is accurate for locating repairs**
+**Answer: B. To confirm that defect distances are accurate**
 
 Checking the counter against a surveyed span confirms the encoder reads true, so a defect's logged distance will actually lead a repair crew to the right spot.
 
@@ -2999,9 +2999,9 @@ Checking the counter against a surveyed span confirms the encoder reads true, so
 An inspection is scheduled on a line carrying heavy flow that hides the invert. What should the crew do first?
 
 - **A.** Reduce or plug the upstream flow so the invert is visible
-- **B.** Repaint the upstream manhole frame before launching the crawler into the flooded pipe
-- **C.** Raise the camera resolution to see through water
-- **D.** Inspect anyway and note the invert as sound
+- **B.** Write "no defects" for the part below the water
+- **C.** Raise the camera so that it views the crown only
+- **D.** Run the camera faster to pass the deep water
 
 **Answer: A. Reduce or plug the upstream flow so the invert is visible**
 
@@ -3009,144 +3009,144 @@ Deep flow submerges the invert and hides cracks and deposits, so the crew lowers
 
 ### 232: CCTV inspection equipment and data (medium)
 
-A sonde-equipped camera is stopped at a defect, but the surface locator picks up nothing. After checking the sonde power, what else is verified?
+What does it mean when an operator pans a CCTV camera to a joint at 3 o'clock?
 
-- **A.** That the pipe is made of PVC
-- **B.** That the manhole cover is painted
-- **C.** That the locator is tuned to the sonde's transmitting frequency
-- **D.** That the office has filed the paperwork from the crew's previous inspection job
+- **A.** The camera looks at the bottom of the pipe
+- **B.** The camera looks at the top of the pipe
+- **C.** The camera looks at the right side of the pipe
+- **D.** The camera looks at the left side of the pipe
 
-**Answer: C. That the locator is tuned to the sonde's transmitting frequency**
+**Answer: C. The camera looks at the right side of the pipe**
 
-A locator reads the sonde only when set to its frequency, so after confirming the sonde is energized the crew checks the locator's frequency setting.
+Clock positions are read facing along the pipe: 12 is the crown, 3 is the right side, 6 is the invert, and 9 is the left.
 
 ### 233: CCTV inspection equipment and data (medium)
 
-Why are standardized condition codes used when logging CCTV findings instead of free-text notes?
+What national coding system do many agencies use to record defects seen on sewer video?
 
-- **A.** They let defects be compared and ranked consistently across the system
-- **B.** They make the video file smaller
-- **C.** They set the pipe's slope
-- **D.** They decide the brand of coffee the crew brings along to the next cleaning job
+- **A.** PACP
+- **B.** MUTCD
+- **C.** CIWQS
+- **D.** SCADA
 
-**Answer: A. They let defects be compared and ranked consistently across the system**
+**Answer: A. PACP**
 
-A common coding standard rates each defect the same way everywhere, so findings from different crews and dates can be compared and prioritized reliably.
+The Pipeline Assessment Certification Program gives standard codes and grades for pipe defects.
 
-### 234: CCTV inspection equipment and data (easy)
+### 234: CCTV inspection equipment and data (medium)
 
-A combination jet/vacuum truck is readied for a CCTV-and-clean shift. Which pre-trip item is essential for safe operation?
+A combination truck's vacuum hose loses suction while its blower runs normally. What should be checked first?
 
-- **A.** The outstanding balance on the agency's monthly municipal water utility bill
-- **B.** Water, fuel, hydraulic oil, hoses, and the boom's condition
-- **C.** The office printer's toner level
-- **D.** The plant's chlorine feed rate
+- **A.** The pressure rating of the jetting hose when it was new
+- **B.** A blockage or air leak in the hose or tubes
+- **C.** The water level in the jetting tank
+- **D.** The angle of the jets on the nozzle
 
-**Answer: B. Water, fuel, hydraulic oil, hoses, and the boom's condition**
+**Answer: B. A blockage or air leak in the hose or tubes**
 
-A pre-trip check of water, fuel, hydraulics, hoses, and the boom finds faults before they cause a failure or injury during the day's cleaning and inspection.
+Rags, a loose clamp, or a worn gasket will cut suction. Shut down the vacuum before clearing the tube.
 
 ### 235: CCTV inspection equipment and data (hard)
 
 Smoke testing a neighborhood, the crew sees smoke rising from a storm-drain grate down the block. What does this most likely show?
 
-- **A.** A buried potable water line that has been located correctly by the one-call crew
-- **B.** A sound, properly separated storm drain
-- **C.** A cross-connection between the sanitary sewer and the storm system
-- **D.** A gas leak from a nearby home furnace
+- **A.** A street light that shares the same trench
+- **B.** A storm drain that is flowing full of rain
+- **C.** A cross-connection to the storm system
+- **D.** A sewer that has been sealed at each joint
 
-**Answer: C. A cross-connection between the sanitary sewer and the storm system**
+**Answer: C. A cross-connection to the storm system**
 
 Smoke from the sanitary test appearing in the storm system reveals a cross-connection that lets flow pass between the two systems, a defect to document.
 
-### 236: CCTV inspection equipment and data (medium)
+### 236: CCTV inspection equipment and data (easy)
 
-Why is dye testing chosen when the crew needs to confirm one specific suspected connection?
+What color change should a crew expect if fluorescein dye reaches a manhole in a dye test?
 
-- **A.** It reveals the exact age of the pipe material in the segment being inspected
-- **B.** It counts the vehicles passing above the line
-- **C.** It measures the chlorine demand of the flow
-- **D.** Dye introduced at the source shows whether it reaches the sewer
+- **A.** Black specks in the flow
+- **B.** Clear foam on the flow
+- **C.** Dark red in the flow
+- **D.** Bright green in the flow
 
-**Answer: D. Dye introduced at the source shows whether it reaches the sewer**
+**Answer: D. Bright green in the flow**
 
-Placing dye at a suspected source and watching for it downstream proves whether that particular connection ties into the sewer, which smoke cannot pinpoint.
+Fluorescein turns water bright yellow-green, so it is easy to see at the downstream manhole.
 
 ### 237: CCTV inspection equipment and data (medium)
 
-A CCTV record must be tied to the correct asset in the system afterward. What identifying data is logged with the video?
+What should be done if a CCTV crawler becomes stuck in a sewer?
 
-- **A.** The number of homes the inspected main happens to serve along the block
-- **B.** The paint color on the inspection truck
-- **C.** Upstream and downstream manhole IDs, direction, date, and segment
-- **D.** The crew's lunch time for the day
+- **A.** Leave it in place until the flow carries it out
+- **B.** Turn on the jetter to push it to the next manhole for pickup
+- **C.** Stop, try slow reverse, and avoid forcing the cable
+- **D.** Pull hard on the cable with the truck's winch
 
-**Answer: C. Upstream and downstream manhole IDs, direction, date, and segment**
+**Answer: C. Stop, try slow reverse, and avoid forcing the cable**
 
-Linking the video to the manhole IDs, flow direction, date, and segment lets the recording match the mapped asset so findings reach the right pipe record.
+Forcing the cable can break it and leave the unit in the pipe. Work it slowly or plan a controlled recovery.
 
 ### 238: CCTV inspection equipment and data (medium)
 
 A push camera is used instead of a crawler for a short lateral inspection. What is the main reason for this choice?
 
-- **A.** It removes the need to test the manhole atmosphere before the crew sets up to work
-- **B.** It cleans the pipe as it inspects
-- **C.** It reads the pipe's slope directly
-- **D.** A push rod reaches small-diameter lateral pipe too tight for a crawler
+- **A.** A push camera records the slope of the lateral
+- **B.** A push camera gives a wider view of large mains
+- **C.** A crawler needs a permit for private property
+- **D.** A push rod fits small lateral pipe
 
-**Answer: D. A push rod reaches small-diameter lateral pipe too tight for a crawler**
+**Answer: D. A push rod fits small lateral pipe**
 
 A push camera on a flexible rod reaches into small laterals and short runs where a tracked crawler is too large to travel, making it the right tool there.
 
-### 239: CCTV inspection equipment and data (medium)
+### 239: CCTV inspection equipment and data (hard)
 
-A crawler repeatedly stalls at a lipped joint in a larger main. Which equipment change helps it pass?
+Why are CCTV crawlers sometimes filled with nitrogen or air under slight pressure?
 
-- **A.** Switching to a wider nozzle on a jetting truck working a different segment across town
-- **B.** Fitting larger wheels or a carriage sized to the pipe
-- **C.** Adding a brighter lamp to the camera
-- **D.** Loading a second sonde on the body
+- **A.** To inflate the wheels for more traction
+- **B.** To keep water out of the camera and tractor
+- **C.** To make the crawler float over deposits in the pipe
+- **D.** To cool the pipe wall ahead of the lens
 
-**Answer: B. Fitting larger wheels or a carriage sized to the pipe**
+**Answer: B. To keep water out of the camera and tractor**
 
-Larger wheels or a pipe-matched carriage lift the crawler over small offsets and lips, letting it climb a joint that smaller wheels hang up on.
+Internal pressure keeps moisture out of the electronics. A pressure drop warns of a leaking seal.
 
 ### 240: CCTV inspection equipment and data (medium)
 
-Why does the crew keep the crawler's cable off the ground and clear of grit during a run?
+What is the best way to retrieve a CCTV cable so that it does not kink?
 
-- **A.** Abrasion and kinks damage it and cause signal loss
-- **B.** A clean cable raises the water pressure
-- **C.** The jacket color of the cable has to match the material of the pipe being inspected
-- **D.** Cable cleanliness sets the pipe slope
+- **A.** Reel it in evenly as the crawler backs up
+- **B.** Let it pile up at the manhole and reel it later
+- **C.** Drive the van forward to drag it out
+- **D.** Pull it by hand over the edge of the frame
 
-**Answer: A. Abrasion and kinks damage it and cause signal loss**
+**Answer: A. Reel it in evenly as the crawler backs up**
 
-The tether carries power, video, and control, so grit abrasion and sharp kinks degrade it and can cause a mid-run failure, which keeping it clear prevents.
+Keeping light, even tension as the crawler returns protects the cable. A roller guide protects it at the manhole.
 
-### 241: CCTV inspection equipment and data (medium)
+### 241: CCTV inspection equipment and data (hard)
 
-After each inspection the crawler wheels are checked for wear. Why does a worn wheel matter for the data?
+What does a laser profiler add to a CCTV inspection?
 
-- **A.** A fresh wheel resets the handheld gas meter the crew carries on entries
-- **B.** A new wheel raises the camera resolution
-- **C.** Wheel wear changes the pipe's slope
-- **D.** A slipping wheel skews the distance count and the steering
+- **A.** A count of the flow in gallons per minute at each joint
+- **B.** A sample of the deposits on the wall
+- **C.** A record of the gases above the flow
+- **D.** A measurement of the pipe's shape and size
 
-**Answer: D. A slipping wheel skews the distance count and the steering**
+**Answer: D. A measurement of the pipe's shape and size**
 
-Worn or slipping wheels make the crawler drift and misreport distance, so checking and replacing them keeps the footage locations and steering accurate.
+The laser ring shows changes in shape, so deflection and wall loss can be measured instead of estimated.
 
 ### 242: CCTV inspection equipment and data (medium)
 
 A CCTV inspection finds nothing structurally wrong, yet the segment still blocks often. What does the crew record to guide the next decision?
 
-- **A.** That the slope should be lowered
-- **B.** That the pipe must be replaced immediately
-- **C.** That cleaning, not repair, is the appropriate recurring remedy here
-- **D.** That the line should be converted into a pressurized force main at the next opportunity
+- **A.** That the camera should be replaced before next year
+- **B.** That the segment should be removed from the map
+- **C.** That cleaning is the right remedy here
+- **D.** That the pipe is too new to need cleaning
 
-**Answer: C. That cleaning, not repair, is the appropriate recurring remedy here**
+**Answer: C. That cleaning is the right remedy here**
 
 If the pipe is sound but fouls repeatedly, the record supports a scheduled cleaning program rather than a capital repair, directing resources sensibly.
 
@@ -3155,9 +3155,9 @@ If the pipe is sound but fouls repeatedly, the record supports a scheduled clean
 Why is a bright, even light source important on a CCTV camera head during inspection?
 
 - **A.** Shadows and dark spots can hide cracks and deposits
-- **B.** Light level sets the truck's fuel use
-- **C.** The lamp brightness fixes the spill reporting category for any overflow that day
-- **D.** Brighter light raises the pipe's slope
+- **B.** Bright light helps the crawler hold its speed
+- **C.** Bright light is needed to read the footage counter during the run
+- **D.** Bright light keeps the camera from fogging up
 
 **Answer: A. Shadows and dark spots can hide cracks and deposits**
 
@@ -3167,12 +3167,12 @@ Adequate, even lighting reveals fine cracks, joint gaps, and thin deposits that 
 
 A crew saves and backs up inspection video at the end of a shift. Why does this matter for the program?
 
-- **A.** Backups raise the camera's resolution
-- **B.** The records support later defect review, planning, and reporting
-- **C.** Saving video sets the pipe slope
-- **D.** It decides the paint color of the agency's next new service truck
+- **A.** Saved video lets the crew skip the next cleaning
+- **B.** Records support later review and planning
+- **C.** Saved video is used to train the camera's software
+- **D.** Saved video takes the place of the work order
 
-**Answer: B. The records support later defect review, planning, and reporting**
+**Answer: B. Records support later review and planning**
 
 Stored, backed-up footage lets engineers and planners review defects, rank repairs, and meet reporting needs long after the field crew has left the site.
 
@@ -3181,9 +3181,9 @@ Stored, backed-up footage lets engineers and planners review defects, rank repai
 A new technician is shown how to launch the crawler without dropping it at the manhole. Why is careful launching part of equipment care?
 
 - **A.** A drop can damage the camera, lights, or sonde
-- **B.** Careful launching raises the pipe's flow
-- **C.** It changes the printed scale on the agency's paper system map sheet
-- **D.** It sets the station's pump rotation
+- **B.** A drop can change the footage of the segment on the log
+- **C.** A drop can let sewage into the storm drain
+- **D.** A drop can loosen the manhole steps
 
 **Answer: A. A drop can damage the camera, lights, or sonde**
 
@@ -3193,9 +3193,9 @@ The camera, lights, and sonde are delicate and costly, so a controlled launch in
 
 A pneumatic plug is set to hold back flow for a repair, and a worker must briefly work just downstream. What control prevents a blow-out injury?
 
-- **A.** Over-inflate the plug for a tighter seal
-- **B.** Remove the plug's safety tether to work faster
-- **C.** Have a second worker sit on the plug inside the pipe to help hold it firmly in place
+- **A.** Raise the plug's pressure above its rating for safety
+- **B.** Stand to one side of the plug and work quickly
+- **C.** Tie the plug to the worker's harness line
 - **D.** Secure and monitor the plug and keep pressure within its rating
 
 **Answer: D. Secure and monitor the plug and keep pressure within its rating**
@@ -3206,10 +3206,10 @@ A plug holds back head and can blow out if over-pressured or unsecured, so it is
 
 A hydraulic breaker on a repair loses power and the hose feels hot to the touch. What does the crew check first?
 
-- **A.** The inside diameter of the pipe
-- **B.** The spill-response form the crew began completing earlier at the site
+- **A.** The depth of the cut and the type of pavement
+- **B.** The length of time until the end of the shift
 - **C.** The fluid level and for a restricted or kinked hose
-- **D.** The spacing of the manhole steps
+- **D.** The brand of the breaker and its serial number on the plate
 
 **Answer: C. The fluid level and for a restricted or kinked hose**
 
@@ -3219,36 +3219,36 @@ A hydraulic tool losing power with a hot hose points to low fluid or a restricte
 
 Why is reporting a cracked windshield or worn brakes on a crew truck a safety duty, not a paperwork chore?
 
-- **A.** The report is what sets the fuel economy the vehicle will achieve over its life
-- **B.** An unreported fault can cause a failure or crash in service
-- **C.** A report raises the truck's resale value
-- **D.** Reporting takes the place of operator training
+- **A.** A report moves the repair cost to another crew
+- **B.** An unreported fault can cause a crash
+- **C.** A report is needed to change the truck's route
+- **D.** A report lets the driver keep using the truck
 
-**Answer: B. An unreported fault can cause a failure or crash in service**
+**Answer: B. An unreported fault can cause a crash**
 
 Prompt reporting of vehicle defects gets them fixed before they cause an unsafe failure on the road, keeping the crew and the public safe.
 
 ### 249: Maintenance tools, vehicles and plugs (medium)
 
-A boom lifts a pump out of a wet well near the crew. What rigging practice reduces struck-by risk?
+What does the rated capacity of a boom depend on during a lift?
 
-- **A.** Keep workers clear of the load path and steady it with a tagline
-- **B.** Swing the load over the crew to save time
-- **C.** Let a worker ride the load up to guide it
-- **D.** Lift at the very end of the boom's reach regardless of the posted load chart
+- **A.** The boom's length and its angle
+- **B.** The speed of the traffic nearby
+- **C.** The color of the load's rigging
+- **D.** The age of the submersible pump
 
-**Answer: A. Keep workers clear of the load path and steady it with a tagline**
+**Answer: A. The boom's length and its angle**
 
-Keeping people out from under a suspended load and controlling it with a tagline, within the rated capacity, prevents struck-by and crushing injuries.
+Capacity drops as the boom reaches out farther and lower. The load chart gives the limit for each position.
 
 ### 250: Maintenance tools, vehicles and plugs (medium)
 
 A trench shield is stamped with a maximum depth rating. Why must the crew honor that rating on a repair?
 
-- **A.** The rating decides the cover's paint color
-- **B.** The rating sets the pipe's flow velocity
+- **A.** The rating is needed to order more backfill
+- **B.** The rating shows how wide the trench must be dug
 - **C.** Beyond its rating the shield can fail and the trench collapse
-- **D.** The rating is what fixes the spill reporting category for an overflow that day
+- **D.** The rating tells how many hours the shield may be used
 
 **Answer: C. Beyond its rating the shield can fail and the trench collapse**
 
@@ -3256,105 +3256,105 @@ A shield is engineered for a maximum depth and soil load; using it deeper than r
 
 ### 251: Maintenance tools, vehicles and plugs (medium)
 
-A grout pump sealing a manhole suddenly stops delivering material. Which cause does the crew check first?
+What is chemical grout used for in a leaking but sound sewer?
 
-- **A.** The footage shown on the CCTV counter
-- **B.** The color of the paddle the flagger is holding at the end of the work zone
-- **C.** The name printed on the nearest street sign
-- **D.** A plugged hose or hopper, or grout that has begun to set
+- **A.** To dissolve grease that is stuck to the wall
+- **B.** To raise the slope of a sagging section
+- **C.** To add strength to a collapsed section of pipe
+- **D.** To seal joints and cracks against groundwater
 
-**Answer: D. A plugged hose or hopper, or grout that has begun to set**
+**Answer: D. To seal joints and cracks against groundwater**
 
-A grout pump that stalls usually has a blocked line or hopper, or material that has started to cure, so the crew clears or flushes those first.
+Grout fills the joint and the soil around it to stop leaks. It does not restore the strength of a broken pipe.
 
 ### 252: Maintenance tools, vehicles and plugs (medium)
 
-Before a manhole entry, the ventilation blower is run and its ducting checked end to end. Why inspect the duct, not just the blower?
+Where should the intake of a ventilation blower be placed at a manhole job?
 
-- **A.** The ducting length fixes the agency's spill reporting category for the day
-- **B.** A torn or kinked duct will not deliver clean air to the space
-- **C.** The duct sets the pipe's slope
-- **D.** A clean duct raises the main's flow rate
+- **A.** Downwind, close to the open cover in the wind
+- **B.** Upwind, away from exhaust and vapors
+- **C.** Next to the truck's exhaust pipe
+- **D.** Inside the manhole near the flow
 
-**Answer: B. A torn or kinked duct will not deliver clean air to the space**
+**Answer: B. Upwind, away from exhaust and vapors**
 
-Ventilation protects the entrant only if intact ducting carries the air all the way to the space, so a torn or crushed duct is as serious as a weak blower.
+The blower sends whatever is at its intake into the space, so it needs clean outside air.
 
-### 253: Maintenance tools, vehicles and plugs (medium)
+### 253: Maintenance tools, vehicles and plugs (hard)
 
-What qualifies a worker to set up and use shoring on a repair trench?
+In what order are hydraulic shores normally installed in a trench?
 
-- **A.** Having the longest service on the crew
-- **B.** Owning a personal set of hand tools
-- **C.** Simply holding a current driver's license issued by the state of California
-- **D.** Training on its correct setup, use, and rated limits
+- **A.** From the middle outward
+- **B.** From the bottom of the trench up
+- **C.** From the end nearest the ladder
+- **D.** From the top of the trench down
 
-**Answer: D. Training on its correct setup, use, and rated limits**
+**Answer: D. From the top of the trench down**
 
-Operating protective systems safely requires training on proper setup, use, and limits, not seniority or an unrelated license, so trained workers handle shoring.
+Shores go in from the top down and come out from the bottom up, so workers are protected as they go.
 
 ### 254: Maintenance tools, vehicles and plugs (medium)
 
-Why does a combination truck crew stop jetting and refill when the water tank runs low?
+What should be done with the water in a jetter before a night below freezing?
 
-- **A.** Tank level sets the pipe slope
-- **B.** Running the pump dry damages it and ruins the prime
-- **C.** An empty tank changes the spill reporting category for the shift's work
-- **D.** Low water raises the nozzle's cutting angle
+- **A.** Add salt from the street to the water tank
+- **B.** Drain or circulate it so the pump does not freeze
+- **C.** Fill the hose fully and lay it on the ground
+- **D.** Leave it in the tank with the pump turned off until the morning
 
-**Answer: B. Running the pump dry damages it and ruins the prime**
+**Answer: B. Drain or circulate it so the pump does not freeze**
 
-The jetter pump is damaged if run dry, so the crew refills before resuming rather than pushing the tank to empty and losing prime on the pump.
+Frozen water can crack the pump, hoses, and nozzles. Drain the system or use approved antifreeze and heat.
 
-### 255: Maintenance tools, vehicles and plugs (hard)
+### 255: Maintenance tools, vehicles and plugs (medium)
 
-A vacuum truck's debris tank is nearly full on a long cleaning job. What is the correct next step?
+How can a crew remove water from a debris tank before hauling the solids?
 
-- **A.** Offload at an approved disposal site before vacuuming more
-- **B.** Keep vacuuming until the tank overflows
-- **C.** Drive the full tank faster to the disposal site to make up for the lost working time
-- **D.** Add water to the tank to make room
+- **A.** Decant it to the sewer at an approved point
+- **B.** Drain it to the nearest storm drain inlet
+- **C.** Pump it into the jetting water tank
+- **D.** Pour it on the shoulder of the road to dry in the sun
 
-**Answer: A. Offload at an approved disposal site before vacuuming more**
+**Answer: A. Decant it to the sewer at an approved point**
 
-A full debris tank cannot pick up more and risks spilling, so the crew offloads at an approved site before resuming to keep suction and avoid a mess.
+Decanting to the sanitary sewer cuts the weight hauled. The liquid is still sewage and must stay in the system.
 
 ### 256: Maintenance tools, vehicles and plugs (medium)
 
-Why does a jetting crew carry nozzles of several sizes and jet patterns?
+What does the flow rating of a jetting nozzle have to match?
 
-- **A.** Spare nozzles raise the truck's water capacity
-- **B.** Carrying spares is what keeps the hydraulic oil in the system from overheating on the job
-- **C.** Different pipe sizes and deposits call for different nozzles
-- **D.** Extra nozzles change the pipe's slope
+- **A.** The depth of the manhole
+- **B.** The age of the sewer main
+- **C.** The output of the pump and hose
+- **D.** The number of cones on site
 
-**Answer: C. Different pipe sizes and deposits call for different nozzles**
+**Answer: C. The output of the pump and hose**
 
-Matching the nozzle size and jet pattern to the pipe diameter and the type of deposit gives effective scour, so a range of nozzles is kept ready on the truck.
+A nozzle drilled for the wrong flow gives low pressure or overloads the pump, so it cleans poorly.
 
-### 257: Maintenance tools, vehicles and plugs (medium)
+### 257: Maintenance tools, vehicles and plugs (hard)
 
-Lifting slings are inspected before a heavy lift and one shows a cut strand. What is the correct action?
+Two slings lift a load with a small angle between each sling and the load's top. What happens as that angle gets smaller?
 
-- **A.** Lift lighter loads with the cut sling
-- **B.** Remove the damaged sling from service and use a sound one
-- **C.** Keep using the damaged sling until the end of the shift and tag it for the office later
-- **D.** Wrap tape over the cut and lift anyway
+- **A.** The load becomes lighter to lift
+- **B.** The tension in each sling goes up
+- **C.** The hoist needs less capacity
+- **D.** The tension in each sling goes down
 
-**Answer: B. Remove the damaged sling from service and use a sound one**
+**Answer: B. The tension in each sling goes up**
 
-A sling with a cut or frayed strand can part under load, so it is pulled from service immediately and replaced with a sound, rated sling before lifting.
+Flat slings carry much more tension than steep ones. Keep the angle from horizontal at 45 degrees or more when possible.
 
 ### 258: Maintenance tools, vehicles and plugs (medium)
 
 A pre-shift check finds a tire on the combination truck worn to the cords. Why does this ground the truck until fixed?
 
-- **A.** Tire wear sets the pump alternation
-- **B.** A worn tire raises the pipe's flow rate
-- **C.** A failing tire can blow out and cause a crash under a heavy load
-- **D.** A bald tire changes the printed scale on the agency's system map
+- **A.** A worn tire changes the odometer reading
+- **B.** A worn tire makes the jetting pressure drop
+- **C.** A failing tire can blow out under load
+- **D.** A worn tire makes the tank fill more slowly
 
-**Answer: C. A failing tire can blow out and cause a crash under a heavy load**
+**Answer: C. A failing tire can blow out under load**
 
 A tire worn to the cords can fail under the heavy loaded truck and cause a crash, so the vehicle is taken out of service until the tire is replaced.
 
@@ -3363,9 +3363,9 @@ A tire worn to the cords can fail under the heavy loaded truck and cause a crash
 Why does the crew bleed air from a hydraulic tool's lines after changing a hose?
 
 - **A.** Trapped air makes the tool act spongy and lose force
-- **B.** It changes the chlorine residual measured in the line being repaired
-- **C.** Bleeding sets the station's pump rotation
-- **D.** Air in the line raises the pipe's slope
+- **B.** Air turns the fluid into foam that cleans the hose from the inside
+- **C.** Air raises the pressure above the relief setting
+- **D.** Air makes the hydraulic fluid too thick to move
 
 **Answer: A. Trapped air makes the tool act spongy and lose force**
 
@@ -3375,12 +3375,12 @@ Air trapped in hydraulic lines compresses, so the tool feels spongy and delivers
 
 A pneumatic plug will be left in a line during a longer repair. Why does the crew post a watch and check pressure periodically?
 
-- **A.** The watch decides which manhole on the route gets opened first each morning
-- **B.** The watch raises the main's flow rate
-- **C.** Checking pressure sets the pipe's slope
-- **D.** Pressure can drift and a slipping plug could release the held flow
+- **A.** The pressure shows how far the repair has gone
+- **B.** The flow behind the plug has to be sampled each hour
+- **C.** The plug must be moved a few feet every day
+- **D.** A slipping plug could release the held flow
 
-**Answer: D. Pressure can drift and a slipping plug could release the held flow**
+**Answer: D. A slipping plug could release the held flow**
 
 A plug under head can lose pressure or shift over time, releasing a surge downstream, so it is watched and its pressure rechecked throughout the repair.
 
@@ -3388,12 +3388,12 @@ A plug under head can lose pressure or shift over time, releasing a surge downst
 
 A worker reaches past the end of a trench box to place a coupling just outside its walls. Why is this unsafe?
 
-- **A.** The box blocks the camera signal there
-- **B.** The soil past the box is known solid rock
-- **C.** The soil past the box is unsupported and can cave on the worker
-- **D.** The box carries an electrical charge that reaches a short distance beyond its steel walls
+- **A.** The box may lean toward the side with no worker
+- **B.** The coupling will not seal outside of the box
+- **C.** The soil past the box can cave in
+- **D.** The worker may lose sight of the attendant
 
-**Answer: C. The soil past the box is unsupported and can cave on the worker**
+**Answer: C. The soil past the box can cave in**
 
 A shield protects only the space it encloses, so reaching or stepping past it puts a worker in unsupported soil that can collapse on them.
 
@@ -3401,100 +3401,100 @@ A shield protects only the space it encloses, so reaching or stepping past it pu
 
 Why is a loose or worn hydraulic fitting on a tool a hazard beyond lost performance?
 
-- **A.** A loose fitting raises the pipe slope
-- **B.** It resets the station's pump rotation
-- **C.** It changes the paint color used on the agency's maintenance trucks
+- **A.** Loose fittings make the tool harder to clean
+- **B.** Worn fittings raise the noise above the limit
+- **C.** Loose fittings let the tool run at double speed under load
 - **D.** Pressurized fluid can spray and injure the operator
 
 **Answer: D. Pressurized fluid can spray and injure the operator**
 
 Hydraulic systems run at high pressure, so a failing fitting can release a fluid jet that injures skin and eyes, making it a safety issue, not just a performance one.
 
-### 263: Reading system maps and GIS (medium)
+### 263: Reading system maps and GIS (hard)
 
-A dispatcher sends a crew to a blockage and the GIS shows the upstream main is 8-inch VCP on a shallow slope. How should the crew plan the approach?
+A GIS search shows that a blocked main was lined two years ago. How should that change the cleaning plan?
 
-- **A.** Bring clay-appropriate tools and expect root-prone joints
-- **B.** Bring force-main tools and expect high pressure
-- **C.** Assume the line carries plain storm runoff and skip the usual sanitary-spill precautions
-- **D.** Expect flexible plastic that resists all roots
+- **A.** Use a nozzle and pressure that will not harm the liner
+- **B.** Use a root saw with carbide teeth at full speed
+- **C.** Use a bucket machine to pull out the liner
+- **D.** Use a chain flail to scrape the liner smooth
 
-**Answer: A. Bring clay-appropriate tools and expect root-prone joints**
+**Answer: A. Use a nozzle and pressure that will not harm the liner**
 
-Knowing the size, material, and slope ahead lets the crew bring clay-suited cutting tools and anticipate the root-prone joints typical of VCP on a flat grade.
+Cutters and chain tools can tear a cured liner. Lined pipe is usually cleaned with water at a moderate pressure.
 
 ### 264: Reading system maps and GIS (medium)
 
-Two map layers disagree on where a manhole sits, one a hand sketch and one a field survey. Which governs for the dig and why?
+What does a manhole number such as 14-032 usually tell a crew that knows the numbering system?
 
-- **A.** The resident's memory of where the lid used to be before the street was repaved
-- **B.** The field survey, because it is verified against ground truth
-- **C.** The hand sketch, because it is older
-- **D.** Whichever was printed last
+- **A.** The number of pipes and homes connected
+- **B.** The map page and the structure on that page
+- **C.** The depth and the diameter of the manhole
+- **D.** The year and month when it was built
 
-**Answer: B. The field survey, because it is verified against ground truth**
+**Answer: B. The map page and the structure on that page**
 
-A field-surveyed or as-built record is verified and governs over an unverified sketch, so the crew digs to the survey to place the excavation correctly.
+Many systems use the grid or basin number first and then the structure number, so the manhole is easy to find.
 
 ### 265: Reading system maps and GIS (medium)
 
-A field crew finds a lateral tie-in that the GIS does not show. What is the correct response?
+What accuracy does a crew need to remember when using a phone's GPS to find a buried manhole?
 
-- **A.** Repaint the printed legend in the corner of the map sheet to invent a new symbol for it
-- **B.** Treat the GIS as final and ignore the tie-in
-- **C.** Dig the lateral out to match the old map
-- **D.** Record its location and submit a map correction
+- **A.** It may be off by about a mile
+- **B.** It is good to within an inch
+- **C.** It is good to within a tenth of a foot
+- **D.** It may be off by 10 feet or more
 
-**Answer: D. Record its location and submit a map correction**
+**Answer: D. It may be off by 10 feet or more**
 
-Verified field features missing from the map are documented and submitted as corrections so the GIS stays accurate for the crews who follow.
+A phone GPS gets close. A magnetic locator, ties, or survey-grade GPS is needed to pinpoint the cover.
 
-### 266: Reading system maps and GIS (hard)
+### 266: Reading system maps and GIS (easy)
 
-A printed map notes a scale of one inch to one hundred feet. How does a crew use that during planning?
+A map uses 1 inch = 200 feet. How many feet does a 2.5-inch line stand for?
 
-- **A.** Measure on the map to estimate real distances between features
-- **B.** Count the homes a main serves
-- **C.** Determine the chlorine dose the line will need over the coming month of operation
-- **D.** Read the internal pressure in the pipe
+- **A.** 500 feet
+- **B.** 400 feet
+- **C.** 800 feet
+- **D.** 250 feet
 
-**Answer: A. Measure on the map to estimate real distances between features**
+**Answer: A. 500 feet**
 
-A stated scale lets a crew convert a measured map distance into a real length, helping size a cleaning run or locate the nearest access point before arriving.
+2.5 x 200 = 500 feet on the ground.
 
 ### 267: Reading system maps and GIS (medium)
 
-A mobile GIS tablet shows a main's attributes and lets the crew flag a defect in the field. What is the advantage over a paper map here?
+What should a crew do on a map when it finds that a manhole has been removed?
 
-- **A.** It changes the slope the pipe was built to
-- **B.** It removes the legal duty to call the one-call center before any excavation begins
-- **C.** It shows current data and captures the correction on the spot
-- **D.** It raises the water pressure at the hydrant
+- **A.** Draw a new manhole at the next corner
+- **B.** Leave the map as it is until the yearly update
+- **C.** Send a correction so it is marked as removed
+- **D.** Erase it from the paper copy in the truck
 
-**Answer: C. It shows current data and captures the correction on the spot**
+**Answer: C. Send a correction so it is marked as removed**
 
-A mobile GIS presents the latest asset data and records field corrections immediately, keeping records current without waiting for a separate office step.
+A removed or abandoned structure left on the map wastes time in an emergency. Corrections go through the update process.
 
 ### 268: Reading system maps and GIS (medium)
 
-A GIS attribute lists a segment's install year as 1962. Why does that inform the crew's inspection planning?
+A map shows an abandoned main beside the active one. Why does a crew need to know this before digging?
 
-- **A.** The year sets the crew's overtime pay rate
-- **B.** Older pipe may warrant closer inspection and more frequent care
-- **C.** The install year fixes the chlorine dose required for the segment each month
-- **D.** The year decides the flagger paddle color
+- **A.** It could still carry the city's drinking water
+- **B.** It could be mistaken for the active pipe
+- **C.** It has to be marked with yellow paint
+- **D.** It has to be cleaned on the same schedule
 
-**Answer: B. Older pipe may warrant closer inspection and more frequent care**
+**Answer: B. It could be mistaken for the active pipe**
 
-Age flags pipe that may be nearing the end of its service life, so an old install year points the crew toward more frequent inspection of that segment.
+Tapping or repairing the wrong pipe wastes time and can cause a spill. The records and field checks confirm which is live.
 
 ### 269: Reading system maps and GIS (medium)
 
 A flow-direction arrow on a map points from manhole A to manhole B. How does the crew use that for a cleaning setup?
 
-- **A.** Set up to push debris against the flow
-- **B.** Read it only to decide the paint color used on the covers of the two manholes
-- **C.** Ignore it, since arrows show pipe age
+- **A.** Set up at the high point and wash debris toward A
+- **B.** Set up at A and send debris away from the flow
+- **C.** Set up at any manhole because direction does not matter
 - **D.** Set up to work with the flow, recovering debris downstream
 
 **Answer: D. Set up to work with the flow, recovering debris downstream**
@@ -3503,66 +3503,66 @@ The arrow shows which way wastewater moves, so the crew positions its cleaning a
 
 ### 270: Reading system maps and GIS (medium)
 
-A map shows a sewer easement crossing a back yard. What right does that easement give the agency?
+A fence and a shed block a sewer easement. Who should field staff tell?
 
-- **A.** Ownership of the house on the parcel
-- **B.** The right to bill the owner for all repairs
-- **C.** The right to enter the strip to access and maintain the line
-- **D.** The authority to reroute the public street that runs above the easement strip
+- **A.** The neighbor, who can take the fence down for the crew
+- **B.** The sheriff, who can remove the shed
+- **C.** Their supervisor, who can contact the owner
+- **D.** The contractor, who can move the sewer
 
-**Answer: C. The right to enter the strip to access and maintain the line**
+**Answer: C. Their supervisor, who can contact the owner**
 
-A recorded easement grants access to the described strip to maintain the sewer; it does not transfer ownership of the property or the structures on it.
+Structures in an easement can block access in an emergency. The agency deals with the owner through its own process.
 
 ### 271: Reading system maps and GIS (medium)
 
-A manhole on the map carries two invert elevations and a rim elevation. What can the crew compute from these?
+What does the "IN" and "OUT" next to inverts on a manhole sheet show?
 
-- **A.** The age of the frame and cover
-- **B.** The slope between pipes and the drop through the structure
-- **C.** The number of vehicles that cross the street above the manhole each day
-- **D.** The chlorine residual in the line
+- **A.** Which side of the manhole has the ladder steps
+- **B.** Which pipes bring flow in and which carries it out
+- **C.** Which pipes were built first and which came later in the street
+- **D.** Which pipes are inside or outside of city limits
 
-**Answer: B. The slope between pipes and the drop through the structure**
+**Answer: B. Which pipes bring flow in and which carries it out**
 
-Rim and invert elevations give depth and let the crew compute slope between manholes and any built-in drop, useful for planning cleaning and repairs.
+Listing each invert as in or out shows flow direction and the drop through the manhole.
 
 ### 272: Reading system maps and GIS (medium)
 
-A GIS layer tags pipe diameters along a planned jetting route. Why pull that before the job?
+A map shows a main changing from 8-inch to 10-inch at a manhole. Which way is flow normally going?
 
-- **A.** To bring the right nozzle, hose, and pressure for each size
-- **B.** To replace testing the manhole atmosphere before the crew sets up to work
-- **C.** To set the overtime rate for night work
-- **D.** To decide the color the pipe is marked
+- **A.** From the 8-inch toward the 10-inch pipe
+- **B.** Toward the manhole in both pipes
+- **C.** From the 10-inch toward the 8-inch pipe
+- **D.** Away from the manhole in both pipes
 
-**Answer: A. To bring the right nozzle, hose, and pressure for each size**
+**Answer: A. From the 8-inch toward the 10-inch pipe**
 
-Knowing diameters in advance lets the crew match nozzle size, hose, and pressure to each segment rather than arriving unprepared for a change in pipe size.
+Pipe size normally stays the same or grows downstream as more flow joins.
 
-### 273: Reading system maps and GIS (medium)
+### 273: Reading system maps and GIS (easy)
 
-A cleanout symbol appears on the map near a lateral the crew must clear. Why note cleanout locations before arriving?
+What do contour lines that are close together show on a map?
 
-- **A.** They show where a force main turns to gravity
-- **B.** They indicate the single deepest point along the whole length of the sewer segment
-- **C.** They mark the service-area boundary
-- **D.** They give an access point to insert cleaning tools
+- **A.** Flat ground
+- **B.** A property line
+- **C.** A buried pipe
+- **D.** Steep ground
 
-**Answer: D. They give an access point to insert cleaning tools**
+**Answer: D. Steep ground**
 
-A cleanout is an access point for rodding or jetting a lateral or main, so noting it from the map lets the crew plan where to insert tools and set up.
+Each line is a fixed step in elevation, so closely spaced lines mean the ground rises or falls quickly.
 
 ### 274: Reading system maps and GIS (easy)
 
 A map's legend defines symbols for manholes, laterals, and force mains. Why read the legend before using an unfamiliar map?
 
-- **A.** The legend sets the pipe's slope
-- **B.** The legend lists the operators' pay
-- **C.** Symbols vary between agencies and can be misread without it
-- **D.** The legend determines the chlorine feed rate used at the downstream treatment plant
+- **A.** Legends change each time a map is printed
+- **B.** The legend lists the depth of each structure
+- **C.** Symbols can vary between agencies
+- **D.** The legend shows which streets are closed
 
-**Answer: C. Symbols vary between agencies and can be misread without it**
+**Answer: C. Symbols can vary between agencies**
 
 Map symbols and line types differ between map sets, so reading the legend first prevents the crew from misreading a feature and planning the wrong work.
 
@@ -3570,439 +3570,439 @@ Map symbols and line types differ between map sets, so reading the legend first 
 
 A GIS query highlights all segments cleaned more than three times this year. How does that view help the program?
 
-- **A.** It flags recurring problems that may need inspection or repair
-- **B.** It raises the resolution of the stored map
-- **C.** It chooses the paint color for the agency's next service-truck order
-- **D.** It sets the pump alternation at the stations
+- **A.** It flags lines that may need inspection
+- **B.** It shows which crews clean the fastest
+- **C.** It tells which homes have paid their bills
+- **D.** It lists the pipes that need larger maps
 
-**Answer: A. It flags recurring problems that may need inspection or repair**
+**Answer: A. It flags lines that may need inspection**
 
 Filtering for repeat-maintenance segments surfaces lines with a likely structural or capacity problem, directing CCTV inspection and repair decisions.
 
 ### 276: Construction plans, profiles and specifications (medium)
 
-On a plan-and-profile sheet, a crew needs the depth to a buried sewer before digging. Which view gives it and how?
+A profile shows ground at 212.0 feet and the pipe invert at 203.5 feet. How deep is the invert?
 
-- **A.** The plan view, which shows only the overhead layout
-- **B.** The profile, which shows elevations and slope along the pipe
-- **C.** The legend, which lists symbols
-- **D.** The general notes, which state the project's governing standards and material requirements
+- **A.** 3.5 feet
+- **B.** 8.5 feet
+- **C.** 9.5 feet
+- **D.** 12.0 feet
 
-**Answer: B. The profile, which shows elevations and slope along the pipe**
+**Answer: B. 8.5 feet**
 
-The profile is the side view showing pipe elevations and ground surface, so the crew reads depth and slope there, while the plan shows horizontal position.
+Depth is ground elevation minus invert elevation: 212.0 - 203.5 = 8.5 feet.
 
 ### 277: Construction plans, profiles and specifications (hard)
 
-A specification calls for Class B bedding under a new sewer. What does the bedding requirement control?
+What does the "haunch" of a buried pipe refer to when bedding is placed?
 
-- **A.** How the pipe is supported so it carries load without cracking
-- **B.** The brand stamped on the cover
-- **C.** The color the backfill is dyed
-- **D.** The route the CCTV crawler cable follows through the finished pipe during inspection
+- **A.** The lower sides, between the invert and springline
+- **B.** The joint, where the bell meets the spigot
+- **C.** The top of the pipe, just under the surface
+- **D.** The end, where the pipe enters a manhole
 
-**Answer: A. How the pipe is supported so it carries load without cracking**
+**Answer: A. The lower sides, between the invert and springline**
 
-Bedding class sets the material and placement that cradle the pipe so loads spread evenly and the pipe does not settle, deflect, or crack in service.
+Material must be worked in under the haunches so the pipe is supported evenly and does not flatten or crack.
 
-### 278: Construction plans, profiles and specifications (medium)
+### 278: Construction plans, profiles and specifications (easy)
 
-A record drawing shows a lateral that the crew does not find where expected during a repair. How is the discrepancy handled?
+What color is commonly used for changes marked by hand on construction drawings?
 
-- **A.** Dig up and relocate the field pipe so it matches the original drawing exactly
-- **B.** Red-line the drawing to show the actual field condition
-- **C.** Bury the difference and leave the record alone
-- **D.** Halt the project permanently on the spot
+- **A.** White
+- **B.** Red
+- **C.** Black
+- **D.** Yellow
 
-**Answer: B. Red-line the drawing to show the actual field condition**
+**Answer: B. Red**
 
-Differences between record and field are red-lined onto the drawing so the as-built reflects reality and future crews and designers work from facts.
+Field changes are "red-lined" so they stand out from the printed plan until the record drawing is updated.
 
-### 279: Construction plans, profiles and specifications (medium)
+### 279: Construction plans, profiles and specifications (hard)
 
-A profile shows a proposed sewer passing beneath a water main. Why does the crossing detail matter to the installer?
+What horizontal separation do California rules normally call for between a new water main and a parallel sewer?
 
-- **A.** It names the supplier that will provide the marking paint used on the project
-- **B.** It lists the resale value of the sewer pipe
-- **C.** It sets the required vertical separation to protect the water main
-- **D.** It fixes the operator's weekly schedule
+- **A.** At least 50 feet
+- **B.** At least 1 foot
+- **C.** At least 10 feet
+- **D.** At least 3 feet
 
-**Answer: C. It sets the required vertical separation to protect the water main**
+**Answer: C. At least 10 feet**
 
-Sewer-water crossings require a specified separation, and sometimes casing, so that a sewer leak cannot contaminate the potable main above it.
+State rules normally call for at least 10 feet horizontally, with the water main at least 1 foot above at crossings.
 
-### 280: Construction plans, profiles and specifications (medium)
+### 280: Construction plans, profiles and specifications (easy)
 
-A plan uses stationing such as 8+25 along the alignment. How does stationing help a crew locate a fitting?
+A lateral is at station 3+40 and the manhole is at 0+00. How far is the lateral from the manhole?
 
-- **A.** It reads the internal pressure in the pipe
-- **B.** It sets the voltage supplied to the lift-station pump motor downstream
-- **C.** It identifies the pipe's manufacturer
-- **D.** It pinpoints a position measured in feet along the pipe route
+- **A.** 34 feet
+- **B.** 3,400 feet
+- **C.** 43 feet
+- **D.** 340 feet
 
-**Answer: D. It pinpoints a position measured in feet along the pipe route**
+**Answer: D. 340 feet**
 
-Stationing marks distance along the alignment, so a crew can tie a fitting or defect to a precise point measured in feet from a known reference.
+Station 3+40 means 340 feet from the starting point, measured along the pipe.
 
 ### 281: Construction plans, profiles and specifications (medium)
 
-A detail sheet enlarges a manhole base and connection. Why does the installer follow the detail rather than estimate?
+What is a "submittal" that a contractor sends before installing pipe?
 
-- **A.** It assigns the color code painted on the finished manhole lid after construction
-- **B.** It fixes the accepted dimensions and materials for the structure
-- **C.** It records the names of the site inspectors
-- **D.** It sets the resale price of removed pipe
+- **A.** A map of the streets that will be closed
+- **B.** Product data showing that it meets the specs
+- **C.** A bill for the pipe that has been delivered to the site
+- **D.** A request to work longer hours that week
 
-**Answer: B. It fixes the accepted dimensions and materials for the structure**
+**Answer: B. Product data showing that it meets the specs**
 
-A detail defines the agency's accepted dimensions and materials, so following it ensures the built structure meets the standard rather than a field guess.
+Submittals let the agency confirm that materials match the specifications before they go in the ground.
 
-### 282: Construction plans, profiles and specifications (medium)
+### 282: Construction plans, profiles and specifications (hard)
 
-Specs require backfill compacted in lifts of a stated thickness. Why is the lift thickness specified?
+What does "95 percent relative compaction" in a trench specification refer to?
 
-- **A.** Thin lifts compact fully and resist later settlement
-- **B.** Lifts make the pipe flow at a higher velocity
-- **C.** Lifts set the spill reporting category
-- **D.** Placing backfill in lifts is the step that raises the chlorine residual carried in the pipe
+- **A.** Backfill density compared with a lab maximum
+- **B.** Share of the trench that must be filled with sand
+- **C.** Amount of water that must be added to the soil
+- **D.** Length of trench that must be tested each day
 
-**Answer: A. Thin lifts compact fully and resist later settlement**
+**Answer: A. Backfill density compared with a lab maximum**
 
-Limiting lift thickness lets each layer be densified completely, preventing the voids that cause trench and pavement settlement under later traffic.
+A field density test is compared with the laboratory maximum for that soil. The result shows if the lift is dense enough.
 
 ### 283: Construction plans, profiles and specifications (medium)
 
-A crew compares an as-built to field GPS coordinates before excavating. What does this confirm?
+What does a "typical section" on a plan sheet show?
 
-- **A.** The paint color for the manhole lid
-- **B.** The chlorine residual carried in the line on the day of the work
-- **C.** Where the pipe actually lies, so the dig is placed correctly
-- **D.** The pump alternation cycle at the station
+- **A.** A view of the whole project from above
+- **B.** A photo of the street before construction
+- **C.** A cut through the trench with standard dimensions
+- **D.** A list of the workers assigned to each task
 
-**Answer: C. Where the pipe actually lies, so the dig is placed correctly**
+**Answer: C. A cut through the trench with standard dimensions**
 
-Checking the as-built against field coordinates verifies the true pipe location so the excavation is placed accurately and clear of the pipe and other lines.
+It shows trench width, bedding, pipe zone, backfill, and pavement that apply along most of the project.
 
 ### 284: Construction plans, profiles and specifications (medium)
 
-A plan note requires a mandrel pull on new flexible pipe. What does that acceptance test confirm?
+A plan calls for a vacuum test of each new manhole. What does it check?
 
-- **A.** That the finished pipe was laid to the steeper of the two allowable slopes
-- **B.** That the pipe is the specified color
-- **C.** That the crew worked the scheduled hours
-- **D.** That the installed pipe is round within the deflection limit
+- **A.** That the cover can carry traffic
+- **B.** That the manhole has enough slope
+- **C.** That the steps can hold a worker
+- **D.** That the manhole does not leak
 
-**Answer: D. That the installed pipe is round within the deflection limit**
+**Answer: D. That the manhole does not leak**
 
-A mandrel pull checks that flexible pipe has not deflected past the allowed limit after backfill, confirming it was installed and compacted correctly.
+Air is drawn out and the gauge is watched. If vacuum drops too fast, a joint or pipe seal is leaking.
 
-### 285: Construction plans, profiles and specifications (easy)
+### 285: Construction plans, profiles and specifications (medium)
 
-General notes on a plan set state the governing standards and materials. Why does a crew read them before starting work?
+What is an addendum to a set of bid documents?
 
-- **A.** They list the addresses of nearby residents
-- **B.** They set the plant's chlorine feed schedule
-- **C.** They define the rules the whole project must be built to
-- **D.** They record the diesel fuel the service truck burned on the previous job
+- **A.** A bill for extra work after the job
+- **B.** A photo log of the finished project
+- **C.** A change issued before bids are due
+- **D.** A list of the lowest bidders
 
-**Answer: C. They define the rules the whole project must be built to**
+**Answer: C. A change issued before bids are due**
 
-General notes lay out the governing standards, materials, and requirements for the entire project, so crews read them to work to the correct rules.
+Addenda correct or clarify the plans before bidding closes. Crews need them so they work from the final version.
 
-### 286: Construction plans, profiles and specifications (hard)
+### 286: Construction plans, profiles and specifications (medium)
 
-A profile's hydraulic grade line rises above the pipe crown at one point. What does that tell the operator about that reach?
+A profile shows a sewer with a slope of 0.5 percent and a length of 300 feet. How far does it drop?
 
-- **A.** The pipe is surcharged and under pressure there
-- **B.** The map was printed at the wrong scale
-- **C.** The reach has run dry everywhere along its length during the design storm condition
-- **D.** The pipe is empty at that spot
+- **A.** 1.5 feet
+- **B.** 0.6 foot
+- **C.** 15 feet
+- **D.** 0.15 foot
 
-**Answer: A. The pipe is surcharged and under pressure there**
+**Answer: A. 1.5 feet**
 
-When the hydraulic grade line sits above the crown, the pipe is flowing full and under pressure there rather than as an open-channel gravity flow.
+0.005 x 300 = 1.5 feet of fall.
 
 ### 287: Construction plans, profiles and specifications (medium)
 
-A spec sets a maximum allowable deflection for flexible pipe. Why is deflection capped on new installations?
+A plan shows a new flexible pipe with a 5 percent deflection limit. How much may a 12-inch pipe flatten?
 
-- **A.** It changes the color of the backfill
-- **B.** Excess deflection can crack the pipe or open its joints
-- **C.** Capping deflection is the step that resets the spill reporting category for the agency
-- **D.** It makes the flow run uphill in the pipe
+- **A.** 1.2 inches
+- **B.** 0.6 inch
+- **C.** 5 inches
+- **D.** 0.06 inch
 
-**Answer: B. Excess deflection can crack the pipe or open its joints**
+**Answer: B. 0.6 inch**
 
-Flexible pipe may deflect slightly, but beyond the cap it can crack, buckle a liner, or open joints and leak, so the limit protects the installation.
+5 percent of 12 inches is 0.6 inch.
 
 ### 288: Safety policy, hazard control and lockout/tagout (medium)
 
-A pump is to be pulled for impeller service while its control is in auto. What must be done to its energy before the crew's hands go in?
+What does it mean to "bleed down" a hydraulic system before service?
 
-- **A.** Switch the control selector from the lead to the lag position and then start the work
-- **B.** Tape a note to the panel and begin work
-- **C.** Leave it in auto so it can be bump-tested
-- **D.** Lock out and tag out the disconnect to isolate the pump
+- **A.** Warm the fluid by running the pump
+- **B.** Fill the lines with new hydraulic fluid from the tank
+- **C.** Drain all the fuel from the engine
+- **D.** Release the stored pressure from the lines
 
-**Answer: D. Lock out and tag out the disconnect to isolate the pump**
+**Answer: D. Release the stored pressure from the lines**
 
-Lockout/tagout isolates and secures the energy so the pump cannot start while a worker services the impeller, which a note or a selector change does not ensure.
+A hydraulic line can hold pressure after shutdown. Releasing it prevents sudden movement or fluid injection injuries.
 
 ### 289: Safety policy, hazard control and lockout/tagout (hard)
 
 A worker applied a lock to a panel and left for the day without removing it. Who may remove that lock and under what rule?
 
-- **A.** Any crew member who needs the machine
-- **B.** The absent worker under the procedure, or by a documented controlled removal
-- **C.** The equipment vendor giving directions to the crew by telephone from out of state
-- **D.** The newest apprentice on shift
+- **A.** The next worker who needs the panel, if the job looks done
+- **B.** The worker, or a supervisor under the written removal steps
+- **C.** The electrician who last worked on the panel
+- **D.** Any crew member who has a key that fits the lock
 
-**Answer: B. The absent worker under the procedure, or by a documented controlled removal**
+**Answer: B. The worker, or a supervisor under the written removal steps**
 
 A lock is normally removed by the person who applied it; if they are unavailable, the written procedure allows a controlled removal only after verifying no one is exposed.
 
-### 290: Safety policy, hazard control and lockout/tagout (hard)
+### 290: Safety policy, hazard control and lockout/tagout (medium)
 
-A supervisor sees a worker about to enter an unprotected 6-ft trench. What is the correct immediate action?
+How often must a competent person inspect an open trench?
 
-- **A.** Note it for the annual safety review
-- **B.** Ask the worker to climb back out quickly and simply work faster next time around
-- **C.** Allow it because the task will be quick
-- **D.** Stop the entry and install protection before anyone goes in
+- **A.** Once, right after the trench is dug
+- **B.** Monthly, along with other equipment
+- **C.** Weekly, on the first day of the week
+- **D.** Daily, and after rain or any change
 
-**Answer: D. Stop the entry and install protection before anyone goes in**
+**Answer: D. Daily, and after rain or any change**
 
-An unprotected trench of that depth is an imminent hazard, so the competent person stops the work and shoring or a shield is set before entry.
+OSHA calls for an inspection before each shift and after events such as rain that could raise the hazard.
 
 ### 291: Safety policy, hazard control and lockout/tagout (medium)
 
-Why is a pre-job hazard assessment done even for a familiar cleaning task?
+What is the first choice for controlling a hazard, ahead of PPE?
 
-- **A.** Traffic, atmosphere, and cave-in risks still vary by site and day
-- **B.** It picks which radio station plays in the cab of the service truck during the shift
-- **C.** It records the hourly pay for the crew
-- **D.** It fixes the pump's discharge pressure
+- **A.** Remove or replace the hazard
+- **B.** Rotate workers near the hazard
+- **C.** Give a talk about the hazard
+- **D.** Post a sign near the hazard
 
-**Answer: A. Traffic, atmosphere, and cave-in risks still vary by site and day**
+**Answer: A. Remove or replace the hazard**
 
-Conditions such as traffic, weather, atmosphere, and soil change by site and day, so a quick hazard assessment sets the right controls before each job.
+The hierarchy of controls starts with elimination and substitution. PPE is the last line of protection.
 
-### 292: Safety policy, hazard control and lockout/tagout (medium)
+### 292: Safety policy, hazard control and lockout/tagout (easy)
 
-A worker finds a hazard on private property while servicing an easement line. What should they do about it?
+A dog in a back yard is blocking the way to an easement manhole. What should the crew do?
 
-- **A.** Ignore it because it is not agency property
-- **B.** Tear out the owner's fence so the crew can reach the easement line more quickly
-- **C.** Control it and report it under the agency procedure
-- **D.** Leave the job site for the rest of the day
+- **A.** Climb the fence and work as fast as possible that day
+- **B.** Spray the dog with the jetter hose
+- **C.** Contact the owner and wait until it is secured
+- **D.** Give the dog food and walk to the manhole
 
-**Answer: C. Control it and report it under the agency procedure**
+**Answer: C. Contact the owner and wait until it is secured**
 
-Hazards encountered while working an easement are controlled and reported under the agency's procedure so the crew and the public stay protected.
+Dog bites are a common easement injury. The owner should secure the animal before anyone enters.
 
 ### 293: Safety policy, hazard control and lockout/tagout (medium)
 
-A tool slips during a repair and narrowly misses a worker's hand. Why is this near-miss reported?
+What is the correct first step when a jetter hose bursts under pressure?
 
-- **A.** Reporting raises the resale value of the tool
-- **B.** Reporting the near-miss is what changes the finished slope of the repaired pipe
-- **C.** A report takes the place of fixing the tool
-- **D.** It flags a hazard to correct before it causes a real injury
+- **A.** Grab the hose to stop it from whipping and falling
+- **B.** Drive the truck forward to stretch it
+- **C.** Raise the pressure to clear the break
+- **D.** Shut down the pump and keep people away
 
-**Answer: D. It flags a hazard to correct before it causes a real injury**
+**Answer: D. Shut down the pump and keep people away**
 
-A near-miss reveals a hazard that nearly caused harm, so reporting it lets the crew fix the condition before the next time ends in an actual injury.
+Killing the pressure stops the hose from whipping. No one should touch it until the pressure is gone.
 
-### 294: Safety policy, hazard control and lockout/tagout (easy)
+### 294: Safety policy, hazard control and lockout/tagout (medium)
 
-Why does a collection crew hold a tailgate safety meeting before starting the day's tasks?
+What does California's Injury and Illness Prevention Program rule require of an employer?
 
-- **A.** To set the chlorine dose that will be fed at the downstream treatment plant that day
-- **B.** To collect everyone's timesheets
-- **C.** To review the specific hazards and safe methods for that work
-- **D.** To decide the lunch order
+- **A.** A yearly report to each customer
+- **B.** A safety poster in each work truck
+- **C.** A written program that is put into practice
+- **D.** A verbal policy that is reviewed each month
 
-**Answer: C. To review the specific hazards and safe methods for that work**
+**Answer: C. A written program that is put into practice**
 
-A short tailgate meeting walks through the day's particular hazards and safe procedures so the crew starts aware and prepared rather than improvising on site.
+Cal/OSHA requires each employer to have a written, working IIPP that covers hazards, training, and corrections.
 
-### 295: Confined space entry (medium)
+### 295: Confined space entry (hard)
 
-A crew prepares to enter a manhole; the first duty is to decide its classification. Why is a sewer manhole treated as a permit-required confined space?
+What change lets a permit space be entered under simpler "alternate" procedures?
 
-- **A.** It has limited entry and can hold a hazardous atmosphere
-- **B.** It has wide doors and steady fresh air
-- **C.** It carries a posted street name and a seated cover
-- **D.** It has a fire hydrant standing somewhere nearby on the same block as the manhole
+- **A.** Air hazards are the only ones, and ventilation controls them
+- **B.** The attendant agrees to stay within one block of the space
+- **C.** The entrant has worked in the same manhole in the past
+- **D.** The entry will be finished in less than ten minutes
 
-**Answer: A. It has limited entry and can hold a hazardous atmosphere**
+**Answer: A. Air hazards are the only ones, and ventilation controls them**
 
-A permit-required confined space has restricted entry and the potential for a hazardous atmosphere or other serious hazard, which describes a sewer manhole.
+If the only hazard is the atmosphere and continuous ventilation controls it, alternate procedures may be used with testing and records.
 
-### 296: Confined space entry (hard)
+### 296: Confined space entry (medium)
 
-Before a manhole entry the atmosphere is tested in a set order. Which order is correct and why?
+At what hydrogen sulfide level do many gas monitors give their first alarm?
 
-- **A.** Any order will do, as long as at least one single reading is taken somewhere in the space
-- **B.** Oxygen, then flammable gas, then toxics, since the other sensors need oxygen
-- **C.** Toxics, then oxygen, then flammables
-- **D.** Flammables, then toxics, then oxygen
+- **A.** 200 ppm
+- **B.** 10 ppm
+- **C.** 1,000 ppm
+- **D.** 500 ppm
 
-**Answer: B. Oxygen, then flammable gas, then toxics, since the other sensors need oxygen**
+**Answer: B. 10 ppm**
 
-Oxygen is read first because combustible and toxic sensors need adequate oxygen to read correctly, then flammable gas, then toxics such as hydrogen sulfide.
+A low alarm of 10 ppm is common. About 100 ppm is immediately dangerous to life and health.
 
-### 297: Confined space entry (hard)
+### 297: Confined space entry (medium)
 
-An entrant is working in a manhole when the attendant's meter alarms for high hydrogen sulfide. What is the correct response?
+Why is an entrant removed at once if the ventilation blower stops?
 
-- **A.** Evacuate the entrant and stop entry until it tests safe again
-- **B.** Reach over to silence the alarm and let the entrant keep on working below
-- **C.** Have the entrant hold a breath and finish the task
-- **D.** Send a second worker down to help lift tools out
+- **A.** Harmful gas can build up within minutes
+- **B.** The meter will switch itself off
+- **C.** The noise can no longer cover the traffic
+- **D.** The entrant will become cold very quickly
 
-**Answer: A. Evacuate the entrant and stop entry until it tests safe again**
+**Answer: A. Harmful gas can build up within minutes**
 
-An alarm means the atmosphere is unsafe, so the entrant leaves and entry stops until ventilation and retesting show the space is within safe limits again.
+Forced air is what keeps the space safe. When it stops, conditions can change quickly.
 
 ### 298: Confined space entry (medium)
 
-What is the attendant's primary duty while an entrant is inside the manhole?
+How is an attendant told apart from others at a confined space entry?
 
-- **A.** Enter the space to help carry tools
-- **B.** Monitor the entrant and conditions and order evacuation if needed
-- **C.** Drive the truck to the next job site
-- **D.** Complete the crew's weekly payroll paperwork back at the field office during the entry
+- **A.** They wear a white hard hat
+- **B.** They are named on the permit
+- **C.** They hold the stop/slow paddle
+- **D.** They stand nearest to the truck
 
-**Answer: B. Monitor the entrant and conditions and order evacuation if needed**
+**Answer: B. They are named on the permit**
 
-The attendant stays outside, watches the entrant and the conditions, keeps communication, and orders evacuation or summons rescue if anything goes wrong.
+The permit lists the entrants, attendants, and supervisor by name so that each person's duty is clear.
 
 ### 299: Confined space entry (medium)
 
-Continuous forced-air ventilation runs throughout a manhole entry. What is it meant to do?
+How long should a manhole be ventilated before entry?
 
-- **A.** Recharge the battery in the crew's handheld gas-detection meter during the work
-- **B.** Speed up the flow through the sewer
-- **C.** Keep the atmosphere within safe limits for the whole entry
-- **D.** Dry the interior pipe walls for inspection
+- **A.** Until the traffic control is in place
+- **B.** Until the odor can no longer be smelled
+- **C.** Until tests show that the air is safe
+- **D.** For exactly five minutes in each case
 
-**Answer: C. Keep the atmosphere within safe limits for the whole entry**
+**Answer: C. Until tests show that the air is safe**
 
-Mechanical ventilation supplies fresh air and dilutes hazardous gas for the duration of the entry, so conditions stay safe rather than only at the start.
+Time depends on the size of the space and the blower. Testing, not time or smell, decides when it is safe.
 
 ### 300: Confined space entry (medium)
 
-A gas meter is overdue for its bump test but the crew is in a hurry. Why not skip it this once?
+What happens if an entry permit's time limit runs out while work is still going on?
 
-- **A.** The bump test sets the pipe's slope
-- **B.** The bump test changes the measured depth of the manhole structure being entered
-- **C.** Skipping it raises the pump's discharge head
-- **D.** An unverified meter may read safe when the space is not
+- **A.** Work goes on if the air was safe earlier
+- **B.** The entrant finishes and then fills it in
+- **C.** The attendant signs for one more shift
+- **D.** Work stops until a new permit is issued
 
-**Answer: D. An unverified meter may read safe when the space is not**
+**Answer: D. Work stops until a new permit is issued**
 
-A meter that has not passed a bump test may fail to warn of a real hazard, so verifying it is a life-safety step that is not skipped before an entry.
+A permit covers one job for a set time. When it expires, entrants leave and conditions are checked again.
 
 ### 301: Confined space entry (medium)
 
-A non-entry retrieval system with a tripod and winch is rigged at a deep manhole. What does it make possible?
+Where is a retrieval line attached to an entrant?
 
-- **A.** Lowering heavier tools into the space faster
-- **B.** Running the inspection camera from the surface without ever opening the cover at all
-- **C.** Skipping the atmospheric testing step
-- **D.** Pulling the entrant out from the surface without a rescuer entering
+- **A.** To the front of the worker's tool belt
+- **B.** To the hard hat's chin strap
+- **C.** To the ankle of the worker's boot
+- **D.** To the harness at the back or above the head
 
-**Answer: D. Pulling the entrant out from the surface without a rescuer entering**
+**Answer: D. To the harness at the back or above the head**
 
-A retrieval harness, tripod, and winch let the attendant hoist the entrant out from above, so a would-be rescuer need not enter the hazardous space.
+A center back or overhead attachment keeps the worker upright so they fit through the opening.
 
 ### 302: Confined space entry (medium)
 
-What is completed and posted before each permit-required manhole entry?
+How long must canceled confined space entry permits be kept?
 
-- **A.** A customer satisfaction survey for the block
-- **B.** A purchase order covering the next batch of utility-marking paint for the agency
-- **C.** An entry permit listing hazards, test results, and controls
-- **D.** The truck's current registration card
+- **A.** At least 1 week
+- **B.** At least 10 years
+- **C.** At least 1 year
+- **D.** At least 30 days
 
-**Answer: C. An entry permit listing hazards, test results, and controls**
+**Answer: C. At least 1 year**
 
-The entry permit documents the hazards, atmospheric readings, ventilation, and rescue plan and is filled out and posted before anyone enters the space.
+Employers keep canceled permits for at least a year so that the program can be reviewed.
 
-### 303: Confined space entry (hard)
+### 303: Confined space entry (medium)
 
-Why can a manhole that tested safe become unsafe partway through the entry?
+Why is a line sometimes plugged upstream before a manhole entry?
 
-- **A.** Disturbing sludge or a flow surge can release trapped gas
-- **B.** The posted permit vents the gas on a timer
-- **C.** The changing daylight overhead shifts the gas concentration down inside the manhole
-- **D.** Testing the air uses up the oxygen in the space
+- **A.** To keep a surge of flow from reaching the entrant
+- **B.** To keep the entrant's boots from getting wet
+- **C.** To give the attendant time to read the permit
+- **D.** To raise the level so the pipe can be measured more easily
 
-**Answer: A. Disturbing sludge or a flow surge can release trapped gas**
+**Answer: A. To keep a surge of flow from reaching the entrant**
 
-Stirring settled solids or a surge of upstream flow can release sulfide or displace oxygen, so monitoring is continuous rather than a single pre-entry check.
+A sudden rise in flow can knock down or trap an entrant. Isolation is part of making the space safe.
 
 ### 304: Underground Service Alert (USA 811) (medium)
 
-A crew plans to excavate for a repair in three days. When must they notify the one-call center?
+What must a crew do to the area it plans to dig before calling 811?
 
-- **A.** After a buried line has already been struck in the field
-- **B.** In advance, giving the required working-day notice before digging
-- **C.** Only on a weekend when traffic over the dig site is at its lightest point of the week
-- **D.** Only if the dig will exceed ten feet deep
+- **A.** Cover it with steel plates
+- **B.** Outline it in white paint
+- **C.** Remove all of the old paint
+- **D.** Dig a small hole at each end
 
-**Answer: B. In advance, giving the required working-day notice before digging**
+**Answer: B. Outline it in white paint**
 
-The one-call center is notified the required working days before excavation so each utility owner can mark its buried lines before the crew digs.
+Delineating the dig area in white, called pre-marking, shows the locators where to mark.
 
 ### 305: Underground Service Alert (USA 811) (medium)
 
 After a locate, the crew sees yellow paint marks crossing the dig area. What utility do yellow marks indicate?
 
-- **A.** Gas, oil, or other hazardous pressurized lines
-- **B.** Sewer and storm drain lines running under the planned excavation area
-- **C.** Electric power and lighting
-- **D.** Potable water
+- **A.** A gas, oil, or steam line
+- **B.** A telephone or cable line
+- **C.** A sewer or storm drain line
+- **D.** A potable water supply line
 
-**Answer: A. Gas, oil, or other hazardous pressurized lines**
+**Answer: A. A gas, oil, or steam line**
 
 In the uniform color code, yellow marks gas, oil, steam, or other pressurized hazardous lines, so the crew hand-digs carefully near those marks.
 
 ### 306: Underground Service Alert (USA 811) (hard)
 
-While digging, a crew finds a pipe that no utility marked. What is the correct action?
+How wide is the zone on each side of a locate mark where a crew must dig by hand in California?
 
-- **A.** Assume the unmarked pipe is abandoned and continue digging straight past it with the machine
-- **B.** Cut through it to stay on schedule
-- **C.** Cover it back over and keep moving
-- **D.** Stop, protect it, and have it identified before digging on
+- **A.** 60 inches
+- **B.** 6 inches
+- **C.** 12 inches
+- **D.** 24 inches
 
-**Answer: D. Stop, protect it, and have it identified before digging on**
+**Answer: D. 24 inches**
 
-An unmarked line is treated as live, so the crew stops, protects it, and gets it identified before resuming to avoid a dangerous and costly strike.
+State law sets a tolerance zone of 24 inches on each side of the marked line. Hand tools are used until the line is exposed.
 
-### 307: Underground Service Alert (USA 811) (easy)
+### 307: Underground Service Alert (USA 811) (medium)
 
-Why is the one-call locate required by law rather than left to the crew's judgment?
+What should be done right away if a crew damages a gas line while digging?
 
-- **A.** Calling it in is the step that changes the printed scale on the agency's system map sheet
-- **B.** It affects only the agency's monthly water bill
-- **C.** Striking a gas or electric line can kill workers and bring liability
-- **D.** It sets the station's pump alternation cycle
+- **A.** Start the truck to move it out of the way
+- **B.** Bend the line over to stop the leak
+- **C.** Leave the area and call 911 and the utility
+- **D.** Cover the line with soil and move on
 
-**Answer: C. Striking a gas or electric line can kill workers and bring liability**
+**Answer: C. Leave the area and call 911 and the utility**
 
-Hitting an unmarked energized or gas line can be fatal and creates legal liability, so the one-call locate is a legal requirement before any excavation.
+Escaping gas can ignite. Move everyone upwind, keep ignition sources off, and call for help from a safe place.
 
 ### 308: Underground Service Alert (USA 811) (medium)
 
 A locate response is incomplete when the crew is ready to dig. What should they do?
 
-- **A.** Treat no response as a clear area
+- **A.** Start at the end farthest from the unmarked area
 - **B.** Hold off excavating until all responses are in
-- **C.** Dig the marked portion and finish the rest later
-- **D.** Begin machine excavation anywhere the first utility has already placed its marks on the ground
+- **C.** Dig by hand until the last utility has replied
+- **D.** Use the old maps to guess where the line is
 
 **Answer: B. Hold off excavating until all responses are in**
 
@@ -4010,246 +4010,246 @@ Digging is held until every utility has responded, because an incomplete locate 
 
 ### 309: Traffic control and MUTCD (medium)
 
-A crew sets up a lane closure on a 40 mph street. What governs the spacing of cones, the taper, and the advance signs?
+What does the California MUTCD call the area where work takes place in a traffic control zone?
 
-- **A.** The pump curve at the nearest lift station
-- **B.** The bedding class listed in the specification for the pipe being repaired
-- **C.** The MUTCD and the agency's traffic-control standards
-- **D.** The spill-reporting form carried in the truck
+- **A.** The termination area
+- **B.** The transition area
+- **C.** The activity area
+- **D.** The advance warning area
 
-**Answer: C. The MUTCD and the agency's traffic-control standards**
+**Answer: C. The activity area**
 
-Temporary traffic control follows the MUTCD and agency standards, which set advance warning distance, taper length, and device spacing for the posted speed.
+A zone has four parts: advance warning, transition, activity area (with buffer and work space), and termination.
 
 ### 310: Traffic control and MUTCD (medium)
 
-Why is an advance warning area placed well ahead of a work zone?
+In which order does a driver pass through the parts of a work zone?
 
-- **A.** So drivers can slow and merge before reaching the crew
-- **B.** So the gas meter can be tested before an entry
-- **C.** So the crew's tools can be stored there for the day
-- **D.** So the marking stakes showing the surveyed sewer invert can be set out there
+- **A.** Advance warning, transition, activity, termination
+- **B.** Activity, advance warning, transition, termination
+- **C.** Transition, advance warning, activity, termination
+- **D.** Advance warning, activity, transition, termination
 
-**Answer: A. So drivers can slow and merge before reaching the crew**
+**Answer: A. Advance warning, transition, activity, termination**
 
-The advance warning area gives drivers time to understand the closure and slow or change lanes before they reach the workers, reducing crash risk.
+Drivers are warned, then guided out of the lane, then pass the work, then return to normal travel.
 
-### 311: Traffic control and MUTCD (easy)
+### 311: Traffic control and MUTCD (medium)
 
-A flagger controls alternating one-way traffic past a work zone. What equipment is required for the role?
+Where should a flagger stand while controlling traffic?
 
-- **A.** A clipboard and a cup of coffee
-- **B.** High-visibility clothing and a stop/slow paddle
-- **C.** A grout pump and a loaded hopper of sealing material for the next manhole on the route
-- **D.** A locating sonde and a camera
+- **A.** In the center of the open lane facing the crew
+- **B.** On the shoulder, visible, with an escape route
+- **C.** Next to the trench, where workers can be heard
+- **D.** Behind the work truck, out of the drivers' view
 
-**Answer: B. High-visibility clothing and a stop/slow paddle**
+**Answer: B. On the shoulder, visible, with an escape route**
 
-A flagger wears high-visibility clothing and uses a stop/slow paddle so drivers can see them and follow clear signals safely through the work zone.
+A flagger stands off the travel lane, alone and in clear view, and plans where to go if a driver does not stop.
 
 ### 312: Traffic control and MUTCD (medium)
 
-Why are channelizing devices spaced evenly along a taper rather than bunched at the lane edge?
+What should be done with a warning sign that says "Flagger Ahead" when no flagger is working?
 
-- **A.** To mark the slope of the repaired pipe
-- **B.** To signal to the rest of the crew the exact minute the scheduled lunch break begins
-- **C.** To use up the spare cones carried on the truck
-- **D.** To guide drivers gradually and smoothly out of the closed lane
+- **A.** Move it closer to the crew
+- **B.** Turn it to face the crew
+- **C.** Leave it up for the next day
+- **D.** Cover it or take it down
 
-**Answer: D. To guide drivers gradually and smoothly out of the closed lane**
+**Answer: D. Cover it or take it down**
 
-An even taper leads traffic smoothly away from the work space, where a cluster of devices would not give drivers a clear path around the closure.
+Signs that do not match conditions teach drivers to ignore them. They are removed, covered, or turned.
 
-### 313: Traffic control and MUTCD (medium)
+### 313: Traffic control and MUTCD (hard)
 
-A lane closure is set up at night for an emergency repair. Which measure grows more important after dark?
+Which class of high-visibility vest has reflective bands and suits night work near fast traffic?
 
-- **A.** A louder nozzle fitted to the jetting truck
-- **B.** Reflective and lighted devices and adequate work-zone lighting
-- **C.** A larger printed scale on the face of the agency's paper collection-system map
-- **D.** Brightly dyed bedding placed in the trench
+- **A.** Class 2 without sleeves
+- **B.** Class 3
+- **C.** Class E pants only
+- **D.** Class 1
 
-**Answer: B. Reflective and lighted devices and adequate work-zone lighting**
+**Answer: B. Class 3**
 
-After dark, reflective and illuminated devices and good work-zone lighting make the setup and the crew visible to drivers, which cuts the risk of a crash.
+Class 3 garments have the most reflective and bright material and show the shape of the body, including the arms.
 
 ### 314: Traffic control and MUTCD (medium)
 
-Where should workers on foot position themselves relative to live traffic in a work zone?
+What is the main purpose of a truck-mounted attenuator?
 
-- **A.** Standing on the painted line dividing the lanes
-- **B.** Out in the open lane to watch for cars
-- **C.** Within the protected space, clear of the open lane
-- **D.** On the far sidewalk across the street from the work so they stay well out of the way
+- **A.** To light the work area during a night job
+- **B.** To hold cones while the crew sets the taper at the start
+- **C.** To absorb the impact of a vehicle that hits it
+- **D.** To carry extra water for the jetter crew
 
-**Answer: C. Within the protected space, clear of the open lane**
+**Answer: C. To absorb the impact of a vehicle that hits it**
 
-Workers stay inside the protected space, using the buffer and devices to separate them from passing vehicles rather than standing in or beside the live lane.
+The crash cushion on a shadow truck protects workers ahead of it and lowers the harm to people in the vehicle.
 
 ### 315: Traffic control and MUTCD (medium)
 
 Why is a buffer space left between the end of the taper and the first worker in a lane closure?
 
-- **A.** It gives an errant vehicle room to slow before reaching the crew
-- **B.** It stores the crew's spare cones for the day
-- **C.** It marks the slope of the repaired pipe
-- **D.** It is where the flagger parks the agency truck during the lane closure for the whole shift
+- **A.** It gives an errant vehicle room to slow down
+- **B.** It gives the crew a place to store spoil and pipe
+- **C.** It lets drivers stop to ask the crew questions
+- **D.** It gives the flagger a place to park a truck
 
-**Answer: A. It gives an errant vehicle room to slow before reaching the crew**
+**Answer: A. It gives an errant vehicle room to slow down**
 
 A longitudinal buffer absorbs an errant vehicle's stopping distance, so a stray car is less likely to reach the workers in the closed lane.
 
 ### 316: Trenching, hazmat and first aid (medium)
 
-At what trench depth does a protective system generally become required, and what is the exception?
+How far apart may ladders be in a trench 4 feet deep or more?
 
-- **A.** Twenty feet, regardless of the soil type
-- **B.** Only once standing water has begun to collect in the bottom of the excavation itself
-- **C.** Two feet in any kind of soil
-- **D.** Five feet, unless the excavation is cut in stable rock
+- **A.** A worker must be within 50 feet of one
+- **B.** A worker must be within 100 feet of one
+- **C.** A worker must be within 75 feet of one
+- **D.** A worker must be within 25 feet of one
 
-**Answer: D. Five feet, unless the excavation is cut in stable rock**
+**Answer: D. A worker must be within 25 feet of one**
 
-Protective systems are generally required at five feet or deeper, except in stable rock, and may be needed shallower where a competent person finds a hazard.
+OSHA calls for a ladder, ramp, or stairs within 25 feet of travel in trenches 4 feet or deeper.
 
 ### 317: Trenching, hazmat and first aid (medium)
 
-Who classifies the soil and selects sloping, shoring, or shielding for a repair trench?
+Which soil type is the least stable in OSHA's classification?
 
-- **A.** The nearest resident standing at the curb
-- **B.** The newest apprentice on the crew
-- **C.** A dispatcher giving directions to the field crew by radio from the office miles away
-- **D.** A competent person trained to identify and correct hazards
+- **A.** Type B, such as silt or loam
+- **B.** Type A, such as stiff clay
+- **C.** Stable rock with no cracks
+- **D.** Type C, such as sand or gravel
 
-**Answer: D. A competent person trained to identify and correct hazards**
+**Answer: D. Type C, such as sand or gravel**
 
-A competent person, trained and authorized, classifies the soil and chooses the protective system, and has the authority to stop work to correct a hazard.
+Type C soil includes granular soil and soil with water seeping from it. It needs the flattest slope, 1.5 to 1.
 
 ### 318: Trenching, hazmat and first aid (medium)
 
-A Safety Data Sheet is reviewed before a crew handles an odor-control chemical. What does the SDS provide?
+Which section of a safety data sheet gives the steps for a spill?
 
-- **A.** The printed scale found in the corner of the agency's collection-system map sheet
-- **B.** The type of fuel the service truck burns
-- **C.** The hazards, required PPE, handling, and first-aid guidance
-- **D.** The resale price of the chemical
+- **A.** Toxicological information
+- **B.** Transport information
+- **C.** Accidental release measures
+- **D.** Physical and chemical properties
 
-**Answer: C. The hazards, required PPE, handling, and first-aid guidance**
+**Answer: C. Accidental release measures**
 
-An SDS lists a product's hazards, the PPE needed, safe handling and storage, and first-aid steps, so the crew knows how to use it and respond to exposure.
+Section 6, accidental release measures, covers protection, containment, and cleanup.
 
 ### 319: Trenching, hazmat and first aid (medium)
 
-Why are collection-system workers trained on bloodborne pathogens?
+What illness can workers get from breathing mist or touching surfaces fouled with sewage?
 
-- **A.** The topic applies only to the agency's office administrative staff, not field crews
-- **B.** Raw wastewater can carry infectious organisms
-- **C.** Pathogens raise the flow velocity in the pipe
-- **D.** The training fixes the sewer's slope
+- **A.** Asbestosis
+- **B.** Gastroenteritis
+- **C.** High blood pressure
+- **D.** Color blindness
 
-**Answer: B. Raw wastewater can carry infectious organisms**
+**Answer: B. Gastroenteritis**
 
-Wastewater can hold infectious agents, so training covers exposure control, PPE, hygiene, and response to contact in order to protect the field crews.
+Bacteria and viruses in sewage can cause stomach illness with vomiting and diarrhea. Hand washing and avoiding mist lower the risk.
 
 ### 320: Trenching, hazmat and first aid (medium)
 
-A crew works a long, hot afternoon in full PPE. Which heat-illness prevention step applies?
+At what outdoor temperature must California employers have shade up and ready for workers?
 
-- **A.** Provide water, rest, and shade and watch for early symptoms
-- **B.** Remove the PPE to cool down quickly
-- **C.** Skip the water breaks to finish sooner
-- **D.** Push the crew to a much faster pace so the job finishes before the afternoon heat peaks
+- **A.** Above 80 F
+- **B.** Above 70 F
+- **C.** Above 95 F
+- **D.** Above 105 F
 
-**Answer: A. Provide water, rest, and shade and watch for early symptoms**
+**Answer: A. Above 80 F**
 
-Heat-illness prevention calls for water, rest, shade, and watching for early signs so a worker does not progress toward heat exhaustion or heat stroke.
+Cal/OSHA's heat rule calls for shade when the temperature exceeds 80 F. High-heat steps in some industries begin at 95 F.
 
 ### 321: Trenching, hazmat and first aid (medium)
 
-A worker gets wastewater splashed into an eye during a repair. What is the immediate first-aid step?
+How long should an eye be flushed after a splash of a corrosive chemical?
 
-- **A.** Wait to see whether the irritation passes
-- **B.** Finish the current pipe-coupling task before taking any time to rinse out the eye
-- **C.** Rub the eye with a gloved hand
-- **D.** Flush the eye with clean water right away
+- **A.** About 1 minute
+- **B.** At least 2 hours
+- **C.** About 10 seconds
+- **D.** At least 15 minutes
 
-**Answer: D. Flush the eye with clean water right away**
+**Answer: D. At least 15 minutes**
 
-Prompt flushing with clean water dilutes and removes the contaminant, and medical evaluation follows depending on the exposure and any symptoms.
+Flush for at least 15 minutes with clean water while holding the eyelids open, then get medical care.
 
 ### 322: Trenching, hazmat and first aid (medium)
 
 Why is heat stress a greater risk for a crew working inside a plastic-lined trench on a sunny day?
 
-- **A.** The trench walls give off chlorine gas
-- **B.** The trench depth sets the chlorine dose fed at the downstream treatment plant that day
-- **C.** Reflected heat and limited air movement raise body heat fast
-- **D.** The plastic lining lowers the oxygen level
+- **A.** The plastic blocks sunlight and cools the air
+- **B.** The plastic makes the workers use lighter gloves
+- **C.** Reflected heat raises body temperature
+- **D.** The plastic lets the groundwater warm the trench
 
-**Answer: C. Reflected heat and limited air movement raise body heat fast**
+**Answer: C. Reflected heat raises body temperature**
 
 A lined, shielded trench traps heat and limits air movement, so workers heat up quickly and need water, rest, shade, and monitoring to prevent heat illness.
 
-### 323: Environmental regulations, WDR and SSMP (medium)
+### 323: Environmental regulations, WDR and SSMP (hard)
 
-California's statewide requirements for sanitary sewer systems are aimed mainly at what outcome?
+What must an agency do within two hours under the 2022 statewide order if 1,000 gallons or more spills to surface water?
 
-- **A.** Reducing sanitary sewer overflows and requiring consistent reporting
-- **B.** Setting chlorine limits for drinking water
-- **C.** Approving building permits for housing tracts
-- **D.** Licensing the companies that build and sell the pumps used by public collection agencies
+- **A.** Notify the California Office of Emergency Services
+- **B.** Submit the certified final report to the state
+- **C.** Finish the repair of the pipe that failed
+- **D.** Hold a public meeting near the spill site
 
-**Answer: A. Reducing sanitary sewer overflows and requiring consistent reporting**
+**Answer: A. Notify the California Office of Emergency Services**
 
-The statewide order for sanitary sewer systems is designed to prevent and reduce overflows and to require standard reporting and management of the system.
+Spills of 1,000 gallons or more that reach or threaten surface water are reported to Cal OES within two hours of knowledge.
 
-### 324: Environmental regulations, WDR and SSMP (medium)
+### 324: Environmental regulations, WDR and SSMP (hard)
 
-An inspector finds a roof downspout and a sump pump both piped into a sanitary lateral. How is this classified and what follows?
+A 1,500-gallon spill soaks into a dry field and does not reach water. Which category is it under the 2022 statewide order?
 
-- **A.** A required backflow-prevention device fitted onto the building's private sewer lateral
-- **B.** An illicit connection adding inflow, marked for removal
-- **C.** A normal part of the sanitary design
-- **D.** A permitted connection the agency wants to keep
+- **A.** Category 4
+- **B.** Category 2
+- **C.** Category 3
+- **D.** Category 1
 
-**Answer: B. An illicit connection adding inflow, marked for removal**
+**Answer: B. Category 2**
 
-Stormwater sources tied to the sanitary sewer are illicit connections that add inflow and use capacity, so they are documented and scheduled for removal.
+Spills of 1,000 gallons or more that do not reach surface water are Category 2.
 
 ### 325: Environmental regulations, WDR and SSMP (medium)
 
-Why does excess inflow and infiltration work against the spill-prevention goals of the statewide order?
+A manhole overflows only during heavy rain and the pipe is clean. What does this suggest?
 
-- **A.** It improves treatment downstream
-- **B.** It is a condition the statewide general order specifically encourages agencies to allow
-- **C.** It lowers the station's pumping cost
-- **D.** It fills capacity meant for wastewater and raises wet-weather overflow risk
+- **A.** Grease has hardened at the manhole outlet
+- **B.** The manhole cover is too heavy for traffic
+- **C.** Roots have closed the pipe upstream
+- **D.** Storm flow is more than the pipe can carry
 
-**Answer: D. It fills capacity meant for wastewater and raises wet-weather overflow risk**
+**Answer: D. Storm flow is more than the pipe can carry**
 
-Clear water entering the sewer uses capacity intended for wastewater and can trigger overflows during storms, directly opposing the spill-reduction goal.
+When a clean pipe overflows in rain, the problem is capacity or I/I, not a blockage.
 
 ### 326: Environmental regulations, WDR and SSMP (medium)
 
-Which routine activity most directly supports the overflow-prevention aim of a Sewer System Management Plan?
+What does a fats, oils, and grease permit usually require of a restaurant?
 
-- **A.** Scheduled cleaning and root and grease control on problem lines
-- **B.** Printing an extra run of business cards for the agency's administrative staff
-- **C.** Repainting the outside of the agency office
-- **D.** Buying new chairs for the break room
+- **A.** To keep and clean a grease removal device
+- **B.** To pay for a new manhole in the street
+- **C.** To clean the public main behind the building
+- **D.** To pour hot water in the drain each night
 
-**Answer: A. Scheduled cleaning and root and grease control on problem lines**
+**Answer: A. To keep and clean a grease removal device**
 
-Routine cleaning and root and grease control on trouble-prone lines prevent the blockages behind most overflows, directly serving the plan's aim.
+Permits call for an interceptor or trap, regular pumping, and records that an inspector can check.
 
 ### 327: Records, reports and documentation (hard)
 
 A line has been cleaned four times this year and blocks again. What does its maintenance history point the supervisor toward?
 
-- **A.** Setting a new cover level with the road grade
-- **B.** Leaving the segment as sound and needing no further attention from any crew
+- **A.** Moving the segment to a different map page
+- **B.** Asking the residents to use less water at night
 - **C.** Scheduling CCTV to find a structural or capacity cause
-- **D.** Cleaning the line less often from now on
+- **D.** Buying a new jetter with a larger water tank
 
 **Answer: C. Scheduling CCTV to find a structural or capacity cause**
 
@@ -4257,79 +4257,79 @@ A record of repeat blockages flags a likely structural or capacity defect, so th
 
 ### 328: Records, reports and documentation (medium)
 
-What belongs in the closeout of a work order for a completed cleaning job?
+How should a crew record debris removed during a cleaning?
 
-- **A.** The full purchase price the agency originally paid for the combination truck that was used
-- **B.** The segment, the method used, findings, and time spent
-- **C.** The home address of the operator on the crew
-- **D.** The personal phone number of the city mayor
+- **A.** By time, such as before lunch or after lunch
+- **B.** By type and amount, such as heavy grease or light grit
+- **C.** By color, such as dark brown or light gray
+- **D.** By smell, such as strong, mild, or no odor
 
-**Answer: B. The segment, the method used, findings, and time spent**
+**Answer: B. By type and amount, such as heavy grease or light grit**
 
-Closing a work order records the segment cleaned, the method, any defects found, and the labor and equipment time, which builds the asset history.
+Standard terms for type and amount let planners compare lines and set the cleaning cycle.
 
 ### 329: Records, reports and documentation (medium)
 
-Why does the crew log the footage distance and clock position of each CCTV defect in the record?
+What is a "failure code" on a repair work order used for?
 
-- **A.** So the stored video file takes up less space
-- **B.** So a repair crew can relocate and orient to the defect later
-- **C.** So the pipe's slope can be recalculated
-- **D.** So the agency knows which color to repaint the lids of the manholes along the route
+- **A.** To unlock the maintenance program on the office computer
+- **B.** To group causes, such as roots, grease, or a break
+- **C.** To mark which employee caused the equipment to fail
+- **D.** To set the price that the resident will be charged
 
-**Answer: B. So a repair crew can relocate and orient to the defect later**
+**Answer: B. To group causes, such as roots, grease, or a break**
 
-Recording distance from the manhole and the clock position lets a later crew find the defect and know where on the pipe wall it sits for the repair.
+Codes let the agency count causes across many jobs and aim its program at the most common ones.
 
 ### 330: Records, reports and documentation (medium)
 
-A supervisor must report the agency's annual overflow performance. Which records support that report?
+What does "SSOs per 100 miles of sewer per year" let an agency do?
 
-- **A.** The purchase orders placed for routine office supplies over the course of the year
-- **B.** The truck-wash schedule kept by the yard
-- **C.** Logged spill events with volumes, causes, and responses
-- **D.** The crew's collected lunch receipts for the year
+- **A.** Count the manholes in each basin
+- **B.** Set the wages of its maintenance crews for the next year
+- **C.** Compare its spill rate with other agencies
+- **D.** Find the slope of its oldest sewers
 
-**Answer: C. Logged spill events with volumes, causes, and responses**
+**Answer: C. Compare its spill rate with other agencies**
 
-Reporting overflow performance draws on the logged spill records, including dates, volumes, causes, and corrective actions, as the rules require.
+Dividing by miles puts large and small systems on the same scale, so performance can be compared fairly.
 
-### 331: Records, reports and documentation (easy)
+### 331: Records, reports and documentation (medium)
 
-Why are easement and as-built records kept current and easy to retrieve?
+Why is each asset such as a manhole or pump given its own ID number?
 
-- **A.** They set the electric rate charged for the pumps
-- **B.** They are the records that control the running speed of the lift-station pump motor
-- **C.** They are needed by newly hired staff alone
-- **D.** Crews rely on them to locate and reach lines quickly
+- **A.** So crews can guess how old it is
+- **B.** So the public can order a new one
+- **C.** So its color can be matched on the map
+- **D.** So all work and cost can be tied to it
 
-**Answer: D. Crews rely on them to locate and reach lines quickly**
+**Answer: D. So all work and cost can be tied to it**
 
-Accurate easement and as-built records let crews find access rights and pipe locations fast, which matters in both routine work and emergencies.
+With an ID, inspections, repairs, and costs build a history that shows when the asset should be replaced.
 
 ### 332: Records, reports and documentation (medium)
 
-Condition grades from CCTV are stored in the asset system. What is the main use of that stored data?
+Which record would best show that a pump is wearing out?
 
-- **A.** Prioritizing repairs and planning capital work
-- **B.** Picking the flagger's weekly work schedule
-- **C.** Deciding the paint color for the agency's next new service-truck purchase order
-- **D.** Setting the thermostat in the agency office
+- **A.** A trend of falling flow and rising run time
+- **B.** A photo of the pump on the day it was installed
+- **C.** A copy of the purchase order for the pump
+- **D.** A list of the workers who cleaned the station
 
-**Answer: A. Prioritizing repairs and planning capital work**
+**Answer: A. A trend of falling flow and rising run time**
 
-Stored, graded condition data lets the agency rank defects, plan rehabilitation, and build its capital program from the pipe's actual recorded condition.
+Falling output with longer run time shows lost performance before the pump fails.
 
 ### 333: Records, reports and documentation (medium)
 
 A crew finishes a repair and the supervisor asks for photos and measurements for the file. Why document a completed repair this way?
 
-- **A.** It sets the station's pump alternation cycle
-- **B.** It records what was done for future reference and reporting
-- **C.** It changes the chlorine residual measured in the repaired line on the day of the work
-- **D.** It raises the resale value of the repaired pipe
+- **A.** It proves that the work was done on time
+- **B.** It records the work for later reference
+- **C.** It takes the place of testing the repair
+- **D.** It lets the contractor send a second bill
 
-**Answer: B. It records what was done for future reference and reporting**
+**Answer: B. It records the work for later reference**
 
 Photos and measurements of a finished repair document the work for the asset record, future crews, warranty, and any required reporting on the segment.
 
@@ -4337,101 +4337,101 @@ Photos and measurements of a finished repair document the work for the asset rec
 
 Why does an accurate records system matter when planning next year's cleaning schedule?
 
-- **A.** Records set the plant's chlorine dose
-- **B.** Records are kept strictly for the use of the agency's billing office and no one else
-- **C.** Histories show which lines foul fastest and need priority
-- **D.** Records replace the system map sheet
+- **A.** Histories show which crews like which streets
+- **B.** Histories tell how much rain is expected
+- **C.** Histories show which lines foul fastest
+- **D.** Histories set the hours that crews may work
 
-**Answer: C. Histories show which lines foul fastest and need priority**
+**Answer: C. Histories show which lines foul fastest**
 
 Maintenance histories reveal which segments block most often, so the schedule can put crews on the trouble-prone lines before they overflow.
 
 ### 335: Customer service and public communication (medium)
 
-A resident calls to report sewage backing up into their home. What is the professional first step for the responder?
+What questions help a dispatcher decide how urgent a sewer call is?
 
-- **A.** Gather the address and details and dispatch a crew to check the main
-- **B.** Hang up on the caller and set the matter aside to be handled sometime the following week
-- **C.** Promise a cash refund over the phone at once
-- **D.** Tell the resident the agency bears no blame
+- **A.** Is sewage coming out, where, and since when
+- **B.** Which crew cleaned the street last year
+- **C.** What is the caller's monthly sewer bill for that address
+- **D.** How old is the house, and who built it
 
-**Answer: A. Gather the address and details and dispatch a crew to check the main**
+**Answer: A. Is sewage coming out, where, and since when**
 
-The responder collects the address and symptoms and sends a crew to determine whether the main or the private lateral is at fault, acting promptly.
+Active sewage, its location, and its path to people or water decide how fast the crew must respond.
 
-### 336: Customer service and public communication (medium)
+### 336: Customer service and public communication (easy)
 
-Before planned maintenance that may briefly interrupt service, what is good practice toward affected residents?
+A crew must turn off a sewer lateral connection for two hours. What should the door notice tell the resident?
 
-- **A.** Wait until the work is finished to tell them
-- **B.** Bill them a fee for the advance notice itself
-- **C.** Ask all the affected residents to leave town for the full duration of the planned maintenance work
-- **D.** Notify them ahead of the work and its expected impacts
+- **A.** What the agency spent on pipe last year
+- **B.** How to repair the lateral without help
+- **C.** Which crew member will be on site that day
+- **D.** When to stop using water and whom to call
 
-**Answer: D. Notify them ahead of the work and its expected impacts**
+**Answer: D. When to stop using water and whom to call**
 
-Advance notice of planned work and its impacts lets residents prepare and heads off complaints, reflecting sound public-communication practice.
+A clear notice gives the time, what not to use, and a phone number, which prevents backups and complaints.
 
-### 337: Customer service and public communication (medium)
+### 337: Customer service and public communication (easy)
 
-An upset caller complains about a persistent odor near their home. How should the worker handle the call?
+A caller does not speak the same language as the employee. What is the best approach?
 
-- **A.** Argue that the odor the caller reports is impossible
-- **B.** Listen, log the complaint, and explain the next steps
-- **C.** Transfer the call from desk to desk until they give up
-- **D.** Flatly deny that the agency owns or maintains any sewers anywhere in that neighborhood
+- **A.** Speak louder and repeat the same words
+- **B.** Use the agency's interpreter or language line
+- **C.** End the call and wait for a neighbor to call about it
+- **D.** Ask the caller to send a letter in English
 
-**Answer: B. Listen, log the complaint, and explain the next steps**
+**Answer: B. Use the agency's interpreter or language line**
 
-Handling complaints tactfully means listening, recording the details, and explaining the response, which keeps public trust even with an angry caller.
+An interpreter helps the employee get the address and the problem right, which matters most in an emergency.
 
-### 338: Customer service and public communication (medium)
+### 338: Customer service and public communication (easy)
 
-Why is every sewer complaint from the public logged and tracked over time?
+What should be written in a complaint record besides the caller's name?
 
-- **A.** Patterns across complaints can reveal a developing system problem
-- **B.** The complaint log is maintained strictly for the use of the agency billing office
-- **C.** Logged complaints change the slope of the pipe
-- **D.** The logs set the lift stations' pump alternation cycle
+- **A.** Date, location, problem, and action taken
+- **B.** The weather forecast for the week
+- **C.** The total number of calls that day
+- **D.** The employee's opinion of the caller
 
-**Answer: A. Patterns across complaints can reveal a developing system problem**
+**Answer: A. Date, location, problem, and action taken**
 
-Tracking complaints can reveal clusters, such as repeated backups or odors in one area, that point to a line needing inspection or repair.
+These facts let staff follow up and spot patterns. Opinions do not belong in the record.
 
-### 339: Customer service and public communication (easy)
+### 339: Customer service and public communication (medium)
 
-A passerby asks a field crew what they are doing at an open manhole. What is the appropriate response?
+A resident wants to film the crew at work from the sidewalk. What should the crew do?
 
-- **A.** Tell the person to phone the governor's office
-- **B.** Invite the curious passerby to climb down into the open manhole for a closer look at the work
-- **C.** Briefly explain the work and keep the person back from it
-- **D.** Ignore the person and keep working in silence
+- **A.** Stop work and leave without a word
+- **B.** Ask them to come closer for a better view
+- **C.** Keep them at a safe distance and carry on
+- **D.** Take the phone until the work is finished
 
-**Answer: C. Briefly explain the work and keep the person back from it**
+**Answer: C. Keep them at a safe distance and carry on**
 
-A brief, courteous explanation keeps good public relations, and keeping the person clear of the work zone protects their safety and the crew's.
+People may film from a public place. The crew's concern is to keep them outside the work area.
 
 ### 340: Customer service and public communication (medium)
 
-A service call turns out to be a blockage in the owner's private lateral. What should the crew explain?
+A resident says that a crew damaged a lawn sprinkler. What should the crew member do?
 
-- **A.** That the agency will repair the private lateral at no cost
-- **B.** That the downstream treatment plant staff are the ones to blame for the backup at the house
-- **C.** That the owner should expect to hear little more about it
-- **D.** That the private lateral is the owner's responsibility and a plumber is needed
+- **A.** Promise that the agency will pay that day for the damage
+- **B.** Give the resident the name of a gardener
+- **C.** Say that the sprinkler was already broken
+- **D.** Take photos, note it, and tell the supervisor
 
-**Answer: D. That the private lateral is the owner's responsibility and a plumber is needed**
+**Answer: D. Take photos, note it, and tell the supervisor**
 
-Clearly explaining that the lateral past the cleanout is the owner's responsibility, and that a plumber is needed, is accurate and helpful service.
+The crew records the facts and passes the claim on. Decisions about payment are made by the agency.
 
 ### 341: Customer service and public communication (medium)
 
 A reporter arrives at a spill site and asks the field crew questions. What is the correct crew response?
 
-- **A.** Tell the reporter there is no spill at all
-- **B.** Give the reporter a detailed on-the-spot technical briefing
+- **A.** Say "no comment" and turn off the lights
+- **B.** Give an estimate of the spill's cost and cause
 - **C.** Refer the reporter to the designated agency spokesperson
-- **D.** Order the reporter to leave the public street where the spill response is underway immediately
+- **D.** Let the newest crew member answer
 
 **Answer: C. Refer the reporter to the designated agency spokesperson**
 
@@ -4442,9 +4442,9 @@ Field crews refer media to the agency's designated spokesperson so that public i
 Why does prompt, courteous handling of a stoppage complaint matter beyond fixing the pipe?
 
 - **A.** It maintains public trust and cooperation with the agency
-- **B.** It decides the brand of paint used on the covers of the manholes along the street
-- **C.** It sets the pipe's installed slope
-- **D.** It raises the resale value of the service truck
+- **B.** It takes the place of finding the cause
+- **C.** It lowers the number of cleanings needed
+- **D.** It lets the agency avoid recording the complaint
 
 **Answer: A. It maintains public trust and cooperation with the agency**
 
@@ -4454,62 +4454,62 @@ Good complaint handling builds public trust and cooperation, which helps the age
 
 A supervisor assigns a two-person crew to a confined-space cleaning task. What must the assignment account for first?
 
-- **A.** The brand of paint most recently applied to the covers of the manholes on the route
-- **B.** The crew's preferred lunch hour that day
-- **C.** The resale value of the equipment used
-- **D.** Trained entrant, attendant, and the required rescue arrangement
+- **A.** The number of manholes the crew can open in a day
+- **B.** The two workers who finished the last job first
+- **C.** The cost of the tools and the cleaning chemicals
+- **D.** Trained entrant, attendant, and rescue plan
 
-**Answer: D. Trained entrant, attendant, and the required rescue arrangement**
+**Answer: D. Trained entrant, attendant, and rescue plan**
 
 A confined-space job needs a trained entrant and attendant and a rescue plan, so the supervisor confirms roles and coverage before assigning the task.
 
-### 344: Training, planning and supervision (medium)
+### 344: Training, planning and supervision (easy)
 
-Why does a supervisor verify that a work order has the correct location and scope before the crew leaves?
+What does a work order priority such as "emergency" tell a crew?
 
-- **A.** Verification sets the pump alternation cycle
-- **B.** Wrong information sends the crew to the wrong site or task
-- **C.** Checking the work order changes the chlorine dose fed at the downstream plant that day
-- **D.** The work order fixes the pipe's slope
+- **A.** Finish it by the end of the month
+- **B.** Respond now, ahead of scheduled work
+- **C.** Save it until a full crew is present
+- **D.** Do it when the weather is dry
 
-**Answer: B. Wrong information sends the crew to the wrong site or task**
+**Answer: B. Respond now, ahead of scheduled work**
 
-Confirming the work-order location, segment, and scope keeps the crew from arriving unprepared or at the wrong place, wasting a trip and delaying the work.
+Priority codes sort work by risk. Emergency means active harm, such as a spill or a missing cover.
 
 ### 345: Training, planning and supervision (medium)
 
 A crew will tackle an unfamiliar trenchless repair method. What is the supervisor's training responsibility?
 
-- **A.** Ensure the crew is trained on the method and its hazards before starting
-- **B.** Let the crew learn it by trial during the live job
-- **C.** Assign it to the least experienced worker alone
-- **D.** Hand the crew the manufacturer's sales brochure and expect them to work it out on site
+- **A.** Train the crew on it and its hazards first
+- **B.** Let the crew learn the method on the first live job
+- **C.** Choose the fastest worker to try it alone
+- **D.** Ask the supplier to do the work each time
 
-**Answer: A. Ensure the crew is trained on the method and its hazards before starting**
+**Answer: A. Train the crew on it and its hazards first**
 
 Supervisors ensure crews are trained on a new method and its hazards before the work, so the job is done safely and correctly rather than by guesswork.
 
 ### 346: Training, planning and supervision (medium)
 
-Why does a supervisor plan materials and equipment before dispatching a repair crew?
+A crew needs a coupling that is not in stock. What is the best way to avoid this in the future?
 
-- **A.** So the crew's pay rate is set for the day
-- **B.** So the crew arrives with what the job needs and avoids return trips
-- **C.** So the agency knows which radio station to play in the cab of the service truck
-- **D.** So the pipe's installed slope is recorded
+- **A.** Order one of each fitting made by the supplier
+- **B.** Set a minimum stock level that triggers an order
+- **C.** Wait to order until the part is needed again
+- **D.** Ask each crew to hide spare parts in its truck
 
-**Answer: B. So the crew arrives with what the job needs and avoids return trips**
+**Answer: B. Set a minimum stock level that triggers an order**
 
-Planning the pipe, fittings, and tools the repair needs keeps the crew from arriving short and having to leave and return, which delays the restoration.
+A reorder point keeps common repair parts on hand without filling the storeroom with slow-moving items.
 
 ### 347: Training, planning and supervision (easy)
 
 A new hire shadows an experienced operator during jetting. What is the main purpose of this on-the-job training?
 
-- **A.** Filling an empty seat on the truck for the day
-- **B.** Lowering the segment's recorded install year
+- **A.** Letting the new hire set the crew's schedule
+- **B.** Reducing the number of cones that are needed
 - **C.** Building safe, correct skills under experienced guidance
-- **D.** Setting the exact minute the crew's lunch break begins each working day
+- **D.** Testing the new hire's driving on city streets
 
 **Answer: C. Building safe, correct skills under experienced guidance**
 
@@ -4519,9 +4519,9 @@ On-the-job training under an experienced operator builds the new worker's safe, 
 
 A supervisor notices a crew skipping a step in the cleaning procedure. What is the right response?
 
-- **A.** Reassign the whole crew to office work for the rest of the month as a response
-- **B.** Wait and note it in the annual review
-- **C.** Ignore it since the job still gets finished
+- **A.** Do the step for them and leave it out of the log
+- **B.** Report the crew to the state licensing board
+- **C.** Skip the step from then on to save the crew's time
 - **D.** Coach the crew on the correct procedure and why it matters
 
 **Answer: D. Coach the crew on the correct procedure and why it matters**
@@ -4532,10 +4532,10 @@ Coaching the crew on the correct procedure and its purpose corrects the practice
 
 Why does a supervisor balance crew workload across the week's scheduled segments?
 
-- **A.** So the chlorine dose at the plant can be lowered
+- **A.** So that work orders can be closed without review
 - **B.** So crews and equipment are used steadily without overload
-- **C.** So the pipe slope stays within the specification
-- **D.** So the manhole covers along the route get repainted on a fixed rotation schedule
+- **C.** So that each crew cleans the same streets twice
+- **D.** So that the busiest crew gets the most overtime
 
 **Answer: B. So crews and equipment are used steadily without overload**
 
@@ -4545,12 +4545,12 @@ Spreading the scheduled segments across the week keeps crews and equipment produ
 
 A crew member reports they are not confident operating a new shoring system. How should the supervisor act?
 
-- **A.** Tell the worker to use it and figure it out live
-- **B.** Send the worker home for the day and leave the shoring task undone on the crew schedule
-- **C.** Arrange hands-on training before the worker uses it in the field
-- **D.** Assign the task to that worker without any training
+- **A.** Ask them to watch a video and begin the next day
+- **B.** Move them to a job with no equipment at all
+- **C.** Arrange hands-on training before field use
+- **D.** Tell them that confidence will come with time
 
-**Answer: C. Arrange hands-on training before the worker uses it in the field**
+**Answer: C. Arrange hands-on training before field use**
 
 Arranging hands-on training before field use ensures the worker can set up and use the protective system safely rather than learning it during a live dig.
 

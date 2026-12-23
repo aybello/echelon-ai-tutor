@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "8be4fa86a4f945c9ff76791051504a5f0618f332638bb7f0e3bcb2993d8e2220",
+  "sha256": "9181b732f208d7daf382d179b7abf59f0e25d6321c236b3c18e41c590962c816",
   "modules": {
     "Operations and maintenance": 151,
     "Tools and equipment": 92,
@@ -24,9 +24,9 @@
     "Math": 43
   },
   "difficulty": {
-    "hard": 80,
-    "medium": 357,
-    "easy": 63
+    "hard": 85,
+    "medium": 349,
+    "easy": 66
   },
   "topics": {
     "Mechanical cleaning of gravity sewers": 11,
@@ -69,8 +69,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0,
-      "shortestRate": 0.002857142857142857,
+      "longestRate": 0.24,
+      "shortestRate": 0.12,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

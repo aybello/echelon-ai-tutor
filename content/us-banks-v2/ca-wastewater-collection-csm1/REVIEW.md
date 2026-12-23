@@ -966,18 +966,18 @@ A jetter hose reel is found on which kind of equipment?
 
 The reel stores the long high-pressure hose that is fed into the sewer from the unit.
 
-### 75: Cleaning equipment (hard)
+### 75: Cleaning equipment (medium)
 
-Why might a crew choose a bucket machine over a jetter for a line packed with sand and stones?
+A bucket machine is set up over two manholes. What is the main limit on where it can be used?
 
-- **A.** The bucket restores lost pipe slope by scraping the invert smooth
-- **B.** The bucket scoops and drags out heavy material the jet may only move
-- **C.** The bucket pushes debris downstream faster than a jet nozzle can move it
-- **D.** The bucket dissolves hardened grease with heated chemical foam
+- **A.** It needs the line to be dry for a full day
+- **B.** It needs access to a manhole at each end of the line
+- **C.** It needs a water supply of at least 60 gpm
+- **D.** It works only in lines smaller than 6 inches
 
-**Answer: B. The bucket scoops and drags out heavy material the jet may only move**
+**Answer: B. It needs access to a manhole at each end of the line**
 
-Heavy grit can be pushed along by water. A bucket pulls it out of the line and carries it to a manhole for removal.
+Cables run between two manholes to pull the bucket through the line, so both manholes must be reachable.
 
 ### 76: Inspection equipment (easy)
 
@@ -1761,16 +1761,16 @@ A hazardous atmosphere can overcome someone whose head is in the opening. Reachi
 
 ### 136: Hazardous atmospheres and gas detection awareness (easy)
 
-Besides toxic gases, what else does a multi-gas meter check in the air?
+A multi-gas meter reads 20.9 percent oxygen in fresh air. What does this show?
 
-- **A.** The level of oxygen
-- **B.** The temperature of water in the main
-- **C.** The moisture in the nearby soil
-- **D.** The velocity of flow at the invert
+- **A.** The oxygen sensor is reading normal air
+- **B.** The oxygen sensor needs to be replaced
+- **C.** The space is enriched with oxygen
+- **D.** The air has too little oxygen for work
 
-**Answer: A. The level of oxygen**
+**Answer: A. The oxygen sensor is reading normal air**
 
-Atmospheric testing looks at oxygen, flammable gas and toxic gases such as hydrogen sulfide.
+Normal air is about 20.9 percent oxygen, so this is the reading expected when the meter is zeroed in fresh air.
 
 ### 137: Hazardous atmospheres and gas detection awareness (easy)
 
@@ -1980,18 +1980,18 @@ What does an advance warning sign tell drivers?
 
 Warning signs give drivers time to respond before they reach the crew.
 
-### 153: Traffic control and work-zone awareness (medium)
+### 153: Traffic control and work-zone awareness (easy)
 
-What is the job of an arrow board on a work truck?
+What should a worker do before stepping from behind a truck in a street work zone?
 
-- **A.** To measure the speed of passing cars
-- **B.** To list the day's job assignments and times for the crew
-- **C.** To show approaching drivers how to move past the work
-- **D.** To record plates of nearby vehicles
+- **A.** Turn on the vest light and run across
+- **B.** Wave at the drivers and walk straight out
+- **C.** Stop and look for traffic in both directions
+- **D.** Call the traffic office for permission
 
-**Answer: C. To show approaching drivers how to move past the work**
+**Answer: C. Stop and look for traffic in both directions**
 
-Boards display a lane shift or caution pattern so drivers know what to do well ahead of the crew.
+Drivers may not see a person who steps out from behind a vehicle. Look first and stay inside the marked work area.
 
 ### 154: Traffic control and work-zone awareness (medium)
 
@@ -3124,18 +3124,18 @@ Why does it matter to report a map that shows a manhole in the wrong place?
 
 Accurate maps help crews find structures, plan work and respond to emergencies, so mistakes should be corrected.
 
-### 241: Underground Service Alert and 811 (easy)
+### 241: Underground Service Alert and 811 (medium)
 
-Why do crews contact 811 before digging?
+How long before digging must a crew normally contact 811 in California?
 
-- **A.** To ask for the sewer map to be printed out
-- **B.** To order a trench shield for the repair job
-- **C.** To have buried utility lines located and marked
-- **D.** To get a permit to close the street to traffic
+- **A.** At least thirty days ahead
+- **B.** At least six months ahead
+- **C.** At least two working days ahead
+- **D.** At least one hour ahead
 
-**Answer: C. To have buried utility lines located and marked**
+**Answer: C. At least two working days ahead**
 
-The service notifies utility owners, who mark their buried lines so crews can avoid hitting them.
+California law calls for notice at least two working days before digging, not counting the date of the call, and no more than 14 calendar days ahead.
 
 ### 242: Underground Service Alert and 811 (medium)
 
@@ -3579,31 +3579,31 @@ Why service a grease interceptor on a set schedule?
 
 An interceptor only works until it fills, so regular pumping keeps captured grease from carrying over into the sewer.
 
-### 276: Mechanical cleaning equipment in gravity lines (easy)
+### 276: Mechanical cleaning equipment in gravity lines (medium)
 
-A crew pulls a scraper tool between two manholes on cables. What is it?
+What is the danger of using a power rodder without a guide hose between the machine and the manhole?
 
-- **A.** A self-driving push camera unit
-- **B.** A manhole-mounted smoke blower
-- **C.** A bucket machine
-- **D.** A high-pressure hydraulic jetter
+- **A.** The cutter can come off and roll downstream
+- **B.** The engine can stall when the line is empty
+- **C.** The turning rods can whip and strike a worker
+- **D.** The rods can cool too quickly and become stuck
 
-**Answer: C. A bucket machine**
+**Answer: C. The turning rods can whip and strike a worker**
 
-A bucket machine is winched back and forth between manholes to drag heavy settled material out of the line.
+A guide hose holds the turning rods and keeps them from whipping or catching clothing at the manhole.
 
 ### 277: Mechanical cleaning equipment in gravity lines (medium)
 
-Which tool uses spinning chains to knock scale and grease off the wall?
+Which nozzle is suited to opening a complete blockage in a sewer?
 
-- **A.** A rotating rear-jet nozzle
-- **B.** A chain flail cutter
-- **C.** A root control foaming wand
-- **D.** A handheld magnetic locator
+- **A.** A nozzle with rear jets and no forward jet
+- **B.** A penetrating nozzle with a forward jet
+- **C.** A wide fan nozzle for washing walls
+- **D.** A nozzle with its openings taped shut
 
-**Answer: B. A chain flail cutter**
+**Answer: B. A penetrating nozzle with a forward jet**
 
-A chain flail spins lengths of chain against the wall to break loose hardened grease and scale.
+A forward jet cuts into the blockage ahead while the rear jets pull the hose along.
 
 ### 278: Principles of root control (medium)
 
@@ -3735,18 +3735,18 @@ Why does a jetter carry several nozzle styles?
 
 Nozzles vary in jet angle and purpose, such as flushing, penetrating a blockage or cutting roots.
 
-### 288: Cleaning equipment (easy)
+### 288: Cleaning equipment (medium)
 
-What is the vacuum or debris tank on a combination truck for?
+What should be checked before unloading the debris tank of a combination truck?
 
-- **A.** To carry extra fuel for the truck engine
-- **B.** To hold material sucked from the line
-- **C.** To mix the foam used for root control
-- **D.** To store clean water for the jetter hose
+- **A.** That the jetting nozzle is still on the hose
+- **B.** That the disposal site is approved for the waste
+- **C.** That the next work order has been printed out
+- **D.** That the water tank has been filled to the top
 
-**Answer: B. To hold material sucked from the line**
+**Answer: B. That the disposal site is approved for the waste**
 
-The debris tank stores grit, sludge and water drawn up by the vacuum until it is hauled off for disposal.
+Sewer debris holds pathogens and may hold other wastes. It goes only to a site that is approved to take it.
 
 ### 289: Inspection equipment (medium)
 
@@ -3854,16 +3854,16 @@ Slings weaken as fibers or wires break, so a damaged sling is removed before it 
 
 ### 297: Lifting, hoisting and vehicle-mounted equipment (medium)
 
-What does a davit arm at a manhole do?
+What is the safest way to move a heavy manhole cover once it is lifted out?
 
-- **A.** It measures the depth from rim to flow
-- **B.** It drives the camera crawler down the pipe
-- **C.** It seals the opening from surface water
-- **D.** It supports a hoist over the opening
+- **A.** Carry it at chest height to the truck
+- **B.** Kick it aside with a safety boot
+- **C.** Stand it on edge and roll it with one hand
+- **D.** Slide it flat with the hook and keep feet clear
 
-**Answer: D. It supports a hoist over the opening**
+**Answer: D. Slide it flat with the hook and keep feet clear**
 
-A davit arm holds a winch or hoist over the opening so tools and an entrant can be lowered and raised safely.
+Covers weigh 100 pounds or more. Sliding with a tool keeps hands and feet out from under the cover.
 
 ### 298: Maintenance and care of tools (medium)
 
@@ -3984,16 +3984,16 @@ A small circle at a point on the line is the common symbol for a manhole; the le
 
 ### 307: Reading collection-system maps and symbols (medium)
 
-What do a rim and an invert number at a manhole give a crew?
+A sewer drops 2 feet over a length of 400 feet. What is its slope in percent?
 
-- **A.** The pipe material in that section
-- **B.** The flow rate passing the manhole
-- **C.** The last cleaning date for the line
-- **D.** Elevations to find the pipe depth
+- **A.** 2.0 percent
+- **B.** 0.2 percent
+- **C.** 5.0 percent
+- **D.** 0.5 percent
 
-**Answer: D. Elevations to find the pipe depth**
+**Answer: D. 0.5 percent**
 
-Rim and invert elevations let a crew work out how deep the structure and pipe are below the surface.
+Slope is drop divided by length: 2 / 400 = 0.005, or 0.5 percent.
 
 ### 308: Using maps in the field (medium)
 
@@ -4023,16 +4023,16 @@ The stated scale, such as one inch to one hundred feet, is what turns a map meas
 
 ### 310: Map discrepancies in the field (medium)
 
-A field manhole has more incoming pipes than the map shows. What should the crew do?
+Which map feature helps a crew see how high the ground is between two manholes?
 
-- **A.** Mark the extra pipes on the map at once
-- **B.** Report it so records are updated
-- **C.** Treat the printed map as final and move on
-- **D.** Seal the extra pipes until they are mapped
+- **A.** Street names and house numbers
+- **B.** Contour lines or spot elevations
+- **C.** Parcel lines and owner names
+- **D.** North arrow and map scale
 
-**Answer: B. Report it so records are updated**
+**Answer: B. Contour lines or spot elevations**
 
-Differences found in the field are reported through the agency process so the maps and records can be corrected.
+Contour lines join points of equal elevation, so they show rises and low spots along a route.
 
 ### 311: Job-site hazard recognition (easy)
 
@@ -4088,29 +4088,29 @@ Most confined-space deaths include would-be rescuers, because the hazard that dr
 
 ### 315: Hazardous atmospheres and gas detection awareness (medium)
 
-Why is a manhole atmosphere tested from the top down before entry?
+A manhole is 12 feet deep. How should its air be sampled before entry?
 
-- **A.** Gases can layer at different depths
-- **B.** The pipe slope changes along the structure
-- **C.** The meter can read only the deepest air
-- **D.** The flow is fastest near the pipe invert
+- **A.** At the top, the middle, and the bottom
+- **B.** At the surface, one foot from the ring
+- **C.** At the top only, just below the cover
+- **D.** At the bottom only, near the water
 
-**Answer: A. Gases can layer at different depths**
+**Answer: A. At the top, the middle, and the bottom**
 
-Some gases sink and others rise, so sampling at several depths gives a truer picture than one reading.
+Some gases are heavier than air and some are lighter, so the air is checked at several depths, about every 4 feet.
 
 ### 316: Hazardous atmospheres and gas detection awareness (medium)
 
-What does a low-oxygen alarm on a gas meter warn a crew about?
+What does an LEL reading on a gas meter describe?
 
-- **A.** A high flow rate entering the manhole
-- **B.** A steep slope in the pipe downstream
-- **C.** Air unsafe to breathe in the space
-- **D.** A blockage forming in the pipe below
+- **A.** How much oxygen is left in the space
+- **B.** How strong the odor is in the manhole
+- **C.** How close the gas is to being able to burn
+- **D.** How long the entrant may stay inside
 
-**Answer: C. Air unsafe to breathe in the space**
+**Answer: C. How close the gas is to being able to burn**
 
-A low-oxygen reading means the air is oxygen deficient and can cause collapse, so the crew does not enter.
+LEL is the lower explosive limit. The reading is the percent of the lowest concentration that could ignite.
 
 ### 317: Utility-location awareness (medium)
 
@@ -4179,16 +4179,16 @@ A cave-in happens fast and the soil is heavy, so shoring, a shield or sloping pr
 
 ### 322: Trenching and shoring awareness (medium)
 
-Where should the spoil pile sit relative to the trench edge?
+How far back from a trench edge must spoil and equipment be kept, as a minimum?
 
-- **A.** Set well back from the edge
-- **B.** Dropped into the bottom of the trench
-- **C.** Spread across the open trench top
-- **D.** Piled right along the trench edge
+- **A.** 2 feet
+- **B.** 10 feet
+- **C.** 1 foot
+- **D.** 6 inches
 
-**Answer: A. Set well back from the edge**
+**Answer: A. 2 feet**
 
-Spoil kept back from the edge keeps its weight off the wall and keeps soil and tools from rolling in.
+OSHA rules call for spoil, tools, and equipment to be kept at least 2 feet from the edge, or held back by a barrier.
 
 ### 323: Personal protective equipment and hygiene (easy)
 
@@ -4244,16 +4244,16 @@ Closed, upright containers are far less likely to spill or leak and expose worke
 
 ### 327: Electrical, lockout/tagout and mechanical energy awareness (medium)
 
-Why is a pump's disconnect locked out before a worker services it?
+After locking out a pump, what step proves that it will not start?
 
-- **A.** So the pump logs its own run hours
-- **B.** So the pump runs slower during service
-- **C.** So the pump warms up before a restart
-- **D.** So it stays off during the work
+- **A.** Listen at the pump for one full minute
+- **B.** Read the hour meter and write down the time
+- **C.** Ask the last operator if it was turned off
+- **D.** Try the start switch and check for zero energy
 
-**Answer: D. So it stays off during the work**
+**Answer: D. Try the start switch and check for zero energy**
 
-A lock on the disconnect keeps the pump from being energized and starting while someone is working on it.
+Trying the controls after lockout confirms that the right source was isolated. Return the switch to off afterward.
 
 ### 328: Electrical, lockout/tagout and mechanical energy awareness (medium)
 
@@ -4268,18 +4268,18 @@ Why is a tag added along with the lock during lockout/tagout?
 
 The tag identifies the worker and the reason, warning others not to restore power until that worker clears it.
 
-### 329: General regulatory and permit awareness (medium)
+### 329: General regulatory and permit awareness (hard)
 
-Why does an agency track and report its overflows as required?
+How is a spill classed under the 2022 statewide sewer order if any amount reaches a creek?
 
-- **A.** To protect public health and waterways
-- **B.** To choose the pipe material for repairs
-- **C.** To set the sewer rate charged to homes
-- **D.** To schedule the pump runs at a station
+- **A.** Category 1
+- **B.** Category 3
+- **C.** Category 2
+- **D.** Category 4
 
-**Answer: A. To protect public health and waterways**
+**Answer: A. Category 1**
 
-Reporting overflows lets regulators and the public respond to protect health and waterways, as rules require.
+A spill of any volume that reaches surface water is Category 1. The other categories are for spills that do not reach surface water.
 
 ### 330: General regulatory and permit awareness (medium)
 
@@ -4309,16 +4309,16 @@ The one-call center notifies member utilities, who then mark the paths of their 
 
 ### 332: Underground Service Alert and 811 (medium)
 
-Why expose a line carefully even after utilities are marked?
+What does a red locate mark on the pavement stand for?
 
-- **A.** The marks list the owner of the surface
-- **B.** The marks show the exact depth to dig
-- **C.** The marks raise the slope of the line
-- **D.** The marks show only approximate paths
+- **A.** A sewer or drain line
+- **B.** A natural gas line
+- **C.** A potable water line
+- **D.** An electric power line
 
-**Answer: D. The marks show only approximate paths**
+**Answer: D. An electric power line**
 
-Locate marks show the approximate path, not the exact depth or position, so lines are exposed by careful digging.
+In the uniform color code red is electric, yellow is gas or oil, blue is potable water, and green is sewer and drain.
 
 ### 333: Traffic control devices (medium)
 
@@ -4465,16 +4465,16 @@ Closing only after verification keeps the record accurate and shows the work was
 
 ### 344: Customer service and public communication (medium)
 
-A resident asks a Grade 1 worker a question beyond the worker's knowledge. Best response?
+A resident reports a slow drain in only one bathroom sink. What is the most likely location of the problem?
 
-- **A.** Refer it to the supervisor
-- **B.** Offer a quick guess to end the talk
-- **C.** Tell the resident it is not your concern
-- **D.** Make up an answer to sound certain
+- **A.** The plumbing inside the house
+- **B.** The public main in the street
+- **C.** The pump station wet well
+- **D.** The trunk sewer downstream
 
-**Answer: A. Refer it to the supervisor**
+**Answer: A. The plumbing inside the house**
 
-Passing an unfamiliar question to the supervisor or office keeps the information accurate and the resident informed.
+A problem at a single fixture points to the house plumbing. A main blockage usually affects the lowest drains first.
 
 ### 345: Customer service and public communication (easy)
 
@@ -4621,16 +4621,16 @@ Manholes are permit-required because they can hold or develop a hazardous atmosp
 
 ### 356: Permit-required confined space entry (medium)
 
-During an entry the attendant at the surface has which core duty?
+May the attendant at a permit-required entry also run the vacuum truck?
 
-- **A.** Monitor the entrant and call for rescue if needed
-- **B.** Complete the written entry permit for the job
-- **C.** Log the equipment serial numbers in use
-- **D.** Drive the combination truck to the next site
+- **A.** No, the attendant must stay with the entry
+- **B.** Yes, if the entrant can be heard at all times
+- **C.** Yes, if the supervisor agrees over the radio
+- **D.** Yes, if both of the manholes are close together
 
-**Answer: A. Monitor the entrant and call for rescue if needed**
+**Answer: A. No, the attendant must stay with the entry**
 
-The attendant stays outside, keeps watch on the entrant, maintains contact, and summons trained rescue, and does not enter to attempt a rescue alone.
+An attendant may not do work that takes attention away from the entrants.
 
 ### 357: Permit-required confined space entry (medium)
 
@@ -4697,18 +4697,18 @@ A crew sets up to open a manhole in a traffic lane. What should be placed first 
 
 Advance warning signs come first so drivers are alerted before they reach the taper and work zone, giving them time to slow and merge.
 
-### 362: Traffic control and work-zone safety (medium)
+### 362: Traffic control and work-zone safety (hard)
 
-Traffic cones in a work zone are arranged in a taper mainly to do what?
+About how long is the merging taper for a 12-foot lane closure on a 40 mph street, using L = WS²/60?
 
-- **A.** Guide drivers gradually out of the closed lane
-- **B.** Reserve parking for the service truck
-- **C.** Show where the crew takes its breaks
-- **D.** Mark the exact center of the roadway
+- **A.** 320 feet
+- **B.** 640 feet
+- **C.** 160 feet
+- **D.** 80 feet
 
-**Answer: A. Guide drivers gradually out of the closed lane**
+**Answer: A. 320 feet**
 
-A cone taper channels traffic smoothly out of the closed lane before the work area rather than forcing an abrupt lane change at the site.
+L = 12 x 40 x 40 / 60 = 320 feet. The formula is used for speeds of 40 mph or less.
 
 ### 363: Traffic control and work-zone safety (medium)
 
@@ -4738,7 +4738,7 @@ The first priority is to stop or contain the spill and keep it out of surface wa
 
 ### 365: Sanitary sewer overflow response and reporting (hard)
 
-A sanitary sewer overflow has reached a creek. Under the statewide sewer order, who must be notified within two hours?
+An overflow of 2,000 gallons has reached a creek. Under the statewide sewer order, who must be notified within two hours?
 
 - **A.** The State Office of Emergency Services
 - **B.** The pipe manufacturer's representative
@@ -4829,16 +4829,16 @@ Lockout/tagout keeps the pump from being energized unexpectedly while a worker i
 
 ### 372: Lockout, atmosphere and chemical hazards (medium)
 
-A worker will handle a root-control or degreasing chemical in the field. Which document gives its hazards and first aid?
+Which pictogram on a chemical label warns that the product can burn skin or eat away metal?
 
-- **A.** The system map legend
-- **B.** The pipe material specification
-- **C.** The safety data sheet for the product
-- **D.** The monthly cleaning schedule
+- **A.** A gas cylinder standing next to a small tree
+- **B.** A flame burning above a solid black line
+- **C.** A test tube dripping on a hand and a bar
+- **D.** A dead fish lying beside a leafless tree
 
-**Answer: C. The safety data sheet for the product**
+**Answer: C. A test tube dripping on a hand and a bar**
 
-The safety data sheet lists a product's hazards, protective equipment and first-aid steps, and must be available where the chemical is used.
+The corrosion symbol shows liquid damaging a hand and a metal bar.
 
 ### 373: Selecting a cleaning method for field conditions (hard)
 
@@ -4905,18 +4905,18 @@ Jetting is chosen over rodding for a long, larger main mainly because jetting do
 
 A jetter's high-velocity streams scour the whole wall and carry debris downstream over long runs, where rodding mainly cuts a path along the invert.
 
-### 378: CCTV inspection and defect assessment (hard)
+### 378: CCTV inspection and defect assessment (medium)
 
-A CCTV survey shows the crown of a concrete pipe eaten away with aggregate exposed. What does this most likely indicate?
+What does H2S corrosion do to a ductile iron pipe that is only partly full?
 
-- **A.** Normal wear from routine jetting runs
-- **B.** Mineral scale building on the pipe wall
-- **C.** Hydrogen sulfide corrosion above the flow line
-- **D.** A manufacturing flaw in the original pipe
+- **A.** It hardens the joints below the flow line
+- **B.** It coats the pipe with a layer of rust-proof scale
+- **C.** It eats the metal above the flow line
+- **D.** It thickens the metal along the invert
 
-**Answer: C. Hydrogen sulfide corrosion above the flow line**
+**Answer: C. It eats the metal above the flow line**
 
-Crown corrosion with exposed aggregate is the signature of hydrogen sulfide attack, where sulfide converts to acid on the pipe above the water line.
+Sulfuric acid forms on moist walls above the water, so the crown and upper walls lose metal first.
 
 ### 379: CCTV inspection and defect assessment (medium)
 
@@ -4957,31 +4957,31 @@ A CCTV survey finds a lateral pipe protruding into the main. What problem does t
 
 A protruding lateral tap catches grease, rags and debris passing in the flow, making it a frequent blockage starting point that often needs trimming.
 
-### 382: Infiltration, inflow and flow behavior (hard)
+### 382: Infiltration, inflow and flow behavior (medium)
 
-Flows in a sewer basin spike sharply during and just after rainstorms. What is the most likely cause?
+A lift station's pumps run 4 hours a day in dry weather and 14 hours on a rainy day. What should be done first?
 
-- **A.** Inflow and infiltration entering the pipes
-- **B.** Colder water moving more slowly
-- **C.** Grease narrowing the pipe during rain
-- **D.** A sudden rise in customer water use
+- **A.** Look upstream for sources of inflow
+- **B.** Raise the start float in the wet well
+- **C.** Turn the high-level alarm off for the day
+- **D.** Replace the pumps with smaller units
 
-**Answer: A. Inflow and infiltration entering the pipes**
+**Answer: A. Look upstream for sources of inflow**
 
-Sharp wet-weather flow increases point to rainwater entering through inflow sources and infiltration at defects, not to normal sanitary use.
+A sharp rise with rain points to storm water getting in. Smoke testing and manhole checks help find where.
 
-### 383: Infiltration, inflow and flow behavior (medium)
+### 383: Infiltration, inflow and flow behavior (hard)
 
-A manhole shows a clear water stream entering through a wall crack during dry weather. What is this?
+Which season is best for finding infiltration by checking manholes at night?
 
-- **A.** Inflow from a roof downspout
-- **B.** Normal sanitary flow from a home
-- **C.** Groundwater infiltration into the sewer
-- **D.** Grease washing off the pipe wall
+- **A.** When the ground is frozen and no rain has fallen
+- **B.** When groundwater is low and sewage flow is high
+- **C.** When groundwater is high and sewage flow is low
+- **D.** When the soil is dry and lawns are being watered
 
-**Answer: C. Groundwater infiltration into the sewer**
+**Answer: C. When groundwater is high and sewage flow is low**
 
-Clear water entering through a crack in dry weather is groundwater infiltration, which adds flow the system must carry and treat needlessly.
+Late-night sewage flow is small, so clear water that is running then is mostly groundwater leaking in.
 
 ### 384: Infiltration, inflow and flow behavior (medium)
 
@@ -4998,16 +4998,16 @@ Cutting infiltration and inflow removes clear water from the pipes, freeing hydr
 
 ### 385: Infiltration, inflow and flow behavior (medium)
 
-An upstream manhole is nearly full while the next one downstream runs low. What does this pattern indicate?
+What does a ring of dried debris high on a manhole wall tell a crew?
 
-- **A.** A blockage in the reach between the two manholes
-- **B.** Normal flow for that hour of the day
-- **C.** A slow leak in the upstream manhole wall
-- **D.** A pump running too fast at the downstream site
+- **A.** The manhole has surcharged in the past
+- **B.** The manhole has too much slope in its channel
+- **C.** The manhole cover is letting in sunlight
+- **D.** The manhole was built with rough bricks
 
-**Answer: A. A blockage in the reach between the two manholes**
+**Answer: A. The manhole has surcharged in the past**
 
-Sewage backing up at the upstream manhole while the downstream one stays low means flow is obstructed in the pipe segment between them.
+A high-water mark shows that flow backed up above the pipe at some time, so the line downstream should be checked.
 
 ### 386: Lift stations and wet wells (hard)
 
@@ -5063,29 +5063,29 @@ Rotating and testing the standby pump confirms it starts and pumps when needed, 
 
 ### 390: Manholes and structures (medium)
 
-A manhole base has a flat floor with no shaped channel. What problem is likely over time?
+What is the main purpose of a drop manhole?
 
-- **A.** The frame rises above the pavement
-- **B.** Solids settle and build up at the base
-- **C.** Flow speeds up through the manhole
-- **D.** The pipe joints seal themselves
+- **A.** To let crews drop tools to the bottom without damage
+- **B.** To lower flow safely where pipes meet at different heights
+- **C.** To hold back flow until the plant can treat it
+- **D.** To measure the flow from a large industrial site
 
-**Answer: B. Solids settle and build up at the base**
+**Answer: B. To lower flow safely where pipes meet at different heights**
 
-A smooth benched channel guides flow across the base; a flat unshaped floor lets solids settle and accumulate, seeding odors and blockages.
+A drop pipe carries flow from a high incoming sewer to the base so it does not splash, wear the structure, and release gases.
 
 ### 391: Manholes and structures (medium)
 
-Rainwater runs into the pick holes of a manhole cover sitting in a low spot. What concern does this raise?
+Which insert stops surface water from entering through the holes in a manhole cover?
 
-- **A.** Lower odor levels inside the structure below
-- **B.** Stronger joints in the pipe beneath it
-- **C.** Faster sewage flow passing through the manhole
-- **D.** Stormwater inflow entering the sewer at that lid
+- **A.** A rubber plug placed in the outlet pipe
+- **B.** A concrete ring set around the cone
+- **C.** A steel ladder bolted to the frame
+- **D.** A dish-shaped rain guard under the cover
 
-**Answer: D. Stormwater inflow entering the sewer at that lid**
+**Answer: D. A dish-shaped rain guard under the cover**
 
-A cover in a low area with open pick holes lets surface water pour into the sewer, a direct inflow source that adds wet-weather flow.
+A plastic or steel dish sits in the frame below the cover and catches water before it drops into the manhole.
 
 ### 392: Manholes and structures (medium)
 
@@ -5154,29 +5154,29 @@ A combination truck pairs a high-pressure water jetter with a vacuum system, so 
 
 ### 397: Jetter and nozzle selection (medium)
 
-A rodding machine drives what through a sewer line to clear a blockage?
+What should an operator do to rods or cable when a rodding machine meets a hard blockage?
 
-- **A.** A soft rubber cleaning ball on a rope
-- **B.** A smoke generator and fan
-- **C.** A floating camera on a raft
-- **D.** Jointed rods fitted with a cutting head
+- **A.** Push harder until the rods bend through it
+- **B.** Reverse the truck to pull the line straight
+- **C.** Stop the rotation and keep pushing by hand
+- **D.** Reduce the push and let the tool cut slowly
 
-**Answer: D. Jointed rods fitted with a cutting head**
+**Answer: D. Reduce the push and let the tool cut slowly**
 
-A continuous or sectional rodder pushes jointed steel rods with a blade or auger head through the line to cut roots and break up soft blockages.
+Too much force winds up or breaks the rods, which can whip and injure the crew. Steady, light pressure lets the cutter work.
 
 ### 398: Jetter and nozzle selection (medium)
 
-A portable gas detector is bump-tested before a shift mainly to confirm what?
+What is the difference between a bump test and a full calibration of a gas meter?
 
-- **A.** The unit is the newest model available
-- **B.** The battery will last the whole month
-- **C.** The sensors respond to gas and the alarms work
-- **D.** The case color matches the crew truck
+- **A.** A bump test is done once a year; calibration is done each hour
+- **B.** A bump test adjusts the reading; calibration checks the battery
+- **C.** A bump test checks the response; calibration adjusts the reading
+- **D.** A bump test is done by the maker; calibration is done by the entrant
 
-**Answer: C. The sensors respond to gas and the alarms work**
+**Answer: C. A bump test checks the response; calibration adjusts the reading**
 
-A bump test exposes the detector to a known gas to verify the sensors react and the alarms sound before the meter is trusted for an entry.
+A bump test shows that the sensors and alarms respond to gas. Calibration sets the readings to match a known concentration.
 
 ### 399: Jetter and nozzle selection (hard)
 
@@ -5232,16 +5232,16 @@ Drawing the nozzle back slowly lets the jets shear the grease mat from the pipe 
 
 ### 403: Equipment care and rigging (medium)
 
-A hoist lifts a submersible pump from a wet well while a worker guides it. Why do rigging and signals matter?
+What should a worker do if a load on a hoist starts to spin above a wet well?
 
-- **A.** The pump runs quieter after a lift
-- **B.** The hoist uses less power that way
-- **C.** A swinging or dropped load can injure the crew
-- **D.** The wet well drains faster during the lift
+- **A.** Grab the load with both hands and hold it still
+- **B.** Stand under it to guide it through the hatch
+- **C.** Stop the lift and use a tag line to control it
+- **D.** Raise it faster to get it out of the wet well
 
-**Answer: C. A swinging or dropped load can injure the crew**
+**Answer: C. Stop the lift and use a tag line to control it**
 
-A heavy suspended pump can swing, slip or drop; proper rigging and clear hand signals keep the load controlled and the crew clear of the hazard.
+A tag line lets a worker control the load from a safe distance. Nobody should stand under a raised load.
 
 ### 404: Equipment care and rigging (hard)
 
@@ -5271,107 +5271,107 @@ Measured distances from permanent features such as curbs or buildings let the cr
 
 ### 406: Reading system maps in the field (medium)
 
-A field manhole has more incoming pipes than the system map shows. What is the correct action?
+What does a crew need in order to draw a useful field sketch of an unmapped manhole?
 
-- **A.** Ignore the extra pipes and close out the job quietly
-- **B.** Record the field condition and flag the map for update
-- **C.** Erase the pipes from the printed sheet
-- **D.** Assume the extra pipes are abandoned
+- **A.** The name of the contractor who paved the road
+- **B.** Measurements to fixed points and a north arrow
+- **C.** The weather on the day the manhole was built
+- **D.** The cost of the cover and the frame
 
-**Answer: B. Record the field condition and flag the map for update**
+**Answer: B. Measurements to fixed points and a north arrow**
 
-The field is the true condition, so the crew records what is found and flags the map for correction so records match reality.
+Ties to curbs or buildings, pipe sizes, flow direction, and a north arrow let others find it and update the map.
 
 ### 407: Reading system maps in the field (medium)
 
-A map note reads 8 VCP 300 LF beside a line. What does this most likely describe?
+What does the map label "10 PVC S=0.004" beside a sewer tell a crew?
 
-- **A.** An 8-unit vacuum pump rated at 300 LF
-- **B.** An 8-day repair log filed under 300
-- **C.** An 8-foot valve chamber placed at 300 ft
-- **D.** An 8-inch vitrified clay pipe, 300 feet long
+- **A.** A 10-year-old pipe that is 4 miles long
+- **B.** A 10-inch clay pipe with a slope of 4 percent
+- **C.** A 10-foot deep pipe that serves 4 houses
+- **D.** A 10-inch plastic pipe with a slope of 0.4 percent
 
-**Answer: D. An 8-inch vitrified clay pipe, 300 feet long**
+**Answer: D. A 10-inch plastic pipe with a slope of 0.4 percent**
 
-On collection maps this shorthand gives the pipe size, material and length: an 8-inch vitrified clay pipe running 300 linear feet.
+The label gives diameter, material, and slope. A slope of 0.004 foot per foot is 0.4 percent.
 
 ### 408: Reading system maps in the field (medium)
 
-A map scale reads 1 inch equals 100 feet. A line measures 4 inches on the sheet. About how long is it?
+On a map with a scale of 1 inch = 50 feet, how long is a 250-foot sewer drawn?
 
-- **A.** About 104 feet on the ground
-- **B.** About 25 feet on the ground
-- **C.** About 400 feet on the ground
-- **D.** About 40 feet on the ground
+- **A.** 12.5 inches
+- **B.** 10 inches
+- **C.** 5 inches
+- **D.** 2.5 inches
 
-**Answer: C. About 400 feet on the ground**
+**Answer: C. 5 inches**
 
-At a scale of 1 inch to 100 feet, 4 inches on the map represents 4 times 100, or about 400 feet in the field.
+Divide the length by the scale: 250 / 50 = 5 inches.
 
 ### 409: Reading system maps in the field (easy)
 
-Arrows drawn along sewer lines on a map usually show what?
+How are manholes usually identified on a sewer system map?
 
-- **A.** The order the pipes were installed
-- **B.** The direction the sewage flows in the pipe
-- **C.** The year each segment was cleaned
-- **D.** The side the crew should park on
+- **A.** By the name of the nearest resident
+- **B.** By a unique number for each structure
+- **C.** By the date of the last cleaning
+- **D.** By the color of the manhole cover
 
-**Answer: B. The direction the sewage flows in the pipe**
+**Answer: B. By a unique number for each structure**
 
-Flow-direction arrows tell the crew which way gravity carries the sewage, which is needed to trace a blockage upstream to its source.
+A unique number links the map to work orders, inspection videos, and other records.
 
 ### 410: Reading system maps in the field (medium)
 
-To trace a reported blockage toward its source, the crew moves along the line in which direction?
+Which manhole should a crew open first when a main is reported blocked?
 
-- **A.** Toward the largest pipe shown
-- **B.** Downstream, with the flow arrows
-- **C.** Toward the newest pipe segment
-- **D.** Upstream, against the flow arrows
+- **A.** The manhole nearest to the treatment plant
+- **B.** The manhole at the far upstream end
+- **C.** The manhole with the deepest invert in town
+- **D.** The next manhole downstream of the full one
 
-**Answer: D. Upstream, against the flow arrows**
+**Answer: D. The next manhole downstream of the full one**
 
-A blockage is found by working upstream from where backup appears, moving against the flow arrows toward the obstruction and its source.
+If the downstream manhole is dry or low, the blockage lies between it and the full manhole.
 
 ### 411: Reading system maps in the field (medium)
 
-Rim and invert elevations are shown at a manhole on the map mainly to give what?
+Two manholes are 300 feet apart. The inverts are 96.5 feet and 95.0 feet. How much does the sewer fall between them?
 
-- **A.** The structure depth and the pipe slope
-- **B.** The paint color used on the lid
-- **C.** The crew assigned to that area
-- **D.** The billing zone for the parcel
+- **A.** 1.5 feet
+- **B.** 0.5 feet
+- **C.** 3.0 feet
+- **D.** 15 feet
 
-**Answer: A. The structure depth and the pipe slope**
+**Answer: A. 1.5 feet**
 
-Rim minus invert gives the manhole depth, and inverts at successive manholes give the pipe slope, both needed for repair and cleaning planning.
+Fall is the difference between inverts: 96.5 - 95.0 = 1.5 feet.
 
 ### 412: Reading system maps in the field (medium)
 
-An as-built drawing differs from the original design plan because it shows what?
+What does a profile view on a sewer drawing show?
 
-- **A.** The agency's annual budget totals
-- **B.** A list of future projects only
-- **C.** How the system was actually built in the field
-- **D.** A rough sketch drawn up before the design work
+- **A.** The pipe in three dimensions, with color
+- **B.** The pipe in cross section, with wall thickness
+- **C.** The pipe from the side, with depths and slopes
+- **D.** The pipe from above, with streets and lots
 
-**Answer: C. How the system was actually built in the field**
+**Answer: C. The pipe from the side, with depths and slopes**
 
-As-built records capture the system as actually constructed, including field changes, so crews work from real conditions rather than the design intent.
+A plan view looks down from above. A profile view looks from the side and shows ground level, inverts, and slope.
 
 ### 413: Reading system maps in the field (medium)
 
-A GIS layer of the collection system is most useful to a crew because it does what?
+What is the main benefit of using a tablet with the GIS map in the field?
 
-- **A.** Sets the price of each repair job
-- **B.** Stores the crew's yearly vacation calendar dates
-- **C.** Ties pipe and manhole data to mapped locations
-- **D.** Prints the agency payroll each week
+- **A.** Crews can clean lines without a jetter
+- **B.** Crews can skip the call to 811 before digging
+- **C.** Crews see current data and send changes at once
+- **D.** Crews no longer need to open any manholes
 
-**Answer: C. Ties pipe and manhole data to mapped locations**
+**Answer: C. Crews see current data and send changes at once**
 
-A geographic information system links asset data such as size, material and repair history to mapped locations, speeding field work and planning.
+Live maps and forms cut errors and delays. They do not replace field checks or utility locates.
 
 ### 414: Reading system maps in the field (medium)
 
@@ -5401,16 +5401,16 @@ A benchmark is a known fixed elevation; tying inverts and rims to it lets depths
 
 ### 416: Reading system maps in the field (medium)
 
-A line on the map is labeled as a force main. How does it differ from a gravity sewer?
+A map shows a siphon under a creek. What should a crew expect at each end of it?
 
-- **A.** It runs during the daytime working hours
-- **B.** It is exempt from routine cleaning or inspection
-- **C.** It is sized far larger than any other pipe here
-- **D.** It carries flow under pump pressure, not by gravity
+- **A.** A storm drain that takes the extra flow
+- **B.** A meter that records water use upstream
+- **C.** A pump that lifts flow over the creek
+- **D.** A chamber for access to the siphon barrels
 
-**Answer: D. It carries flow under pump pressure, not by gravity**
+**Answer: D. A chamber for access to the siphon barrels**
 
-A force main carries sewage under pressure from a pump station, unlike a gravity sewer that relies on slope, so it is handled and cleaned differently.
+Siphon pipes run full under an obstacle. Inlet and outlet chambers let crews direct flow and clean the barrels.
 
 ### 417: Records, work orders and reporting (medium)
 
@@ -5425,18 +5425,18 @@ A crew finishes cleaning a reach but leaves the footage cleaned off the record. 
 
 Missing footage leaves the line's cleaning history incomplete, so planners cannot judge frequency or spot a line that needs more frequent service.
 
-### 418: Records, work orders and reporting (medium)
+### 418: Records, work orders and reporting (easy)
 
-A crew member remembers the next day that a defect was left out of yesterday's log. What is the proper action?
+What makes a field note useful to someone who was not there?
 
-- **A.** Add a dated correction noting the missed defect
-- **B.** Rewrite the log to hide the gap
-- **C.** Tell no one and move to the next job
-- **D.** Leave it out since the job is already closed
+- **A.** Exact location, facts seen, and action taken
+- **B.** A guess at who might have caused the problem
+- **C.** A short comment such as "all good"
+- **D.** A list of the tools that were on the truck
 
-**Answer: A. Add a dated correction noting the missed defect**
+**Answer: A. Exact location, facts seen, and action taken**
 
-An accurate record is corrected with a dated entry noting what was missed, preserving the original and keeping the maintenance history truthful.
+Specific facts let others understand the condition and follow up without another trip.
 
 ### 419: Records, work orders and reporting (medium)
 
@@ -5451,44 +5451,44 @@ Why are labor-hours recorded against each work order?
 
 Recording labor-hours ties effort to each job, supporting cost tracking, budgeting and realistic scheduling of the crew's workload.
 
-### 420: Records, work orders and reporting (medium)
+### 420: Records, work orders and reporting (easy)
 
-A supervisor directs a step be done, but a coworker suggests skipping it to save time. What is the best course?
+A new worker is asked to run a jetter without having been trained on it. What should the worker do?
 
-- **A.** Leave the job until the next shift
-- **B.** Do half of the step and record it as fully done
-- **C.** Skip the step as the coworker suggests
-- **D.** Follow the supervisor's direction and do the step
+- **A.** Read the nozzle label and begin
+- **B.** Ask a friend to describe it by phone
+- **C.** Try it at low pressure to learn
+- **D.** Say so and ask for training first
 
-**Answer: D. Follow the supervisor's direction and do the step**
+**Answer: D. Say so and ask for training first**
 
-The crew follows the supervisor's direction and completes the step; skipping a required step risks the work and misrepresents what was done.
+Employees must be trained on equipment before they use it. Speaking up protects the worker and the crew.
 
-### 421: Records, work orders and reporting (hard)
+### 421: Records, work orders and reporting (easy)
 
-Preventive maintenance is scheduled by line rather than done only after backups because it does what?
+Which number tells a supervisor how much cleaning a crew completed in a week?
 
-- **A.** Shortens the system map legend
-- **B.** Raises the pressure in the gravity main
-- **C.** Speeds up the crew's lunch break
-- **D.** Removes buildup before it causes an overflow
+- **A.** Total miles on the odometer
+- **B.** Total gallons in the wet well
+- **C.** Total calls sent to the office
+- **D.** Total feet of sewer cleaned
 
-**Answer: D. Removes buildup before it causes an overflow**
+**Answer: D. Total feet of sewer cleaned**
 
-Scheduled preventive cleaning clears grease and roots before they block the line, cutting overflows, where a run-to-failure approach waits for backups.
+Feet cleaned is a simple production measure. It is used to plan cycles and compare methods.
 
-### 422: Records, work orders and reporting (medium)
+### 422: Records, work orders and reporting (easy)
 
-A customer calls angry about a sewer odor and asks when it will be fixed. What should the employee avoid?
+What is the best way to end a phone call with a resident who reported a sewer problem?
 
-- **A.** Promising an exact repair time before it is known
-- **B.** Passing the report to the crew
-- **C.** Taking down the caller's address
-- **D.** Thanking the caller for reporting the odor
+- **A.** Repeat the address and explain the next step
+- **B.** Hang up as soon as the address is written
+- **C.** Tell them to call the city council instead
+- **D.** Say that the problem is probably on their side
 
-**Answer: A. Promising an exact repair time before it is known**
+**Answer: A. Repeat the address and explain the next step**
 
-Committing to a firm time before the cause is assessed can mislead the customer; the employee records the report and routes it without over-promising.
+Confirming the details avoids mistakes, and the caller knows what will happen next.
 
 ### 423: Records, work orders and reporting (hard)
 
@@ -5568,18 +5568,18 @@ Cold weather makes a grease blockage in a line more likely for what reason?
 
 Grease solidifies more readily as temperatures drop, so it clings to pipe walls and builds up faster in cold weather, increasing blockage risk.
 
-### 429: Grease, roots and recurring blockages (medium)
+### 429: Grease, roots and recurring blockages (easy)
 
-Roots enter a sewer pipe mainly through what feature?
+Why does a root mass in a sewer often catch paper and grease?
 
-- **A.** The flow meter
-- **B.** The smooth center of a sound modern pipe wall
-- **C.** The manhole lid
-- **D.** Cracked joints and defects where moisture escapes
+- **A.** Roots raise the speed of the flow
+- **B.** Roots release a glue that sticks to paper
+- **C.** Roots warm the pipe and melt the grease
+- **D.** Fine roots act like a net across the flow
 
-**Answer: D. Cracked joints and defects where moisture escapes**
+**Answer: D. Fine roots act like a net across the flow**
 
-Roots follow moisture and nutrients to cracks, bad joints and other defects, which is why joint repair and root control target those weak points.
+Hair-like roots hang in the flow and trap solids until a blockage forms.
 
 ### 430: Grease, roots and recurring blockages (medium)
 
@@ -5674,29 +5674,29 @@ Trenches five feet or deeper generally require a protective system, such as shor
 
 ### 437: Excavation and trench safety (medium)
 
-Spoil from a trench excavation is kept back from the edge mainly to do what?
+A trench is 5 feet deep in ordinary soil. What must be in place before a worker enters?
 
-- **A.** Give the inspector a clearer view down the street
-- **B.** Lower the chance of material sliding back into the trench
-- **C.** Reduce the noise
-- **D.** Speed the backfill
+- **A.** A signed release from the property owner
+- **B.** A protective system and a safe way out
+- **C.** A second trench beside it for drainage
+- **D.** A traffic flagger at each end of the trench
 
-**Answer: B. Lower the chance of material sliding back into the trench**
+**Answer: B. A protective system and a safe way out**
 
-Keeping the spoil pile set back from the trench lip reduces surcharge load and the risk of soil sliding in on workers, a basic trench-safety rule.
+A protective system is needed at 5 feet unless the trench is in stable rock. A ladder or ramp is needed at 4 feet.
 
 ### 438: Excavation and trench safety (medium)
 
-Before digging near a buried sewer, the crew arranges underground utility marking chiefly to do what?
+What does the owner of a utility do if its line is not in the area where a crew plans to dig?
 
-- **A.** Set the flow
-- **B.** Pick the crew
-- **C.** Decide the color to paint the new manhole
-- **D.** Avoid striking gas, power or other buried lines
+- **A.** Sends a crew to dig the first hole
+- **B.** Closes the street until work is done
+- **C.** Marks the whole area in white paint
+- **D.** Tells the crew that it has no conflict
 
-**Answer: D. Avoid striking gas, power or other buried lines**
+**Answer: D. Tells the crew that it has no conflict**
 
-Locating and marking buried utilities before excavation prevents dangerous and costly strikes on gas, electric, water and communication lines.
+Each member utility either marks its lines or replies that it has none in the area. Wait for all replies before digging.
 
 ### 439: Excavation and trench safety (hard)
 
@@ -5778,29 +5778,29 @@ With no pumping and continuing inflow, the wet well fills and can overflow, so t
 
 ### 445: Lift station and force main operation (medium)
 
-Why are two pumps commonly installed at a lift station instead of one?
+What is the purpose of a high-water alarm at a lift station?
 
-- **A.** One can be painted while the other stays a plain color
-- **B.** To warm the flow
-- **C.** To fill the well
-- **D.** One can keep pumping while the other is down or serviced
+- **A.** To start the pumps at their normal level
+- **B.** To shut off the power when it rains
+- **C.** To record the daily flow into the station
+- **D.** To warn staff before the wet well overflows
 
-**Answer: D. One can keep pumping while the other is down or serviced**
+**Answer: D. To warn staff before the wet well overflows**
 
-A duty-and-standby arrangement keeps the station pumping when one pump fails or is being serviced, guarding against a backup or overflow.
+The alarm level is set above the normal pump start level, so it signals that pumps are not keeping up.
 
 ### 446: Preventive maintenance planning (medium)
 
-A line with a history of grease is cleaned on a set cycle rather than after each backup. What is the main benefit of this schedule?
+How does an agency decide that a line can be cleaned less often?
 
-- **A.** Blockages are headed off before they cause an overflow or backup
-- **B.** Lower truck fuel costs
-- **C.** Fewer odor calls on the line
-- **D.** Removing the material before it blocks the line and spills over
+- **A.** Repeated cleanings show little or no debris
+- **B.** The pipe has reached its 50th birthday
+- **C.** The line is in a street with little traffic
+- **D.** The crew has more urgent work that month
 
-**Answer: A. Blockages are headed off before they cause an overflow or backup**
+**Answer: A. Repeated cleanings show little or no debris**
 
-Routine cycle cleaning clears buildup before it chokes the line, preventing overflows, where waiting for backups means the spill has already happened.
+If cleaning finds the line clear time after time, the cycle can be lengthened and the time used on worse lines.
 
 ### 447: Preventive maintenance planning (hard)
 
@@ -6077,14 +6077,14 @@ A flagger stays out of the travel path, keeps a planned escape route and wears h
 
 ### 468: Traffic and work-zone details (medium)
 
-Cones set too close together in a long taper on a fast road can cause what problem?
+A lane-closing taper that is set too short on a fast road can cause what problem?
 
 - **A.** Drivers speeding up to pass the entire work zone more quickly
-- **B.** A taper too short for drivers to merge safely
+- **B.** Too little distance for drivers to merge safely
 - **C.** Slightly faster wear on the cones
 - **D.** A louder work zone
 
-**Answer: B. A taper too short for drivers to merge safely**
+**Answer: B. Too little distance for drivers to merge safely**
 
 A taper that is too short for the road's speed gives drivers little room to merge, raising the risk of a late, abrupt lane change into the work zone.
 
@@ -6387,18 +6387,18 @@ A plug is set in a line to isolate a reach for repair. What is the main hazard t
 
 A plugged line holds back rising flow; if the plug fails or is pulled carelessly the sudden release can injure workers, so pressure is relieved in a controlled way.
 
-### 492: Equipment setup and flow management (hard)
+### 492: Equipment setup and flow management (medium)
 
-A crew sizes a bypass pump for a reach before starting. Which flow must it be able to handle?
+Why is a bypass pump watched for the whole time that it is running?
 
-- **A.** The average yearly flow divided evenly across all the hours in a full calendar year
-- **B.** The pipe color
-- **C.** The lid diameter
-- **D.** The peak flow the reach can see during the work
+- **A.** The pump needs to be moved every ten minutes
+- **B.** The fuel must be changed when it gets warm
+- **C.** The noise has to be measured for the log
+- **D.** A failure could quickly cause a spill upstream
 
-**Answer: D. The peak flow the reach can see during the work**
+**Answer: D. A failure could quickly cause a spill upstream**
 
-A bypass is sized for the peak flow expected during the work window, since a pump that only meets average flow will be overwhelmed at peak and overflow.
+With the main plugged, sewage backs up as soon as the pump stops. A standby pump and an attendant reduce the risk.
 
 ### 493: Equipment setup and flow management (hard)
 
@@ -6413,122 +6413,122 @@ A long force main is being drained for inspection. Why open air or vacuum valves
 
 Draining a force main can pull a damaging vacuum; air and vacuum valves admit air so the pipe does not collapse as the water leaves it.
 
-### 494: Collection system terms (easy)
+### 494: Collection system terms (medium)
 
-What does the term invert mean for a sewer pipe?
+What does the word "surcharged" mean for a gravity sewer?
 
-- **A.** The manhole lid
-- **B.** The pipe's outer coating
-- **C.** The written log of each cleaning run completed over the course of a full year
-- **D.** The lowest inside point of the pipe wall
+- **A.** It has more laterals than the plans allow
+- **B.** It has been charged with air for a pressure test
+- **C.** It is empty because the flow has been bypassed
+- **D.** It is full and flow has risen above the pipe crown
 
-**Answer: D. The lowest inside point of the pipe wall**
+**Answer: D. It is full and flow has risen above the pipe crown**
 
-The invert is the bottom of the inside of the pipe; invert elevations at successive manholes define the slope that drives gravity flow.
+A surcharged sewer runs under pressure, with water standing in the manholes above the top of the pipe.
 
-### 495: Collection system terms (easy)
+### 495: Collection system terms (medium)
 
-What is a wet well at a lift station?
+What is the dry well at a lift station?
 
-- **A.** The dry room that houses the station's electrical panels and control instruments only
-- **B.** The force main outlet
-- **C.** The chamber that holds incoming flow before pumping
-- **D.** The access ladder
+- **A.** The space that stores sewage before it is pumped
+- **B.** The pit that collects rain from the station roof
+- **C.** The space that holds pumps and motors away from sewage
+- **D.** The empty pipe kept as a spare force main
 
-**Answer: C. The chamber that holds incoming flow before pumping**
+**Answer: C. The space that holds pumps and motors away from sewage**
 
-The wet well is the chamber that collects incoming sewage and holds it until the pumps lift it into the force main.
+In a wet well and dry well station, pumps sit in the dry side and draw sewage from the wet side.
 
-### 496: Collection system terms (easy)
+### 496: Collection system terms (medium)
 
-What is infiltration in a collection system?
+What is exfiltration?
 
-- **A.** Groundwater entering pipes through defects
-- **B.** A map symbol
-- **C.** The scheduled program of flushing and rodding carried out on the system each season
-- **D.** Grease on the wall
+- **A.** Sewage leaking out of a pipe into the soil
+- **B.** Grease leaving through a restaurant drain
+- **C.** Groundwater leaking into a pipe
+- **D.** Storm water entering through a cover
 
-**Answer: A. Groundwater entering pipes through defects**
+**Answer: A. Sewage leaking out of a pipe into the soil**
 
-Infiltration is groundwater that seeps into the sewer through cracks, bad joints and other defects, adding flow the system must carry and treat.
+Exfiltration can happen where the groundwater is below the pipe and joints or cracks are open.
 
 ### 497: Collection system terms (easy)
 
-What does FOG stand for in sewer maintenance?
+What should a resident do with used cooking oil to protect the sewer?
 
-- **A.** Fats, oils and grease
-- **B.** Flow over grade
-- **C.** Full open gate
-- **D.** The formal operating guide used by the agency for its vehicle fleet maintenance program
+- **A.** Cool it, put it in a container, and discard it
+- **B.** Flush it with a cup of bleach
+- **C.** Mix it with soap and pour it in the yard drain
+- **D.** Pour it down the sink with cold water
 
-**Answer: A. Fats, oils and grease**
+**Answer: A. Cool it, put it in a container, and discard it**
 
-FOG refers to fats, oils and grease, the materials that congeal in sewers and cause many blockages, which source-control programs target.
+Hot water and soap only move grease farther along, where it cools and sticks. It belongs in the trash or at a collection site.
 
 ### 498: Collection system terms (easy)
 
-What is a cleanout on a sewer lateral?
+Why should "flushable" wipes be kept out of the sewer?
 
-- **A.** A manhole lid style
-- **B.** An access fitting for clearing the lateral
-- **C.** A type of pump seal
-- **D.** A spare length of pipe stored at the yard for emergency repairs on larger mains
+- **A.** They react with grease and make acid
+- **B.** They hold together and tangle in pumps
+- **C.** They sink and fill the pipe with grit
+- **D.** They dissolve and raise the flow too much
 
-**Answer: B. An access fitting for clearing the lateral**
+**Answer: B. They hold together and tangle in pumps**
 
-A cleanout is a capped access point on a lateral that lets a crew insert a rod or hose to clear a blockage without excavating.
+Wipes do not break apart like toilet paper. They catch on roots and wrap around pump impellers.
 
-### 499: Collection system terms (easy)
+### 499: Collection system terms (medium)
 
-What is a force main?
+What can happen if a force main valve is closed quickly while a pump is running?
 
-- **A.** A manhole channel
-- **B.** A gravity overflow weir
-- **C.** The main written record of every customer complaint received by the agency in a year
-- **D.** A pipe that carries flow under pump pressure
+- **A.** A slow leak of air into the wet well
+- **B.** A steady rise in the wet well temperature
+- **C.** A drop in pressure to zero at the pump
+- **D.** A pressure surge, called water hammer
 
-**Answer: D. A pipe that carries flow under pump pressure**
+**Answer: D. A pressure surge, called water hammer**
 
-A force main carries sewage under pressure from a pump or lift station to a discharge point, unlike a gravity sewer that flows by slope.
+Stopping flow suddenly sends a pressure wave through the pipe that can break joints and fittings.
 
-### 500: Collection system terms (easy)
+### 500: Collection system terms (medium)
 
-What is the purpose of a manhole in a collection system?
+About how far apart are manholes usually placed on small sewers?
 
-- **A.** A grease trap
-- **B.** A pressurized tank that stores treated water for the surrounding neighborhood supply
-- **C.** Access for inspection and cleaning of the sewer
-- **D.** A flow meter housing
+- **A.** 1 to 2 miles
+- **B.** 30 to 50 feet
+- **C.** 300 to 500 feet
+- **D.** 1,500 to 2,000 feet
 
-**Answer: C. Access for inspection and cleaning of the sewer**
+**Answer: C. 300 to 500 feet**
 
-Manholes give crews access to inspect, clean and maintain the sewer and occur at changes in size, grade or direction and at set intervals.
+Spacing of about 300 to 500 feet suits the reach of cleaning and inspection equipment. Manholes are also placed at bends and junctions.
 
-### 501: Collection system terms (easy)
+### 501: Collection system terms (medium)
 
-What does CCTV inspection use to view the inside of a pipe?
+Which method checks a new sewer for leaks before it is put in service?
 
-- **A.** A remote camera moved through the line
-- **B.** A smoke generator
-- **C.** A chemical dye poured in upstream and timed as it travels to the next structure
-- **D.** A sounding rod
+- **A.** A low-pressure air test between plugs
+- **B.** A smoke test of the storm drain system
+- **C.** A dye test at the nearest fire hydrant
+- **D.** A visual check of the trench surface
 
-**Answer: A. A remote camera moved through the line**
+**Answer: A. A low-pressure air test between plugs**
 
-CCTV inspection sends a remote-controlled camera through the pipe so operators can see and code defects without entering or excavating.
+The section is plugged and filled with air at low pressure. If pressure falls too fast, a joint or pipe is leaking.
 
-### 502: Collection system terms (easy)
+### 502: Collection system terms (medium)
 
-What is a sanitary sewer overflow?
+Which of these can cause a sewer spill even when the pipe is clean and sound?
 
-- **A.** A planned transfer of flow between two treatment plants during a maintenance window
-- **B.** A lab test result
-- **C.** A map revision
-- **D.** A release of sewage from the collection system
+- **A.** A new map with a different scale
+- **B.** A change in the work order form
+- **C.** A cold night with little water use
+- **D.** A power failure at a lift station
 
-**Answer: D. A release of sewage from the collection system**
+**Answer: D. A power failure at a lift station**
 
-A sanitary sewer overflow is an unintended release of raw sewage from the collection system before it reaches treatment, which must be reported.
+If the pumps stop and there is no backup power, the wet well and the sewer upstream fill up and can overflow.
 
 ### 503: Collection system terms (medium)
 
@@ -6543,31 +6543,31 @@ What does the hydraulic grade line represent in a gravity sewer?
 
 The hydraulic grade line is the level of the water surface along the sewer; when it rises above a pipe or manhole, surcharging and overflow can occur.
 
-### 504: Collection system terms (easy)
+### 504: Collection system terms (medium)
 
-What is root intrusion in a sewer?
+What usually happens to roots after they are cut in a sewer?
 
-- **A.** A grease ring
-- **B.** A pump cycle
-- **C.** Tree roots growing in through joints and cracks
-- **D.** A sudden surge of stormwater entering through an illegally connected roof downspout
+- **A.** They turn away from the pipe and die
+- **B.** They dissolve in the flow within a week
+- **C.** They grow back, often thicker than before
+- **D.** They dry out and seal the joint for good
 
-**Answer: C. Tree roots growing in through joints and cracks**
+**Answer: C. They grow back, often thicker than before**
 
-Root intrusion is the growth of tree roots into the pipe through joints and defects, where they catch debris and block flow if not controlled.
+Cutting prunes the roots and new growth follows. Chemical treatment, lining, or repair of the joint gives longer control.
 
-### 505: Collection system terms (easy)
+### 505: Collection system terms (medium)
 
-What does a bypass pump do during a sewer repair?
+What does a crew place at the discharge end of a bypass hose?
 
-- **A.** Carries flow around the section being worked on
-- **B.** Tints the flow
-- **C.** Cleans the pipe wall
-- **D.** Records the total labor-hours each crew member spends at the job site that day
+- **A.** A tie-down that keeps the hose from moving
+- **B.** A camera that records the flow for the report
+- **C.** A pressure cap that closes when the pump stops
+- **D.** A screen that holds back all of the flow
 
-**Answer: A. Carries flow around the section being worked on**
+**Answer: A. A tie-down that keeps the hose from moving**
 
-A bypass pump moves flow around the work area so a reach can be cleaned or repaired without backing up or overflowing the upstream system.
+The force of the water can move an unsecured hose, which can injure people or spill sewage.
 
 ### 506: Rules and response (hard)
 
@@ -6673,18 +6673,18 @@ A trend report shows rising wet-weather flows across several basins over years. 
 
 Rising wet-weather flows over time usually mean infiltration and inflow are increasing as pipes and joints age, calling for rehabilitation work.
 
-### 514: Field judgment and sequencing (hard)
+### 514: Field judgment and sequencing (medium)
 
-A crew arrives at a reported backup and sees sewage near a storm drain inlet. What comes first?
+What tells a crew that a spill may have reached a waterway even though the street is now dry?
 
-- **A.** Repaint the lid
-- **B.** Begin filling out the detailed overflow report form while standing beside the open manhole
-- **C.** Protect the storm drain inlet from the flow
-- **D.** Start a camera run
+- **A.** A strong wind that is blowing toward the creek
+- **B.** A manhole cover that is hard to lift
+- **C.** Debris and stains leading into a storm drain
+- **D.** A resident's water meter that is running
 
-**Answer: C. Protect the storm drain inlet from the flow**
+**Answer: C. Debris and stains leading into a storm drain**
 
-Protecting the inlet keeps sewage out of surface water; containment comes before documentation and before the camera work that diagnoses the cause.
+Toilet paper, stains, and wet marks show where sewage went. The path decides how the spill is reported.
 
 ### 515: Field judgment and sequencing (hard)
 
@@ -6753,16 +6753,16 @@ Corroded rungs are a fall hazard, so the crew reports them for repair and uses a
 
 ### 520: Field judgment and sequencing (medium)
 
-A smoke test shows smoke rising from a downspout at a house. What does this reveal?
+Smoke comes up through a sink drain in a house during a smoke test. What is the most likely reason?
 
-- **A.** A roof drain is connected to the sanitary sewer
-- **B.** A clean lateral
-- **C.** A new pipe
-- **D.** The home's indoor plumbing vents are working exactly as the building code intends them to
+- **A.** The trap under the sink has dried out
+- **B.** The sink is connected to the storm drain
+- **C.** The water heater vent is blocked
+- **D.** The house has its own septic tank
 
-**Answer: A. A roof drain is connected to the sanitary sewer**
+**Answer: A. The trap under the sink has dried out**
 
-Smoke from a downspout shows the roof drain is tied into the sanitary sewer, an inflow source that should be disconnected to reduce wet-weather flow.
+A dry trap lets smoke and sewer gas into the house. Pouring water into the drain restores the seal.
 
 ### 521: Field judgment and sequencing (medium)
 

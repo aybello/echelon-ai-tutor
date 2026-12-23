@@ -14,7 +14,7 @@
   "file": "questions/bank-750.json",
   "count": 750,
   "calculations": 225,
-  "sha256": "7b2ba15ea3a28166c40f3c6be3538dfff4fd1b29aa50ca478449e7a31efb9148",
+  "sha256": "33cbc5dd79ed090f780af6c51d7747d2d8e22aa53d696f34ed25412f485cd9e3",
   "modules": {
     "Operations and maintenance": 224,
     "Tools and equipment": 105,
@@ -24,9 +24,9 @@
     "Math": 175
   },
   "difficulty": {
-    "easy": 147,
-    "medium": 461,
-    "hard": 142
+    "easy": 141,
+    "medium": 470,
+    "hard": 139
   },
   "topics": {
     "Types of collection systems and their parts": 9,
@@ -148,8 +148,8 @@
     ],
     "answerCues": {
       "conceptualCount": 525,
-      "longestRate": 0.3352380952380952,
-      "shortestRate": 0.18095238095238095,
+      "longestRate": 0.32761904761904764,
+      "shortestRate": 0.17142857142857143,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []
