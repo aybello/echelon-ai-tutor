@@ -12,10 +12,11 @@ import { usFooterLinks } from "@/lib/usFooterLinks";
 export function CataloguePage({ path, us, children }: { path: string; us?: boolean; children: ReactNode }) {
   const search = useSearch();
   return <>
-    <main className="public-redesign public-redesign-seo min-h-screen bg-slate-50 text-slate-900">
+    {/* The app already wraps every page in <main>. */}
+    <div className="public-redesign public-redesign-seo min-h-screen bg-slate-50 text-slate-900">
       <SiteNav currentPath={path} variant="marketing" />
       {children}
-    </main>
+    </div>
     <SiteFooter currentPath={path} search={search} us={us ? usFooterLinks(path, search) : undefined} />
   </>;
 }

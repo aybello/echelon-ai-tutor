@@ -137,10 +137,10 @@ for (const region of ["US", "CA"] as const) {
           .locator("script[data-structured-data]")
           .waitFor({ state: "attached", timeout: 3000 });
         expect(await readPage()).toEqual(initial);
-        expect(await page.locator("main").innerText()).toContain(
+        expect(await page.locator(".public-redesign-seo").innerText()).toContain(
           region + "$" + price
         );
-        expect(await page.locator("main").innerText()).toContain(
+        expect(await page.locator(".public-redesign-seo").innerText()).toContain(
           getCourseSeoContent(key)!.question
         );
       }

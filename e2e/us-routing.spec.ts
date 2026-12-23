@@ -108,13 +108,13 @@ test("every kind of US page has the shared header, and the ones that end have th
     "/us/wastewater/treatment", "/us/wastewater/collection"]) {
     await page.goto(path);
     await expect(page.locator(".echelon-site-header"), path).toHaveCount(1);
-    await expect(page.getByRole("contentinfo"), path).toHaveCount(1);
+    await expect(page.locator(".site-footer"), path).toHaveCount(1);
   }
   // An open course is a study tool. It keeps the header and has no footer.
   await page.goto("/us/wastewater/treatment?state=NY");
   await expect(page.locator(".echelon-site-header")).toHaveCount(1);
   await expect(page.getByRole("link", {name: "← Change state"})).toBeVisible();
-  await expect(page.getByRole("contentinfo")).toHaveCount(0);
+  await expect(page.locator(".site-footer")).toHaveCount(0);
   // The course has its own study tabs, so the header does not repeat them.
   await expect(page.locator(".echelon-course-bar")).toHaveCount(0);
 });
