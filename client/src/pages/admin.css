@@ -433,9 +433,6 @@
 .admin-simplified .admin-report-details > summary::marker { color: #1757b8; }
 .admin-simplified .admin-report-details[open] > summary { border-bottom: 1px solid var(--admin-border); }
 .admin-simplified .admin-report-footer { padding: 12px 18px; }
-@media (min-width: 901px) {
-  .admin-simplified .admin-report-details:not([open]) { display: inline-block; vertical-align: top; width: calc(50% - 12px); margin-inline: 6px; }
-}
 .admin-simplified.ops-admin-surface .admin-report-details > :is(.admin-ledger-card, .admin-product-scorecard, .admin-ceu-summary) { border: 0; border-radius: 0; box-shadow: none; margin: 0; }
 .admin-simplified.ops-admin-surface :is(.admin-operating-metric span, .admin-operating-metric small, .admin-scorecard-updated, .admin-priority-meta small, .admin-product-metric small) { font-family: "Source Sans 3", sans-serif; font-size: 12px; }
 .admin-simplified.ops-admin-surface .admin-operating-metric { min-height: 108px; }

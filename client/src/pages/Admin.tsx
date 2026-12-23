@@ -47,6 +47,7 @@ import {
 import ExamResultsReport from "@/components/admin/ExamResultsReport";
 import type { LucideIcon } from "lucide-react";
 import "./admin.css";
+import "./AdminReports.css";
 
 type Tab = "learners" | "insights" | "leads" | "trials" | "waitlist" | "errors" | "scores" | "revenue" | "subscriptions" | "health" | "feedback" | "orgs" | "questions" | "changelog" | "recovery" | "explorer" | "managedDesk" | "examResults";
 type ReviewStatus = "unreviewed" | "in_review" | "approved" | "rejected";
