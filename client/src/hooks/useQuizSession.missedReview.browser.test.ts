@@ -372,3 +372,25 @@ describe("existing finite session limits", () => {
     } finally { await page.context().close(); }
   }, 20_000);
 });
+
+describe("revision links", () => {
+  it("passes a mock-only filter until an explicit mode change", async () => {
+    const page = await setup({ mode: "missed&revision=mock" });
+    try {
+      expect((await state(page)).requests[0]).toMatchObject({ reviewMode: "missed", revision: "mock" });
+      await action(page, "handleModeChange", "standard");
+      await ready(page);
+      expect((await state(page)).requests.at(-1).revision).toBeUndefined();
+    } finally { await page.context().close(); }
+  });
+  it("checks one new item within the selected course topic and skill", async () => {
+    const page = await setup({ mode: "standard&topic=Topic+A&revision=fresh&skill=overflow" });
+    try {
+      expect((await state(page)).requests[0]).toMatchObject({ topic: "Topic A", skill: "overflow", revision: "fresh", limit: 1 });
+      await answer(page);
+      await next(page);
+      expect((await state(page)).id).toBeNull();
+      expect((await state(page)).attempts).toHaveLength(1);
+    } finally { await page.context().close(); }
+  });
+});

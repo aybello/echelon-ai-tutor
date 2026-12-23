@@ -384,6 +384,13 @@ export function useQuizSession({
 
   // ── Quiz mode & settings ───────────────────────────────────────────────────
   const [quizMode, setQuizMode] = useState<QuizMode>(initialMode);
+  // A focused link only narrows the normal server-issued practice pool.
+  // An explicit mode/module change exits that focus.
+  const [revisionSkill, setRevisionSkill] = useState(initialTopic ? _urlParams.get("skill") ?? undefined : undefined);
+  const [revisionFocus, setRevisionFocus] = useState<"mock" | "fresh" | undefined>(
+    !freeCourse && initialMode === "missed" && _urlParams.get("revision") === "mock" ? "mock"
+      : !freeCourse && initialMode === "standard" && initialTopic && _urlParams.get("revision") === "fresh" ? "fresh" : undefined,
+  );
   const [quizSettings, setQuizSettings] =
     useState<QuizSettings>(DEFAULT_QUIZ_SETTINGS);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -532,6 +539,7 @@ export function useQuizSession({
   // DEFAULT_SESSION_SIZE (so the counter/limit shown to a locked user can never
   // disagree with the actual paywall); paid users get their configured setting.
   const configuredSessionSize =
+    revisionFocus === "fresh" && trialUnlocked ? 1 :
     quizMode === "quick10"
       ? 10
       : !trialUnlocked
@@ -640,11 +648,13 @@ export function useQuizSession({
     calcOnly,
     difficulty: quizSettings.difficulty,
     quizMode,
+    revisionFocus,
+    revisionSkill,
     revision,
     actorKey: qcScope ? undefined : actorKey,
     timed: quizSettings.timedMode,
     accessToken: qcScope ? undefined : storedAccessTokenForAccess ?? null,
-  }), [examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revision, actorKey, storedAccessTokenForAccess, qcScope]);
+  }), [examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revisionFocus, revisionSkill, revision, actorKey, storedAccessTokenForAccess, qcScope]);
   const practiceQueueScope = qcScope ? JSON.stringify([queueConfig, qcScope.key, qcPaused, actorKey]) : queueConfig;
   const logAttemptFn = useAttemptLogger(examType, quizMode, practiceQueueScope);
   const observeAcknowledgedFinish = useCallback(() => {
@@ -682,7 +692,8 @@ export function useQuizSession({
     if (qcScope && !qcScope.isCurrent()) throw new Error("L’accès au cours a changé.");
     const page = await withPracticeQuestionTimeout(fetchRef.current({ bankKey: examType, module: selectedModule ?? undefined, topic: selectedTopic ?? undefined, calcOnly,
       difficulty: quizSettings.difficulty, reviewMode: quizMode === "quick10" ? "standard" : quizMode,
-      excludeIds, limit: Math.min(configuredSessionSize, 50), activityTimed: quizSettings.timedMode, accessToken: storedAccessTokenForAccess }));
+      revision: revisionFocus, skill: revisionSkill,
+      excludeIds, limit: revisionFocus === "fresh" ? 1 : Math.min(configuredSessionSize, 50), activityTimed: quizSettings.timedMode, accessToken: storedAccessTokenForAccess }));
     const active = shouldApplyPracticePageResult(practiceQueueGeneration, activePracticeQueueGeneration.current);
     if (qcScope && (!active || !qcScope.isCurrent())) {
       throw new Error("L’accès au cours a changé.");
@@ -703,7 +714,7 @@ export function useQuizSession({
         ? previous : { generation: practiceQueueGeneration, total: page.total });
     }
     registerQuestions(page.questions);
-    if ("topicUnavailable" in page && page.topicUnavailable === true) {
+    if (!revisionFocus && "topicUnavailable" in page && page.topicUnavailable === true) {
       setSelectedTopic(null);
     }
     if (qcScope) {
@@ -723,7 +734,7 @@ export function useQuizSession({
     }
     return page;
   }, seen),
-    [freeCourse, examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, seen]);
+    [freeCourse, examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revisionFocus, revisionSkill, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, seen]);
   const activeQueue = useRef(queue);
   activeQueue.current = queue;
   const retireActivity = useCallback(() => {
@@ -1010,6 +1021,8 @@ export function useQuizSession({
   const handleModeChange = useCallback(
     (mode: QuizMode) => {
       retireActivity();
+      setRevisionSkill(undefined);
+      setRevisionFocus(undefined);
       setQuizMode(mode);
       resetAnalyticsTracking();
       clearForwardNavigation();
@@ -1105,6 +1118,8 @@ export function useQuizSession({
       retireActivity();
       cancelTimedAdvance();
       clearForwardNavigation();
+      setRevisionSkill(undefined);
+      setRevisionFocus(undefined);
       setSelectedTopic(null);
       setSelectedModule(mod);
       if (queue) { clearUI(); return; }

@@ -18,6 +18,8 @@ import { shouldShowReviewPrompt, GOOGLE_REVIEW_URL, markReviewPromptShown, markA
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
 import { practiceVisual } from "../lib/practiceVisual";
+import { revisionConcept } from "@shared/revisionConcepts";
+import GuidedCalculation from "./GuidedCalculation";
 import PracticeVisualGuide from "./PracticeVisualGuide";
 import { PracticeResults } from "./PracticeResults";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
@@ -320,6 +322,9 @@ export default function QuizShell({
   const labParams = new URLSearchParams(search);
   const labPlan = labCourse && labParams.has("fromLab") && planLink(labCourse.courseKey, labParams.get("topic"), search);
   const relatedLesson = lessonLink(labCourse?.courseKey, current?.topic ?? current?.module, current?.question, search);
+  const revisionReturn = canonicalCourse && !studySession && ["fresh", "mock"].includes(labParams.get("revision") ?? "")
+    ? withUSStudyContext(`/dashboard?course=${encodeURIComponent(canonicalCourse.courseKey)}`, canonicalCourse.courseKey, search)
+    : undefined;
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
   const localStudy = React.useMemo(() => usContext.state
     ? localStudyLesson(getStateByCode(usContext.state.code), canonicalCourse) : undefined,
@@ -622,6 +627,7 @@ export default function QuizShell({
     return <StudyLocaleProvider locale={locale}><SiteNav currentPath={currentPath} />{!studySession && <PracticeSaveStatus courseKey={examType} />}<main className="mx-auto max-w-3xl p-6 text-slate-900">
       <h1 className="text-xl font-bold">{courseTitle}</h1>
       {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
+      {revisionReturn && <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline" href={revisionReturn}>{locale === "fr" ? "Retour au plan de révision" : "Back to revision plan"}</a>}
       <PracticeQuestionStatus status={questionStatus} error={questionError} answerCount={history.length}
         modules={modules} selectedModule={selectedModule} calcOnly={calcOnly} hasCalcOnly={hasCalcOnly}
         onModuleChange={onModuleChange} onCalcOnlyToggle={onCalcOnlyToggle}
@@ -651,6 +657,7 @@ export default function QuizShell({
           mockHref={mockExamHref ? withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
           onFeedback={examType && history.length >= FEEDBACK_MIN_QUESTIONS ? () => setShowSessionFeedback(true) : undefined}>
             {studySession?.results}
+            {revisionReturn && <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline" href={revisionReturn}>{locale === "fr" ? "Retour au plan de révision" : "Back to revision plan"}</a>}
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
             {localStudy && <Link className="practice-interactive-link" href={localStudy.href}>{localStudy.link}</Link>}
             {!studySession && timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
@@ -702,6 +709,8 @@ export default function QuizShell({
 
   // Only interpret the delivered question, after submission. Existing trade
   // diagrams keep their own renderer and unrecognized prompts stay text-only.
+  const guided = confirmed && !gate && selected !== correctIdx && isCalculation && !renderQuestionSupplement
+    ? revisionConcept(current.question ?? current.q ?? "") : undefined;
   const visual = confirmed && !gate && isCalculation && locale === "en" && !renderQuestionSupplement
     ? practiceVisual(current, correctIdx) : null;
 
@@ -901,6 +910,7 @@ export default function QuizShell({
             <PracticeFeedback feedbackRef={feedbackRef} selected={selected} answerKey={correctIdx}
               letter={correctLetter} answer={correctOption} explanation={current.explanation}>
               {visual && <PracticeVisualGuide key={current.id} visual={visual} />}
+              {guided && <GuidedCalculation key={current.id} concept={guided} />}
               <div className="practice-study-tools">
                 {current.steps && current.steps.length > 0 && <button type="button" className="practice-steps-toggle" aria-expanded={showSteps} aria-controls="practice-worked-solution" onClick={onToggleSteps}>
                   <Calculator size={16} />{showSteps ? t("practice.hideSteps") : t("practice.showSteps")}

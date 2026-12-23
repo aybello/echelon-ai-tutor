@@ -234,6 +234,10 @@ describe("optional calculation diagrams", () => {
     expect(render({ current })).not.toContain("Explore diagram");
     const props = { current, selected: 1, confirmed: true };
     expect(render(props)).toContain("Explore diagram");
+    expect(render(props)).toContain("Guided example");
+    expect(render({ current })).not.toContain("Guided example");
+    expect(render({ ...props, selected: 0 })).not.toContain("Guided example");
+    expect(render({ ...props, gate: React.createElement("div") })).not.toContain("Guided example");
     expect(render({ ...props, gate: React.createElement("div") })).not.toContain("Explore diagram");
     expect(render({ ...props, current: { ...current, correctIndex: 1 } })).not.toContain("Explore diagram");
     expect(render({ ...props, renderQuestionSupplement: () => null })).not.toContain("Explore diagram");
