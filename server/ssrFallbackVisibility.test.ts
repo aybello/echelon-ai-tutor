@@ -13,7 +13,7 @@ describe("initial application loading display", () => {
     for (const path of PUBLIC_APP_PATHS) {
       const result = prepareAppFallback(template, path);
       expect(result.status, path).toBe(200);
-      expect(root(result.html), path).toContain('class="app-loading" role="status" aria-label="Loading page"');
+      expect(root(result.html), path).toMatch(/class="app-loading" role="status"(?: aria-label="Loading page">|>.*<p>Loading [^<]+ questions…<\/p>)/);
       expect(root(result.html), path).not.toMatch(/<h1|<nav|ssr-brand|ssr-content/);
       expect(result.html, path).not.toContain("Course links and resources are available below");
       expect(result.html.match(/<div id="root">/g), path).toHaveLength(1);

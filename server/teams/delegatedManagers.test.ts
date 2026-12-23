@@ -8,7 +8,7 @@ vi.mock("../db", () => ({ getDb: async () => state.db }));
 vi.mock("../email", () => ({ sendTeamEnrollmentEmail: state.send, sendOperatorStudyReminderEmail: state.send, sendOtpEmail: state.otp }));
 vi.mock("../analytics", () => ({ trackEvent: vi.fn(), hashAnalyticsAnonymousId: vi.fn() }));
 vi.mock("../stripe/stripe", () => ({ stripe: { billingPortal: { sessions: { create: state.portal } }, subscriptions: { retrieve: state.retrieveStripe, update: state.updateStripe } } }));
-vi.mock("../_core/emailSession", () => ({ issueVerifiedEmailSessionCookie: state.session, clearVerifiedEmailSessionCookie: state.clearSession }));
+vi.mock("../_core/emailSession", () => ({ issueVerifiedEmailSessionCookie: state.session, verifiedSessionMaxAge: ({ isManager }: { isManager: boolean }) => isManager ? "one day" : "thirty days", clearVerifiedEmailSessionCookie: state.clearSession }));
 vi.mock("../_core/subscriptionToken", () => ({ issueSubscriptionToken: state.token }));
 // Claim concurrency is covered by emailOtp.test.ts; this suite exercises live entitlement rechecks.
 vi.mock("../auth/atomicVerification", () => ({ verifyAndConsumeOtp: async () => ({ valid: true }) }));
@@ -133,7 +133,7 @@ describe("delegated discovery and login (fully mocked)", () => {
     expect(await emailOtpRouter.createCaller(loginContext).verifyOtp({ email: delegate, code: "123456" })).toMatchObject({ valid: true, isManager: true, examTypes: [], accessToken: "" });
     expect(loginContext.res.clearCookie).toHaveBeenCalled();
     expect(state.clearSession).toHaveBeenCalledWith(loginContext.res);
-    expect(state.session).toHaveBeenCalledWith(loginContext.res, delegate); expect(state.token).not.toHaveBeenCalled();
+    expect(state.session).toHaveBeenCalledWith(loginContext.res, delegate, "one day"); expect(state.token).not.toHaveBeenCalled();
     expect(rows(subscriptions)).toEqual([]); expect(rows(organizationTermUsage)).toEqual([]);
   });
   it.each(["manager", "operator", "unknown"])("never trusts legacy/nonmanager role %s", async role => {

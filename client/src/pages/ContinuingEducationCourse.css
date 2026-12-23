@@ -257,7 +257,6 @@
 @supports (overflow-x: clip) {
   html:has(.ceu-screen), body:has(.ceu-screen) { overflow-x: clip; }
 }
-.ceu-screen > .echelon-site-header { position: sticky; top: 0; }
 .ceu-course-context { position: sticky; top: var(--ceu-site-header-height); }
 .ceu-player-shell { min-height: calc(100vh - var(--ceu-shell-offset)); }
 

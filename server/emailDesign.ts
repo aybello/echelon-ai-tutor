@@ -1,5 +1,5 @@
 /** Sender details every reminder and follow-up must carry (CASL, CAN-SPAM). */
-export const MAILING_ADDRESS = "Echelon Institute Inc., Suite 218, 1291 Gordon Street, Guelph, ON N1L 0M5, Canada";
+export const MAILING_ADDRESS = "Echelon Institute Inc., Suite 218, 1291 Gordon Street, Guelph, ON N1L 0M5";
 
 const face = 'font-family:Arial,Helvetica,sans-serif;';
 const wrap = 'word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word;';

@@ -59,9 +59,10 @@ describe("pinned Class 3–4 Claude publication", () => {
     // Keep the original publication fixture and every other protected hash unchanged.
     const protectedHashes = {
       ...counts.protectedHashes,
-      "client/src/components/USPageLayout.css": "213a0b1b78abd48e2cd7b271e36a64437a059a7dcb63b7308ffd2e877c43f06c",
-      // Site language switch styles (EN | FR), added 2026-12-15.
-      "client/src/index.css": "94344028cffcbb7d5ae971650c11a22b5eb59723501bd97021bb0b9b6da8afe6",
+      // US phones: one row of section links and a visible Pricing button. Presentation only.
+      "client/src/components/USPageLayout.css": "b959e78d8499081f5fd2eee2f592b05cf31334805687b98f230f990a8a45946b",
+      // Site language switch styles (EN | FR), added 2026-12-15; text contrast, pinned exam bar and phone menu alignment, 2026-12-23.
+      "client/src/index.css": "d5ff4682779f52459966b6bd0b7b2cd52ac4398e391eb91503ceed54123dc2b8",
       // Course finder single-level field (US one-course results), added 2026-12-15.
       "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "f8ce88e0513852addffaca22e5eb24100297bb1e40a6b698c45d996cdb220fb9",
@@ -72,6 +73,10 @@ describe("pinned Class 3–4 Claude publication", () => {
       "client/src/pages/Landing.css": "016ac7b0facdfeed4cb4e59a87a9bd29fb1fb057e6f9f038126ae6d9bd96e161",
       "client/src/styles/FullSiteRedesign.css": "4c3eb57bc379aad734bed84d62b725f0b880279a4a33a1be23e2adff13b4d845",
       "client/src/styles/PublicRedesign.css": "b8c15e4ece81cea4c6c4611cc539fdaf88778bd8c83e368b674d396c220aaeec",
+      // The exam clock stays on screen in one slim row on phones. Presentation only.
+      "client/src/components/MockExamShell.css": "eacd67138c73369aec5f8d4149df56a8e97e25bb272ad86e9475941fb2f4f03e",
+      // Headings that only receive programmatic focus no longer draw a focus ring.
+      "client/src/components/PracticeWorkspace.css": "05e21ddd39fb88e0902a98158add0ee9a41d5d9865c5044466fc2056e0d3fe7a",
       "prototypes/ui-ux-preview/preview.css": "6fed1c4753629ffb3fcd84583a73fcfb4cdb5e63be022edb787249257f92cc85",
     };
     for (const [path, hash] of Object.entries(protectedHashes)) expect(sha(path === "server/interactiveContent/engine/releaseExclusions.json" ? historicalExclusionBytes : historicalAuthoringBytes(path)), path).toBe(hash);

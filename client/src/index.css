@@ -146,7 +146,8 @@
 
 /* ── Unified Echelon navigation and course workspace ───────────────────── */
 /* The site header scrolls away with the page so study screens keep their space.
-   Continuing-education lessons pin it (see ContinuingEducationCourse.css). */
+   Continuing-education lessons stack their own bar under it, so it stays there. */
+.ceu-screen > .echelon-site-header { position: sticky; top: 0; }
 .echelon-site-header {
   position: relative;
   z-index: 200;
