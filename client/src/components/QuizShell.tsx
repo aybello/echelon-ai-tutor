@@ -616,6 +616,14 @@ export default function QuizShell({
     }
   }, [current, confirmed, gate, questionStatus]);
 
+  // On phones the tutor sits under the question. Without this, "Ask the Tutor"
+  // opened it just below the screen and looked as if it had done nothing.
+  const tutorSlotRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const slot = tutorOpen ? tutorSlotRef.current : null;
+    if (slot && slot.getBoundingClientRect().top > window.innerHeight / 2) slot.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [tutorOpen]);
+
   const reviewIndex = confirmed ? answerIndex(history, current?.id) : -1;
   const position = reviewIndex >= 0 ? reviewIndex + 1 : Math.max(1, history.length + (confirmed ? 0 : 1));
   const sessionTotal = sessionSize && sessionSize >= Math.max(position, history.length) ? sessionSize : null;
@@ -972,7 +980,7 @@ export default function QuizShell({
       {/* Same shared panel and context for every course, in its own screen slot. */}
       {tutorOpen && renderAITutor && (
         <TutorPanelPlacement.Provider value="workspace">
-          <div className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
+          <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
         </TutorPanelPlacement.Provider>
       )}
       {showSessionRail && (

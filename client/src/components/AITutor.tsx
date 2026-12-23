@@ -203,13 +203,13 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
 
       {!patternMode && question && (
         <div className='ai-tutor-context' style={{ padding: '12px 18px', background: '#F8FAFC', borderBottom: '1px solid #E5E7EB', flexShrink: 0 }}>
-          <div style={{ fontSize: 9, fontWeight: 700, color: '#94A3B8', letterSpacing: '0.1em', marginBottom: 3 }}>{t('tutor.currentQuestion')}</div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: '#5B6B82', letterSpacing: '0.1em', marginBottom: 3 }}>{t('tutor.currentQuestion')}</div>
           <div style={{ fontSize: 11, fontWeight: 600, color: '#0F172A', lineHeight: 1.4 }}>{question.module}{(question as any).difficulty ? ` — ${(question as any).difficulty}` : ''}</div>
           {(question as any).formula && <div style={{ fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace", fontSize: 11, color: '#1D4ED8', fontWeight: 700, background: '#EFF6FF', padding: '4px 8px', borderRadius: 6, marginTop: 4 }}>{(question as any).formula}</div>}
           {(question as any).isCalc && <div style={{ fontSize: 10, marginTop: 6, color: '#475569' }}>{t('tutor.calcHint')}</div>}
         </div>
       )}
-      <div className='ai-tutor-messages' role='log' aria-label={t('tutor.conversationLabel')} ref={chatRef}
+      <div className='ai-tutor-messages' role='log' tabIndex={0} aria-label={t('tutor.conversationLabel')} ref={chatRef}
         style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ marginTop: 'auto' }} />
         {messages.map((m, i) => (
@@ -242,7 +242,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
         </div>}
       </div>
       <div className='ai-tutor-prompts' style={{ padding: '10px 16px', borderTop: '1px solid #F1F5F9', flexShrink: 0 }}>
-        <div style={{ fontSize: 10, fontWeight: 700, color: '#94A3B8', marginBottom: 6 }}>{t("tutor.quickPromptsHeading")}</div>
+        <div style={{ fontSize: 11, fontWeight: 700, color: '#5B6B82', marginBottom: 6 }}>{t("tutor.quickPromptsHeading")}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>{QUICK.map(q => (
           <button key={q} type='button' onClick={() => sendMessage(q)} disabled={unavailable}
             style={{ padding: '5px 10px', borderRadius: 20, border: '1px solid #E5E7EB', background: '#F8FAFC', color: '#374151', fontSize: 10, fontWeight: 500, cursor: unavailable ? 'not-allowed' : 'pointer', opacity: unavailable ? 0.5 : 1, fontFamily: 'inherit', transition: 'all 0.15s' }}>{q}</button>
