@@ -618,7 +618,7 @@ export default function FormulasWQA() {
                       {/* Exam tip */}
                       {f.tip && (
                         <div style={{ background: cat.bg, border: `1px solid ${cat.color}30`, borderRadius: 8, padding: "10px 14px" }}>
-                          <span style={{ fontSize: 12, color: "#5B6B82" }}>💡 <strong style={{ color: cat.color }}>Exam tip:</strong> {f.tip}</span>
+                          <span style={{ fontSize: 12, color: "#475569" }}>💡 <strong style={{ color: cat.color }}>Exam tip:</strong> {f.tip}</span>
                         </div>
                       )}
                     </div>

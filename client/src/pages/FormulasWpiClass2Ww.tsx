@@ -420,7 +420,7 @@ export default function FormulasWpiClass2Ww() {
 
       <div style={{ maxWidth: 900, margin: "0 auto", padding: "32px 24px" }}>
         <aside aria-label="Formula sheet use notice" style={{ marginBottom: 24, padding: "14px 16px", borderRadius: 10, background: "#EFF6FF", border: "1px solid #BFDBFE", color: "#334155", fontSize: 13, lineHeight: 1.6 }}>
-          <strong style={{ color: "#1D4ED8" }}>Use this sheet safely.</strong> {FORMULA_USE_NOTICE} Ontario sewage requirements are receiving-water based; consult the <a href="https://www.ontario.ca/document/design-guidelines-sewage-works/design-considerations-sewage-treatment-plants" target="_blank" rel="noreferrer" style={{ color: "#065F46" }}>Ontario Design Guidelines for Sewage Works</a> and your facility documents.
+          <strong style={{ textDecoration: "underline", color: "#1D4ED8" }}>Use this sheet safely.</strong> {FORMULA_USE_NOTICE} Ontario sewage requirements are receiving-water based; consult the <a href="https://www.ontario.ca/document/design-guidelines-sewage-works/design-considerations-sewage-treatment-plants" target="_blank" rel="noreferrer" style={{ color: "#065F46" }}>Ontario Design Guidelines for Sewage Works</a> and your facility documents.
         </aside>
 
         {/* Section navigation */}
