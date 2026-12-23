@@ -7,6 +7,7 @@ import SiteHomeLink from "./SiteHomeLink";
 import "./USPageLayout.css";
 import "./USPageLayoutPresentation.css";
 import "./USCourseCatalogue.css";
+import "./USPageLayoutPhone.css";
 
 const SECTIONS = [
   ["US overview", "/us"],

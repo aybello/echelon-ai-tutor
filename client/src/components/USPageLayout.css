@@ -132,15 +132,9 @@
   .us-page .us-filters label { flex-basis: 100%; max-width: none; }
   .us-page .echelon-site-header .echelon-global-nav { gap: 8px; padding-inline: 12px; }
   .us-page .echelon-nav-actions { gap: 4px; }
-  .us-page .echelon-nav-actions > .echelon-dashboard-link { display: none; }
+  .us-page .echelon-nav-actions > :is(.echelon-pricing-link, .echelon-dashboard-link) { display: none; }
 }
 @media (max-width: 24rem) {
   .us-page .echelon-account-link { justify-content: center; width: 44px; padding-inline: 0; }
   .us-page .echelon-account-link > span { display: none; }
-}
-
-/* Four section links share one row on phones; very narrow screens may still wrap. */
-@media (max-width: 480px) {
-  .us-page .us-subnav .us-main { justify-content: space-between; gap: 0; padding-inline: 8px; }
-  .us-page .us-subnav a { flex: 0 1 auto; justify-content: center; padding: 8px 6px; font-size: .8125rem; white-space: nowrap; }
 }
