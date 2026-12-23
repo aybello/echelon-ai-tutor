@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "6ee854685a14ec08f2748a566258057c33c169527c1b505eca22551df75e36e8",
+  "sha256": "b8d90b6b90085017ca6db7f91f70ded5379f650d036d9110044d9a40047a054a",
   "modules": {
     "Safety-program development and advanced hazards": 32,
     "Sampling QA/QC and advanced analysis": 30,
@@ -34,8 +34,8 @@
     "Pumping efficiency and infiltration": 19
   },
   "difficulty": {
-    "hard": 287,
-    "medium": 213
+    "hard": 278,
+    "medium": 222
   },
   "topics": {
     "Safety-program development and advanced hazards": 32,
@@ -71,8 +71,8 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0,
-      "shortestRate": 0,
+      "longestRate": 0.17142857142857143,
+      "shortestRate": 0.32285714285714284,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

@@ -30,18 +30,18 @@ A training coordinator is drawing a chart of California wastewater treatment pla
 
 California's wastewater treatment plant operator certification program has five grades, starting at Grade I and ending at Grade V.
 
-### 3: California classification and certification rules (easy)
+### 3: California classification and certification rules (hard)
 
-A supervisor is outlining career paths for operators running secondary treatment processes. Which pair represents California's two working mid-level certification grades?
+A Grade I operator with a high school diploma plans to move up. What does California's first path to Grade II require?
 
-- **A.** Grade II and Grade III
-- **B.** Grade I and Grade II
-- **C.** Grade IV and Grade V
-- **D.** Grade III and Grade IV
+- **A.** 9 educational points and 18 months as a Grade I operator
+- **B.** 6 educational points and 6 months as a Grade I operator
+- **C.** 32 educational points and 6 years of any plant experience
+- **D.** 24 educational points and 5 years as a Grade I operator
 
-**Answer: A. Grade II and Grade III**
+**Answer: A. 9 educational points and 18 months as a Grade I operator**
 
-Grades II and III are the working mid-level grades in California's wastewater treatment plant operator certification program.
+Path 1 for Grade II is a high school diploma or equivalent, 9 educational points, and 18 months of full-time qualifying experience as a Grade I operator.
 
 ### 4: California classification and certification rules (easy)
 
@@ -2110,18 +2110,18 @@ A standby return sludge pump failed its test, and maintenance has not released i
 
 The incoming operator needs to know that the standby pump is unavailable and what plan is in effect if the duty pump fails.
 
-### 163: Plant performance and supervision (easy)
+### 163: Plant performance and supervision (medium)
 
-A California municipal plant needs to discuss a proposed change to its NPDES discharge permit. Which agency administers the permit under California's delegated program?
+A municipal activated sludge plant is designed for 4 MGD. What is its class under California's rules?
 
-- **A.** The county environmental health department
-- **B.** The regional water quality control board
-- **C.** The state wastewater operator certification office
-- **D.** The local sewer collection system authority
+- **A.** Class II
+- **B.** Class III
+- **C.** Class I
+- **D.** Class V
 
-**Answer: B. The regional water quality control board**
+**Answer: B. Class III**
 
-California's regional water boards administer NPDES discharge permits. The operator certification office handles operator credentials rather than discharge permits.
+Activated sludge plants with a design flow of 5 MGD or less are Class III. Those over 5 through 20 MGD are Class IV.
 
 ### 164: Plant performance and supervision (easy)
 
@@ -2242,16 +2242,16 @@ A traceable correction keeps the result tied to the actual sampling date and sho
 
 ### 173: Plant performance and supervision (medium)
 
-The plant must prepare a composite sample that represents the volume discharged over a day. Flow varies substantially. If each aliquot has the same volume, what should trigger collection?
+Why do operators run a jar test before changing a coagulant or polymer dose?
 
-- **A.** A preset change in the effluent turbidity
-- **B.** A preset change in the effluent flow rate
-- **C.** The passage of a preset volume of effluent
-- **D.** The passage of a preset interval of time
+- **A.** To measure the flow through the plant
+- **B.** To set the holding time for the sample
+- **C.** To compare doses on a small scale first
+- **D.** To clean the feed pump and its tubing
 
-**Answer: C. The passage of a preset volume of effluent**
+**Answer: C. To compare doses on a small scale first**
 
-Equal aliquots taken after equal volumes pass give high-flow periods more weight. Equal-time sampling with fixed aliquots does not reflect that difference in volume.
+Jar tests show how different doses perform on the actual wastewater, so the full-scale change starts near the right dose.
 
 ### 174: Plant performance and supervision (hard)
 
@@ -2279,200 +2279,200 @@ Two parallel aeration trains use different control settings. The train with lowe
 
 Ammonia loading and solids retention time can affect nitrification apart from the control setting. Matching those conditions makes the effect of the setting easier to isolate.
 
-### 176: California classification and certification rules (easy)
+### 176: California classification and certification rules (medium)
 
-A municipal operator wants to check the status of a California wastewater operator certificate. Which office issues it?
+What must an operator do with a valid California wastewater certificate while employed at a plant?
 
-- **A.** The plant personnel office for operator hiring
-- **B.** The county environmental health district office
-- **C.** The regional water board NPDES permitting office
-- **D.** The State Water Board Office of Operator Certification
+- **A.** Mail a copy to the county health department each year
+- **B.** Give the original to the Regional Water Board
+- **C.** Keep it at home with other personal records
+- **D.** Display it where the public can see it at the plant
 
-**Answer: D. The State Water Board Office of Operator Certification**
+**Answer: D. Display it where the public can see it at the plant**
 
-The State Water Resources Control Board issues wastewater operator certificates through its Office of Operator Certification.
+Certificates are displayed in an area accessible to the public at each plant where the operator works.
 
-### 177: California classification and certification rules (easy)
+### 177: California classification and certification rules (hard)
 
-A coordinator charts the California wastewater treatment plant operator certificate grades. What range belongs on the chart?
+A biofiltration plant is designed for 6 MGD. What minimum grade must its chief plant operator hold in California?
 
-- **A.** Six grades, from Grade I through Grade VI
-- **B.** Five grades, from Grade II through Grade VI
-- **C.** Four grades, from Grade I through Grade IV
-- **D.** Five grades, from Grade I through Grade V
+- **A.** Grade II
+- **B.** Grade IV
+- **C.** Grade I
+- **D.** Grade III
 
-**Answer: D. Five grades, from Grade I through Grade V**
+**Answer: D. Grade III**
 
-California’s program has five grades, starting at Grade I and ending at Grade V.
+Biofiltration over 1 through 10 MGD is Class III, and the chief plant operator's grade must at least match the class.
 
-### 178: California classification and certification rules (medium)
+### 178: California classification and certification rules (hard)
 
-An applicant operated activated sludge at a factory treating its own manufacturing wastewater. Why might that not qualify for California certification?
+What is the minimum grade for the designated operator-in-charge at a Class III plant in California?
 
-- **A.** The work was secondary treatment rather than primary treatment
-- **B.** The work used activated sludge rather than trickling filters
-- **C.** Work at manufacturing facilities is excluded from qualifying experience
-- **D.** The work occurred before the applicant passed the exam
+- **A.** Grade III
+- **B.** Grade I
+- **C.** Grade II
+- **D.** Grade IV
 
-**Answer: C. Work at manufacturing facilities is excluded from qualifying experience**
+**Answer: C. Grade II**
 
-Operations at manufacturing facilities are excluded; using a municipal-type process does not change the facility type.
+At a Class III plant the chief plant operator needs at least Grade III and the designated operator-in-charge needs at least Grade II.
 
 ### 179: California classification and certification rules (medium)
 
-A new supervisor sees a plant classification in facility records and a certificate grade in an employee file. What does each describe?
+A Grade II certificate expired eight months ago. What may its holder do to restore it?
 
-- **A.** The classification describes the job title and the grade the permit
-- **B.** The classification describes the facility and the grade the operator
-- **C.** The classification describes the operator and the grade the facility
-- **D.** The classification describes the permit and the grade the job title
+- **A.** Ask the plant owner to extend the date
+- **B.** Apply for reinstatement and pay the fees
+- **C.** Wait one year and then apply for renewal
+- **D.** Work under it until the next exam date
 
-**Answer: B. The classification describes the facility and the grade the operator**
+**Answer: B. Apply for reinstatement and pay the fees**
 
-Plant classification applies to the facility, while a certificate grade applies to an individual operator.
+An expired certificate may be reinstated within one year of expiration by applying and paying the renewal and reinstatement fees.
 
 ### 180: California classification and certification rules (medium)
 
-A Grade II candidate does well on process questions and plans to skip math practice. What scoring feature makes that risky?
+A Grade III certificate expired two years ago. What must the holder do to be certified again?
 
-- **A.** Scoring uses total points and also requires a math subscore
-- **B.** Scoring uses total points and a supervision subscore
-- **C.** Scoring uses the math subscore in place of total points
-- **D.** Scoring uses total points with math as optional credit
+- **A.** Pass an examination and apply for a new certificate
+- **B.** Send proof of recent training to the regional board
+- **C.** Ask the chief plant operator to renew it for them
+- **D.** Pay a late fee and use the old certificate number
 
-**Answer: A. Scoring uses total points and also requires a math subscore**
+**Answer: A. Pass an examination and apply for a new certificate**
 
-The exam is scored on total points and has a math-subscore requirement, so strong non-math work does not remove it.
+A certificate expired for more than one year cannot be reinstated. A new examination and application are required.
 
-### 181: California classification and certification rules (medium)
+### 181: California classification and certification rules (easy)
 
-A Grade III candidate has reviewed routine activated sludge operation and wants a topic added at Grade III. Which scenario fits?
+What should an operator do after losing their California wastewater certificate?
 
-- **A.** Identify the cause of poor distribution across a trickling filter
-- **B.** Review sampling results to assess primary clarifier performance
-- **C.** Explain why an anaerobic digester is producing less gas
-- **D.** Evaluate how changing the activated sludge configuration affects treatment
+- **A.** Take the examination for the same grade again
+- **B.** Wait for the next renewal to receive a new one
+- **C.** Copy a coworker's certificate and change the name
+- **D.** Send a signed statement and the replacement fee
 
-**Answer: D. Evaluate how changing the activated sludge configuration affects treatment**
+**Answer: D. Send a signed statement and the replacement fee**
 
-Activated sludge process modifications are added at Grade III; the others are topics shared by both grades.
+A lost, stolen, or damaged certificate may be replaced after the operator explains the loss in a signed statement and pays the fee.
 
-### 182: California classification and certification rules (medium)
+### 182: California classification and certification rules (hard)
 
-An applicant moves to California after operating a municipal activated sludge plant in another state. How should that work history be treated?
+What does California require before a chief plant operator assigns someone as a lone operator?
 
-- **A.** Submit it as a substitute for the certification exam
-- **B.** Defer reporting it until similar California work is done
-- **C.** Submit it for review as potentially qualifying experience
-- **D.** Record it as training rather than operating experience
+- **A.** A verbal agreement with the Regional Water Board
+- **B.** A signed waiver from the lone operator's family
+- **C.** Written approval from the Office of Operator Certification
+- **D.** A vote of the certified operators at the plant
 
-**Answer: C. Submit it for review as potentially qualifying experience**
+**Answer: C. Written approval from the Office of Operator Certification**
 
-Qualifying experience may be earned outside California; location alone does not disqualify municipal operating work.
+Approval needs a written plan with the names, duties, schedule, and the way the lone operator will reach a higher grade operator.
 
-### 183: California classification and certification rules (medium)
+### 183: California classification and certification rules (hard)
 
-A shift lead must route a question about interpreting the plant’s California NPDES discharge permit. Which office administers that permit?
+Which duties may an approved lone operator perform?
 
-- **A.** The municipal wastewater operator training office
-- **B.** The regional water board discharge permitting office
-- **C.** The State Water Board operator certification office
-- **D.** The county environmental health inspection office
+- **A.** Any duty given by the plant's owner
+- **B.** Basic duties that need little judgment
+- **C.** Process changes that affect the permit
+- **D.** Supervision of other lone operators
 
-**Answer: B. The regional water board discharge permitting office**
+**Answer: B. Basic duties that need little judgment**
 
-California’s delegated NPDES program runs through the regional water boards; operator certification is separate.
+The written plan must limit a lone operator to basic duties that require minimal judgment, with contact available at all times.
 
-### 184: California classification and certification rules (medium)
+### 184: California classification and certification rules (hard)
 
-A utility promotes an employee to a local job titled Operator III. How should the employee confirm their California certificate grade?
+How long does an applicant have to correct a deficient certification application in California before it is denied?
 
-- **A.** The certificate record from the state program
-- **B.** The plant classification for the facility
-- **C.** The shift roster of process assignments
-- **D.** The utility personnel record showing the title
+- **A.** 60 days from the notice
+- **B.** 30 days from the notice
+- **C.** 180 days from the notice
+- **D.** 10 days from the notice
 
-**Answer: A. The certificate record from the state program**
+**Answer: A. 60 days from the notice**
 
-A utility job title is not a state operator certificate grade; the state certification record identifies the credential.
+If the applicant does not correct a deficiency within 60 days of the notification, the application is denied.
 
 ### 185: California classification and certification rules (medium)
 
-An applicant has passed the Grade II exam and assumes operating history no longer matters. What is the role of that history?
+What can happen to a person who gives false information on a California operator application?
 
-- **A.** Qualifying operating experience remains a separate review
-- **B.** Operating experience sets the plant discharge limits
-- **C.** Passing the exam converts coursework into experience
-- **D.** Passing the exam makes any facility type eligible
+- **A.** Certificate denial or discipline and a civil penalty
+- **B.** A one-day delay in the processing of the application
+- **C.** A higher fee on the next application and no other action
+- **D.** A written reminder with no effect on the certificate
 
-**Answer: A. Qualifying operating experience remains a separate review**
+**Answer: A. Certificate denial or discipline and a civil penalty**
 
-Passing the exam does not replace the review of qualifying operating experience; work history still matters.
+False or misleading information is grounds for refusal, suspension, or revocation, and can bring a civil penalty of up to $5,000.
 
 ### 186: California classification and certification rules (hard)
 
-A manager counts several Grade III certificates on the roster and wants to report the facility classification from them. What is the right basis?
+How is a satellite plant classified when it is owned by the same agency as the main plant?
 
-- **A.** Match the class to the most common grade on shift
-- **B.** Match the class to the highest grade held by staff
-- **C.** Use the shift lead’s grade for a secondary plant
-- **D.** Check the facility’s own classification record
+- **A.** Separately, one class below the main plant
+- **B.** Separately, by its own flow and process
+- **C.** As a Class I plant at any design flow
+- **D.** Together with the main plant as one plant
 
-**Answer: D. Check the facility’s own classification record**
+**Answer: D. Together with the main plant as one plant**
 
-Individual grades are operator credentials, not the facility’s classification, which has its own record.
+California does not classify satellite plants separately. The two are classified as a single plant.
 
-### 187: California classification and certification rules (easy)
+### 187: California classification and certification rules (medium)
 
-A supervisor outlines California’s two working mid-level certification grades for secondary treatment staff. Which pair is correct?
+Which topic is added to the California exam at Grade III?
 
-- **A.** Grade I and Grade II
-- **B.** Grade II and Grade III
-- **C.** Grade III and Grade IV
-- **D.** Grade IV and Grade V
+- **A.** Basic safety practices and hazards
+- **B.** State rules on water recycling
+- **C.** Operation of stabilization ponds
+- **D.** Operation of preliminary treatment
 
-**Answer: B. Grade II and Grade III**
+**Answer: B. State rules on water recycling**
 
-Grades II and III are the working mid-level grades in California’s wastewater operator certification program.
+Grade III adds tertiary treatment principles, water recycling rules, and public health issues to the Grade II content.
 
-### 188: California classification and certification rules (easy)
+### 188: California classification and certification rules (medium)
 
-An applicant works regular part-time shifts operating a municipal wastewater plant. How may the program treat those hours?
+What is an operator-in-training allowed to do in California?
 
-- **A.** They count as training rather than as experience
-- **B.** They count only after the job turns full-time
-- **C.** They may count as qualifying operating experience
-- **D.** They count toward a plant discharge permit
+- **A.** Supervise other operators-in-training on night shift
+- **B.** Act as the designated operator-in-charge on weekends
+- **C.** Work at the certified grade under direct supervision
+- **D.** Work alone at the plant as a lone operator
 
-**Answer: C. They may count as qualifying operating experience**
+**Answer: C. Work at the certified grade under direct supervision**
 
-Qualifying experience may be earned part-time or full-time; the duties and facility still matter in the review.
+An operator-in-training works under direct supervision of an operator at the same or higher grade and may not supervise or work alone.
 
 ### 189: California classification and certification rules (hard)
 
-An applicant lists part-time municipal operations out of state, full-time agricultural treatment in California, and shipboard sewage treatment. Which is potentially qualifying?
+What may a water treatment certificate be used for under California's wastewater operator rules?
 
-- **A.** The full-time agricultural treatment work
-- **B.** The agricultural and shipboard work combined
-- **C.** The shipboard sewage treatment at sea
-- **D.** The part-time municipal operations out of state
+- **A.** Operating any activated sludge plant below 20 MGD
+- **B.** Replacing the wastewater exam for each of the five grades
+- **C.** Acting as chief at any plant that has a primary clarifier
+- **D.** Operating a water recycling treatment plant of matching class
 
-**Answer: D. The part-time municipal operations out of state**
+**Answer: D. Operating a water recycling treatment plant of matching class**
 
-Part-time municipal experience outside California may qualify; agricultural and shipboard work are excluded.
+A certified water treatment operator may run a water recycling treatment plant at the matching level, such as T3 at a Class III plant.
 
-### 190: California classification and certification rules (medium)
+### 190: California classification and certification rules (hard)
 
-A supervisor chooses a shared review exercise for Grade II and Grade III candidates. Which subject is listed for both exams?
+A plant's design flow is raised from 4 to 7 MGD with activated sludge. What must the owner do about classification?
 
-- **A.** Advanced process control for a modified train
-- **B.** Basic supervision of operators and shift duties
-- **C.** Tertiary filter operation under changing effluent
-- **D.** Activated sludge process modification for nutrients
+- **A.** Ask the chief plant operator to choose a class
+- **B.** Notify the state in writing within 30 days
+- **C.** Post a notice at the plant's front gate
+- **D.** Wait for the next five-year permit renewal
 
-**Answer: B. Basic supervision of operators and shift duties**
+**Answer: B. Notify the state in writing within 30 days**
 
-Basic supervision is on both exams; process control, activated sludge modifications, and tertiary treatment are added at Grade III.
+The owner must report a change that may affect the class within 30 days. This plant would move from Class III to Class IV.
 
 ### 191: Safety and hazards (easy)
 
@@ -2487,31 +2487,31 @@ An operator connects a chemical dosing line where the solution could splash. Whi
 
 Splash goggles protect the eyes while a face shield covers the rest of the face against the chemical.
 
-### 192: Safety and hazards (easy)
+### 192: Safety and hazards (medium)
 
-A new cleaning product arrives at the plant. Which document should the operator consult for its hazards, storage, and first aid?
+A drum in the chemical room has a label with a skull and crossbones pictogram. What does it warn of?
 
-- **A.** The product safety data sheet
-- **B.** The plant chemical inventory list
-- **C.** The supplier product catalog
-- **D.** The chemical delivery receipt
+- **A.** Acute toxicity that can kill
+- **B.** A material that corrodes metal
+- **C.** A material that burns easily
+- **D.** Gas that is stored under pressure
 
-**Answer: A. The product safety data sheet**
+**Answer: A. Acute toxicity that can kill**
 
-The safety data sheet brings together product-specific hazard, storage, and first-aid information for the operator.
+In the hazard communication system the skull and crossbones marks chemicals that are toxic or fatal after a short exposure.
 
-### 193: Safety and hazards (easy)
+### 193: Safety and hazards (medium)
 
-An operator finds a spreading puddle across a walkway used at shift change. What is the best immediate action to reduce slips?
+How often must a tight-fitting respirator be fit tested under OSHA rules?
 
-- **A.** Block access to the wet section
-- **B.** Set a drain pan beneath the leak
-- **C.** Request an inspection of the drain
-- **D.** Record the leak in the shift log
+- **A.** At least once a year
+- **B.** At least once a month
+- **C.** At least once a week
+- **D.** At least every five years
 
-**Answer: A. Block access to the wet section**
+**Answer: A. At least once a year**
 
-Blocking access keeps foot traffic off the slick surface while the leak and puddle are addressed.
+Fit testing is done before first use, at least yearly, and when the respirator or the person's face changes.
 
 ### 194: Safety and hazards (easy)
 
@@ -2541,16 +2541,16 @@ Rated, properly fitted hearing protection reduces noise exposure; ordinary or un
 
 ### 196: Safety and hazards (medium)
 
-Near a wet well, an operator smells a rotten-egg odor that fades after a short time. What is the most reliable interpretation?
+Which instrument check should be done on a portable gas monitor before each day's use?
 
-- **A.** The fading odor shows exposure dropped to safe
-- **B.** The odor change tells little about current exposure
-- **C.** The fading odor shows ventilation cleared the gas
-- **D.** The odor change shows the gas settled below
+- **A.** A comparison with the weather report
+- **B.** A bump test with a known gas
+- **C.** A new factory calibration
+- **D.** A battery and sensor replacement
 
-**Answer: B. The odor change tells little about current exposure**
+**Answer: B. A bump test with a known gas**
 
-Hydrogen sulfide can deaden the sense of smell, so a gas monitor is needed to judge the concentration.
+A bump test exposes the sensors to a known gas to confirm that they respond and that the alarms work.
 
 ### 197: Safety and hazards (medium)
 
@@ -2580,16 +2580,16 @@ A GFCI detects a current imbalance that can mean leakage through an unintended p
 
 ### 199: Safety and hazards (medium)
 
-A sludge hauling truck backs past a doorway used by operators. Which change best reduces the chance a worker is struck?
+Why is a gasoline engine a poor choice for ventilating a manhole?
 
-- **A.** Reroute foot traffic away from the backing lane
-- **B.** Install a mirror at the doorway facing the lane
-- **C.** Add a louder reverse alarm to each truck
-- **D.** Require high-visibility vests near the lane
+- **A.** Its exhaust can add carbon monoxide to the space
+- **B.** Its fuel line can freeze in humid air
+- **C.** Its vibration can loosen the manhole ring
+- **D.** Its noise can mask the sound of running water
 
-**Answer: A. Reroute foot traffic away from the backing lane**
+**Answer: A. Its exhaust can add carbon monoxide to the space**
 
-Separating pedestrians from the backing lane removes the chance of a collision; vests and alarms only raise awareness.
+Exhaust near the blower intake can push carbon monoxide into the space. Use electric or air-driven blowers, or place the intake well upwind.
 
 ### 200: Safety and hazards (medium)
 
@@ -2643,18 +2643,18 @@ A contractor plans to weld beside dry polymer bags and cardboard. Which action m
 
 Removing the fuel from the spark zone lowers ignition risk; a fire watch and extinguishers only help detect or respond.
 
-### 204: Safety and hazards (hard)
+### 204: Safety and hazards (medium)
 
-A pump motor is locked out for seal replacement, but a second pump still feeds the shared discharge header. Which hazard must be addressed before opening the seal housing?
+A stored-energy check finds a spring-loaded valve actuator still under tension. What should be done before work starts?
 
-- **A.** Pressure entering from the operating header
-- **B.** Low suction pressure at the pump inlet
-- **C.** Heat left in the pump motor windings
-- **D.** Unexpected start of the locked-out motor
+- **A.** Release or block the spring tension
+- **B.** Oil the spring and cycle the valve
+- **C.** Turn on the air supply to hold it
+- **D.** Tag the actuator and start the work
 
-**Answer: A. Pressure entering from the operating header**
+**Answer: A. Release or block the spring tension**
 
-Electrical lockout stops the motor but not the pressurized header; that pressure must be isolated and verified first.
+Lockout covers all energy, including springs, pressure, gravity, and electricity. Each must be released or blocked.
 
 ### 205: Safety and hazards (medium)
 
@@ -2747,18 +2747,18 @@ Two effluent samples have similar TSS, but one has a higher 5-day BOD. What does
 
 BOD measures oxygen consumed by biological activity, so similar TSS does not mean similar oxygen demand.
 
-### 212: Sampling and wastewater analysis (easy)
+### 212: Sampling and wastewater analysis (medium)
 
-An operator hands a permit sample to a courier. What belongs on the chain-of-custody record for that handoff?
+What does percent recovery of a spiked sample tell the operator?
 
-- **A.** Who approved the sampling point, and when
-- **B.** Who calibrated the field meter, and when
-- **C.** Who released and received it, and when
-- **D.** Who reviewed the final result, and when
+- **A.** How much sample was collected in the composite bottle
+- **B.** How long the sample was held before it was analyzed
+- **C.** How well the method measures the analyte in that sample
+- **D.** How closely two operators read the same instrument
 
-**Answer: C. Who released and received it, and when**
+**Answer: C. How well the method measures the analyte in that sample**
 
-The chain-of-custody record documents who possessed the sample and when it changed hands.
+A known amount is added and the share found is the recovery. Poor recovery points to interference in the sample.
 
 ### 213: Sampling and wastewater analysis (easy)
 
@@ -2775,16 +2775,16 @@ A well-mixed point best represents the water leaving the plant; quiet or stagnan
 
 ### 214: Sampling and wastewater analysis (medium)
 
-A flow-proportional composite is built from equal-volume aliquots. What should trigger collection of each aliquot?
+An effluent sample must be tested for oil and grease. How should it be collected?
 
-- **A.** The passage of a set volume of effluent
-- **B.** The passing of a set time interval
-- **C.** A set change in the channel water level
-- **D.** A rise to a set effluent flow rate
+- **A.** As a grab directly into a glass bottle
+- **B.** As a composite in a plastic jug
+- **C.** As a composite through sampler tubing
+- **D.** As a grab in a plastic bag
 
-**Answer: A. The passage of a set volume of effluent**
+**Answer: A. As a grab directly into a glass bottle**
 
-Collecting an aliquot after each set volume gives higher-flow periods more weight in the composite.
+Oil and grease stick to plastic and tubing, so a grab is taken straight into a glass container.
 
 ### 215: Sampling and wastewater analysis (medium)
 
@@ -2955,18 +2955,18 @@ A plant places a mechanically cleaned bar screen at the head of the works. What 
 
 Coarse bar screens intercept bulky debris that could clog pumps or wrap around impellers downstream.
 
-### 228: Preliminary and primary treatment (easy)
+### 228: Preliminary and primary treatment (medium)
 
-An operator finds dense sand settling in a channel just past the screens. Which preliminary unit is designed to capture that material?
+What happens to the depth of flow in a channel if the bar screen is cleaned after being partly plugged?
 
-- **A.** A grit removal chamber
-- **B.** A screenings washer and compactor
-- **C.** A coarse mechanical bar rack
-- **D.** A floating grease skimmer trough
+- **A.** The level upstream of the screen drops
+- **B.** The level on both sides of the screen rises
+- **C.** The level downstream of the screen drops to zero
+- **D.** The level upstream of the screen rises
 
-**Answer: A. A grit removal chamber**
+**Answer: A. The level upstream of the screen drops**
 
-A grit chamber separates dense particles such as sand and gravel before they reach downstream pumps and tanks.
+Cleaning removes the headloss that was backing water up, so the upstream level falls toward the downstream level.
 
 ### 229: Preliminary and primary treatment (easy)
 
@@ -2996,16 +2996,16 @@ Screenings are collected for approved disposal so the debris cannot reenter the 
 
 ### 231: Preliminary and primary treatment (medium)
 
-At a steady influent flow, the level ahead of a bar screen rises while the level just past it holds steady. What should the operator suspect first?
+Which reading is used to start an automatic bar screen rake before the channel backs up?
 
-- **A.** The downstream control gate has opened wider
-- **B.** Debris is restricting flow through the bars
-- **C.** Grit is filling the downstream collection hopper
-- **D.** The influent flow meter is reading too low
+- **A.** Weight of the screenings container
+- **B.** Difference in level across the screen
+- **C.** pH of the raw wastewater
+- **D.** Temperature of the influent channel
 
-**Answer: B. Debris is restricting flow through the bars**
+**Answer: B. Difference in level across the screen**
 
-A blinded screen needs more upstream head to pass the same flow, so the level difference across the bars grows.
+A set difference in level shows that debris is building up. A timer is often used as a backup control.
 
 ### 232: Preliminary and primary treatment (easy)
 
@@ -3020,18 +3020,18 @@ A primary clarifier receives wastewater after screening and grit removal. Which 
 
 Primary clarification gives settleable solids time to sink; dissolved and colloidal material largely passes through.
 
-### 233: Preliminary and primary treatment (easy)
+### 233: Preliminary and primary treatment (medium)
 
-A floating layer of grease and scum has gathered on a primary clarifier surface. Which component moves it into a collection trough?
+Why is a primary sludge pump often a positive displacement type rather than a standard centrifugal pump?
 
-- **A.** The influent flow distribution baffle
-- **B.** The bottom sludge collection scraper
-- **C.** The rotating surface scum skimmer
-- **D.** The clarifier effluent overflow weir
+- **A.** It mixes air into the sludge as it pumps
+- **B.** It uses no seals or moving parts
+- **C.** It can move thick sludge at a steady rate
+- **D.** It can run dry without being harmed
 
-**Answer: C. The rotating surface scum skimmer**
+**Answer: C. It can move thick sludge at a steady rate**
 
-The surface skimmer sweeps floating material to the scum trough; the bottom scraper handles settled solids.
+Thick sludge resists flow. Positive displacement pumps deliver a fixed volume each stroke or turn even against higher pressure.
 
 ### 234: Preliminary and primary treatment (medium)
 
@@ -3074,16 +3074,16 @@ A low weir section draws a disproportionate share of flow; leveling the weir spr
 
 ### 237: Preliminary and primary treatment (medium)
 
-Paired samples show a primary clarifier removes much of the influent TSS but changes filtered BOD very little. What best explains that result?
+How does chemically enhanced primary treatment change what a primary clarifier removes?
 
-- **A.** Settled sludge raised the effluent solids
-- **B.** Dissolved organic matter passes through the tank
-- **C.** Settleable solids broke through at the outlet
-- **D.** Surface grease slipped past the scum baffle
+- **A.** It adds oxygen to the settled wastewater
+- **B.** It captures more fine and colloidal solids
+- **C.** It removes more dissolved ammonia
+- **D.** It turns settled solids into biogas
 
-**Answer: B. Dissolved organic matter passes through the tank**
+**Answer: B. It captures more fine and colloidal solids**
 
-Gravity settling removes particles but does little to dissolved organics, which filtered BOD largely reflects.
+A coagulant and polymer bind fine particles into floc that settles, so TSS, BOD, and phosphorus removal all rise.
 
 ### 238: Preliminary and primary treatment (medium)
 
@@ -3111,18 +3111,18 @@ More settleable organic solids begin passing from the primary clarifier to the a
 
 Extra organic solids add biodegradable material, so the microorganisms consume more oxygen as they break it down.
 
-### 240: Preliminary and primary treatment (hard)
+### 240: Preliminary and primary treatment (medium)
 
-After sludge withdrawal was cut for several shifts, dark clumps with gas bubbles rise in a primary clarifier away from the inlet at steady flow. What is the likely cause?
+What does a sludge density of 8 percent solids in a primary hopper suggest to the operator?
 
-- **A.** Gas forming in sludge held too long
-- **B.** Air carried in with the incoming flow
-- **C.** A hydraulic surge lifting settled sludge
-- **D.** Floating grease escaping the skimmer
+- **A.** The sludge is thick and may be hard to pump
+- **B.** The sludge is thin and should be pumped less
+- **C.** The sludge is mostly grit and needs washing
+- **D.** The sludge has too much dissolved oxygen
 
-**Answer: A. Gas forming in sludge held too long**
+**Answer: A. The sludge is thick and may be hard to pump**
 
-Sludge retained too long turns septic and generates gas; bubbles cling to solids and float them even at steady flow.
+Primary sludge is usually pumped at about 3 to 6 percent solids. Much thicker sludge can plug lines or go septic.
 
 ### 241: Preliminary and primary treatment (medium)
 
@@ -3293,18 +3293,18 @@ A trickling filter treats settled wastewater by passing it over rock or plastic 
 
 A fixed biofilm on the media does the treatment; wastewater trickles past it and organisms remove the organics.
 
-### 254: Trickling filters (easy)
+### 254: Trickling filters (medium)
 
-A rotating distributor arm spreads flow across a trickling filter. What is its main role?
+Why does a trickling filter need open vents and clear underdrains?
 
-- **A.** To add dissolved oxygen to the sludge
-- **B.** To spread flow evenly across the media
-- **C.** To scrape old biofilm off the media
-- **D.** To settle solids before the filter
+- **A.** To keep sunlight off the biofilm
+- **B.** To let air move through the media
+- **C.** To let sludge dry inside the media
+- **D.** To hold wastewater in the media longer
 
-**Answer: B. To spread flow evenly across the media**
+**Answer: B. To let air move through the media**
 
-The distributor wets the whole surface evenly so the biofilm receives flow and air across the entire bed.
+Air moves through the filter by draft. Blocked vents or drains cut oxygen to the biofilm and cause odors.
 
 ### 255: Trickling filters (medium)
 
@@ -3425,16 +3425,16 @@ Aeration transfers oxygen into the mixed liquor so aerobic microorganisms can br
 
 ### 264: Activated sludge (easy)
 
-In a conventional activated sludge plant, where does the return sludge pump send solids drawn from the secondary clarifier floor?
+A plant's RAS flow is set at 50 percent of a 4 MGD influent flow. What is the RAS flow?
 
-- **A.** Back to the influent bar screen channel
-- **B.** Forward to the disinfection contact tank
-- **C.** Forward to the sludge thickening tank
-- **D.** Back to the head of the aeration basin
+- **A.** 4 MGD
+- **B.** 0.5 MGD
+- **C.** 8 MGD
+- **D.** 2 MGD
 
-**Answer: D. Back to the head of the aeration basin**
+**Answer: D. 2 MGD**
 
-Return activated sludge carries settled biomass back to aeration, where it continues treating wastewater.
+Fifty percent of 4 MGD is 2 MGD.
 
 ### 265: Activated sludge (easy)
 
@@ -3464,16 +3464,16 @@ MLSS measures the suspended solids in the aerated mixture of wastewater and biom
 
 ### 267: Activated sludge (easy)
 
-After mixed liquor leaves the aeration basin, what is the main job of the secondary clarifier?
+Which microorganisms do most of the work of removing BOD in activated sludge?
 
-- **A.** To strip dissolved gases from the water
-- **B.** To remove coarse debris from the influent
-- **C.** To separate biological floc from treated water
-- **D.** To supply oxygen to the biological floc
+- **A.** Algae
+- **B.** Rotifers
+- **C.** Bacteria
+- **D.** Worms
 
-**Answer: C. To separate biological floc from treated water**
+**Answer: C. Bacteria**
 
-The clarifier lets biological floc settle so clarified water can pass over the effluent weirs for the next step.
+Bacteria take in and oxidize most of the organic matter. Protozoa and rotifers graze on loose bacteria and help clear the water.
 
 ### 268: Activated sludge (easy)
 
@@ -3529,29 +3529,29 @@ At equal MLSS, a greater 30-minute settled volume means more volume per gram of 
 
 ### 272: Activated sludge (medium)
 
-Floc settles well at first in a settleometer, then clumps lift to the surface with fine bubbles while nitrate is present. What is the likely cause?
+What does the volatile portion of MLSS, called MLVSS, estimate?
 
-- **A.** Nitrogen gas released by denitrification
-- **B.** Oxygen gas released during nitrification
-- **C.** Carbon dioxide driven off by rapid aeration
-- **D.** Air pulled in while collecting the sample
+- **A.** The mass of living and organic solids
+- **B.** The mass of grit and mineral solids
+- **C.** The mass of dissolved salts
+- **D.** The mass of solids in the effluent
 
-**Answer: A. Nitrogen gas released by denitrification**
+**Answer: A. The mass of living and organic solids**
 
-Once oxygen is gone in the settled sludge, denitrifiers reduce nitrate to nitrogen gas, which floats the floc.
+MLVSS is the part that burns off at 550 C. It is used in F/M because it is closer to the active biomass.
 
 ### 273: Activated sludge (medium)
 
-A plant has a persistently high SVI, and microscopy shows long strands bridging neighboring floc particles. What best explains the poor settling?
+Which adjustment can save a clarifier with bulking sludge while the cause is being fixed?
 
-- **A.** Denitrification lifts the floc with trapped gas
-- **B.** Filament growth holds the floc loosely packed
-- **C.** Over-aeration shears the floc into fine bits
-- **D.** Pin floc keeps the particles small and dispersed
+- **A.** Stop the return sludge until the blanket falls
+- **B.** Add polymer or chlorinate the return sludge
+- **C.** Lower the weirs to increase the outflow
+- **D.** Raise the influent flow to scour the blanket
 
-**Answer: B. Filament growth holds the floc loosely packed**
+**Answer: B. Add polymer or chlorinate the return sludge**
 
-Excess filaments bridge floc particles into an open structure that settles and compacts poorly, raising SVI.
+Polymer weights the floc and careful RAS chlorination cuts filaments. Both are short-term steps.
 
 ### 274: Activated sludge (medium)
 
@@ -3646,29 +3646,29 @@ A clear supernatant above a crisp, quickly settling interface is the signature o
 
 ### 281: Activated sludge (medium)
 
-A step-feed activated sludge basin introduces influent at several points along its length instead of only at the inlet. What does that distribution accomplish?
+What is the danger of leaving an aeration basin's air off for several hours?
 
-- **A.** It replaces the secondary clarifier step
-- **B.** It concentrates the oxygen demand at the inlet
-- **C.** It removes the need to return any sludge
-- **D.** It spreads the oxygen demand along the basin
+- **A.** The diffusers can grow larger bubbles
+- **B.** The basin can lose its alkalinity to the air
+- **C.** The mixed liquor can turn into digested sludge
+- **D.** The biomass can turn septic and release odors
 
-**Answer: D. It spreads the oxygen demand along the basin**
+**Answer: D. The biomass can turn septic and release odors**
 
-Step feed distributes the organic load along the tank, evening out oxygen demand and easing clarifier solids loading.
+Without air the bacteria use up the oxygen, solids settle, and the sludge turns septic. Treatment may suffer for days.
 
-### 282: Activated sludge (hard)
+### 282: Activated sludge (easy)
 
-An operator compares a contact stabilization layout with a conventional one. What distinguishes contact stabilization?
+What is the usual range of dissolved oxygen kept in a conventional aeration basin?
 
-- **A.** Influent is aerated in a single combined basin
-- **B.** Return sludge is sent straight to the clarifier
-- **C.** Return sludge is aerated separately before contact
-- **D.** Clarified effluent is recycled to the plant influent
+- **A.** About 5 to 7 mg/L
+- **B.** About 0.1 to 0.3 mg/L
+- **C.** About 1 to 3 mg/L
+- **D.** About 8 to 10 mg/L
 
-**Answer: C. Return sludge is aerated separately before contact**
+**Answer: C. About 1 to 3 mg/L**
 
-In contact stabilization, return sludge is re-aerated in a separate tank so it is ready to adsorb incoming organics.
+About 1 to 3 mg/L supports treatment without wasting power. Nitrification usually needs about 2 mg/L or more.
 
 ### 283: Activated sludge (medium)
 
@@ -3813,18 +3813,18 @@ A plant compares its current flow against the design flow before a process chang
 
 Percent of design flow shows the headroom available, informing whether a process change is feasible.
 
-### 294: Process control (medium)
+### 294: Process control (easy)
 
-An operator sees dissolved oxygen climb above target while the influent load falls off. What control change fits?
+What are the usual units for the sludge volume index?
 
-- **A.** Increase the waste activated sludge rate
-- **B.** Increase the air supplied to the basin
-- **C.** Raise the return activated sludge flow
-- **D.** Reduce the air supplied to the basin
+- **A.** Gallons per minute
+- **B.** Milligrams per liter
+- **C.** Pounds per day
+- **D.** Milliliters per gram
 
-**Answer: D. Reduce the air supplied to the basin**
+**Answer: D. Milliliters per gram**
 
-When load drops and DO rises above target, trimming air saves energy while still meeting oxygen demand.
+SVI is the milliliters occupied by one gram of settled sludge after 30 minutes.
 
 ### 295: Process control (medium)
 
@@ -3880,16 +3880,16 @@ A residual shows chlorine remained after demand was met, which indicates disinfe
 
 ### 299: Disinfection (medium)
 
-A chlorine contact tank is built long and narrow with baffles. What does this design encourage?
+What does the length to width ratio of a chlorine contact channel affect?
 
-- **A.** Aeration of the effluent before discharge
-- **B.** Plug-flow contact that limits short-circuiting
-- **C.** Rapid mixing that shortens the contact
-- **D.** Settling of solids within the contact tank
+- **A.** How often the residual must be sampled
+- **B.** How close the flow comes to plug flow
+- **C.** How much ammonia is in the effluent
+- **D.** How strong the hypochlorite solution is
 
-**Answer: B. Plug-flow contact that limits short-circuiting**
+**Answer: B. How close the flow comes to plug flow**
 
-A baffled, long, narrow tank promotes plug flow so the full flow receives the intended contact time.
+Long, narrow channels limit mixing from end to end, so each part of the flow gets close to the design contact time.
 
 ### 300: Disinfection (medium)
 
@@ -3906,16 +3906,16 @@ Residual equals dose minus demand, so a higher demand requires a higher dose to 
 
 ### 301: Disinfection (medium)
 
-A plant dechlorinates its effluent with sulfur dioxide before discharge. Why is dechlorination used?
+At which pH is free chlorine the most effective as a disinfectant?
 
-- **A.** To raise the chlorine residual in the water
-- **B.** To settle solids after the contact tank
-- **C.** To protect aquatic life from chlorine residual
-- **D.** To add oxygen back to the final effluent
+- **A.** 7.5
+- **B.** 9.5
+- **C.** 6.5
+- **D.** 8.5
 
-**Answer: C. To protect aquatic life from chlorine residual**
+**Answer: C. 6.5**
 
-Residual chlorine is toxic to aquatic life, so it is removed by dechlorination before the effluent is discharged.
+At lower pH more of the free chlorine is hypochlorous acid, which kills far better than hypochlorite ion.
 
 ### 302: Disinfection (easy)
 
@@ -4060,18 +4060,18 @@ An operator runs an anaerobic digester. Which condition must be maintained in th
 
 Anaerobic digestion depends on bacteria that function only in the absence of oxygen.
 
-### 313: Anaerobic sludge digestion (easy)
+### 313: Anaerobic sludge digestion (medium)
 
-An anaerobic digester produces a gas that is collected and often used as fuel. What is the main combustible component of that gas?
+What happens to digester gas if air leaks into the cover space?
 
-- **A.** Oxygen
-- **B.** Methane
-- **C.** Chlorine
-- **D.** Nitrogen
+- **A.** It becomes too heavy to burn
+- **B.** It can form an explosive mixture
+- **C.** It dissolves back into the sludge
+- **D.** It turns into carbon dioxide
 
-**Answer: B. Methane**
+**Answer: B. It can form an explosive mixture**
 
-Digester gas is mostly methane and carbon dioxide; the methane is the combustible portion used for fuel or heat.
+Methane burns in air at about 5 to 15 percent by volume. Positive gas pressure keeps air out.
 
 ### 314: Anaerobic sludge digestion (medium)
 
@@ -4231,16 +4231,16 @@ Shorter storage limits renewed biological activity and odor generation in the st
 
 ### 326: Sludge handling and tertiary treatment (medium)
 
-An operator feeds a digester in large, irregular slugs rather than steadily. Why is steady feeding preferred?
+Which reading should an operator trend each day to track digester loading?
 
-- **A.** It keeps the bacterial population stable
-- **B.** It removes the need for digester heating
-- **C.** It stops gas production in the digester
-- **D.** It raises the shock load on the bacteria
+- **A.** Volume and solids content of the feed
+- **B.** Weight of the screenings removed
+- **C.** Speed of the influent pump motor
+- **D.** Level and color of the final effluent
 
-**Answer: A. It keeps the bacterial population stable**
+**Answer: A. Volume and solids content of the feed**
 
-Steady feeding avoids shock loads and keeps the anaerobic population balanced, supporting consistent gas production.
+Loading is the pounds of volatile solids fed each day. It comes from the volume, percent solids, and percent volatile.
 
 ### 327: Sludge handling and tertiary treatment (medium)
 
@@ -4580,18 +4580,18 @@ Mixed liquor is bulking from filamentous growth linked to low dissolved oxygen. 
 
 Raising DO removes the low-oxygen condition that favors filamentous organisms, treating the underlying cause.
 
-### 353: Rising sludge (hard)
+### 353: Rising sludge (medium)
 
-Clumps of dark sludge rise to a secondary clarifier surface hours after settling well, and nitrate is present in the mixed liquor. What is happening?
+What does a high level of effluent nitrate with a low level of ammonia show?
 
-- **A.** A polymer overdose is floating the settled clarifier solids
-- **B.** Denitrification is releasing nitrogen gas in the blanket
-- **C.** Grit is being scoured from the sloped clarifier floor
-- **D.** Primary scum is carrying over the center dividing baffle
+- **A.** Organic nitrogen is passing through untreated
+- **B.** Nitrification is working, but denitrification is not
+- **C.** Denitrification is working, but nitrification is not
+- **D.** Both nitrification and denitrification have stopped
 
-**Answer: B. Denitrification is releasing nitrogen gas in the blanket**
+**Answer: B. Nitrification is working, but denitrification is not**
 
-Nitrogen gas from denitrification in the sludge blanket lifts clumps to the surface; shorten detention or raise return rate.
+Ammonia was turned into nitrate, but the nitrate was not turned into nitrogen gas.
 
 ### 354: F/M interpretation (medium)
 
@@ -4723,18 +4723,18 @@ A settleability test gives 850 mL/L of settled solids after 30 minutes with a de
 
 An 850 mL/L settled volume is high, warning of a heavy blanket; check MLSS and the wasting rate.
 
-### 364: Streams leaving (easy)
+### 364: Streams leaving (medium)
 
-In the activated sludge process, which stream is removed from the system for further handling?
+A mixed liquor sample shows mostly amoebae and flagellates under the microscope. What does this suggest?
 
-- **A.** Waste activated sludge sent to solids handling
-- **B.** Scum skimmed and returned to the aeration
-- **C.** Return activated sludge pumped back to the basin inlet
-- **D.** Mixed liquor recycled forward to the anoxic zone
+- **A.** A young sludge, as in startup or after washout
+- **B.** A sludge with too much alkalinity
+- **C.** An old sludge that has been held for months
+- **D.** A stable sludge with excellent settling
 
-**Answer: A. Waste activated sludge sent to solids handling**
+**Answer: A. A young sludge, as in startup or after washout**
 
-Waste activated sludge is removed from the process for handling; the other streams stay within the treatment loop.
+Amoebae and flagellates are common when food is high and floc is not yet formed. Stalked ciliates come later.
 
 ### 365: Pin floc (hard)
 
@@ -5113,31 +5113,31 @@ At what temperature range is a mesophilic anaerobic digester normally operated?
 
 Mesophilic digestion runs near 95 to 98 F; holding a steady temperature keeps the methane formers active.
 
-### 394: Digester gas (easy)
+### 394: Digester gas (medium)
 
-Anaerobic digester gas is roughly 65 percent of which component, making it a usable fuel?
+What do scum and grit building up in a digester do over the years?
 
-- **A.** Chlorine from treatment
-- **B.** Oxygen from the headspace
-- **C.** Methane
-- **D.** Nitrogen from the sludge
+- **A.** Improve the mixing by adding weight to the tank
+- **B.** Raise the methane content of the digester gas
+- **C.** Reduce the working volume and the detention time
+- **D.** Increase the alkalinity of the digested sludge
 
-**Answer: C. Methane**
+**Answer: C. Reduce the working volume and the detention time**
 
-Digester gas is mostly methane, about 65 percent, with carbon dioxide making up most of the rest.
+Grit settles on the floor and scum floats on top. The active volume shrinks until the digester is cleaned.
 
-### 395: Temperature swing (medium)
+### 395: Temperature swing (hard)
 
-Methane production falls after a boiler problem lets digester temperature swing several degrees each day. Why does this hurt the process?
+Which chemical raises digester alkalinity with less risk of overdosing than lime?
 
-- **A.** Methane formers are sensitive to temperature change
-- **B.** The raw feed sludge settles out in a cooler digester
-- **C.** Alkalinity rises far too high during the warm periods
-- **D.** Dissolved gas re-enters the warm sludge much faster
+- **A.** Sodium bicarbonate
+- **B.** Sulfuric acid
+- **C.** Sodium hypochlorite
+- **D.** Ferric chloride
 
-**Answer: A. Methane formers are sensitive to temperature change**
+**Answer: A. Sodium bicarbonate**
 
-Methane-forming organisms are slow and temperature-sensitive; swings stress them and cut gas and volatile-solids reduction.
+Bicarbonate dissolves easily and raises alkalinity without a sharp pH jump. Lime can scale and pull a vacuum.
 
 ### 396: VS reduction (medium)
 
@@ -5178,31 +5178,31 @@ A new anaerobic digester is being started. Why is it seeded with sludge from an 
 
 Seed sludge brings an established methane-forming culture, shortening the slow buildup of those organisms at startup.
 
-### 399: Mixing purpose (medium)
+### 399: Mixing purpose (hard)
 
-Why does an operator keep an anaerobic digester mixed rather than letting it sit quiescent?
+A digester's heat exchanger water is kept below about 160 F. Why?
 
-- **A.** To spread the feed, heat, and organisms evenly
-- **B.** To cool the tank contents during the warm day
-- **C.** To separate the gas from the liquid more quickly
-- **D.** To settle grit to the sloped digester floor fast
+- **A.** Hotter water bakes sludge onto the tubes
+- **B.** Hotter water lowers the alkalinity to zero
+- **C.** Hotter water makes the sludge pump run dry
+- **D.** Hotter water turns the gas into carbon dioxide
 
-**Answer: A. To spread the feed, heat, and organisms evenly**
+**Answer: A. Hotter water bakes sludge onto the tubes**
 
-Mixing distributes the raw feed, heat, and active organisms, avoiding dead zones and keeping digestion uniform.
+Very hot surfaces cake sludge onto the tubes, which cuts heat transfer.
 
 ### 400: Supernatant (medium)
 
-Digester supernatant is returned to the head of the plant. What should the operator expect it to add to the plant load?
+How does an operator find the percent reduction in volatile solids across a digester?
 
-- **A.** Grit that drops out quickly at the screens
-- **B.** A disinfectant that lowers the coliform count
-- **C.** Extra ammonia and fine solids to treat
-- **D.** Clean water that dilutes the plant influent
+- **A.** Compare the supernatant color with last month's sample
+- **B.** Compare the pH of the raw influent and final effluent
+- **C.** Compare the volatile fraction of feed and digested sludge
+- **D.** Compare the gas pressure in the morning and at night
 
-**Answer: C. Extra ammonia and fine solids to treat**
+**Answer: C. Compare the volatile fraction of feed and digested sludge**
 
-Supernatant carries ammonia and fine solids back into the plant, adding load that the operator must account for.
+The Van Kleeck formula uses the volatile fraction of the feed and of the digested sludge.
 
 ### 401: Detention time (medium)
 
@@ -5243,18 +5243,18 @@ In a two-stage anaerobic digester, what is the main role of the second-stage tan
 
 The second stage mainly separates digested solids from supernatant and stores sludge; the first stage does the active digestion.
 
-### 404: Toxic inhibition (hard)
+### 404: Toxic inhibition (medium)
 
-Gas production in a healthy digester drops sharply the day after an unusual industrial discharge. What should the operator suspect?
+What does a drop in digester gas pressure with a normal feed and normal gas quality most likely mean?
 
-- **A.** A rise in the digester temperature overnight
-- **B.** A normal seasonal change in the digestion rate
-- **C.** A simple reading error on the gas flow meter
-- **D.** A toxic or inhibitory substance in the feed
+- **A.** A rise in the sludge alkalinity
+- **B.** A rise in the volatile solids fed
+- **C.** A drop in the plant's influent flow
+- **D.** A leak or an open relief valve
 
-**Answer: D. A toxic or inhibitory substance in the feed**
+**Answer: D. A leak or an open relief valve**
 
-A sudden gas drop after an industrial discharge points to a toxic or inhibitory input stressing the methane formers.
+If gas is still being made at the usual quality, lost pressure points to the cover, piping, or a relief valve that is stuck open.
 
 ### 405: Dechlorination requirement (hard)
 
@@ -5308,18 +5308,18 @@ Why are serpentine baffles installed in a chlorine contact tank?
 
 Baffles lengthen the flow path and limit short-circuiting, so water sees closer to the full design contact time.
 
-### 409: Short-circuiting (hard)
+### 409: Short-circuiting (medium)
 
-Dye testing shows water reaching a contact tank outlet far sooner than the design detention time. What does this reveal?
+Which wavelength of ultraviolet light is most used to disinfect effluent?
 
-- **A.** The residual analyzer is reading far too high
-- **B.** The dye has reacted with the chlorine feed
-- **C.** Short-circuiting is cutting the real contact time
-- **D.** The contact tank is oversized for the current flow
+- **A.** About 25 nanometers
+- **B.** About 1,000 nanometers
+- **C.** About 254 nanometers
+- **D.** About 550 nanometers
 
-**Answer: C. Short-circuiting is cutting the real contact time**
+**Answer: C. About 254 nanometers**
 
-Early dye arrival means short-circuiting; some water leaves before getting full contact, weakening disinfection.
+Low-pressure mercury lamps give off light at about 254 nanometers, close to the range that best damages DNA.
 
 ### 410: Coliform limit reuse (hard)
 
@@ -5360,31 +5360,31 @@ A plant switches from chlorine to ultraviolet disinfection. Which advantage does
 
 UV inactivates organisms without adding a chemical residual, so there is no toxic chlorine to remove before discharge.
 
-### 413: UV troubleshooting (medium)
+### 413: UV troubleshooting (hard)
 
-UV disinfection performance drops although lamp hours are low. Which cause should the operator check first?
+What does a chlorine cylinder's fusible plug do?
 
-- **A.** A sudden rise in the effluent chlorine residual
-- **B.** A drop in the digester gas flow to the engine
-- **C.** An increase in the aeration basin dissolved oxygen
-- **D.** Fouled or coated quartz lamp sleeves
+- **A.** Shuts the valve when the scale reads empty
+- **B.** Filters liquid chlorine out of the gas
+- **C.** Signals the alarm panel when gas leaks
+- **D.** Melts at high heat to prevent a rupture
 
-**Answer: D. Fouled or coated quartz lamp sleeves**
+**Answer: D. Melts at high heat to prevent a rupture**
 
-Coated or fouled quartz sleeves block UV light and cut dose; cleaning the sleeves restores disinfection.
+The plug melts at about 158 to 165 F and releases gas, which keeps an overheated container from bursting.
 
-### 414: Turbidity and UV (medium)
+### 414: Turbidity and UV (hard)
 
-Why does high effluent turbidity reduce the effectiveness of UV disinfection?
+Why is a chlorine cylinder weighed instead of being checked with a pressure gauge to see what is left?
 
-- **A.** Particles raise the effluent water temperature
-- **B.** Particles add a chlorine demand to the water
-- **C.** Particles shield organisms from the UV light
-- **D.** Particles increase the output of the UV lamps
+- **A.** Pressure drops at a steady rate as the gas is used
+- **B.** Pressure rises as the liquid chlorine is used up
+- **C.** Pressure stays nearly the same until the liquid is gone
+- **D.** Pressure depends on the size of the connecting pipe
 
-**Answer: C. Particles shield organisms from the UV light**
+**Answer: C. Pressure stays nearly the same until the liquid is gone**
 
-Suspended particles scatter and block UV and can shield organisms, lowering the delivered dose and the kill.
+Liquid chlorine keeps the vapor pressure steady at a given temperature. Weight is the reliable measure of contents.
 
 ### 415: Chlorine gas safety (hard)
 
@@ -5427,16 +5427,16 @@ Below breakpoint chlorine combines with ammonia; only past breakpoint does a fre
 
 ### 418: Hypochlorite handling (medium)
 
-A plant stores sodium hypochlorite solution for disinfection. Why does an operator rotate stock and store it cool and dark?
+Which safety device should be located just outside a chlorine storage room?
 
-- **A.** Hypochlorite freezes above normal room temperature
-- **B.** Hypochlorite gains strength under bright sunlight
-- **C.** Hypochlorite is safe to store mixed with acid
-- **D.** Hypochlorite loses strength as it ages
+- **A.** A supply of water to spray on leaks
+- **B.** A spare chlorine cylinder with fittings
+- **C.** A heater to warm the cylinders at night
+- **D.** A switch for the exhaust fan and lights
 
-**Answer: D. Hypochlorite loses strength as it ages**
+**Answer: D. A switch for the exhaust fan and lights**
 
-Sodium hypochlorite decays over time, faster when warm or in light, so fresh stock and cool dark storage preserve strength.
+Outside controls let operators ventilate and light the room before going in. Exhaust is drawn from near the floor.
 
 ### 419: Contact tank cleaning (medium)
 
@@ -5492,16 +5492,16 @@ The air rate sets the roll; proper aeration drops dense grit while keeping light
 
 ### 423: Bar screen (medium)
 
-Flow backs up at the headworks and the bar screen differential is high. What is the most likely cause?
+What is the danger of closing a discharge valve while a progressing cavity pump is running?
 
-- **A.** The downstream primary clarifier is running empty
-- **B.** The screen is blinded with accumulated debris
-- **C.** The grit chamber air supply is set far too high
-- **D.** The influent pump has lost its suction prime
+- **A.** The pump can lose its prime and fill with air
+- **B.** Pressure can build until a pipe or the pump fails
+- **C.** The motor can turn backward and drain the line
+- **D.** The sludge can settle out and turn to grit
 
-**Answer: B. The screen is blinded with accumulated debris**
+**Answer: B. Pressure can build until a pipe or the pump fails**
 
-A high differential across a bar screen means it is blinded with rags and debris and needs cleaning.
+Positive displacement pumps keep pushing. A closed valve can burst a pipe or damage the stator, so relief protection is used.
 
 ### 424: Primary purpose (easy)
 
@@ -5555,18 +5555,18 @@ Why does a primary clarifier skim and remove floating scum rather than let it st
 
 Floating scum must be skimmed and handled, or it carries over and fouls downstream processes and weirs.
 
-### 428: Comminutor (easy)
+### 428: Comminutor (medium)
 
-What does a comminutor or grinder do with the solids it handles at the headworks?
+Why are velocity and level kept in range in a Parshall flume at the headworks?
 
-- **A.** Disinfects the incoming raw influent
-- **B.** Settles grit down to the channel floor
-- **C.** Screens the rags out of the raw flow
-- **D.** Shreds large solids so they pass downstream
+- **A.** So the screens can be cleaned less often
+- **B.** So that grit settles inside the flume throat
+- **C.** So that scum collects above the flume
+- **D.** So the depth reading gives an accurate flow
 
-**Answer: D. Shreds large solids so they pass downstream**
+**Answer: D. So the depth reading gives an accurate flow**
 
-A comminutor cuts large solids into smaller pieces that move downstream rather than screening them out for disposal.
+A flume works from the upstream depth. High downstream water that submerges the throat makes the reading wrong unless corrected.
 
 ### 429: Flow equalization (medium)
 
@@ -5648,29 +5648,29 @@ Hydrogen sulfide is toxic and heavier than air, collecting in wells and channels
 
 ### 435: Thickening purpose (medium)
 
-Why does a plant thicken waste activated sludge before anaerobic digestion?
+What does a dissolved air flotation thickener use to lift solids?
 
-- **A.** To lower the digester feed temperature
-- **B.** To cut the volume and raise the feed solids
-- **C.** To disinfect the sludge before digestion
-- **D.** To add oxygen into the raw sludge stream
+- **A.** Heat that makes the sludge less dense
+- **B.** Fine air bubbles from pressurized water
+- **C.** Paddles that push solids to the surface
+- **D.** Large air bubbles from a coarse diffuser
 
-**Answer: B. To cut the volume and raise the feed solids**
+**Answer: B. Fine air bubbles from pressurized water**
 
-Thickening removes water, shrinking volume and raising the feed solids so the digester works on a denser sludge.
+Water is saturated with air under pressure. When the pressure is released, tiny bubbles attach to solids and float them.
 
 ### 436: Polymer dewatering (medium)
 
-A belt filter press produces a wet, poorly formed cake and solids escape in the filtrate. Which adjustment is the usual first fix?
+Which factor most affects how fast sludge dries on an open drying bed?
 
-- **A.** Raise the belt speed to shed off more water
-- **B.** Lower the feed solids concentration to the press
-- **C.** Adjust the polymer dose for better conditioning
-- **D.** Cool the sludge down before it is conditioned
+- **A.** Color of the sludge and the bed walls
+- **B.** Time of day when the bed is filled
+- **C.** Weather and the depth of sludge applied
+- **D.** Type of truck used to haul the cake
 
-**Answer: C. Adjust the polymer dose for better conditioning**
+**Answer: C. Weather and the depth of sludge applied**
 
-Dewatering depends on good polymer conditioning; tuning the dose usually firms the cake and clears the filtrate.
+Sludge dries by drainage and evaporation. Thin layers in warm, dry, windy weather dry fastest.
 
 ### 437: Cake dryness (medium)
 
@@ -5724,18 +5724,18 @@ Why must sludge be stabilized before land application rather than applied raw?
 
 Stabilization (digestion, lime, or composting) reduces pathogens, odors, and vector attraction so biosolids can be used safely.
 
-### 441: Lime stabilization (medium)
+### 441: Lime stabilization (hard)
 
-How does lime stabilization reduce pathogens and odors in sludge?
+How high must lime raise the pH, and for how long, to meet the Class B lime option in Part 503?
 
-- **A.** It adds oxygen for an aerobic digestion step
-- **B.** It heats the sludge above its boiling point
-- **C.** It lowers the pH to a strongly acidic level
-- **D.** It raises pH high enough to halt microbes
+- **A.** To pH 8 for 24 hours
+- **B.** To pH 10 for 30 minutes
+- **C.** To pH 9 for 2 hours
+- **D.** To pH 12 for 2 hours
 
-**Answer: D. It raises pH high enough to halt microbes**
+**Answer: D. To pH 12 for 2 hours**
 
-Lime raises pH well above neutral, creating conditions that suppress pathogens and odor-forming microbes.
+The lime stabilization process for Class B raises sludge to pH 12 after 2 hours of contact.
 
 ### 442: Tertiary filtration (medium)
 
@@ -5778,29 +5778,29 @@ Low filtered turbidity shows the filters are performing and particles that could
 
 ### 445: Digester feed rate (medium)
 
-Why does an operator feed an anaerobic digester on a steady schedule rather than in large infrequent slugs?
+What does it mean when a gravity belt thickener's filtrate turns milky?
 
-- **A.** Slug feeding thickens the digesting sludge better
-- **B.** Steady feeding raises the digester gas pressure
-- **C.** Steady feeding keeps the digester biology stable
-- **D.** Slug feeding warms the digester up much faster
+- **A.** Wash water pressure is too high
+- **B.** Thickened sludge is drier than usual
+- **C.** Polymer dose or mixing is not right
+- **D.** Belt speed is matched to the feed
 
-**Answer: C. Steady feeding keeps the digester biology stable**
+**Answer: C. Polymer dose or mixing is not right**
 
-Uniform feeding avoids shocking the methane formers, keeping pH, gas, and digestion stable.
+Milky filtrate carries unflocculated solids, usually from too little polymer, too much, or poor mixing.
 
 ### 446: Aerobic digestion (medium)
 
-How does aerobic digestion of waste sludge differ from anaerobic digestion in its basic requirement?
+What is the main drawback of aerobic digestion compared with anaerobic digestion?
 
-- **A.** It needs a sealed, oxygen-free closed tank
-- **B.** It needs a chlorine residual added to it
-- **C.** It needs a far higher operating temperature
-- **D.** It needs a continuous supply of air
+- **A.** It needs a gas-tight cover and flame arresters
+- **B.** It must be heated to 95 F to work at all
+- **C.** It produces a strong supernatant high in methane
+- **D.** It uses power for air and makes no usable gas
 
-**Answer: D. It needs a continuous supply of air**
+**Answer: D. It uses power for air and makes no usable gas**
 
-Aerobic digestion stabilizes solids with continuous aeration, unlike the sealed oxygen-free anaerobic process.
+Aerobic digestion is simple and low in odor, but the air costs power and no fuel gas is recovered.
 
 ### 447: Odor control (medium)
 
@@ -5973,16 +5973,16 @@ A written plan sets roles, steps, and notifications so staff respond quickly and
 
 ### 460: Safety culture (medium)
 
-Why does a supervisor investigate near-miss incidents even when no one was hurt?
+A supervisor has more work orders than staff time. How should the work be ranked?
 
-- **A.** To assign the blame to a single worker
-- **B.** To find and fix hazards before an injury
-- **C.** To satisfy a lab data reporting requirement
-- **D.** To raise the plant's rated treatment capacity
+- **A.** By the order in which the requests came in
+- **B.** By risk to safety, permit limits, and equipment
+- **C.** By how short a time each repair will take
+- **D.** By the wishes of the crew on each shift
 
-**Answer: B. To find and fix hazards before an injury**
+**Answer: B. By risk to safety, permit limits, and equipment**
 
-Near-misses reveal hazards; investigating them lets the plant correct conditions before someone is injured.
+Risk-based ranking puts the work that prevents injuries, violations, and major damage first.
 
 ### 461: Process optimization (medium)
 
@@ -5997,18 +5997,18 @@ A supervisor wants lower energy and chemical use while staying compliant. Which 
 
 Using the plant's own data to set targets lets the operator optimize safely rather than guessing or cutting blindly.
 
-### 462: Cross-training (medium)
+### 462: Cross-training (easy)
 
-Why does a plant cross-train operators on more than one process area?
+What is the best use of a daily operating log at shift change?
 
-- **A.** To remove the need for any written procedures
-- **B.** To reduce the plant's overall monitoring duties
-- **C.** To cover shifts and respond to upsets reliably
-- **D.** To lower each operator's required certificate grade
+- **A.** To list the prices of chemicals received that day
+- **B.** To store personal messages between operators
+- **C.** To pass on changes, problems, and work in progress
+- **D.** To record the hours each operator spends on breaks
 
-**Answer: C. To cover shifts and respond to upsets reliably**
+**Answer: C. To pass on changes, problems, and work in progress**
 
-Cross-trained staff can cover absences and respond to upsets anywhere in the plant, improving reliability.
+A clear log tells the next shift what changed, what is out of service, and what to watch.
 
 ### 463: Pretreatment program (medium)
 
@@ -6400,18 +6400,18 @@ Cal/OSHA requires a heat-illness plan for outdoor work on hot days. What is a co
 
 Heat-illness prevention centers on access to water, shade, and rest, plus training and acclimatization.
 
-### 493: Chemical compatibility (hard)
+### 493: Chemical compatibility (medium)
 
-Why are sodium hypochlorite and acids stored apart with separate containment?
+Why should a chemical delivery hose connection be checked against the tank label before unloading?
 
-- **A.** Mixing them can release toxic chlorine gas
-- **B.** They must be combined just before feeding
-- **C.** Mixing them lowers the chlorine feed strength
-- **D.** They react together to form harmless salt
+- **A.** Unloading into the wrong tank can cause a violent reaction
+- **B.** Unloading into the wrong tank can lower the tank vacuum
+- **C.** Unloading into the wrong tank can cool the product too fast
+- **D.** Unloading into the wrong tank can slow the delivery truck
 
-**Answer: A. Mixing them can release toxic chlorine gas**
+**Answer: A. Unloading into the wrong tank can cause a violent reaction**
 
-Acids mixed with hypochlorite release toxic chlorine gas, so the chemicals are stored and contained separately.
+Mixing products such as acid and hypochlorite in a tank can release toxic gas. Labels and locked fill caps prevent it.
 
 ### 494: Fall protection (medium)
 
@@ -6519,42 +6519,42 @@ Organic loading expresses BOD applied per unit area; staying within the design r
 
 ### 502: Pond DO monitoring (medium)
 
-When should an operator sample a facultative pond to catch its lowest dissolved oxygen of the day?
+What does a pond operator learn from measuring sludge depth at several points each year?
 
-- **A.** In the early morning before sunrise
-- **B.** During the warmest hour of afternoon
-- **C.** At midday under the full direct sun
-- **D.** Right after the daily influent peak
+- **A.** When the pond needs to have sludge removed
+- **B.** How much chlorine the effluent will need
+- **C.** When the algae will be at their peak
+- **D.** How much rain fell on the pond surface
 
-**Answer: A. In the early morning before sunrise**
+**Answer: A. When the pond needs to have sludge removed**
 
-Dissolved oxygen bottoms out before dawn after a night of respiration without photosynthesis, so early morning catches the low.
+Sludge takes up volume and shortens detention time. Tracking its depth helps plan removal before treatment suffers.
 
 ### 503: Filter ponding (medium)
 
-A trickling filter develops ponding on the media surface with water standing in spots. What is the usual cause?
+What is done to restore a trickling filter that has a thick growth causing ponding?
 
-- **A.** The influent has become far too dilute
-- **B.** The media is clogging with excess biomass
-- **C.** The recirculation pump has been shut off
-- **D.** The distributor arm is spinning far too fast
+- **A.** Cover the vents to raise the temperature
+- **B.** Flush the media at a high rate or rest the filter
+- **C.** Add grit to scour the surface of the media
+- **D.** Lower the recirculation rate for several weeks
 
-**Answer: B. The media is clogging with excess biomass**
+**Answer: B. Flush the media at a high rate or rest the filter**
 
-Ponding means the media voids are clogging with heavy biological growth; flushing or increased flow can clear it.
+High-rate flushing, stopping the distributor over the area, or a short rest loosens growth. Chlorine is sometimes used with care.
 
 ### 504: Recirculation purpose (medium)
 
-Why does an operator recirculate effluent back over a trickling filter?
+What does a plastic-media trickling filter allow compared with a rock filter?
 
-- **A.** To raise the influent organic strength applied
-- **B.** To lower the media surface temperature sharply
-- **C.** To wet the media and dilute strong influent
-- **D.** To skip the downstream secondary clarifier
+- **A.** Lower loading because it holds less biofilm
+- **B.** Treatment without a secondary clarifier
+- **C.** Higher loading because it has more open space
+- **D.** Operation without a rotary distributor or pump
 
-**Answer: C. To wet the media and dilute strong influent**
+**Answer: C. Higher loading because it has more open space**
 
-Recirculation keeps the media wet, evens the hydraulic load, and dilutes strong influent, improving filter performance.
+Plastic media has more surface area and open space, so it can handle higher loads in deeper beds.
 
 ### 505: Distributor arm (medium)
 
@@ -6597,29 +6597,29 @@ Sloughing is a normal shedding of excess growth; the operator manages the solids
 
 ### 508: Media type (easy)
 
-What is the main purpose of the media in a trickling filter?
+What powers a rotary distributor arm that has no motor?
 
-- **A.** To filter the grit out of the applied flow
-- **B.** To store a chlorine dose for disinfection
-- **C.** To settle the solids out by gravity
-- **D.** To provide surface for a biological film
+- **A.** The draft of air through the media
+- **B.** The weight of the biofilm on the arm
+- **C.** The heat released by the microorganisms
+- **D.** The push of water leaving the nozzles
 
-**Answer: D. To provide surface for a biological film**
+**Answer: D. The push of water leaving the nozzles**
 
-Trickling filter media provide a large surface where a biofilm grows and treats the wastewater passing over it.
+Water leaving the orifices pushes the arm the opposite way, like a lawn sprinkler. Low flow can stop it.
 
-### 509: Cold weather filter (medium)
+### 509: Cold weather filter (hard)
 
-Trickling filter performance falls in cold weather. Why does low temperature reduce the filter's treatment?
+What does it mean when a rotating biological contactor's first stage turns white or gray?
 
-- **A.** Cold slows the biofilm's microbial activity
-- **B.** Cold increases the applied recirculation rate
-- **C.** Cold adds oxygen the microbes are unable to use
-- **D.** Cold raises the media's effective surface area
+- **A.** High organic load or sulfide is favoring nuisance growth
+- **B.** The biofilm has dried out from too little contact
+- **C.** The unit is turning faster than its design speed
+- **D.** Nitrifiers have taken over the first stage of the unit
 
-**Answer: A. Cold slows the biofilm's microbial activity**
+**Answer: A. High organic load or sulfide is favoring nuisance growth**
 
-Microbial activity in the biofilm slows as temperature drops, reducing the organic removal across the filter.
+White growth such as Beggiatoa points to overload, low oxygen, or sulfide. Spreading the load or adding air helps.
 
 ### 510: Filter vs activated sludge (medium)
 
