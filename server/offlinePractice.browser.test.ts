@@ -40,7 +40,22 @@ it("installs the public workbook only, resumes offline, grades and clears progre
     expect(cached.every(path => path.startsWith("/offline-practice/") && !path.endsWith("worker.js"))).toBe(true);
     expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).scope)).toBe(origin + "/offline-practice/");
     await page.context().setOffline(true);
+    // Chromium's worker update fetch is independent of the page's offline flag.
+    // Take the origin down too, so neither the page nor its worker can use it.
+    await new Promise<void>((resolve, reject) => {
+      server.close(error => error ? reject(error) : resolve());
+      server.closeAllConnections();
+    });
     const calls = requests.length;
+    const updateRejected = await page.evaluate(async () => {
+      try {
+        await (await navigator.serviceWorker.ready).update();
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    expect(updateRejected).toBe(true);
     await page.reload();
     await page.getByText("Weir loading", { exact:true }).waitFor();
     expect(requests, `Unexpected offline requests: ${JSON.stringify(requests.slice(calls))}`).toHaveLength(calls);
@@ -63,7 +78,7 @@ it("installs the public workbook only, resumes offline, grades and clears progre
     expect(requests, `Unexpected offline requests: ${JSON.stringify(requests.slice(calls))}`).toHaveLength(calls);
   } finally {
     await browser.close();
-    server.close();
+    if (server.listening) server.close();
   }
 }, 30_000);
 
