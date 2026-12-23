@@ -29,8 +29,12 @@
 
 /* Keep all four US destinations together without reducing the tap height. */
 @media (max-width: 510px) {
-  .us-page .us-subnav .us-main { padding-inline: 8px; gap: 0; }
-  .us-page .us-subnav a { flex: 1 1 auto; justify-content: center; padding-inline: 4px; font-size: .86rem; }
+  .us-page .us-subnav .us-main { justify-content: space-between; padding-inline: 8px; gap: 0; }
+  .us-page .us-subnav a { flex: 0 1 auto; justify-content: center; padding-inline: 5px; font-size: .8125rem; white-space: nowrap; }
+}
+/* The header has room for Pricing on phones wider than 380px. */
+@media (min-width: 381px) and (max-width: 36rem) {
+  .us-page .echelon-nav-actions > a.echelon-pricing-link { display: inline-flex; }
 }
 @media (max-width: 354px) {
   .us-page .us-subnav .us-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

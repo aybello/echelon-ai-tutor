@@ -93,9 +93,10 @@ describe("separate US layout presentation", () => {
         if (width <= 510) expect(nav).toMatchObject({ padding: "8px", gap: "0px" });
         const links = await page.locator(".us-subnav a").evaluateAll(nodes => nodes.map(node => {
           const box = node.getBoundingClientRect();
-          return { height: box.height, left: box.left, right: box.right };
+          return { height: box.height, left: box.left, right: box.right, top: box.top };
         }));
         expect(links).toHaveLength(4);
+        if (width > 354) expect(new Set(links.map(link => link.top)).size).toBe(1);
         for (const link of links) {
           expect(link.height).toBeGreaterThanOrEqual(44);
           expect(link.left).toBeGreaterThanOrEqual(0);
