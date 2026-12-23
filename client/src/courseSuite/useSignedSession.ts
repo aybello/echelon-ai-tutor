@@ -111,8 +111,8 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
   }, [slot, snapshot]);
   function commit(value: Saved) {
     current.current = value; setSaved(value);
-    try { sessionStorage.setItem(slot, JSON.stringify(value)); }
-    catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); }
+    try { sessionStorage.setItem(slot, JSON.stringify(value)); return true; }
+    catch { setWarning('Tab storage is unavailable. Leaving this view may lose progress.'); return false; }
   }
   function save(patch: Partial<Saved>) {
     const changesMock = Object.prototype.hasOwnProperty.call(patch, 'mock');
@@ -126,8 +126,9 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
       try { localStorage.setItem(slot, JSON.stringify(progress.parse(value))); }
       catch { setWarning('This browser could not save study progress beyond this tab.'); }
     }
-    commit(value);
-    return true;
+    const persisted = commit(value);
+    // A lost claim reply requires the same receiver ID even after a reload.
+    return !patch.receiver || persisted;
   }
   // Completion is not owned by the requesting React view. Once this Desk has
   // unmounted, compare against the same verified owner/version slot, not a

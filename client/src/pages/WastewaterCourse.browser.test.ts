@@ -828,6 +828,18 @@ it("transfers a paid NY exam between isolated browsers with its exact selections
       await claim.click();
       await page.getByText(/No saved transfer/).waitFor();
       await open(url + "3A");
+      await page.evaluate(() => {
+        const write = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (key, value) {
+          if (this === sessionStorage && value.includes('"receiver":')) {
+            Storage.prototype.setItem = write;
+            throw new Error("blocked tab storage");
+          }
+          write.call(this, key, value);
+        };
+      });
+      await claim.click();
+      await page.getByText(/Enable tab storage/).waitFor();
       await claim.click();
       const received = await checkActive(page, state, profile, 2);
       expect(received).toEqual({ ...original, serverNow: received.serverNow });

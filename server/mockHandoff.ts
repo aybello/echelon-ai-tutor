@@ -1,14 +1,14 @@
 import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
-import { and, desc, eq, gt, isNull, lt, or } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, or } from "drizzle-orm";
 import { z } from "zod";
 import { examResults, mockHandoffs } from "../drizzle/schema";
 import { getDb } from "./db";
+import { sweepExpiredHandoffs } from "./mockHandoffRetention";
 import {
   activeMockQuestion,
   issuedMockQuestions,
   verifyMockSession,
-  MOCK_SUBMISSION_GRACE_MS,
   type MockManifest,
 } from "./mockExamSession";
 
@@ -60,6 +60,7 @@ export async function canTransferMock() {
       .select({ sessionId: mockHandoffs.sessionId })
       .from(mockHandoffs)
       .limit(0);
+    await sweepExpiredHandoffs(db);
     return true;
   } catch {
     return false;
@@ -181,10 +182,7 @@ export async function moveMock(
     .update(JSON.stringify([owner, form]))
     .digest("hex");
   const now = Date.now();
-  await db
-    .delete(mockHandoffs)
-    .where(lt(mockHandoffs.expiresAt, now - MOCK_SUBMISSION_GRACE_MS))
-    .limit(100);
+  await sweepExpiredHandoffs(db);
   if (input.action === "save") {
     const saved = unpackTransfer(
       owner,
@@ -201,16 +199,23 @@ export async function moveMock(
         savedAt: now,
         expiresAt: saved.deadline,
         receipt: saved.token,
-        progress: JSON.stringify(saved.progress),
+        progress: JSON.stringify({
+          sender: input.device ?? null,
+          progress: saved.progress,
+        }),
         device: null,
       };
-      if (
-        row?.device === null &&
-        row.progress === values.progress &&
-        row.receipt === saved.token
-      )
-        return { action: "saved" as const };
-      assertDevice(row, input.device);
+      if (row?.device === null) {
+        // Only the device that saved this pending draft may retry with edits
+        // after a lost reply. A claim immediately closes this retry window.
+        if (
+          row.receipt !== saved.token ||
+          JSON.parse(row.progress).sender !== (input.device ?? null)
+        )
+          conflict();
+        if (row.progress === values.progress)
+          return { action: "saved" as const };
+      } else assertDevice(row, input.device);
       if (saved.deadline <= Date.now()) conflict();
       if (row)
         await tx
@@ -233,7 +238,11 @@ export async function moveMock(
           or(isNull(mockHandoffs.device), eq(mockHandoffs.device, input.device))
         )
       )
-      .orderBy(desc(mockHandoffs.savedAt))
+      .orderBy(
+        desc(mockHandoffs.device),
+        desc(mockHandoffs.savedAt),
+        desc(mockHandoffs.sessionId)
+      )
       .limit(1)
       .for("update");
     if (!row)
@@ -247,7 +256,7 @@ export async function moveMock(
       owner,
       form,
       row.receipt,
-      JSON.parse(row.progress)
+      JSON.parse(row.progress).progress
     );
     if (saved.sessionId !== row.sessionId) conflict();
     await tx

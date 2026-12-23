@@ -1414,7 +1414,7 @@ function MockExamWorkspace({
                   setSelectedAnonymousKey(anonymousDraftKey);
                 }}>Continue legacy anonymous attempt</button>
               </div>}
-              {productKey !== "electrician-309a" && (user || qc.proof || storedEmailForAccess || initialAccessToken || transferNotice) && <div className="mb-4">
+              {productKey !== "electrician-309a" && (user || qc.proof || accessData?.hasAccess || storedEmailForAccess || initialAccessToken || transferNotice) && <div className="mb-4">
                 {transferNotice && <p role="status" className="mb-2 text-sm text-slate-700">{transferNotice}</p>}
                 <button className="rounded-xl border border-slate-300 w-full px-3 py-3 text-sm font-semibold text-blue-800" disabled={!!moving || startMock.isPending || !activityActorKey}
                   onClick={() => void startExam(true)}>{locale === "fr" ? "Reprendre un examen transféré" : "Resume a transferred exam"}</button>

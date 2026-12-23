@@ -417,7 +417,7 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
     void run(async () => {
       // Retry with this tab's original receiver if delivery was interrupted.
       const device = b.saved.receiver ?? crypto.randomUUID();
-      b.save({ receiver: device });
+      if (!b.save({ receiver: device })) throw new InvalidCourseReply('Enable tab storage on this device before resuming a transfer. Your exam is still available.');
       try { return { device, reply: await authority.claimTransfer!(device) }; }
       catch (error) {
         if (error instanceof TRPCClientError && error.data?.code === 'NOT_FOUND')
