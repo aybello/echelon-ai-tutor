@@ -41,34 +41,39 @@ export function routePreloadManifest(): Plugin {
     name: "echelon-route-preloads",
     apply: "build",
     configResolved(config) { root = config.root; },
-    generateBundle(_options, bundle) {
-      const chunks = Object.values(bundle).filter(item => item.type === "chunk");
-      const byFile = new Map(chunks.map(chunk => [chunk.fileName, chunk]));
-      const graph = (start: string[]) => {
-        const seen = new Set<string>();
-        for (const queue = [...start]; queue.length;) {
-          const file = queue.pop()!;
-          const chunk = byFile.get(file);
-          if (!chunk || seen.has(file)) continue;
-          seen.add(file);
-          queue.push(...chunk.imports);
+    generateBundle: {
+      // Vite drops the empty scripts of style-only chunks in its own hook. Read
+      // the bundle after that, or a page would ask for a file that never ships.
+      order: "post",
+      handler(_options, bundle) {
+        const chunks = Object.values(bundle).filter(item => item.type === "chunk");
+        const byFile = new Map(chunks.map(chunk => [chunk.fileName, chunk]));
+        const graph = (start: string[]) => {
+          const seen = new Set<string>();
+          for (const queue = [...start]; queue.length;) {
+            const file = queue.pop()!;
+            const chunk = byFile.get(file);
+            if (!chunk || seen.has(file)) continue;
+            seen.add(file);
+            queue.push(...chunk.imports);
+          }
+          return seen;
+        };
+        const shell = graph(chunks.filter(chunk => chunk.isEntry).map(chunk => chunk.fileName));
+        const pages = new Map(chunks.filter(chunk => chunk.facadeModuleId)
+          .map(chunk => [chunk.facadeModuleId!.replaceAll("\\", "/").replace(/\.tsx?$/, ""), chunk.fileName]));
+        const src = path.join(root, "src").replaceAll("\\", "/");
+        const manifest: RoutePreloads = {};
+        for (const [route, module] of lazyRoutes(readFileSync(path.join(root, "src/App.tsx"), "utf8"))) {
+          const file = pages.get(`${src}/${module}`);
+          if (!file) continue;
+          const files = [...graph([file])].filter(name => !shell.has(name));
+          const css = new Set(files.flatMap(name => [...(byFile.get(name)!.viteMetadata?.importedCss ?? [])]));
+          manifest[route] = { js: files, css: [...css] };
         }
-        return seen;
-      };
-      const shell = graph(chunks.filter(chunk => chunk.isEntry).map(chunk => chunk.fileName));
-      const pages = new Map(chunks.filter(chunk => chunk.facadeModuleId)
-        .map(chunk => [chunk.facadeModuleId!.replaceAll("\\", "/").replace(/\.tsx?$/, ""), chunk.fileName]));
-      const src = path.join(root, "src").replaceAll("\\", "/");
-      const manifest: RoutePreloads = {};
-      for (const [route, module] of lazyRoutes(readFileSync(path.join(root, "src/App.tsx"), "utf8"))) {
-        const file = pages.get(`${src}/${module}`);
-        if (!file) continue;
-        const files = [...graph([file])].filter(name => !shell.has(name));
-        const css = new Set(files.flatMap(name => [...(byFile.get(name)!.viteMetadata?.importedCss ?? [])]));
-        manifest[route] = { js: files, css: [...css] };
-      }
-      if (!Object.keys(manifest).length) this.error("No lazy routes were found in App.tsx");
-      this.emitFile({ type: "asset", fileName: ROUTE_PRELOAD_FILE, source: JSON.stringify(manifest) });
+        if (!Object.keys(manifest).length) this.error("No lazy routes were found in App.tsx");
+        this.emitFile({ type: "asset", fileName: ROUTE_PRELOAD_FILE, source: JSON.stringify(manifest) });
+      },
     },
   };
 }
