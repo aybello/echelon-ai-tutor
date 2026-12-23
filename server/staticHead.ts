@@ -65,7 +65,7 @@ export function prepareAppFallback(template: string, url: string, hostname?: str
   const body = missing
     ? brandedShell(`<h1>Page Not Found</h1><p>The page you are looking for does not exist.</p><p><a href="${isEmployerPath(route.path) ? marketingRegion(hostname, route.path) === "US" ? "/us/teams" : "/teams" : "/"}">Return home</a>.</p>`, hostname, route.path)
     : quebecStudyPage ? `<div class="app-loading" role="status" aria-label="Chargement de la page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript est nécessaire pour ouvrir les outils d'étude. <a href="/quebec">Retour aux cours du Québec</a>.</p></noscript>`
-    : `<div class="app-loading" role="status"${practice ? "" : ' aria-label="Loading page"'}><span class="app-loading-spinner" aria-hidden="true"></span>${practice ? `<p>Loading ${escapeHtml(practice.displayName)} questions…</p>` : ""}</div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript>`;
+    : `<div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span>${practice ? `<p>Loading ${escapeHtml(practice.displayName)} questions…</p>` : ""}</div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript>`;
   const html = replaceAppRoot(replaceStaticHead(template, head, title), body);
   return { html: quebecStudyPage ? html.replace(/<html\b([^>]*)\blang="[^"]*"/, '<html$1lang="fr-CA"') : html, status: missing ? 404 : 200 };
 }
