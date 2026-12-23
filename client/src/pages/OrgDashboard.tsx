@@ -728,6 +728,7 @@ export default function OrgDashboard() {
               </div>
             </div>
             <Progress
+              aria-label="Contract time remaining"
               value={termRemainingPct}
               className="h-2 bg-slate-100"
               indicatorClassName={
@@ -1474,6 +1475,7 @@ export default function OrgDashboard() {
               <h2 className="text-base font-semibold text-slate-800">Operator Progress</h2>
               <div className="team-print-hidden flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <select
+                  aria-label="Filter operators"
                   value={intelFilter}
                   onChange={e => setIntelFilter(e.target.value as typeof intelFilter)}
                   className="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white text-slate-600"
@@ -1484,6 +1486,7 @@ export default function OrgDashboard() {
                   <option value="exam_ready">Estimated Ready</option>
                 </select>
                 <select
+                  aria-label="Sort operators"
                   value={intelSortKey}
                   onChange={e => setIntelSortKey(e.target.value as typeof intelSortKey)}
                   className="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white text-slate-600"
@@ -1494,6 +1497,8 @@ export default function OrgDashboard() {
                   <option value="lastActive">Sort: Last Active</option>
                 </select>
                 <button
+                  type="button"
+                  aria-label={intelSortDir === "asc" ? "Sort highest first" : "Sort lowest first"}
                   onClick={() => setIntelSortDir(d => d === "asc" ? "desc" : "asc")}
                   className="p-1.5 border border-slate-200 rounded-lg bg-white text-slate-500 hover:text-slate-700"
                 >

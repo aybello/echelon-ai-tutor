@@ -161,7 +161,7 @@ export function FlexProgressDashboard({ orgId }: { orgId: number }) {
                         <span className="text-slate-500 text-xs">Not available</span>
                       ) : row.totalAttempts > 0 ? (
                         <div className="flex items-center gap-2">
-                          <Progress value={row.accuracy} className="h-1.5 w-16" />
+                          <Progress aria-label="Accuracy" value={row.accuracy} className="h-1.5 w-16" />
                           <span className="text-xs tabular-nums text-slate-600">{row.accuracy}%</span>
                         </div>
                       ) : (
