@@ -1,0 +1,50 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-wastewater-collection-iii",
+  "label": "Texas Wastewater Collection System Operator, Class III (practice bank)",
+  "live": {
+    "count": 250,
+    "sha256": "2f91fa5dfe923ddbe42574e71234121f3e64ccc01ab8e1f9bfa7363a37829586"
+  },
+  "file": "questions/addendum-251-328.json",
+  "numberRange": {
+    "start": 251,
+    "end": 328
+  },
+  "count": 78,
+  "calculations": 25,
+  "fullBankCount": 328,
+  "sha256": "337820757bef01f76fcd9d9adcb1c161921bf3df74b1c78db6d645406114b304",
+  "modules": {
+    "Collection system facilities": 5,
+    "Management": 2,
+    "System operation": 9,
+    "Statutes and rules": 3,
+    "Design criteria": 4,
+    "Wastewater characteristics": 6,
+    "Wastewater treatment": 3,
+    "Safety": 6,
+    "Traffic control devices": 3,
+    "System construction": 4,
+    "System inspection": 4,
+    "Pumping": 8,
+    "Equipment maintenance": 4,
+    "General information": 2,
+    "Math problems": 15
+  },
+  "difficulty": {
+    "medium": 48,
+    "easy": 8,
+    "hard": 22
+  },
+  "answerPositions": [
+    20,
+    19,
+    20,
+    19
+  ],
+  "cues": {
+    "longestRate": 0.32075471698113206,
+    "shortestRate": 0.24528301886792453
+  }
+}

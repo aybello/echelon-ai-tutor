@@ -1,0 +1,43 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-a",
+  "label": "Texas Water Operator — Advanced General Practice (Class A topics)",
+  "live": {
+    "count": 271,
+    "sha256": "d4d88e37c4d91e3ebb2e27bcdebb49f571faa7f4405ff580c5bc08a4a8c6bd47"
+  },
+  "file": "questions/addendum-272-351.json",
+  "numberRange": {
+    "start": 272,
+    "end": 351
+  },
+  "count": 80,
+  "calculations": 23,
+  "fullBankCount": 351,
+  "sha256": "142b1504eefb89ed50e75aaac5b3b4bedf8c5d44ee49a644bdc30179c41b4dbd",
+  "modules": {
+    "Disinfection": 13,
+    "Surface water treatment": 12,
+    "Rules, licensing and records": 7,
+    "Safety and operator responsibilities": 9,
+    "Source water and general water quality": 9,
+    "Groundwater systems": 9,
+    "Storage and distribution": 8,
+    "Water utility math": 13
+  },
+  "difficulty": {
+    "easy": 9,
+    "medium": 47,
+    "hard": 24
+  },
+  "answerPositions": [
+    20,
+    21,
+    19,
+    20
+  ],
+  "cues": {
+    "longestRate": 0.3157894736842105,
+    "shortestRate": 0.017543859649122806
+  }
+}

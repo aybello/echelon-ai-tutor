@@ -1,0 +1,32 @@
+# New rows only. Numbered after every live question by scripts/lib/usBank.mjs.
+@Wastewater characteristics|TXWWNTK|Wastewater characteristics calculations
+A community of 4000 people generates 120000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|120000/4000|gpcd|0|35,26,42|m
+A community of 2500 people generates 240000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|240000/2500|gpcd|0|110,82,134|m
+A community of 2500 people generates 360000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|360000/2500|gpcd|0|166,122,202|m
+@System operation|TXWWNTK|System operation calculations
+A community of 2500 people generates 500000 gallons of wastewater per day. What is the per-capita flow?|Per-capita flow = total daily flow divided by population|500000/2500|gpcd|0|230,170,280|m
+Daily flows over the period were 1.4, 1.6, 2.1 MGD. What is the average daily flow?|Average = sum of the readings divided by the number of readings|(1.4+1.6+2.1)/3|MGD|2|1.95,1.44,2.38|m
+Daily flows over the period were 0.5, 0.9, 1.3, 1.7 MGD. What is the average daily flow?|Average = sum of the readings divided by the number of readings|(0.5+0.9+1.3+1.7)/4|MGD|2|1.26,0.94,1.54|m
+@Pumping|TXWWNTK|Pumping calculations
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 2 ft in 8 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*6*6*2*7.48)/8|gpm|0|61,45,74|m
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 3 ft in 5 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*6*6*3*7.48)/5|gpm|0|146,108,178|m
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 4 ft in 5 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*6*6*4*7.48)/5|gpm|0|194,144,237|m
+During a drawdown test with inflow shut off, a 8-ft diameter circular wet well drops 2 ft in 5 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*8*8*2*7.48)/5|gpm|0|173,128,210|m
+@Math problems|TXWWNTK|Math problems calculations
+A 100 mL flow-proportional composite is built from three equal periods with flows 1.1, 0.9, 1.5 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|100*1.1/(1.1+0.9+1.5)|mL|0|36,27,44|m
+A 120 mL flow-proportional composite is built from three equal periods with flows 0.6, 1, 1.4 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|120*0.6/(0.6+1+1.4)|mL|0|28,20,34|m
+A 150 mL flow-proportional composite is built from three equal periods with flows 1.1, 0.9, 1.5 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|150*1.1/(1.1+0.9+1.5)|mL|0|54,40,66|m
+A 200 mL flow-proportional composite is built from three equal periods with flows 1.1, 0.9, 1.5 MGD. How much sample comes from the first period?|Aliquot = total volume times first-period flow divided by the sum of the flows|200*1.1/(1.1+0.9+1.5)|mL|0|72,53,88|m
+Duplicate TSS results on one sample are 40 mg/L and 46 mg/L. What is the relative percent difference?|Relative percent difference = absolute difference divided by the mean, times 100|(46-40)/((40+46)/2)*100|percent|1|16,11.9,19.5|m
+A 6-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(6/12)*(6/12)*2.5|cfs|2|0.56,0.42,0.69|m
+An 8-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(8/12)*(8/12)*2.5|cfs|2|1,0.74,1.22|m
+A 10-inch diameter sewer flows full at a velocity of 2 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(10/12)*(10/12)*2|cfs|2|1.25,0.93,1.53|m
+A 12-inch diameter sewer flows full at a velocity of 3 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(12/12)*(12/12)*3|cfs|2|2.71,2,3.3|m
+A 15-inch diameter sewer flows full at a velocity of 3 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(15/12)*(15/12)*3|cfs|2|4.23,3.13,5.15|m
+An 18-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(18/12)*(18/12)*2.5|cfs|2|5.08,3.75,6.18|m
+A 21-inch diameter sewer flows full at a velocity of 2.5 ft/s. Using area = 0.785 times diameter squared, what is the flow rate?|Flow = 0.785 times diameter squared times velocity|0.785*(21/12)*(21/12)*2.5|cfs|2|6.91,5.11,8.41|m
+An 8-inch sewer running full carries 2 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|2/(0.785*(8/12)*(8/12))|ft/s|2|6.59,4.87,8.03|m
+An 8-inch sewer running full carries 3.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|3.5/(0.785*(8/12)*(8/12))|ft/s|2|11.54,8.53,14.04|m
+A 10-inch sewer running full carries 2.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|2.5/(0.785*(10/12)*(10/12))|ft/s|2|5.27,3.9,6.42|m
+A 12-inch sewer running full carries 2 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|2/(0.785*(12/12)*(12/12))|ft/s|2|2.93,2.17,3.57|m
+A 15-inch sewer running full carries 1.5 cfs. Using velocity = flow divided by area, what is the velocity?|Velocity = flow divided by (0.785 times diameter squared)|1.5/(0.785*(15/12)*(15/12))|ft/s|2|1.41,1.04,1.71|m

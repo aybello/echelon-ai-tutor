@@ -1,0 +1,41 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-c-distribution",
+  "label": "Texas Class C Water Distribution Operator (practice bank)",
+  "live": {
+    "count": 250,
+    "sha256": "2c8a9e13e2ebc57c5aee481a68460e858c7884bfbb2f43be3b27463ea848e1f3"
+  },
+  "file": "questions/addendum-251-470.json",
+  "numberRange": {
+    "start": 251,
+    "end": 470
+  },
+  "count": 220,
+  "calculations": 75,
+  "fullBankCount": 470,
+  "sha256": "ee07acdb22aa9a98ebcaaa6ecec454c3485d5d4598d062983b579a18eb06c979",
+  "modules": {
+    "Safety": 20,
+    "General": 35,
+    "Lower-class foundations": 10,
+    "Disinfection": 32,
+    "Distribution": 68,
+    "Math": 55
+  },
+  "difficulty": {
+    "medium": 149,
+    "easy": 38,
+    "hard": 33
+  },
+  "answerPositions": [
+    55,
+    55,
+    55,
+    55
+  ],
+  "cues": {
+    "longestRate": 0.33793103448275863,
+    "shortestRate": 0.2206896551724138
+  }
+}

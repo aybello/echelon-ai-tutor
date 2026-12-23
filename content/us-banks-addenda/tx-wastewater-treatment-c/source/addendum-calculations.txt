@@ -1,0 +1,56 @@
+# New rows only. Numbered after every live question by scripts/lib/usBank.mjs.
+@Permits|TCEQWW|Permit conditions and monitoring
+A permit limit is 15 mg/L of total suspended solids at a flow of 3.2 MGD. Assume 8.34 lb per gallon. What is the mass limit in pounds per day, rounded to the nearest pound?|Mass per day equals concentration times flow times 8.34|15*3.2*8.34|lb/day|0|48,4003,3339|m
+A plant discharges 0.9 MGD with a BOD of 22 mg/L. Assume 8.34 lb per gallon. What is the BOD load in pounds per day, rounded to the nearest pound?|Mass per day equals concentration times flow times 8.34|0.9*22*8.34|lb/day|0|19.8,1651,198|m
+@Permits|TCEQWW|Permit changes and flow basis
+The plant adds 0.5 MGD of flow at a constant BOD of 18 mg/L. Assume 8.34 lb per gallon. What extra BOD load in pounds per day does the added flow bring, rounded to one decimal place?|Added flow times concentration times 8.34|0.5*18*8.34|lb/day|1|9.0,750.6,150.1|m
+@Safety|TCEQWW|Hazard recognition and confined spaces
+A pump room measures 10 ft wide, 12 ft long and 8 ft high. A fan moves 400 cubic feet per minute into the room. How many air changes per hour does the fan provide? Round to one decimal place.|Airflow per hour divided by room volume|400*60/(10*12*8)|changes/hour|1|0.4,2.5,16.7|m
+A room measures 30 ft by 20 ft by 10 ft and needs 6 air changes per hour. What fan rate in cubic feet per minute is needed? Round to the nearest whole number.|Room volume times changes per hour, divided by 60 minutes per hour|30*20*10*6/60|cfm|0|36000,6000,10|m
+A closed room measures 12 ft by 15 ft by 9 ft. Air is supplied at 250 cubic feet per minute. How many air changes per hour does the room get? Round to one decimal place.|Airflow times 60 minutes per hour, divided by room volume|250*60/(12*15*9)|changes/hour|1|15000.0,0.1,6.5|h
+@Pumping|TCEQWW|Pump controls and performance
+The plant needs 2.4 MGD pumped in 6 hours of run time. What average flow in gpm is needed during those hours, rounded to the nearest gpm?|Daily volume in gallons divided by run time in minutes|2400000/(6*60)|gpm|0|1667,2400,66667|h
+@Primary Treatment|TCEQWW|Primary sludge and skimming
+A primary clarifier removes 35 percent of the BOD from an influent of 200 mg/L at 1.0 MGD. Use 8.34 lb per gallon. How many pounds per day of BOD are removed, rounded to the nearest pound?|Influent BOD times removal fraction times flow times 8.34|200*0.35*1.0*8.34|lb/day|0|70,1167,5838|h
+@Ponds|TCEQWW|Pond loading and performance
+A pond of 12 acres receives 0.45 MGD of influent at 180 mg/L BOD. Use 8.34 lb per gallon. What is the BOD loading per acre in pounds per day? Round to one decimal place.|BOD load in lb/day divided by pond area in acres|0.45*180*8.34/12|lb/day/acre|1|675.5,112.6,0.6|m
+A pond has an influent of 240 mg/L BOD and removes 50 percent of it. The flow is 0.5 MGD. Use 8.34 lb per gallon. What is the effluent BOD load in pounds per day, rounded to the nearest pound?|Effluent concentration times flow times 8.34|240*0.5*0.5*8.34|lb/day|0|60,1000,5004|h
+@Trickling Filters|TCEQWW|Loading and performance
+A trickling filter receives 0.4 MGD of influent at 180 mg/L BOD. Use 8.34 lb per gallon. What is the BOD load in pounds per day? Round to one decimal place.|Flow in MGD times BOD in mg/L times 8.34|0.4*180*8.34|lb/day|1|72.0,1200.9,6005.0|e
+A trickling filter receives 0.6 MGD over a surface area of 3,140 sq ft. What is the hydraulic loading rate? Round to zero decimals.|Loading = flow divided by area|600000/3140|gpd/sq ft|0|300,5233,95|h
+@Activated Sludge|TCEQWW|Aeration and oxygen
+An aeration tank is 60 ft long, 20 ft wide and 15 ft deep. Mixed liquor suspended solids are 2,500 mg/L. Use 7.48 gal per cubic foot and 8.34 lb per gallon. How many pounds of MLSS are in the tank? Round to the nearest pound.|Volume in gallons times MLSS in mg/L times 8.34 lb per gallon, divided by one million|60*20*15*7.48*2500*8.34/1000000|lb|0|336.6,22456,28072|m
+A plant receives 3.0 MGD of wastewater with 200 mg/L of BOD, and removes 90 percent of the BOD. It needs 1.1 lb of oxygen per pound of BOD removed. Use 8.34 lb per gallon. How many pounds of oxygen per day are needed? Round to the nearest pound.|Influent flow times BOD times removal fraction, times 8.34 times oxygen factor|3*200*0.9*8.34*1.1|lb/day|0|4504,5404,49540|h
+@Process Control|TCEQWW|Trend interpretation
+A plant treats 2.0 MGD of wastewater with a chlorine dose of 8 mg/L. Use 8.34 lb per gallon. What is the chlorine feed in pounds per day? Round to one decimal place.|Flow in MGD times dose in mg/L times 8.34|2.0*8*8.34|lb/day|1|16.0,1334.4,66.7|m
+@Disinfection|TCEQWW|Chlorine chemistry and dosing
+A plant treats 3.5 MGD and doses chlorine at 6 mg/L. Use 8.34 lb per gallon. How many pounds of chlorine per day are fed? Round to one decimal place.|Flow in MGD times dose in mg/L times 8.34|3.5*6*8.34|lb/day|1|21.0,1751.4,350.3|m
+Sodium hypochlorite is 12.5 percent available chlorine and weighs 10.0 lb per gallon. To supply 100 lb per day of available chlorine, how many gallons per day of solution are needed? Round to one decimal place.|Chlorine needed divided by pounds of available chlorine per gallon|100/(10*0.125)|gal/day|1|8.0,800.0,0.8|h
+@Effluent Disposal|TCEQWW|Discharge and dilution
+A dechlorination feed of sulfur dioxide must remove a residual of 0.5 mg/L at 4.0 MGD. Use 8.34 lb per gallon and a 1 to 1 ratio. How many pounds per day are needed? Round to one decimal place.|Residual times flow times 8.34 lb per gallon|0.5*4*8.34|lb/day|1|2.1,166.8,8.3|e
+@Effluent Disposal|TCEQWW|Chlorine residual and dechlorination
+A plant effluent flow is 1.2 MGD with a residual of 0.8 mg/L. Use 8.34 lb per gallon and a 1 to 1 dechlorination ratio. How many pounds per day of dechlorinant are needed? Round to one decimal place.|Residual times flow times 8.34 lb per gallon|1.2*0.8*8.34|lb/day|1|0.8,80.1,6.7|m
+@Math Problems|TCEQCHART|Unit conversion and flow
+A plant measured 38.4 million gallons of flow over a 32-day period. What is the average daily flow? Round to two decimals.|Average daily flow = total flow divided by days|38.4/32|MGD|2|38.40,1.33,0.83|m
+A flow of 1.7 MGD is reported. Using 694.4 gpm per MGD, what is the flow in gpm? Round to one decimal.|gpm = MGD times 694.4|1.7*694.4|gpm|1|408.5,2360.9,347.2|m
+@Laboratory|TCEQCHART|Analytical measurements and quality control
+Duplicate TSS results are 26 mg/L and 32 mg/L. What is the relative percent difference? Round to one decimal.|RPD = absolute difference divided by the mean, times 100|(32-26)/((32+26)/2)*100|percent|1|23.1,18.8,10.3|m
+A BOD bottle reads 8.2 mg/L at the start and 3.0 mg/L after five days, with a 12 mL sample in a 300 mL bottle. What is the BOD5?|BOD5 = oxygen depletion times bottle volume divided by sample volume|(8.2-3.0)*300/12|mg/L|0|62,104,1300|h
+@Pumping|TCEQWW|Pump types and operation
+A pump delivers 480 gpm and runs for 25 minutes. How many gallons does it move?|Gallons = gpm times minutes|480*25|gal|0|19.2,505,24000|e
+@Primary Treatment|TCEQWW|Primary clarifiers
+A circular primary clarifier is 50 ft in diameter and receives 1,100,000 gal/day. Using 0.785 times diameter squared, what is the surface overflow rate?|Overflow rate = flow divided by surface area|1100000/(0.785*50*50)|gpd/sq ft|0|701,1963,350|h
+@Process Control|TCEQWW|Monitoring and response
+A settleometer shows 260 mL of settled sludge from a 1,000 mL sample after 30 minutes. What is the settled sludge volume percent? Round to one decimal.|SV percent = settled mL divided by 1,000, times 100|260/1000*100|percent|1|2.6,38.5,74.0|m
+@Sludge Digestion|TCEQWW|Digester operation
+A digester holds 50,000 gallons and is fed 2,500 gal/day. What is the digestion detention time in days? Round to one decimal.|Detention = volume divided by feed|50000/2500|days|1|6.7,125000.0,40.0|m
+@Sludge Digestion|TCEQWW|Gas and solids reduction
+A digester receives 1,800 lb/day of volatile solids and destroys 58 percent. How many pounds are destroyed per day? Round to zero decimals.|Destroyed = feed times fraction|1800*0.58|lb/day|0|756,3103,900|m
+@Biosolids Disposal|TCEQWW|Dewatering and handling
+A belt press makes 2,400 lb/day of cake at 20 percent solids. How many pounds of dry solids is that per day? Round to zero decimals.|Dry solids = cake times fraction|2400*0.20|lb/day|0|1920,960,12000|m
+@Preliminary Treatment|TCEQWW|Grit removal
+A grit channel is 1.5 ft wide with water 1.2 ft deep and a flow of 2.4 cfs. What is the velocity? Round to two decimals.|Velocity = flow divided by (width times depth)|2.4/(1.5*1.2)|ft/s|2|3.60,0.75,2.00|m
+@Preliminary Treatment|TCEQWW|Screening
+A plant collects 2.1 cu ft of screenings per day and a bin holds 15 cu ft of usable space. How many days to fill the bin? Round to one decimal.|Days = capacity divided by daily screenings|15/2.1|days|1|31.5,0.1,3.5|m
+@Design Criteria|TCEQWW|Hydraulic and loading design
+A clarifier holds 65,000 gallons with a flow of 0.52 MGD. Using 1,440 minutes per day, what is the detention time? Round to one decimal.|Detention = volume divided by flow per minute|65000/(520000/1440)|min|1|125.0,300.0,90.5|h

@@ -1,67 +1,43 @@
 {
-  "version": "2026-12-06-v1",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "tx-water-b",
-  "state": "TX",
-  "stream": "water-treatment-and-distribution",
   "label": "Texas Water Operations — General Practice (Class B-level)",
-  "numberRange": {
-    "start": 1,
-    "end": 286,
-    "status": "proposed-not-reserved-in-production"
+  "live": {
+    "count": 250,
+    "sha256": "6acfc259bc353cdd624d912d6ff9bbdd4aea0256622264ca2a15aa000fbc90f6"
   },
-  "purpose": "Original independent practice covering water treatment, groundwater, surface water, distribution, disinfection, utility mathematics and operator responsibilities, with Class B-level authoring depth. This general-practice supplement is not an official TCEQ license category, exam, blueprint or answer key, and does not claim complete alignment with any Texas license exam.",
-  "file": "questions/bank-286.json",
-  "count": 286,
-  "calculations": 80,
-  "sha256": "a699ed15d5c9718614990375ec38a9698d52d14abb55bcdca664776a0bc86991",
+  "file": "questions/addendum-251-367.json",
+  "numberRange": {
+    "start": 251,
+    "end": 367
+  },
+  "count": 117,
+  "calculations": 32,
+  "fullBankCount": 367,
+  "sha256": "acb82e99e3b55bf9154bffc95cd49c3d8b119078812ec9997b769159662118d5",
   "modules": {
-    "Rules, licensing and records": 28,
-    "Safety and operator responsibilities": 35,
-    "Source water and general water quality": 32,
-    "Groundwater systems": 33,
-    "Surface water treatment": 36,
-    "Storage and distribution": 37,
-    "Disinfection": 40,
-    "Water utility math": 45
+    "Rules, licensing and records": 10,
+    "Safety and operator responsibilities": 18,
+    "Source water and general water quality": 15,
+    "Groundwater systems": 13,
+    "Surface water treatment": 14,
+    "Storage and distribution": 13,
+    "Disinfection": 17,
+    "Water utility math": 17
   },
   "difficulty": {
-    "easy": 54,
-    "medium": 178,
-    "hard": 54
+    "medium": 93,
+    "easy": 8,
+    "hard": 16
   },
-  "topics": {
-    "Rules, licensing and records (Class B depth)": 28,
-    "Safety and operator responsibilities (Class B depth)": 35,
-    "Source water and general water quality (Class B depth)": 32,
-    "Groundwater systems (Class B depth)": 28,
-    "Surface water treatment (Class B depth)": 26,
-    "Storage and distribution (Class B depth)": 29,
-    "Disinfection (Class B depth)": 28,
-    "Groundwater systems calculations (Class B)": 5,
-    "Surface water treatment calculations (Class B)": 10,
-    "Storage and distribution calculations (Class B)": 8,
-    "Disinfection calculations (Class B)": 12,
-    "Water utility math (Class B)": 45
-  },
-  "validation": {
-    "valid": true,
-    "errors": [],
-    "count": 286,
-    "calculations": 80,
-    "answerPositions": [
-      71,
-      72,
-      72,
-      71
-    ],
-    "answerCues": {
-      "conceptualCount": 206,
-      "longestRate": 0.2669902912621359,
-      "shortestRate": 0.16990291262135923,
-      "longTells": [],
-      "shortTells": [],
-      "qualifierTells": []
-    }
+  "answerPositions": [
+    29,
+    30,
+    30,
+    28
+  ],
+  "cues": {
+    "longestRate": 0.32941176470588235,
+    "shortestRate": 0.023529411764705882
   }
 }

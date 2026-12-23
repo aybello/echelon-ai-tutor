@@ -1,0 +1,43 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "tx-water-c-groundwater",
+  "label": "Texas Class C Groundwater Operator (practice bank)",
+  "live": {
+    "count": 250,
+    "sha256": "9348afa75e10350a61dd747bafbeccfd64b3828698f1f0b795dc15471ce798be"
+  },
+  "file": "questions/addendum-251-491.json",
+  "numberRange": {
+    "start": 251,
+    "end": 491
+  },
+  "count": 241,
+  "calculations": 75,
+  "fullBankCount": 491,
+  "sha256": "013232e73528624cf58741f8ed61485b46ab94d1f4a9a2f18ccc7e68ad56c46d",
+  "modules": {
+    "Safety": 20,
+    "Lower-class foundations": 5,
+    "Rules and regulations": 19,
+    "General": 37,
+    "Production and treatment": 52,
+    "Storage and distribution": 22,
+    "Disinfection": 35,
+    "Math": 51
+  },
+  "difficulty": {
+    "medium": 198,
+    "easy": 17,
+    "hard": 26
+  },
+  "answerPositions": [
+    61,
+    60,
+    61,
+    59
+  ],
+  "cues": {
+    "longestRate": 0.3493975903614458,
+    "shortestRate": 0.012048192771084338
+  }
+}

@@ -1,17 +1,26 @@
 # US bank addenda (staged, not imported)
 
 Questions to **add** to a bank that is already live, without changing any question already imported.
-The live folder in `content/us-banks/<id>` stays untouched, because the December 12 release record pins its files.
+The live folders in `content/us-banks/<id>` stay untouched, because the December 12 release record pins their files.
 
 Each folder holds:
-- `source/addendum-conceptual.txt` and `source/addendum-calculations.txt`: the new rows. `scripts/lib/usBank.mjs` reads these after the main source files, so they are numbered after every existing question.
-- `questions/bank-<N>.json`: the full rebuilt bank. Items 1 to 250 are byte-identical to the live `bank-250.json`.
-- `questions/addendum-251-<N>.json`: the new items only (questionNum 251 to N). This is what an additive import inserts.
-- `config.json`, `manifest.json`, `REVIEW-RESULT.md`, `REVIEW.md`: updated for the full bank.
+- `source/addendum-conceptual.txt` and `source/addendum-calculations.txt`: the new rows, numbered after every live question.
+- `addendum.json`: the bank ID and any source references the live bank does not already have.
+- `questions/addendum-<first>-<last>.json`: the new questions only. This is what an additive import inserts.
+- `manifest.json` and `REVIEW.md`: counts, checksums and a readable copy.
 
-| Bank | Live | New items | Full bank | Why |
-|---|---|---|---|---|
-| tx-water-c | 250 | 251-273 (23) | 273 | TCEQ need-to-know audit 2026-12-17 |
-| tx-water-b | 250 | 251-286 (36) | 286 | TCEQ need-to-know audit 2026-12-17 |
+Build or check: `node scripts/us-bank-addenda.mjs <build|check> <bank-id|--all>`.
+The script fails if the live questions would change, a number is reused, an answer gives itself away, or two levels of one Texas licence family share a question.
 
-Importing these is an additive insert of the new question numbers only. Nothing here has been imported.
+## Texas, 2026-12-23
+
+These replace the Texas half of `content/us-banks-v2` for loading purposes. Do not import the v2 Texas banks.
+The v2 questions were checked (all math recalculated, wording read) and then corrected:
+- padding phrases on wrong answers removed, and unrelated wrong answers replaced;
+- questions that repeat a live question removed;
+- general Water A, B and C, and Collection I, II and III, no longer share questions, so those banks are smaller for now;
+- off-topic, incorrect or unclear items fixed or dropped.
+
+The general Water B and C folders also keep the TCEQ need-to-know questions from the 2026-12-17 audit.
+
+All questions are still marked `unreviewed`. A certified operator should spot-check about 25 per course before import. Nothing here has been imported.
