@@ -79,6 +79,7 @@ describe("Echelon technical visual identity", () => {
       for (const part of ["CataloguePage", "RegionHero", "OfficialRequirements", "CourseGrid", "CourseCard"]) expect(page).toContain(`<${part}`);
     }
     expect(sharedLayout).toContain("<LandingNav currentPath={path} />");
+    for (const name of ["Teams", "USTeams"]) expect(read(`client/src/pages/${name}.tsx`)).toContain("<TeamsHero");
     for (const name of ["USCourses", "USLanding", "USStates"]) {
       const page = read(`client/src/pages/${name}.tsx`);
       if (name !== "USLanding") expect(page).toContain('from "@/components/USPageLayout"');

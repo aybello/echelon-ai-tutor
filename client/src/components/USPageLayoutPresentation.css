@@ -39,3 +39,5 @@
 .us-page .us-main .us-catalogue p { max-width: none; margin-bottom: 0; }
 .us-page .us-catalogue .us-stream-courses + .us-stream-courses { margin-top: 40px; }
 .us-page .us-catalogue .us-stream-courses > .mt-8 { margin-top: 16px; }
+/* The second action in the shared Teams title band is a plain link, as in Canada. */
+.us-page .teams-hero-actions a.us-text-link { min-height: 44px; padding: 0; background: none; box-shadow: none; color: #155ab8; }

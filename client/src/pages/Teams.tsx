@@ -33,7 +33,7 @@ import SiteNav from "@/components/SiteNav";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { FlexOrderBuilder } from "@/components/FlexOrderBuilder";
 import { MUNICIPAL_CALLBACK_NOTICE } from "@shared/municipalCallback";
-import TeamsWaterworks from "@/components/TeamsWaterworks";
+import TeamsHero from "@/components/TeamsHero";
 import { TeamsHiring } from "@/components/TeamsHiring";
 import TrustedOrganizations from "@/components/TrustedOrganizations";
 import { useT, tr, currentSiteLanguage } from "@/lib/siteLanguage";
@@ -226,21 +226,17 @@ export default function Teams() {
   return (
     <div className="teams-redesign teams-redesign--public min-h-screen bg-slate-50 text-gray-900">
       <SiteNav currentPath={location} />
-      <section className="teams-redesign__hero">
-        <div className="teams-hero-inner">
-          <div className="teams-hero-copy">
-            <div className="teams-hero-eyebrow">{t("Echelon for Teams", "Echelon pour les équipes")}</div>
-            <h1>{t("Train your crew. Track every operator.", "Formez votre équipe. Suivez chaque opérateur.").replace(". ", ".\n")}</h1>
-            <p className="teams-hero-intro">{t("Prepare water and wastewater operators for their exams. Assign courses, track progress and sign off on training hours in one place.", "Préparez les opérateurs de l’eau potable et des eaux usées aux examens. Attribuez des cours, suivez les progrès et validez les heures de formation.")}</p>
-            <div className="teams-hero-actions">
-              <a href="#team-plans">{t("Compare plans", "Comparer les forfaits")} <ArrowDown size={17} aria-hidden="true" /></a>
-              <button type="button" disabled={planSwitchDisabled} onClick={() => openInquiry("pilot")}>{t("Request 3-operator pilot", "Essai pour 3 opérateurs")} <ArrowRight size={16} aria-hidden="true" /></button>
-            </div>
-            <a className="teams-hiring__jump" href="#hiring">{t("Hiring operators? See a sample assessment report ↓", "Vous recrutez ? Consultez un exemple de rapport ↓")}</a>
-          </div>
-          <TeamsWaterworks />
-        </div>
-      </section>
+      <TeamsHero
+        eyebrow={t("Echelon for Teams", "Echelon pour les équipes")}
+        heading={t("Train your crew. Track every operator.", "Formez votre équipe. Suivez chaque opérateur.").replace(". ", ".\n")}
+        intro={t("Prepare water and wastewater operators for their exams. Assign courses, track progress and sign off on training hours in one place.", "Préparez les opérateurs de l’eau potable et des eaux usées aux examens. Attribuez des cours, suivez les progrès et validez les heures de formation.")}
+        actions={<>
+          <a href="#team-plans">{t("Compare plans", "Comparer les forfaits")} <ArrowDown size={17} aria-hidden="true" /></a>
+          <button type="button" disabled={planSwitchDisabled} onClick={() => openInquiry("pilot")}>{t("Request 3-operator pilot", "Essai pour 3 opérateurs")} <ArrowRight size={16} aria-hidden="true" /></button>
+        </>}
+      >
+        <a className="teams-hiring__jump" href="#hiring">{t("Hiring operators? See a sample assessment report ↓", "Vous recrutez ? Consultez un exemple de rapport ↓")}</a>
+      </TeamsHero>
       <TrustedOrganizations />
       <main className="teams-redesign__content" id="team-plans">
         <section aria-labelledby="team-plans-title">
