@@ -1,0 +1,9 @@
+/* Keep native report disclosures compact without changing historical admin styles. */
+@media (min-width: 901px) {
+  .admin-simplified .admin-report-details:not([open]) {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(50% - 12px);
+    margin-inline: 6px;
+  }
+}
