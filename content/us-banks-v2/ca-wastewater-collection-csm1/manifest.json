@@ -14,7 +14,7 @@
   "file": "questions/bank-750.json",
   "count": 750,
   "calculations": 225,
-  "sha256": "33cbc5dd79ed090f780af6c51d7747d2d8e22aa53d696f34ed25412f485cd9e3",
+  "sha256": "ff5b6a313ecd723a3d3c5ad4dc33e8a08c5c72af2f4bec122cedd81c158bb9cd",
   "modules": {
     "Operations and maintenance": 224,
     "Tools and equipment": 105,
@@ -148,8 +148,8 @@
     ],
     "answerCues": {
       "conceptualCount": 525,
-      "longestRate": 0.32761904761904764,
-      "shortestRate": 0.17142857142857143,
+      "longestRate": 0.2857142857142857,
+      "shortestRate": 0.23047619047619047,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []
