@@ -219,7 +219,9 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       displayName: course.displayName,
       title: heading,
       description: stateCourse
-        ? `Try 15 free ${examName} practice questions, then study with worked solutions and a timed mock exam.`
+        ? heading === examName
+          ? `Try 15 free questions from ${examName}, then study with worked solutions and a timed mock exam.`
+          : `Try 15 free ${examName} practice questions, then study with worked solutions and a timed mock exam.`
         : `Try 15 free ${examName} practice questions. Study a worked example, review the exam requirements and check your progress with a timed mock exam.`,
       heading,
       jurisdictionLabel,

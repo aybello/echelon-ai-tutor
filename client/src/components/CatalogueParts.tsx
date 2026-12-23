@@ -33,7 +33,7 @@ export function Breadcrumbs({ items, dark }: {
         <span key={`${item.label}-${index}`} className="flex items-center gap-2">
           {index > 0 && <span aria-hidden="true">/</span>}
           {item.href ? (
-            <Link href={item.href} className={`font-medium hover:underline ${dark ? "text-white" : "text-blue-700"}`}>
+            <Link href={item.href} className={`inline-flex items-center font-medium hover:underline ${dark ? "text-white" : "text-blue-700"}`}>
               {item.label}
             </Link>
           ) : (
