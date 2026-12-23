@@ -447,12 +447,12 @@
     "options": [
       "Clear roles and coordinated direction of the response",
       "A single crew that carries out each part of the work",
-      "A list of employees who may be disciplined afterward for mistakes",
+      "A list of employees who may be disciplined for mistakes afterward",
       "A way to avoid sending notices to outside agencies"
     ],
     "optionA": "Clear roles and coordinated direction of the response",
     "optionB": "A single crew that carries out each part of the work",
-    "optionC": "A list of employees who may be disciplined afterward for mistakes",
+    "optionC": "A list of employees who may be disciplined for mistakes afterward",
     "optionD": "A way to avoid sending notices to outside agencies",
     "correctIndex": 0,
     "difficulty": "hard",
@@ -601,12 +601,12 @@
     "formula": "",
     "options": [
       "The plan removes the need for a standby pump on site",
-      "The plan lets the agency skip notice to state agencies in most cases",
+      "In most cases the plan lets the agency skip notice to the state",
       "Crews can act fast with pre-arranged equipment and steps",
       "The plan shows how the main will be replaced afterward"
     ],
     "optionA": "The plan removes the need for a standby pump on site",
-    "optionB": "The plan lets the agency skip notice to state agencies in most cases",
+    "optionB": "In most cases the plan lets the agency skip notice to the state",
     "optionC": "Crews can act fast with pre-arranged equipment and steps",
     "optionD": "The plan shows how the main will be replaced afterward",
     "correctIndex": 2,
@@ -1098,12 +1098,12 @@
     "options": [
       "So that the video can be played on any computer",
       "So that each report uses the same number of pages",
-      "So that crews can finish each run in the same time of day",
+      "So that crews can finish each run in the same amount of time",
       "So defects are ranked and compared across the system"
     ],
     "optionA": "So that the video can be played on any computer",
     "optionB": "So that each report uses the same number of pages",
-    "optionC": "So that crews can finish each run in the same time of day",
+    "optionC": "So that crews can finish each run in the same amount of time",
     "optionD": "So defects are ranked and compared across the system",
     "correctIndex": 3,
     "difficulty": "hard",
@@ -1130,12 +1130,12 @@
       "Showing the customer how the main was cleaned",
       "Locating the defect or blockage causing the backups",
       "Setting the price of the claim for the damage",
-      "Measuring how much grease is in the home's lateral at the time"
+      "Measuring how much grease has built up in the home's lateral"
     ],
     "optionA": "Showing the customer how the main was cleaned",
     "optionB": "Locating the defect or blockage causing the backups",
     "optionC": "Setting the price of the claim for the damage",
-    "optionD": "Measuring how much grease is in the home's lateral at the time",
+    "optionD": "Measuring how much grease has built up in the home's lateral",
     "correctIndex": 1,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -1254,12 +1254,12 @@
       "The depth of the sewer below the pavement",
       "Defects and cross-connections admitting surface water",
       "Grease deposits on the crown of the main",
-      "The exact age and material of each pipe in the basin segment"
+      "The exact age and material of each pipe segment in the basin"
     ],
     "optionA": "The depth of the sewer below the pavement",
     "optionB": "Defects and cross-connections admitting surface water",
     "optionC": "Grease deposits on the crown of the main",
-    "optionD": "The exact age and material of each pipe in the basin segment",
+    "optionD": "The exact age and material of each pipe segment in the basin",
     "correctIndex": 1,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -1595,12 +1595,12 @@
       "The pipe sizes and cleaning problems each crew faces",
       "The number of nozzles that came with each truck",
       "The distance between each crew's area and the yard",
-      "The seniority of the operators who are on each crew at the moment"
+      "The seniority of the operators who now work on each crew"
     ],
     "optionA": "The pipe sizes and cleaning problems each crew faces",
     "optionB": "The number of nozzles that came with each truck",
     "optionC": "The distance between each crew's area and the yard",
-    "optionD": "The seniority of the operators who are on each crew at the moment",
+    "optionD": "The seniority of the operators who now work on each crew",
     "correctIndex": 0,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -2308,12 +2308,12 @@
       "To catch elevation or slope conflicts before building",
       "To count the houses that will connect to the line",
       "To estimate how many workers will be needed",
-      "To learn the name of the engineer who drew the sheet in ink"
+      "To learn the name of the engineer who signed the sheet"
     ],
     "optionA": "To catch elevation or slope conflicts before building",
     "optionB": "To count the houses that will connect to the line",
     "optionC": "To estimate how many workers will be needed",
-    "optionD": "To learn the name of the engineer who drew the sheet in ink",
+    "optionD": "To learn the name of the engineer who signed the sheet",
     "correctIndex": 0,
     "difficulty": "hard",
     "cognitiveLevel": "application",
@@ -3173,12 +3173,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "The date on which the audit report was signed by all",
+      "The date on which everyone signed the audit report",
       "Field checks that show the hazard is controlled",
       "The number of pages in the audit report",
       "The cost of the consultant who ran the audit"
     ],
-    "optionA": "The date on which the audit report was signed by all",
+    "optionA": "The date on which everyone signed the audit report",
     "optionB": "Field checks that show the hazard is controlled",
     "optionC": "The number of pages in the audit report",
     "optionD": "The cost of the consultant who ran the audit",
@@ -4383,12 +4383,12 @@
     "formula": "",
     "options": [
       "A yearly blood test paid for by each worker",
-      "A rule that only two workers may touch sewage on each crew",
+      "A rule that only two workers on each crew may touch sewage",
       "Training, PPE, hygiene, and an exposure response",
       "A supply of cough medicine in each truck"
     ],
     "optionA": "A yearly blood test paid for by each worker",
-    "optionB": "A rule that only two workers may touch sewage on each crew",
+    "optionB": "A rule that only two workers on each crew may touch sewage",
     "optionC": "Training, PPE, hygiene, and an exposure response",
     "optionD": "A supply of cough medicine in each truck",
     "correctIndex": 2,
@@ -4415,12 +4415,12 @@
     "options": [
       "Look at the color of the container's label",
       "Ask the driver who delivered the product",
-      "Try a small amount and watch how it reacts in the line",
+      "Put a small amount in the line and watch how it reacts",
       "Review the SDS for hazards, PPE, and handling"
     ],
     "optionA": "Look at the color of the container's label",
     "optionB": "Ask the driver who delivered the product",
-    "optionC": "Try a small amount and watch how it reacts in the line",
+    "optionC": "Put a small amount in the line and watch how it reacts",
     "optionD": "Review the SDS for hazards, PPE, and handling",
     "correctIndex": 3,
     "difficulty": "medium",
@@ -4632,12 +4632,12 @@
     "options": [
       "The records tell the contractor how much to bid",
       "Past work and easements inform the approach and access",
-      "The records show how the weather will affect the job as planned",
+      "The records show how the weather will affect the planned job",
       "The records take the place of a site visit"
     ],
     "optionA": "The records tell the contractor how much to bid",
     "optionB": "Past work and easements inform the approach and access",
-    "optionC": "The records show how the weather will affect the job as planned",
+    "optionC": "The records show how the weather will affect the planned job",
     "optionD": "The records take the place of a site visit",
     "correctIndex": 1,
     "difficulty": "medium",
@@ -5778,12 +5778,12 @@
     "formula": "",
     "options": [
       "Missing findings weaken the condition history used for planning",
-      "The crew will not be paid until each blank has been filled in by the crew",
+      "The crew will not be paid until the crew has filled in each blank on the form",
       "The system will reopen each order after thirty days",
       "Closed orders without findings use up storage in the system"
     ],
     "optionA": "Missing findings weaken the condition history used for planning",
-    "optionB": "The crew will not be paid until each blank has been filled in by the crew",
+    "optionB": "The crew will not be paid until the crew has filled in each blank on the form",
     "optionC": "The system will reopen each order after thirty days",
     "optionD": "Closed orders without findings use up storage in the system",
     "correctIndex": 0,
@@ -7080,12 +7080,12 @@
     "formula": "",
     "options": [
       "A pipe with a slope that is too flat for the crawler",
-      "A dirty lens that needs to be cleaned before each run in clean water",
+      "A dirty lens that needs to be washed in clean water before each run",
       "A degraded control cable or connector on the long tether",
       "A low light level that makes the pipe hard to see"
     ],
     "optionA": "A pipe with a slope that is too flat for the crawler",
-    "optionB": "A dirty lens that needs to be cleaned before each run in clean water",
+    "optionB": "A dirty lens that needs to be washed in clean water before each run",
     "optionC": "A degraded control cable or connector on the long tether",
     "optionD": "A low light level that makes the pipe hard to see",
     "correctIndex": 2,
@@ -7578,12 +7578,12 @@
       "Add a second ladder and let the crew continue",
       "Refuse and provide a system rated for the depth and soil",
       "Allow it if the soil looks dry on the day of the work",
-      "Allow it if the crew agrees to finish within one hour or two"
+      "Allow it if the crew agrees to finish within an hour or two"
     ],
     "optionA": "Add a second ladder and let the crew continue",
     "optionB": "Refuse and provide a system rated for the depth and soil",
     "optionC": "Allow it if the soil looks dry on the day of the work",
-    "optionD": "Allow it if the crew agrees to finish within one hour or two",
+    "optionD": "Allow it if the crew agrees to finish within an hour or two",
     "correctIndex": 1,
     "difficulty": "hard",
     "cognitiveLevel": "application",
@@ -8568,12 +8568,12 @@
     "formula": "",
     "options": [
       "The wet well pumped down and the alarm switched off",
-      "The control turned to manual and a worker at the panel all day",
+      "The control turned to manual with a worker watching the panel",
       "The supervisor's word that the pump will not start",
       "Lockout/tagout isolating and verifying the energy is off"
     ],
     "optionA": "The wet well pumped down and the alarm switched off",
-    "optionB": "The control turned to manual and a worker at the panel all day",
+    "optionB": "The control turned to manual with a worker watching the panel",
     "optionC": "The supervisor's word that the pump will not start",
     "optionD": "Lockout/tagout isolating and verifying the energy is off",
     "correctIndex": 3,
@@ -8784,12 +8784,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "Buy a new gas meter for the crew that had the incident that month",
+      "Buy a new gas meter for the crew that had the incident",
       "Enforce a calibration and bump-test schedule with records",
       "Let the crews test the meter after the entry is done",
       "Remind the crews to test the meter when they have time"
     ],
-    "optionA": "Buy a new gas meter for the crew that had the incident that month",
+    "optionA": "Buy a new gas meter for the crew that had the incident",
     "optionB": "Enforce a calibration and bump-test schedule with records",
     "optionC": "Let the crews test the meter after the entry is done",
     "optionD": "Remind the crews to test the meter when they have time",

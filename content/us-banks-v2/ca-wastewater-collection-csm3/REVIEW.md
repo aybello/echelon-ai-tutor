@@ -192,7 +192,7 @@ During a large spill, a lead sets up incident command. What does that structure 
 
 - **A.** Clear roles and coordinated direction of the response
 - **B.** A single crew that carries out each part of the work
-- **C.** A list of employees who may be disciplined afterward for mistakes
+- **C.** A list of employees who may be disciplined for mistakes afterward
 - **D.** A way to avoid sending notices to outside agencies
 
 **Answer: A. Clear roles and coordinated direction of the response**
@@ -256,7 +256,7 @@ The certifying official attests to the report, so the volume, times, and actions
 A contingency plan covers an emergency bypass setup. What is the plan's main value during an event?
 
 - **A.** The plan removes the need for a standby pump on site
-- **B.** The plan lets the agency skip notice to state agencies in most cases
+- **B.** In most cases the plan lets the agency skip notice to the state
 - **C.** Crews can act fast with pre-arranged equipment and steps
 - **D.** The plan shows how the main will be replaced afterward
 
@@ -465,7 +465,7 @@ Condition assessment uses a standardized grading scale. Why does a lead insist c
 
 - **A.** So that the video can be played on any computer
 - **B.** So that each report uses the same number of pages
-- **C.** So that crews can finish each run in the same time of day
+- **C.** So that crews can finish each run in the same amount of time
 - **D.** So defects are ranked and compared across the system
 
 **Answer: D. So defects are ranked and compared across the system**
@@ -479,7 +479,7 @@ A CCTV inspection is being used to resolve a recurring customer backup. What is 
 - **A.** Showing the customer how the main was cleaned
 - **B.** Locating the defect or blockage causing the backups
 - **C.** Setting the price of the claim for the damage
-- **D.** Measuring how much grease is in the home's lateral at the time
+- **D.** Measuring how much grease has built up in the home's lateral
 
 **Answer: B. Locating the defect or blockage causing the backups**
 
@@ -531,7 +531,7 @@ Smoke and dye testing are planned to find sources of inflow. What does a lead ex
 - **A.** The depth of the sewer below the pavement
 - **B.** Defects and cross-connections admitting surface water
 - **C.** Grease deposits on the crown of the main
-- **D.** The exact age and material of each pipe in the basin segment
+- **D.** The exact age and material of each pipe segment in the basin
 
 **Answer: B. Defects and cross-connections admitting surface water**
 
@@ -674,7 +674,7 @@ A lead must decide how to allocate specialized nozzles across crews. What should
 - **A.** The pipe sizes and cleaning problems each crew faces
 - **B.** The number of nozzles that came with each truck
 - **C.** The distance between each crew's area and the yard
-- **D.** The seniority of the operators who are on each crew at the moment
+- **D.** The seniority of the operators who now work on each crew
 
 **Answer: A. The pipe sizes and cleaning problems each crew faces**
 
@@ -973,7 +973,7 @@ On a plan-and-profile sheet, why does a lead check the profile against known fie
 - **A.** To catch elevation or slope conflicts before building
 - **B.** To count the houses that will connect to the line
 - **C.** To estimate how many workers will be needed
-- **D.** To learn the name of the engineer who drew the sheet in ink
+- **D.** To learn the name of the engineer who signed the sheet
 
 **Answer: A. To catch elevation or slope conflicts before building**
 
@@ -1334,7 +1334,7 @@ A tailgate program delivers brief, task-specific safety reviews at the start of 
 
 What does a lead look at to decide if a safety audit's corrections worked?
 
-- **A.** The date on which the audit report was signed by all
+- **A.** The date on which everyone signed the audit report
 - **B.** Field checks that show the hazard is controlled
 - **C.** The number of pages in the audit report
 - **D.** The cost of the consultant who ran the audit
@@ -1842,7 +1842,7 @@ Medical care comes first. The SDS lists first aid and whether a doctor is needed
 A lead ensures bloodborne-pathogen protections for crews handling wastewater. What does that include?
 
 - **A.** A yearly blood test paid for by each worker
-- **B.** A rule that only two workers may touch sewage on each crew
+- **B.** A rule that only two workers on each crew may touch sewage
 - **C.** Training, PPE, hygiene, and an exposure response
 - **D.** A supply of cough medicine in each truck
 
@@ -1856,7 +1856,7 @@ A lead finds crews unsure what hazards a new odor-control chemical poses. What r
 
 - **A.** Look at the color of the container's label
 - **B.** Ask the driver who delivered the product
-- **C.** Try a small amount and watch how it reacts in the line
+- **C.** Put a small amount in the line and watch how it reacts
 - **D.** Review the SDS for hazards, PPE, and handling
 
 **Answer: D. Review the SDS for hazards, PPE, and handling**
@@ -1947,7 +1947,7 @@ Why does a lead research historical maintenance and property records before a pr
 
 - **A.** The records tell the contractor how much to bid
 - **B.** Past work and easements inform the approach and access
-- **C.** The records show how the weather will affect the job as planned
+- **C.** The records show how the weather will affect the planned job
 - **D.** The records take the place of a site visit
 
 **Answer: B. Past work and easements inform the approach and access**
@@ -2427,7 +2427,7 @@ Hard-access lines still fail and spill, so the supervisor keeps them scheduled a
 You review a CMMS report and see several work orders closed with no findings recorded. Why is this a problem to correct?
 
 - **A.** Missing findings weaken the condition history used for planning
-- **B.** The crew will not be paid until each blank has been filled in by the crew
+- **B.** The crew will not be paid until the crew has filled in each blank on the form
 - **C.** The system will reopen each order after thirty days
 - **D.** Closed orders without findings use up storage in the system
 
@@ -2973,7 +2973,7 @@ Dye introduced at the suspected source and watched for downstream confirms that 
 A CCTV crawler repeatedly loses steering on long runs while video stays clear. As lead, what fault do you have the crew pursue?
 
 - **A.** A pipe with a slope that is too flat for the crawler
-- **B.** A dirty lens that needs to be cleaned before each run in clean water
+- **B.** A dirty lens that needs to be washed in clean water before each run
 - **C.** A degraded control cable or connector on the long tether
 - **D.** A low light level that makes the pipe hard to see
 
@@ -3183,7 +3183,7 @@ A crew asks to use a trench shield beyond its rated depth to finish a deep repai
 - **A.** Add a second ladder and let the crew continue
 - **B.** Refuse and provide a system rated for the depth and soil
 - **C.** Allow it if the soil looks dry on the day of the work
-- **D.** Allow it if the crew agrees to finish within one hour or two
+- **D.** Allow it if the crew agrees to finish within an hour or two
 
 **Answer: B. Refuse and provide a system rated for the depth and soil**
 
@@ -3597,7 +3597,7 @@ Identifying hazards, correcting them, and verifying the fix closes the loop that
 A pump will be serviced while its control is in auto. As the authorized supervisor, what do you require before hands go in?
 
 - **A.** The wet well pumped down and the alarm switched off
-- **B.** The control turned to manual and a worker at the panel all day
+- **B.** The control turned to manual with a worker watching the panel
 - **C.** The supervisor's word that the pump will not start
 - **D.** Lockout/tagout isolating and verifying the energy is off
 
@@ -3687,7 +3687,7 @@ Having workers explain it in their own words, or show it on the job, tells the l
 
 You investigate a confined-space incident and find the gas meter had not been bump tested. What systemic correction follows?
 
-- **A.** Buy a new gas meter for the crew that had the incident that month
+- **A.** Buy a new gas meter for the crew that had the incident
 - **B.** Enforce a calibration and bump-test schedule with records
 - **C.** Let the crews test the meter after the entry is done
 - **D.** Remind the crews to test the meter when they have time

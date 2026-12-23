@@ -1,0 +1,41 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-water-distribution-d1",
+  "label": "California Water Distribution Operator, Grade D1 (State Water Board)",
+  "live": {
+    "count": 250,
+    "sha256": "efdbba4eddffb29a2f23e8e1f357a9588c3ab673f2c669b308927d5817a9510b"
+  },
+  "file": "questions/addendum-251-500.json",
+  "numberRange": {
+    "start": 251,
+    "end": 500
+  },
+  "count": 250,
+  "calculations": 80,
+  "fullBankCount": 500,
+  "sha256": "d9cd8838627a24ede0610f99326d549b601d8ca7b453319e5f5d1716027f35ed",
+  "modules": {
+    "Disinfection": 39,
+    "Water Quality and water source": 25,
+    "Distribution system design and hydraulics": 57,
+    "Water mains and piping": 50,
+    "Equipment operation, maintenance and inspections": 50,
+    "Drinking water regulations, management and safety": 29
+  },
+  "difficulty": {
+    "easy": 24,
+    "medium": 193,
+    "hard": 33
+  },
+  "answerPositions": [
+    62,
+    63,
+    62,
+    63
+  ],
+  "cues": {
+    "longestRate": 0.32941176470588235,
+    "shortestRate": 0.047058823529411764
+  }
+}

@@ -1,0 +1,92 @@
+# New rows only. Numbered after every live question by scripts/lib/usBank.mjs.
+@Disinfection|CAD1|Chlorine demand, dosage and volume calculations
+A well is 240 ft deep. A sounder reads 118 ft from the reference point to the water, and the reference point is at the top of the casing. What is the water depth in the well in ft?|Water depth = total well depth minus depth to water|240-118|ft|0|358,118,240|m
+A plant treats 3.0 MGD and doses chlorine at 2.2 mg/L. How many pounds per day are fed?|chlorine (lb/day) = flow (MGD) × dose (mg/L) × 8.34|3.0 * 2.2 * 8.34|lb/day|2|52.00,58.00,60.00|m
+A feed of 75 lb/day serves a 4.0 MGD flow. What is the applied chlorine dose?|dose (mg/L) = chlorine (lb/day) ÷ (flow (MGD) × 8.34)|75 / (4.0 * 8.34)|mg/L|2|2.00,2.50,2.75|m
+A residual of 1.8 mg/L is held for 25 minutes. What is the CT value?|CT = residual (mg/L) × contact time (min)|1.8 * 25|mg/L-min|0|40,50,55|m
+How many pounds of chlorine disinfect 100 ft of 8-inch well casing at 50 mg/L?|chlorine (lb) = volume (MG) × dose (mg/L) × 8.34|0.0408 * (8 * 8) * 100 / 1000000 * 50 * 8.34|lb|2|0.08,0.15,0.20|h
+@Water Quality and water source|CAD1|Well depth, flushing velocity and flushing volume
+An 8-inch main is flushed at 900 gpm. What is the flushing velocity?|velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in)|0.408 * 900 / (8 * 8)|ft/s|2|5.00,6.00,6.50|m
+What flow achieves 2.5 ft/s in a 12-inch main?|flow (gpm) = 2.448 × velocity (ft/s) × diameter² (in)|2.448 * 2.5 * (12 * 12)|gpm|1|850.0,900.0,950.0|m
+@Distribution system design and hydraulics|CAD1|Pressure and feet of head
+A point is 120 ft below the tank water surface. What static pressure results?|psi = elevation (ft) × 0.433|120 * 0.433|psi|2|50.00,54.00,55.00|e
+A gauge reads 80 psi. What is the equivalent head?|head (ft) = pressure (psi) × 2.31|80 * 2.31|ft|1|180.0,188.0,190.0|e
+A 14-inch main carries 1,800 gpm. What is the velocity?|velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in)|0.408 * 1800 / (14 * 14)|ft/s|2|3.50,4.00,4.25|m
+An 8-inch main flows at 5 ft/s. What is the flow rate?|flow (gpm) = 2.448 × velocity (ft/s) × diameter² (in)|2.448 * 5 * (8 * 8)|gpm|1|750.0,800.0,820.0|m
+A cylindrical tank is 40 ft in diameter and 25 ft high. What is its capacity?|volume (gal) = 0.785 × diameter² (ft) × height (ft) × 7.48|0.785 * (40 * 40) * 25 * 7.48|gal|0|230000,240000,225000|m
+A 24-inch main carries 5,000 gpm. What is the velocity?|velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in)|0.408 * 5000 / (24 * 24)|ft/s|2|3.20,3.80,4.00|m
+How many gallons are held in 2,000 ft of 16-inch main?|volume (gal) = 0.0408 × diameter² (in) × length (ft)|0.0408 * (16 * 16) * 2000|gal|0|20000,21500,19500|m
+How many cubic feet equal 7,480 gallons?|cubic feet = gallons ÷ 7.48|7480 / 7.48|cu ft|0|900,1100,950|m
+Convert 2.0 MGD to gallons per minute.|gpm = gallons per day ÷ 1440|2000000 / 1440|gpm|0|1300,1450,1500|m
+An 18-inch main carries 2,500 gpm. What is the velocity?|velocity (ft/s) = 0.408 × flow (gpm) ÷ diameter² (in)|0.408 * 2500 / (18 * 18)|ft/s|2|2.90,3.40,3.60|m
+@Water mains and piping|CAD1|Pipe run volume
+A trench is 50 ft long, 3 ft wide, and 5 ft deep. How many cubic yards are excavated?|cubic yards = length × width × depth (ft) ÷ 27|50 * 3 * 5 / 27|cu yd|1|25.0,30.0,33.0|m
+How many gallons are held in 750 ft of 16-inch main?|volume (gal) = 0.0408 × diameter² (in) × length (ft)|0.0408 * (16 * 16) * 750|gal|1|7600.0,8000.0,7500.0|m
+Flushing a line for 8 minutes at 1,000 gpm discharges how many gallons?|volume (gal) = rate (gpm) × time (min)|8 * 1000|gal|0|7500,8500,7000|e
+How many pounds of chlorine disinfect 500 ft of 6-inch main at 100 mg/L?|chlorine (lb) = volume (MG) × dose (mg/L) × 8.34|0.0408 * (6 * 6) * 500 / 1000000 * 100 * 8.34|lb|2|0.50,0.70,0.80|m
+@Equipment operation, maintenance and inspections|CAD1|Hydrant flushing flow and volume
+A pump delivers 600 gpm against 120 ft of head. What is the water horsepower?|whp = flow (gpm) × head (ft) ÷ 3960|600 * 120 / 3960|hp|2|16.00,20.00,22.00|m
+A pump delivers 800 gpm against 150 ft of head at 75% efficiency. What is the brake horsepower?|bhp = flow (gpm) × head (ft) ÷ (3960 × efficiency)|800 * 150 / (3960 * 0.75)|hp|2|38.00,43.00,45.00|h
+A pump delivers 1,200 gpm against 90 ft of head at 80% efficiency. What is the brake horsepower?|bhp = flow (gpm) × head (ft) ÷ (3960 × efficiency)|1200 * 90 / (3960 * 0.80)|hp|2|32.00,36.00,38.00|h
+Flushing a hydrant for 6 minutes at 1,200 gpm discharges how many gallons?|volume (gal) = rate (gpm) × time (min)|6 * 1200|gal|0|6800,7600,7000|e
+How many gallons are in 50,000 cubic feet?|gallons = cubic feet × 7.48|50000 * 7.48|gal|0|370000,380000,360000|m
+A well has a static level of 80 ft and a pumping level of 110 ft. What is the drawdown?|drawdown (ft) = pumping level − static level|110 - 80|ft|0|25,35,190|m
+A feeder draws 200 mL from a graduated cylinder in 5 minutes. What is the feed rate?|feed rate (mL/min) = volume (mL) ÷ time (min)|200 / 5|mL/min|0|35,45,50|m
+@Disinfection|CAD1|Dosing, demand and CT
+A well holding 0.08 MG is to be disinfected at 50 mg/L. Using 8.34 lb/gal, how many pounds of chlorine are needed?|Pounds = dose times volume in MG times 8.34|50*0.08*8.34|lb|2|4.00,417.00,3.34|m
+A disinfection step holds a 0.5 mg/L residual for 120 minutes of contact. What is the CT value?|CT = residual times contact time|0.5*120|mg-min/L|0|24,240,6|m
+Demand in a water is 1.8 mg/L and the operator wants a 0.6 mg/L residual. What dose is required?|Dose = demand plus desired residual|1.8+0.6|mg/L|1|1.2,1.08,3.6|m
+A CT of 60 mg-min/L is required and the residual is 0.5 mg/L. How many minutes of contact time are needed?|Time = required CT divided by residual|60/0.5|min|0|30,300,12|m
+A dose of 2.5 mg/L is applied and the water exerts a 1.9 mg/L demand. What residual remains?|Residual = dose minus demand|2.5-1.9|mg/L|1|4.4,1.6,0.06|m
+A 0.4 MG reservoir is dosed and 20 lb of chlorine is used. Using 8.34 lb/gal, what is the applied dose?|Dose = pounds divided by (volume in MG times 8.34)|20/(0.4*8.34)|mg/L|1|60.0,0.6,5.0|m
+A 50,000-gallon basin is fed at 250 gpm and carries a 0.4 mg/L residual. What CT does it provide?|CT = residual times (volume divided by flow)|0.4*(50000/250)|mg-min/L|0|20,800,8|h
+A repaired main is flushed with 10,000 gallons of water chlorinated to 25 mg/L. Using 8.34 lb/gal, how many pounds of chlorine does that water contain?|Pounds = dose times volume in MG times 8.34|25*0.01*8.34|lb|2|20.85,0.21,0.84|m
+A system needs a CT of 90 mg-min/L and provides 180 minutes of contact. What residual is required?|Residual = required CT divided by contact time|90/180|mg/L|2|2.00,0.05,16200.00|m
+@Distribution system design and hydraulics|CAD1|Pressure, head, flow and velocity
+A hilltop service sits 90 ft below the tank water level. Using 0.433 psi per foot, is the available pressure at least the 20 psi minimum, and what is it?|Pressure = height times 0.433|90*0.433|psi|2|207.90,3.90,9.00|m
+An operator flushes a 10-inch main at 1000 gpm. What flushing velocity does that produce?|Velocity = gpm divided by (2.448 times diameter squared)|1000/(2.448*10*10)|ft/s|2|0.41,40.85,8.17|m
+A source delivers 700 gpm. What is that flow in million gallons per day?|MGD = gpm times 1440 divided by 1,000,000|700*1440/1000000|MGD|3|0.700,1.440,0.504|m
+A plant produces 1.5 MGD. What is that in gallons per minute?|gpm = MGD times 1,000,000 divided by 1440|1.5*1000000/1440|gpm|2|1500.00,2083.33,62500.00|m
+A 100,000-gallon tank passes 500 gpm. What is the detention time?|Time = volume divided by flow|100000/500|min|0|500,20000,50|m
+A 15,000-gallon main section is filled at 120 gpm. How long does filling take?|Time = volume divided by fill rate|15000/120|min|0|120,1800,13|m
+A standpipe holds water 80 ft deep. Using 0.433 psi per foot, what pressure acts at its base?|Pressure = depth times 0.433|80*0.433|psi|2|184.80,3.46,8.00|m
+Two points differ in elevation by 150 ft. Using 0.433 psi per foot, what pressure difference does that represent?|Pressure = elevation difference times 0.433|150*0.433|psi|2|346.50,6.50,15.00|m
+Water moves at 4 ft/s in a 12-inch main. What flow in gpm does that represent?|gpm = velocity times 2.448 times diameter squared|4*2.448*12*12|gpm|0|352,5640,118|h
+A system stores 500,000 gallons and uses 80,000 gallons per day. How many days of supply is that?|Days = storage divided by daily use|500000/80000|days|2|0.16,62.50,6.00|m
+Average demand is 0.5 MGD and the peak factor is 2.5. What is the peak-day demand?|Peak = average times peak factor|0.5*2.5|MGD|2|0.20,3.00,5.00|m
+A pump adds 45 psi of pressure. Using 2.31 ft per psi, how much head is that?|Head = pressure times 2.31|45*2.31|ft|2|19.48,1039.50,20.00|m
+A flow of 897.6 gpm is measured. What is that in cubic feet per second?|cfs = gpm divided by 448.8|897.6/448.8|cfs|2|0.45,20.00,1.00|m
+A flow of 2 cfs passes through an 8-inch main. What is the velocity in feet per second?|Velocity = flow divided by pipe area in square feet|2/(0.785*(8/12)*(8/12))|ft/s|2|0.57,57.32,2.87|h
+A service reads 55 psi static and loses 18 psi to friction at peak flow. What residual pressure remains?|Residual = static pressure minus friction loss|55-18|psi|0|73,18,27|m
+@Equipment operation, maintenance and inspections|CAD1|Pumps, meters and flushing
+A pump delivers 300 gpm at 120 ft of head at 75% efficiency. What brake horsepower is required?|Brake HP = gpm times head divided by (3960 times efficiency)|300*120/(3960*0.75)|HP|2|9.09,121.20,1.21|h
+A meter registers 980 gallons when 1000 gallons actually passed. What is its accuracy?|Accuracy = registered divided by actual times 100|980/1000*100|%|1|102.0,20.0,9.8|m
+A pump produces 9 water horsepower while drawing 12 brake horsepower. What is its efficiency?|Efficiency = water HP divided by brake HP times 100|9/12*100|%|1|133.3,0.8,7.5|m
+A pump runs at 250 gpm for 8 hours. How many gallons does it deliver?|Volume = flow times 60 times hours|250*60*8|gal|0|2000,120,20000|e
+A pump motor draws 15 kW and runs 6 hours. How much energy does it use?|Energy = power times hours|15*6|kWh|0|2,900,21|e
+An operator flushes a 20,000-gallon main segment at 500 gpm. How long must the flush run to move one full volume?|Time = volume divided by flow|20000/500|min|0|500,4000,25|m
+A meter reads 4.5 then 6.2 hundred cubic feet. Using 748 gal per hundred cubic feet, how many gallons were used?|Gallons = (new reading minus old reading) times 748|(6.2-4.5)*748|gal|1|1309.0,127.2,12716.0|m
+A tank needs 60,000 gallons to refill and the pump delivers 400 gpm. How long will the pump run?|Time = volume divided by flow|60000/400|min|0|400,15000,24|m
+A water horsepower of 10 is produced by a pump at 80% efficiency. What brake horsepower is required?|Brake HP = water HP divided by efficiency|10/0.8|HP|2|8.00,800.00,1.25|m
+@Water mains and piping|CAD1|Volume, fill, thrust and trench
+A 2610-gallon main section is filled at 50 gpm. How long does filling take?|Time = volume divided by fill rate|2610/50|min|1|5.2,522.0,130.5|m
+A dead end on a 12-inch main sees 150 psi. The end area is 0.785 times diameter squared in square inches. What thrust force acts on it?|Thrust = pressure times end area in square inches|150*0.785*12*12|lb|0|1130,169560,1695|h
+A 12-inch main runs 2000 ft. Using 7.48 gal/cu ft, how many gallons does it hold?|Volume = 0.785 times diameter in feet squared times length times 7.48|0.785*1*1*7.48*2000|gal|0|5871,117436,3916|m
+A bedding layer 100 ft long, 2 ft wide, and 0.5 ft deep is placed. How many cubic yards of sand are needed?|Cubic yards = length times width times depth divided by 27|100*2*0.5/27|cu yd|2|100.00,37.04,0.37|m
+An 8-inch main section 500 ft long is pressure tested. Using 7.48 gal/cu ft, how many gallons fill it?|Volume = 0.785 times diameter in feet squared times length times 7.48|0.785*(8/12)*(8/12)*7.48*500|gal|0|130,13050,1740|m
+A main run of 1800 ft is built from 18-ft pipe lengths. How many lengths are required?|Lengths = total run divided by length per pipe|1800/18|lengths|0|18,32400,10|e
+An 8-inch main 1200 ft long is disinfected at 50 mg/L. Using 7.48 gal/cu ft and 8.34 lb/gal, how many pounds of chlorine are needed?|Pounds = dose times volume in MG times 8.34|50*0.785*(8/12)*(8/12)*7.48*1200/1000000*8.34|lb|2|13.06,0.13,2.61|h
+A pipe falls 4 ft over a 500-ft run. What is the slope as a percent?|Slope = fall divided by run times 100|4/500*100|%|1|125.0,8.0,0.08|m
+A vault excavation is 8 ft long, 6 ft wide, and 7 ft deep. How many cubic yards are removed?|Cubic yards = length times width times depth divided by 27|8*6*7/27|cu yd|2|336.00,124.44,1.24|m
+A crew hauls 3 tanker loads of 4000 gallons to fill a main. How many gallons is that?|Volume = loads times gallons per load|3*4000|gal|0|1333,1200,40000|e
+A 6-inch main holds 5000 gallons in one segment. Using 7.48 gal/cu ft, how long is that segment?|Length = volume divided by (0.785 times diameter squared times 7.48)|5000/(0.785*0.5*0.5*7.48)|ft|1|7340.0,340.6,34065.0|h
+A trench is dug 6 ft deep and backfilled in 1-ft lifts. How many lifts are placed?|Lifts = depth divided by lift thickness|6/1|lifts|0|3,12,36|e
+@Water Quality and water source|CAD1|Wells, drawdown and blending
+Well A gives 14 mg/L nitrate at 300 gpm and Well B gives 2 mg/L at 500 gpm. What is the blended nitrate level, and is it under 10 mg/L?|Blend = (C1 times Q1 plus C2 times Q2) divided by total flow|(14*300+2*500)/(300+500)|mg/L|2|8.00,16.00,0.65|h
+A well at 18 mg/L nitrate runs 200 gpm and a cleaner well at 4 mg/L runs 600 gpm. What is the blended nitrate concentration?|Blend = (C1 times Q1 plus C2 times Q2) divided by total flow|(18*200+4*600)/(200+600)|mg/L|1|11.0,22.0,0.75|h
+A well yields 200 gpm with 35 ft of drawdown. What is its specific capacity?|Specific capacity = yield divided by drawdown|200/35|gpm/ft|2|7000.00,0.18,57.14|m
+Three casing volumes are purged from an 8-inch well with 150 ft of water. Using 7.48 gal/cu ft, how many gallons is that?|Volume = 0.785 times diameter in feet squared times depth times 7.48 times 3|0.785*(8/12)*(8/12)*150*7.48*3|gal|0|391,117,11746|h
+Well A runs 300 gpm and Well B runs 500 gpm into one system. What is the combined flow in MGD?|MGD = total gpm times 1440 divided by 1,000,000|(300+500)*1440/1000000|MGD|3|0.800,1.440,11.520|m
+@Distribution system design and hydraulics|CAD1|Velocity and flow checks
+A 10-inch main carries 1200 gpm. What is the velocity in feet per second?|Velocity = gpm divided by (2.448 times diameter squared)|1200/(2.448*10*10)|ft/s|2|0.49,49.02,2.45|m
+A pump delivers 450 gpm against 90 ft of head at 70% efficiency. What brake horsepower is required?|Brake HP = gpm times head divided by (3960 times efficiency)|450*90/(3960*0.7)|HP|2|10.23,146.10,1.46|h

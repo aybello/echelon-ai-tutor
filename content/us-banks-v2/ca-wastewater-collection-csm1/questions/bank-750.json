@@ -354,12 +354,12 @@
     "options": [
       "The steeper pipe moves flow faster and is less prone to settling",
       "The steeper pipe moves flow slower because it is deeper",
-      "Both pipes move flow at the same speed because the size matches and depth",
+      "Both pipes move flow at the same speed because the size and depth match",
       "The flatter pipe moves flow faster since it holds more water"
     ],
     "optionA": "The steeper pipe moves flow faster and is less prone to settling",
     "optionB": "The steeper pipe moves flow slower because it is deeper",
-    "optionC": "Both pipes move flow at the same speed because the size matches and depth",
+    "optionC": "Both pipes move flow at the same speed because the size and depth match",
     "optionD": "The flatter pipe moves flow faster since it holds more water",
     "correctIndex": 0,
     "difficulty": "hard",
@@ -1593,12 +1593,12 @@
     "formula": "",
     "options": [
       "Forcing smoke into the line to find the openings",
-      "Sending a camera through the whole length of a line on wheels",
+      "Sending a wheeled camera through the whole length of a line",
       "Viewing a line from a manhole with a light or mirror",
       "Pumping water through the line to test it for leaks"
     ],
     "optionA": "Forcing smoke into the line to find the openings",
-    "optionB": "Sending a camera through the whole length of a line on wheels",
+    "optionB": "Sending a wheeled camera through the whole length of a line",
     "optionC": "Viewing a line from a manhole with a light or mirror",
     "optionD": "Pumping water through the line to test it for leaks",
     "correctIndex": 2,
@@ -3175,12 +3175,12 @@
     "options": [
       "To warm the lens so it does not fog in storage",
       "To remove wastewater residue that can damage parts and spread germs",
-      "To reset the footage counter before the next inspection is started again",
+      "To reset the footage counter before the next inspection is started",
       "To loosen the cable so it coils flatter on the reel"
     ],
     "optionA": "To warm the lens so it does not fog in storage",
     "optionB": "To remove wastewater residue that can damage parts and spread germs",
-    "optionC": "To reset the footage counter before the next inspection is started again",
+    "optionC": "To reset the footage counter before the next inspection is started",
     "optionD": "To loosen the cable so it coils flatter on the reel",
     "correctIndex": 1,
     "difficulty": "medium",
@@ -4261,12 +4261,12 @@
       "It can cause confusion or collapse with little warning",
       "It makes gas meters give false alarms in the pipe",
       "It leaves a strong sewer smell on clothing and gear",
-      "It makes the air too hot for a crew member to breathe at all"
+      "It makes the air in the space too hot for a crew to breathe"
     ],
     "optionA": "It can cause confusion or collapse with little warning",
     "optionB": "It makes gas meters give false alarms in the pipe",
     "optionC": "It leaves a strong sewer smell on clothing and gear",
-    "optionD": "It makes the air too hot for a crew member to breathe at all",
+    "optionD": "It makes the air in the space too hot for a crew to breathe",
     "correctIndex": 0,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -4878,12 +4878,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "The piles block the view of passing traffic on site",
+      "The piles can block the crew's view of passing traffic",
       "The piles attract more utility marks",
       "Soil near the edge adds load and can fall in",
       "The piles draw water into the pipe"
     ],
-    "optionA": "The piles block the view of passing traffic on site",
+    "optionA": "The piles can block the crew's view of passing traffic",
     "optionB": "The piles attract more utility marks",
     "optionC": "Soil near the edge adds load and can fall in",
     "optionD": "The piles draw water into the pipe",
@@ -6554,12 +6554,12 @@
     "options": [
       "Root saw",
       "Chain flail",
-      "Cleaning ball machine",
+      "Cleaning ball set",
       "Bucket machine"
     ],
     "optionA": "Root saw",
     "optionB": "Chain flail",
-    "optionC": "Cleaning ball machine",
+    "optionC": "Cleaning ball set",
     "optionD": "Bucket machine",
     "correctIndex": 3,
     "difficulty": "medium",

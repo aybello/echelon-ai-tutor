@@ -45,12 +45,12 @@
       "The number of trucks available on the first day",
       "Risk, condition data, and regulatory obligations",
       "The jobs that the crews say they like to do",
-      "The plan that was used last year with new dates on it"
+      "The plan that was used last year, with the dates changed"
     ],
     "optionA": "The number of trucks available on the first day",
     "optionB": "Risk, condition data, and regulatory obligations",
     "optionC": "The jobs that the crews say they like to do",
-    "optionD": "The plan that was used last year with new dates on it",
+    "optionD": "The plan that was used last year, with the dates changed",
     "correctIndex": 1,
     "difficulty": "hard",
     "cognitiveLevel": "application",
@@ -136,12 +136,12 @@
     "formula": "",
     "options": [
       "To show whether the program meets its goals over time",
-      "To list the tasks that each worker finished in a day for payroll",
+      "To list for payroll the tasks that each worker finished",
       "To replace field inspections with a single number",
       "To rank the agency's employees against one another"
     ],
     "optionA": "To show whether the program meets its goals over time",
-    "optionB": "To list the tasks that each worker finished in a day for payroll",
+    "optionB": "To list for payroll the tasks that each worker finished",
     "optionC": "To replace field inspections with a single number",
     "optionD": "To rank the agency's employees against one another",
     "correctIndex": 0,
@@ -881,12 +881,12 @@
     "options": [
       "Fewer operators needed to run each of the units",
       "A higher resale value after the first year",
-      "Lower fuel prices when units are serviced on time in the shop",
+      "Lower fuel prices when the shop services units on time",
       "Reliable availability and fewer unplanned failures"
     ],
     "optionA": "Fewer operators needed to run each of the units",
     "optionB": "A higher resale value after the first year",
-    "optionC": "Lower fuel prices when units are serviced on time in the shop",
+    "optionC": "Lower fuel prices when the shop services units on time",
     "optionD": "Reliable availability and fewer unplanned failures",
     "correctIndex": 3,
     "difficulty": "medium",
@@ -1161,12 +1161,12 @@
       "Printing a new cover shows that the plan is in use",
       "A new plan is needed each time a crew member is hired",
       "Contacts, regulations, and the system change over time",
-      "The state deletes plans that are more than a year old old"
+      "The state deletes plans that are more than two years old"
     ],
     "optionA": "Printing a new cover shows that the plan is in use",
     "optionB": "A new plan is needed each time a crew member is hired",
     "optionC": "Contacts, regulations, and the system change over time",
-    "optionD": "The state deletes plans that are more than a year old old",
+    "optionD": "The state deletes plans that are more than two years old",
     "correctIndex": 2,
     "difficulty": "hard",
     "cognitiveLevel": "application",
@@ -2615,12 +2615,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "A long list of rules with penalties for each one in the group",
+      "A long list of rules with a penalty for breaking each one",
       "Pressure from daily calls about each task",
       "Rewards given to everyone whatever the results",
       "Clear goals, recognition, and support to meet them"
     ],
-    "optionA": "A long list of rules with penalties for each one in the group",
+    "optionA": "A long list of rules with a penalty for breaking each one",
     "optionB": "Pressure from daily calls about each task",
     "optionC": "Rewards given to everyone whatever the results",
     "optionD": "Clear goals, recognition, and support to meet them",
@@ -3052,12 +3052,12 @@
       "It lets them prepare and preserves public trust",
       "It is needed to receive a permit for the work",
       "It makes the customer liable for any backup",
-      "It allows the crew to start work an hour early than planned"
+      "It allows the crew to start work an hour earlier than planned"
     ],
     "optionA": "It lets them prepare and preserves public trust",
     "optionB": "It is needed to receive a permit for the work",
     "optionC": "It makes the customer liable for any backup",
-    "optionD": "It allows the crew to start work an hour early than planned",
+    "optionD": "It allows the crew to start work an hour earlier than planned",
     "correctIndex": 0,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -3362,12 +3362,12 @@
       "Yearly reviews are allowed only for office work",
       "Each site has its own changing hazards to control",
       "The hazards are the same at each of the sites",
-      "Per-job checks take the place of safety training program"
+      "Per-job checks take the place of a safety training program"
     ],
     "optionA": "Yearly reviews are allowed only for office work",
     "optionB": "Each site has its own changing hazards to control",
     "optionC": "The hazards are the same at each of the sites",
-    "optionD": "Per-job checks take the place of safety training program",
+    "optionD": "Per-job checks take the place of a safety training program",
     "correctIndex": 1,
     "difficulty": "hard",
     "cognitiveLevel": "application",
@@ -3390,12 +3390,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "A meter that has been serviced needs no bump test each day",
+      "A meter that has been serviced needs no daily bump test",
       "Meters are the most expensive tool on the truck",
       "A faulty meter can read safe when the air is deadly",
       "A calibrated meter lets one worker enter alone"
     ],
-    "optionA": "A meter that has been serviced needs no bump test each day",
+    "optionA": "A meter that has been serviced needs no daily bump test",
     "optionB": "Meters are the most expensive tool on the truck",
     "optionC": "A faulty meter can read safe when the air is deadly",
     "optionD": "A calibrated meter lets one worker enter alone",
@@ -4943,12 +4943,12 @@
       "It decides who will clean up the next spill",
       "It sets the pay for the crew that responded",
       "It sets the spill category and the reporting duties",
-      "It shows the public how long the repair will take or so"
+      "It shows the public about how long the repair will take"
     ],
     "optionA": "It decides who will clean up the next spill",
     "optionB": "It sets the pay for the crew that responded",
     "optionC": "It sets the spill category and the reporting duties",
-    "optionD": "It shows the public how long the repair will take or so",
+    "optionD": "It shows the public about how long the repair will take",
     "correctIndex": 2,
     "difficulty": "hard",
     "cognitiveLevel": "application",
@@ -7886,12 +7886,12 @@
     "formula": "",
     "options": [
       "Whether it meets standards and can be served",
-      "Whether the homes will sell at a good price one day",
+      "Whether the homes will one day sell at a good price",
       "Whether the developer has built here before",
       "Whether the streets have attractive names"
     ],
     "optionA": "Whether it meets standards and can be served",
-    "optionB": "Whether the homes will sell at a good price one day",
+    "optionB": "Whether the homes will one day sell at a good price",
     "optionC": "Whether the developer has built here before",
     "optionD": "Whether the streets have attractive names",
     "correctIndex": 0,
@@ -8816,12 +8816,12 @@
     "formula": "",
     "options": [
       "The time that the crew spends on its breaks",
-      "The color of the vests worn by the crew that week there",
+      "The color of the vests that the crew wore during that week",
       "The number of workers who are inside of the zone",
       "Speeds, sight distance, taper length, and lighting"
     ],
     "optionA": "The time that the crew spends on its breaks",
-    "optionB": "The color of the vests worn by the crew that week there",
+    "optionB": "The color of the vests that the crew wore during that week",
     "optionC": "The number of workers who are inside of the zone",
     "optionD": "Speeds, sight distance, taper length, and lighting",
     "correctIndex": 3,
@@ -9157,12 +9157,12 @@
     "formula": "",
     "options": [
       "An overdue refresher on the phone system",
-      "An old version of the agency's logo on forms in use",
+      "An old version of the agency's logo on its forms",
       "A missed class on the purchasing rules",
       "Lapsed confined space or gas monitor training"
     ],
     "optionA": "An overdue refresher on the phone system",
-    "optionB": "An old version of the agency's logo on forms in use",
+    "optionB": "An old version of the agency's logo on its forms",
     "optionC": "A missed class on the purchasing rules",
     "optionD": "Lapsed confined space or gas monitor training",
     "correctIndex": 3,

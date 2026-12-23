@@ -1,0 +1,17 @@
+{
+  "id": "ca-wastewater-treatment",
+  "sources": {
+    "CCR22": [
+      "California Code of Regulations, Title 22, Division 4, Chapter 3: Water Recycling Criteria (sections 60301-60355), read 2026-12-23",
+      "https://www.law.cornell.edu/regulations/california/22-CCR-60301.230"
+    ],
+    "CCR23": [
+      "California Code of Regulations, Title 23, Division 3, Chapter 26: wastewater treatment plant classification and operator certification (sections 3670-3719), read 2026-12-23",
+      "https://www.law.cornell.edu/regulations/california/23-CCR-3680"
+    ],
+    "CFR503": [
+      "40 CFR Part 503: standards for the use or disposal of sewage sludge",
+      "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-O/part-503"
+    ]
+  }
+}

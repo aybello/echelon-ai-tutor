@@ -24,7 +24,7 @@ A manager directs the annual collection-system work plan. What should drive how 
 - **A.** The number of trucks available on the first day
 - **B.** Risk, condition data, and regulatory obligations
 - **C.** The jobs that the crews say they like to do
-- **D.** The plan that was used last year with new dates on it
+- **D.** The plan that was used last year, with the dates changed
 
 **Answer: B. Risk, condition data, and regulatory obligations**
 
@@ -61,7 +61,7 @@ A manager evaluates alternatives on cost, risk, and expected outcome and directs
 A manager oversees the maintenance program and uses performance indicators. What is a KPI's main purpose here?
 
 - **A.** To show whether the program meets its goals over time
-- **B.** To list the tasks that each worker finished in a day for payroll
+- **B.** To list for payroll the tasks that each worker finished
 - **C.** To replace field inspections with a single number
 - **D.** To rank the agency's employees against one another
 
@@ -374,7 +374,7 @@ A manager oversees an equipment maintenance program rather than leaving upkeep a
 
 - **A.** Fewer operators needed to run each of the units
 - **B.** A higher resale value after the first year
-- **C.** Lower fuel prices when units are serviced on time in the shop
+- **C.** Lower fuel prices when the shop services units on time
 - **D.** Reliable availability and fewer unplanned failures
 
 **Answer: D. Reliable availability and fewer unplanned failures**
@@ -492,7 +492,7 @@ A manager must keep the SERP current. Why review and update it periodically?
 - **A.** Printing a new cover shows that the plan is in use
 - **B.** A new plan is needed each time a crew member is hired
 - **C.** Contacts, regulations, and the system change over time
-- **D.** The state deletes plans that are more than a year old old
+- **D.** The state deletes plans that are more than two years old
 
 **Answer: C. Contacts, regulations, and the system change over time**
 
@@ -1100,7 +1100,7 @@ Effective feedback is specific, timely, and improvement-focused so the employee 
 
 A manager motivates staff toward performance goals. What approach tends to work best?
 
-- **A.** A long list of rules with penalties for each one in the group
+- **A.** A long list of rules with a penalty for breaking each one
 - **B.** Pressure from daily calls about each task
 - **C.** Rewards given to everyone whatever the results
 - **D.** Clear goals, recognition, and support to meet them
@@ -1285,7 +1285,7 @@ A manager must communicate a planned service interruption to affected customers.
 - **A.** It lets them prepare and preserves public trust
 - **B.** It is needed to receive a permit for the work
 - **C.** It makes the customer liable for any backup
-- **D.** It allows the crew to start work an hour early than planned
+- **D.** It allows the crew to start work an hour earlier than planned
 
 **Answer: A. It lets them prepare and preserves public trust**
 
@@ -1415,7 +1415,7 @@ A manager ensures hazards are identified before each job rather than once a year
 - **A.** Yearly reviews are allowed only for office work
 - **B.** Each site has its own changing hazards to control
 - **C.** The hazards are the same at each of the sites
-- **D.** Per-job checks take the place of safety training program
+- **D.** Per-job checks take the place of a safety training program
 
 **Answer: B. Each site has its own changing hazards to control**
 
@@ -1425,7 +1425,7 @@ Each job site presents its own traffic, atmosphere, utility, and excavation haza
 
 A manager must ensure gas-detection meters agency-wide are calibrated and maintained. Why is that a management priority?
 
-- **A.** A meter that has been serviced needs no bump test each day
+- **A.** A meter that has been serviced needs no daily bump test
 - **B.** Meters are the most expensive tool on the truck
 - **C.** A faulty meter can read safe when the air is deadly
 - **D.** A calibrated meter lets one worker enter alone
@@ -2078,7 +2078,7 @@ A manager must ensure spill volume estimates are sound before they are certified
 - **A.** It decides who will clean up the next spill
 - **B.** It sets the pay for the crew that responded
 - **C.** It sets the spill category and the reporting duties
-- **D.** It shows the public how long the repair will take or so
+- **D.** It shows the public about how long the repair will take
 
 **Answer: C. It sets the spill category and the reporting duties**
 
@@ -3311,7 +3311,7 @@ Centralized scheduling coordinates crews and equipment for better use of both, w
 A plan-check request for a new development reaches your desk. What is your key review concern as manager?
 
 - **A.** Whether it meets standards and can be served
-- **B.** Whether the homes will sell at a good price one day
+- **B.** Whether the homes will one day sell at a good price
 - **C.** Whether the developer has built here before
 - **D.** Whether the streets have attractive names
 
@@ -3701,7 +3701,7 @@ Declining incident rates and corrective actions that are completed demonstrate t
 An agency's work zone plan is followed, but a driver still enters the closed lane twice in a week. What should the manager look at?
 
 - **A.** The time that the crew spends on its breaks
-- **B.** The color of the vests worn by the crew that week there
+- **B.** The color of the vests that the crew wore during that week
 - **C.** The number of workers who are inside of the zone
 - **D.** Speeds, sight distance, taper length, and lighting
 
@@ -3844,7 +3844,7 @@ Visibly acting on hazards and supporting those who report them shapes a strong s
 You review whether safety training is current across active crews. Which gap most increases risk if unaddressed?
 
 - **A.** An overdue refresher on the phone system
-- **B.** An old version of the agency's logo on forms in use
+- **B.** An old version of the agency's logo on its forms
 - **C.** A missed class on the purchasing rules
 - **D.** Lapsed confined space or gas monitor training
 

@@ -1,0 +1,9 @@
+{
+  "id": "ca-wastewater-collection-csm1",
+  "sources": {
+    "SSSWDR": [
+      "California State Water Resources Control Board, Statewide Sanitary Sewer Systems General Order 2022-0103-DWQ",
+      "https://www.waterboards.ca.gov/board_decisions/adopted_orders/water_quality/2022/wqo_2022-0103-dwq.pdf"
+    ]
+  }
+}

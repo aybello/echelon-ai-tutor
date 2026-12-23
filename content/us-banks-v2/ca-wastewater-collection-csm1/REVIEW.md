@@ -153,7 +153,7 @@ Two pipes of the same size and roughness carry the same steady, partly full flow
 
 - **A.** The steeper pipe moves flow faster and is less prone to settling
 - **B.** The steeper pipe moves flow slower because it is deeper
-- **C.** Both pipes move flow at the same speed because the size matches and depth
+- **C.** Both pipes move flow at the same speed because the size and depth match
 - **D.** The flatter pipe moves flow faster since it holds more water
 
 **Answer: A. The steeper pipe moves flow faster and is less prone to settling**
@@ -672,7 +672,7 @@ A camera on a tractor or float travels the pipe and records defects and features
 What is lamping?
 
 - **A.** Forcing smoke into the line to find the openings
-- **B.** Sending a camera through the whole length of a line on wheels
+- **B.** Sending a wheeled camera through the whole length of a line
 - **C.** Viewing a line from a manhole with a light or mirror
 - **D.** Pumping water through the line to test it for leaks
 
@@ -1336,7 +1336,7 @@ Why should a camera cable and head be rinsed and cleaned after use?
 
 - **A.** To warm the lens so it does not fog in storage
 - **B.** To remove wastewater residue that can damage parts and spread germs
-- **C.** To reset the footage counter before the next inspection is started again
+- **C.** To reset the footage counter before the next inspection is started
 - **D.** To loosen the cable so it coils flatter on the reel
 
 **Answer: B. To remove wastewater residue that can damage parts and spread germs**
@@ -1792,7 +1792,7 @@ Why is an oxygen-deficient atmosphere dangerous?
 - **A.** It can cause confusion or collapse with little warning
 - **B.** It makes gas meters give false alarms in the pipe
 - **C.** It leaves a strong sewer smell on clothing and gear
-- **D.** It makes the air too hot for a crew member to breathe at all
+- **D.** It makes the air in the space too hot for a crew to breathe
 
 **Answer: A. It can cause confusion or collapse with little warning**
 
@@ -2049,7 +2049,7 @@ Protective systems protect workers from a cave-in. Shields, shoring and sloping 
 
 Why should spoil piles be kept back from the edge of a trench?
 
-- **A.** The piles block the view of passing traffic on site
+- **A.** The piles can block the crew's view of passing traffic
 - **B.** The piles attract more utility marks
 - **C.** Soil near the edge adds load and can fall in
 - **D.** The piles draw water into the pipe
@@ -2753,7 +2753,7 @@ Which equipment is winched back and forth between two manholes to pull out heavy
 
 - **A.** Root saw
 - **B.** Chain flail
-- **C.** Cleaning ball machine
+- **C.** Cleaning ball set
 - **D.** Bucket machine
 
 **Answer: D. Bucket machine**

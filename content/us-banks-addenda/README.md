@@ -27,3 +27,10 @@ The general Water B and C folders also keep the TCEQ need-to-know questions from
 Rule and limit questions were compared with the official Texas and federal rule text on 2026-12-23. Questions keep the `unreviewed` status that the importer expects. Nothing here has been imported.
 
 Import: `scripts/texas-expansion-release.mjs`. Instructions: `docs/handoff/MANUS-IMPORT-TEXAS-500.md`.
+
+## California, 2026-12-23
+
+The 18 staged California banks in `content/us-banks-v2/ca-*` were repaired first: repeated questions replaced, unrelated or padded wrong answers rewritten, and rule questions compared with the official text (California Title 22 and 23, 40 CFR 122, 133 and 503, and sewer order 2022-0103-DWQ).
+The four folders here take questions from those repaired banks for the four California courses that are already live (T1, D1, Wastewater Grade II-III and Collection Grade 1). A question was left out if it repeats or closely follows a live one.
+
+Import: `scripts/california-expansion-release.mjs`. Instructions: `docs/handoff/MANUS-IMPORT-CALIFORNIA-500.md`.

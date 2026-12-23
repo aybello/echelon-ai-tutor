@@ -197,12 +197,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "The nozzle has worn out and is using too much water than usual",
+      "The nozzle has worn out and is using more water than usual",
       "The hose reel has reached the end of its length",
       "The nozzle has met a blockage and flow is backing up",
       "The line has a steeper slope than the map shows"
     ],
-    "optionA": "The nozzle has worn out and is using too much water than usual",
+    "optionA": "The nozzle has worn out and is using more water than usual",
     "optionB": "The hose reel has reached the end of its length",
     "optionC": "The nozzle has met a blockage and flow is backing up",
     "optionD": "The line has a steeper slope than the map shows",
@@ -353,12 +353,12 @@
     "formula": "",
     "options": [
       "Flushing the main with hot water each week",
-      "Raising the jetting pressure on the next cleaning cycle for the main",
+      "Raising the jetting pressure on the next cleaning of the main",
       "Applying an approved root-control agent after cutting",
       "Adding a second manhole at the upstream end"
     ],
     "optionA": "Flushing the main with hot water each week",
-    "optionB": "Raising the jetting pressure on the next cleaning cycle for the main",
+    "optionB": "Raising the jetting pressure on the next cleaning of the main",
     "optionC": "Applying an approved root-control agent after cutting",
     "optionD": "Adding a second manhole at the upstream end",
     "correctIndex": 2,
@@ -386,12 +386,12 @@
       "They sit closest to the surface of the street",
       "They offer small gaps and moisture that roots seek",
       "They carry the fastest flow in the sewer",
-      "They hold the most grease for roots to feed on in the pipe"
+      "They hold the most grease in the pipe for roots to feed on"
     ],
     "optionA": "They sit closest to the surface of the street",
     "optionB": "They offer small gaps and moisture that roots seek",
     "optionC": "They carry the fastest flow in the sewer",
-    "optionD": "They hold the most grease for roots to feed on in the pipe",
+    "optionD": "They hold the most grease in the pipe for roots to feed on",
     "correctIndex": 1,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -1594,12 +1594,12 @@
     "options": [
       "A defect or illicit tie-in to the sewer",
       "A manhole that has been sealed too tightly",
-      "A sewer that is flowing full at that point that evening",
+      "A sewer that is flowing full where the smoke came out",
       "A water main leaking into the soil nearby"
     ],
     "optionA": "A defect or illicit tie-in to the sewer",
     "optionB": "A manhole that has been sealed too tightly",
-    "optionC": "A sewer that is flowing full at that point that evening",
+    "optionC": "A sewer that is flowing full where the smoke came out",
     "optionD": "A water main leaking into the soil nearby",
     "correctIndex": 0,
     "difficulty": "hard",
@@ -1748,12 +1748,12 @@
     "formula": "",
     "options": [
       "Whether the manhole cover is made of iron",
-      "Whether the pipe is made of clay or plastic or plastic pipe nearby",
+      "Whether the pipe at that spot is made of clay or of plastic",
       "Whether the camera light is bright enough",
       "Whether the sonde is on and set to the right frequency"
     ],
     "optionA": "Whether the manhole cover is made of iron",
-    "optionB": "Whether the pipe is made of clay or plastic or plastic pipe nearby",
+    "optionB": "Whether the pipe at that spot is made of clay or of plastic",
     "optionC": "Whether the camera light is bright enough",
     "optionD": "Whether the sonde is on and set to the right frequency",
     "correctIndex": 3,
@@ -1811,12 +1811,12 @@
     "options": [
       "Worn wheels slip and skew the footage and steering",
       "Worn wheels make the camera image darker",
-      "Worn wheels change the defect codes in the log that is saved",
+      "Worn wheels change the defect codes that the log saves",
       "Worn wheels raise the voltage in the cable"
     ],
     "optionA": "Worn wheels slip and skew the footage and steering",
     "optionB": "Worn wheels make the camera image darker",
-    "optionC": "Worn wheels change the defect codes in the log that is saved",
+    "optionC": "Worn wheels change the defect codes that the log saves",
     "optionD": "Worn wheels raise the voltage in the cable",
     "correctIndex": 0,
     "difficulty": "medium",
@@ -2121,12 +2121,12 @@
     "options": [
       "Daily checks catch wear before it causes a failure",
       "Daily checks take the place of yearly service",
-      "Daily checks are used to set the crew's schedule for the week",
+      "Daily checks are used to set the crew's weekly schedule",
       "Daily checks show how far the truck was driven"
     ],
     "optionA": "Daily checks catch wear before it causes a failure",
     "optionB": "Daily checks take the place of yearly service",
-    "optionC": "Daily checks are used to set the crew's schedule for the week",
+    "optionC": "Daily checks are used to set the crew's weekly schedule",
     "optionD": "Daily checks show how far the truck was driven",
     "correctIndex": 0,
     "difficulty": "easy",
@@ -2832,12 +2832,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "Discard the drawing and work from memory about it",
+      "Discard the drawing and work from the crew's memory",
       "Rebuild the sewer to match the drawing",
       "Red-line it to show the actual conditions",
       "Leave the drawing and tell the next crew"
     ],
-    "optionA": "Discard the drawing and work from memory about it",
+    "optionA": "Discard the drawing and work from the crew's memory",
     "optionB": "Rebuild the sewer to match the drawing",
     "optionC": "Red-line it to show the actual conditions",
     "optionD": "Leave the drawing and tell the next crew",
@@ -2989,12 +2989,12 @@
     "options": [
       "Count the manholes in the drainage basin",
       "Read the elevation of the ground surface",
-      "Find the pressure in the pipe at that point on the route",
+      "Find the pressure in the pipe at a point on the route",
       "Pinpoint a location measured along the route"
     ],
     "optionA": "Count the manholes in the drainage basin",
     "optionB": "Read the elevation of the ground surface",
-    "optionC": "Find the pressure in the pipe at that point on the route",
+    "optionC": "Find the pressure in the pipe at a point on the route",
     "optionD": "Pinpoint a location measured along the route",
     "correctIndex": 3,
     "difficulty": "medium",
@@ -3514,12 +3514,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "Leave it because it is not on public land after all",
+      "Leave it alone because it is not on public land",
       "Ask the neighbor to deal with the hazard",
       "Control it and report it under the procedure",
       "Fix it without telling anyone about it"
     ],
-    "optionA": "Leave it because it is not on public land after all",
+    "optionA": "Leave it alone because it is not on public land",
     "optionB": "Ask the neighbor to deal with the hazard",
     "optionC": "Control it and report it under the procedure",
     "optionD": "Fix it without telling anyone about it",
@@ -5005,12 +5005,12 @@
       "Purchase orders for pipe and fittings",
       "Maps of the streets cleaned each month",
       "Logged spill volumes, causes, and responses",
-      "Training certificates for the field crews each month in the district"
+      "Training certificates for each of the field crews"
     ],
     "optionA": "Purchase orders for pipe and fittings",
     "optionB": "Maps of the streets cleaned each month",
     "optionC": "Logged spill volumes, causes, and responses",
-    "optionD": "Training certificates for the field crews each month in the district",
+    "optionD": "Training certificates for each of the field crews",
     "correctIndex": 2,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -5129,12 +5129,12 @@
       "Ask the caller to write a letter instead",
       "Explain that odors are normal near sewers",
       "Listen, log the complaint, and explain next steps",
-      "Transfer the call until someone else answers the phone"
+      "Transfer the call from one office to the next"
     ],
     "optionA": "Ask the caller to write a letter instead",
     "optionB": "Explain that odors are normal near sewers",
     "optionC": "Listen, log the complaint, and explain next steps",
-    "optionD": "Transfer the call until someone else answers the phone",
+    "optionD": "Transfer the call from one office to the next",
     "correctIndex": 2,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -5220,12 +5220,12 @@
     "formula": "",
     "options": [
       "Tell them to wait until the next cleaning cycle",
-      "Say that the line looks fine and leave the site for that street",
+      "Say that the line looks fine and leave for the next street",
       "Explain the responsibility and suggest a plumber",
       "Offer to clear it for cash after work"
     ],
     "optionA": "Tell them to wait until the next cleaning cycle",
-    "optionB": "Say that the line looks fine and leave the site for that street",
+    "optionB": "Say that the line looks fine and leave for the next street",
     "optionC": "Explain the responsibility and suggest a plumber",
     "optionD": "Offer to clear it for cash after work",
     "correctIndex": 2,
@@ -5284,12 +5284,12 @@
       "Training on its safe operation and upkeep",
       "A full year of use by one operator",
       "A new set of maps for the glove box",
-      "A press release that shows the new truck to the public"
+      "A press release that shows the public the new truck"
     ],
     "optionA": "Training on its safe operation and upkeep",
     "optionB": "A full year of use by one operator",
     "optionC": "A new set of maps for the glove box",
-    "optionD": "A press release that shows the new truck to the public",
+    "optionD": "A press release that shows the public the new truck",
     "correctIndex": 0,
     "difficulty": "easy",
     "cognitiveLevel": "recall",
@@ -5469,12 +5469,12 @@
     "options": [
       "The flail needs no water and no flow control to work",
       "Spinning chains scrape the full pipe wall clear of hard buildup",
-      "The flail breaks clay joints open so that grease drains out from the joints",
+      "The flail breaks clay joints open so that grease drains from the joints",
       "The flail melts grease with heat from friction on the wall"
     ],
     "optionA": "The flail needs no water and no flow control to work",
     "optionB": "Spinning chains scrape the full pipe wall clear of hard buildup",
-    "optionC": "The flail breaks clay joints open so that grease drains out from the joints",
+    "optionC": "The flail breaks clay joints open so that grease drains from the joints",
     "optionD": "The flail melts grease with heat from friction on the wall",
     "correctIndex": 1,
     "difficulty": "medium",
@@ -6152,12 +6152,12 @@
       "Better ventilation and a quieter road surface",
       "Inflow through the gap and a failing frame that can drop",
       "Higher groundwater and more roots in the barrel",
-      "Faster flow in the main and more grease in the channel channel below"
+      "Faster flow in the main and more grease in the channel below"
     ],
     "optionA": "Better ventilation and a quieter road surface",
     "optionB": "Inflow through the gap and a failing frame that can drop",
     "optionC": "Higher groundwater and more roots in the barrel",
-    "optionD": "Faster flow in the main and more grease in the channel channel below",
+    "optionD": "Faster flow in the main and more grease in the channel below",
     "correctIndex": 1,
     "difficulty": "medium",
     "cognitiveLevel": "application",
@@ -6553,12 +6553,12 @@
     "formula": "",
     "options": [
       "It seals the crack with little surface disruption",
-      "It works without cleaning the pipe beforehand for the full run",
+      "It works even if the pipe has not been cleaned beforehand",
       "It makes the pipe larger than it was before",
       "It needs no inspection after it has cured"
     ],
     "optionA": "It seals the crack with little surface disruption",
-    "optionB": "It works without cleaning the pipe beforehand for the full run",
+    "optionB": "It works even if the pipe has not been cleaned beforehand",
     "optionC": "It makes the pipe larger than it was before",
     "optionD": "It needs no inspection after it has cured",
     "correctIndex": 0,
@@ -7079,12 +7079,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "A pipe that is darker than the last segment of pipe viewed",
+      "A pipe that is darker than the last segment viewed",
       "A camera lens that needs to be cleaned",
       "A crawler that is too light for the grade",
       "A voltage drop over a long or damaged cable run"
     ],
-    "optionA": "A pipe that is darker than the last segment of pipe viewed",
+    "optionA": "A pipe that is darker than the last segment viewed",
     "optionB": "A camera lens that needs to be cleaned",
     "optionC": "A crawler that is too light for the grade",
     "optionD": "A voltage drop over a long or damaged cable run",
@@ -7792,12 +7792,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "Downwind, close to the open cover in the wind",
+      "Downwind, close to the open manhole cover",
       "Upwind, away from exhaust and vapors",
       "Next to the truck's exhaust pipe",
       "Inside the manhole near the flow"
     ],
-    "optionA": "Downwind, close to the open cover in the wind",
+    "optionA": "Downwind, close to the open manhole cover",
     "optionB": "Upwind, away from exhaust and vapors",
     "optionC": "Next to the truck's exhaust pipe",
     "optionD": "Inside the manhole near the flow",
@@ -8383,12 +8383,12 @@
     "options": [
       "Which side of the manhole has the ladder steps",
       "Which pipes bring flow in and which carries it out",
-      "Which pipes were built first and which came later in the street",
+      "Which pipes in the street were built first and which came later",
       "Which pipes are inside or outside of city limits"
     ],
     "optionA": "Which side of the manhole has the ladder steps",
     "optionB": "Which pipes bring flow in and which carries it out",
-    "optionC": "Which pipes were built first and which came later in the street",
+    "optionC": "Which pipes in the street were built first and which came later",
     "optionD": "Which pipes are inside or outside of city limits",
     "correctIndex": 1,
     "difficulty": "medium",
@@ -9063,12 +9063,12 @@
     "isCalc": "no",
     "formula": "",
     "options": [
-      "Grab the hose to stop it from whipping and falling",
+      "Grab the end of the hose to stop it from whipping",
       "Drive the truck forward to stretch it",
       "Raise the pressure to clear the break",
       "Shut down the pump and keep people away"
     ],
-    "optionA": "Grab the hose to stop it from whipping and falling",
+    "optionA": "Grab the end of the hose to stop it from whipping",
     "optionB": "Drive the truck forward to stretch it",
     "optionC": "Raise the pressure to clear the break",
     "optionD": "Shut down the pump and keep people away",
@@ -9715,12 +9715,12 @@
     "formula": "",
     "options": [
       "To light the work area during a night job",
-      "To hold cones while the crew sets the taper at the start",
+      "To hold the cones while the crew sets up the taper",
       "To absorb the impact of a vehicle that hits it",
       "To carry extra water for the jetter crew"
     ],
     "optionA": "To light the work area during a night job",
-    "optionB": "To hold cones while the crew sets the taper at the start",
+    "optionB": "To hold the cones while the crew sets up the taper",
     "optionC": "To absorb the impact of a vehicle that hits it",
     "optionD": "To carry extra water for the jetter crew",
     "correctIndex": 2,
@@ -10429,12 +10429,12 @@
     "options": [
       "Speak louder and repeat the same words",
       "Use the agency's interpreter or language line",
-      "End the call and wait for a neighbor to call about it",
+      "End the call and wait for a neighbor to report it",
       "Ask the caller to send a letter in English"
     ],
     "optionA": "Speak louder and repeat the same words",
     "optionB": "Use the agency's interpreter or language line",
-    "optionC": "End the call and wait for a neighbor to call about it",
+    "optionC": "End the call and wait for a neighbor to report it",
     "optionD": "Ask the caller to send a letter in English",
     "correctIndex": 1,
     "difficulty": "easy",

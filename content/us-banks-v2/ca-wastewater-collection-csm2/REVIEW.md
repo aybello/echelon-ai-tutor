@@ -86,7 +86,7 @@ Backward-facing jets propel the nozzle upstream and scour the walls, flushing ma
 
 During a jetting run the downstream return flow stops while pump pressure climbs. What is the likeliest cause?
 
-- **A.** The nozzle has worn out and is using too much water than usual
+- **A.** The nozzle has worn out and is using more water than usual
 - **B.** The hose reel has reached the end of its length
 - **C.** The nozzle has met a blockage and flow is backing up
 - **D.** The line has a steeper slope than the map shows
@@ -152,7 +152,7 @@ A jet nozzle uses high-pressure rear jets to scour and pull debris, while a ball
 Roots return within months after each cutting on one main. Which added step slows regrowth the most?
 
 - **A.** Flushing the main with hot water each week
-- **B.** Raising the jetting pressure on the next cleaning cycle for the main
+- **B.** Raising the jetting pressure on the next cleaning of the main
 - **C.** Applying an approved root-control agent after cutting
 - **D.** Adding a second manhole at the upstream end
 
@@ -167,7 +167,7 @@ Why do pipe joints and lateral connections tend to be where roots first intrude?
 - **A.** They sit closest to the surface of the street
 - **B.** They offer small gaps and moisture that roots seek
 - **C.** They carry the fastest flow in the sewer
-- **D.** They hold the most grease for roots to feed on in the pipe
+- **D.** They hold the most grease in the pipe for roots to feed on
 
 **Answer: B. They offer small gaps and moisture that roots seek**
 
@@ -673,7 +673,7 @@ Smoke rises from a yard during a neighborhood smoke test. What does that most li
 
 - **A.** A defect or illicit tie-in to the sewer
 - **B.** A manhole that has been sealed too tightly
-- **C.** A sewer that is flowing full at that point that evening
+- **C.** A sewer that is flowing full where the smoke came out
 - **D.** A water main leaking into the soil nearby
 
 **Answer: A. A defect or illicit tie-in to the sewer**
@@ -737,7 +737,7 @@ A pre-trip check of water, fuel, hydraulics, hoses, and the boom keeps the combi
 A sonde-equipped camera reports a defect but the surface locator reads nothing above it. What is checked first?
 
 - **A.** Whether the manhole cover is made of iron
-- **B.** Whether the pipe is made of clay or plastic or plastic pipe nearby
+- **B.** Whether the pipe at that spot is made of clay or of plastic
 - **C.** Whether the camera light is bright enough
 - **D.** Whether the sonde is on and set to the right frequency
 
@@ -764,7 +764,7 @@ Minor repairs on CCTV gear, like replacing a worn crawler wheel, matter because 
 
 - **A.** Worn wheels slip and skew the footage and steering
 - **B.** Worn wheels make the camera image darker
-- **C.** Worn wheels change the defect codes in the log that is saved
+- **C.** Worn wheels change the defect codes that the log saves
 - **D.** Worn wheels raise the voltage in the cable
 
 **Answer: A. Worn wheels slip and skew the footage and steering**
@@ -894,7 +894,7 @@ Why does a crew check tire condition and fluid levels on equipment each shift?
 
 - **A.** Daily checks catch wear before it causes a failure
 - **B.** Daily checks take the place of yearly service
-- **C.** Daily checks are used to set the crew's schedule for the week
+- **C.** Daily checks are used to set the crew's weekly schedule
 - **D.** Daily checks show how far the truck was driven
 
 **Answer: A. Daily checks catch wear before it causes a failure**
@@ -1191,7 +1191,7 @@ Crews that maintain the line know where it blocks, where access is hard, and wha
 
 A record drawing differs from what a crew finds in the field during a repair. How is this handled?
 
-- **A.** Discard the drawing and work from memory about it
+- **A.** Discard the drawing and work from the crew's memory
 - **B.** Rebuild the sewer to match the drawing
 - **C.** Red-line it to show the actual conditions
 - **D.** Leave the drawing and tell the next crew
@@ -1258,7 +1258,7 @@ A plan shows a stationing line such as 12+50 along the sewer. What does stationi
 
 - **A.** Count the manholes in the drainage basin
 - **B.** Read the elevation of the ground surface
-- **C.** Find the pressure in the pipe at that point on the route
+- **C.** Find the pressure in the pipe at a point on the route
 - **D.** Pinpoint a location measured along the route
 
 **Answer: D. Pinpoint a location measured along the route**
@@ -1477,7 +1477,7 @@ A pre-job hazard assessment identifies traffic, atmosphere, utility, and cave-in
 
 A worker finds a hazard on private property while servicing an easement line. What should they do?
 
-- **A.** Leave it because it is not on public land after all
+- **A.** Leave it alone because it is not on public land
 - **B.** Ask the neighbor to deal with the hazard
 - **C.** Control it and report it under the procedure
 - **D.** Fix it without telling anyone about it
@@ -2104,7 +2104,7 @@ A supervisor must report the agency's overflow performance for the year. Which r
 - **A.** Purchase orders for pipe and fittings
 - **B.** Maps of the streets cleaned each month
 - **C.** Logged spill volumes, causes, and responses
-- **D.** Training certificates for the field crews each month in the district
+- **D.** Training certificates for each of the field crews
 
 **Answer: C. Logged spill volumes, causes, and responses**
 
@@ -2156,7 +2156,7 @@ A caller is angry about an odor near their home. How should the worker handle th
 - **A.** Ask the caller to write a letter instead
 - **B.** Explain that odors are normal near sewers
 - **C.** Listen, log the complaint, and explain next steps
-- **D.** Transfer the call until someone else answers the phone
+- **D.** Transfer the call from one office to the next
 
 **Answer: C. Listen, log the complaint, and explain next steps**
 
@@ -2193,7 +2193,7 @@ A brief, courteous explanation keeps good relations, and keeping the public back
 When a service call turns out to be the owner's private lateral, what should the crew say?
 
 - **A.** Tell them to wait until the next cleaning cycle
-- **B.** Say that the line looks fine and leave the site for that street
+- **B.** Say that the line looks fine and leave for the next street
 - **C.** Explain the responsibility and suggest a plumber
 - **D.** Offer to clear it for cash after work
 
@@ -2221,7 +2221,7 @@ A new combination truck is being put into service. What should precede crews ope
 - **A.** Training on its safe operation and upkeep
 - **B.** A full year of use by one operator
 - **C.** A new set of maps for the glove box
-- **D.** A press release that shows the new truck to the public
+- **D.** A press release that shows the public the new truck
 
 **Answer: A. Training on its safe operation and upkeep**
 
@@ -2298,7 +2298,7 @@ A crew picks a chain flail for a 15-inch main heavy with hardened grease and sca
 
 - **A.** The flail needs no water and no flow control to work
 - **B.** Spinning chains scrape the full pipe wall clear of hard buildup
-- **C.** The flail breaks clay joints open so that grease drains out from the joints
+- **C.** The flail breaks clay joints open so that grease drains from the joints
 - **D.** The flail melts grease with heat from friction on the wall
 
 **Answer: B. Spinning chains scrape the full pipe wall clear of hard buildup**
@@ -2585,7 +2585,7 @@ A manhole frame rocks under traffic and the seal to the cone is broken. What two
 - **A.** Better ventilation and a quieter road surface
 - **B.** Inflow through the gap and a failing frame that can drop
 - **C.** Higher groundwater and more roots in the barrel
-- **D.** Faster flow in the main and more grease in the channel channel below
+- **D.** Faster flow in the main and more grease in the channel below
 
 **Answer: B. Inflow through the gap and a failing frame that can drop**
 
@@ -2752,7 +2752,7 @@ A spoil pile at the lip loads the trench wall and can cave it, so spoil is kept 
 A short section of VCP main has a single circumferential crack but sound surrounding soil. Why might a cured-in-place point liner be chosen over open-cut?
 
 - **A.** It seals the crack with little surface disruption
-- **B.** It works without cleaning the pipe beforehand for the full run
+- **B.** It works even if the pipe has not been cleaned beforehand
 - **C.** It makes the pipe larger than it was before
 - **D.** It needs no inspection after it has cured
 
@@ -2972,7 +2972,7 @@ Rolling video with laggy control points to a degraded cable or connector, since 
 
 During an inspection the crawler's lights dim and the camera browns out when climbing a grade. What is the probable cause?
 
-- **A.** A pipe that is darker than the last segment of pipe viewed
+- **A.** A pipe that is darker than the last segment viewed
 - **B.** A camera lens that needs to be cleaned
 - **C.** A crawler that is too light for the grade
 - **D.** A voltage drop over a long or damaged cable run
@@ -3271,7 +3271,7 @@ Grout fills the joint and the soil around it to stop leaks. It does not restore 
 
 Where should the intake of a ventilation blower be placed at a manhole job?
 
-- **A.** Downwind, close to the open cover in the wind
+- **A.** Downwind, close to the open manhole cover
 - **B.** Upwind, away from exhaust and vapors
 - **C.** Next to the truck's exhaust pipe
 - **D.** Inside the manhole near the flow
@@ -3520,7 +3520,7 @@ What does the "IN" and "OUT" next to inverts on a manhole sheet show?
 
 - **A.** Which side of the manhole has the ladder steps
 - **B.** Which pipes bring flow in and which carries it out
-- **C.** Which pipes were built first and which came later in the street
+- **C.** Which pipes in the street were built first and which came later
 - **D.** Which pipes are inside or outside of city limits
 
 **Answer: B. Which pipes bring flow in and which carries it out**
@@ -3804,7 +3804,7 @@ Dog bites are a common easement injury. The owner should secure the animal befor
 
 What is the correct first step when a jetter hose bursts under pressure?
 
-- **A.** Grab the hose to stop it from whipping and falling
+- **A.** Grab the end of the hose to stop it from whipping
 - **B.** Drive the truck forward to stretch it
 - **C.** Raise the pressure to clear the break
 - **D.** Shut down the pump and keep people away
@@ -4078,7 +4078,7 @@ Class 3 garments have the most reflective and bright material and show the shape
 What is the main purpose of a truck-mounted attenuator?
 
 - **A.** To light the work area during a night job
-- **B.** To hold cones while the crew sets the taper at the start
+- **B.** To hold the cones while the crew sets up the taper
 - **C.** To absorb the impact of a vehicle that hits it
 - **D.** To carry extra water for the jetter crew
 
@@ -4378,7 +4378,7 @@ A caller does not speak the same language as the employee. What is the best appr
 
 - **A.** Speak louder and repeat the same words
 - **B.** Use the agency's interpreter or language line
-- **C.** End the call and wait for a neighbor to call about it
+- **C.** End the call and wait for a neighbor to report it
 - **D.** Ask the caller to send a letter in English
 
 **Answer: B. Use the agency's interpreter or language line**

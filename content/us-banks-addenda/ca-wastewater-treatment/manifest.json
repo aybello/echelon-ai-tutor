@@ -1,0 +1,48 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-treatment",
+  "label": "California Wastewater Treatment Plant Operator, Grades II-III (practice bank)",
+  "live": {
+    "count": 250,
+    "sha256": "b1dda88589d0d3619d7427d691a66f40b105ae9993ab9f6e6dc8d65035c3b3cb"
+  },
+  "file": "questions/addendum-251-500.json",
+  "numberRange": {
+    "start": 251,
+    "end": 500
+  },
+  "count": 250,
+  "calculations": 75,
+  "fullBankCount": 500,
+  "sha256": "793e4518dc9bbc72726f066f4ee69b043c0d0f9461ab93a87ad94bbc706e3aa3",
+  "modules": {
+    "California classification and certification rules": 14,
+    "Safety and hazards": 18,
+    "Sampling and wastewater analysis": 26,
+    "Preliminary and primary treatment": 22,
+    "Stabilization ponds": 14,
+    "Trickling filters": 14,
+    "Activated sludge": 36,
+    "Process control": 24,
+    "Disinfection": 22,
+    "Anaerobic sludge digestion": 22,
+    "Sludge handling and tertiary treatment": 15,
+    "Plant performance and supervision": 15,
+    "Wastewater math": 8
+  },
+  "difficulty": {
+    "hard": 47,
+    "medium": 173,
+    "easy": 30
+  },
+  "answerPositions": [
+    62,
+    63,
+    62,
+    63
+  ],
+  "cues": {
+    "longestRate": 0.32571428571428573,
+    "shortestRate": 0.17714285714285713
+  }
+}

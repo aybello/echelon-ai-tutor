@@ -1,0 +1,41 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "ca-wastewater-collection-csm1",
+  "label": "California Collection System Maintenance, Grade 1 (CWEA)",
+  "live": {
+    "count": 295,
+    "sha256": "b9c070b53f0fd593b6ca5e0e5f274ba5514e683a8617e9b67f66374bb22c98ee"
+  },
+  "file": "questions/addendum-296-500.json",
+  "numberRange": {
+    "start": 296,
+    "end": 500
+  },
+  "count": 205,
+  "calculations": 55,
+  "fullBankCount": 500,
+  "sha256": "3a2a787323beeb9639be3569b207167c8df5d077a201fea62f7a8db6ad400410",
+  "modules": {
+    "Tools and equipment": 34,
+    "Operations and maintenance": 52,
+    "Mapping": 9,
+    "Safety and regulations": 45,
+    "Administration": 18,
+    "Math": 47
+  },
+  "difficulty": {
+    "medium": 140,
+    "easy": 24,
+    "hard": 41
+  },
+  "answerPositions": [
+    51,
+    52,
+    51,
+    51
+  ],
+  "cues": {
+    "longestRate": 0.32666666666666666,
+    "shortestRate": 0.29333333333333333
+  }
+}
