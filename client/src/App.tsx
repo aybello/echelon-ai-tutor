@@ -93,6 +93,7 @@ const USCourses = lazy(() => import("./pages/USCourses"));
 
 // Skilled-trades expansion — standard Ontario 309A course family
 const WastewaterCourse = lazy(() => import("./pages/WastewaterCourse"));
+const USWastewaterStudy = lazy(() => import("./pages/USWastewaterStudy"));
 const Machinist429AReview = lazy(() => import("./pages/Machinist429AReview"));
 const Machinist429ACourse = lazy(() => import("./pages/Machinist429ACourse"));
 const Electrician309APractice = lazy(() => import("./pages/Electrician309APractice"));
@@ -352,8 +353,8 @@ function Router() {
         <Route path={"/formulas-ww4"} component={FormulasWW4} />
         <Route path={"/wpi-class1-water"} component={WpiClass1WaterQuiz} />
         <Route path={"/wpi-class1-water-mock"} component={WpiClass1WaterMockExam} />
-        <Route path={"/us/wastewater/treatment"} component={WastewaterCourse} />
-        <Route path={"/us/wastewater/collection"} component={WastewaterCourse} />
+        <Route path={"/us/wastewater/treatment"} component={USWastewaterStudy} />
+        <Route path={"/us/wastewater/collection"} component={USWastewaterStudy} />
         <Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>
         <Route path={"/us/mock/:courseKey"}>{() => <UsBankStudyRoute tool="mock" />}</Route>
         <Route path={"/us/flashcards/:courseKey"}>{() => <UsBankStudyRoute tool="flashcards" />}</Route>

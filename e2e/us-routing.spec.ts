@@ -100,6 +100,21 @@ test("every Texas course opens a course page with its price and one buy button",
   }
 });
 
+test("every kind of US page has the shared header, and the ones that end have the shared footer", async ({page}) => {
+  await mockServices(page);
+  for (const path of ["/us", "/us/states", "/us/states/texas", "/us/courses", "/us/resources", "/us/teams",
+    "/us/wastewater/treatment", "/us/wastewater/collection"]) {
+    await page.goto(path);
+    await expect(page.locator(".echelon-site-header"), path).toHaveCount(1);
+    await expect(page.getByRole("contentinfo"), path).toHaveCount(1);
+  }
+  // An open course is a study tool. It keeps the header and has no footer.
+  await page.goto("/us/wastewater/treatment?state=NY");
+  await expect(page.locator(".echelon-site-header")).toHaveCount(1);
+  await expect(page.getByRole("link", {name: "← Change state"})).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toHaveCount(0);
+});
+
 test("US practice keeps US state through tools, names its own edition and never shows Western Canada", async ({page}) => {
   const state=Object.values(US_STATE_CONFIGS).find(item=>matchedUSCourses(item).some(course=>course.track==="water-treatment"))!;
   const course=matchedUSCourses(state,"water-treatment")[0];
