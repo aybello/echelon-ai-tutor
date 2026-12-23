@@ -472,8 +472,6 @@ export default function StudentDashboard() {
             </p>
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            <ReviewButton examType={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
-            <SuggestionButton courseKey={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
             <a href={studyHref("/account")} style={{
               background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8,
               padding: "7px 14px", color: "#475569", fontSize: 13, fontWeight: 600, cursor: "pointer",
@@ -1121,7 +1119,7 @@ export default function StudentDashboard() {
                         {s.correct}/{s.total}
                       </td>
                       <td style={{ padding: "10px 12px", textAlign: "right" }}>
-                        <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700, background: s.accuracy >= 70 ? "#22C55E20" : s.accuracy >= 50 ? "#F59E0B20" : "#EF444420", color: s.accuracy >= 70 ? "#22C55E" : s.accuracy >= 50 ? "#F59E0B" : "#EF4444" }}>
+                        <span style={{ padding: "3px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700, background: s.accuracy >= 70 ? "#22C55E20" : s.accuracy >= 50 ? "#F59E0B20" : "#EF444420", color: s.accuracy >= 70 ? "#15803D" : s.accuracy >= 50 ? "#92400E" : "#B91C1C" }}>
                           {s.accuracy}%
                         </span>
                       </td>
@@ -1135,6 +1133,10 @@ export default function StudentDashboard() {
 
         </section>}
 
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 28 }}>
+          <ReviewButton examType={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
+          <SuggestionButton courseKey={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
+        </div>
       </div>
     </div>
   );

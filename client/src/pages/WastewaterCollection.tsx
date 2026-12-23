@@ -31,7 +31,7 @@ function WQCard({ quality, color }: { quality: Record<string, string>; color: st
 
 function FlowMap({ active, onSelect }: { active: CollectionStep; onSelect: (s: CollectionStep) => void }) {
   return (
-    <div style={{ overflowX: "auto", paddingBottom: 4 }}>
+    <div role="region" aria-label="Process diagram" tabIndex={0} style={{ overflowX: "auto", paddingBottom: 4 }}>
       <div style={{ display: "flex", alignItems: "center", minWidth: 900, padding: "4px" }}>
         {COLL_STEPS.map((s, i) => (
           <div key={s.id} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
@@ -179,19 +179,19 @@ export default function WastewaterCollectionGuide() {
               />
               <div style={{ marginTop: 24, borderTop: "1px solid #F1F5F9", paddingTop: 20 }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>FLOW THROUGH THE COLLECTION SYSTEM</div>
-                <div style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
+                <div role="region" aria-label="Collection system stages" tabIndex={0} style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
                   {[
                     { label: "Sources", value: "200–400 L/cap", color: "#7C3AED", bg: "#EDE9FE" },
                     { label: "Laterals", value: "Min 2% slope", color: "#0369A1", bg: "#E0F2FE" },
-                    { label: "Gravity Sewer", value: "0.6–1.5 m/s", color: "#059669", bg: "#D1FAE5" },
+                    { label: "Gravity Sewer", value: "0.6–1.5 m/s", color: "#047857", bg: "#D1FAE5" },
                     { label: "Manholes", value: "Max 120m apart", color: "#B45309", bg: "#FEF3C7" },
-                    { label: "Lift Station", value: "Wet well 10–20 min", color: "#DC2626", bg: "#FEE2E2" },
+                    { label: "Lift Station", value: "Wet well 10–20 min", color: "#B91C1C", bg: "#FEE2E2" },
                     { label: "Force Main", value: "0.9–2.5 m/s", color: "#0F766E", bg: "#CCFBF1" },
                     { label: "WWTP", value: "Treatment ✓", color: "#BE185D", bg: "#FCE7F3" },
                   ].map((q, qi, arr) => (
                     <div key={qi} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
                       <div style={{ background: q.bg, border: `1px solid ${q.color}40`, borderRadius: 10, padding: "8px 12px", textAlign: "center", minWidth: 90 }}>
-                        <div style={{ fontSize: 9, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
                         <div style={{ fontSize: 10, fontWeight: 600, color: "#374151" }}>{q.value}</div>
                       </div>
                       {qi < arr.length - 1 && (

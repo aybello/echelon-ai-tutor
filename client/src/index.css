@@ -145,9 +145,10 @@
 }
 
 /* ── Unified Echelon navigation and course workspace ───────────────────── */
+/* The site header scrolls away with the page so study screens keep their space.
+   Continuing-education lessons pin it (see ContinuingEducationCourse.css). */
 .echelon-site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 200;
   width: 100%;
   color: var(--echelon-ink);
@@ -461,8 +462,15 @@
 /* ── Global Mobile Optimizations ─────────────────────────────────────────── */
 
 /* Prevent horizontal overflow on all pages */
-html, body {
+html {
   overflow-x: hidden;
+}
+/* `clip`, not `hidden`: `hidden` on both turns the body into a scroll container
+   that never scrolls, which silently disables every `position: sticky` child
+   (exam clock, formula search, Next buttons). */
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 

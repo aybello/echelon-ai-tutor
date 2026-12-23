@@ -31,7 +31,7 @@ function WQCard({ quality, color }: { quality: Record<string, string>; color: st
 
 function FlowMap({ active, onSelect }: { active: DistributionStep; onSelect: (s: DistributionStep) => void }) {
   return (
-    <div style={{ overflowX: "auto", paddingBottom: 4 }}>
+    <div role="region" aria-label="Process diagram" tabIndex={0} style={{ overflowX: "auto", paddingBottom: 4 }}>
       <div style={{ display: "flex", alignItems: "center", minWidth: 900, padding: "4px" }}>
         {DIST_STEPS.map((s, i) => (
           <div key={s.id} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
@@ -179,19 +179,19 @@ export default function WaterDistributionGuide() {
               />
               <div style={{ marginTop: 24, borderTop: "1px solid #F1F5F9", paddingTop: 20 }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>CHLORINE RESIDUAL JOURNEY THROUGH DISTRIBUTION</div>
-                <div style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
+                <div role="region" aria-label="Distribution system stages" tabIndex={0} style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
                   {[
                     { label: "Pump Station", value: "0.5–2.0 mg/L", color: "#0369A1", bg: "#E0F2FE" },
                     { label: "Transmission", value: "0.3–1.5 mg/L", color: "#1D4ED8", bg: "#EFF6FF" },
                     { label: "Storage", value: "0.2–1.0 mg/L", color: "#7C3AED", bg: "#EDE9FE" },
-                    { label: "Pressure Zones", value: "0.2–1.0 mg/L", color: "#059669", bg: "#D1FAE5" },
+                    { label: "Pressure Zones", value: "0.2–1.0 mg/L", color: "#047857", bg: "#D1FAE5" },
                     { label: "Dist. Mains", value: "0.1–0.8 mg/L", color: "#B45309", bg: "#FEF3C7" },
-                    { label: "Service Conn.", value: "0.05–0.5 mg/L", color: "#DC2626", bg: "#FEE2E2" },
-                    { label: "Consumer Tap", value: "≥0.05 mg/L ✓", color: "#059669", bg: "#D1FAE5" },
+                    { label: "Service Conn.", value: "0.05–0.5 mg/L", color: "#B91C1C", bg: "#FEE2E2" },
+                    { label: "Consumer Tap", value: "≥0.05 mg/L ✓", color: "#047857", bg: "#D1FAE5" },
                   ].map((q, qi, arr) => (
                     <div key={qi} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
                       <div style={{ background: q.bg, border: `1px solid ${q.color}40`, borderRadius: 10, padding: "8px 12px", textAlign: "center", minWidth: 90 }}>
-                        <div style={{ fontSize: 9, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
                         <div style={{ fontSize: 10, fontWeight: 600, color: "#374151" }}>{q.value}</div>
                       </div>
                       {qi < arr.length - 1 && (

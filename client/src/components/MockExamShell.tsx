@@ -671,6 +671,13 @@ function MockExamWorkspace({
     }
   });
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const questionCardRef = useRef<HTMLDivElement>(null);
+  // Start every question at its first line, without moving a card already in view.
+  useEffect(() => {
+    if (examState !== "active") return;
+    const top = questionCardRef.current?.getBoundingClientRect().top;
+    if (top !== undefined && (top < 90 || top > window.innerHeight / 2)) questionCardRef.current?.scrollIntoView({ block: "start" });
+  }, [examState, currentIdx]);
   const resultSavedRef = useRef(false);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "guest" | "error">("idle");
   const [scoredResult, setScoredResult] = useState<{
@@ -1671,7 +1678,7 @@ function MockExamWorkspace({
     <div className="study-mock-workspace learning-redesign" style={{ minHeight: "100vh" }}>
       <SiteNav currentPath={currentPath} />
       {/* Sticky header */}
-      <div style={{ position: "sticky", top: 0, zIndex: 100, background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "10px 20px" }}>
+      <div className="mes-active-bar" style={{ position: "sticky", top: 0, zIndex: 100, background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "10px 20px" }}>
         <div className="mes-active-header" style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {/* Exit button — lets user abandon the exam and return to the practice page */}
@@ -1700,7 +1707,7 @@ function MockExamWorkspace({
             </button>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A" }}>
               Q{currentIdx + 1} / {questions.length}
-              <span style={{ marginLeft: 12, fontSize: 12, color: "#5B6B82", fontWeight: 500 }}>
+              <span className="mes-answered-count" style={{ marginLeft: 12, fontSize: 12, color: "#5B6B82", fontWeight: 500 }}>
                 {t("mock.active.answeredFlagged", { answered, flagged: flagged.length })}
               </span>
             </div>
@@ -1756,7 +1763,7 @@ function MockExamWorkspace({
       </p>}
       <div className="mes-active-grid" style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 20px 80px", display: "grid", gridTemplateColumns: "1fr 220px", gap: 20, alignItems: "start" }}>
         {/* Question card */}
-        <div className="mes-question-card" style={{ background: "#fff", borderRadius: 16, padding: "28px 28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+        <div ref={questionCardRef} className="mes-question-card" style={{ background: "#fff", borderRadius: 16, padding: "28px 28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
           {/* Module badge */}
           <div style={{ display: "inline-block", padding: "3px 10px", borderRadius: 20, background: moduleColors[currentQ.module]?.bg ?? "#E0F2FE", color: moduleColors[currentQ.module]?.color ?? accentColor, fontSize: 11, fontWeight: 700, marginBottom: 16 }}>
             {currentQ.module}{weighted && " · " + pointsLabel(currentIdx)}
