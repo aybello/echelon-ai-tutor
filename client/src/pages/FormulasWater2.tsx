@@ -476,7 +476,7 @@ function FormulaCard({ f }: { f: Formula }) {
             <code style={{ fontSize: 13, background: "#F1F5F9", padding: "4px 10px", borderRadius: 6, color: "#1D4ED8", fontFamily: "monospace", display: "inline-block", lineHeight: 1.5 }}>
               {f.formula}
             </code>
-            {f.units && <span style={{ fontSize: 11, color: "#64748B", marginLeft: 8 }}>[{f.units}]</span>}
+            {f.units && <span style={{ fontSize: 11, color: "#5B6B82", marginLeft: 8 }}>[{f.units}]</span>}
           </div>
           <span style={{ fontSize: 18, flexShrink: 0, marginTop: 2 }}>{open ? "▲" : "▼"}</span>
         </div>
@@ -485,7 +485,7 @@ function FormulaCard({ f }: { f: Formula }) {
         <div style={{ marginTop: 14, borderTop: "1px solid #F1F5F9", paddingTop: 14 }}>
           {f.variables && f.variables.length > 0 && (
             <div style={{ marginBottom: 12 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Variables</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 6 }}>Variables</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 {f.variables.map(v => (
                   <div key={v.sym} style={{ display: "flex", gap: 10, fontSize: 13 }}>

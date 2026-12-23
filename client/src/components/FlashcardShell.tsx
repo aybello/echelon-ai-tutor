@@ -321,7 +321,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
         <div style={{ background: "#fff", borderRadius: "18px", padding: "48px 40px", maxWidth: "480px", width: "100%", textAlign: "center", border: "1px solid var(--echelon-line)", boxShadow: "var(--echelon-shadow-md)" }}>
           <div style={{ fontSize: "56px", marginBottom: "16px" }}>🎉</div>
           <h2 style={{ fontSize: "28px", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>{t("flash.sessionComplete")}</h2>
-          <p style={{ color: "#64748b", fontSize: "16px", marginBottom: "32px" }}>{t("flash.reviewedAll", { total: reviewedTotal })}</p>
+          <p style={{ color: "#5B6B82", fontSize: "16px", marginBottom: "32px" }}>{t("flash.reviewedAll", { total: reviewedTotal })}</p>
           <div style={{ display: "flex", gap: "16px", justifyContent: "center", marginBottom: "32px" }}>
             <div style={{ background: "#DCFCE7", borderRadius: "12px", padding: "16px 24px" }}>
               <div style={{ fontSize: "32px", fontWeight: 800, color: "#15803D" }}>{deckKnownCount}</div>
@@ -347,7 +347,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
             <button onClick={handleStudyDeck} style={{ background: "#f1f5f9", color: "#0f172a", border: "none", borderRadius: "10px", padding: "14px 24px", fontSize: "15px", fontWeight: 600, cursor: "pointer" }}>
               {t("flash.studyDeckAgain")}
             </button>
-            <Link href={backPath} style={{ display: "block", background: "transparent", color: "#64748b", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", cursor: "pointer", width: "100%", textDecoration: "none", boxSizing: "border-box" }}>
+            <Link href={backPath} style={{ display: "block", background: "transparent", color: "#5B6B82", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "12px 24px", fontSize: "14px", cursor: "pointer", width: "100%", textDecoration: "none", boxSizing: "border-box" }}>
               {t("flash.backTo", { examName })}
             </Link>
           </div>
@@ -363,9 +363,9 @@ export default function FlashcardShell({ questions, examName, examType, backPath
         {email && persistence.status.startsWith("error") && <p role="status" className="p-3 text-center text-amber-800">{t("flash.saveWaiting")} <button onClick={persistence.retry} className="underline">{t("flash.retry")}</button></p>}
       <style>{`
         .fc-wrap { perspective: 1200px; width: 100%; max-width: 680px; margin: 0 auto 8px; }
-        .fc-inner { position: relative; width: 100%; height: 240px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); cursor: pointer; }
+        .fc-inner { position: relative; display: grid; width: 100%; min-height: 240px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); cursor: pointer; }
         .fc-inner.flipped { transform: rotateY(180deg); }
-        .fc-face { position: absolute; top: 0; left: 0; right: 0; bottom: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+        .fc-face { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; }
         .fc-face.fc-face-projected { justify-content: flex-start; }
         .fc-front { background: #ffffff; border: 1px solid var(--echelon-line); box-shadow: var(--echelon-shadow-md); }
         .fc-back { background: linear-gradient(135deg, #1E3A5F 0%, #0047AB 100%); transform: rotateY(180deg); box-shadow: var(--echelon-shadow-md); }
@@ -388,7 +388,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
         .flashcard-page :is(button, a, summary):focus-visible { outline: 3px solid var(--echelon-focus); outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) { .fc-inner { transition: none; } }
         @media (max-width: 640px) {
-          .fc-inner { height: 220px; }
+          .fc-inner { min-height: 220px; }
           .fc-face { padding: 20px 18px; }
           .fc-act-btn { padding: 12px 14px; font-size: 14px; }
           .fc-wrap { max-width: 100%; }
@@ -467,8 +467,8 @@ export default function FlashcardShell({ questions, examName, examType, backPath
           <div style={{ background: "#0047AB", height: "100%", width: progress + "%", transition: "width 0.3s ease", borderRadius: "4px" }} />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: "4px" }}>
-          <span style={{ color: "#64748b", fontSize: "12px" }}>{t("flash.cardCounter", { current: Math.min(index + 1, deck.length), total: deck.length })}</span>
-          <span style={{ color: "#64748b", fontSize: "12px" }}>{t("flash.percentComplete", { percent: progress })}</span>
+          <span style={{ color: "#5B6B82", fontSize: "12px" }}>{t("flash.cardCounter", { current: Math.min(index + 1, deck.length), total: deck.length })}</span>
+          <span style={{ color: "#5B6B82", fontSize: "12px" }}>{t("flash.percentComplete", { percent: progress })}</span>
         </div>
       </div>
 
@@ -477,7 +477,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
         {card ? (
           <div className="fc-wrap">
             {!flipped && (
-              <div style={{ textAlign: "center", color: "#64748b", fontSize: "13px", marginBottom: "10px" }}>
+              <div style={{ textAlign: "center", color: "#5B6B82", fontSize: "13px", marginBottom: "10px" }}>
                 {t("flash.tapToReveal")}
               </div>
             )}
@@ -545,14 +545,14 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                     {projectedContent.diagramNote}
                   </div>
                 )}
-                <div style={{ marginTop: "16px", color: "rgba(255,255,255,0.4)", fontSize: "12px", textAlign: "center" }}>
+                <div style={{ marginTop: "16px", color: "#BFDBFE", fontSize: "12px", textAlign: "center" }}>
                   {t("flash.tapToFlipBack")}
                 </div>
               </div>
             </button>
           </div>
         ) : (
-          <div style={{ textAlign: "center", color: "#64748b", padding: "48px" }}>{t("flash.noCards")}</div>
+          <div style={{ textAlign: "center", color: "#5B6B82", padding: "48px" }}>{t("flash.noCards")}</div>
         )}
       </div>
 
@@ -614,7 +614,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
             {t("flash.prev")}
           </button>
           <button
-            style={{ background: "#fff", border: "1px solid var(--echelon-line)", color: "#64748B", borderRadius: "10px", padding: "10px 20px", fontSize: "13px", cursor: "pointer" }}
+            style={{ background: "#fff", border: "1px solid var(--echelon-line)", color: "#5B6B82", borderRadius: "10px", padding: "10px 20px", fontSize: "13px", cursor: "pointer" }}
             onClick={handleFlip}
           >
             {flipped ? t("flash.showQuestion") : t("flash.showAnswer")}

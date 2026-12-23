@@ -311,7 +311,7 @@ export default function WpiLanding() {
           <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 18, fontWeight: 800, color: "#0F172A", textAlign: "center", marginBottom: 6 }}>
             WPI Exam Framework and Provincial Requirements
           </h2>
-          <p style={{ fontSize: 13, color: "#64748B", textAlign: "center", marginBottom: 20 }}>
+          <p style={{ fontSize: 13, color: "#5B6B82", textAlign: "center", marginBottom: 20 }}>
             {WPI_PAGE_COPY.identity}
           </p>
           <div className="wpi-province-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
@@ -323,7 +323,7 @@ export default function WpiLanding() {
                   transition: "border-color 0.15s",
                 }}>
                   <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 2 }}>{p.code}</div>
-                  <div style={{ fontSize: 11, color: "#64748B", fontWeight: 500, marginBottom: 6 }}>{p.name}</div>
+                  <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 500, marginBottom: 6 }}>{p.name}</div>
                   <div style={{ fontSize: 11, fontWeight: 700, color: "#0E7490", background: "#F0FDFF", padding: "3px 8px", borderRadius: 6, display: "inline-block" }}>{p.body}</div>
                 </div>
               </a>
@@ -338,7 +338,7 @@ export default function WpiLanding() {
           <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 22, fontWeight: 800, color: "#0F172A", textAlign: "center", marginBottom: 8 }}>
             Choose Your Certification Track
           </h2>
-          <p style={{ fontSize: 14, color: "#64748B", textAlign: "center", marginBottom: 32 }}>
+          <p style={{ fontSize: 14, color: "#5B6B82", textAlign: "center", marginBottom: 32 }}>
             Select a track, then choose your class level. Click any card to see the topic breakdown.
           </p>
 
@@ -412,7 +412,7 @@ export default function WpiLanding() {
 
                     {/* Price */}
                     <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 26, fontWeight: 800, color: "#0F172A", lineHeight: 1, marginBottom: 2 }}>{cls.price}</div>
-                    <div style={{ fontSize: 11, color: "#64748B", marginBottom: 12 }}>One-time payment · 12 months from successful payment</div>
+                    <div style={{ fontSize: 11, color: "#5B6B82", marginBottom: 12 }}>One-time payment · 12 months from successful payment</div>
 
                     {/* Free trial */}
                     <div style={{ fontSize: 11, color: "#16A34A", fontWeight: 600, marginBottom: 12 }}>✓ 15 questions free - no account needed</div>
@@ -474,7 +474,7 @@ export default function WpiLanding() {
                       </button>
                     </Link>
                     <Link href="/pricing?tab=western">
-                      <div style={{ textAlign: "center" as const, fontSize: 12, color: "#64748B", fontWeight: 600, cursor: "pointer" }}>View Plans →</div>
+                      <div style={{ textAlign: "center" as const, fontSize: 12, color: "#5B6B82", fontWeight: 600, cursor: "pointer" }}>View Plans →</div>
                     </Link>
                   </div>
                 </div>
@@ -490,7 +490,7 @@ export default function WpiLanding() {
           <h2 style={{ fontFamily: "'Sora', sans-serif", fontSize: 20, fontWeight: 800, color: "#0F172A", textAlign: "center", marginBottom: 8 }}>
             Confirm Your Jurisdiction and Exam Version
           </h2>
-          <p style={{ fontSize: 13, color: "#64748B", textAlign: "center", marginBottom: 28 }}>
+          <p style={{ fontSize: 13, color: "#5B6B82", textAlign: "center", marginBottom: 28 }}>
             {WPI_PAGE_COPY.ontario}
           </p>
           <div style={{ overflowX: "auto" }}>

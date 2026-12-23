@@ -168,7 +168,7 @@ export default function WaterDistributionGuide() {
             <div style={{ background: "#fff", borderRadius: 16, padding: "28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #E5E7EB" }}>
               <div style={{ marginBottom: 18 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A", marginBottom: 4 }}>Complete Water Distribution System</div>
-                <div style={{ fontSize: 11, color: "#64748B" }}>All 7 stages from treatment plant to consumer tap — tap any step to open it in the Step Explorer</div>
+                <div style={{ fontSize: 11, color: "#5B6B82" }}>All 7 stages from treatment plant to consumer tap — tap any step to open it in the Step Explorer</div>
               </div>
               <DistributionMap
                 activeStepId={activeStep.id}
@@ -251,7 +251,7 @@ export default function WaterDistributionGuide() {
                       <div style={{ fontSize: 11, fontWeight: 700, color: activeStep.color }}>
                         Interactive Diagram
                       </div>
-                      <div style={{ fontSize: 10, color: "#64748B" }}>
+                      <div style={{ fontSize: 10, color: "#5B6B82" }}>
                         Click the labelled buttons on the diagram to learn about each component
                       </div>
                     </div>
@@ -292,7 +292,7 @@ export default function WaterDistributionGuide() {
                       padding: "12px 16px", border: "1px solid #E5E7EB",
                       animation: "fadeUp 0.25s ease both",
                     }}>
-                      <div style={{ fontSize: 11, color: "#64748B" }}>
+                      <div style={{ fontSize: 11, color: "#5B6B82" }}>
                         Detailed description coming soon for this component.
                       </div>
                     </div>
@@ -349,7 +349,7 @@ export default function WaterDistributionGuide() {
                     EXAM GUIDANCE · ONTARIO CONTEXT
                   </div>
                   <div style={{ fontSize: 11, color: "#0C4A6E", lineHeight: 1.65 }}>{activeStep.regulation}</div>
-                  <div style={{ fontSize: 9, color: "#64748B", lineHeight: 1.55, marginTop: 8 }}>
+                  <div style={{ fontSize: 9, color: "#5B6B82", lineHeight: 1.55, marginTop: 8 }}>
                     Confirm current requirements against the official legislation and your facility procedures.
                   </div>
                 </div>
@@ -414,7 +414,7 @@ export default function WaterDistributionGuide() {
                         }}>STEP {s.num}</span>
                         <span style={{ fontSize: 13, fontWeight: 800, color: "#0F172A" }}>{s.label}</span>
                       </div>
-                      <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.6 }}>{s.fullDesc}</div>
+                      <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.6 }}>{s.fullDesc}</div>
                     </div>
                     <div className="overview-right-cols">
                       <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 8, letterSpacing: "0.08em" }}>

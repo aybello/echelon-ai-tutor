@@ -15,7 +15,7 @@ type Tab = "chlorine" | "alum" | "lime" | "fluoride" | "polymer";
 const TABS: { id: Tab; label: string; icon: string; color: string }[] = [
   { id: "chlorine", label: "Chlorine", icon: "🟡", color: "#D97706" },
   { id: "alum",     label: "Alum",     icon: "🔵", color: "#1D4ED8" },
-  { id: "lime",     label: "Lime",     icon: "⚪", color: "#64748B" },
+  { id: "lime",     label: "Lime",     icon: "⚪", color: "#5B6B82" },
   { id: "fluoride", label: "Fluoride", icon: "🟢", color: "#059669" },
   { id: "polymer",  label: "Polymer",  icon: "🟣", color: "#7C3AED" },
 ];
@@ -36,17 +36,17 @@ function ChlorineCalc() {
     <div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 16, marginBottom: 24 }}>
         <div>
-          <label htmlFor="chlorine-flow" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>Flow Rate (m³/day)</label>
+          <label htmlFor="chlorine-flow" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>Flow Rate (m³/day)</label>
           <input id="chlorine-flow" type="number" min="0" step="any" value={flow} onChange={e => setFlow(e.target.value)}
             style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
         </div>
         <div>
-          <label htmlFor="chlorine-dose" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>Target Dose (mg/L)</label>
+          <label htmlFor="chlorine-dose" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>Target Dose (mg/L)</label>
           <input id="chlorine-dose" type="number" min="0" step="any" value={dose} onChange={e => setDose(e.target.value)}
             style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
         </div>
         <div>
-          <label htmlFor="chem-form-select" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>Chemical Form</label>
+          <label htmlFor="chem-form-select" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>Chemical Form</label>
           <select id="chem-form-select" value={form} onChange={e => setForm(e.target.value as typeof form)}
             style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 13, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", background: "#fff", boxSizing: "border-box" }}>
             <option value="gas">Chlorine Gas (99.5% Cl₂)</option>
@@ -55,7 +55,7 @@ function ChlorineCalc() {
           </select>
         </div>
         <div>
-          <label htmlFor="chlorine-purity" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>
+          <label htmlFor="chlorine-purity" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>
             Available Cl₂ (%) — {form === "gas" ? "99.5" : form === "liquid" ? "12.5" : "65"}% typical
           </label>
           <input id="chlorine-purity" type="number" min="0" max="100" step="any" value={form === "gas" ? "99.5" : form === "liquid" ? "12.5" : purity}
@@ -121,7 +121,7 @@ function AlumCalc() {
           { id: "alum-concentration", label: "Liquid Alum Conc. (%)", val: conc, set: setConc },
         ].map(({ id, label, val, set }) => (
           <div key={label}>
-            <label htmlFor={id} style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>{label}</label>
+            <label htmlFor={id} style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label}</label>
             <input id={id} type="number" min="0" step="any" value={val} onChange={e => set(e.target.value)}
               style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
           </div>
@@ -190,7 +190,7 @@ function LimeCalc() {
           { id: "lime-purity", label: "Lime Purity (% CaO)", val: purity, set: setPurity },
         ].map(({ id, label, val, set }) => (
           <div key={label}>
-            <label htmlFor={id} style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>{label}</label>
+            <label htmlFor={id} style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label}</label>
             <input id={id} type="number" min="0" step="any" value={val} onChange={e => set(e.target.value)}
               style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
           </div>
@@ -208,7 +208,7 @@ function LimeCalc() {
       {result && result.alkalinityDeficitMgL > 0 && (
         <div className="chemcalc-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
           {[
-            { label: "Lime Dose", value: `${round(result.limeDoseMgL)} mg/L`, sub: "CaO product at entered purity", color: "#64748B" },
+            { label: "Lime Dose", value: `${round(result.limeDoseMgL)} mg/L`, sub: "CaO product at entered purity", color: "#5B6B82" },
             { label: "Lime Mass", value: `${round(result.limeMassKgDay)} kg/day`, sub: `${round(result.limeMassKgDay / 24, 2)} kg/hr`, color: "#1D4ED8" },
             { label: "Feed Rate", value: `${round(result.feedRateGMin)} g/min`, sub: "dry feeder", color: "#059669" },
           ].map(({ label, value, sub, color }) => (
@@ -262,12 +262,12 @@ function FluorideCalc() {
     <div>
       <div className="chemcalc-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
         <div>
-          <label htmlFor="fluoride-flow" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>Flow Rate (m³/day)</label>
+          <label htmlFor="fluoride-flow" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>Flow Rate (m³/day)</label>
           <input id="fluoride-flow" type="number" min="0" step="any" value={flow} onChange={e => setFlow(e.target.value)}
             style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
         </div>
         <div>
-          <label htmlFor="fluoride-chem-select" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>Fluoride Chemical</label>
+          <label htmlFor="fluoride-chem-select" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>Fluoride Chemical</label>
           <select id="fluoride-chem-select" value={chemical} onChange={e => setChemical(e.target.value as typeof chemical)}
             style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 12, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", background: "#fff", boxSizing: "border-box" }}>
             <option value="hfs">Hydrofluosilicic Acid (23% F)</option>
@@ -276,12 +276,12 @@ function FluorideCalc() {
           </select>
         </div>
         <div>
-          <label htmlFor="fluoride-existing" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>Existing Fluoride (mg/L)</label>
+          <label htmlFor="fluoride-existing" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>Existing Fluoride (mg/L)</label>
           <input id="fluoride-existing" type="number" min="0" step="any" value={existing} onChange={e => setExisting(e.target.value)}
             style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
         </div>
         <div>
-          <label htmlFor="fluoride-target" style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>Target Fluoride (mg/L); Ontario: 0.7 mg/L</label>
+          <label htmlFor="fluoride-target" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>Target Fluoride (mg/L); Ontario: 0.7 mg/L</label>
           <input id="fluoride-target" type="number" min="0" step="any" value={target} onChange={e => setTarget(e.target.value)}
             style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
         </div>
@@ -344,7 +344,7 @@ function PolymerCalc() {
           { id: "polymer-concentration", label: "Stock Solution Conc. (%)", val: stockConc, set: setStockConc },
         ].map(({ id, label, val, set }) => (
           <div key={label}>
-            <label htmlFor={id} style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>{label}</label>
+            <label htmlFor={id} style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label}</label>
             <input id={id} type="number" min="0" step="any" value={val} onChange={e => set(e.target.value)}
               style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
           </div>
@@ -455,7 +455,7 @@ export default function ChemCalc() {
             <thead>
               <tr style={{ background: "#F8FAFC" }}>
                 {["Chemical", "Typical Dose", "Purpose", "pH Range", "Key Note"].map(h => (
-                  <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontWeight: 700, color: "#64748B", borderBottom: "2px solid #E2E8F0", fontSize: 11 }}>{h}</th>
+                  <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontWeight: 700, color: "#5B6B82", borderBottom: "2px solid #E2E8F0", fontSize: 11 }}>{h}</th>
                 ))}
               </tr>
             </thead>

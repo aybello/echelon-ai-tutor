@@ -120,7 +120,7 @@ export default function PhoneCollectionModal({ onComplete }: Props) {
               display: "block",
               fontSize: 12,
               fontWeight: 700,
-              color: "#64748B",
+              color: "#5B6B82",
               letterSpacing: "0.06em",
               textTransform: "uppercase",
               marginBottom: 8,

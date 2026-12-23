@@ -588,7 +588,7 @@ export default function FormulasWQA() {
                         {f.formula}
                       </div>
                       {f.units && (
-                        <div style={{ marginTop: 6, fontSize: 12, color: "#64748B" }}>Units: <strong>{f.units}</strong></div>
+                        <div style={{ marginTop: 6, fontSize: 12, color: "#5B6B82" }}>Units: <strong>{f.units}</strong></div>
                       )}
                     </div>
                     <div style={{ padding: "16px 20px" }}>
@@ -618,7 +618,7 @@ export default function FormulasWQA() {
                       {/* Exam tip */}
                       {f.tip && (
                         <div style={{ background: cat.bg, border: `1px solid ${cat.color}30`, borderRadius: 8, padding: "10px 14px" }}>
-                          <span style={{ fontSize: 12, color: "#64748B" }}>💡 <strong style={{ color: cat.color }}>Exam tip:</strong> {f.tip}</span>
+                          <span style={{ fontSize: 12, color: "#5B6B82" }}>💡 <strong style={{ color: cat.color }}>Exam tip:</strong> {f.tip}</span>
                         </div>
                       )}
                     </div>

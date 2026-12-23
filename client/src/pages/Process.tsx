@@ -173,7 +173,7 @@ export default function Process() {
                 <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A", marginBottom: 4 }}>
                   Complete Drinking Water Treatment Process
                 </div>
-                <div style={{ fontSize: 11, color: "#64748B" }}>
+                <div style={{ fontSize: 11, color: "#5B6B82" }}>
                   All 7 treatment stages in sequence — tap any step to open it in the Step Explorer
                 </div>
               </div>
@@ -189,23 +189,23 @@ export default function Process() {
                 <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>
                   TURBIDITY JOURNEY THROUGH TREATMENT
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
+                <div role="region" aria-label="Turbidity through treatment" tabIndex={0} style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
                   {[
                     { label: "Raw", value: "5–500 NTU", color: "#B45309", bg: "#FEF3C7" },
                     { label: "Post-Coag", value: "Still high", color: "#7C3AED", bg: "#EDE9FE" },
                     { label: "Post-Floc", value: "Floc visible", color: "#BE185D", bg: "#FCE7F3" },
                     { label: "Post-Sed", value: "1–10 NTU", color: "#B45309", bg: "#FEF9C3" },
                     { label: "Post-Filter", value: "<0.3 NTU", color: "#0F766E", bg: "#CCFBF1" },
-                    { label: "Post-Disinfect", value: "<0.3 NTU", color: "#D97706", bg: "#FEF9C3" },
-                    { label: "At Tap", value: "<1 NTU ✓", color: "#059669", bg: "#D1FAE5" },
+                    { label: "Post-Disinfect", value: "<0.3 NTU", color: "#B45309", bg: "#FEF9C3" },
+                    { label: "At Tap", value: "<1 NTU ✓", color: "#047857", bg: "#D1FAE5" },
                   ].map((q, qi, arr) => (
                     <div key={qi} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
                       <div style={{
                         background: q.bg, border: `1px solid ${q.color}40`,
                         borderRadius: 10, padding: "8px 12px", textAlign: "center", minWidth: 90,
                       }}>
-                        <div style={{ fontSize: 9, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
-                        <div style={{ fontSize: 10, fontWeight: 600, color: "#374151" }}>{q.value}</div>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: "#374151" }}>{q.value}</div>
                       </div>
                       {qi < arr.length - 1 && (
                         <div style={{ display: "flex", alignItems: "center", padding: "0 4px" }}>
@@ -264,7 +264,7 @@ export default function Process() {
                       <div style={{ fontSize: 11, fontWeight: 700, color: activeStep.color }}>
                         Interactive Diagram
                       </div>
-                      <div style={{ fontSize: 10, color: "#64748B" }}>
+                      <div style={{ fontSize: 10, color: "#5B6B82" }}>
                         Click the labelled buttons on the diagram to learn about each component
                       </div>
                     </div>
@@ -307,7 +307,7 @@ export default function Process() {
                       padding: "12px 16px", border: "1px solid #E5E7EB",
                       animation: "fadeUp 0.25s ease both",
                     }}>
-                      <div style={{ fontSize: 11, color: "#64748B" }}>
+                      <div style={{ fontSize: 11, color: "#5B6B82" }}>
                         Detailed description coming soon for this component.
                       </div>
                     </div>
@@ -364,7 +364,7 @@ export default function Process() {
                     EXAM GUIDANCE · ONTARIO CONTEXT
                   </div>
                   <div style={{ fontSize: 11, color: "#1E3A5F", lineHeight: 1.65 }}>{activeStep.regulation}</div>
-                  <div style={{ fontSize: 9, color: "#64748B", lineHeight: 1.55, marginTop: 8 }}>
+                  <div style={{ fontSize: 9, color: "#5B6B82", lineHeight: 1.55, marginTop: 8 }}>
                     Confirm current requirements against the official legislation and your facility procedures.
                   </div>
                 </div>
@@ -429,7 +429,7 @@ export default function Process() {
                         }}>STEP {s.num}</span>
                         <span style={{ fontSize: 13, fontWeight: 800, color: "#0F172A" }}>{s.label}</span>
                       </div>
-                      <div style={{ fontSize: 11, color: "#64748B", lineHeight: 1.6 }}>{s.fullDesc}</div>
+                      <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.6 }}>{s.fullDesc}</div>
                     </div>
                     <div>
                       <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 8, letterSpacing: "0.08em" }}>

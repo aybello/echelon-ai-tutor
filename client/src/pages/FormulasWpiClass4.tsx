@@ -433,7 +433,7 @@ export default function FormulasWpiClass4() {
         {/* Category tabs */}
         <div style={{ width: 220, flexShrink: 0 }}>
           <div style={{ position: "sticky", top: 24 }}>
-            <p style={{ fontSize: 12, color: "#64748b", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>Categories</p>
+            <p style={{ fontSize: 12, color: "#5B6B82", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>Categories</p>
             {CATEGORIES.map((cat, i) => (
               <button
                 key={i}
@@ -525,7 +525,7 @@ export default function FormulasWpiClass4() {
                     <td style={{ padding: "9px 14px", color: "#e2e8f0", borderBottom: "1px solid #1e293b" }}>{param}</td>
                     <td style={{ padding: "9px 14px", color: "#4ade80", fontFamily: "monospace", borderBottom: "1px solid #1e293b" }}>{value}</td>
                     <td style={{ padding: "9px 14px", color: "#5B6B82", borderBottom: "1px solid #1e293b" }}>{ref}</td>
-                    <td style={{ padding: "9px 14px", color: "#64748b", borderBottom: "1px solid #1e293b" }}>{notes}</td>
+                    <td style={{ padding: "9px 14px", color: "#5B6B82", borderBottom: "1px solid #1e293b" }}>{notes}</td>
                   </tr>
                 ))}
               </tbody>

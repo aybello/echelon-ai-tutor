@@ -79,7 +79,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
             <div style={{ fontSize: 18, fontWeight: 800, color: "#0F172A", marginBottom: 8 }}>
               {t("report.thanks")}
             </div>
-            <div style={{ fontSize: 13, color: "#64748B", marginBottom: 24, lineHeight: 1.65 }}>
+            <div style={{ fontSize: 13, color: "#5B6B82", marginBottom: 24, lineHeight: 1.65 }}>
               {t("report.thanksDetail", { id: questionId })}
             </div>
             <button
@@ -240,7 +240,7 @@ export default function ReportErrorModal({ questionId, questionText, module, onC
                   borderRadius: 12,
                   border: "1px solid #E2E8F0",
                   background: "transparent",
-                  color: "#64748B",
+                  color: "#5B6B82",
                   fontSize: 13,
                   fontWeight: 600,
                   cursor: "pointer",

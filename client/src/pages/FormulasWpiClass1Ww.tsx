@@ -488,11 +488,11 @@ export default function FormulasWpiClass1Ww() {
                   </div>
                   {card.example && (
                     <div style={{ background: "#0F172A", borderRadius: 6, padding: "8px 12px", fontSize: 13, color: "#CBD5E1", marginBottom: card.notes ? 8 : 0 }}>
-                      <span style={{ color: "#64748B", marginRight: 6 }}>Example:</span>{card.example}
+                      <span style={{ color: "#5B6B82", marginRight: 6 }}>Example:</span>{card.example}
                     </div>
                   )}
                   {card.notes && (
-                    <div style={{ fontSize: 12, color: "#64748B", fontStyle: "italic", marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: "#5B6B82", fontStyle: "italic", marginTop: 4 }}>
                       {card.notes}
                     </div>
                   )}
@@ -536,7 +536,7 @@ export default function FormulasWpiClass1Ww() {
                     <td style={{ padding: "8px 12px", color: "#CBD5E1" }}>{param}</td>
                     <td style={{ padding: "8px 12px", color: "#3B82F6", fontWeight: 600 }}>{range}</td>
                     <td style={{ padding: "8px 12px", color: "#5B6B82" }}>{unit}</td>
-                    <td style={{ padding: "8px 12px", color: "#64748B" }}>{note}</td>
+                    <td style={{ padding: "8px 12px", color: "#5B6B82" }}>{note}</td>
                   </tr>
                 ))}
               </tbody>

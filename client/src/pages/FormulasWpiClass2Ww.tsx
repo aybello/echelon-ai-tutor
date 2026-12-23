@@ -390,7 +390,7 @@ export default function FormulasWpiClass2Ww() {
             <Link href="/wpi" style={{ color: "#34d399", fontSize: 14, textDecoration: "none" }}>
               ← WPI Hub
             </Link>
-            <span style={{ color: "#64748b" }}>›</span>
+            <span style={{ color: "#5B6B82" }}>›</span>
             <span style={{ color: "#5B6B82", fontSize: 14 }}>Class II Wastewater</span>
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 800, color: "#fff", margin: "0 0 8px" }}>
@@ -475,12 +475,12 @@ export default function FormulasWpiClass2Ww() {
                       ))}
                     </ul>
                     <div style={{ background: "#0f172a", borderRadius: 8, padding: "10px 14px", border: "1px solid #1e293b" }}>
-                      <div style={{ fontSize: 12, color: "#64748b", marginBottom: 4 }}>Example:</div>
+                      <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 4 }}>Example:</div>
                       <div style={{ fontSize: 12, color: "#cbd5e1" }}>{card.example}</div>
                       <div style={{ fontSize: 13, color: "#fbbf24", fontWeight: 600, marginTop: 6 }}>→ {card.result}</div>
                     </div>
                     {card.notes && (
-                      <div style={{ marginTop: 10, fontSize: 12, color: "#64748b", fontStyle: "italic" }}>
+                      <div style={{ marginTop: 10, fontSize: 12, color: "#5B6B82", fontStyle: "italic" }}>
                         💡 {card.notes}
                       </div>
                     )}

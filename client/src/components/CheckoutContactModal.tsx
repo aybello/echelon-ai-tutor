@@ -149,7 +149,7 @@ export default function CheckoutContactModal({
             justifyContent: "center",
             cursor: "pointer",
             fontSize: 15,
-            color: "#64748B",
+            color: "#5B6B82",
             lineHeight: 1,
             padding: 0,
           }}
@@ -185,7 +185,7 @@ export default function CheckoutContactModal({
           >
             Almost there!
           </h2>
-          <p style={{ color: "#64748B", fontSize: 13, lineHeight: 1.6, margin: 0 }}>
+          <p style={{ color: "#5B6B82", fontSize: 13, lineHeight: 1.6, margin: 0 }}>
             Enter your contact info to proceed to secure checkout for{" "}
             <strong style={{ color: "#1D4ED8" }}>{productName}</strong>
             {priceLabel ? ` (${priceLabel})` : ""}.

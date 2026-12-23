@@ -350,13 +350,13 @@ export default function FormulasWpiClass4Ww() {
         <div style={{ marginBottom: 24 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
             <Link href="/wpi">
-              <button style={{ background: "none", border: "none", color: "#64748B", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
+              <button style={{ background: "none", border: "none", color: "#5B6B82", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
                 ← WPI Exams
               </button>
             </Link>
             <span style={{ color: "#CBD5E1" }}>·</span>
             <Link href={study.practiceHref}>
-              <button style={{ background: "none", border: "none", color: "#64748B", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
+              <button style={{ background: "none", border: "none", color: "#5B6B82", fontSize: 13, cursor: "pointer", padding: 0, fontFamily: "inherit" }}>
                 {study.course ? `${study.course.shortName} Practice` : "Choose a course to practice"}
               </button>
             </Link>
@@ -373,7 +373,7 @@ export default function FormulasWpiClass4Ww() {
               <h1 style={{ fontFamily: "'Sora', sans-serif", fontSize: "clamp(20px, 3vw, 26px)", fontWeight: 900, color: "#0F172A", margin: 0 }}>
                 WPI Class IV Wastewater Formula Sheet
               </h1>
-              <p style={{ fontSize: 13, color: "#64748B", margin: "4px 0 0" }}>
+              <p style={{ fontSize: 13, color: "#5B6B82", margin: "4px 0 0" }}>
                 Advanced process control · BNR · Biogas · Biosolids · Asset management · Emergency response
               </p>
             </div>
@@ -454,7 +454,7 @@ export default function FormulasWpiClass4Ww() {
                     </div>
                     <div style={{ marginBottom: 10 }}>
                       {card.variables.map((v, i) => (
-                        <div key={i} style={{ fontSize: 12, color: "#64748B", marginBottom: 3, lineHeight: 1.4 }}>
+                        <div key={i} style={{ fontSize: 12, color: "#5B6B82", marginBottom: 3, lineHeight: 1.4 }}>
                           • {v}
                         </div>
                       ))}
@@ -493,7 +493,7 @@ export default function FormulasWpiClass4Ww() {
             <div style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 4 }}>
               Ready to test your knowledge?
             </div>
-            <div style={{ fontSize: 12, color: "#64748B" }}>
+            <div style={{ fontSize: 12, color: "#5B6B82" }}>
               Practice quiz · Timed mock with 100 scored questions
             </div>
           </div>

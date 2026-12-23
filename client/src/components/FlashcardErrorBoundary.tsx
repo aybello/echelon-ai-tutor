@@ -112,7 +112,7 @@ export default class FlashcardErrorBoundary extends Component<Props, State> {
           >
             <summary
               style={{
-                color: "#64748b",
+                color: "#5B6B82",
                 fontSize: "0.8rem",
                 userSelect: "none",
               }}

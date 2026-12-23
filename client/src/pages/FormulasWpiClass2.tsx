@@ -697,8 +697,8 @@ export default function FormulasWpiClass2() {
                   <table style={{ width: "100%", borderCollapse: "collapse" as const }}>
                     <thead>
                       <tr style={{ background: "#F8FAFC" }}>
-                        <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "#64748B", textTransform: "uppercase" as const, letterSpacing: "0.05em", borderBottom: "1px solid #E2E8F0" }}>Parameter</th>
-                        <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "#64748B", textTransform: "uppercase" as const, letterSpacing: "0.05em", borderBottom: "1px solid #E2E8F0" }}>Value / Range</th>
+                        <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.05em", borderBottom: "1px solid #E2E8F0" }}>Parameter</th>
+                        <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase" as const, letterSpacing: "0.05em", borderBottom: "1px solid #E2E8F0" }}>Value / Range</th>
                       </tr>
                     </thead>
                     <tbody>

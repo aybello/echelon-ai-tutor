@@ -156,7 +156,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
                   <span style={{ fontSize: 18, fontWeight: 800, color: passed ? "#059669" : "#DC2626" }}>
                     {Math.round(pct * 100)}%
                   </span>
-                  <span style={{ fontSize: 11, color: "#64748B" }}>
+                  <span style={{ fontSize: 11, color: "#5B6B82" }}>
                     {r.score}/{r.total} correct
                   </span>
                   {isLatest && (

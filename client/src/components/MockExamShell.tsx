@@ -1213,7 +1213,7 @@ function MockExamWorkspace({
             <div style={{ textAlign: "center", marginBottom: 40 }}>
               <div style={{ width: 72, height: 72, borderRadius: 20, background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, margin: "0 auto 16px" }}>📋</div>
               <h1 style={{ fontSize: 26, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
-              <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+              <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
                 {t("mock.intro.summary", {
                   questions: EXAM_QUESTIONS,
                   hours: Math.round(EXAM_DURATION / 3600),
@@ -1317,7 +1317,7 @@ function MockExamWorkspace({
                   ? " Mississippi allows four hours for this treatment exam. This practice timer follows that limit."
                   : " South Carolina allows four hours for the Class A exam. This practice timer follows that limit.")}
                 {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
-              </p> : infoLine && <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
+              </p> : infoLine && <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
               {extendedChoice && <div className="mes-grade-choice">
                 <label htmlFor="mes-length">Practice length</label>
                 <select id="mes-length" disabled={startMock.isPending} value={extended ? "110" : "100"}
@@ -1586,7 +1586,7 @@ function MockExamWorkspace({
                     </div>
                     {weighted && <p className="mb-2 text-xs text-slate-600">{pointsLabel(i)}</p>}
                     {q.scored === false && <p className="mb-2 text-xs text-slate-600">{t("mock.review.unscoredItem")}</p>}
-                    {!reviewAvailable ? <div style={{ fontSize: 12, color: "#64748B" }}>{t("mock.review.unavailable")}</div> : <>
+                    {!reviewAvailable ? <div style={{ fontSize: 12, color: "#5B6B82" }}>{t("mock.review.unavailable")}</div> : <>
                     {!wasSkipped && !isCorrect && (
                       <div style={{ fontSize: 12, color: "#DC2626", marginBottom: 4 }}>{t("mock.review.yourAnswer")} {q.options[a.selected!].replace(/^[A-Da-d][.):]\s*/, "")}</div>
                     )}
@@ -1594,7 +1594,7 @@ function MockExamWorkspace({
                     {q.explanation && (
                       <details onToggle={event => {
                         if (event.currentTarget.open) observeActivity({ action: "explanation_opened", itemId: activityItemId(q) });
-                      }} style={{ fontSize: 12, color: "#64748B", lineHeight: 1.5, marginBottom: 4 }}>
+                      }} style={{ fontSize: 12, color: "#5B6B82", lineHeight: 1.5, marginBottom: 4 }}>
                         <summary style={{ cursor: "pointer", fontWeight: 600 }}>{t("mock.review.showExplanation")}</summary>
                         <div style={{ whiteSpace: "pre-line" }}>{q.explanation}</div>
                       </details>
@@ -1686,7 +1686,7 @@ function MockExamWorkspace({
                 borderRadius: 8,
                 border: "1.5px solid #E2E8F0",
                 background: "#F8FAFC",
-                color: "#64748B",
+                color: "#5B6B82",
                 fontWeight: 600,
                 fontSize: 12,
                 cursor: "pointer",
@@ -1700,7 +1700,7 @@ function MockExamWorkspace({
             </button>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A" }}>
               Q{currentIdx + 1} / {questions.length}
-              <span style={{ marginLeft: 12, fontSize: 12, color: "#64748B", fontWeight: 500 }}>
+              <span style={{ marginLeft: 12, fontSize: 12, color: "#5B6B82", fontWeight: 500 }}>
                 {t("mock.active.answeredFlagged", { answered, flagged: flagged.length })}
               </span>
             </div>
@@ -1721,7 +1721,7 @@ function MockExamWorkspace({
         {/* Mobile-only progress bar — hidden on desktop where the navigator sidebar is visible */}
         <div className="mes-mobile-progress" style={{ maxWidth: 1100, margin: "6px auto 0", display: "none" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "#64748B" }}>
+            <span style={{ fontSize: 11, fontWeight: 600, color: "#5B6B82" }}>
               {t("mock.active.answeredOfTotal", { answered, total: questions.length })}
             </span>
             <span style={{ fontSize: 11, fontWeight: 600, color: flagged.length > 0 ? "#D97706" : "#94A3B8" }}>

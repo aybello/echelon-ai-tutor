@@ -266,7 +266,7 @@ export default function QuizGate({
               justifyContent: "center",
               cursor: "pointer",
               fontSize: 15,
-              color: "#64748B",
+              color: "#5B6B82",
               lineHeight: 1,
               padding: 0,
               flexShrink: 0,
@@ -298,12 +298,12 @@ export default function QuizGate({
             <div style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 14, padding: "14px 16px", marginBottom: 14, textAlign: "left" }}>
               <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
                 <div>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: "#64748B", letterSpacing: "0.08em" }}>{t("access.previewResult")}</div>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: "#5B6B82", letterSpacing: "0.08em" }}>{t("access.previewResult")}</div>
                   <div style={{ fontSize: 15, fontWeight: 800, color: "#0F172A" }}>{diagnostic.label}</div>
                 </div>
                 <div style={{ textAlign: "right" }}>
                   <div style={{ fontSize: 24, fontWeight: 900, color: "#1D4ED8" }}>{diagnostic.score}%</div>
-                  <div style={{ fontSize: 10, color: "#64748B" }}>{t("access.correctRatio", { correct: diagnostic.correct, total: diagnostic.total })}</div>
+                  <div style={{ fontSize: 10, color: "#5B6B82" }}>{t("access.correctRatio", { correct: diagnostic.correct, total: diagnostic.total })}</div>
                 </div>
               </div>
               {diagnostic.weakTopics.length > 0 && (
@@ -371,7 +371,7 @@ export default function QuizGate({
                   </button>
                 </>}
                 {checkoutError && <p role="alert" style={{ color: "#B91C1C", fontSize: 11, marginTop: 8, textAlign: "center" }}>{checkoutError}</p>}
-                <p style={{ fontSize: 11, color: "#64748B", marginTop: 8, textAlign: "center" }}>
+                <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 8, textAlign: "center" }}>
                   {t("access.paymentTerms")}
                 </p>
               </div>
@@ -392,7 +392,7 @@ export default function QuizGate({
                       <label htmlFor="quiz-gate-plan-email" style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0F172A", marginBottom: 2 }}>
                         {t("access.planPrompt")}
                       </label>
-                      <p style={{ margin: "0 0 8px", fontSize: 11, color: "#64748B", lineHeight: 1.45 }}>
+                      <p style={{ margin: "0 0 8px", fontSize: 11, color: "#5B6B82", lineHeight: 1.45 }}>
                         {t("access.planExplainer")}
                       </p>
                       <div style={{ display: "flex", gap: 6 }}>

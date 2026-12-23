@@ -708,7 +708,7 @@ export default function FormulasWpiClass1() {
                     {/* Variables */}
                     {f.variables && f.variables.length > 0 && (
                       <div>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, marginTop: 16 }}>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8, marginTop: 16 }}>
                           Variables
                         </div>
                         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -736,7 +736,7 @@ export default function FormulasWpiClass1() {
                         border: "1px solid #E2E8F0",
                         padding: "14px 16px",
                       }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
+                        <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>
                           Worked Example
                         </div>
                         <div style={{ fontSize: 13, color: "#334155", marginBottom: 8, lineHeight: 1.6 }}>

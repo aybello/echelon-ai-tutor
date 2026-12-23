@@ -99,7 +99,7 @@ export default function MathPractice() {
             <div className="math-tip" key={tip.title} style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 14, padding: "16px 18px" }}>
               <div style={{ fontSize: 20, marginBottom: 8 }}>{tip.icon}</div>
               <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A", marginBottom: 4 }}>{tip.title}</div>
-              <div style={{ fontSize: 12, color: "#64748B", lineHeight: 1.6 }}>{tip.desc}</div>
+              <div style={{ fontSize: 12, color: "#5B6B82", lineHeight: 1.6 }}>{tip.desc}</div>
             </div>
           ))}
         </div>
@@ -130,7 +130,7 @@ export default function MathPractice() {
                   >
                     <div>
                       <div style={{ fontSize: 13, fontWeight: 700, color: item.color, marginBottom: 2 }}>{item.label}</div>
-                      <div style={{ fontSize: 11, color: "#64748B" }}>{item.sub}</div>
+                      <div style={{ fontSize: 11, color: "#5B6B82" }}>{item.sub}</div>
                     </div>
                     <div style={{ textAlign: "right" as const, flexShrink: 0 }}>
                       <div className="math-count" style={{ fontSize: 11, fontWeight: 700, color: "#7C3AED", background: "#F5F3FF", padding: "3px 8px", borderRadius: 6, marginBottom: 4 }}>

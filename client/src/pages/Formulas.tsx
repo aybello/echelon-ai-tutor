@@ -627,7 +627,7 @@ function FormulaCard({ formula, color, bg }: { formula: Formula; color: string; 
             fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
             fontSize: 13,
             fontWeight: 700,
-            color: color,
+            color: readable,
             background: `${color}12`,
             padding: "6px 12px",
             borderRadius: 8,
@@ -1025,6 +1025,9 @@ function FormulaCardWrapper({
   const [localExpand, setLocalExpand] = useState(false);
   const isExpanded = forceExpand || localExpand;
   const toggleExpanded = () => setLocalExpand(value => !value);
+  const detailsId = `formula-details-${formula.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
+  // Section colours are tuned for borders and icons; darken them for text on their own tint.
+  const readable = `color-mix(in srgb, ${color} 72%, #0F172A)`;
 
   return (
     <div className="learning-redesign-formula-card" style={{
@@ -1038,16 +1041,6 @@ function FormulaCardWrapper({
       {/* Header */}
       <div
         className="learning-redesign-formula-card__header"
-        role="button"
-        tabIndex={0}
-        aria-expanded={isExpanded}
-        aria-controls={`formula-details-${formula.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`}
-        onKeyDown={event => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            toggleExpanded();
-          }
-        }}
         onClick={toggleExpanded}
         style={{
           padding: "16px 20px",
@@ -1075,7 +1068,7 @@ function FormulaCardWrapper({
             fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace",
             fontSize: 13,
             fontWeight: 700,
-            color: color,
+            color: readable,
             background: `${color}12`,
             padding: "6px 12px",
             borderRadius: 8,
@@ -1090,26 +1083,39 @@ function FormulaCardWrapper({
             </div>
           )}
           {formula.useWhen && (
-            <div style={{ fontSize: 12, color: "#64748B", marginTop: 8, lineHeight: 1.45 }}>
+            <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 8, lineHeight: 1.45 }}>
               <strong style={{ color: "#334155" }}>Use when:</strong> {formula.useWhen}
             </div>
           )}
         </div>
-        <div style={{
-          fontSize: 13,
-          color: isExpanded ? color : "#475569",
-          fontWeight: 700,
-          flexShrink: 0,
-          marginTop: 2,
-          transition: "color 0.15s",
-        }}>
+        {/* The whole header opens on click; this button is the keyboard and screen-reader control. */}
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={isExpanded ? detailsId : undefined}
+          aria-label={`${isExpanded ? "Less" : "More"} about ${formula.name}`}
+          onClick={event => { event.stopPropagation(); toggleExpanded(); }}
+          style={{
+            fontSize: 13,
+            fontFamily: "inherit",
+            color: isExpanded ? readable : "#475569",
+            fontWeight: 700,
+            flexShrink: 0,
+            minHeight: 36,
+            padding: "0 4px",
+            border: "none",
+            background: "transparent",
+            cursor: "pointer",
+            transition: "color 0.15s",
+          }}
+        >
           {isExpanded ? "▲ Less" : "▼ More"}
-        </div>
+        </button>
       </div>
 
       {/* Expanded content */}
       {isExpanded && (
-        <div id={`formula-details-${formula.name.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`} style={{ padding: "0 20px 20px", animation: "fadeDown 0.2s ease both" }}>
+        <div id={detailsId} style={{ padding: "0 20px 20px", animation: "fadeDown 0.2s ease both" }}>
           {/* Variables */}
           {formula.variables && formula.variables.length > 0 && (
             <div style={{ marginBottom: 14 }}>

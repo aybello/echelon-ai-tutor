@@ -553,7 +553,7 @@ export default function FormulasWW1() {
                     {f.formula}
                   </div>
                   {f.units && (
-                    <div style={{ fontSize: 12, color: "#64748B", marginBottom: 8 }}>Units: <strong>{f.units}</strong></div>
+                    <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 8 }}>Units: <strong>{f.units}</strong></div>
                   )}
                   {f.variables && f.variables.length > 0 && (
                     <div style={{ marginBottom: 10 }}>
@@ -594,7 +594,7 @@ export default function FormulasWW1() {
             <span style={{ background: "#F0FDF4", borderRadius: 10, padding: "10px 18px", fontSize: 13, fontWeight: 700, color: "#15803D", cursor: "pointer" }}>📋 Mock Exam →</span>
           </Link>
           <Link href="/formulas-ww2" style={{ textDecoration: "none" }}>
-            <span style={{ background: "#F8FAFC", borderRadius: 10, padding: "10px 18px", fontSize: 13, fontWeight: 700, color: "#64748B", cursor: "pointer" }}>Class 2 WW Formulas →</span>
+            <span style={{ background: "#F8FAFC", borderRadius: 10, padding: "10px 18px", fontSize: 13, fontWeight: 700, color: "#5B6B82", cursor: "pointer" }}>Class 2 WW Formulas →</span>
           </Link>
         </div>
       </div>

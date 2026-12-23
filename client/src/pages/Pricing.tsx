@@ -1213,7 +1213,7 @@ function TeamSeatCalculator() {
           onChange={(e) => setSeats(Number(e.target.value))}
           style={{ width: "100%", accentColor: "#2563EB", cursor: "pointer" }}
         />
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#64748B", marginTop: 4 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "#5B6B82", marginTop: 4 }}>
           <span>5 (minimum)</span>
           <span>100</span>
         </div>
@@ -1224,18 +1224,18 @@ function TeamSeatCalculator() {
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(perSeatAvg)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
+          <div style={{ fontSize: 11, color: "#5B6B82" }}>{period}</div>
         </div>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>Total</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(totalCents)}</div>
-          <div style={{ fontSize: 11, color: "#64748B" }}>{period}</div>
+          <div style={{ fontSize: 11, color: "#5B6B82" }}>{period}</div>
         </div>
         {savings > 0 && (
           <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(34,197,94,0.12)", textAlign: "center" }}>
             <div style={{ fontSize: 11, color: "#4ADE80", fontWeight: 700, marginBottom: 4 }}>{tr("You Save", "Vous économisez")}</div>
             <div style={{ fontSize: 22, fontWeight: 900, color: "#4ADE80" }}>{fmt(savings)}</div>
-            <div style={{ fontSize: 11, color: "#64748B" }}>{tr("vs. list price", "par rapport au prix courant")}</div>
+            <div style={{ fontSize: 11, color: "#5B6B82" }}>{tr("vs. list price", "par rapport au prix courant")}</div>
           </div>
         )}
       </div>
@@ -1498,7 +1498,7 @@ export default function Pricing() {
         {/* ── Buyer-led pricing decision ── */}
         <section style={{ maxWidth: 860, margin: "0 auto 40px" }} aria-labelledby="pricing-path-heading">
           <div style={{ textAlign: "center", marginBottom: 18 }}>
-            <p style={{ margin: 0, fontSize: 12, color: "#64748B", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>{tr("Step 1", "Étape 1")}</p>
+            <p style={{ margin: 0, fontSize: 12, color: "#5B6B82", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>{tr("Step 1", "Étape 1")}</p>
             <h2 id="pricing-path-heading" style={{ margin: "6px 0 0", color: "#0F172A", fontSize: 26, fontWeight: 900 }}>{tr("Who is buying access?", "Qui achète l’accès?")}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
@@ -1513,7 +1513,7 @@ export default function Pricing() {
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><User size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For myself", "Pour moi")}</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose one certification course with 12 months of individual access.", "Choisissez un cours de certification avec 12 mois d’accès individuel.")}</p>
+              <p style={{ margin: "6px 0 0", color: "#5B6B82", fontSize: 13, lineHeight: 1.5 }}>{tr("Choose one certification course with 12 months of individual access.", "Choisissez un cours de certification avec 12 mois d’accès individuel.")}</p>
               <div style={{ marginTop: 12, color: "#2563EB", fontSize: 13, fontWeight: 800 }}>{tr("Choose an Exam Pass →", "Choisissez un accès à un examen →")}</div>
             </button>
             <button
@@ -1526,7 +1526,7 @@ export default function Pricing() {
             >
               <div style={{ fontSize: 25, marginBottom: 10 }}><Building2 size={28} color="#1757B8" aria-hidden="true" /></div>
               <div style={{ fontSize: 18, fontWeight: 850, color: "#0F172A" }}>{tr("For my team", "Pour mon équipe")}</div>
-              <p style={{ margin: "6px 0 0", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>{isUSPreparation ? tr("Tell us your state, operator count and exam goals so we can confirm course fit.", "Indiquez votre État, le nombre d’opérateurs et les examens visés pour vérifier les cours qui conviennent.") : tr("Choose a six-month or annual subscription, or buy individual course passes with Teams Flex.", "Choisissez un abonnement de six ou douze mois ou achetez des accès par cours avec Équipes Flex.")}</p>
+              <p style={{ margin: "6px 0 0", color: "#5B6B82", fontSize: 13, lineHeight: 1.5 }}>{isUSPreparation ? tr("Tell us your state, operator count and exam goals so we can confirm course fit.", "Indiquez votre État, le nombre d’opérateurs et les examens visés pour vérifier les cours qui conviennent.") : tr("Choose a six-month or annual subscription, or buy individual course passes with Teams Flex.", "Choisissez un abonnement de six ou douze mois ou achetez des accès par cours avec Équipes Flex.")}</p>
               <div className="pricing-team-plan-action" style={{ marginTop: 12, color: "#1757B8", fontSize: 13, fontWeight: 800 }}>{isUSPreparation ? tr("Discuss US team training →", "Discuter de la formation aux États-Unis →") : tr("Build a team plan →", "Créez un forfait d’équipe →")}</div>
             </button>
           </div>
@@ -1581,7 +1581,7 @@ export default function Pricing() {
             <h2>{tr("Annual All-Access Subscriptions", "Abonnements annuels à accès intégral")}</h2>
             <span className="section-badge" style={{ background: "#F5F3FF", color: "#7C3AED", borderColor: "#C4B5FD" }}>{tr("New", "Nouveau")}</span>
           </div>
-          <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 20px", lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 20px", lineHeight: 1.5 }}>
             {isUS && !isUSPreparation
               ? tr("Subscribe annually and unlock every exam type for your class level. All four WPI tracks included: Water Treatment, Wastewater Treatment, Water Distribution, and Wastewater Collection. Prices in USD.", "Abonnez-vous pour un an et accédez à tous les types d’examens de votre classe. Les quatre filières WPI sont incluses : traitement de l’eau potable, traitement des eaux usées, distribution de l’eau potable et collecte des eaux usées. Prix en USD.")
               : tr("Legacy annual plans remain active under their original terms. New individual access is available as a 12-month Exam Pass for one selected certification course.", "Les anciens forfaits annuels restent actifs selon leurs conditions d’origine. Les nouveaux accès individuels sont offerts sous forme d’accès de 12 mois à un examen pour un seul cours de certification au choix.")}
@@ -1632,7 +1632,7 @@ export default function Pricing() {
             <div style={{ maxWidth: 520, margin: "0 auto 12px", background: selectedAnnualSubscription.highlight ? "linear-gradient(135deg, #F5F3FF, #EDE9FE)" : "#fff", border: selectedAnnualSubscription.highlight ? "2px solid #A78BFA" : "1.5px solid #E2E8F0", borderRadius: 16, padding: 24, textAlign: "left" }}>
               {selectedAnnualSubscription.badge && <div style={{ display: "inline-block", marginBottom: 10, padding: "4px 10px", borderRadius: 20, color: "#fff", background: "#7C3AED", fontSize: 10, fontWeight: 800, letterSpacing: "0.05em" }}>{selectedAnnualSubscription.badge}</div>}
               <div style={{ fontSize: 12, color: "#7C3AED", fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase" }}>{selectedAnnualSubscription.label} All-Access</div>
-              <div style={{ marginTop: 5, fontSize: 30, color: "#0F172A", fontWeight: 900 }}>{selectedAnnualSubscription.price}<span style={{ color: "#64748B", fontSize: 14, fontWeight: 600 }}>{tr("/year", "/an")}</span></div>
+              <div style={{ marginTop: 5, fontSize: 30, color: "#0F172A", fontWeight: 900 }}>{selectedAnnualSubscription.price}<span style={{ color: "#5B6B82", fontSize: 14, fontWeight: 600 }}>{tr("/year", "/an")}</span></div>
               <p style={{ margin: "8px 0 14px", color: "#475569", fontSize: 14 }}>{selectedAnnualSubscription.tagline}</p>
               <ul style={{ margin: "0 0 18px", paddingLeft: 18, color: "#334155", fontSize: 13, lineHeight: 1.8 }}>
                 <li>{tr("All included certification tracks for this level", "Tous les parcours de certification inclus pour ce niveau")}</li>
@@ -1642,7 +1642,7 @@ export default function Pricing() {
               <SubscriptionCheckoutButton tier={selectedAnnualSubscription.tier} province={subProvince} label={`Subscribe — ${selectedAnnualSubscription.price}/year`} priceLabel={`${selectedAnnualSubscription.price}/year`} currency={isUS ? "usd" : "cad"} />
             </div>
           ) : (
-            <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>{tr("Choose an annual option above to see one clear price and checkout option.", "Choisissez une option annuelle ci-dessus pour voir un prix clair et une option de paiement.")}</div>
+            <div style={{ padding: "24px", textAlign: "center", color: "#5B6B82", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>{tr("Choose an annual option above to see one clear price and checkout option.", "Choisissez une option annuelle ci-dessus pour voir un prix clair et une option de paiement.")}</div>
           )}
 
           {(() => {
@@ -1692,9 +1692,9 @@ export default function Pricing() {
                         </div>
                         <div style={{ fontSize: 26, fontWeight: 900, color: "#0F172A", lineHeight: 1 }}>
                           {tier.price}
-                          <span style={{ fontSize: 13, fontWeight: 500, color: "#64748B" }}>{tr("/yr", "/an")}</span>
+                          <span style={{ fontSize: 13, fontWeight: 500, color: "#5B6B82" }}>{tr("/yr", "/an")}</span>
                         </div>
-                        <div style={{ fontSize: 12, color: "#64748B", marginTop: 4 }}>{tier.tagline}</div>
+                        <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 4 }}>{tier.tagline}</div>
                       </div>
                       <ul style={{ margin: 0, padding: "0 0 0 14px", fontSize: 12, color: "#475569", lineHeight: 1.8 }}>
                         <li style={{ color: "#334155" }}>Water Treatment &amp; Wastewater Treatment</li>
@@ -1758,7 +1758,7 @@ export default function Pricing() {
                     return <option key={product.key} value={product.key}>{grade && `${grade} · `}{product.shortName} — {priceLabel(product.key, isUSPreparation)}</option>;
                   })}
                 </select>
-                <p style={{ fontSize: 12, color: "#64748B", margin: "8px 0 0" }}>{liveCourseLabel}. {tr("Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.", "L'accès choisi comprend les questions de pratique, les examens blancs, les cartes mémoire, les ressources d'étude et le Tuteur IA pour ce cours.")}</p>
+                <p style={{ fontSize: 12, color: "#5B6B82", margin: "8px 0 0" }}>{liveCourseLabel}. {tr("Your selected pass includes practice questions, mock exams, flashcards, study resources, and the AI Tutor for that course.", "L'accès choisi comprend les questions de pratique, les examens blancs, les cartes mémoire, les ressources d'étude et le Tuteur IA pour ce cours.")}</p>
               </div>
 
               {selectedIndividualProduct ? (
@@ -1779,7 +1779,7 @@ export default function Pricing() {
                   <a href={canadianPassHref} style={{ color: "#1757B8", textDecoration: "underline" }}>{tr("View this WPI pass on our Canadian site", "Voir ce cours WPI sur notre site canadien")}</a>
                 </p>
               ) : (
-                <div style={{ padding: "24px", textAlign: "center", color: "#64748B", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>
+                <div style={{ padding: "24px", textAlign: "center", color: "#5B6B82", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>
                   {commercialAvailability.isLoading ? tr("Checking the verified question banks available for purchase…", "Vérification des banques de questions validées offertes à l’achat…") : commercialAvailability.isError ? tr("We could not check course availability. Please reload to retry.", "Impossible de vérifier la disponibilité des cours. Veuillez recharger la page pour réessayer.") : pricingSelection.requestedProductKey ? tr("Your requested course is not currently open for purchase. Choose another course explicitly or join the course launch list.", "Le cours demandé n’est actuellement pas offert à l’achat. Sélectionnez vous-même un autre cours ou inscrivez-vous à la liste de lancement du cours.") : tr("Pick an available course above to see one clear price and your checkout option.", "Choisissez un cours disponible ci-dessus pour voir un prix unique clairement indiqué et votre option de paiement.")}
                 </div>
               )}
@@ -1801,7 +1801,7 @@ export default function Pricing() {
               <h2>🍁 Ontario — MOECP / OWWCO</h2>
               <span className="section-badge" style={{ background: "#FEF2F2", color: "#B91C1C", borderColor: "#FECACA" }}>{tr("✓ Live", "✓ En ligne")}</span>
             </div>
-            <p style={{ fontSize: 13, color: "#64748B", margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: 13, color: "#5B6B82", margin: 0, lineHeight: 1.5 }}>
               Ontario operator certification exams regulated by MOECP and administered by OWWCO. OIT through Class 4 Water &amp; Wastewater.
             </p>
           </div>
@@ -1902,7 +1902,7 @@ export default function Pricing() {
               <h2>🌊 WPI — BC / AB / SK / MB</h2>
               <span className="section-badge" style={{ background: "#ECFEFF", color: "#0E7490", borderColor: "#A5F3FC" }}>{tr("✓ Live", "✓ En ligne")}</span>
             </div>
-            <p style={{ fontSize: 13, color: "#64748B", margin: "0 0 20px", lineHeight: 1.5 }}>
+            <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 20px", lineHeight: 1.5 }}>
               {tr("Independent preparation aligned with published WPI Need-to-Know Criteria. Confirm your authority's current requirements.", "Préparation indépendante conforme aux critères de connaissances essentielles publiés par WPI. Vérifiez les exigences en vigueur auprès de votre organisme de réglementation.")}
             </p>
             {/* WPI Water row */}
@@ -1952,7 +1952,7 @@ export default function Pricing() {
           <h3 style={{ fontSize: 18, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
             {tr("Everything you need to pass — included with your Exam Pass", "Tout pour réussir — inclus dans votre accès à l’examen")}
           </h3>
-          <p style={{ color: "#64748B", fontSize: 14, margin: "0 0 8px" }}>
+          <p style={{ color: "#5B6B82", fontSize: 14, margin: "0 0 8px" }}>
             {tr("Individual Exam Passes are one-time purchases with no renewal. Grandfathered annual subscriptions continue through their paid term if renewal is cancelled.", "Les accès individuels à l’examen sont des achats uniques sans renouvellement. Les abonnements annuels bénéficiant de droits acquis restent actifs jusqu’à la fin de la période payée si le renouvellement est annulé.")}
           </p>
           <p className="pricing-trust-caption" style={{ color: "#5B6B82", fontSize: 12, margin: "0 0 24px" }}>
@@ -2035,7 +2035,7 @@ export default function Pricing() {
       {/* FAQ Section */}
       <div style={{ marginTop: 64, maxWidth: 720, margin: "64px auto 0" }}>
         <h3 style={{ fontSize: 22, fontWeight: 900, color: "#0F172A", textAlign: "center", marginBottom: 8 }}>{tr("Frequently Asked Questions", "Foire aux questions")}</h3>
-        <p style={{ color: "#64748B", fontSize: 14, textAlign: "center", marginBottom: 32 }}>{tr("Everything you need to know before purchasing.", "Tout ce que vous devez savoir avant d’acheter.")}</p>
+        <p style={{ color: "#5B6B82", fontSize: 14, textAlign: "center", marginBottom: 32 }}>{tr("Everything you need to know before purchasing.", "Tout ce que vous devez savoir avant d’acheter.")}</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {[
             {
@@ -2077,7 +2077,7 @@ export default function Pricing() {
           ))}
         </div>
         <div style={{ textAlign: "center", marginTop: 32, padding: "20px", background: "#F8FAFC", borderRadius: 12, border: "1px solid #E2E8F0" }}>
-          <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px" }}>{tr("Still have questions?", "Vous avez encore des questions?")}</p>
+          <p style={{ color: "#5B6B82", fontSize: 13, margin: "0 0 8px" }}>{tr("Still have questions?", "Vous avez encore des questions?")}</p>
           <a className="pricing-support-link" href="mailto:abello@echeloninstitute.ca?subject=Pricing%20Question" style={{ color: "#3B82F6", fontWeight: 700, fontSize: 13 }}>Email abello@echeloninstitute.ca →</a>
         </div>
       </div>
@@ -2237,12 +2237,12 @@ function ProductCard({
           </div>
           <span style={{
             display: "inline-block",
-            fontSize: 11, color: "#64748B", fontWeight: 500,
+            fontSize: 11, color: "#5B6B82", fontWeight: 500,
             background: "#F8FAFC", border: "1px solid #E2E8F0",
             borderRadius: 20, padding: "2px 10px",
           whiteSpace: "nowrap",
           }}>{tr("One-time payment · 12 months access", "Paiement unique · 12 mois d’accès")}</span>
-          <p style={{ margin: "6px 0 0", fontSize: 12, color: "#64748B" }}>
+          <p style={{ margin: "6px 0 0", fontSize: 12, color: "#5B6B82" }}>
             {tr("Plus applicable tax, calculated at checkout.", "Taxes applicables en sus, calculées au paiement.")}
           </p>
         </div>
@@ -2265,7 +2265,7 @@ function ProductCard({
           jurisdiction={jurisdiction}
         />}
         {product.available && quizHref && (
-          <Link href={quizHref} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#64748B", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
+          <Link href={quizHref} style={{ display: "block", width: "100%", padding: "9px", background: "transparent", color: "#5B6B82", border: "1px solid #E2E8F0", borderRadius: 10, fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", textAlign: "center", boxSizing: "border-box" }}>
             {tr("Try Free →", "Essayer gratuitement →")}
           </Link>
         )}
@@ -2319,7 +2319,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         <span className="pricing-faq-indicator" style={{ fontSize: 18, color: "#5B6B82", flexShrink: 0, transform: open ? "rotate(45deg)" : "none", transition: "transform 0.2s" }}>+</span>
       </button>
       {open && (
-        <div style={{ padding: "0 20px 16px", fontSize: 13, color: "#64748B", lineHeight: 1.7, borderTop: "1px solid #F1F5F9" }}>
+        <div style={{ padding: "0 20px 16px", fontSize: 13, color: "#5B6B82", lineHeight: 1.7, borderTop: "1px solid #F1F5F9" }}>
           <div style={{ paddingTop: 12 }}>{a}</div>
         </div>
       )}

@@ -87,7 +87,7 @@ export default function DbUnavailable() {
           )}
         </button>
 
-        <p className="text-slate-400 text-xs">
+        <p className="text-slate-500 text-xs">
           If this keeps happening, please contact support.
         </p>
       </div>

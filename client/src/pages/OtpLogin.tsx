@@ -270,7 +270,7 @@ export default function OtpLogin() {
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
               {tr("Sign In with a Code", "Se connecter avec un code")}
             </h1>
-            <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 28px" }}>
+            <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 28px" }}>
               {tr("Enter the email used at checkout or invited by your team. If it matches an eligible account, we'll email a six-digit sign-in code. Verify the code to protect your course access.", "Entrez l’adresse courriel utilisée lors du paiement ou à laquelle votre équipe a envoyé une invitation. Si elle correspond à un compte admissible, nous vous enverrons un code de connexion à six chiffres par courriel. Vérifiez le code pour protéger votre accès aux cours.")}
             </p>
             <form onSubmit={handleEmailSubmit}>
@@ -327,13 +327,13 @@ export default function OtpLogin() {
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
               {tr("Check Your Email", "Vérifiez vos courriels")}
             </h1>
-            <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 6px" }}>
+            <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 6px" }}>
               {tr("Check your inbox for a six-digit sign-in code. Email entered:", "Vérifiez votre boîte de réception pour trouver votre code de connexion à six chiffres. Adresse courriel saisie :")}
             </p>
             <p style={{ color: "#0F172A", fontSize: 15, fontWeight: 700, margin: "0 0 28px" }}>
               {email}
             </p>
-            <p style={{ color: "#64748B", fontSize: 13, lineHeight: 1.6, margin: "0 0 20px" }}>
+            <p style={{ color: "#5B6B82", fontSize: 13, lineHeight: 1.6, margin: "0 0 20px" }}>
               {tr("If no code arrives, confirm you used your checkout or team-invitation email, or", "Si vous ne recevez pas de code, vérifiez que vous avez utilisé l’adresse courriel du paiement ou de l’invitation de votre équipe, ou")} <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8" }}>{tr("contact support", "contactez le soutien")}</a>.
             </p>
             <form onSubmit={handleCodeSubmit}>
@@ -467,7 +467,7 @@ export default function OtpLogin() {
             <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>
               {tr("You're signed in!", "Vous êtes connecté!")}
             </h1>
-            <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
+            <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
               {tr("Welcome back,", "Bon retour,")} <strong>{email}</strong>. {successMessage}…
             </p>
             <a href={success.destination} style={{ ...btnStyle, textDecoration: "none", boxSizing: "border-box" }}>
@@ -502,7 +502,7 @@ export default function OtpLogin() {
             <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: "0 0 8px" }}>
               {tr("Something went wrong", "Une erreur est survenue")}
             </h1>
-            <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
+            <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
               {tr("Please try again or contact support.", "Veuillez réessayer ou contacter le soutien.")}
             </p>
             <button onClick={() => setStep("email")} style={btnStyle}>

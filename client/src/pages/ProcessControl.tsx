@@ -219,7 +219,7 @@ const PID_PARAMS = [
 ];
 
 const CONTROL_MODES = [
-  { id: "manual", label: "Manual", desc: "Operator sets output directly. Used during commissioning, maintenance, or emergency.", color: "#64748B" },
+  { id: "manual", label: "Manual", desc: "Operator sets output directly. Used during commissioning, maintenance, or emergency.", color: "#5B6B82" },
   { id: "auto", label: "Automatic", desc: "PID controller adjusts output based on setpoint vs. measured value. Normal operating mode.", color: "#3B82F6" },
   { id: "cascade", label: "Cascade", desc: "Output of master controller is setpoint for slave controller. Used for flow-controlled chemical dosing.", color: "#8B5CF6" },
   { id: "ratio", label: "Ratio", desc: "Output tracks a ratio to another process variable. Used for chlorine dosing proportional to flow.", color: "#10B981" },

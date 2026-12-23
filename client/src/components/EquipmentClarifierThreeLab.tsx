@@ -465,7 +465,7 @@ export default function EquipmentClarifierThreeLab({
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
               Explore the assembly
             </p>
-            <span className="text-xs font-semibold tabular-nums text-slate-400">
+            <span className="text-xs font-semibold tabular-nums text-slate-500">
               {PART_ORDER[activePart]} / 07
             </span>
           </div>
@@ -477,7 +477,7 @@ export default function EquipmentClarifierThreeLab({
                 aria-pressed={activePart === part.id}
                 className={`min-h-11 rounded-md border px-2.5 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${activePart === part.id ? "border-teal-700 bg-teal-50 text-slate-900" : "border-slate-200 text-slate-600 hover:border-slate-400 hover:bg-slate-50"}`}
               >
-                <span className="mr-1.5 text-[10px] tabular-nums text-slate-400">
+                <span className="mr-1.5 text-[10px] tabular-nums text-slate-500">
                   {PART_ORDER[part.id]}
                 </span>
                 {part.label}
@@ -567,7 +567,7 @@ export default function EquipmentClarifierThreeLab({
                 aria-pressed={activeStage === stage.id}
                 className={`min-h-32 w-full px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-teal-700 ${activeStage === stage.id ? "bg-teal-50" : "hover:bg-slate-50"}`}
               >
-                <span className="text-xs font-semibold tabular-nums text-slate-400">
+                <span className="text-xs font-semibold tabular-nums text-slate-500">
                   {stage.step}
                 </span>
                 <h4 className="mt-2 text-sm font-semibold text-slate-900">

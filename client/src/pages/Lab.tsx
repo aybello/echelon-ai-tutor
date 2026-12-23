@@ -130,7 +130,7 @@ function ChainOfCustody() {
       <div style={{ textAlign: "center", padding: "40px 20px" }}>
         <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
         <div style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 8 }}>Chain of Custody Submitted</div>
-        <div style={{ fontSize: 13, color: "#64748B", marginBottom: 24 }}>{entries.length} sample(s) recorded · {new Date().toLocaleString()}</div>
+        <div style={{ fontSize: 13, color: "#5B6B82", marginBottom: 24 }}>{entries.length} sample(s) recorded · {new Date().toLocaleString()}</div>
         <div style={{ background: "#F0FDF4", borderRadius: 16, padding: "20px", border: "1px solid #BBF7D0", marginBottom: 24, textAlign: "left" }}>
           <div style={{ fontSize: 12, fontWeight: 700, color: "#15803D", marginBottom: 12 }}>📋 Submitted Samples</div>
           {entries.map((e, i) => (
@@ -174,7 +174,7 @@ function ChainOfCustody() {
                 { label: "Sample Temp (°C)", field: "temp" as keyof CoCEntry, placeholder: "e.g. 4.2" },
               ].map(({ label, field, placeholder, type }) => (
                 <div key={field}>
-                  <label style={{ fontSize: 10, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 4 }}>{label}</label>
+                  <label style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 4 }}>{label}</label>
                   <input
                     type={type || "text"}
                     value={entry[field]}
@@ -192,7 +192,7 @@ function ChainOfCustody() {
                 { label: "Hold Time", field: "holdTime" as keyof CoCEntry },
               ].map(({ label, field }) => (
                 <div key={field}>
-                  <label style={{ fontSize: 10, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 4 }}>{label}</label>
+                  <label style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 4 }}>{label}</label>
                   <input
                     value={entry[field]}
                     onChange={e => updateEntry(idx, field, e.target.value)}
@@ -206,7 +206,7 @@ function ChainOfCustody() {
       </div>
 
       <div style={{ display: "flex", gap: 10 }}>
-        <button onClick={addEntry} style={{ flex: 1, padding: "12px", borderRadius: 12, border: "2px dashed #CBD5E1", background: "#F8FAFC", color: "#64748B", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+        <button onClick={addEntry} style={{ flex: 1, padding: "12px", borderRadius: 12, border: "2px dashed #CBD5E1", background: "#F8FAFC", color: "#5B6B82", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
           + Add Sample
         </button>
         <button onClick={() => setSubmitted(true)} style={{ flex: 2, padding: "12px", borderRadius: 12, border: "none", background: "linear-gradient(135deg, #1D4ED8, #1757B8)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
@@ -219,7 +219,7 @@ function ChainOfCustody() {
 
 // ── QA/QC CONTROLS ──
 const QAQC_CONTROLS = [
-  { name: "Field Blank", icon: "⬜", color: "#64748B", purpose: "Detects contamination introduced during sampling/transport", how: "Fill a clean sample bottle with distilled water in the field, process identically to samples", frequency: "1 per 10 samples or per sampling event", passFailCriteria: "Result must be below detection limit (BDL) for all target analytes" },
+  { name: "Field Blank", icon: "⬜", color: "#5B6B82", purpose: "Detects contamination introduced during sampling/transport", how: "Fill a clean sample bottle with distilled water in the field, process identically to samples", frequency: "1 per 10 samples or per sampling event", passFailCriteria: "Result must be below detection limit (BDL) for all target analytes" },
   { name: "Equipment Blank", icon: "🔧", color: "#1D4ED8", purpose: "Detects contamination from sampling equipment (pumps, tubing, bailers)", how: "Rinse equipment with distilled water, collect rinse water as a sample", frequency: "1 per sampling event when reusable equipment is used", passFailCriteria: "Result must be BDL — if not, equipment must be re-cleaned" },
   { name: "Field Duplicate", icon: "🔄", color: "#059669", purpose: "Measures sampling precision (reproducibility)", how: "Collect two separate samples from the same location at the same time", frequency: "1 per 10 samples (10% duplicate rate)", passFailCriteria: "Relative Percent Difference (RPD) ≤ 20% for most parameters" },
   { name: "Matrix Spike", icon: "💉", color: "#D97706", purpose: "Measures method accuracy in the specific sample matrix", how: "Add a known amount of target analyte to a sample aliquot, compare to unspiked result", frequency: "1 per 20 samples or per batch", passFailCriteria: "Spike recovery: 70–130% for most parameters" },
@@ -296,11 +296,11 @@ function LabCalculators() {
       {calcType === "rpd" && (
         <div>
           <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Relative Percent Difference (RPD)</h3>
-          <p style={{ fontSize: 12, color: "#64748B", marginBottom: 20 }}>Used to assess precision between field duplicates. RPD ≤ 20% is typically acceptable.</p>
+          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Used to assess precision between field duplicates. RPD ≤ 20% is typically acceptable.</p>
           <div className="lab-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
             {[["Sample Result", rpd1, setRpd1], ["Duplicate Result", rpd2, setRpd2]].map(([label, val, set]) => (
               <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>{label as string}</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
                 <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
                   style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
               </div>
@@ -311,7 +311,7 @@ function LabCalculators() {
           <div style={{ background: rpdPass ? "#F0FDF4" : "#FEF2F2", borderRadius: 14, padding: "20px", border: `2px solid ${rpdPass ? "#22C55E" : "#EF4444"}`, textAlign: "center" }}>
             <div style={{ fontSize: 32, fontWeight: 900, color: rpdPass ? "#059669" : "#DC2626" }}>{isNaN(rpdVal) ? "—" : `${rpdVal.toFixed(1)}%`}</div>
             <div style={{ fontSize: 13, fontWeight: 700, color: rpdPass ? "#15803D" : "#B91C1C", marginTop: 4 }}>{rpdPass ? "✓ PASS — Acceptable precision" : "✗ FAIL — Re-sample required"}</div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 6 }}>RPD = |A − B| / [(A + B) / 2] × 100</div>
+            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>RPD = |A − B| / [(A + B) / 2] × 100</div>
           </div>
           )}
         </div>
@@ -320,11 +320,11 @@ function LabCalculators() {
       {calcType === "recovery" && (
         <div>
           <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Matrix Spike Recovery</h3>
-          <p style={{ fontSize: 12, color: "#64748B", marginBottom: 20 }}>Acceptable recovery: 70–130%. Outside this range indicates matrix interference or method error.</p>
+          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Acceptable recovery: 70–130%. Outside this range indicates matrix interference or method error.</p>
           <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
             {[["Unspiked Sample", spikeUnspiked, setSpikeUnspiked], ["Spiked Sample", spikeSpiked, setSpikeSpiked], ["Spike Added", spikeAdded, setSpikeAdded]].map(([label, val, set]) => (
               <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>{label as string}</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
                 <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
                   style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
               </div>
@@ -335,7 +335,7 @@ function LabCalculators() {
           <div style={{ background: recoveryPass ? "#F0FDF4" : "#FEF2F2", borderRadius: 14, padding: "20px", border: `2px solid ${recoveryPass ? "#22C55E" : "#EF4444"}`, textAlign: "center" }}>
             <div style={{ fontSize: 32, fontWeight: 900, color: recoveryPass ? "#059669" : "#DC2626" }}>{isNaN(recovery) ? "—" : `${recovery.toFixed(1)}%`}</div>
             <div style={{ fontSize: 13, fontWeight: 700, color: recoveryPass ? "#15803D" : "#B91C1C", marginTop: 4 }}>{recoveryPass ? "✓ PASS — Acceptable recovery (70–130%)" : "✗ FAIL — Outside acceptable range"}</div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 6 }}>Recovery = (Spiked − Unspiked) / Spike Added × 100</div>
+            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>Recovery = (Spiked − Unspiked) / Spike Added × 100</div>
           </div>
           )}
         </div>
@@ -344,11 +344,11 @@ function LabCalculators() {
       {calcType === "dilution" && (
         <div>
           <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Dilution Calculator (C₁V₁ = C₂V₂)</h3>
-          <p style={{ fontSize: 12, color: "#64748B", marginBottom: 20 }}>Used to prepare standards, dilute concentrated samples, or calculate diluted concentrations.</p>
+          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Used to prepare standards, dilute concentrated samples, or calculate diluted concentrations.</p>
           <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
             {[["Initial Conc. C₁", c1, setC1], ["Initial Volume V₁ (mL)", v1, setV1], ["Final Volume V₂ (mL)", v2, setV2]].map(([label, val, set]) => (
               <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>{label as string}</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
                 <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
                   style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
               </div>
@@ -359,7 +359,7 @@ function LabCalculators() {
           <div style={{ background: "#EFF6FF", borderRadius: 14, padding: "20px", border: "2px solid #3B82F6", textAlign: "center" }}>
             <div style={{ fontSize: 32, fontWeight: 900, color: "#1D4ED8" }}>{isNaN(c2) ? "—" : c2.toFixed(3)}</div>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#1E3A5F", marginTop: 4 }}>Final Concentration C₂</div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 6 }}>C₂ = C₁ × V₁ / V₂ = {c1} × {v1} / {v2}</div>
+            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>C₂ = C₁ × V₁ / V₂ = {c1} × {v1} / {v2}</div>
           </div>
           )}
         </div>
@@ -368,11 +368,11 @@ function LabCalculators() {
       {calcType === "bod" && (
         <div>
           <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>BOD₅ Calculation</h3>
-          <p style={{ fontSize: 12, color: "#64748B", marginBottom: 20 }}>Biochemical Oxygen Demand over 5 days at 20°C. Key wastewater treatment performance metric.</p>
+          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Biochemical Oxygen Demand over 5 days at 20°C. Key wastewater treatment performance metric.</p>
           <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
             {[["Initial DO (mg/L)", initialDO, setInitialDO], ["Final DO after 5 days (mg/L)", finalDO, setFinalDO], ["Dilution Factor", dilutionFactor, setDilutionFactor]].map(([label, val, set]) => (
               <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#64748B", display: "block", marginBottom: 6 }}>{label as string}</label>
+                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
                 <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
                   style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
               </div>
@@ -383,7 +383,7 @@ function LabCalculators() {
           <div style={{ background: "#F8FAFC", borderRadius: 14, padding: "20px", border: "2px solid #CBD5E1", textAlign: "center" }}>
             <div style={{ fontSize: 32, fontWeight: 900, color: "#334155" }}>{isNaN(bod) ? "—" : `${bod.toFixed(1)} mg/L`}</div>
             <div style={{ fontSize: 13, fontWeight: 700, color: "#334155", marginTop: 4 }}>Educational BOD₅ arithmetic estimate</div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 6 }}>BOD₅ = (DO_initial − DO_final) × Dilution Factor</div>
+            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>BOD₅ = (DO_initial − DO_final) × Dilution Factor</div>
             <div style={{ fontSize: 11, color: "#374151", marginTop: 8 }}>
               This arithmetic alone is not a valid analytical BOD₅ result or a compliance determination. Method validity, blank/seed corrections, acceptable DO depletion and residual, and applicable regulatory requirements are not evaluated.
             </div>
@@ -516,7 +516,7 @@ export default function Lab() {
                 <thead>
                   <tr style={{ background: "#F8FAFC" }}>
                     {["Parameter", "Unit", "MAC", "AO/Target", "Ontario Standard", "Method", "Hold Time", "Preservation", "Container"].map(h => (
-                      <th key={h} style={{ padding: "10px 10px", textAlign: "left", fontWeight: 700, color: "#64748B", borderBottom: "2px solid #E2E8F0", fontSize: 10, whiteSpace: "nowrap" }}>{h}</th>
+                      <th key={h} style={{ padding: "10px 10px", textAlign: "left", fontWeight: 700, color: "#5B6B82", borderBottom: "2px solid #E2E8F0", fontSize: 10, whiteSpace: "nowrap" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -535,7 +535,7 @@ export default function Lab() {
                         <td style={{ padding: "10px", color: "#374151" }}>{p.container}</td>
                       </tr>
                       <tr key={`${p.name}-note`} style={{ borderBottom: "2px solid #F1F5F9" }}>
-                        <td colSpan={9} style={{ padding: "4px 10px 10px", fontSize: 10, color: "#64748B", fontStyle: "italic" }}>
+                        <td colSpan={9} style={{ padding: "4px 10px 10px", fontSize: 10, color: "#5B6B82", fontStyle: "italic" }}>
                           💡 {p.examNote}
                         </td>
                       </tr>

@@ -115,7 +115,7 @@ function OtpAccessSection({ email }: { email: string }) {
         <span style={{ fontSize: 18 }}>📱</span>
         <div>
           <p style={{ color: "#1E293B", fontWeight: 700, fontSize: 12, margin: "0 0 2px" }}>{tr("Access on another device", "Accès sur un autre appareil")}</p>
-          <p style={{ color: "#64748B", fontSize: 11, margin: 0 }}>{tr("Use a 6-digit code sent to", "Utilisez un code à 6 chiffres envoyé à")} <strong>{email}</strong> {tr("to access your courses on mobile or another browser.", "pour accéder à vos cours sur un appareil mobile ou dans un autre navigateur.")}</p>
+          <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Use a 6-digit code sent to", "Utilisez un code à 6 chiffres envoyé à")} <strong>{email}</strong> {tr("to access your courses on mobile or another browser.", "pour accéder à vos cours sur un appareil mobile ou dans un autre navigateur.")}</p>
         </div>
       </div>
       <a
@@ -409,7 +409,7 @@ export default function Account() {
               </button>
             </div>
             {emailError && (
-              <p style={{ marginTop: 8, fontSize: 12, color: "#EF4444", fontWeight: 600 }}>{emailError}</p>
+              <p style={{ marginTop: 8, fontSize: 12, color: "#B91C1C", fontWeight: 600 }}>{emailError}</p>
             )}
           </form>
 
@@ -480,7 +480,7 @@ export default function Account() {
                                 <div style={{ width: 46, height: 46, borderRadius: 12, background: "linear-gradient(135deg, #7C3AED, #4F46E5)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>🔑</div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 800, fontSize: 14, margin: "0 0 3px" }}>{tierLabel}</p>
-                                  <p style={{ color: "#64748B", fontSize: 12, margin: "0 0 4px" }}>{provinceLabel}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 12, margin: "0 0 4px" }}>{provinceLabel}</p>
                                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                                     <span style={{ fontSize: 11, color: "#15803D", fontWeight: 700, background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 6, padding: "2px 8px" }}>{tr("Active", "Actif")}</span>
                                     <span style={{ fontSize: 11, color: "#5B6B82" }}>Renews {renewalDate}</span>
@@ -734,7 +734,7 @@ export default function Account() {
                   </p>
                   <button
                     onClick={handleSwitchEmail}
-                    style={{ fontSize: 11, color: "#3B82F6", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
+                    style={{ fontSize: 12, color: "#1D4ED8", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
                   >
                     {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
                   </button>
@@ -745,7 +745,7 @@ export default function Account() {
               <div className="account-card" style={{ padding: 36, textAlign: "center" }}>
                 <div style={{ width: 64, height: 64, borderRadius: "50%", background: "#F1F5F9", border: "2px solid #E2E8F0", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, margin: "0 auto 20px" }}>🔍</div>
                 <h2 style={{ color: "#0F172A", fontWeight: 800, fontSize: 18, margin: "0 0 10px" }}>{isPersonalBilling ? tr("No active individual passes or subscriptions", "Aucun accès ni abonnement individuel actif") : tr("No active passes or subscriptions", "Aucun accès ni abonnement actif")}</h2>
-                <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px", lineHeight: 1.6 }}>
+                <p style={{ color: "#5B6B82", fontSize: 13, margin: "0 0 8px", lineHeight: 1.6 }}>
                   {isPersonalBilling ? "No current individual course access is available for this account: " : "No current course access is available for this account: "}
                   <span style={{ color: "#334155", fontWeight: 700 }}>{submittedEmail}</span>.
                 </p>
@@ -756,7 +756,7 @@ export default function Account() {
                 </p>
 
                 <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "16px 20px", marginBottom: 24, textAlign: "left", border: "1px solid #E2E8F0" }}>
-                  <p style={{ fontSize: 12, fontWeight: 700, color: "#64748B", margin: "0 0 10px" }}>{tr("Common reasons:", "Raisons courantes :")}</p>
+                  <p style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", margin: "0 0 10px" }}>{tr("Common reasons:", "Raisons courantes :")}</p>
                   {[
                     tr("Your pass or subscription may have expired or become inactive", "Votre accès ou votre abonnement a peut-être expiré ou est devenu inactif"),
                     tr("You may have used a different email (e.g., work vs. personal)", "Vous avez peut-être utilisé une autre adresse courriel (p. ex., professionnelle plutôt que personnelle)"),
@@ -765,7 +765,7 @@ export default function Account() {
                   ].map((r, i) => (
                     <div key={i} style={{ display: "flex", gap: 8, marginBottom: 6 }}>
                       <span style={{ color: "#F59E0B", fontSize: 12, flexShrink: 0 }}>•</span>
-                      <span style={{ fontSize: 12, color: "#64748B" }}>{r}</span>
+                      <span style={{ fontSize: 12, color: "#5B6B82" }}>{r}</span>
                     </div>
                   ))}
                 </div>
@@ -778,7 +778,7 @@ export default function Account() {
                     {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
                   </button>
                   <Link href="/pricing">
-                    <span style={{ fontSize: 12, color: "#3B82F6", fontWeight: 600, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
+                    <span style={{ fontSize: 13, color: "#1D4ED8", fontWeight: 600, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
                   </Link>
                   <a href="mailto:abello@echeloninstitute.ca?subject=Restore%20Access%20Help&body=Hi%2C%20I%20need%20help%20restoring%20access.%20My%20purchase%20email%20was%3A%20" style={{ fontSize: 12, color: "#5B6B82", fontWeight: 500 }}>
                     Still stuck? Email abello@echeloninstitute.ca
@@ -795,7 +795,7 @@ export default function Account() {
             <p style={{ color: "#5B6B82", fontSize: 13 }}>
               Don't have a pass yet?{" "}
               <Link href="/pricing">
-                <span style={{ color: "#3B82F6", fontWeight: 700, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
+                <span style={{ color: "#1D4ED8", fontWeight: 700, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
               </Link>
             </p>
           </div>
@@ -843,7 +843,7 @@ export default function Account() {
               onClick={handleClearDeviceState}
               style={{
                 padding: "9px 18px", borderRadius: 9, border: "1.5px solid #E2E8F0",
-                background: "#fff", color: "#64748B", fontSize: 12, fontWeight: 700,
+                background: "#fff", color: "#5B6B82", fontSize: 12, fontWeight: 700,
                 cursor: "pointer", fontFamily: "inherit",
               }}
             >
@@ -854,7 +854,7 @@ export default function Account() {
                 onClick={() => logout()}
                 style={{
                   padding: "9px 18px", borderRadius: 9, border: "1.5px solid #E2E8F0",
-                  background: "#fff", color: "#EF4444", fontSize: 12, fontWeight: 700,
+                  background: "#fff", color: "#B91C1C", fontSize: 12, fontWeight: 700,
                   cursor: "pointer", fontFamily: "inherit",
                 }}
               >

@@ -172,7 +172,7 @@ function MetricCard({
         {label}
       </div>
       <div className={`manager-metric-value text-3xl font-bold ${accent ?? "text-slate-900"}`}>{value}</div>
-      {sub && <div className="text-xs text-slate-400 mt-1">{sub}</div>}
+      {sub && <div className="text-xs text-slate-500 mt-1">{sub}</div>}
     </div>
   );
 }
@@ -504,7 +504,7 @@ export default function OrgDashboard() {
             </div>
           </>
         ) : (
-          <div className="text-slate-400 text-sm animate-pulse">Loading your dashboard...</div>
+          <div className="text-slate-500 text-sm animate-pulse">Loading your dashboard...</div>
         )}
       </div>
     );
@@ -540,7 +540,7 @@ export default function OrgDashboard() {
             <ChevronRight className="w-4 h-4 ml-1" />
           </Button>
         </Link>
-        <p className="text-slate-400 text-sm">
+        <p className="text-slate-500 text-sm">
           Don't have a team plan?{" "}
           <Link href="/teams">
             <span className="text-blue-600 hover:text-blue-700 cursor-pointer">Get started</span>
@@ -704,7 +704,7 @@ export default function OrgDashboard() {
                 <CalendarDays className="w-3.5 h-3.5" />
                 <span>{sixMonthPlan ? "All Streams · billed every 6 months" : "Annual access"}</span>
                 {overview.termStart && (
-                  <span className="text-slate-400">
+                  <span className="text-slate-500">
                     · Started {formatDate(overview.termStart)}
                   </span>
                 )}
@@ -724,7 +724,7 @@ export default function OrgDashboard() {
                     : "Expired"}
                 </span>
                 <span className="text-slate-300">·</span>
-                <span className="text-slate-400">{sixMonthPlan ? "Current term ends" : "Renews"} {formatDate(overview.termEnd)}</span>
+                <span className="text-slate-500">{sixMonthPlan ? "Current term ends" : "Renews"} {formatDate(overview.termEnd)}</span>
               </div>
             </div>
             <Progress
@@ -740,7 +740,7 @@ export default function OrgDashboard() {
             />
             <div className="flex justify-between text-[10px] text-slate-300 mt-1">
               <span>0%</span>
-              <span className="text-slate-400 font-medium">{termRemainingPct}% remaining</span>
+              <span className="text-slate-500 font-medium">{termRemainingPct}% remaining</span>
               <span>100%</span>
             </div>
           </div>
@@ -756,7 +756,7 @@ export default function OrgDashboard() {
             </div>
             <div>
               <h1 className="text-base font-semibold text-slate-900 leading-tight">{overview.orgName}</h1>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
+              <div className="flex items-center gap-2 text-xs text-slate-500">
                 <span>Manager Dashboard</span>
                 <span>·</span>
                 <span>{isTeamRegion(overview.province) ? TEAM_REGION_LABELS[overview.province] : overview.province}</span>
@@ -827,7 +827,7 @@ export default function OrgDashboard() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-slate-400 hover:text-slate-700"
+              className="text-slate-500 hover:text-slate-700"
               onClick={logout}
               disabled={logoutPending}
             >
@@ -946,7 +946,7 @@ export default function OrgDashboard() {
                 <div key={m.id} className="flex items-center justify-between bg-white border border-orange-100 rounded-lg px-3 py-2.5">
                   <div className="min-w-0">
                     {m.name && <div className="text-sm font-medium text-slate-800 truncate">{m.name}</div>}
-                    <div className={`text-xs truncate ${m.name ? "text-slate-400" : "text-sm font-medium text-slate-800"}`}>{m.email}</div>
+                    <div className={`text-xs truncate ${m.name ? "text-slate-500" : "text-sm font-medium text-slate-800"}`}>{m.email}</div>
                   </div>
                   <span className={`ml-3 flex-shrink-0 text-sm font-bold ${
                     (m.accuracy ?? 0) >= 50 ? "text-amber-600" : "text-red-600"
@@ -1038,7 +1038,7 @@ export default function OrgDashboard() {
                 <Users className="w-7 h-7 text-blue-400" />
               </div>
               <h3 className="text-sm font-semibold text-slate-700 mb-1">No operators assigned yet</h3>
-              <p className="text-xs text-slate-400 mb-5 max-w-xs mx-auto">
+              <p className="text-xs text-slate-500 mb-5 max-w-xs mx-auto">
                 Assign seats to your operators so they can start studying. Each operator gets their own login and progress tracking.
               </p>
               <Button
@@ -1060,7 +1060,7 @@ export default function OrgDashboard() {
             <div className="manager-roster bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm overflow-x-auto">
               <table className="w-full text-sm" aria-label="Operator access and activity">
                 <thead>
-                  <tr className="border-b border-slate-100 text-slate-400 text-xs uppercase tracking-wider bg-slate-50">
+                  <tr className="border-b border-slate-100 text-slate-500 text-xs uppercase tracking-wider bg-slate-50">
                     <th className="text-left px-4 py-3">Operator</th>
                     <th className="text-left px-4 py-3">Course</th>
                     <th className="text-left px-4 py-3">Assigned on</th>
@@ -1083,7 +1083,7 @@ export default function OrgDashboard() {
                       >
                         <td className="px-4 py-3" data-label="Operator">
                           {m.name
-                            ? <><div className="font-medium text-slate-800 text-sm">{m.name}</div><div className="text-xs text-slate-400">{m.email}</div></>
+                            ? <><div className="font-medium text-slate-800 text-sm">{m.name}</div><div className="text-xs text-slate-500">{m.email}</div></>
                             : <span className="font-medium text-slate-800">{m.email}</span>
                           }
                         </td>
@@ -1149,7 +1149,7 @@ export default function OrgDashboard() {
                                 </span>
                               ))}
                               {(!m.courseKeys || m.courseKeys.length === 0) && !m.courseKey && (
-                                <span className="text-xs text-slate-400 border border-dashed border-slate-300 rounded-full px-2 py-0.5 group-hover:border-blue-300 group-hover:text-blue-500 transition-colors">
+                                <span className="text-xs text-slate-500 border border-dashed border-slate-300 rounded-full px-2 py-0.5 group-hover:border-blue-300 group-hover:text-blue-500 transition-colors">
                                   + Add courses
                                 </span>
                               )}
@@ -1168,7 +1168,7 @@ export default function OrgDashboard() {
                             <div className="space-y-1">
                               {m.courseProgress.map(cp => (
                                 <div key={cp.courseKey} className="flex items-center gap-1.5">
-                                  <span className="text-xs text-slate-400 truncate max-w-[120px]" title={courseKeyToLabel(cp.courseKey, overview.province)}>
+                                  <span className="text-xs text-slate-500 truncate max-w-[120px]" title={courseKeyToLabel(cp.courseKey, overview.province)}>
                                     {courseKeyToLabel(cp.courseKey, overview.province).replace(/^(Class \d+|WPI Class \d+)\s*/i, '')}
                                   </span>
                                   {cp.accuracy !== null ? (
@@ -1202,7 +1202,7 @@ export default function OrgDashboard() {
                                       {cpCfg.label}
                                     </span>
                                     {cp.totalAttempts > 0 && (
-                                      <span className="text-xs text-slate-400">{cp.totalAttempts}q</span>
+                                      <span className="text-xs text-slate-500">{cp.totalAttempts}q</span>
                                     )}
                                   </div>
                                 );
@@ -1236,7 +1236,7 @@ export default function OrgDashboard() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-slate-400 hover:text-blue-600 hover:bg-blue-50 h-7 px-2.5 text-xs gap-1"
+                              className="text-slate-500 hover:text-blue-600 hover:bg-blue-50 h-7 px-2.5 text-xs gap-1"
                               onClick={() => {
                                 setOutcomeTarget({ email: m.email, courseKey: m.courseKey ?? "" });
                                 setOutcomeResult("passed");
@@ -1249,7 +1249,7 @@ export default function OrgDashboard() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-slate-400 hover:text-red-600 hover:bg-red-50 h-7 px-2.5 text-xs gap-1"
+                              className="text-slate-500 hover:text-red-600 hover:bg-red-50 h-7 px-2.5 text-xs gap-1"
                               onClick={() => setRevokeTarget(m.email)}
                             >
                               <UserMinus className="w-3.5 h-3.5" />
@@ -1269,12 +1269,12 @@ export default function OrgDashboard() {
           {/* Revoked members (collapsed) */}
           {revokedMembers.length > 0 && (
             <details className="mt-4">
-              <summary className="text-xs text-slate-400 cursor-pointer hover:text-slate-600 select-none">
+              <summary className="text-xs text-slate-500 cursor-pointer hover:text-slate-600 select-none">
                 {revokedMembers.length} revoked operator{revokedMembers.length === 1 ? "" : "s"}
               </summary>
               <div className="mt-2 space-y-1">
                 {revokedMembers.map(m => (
-                  <div key={m.id} className="flex items-center justify-between px-4 py-2 bg-white border border-slate-100 rounded-lg text-sm text-slate-400">
+                  <div key={m.id} className="flex items-center justify-between px-4 py-2 bg-white border border-slate-100 rounded-lg text-sm text-slate-500">
                     <div className="min-w-0">
                       <span className="block truncate">{m.email}</span>
                       <span className="text-xs">Revoked {formatDate(m.revokedAt)}</span>
@@ -1431,25 +1431,25 @@ export default function OrgDashboard() {
               <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
                 <div className="flex items-center gap-1.5 text-slate-500 text-xs mb-2"><ShieldCheck className="w-3.5 h-3.5 text-green-500" />Estimated Ready</div>
                 <div className="text-2xl font-bold text-green-600">{readinessSummaryQuery.data.examReadyCount}</div>
-                <div className="text-xs text-slate-400 mt-0.5" title="Composite study estimate combines practice accuracy, completed mock accuracy, attempt volume and recent activity; it is not raw accuracy.">Study estimate of 80 or higher</div>
+                <div className="text-xs text-slate-500 mt-0.5" title="Composite study estimate combines practice accuracy, completed mock accuracy, attempt volume and recent activity; it is not raw accuracy.">Study estimate of 80 or higher</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
                 <div className="flex items-center gap-1.5 text-slate-500 text-xs mb-2"><ShieldAlert className="w-3.5 h-3.5 text-red-500" />At Risk</div>
                 <div className="text-2xl font-bold text-red-600">{readinessSummaryQuery.data.atRiskCount}</div>
-                <div className="text-xs text-slate-400 mt-0.5" title="Study estimate below 50 with more than 10 practice attempts, or an exam date 21 days away or less (including past dates) with practice accuracy below 70%.">Low study estimate or a near exam with weak practice results</div>
+                <div className="text-xs text-slate-500 mt-0.5" title="Study estimate below 50 with more than 10 practice attempts, or an exam date 21 days away or less (including past dates) with practice accuracy below 70%.">Low study estimate or a near exam with weak practice results</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
                 <div className="flex items-center gap-1.5 text-slate-500 text-xs mb-2"><Clock className="w-3.5 h-3.5 text-amber-500" />Inactive</div>
                 <div className="text-2xl font-bold text-amber-600">{readinessSummaryQuery.data.inactiveCount}</div>
-                <div className="text-xs text-slate-400 mt-0.5">No activity 14+ days</div>
+                <div className="text-xs text-slate-500 mt-0.5">No activity 14+ days</div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
                 <div className="flex items-center gap-1.5 text-slate-500 text-xs mb-2"><Target className="w-3.5 h-3.5 text-blue-500" />Avg Study Estimate</div>
                 <div className="text-2xl font-bold text-blue-600">{readinessSummaryQuery.data.avgReadiness}%</div>
-                <div className="text-xs text-slate-400 mt-0.5">Across all operators</div>
+                <div className="text-xs text-slate-500 mt-0.5">Across all operators</div>
               </div>
             </div>
-            <p className="text-xs text-slate-400 -mt-3 mb-5">
+            <p className="text-xs text-slate-500 -mt-3 mb-5">
               Echelon study estimates summarize platform activity and practice performance. They are not official exam-pass predictions.
             </p>
             {readinessSummaryQuery.data.topWeakTopics.length > 0 && (
@@ -1552,7 +1552,7 @@ export default function OrgDashboard() {
                         <tr key={op.id} className="hover:bg-slate-50 transition-colors">
                           <td className="px-4 py-3">
                             <div className="font-medium text-slate-800">{op.name ?? op.email.split("@")[0]}</div>
-                            <div className="text-xs text-slate-400">{op.email}</div>
+                            <div className="text-xs text-slate-500">{op.email}</div>
                             <button type="button" className="workspace-text-link text-xs mt-1" onClick={() => setAssessmentMember({ orgId: overview.orgId, memberId: op.id, label: op.name ?? op.email })}>View recorded learner actions</button>
                           </td>
                           <td className="px-4 py-3 text-xs text-slate-500">
@@ -1599,7 +1599,7 @@ export default function OrgDashboard() {
                           </td>
                           <td className="px-4 py-3">
                             {op.examRisk === "none" ? (
-                              <span className="text-xs text-slate-400">—</span>
+                              <span className="text-xs text-slate-500">—</span>
                             ) : (
                               <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                                 op.examRisk === "critical" ? "bg-red-100 text-red-700" :
@@ -1819,7 +1819,7 @@ export default function OrgDashboard() {
         )}
 
         {/* Footer links */}
-        <div className="flex items-center gap-4 text-xs text-slate-400 pt-4 border-t border-slate-200">
+        <div className="flex items-center gap-4 text-xs text-slate-500 pt-4 border-t border-slate-200">
           <Link href="/teams">
             <span className="hover:text-slate-600 cursor-pointer flex items-center gap-1">
               <ExternalLink className="w-3 h-3" />
@@ -1869,7 +1869,7 @@ export default function OrgDashboard() {
             {!bulkMode ? (
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <Label className="text-slate-700">Operator name <span className="text-slate-400 font-normal">(optional)</span></Label>
+                  <Label className="text-slate-700">Operator name <span className="text-slate-500 font-normal">(optional)</span></Label>
                   <Input
                     type="text"
                     placeholder="e.g. Sample Learner 3"
@@ -1900,7 +1900,7 @@ export default function OrgDashboard() {
                   rows={6}
                   className="border-slate-200 text-slate-900 placeholder:text-slate-400 resize-none"
                 />
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500">
                   {bulkEmails.split(/[\n,;]+/).filter(e => e.trim().includes("@")).length} valid email{
                     bulkEmails.split(/[\n,;]+/).filter(e => e.trim().includes("@")).length === 1 ? "" : "s"
                   } detected
@@ -1934,7 +1934,7 @@ export default function OrgDashboard() {
                 <p className="text-xs text-blue-600">{assignCourseKeys.length} course{assignCourseKeys.length > 1 ? "s" : ""} selected</p>
               )}
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               {licencesAvailableThisTerm} {termLabel.toLowerCase()} licence{licencesAvailableThisTerm === 1 ? "" : "s"} remaining this term.
               Previously revoked operators can be reactivated without using a new licence.
               Enrollment email delivery is not confirmed here. If the operator does not receive it, share their assigned course details and ask them to sign in.
@@ -1975,7 +1975,7 @@ export default function OrgDashboard() {
                 onChange={e => setNewSeatCount(Number(e.target.value))}
                 className="border-slate-200 text-slate-900"
               />
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Current: {overview.seatsTotal} {termLabel.toLowerCase()} licences · {licencesUsedThisTerm} used this term.
                 Minimum increase total is {minimumSeatIncrease}: at least five seats, above the current total and no fewer than licences used this term. Maximum is 500.
                 {sixMonthPlan ? "Each licence is used for the full six-month term." : "Each used licence is consumed for the full contract year."}
@@ -2013,7 +2013,7 @@ export default function OrgDashboard() {
             <p className="text-slate-600 text-sm">
               Remove access for <span className="text-slate-900 font-medium">{revokeTarget}</span>?
             </p>
-            <p className="text-slate-400 text-xs">
+            <p className="text-slate-500 text-xs">
               They will immediately lose access to all Echelon content.
               You can reactivate them later without using a new licence (their slot is already counted this term).
               Assigning a different operator to their slot will use a new licence.

@@ -121,7 +121,7 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
                 >
                   {alreadyRegistered ? "Already on the list!" : "You're on the list!"}
                 </Dialog.Title>
-                <Dialog.Description style={{ fontSize: 14, color: "#64748B", lineHeight: 1.6, margin: "0 0 24px" }}>
+                <Dialog.Description style={{ fontSize: 14, color: "#5B6B82", lineHeight: 1.6, margin: "0 0 24px" }}>
                   {alreadyRegistered
                     ? `${email} is already registered for ${courseTitle}. We'll notify you as soon as it launches.`
                     : `We'll email ${email} as soon as ${courseTitle} is available. Stay tuned!`}
@@ -152,7 +152,7 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
                   <Dialog.Title style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", margin: "0 0 6px" }}>
                     Notify me when available
                   </Dialog.Title>
-                  <Dialog.Description style={{ fontSize: 13, color: "#64748B", margin: 0, lineHeight: 1.6 }}>
+                  <Dialog.Description style={{ fontSize: 13, color: "#5B6B82", margin: 0, lineHeight: 1.6 }}>
                     Be the first to know when <strong>{courseTitle}</strong> launches. No spam — one email when it's ready.
                   </Dialog.Description>
                 </div>
@@ -202,7 +202,7 @@ export default function NotifyModal({ courseCode, courseTitle, onClose }: Notify
                       style={{
                         flex: 1, padding: "10px", borderRadius: 10,
                         border: "1.5px solid #E2E8F0", background: "transparent",
-                        color: "#64748B", fontSize: 13, fontWeight: 600,
+                        color: "#5B6B82", fontSize: 13, fontWeight: 600,
                         cursor: "pointer", fontFamily: "inherit",
                       }}
                     >

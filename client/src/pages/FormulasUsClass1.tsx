@@ -465,7 +465,7 @@ export default function FormulasUsClass1() {
       {/* Constants quick reference */}
       <div style={{ background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "20px 24px" }}>
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <div style={{ fontSize: 12, fontWeight: 800, color: "#64748B", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 12 }}>
+          <div style={{ fontSize: 12, fontWeight: 800, color: "#5B6B82", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 12 }}>
             Constants you will use
           </div>
           <div className="formulas-quick-ref" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 }}>
@@ -537,7 +537,7 @@ export default function FormulasUsClass1() {
                   lineHeight: 1.6,
                 }}>{f.formula}</div>
                 {f.units && (
-                  <div style={{ fontSize: 12, color: "#64748B", marginTop: 8 }}>
+                  <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 8 }}>
                     Answer units: {f.units}
                   </div>
                 )}
@@ -573,9 +573,9 @@ export default function FormulasUsClass1() {
               </div>
               {isOpen && f.example && (
                 <div style={{ background: "#F8FAFC", borderTop: "1px solid #E2E8F0", padding: "16px 20px" }}>
-                  <div style={{ fontSize: 11.5, fontWeight: 800, color: "#64748B", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 6 }}>Problem</div>
+                  <div style={{ fontSize: 11.5, fontWeight: 800, color: "#5B6B82", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 6 }}>Problem</div>
                   <div style={{ fontSize: 13.5, color: "#1E293B", lineHeight: 1.6, marginBottom: 14 }}>{f.example.problem}</div>
-                  <div style={{ fontSize: 11.5, fontWeight: 800, color: "#64748B", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 6 }}>Working</div>
+                  <div style={{ fontSize: 11.5, fontWeight: 800, color: "#5B6B82", letterSpacing: "0.05em", textTransform: "uppercase", marginBottom: 6 }}>Working</div>
                   <div style={{
                     fontFamily: "monospace", fontSize: 13, color: "#0F172A",
                     whiteSpace: "pre-wrap", lineHeight: 1.75, background: "#fff",

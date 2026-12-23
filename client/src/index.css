@@ -19,6 +19,11 @@
  * Typography: Sora (display/body and score numbers)
  */
 
+/* Tailwind's own slate-500 just misses the 4.5:1 text contrast on the page canvas. */
+@theme {
+  --color-slate-500: #5b6b82;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

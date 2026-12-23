@@ -356,7 +356,7 @@ export default function FormulasWpiClass3() {
                       <div style={{ padding: "0 20px 20px", borderTop: `1px solid #F1F5F9` }}>
                         {/* Variables */}
                         <div style={{ marginTop: 16, marginBottom: 16 }}>
-                          <div style={{ fontSize: 12, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Variables</div>
+                          <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 }}>Variables</div>
                           <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 }}>
                             {f.variables.map((v, vi) => (
                               <li key={vi} style={{ fontSize: 13, color: "#475569", lineHeight: 1.5 }}>{v}</li>

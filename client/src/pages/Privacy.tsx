@@ -123,7 +123,7 @@ export default function Privacy() {
         </LegalSection>
 
         <div className="public-legal-contact" style={{ marginTop: 48, padding: "20px 24px", background: "#fff", borderRadius: 12, border: "1px solid #E2E8F0", textAlign: "center" }}>
-          <p style={{ color: "#64748B", fontSize: 13, margin: "0 0 8px" }}>Questions about privacy or data handling?</p>
+          <p style={{ color: "#5B6B82", fontSize: 13, margin: "0 0 8px" }}>Questions about privacy or data handling?</p>
           <a href="mailto:abello@echeloninstitute.ca?subject=Privacy%20Question" style={{ color: "#3B82F6", fontWeight: 700, fontSize: 13 }}>Email abello@echeloninstitute.ca →</a>
         </div>
         </>}

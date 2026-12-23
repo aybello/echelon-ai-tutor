@@ -147,7 +147,7 @@ export default function QuizSettingsDrawer({
                 {t("settings.sessionSize")}
               </div>
               {totalQuestions != null && (
-                <div style={{ fontSize: 12, color: "#64748B", fontWeight: 600 }}>
+                <div style={{ fontSize: 12, color: "#5B6B82", fontWeight: 600 }}>
                   {t("settings.sessionAvailable", {
                     selected: Math.min(local.sessionSize, totalQuestions).toLocaleString(),
                     total: totalQuestions.toLocaleString(),
@@ -283,7 +283,7 @@ export default function QuizSettingsDrawer({
             </div>
             {local.timedMode && (
               <div>
-                <div style={{ fontSize: 12, color: "#64748B", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 8 }}>
                   {t("settings.secondsPerQuestion")}
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

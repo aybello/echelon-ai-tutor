@@ -127,7 +127,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
             <div style={{ fontSize: 12, fontWeight: 800, color: urgencyColor }}>
               {getUrgencyLabel(days)}
             </div>
-            <div style={{ fontSize: 11, color: "#64748B", marginTop: 1 }}>
+            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 1 }}>
               {days >= 0 ? formatExamDate(examDate) : "Exam date passed"}
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
           </button>
           <button
             onClick={() => removeExamDate.mutate({ email, productKey })}
-            style={{ fontSize: 11, color: "#64748B", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
+            style={{ fontSize: 11, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
           >
             ✕
           </button>
@@ -175,7 +175,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
             </button>
             <button
               onClick={() => setShowPicker(false)}
-              style={{ fontSize: 11, color: "#64748B", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
+              style={{ fontSize: 11, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
             >
               Cancel
             </button>
@@ -224,7 +224,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
           </button>
           <button
             onClick={() => setShowPicker(false)}
-            style={{ fontSize: 11, color: "#64748B", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
+            style={{ fontSize: 11, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
           >
             Skip
           </button>

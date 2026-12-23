@@ -321,7 +321,7 @@ export default function PurchaseGate({
             justifyContent: "center",
             cursor: "pointer",
             fontSize: 15,
-            color: "#64748B",
+            color: "#5B6B82",
             lineHeight: 1,
             padding: 0,
           }}
@@ -387,7 +387,7 @@ export default function PurchaseGate({
         >
           {isQuebec ? `Débloquer ${offer.productName}` : `Unlock ${offer.productName}`}
         </h2>
-        <p style={{ color: "#64748B", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
+        <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
           {offer.available
             ? (isQuebec ? `Accès à ce cours pendant 12 mois après paiement, pour ${referral.price ?? offer.priceLabel}` : `Get 12 months of course access from successful payment for ${referral.price ?? offer.priceLabel}`)
             : (isQuebec ? "Le paiement est temporairement indisponible pour ce cours." : "Checkout is temporarily unavailable for this course.")}
@@ -442,7 +442,7 @@ export default function PurchaseGate({
             >
               {createCheckout.isPending ? (isQuebec ? "Ouverture du paiement…" : "Opening checkout…") : referral.action ?? (isQuebec ? `Acheter le cours - ${referral.price ?? offer.priceLabel} →` : `Buy 12-Month Exam Pass - ${referral.price ?? offer.priceLabel} →`)}
             </button>
-          <p style={{ fontSize: 11, color: "#64748B", margin: "0 0 4px", textAlign: "center" }}>
+          <p style={{ fontSize: 11, color: "#5B6B82", margin: "0 0 4px", textAlign: "center" }}>
             {isQuebec ? "Paiement unique · Accès de 12 mois après paiement · Sans abonnement" : "One-time payment · 12 months of access from successful payment · No subscription"}
           </p>
           {createCheckout.isError && <p role="alert">{isQuebec ? "Le paiement n'a pas pu s'ouvrir. Veuillez réessayer." : "Checkout could not be opened. Please try again."}</p>}

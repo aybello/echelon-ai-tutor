@@ -20,7 +20,7 @@ function Stat({ label, value, note }: { label: string; value: string | number; n
     <div style={card}>
       <div style={{ fontSize: 12, color: "#5B6B7A", fontWeight: 700 }}>{label}</div>
       <div style={{ fontSize: 26, fontWeight: 850, color: "#0F172A", marginTop: 4 }}>{value}</div>
-      {note && <div style={{ fontSize: 12, color: "#64748B", marginTop: 4, lineHeight: 1.45 }}>{note}</div>}
+      {note && <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 4, lineHeight: 1.45 }}>{note}</div>}
     </div>
   );
 }
@@ -57,13 +57,13 @@ export default function ExamResultsReport({ enabled }: { enabled: boolean }) {
           <Stat label="Results for exams with follow-up" value={formatAdminPercent(data.followUp.responseRate)} note={`${data.followUp.answered} of ${data.followUp.firstEmailsSent} exams with a follow-up have a recorded result`} />
           <Stat label="How well Echelon prepared them" value={data.feedback.averageRating === null ? "—" : `${data.feedback.averageRating}/5`} note={`${data.feedback.count} ratings · ${[5, 4, 3, 2, 1].map(score => `${score}★ ${data.feedback.ratingCounts[score as 1 | 2 | 3 | 4 | 5]}`).join(" · ")}`} />
         </div>
-        <p style={{ margin: 0, fontSize: 12, color: "#64748B" }}>
+        <p style={{ margin: 0, fontSize: 12, color: "#5B6B82" }}>
           Each learner counts once per course using the latest exam date available. The pass rate leaves out no-shows. Results are self-reported or entered by a team manager, not confirmed with the certifying body. Readiness averages include only learner estimates reconstructed from activity before the exam date (UTC). Older recording-time estimates and manager scores are excluded.
         </p>
 
         <div style={card}>
           <h3 style={{ margin: "0 0 10px", fontSize: 15 }}>By course</h3>
-          {data.byCourse.length === 0 ? <p style={{ margin: 0, color: "#64748B", fontSize: 13 }}>No exam results recorded in this range yet.</p> : (
+          {data.byCourse.length === 0 ? <p style={{ margin: 0, color: "#5B6B82", fontSize: 13 }}>No exam results recorded in this range yet.</p> : (
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead><tr>
@@ -85,7 +85,7 @@ export default function ExamResultsReport({ enabled }: { enabled: boolean }) {
 
         <div style={card}>
           <h3 style={{ margin: "0 0 10px", fontSize: 15 }}>What learners said after their exam</h3>
-          {data.feedback.recent.length === 0 ? <p style={{ margin: 0, color: "#64748B", fontSize: 13 }}>No after-exam feedback in this range yet.</p> : (
+          {data.feedback.recent.length === 0 ? <p style={{ margin: 0, color: "#5B6B82", fontSize: 13 }}>No after-exam feedback in this range yet.</p> : (
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse" }}>
                 <thead><tr><th style={th}>Date</th><th style={th}>Course</th><th style={th}>Result</th><th style={th}>Rating</th><th style={th}>Comment</th><th style={th}>Learner</th></tr></thead>

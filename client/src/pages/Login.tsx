@@ -149,7 +149,7 @@ export default function Login() {
               <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: 0, letterSpacing: "-0.03em" }}>
                 Welcome back
               </h1>
-              <p style={{ fontSize: 14, color: "#64748B", marginTop: 8, marginBottom: 0 }}>
+              <p style={{ fontSize: 14, color: "#5B6B82", marginTop: 8, marginBottom: 0 }}>
                 Enter your email to receive a sign-in code
               </p>
             </div>
@@ -230,7 +230,7 @@ export default function Login() {
               <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", margin: 0, letterSpacing: "-0.03em" }}>
                 Check your email
               </h1>
-              <p style={{ fontSize: 14, color: "#64748B", marginTop: 8, marginBottom: 0 }}>
+              <p style={{ fontSize: 14, color: "#5B6B82", marginTop: 8, marginBottom: 0 }}>
                 We sent a 6-digit code to<br />
                 <strong style={{ color: "#0F172A" }}>{email}</strong>
               </p>
