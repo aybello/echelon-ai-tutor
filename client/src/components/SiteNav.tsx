@@ -288,14 +288,11 @@ export default function SiteNav({
   const onUSHost = siteForHostname(hostname)?.region === "US";
   const catalogue = usCatalogueDestination(currentPath, search, hostname);
   const regionalCoursesHref = catalogue?.href ?? (regionalUS ? usCatalogueHref(usContext.state?.code) : undefined);
-  const regionalContext = regionalUS ? regionalDiscoverySearch(currentPath, search) : "";
-  const regionalCourseLinks = regionalCoursesHref ? [
-    { label: "Find your state", href: `/us/states${regionalContext}`, description: "Courses and exam details for all 50 states" },
-    { label: "US courses", href: regionalCoursesHref, description: "Browse US operator courses" },
-  ] : undefined;
+  // US visitors choose a course with the finder on the US homepage, so the
+  // US menu has no Courses entry. Quebec courses keep their own list.
+  const showCoursesMenu = !regionalCoursesHref || course?.examFamily === "qc-state";
   const resourcesHref = `/us/resources${regionalDiscoverySearch(currentPath, search)}`;
   const primaryLinks = regionalUS ? [
-    ...(!isEmployerRoute ? [{ label: "Courses", href: regionalCoursesHref ?? "/us/courses" }] : []),
     { label: "Teams", href: "/us/teams" },
     { label: "Resources", href: resourcesHref },
     ...(isEmployerRoute ? [{ label: "Blog", href: "/blog" }] : []),
@@ -331,7 +328,7 @@ export default function SiteNav({
   const pricingHref = course ? buildPricingHref(course.courseKey, courseProvince, search) : fr ? "/quebec#qc-certificats"
     : guideOnly ? `${regionalCoursesHref}#free-study`
     : regionalCoursesHref ? `${regionalCoursesHref}#course-prices` : "/pricing";
-  const courseMenuLinks = fr ? [...QUEBEC_COURSE_LINKS, ...tl(COURSE_LINKS)] : regionalCourseLinks;
+  const courseMenuLinks = fr ? [...QUEBEC_COURSE_LINKS, ...tl(COURSE_LINKS)] : undefined;
   const PricingLink = !course && regionalCoursesHref ? "a" : Link;
   const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, label: t(tab.label), href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
   const tabs = study?.tabs ?? workspaceTabs;
@@ -363,7 +360,7 @@ export default function SiteNav({
         </SiteHomeLink>
 
         <div className="echelon-desktop-links">
-          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}
+          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : showCoursesMenu && <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}
           {standardMenu && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
           {!isEmployerRoute && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
           {isEmployerRoute && <>
@@ -482,12 +479,12 @@ export default function SiteNav({
               <MessageCircleQuestion size={20} aria-hidden="true" />
             </div>
             <div className="echelon-mobile-links">
-              {primaryLinks.filter(item => item.href !== "/us" && (!isEmployerRoute || item.href !== "/#courses")).map((item) => (
+              {primaryLinks.filter(item => item.href !== "/us" && ((!isEmployerRoute && showCoursesMenu) || item.href !== "/#courses")).map((item) => (
                 <a key={item.href} href={item.href === "/#courses" && isUSCourse ? usCatalogueHref(usContext.state?.code) : item.href} className={isPathActive(currentPath, item.href) ? "is-active" : ""} onClick={() => setMenuOpen(false)}>{t(item.label)}</a>
               ))}
             </div>
             <a className="echelon-mobile-country" href={countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)} referrerPolicy="no-referrer">{onUSHost ? "Canada" : "US"}</a>
-            {!isEmployerRoute && <div className="echelon-mobile-resources">
+            {!isEmployerRoute && showCoursesMenu && <div className="echelon-mobile-resources">
               <span>{t("Course options")}</span>
               {(courseMenuLinks ?? COURSE_LINKS).map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
             </div>
