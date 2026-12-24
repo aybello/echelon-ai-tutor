@@ -4,14 +4,19 @@ import { usCourseHref } from "@shared/usExamRouting";
 import { usMockFormat } from "@shared/usMockFormat";
 import { municipalMock } from "@shared/municipalMock";
 import type { CoursePaths, StudyPath } from "./types";
+import { waterPracticeContext, waterPracticeForCourse } from "@shared/usWaterPractice";
 
-// Route only the individual state banks in this release. Shared passes can
+// Bind each plan to a single independent bank. Other passes can
 // have the same subject and level but have different chapters and permissions.
 const courses = new Set([
   ...["co", "ia", "mo", "ms", "vt", "nd"].flatMap(code => [
     code + "-water-treatment", code + "-water-distribution",
     code + "-wastewater-treatment", code + "-wastewater-collection",
   ]),
+  "ar-wastewater-treatment", "ks-wastewater-treatment", "ks-water-supply",
+  "mn-wastewater-treatment", "mn-wastewater-collection", "mn-water-supply",
+  "newea-collection-grade-1", "ri-wastewater-treatment",
+  "abc-water-treatment", "abc-water-distribution", "abc-wastewater-treatment", "abc-wastewater-collection",
   "de-water-treatment", "de-water-distribution", "de-wastewater-treatment",
   "ne-water-treatment", "ne-water-operator-grade-iv", "ne-wastewater-treatment",
   "wv-water-treatment", "wv-water-distribution", "wv-wastewater-treatment",
@@ -56,6 +61,17 @@ export async function loadStudyPaths(key: string): Promise<StudyPath[]> {
       else if (key.endsWith("-wastewater-treatment")) data = (await import("./wastewaterMsVtNd")).default;
       else data = (await import("./waterMsVtNd")).default;
       break;
+    case "AR":
+    case "KS":
+    case "MN":
+    case "NH":
+    case "RI":
+    case "US":
+      if (bank.track === "wastewater-collection") data = (await import("./collectionRemaining")).default;
+      else if (bank.track === "water-treatment") data = (await import("./waterRemaining")).default;
+      else if (bank.stateCode === "US") data = (await import("./abcOperations")).default;
+      else data = (await import("./wastewaterRemaining")).default;
+      break;
     case "DE":
     case "NE":
     case "WV":
@@ -95,14 +111,28 @@ export async function loadStudyPaths(key: string): Promise<StudyPath[]> {
   return data[key] ?? [];
 }
 
-export function studyBase(key: string, tool: "mock" | "practice" = "practice") {
+// The national banks work without a state. Only the water routes in the
+// catalogue can carry a local study context through a shared chapter.
+function matchesState(key: string, query: URLSearchParams) {
   const bank = studyBank(key);
-  const course = getCourseByKey(key);
-  return bank && bank.stateCode !== "US" && course ? usCourseHref(course, tool, bank.stateCode) : null;
+  const states = query.getAll("state");
+  if (!bank) return false;
+  if (bank.stateCode === "US") {
+    return states.length === 0 || (states.length === 1 && !!waterPracticeForCourse(states[0], key));
+  }
+  return states.length === 1 && states[0] === bank.stateCode;
 }
 
-export function pathHref(key: string, id = "choose", step = 1) {
-  const base = studyBase(key);
+export function studyBase(key: string, tool: "mock" | "practice" = "practice", state?: string) {
+  const bank = studyBank(key);
+  const course = getCourseByKey(key);
+  if (!bank || !course) return null;
+  const context = bank.stateCode === "US" ? waterPracticeForCourse(state, key)?.state : bank.stateCode;
+  return usCourseHref(course, tool, context);
+}
+
+export function pathHref(key: string, id = "choose", step = 1, state?: string) {
+  const base = studyBase(key, "practice", state);
   if (!base) return;
   const query = new URLSearchParams({ studyPath: id });
   if (step > 1) query.set("step", String(step));
@@ -113,9 +143,8 @@ export function pathHref(key: string, id = "choose", step = 1) {
 // step inside the current course. It cannot supply a module or grant access.
 export function readPath(key: string, search: string, paths: StudyPath[]) {
   const query = new URLSearchParams(search);
-  const bank = studyBank(key);
   const exact = (name: string, expected: string) => query.getAll(name).length === 1 && query.get(name) === expected;
-  if (!bank || !exact("country", "US") || !exact("state", bank.stateCode) ||
+  if (!exact("country", "US") || !matchesState(key, query) ||
     query.getAll("studyPath").length !== 1 || query.getAll("step").length > 1 ||
     ["province","grade","module","topic","usProduct","stream","fromStudyPath","revision","mode"].some(name => query.has(name))) return;
   const path = paths.find(item => item.id === query.get("studyPath"));
@@ -124,8 +153,8 @@ export function readPath(key: string, search: string, paths: StudyPath[]) {
   return { path, index: Number(step) - 1 };
 }
 
-export function pathPractice(key: string, path: StudyPath, index: number) {
-  const base = studyBase(key);
+export function pathPractice(key: string, path: StudyPath, index: number, state?: string) {
+  const base = studyBase(key, "practice", state);
   const step = path.steps[index];
   if (!base || !step) return;
   return base + "&" + new URLSearchParams({ module: step.module, fromStudyPath: path.id, step: String(index+1) });
@@ -137,13 +166,13 @@ function readBookmark(key: string, query: URLSearchParams) {
   if (!id || !/^[a-z0-9-]{1,48}$/.test(id) || query.getAll("fromStudyPath").length !== 1 ||
     !step || !/^[1-9]\d?$/.test(step) || query.getAll("step").length !== 1 || query.has("province") ||
     query.getAll("country").length !== 1 || query.get("country") !== "US" ||
-    query.getAll("state").length !== 1 || query.get("state") !== studyBank(key)?.stateCode) return;
+    !matchesState(key, query)) return;
   return { id, step: Number(step) };
 }
 
 export function returnToPath(key: string, search: string) {
   const mark = readBookmark(key, new URLSearchParams(search));
-  return mark ? pathHref(key, mark.id, mark.step) : pathHref(key);
+  return pathHref(key, mark?.id, mark?.step, waterPracticeContext(search, key)?.state);
 }
 
 // Dedicated Wisconsin courses already resolve to one subject. Other states

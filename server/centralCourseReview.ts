@@ -1,5 +1,6 @@
 import texasMath from "../content/us-practice-250/texas-math.json";
 import { createHash } from "node:crypto";
+import remaining from "../content/final-us-review-2026-12/edits.json";
 import deNeWv from "../content/de-ne-wv-review-2026-12/edits.json";
 import nmOkUt from "../content/nm-ok-ut-review-2026-12/edits.json";
 import paKyLa from "../content/pa-ky-la-review-2026-12/edits.json";
@@ -9,6 +10,7 @@ import review from "../content/central-review-2026-12/edits.json";
 type Change = {
   questionNum: number;
   expect: string;
+  priorReview?: string;
   set: { question?: string; explanation?: string; options?: string[]; steps?: { l: string; c: string }[] };
 };
 type Chapter = { title: string; expect: string; set: Record<string, unknown> };
@@ -18,7 +20,7 @@ type Item = {
 };
 
 const courses = new Map<string, { questions: Map<number, Change>; chapters: Chapter[] }>();
-for (const [key, bank] of Object.entries({ ...review, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...texasMath })) {
+for (const [key, bank] of Object.entries({ ...review, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...remaining, ...texasMath })) {
   courses.set(key, {
     questions: new Map(bank.questions.map(edit => [edit.questionNum, edit])),
     chapters: bank.chapters,
@@ -47,7 +49,10 @@ export function reviewedCentralItem<T extends Item>(bank: string, number: number
   } catch {
     return row;
   }
-  if (edit.expect !== fingerprint([row.question, options, row.correctIndex, row.explanation, steps])) return row;
+  // Some reference banks have a separately released correction. Accept only
+  // that exact prior version or the pinned import, never an arbitrary edit.
+  const version = fingerprint([row.question, options, row.correctIndex, row.explanation, steps]);
+  if (version !== edit.expect && version !== edit.priorReview) return row;
   const { set } = edit;
   // An explicit field list keeps scoring, ownership, receipts and release
   // status out of the patch. Signed exam snapshots bypass this fresh read.

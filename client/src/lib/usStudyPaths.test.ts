@@ -20,6 +20,11 @@ import wastewaterPaKyLa from "./usStudyPaths/wastewaterPaKyLa";
 import collectionPaKyLa from "./usStudyPaths/collectionPaKyLa";
 import distributionPa from "./usStudyPaths/distributionPa";
 import distributionKyLa from "./usStudyPaths/distributionKyLa";
+import waterRemaining from "./usStudyPaths/waterRemaining";
+import wastewaterRemaining from "./usStudyPaths/wastewaterRemaining";
+import collectionRemaining from "./usStudyPaths/collectionRemaining";
+import abcOperations from "./usStudyPaths/abcOperations";
+import { waterPracticeRoutes } from "@shared/usWaterPractice";
 import waterDeNeWv from "./usStudyPaths/waterDeNeWv";
 import wastewaterDeNeWv from "./usStudyPaths/wastewaterDeNeWv";
 import distributionDe from "./usStudyPaths/distributionDe";
@@ -38,6 +43,7 @@ const url = (href: string) => new URL(href, "https://example.test");
 
 it("round trips every lesson against its own original bank, module and state", async () => {
   const courses = { ...ohio, ...illinois, ...carolina, ...indiana, ...michigan, ...wisconsin,
+    ...waterRemaining, ...wastewaterRemaining, ...collectionRemaining, ...abcOperations,
     ...waterDeNeWv, ...wastewaterDeNeWv, ...distributionDe, ...distributionNeWv,
     ...waterNmOkUt, ...collectionNmOkUt, ...wastewaterNmOkUt, ...distributionNm, ...distributionOk, ...distributionUt,
     ...waterPaKyLa, ...wastewaterPaKyLa, ...collectionPaKyLa, ...distributionPa, ...distributionKyLa,
@@ -46,7 +52,7 @@ it("round trips every lesson against its own original bank, module and state", a
   const examples = new Set<string>();
   const plans = new Set<string>();
   const mockLinks = new Set<string>();
-  expect(Object.keys(courses)).toHaveLength(79);
+  expect(Object.keys(courses)).toHaveLength(91);
   for (const [key, data] of Object.entries(courses)) {
     const bank = studyBank(key)!;
     const paths = await loadStudyPaths(key);
@@ -70,7 +76,7 @@ it("round trips every lesson against its own original bank, module and state", a
         const focus = url(pathPractice(key, path, index)!);
         expect(focus.pathname).toBe("/us/practice/" + key);
         expect(focus.searchParams.get("module")).toBe(step.module);
-        expect(focus.searchParams.get("state")).toBe(bank.stateCode);
+        expect(focus.searchParams.get("state")).toBe(bank.stateCode === "US" ? null : bank.stateCode);
         expect(returnToPath(key, focus.search)).toBe(link);
         expect(practiceMockHref(key, focus.search)).toBe(pathMock(key,path)?.href);
       }
@@ -99,8 +105,8 @@ it("round trips every lesson against its own original bank, module and state", a
       expect(usMockFormat(key, bank.stateCode, undefined, grade)?.count).toBe(mock.count);
     }
   }
-  expect(plans.size).toBe(282);
-  expect(examples.size).toBe(910);
+  expect(plans.size).toBe(328);
+  expect(examples.size).toBe(1061);
   expect(mockLinks.size).toBe(35);
 });
 
@@ -147,5 +153,28 @@ it("keeps similarly named study paths on their own mock route", () => {
   expect(practiceMockHref(key, search)).toBe("/us/mock/" + key + "?country=US&state=MI&grade=A");
   for (const suffix of ["&state=IN", "&grade=B", "&module=Other", "&fromStudyPath=b", "&step=2"]) {
     expect(practiceMockHref(key, search + suffix)).toBeUndefined();
+  }
+});
+
+it("preserves only catalogue-approved state contexts for shared water chapters", async () => {
+  for (const { courseKey: key, state } of waterPracticeRoutes) {
+    const paths = await loadStudyPaths(key);
+    const path = paths[0];
+    const lesson = pathHref(key, path.id, 2, state)!;
+    const practice = url(pathPractice(key, path, 1, state)!);
+    expect(practice.searchParams.get("state")).toBe(state);
+    expect(returnToPath(key, practice.search)).toBe(lesson);
+    expect(readPath(key, url(lesson).search, paths)).toEqual({ path, index: 1 });
+    for (const invalid of [lesson + "&state=" + state, lesson.replace("state=" + state, "state=CA")]) {
+      expect(readPath(key, url(invalid).search, paths)).toBeUndefined();
+    }
+    expect(returnToPath(key, practice.search + "&state=CA")).toBe(pathHref(key));
+  }
+  for (const key of ["abc-wastewater-treatment", "abc-wastewater-collection"]) {
+    const paths = await loadStudyPaths(key);
+    const link = url(pathHref(key, paths[0].id)!).search;
+    for (const suffix of ["&state=US", "&state=NH", "&state=", "&province=ON"]) {
+      expect(readPath(key, link + suffix, paths)).toBeUndefined();
+    }
   }
 });

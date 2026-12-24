@@ -66,7 +66,7 @@ export default function USCourseCard(props: CourseCardProps) {
   const product = !expanded && usCatalogueProduct(course);
   const practice = usCourseHref(course, "practice", state?.code);
   const mock = usCourseHref(course, "mock", state?.code);
-  const studyPlan = pathHref(course.courseKey);
+  const studyPlan = pathHref(course.courseKey, "choose", 1, state?.code);
   const flashcards = usCourseHref(course, "flashcards", state?.code);
   const formula = usCourseHref(course, "formula", state?.code);
   const details = !independent && usCourseDetailHref(course.courseKey, state);
