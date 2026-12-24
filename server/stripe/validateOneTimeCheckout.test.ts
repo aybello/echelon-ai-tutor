@@ -226,4 +226,35 @@ describe("validateOneTimeCheckout", () => {
     expect(() => validateOneTimeCheckout({ ...session, currency: "usd" })).toThrow(/unsupported historical USD/);
   });
 
+  it.each([false, true])("preserves exact former Florida Level 3 USD payments with a pricing marker: %s", marked => {
+    const metadata = { product_key: "fl-water-distribution-l3", ...(marked ? {
+      individual_pricing: "us-usd-v1", checkout_site: "US", currency: "usd",
+    } : {}) };
+    const previous = makeSession({ metadata, currency: "usd", amount_subtotal: 17900, amount_total: 17900 });
+    expect(validateOneTimeCheckout(previous)).toMatchObject({ productKey: metadata.product_key, currency: "usd", amountPaidCents: 17900 });
+    const current = { ...previous, amount_subtotal: 12900, amount_total: 12900 };
+    expect(validateOneTimeCheckout(current)).toMatchObject({ currency: "usd", amountPaidCents: 12900 });
+    expect(ALL_PRODUCTS.find(product => product.key === metadata.product_key)?.priceUSD).toBe(12900);
+    for (const subtotal of [7900, 12899, 12901, 17899, 17901, 22900]) {
+      expect(() => validateOneTimeCheckout({ ...previous, amount_subtotal: subtotal })).toThrow(/amount does not match/);
+    }
+    expect(() => validateOneTimeCheckout({ ...previous, currency: "cad" })).toThrow(/currency does not match/);
+    expect(() => validateOneTimeCheckout({ ...previous, payment_status: "unpaid" })).toThrow(/has not completed/);
+    expect(() => validateOneTimeCheckout({ ...previous, metadata: { ...metadata, individual_pricing: "unsupported", checkout_site: "US" } })).toThrow(/unknown product/);
+  });
+
+  it("does not apply Florida's former USD subtotal to any unrelated product", () => {
+    expect(() => validateOneTimeCheckout(makeSession({
+      metadata: { product_key: "fl-water-treatment-c" }, currency: "usd", amount_subtotal: 17900, amount_total: 17900,
+    }))).toThrow(/amount does not match/);
+  });
+
+  it.each(["fl-water-distribution-l3", "fl-water-treatment-c"])("rejects absent USD subtotals for %s", productKey => {
+    for (const subtotal of [null, undefined]) {
+      expect(() => validateOneTimeCheckout(makeSession({
+        metadata: { product_key: productKey }, currency: "usd", amount_subtotal: subtotal,
+      }))).toThrow(/amount does not match/);
+    }
+  });
+
 });

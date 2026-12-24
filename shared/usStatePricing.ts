@@ -77,9 +77,18 @@ export const US_STATE_USD_PRICE_CENTS: Record<StatePracticeCourseKey, number> = 
   "pa-water-treatment": S,                         // Part I + Conventional Filtration (no sub-level)
 
   // Florida
-  "fl-water-distribution-l3": A,                   // Level 3
+  "fl-water-distribution-l3": S,                   // Level 3 (entry level; Level 1 is highest). Owner set US$129.
   "fl-water-treatment-c": S,                       // Class C
   "fl-wastewater-treatment": E,                    // Class A–D → entry D
+  "fl-water-treatment-d": E,                       // Class D
+  "fl-water-treatment-b": A,                       // Class B
+  "fl-water-treatment-a": T,                       // Class A
+  "fl-water-distribution-l2": A,                   // Level 2 (Level 1 is highest)
+  "fl-water-distribution-l1": T,                   // Level 1 (highest)
+  "fl-wastewater-treatment-d": E,                  // Class D
+  "fl-wastewater-treatment-c": S,                  // Class C
+  "fl-wastewater-treatment-b": A,                  // Class B
+  "fl-wastewater-treatment-a": T,                  // Class A
 
   // California
   "ca-wastewater-collection-csm1": E,              // Grade 1

@@ -1,0 +1,747 @@
+{
+ "courseKey": "fl-water-distribution-l2",
+ "version": "deep-us-adv-20261224-v1",
+ "tasks": [
+  {
+   "id": "uswd-ladder-psi",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A tank water surface sits 115 ft above a service connection. Find the static pressure in psi.",
+   "topicId": "pressure-head",
+   "level": "class1",
+   "assumptions": "Fictional system: elevation difference 115 ft, no flow, tank vented to atmosphere.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the head-to-pressure formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "psi = head (ft) / 2.31"
+      },
+      {
+       "id": "opt-b",
+       "label": "psi = head (ft) x 2.31"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "1 psi = 2.31 ft of head, so psi = feet divided by 2.31."
+    },
+    {
+     "id": "units",
+     "prompt": "Which input is correct?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Use the 115 ft elevation difference"
+      },
+      {
+       "id": "opt-b",
+       "label": "Use the pipe diameter in inches"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Static pressure depends on the vertical head, 115 ft."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "115 / 2.31"
+      },
+      {
+       "id": "opt-b",
+       "label": "115 x 2.31"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Divide the head by 2.31."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the static pressure in psi.",
+    "unitOptions": [
+     {
+      "id": "psi",
+      "label": "psi"
+     },
+     {
+      "id": "ft",
+      "label": "ft"
+     }
+    ],
+    "expected": "49.8",
+    "expectedUnitId": "psi",
+    "absoluteTolerance": "0.2",
+    "explanation": "115 / 2.31 = 49.8 psi."
+   }
+  },
+  {
+   "id": "uswd-ladder-vol",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the volume in gallons of a 1.0-ft diameter main, 500 ft long.",
+   "topicId": "pipe-volume",
+   "level": "class1",
+   "assumptions": "Fictional main: inside diameter 1.0 ft, length 500 ft, 7.48 gal/cu ft.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the pipe-volume formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Vol = 0.785 x D^2 x L x 7.48"
+      },
+      {
+       "id": "opt-b",
+       "label": "Vol = 0.785 x D x L"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Circular volume uses 0.785 x D^2 x length, times 7.48 for gallons."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units are consistent?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Diameter and length in feet"
+      },
+      {
+       "id": "opt-b",
+       "label": "Diameter in inches, length in feet"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Keep diameter and length in feet so cubic feet x 7.48 gives gallons."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "0.785 x 1.0^2 x 500 x 7.48"
+      },
+      {
+       "id": "opt-b",
+       "label": "0.785 x 1.0 x 500"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Square the diameter and include 7.48."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the pipe volume in gallons.",
+    "unitOptions": [
+     {
+      "id": "gal",
+      "label": "gal"
+     },
+     {
+      "id": "cuft",
+      "label": "cu ft"
+     }
+    ],
+    "expected": "2935.9",
+    "expectedUnitId": "gal",
+    "absoluteTolerance": "2",
+    "explanation": "0.785 x 1 x 500 = 392.5 cu ft; x 7.48 = 2,935.9 gal."
+   }
+  },
+  {
+   "id": "uswd-process-main",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the steps to return a repaired water main to service safely.",
+   "topicId": "process-main-return",
+   "level": "class1",
+   "assumptions": "Fictional main isolated and repaired. The approved utility procedure requires preliminary flushing, disinfection, final flushing, then bacteriological clearance before return.",
+   "configuration": "Scope: from completed repair to back in service.",
+   "cards": [
+    {
+     "id": "c-flush",
+     "label": "Flush the main"
+    },
+    {
+     "id": "c-dis",
+     "label": "Disinfect (chlorinate)"
+    },
+    {
+     "id": "c-final",
+     "label": "Complete final flushing under the utility procedure"
+    },
+    {
+     "id": "c-samp",
+     "label": "Collect bacteriological samples"
+    },
+    {
+     "id": "c-pass",
+     "label": "Receive passing (absent) results"
+    },
+    {
+     "id": "c-serve",
+     "label": "Return to service"
+    }
+   ],
+   "correctOrder": [
+    "c-flush",
+    "c-dis",
+    "c-final",
+    "c-samp",
+    "c-pass",
+    "c-serve"
+   ],
+   "explanation": "Under the stated utility procedure, flush debris, disinfect, complete final flushing, sample, and return to service only after the required clearance."
+  },
+  {
+   "id": "uswd-error-psi",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "An operator converts 92.4 ft of head to psi. Find the first wrong line.",
+   "topicId": "pressure-error",
+   "level": "class1",
+   "assumptions": "Fictional worksheet; correct answer is 40 psi.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: psi = head / 2.31"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 92.4 / 2.31"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 42 psi"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: 92.4 / 2.31 = 40 psi",
+   "explanation": "Setup is correct; 92.4 / 2.31 = 40, not 42, so Line 3 is the first error."
+  },
+  {
+   "id": "uswd-evidence-lowpress",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "Customers in one zone report low pressure while the tank level is normal. Diagnose the likely cause.",
+   "topicId": "distribution-low-pressure",
+   "level": "class1",
+   "assumptions": "Fictional distribution zone; data shown as evidence.",
+   "evidence": [
+    {
+     "id": "ev-tank",
+     "label": "Storage tank level is normal"
+    },
+    {
+     "id": "ev-zone",
+     "label": "Low pressure limited to one pressure zone"
+    },
+    {
+     "id": "ev-valve",
+     "label": "A recent valve exercise occurred on the feeder main"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is the most likely cause?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "A partially closed valve on the feeder main"
+     },
+     {
+      "id": "opt-b",
+      "label": "System-wide supply failure"
+     },
+     {
+      "id": "opt-c",
+      "label": "Tank overflow"
+     }
+    ],
+    "correctOptionId": "opt-a",
+    "explanation": "Normal tank level plus localized low pressure after valve work points to a valve left partly closed, throttling that zone."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which check confirms it?",
+    "options": [
+     {
+      "id": "clue-valve",
+      "label": "Verify the feeder-main valve is fully open"
+     },
+     {
+      "id": "clue-tank",
+      "label": "Inspect the tank for a leak"
+     }
+    ],
+    "correctOptionId": "clue-valve",
+    "explanation": "Confirm the recently exercised valve position; opening it should restore pressure."
+   },
+   "clueText": {
+    "clue-valve": "The feeder valve was found several turns from fully open; opening it restored zone pressure.",
+    "clue-tank": "The tank is full and not leaking, so storage is not the cause."
+   }
+  },
+  {
+   "id": "uswda-ladder-bhp",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the brake horsepower for 1,980 gpm at 120 ft of head with a pump that is 80% efficient.",
+   "topicId": "pumping-brake-horsepower",
+   "level": "class1",
+   "assumptions": "Fictional booster station: 1,980 gpm, 120 ft total dynamic head, 80% pump efficiency.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the right formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "BHP = (gpm x ft x efficiency) / 3,960"
+      },
+      {
+       "id": "opt-b",
+       "label": "BHP = (gpm x ft) / (3,960 x efficiency)"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "The pump needs more power than the water receives, so divide by efficiency."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units belong in it?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "gpm, feet of head and efficiency as a decimal"
+      },
+      {
+       "id": "opt-b",
+       "label": "MGD, psi and efficiency as a whole number"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "The 3,960 factor needs gpm and feet."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "(1,980 x 120 x 0.80) / 3,960"
+      },
+      {
+       "id": "opt-b",
+       "label": "(1,980 x 120) / (3,960 x 0.80)"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "Put 0.80 in the bottom."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the brake horsepower.",
+    "unitOptions": [
+     {
+      "id": "hp",
+      "label": "hp"
+     },
+     {
+      "id": "kW",
+      "label": "kW"
+     }
+    ],
+    "expected": "75",
+    "expectedUnitId": "hp",
+    "absoluteTolerance": "0.5",
+    "explanation": "Water horsepower is 60. 60 / 0.80 = 75 hp."
+   }
+  },
+  {
+   "id": "uswda-ladder-hgl",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "The hydraulic grade line is at 650 ft and the main is at 465.2 ft. Find the pressure in psi.",
+   "topicId": "hydraulics-grade-line",
+   "level": "class1",
+   "assumptions": "Fictional main: grade line elevation 650 ft, pipe elevation 465.2 ft.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the right formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "psi = (grade line - pipe elevation) x 2.31"
+      },
+      {
+       "id": "opt-b",
+       "label": "psi = (grade line - pipe elevation) / 2.31"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "Each psi equals 2.31 feet of water, so divide."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units belong in it?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Both elevations in feet"
+      },
+      {
+       "id": "opt-b",
+       "label": "One elevation in feet and one in psi"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Subtract like units first."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "(650 - 465.2) x 2.31"
+      },
+      {
+       "id": "opt-b",
+       "label": "(650 - 465.2) / 2.31"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "The head is 184.8 ft. Divide it by 2.31."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the pressure in psi.",
+    "unitOptions": [
+     {
+      "id": "psi",
+      "label": "psi"
+     },
+     {
+      "id": "ft",
+      "label": "ft"
+     }
+    ],
+    "expected": "80",
+    "expectedUnitId": "psi",
+    "absoluteTolerance": "0.5",
+    "explanation": "650 - 465.2 = 184.8 ft. 184.8 / 2.31 = 80 psi."
+   }
+  },
+  {
+   "id": "uswda-process-break",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "A main broke and lost pressure. Order the steps to return it to service.",
+   "topicId": "process-main-break-return",
+   "level": "class1",
+   "assumptions": "Fictional main that lost pressure and was opened for repair.",
+   "configuration": "Scope: one isolated section of main, from shutdown to return to service.",
+   "cards": [
+    {
+     "id": "c-1",
+     "label": "Isolate the broken section"
+    },
+    {
+     "id": "c-2",
+     "label": "Make the repair and keep the pipe clean"
+    },
+    {
+     "id": "c-3",
+     "label": "Disinfect and hold for the contact time"
+    },
+    {
+     "id": "c-4",
+     "label": "Flush out the heavily chlorinated water"
+    },
+    {
+     "id": "c-5",
+     "label": "Collect bacteriological samples"
+    },
+    {
+     "id": "c-6",
+     "label": "Return to service when results are acceptable"
+    }
+   ],
+   "correctOrder": [
+    "c-1",
+    "c-2",
+    "c-3",
+    "c-4",
+    "c-5",
+    "c-6"
+   ],
+   "explanation": "Isolate, repair, disinfect, flush, sample, then return the main when the samples show it is safe."
+  },
+  {
+   "id": "uswda-error-90th",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "A system has 20 lead samples. Find the first wrong line in the 90th percentile work.",
+   "topicId": "compliance-90th-percentile-error",
+   "level": "class1",
+   "assumptions": "Fictional set of 20 lead results.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: Rank the 20 results from lowest to highest"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: 20 x 0.9 = 18"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: The 90th percentile is the 18th result counted from the highest"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: The 90th percentile is the 18th result counted from the lowest",
+   "explanation": "Results are ranked from low to high, so count up from the lowest. Only two results lie above the 18th."
+  },
+  {
+   "id": "uswda-evidence-nitrification",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "A chloramine system has a falling residual near one tank in late summer. Find the cause.",
+   "topicId": "water-quality-nitrification",
+   "level": "class1",
+   "assumptions": "Fictional chloramine system with one slow-turnover tank.",
+   "evidence": [
+    {
+     "id": "ev-1",
+     "label": "Total chlorine at the tank fell from 2.2 to 0.6 mg/L"
+    },
+    {
+     "id": "ev-2",
+     "label": "Nitrite rose from 0.01 to 0.12 mg/L"
+    },
+    {
+     "id": "ev-3",
+     "label": "Tank water is warm and has changed little for nine days"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is happening?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "A chlorine overdose at the plant"
+     },
+     {
+      "id": "opt-b",
+      "label": "Nitrification in warm, old water"
+     },
+     {
+      "id": "opt-c",
+      "label": "A cross-connection with a hot water line"
+     }
+    ],
+    "correctOptionId": "opt-b",
+    "explanation": "A falling residual, rising nitrite, warmth and long water age together point to nitrifying bacteria."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which step helps first?",
+    "options": [
+     {
+      "id": "clue-bad",
+      "label": "Hold the tank full and wait for cooler weather"
+     },
+     {
+      "id": "clue-good",
+      "label": "Lower water age by turning the tank over and flushing"
+     }
+    ],
+    "correctOptionId": "clue-good",
+    "explanation": "Fresh water removes the old water and restores the residual. Waiting lets the bacteria grow."
+   },
+   "clueText": {
+    "clue-good": "After deep cycling and flushing, total chlorine rises to 1.8 mg/L and nitrite falls.",
+    "clue-bad": "The residual drops to almost zero and the problem spreads to nearby mains."
+   }
+  }
+ ],
+ "missions": [
+  {
+   "id": "uswd-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Distribution Math & Diagnosis Escape",
+   "tasks": [
+    {
+     "taskId": "uswd-ladder-psi",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswd-evidence-lowpress",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    }
+   ]
+  },
+  {
+   "id": "uswda-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Senior Distribution Escape",
+   "tasks": [
+    {
+     "taskId": "uswda-ladder-hgl",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswda-error-90th",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    },
+    {
+     "taskId": "uswda-evidence-nitrification",
+     "revision": "r1",
+     "occurrenceId": "occ-3"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "epa-sdwa",
+   "title": "US EPA Safe Drinking Water Act distribution concepts (40 CFR 141)",
+   "locator": "https://www.epa.gov/sdwa"
+  },
+  {
+   "id": "op-math",
+   "title": "General water distribution operator math (US customary)",
+   "locator": "Standard set: psi = head/2.31; pipe volume = 0.785 x D^2 x L x 7.48"
+  },
+  {
+   "id": "op-math-adv",
+   "title": "Operator math in US customary units",
+   "locator": "Standard operator formula set used on state exam conversion sheets"
+  },
+  {
+   "id": "fl-62-555",
+   "title": "Florida Administrative Code, Rule 62-555.350, operation and maintenance of public water systems",
+   "locator": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-350"
+  }
+ ],
+ "publication": {
+  "published": true,
+  "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
+  "reviewedAt": "2026-12-24T02:10:37Z",
+  "packageSha256": "0e73e2da7abfbb19d07351a044063f52f72794fc0aed8ebb30e5abaa9b53f691",
+  "taskReceipts": [
+   {
+    "taskId": "uswd-ladder-psi",
+    "revision": "r1",
+    "sha256": "34b77f5dbbabfcfa0bad6a53a12d9a26a13836d7a00cecccd95bca574f6d6c1c",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswd-ladder-vol",
+    "revision": "r1",
+    "sha256": "8ee0c1f232d0ef31ed6ea5eb0904dc10b3e46ca5d85759f18f18926157d1f54c",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswd-process-main",
+    "revision": "r1",
+    "sha256": "88ec75c018e9d7cb5a3b51b2c5d619656fe450538a5c39c41d2dd70ff5ae2607",
+    "sourceIds": [
+     "epa-sdwa"
+    ]
+   },
+   {
+    "taskId": "uswd-error-psi",
+    "revision": "r1",
+    "sha256": "60f297ef6bfdc2c80bc0a405cd2594e33c9556cd3418f3c1e2b5ff0170354289",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswd-evidence-lowpress",
+    "revision": "r1",
+    "sha256": "0c943b9fb6c0ac2fcb8ad5139a6102f53cb53ac34cf03fda95a717b85b6ea87c",
+    "sourceIds": [
+     "epa-sdwa"
+    ]
+   },
+   {
+    "taskId": "uswda-ladder-bhp",
+    "revision": "r1",
+    "sha256": "c2ce1463a3342cb2495b7717708567bc65cba006abdfa804c61fd361bb538742",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswda-ladder-hgl",
+    "revision": "r1",
+    "sha256": "7275b406b2bd02c2a023fd939bba280aea1f7873ebe2b67de0f41563a05051be",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswda-process-break",
+    "revision": "r1",
+    "sha256": "d29dd530eed275449e5ea2ac0fc5b8bc71039d089cb39319111190f0aab4c1c4",
+    "sourceIds": [
+     "fl-62-555"
+    ]
+   },
+   {
+    "taskId": "uswda-error-90th",
+    "revision": "r1",
+    "sha256": "8231168468fdcb0ad1dc0cbea4c111024acd3344e1630176f820fd6fa033e6f1",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswda-evidence-nitrification",
+    "revision": "r1",
+    "sha256": "cb450b6352a154820c8dbe6443ae0046b11b5c378eb417e6fde84227ccb318ea",
+    "sourceIds": [
+     "fl-62-555"
+    ]
+   }
+  ],
+  "missionReceipts": [
+   {
+    "missionId": "uswd-escape",
+    "revision": "r1",
+    "sha256": "49f995e4e217573e4e5198b44f070423dc4981db33979eb8ebc8a5bb8db4a0df"
+   },
+   {
+    "missionId": "uswda-escape",
+    "revision": "r1",
+    "sha256": "2e4db8c83a9c0400c49974eb922a9d2b8a5720747b12cec5e3ca0673980269f4"
+   }
+  ]
+ }
+}

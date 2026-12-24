@@ -79,7 +79,13 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
     case "wi-water-distribution": return scoredOnly(40, 3, 0.75);
     case "wi-wastewater-general":
     case "wi-wastewater-ss-basic": return scoredOnly(50);
-    case "fl-water-distribution-l3": return scoredOnly(50, 2);
+    // DEP Operator Certification Program Handbook, July 2026: distribution and
+    // Class D exams have 50 questions in two hours. Classes A to C have 100 in three.
+    case "fl-water-distribution-l1":
+    case "fl-water-distribution-l2":
+    case "fl-water-distribution-l3":
+    case "fl-water-treatment-d":
+    case "fl-wastewater-treatment-d": return scoredOnly(50, 2);
     // PSI bulletin 7764, p. 1 gives MDEQ treatment I–IV and collection I–II
     // four hours. These dedicated banks keep their existing scoring plan.
     case "ms-wastewater-treatment":

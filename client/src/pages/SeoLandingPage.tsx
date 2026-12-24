@@ -16,7 +16,7 @@ import {
 } from "@/components/CatalogueParts";
 import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
-import { getReleasedUSProduct } from "@shared/usCommercialRelease";
+import { REPLACED_US_COURSES, getReleasedUSProduct } from "@shared/usCommercialRelease";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -416,6 +416,8 @@ export default function SeoLandingPage() {
   const [regionMatch, regionParams] = useRoute("/canada/:regionSlug");
 
   if (courseMatch) {
+    const replaced = Object.hasOwn(REPLACED_US_COURSES, courseParams.courseKey) && REPLACED_US_COURSES[courseParams.courseKey];
+    if (replaced) return <Redirect to={replaced.page} replace />;
     const course = getCourseSeoPage(courseParams.courseKey);
     // The two Canadian Class I water banks have separate US courses. Never
     // substitute a different bank or show a Canadian offer on its US URL.

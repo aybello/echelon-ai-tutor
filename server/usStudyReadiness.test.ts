@@ -7,7 +7,7 @@ import { adaptCourseQuestionsToInteractiveDrills } from "../client/src/lib/cours
 import { purchasedCourseNavigation } from "../client/src/pages/accountAccess";
 import { US_STATE_PRACTICE_BANKS } from "../shared/pennsylvaniaBanks";
 import { ALL_PRODUCTS, getAllUnlockedExamTypes } from "../shared/products";
-import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
+import { REPLACED_US_COURSES, US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 import { getStateByCode, US_STATE_CONFIGS, usCatalogueCourses, usCourseHref } from "../shared/usExamRouting";
 import { getUsFormulaCategories, US_FORMULA_STREAMS } from "../shared/usFormulaSheets";
 import { FREE_TRIAL_LIMIT } from "./_core/access";
@@ -23,7 +23,7 @@ type SourceRow = Omit<StoredRow, "id" | "options"> & { options: string[]; correc
 
 describe("US individual course access and study content", () => {
   it("offers a USD route in every state and a study destination for every USD pass", () => {
-    const products = ALL_PRODUCTS.filter(product => product.currency === "usd");
+    const products = ALL_PRODUCTS.filter(product => product.currency === "usd" && !Object.hasOwn(REPLACED_US_COURSES, product.key));
     const expected = [...US_COMMERCIAL_RELEASE_KEYS, "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"];
     expect(products.map(product => product.key).sort()).toEqual([...expected, "us-ww-treatment", "us-ww-collection"].sort());
     const reachable = new Set(usCatalogueCourses().map(course => course.courseKey));
@@ -72,14 +72,16 @@ describe("US individual course access and study content", () => {
     const pool = parseLearnerQuestions(rows);
     expect(pool).toHaveLength(bank.count);
     expect(new Set(pool.map(q => q.id)).size).toBe(bank.count);
-    expect(selectCommercialAvailability([{ key }], new Map([[key, pool.length]]))).toEqual([{ key, questionCount: bank.count }]);
+    expect(selectCommercialAvailability([{ key }], new Map([[key, pool.length]])))
+      .toEqual(Object.hasOwn(REPLACED_US_COURSES, key) ? [] : [{ key, questionCount: bank.count }]);
     const preview = buildPreviewSample(previewRowsForBank(rows, key), FREE_TRIAL_LIMIT, "practice");
     expect(parseLearnerQuestions(preview)).toHaveLength(FREE_TRIAL_LIMIT);
     const mock = mockSpecification(key);
     const utahWastewater = key === "ut-wastewater-treatment" || key === "ut-wastewater-collection";
     const shortForms: Record<string, number> = {
       "wi-water-treatment": 80, "wi-water-distribution": 40, "wi-wastewater-general": 50,
-      "wi-wastewater-ss-basic": 50, "fl-water-distribution-l3": 50,
+      "wi-wastewater-ss-basic": 50, "fl-water-distribution-l3": 50, "fl-water-distribution-l2": 50, "fl-water-distribution-l1": 50,
+      "fl-water-treatment-d": 50, "fl-wastewater-treatment-d": 50,
       "ca-wastewater-treatment-i": 80, "ca-wastewater-treatment-iv": 64, "ca-wastewater-treatment-v": 70,
       "ca-wastewater-collection-csm4": 85,
       "ok-water-distribution": 50, "ok-wastewater-collection": 50,

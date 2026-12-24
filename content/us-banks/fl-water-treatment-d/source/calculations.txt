@@ -1,0 +1,203 @@
+# Florida Drinking Water Treatment Class D: calculation items
+
+@Chemical Treatment and Addition|FLHB|Chlorine solution strength
+Use 1 percent = 10,000 mg/L. A solution contains 1.5 percent available chlorine. What is its strength in mg/L?|mg/L = percent times 10,000|1.5*10000|mg/L|0|150,1500,15|m
+Use 1 percent = 10,000 mg/L. A chlorine solution is 8,000 mg/L. What is its strength as a percent?|Percent = mg/L divided by 10,000|8000/10000|percent|1|80.0,8.0,0.1|m
+A 12.5 percent hypochlorite solution is diluted to make 50 gal of a 1 percent solution. Both strengths are percent weight/volume of available chlorine. Use C1 × V1 = C2 × V2. How many gallons of the 12.5 percent solution are needed?|V1 = (C2 times V2) divided by C1|1*50/12.5|gal|1|46.0,625.0,0.1|h
+
+@Chemical Treatment and Addition|FLHB|Chlorine demand and residual
+A water is dosed with 3.2 mg/L of chlorine and the residual after contact is 0.9 mg/L. Use demand = dose minus residual. What is the chlorine demand in mg/L?|Demand = dose minus residual|3.2-0.9|mg/L|1|4.1,0.3,3.2|m
+The chlorine demand is 1.9 mg/L and the plant wants a 0.8 mg/L residual. Use dose = demand + residual. What dose in mg/L is needed?|Dose = demand plus residual|1.9+0.8|mg/L|1|1.1,1.5,0.4|m
+A dose of 3.2 mg/L leaves a residual of 0.8 mg/L. What is the chlorine demand?|Demand = dose minus residual|3.2-0.8|mg/L|1|4.0,1.2,0.3|m
+The chlorine demand is 1.5 mg/L and the target residual is 1.0 mg/L. What dose is required?|Dose = demand plus target residual|1.5+1.0|mg/L|1|0.5,1.3,5.0|m
+A water exerts a chlorine demand of 2.2 mg/L and a residual of 1.0 mg/L is wanted. What dose is required?|Dose = demand plus desired residual|2.2+1.0|mg/L|1|1.2,2.2,6.4|m
+A water exerts a chlorine demand of 2.5 mg/L and is dosed at 4.0 mg/L. What free residual remains?|Residual = dose minus demand|4.0-2.5|mg/L|1|6.5,0.5,3.0|m
+
+@Chemical Treatment and Addition|FLHB|Feeder calibration and feed rate
+A calibration cylinder shows a feeder delivering 125 mL per minute. Use 3,785 mL per gal and 1,440 min per day. What is this feed rate in gal/day?|gal/day = mL/min times 1,440 divided by 3,785|125*1440/3785|gal/day|1|328.6,2.0,5.7|m
+A feeder pumps 240 mL in 4 min during a calibration test. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?|mL/min = volume divided by time; gal/day = mL/min times 1,440 divided by 3,785|240/4*1440/3785|gal/day|1|91.3,157.7,190.4|m
+A feeder delivers 40 gal/day of a 10 percent hypochlorite solution. Use 8.34 lb/gal for the solution and 10 percent available chlorine by weight. How many lb/day of available chlorine are fed?|lb/day = gal/day times 8.34 times strength as a decimal|40*8.34*0.10|lb/day|1|4.0,333.6,3336.0|h
+A feeder is to deliver 38 gal/day. Use 3,785 mL per gal and 1,440 min per day. What mL/min should the calibration cylinder show?|mL/min = gal/day times 3,785 divided by 1,440|38*3785/1440|mL/min|1|14.5,5993.0,2397.2|m
+A plant treats 0.5 MGD and wants a 2 mg/L chlorine dose from a solution that is 10 percent available chlorine by weight and weighs 8.9 lb/gal. Use lb/day = flow × dose × 8.34. How many gal/day of solution must be fed?|gal/day = lb/day needed divided by (lb/gal times strength as a decimal)|0.5*2*8.34/(8.9*0.10)|gal/day|1|93.7,10.0,1.1|h
+A metering pump delivers 90 mL per minute. Use 3,785 mL per gal and 60 min per hour. What is the feed rate in gal/hr?|gal/hr = mL/min times 60 divided by 3,785|90*60/3785|gal/hr|2|0.14,2.85,0.71|m
+A feeder draws down 500 mL in 2.5 minutes during a test. What is the feed rate in mL/min?|mL/min = volume divided by time|500/2.5|mL/min|1|20.0,1250.0,100.0|m
+
+@Chemical Treatment and Addition|FLHB|Chemical dosing and demand
+A dose of 3.4 mg/L leaves a free residual of 0.9 mg/L after contact. What is the chlorine demand?|Demand = dose minus residual|3.4-0.9|mg/L|1|4.3,1.5,0.4|m
+
+@Chemical Treatment and Addition|FLHB|CT, filtration and sedimentation rates
+The required CT is 60 mg/L-min and contact time is 40 minutes. What minimum residual meets it?|Residual = required CT divided by contact time|60/40|mg/L|1|2.4,1.0,0.7|h
+
+@Chemical Treatment and Addition|FLHB|Chlorine solution strength and hypochlorite
+A feeder delivers 50 gal/day of a 12 percent hypochlorite solution weighing 8.34 lb/gal. How many lb/day of available chlorine are fed?|lb/day = gal/day times 8.34 times strength as a decimal|50*8.34*0.12|lb/day|1|5.0,417.0,25.0|h
+A plant needs 20 lb/day of chlorine from a 10 percent hypochlorite weighing 9.0 lb/gal. How many gal/day of solution must be fed?|gal/day = lb/day needed divided by (lb/gal times strength as a decimal)|20/(9.0*0.10)|gal/day|1|2.2,44.4,180.0|h
+Calcium hypochlorite is 65 percent available chlorine. To supply 15 lb/day of available chlorine, how many lb/day of product are needed?|lb/day of product = available chlorine needed divided by decimal strength|15/0.65|lb/day|1|9.8,46.2,15.0|m
+A stock solution is made from 5 lb of a 70 percent calcium hypochlorite. How many lb of available chlorine does it contain?|Available chlorine = product weight times decimal strength|5*0.70|lb|1|0.4,7.1,1.8|m
+
+@Chemical Treatment and Addition|FLHB|CT value for disinfection
+A disinfection basin holds a 1.2 mg/L residual with a 45-minute contact time. What is the CT value?|CT = concentration times contact time|1.2*45|mg-min/L|1|5.4,37.5,108.0|m
+A required CT is 60 mg-min/L and the residual is 1.5 mg/L. What contact time in minutes is needed?|Contact time = required CT divided by concentration|60/1.5|min|1|90.0,4.0,20.0|m
+The contact time is 30 minutes and the residual is 0.9 mg/L. What CT value is achieved?|CT = concentration times contact time|0.9*30|mg-min/L|1|2.7,33.3,54.0|m
+A required CT is 80 mg-min/L with a 50-minute contact time. What residual in mg/L is needed?|Residual = required CT divided by contact time|80/50|mg/L|2|4000.00,0.63,3.20|h
+A contact basin holds a 2.0 mg/L residual for 45 minutes. What is the CT value?|CT = concentration times contact time|2.0*45|mg-min/L|1|22.5,47.0,180.0|m
+
+@Chemical Treatment and Addition|FLHB|Chemical dose
+A product supplies 65 percent available chlorine. The plant needs 40 lb/day of available chlorine. How many lb/day of product are required?|Pounds of product = pounds needed divided by the decimal purity|40/0.65|lb/day|1|26.0,615.4,40.0|h
+
+@Chemical Treatment and Addition|FLHB|Chemical Treatment and Addition
+A chloramine system doses 3.5 mg/L of chlorine at a ratio of 4.5 to 1 with ammonia-nitrogen. What ammonia-nitrogen dose is needed?|Chlorine dose divided by ratio|3.5/4.5|mg/L|2|15.75,1.29,1.00|m
+A 12-inch (1 ft) main 2,000 ft long will be disinfected at 25 mg/L. Using 3.14, 7.48 gal per cubic foot and 8.34, how many pounds of chlorine are needed?|Pipe volume in gallons divided by 1,000,000, times dose, times 8.34|3.14*0.5*0.5*2000*7.48/1000000*25*8.34|lb|2|24.49,9.79,0.61|h
+A plant uses an operating CT target of 45 mg-min/L. Its contact tank has 60,000 gallons of usable volume, effective contact time is 0.60 times nominal detention time, and the outlet residual is 1.50 mg/L. What is the maximum flow that meets the target at that residual?|Multiply the usable volume by the effective-time factor and the outlet residual, then divide by the target CT|60000*0.60*1.50/45|gpm|0|2000,800,54000|h
+Two chlorinated well streams blend in a common main. One delivers 400 gpm at a residual of 1.60 mg/L and the other delivers 300 gpm at 0.80 mg/L. After mixing, an additional 0.20 mg/L of chlorine demand is exerted. What residual remains?|Divide the sum of the flow-weighted residuals by the combined flow, then subtract the additional demand|(400*1.60+300*0.80)/(400+300)-0.20|mg/L|2|1.26,1.00,1.46|m
+Over a 12-hour period a chlorine cylinder scale drops from 160 lb to 145 lb while the plant treats 1.10 million gallons, and the treated-water residual is 0.60 mg/L. Using 8.34 to convert pounds per million gallons to dose, what is the chlorine demand?|Divide the weight loss by the product of the volume in million gallons and the conversion factor, then subtract the residual|(160-145)/(1.10*8.34)-0.60|mg/L|2|1.64,13.04,2.24|m
+For a chlorine residual test a lab analyst mixes 20 mL of sample with 30 mL of dilution water that contributes no chlorine and no demand. The diluted sample reads 0.90 mg/L. What was the residual in the original sample?|Multiply the diluted reading by the ratio of total diluted volume to original sample volume|0.90*(20+30)/20|mg/L|2|0.36,0.90,1.35|m
+A chlorine contact basin compartment is 40 ft long and 18 ft wide with 10 ft of water depth, and the full 700 gpm passes through it. Using 7.48 gal per cubic foot, what is the nominal detention time?|Multiply the compartment dimensions for water volume, convert to gallons, and divide by flow|40*18*10*7.48/700|min|1|10.3,7.7,153.9|m
+An 800-gpm well runs continuously with a chlorine demand of 1.20 mg/L, and the operator wants a residual of 0.70 mg/L after contact. Using 1,440 min/day, 1,000,000 gal/MG and 8.34, what daily chlorine feed is required?|Add demand and target residual, convert flow to MGD, and multiply by the conversion factor|(1.20+0.70)*800*1440/1000000*8.34|lb/day|2|2.19,11.53,6.73|m
+A tank holds 200,000 gal at a chlorine residual of 0.80 mg/L and receives 50,000 gal at 0.40 mg/L with no outflow. Assuming complete mixing and no additional demand, how many pounds of chlorine must be added to reach 1.00 mg/L? Use 1,000,000 gal/MG and 8.34 lb per MG per mg/L.|Subtract both existing chlorine masses from the target mass for the combined volume, using the gallon-to-million-gallon conversion|((200000+50000)*1.00-200000*0.80-50000*0.40)*8.34/1000000|lb|3|0.751,0.292,1.169|h
+A plant needs a CT of 70 mg-min/L from a basin with an effective contact time of 50 minutes and an outlet residual of 0.90 mg/L. With contact time fixed, by how much must the residual rise to meet the target?|Divide target CT by effective contact time, then subtract the current residual|70/50-0.90|mg/L|2|1.40,2.30,0.90|m
+A new main holding 3,920 gal will be disinfected at 25 mg/L. Using 8.34, how many pounds of chlorine are needed?|Volume in million gallons times dose times 8.34|0.00392*25*8.34|lb|2|8.17,0.33,2.04|m
+A bleach solution is 12.5 percent chlorine. How many pounds of solution give 10 lb of chlorine?|Pounds of chlorine divided by strength as a decimal|10/0.125|lb|0|12,8,125|m
+A main of 5,000 gal is dosed at 25 mg/L of chlorine. How many pounds of chlorine are needed? Use 8.34.|Million gallons times dose times 8.34|0.005*25*8.34|lb|2|0.12,10.43,0.94|m
+The residual at a tank outlet is 1.1 mg/L and contact time is 32 minutes. What is the CT?|Residual times contact time|1.1*32|mg-min/L|1|29.1,33.1,21.1|m
+A basin has 200,000 gal of operating volume, a baffling factor of 0.60, and a steady 1.2 mg/L residual. What is the highest flow that provides a CT of at least 50 mg-min/L?|Multiply operating volume by the factor and divide by target CT divided by residual|200000*0.60/(50/1.2)|gpm|0|2705,3274,4800|h
+A chlorine dose of 3.00 mg/L leaves a residual of 0.70 mg/L at a contact outlet. If demand stays the same, what dose produces a 1.10 mg/L residual?|Subtract the measured residual from the current dose, then add the target residual|3.00-0.70+1.10|mg/L|2|2.60,4.20,2.30|m
+During a well startup an operator applies a chlorine dose of 3.2 mg/L and measures a residual of 0.9 mg/L after contact. What chlorine demand did the operator observe?|Subtract the measured residual from the applied dose|3.2-0.9|mg/L|1|4.1,0.9,2.9|m
+A plant needs a CT of 60 mg-min/L from a basin with a 40-minute effective contact time and a 0.80 mg/L residual. With contact time fixed, by how much must the residual rise?|Divide target CT by effective contact time, then subtract the current residual|60/40-0.80|mg/L|2|1.50,2.30,0.80|m
+Two basins in series carry the same flow. Basin 1 holds 170,000 gal with a factor of 0.60 and a 1.40 mg/L residual; Basin 2 holds 230,000 gal with a factor of 0.75 and a 0.90 mg/L residual. What flow gives a combined CT of 90 mg-min/L?|Multiply each volume by its factor and residual, add them, and divide by the target combined CT|(170000*0.60*1.40+230000*0.75*0.90)/90|gpm|1|5000.0,4000.0,3000.0|h
+A well plant treats 40,000 gal/day (0.04 MGD) at a chlorine dose of 2.0 mg/L. Using 8.34, how many pounds of chlorine are fed each day?|lb/day = MGD times mg/L times 8.34|0.04*2*8.34|lb/day|2|0.08,6.67,1.34|m
+A small plant feeds 0.5 lb/day of chlorine into 30,000 gal/day (0.03 MGD). Using 8.34, what is the dose?|Dose = lb/day divided by (MGD times 8.34)|0.5/(0.03*8.34)|mg/L|1|16.7,0.1,4.2|m
+A plant uses 12.5 percent hypochlorite and needs 0.75 lb/day of chlorine. The solution holds 1.04 lb of chlorine per gallon. How many gallons are fed each day?|gal/day = lb/day needed divided by lb of chlorine per gallon|0.75/1.04|gal/day|2|0.78,6.00,1.39|m
+A 150-lb chlorine cylinder supplies a plant that uses 1.5 lb/day. How many days will a full cylinder last?|Days = pounds in cylinder divided by pounds used per day|150/1.5|days|0|225,10,148|e
+A cylinder scale read 128 lb on Monday and 121 lb on Friday at the same time of day, 4 days later. What was the average daily use?|Average use = change in weight divided by days|(128-121)/4|lb/day|2|7.00,1.40,28.00|m
+A plant treated 50,000 gal and used 1.2 lb of chlorine. Using 8.34, what was the average dose?|Dose = pounds divided by (million gallons times 8.34)|1.2/(0.05*8.34)|mg/L|1|24.0,0.5,5.8|h
+A 50-gal day tank holds 1.0 percent chlorine solution. Using 8.34 lb/gal, how many pounds of chlorine are in the full tank?|Pounds = gallons times 8.34 times percent as a decimal|50*8.34*0.01|lb|2|0.50,417.00,41.70|m
+A feed pump uses 6 gal of solution in 24 hours. What is the feed rate in milliliters per minute? Use 3,785 mL per gal and 1,440 min per day.|mL/min = gal/day times 3,785 divided by 1,440|6*3785/1440|mL/min|1|22710.0,946.3,2.3|m
+Well water has a chlorine demand of 0.6 mg/L. The operator wants a 1.2 mg/L residual at the plant. What dose is needed?|Dose = demand plus residual|0.6+1.2|mg/L|1|0.6,2.0,0.7|e
+A day tank drops 4 inches in one day. Each inch of depth holds 1.8 gal. How much solution was fed?|Volume = drop in inches times gallons per inch|4*1.8|gal|1|2.2,5.8,0.5|e
+A drum holds 30 gal of hypochlorite, and the plant uses 1.25 gal/day. How many days of supply is this?|Days = gallons on hand divided by gallons used per day|30/1.25|days|0|38,31,12|e
+An operator disinfects a 200-gal pressure tank at 50 mg/L. Using 8.34, how many pounds of chlorine are needed?|Pounds = million gallons times mg/L times 8.34|0.0002*50*8.34|lb|3|0.010,0.834,8.340|h
+A well casing holds 300 gal of water. How many gallons of 5.25 percent bleach give a 100 mg/L dose? Use 1 percent = 10,000 mg/L.|C1 times V1 = C2 times V2|300*100/52500|gal|2|5.71,1.75,0.06|h
+A metering pump delivers 24 gal/day at 100 percent stroke. If output follows stroke length, what does it deliver at 35 percent stroke?|Output = full output times the stroke fraction|24*0.35|gal/day|1|15.6,68.6,35.0|m
+A pump draws 45 mL from the calibration column in 30 seconds. What is the rate in mL per minute?|mL/min = volume divided by minutes|45/0.5|mL/min|0|23,45,135|e
+
+@Chemical Treatment and Addition|FLHB|Disinfection calculations
+A plant applies a chlorine dose of 3.8 mg/L and measures a residual of 1.0 mg/L after contact. What chlorine demand did the plant observe?|Subtract the measured residual from the applied dose|3.8-1.0|mg/L|1|4.8,1.0,3.3|m
+
+@Maintain Equipment|FLHB|Meter readings and flow
+A totalizing meter reads 483,920 gal at the start of a test and 512,450 gal at the end. How many gallons passed through the meter?|Volume = ending reading minus starting reading|512450-483920|gal|0|996370,28350,2853|m
+A meter register reads 04512 at the start and 04987 at the end. Each unit on the register stands for 100 gal. How many gallons passed?|Gallons = (end minus start) times 100|(4987-4512)*100|gal|0|475,4750,9499|m
+A meter shows 18,600 gal passed in 45 min. What is the average flow in gpm?|gpm = gallons divided by minutes|18600/45|gpm|1|310.0,6.9,24800.0|m
+A meter registers in cubic feet. The reading was 120,400 ft³ at 7:00 a.m. and 126,150 ft³ at 7:00 a.m. the next day. Use 7.48 gal per ft³. What is the daily flow in gal/day?|gal/day = (end minus start) times 7.48|(126150-120400)*7.48|gal/day|0|769,5750,47955|h
+A meter reads 1,245,600 gal, then 1,268,400 gal 8 hours later. Use 60 min per hour. What is the average flow in gpm?|gpm = volume change divided by hours divided by 60|(1268400-1245600)/8/60|gpm|1|4.8,95.0,2850.0|m
+A meter registers 48,000 gal over 4 hours. Use 60 min per hour. What is the average flow in gpm?|gpm = volume divided by hours divided by 60|48000/4/60|gpm|1|20.0,12000.0,100.0|m
+A meter advances 335 units of 100 gal each over 6 hours. What is the flow in gal/hr?|gal/hr = units times 100 divided by hours|335*100/6|gal/hr|1|558.3,11166.7,2791.7|h
+
+@Maintain Equipment|FLHB|Pressure and head of water
+A pump discharge gauge reads 62 psi and the suction gauge reads 8 psi, both at the same elevation on pipes of equal diameter, so the velocity head difference is negligible. Use 2.31 ft per psi. What is the total head the pump adds in feet?|Head = (discharge psi minus suction psi) times 2.31|(62-8)*2.31|ft|1|161.7,54.0,143.2|h
+
+@Maintain Equipment|FLHB|Pump power and output
+A pump delivers 500 gpm against 120 ft of head. What is the water horsepower? Use whp = gpm x head divided by 3960.|Water hp = gpm x head divided by 3960|500*120/3960|whp|2|60.60,7.58,30.30|m
+The water horsepower is 15 and the pump efficiency is 0.75. What is the brake horsepower?|Brake hp = water hp divided by efficiency|15/0.75|bhp|1|11.25,26.7,40.0|h
+A pump needs 20 bhp and the motor is 0.90 efficient. What is the motor input horsepower?|Input hp = brake hp divided by motor efficiency|20/0.90|hp|2|18.00,44.44,11.11|m
+A metering pump must deliver 2880 gal/day. What is this in gallons per minute?|Gpm = gal per day divided by 1440|2880/1440|gpm|2|48.00,1.00,4.00|m
+A calibration cylinder drops 300 mL in 2 minutes. What is the feed rate?|Rate = volume divided by time|300/2|mL/min|0|600,75,250|m
+A pump fills a 1,000 gal tank in 4 minutes. What is its pumping rate?|Rate = volume divided by time|1000/4|gpm|0|4000,125,500|m
+A 25 hp motor runs for 8 hours. How much work is that in horsepower-hours?|Work = horsepower x hours|25*8|hp-hr|0|3,1600,33|e
+
+@Plant Operation|FLHB|Well drawdown and specific capacity
+The static water level in a well is 85 ft below the measuring point. While pumping, the level is 132 ft below that point. What is the drawdown in ft?|Drawdown = pumping level minus static level|132-85|ft|0|217,132,85|m
+A well pumps 360 gpm with 24 ft of drawdown. What is its specific capacity in gpm per ft of drawdown?|Specific capacity = flow divided by drawdown|360/24|gpm/ft|2|336.00,0.07,384.00|m
+A well has a static level of 62 ft and, while pumping 580 gpm, a pumping level of 91 ft, both measured below the same point. What is the specific capacity in gpm per ft?|Specific capacity = flow divided by (pumping level minus static level)|580/(91-62)|gpm/ft|2|6.37,9.35,0.05|h
+A well has a specific capacity of 12 gpm per ft of drawdown. If the drawdown is held at 35 ft, what yield in gpm is expected?|Yield = specific capacity times drawdown|12*35|gpm|0|3,47,23|h
+A well has a static water level of 60 ft and a pumping water level of 92 ft. What is the drawdown?|Drawdown = pumping level minus static level|92-60|ft|1|152.0,16.0,64.0|m
+A well yields 220 gpm with a drawdown of 40 ft. What is the specific capacity?|Specific capacity = yield divided by drawdown|220/40|gpm/ft|1|8800.0,0.2,2.8|m
+A well yields 450 gpm, with a static level of 55 ft and a pumping level of 105 ft. What is the specific capacity?|Specific capacity = yield divided by drawdown|450/(105-55)|gpm/ft|1|4.5,18.0,8.2|h
+
+@Plant Operation|FLHB|Pressure, head and well head pressure
+A gauge reads 54 psi. Use 1 psi = 2.31 ft of water. How many feet of head does that equal?|Feet of head = psi times 2.31|54*2.31|ft|1|56.3,23.4,249.5|m
+A gauge in contact with the water in a shut-in artesian well reads a stabilized 31 psi at elevation 1240 ft. Use 1 psi = 2.31 ft of water. At what elevation would water stand in an open standpipe connected at the gauge?|Standpipe water elevation = gauge elevation plus psi times 2.31|1240+31*2.31|ft|1|1271.0,1168.4,71.6|h
+The water surface in a tank is 112 ft above a gauge. Use 1 psi = 2.31 ft of water. What is the static pressure in psi?|Psi = feet of head divided by 2.31|112/2.31|psi|2|258.72,109.69,0.02|m
+A gauge at the base of a tank reads 65 psi. A second gauge 40 ft higher on the riser reads lower by the weight of the water between them. Use 0.433 psi per ft. What does the upper gauge read in psi?|Upper psi = lower psi minus height times 0.433|65-40*0.433|psi|2|25.00,82.32,28.15|h
+A pressure gauge on a closed well head sits at elevation 1240 ft and reads 31 psi. Use 1 psi = 2.31 ft of water. What is the water elevation in ft?|Water elevation = gauge elevation plus psi times 2.31|1240+31*2.31|ft|1|1271.0,1168.4,71.6|h
+A column of water is 120 ft high. Use 1 psi = 2.31 ft of head. What is the pressure at the bottom in psi?|Pressure = head in feet divided by 2.31|120/2.31|psi|1|277.2,26.0,103.9|m
+A gauge reads 65 psi. Use 1 psi = 2.31 ft of head. What is the equivalent head in feet?|Head = pressure times 2.31|65*2.31|ft|1|28.1,75.1,300.3|m
+A well's water level stands 80 ft above the gauge. Use 1 psi = 2.31 ft. What well head pressure in psi does the gauge show?|Pressure = head in feet divided by 2.31|80/2.31|psi|1|184.8,17.3,69.3|m
+
+@Plant Operation|FLHB|Well head pressure and feet of head
+A gauge on a well head reads 48 psi. Use 2.31 ft of water per psi. How many feet of head does the gauge reading equal?|Feet of head = psi times 2.31|48*2.31|ft|1|20.8,50.3,48.0|m
+A gauge on a well head reads 38 psi with the water in the pipe at rest. A second tap on the same water-filled pipe sits 25 ft lower. Use 0.433 psi per ft and 2.31 ft per psi. What is the pressure at the lower tap in psi?|Lower psi = upper psi plus drop in feet times 0.433|38+25*0.433|psi|1|27.2,95.8,63.0|h
+
+@Plant Operation|FLHB|CT, filtration and sedimentation rates
+A flash-mix basin holds 500 gal and flow is 250 gpm. What is the detention time?|Detention = volume divided by flow|500/250|min|1|1.0,4.0,0.5|m
+A basin is 50 ft long, 20 ft wide, and 12 ft deep. How many gallons does it hold? Use 7.48 gal/cu ft.|Gallons = length x width x depth x 7.48|50*20*12*7.48|gal|0|12000,44880,179520|m
+
+@Plant Operation|FLHB|Flow conversions and intake
+A well pumps 350 gpm. What is this flow in MGD?|MGD = gpm x 1440 divided by 1,000,000|350*1440/1000000|MGD|3|0.350,1.008,0.252|m
+Water flows at 2.0 cfs through a 1.5 sq ft screen opening. What is the approach velocity?|Velocity = flow divided by open area|2.0/1.5|ft/s|2|3.00,0.75,1.00|m
+
+@Plant Operation|FLHB|Reservoir, well and storage volume
+A tank holds 0.5 MG and demand is 0.2 MGD. How many days of storage does that provide?|Days = storage volume divided by daily demand|0.5/0.2|days|1|0.4,5.0,1.25|m
+A 10-inch well (0.833 ft) stands 120 ft of water. How many gallons? Use 0.785 x D squared x depth x 7.48.|Gallons = 0.785 x diameter squared x depth x 7.48|0.785*0.833*0.833*120*7.48|gal|0|245,978,65|h
+
+@Plant Operation|FLHB|Blending, drawdown and capacity
+Well A is 14 mg/L nitrate at 300 gpm and Well B is 4 mg/L at 500 gpm. What is the blended nitrate?|Blend = (C1 x Q1 plus C2 x Q2) divided by total flow|(14*300+4*500)/(300+500)|mg/L|2|9.00,6.20,7.00|h
+Source 1 is 12 mg/L nitrate at 400 gpm and Source 2 is 2 mg/L at 600 gpm. What is the blended nitrate?|Blend = (C1 x Q1 plus C2 x Q2) divided by total flow|(12*400+2*600)/(400+600)|mg/L|1|7.0,4.8,1.2|h
+A well draws down 35 ft while pumping 420 gpm. What is the specific capacity?|Specific capacity = pumping rate divided by drawdown|420/35|gpm/ft|1|6.0,24.0,8.0|m
+Average demand is 0.48 MGD and the peak hour is 2.5 times average. What is the peak-hour demand?|Peak = average demand x peak factor|0.48*2.5|MGD|2|0.19,1.00,3.00|m
+A well pumps 300 gpm into a 0.36 MG tank. How many hours to fill the tank?|Hours = tank volume divided by flow, converted to hours|360000/300/60|hr|1|1200.0,10.0,30.0|h
+
+@Plant Operation|FLHB|Well performance
+A well's specific capacity has fallen from 20 gpm/ft to 14 gpm/ft. What is the percent decline?|Percent decline = original minus current, divided by original, times 100|(20-14)/20*100|percent|0|6,70,43|h
+
+@Plant Operation|FLHB|Plant Operation
+A well pumps 520 gpm. Specific capacity is 16 gpm/ft and the static level is 95 ft. What is the pumping level?|Static level plus flow divided by specific capacity|95+520/16|ft|1|62.5,32.5,111.0|m
+During a well performance test the static water level is 72 ft below the measuring point and the stabilized pumping level is 110 ft below that point at 480 gpm. What is the well's specific capacity at this rate?|Divide the pumping rate by the difference between pumping and static water levels|480/(110-72)|gpm/ft|2|2.64,4.36,0.08|m
+A well's static water level is 100 ft below the measuring point. At a stable discharge of 700 gpm the pumping water level is 150 ft below that same point. What is the well's specific capacity?|Divide the pumping rate by the difference between pumping and static water level depths|700/(150-100)|gpm/ft|2|2.80,0.07,4.67|m
+A well delivers 600 gpm with a static level of 50 ft and a pumping level of 90 ft. What is the specific capacity?|Divide the pumping rate by the drawdown|600/(90-50)|gpm/ft|1|6.7,12.0,30.0|m
+A well with a specific capacity of 12 gpm per foot is pumped at 480 gpm. What drawdown should the operator expect?|Divide the pumping rate by the specific capacity|480/12|ft|0|20,80,60|m
+During a well test the static water level is 60 ft and the stabilized pumping level is 95 ft at 540 gpm. What is the specific capacity?|Divide the pumping rate by the difference between pumping and static levels|540/(95-60)|gpm/ft|2|5.68,9.00,3.85|m
+A groundwater unit lowers total iron from 1.10 mg/L to 0.22 mg/L at steady flow. What percentage of the incoming iron is removed?|Subtract treated from incoming iron, divide by incoming, and multiply by one hundred|(1.10-0.22)/1.10*100|%|2|20.00,65.00,63.11|m
+A well pump runs 6.5 hours a day at 85 gpm. How many gallons does it pump each day?|Gallons = gpm times 60 times hours|85*60*6.5|gal|0|5100,552,13078|m
+A small system uses 36,000 gal/day. How many hours must a 75 gpm well pump run each day?|Hours = gallons divided by (gpm times 60)|36000/(75*60)|hr|1|480.0,0.8,4.8|m
+A 10,000-gal ground tank supplies homes that use 25 gpm. With the well off, how many hours will a full tank last?|Hours = gallons divided by gpm, divided by 60|10000/25/60|hr|2|400.00,4.00,0.15|m
+A system serves 120 homes that use 250 gal/day each. What is the average daily demand?|Demand = homes times gallons per home|120*250|gal/day|0|20833,3000,12500|e
+A round tank is 10 ft across and has 12 ft of water. Using 0.785 and 7.48 gal per cubic foot, how many gallons does it hold?|Gallons = 0.785 times D squared times depth times 7.48|0.785*10*10*12*7.48|gal|0|942,705,28184|m
+A meter reads 1,204,300 gal on the first of the month and 2,284,300 gal 30 days later. What was the average daily flow?|Average = change in reading divided by days|(2284300-1204300)/30|gal/day|0|40143,1080000,76143|m
+A hydropneumatic tank holds 1,000 gal and is 30 percent water at pump start. How many gallons of water does it hold then?|Water = total volume times percent as a decimal|1000*0.30|gal|0|700,333,30|e
+A pressure gauge at the base of a small elevated tank reads 43 psi. Using 2.31 ft per psi, how high is the water above the gauge?|Feet = psi times 2.31|43*2.31|ft|1|18.6,45.3,124.0|e
+The water in a standpipe is 80 ft above a tap. Using 2.31 ft per psi, what is the pressure at the tap?|psi = feet divided by 2.31|80/2.31|psi|1|184.8,77.7,41.3|e
+A well produced 90 gpm with 15 ft of drawdown last year and now produces 90 gpm with 25 ft. What is the specific capacity now?|Specific capacity = gpm divided by drawdown|90/25|gpm/ft|1|6.0,9.0,2.3|m
+A plant pumped 1.26 million gal in a 30-day month. What was the average daily flow in gallons?|Average = total gallons divided by days|1260000/30|gal/day|0|37800,4200,126000|e
+A pump should deliver 60 gpm. It fills a 50-gal barrel in 1.25 minutes. What is its actual rate?|Rate = gallons divided by minutes|50/1.25|gpm|0|63,75,48|m
+An aerator tray is 4 ft by 4 ft and receives 48 gpm. What is the loading rate?|Loading = gpm divided by square feet|48/(4*4)|gpm/sq ft|1|12.0,0.3,6.0|m
+A 2-inch pipe (2/12 ft) is 300 ft long. Using 0.785 and 7.48 gal per cubic foot, how many gallons does it hold?|Gallons = 0.785 times D squared times length times 7.48|0.785*(2/12)*(2/12)*300*7.48|gal|0|7046,294,7|h
+A chlorine contact tank holds 1,500 gal and the flow is 50 gpm. What is the theoretical detention time?|Minutes = gallons divided by gpm|1500/50|min|0|75,3,20|e
+A well level sensor shows 38 ft of water above the pump. The pump needs at least 10 ft. How much farther can the level drop?|Margin = water above pump minus the required cover|38-10|ft|0|48,38,10|e
+A 5-hp well pump runs 7 hours a day. Using 0.746 kW per hp, how much energy does it use each day? Ignore motor losses.|kWh = hp times 0.746 times hours|5*0.746*7|kWh|1|35.0,46.9,3.7|m
+Electricity costs 14 cents per kWh, and a plant uses 32 kWh a day. What is the cost for 30 days?|Cost = kWh per day times days times dollars per kWh|32*30*0.14|dollars|2|13.44,4.48,1344.00|m
+A system pumped 42,000 gal and customers' meters recorded 37,800 gal. What percent of the water was not accounted for?|Percent = (pumped minus metered) divided by pumped, times 100|(42000-37800)/42000*100|percent|1|11.1,90.0,4.2|m
+A storage tank must hold one day of average demand for 90 homes at 220 gal/day each. What volume is needed?|Volume = homes times gallons per home per day|90*220|gal|0|2444,9000,39600|e
+Two wells pump 45 gpm and 70 gpm. How many gallons do they produce together in 3 hours?|Gallons = total gpm times 60 times hours|(45+70)*60*3|gal|0|345,8100,6900|m
+A tank gains 1,800 gal in 40 minutes while the well pumps 80 gpm. What is the system using?|Use = pumping rate minus the rate of gain|80-1800/40|gpm|0|45,125,80|h
+A shallow well stands 22 ft down when idle and 31 ft down when pumping. The pump intake is at 50 ft. How much water covers the intake while pumping?|Cover = intake depth minus pumping level|50-31|ft|0|28,9,41|m
+A 3,000-gal truck fills a small storage tank at 60 gpm. How many minutes will unloading take?|Minutes = gallons divided by gpm|3000/60|min|0|180,20,5|e
+
+@Plant Operation|FLHB|Groundwater systems calculations
+A well pump delivers 520 gpm. It lifts water 145 ft from the pumping water level to the discharge gauge, where the pressure is 52 psi. Friction loss is 18 ft. Use 2.31 ft of head per psi and a water horsepower divisor of 3,960. What water horsepower does the pump deliver?|Convert discharge pressure to feet of head, add lift and friction loss, then multiply total head by flow and divide by the water horsepower divisor|520*(145+52*2.31+18)/3960|hp|2|34.81,18.14,28.23|h
+Two wells blend into one header: 450 gpm at 210 mg/L hardness and 250 gpm at 90 mg/L. What is the mixed hardness?|Add each well's flow times hardness and divide by the combined flow|(450*210+250*90)/(450+250)|mg/L as CaCO3|1|150.0,110.0,300.0|m
+
+@Reporting Requirements|FLHB|Percent and log removal
+Influent turbidity is 2.0 NTU and filtered turbidity is 0.1 NTU. What percent removal is achieved?|Percent removal = influent minus effluent, divided by influent, times 100|(2.0-0.1)/2.0*100|percent|1|5.0,190.0,47.5|m
+Influent concentration is 180 mg/L and effluent is 36 mg/L. What percent removal is achieved?|Percent removal = influent minus effluent, divided by influent, times 100|(180-36)/180*100|percent|1|20.0,160.0,40.0|m
+
+@Reporting Requirements|FLHB|Reporting unit conversions
+Convert a dose of 3.5 mg/L to pounds per million gallons. Use 1 mg/L = 8.34 lb/MG.|lb/MG = mg/L times 8.34|3.5*8.34|lb/MG|1|2.9,58.4,14.6|m
+Convert 2.0 percent by weight to mg/L. Use 1 percent = 10,000 mg/L.|mg/L = percent times 10,000|2.0*10000|mg/L|1|2000.0,40000.0,200.0|m
+Convert 12 grains per gallon of hardness to mg/L. Use 1 grain per gallon = 17.1 mg/L.|mg/L = grains per gallon times 17.1|12*17.1|mg/L|1|20.5,410.4,102.6|m
+
+@Reporting Requirements|FLHB|Reporting Requirements
+Daily chlorine readings for five days are 1.2, 1.0, 1.4, 1.1 and 0.8 mg/L. What average goes on the report?|Average = sum of readings divided by the number of readings|(1.2+1.0+1.4+1.1+0.8)/5|mg/L|1|5.5,1.4,0.9|e
+A month has 30 days, and the plant recorded residuals on 27 of them. What percent of the days have a reading?|Percent = days with readings divided by days in the month, times 100|27/30*100|percent|0|10,111,3|e
+Meter totals for one week are 38,000, 41,000, 36,000, 40,000, 44,000, 47,000 and 41,000 gal. What is the average daily flow?|Average = weekly total divided by 7|(38000+41000+36000+40000+44000+47000+41000)/7|gal/day|0|287000,47833,36000|m
+The highest daily flow this month was 58,000 gal and the average was 40,000 gal. What is the ratio of maximum day to average day?|Ratio = maximum day divided by average day|58000/40000|to 1|2|0.69,1.80,2.45|m
+A plant permitted for 50,000 gal/day averaged 41,000 gal/day. What percent of permitted capacity was used?|Percent = average flow divided by permitted flow, times 100|41000/50000*100|percent|0|18,122,91|e

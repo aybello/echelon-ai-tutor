@@ -1,0 +1,44 @@
+{
+  "id": "fl-water-distribution-l1",
+  "bankKey": "fl-water-distribution-l1",
+  "itemPrefix": "FL-L1-DIST",
+  "version": "2026-12-24-v1-500",
+  "state": "FL",
+  "stream": "water-distribution",
+  "label": "Florida Water Distribution Level 1",
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "purpose": "Practice questions for the Florida Department of Environmental Protection Level 1 water distribution system operator examination. Original items in US units, arranged by the subject areas DEP publishes in its Operator Certification Program Handbook (July 2026). DEP publishes no weights, so module sizes are an editorial choice. Not an official exam or blueprint, and not affiliated with or endorsed by DEP.",
+  "reviewIntro": "500 original practice questions: 350 conceptual and 150 calculations, in US customary units, for the Level 1 water distribution system operator examination. Florida rule items were written from Florida Administrative Code Chapters 62-550, 62-555, 62-600, 62-602, 62-610, 62-620, 62-640 and 62-699 as applicable. General operating items were reused from Echelon's reviewed banks where they fit a published subject area and name no other state's rules. This is a local content package, not proof of a production import.",
+  "sources": {
+    "FLHB": [
+      "Florida DEP, Operator Certification Program Handbook (July 2026), Examination Subject Area Overview",
+      "https://floridadep.gov/sites/default/files/ocp_handbook%20July%202026.pdf"
+    ],
+    "FL602": [
+      "Florida Administrative Code, Rule 62-602.300 and related sections, operator licensing",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-602-300"
+    ],
+    "FL699": [
+      "Florida Administrative Code, Rule 62-699.310 and 62-699.311, classification and staffing of plants and systems",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-699-310"
+    ],
+    "FL555": [
+      "Florida Administrative Code, Rule 62-555.350, operation and maintenance of public water systems",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-350"
+    ],
+    "FL555M": [
+      "Florida Administrative Code, Rule 62-555.345 and 62-555.340, clearing mains and tanks for service",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-340"
+    ],
+    "FL555S": [
+      "Florida Administrative Code, Rule 62-555.314, separation of mains from sewers",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-314"
+    ],
+    "FL555B": [
+      "Florida Administrative Code, Rule 62-555.360, cross-connection control",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-360"
+    ]
+  }
+}

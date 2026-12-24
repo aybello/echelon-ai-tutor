@@ -1,0 +1,29 @@
+{
+  "id": "fl-water-treatment-c",
+  "sources": {
+    "FL602": [
+      "Florida Administrative Code, Rule 62-602.300 and related sections, operator licensing",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-602-300"
+    ],
+    "FL699": [
+      "Florida Administrative Code, Rule 62-699.310 and 62-699.311, classification and staffing of plants and systems",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-699-310"
+    ],
+    "FL555": [
+      "Florida Administrative Code, Rule 62-555.350, operation and maintenance of public water systems",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-350"
+    ],
+    "FL555N": [
+      "Florida Administrative Code, Rule 62-560.410 and 62-555.350, emergencies and notices",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-560-410"
+    ],
+    "FL550": [
+      "Florida Administrative Code, Rule 62-550.310 to 62-550.518, drinking water limits and sampling",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-550-310"
+    ],
+    "FL555W": [
+      "Florida Administrative Code, Rule 62-555.312 and 62-555.315, wells",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-312"
+    ]
+  }
+}

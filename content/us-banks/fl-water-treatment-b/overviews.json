@@ -1,0 +1,521 @@
+{
+ "Characteristics of Source Water": {
+  "title": "Characteristics of Source Water",
+  "intro": "Most Florida supplies are groundwater, but the exam also covers rivers and reservoirs.",
+  "keyPoints": [
+   {
+    "heading": "Corrosive water",
+    "body": "Dissolved carbon dioxide forms carbonic acid and lowers pH. Soft water with low alkalinity has little buffering, so it is often corrosive."
+   },
+   {
+    "heading": "Turnover",
+    "body": "In the fall the surface cools and mixes with the oxygen-poor bottom water. Iron, manganese, hydrogen sulfide and odor all rise. Before turnover, draw from above the low-oxygen layer."
+   },
+   {
+    "heading": "Groundwater under surface influence",
+    "body": "A well that shows quick changes in turbidity, temperature or organisms after rain may be under the direct influence of surface water. It must then meet surface water treatment rules."
+   },
+   {
+    "heading": "Alkalinity and hardness",
+    "body": "Alkalinity is mostly bicarbonate and resists a drop in pH when acid or alum is added. Hardness is calcium and magnesium, reported as calcium carbonate. A water can be high in one and low in the other."
+   }
+  ],
+  "examTips": [
+   "A well that turns cloudy after rain may be under the influence of surface water.",
+   "Fall and spring turnover can bring iron, manganese and odor up from the bottom of a lake."
+  ]
+ },
+ "Chemical Treatment and Addition": {
+  "title": "Chemical Treatment and Addition",
+  "intro": "Know what each chemical does and how to prove the feeder delivers it.",
+  "keyPoints": [
+   {
+    "heading": "Metering pumps",
+    "body": "A diaphragm pump moves a set volume on every stroke, so its output changes little with pressure. If it loses prime again and again, look for air leaks on the suction side. Prove the feed with a calibration cylinder."
+   },
+   {
+    "heading": "Siphoning",
+    "body": "When line pressure falls below the level of the chemical tank, an unprotected feed line can siphon and overdose. An anti-siphon valve and an interlock with the main pump prevent this."
+   },
+   {
+    "heading": "Calibration and feed rate",
+    "body": "Calibration measures actual output at a given setting instead of relying on the dial. A timed drop in a calibration cylinder represents the volume pumped during that interval. Dividing the volume by elapsed time gives the feed rate."
+   },
+   {
+    "heading": "Liquid and dry feeders",
+    "body": "A diaphragm metering pump uses a flexible membrane to deliver small, adjustable volumes of liquid chemical. A dry feeder meters powder or granules, such as dry lime, from a hopper using a screw or belt."
+   }
+  ],
+  "examTips": [
+   "Correct for product strength: divide the pounds needed by the decimal strength.",
+   "Low feed with a running pump often means air, a clogged strainer or a worn check valve."
+  ]
+ },
+ "Coagulation and Flocculation": {
+  "title": "Coagulation and Flocculation",
+  "intro": "The coagulant removes the charge, and gentle mixing builds the floc.",
+  "keyPoints": [
+   {
+    "heading": "Coagulation",
+    "body": "Alum and ferric salts neutralize the negative charge on fine particles. They also use up alkalinity. If floc fails after a storm, check alkalinity and pH as well as dose, and run jar tests."
+   },
+   {
+    "heading": "Mixing energy",
+    "body": "Rapid mix is short and strong. Flocculation is slow and tapers down so large floc does not shear. Cold water slows both reaction and settling, so doses or times often rise in winter."
+   },
+   {
+    "heading": "Alum, alkalinity, and pH",
+    "body": "Alum consumes alkalinity as it forms floc and tends to lower pH. When raw water has little buffering capacity, lime or soda ash can supply alkalinity and help maintain a pH favorable for floc formation."
+   },
+   {
+    "heading": "Charge and rapid mixing",
+    "body": "Fine particles in raw water tend to repel one another because they carry like charges. A coagulant reduces that repulsion so particles can stick on contact. Vigorous mixing distributes the coagulant evenly within seconds because it reacts quickly."
+   }
+  ],
+  "examTips": [
+   "Run a jar test whenever source turbidity, color or temperature changes quickly.",
+   "Check alkalinity and pH before you raise the coagulant dose again."
+  ]
+ },
+ "Corrosion Control": {
+  "title": "Corrosion Control",
+  "intro": "Stable water protects pipes and keeps lead and copper low at the tap.",
+  "keyPoints": [
+   {
+    "heading": "Corrosion control",
+    "body": "A positive Langelier index means the water tends to deposit scale. Orthophosphate forms a protective film. Watch tap lead and copper as you adjust pH or dose."
+   },
+   {
+    "heading": "Calcium carbonate saturation",
+    "body": "A negative Langelier saturation index means the water is undersaturated with calcium carbonate. It tends to dissolve calcium carbonate scale rather than deposit it. The index does not directly measure metal corrosion or lead and copper release."
+   },
+   {
+    "heading": "Corrosion control methods",
+    "body": "Moving soft, acidic water toward a slightly alkaline pH generally reduces metal dissolution and can favor protective scale. Orthophosphate inhibitors work by forming a thin protective film on metal surfaces."
+   },
+   {
+    "heading": "Lead and copper at the tap",
+    "body": "Lead and copper in tap water usually come from plumbing materials rather than the source water. Water that stands in plumbing overnight has more time to pick up dissolved metals than water that has been flowing."
+   }
+  ],
+  "examTips": [
+   "A negative Langelier index means the water tends to dissolve calcium carbonate.",
+   "Raising pH and alkalinity usually makes water less corrosive."
+  ]
+ },
+ "Clarification and Sedimentation": {
+  "title": "Clarification and Sedimentation",
+  "intro": "Settling depends on time, area and an even flow.",
+  "keyPoints": [
+   {
+    "heading": "Settling problems",
+    "body": "Uneven inlet gates or weirs overload one basin. Sludge left too long becomes septic and rises. Good settled water with poor filtered water points to the filters."
+   },
+   {
+    "heading": "Gravity settling",
+    "body": "Calm flow gives floc time to sink to the basin floor, reducing the solids load on the filters. Tube and plate settlers provide more settling surface and shorten the distance particles must fall."
+   },
+   {
+    "heading": "Overflow rate",
+    "body": "Surface overflow rate compares flow with basin surface area. If flow doubles while basin dimensions stay the same, the overflow rate doubles and detention time is cut in half, so more fine floc may escape."
+   },
+   {
+    "heading": "Detention and short-circuiting",
+    "body": "Calculated detention time gives the average time water spends in the basin. Wind, density currents, or poor baffling can send some of the flow to the outlet early, giving that water less time to settle."
+   },
+   {
+    "heading": "Sludge buildup",
+    "body": "Regular sludge removal preserves the basin's working volume. Accumulated sludge can return solids to suspension, and decaying sludge can produce odors."
+   }
+  ],
+  "examTips": [
+   "Raising the flow raises overflow rate and shortens detention time together.",
+   "Solids at one end of a weir point to a weir that is not level."
+  ]
+ },
+ "Disinfection and Disinfectant Byproducts": {
+  "title": "Disinfection and Disinfectant Byproducts",
+  "intro": "Balance two goals: enough disinfection and low byproducts.",
+  "keyPoints": [
+   {
+    "heading": "Breakpoint chlorination",
+    "body": "Chlorine first reacts with iron, manganese and ammonia. With ammonia it forms combined residual. Free residual builds only after breakpoint. Hypochlorous acid, favored at lower pH, is the stronger form."
+   },
+   {
+    "heading": "CT",
+    "body": "CT is residual times contact time. If flow rises, contact time falls, so the residual or the volume must make up the difference. Use the contact time the plant is credited with, not the simple volume divided by flow."
+   },
+   {
+    "heading": "Disinfection byproducts",
+    "body": "Chlorine can react with natural organic matter to form trihalomethanes and haloacetic acids. Removing organic matter before chlorination leaves less material for these reactions. Higher chlorine doses, longer reaction times, and warmer water tend to increase byproduct formation."
+   },
+   {
+    "heading": "Free chlorine, pH, and breakpoint",
+    "body": "As pH rises, more free chlorine is present as hypochlorite ion and less as hypochlorous acid, the more effective disinfectant form. In water containing ammonia, the residual dip near the breakpoint reflects chloramine breakdown. Beyond the breakpoint, additional chlorine increases the free chlorine residual."
+   },
+   {
+    "heading": "Florida groundwater rule points",
+    "body": "Some groundwater plants must provide 4-log virus treatment. If CT falls below the minimum, raise the dose first. If the continuous analyzer fails, grab samples every four hours are allowed for up to one week."
+   }
+  ],
+  "examTips": [
+   "Lower pH makes free chlorine stronger. Higher pH favors trihalomethane formation.",
+   "CT is residual in mg/L times contact time in minutes."
+  ]
+ },
+ "Distribution": {
+  "title": "Distribution",
+  "intro": "Water quality can change after it leaves the plant.",
+  "keyPoints": [
+   {
+    "heading": "Disinfectant residual",
+    "body": "A disinfectant residual helps limit microbial regrowth in mains and storage tanks. In a low-flow dead end, water can remain long enough for chlorine to react and decay, leaving a low residual."
+   },
+   {
+    "heading": "Water age",
+    "body": "Water age increases when demand is low and water stays in tanks or dead-end mains for long periods. More frequent storage turnover and flushing replace older water with fresher water. Raising the disinfectant dose alone does not reduce water age."
+   },
+   {
+    "heading": "Elevated storage and pressure",
+    "body": "The water surface elevation in a tank provides head to the pressure zone it serves. All else equal, a higher water level provides more pressure at a given point in that zone."
+   },
+   {
+    "heading": "Friction head loss",
+    "body": "At the same flow rate and pipe diameter, a rougher interior causes more friction head loss. Heavy tuberculation is one source of roughness. A larger pipe diameter at the same flow reduces velocity and friction loss."
+   },
+   {
+    "heading": "Florida minimums",
+    "body": "Keep at least 20 psi, and at least 0.2 mg/L free chlorine or 0.6 mg/L combined chlorine, throughout the system."
+   }
+  ],
+  "examTips": [
+   "One psi equals 2.31 feet of water.",
+   "Old water loses residual first, so look at dead ends and slow tanks."
+  ]
+ },
+ "Facility Operation and Maintenance": {
+  "title": "Facility Operation and Maintenance",
+  "intro": "Plan the work, record it and watch for trends.",
+  "keyPoints": [
+   {
+    "heading": "Preventive Maintenance",
+    "body": "Scheduled maintenance helps uncover wear, leaks, and performance drift before they disrupt treatment. It complements routine rounds, equipment logs, and calibration rather than replacing them."
+   },
+   {
+    "heading": "Reading Equipment Trends",
+    "body": "Compare daily readings over time to spot gradual changes that a single reading can miss. Rising load or drifting readings can warn that equipment needs attention before it fails."
+   },
+   {
+    "heading": "Standby power",
+    "body": "Weak batteries are the most common reason a generator fails to start. Test under load, not just at idle."
+   },
+   {
+    "heading": "Florida upkeep intervals",
+    "body": "Run the auxiliary generator under load each month. Clean finished-water tanks at least every five years. Check hatches and screens at least yearly."
+   }
+  ],
+  "examTips": [
+   "Standby power must supply at least the average daily demand.",
+   "A slow trend often warns you before the alarm does."
+  ]
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "Follow a filter through its full run: ripening, steady operation, breakthrough and backwash.",
+  "keyPoints": [
+   {
+    "heading": "The filter run",
+    "body": "A clean filter passes some particles until it ripens. Head loss then rises as solids collect. Backwash on time, high head loss or rising turbidity, whichever comes first. Waiting too long invites breakthrough or air binding."
+   },
+   {
+    "heading": "Backwash rate",
+    "body": "Too little flow leaves dirt and mudballs behind. Too much carries media over the troughs. Watch bed expansion and the clarity of the wash water."
+   },
+   {
+    "heading": "Filter condition",
+    "body": "Bed expansion of about 20 to 30 percent is common during backwash. Cracks, mudballs and media pulling from the walls show poor cleaning. Air scour or surface wash before the water rinse helps."
+   },
+   {
+    "heading": "Filter-to-waste and turbidity",
+    "body": "Water leaving a freshly washed filter may be cloudy until the bed captures particles effectively again. Filter-to-waste diverts this initial water away from the clearwell. If turbidity rises soon after the filter returns to service but head loss remains low, weak floc from poor coagulation is a better fit than a clogged bed."
+   },
+   {
+    "heading": "Slow sand and membranes",
+    "body": "Slow sand filtration relies heavily on a living surface layer that traps particles and biologically breaks down material. Low-pressure membranes instead act as physical sieves, retaining suspended particles too large to pass through their pores."
+   }
+  ],
+  "examTips": [
+   "Filtration rate in gpm per square foot is flow divided by filter area.",
+   "Return a filter to service only after its turbidity settles down."
+  ]
+ },
+ "Fluoridation": {
+  "title": "Fluoridation",
+  "intro": "Fluoride protects teeth at a low, steady level. The main risk is an overfeed.",
+  "keyPoints": [
+   {
+    "heading": "Fluoride",
+    "body": "The ion-selective electrode reads fluoride against standards. A buffer holds ionic strength steady and frees fluoride from aluminum and iron."
+   },
+   {
+    "heading": "The dose",
+    "body": "Subtract the natural fluoride from the target. Then correct for product strength and available fluoride ion."
+   },
+   {
+    "heading": "Compounds",
+    "body": "Fluorosilicic acid is a corrosive liquid. Sodium fluoride is a powder often fed from a saturator, which makes a steady solution of about 4 percent."
+   },
+   {
+    "heading": "Overfeed control",
+    "body": "Wire the feed pump so it stops when the main flow stops, and weigh the drum every day."
+   }
+  ],
+  "examTips": [
+   "If the analyzer and the feed records disagree, check the analyzer against a standard.",
+   "Expect the word optimal: too little fluoride gives less benefit, and too much can harm."
+  ]
+ },
+ "Iron and Manganese Control": {
+  "title": "Iron and Manganese Control",
+  "intro": "Dissolved iron and manganese look clear and then stain when they meet oxygen.",
+  "keyPoints": [
+   {
+    "heading": "Iron Form and Filterability",
+    "body": "Dissolved ferrous iron passes through a particle filter. Oxidation converts it to ferric iron, which at a suitable pH commonly forms particles that the filter can capture."
+   },
+   {
+    "heading": "Manganese Oxidation",
+    "body": "Manganese generally oxidizes more slowly than iron, so aeration and filtration may remove iron while leaving manganese dissolved. A higher pH helps chlorine oxidize manganese faster. A stronger oxidant may also help, but the reaction still needs enough contact time before filtration."
+   },
+   {
+    "heading": "Greensand Regeneration",
+    "body": "Greensand loses oxidizing capacity as it treats iron and manganese. Regeneration with an oxidant restores that capacity so the media can continue removing metals."
+   },
+   {
+    "heading": "Sequestration Is Not Removal",
+    "body": "A sequestering agent binds dissolved iron and keeps it from forming solids that can stain fixtures. The iron remains in the water rather than being captured by a filter."
+   }
+  ],
+  "examTips": [
+   "Pink water means too much permanganate.",
+   "Compare a filtered and an unfiltered sample to tell dissolved iron from particles."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "Good results start with a good sample.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine by DPD",
+    "body": "DPD turns pink with free chlorine at once. Adding potassium iodide brings in the combined chlorine, giving total. Combined residual is total minus free. Read it on site right away."
+   },
+   {
+    "heading": "Bacteria",
+    "body": "A presence/absence test shows whether coliforms are there, not how many. Thiosulfate in the bottle removes chlorine so the result matches the moment of sampling. Never rinse it out."
+   },
+   {
+    "heading": "Holding times",
+    "body": "Chlorine is read within about 15 minutes. A sample with no collection time cannot be checked against its holding time, so collect it again. Chain of custody shows who had the sample and when."
+   },
+   {
+    "heading": "Alkalinity",
+    "body": "Titrate with standard acid. If there is no pink color at pH 8.3, there is no phenolphthalein alkalinity and the total is all bicarbonate."
+   },
+   {
+    "heading": "Coliform confirmation",
+    "body": "Some other bacteria can give a presumptive positive. A confirmed test shows that coliforms are really there. Good sterile technique prevents false positives."
+   }
+  ],
+  "examTips": [
+   "In Florida, a bacteriological sample older than its 30-hour holding time is rejected.",
+   "Do not rinse a coliform bottle, because it holds a dechlorinating chemical."
+  ]
+ },
+ "Maintain Equipment": {
+  "title": "Maintain Equipment",
+  "intro": "Many questions describe a symptom and ask for the cause.",
+  "keyPoints": [
+   {
+    "heading": "Condition testing",
+    "body": "Vibration analysis finds imbalance, misalignment and bearing wear. A megger test finds weak motor insulation. These tests time the repair by condition instead of by calendar."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "Low suction pressure lets vapor bubbles form and then collapse on the impeller. It sounds like gravel. Check for a partly closed suction valve, a plugged strainer or a low water level."
+   },
+   {
+    "heading": "Drift in instruments",
+    "body": "Online analyzers foul and drift. Compare them with grab samples, clean, then recalibrate. Old mechanical meters usually read low."
+   },
+   {
+    "heading": "Valves",
+    "body": "Gate valves work fully open or fully closed. Globe valves throttle. Butterfly valves suit large lines. Close any valve slowly to avoid water hammer."
+   }
+  ],
+  "examTips": [
+   "Lock out power before you touch a coupling, a belt or packing.",
+   "Small steady packing leakage is normal, but a heavy stream is not."
+  ]
+ },
+ "Operate Equipment": {
+  "title": "Operate Equipment",
+  "intro": "Know the normal readings, so that you can spot the abnormal ones.",
+  "keyPoints": [
+   {
+    "heading": "Pump operation",
+    "body": "Running far from the best efficiency point adds vibration and wear. A centrifugal pump draws less power at low flow, so start it against a nearly closed discharge valve and open the valve slowly."
+   },
+   {
+    "heading": "Suction head",
+    "body": "The suction head available must exceed what the pump requires. If not, water vaporizes at the impeller and causes cavitation. Warm water, high lift and long suction piping all make it worse."
+   },
+   {
+    "heading": "Blowers and compressors",
+    "body": "A clogged intake filter makes the machine run hot and lose output. Drain moisture and check safety valves on schedule."
+   },
+   {
+    "heading": "Pump and system curves",
+    "body": "A pump runs where its head-capacity curve crosses the system curve. Throttling raises system head and moves the point left. A worn impeller lowers the pump curve."
+   }
+  ],
+  "examTips": [
+   "Start a centrifugal pump only when it is primed.",
+   "Throttle the discharge side of a centrifugal pump, not the suction side."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "Class B plants and licenses",
+    "body": "A lime softening plant at 3.0 MGD needs at least a Class B lead operator. A Class B license takes 3 years, or 6,240 hours, of experience. Renewal takes 2 CEUs every two years."
+   },
+   {
+    "heading": "The logbook",
+    "body": "Enter each visit before you leave the plant and sign your own entries. A paper log is a hard-bound book with numbered pages, and the last three months stay at the plant."
+   },
+   {
+    "heading": "Sampling wells",
+    "body": "A groundwater system samples each raw well for coliform every month. After a positive routine sample, collect repeats within 24 hours of being notified."
+   },
+   {
+    "heading": "Reports",
+    "body": "The monthly operation report is due within 10 days after the month ends. Get approval before running above permitted capacity."
+   }
+  ],
+  "examTips": [
+   "Trihalomethane compliance uses a running annual average at each site.",
+   "This exam has 100 questions and a three-hour limit."
+  ]
+ },
+ "Reservoir and Well Field Management": {
+  "title": "Reservoir and Well Field Management",
+  "intro": "Protect the source, and use each well within its limits.",
+  "keyPoints": [
+   {
+    "heading": "Well interference",
+    "body": "Two nearby wells have cones of depression that can overlap, which adds drawdown to both. Safe yield is the rate an aquifer can supply without steady decline."
+   },
+   {
+    "heading": "Well condition",
+    "body": "A sounded depth shallower than the record means the bottom is filling. Encrustation lowers specific capacity, and rehabilitation can restore some of it."
+   },
+   {
+    "heading": "Step-drawdown testing",
+    "body": "Pumping at increasing rates separates losses in the well from losses in the aquifer. High well loss means cleaning may help. High aquifer loss means it will not."
+   },
+   {
+    "heading": "Stratification and intake depth",
+    "body": "In summer, a reservoir can separate into layers that differ in temperature, dissolved oxygen, and metal content. Intake depth determines which layer supplies the plant and can help avoid warmer water, low dissolved oxygen, or elevated metals."
+   },
+   {
+    "heading": "Florida wells",
+    "body": "A new public well stays at least 100 feet from a high-risk activity. Disinfect a well that was idle for more than six months before it returns to service."
+   }
+  ],
+  "examTips": [
+   "Specific capacity is gpm divided by feet of drawdown. A falling value points to a clogged screen or lower water table.",
+   "Two wells that pump at once can pull each other's water level down."
+  ]
+ },
+ "Softening": {
+  "title": "Softening",
+  "intro": "Florida's limestone aquifers make softening a common process.",
+  "keyPoints": [
+   {
+    "heading": "Lime and soda ash",
+    "body": "Precipitation softening turns dissolved hardness into solids that can be settled or filtered out. Lime removes carbonate hardness, which is associated with alkalinity. For noncarbonate hardness, soda ash supplies carbonate so the remaining calcium can precipitate."
+   },
+   {
+    "heading": "pH during and after softening",
+    "body": "Calcium precipitates as calcium carbonate at a lower pH than magnesium needs to precipitate as magnesium hydroxide. Removing magnesium therefore takes more lime than removing calcium alone. Carbon dioxide lowers pH after lime softening, reducing calcium carbonate deposits on filters and in pipes."
+   },
+   {
+    "heading": "Sodium ion exchange",
+    "body": "Cation exchange resin captures calcium and magnesium while releasing sodium into the water. Strong brine regenerates exhausted resin by replacing the captured hardness ions with sodium."
+   },
+   {
+    "heading": "Recognizing hardness",
+    "body": "Calcium and magnesium in hard water can form scale on water heaters. These minerals also react with soap, making it harder to build a lather."
+   }
+  ],
+  "examTips": [
+   "Recarbonation lowers pH after lime softening, so that scale does not coat filters and pipes.",
+   "Lime alone removes carbonate hardness. Soda ash is added for noncarbonate hardness."
+  ]
+ },
+ "Taste and Odor Control": {
+  "title": "Taste and Odor Control",
+  "intro": "Find the source of the taste before you choose the treatment.",
+  "keyPoints": [
+   {
+    "heading": "Biological odor sources",
+    "body": "Certain algae and bacteria, including actinomycetes, produce geosmin and MIB. These compounds can give water an earthy or musty odor even at very low concentrations."
+   },
+   {
+    "heading": "Seasonal bloom control",
+    "body": "A seasonal algae bloom in a reservoir can cause a grassy odor at the tap. Controlling algal growth and removing odor compounds before filtration addresses the source rather than masking the odor."
+   },
+   {
+    "heading": "Powdered activated carbon",
+    "body": "Powdered activated carbon adsorbs dissolved organic odor compounds onto its surface. The carbon is then removed along with other particles during sedimentation and filtration."
+   },
+   {
+    "heading": "Threshold odor number",
+    "body": "The threshold odor number describes how much a sample must be diluted for its odor to be barely detectable. A sample that requires more dilution has a higher threshold odor number."
+   }
+  ],
+  "examTips": [
+   "Feed powdered carbon before chlorine, because each one uses up the other.",
+   "An earthy or musty taste in late summer usually points to algae."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Most items are one or two steps. Units are the usual trap.",
+  "keyPoints": [
+   {
+    "heading": "Flow conversions",
+    "body": "A day has 1,440 minutes, and 1 MGD is 1,000,000 gallons per day. Converting to gallons per minute gives about 694 gpm for each MGD."
+   },
+   {
+    "heading": "Dose and daily mass",
+    "body": "A dose in mg/L describes the amount of chemical per unit volume of water, while lb/day describes the mass a feeder must deliver each day. At a fixed dose, doubling the flow doubles the daily chemical mass."
+   },
+   {
+    "heading": "Hardness equivalents",
+    "body": "Hardness reported in mg/L as CaCO₃ expresses the contribution of different minerals on a common calcium carbonate scale. It does not indicate how much calcium carbonate was added to the water."
+   },
+   {
+    "heading": "Cylindrical tank volume",
+    "body": "For a cylindrical tank, multiply 0.785 by the diameter squared and the water depth to find the water volume in cubic feet when both dimensions are in feet. Multiply by 7.48 gallons per cubic foot to express the volume in gallons."
+   }
+  ],
+  "examTips": [
+   "1 MGD equals about 694 gpm. One cubic foot holds 7.48 gallons.",
+   "If the answer should be smaller than the starting number and is not, check your setup."
+  ],
+  "formulaHint": "lb/day = MGD x mg/L x 8.34"
+ }
+}

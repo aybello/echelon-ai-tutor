@@ -1,0 +1,329 @@
+{
+ "Administrative Duties": {
+  "title": "Administrative Duties",
+  "intro": "Records, crews and customers make up most of this area.",
+  "keyPoints": [
+   {
+    "heading": "Work orders and equipment problems",
+    "body": "A work order assigns a job and tracks it from the initial request through completion, including labor, materials, and findings. If equipment such as a valve does not operate, report the problem and document its location and condition so the utility can schedule repairs."
+   },
+   {
+    "heading": "Customer complaints",
+    "body": "Record where and when a problem occurred and how the utility responded. Similar complaints may point to a common cause. When a customer is upset, listen, stay courteous, and explain the next step without promising an outcome before the cause is known."
+   },
+   {
+    "heading": "Repair parts and replacement budgets",
+    "body": "Keeping common fittings in stock helps crews avoid repair delays, shorten outages, and reduce contamination risk. Budgeting to replace aging mains lets the utility renew pipes on a schedule rather than waiting for costly failures."
+   },
+   {
+    "heading": "Honest records",
+    "body": "Correct an error openly. Keep the original, show the change, the reason and your name."
+   },
+   {
+    "heading": "Florida log",
+    "body": "The distribution log records work that may affect water quality or quantity. Enter it before you leave."
+   }
+  ],
+  "examTips": [
+   "A cluster of complaints on one street points to a local cause.",
+   "A good work order lets the next crew understand the job without a phone call."
+  ]
+ },
+ "Drinking Water Regulations": {
+  "title": "Drinking Water Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "Your license",
+    "body": "A Level 2 license takes 3 years, or 6,240 hours, of experience. Distribution operators need 0.5 CEU for each two-year renewal."
+   },
+   {
+    "heading": "Minimums",
+    "body": "Keep at least 20 psi, and 0.2 mg/L free or 0.6 mg/L combined chlorine."
+   },
+   {
+    "heading": "Residual checks",
+    "body": "A system serving 3,300 or more people checks residual daily, or at least five days a week, where the water is oldest. A smaller system checks at least two days a week."
+   },
+   {
+    "heading": "Clearing a new main",
+    "body": "Take at least two bacteriological samples at each location on separate days. Results may be no more than 60 days old when the Department gets them."
+   },
+   {
+    "heading": "Lead and copper",
+    "body": "Samples are first-draw from customer taps after the water has sat. They capture metal from the customer's plumbing."
+   }
+  ],
+  "examTips": [
+   "Test a backflow assembly at a business after installation or repair and at least yearly.",
+   "This exam has 50 questions and a two-hour limit."
+  ]
+ },
+ "Install Equipment": {
+  "title": "Install Equipment",
+  "intro": "Clean work, firm bedding and tested joints matter most.",
+  "keyPoints": [
+   {
+    "heading": "Laying pipe",
+    "body": "A dirty or twisted gasket leaks. Restrained joints or thrust blocks hold fittings where water changes direction."
+   },
+   {
+    "heading": "Taps and services",
+    "body": "Tap into sound barrel wall, away from joints. If only one home has low pressure, the cause is on that service or in the home."
+   },
+   {
+    "heading": "Thrust restraint and hydrant drainage",
+    "body": "A thrust block transfers pressure forces at bends, tees, and hydrant branches into firm soil, helping keep joints from separating. Crushed stone at the base of a dry-barrel hydrant gives water leaving the drain port a path into the surrounding soil. The stone provides drainage, not restraint."
+   },
+   {
+    "heading": "Testing new mains",
+    "body": "Remove all air before a pressure test. Compare the make-up water with the allowance."
+   },
+   {
+    "heading": "Florida spacing",
+    "body": "Keep a new main at least 6 feet, and preferably 10, from a parallel gravity sewer, and at least 12 inches from a wastewater force main where they cross."
+   }
+  ],
+  "examTips": [
+   "AWWA C651 covers disinfection of mains. C652 covers storage tanks.",
+   "Tighten mechanical joint bolts in a crossing pattern, a little at a time."
+  ]
+ },
+ "Maintain Equipment": {
+  "title": "Maintain Equipment",
+  "intro": "Regular valve, hydrant and main work keeps the system ready.",
+  "keyPoints": [
+   {
+    "heading": "Cleaning choices",
+    "body": "Flushing moves loose sediment. Pigging or scraping is needed for hard deposits. Match the method to the deposit and to the condition of the pipe."
+   },
+   {
+    "heading": "Tuberculation",
+    "body": "Corrosion mounds make the pipe rougher and narrower. Both raise head loss."
+   },
+   {
+    "heading": "Hydrants",
+    "body": "Open a dry-barrel hydrant fully so its drain closes. Partly open, it can wash out the soil at its base. After use, check that the barrel drains."
+   },
+   {
+    "heading": "Valve movement and turn counts",
+    "body": "Regular valve exercising confirms that valves can move and helps prevent corrosion and deposits from seizing them. A valve that stops after far fewer turns than its recorded count may have debris blocking the disc or a damaged internal part. Report the difference for follow-up."
+   },
+   {
+    "heading": "Pump packing",
+    "body": "Packing needs a slow, steady drip to cool and lubricate the shaft. Running it dry scores the shaft."
+   },
+   {
+    "heading": "Florida flushing",
+    "body": "Flush dead-end mains quarterly if there is no written flushing program."
+   }
+  ],
+  "examTips": [
+   "Close hydrants and valves slowly to prevent water hammer.",
+   "Compare valve turns with the record. A short count means the valve did not close."
+  ]
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Know the forms of chlorine and why a residual disappears.",
+  "keyPoints": [
+   {
+    "heading": "Forms of free chlorine",
+    "body": "At lower pH, more of the free chlorine is hypochlorous acid, the stronger form. Higher pH favors hypochlorite ion."
+   },
+   {
+    "heading": "Dose, demand and residual",
+    "body": "Dose is what you add. Demand is what reacts with iron, organics or ammonia. Residual is what is left to protect the water. A new repair often shows a low residual until the main is flushed."
+   },
+   {
+    "heading": "Tank turnover",
+    "body": "A wider operating range replaces more water each day and lowers age. Keep enough volume for fire and emergencies."
+   },
+   {
+    "heading": "New main disinfection",
+    "body": "With the tablet method, the pipe must be kept clean, because flushing first would wash the tablets away. Wells out of use for more than three months need a bacteriological sample before they return to service."
+   },
+   {
+    "heading": "Byproduct compliance",
+    "body": "Trihalomethanes and haloacetic acids are judged by a running annual average at each approved site. The limits are 0.080 and 0.060 mg/L. One high grab sample is a warning, not the final answer."
+   }
+  ],
+  "examTips": [
+   "Dechlorinate heavily chlorinated water before you discharge it.",
+   "High pH weakens free chlorine, because less of it stays as hypochlorous acid."
+  ]
+ },
+ "Operate Equipment": {
+  "title": "Operate Equipment",
+  "intro": "These items cover pumps, control valves, meters and generators.",
+  "keyPoints": [
+   {
+    "heading": "Reading a pump curve",
+    "body": "The curve gives head at each flow. If head at a given flow is below the curve, look for a worn impeller, worn rings or air in the pump."
+   },
+   {
+    "heading": "Starting centrifugal pumps",
+    "body": "They draw the least power near shutoff, so start against a nearly closed valve and open it slowly."
+   },
+   {
+    "heading": "Control valves",
+    "body": "The pilot runs the main valve. A changed setting or plugged strainer is a common cause of poor control."
+   },
+   {
+    "heading": "Meters",
+    "body": "A meter that is too large misses low flows, so water goes unbilled. Match meter size to real demand."
+   },
+   {
+    "heading": "Pump checks",
+    "body": "Low flow and low discharge pressure suggest a clogged or worn impeller. Differential pressure turned into feet is close to the pump's head."
+   }
+  ],
+  "examTips": [
+   "Low flow with high discharge pressure points to a restriction downstream.",
+   "A pump station that starts and stops too often needs its level settings checked."
+  ]
+ },
+ "System Design": {
+  "title": "System Design",
+  "intro": "Pressure, storage and pipe size work together.",
+  "keyPoints": [
+   {
+    "heading": "Hydraulic grade line",
+    "body": "Pressure at a point is the height of the grade line above the pipe divided by 2.31. A tank fills only when the system grade is above its water level."
+   },
+   {
+    "heading": "Pressure-reducing valves",
+    "body": "If downstream pressure creeps up at night, look for leakage through the valve or an open bypass before you change the setting."
+   },
+   {
+    "heading": "Head loss",
+    "body": "Rough pipe, long pipe, small pipe and high velocity all raise head loss. As velocity rises, pressure tends to drop."
+   },
+   {
+    "heading": "Loops and dead ends",
+    "body": "A loop feeds each point from two directions. A dead end lets water age and lose residual, so it needs flushing."
+   },
+   {
+    "heading": "Demand terms",
+    "body": "Average day, maximum day and peak hour are different. Maximum day is the largest one-day use and usually sizes the source and treatment. Storage covers the peak hours."
+   }
+  ],
+  "examTips": [
+   "One psi equals 2.31 feet of water.",
+   "Doubling the pipe diameter gives four times the area."
+  ]
+ },
+ "System Inspection": {
+  "title": "System Inspection",
+  "intro": "Look, listen, record, and then follow up.",
+  "keyPoints": [
+   {
+    "heading": "Finding water loss",
+    "body": "A slow leak can pass through a meter below its accurate range, so it never shows as metered use."
+   },
+   {
+    "heading": "Hydrant and valve access",
+    "body": "Record damaged hydrant outlet threads as a defect because they can cause leaks or prevent a hose from connecting. Report dirt or asphalt packed over a valve operating nut because it can block the valve key and delay operation."
+   },
+   {
+    "heading": "Meter movement without use",
+    "body": "If a meter continues to register flow when all fixtures are off, suspect a leak in a fixture or pipe on the customer side of the meter. A meter fault is also possible, so continued movement is a clue rather than proof of a leak."
+   },
+   {
+    "heading": "Tank vent screens",
+    "body": "Air must pass through the vent as the tank water level rises or falls. An intact screen lets air move while keeping insects, birds, and debris out; report any tears."
+   }
+  ],
+  "examTips": [
+   "Treat an open hatch or torn screen as possible contamination, not only as a repair.",
+   "Note what you saw, where and when, and what you did about it."
+  ]
+ },
+ "Water Quality": {
+  "title": "Water Quality",
+  "intro": "Match the complaint to its likely cause.",
+  "keyPoints": [
+   {
+    "heading": "Tracing complaints",
+    "body": "If the plant and upstream samples are normal and only one main has a problem, look for a local cause such as disturbed deposits or water age."
+   },
+   {
+    "heading": "Corrosion control",
+    "body": "Adjust pH and alkalinity, or feed an inhibitor that forms a protective film. Track lead and copper at the tap."
+   },
+   {
+    "heading": "Langelier index",
+    "body": "A negative value means the water tends to dissolve calcium carbonate and may corrode metal. A positive value means it tends to form scale."
+   },
+   {
+    "heading": "Indicators",
+    "body": "Coliforms are easy to find and warn that pathogens could be present. A high plate count points to lost residual or regrowth."
+   },
+   {
+    "heading": "Hardness and alkalinity",
+    "body": "Calcium and magnesium cause hardness and form scale when heated. Alkalinity is the ability to neutralize acid. Two waters with the same pH can react very differently to acid."
+   }
+  ],
+  "examTips": [
+   "Blue-green stains point to copper. Rusty water often points to iron mains or old heaters.",
+   "Sample from a clean tap that you have flushed first."
+  ]
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "Most deaths in this work come from trenches, confined spaces and traffic.",
+  "keyPoints": [
+   {
+    "heading": "Trench and traffic safety",
+    "body": "Keep spoil at least 2 feet from the edge. A trench 5 feet deep or more needs protection unless it is in stable rock. Set signs and cones so drivers have time to react."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "A vault can hold low oxygen or toxic gas. Never go in to rescue someone without training and supplied air."
+   },
+   {
+    "heading": "Heat illness",
+    "body": "Provide water, rest and shade. Confusion or poor coordination may be heat stroke. Call for help and cool the person right away."
+   },
+   {
+    "heading": "Near misses",
+    "body": "Report and investigate them. They show a hazard before someone is hurt."
+   },
+   {
+    "heading": "Lockout and tagout",
+    "body": "Lockout and tagout keep energy sources isolated while equipment is serviced. This prevents a pump or valve operator from starting unexpectedly and injuring a worker."
+   }
+  ],
+  "examTips": [
+   "Test the air in this order: oxygen, flammable gas, then toxic gas.",
+   "Keep spoil piles at least two feet back from the trench edge."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Flow, volume, dose and pressure cover most questions.",
+  "keyPoints": [
+   {
+    "heading": "Convert flow to a daily rate",
+    "body": "Multiply gallons per minute by 1,440 minutes per day to get gallons per day. Divide by 1,000,000 to express the same flow in million gallons per day (MGD)."
+   },
+   {
+    "heading": "Express pressure as head",
+    "body": "Feet of water head expresses pressure as the height of an equivalent water column. Using the stated conversion factor, multiply the gauge reading in psi by 2.31 to get feet of water head."
+   },
+   {
+    "heading": "Check the units",
+    "body": "Write the units beside each value so you can see what cancels. For example, multiplying gallons per minute by minutes per day cancels minutes and leaves gallons per day."
+   },
+   {
+    "heading": "Shapes",
+    "body": "Circle, rectangle and cylinder cover most questions."
+   }
+  ],
+  "examTips": [
+   "For a leak or fill question, find gallons first and then time.",
+   "Use 7.48 gallons per cubic foot and 2.31 feet per psi."
+  ],
+  "formulaHint": "Velocity (ft/s) = flow (cfs) / area (ft2)"
+ }
+}

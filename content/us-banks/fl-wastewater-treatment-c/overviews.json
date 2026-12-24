@@ -1,0 +1,329 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Learn the chlorine basics, and then the Florida numbers.",
+  "keyPoints": [
+   {
+    "heading": "Chlorine Demand and Residual",
+    "body": "Chlorine demand is the amount consumed by reactions in the wastewater during the stated contact period. Subtract the total residual measured at the end of that period from the applied dose. Dechlorination reduces the chlorine that remains after contact, helping protect aquatic life."
+   },
+   {
+    "heading": "Flow and Contact Time",
+    "body": "Nominal detention time is the basin's operating volume divided by flow. If the basin depth stays the same during a storm, higher flow shortens detention time."
+   },
+   {
+    "heading": "pH and Free Chlorine",
+    "body": "As pH rises, less free chlorine is present as hypochlorous acid and more is present as hypochlorite ion. Because hypochlorous acid is more effective at disinfection, bacterial inactivation can decline even when the measured free chlorine residual stays the same."
+   },
+   {
+    "heading": "UV Exposure and Particle Shielding",
+    "body": "UV inactivates microorganisms as they pass through the reactor without leaving a persistent disinfectant residual. Suspended particles can shield bacteria from UV even when lamp output and flow are near normal."
+   },
+   {
+    "heading": "Florida basic disinfection",
+    "body": "Keep at least 0.5 mg/L of chlorine after 15 minutes at peak hourly flow. The monthly fecal coliform mean may not pass 200 per 100 mL, and no sample may pass 800."
+   }
+  ],
+  "examTips": [
+   "Dose equals demand plus residual.",
+   "Measure chlorine right away. The sample cannot be stored."
+  ]
+ },
+ "Facilities and Collection Systems": {
+  "title": "Facilities and Collection Systems",
+  "intro": "Know how wastewater gets to the plant and what gets in along the way.",
+  "keyPoints": [
+   {
+    "heading": "Collector mains, trunks, and interceptors",
+    "body": "Collector mains receive flow from laterals. A trunk sewer is generally larger than the collector mains that feed it. An interceptor gathers flow from multiple sewers and carries it toward a treatment plant or pump station."
+   },
+   {
+    "heading": "Force mains",
+    "body": "A force main carries wastewater under pressure away from a pump station. It typically discharges to a manhole where gravity flow resumes or to the treatment plant headworks."
+   },
+   {
+    "heading": "Recognizing restrictions",
+    "body": "A high wastewater level in one manhole and a low level in the next downstream manhole suggest a restriction between them. The key clue is that flow backs up upstream while little reaches the downstream structure."
+   },
+   {
+    "heading": "Inflow, infiltration, and root entry",
+    "body": "Rainwater entering through a direct connection, such as a downspout tied to a sanitary lateral, is inflow. Groundwater seeping through a defective joint is infiltration. When roots enter through a joint, clearing them restores flow, but joint rehabilitation addresses the entry path."
+   },
+   {
+    "heading": "Wet well alarms and cycling",
+    "body": "A high-level alarm indicates that the wet well has reached an abnormally high level; it does not identify the cause. A small gap between pump start and stop levels leaves little usable storage, so the pump can cycle frequently even when inflow is steady."
+   },
+   {
+    "heading": "Florida rule",
+    "body": "Infiltration and inflow is excessive when it contributes to sewer overflows. The collection system emergency plan is updated yearly."
+   }
+  ],
+  "examTips": [
+   "A pump that starts too often may have a wet well level set too narrowly or a leaking check valve.",
+   "High flow after rain with weak wastewater points to inflow."
+  ]
+ },
+ "Laboratory": {
+  "title": "Laboratory",
+  "intro": "Collect the right sample, and keep it good.",
+  "keyPoints": [
+   {
+    "heading": "Grab vs. composite samples",
+    "body": "A grab sample represents conditions at one moment. To check pH during an intermittent discharge, collect and test a grab while the discharge is occurring; a composite can mask short-term changes."
+   },
+   {
+    "heading": "Custody and sample cooling",
+    "body": "The chain-of-custody record shows who released and received the sample and when the handoff occurred. Keeping a BOD5 sample cool before analysis slows microbial activity that could alter its oxygen demand."
+   },
+   {
+    "heading": "Suspended vs. settleable solids",
+    "body": "Total suspended solids (TSS) are measured by the filter's mass gain from dried retained material, not from wet or ignited residue. An Imhoff cone measures the volume of solids that settle in one hour, reported in milliliters per liter (mL/L)."
+   },
+   {
+    "heading": "Flow weighting and intake placement",
+    "body": "For a flow-proportional composite with equal-size aliquots, the sampler takes an aliquot each time a preset number of gallons passes. High-flow periods therefore contribute more aliquots. A well-mixed intake location between the surface and channel bed avoids overrepresenting floating grease or settled grit."
+   }
+  ],
+  "examTips": [
+   "Use a grab sample for pH, chlorine residual and dissolved oxygen.",
+   "A blank shows contamination, and a duplicate shows precision."
+  ]
+ },
+ "Maintenance": {
+  "title": "Maintenance",
+  "intro": "Small, regular jobs prevent large failures.",
+  "keyPoints": [
+   {
+    "heading": "Pump seals and repair records",
+    "body": "On a pump equipped with a mechanical seal, leakage where the shaft exits the casing points first to that seal. To tell whether bearings are being replaced more often, use the pump’s dated repair history to compare the time between replacements."
+   },
+   {
+    "heading": "Reverse rotation in an idle pump",
+    "body": "A discharge check valve should prevent backward flow through a stopped pump. If the idle pump briefly spins backward while its companion is running, the check valve may be leaking and allowing reverse flow to turn the impeller."
+   },
+   {
+    "heading": "Low flow with high discharge pressure",
+    "body": "A centrifugal pump can produce nearly zero flow while building pressure toward shutoff head when a valve beyond the discharge gauge is closed. Normal suction pressure and near-normal speed make a suction restriction or a loss of speed less consistent with the readings."
+   },
+   {
+    "heading": "Fine-bubble diffuser fouling",
+    "body": "Fouled diffuser pores increase airflow resistance, so the header needs more pressure to deliver the same airflow. If basin depth and branch valve positions are unchanged, an uneven bubble pattern strengthens the case for diffuser fouling."
+   },
+   {
+    "heading": "Daily checks",
+    "body": "Check tires, lights, fluids, hoses and guards. Report defects before you drive."
+   }
+  ],
+  "examTips": [
+   "Lock out the power, and release stored pressure, before you open a pump.",
+   "Record each repair, so that repeat failures stand out."
+  ]
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "Know the gases, the entry steps and the correct first action.",
+  "keyPoints": [
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "It forms where waste has no oxygen. It smells like rotten eggs at low levels, then deadens your sense of smell, so you cannot rely on your nose."
+   },
+   {
+    "heading": "Low oxygen and flammable gas",
+    "body": "Bacteria use up oxygen in closed spaces. Methane can explode. Entry is unsafe if flammable gas is above 10 percent of its lower explosive limit."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "Test before entry, ventilate, keep an attendant outside and have a rescue plan. Test oxygen first, then flammable gas, then toxic gas."
+   },
+   {
+    "heading": "Pressure after electrical lockout",
+    "body": "Locking out a pump motor does not relieve pressure trapped in the casing or prevent pressure from reaching it through connected piping. Account for both sources before opening the casing."
+   },
+   {
+    "heading": "Restricted access",
+    "body": "Confirm a visitor's authorization with designated plant staff before granting access to a restricted area. A vendor uniform, business card, or claim of an expected delivery does not establish permission to enter."
+   }
+  ],
+  "examTips": [
+   "Call for help and stay out. Do not follow an unconscious worker into a tank.",
+   "Hydrogen sulfide is heavier than air and dulls your sense of smell."
+  ]
+ },
+ "Primary Treatment": {
+  "title": "Primary Treatment",
+  "intro": "Screens, grit removal and settling protect the rest of the plant.",
+  "keyPoints": [
+   {
+    "heading": "Screens and grit",
+    "body": "Screens catch rags and sticks. Grit chambers slow the water to about 1 foot per second so sand settles while organics stay in the flow."
+   },
+   {
+    "heading": "Primary clarifiers",
+    "body": "Settled solids go to a hopper and scum is skimmed off. Weirs spread the flow evenly."
+   },
+   {
+    "heading": "Pumping sludge",
+    "body": "Pump often enough to keep sludge fresh. Stop when it turns thin, because more pumping only sends water to the digester."
+   },
+   {
+    "heading": "Clarifier loading",
+    "body": "When flow rises across the same clarifier surface area, the surface overflow rate increases and fewer slow-settling particles may be captured. Primary effluent total suspended solids (TSS) can therefore rise even when influent TSS is steady and the sludge blanket is low."
+   },
+   {
+    "heading": "Head loss across a screen",
+    "body": "Debris that blocks screen openings increases head loss. At steady flow, a rising upstream water level with little change downstream points to a restricted screen."
+   }
+  ],
+  "examTips": [
+   "Rising sludge with bubbles means solids are held too long.",
+   "Higher flow means shorter detention time and poorer settling."
+  ]
+ },
+ "Records and Reporting": {
+  "title": "Records and Reporting",
+  "intro": "If it is not written down, you cannot prove it.",
+  "keyPoints": [
+   {
+    "heading": "Traceable plant records",
+    "body": "Record completed repairs in the equipment maintenance history or a completed work order tied to the equipment ID. When a source record confirms a log error, use an audit-tracked edit that preserves the original entry and shows who made the change, when, and why."
+   },
+   {
+    "heading": "Lab results and sample custody",
+    "body": "Verify reported effluent BOD against the final laboratory reports, using the sampling log to confirm the monitoring location and dates. Each custody transfer should record who released and who received the samples, along with the transfer date and time."
+   },
+   {
+    "heading": "Monthly report",
+    "body": "The Discharge Monitoring Report is due by the 28th of the next month. Submit it even when there was no discharge."
+   },
+   {
+    "heading": "Spills",
+    "body": "Report a wastewater spill orally within 24 hours of learning about it, and in writing within 5 days. A sewer spill of more than 1,000 gallons goes to the State Watch Office."
+   },
+   {
+    "heading": "The log",
+    "body": "Enter your visit before you leave the plant. Keep the last three months of the log on site."
+   }
+  ],
+  "examTips": [
+   "Correct an error with one line and your initials.",
+   "Report what happened, even when the cause is still unknown."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "Plant class",
+    "body": "Treatment processes and permitted capacity set the class. A 0.6 MGD oxidation ditch without nutrient limits needs at least a Class C lead operator."
+   },
+   {
+    "heading": "Your license",
+    "body": "A Class C license takes 1 year, or 2,080 hours, of experience. A passing exam score is good for four years. Renewal takes 1 CEU every two years."
+   },
+   {
+    "heading": "Secondary limits",
+    "body": "CBOD5 and suspended solids average no more than 20 mg/L over a year. No single suspended solids sample may pass 60 mg/L. The pH stays between 6.0 and 8.5."
+   },
+   {
+    "heading": "Reuse",
+    "body": "Golf course irrigation needs high-level disinfection. Basic disinfection is the minimum for a fenced hay field."
+   }
+  ],
+  "examTips": [
+   "Class B biosolids go only to sites the Department has permitted.",
+   "This exam has 100 questions and a three-hour limit."
+  ]
+ },
+ "Secondary Processes": {
+  "title": "Secondary Processes",
+  "intro": "Bacteria do the work. The operator gives them food, air and time.",
+  "keyPoints": [
+   {
+    "heading": "Clarification, return, and wasting",
+    "body": "The secondary clarifier settles biological floc so clarified water can leave the process. Return activated sludge (RAS) sends settled biomass back to aeration, while waste activated sludge (WAS) removes solids from the system. Increasing wasting directly increases deliberate solids removal; recirculation does not."
+   },
+   {
+    "heading": "Dissolved oxygen and MLSS",
+    "body": "Use a dissolved oxygen (DO) reading at the basin outlet to determine how much oxygen is dissolved there; blower airflow and pressure describe air delivery, not the resulting DO. Measure mixed liquor suspended solids (MLSS) using a representative sample from the well-mixed aeration basin."
+   },
+   {
+    "heading": "Settled volume and rising sludge",
+    "body": "In a 1-liter settleometer, the 30-minute reading at the sludge interface is the volume occupied by settled sludge, in mL. If nitrate is present and the settled sludge becomes anoxic, denitrification can produce nitrogen gas. Bubbles trapped in the floc can lift clumps that initially settled well."
+   },
+   {
+    "heading": "Food-to-microorganism ratio",
+    "body": "For an F/M ratio based on mixed liquor volatile suspended solids (MLVSS), divide the daily BOD5 load applied to aeration by the MLVSS mass in the basin. Use influent flow to calculate the load and basin volume to calculate the solids inventory."
+   },
+   {
+    "heading": "Biofilm and solids settling",
+    "body": "The slimy film on the media is a community of microorganisms that consumes biodegradable organic matter as wastewater flows over it. When pieces of biofilm detach, they leave with the filter effluent and settle in the downstream secondary clarifier."
+   },
+   {
+    "heading": "Oxygen varies by time and depth",
+    "body": "On calm, sunny days, surface dissolved oxygen in a facultative pond is typically lowest near dawn because respiration uses oxygen overnight while photosynthesis stops. Even when the surface contains oxygen, settled solids can break down anaerobically in the oxygen-depleted bottom zone."
+   }
+  ],
+  "examTips": [
+   "Rising clumps after an hour in the settling test usually mean nitrogen gas from denitrification.",
+   "Low oxygen favors filaments, which settle poorly."
+  ]
+ },
+ "Solids Handling": {
+  "title": "Solids Handling",
+  "intro": "Thicken it, stabilize it and remove the water.",
+  "keyPoints": [
+   {
+    "heading": "Two steps",
+    "body": "Acid formers turn solids into volatile acids. Methane formers turn acids into gas. Methane formers are slower and more easily upset."
+   },
+   {
+    "heading": "Early warning",
+    "body": "A rising ratio of volatile acids to alkalinity comes first. Then the carbon dioxide share rises, gas falls, and pH drops last."
+   },
+   {
+    "heading": "Thickening and dewatering",
+    "body": "Gravity thickening sends sludge to digestion at a higher solids concentration and lower volume while retaining nearly the same dry solids mass. At a fixed dry solids mass, higher belt press cake solids mean less water in the cake and fewer pounds hauled."
+   },
+   {
+    "heading": "Belt press drainage",
+    "body": "A coated belt can drain poorly because solids plug its openings. If the coating remains after washing and the spray looks weak, washwater pressure and nozzle condition are the most relevant checks."
+   },
+   {
+    "heading": "Drying-bed drainage",
+    "body": "Sand drying-bed underdrains collect water that can contain suspended solids and dissolved pollutants. That drainage belongs at a designated plant return point for treatment."
+   }
+  ],
+  "examTips": [
+   "Feed a digester small amounts often, not one large load.",
+   "Do not smoke or make sparks near a digester. Its gas burns."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Detention time, pounds and pumping rate come up again and again.",
+  "keyPoints": [
+   {
+    "heading": "The 8.34 factor",
+    "body": "Multiply flow in million gallons per day (MGD) by BOD5 concentration in mg/L and by 8.34 to calculate the load in pounds per day. The factor applies to those input units."
+   },
+   {
+    "heading": "Theoretical detention time",
+    "body": "Divide the basin volume at its operating level by the flow through that basin. With volume in million gallons and flow in MGD, the result is in days; multiply by 24 for hours."
+   },
+   {
+    "heading": "How flow affects both results",
+    "body": "At a fixed BOD5 concentration, increasing flow increases the daily load. At a fixed basin volume, increasing flow decreases theoretical detention time."
+   },
+   {
+    "heading": "Areas and volumes",
+    "body": "A circle is 0.785 × D². Multiply by depth for a tank. Multiply cubic feet by 7.48 for gallons."
+   }
+  ],
+  "examTips": [
+   "Change hours, minutes and days to the unit in the answer before you finish.",
+   "Percent means divide by 100 before you multiply."
+  ],
+  "formulaHint": "lb/day = MGD x mg/L x 8.34"
+ }
+}

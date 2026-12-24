@@ -34,7 +34,7 @@ describe("US state-bank USD pricing", () => {
     expect(usStateUsdPriceCents("tx-water-c")).toBe(12900); // Class C → standard
     expect(usStateUsdPriceCents("tx-wastewater-d")).toBe(7900); // Class D → entry
     expect(usStateUsdPriceCents("ne-water-operator-grade-iv")).toBe(22900); // Grade IV → top
-    expect(usStateUsdPriceCents("fl-water-distribution-l3")).toBe(17900); // Level 3 → advanced
+    expect(usStateUsdPriceCents("fl-water-distribution-l3")).toBe(12900); // Florida Level 3 is the entry level; owner set US$129
   });
 
   it("prices level ranges at the entry level of the range (spot checks)", () => {

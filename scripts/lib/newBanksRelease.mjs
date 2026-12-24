@@ -1,7 +1,7 @@
 /**
  * Publishes complete new US practice banks from content/us-banks: questions, bank settings, mock topic mix and study notes.
  * Insert only. Every bank must be absent from the database. No customer table is read and no existing row is changed.
- * Used by scripts/california-grades-release.mjs.
+ * Used by scripts/california-grades-release.mjs and scripts/florida-classes-release.mjs.
  */
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';

@@ -11,6 +11,7 @@ import * as courseRegistry from "../shared/courseRegistry";
 import { courseActivityScope } from "./courseActivityScope";
 import { resolveUSStudyContext } from "./usStudyContextServer";
 import { issueSubscriptionToken } from "./_core/subscriptionToken";
+vi.mock("./stripe/stripe", () => ({ stripe: {} }));
 vi.mock("./db", async original => ({ ...await original<typeof import("./db")>(), getDb: vi.fn() }));
 // Preserve resolveAccessForRequest and its verified identity/token recheck logic.
 // Only the authoritative entitlement lookup is synthetic; no production PA SKU exists.
@@ -45,8 +46,8 @@ beforeEach(()=>{
 afterEach(() => vi.restoreAllMocks());
 describe('Independent state practice protected quiz and mock boundaries',()=>{
   it('covers every registered state bank without vacuous access cohorts',()=>{
-    expect(US_STATE_PRACTICE_BANKS).toHaveLength(130);
-    expect(activeBanks.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(130);
+    expect(US_STATE_PRACTICE_BANKS).toHaveLength(139);
+    expect(activeBanks.filter(bank => getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(139);
     expect(activeBanks.filter(bank => !getCourseByKey(bank.courseKey)?.isActive)).toHaveLength(0);
     expect(US_STATE_PRACTICE_BANKS.every(bank => getCourseByKey(bank.courseKey))).toBe(true);
   });

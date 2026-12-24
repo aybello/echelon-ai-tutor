@@ -2,7 +2,7 @@
  * Adds reviewed questions from content/us-banks-addenda to US banks that are already live.
  * Insert only: no question that is already in the database is changed or deleted, and no customer table is read.
  * The only update is question_bank_meta.totalQuestions and contentVersion for the banks in the release record.
- * Used by scripts/texas-expansion-release.mjs and scripts/california-expansion-release.mjs.
+ * Used by the texas, california and florida expansion-release scripts.
  */
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';

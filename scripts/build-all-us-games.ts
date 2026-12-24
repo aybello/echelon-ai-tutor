@@ -37,12 +37,20 @@ const advanced = process.argv.includes("--advanced");
 const requested = process.argv.slice(2).filter(arg => !arg.startsWith("--"));
 const template = (name: string) => JSON.parse(readFileSync(join(tmplDir, `${name}.json`), "utf8"));
 
-function build(courseKey: string, templateName: string) {
+const STATE_RULES: Record<string, { id: string; title: string; locator: string } | undefined> = {
+  FL: { id: "fl-62-555", title: "Florida Administrative Code, Rule 62-555.350, operation and maintenance of public water systems", locator: "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-350" },
+};
+
+function build(courseKey: string, templateName: string, state: string) {
   const raw = template(templateName);
   if (advanced) {
     const extra = template(`${templateName}-advanced`);
     raw.version = extra.version;
     for (const list of ["sources", "tasks", "missions"]) raw[list] = [...raw[list], ...extra[list]];
+    // The two advanced water templates cite California's rule book. Other states cite their own.
+    const own = STATE_RULES[state];
+    if (own) raw.sources = raw.sources.map((source: any) => source.id === "ca-t22" ? own : source);
+    if (own) for (const task of raw.tasks) task.sourceIds = task.sourceIds?.map((id: string) => id === "ca-t22" ? own.id : id);
   }
   const { version, sources } = raw;
   const tasks = raw.tasks.map((t: any) => { const { sourceIds, ...task } = t; return task; });
@@ -82,7 +90,7 @@ for (const courseKey of readdirSync(banksDir)) {
   const stream = cfg.stream as string;
   const templateName = templateForStream(stream);
   try {
-    build(courseKey, templateName);
+    build(courseKey, templateName, cfg.state);
     built++; perStream[templateName] = (perStream[templateName] ?? 0) + 1;
   } catch (err) {
     console.error(`FAIL ${courseKey} (${stream}):`, (err as Error).message.split("\n")[0]);

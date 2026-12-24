@@ -1,0 +1,201 @@
+# Florida Domestic Wastewater Treatment Class D: calculation items
+
+@Disinfection|FLHB|Disinfection
+A contact basin receives a chlorine dose of 4.6 mg/L. At the end of the contact period, the measured chlorine residual is 0.9 mg/L. What chlorine demand did the operator observe?|Chlorine dose minus chlorine residual|4.6-0.9|mg/L|1|5.5,4.6,0.9|m
+A plant applies a chlorine dose of 2.4 mg/L and measures an outlet residual of 1.6 mg/L. The effective contact time is 24 minutes. What is the CT value based on the outlet residual?|Outlet chlorine residual times effective contact time|1.6*24|mg-min/L|1|57.6,19.2,15.0|m
+A plant needs to apply 86.4 lb/day of available chlorine. Its sodium hypochlorite solution contains 1.2 lb of available chlorine per gallon. What daily volume of solution supplies that amount?|Daily available chlorine requirement divided by available chlorine per gallon of solution|86.4/1.2|gal/day|1|103.7,10.4,3.0|m
+A chlorine contact tank holds 50,000 gallons and the flow is 2,000,000 gallons per day. What is the contact time?|Contact time (min) = tank volume (gal) ÷ flow (gpd) × 1440|50000 / 2000000 * 1440|minutes|0|24,48,60|m
+A plant must feed the equivalent of 100 lb/day of chlorine using a hypochlorite that is 65 percent available chlorine. How many pounds of product are needed?|Product (lb/day) = chlorine required (lb/day) ÷ available chlorine fraction|100 / 0.65|pounds per day|1|120.0,180.0,200.0|h
+An operator applies 8.0 mg/L chlorine and measures 1.5 mg/L residual. What is the chlorine demand? Round to one decimal place.|Subtract the residual from the applied dose.|8.0-1.5|mg/L|1|9.5,1.5,8.0|e
+Chlorine demand is 5.0 mg/L and a 0.5 mg/L residual is required. What dose is needed? Round to one decimal place.|Add the chlorine demand and the required residual.|5.0+0.5|mg/L|1|4.5,10.0,2.5|e
+A chlorine contact tank is 50 ft long, 10 ft wide, and 8 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.|Multiply length, width, depth, and 7.48.|50*10*8*7.48|gal|0|4000,2992,299200|e
+Chlorine applied is 10.0 mg/L and the residual after contact is 2.5 mg/L. What percent of the dose was demand? Round to one decimal place.|Divide the demand by the applied dose and multiply by 100.|(10.0-2.5)/10.0*100|%|1|25.0,100.0,7.5|m
+An operator applies 8.0 mg/L chlorine with a chlorine demand of 6.5 mg/L. What residual remains? Round to one decimal place.|Subtract the demand from the applied dose.|8.0-6.5|mg/L|1|14.5,6.5,0.5|e
+A contact tank maintains a 1.0 mg/L residual over 30 minutes of contact. What CT value does this provide? Round to the nearest whole number.|Multiply the residual concentration by the contact time.|1.0*30|mg-min/L|0|15,60,3|e
+Chlorine costs 0.40 dollars per pound and the plant uses 167 lb/day. What is the daily chlorine cost?|Multiply the pounds used per day by the unit cost.|167*0.40|dollars/day|2|41.75,668.00,133.60|m
+A CT target is 450 mg-min/L. If the residual is 3.0 mg/L, what contact time in minutes is required?|Divide the target CT by the residual concentration.|450/3.0|minutes|0|15,1350,75|m
+An operator applies 9.0 mg/L chlorine and measures a 2.0 mg/L residual. What is the chlorine demand?|Subtract the residual from the applied dose.|9.0-2.0|mg/L|1|11.0,2.0,9.0|m
+Chlorine applied is 11.0 mg/L and the residual after contact is 2.0 mg/L. What percent of the dose was demand?|Divide the demand by the applied dose and multiply by 100.|(11.0-2.0)/11.0*100|%|1|18.2,100.0,9.0|m
+A package plant treats 15,000 gal/day (0.015 MGD) at a chlorine dose of 6 mg/L. Using 8.34, how many pounds are fed each day?|lb/day = MGD times mg/L times 8.34|0.015*6*8.34|lb/day|2|0.09,7.51,1.33|m
+A contact tank holds 400 gal, and the peak flow is 20 gpm. What is the contact time?|Minutes = gallons divided by gpm|400/20|min|0|80,5,33|e
+A small plant must give 15 minutes of contact at a peak flow of 25 gpm. What tank volume is needed?|Gallons = minutes times gpm|15*25|gal|0|40,250,500|e
+A plant feeds tablets that supply 0.6 lb/day of chlorine to a flow of 12,000 gal/day (0.012 MGD). Using 8.34, what is the dose?|Dose = lb/day divided by (MGD times 8.34)|0.6/(0.012*8.34)|mg/L|1|50.0,0.1,7.2|m
+Chlorine is dosed at 7.5 mg/L and the residual after contact is 1.1 mg/L. What is the demand?|Demand = dose minus residual|7.5-1.1|mg/L|1|8.6,6.8,8.3|e
+A plant needs 1.5 lb/day of chlorine from solution with 0.9 lb of chlorine per gallon. How many gallons are fed each day?|gal/day = lb/day divided by lb per gallon|1.5/0.9|gal/day|2|1.35,0.60,2.40|m
+A rectangular contact tank is 6 ft long, 3 ft wide and has 4 ft of water. Using 7.48 gal per cubic foot, how many gallons does it hold?|Gallons = length times width times depth times 7.48|6*3*4*7.48|gal|0|72,97,10|e
+A 55-gal drum of hypochlorite is used at 2.2 gal/day. How many days will it last?|Days = gallons on hand divided by gallons per day|55/2.2|days|0|121,53,12|e
+A tank of 540 gal gives how many minutes of contact when flow is 21,600 gal/day? Use 1,440 min per day.|Minutes = gallons divided by (gal/day divided by 1,440)|540/(21600/1440)|min|0|40,25,15|h
+Dechlorination needs 1.5 mg/L of sulfite product for each 1.0 mg/L of chlorine. The residual is 1.2 mg/L. What product dose is needed?|Dose = residual times the ratio|1.2*1.5|mg/L|1|0.8,2.7,1.3|m
+Four fecal coliform results are 10, 20, 40 and 80 per 100 mL. What is the simple average?|Average = sum divided by the number of results|(10+20+40+80)/4|per 100 mL|1|150.0,30.0,50.0|e
+The dose is 5 mg/L at 0.02 MGD. If flow doubles and the feed rate is not changed, what is the new dose?|New dose = old dose times old flow divided by new flow|5*0.02/0.04|mg/L|1|10.0,5.0,7.0|m
+A feed pump delivers 30 mL per minute. Using 1,440 min per day and 3,785 mL per gal, how many gallons is this each day?|gal/day = mL/min times 1,440 divided by 3,785|30*1440/3785|gal/day|1|78.9,0.5,114.1|m
+A chlorine solution holds 2 percent chlorine by weight. Using 8.34 lb/gal, how many pounds are in 25 gal?|Pounds = gallons times 8.34 times percent as a decimal|25*8.34*0.02|lb|2|0.50,417.00,2.09|m
+Sludge fills 60 gal of a 500-gal contact tank. The flow is 22 gpm. What contact time is left?|Minutes = (tank volume minus sludge) divided by gpm|(500-60)/22|min|0|23,25,3|h
+A plant used 14 lb of calcium hypochlorite tablets with 70 percent available chlorine. How many pounds of chlorine is this?|Chlorine = pounds of product times percent as a decimal|14*0.70|lb|1|20.0,4.2,14.7|e
+A day tank starts at 32 gal and ends at 27.5 gal after 3 days. What is the average daily use?|Average use = gallons used divided by days|(32-27.5)/3|gal/day|1|4.5,9.2,13.5|e
+A UV unit treats 20 gpm, and its two lamps use 60 watts each. How many kWh do they use in 24 hours?|kWh = total watts times hours divided by 1,000|2*60*24/1000|kWh|2|1.44,2.40,28.80|m
+A plant wants a 0.8 mg/L residual, and the demand is 4.7 mg/L. What dose is needed?|Dose = demand plus residual|4.7+0.8|mg/L|1|3.9,3.8,5.9|e
+Flow through a contact tank is 36 gpm for the peak hour and 12 gpm on average. The tank gives 45 minutes at average flow. What contact time does it give at peak?|Peak time = average time times average flow divided by peak flow|45*12/36|min|0|135,45,30|h
+A chlorine dose of 8 mg/L is fed to 0.03 MGD. Using 8.34, how many pounds are used in a 30-day month?|Pounds = MGD times mg/L times 8.34 times days|0.03*8*8.34*30|lb|1|2.0,7.2,240.0|m
+Hypochlorite costs $3.20 a gallon, and a plant uses 1.5 gal/day. What does 30 days of supply cost?|Cost = gallons per day times days times price|1.5*30*3.20|dollars|2|4.80,96.00,48.00|e
+A 300-gal contact tank and a 200-gal tank run one after the other at 25 gpm. What is the total contact time?|Minutes = total gallons divided by gpm|(300+200)/25|min|0|12,8,40|m
+A residual reads 0.4 mg/L, and the goal is 1.0 mg/L. The flow is 0.02 MGD. Using 8.34, how much more chlorine is needed each day?|Extra lb/day = MGD times the added mg/L times 8.34|0.02*(1.0-0.4)*8.34|lb/day|3|0.167,0.067,0.012|h
+A sample is diluted 1 part to 4 parts total and reads 0.7 mg/L chlorine. What is the residual in the original water?|Original = reading times the dilution factor|0.7*4|mg/L|1|0.2,3.5,4.7|m
+A tank must be dosed once at 20 mg/L. It holds 1,200 gal. Using 8.34, how many pounds of chlorine are needed?|Pounds = million gallons times mg/L times 8.34|0.0012*20*8.34|lb|2|0.02,2.00,24.00|h
+A contact tank is 8 ft long and 2.5 ft wide. The water must hold 600 gal. Using 7.48, what depth is needed?|Depth = gallons divided by 7.48, divided by area|600/7.48/(8*2.5)|ft|1|30.0,224.4,8.0|h
+Chlorine use was 9 lb in week 1 and 12 lb in week 2 at the same flow. By what percent did use rise?|Percent change = change divided by the first value, times 100|(12-9)/9*100|percent|0|25,3,75|m
+A plant feeds 3 lb/day of chlorine and the residual accounts for 0.4 lb/day. What percent of the chlorine is used by demand?|Percent = (fed minus residual) divided by fed, times 100|(3-0.4)/3*100|percent|1|13.3,15.4,115.4|m
+A pump stroke delivers 0.5 mL, and it strokes 60 times a minute. How much does it deliver in one hour?|mL/hr = mL per stroke times strokes per minute times 60|0.5*60*60|mL|0|30,120,3600|e
+The plant flow is 18,000 gal/day. What is this in gallons per minute? Use 1,440 min per day.|gpm = gal/day divided by 1,440|18000/1440|gpm|1|750.0,300.0,0.1|e
+A plant must keep 0.5 mg/L or more after contact. The dose is 6 mg/L and the demand is 5.2 mg/L. How far above the minimum is the residual?|Margin = dose minus demand, minus the required residual|6-5.2-0.5|mg/L|1|0.8,1.3,0.5|h
+
+@Disinfection|FLHB|Hypochlorite volume
+A plant needs 50 lb of available chlorine using a 12.5 percent hypochlorite solution weighing 8.34 lb/gal. How many gallons of solution are needed?|Gallons = pounds needed / (8.34 x percent as decimal)|50/(8.34*0.125)|gal|1|6.0,47.9,400.0|h
+
+@Disinfection|FLHB|CT value
+A contact tank gives 30 minutes of contact at a 1.4 mg/L residual. What is the CT value, in mg-min per liter?|CT = residual x contact time|1.4*30|mg-min/L|0|21,43,30|m
+
+@Disinfection|FLHB|Residual after demand
+A dose of 7.5 mg/L meets a 5.8 mg/L chlorine demand. What free residual remains, in mg/L?|Residual = dose - demand|7.5-5.8|mg/L|1|13.3,1.3,5.8|m
+
+@Disinfection|FLHB|Disinfection calculations
+A chlorine feed pump delivered 4.0 gal in 10.0 minutes of a 12.5 percent available chlorine solution weighing 10.0 lb/gal. Running continuously, what maximum plant flow can it serve at a 5.0 mg/L dose? Use 1,440 min/day and 8.34.|Flow = daily chlorine fed divided by dose and 8.34|(4.0/10*1440*10.0*0.125)/(5.0*8.34)|MGD|2|1.73,115.11,69.06|h
+A chlorine contact basin is 65 ft long and 16 ft wide with an operating water depth of 8 ft, receiving 3,200,000 gal/day. Using 7.48 gal/cu ft and 1,440 min/day, what is the theoretical detention time?|Detention = volume (gal) ÷ flow × 1,440|65*16*8*7.48/3200000*1440|min|1|3.5,31.1,56.0|m
+A plant must feed 82 lb/day of available chlorine. The hypochlorite solution is 12.5 percent available chlorine by weight and weighs 10.0 lb/gal. What solution volume per day is needed?|Volume = available lb ÷ (density × fraction)|82/(10.0*0.125)|gal/day|1|6.6,656.0,10.3|m
+During a feed pump calibration, the pump draws 0.55 gal in 10 minutes. The solution weighs 10.0 lb/gal and is 12.0 percent available chlorine. Running continuously, how much available chlorine is delivered per day? Use 1,440 min/day.|Delivery = gal ÷ minutes × 1,440 × density × fraction|0.55/10*1440*10.0*0.12|lb/day|1|9.5,950.4,7.9|m
+
+@Disinfection|FLHB|Chlorine chemistry and dosage
+A chlorine demand of 4.5 mg/L is measured and a residual of 1.0 mg/L is wanted. What dose is required?|Dose = demand + residual|4.5+1.0|mg/L|1|3.5,4.5,11.0|m
+
+@Disinfection|FLHB|Chlorine chemistry and dosing
+Sodium hypochlorite is 12.5 percent available chlorine and weighs 10.0 lb per gallon. To supply 100 lb per day of available chlorine, how many gallons per day of solution are needed? Round to one decimal place.|Chlorine needed divided by pounds of available chlorine per gallon|100/(10*0.125)|gal/day|1|8.0,800.0,0.8|h
+
+@Operate Equipment|FLHB|Operate Equipment
+Two circular primary clarifiers, each 50 ft in diameter, share a total flow of 3,200,000 gpd equally. What is the surface overflow rate in each clarifier? Use 0.785 times diameter squared for the surface area of one clarifier.|Divide the total daily flow by the combined surface area of both clarifiers.|3200000/(2*0.785*50*50)|gpd/sq ft|0|1631,408,640|m
+A primary clarifier discharges 1,080,000 gpd over two effluent troughs. Each trough is 36 ft long, and water spills over both long edges of each trough. The ends do not serve as weirs. What is the average weir overflow rate?|Divide the daily effluent flow by the total length of the four active weir edges.|1080000/(2*2*36)|gpd/ft|0|15000,30000,3750|m
+A clarifier has a surface area of 2,000 square feet and treats 2,000,000 gallons per day. What is the surface overflow rate?|Surface overflow rate (gpd/sq ft) = flow (gpd) ÷ surface area (sq ft)|2000000 / 2000|gpd/sq ft|0|800,1200,1500|m
+A rectangular primary clarifier measures 80 ft long, 20 ft wide, and 10 ft deep. What is its volume in gallons?|Volume (gal) = length (ft) × width (ft) × depth (ft) × 7.48|80 * 20 * 10 * 7.48|gallons|0|100000,130000,150000|m
+A grit channel carries 4.0 cubic feet per second through a cross-sectional area of 5.0 square feet. What is the flow velocity?|Velocity (ft/sec) = flow (cfs) ÷ cross-sectional area (sq ft)|4.0 / 5.0|ft/sec|1|0.5,1.0,1.2|m
+A rectangular grit channel is 3.0 ft wide with water 1.0 ft deep, carrying 1.0 cfs. What is the approach velocity? Round to two decimal places.|Divide the flow in cubic feet per second by the wetted cross-sectional area.|1.0/(3.0*1.0)|ft/s|2|0.30,1.00,3.00|m
+A circular primary clarifier is 40 ft in diameter and treats 1,200,000 gpd. Using 0.785 for the area factor, what is the surface overflow rate? Round to the nearest gpd/sq ft.|Divide the daily flow by the clarifier surface area.|1200000/(0.785*40*40)|gpd/sq ft|0|750,1500,478|m
+A rectangular primary clarifier is 60 ft long, 20 ft wide, and 10 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.|Multiply length, width, and depth, then multiply by 7.48.|60*20*10*7.48|gal|0|12000,8976,897600|m
+A clarifier weir is 120 ft long and the effluent flow is 960,000 gpd. What is the weir overflow rate? Round to the nearest gpd/ft.|Divide the daily effluent flow by the weir length.|960000/120|gpd/ft|0|800,12000,80000|e
+A grit chamber is 30 ft long, 2 ft wide, with water 2 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.|Multiply length, width, and depth, then by 7.48.|30*2*2*7.48|gal|0|120,449,8976|e
+A clarifier surface is 1,250 sq ft and flow is 1,000,000 gpd. What is the overflow rate? Round to the nearest gpd/sq ft.|Divide the daily flow by the surface area.|1000000/1250|gpd/sq ft|0|400,1250,1600|e
+A pump moves 500 gpm. How many gallons move in an 8-hour shift? Use 60 min/hour. Round to the nearest gallon.|Multiply the pumping rate by minutes per hour and hours.|500*60*8|gal|0|4000,30000,480000|e
+Two circular clarifiers each 45 ft in diameter share 2,000,000 gpd equally. Using 0.785, what is each unit's overflow rate? Round to the nearest gpd/sq ft.|Divide the total flow by the combined surface area of both clarifiers.|2000000/(2*0.785*45*45)|gpd/sq ft|0|315,1259,790|h
+A bar screen channel is 2.5 ft wide, water 1.2 ft deep, flow 1.5 cfs. What is the approach velocity? Round to two decimal places.|Divide the flow by the wetted cross-sectional area.|1.5/(2.5*1.2)|ft/s|2|0.40,1.00,1.25|m
+A grit channel carries 2.0 cfs with width 3 ft and depth 1.5 ft. What is the velocity? Round to two decimal places.|Divide the flow by the wetted cross-sectional area.|2.0/(3*1.5)|ft/s|2|0.22,0.67,1.00|m
+A primary clarifier is 60 ft in diameter. Using 0.785, what is its surface area? Round to the nearest sq ft.|Multiply 0.785 by the diameter squared.|0.785*60*60|sq ft|0|1413,5652,3140|e
+A rectangular clarifier is 70 ft long, 15 ft wide, with a flow of 900,000 gpd. What is the surface overflow rate? Round to the nearest gpd/sq ft.|Divide the daily flow by the length times width.|900000/(70*15)|gpd/sq ft|0|428,1286,640|m
+A grit chamber must be cleaned when it holds 50 cu ft of grit and it fills at 5 cu ft/day. How many days pass between cleanings?|Divide the grit capacity by the daily accumulation rate.|50/5|days|0|5,25,100|e
+Flow is 600 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what is the flow in MGD? Round to two decimal places.|Multiply gpm by minutes per day, then divide by one million.|600*1440/1000000|MGD|2|0.60,1.44,1.80|e
+A pump runs at 350 gpm continuously. What daily volume does it move? Use 1,440 min/day. Round to the nearest gallon.|Multiply the pumping rate by minutes per day.|350*1440|gal|0|21000,50400,5040000|e
+A 9.3 hp motor runs 24 hours. Using 0.746 kW/hp, how many kWh per day does it draw?|Multiply horsepower by 0.746 and by hours per day.|9.3*0.746*24|kWh/day|1|6.9,416.3,83.3|m
+At 0.12 dollars per kWh, a pump drawing 167 kWh/day costs how much per day to run?|Multiply the daily energy by the unit cost.|167*0.12|dollars/day|2|16.70,1.39,40.08|m
+Two pumps each draw 8.0 hp and run 20 hours per day. Using 0.746, what is the combined daily energy use?|Multiply the combined horsepower by 0.746 and the hours per day.|2*8.0*0.746*20|kWh/day|1|119.4,477.4,59.7|m
+A pump requires 20.0 hp at the shaft and runs at that load for 12.0 hours. The motor is 90 percent efficient. How much electrical energy does the motor use? Use 0.746 kW per hp.|Energy = shaft hp × 0.746 ÷ efficiency × hours|20.0*0.746/0.90*12.0|kWh|1|179.0,161.1,240.0|m
+A blower supplies 2,400 scfm split equally among four aeration basins. Each basin has two grids with 30 operating diffusers per grid. What is the airflow per diffuser if split equally?|Airflow = total ÷ (basins × grids × diffusers)|2400/(4*2*30)|scfm/diffuser|1|40.0,20.0,5.0|m
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 2 ft in 8 minutes. What is the pumping rate?|Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time|(0.785*6*6*2*7.48)/8|gpm|0|61,45,74|m
+A gauge reads 35 psi at a pump discharge. How many feet of water is that? Use 2.31 ft per psi.|Pressure times 2.31|35*2.31|ft|1|15.2,37.3,291.9|m
+
+@Operate Equipment|FLHB|Pump capacity
+A pump moves 350 gallons per minute. How many gallons does it move in one hour?|Gallons = gpm x 60|350*60|gal|0|5833,350,10500|e
+
+@Operate Equipment|FLHB|Pumping calculations
+A wet well is 20 ft long by 10 ft wide. During a 5-minute test one pump drops the level 3.0 ft while influent continues at 200 gpm. Using 7.48 gal per cubic foot, what is the pump's discharge rate?|Rate = area times drop times 7.48 divided by minutes, plus influent|(20*10*3*7.48)/5+200|gpm|0|698,898,5688|m
+Full pump discharge passes through a circular main with a 12-inch inside diameter at an average velocity of 4.0 ft/s. Using 3.1416 for pi, 12 inches per foot, 7.48 gal per cubic foot, and 60 seconds per minute, what flow is delivered?|Flow = circular area times velocity times 7.48 times 60|3.1416*(12/12)*(12/12)/4*4.0*7.48*60|gpm|0|5639,705,23|m
+During a drawdown test, a pump lowers a 10 ft by 10 ft wet well from 8.5 ft to 6.5 ft in 5.0 minutes with no inflow. Using 7.48 gal per cubic foot, what is the pump discharge rate?|Rate = area × drop × 7.48 ÷ minutes|10*10*(8.5-6.5)*7.48/5|gpm|0|150,598,75|m
+A wet well holds 500 gal when inflow rises to 600 gpm. The running pump delivers 400 gpm, both steady. How long until the volume reaches the 1,500-gal alarm point?|Time = (alarm − start) ÷ (inflow − pump)|(1500-500)/(600-400)|min|1|2.5,1.7,10.0|m
+A pump delivers 500 gpm through a full 8.0-in inside-diameter force main. Using 7.48 gal/cu ft, 60 s/min, 12 in/ft and pi 3.14, what is the average velocity?|Velocity = flow (cfs) ÷ pipe area|500/(7.48*60*(3.14/4)*(8/12)*(8/12))|ft/s|2|1.60,2.55,4.26|m
+
+@Operate Equipment|FLHB|Primary Treatment calculations
+A circular primary clarifier is 50 ft in diameter and receives 1,500,000 gpd. Using 0.785 times diameter squared for area, what is the surface overflow rate?|Overflow = flow divided by surface area|1500000/(0.785*50*50)|gpd/sq ft|0|3058,382,1910|m
+
+@Operate Equipment|FLHB|Pump types and operation
+A pump moves 550 gpm. How many gallons does it move in 45 minutes of run time?|Gallons = gpm × minutes|550*45|gal|0|12.2,2475,49500|e
+A pump delivers 475 gpm and runs for 30 minutes. How many gallons does it move?|Gallons = gpm × minutes|475*30|gal|0|15.8,950,28500|e
+A wet well holds 1,800 gallons of usable volume. Inflow is 150 gpm. With the pump off, how long until it fills?|Time = volume ÷ inflow|1800/150|min|1|6.0,270000.0,108.0|m
+Two pumps run in sequence: 320 gpm for 20 minutes, then 280 gpm for 15 minutes. What total volume is pumped?|Volume = each rate × its minutes, summed|320*20+280*15|gal|0|6400,4200,21000|h
+
+@Operate Equipment|FLHB|Grit removal
+A grit channel is 1.5 ft wide with water 1.0 ft deep. Flow is 2.1 cfs. What is the velocity?|Velocity = flow ÷ (width × depth)|2.1/(1.5*1.0)|ft/s|2|3.15,0.71,1.05|m
+
+@Operate Equipment|FLHB|Sedimentation basins and Imhoff tanks
+A circular primary clarifier is 45 ft in diameter and receives 900,000 gal/day. Use 0.785 × diameter squared. What is the surface overflow rate?|Overflow rate = flow ÷ surface area|900000/(0.785*45*45)|gpd/sq ft|0|283,1590,450|h
+A primary clarifier influent is 230 mg/L TSS and the effluent is 92 mg/L. What is the percent TSS removal?|Removal = (in − out) ÷ in × 100|(230-92)/230*100|percent|0|40,138,75|m
+A primary clarifier reduces BOD from 260 mg/L to 104 mg/L. What is the percent BOD removal?|Removal = (in − out) ÷ in × 100|(260-104)/260*100|percent|0|40,156,78|m
+
+@Operate Equipment|FLHB|Screening
+A plant collects 2.1 cu ft of screenings per day and a bin holds 15 cu ft of usable space. How many days to fill the bin? Round to one decimal.|Days = capacity divided by daily screenings|15/2.1|days|1|31.5,0.1,3.5|m
+
+@Operate Equipment|FLHB|Travel time and detention
+A pump moves 120 gpm and inflow is 40 gpm. Use net rate = pump minus inflow and time = volume divided by net rate. How long to pump a 2400 gal well down?|Time = volume / (pump rate minus inflow)|2400/(120-40)|min|0|20,80,60|h
+
+@Operate Equipment|FLHB|Cleaning and pump rates
+A jetter supplies 60 gpm for a 40 minute run. Use gallons = rate times minutes. How much water is used?|Gallons = rate x minutes|60*40|gal|0|100,1.5,24000|m
+A combination truck's water tank holds 1500 gal. At 60 gpm, how many minutes of jetting before refill? Use minutes = tank divided by rate.|Minutes = tank volume / flow rate|1500/60|min|0|90000,90,15|m
+A jetter runs 50 gpm. Over a 1200 ft line pulled at 30 ft per minute, how many gallons are used for the pass? Use minutes = length divided by speed, then gallons = rate times minutes.|Gallons = (length / speed) x rate|(1200/30)*50|gal|0|40,60,720|h
+A root-foam chemical is dosed at 0.5 gal per linear foot on a 350 ft reach. Use gallons = dose per foot times length. How many gallons are needed?|Gallons = dose per foot x length|0.5*350|gal|0|700,70,175000|m
+A degreaser is dosed at 2 gal per 100 ft on a 650 ft reach. Use gallons = dose per 100 ft times length divided by 100. How many gallons are used?|Gallons = (length / 100) x dose|(650/100)*2|gal|1|3.3,26.0,650.0|m
+A bypass pump must carry a peak of 350 gpm. The crew has pumps rated 150 gpm each. Use pumps = peak divided by rating, rounded up. How many pumps at minimum are needed?|Pumps = peak flow / rating|350/150|pumps|2|1.00,0.43,52.50|h
+A pump runs 18 hours in a day at 95 gpm. Use gallons = rate x minutes x hours, with 60 min per hour. How many gallons are pumped?|Gallons = rate x 60 x hours|95*60*18|gal|0|1710,5700,205200000|m
+
+@Operate Equipment|FLHB|Volume and pump-down
+A 14-in sewer (1.167 ft diameter) runs 280 ft. Use volume = 0.785 x D squared x length x 7.48. How many gallons full?|Volume = 0.785 x D x D x length x 7.48|0.785*1.167*1.167*280*7.48|gal|0|1120,4477,747|m
+A tanker holds 2500 gal and offloads at 125 gpm. Use time = volume divided by rate. How many minutes to empty?|Time = volume / rate|2500/125|min|0|312500,10,40|e
+
+@Operate Equipment|FLHB|Slope, flow, capacity and complex spill
+A pump moves 400 gpm while 100 gpm flows into the wet well. What is the net rate at which the well is drawn down?|Net drawdown rate = pumping rate minus the inflow rate|400-100|gpm|0|500,4,150|m
+
+@Package Plants and Disinfection|FLHB|Package Plants and Disinfection
+A rectangular stabilization pond is 480 ft long and 220 ft wide, with an average operating depth of 5.0 ft and a flow of 330,000 gal/day. Using 7.48 gal per cu ft, what is the nominal detention time in days, rounded to two decimal places?|Multiply length by width, average depth, and gallons per cubic foot, then divide by daily flow|480*220*5.0*7.48/330000|days|2|2.39,1.60,23.94|m
+During a performance check, a pond system has an influent BOD5 of 210 mg/L and an effluent BOD5 of 42 mg/L. What is the BOD5 removal efficiency based on these concentrations, rounded to the nearest whole percent?|Subtract effluent BOD5 from influent BOD5, divide the difference by influent BOD5, and multiply by one hundred|(210-42)/210*100|%|0|20,25,400|m
+Two parallel pond cells discharge to a common channel. The east cell discharges 0.36 MGD at 24 mg/L BOD5, and the west cell discharges 0.24 MGD at 39 mg/L BOD5. What is the expected BOD5 concentration after the discharges mix, rounded to one decimal place?|Add the products of each discharge flow and its BOD5 concentration, then divide by the combined flow|(0.36*24+0.24*39)/(0.36+0.24)|mg/L|1|31.5,33.0,14.4|h
+A trickling filter recirculation pump delivers 420 gpm against a total dynamic head equivalent to 18 psi. Pump efficiency is 70 percent. Using 2.31 ft of head per psi and 3,960 as the water horsepower divisor, what brake horsepower does the pump require?|Convert pressure to feet of head, multiply flow by head, and divide by the water horsepower divisor and the pump efficiency as a decimal.|420*18*2.31/(3960*(70/100))|hp|1|4.4,2.7,9.0|h
+During a performance test with no recirculation or side flows, a trickling filter receives wastewater at 120 mg/L soluble BOD5. Its underdrain effluent contains 42 mg/L soluble BOD5. Inlet and outlet flows are equal and steady. What percent of the incoming soluble BOD5 is removed across the filter?|Subtract the outlet concentration from the inlet concentration, divide by the inlet concentration, and multiply by one hundred.|(120-42)/120*100|percent|0|35,78,186|m
+A 1-L mixed liquor sample settles to a sludge volume of 315 mL after 30 minutes. The sample contains 2,800 mg/L MLSS and 2,500 mg/L MLVSS. What is the sludge volume index?|Multiply the 30-minute settled volume in milliliters per liter by one thousand and divide by MLSS in milligrams per liter.|315*1000/2800|mL/g|1|126.0,8.9,0.1|m
+An operator wastes 0.042 MGD from the return sludge line. The waste stream contains 7,800 mg/L suspended solids, while the aeration basin contains 3,000 mg/L MLSS. How many pounds of dry suspended solids are wasted per day?|Multiply the waste sludge flow in MGD by the waste stream suspended solids concentration and the pounds conversion factor.|0.042*7800*8.34|lb/day|0|328,273,1051|m
+Matched composite samples show that BOD5 falls from 215 mg/L in the primary effluent feeding the activated sludge stage to 18 mg/L in the secondary effluent. What is the concentration-based BOD5 removal across this stage?|Subtract the outlet concentration from the inlet concentration, divide by the inlet concentration, and multiply by one hundred.|(215-18)/215*100|%|1|8.4,109.1,84.5|m
+A return activated sludge pump delivers 700 gpm against 24 ft of total dynamic head. The pump is 72 percent efficient. Using the standard water horsepower relationship and assuming the sludge has the same density as water, what shaft horsepower is required?|Calculate water horsepower from flow and head, then divide by pump efficiency expressed as a decimal.|700*24/(3960*0.72)|hp|1|4.2,3.1,13.6|m
+An empty lab dish weighs 52.680 g. The dish with dried mixed liquor solids weighs 52.845 g, and after ignition it weighs 52.737 g. What percentage of the mixed liquor suspended solids is volatile?|Divide the mass lost during ignition by the net dry solids mass, then multiply by one hundred.|(52.845-52.737)/(52.845-52.680)*100|%|1|34.5,0.2,152.8|m
+A mixed liquor sample settles to 360 mL/L after 30 minutes. The MLSS concentration of the sample is 3,000 mg/L. What is the sludge volume index?|Multiply the 30-minute settled volume by one thousand and divide by the MLSS concentration.|360*1000/3000|mL/g|0|12,360,1200|m
+An aeration basin holds 1.2 million gal. Over a shift, MLSS increases from 2,900 to 3,400 mg/L while the basin volume stays constant. How many pounds did the MLSS inventory increase?|Multiply the increase in MLSS concentration by the basin volume in million gallons and the pounds conversion factor.|(3400-2900)*1.2*8.34|lb|0|34027,29023,4170|m
+A pond surface measures 217,800 square feet. What is its area in acres?|Area (acres) = area (sq ft) ÷ 43,560|217800 / 43560|acres|1|2.5,7.5,10.0|m
+A pond covers 217,800 square feet with an average depth of 5 feet. What is its volume in gallons?|Volume (gal) = area (sq ft) × depth (ft) × 7.48|217800 * 5 * 7.48|gallons|0|6000000,9000000,10000000|h
+A trickling filter with 15,000 cubic feet of media receives 900 lb/day of BOD. What is the organic loading rate?|Organic loading (lb BOD/1000 cu ft) = BOD load (lb/day) ÷ (media volume in thousands of cu ft)|900 / (15000 / 1000)|lb BOD/1000 cu ft|0|45,75,90|m
+A rotating biological contactor has 250,000 square feet of media and treats 500,000 gallons per day. What is the hydraulic loading rate?|Hydraulic loading (gpd/sq ft) = flow (gpd) ÷ media area (sq ft)|500000 / 250000|gpd/sq ft|1|1.0,3.0,4.0|m
+A system holds 25,000 lb of MLSS and loses 2,500 lb/day as waste sludge plus 300 lb/day in the effluent. What is the mean cell residence time?|MCRT (days) = solids inventory (lb) ÷ total solids leaving (lb/day)|25000 / (2500 + 300)|days|1|6.0,10.0,12.5|m
+A 30-minute settling test gives 250 mL/L. Using the settling ratio, what return sludge ratio does this suggest?|Return ratio = settled volume ÷ (1000 − settled volume)|250 / (1000 - 250)|to 1|2|0.25,0.40,0.50|h
+A system holds 24,000 lb of MLSS and adds 3,000 lb/day of new suspended solids. What is the sludge age?|Sludge age (days) = solids inventory (lb) ÷ solids added (lb/day)|24000 / 3000|days|1|6.0,10.0,12.0|m
+An aeration basin of 160,000 cubic feet receives 3,000 lb/day of BOD. What is the volumetric BOD loading?|Volumetric loading (lb BOD/1000 cu ft) = BOD load (lb/day) ÷ (volume in thousands of cu ft)|3000 / (160000 / 1000)|lb BOD/1000 cu ft|1|15.0,22.5,25.0|h
+A return activated sludge pump moves 1.0 million gallons per day. What is that rate in gallons per minute?|Flow (gpm) = flow (MGD) × 1,000,000 ÷ 1440|1.0 * 1000000 / 1440|gpm|0|500,800,1000|e
+An MLSS of 25,000 lb is 78 percent volatile. What mass of MLVSS is present?|MLVSS (lb) = MLSS (lb) × volatile fraction|25000 * 0.78|pounds|0|17000,21000,23000|m
+A pond is 400 ft long, 200 ft wide, and 5 ft deep, with a flow of 200,000 gpd. Using 7.48, what is the detention time? Round to two decimal places.|Multiply length, width, depth, and 7.48 for volume, then divide by the daily flow.|400*200*5*7.48/200000|days|2|7.48,1.50,29.92|m
+A facultative pond has 20 acres of surface and receives 0.5 MGD at 150 mg/L BOD5. Using 8.34, what is the surface organic loading? Round to one decimal place.|Multiply flow by BOD5 and 8.34, then divide by acres.|0.5*150*8.34/20|lb BOD5/acre/day|1|6.3,625.5,125.1|m
+Pond influent BOD5 is 180 mg/L and effluent is 36 mg/L. What is the BOD5 removal? Round to the nearest whole percent.|Subtract effluent from influent, divide by influent, and multiply by 100.|(180-36)/180*100|%|0|20,36,144|m
+A pond cell is 300 ft by 150 ft. What is its surface area in square feet?|Multiply length by width.|300*150|sq ft|0|450,4500,90000|e
+A pond surface is 45,000 sq ft. Using 43,560 sq ft/acre, what is its area in acres? Round to two decimal places.|Divide the surface area in square feet by square feet per acre.|45000/43560|acres|2|0.52,1.97,2.00|e
+Two pond cells discharge to one channel: 0.3 MGD at 20 mg/L and 0.2 MGD at 40 mg/L. What is the blended BOD5? Round to one decimal place.|Multiply each flow by its concentration, sum, and divide by total flow.|(0.3*20+0.2*40)/(0.3+0.2)|mg/L|1|30.0,24.0,14.0|m
+A pond holds 3,000,000 gal and the flow is 250,000 gpd. What is the detention time? Round to one decimal place.|Divide the pond volume by the daily flow.|3000000/250000|days|1|8.3,24.0,120.0|e
+A pond receives 0.4 MGD at 160 mg/L BOD5. Using 8.34, what BOD5 load enters per day? Round to the nearest pound per day.|Multiply flow by concentration and 8.34.|0.4*160*8.34|lb/day|0|64,320,1335|m
+A pond is 500 ft by 250 ft with a 6 ft depth. Using 7.48, what is its volume? Round to the nearest gallon.|Multiply length, width, depth, and 7.48.|500*250*6*7.48|gal|0|750000,125000,561000|m
+A pond's organic load is 500 lb BOD5/day over 10 acres. What is the areal loading? Round to the nearest whole number.|Divide the daily BOD5 load by the surface acres.|500/10|lb BOD5/acre/day|0|5,100,250|e
+A pond system reduces TSS from 200 to 50 mg/L. What is the TSS removal? Round to the nearest whole percent.|Subtract effluent from influent, divide by influent, and multiply by 100.|(200-50)/200*100|%|0|25,150,50|m
+
+@Package Plants and Disinfection|FLHB|Sludge age change
+A plant holds 10,200 lb of solids and wastes 600 lb/day with 40 lb/day lost in the effluent. What is the sludge age, in days?|Sludge age = solids in system / solids leaving per day|10200/(600+40)|days|1|17.0,25.5,8.0|m
+
+@Package Plants and Disinfection|FLHB|Pond area
+A pond must be loaded at 25 lb BOD per acre per day and receives 150 lb BOD per day. How many acres of pond are needed?|Area = BOD per day / loading rate|150/25|acres|0|3750,175,3|m
+
+@Package Plants and Disinfection|FLHB|Pond volume gallons
+A pond surface is 4 acres with an average depth of 5 feet. Using 43,560 ft2/acre and 7.48 gal/ft3, how many gallons does it hold?|Volume = area x depth x 43560 x 7.48|4*5*43560*7.48|gal|0|6516864,1631216,871200|h
+
+@Package Plants and Disinfection|FLHB|Pond biology and operation
+A pond is 400 ft long and 250 ft wide. What is its surface area?|Area = length × width|400*250|sq ft|0|650,1300,50000|e
+A 2.0-acre pond receives 60 lb/day of BOD. What is the areal BOD loading per acre?|Loading = BOD ÷ acres|60/2.0|lb/day per acre|0|120,15,45|m
+
+@Package Plants and Disinfection|FLHB|Trickling filter media and distribution
+A trickling filter is 60 ft in diameter. Use 0.785 × diameter squared. What is its surface area?|Area = 0.785 × diameter squared|0.785*60*60|sq ft|0|188,47,5652|m
+A trickling filter receives 0.5 MGD over a surface area of 2,826 sq ft. What is the hydraulic loading rate?|Loading = flow ÷ area|500000/2826|gpd/sq ft|0|250,5652,88|h
