@@ -23,8 +23,10 @@ import { useLogout } from "@/_core/hooks/useLogout";
  *   5. Manage Billing button calls createBillingPortalSession
  */
 
-import { useState, useEffect, useRef, type ComponentType, type SVGProps } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef, type ComponentType, type SVGProps } from "react";
 import { flushSync } from "react-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { watchIdentityChanges } from "@shared/identityChange";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -180,27 +182,104 @@ function MetricCard({
   );
 }
 
+type UsOrder = { sessionId: string; orgId: number };
+
+/** Only the US checkout return gets a disposable private working set. */
+function UsTeamReturnBoundary({ sessionId }: { sessionId: string }) {
+  const context = trpc.useUtils();
+  const [generation, setGeneration] = useState(0);
+  const revision = useRef(0);
+  const mounted = useRef(false);
+  const isCurrent = useCallback(() => mounted.current && revision.current === generation, [generation]);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    const retire = () => {
+      if (!mounted.current) return;
+      // Invalidate completion permission before synchronously removing every
+      // private panel, draft, selected org, confirmation and scoped query cache.
+      const next = ++revision.current;
+      flushSync(() => setGeneration(next));
+    };
+    const pageshow = (event: PageTransitionEvent) => { if (event.persisted) retire(); };
+    const stop = watchIdentityChanges(retire);
+    window.addEventListener("pageshow", pageshow);
+    return () => {
+      mounted.current = false;
+      stop();
+      window.removeEventListener("pageshow", pageshow);
+    };
+  }, []);
+  return <UsTeamReturnGeneration key={generation} sessionId={sessionId} isCurrent={isCurrent} context={context} />;
+}
+
+function UsTeamReturnGeneration({ sessionId, isCurrent, context }: {
+  sessionId: string;
+  isCurrent: () => boolean;
+  context: ReturnType<typeof trpc.useUtils>;
+}) {
+  const [queryClient] = useState(() => new QueryClient());
+  const [order, setOrder] = useState<UsOrder>();
+  useLayoutEffect(() => () => queryClient.clear(), [queryClient]);
+  // Retain the actual application transport and SSR context. Only this return's
+  // private cache is replaced; no old-owner query can join or seed the new one.
+  return <trpc.Provider client={context.client} queryClient={queryClient}
+    ssrContext={context.ssrContext} ssrState={context.ssrState} abortOnUnmount>
+    <QueryClientProvider client={queryClient}>
+      {order ? <OrgDashboard usOrder={order} /> : <UsTeamCheckoutReturn sessionId={sessionId} isCurrent={isCurrent}
+        onReady={orgId => { if (isCurrent()) setOrder({ sessionId, orgId }); }} />}
+    </QueryClientProvider>
+  </trpc.Provider>;
+}
+
 /** Checkout-only email verification does not create a signed-in manager session. */
-function UsTeamCheckoutReturn({ sessionId, onReady }: { sessionId: string; onReady: (orgId: number) => void }) {
+function UsTeamCheckoutReturn({ sessionId, onReady, isCurrent }: {
+  sessionId: string; onReady: (orgId: number) => void; isCurrent: () => boolean;
+}) {
+  const api = trpc.useUtils().client.usTeam;
   const [checks, setChecks] = useState(0);
-  const status = trpc.usTeam.checkoutStatus.useQuery({ sessionId }, {
-    retry: false, staleTime: 0, gcTime: 0, refetchOnMount: "always",
-  });
-  const state = status.isError ? "error" : status.isFetchedAfterMount ? status.data?.state : undefined;
+  const [state, setState] = useState<"sign-in" | "pending" | "error">();
+  const [fetching, setFetching] = useState(true);
+  const [retry, setRetry] = useState(0);
+  const lifetime = useRef<AbortController | undefined>(undefined);
+  const request = useRef<AbortController | undefined>(undefined);
+  const ready = useRef(onReady);
+  ready.current = onReady;
+  useLayoutEffect(() => {
+    const controller = new AbortController();
+    lifetime.current = controller;
+    return () => { controller.abort(); request.current?.abort(); };
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    request.current = controller;
+    const current = () => !controller.signal.aborted && !!lifetime.current &&
+      !lifetime.current.signal.aborted && isCurrent();
+    if (!current()) return;
+    setFetching(true);
+    setState(undefined);
+    // Direct query, not React Query: createAppTrpcLinks sends this exact path
+    // as a single POST with the session in its body, never a shared cache key.
+    void api.checkoutStatus.query({ sessionId }, { signal: controller.signal }).then(result => {
+      if (!current()) return;
+      if (result.state === "ready") ready.current(result.orgId);
+      else setState(result.state);
+    }).catch(() => {
+      if (current()) setState("error");
+    }).finally(() => {
+      if (current()) setFetching(false);
+    });
+    return () => controller.abort();
+  }, [api, sessionId, isCurrent, retry]);
   const waiting = state === "pending" && checks < 20;
   useEffect(() => {
-    if (!waiting || status.isFetching) return;
+    if (!waiting || fetching) return;
     const timer = setTimeout(() => {
+      if (!isCurrent() || lifetime.current?.signal.aborted) return;
       setChecks(count => count + 1);
-      void status.refetch();
+      setRetry(count => count + 1);
     }, 3000);
     return () => clearTimeout(timer);
-  }, [waiting, checks, status.isFetching, status.refetch]);
-  const orgId = status.isSuccess && status.isFetchedAfterMount && !status.isFetching && status.data.state === "ready"
-    ? status.data.orgId : undefined;
-  useEffect(() => {
-    if (orgId) onReady(orgId);
-  }, [orgId, onReady]);
+  }, [waiting, checks, fetching, isCurrent]);
   const signIn = `/account?next=${encodeURIComponent(`/team?session_id=${sessionId}`)}`;
   return (
     <main className="min-h-screen bg-slate-50 flex items-center justify-center px-6 py-10">
@@ -220,9 +299,12 @@ function UsTeamCheckoutReturn({ sessionId, onReady }: { sessionId: string; onRea
             : "We’re checking for a confirmed payment linked to your manager account. This can take a minute. Please don’t pay again."}
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
-          {state === "sign-in" && <Button asChild><a href={signIn}>Sign in as manager</a></Button>}
+          {(state === "sign-in" || !state) && <Button asChild><a href={signIn}>Sign in as manager</a></Button>}
           {(state === "pending" || state === "error") && <>
-            <Button disabled={status.isFetching} onClick={() => { setChecks(0); void status.refetch(); }}>Check again</Button>
+            <Button disabled={fetching} onClick={() => {
+              if (!isCurrent() || lifetime.current?.signal.aborted) return;
+              setChecks(0); setRetry(count => count + 1);
+            }}>Check again</Button>
             <a href="/account" className="text-blue-700 underline">Check your account</a>
             <a href="/team" className="text-blue-700 underline">Open existing teams</a>
           </>}
@@ -235,15 +317,14 @@ function UsTeamCheckoutReturn({ sessionId, onReady }: { sessionId: string; onRea
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function OrgDashboard() {
+export default function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [, navigate] = useLocation();
   const search = useSearch();
   const flexReturn = flexCheckoutReturn(search);
   const sessionId = new URLSearchParams(search).get("session_id") ?? "";
   const usReturn = !flexReturn && /^cs_[A-Za-z0-9_-]{1,125}$/.test(sessionId) && typeof window !== "undefined" &&
     siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US";
-  const [confirmedUsSession, setConfirmedUsSession] = useState<string>();
-  const checkingUsOrder = usReturn && confirmedUsSession !== sessionId;
+  const checkingUsOrder = usReturn && usOrder?.sessionId !== sessionId;
   const [confirmedFlexOrder, setConfirmedFlexOrder] = useState<{ orderId: number; sessionId: string; orgId: number }>();
   const confirmedFlexOrgId = flexReturn && confirmedFlexOrder?.orderId === flexReturn.orderId && confirmedFlexOrder.sessionId === flexReturn.sessionId
     ? confirmedFlexOrder.orgId : undefined;
@@ -274,7 +355,7 @@ export default function OrgDashboard() {
   const [outcomeDate, setOutcomeDate] = useState("");
   const [manageSeatsOpen, setManageSeatsOpen] = useState(false);
   const [newSeatCount, setNewSeatCount] = useState<number>(0);
-  const [showWelcomeBanner, setShowWelcomeBanner] = useState(false);
+  const [showWelcomeBanner, setShowWelcomeBanner] = useState(!!usOrder);
   const welcomeShownRef = useRef(false);
   // P2b fix: track whether we arrived from a Stripe checkout (session_id in URL)
   // so we can show a "Setting up your team" state instead of a confusing sign-in error
@@ -284,7 +365,7 @@ export default function OrgDashboard() {
 
   const utils = trpc.useUtils();
 
-  const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>();
+  const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>(usOrder?.orgId);
   const [assessmentMember, setAssessmentMember] = useState<{ orgId: number; memberId: number; label: string } | null>(null);
   const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: !checkingUsOrder });
   const orgInput = { orgId: selectedOrgId ?? confirmedFlexOrgId };
@@ -543,11 +624,7 @@ export default function OrgDashboard() {
   // ── Auth check ─────────────────────────────────────────────────────────────
 
   if (checkingUsOrder) {
-    return <UsTeamCheckoutReturn key={sessionId} sessionId={sessionId} onReady={orgId => {
-      handleOrganizationChange(String(orgId));
-      setConfirmedUsSession(sessionId);
-      setShowWelcomeBanner(true);
-    }} />;
+    return <UsTeamReturnBoundary key={sessionId} sessionId={sessionId} />;
   }
 
   if (flexReturn && !confirmedFlexOrgId) {
