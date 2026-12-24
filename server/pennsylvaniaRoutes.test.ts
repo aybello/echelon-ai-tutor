@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { appRouter } from "./routers";
-import { mockSpecification, scoredMockQuestionNums, verifyMockSession, mockOwner } from "./mockExamSession";
+import { mockSpecification, scoredMockQuestionNums, verifyMockSession, mockOwner, issuedMockQuestions } from "./mockExamSession";
+import { isCurrentStatement, isCurrentTechnicianItem } from "./stateMixedMock";
 import { getDb } from "./db";
 import { questions } from "../drizzle/schema";
 import { ENV } from "./_core/env";
@@ -82,7 +83,21 @@ describe('Independent state practice protected quiz and mock boundaries',()=>{
     expect(manifest.courseKey).toBe(bank.courseKey);
     expect(manifest.questionNums).toEqual(ids);
     expect(scoredMockQuestionNums(manifest)).toHaveLength(spec.scoredCount);
-    expect(issued.questions.every(q=>q.question.startsWith(bank.courseKey)&&!('correctIndex' in q)&&!('explanation' in q))).toBe(true);
+    const snapshots = issuedMockQuestions(manifest);
+    const supplemental = issued.questions.filter(q => !q.question.startsWith(bank.courseKey));
+    const expectedSupplemental = bank.courseKey === 'de-wastewater-treatment' ? 10
+      : ['ok-water-distribution', 'ok-wastewater-collection'].includes(bank.courseKey) ? 15 : 0;
+    expect(supplemental).toHaveLength(expectedSupplemental);
+    for (const q of issued.questions) {
+      expect(q).not.toHaveProperty('correctIndex');
+      expect(q).not.toHaveProperty('explanation');
+      if (q.question.startsWith(bank.courseKey)) continue;
+      const snapshot = snapshots?.find(row => row.questionNum === q.id);
+      expect(snapshot).toBeDefined();
+      expect(snapshot).toMatchObject({ question: q.question, module: q.module, options: q.options });
+      expect(bank.courseKey === 'de-wastewater-treatment'
+        ? isCurrentStatement(snapshot!) : isCurrentTechnicianItem(snapshot!)).toBe(true);
+    }
   });
   it.each(activeBanks)('rechecks revoked signed $courseKey access and returns only the bounded preview',async bank=>{
     const accessToken=await issueSubscriptionToken({email:'learner@example.test',examTypes:[bank.courseKey]});
