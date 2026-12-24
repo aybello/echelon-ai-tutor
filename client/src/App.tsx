@@ -84,6 +84,9 @@ const FAQ = lazy(() => import("./pages/FAQ"));
 const SeoLandingPage = lazy(() => import("./pages/SeoLandingPage"));
 
 // US Expansion pages
+const USBlog = lazy(() => import("./pages/USBlog"));
+const USBlogPost = lazy(() => import("./pages/USBlogPost"));
+const USJobs = lazy(() => import("./pages/USJobs"));
 const USResources = lazy(() => import("./pages/USResources"));
 const USTeams = lazy(() => import("./pages/USTeams"));
 const USLanding = lazy(() => import("./pages/USLanding"));
@@ -519,8 +522,8 @@ function Router() {
         <Route path={"/activate/:courseKey"} component={LearnerActivation} />
         <Route path={"/blog/eocp-wastewater-operator-certification-ontario-guide"}>{() => { window.location.replace("/blog/owwco-wastewater-operator-certification-ontario-guide"); return null; }}</Route>
         <Route path={"/blog/:slug"} component={BlogPost} />
-        <Route path={"/blog"} component={Blog} />
-        <Route path={"/jobs"} component={Careers} />
+        <Route path={"/blog"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USBlog : Blog} />
+        <Route path={"/jobs"} component={siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US" ? USJobs : Careers} />
         <Route path={"/privacy"} component={Privacy} />
         <Route path={"/terms"} component={Terms} />
         <Route path={"/refund"} component={Refund} />
@@ -529,6 +532,9 @@ function Router() {
         <Route path={"/courses/:courseKey"} component={SeoLandingPage} />
         <Route path={"/canada/:regionSlug"} component={SeoLandingPage} />
         {/* US Expansion routes */}
+        <Route path={"/us/blog/:slug"} component={USBlogPost} />
+        <Route path={"/us/blog"} component={USBlog} />
+        <Route path={"/us/jobs"} component={USJobs} />
         <Route path={"/us/resources"} component={USResources} />
         <Route path={"/us/teams"} component={USTeams} />
         <Route path={"/us"} component={USLanding} />

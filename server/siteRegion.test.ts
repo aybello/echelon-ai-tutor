@@ -1,3 +1,4 @@
+import { usJournal } from "../shared/operatorJournal";
 import { verifyRegionalSeo } from "../scripts/verifyRegionalSeo";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import express from "express";
@@ -25,9 +26,9 @@ async function setup() {
   const server = app.listen(0, "127.0.0.1"); servers.push(server);
   await new Promise<void>(resolve => server.once("listening", resolve));
   const port = (server.address() as { port: number }).port;
-  return (host: string, path: string, forwardedHost?: string, originalHost?: string) => new Promise<{status: number; html: string}>((resolve, reject) => {
+  return (host: string, path: string, forwardedHost?: string, originalHost?: string) => new Promise<{status: number; html: string; location?: string}>((resolve, reject) => {
     const req = request({ host: "127.0.0.1", port, path, headers: { host, ...(forwardedHost ? { "x-forwarded-host": forwardedHost } : {}), ...(originalHost !== undefined ? { "x-original-host": originalHost } : {}) } }, res => {
-      let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html }));
+      let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html, location: res.headers.location }));
     }); req.on("error", reject); req.end();
   });
 }
@@ -182,11 +183,39 @@ describe("regional initial HTML", () => {
       }
     }
   });
+  it("keeps jobs and editorial content regional and strips unrelated search parameters", async () => {
+    const get = await setup();
+    for (const slug of ["blog", "jobs"]) {
+      const path = `/us/${slug}`;
+      const alias = await get("internal.example", `/${slug}?state=TX&stream=water-treatment&email=xyz`, "echelonpass.com");
+      expect(alias.status).toBe(302);
+      expect(alias.location).toBe(`${path}?state=TX&stream=water-treatment`);
+      expect((await get("echeloninstitute.ca", `/${slug}`)).status).toBe(200);
+      const response = await get("echelonpass.com", path);
+      expect(response.status).toBe(200);
+      expect(response.html).toContain(`rel="canonical" href="https://echelonpass.com${path}"`);
+    }
+    const index = await get("echelonpass.com", "/us/blog");
+    for (const post of usJournal) {
+      const path = `/us/blog/${post.slug}`;
+      expect(index.html).toContain(`href="${path}"`);
+      const { status, html } = await get("echelonpass.com", path);
+      expect(status).toBe(200);
+      expect(html).toContain(`rel="canonical" href="https://echelonpass.com${path}"`);
+      expect(html).toContain('"@type":"BlogPosting"');
+      expect(html).toContain("Sources and further reading");
+    }
+    expect((await get("echelonpass.com", "/us/blog/missing-article")).status).toBe(404);
+  });
   it("separates canonical sitemap membership and regional robots", async () => {
     const us = await buildDynamicSitemap("echelonpass.com"); const ca = await buildDynamicSitemap("echeloninstitute.ca");
     expect(us).toContain("<loc>https://echelonpass.com/</loc>"); expect(us).toContain("<loc>https://echelonpass.com/us/resources</loc>");
-    expect(us).not.toMatch(/echeloninstitute\.ca|<loc>[^<]*\/jobs<|<loc>https:\/\/echelonpass.com\/us<\/loc>/);
+    expect(us).not.toMatch(/echeloninstitute\.ca|<loc>https:\/\/echelonpass\.com\/(jobs|blog)<|<loc>https:\/\/echelonpass.com\/us<\/loc>/);
     expect(us.match(/<loc>https:\/\/echelonpass.com\/<\/loc>/g)).toHaveLength(1);
+    for (const path of ["/us/jobs", "/us/blog", ...usJournal.map(post => `/us/blog/${post.slug}`)]) {
+      expect(us).toContain(`<loc>https://echelonpass.com${path}</loc>`);
+      expect(ca).not.toContain(`<loc>https://echeloninstitute.ca${path}</loc>`);
+    }
     expect(ca).not.toContain("echelonpass.com"); expect(ca).toContain("https://echeloninstitute.ca/jobs");
     expect(ca).toContain("<loc>https://echeloninstitute.ca/municipal-solutions</loc>");
     expect(us).not.toContain("/municipal-solutions");
