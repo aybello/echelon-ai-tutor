@@ -1012,7 +1012,10 @@ function MockExamWorkspace({
       }
       const saved = JSON.parse(raw);
       if (extended && (saved.version !== 2 || saved.questions?.length !== EXAM_QUESTIONS)) return;
-      if (municipalMock(productKeyProp) && (saved.municipalGrade !== municipalGrade || saved.questions?.length !== EXAM_QUESTIONS)) return;
+      // A generic issued draft keeps its original length. Only a selected grade
+      // must match the current graded form; never adopt another grade's draft.
+      if (municipalMock(productKeyProp) && (saved.municipalGrade !== municipalGrade
+        || (municipalGrade && saved.questions?.length !== EXAM_QUESTIONS))) return;
       if (![1, 2].includes(saved.version) || Date.now() - saved.updatedAt > 86400000
         || !Array.isArray(saved.questions) || !saved.questions.length || saved.questions.length > 200
         || !Array.isArray(saved.answers) || saved.answers.length !== saved.questions.length

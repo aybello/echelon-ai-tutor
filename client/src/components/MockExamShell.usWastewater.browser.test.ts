@@ -96,7 +96,7 @@ type Format = ReturnType<typeof format> & {
 type RecoveryReceipt = { owner: string | null; sessionId: string; examType: string; courseKey: string;
   municipalGrade?: string; region?: string; extended?: boolean; deadline: number; preview?: boolean;
   questionNums: number[]; questions?: unknown[] | null };
-async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[], receipts: Map<string, RecoveryReceipt>) => Promise<void>) {
+async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[], receipts: Map<string, RecoveryReceipt>, sessions: Map<string, Format>) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const errors: string[] = [], starts: Start[] = [], submits: Submit[] = [];
   const sessions = new Map<string, Format>();
@@ -160,7 +160,7 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
       return { score, total, pct: Math.round(score / total * 100), passed, persisted: true,
         unavailableCount: 0, moduleBreakdown: { Operations: { correct: score, total } }, reviewToken: "receipt", review };
     });
-    await run(page, starts, submits, receipts);
+    await run(page, starts, submits, receipts, sessions);
     expect(errors).toEqual([]);
   } finally { await page.close(); }
 }
@@ -1088,6 +1088,70 @@ it.each([
     expect(starts).toHaveLength(0);
   });
 });
+
+it.each([
+  ["ca-wastewater-treatment-i", "I", "active"],
+  ["ca-wastewater-treatment-i", "I", "results"],
+  ["ca-wastewater-treatment-iv", "IV", "active"],
+  ["ca-wastewater-treatment-iv", "IV", "results"],
+  ["ca-wastewater-treatment-v", "V", "active"],
+  ["ca-wastewater-treatment-v", "V", "results"],
+] as const)("restores older California 100-question %s %s %s drafts by their issued authority", async (key, grade, state) => {
+  await fixture(input => input.municipalGrade ? californiaForms[grade] : format(100), async (page, starts, submits, _receipts, sessions) => {
+    const instant = Date.now(), deadline = instant + (state === "active" ? 600000 : -600000);
+    const storageKey = "echelon.mock.v1:" + key + ":learner@example.test";
+    sessions.set("original-signed-token", format(100));
+    await page.clock.setFixedTime(new Date(instant));
+    await page.goto(url(key));
+    await page.evaluate(({ storageKey, instant, deadline, key, state }) => {
+      sessionStorage.setItem(storageKey, JSON.stringify({
+        version: 2, updatedAt: instant, sessionId: "released-original", sessionToken: "original-signed-token",
+        sessionExamType: key, previewSession: false, trackingActorKey: "user:1", reviewToken: "original-review-receipt",
+        questions: Array.from({ length: 100 }, (_, i) => ({ id: 9001 + i, module: "Operations",
+          question: "Released item " + (i + 1), options: ["Alpha", "Bravo", "Charlie", "Delta"] })),
+        answers: Array.from({ length: 100 }, (_, i) => ({ questionIndex: i, selected: i === 1 ? 1 : i < 71 ? 0 : null })),
+        currentIdx: 1, flagged: [1], examState: state, deadline, timeLeft: 600,
+      }));
+    }, { storageKey, instant, deadline, key, state });
+    await page.reload();
+    if (state === "active") {
+      await page.getByText("Released item 2", { exact: true }).waitFor();
+      expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".mes-navigator > div > button").count()).toBe(100);
+      expect(await page.locator(".mes-active-header-right").innerText()).toContain("10:00");
+      expect(submits).toEqual([]);
+    } else {
+      const hero = page.locator(".mes-results-hero");
+      await hero.waitFor();
+      await page.getByText("70 / 100 scored questions correct", { exact: false }).waitFor();
+      expect(await hero.innerText()).toContain("70 / 100 scored questions correct");
+      expect(await hero.getByText("PASSED", { exact: true }).isVisible()).toBe(true);
+      expect(submits).toHaveLength(1);
+      expect(submits[0]).toMatchObject({ bankKey: key, sessionToken: "original-signed-token" });
+      expect(submits[0].answers).toHaveLength(100);
+      await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+      expect(await page.getByText(/^Q\d+\. Released item \d+$/).count()).toBe(100);
+    }
+    expect(starts).toEqual([]);
+    const original = await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!), storageKey);
+    expect(original).toMatchObject({ sessionId: "released-original", sessionToken: "original-signed-token", deadline, flagged: [1] });
+    expect(original.questions).toHaveLength(100);
+    expect(original.answers[1]).toEqual({ questionIndex: 1, selected: 1 });
+    expect(original.reviewToken).toBe(state === "active" ? "original-review-receipt" : "receipt");
+    await page.goto(url(key, "CA") + "&grade=" + grade);
+    await page.getByRole("button", { name: /Start Exam/ }).click();
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(starts).toEqual([{ courseKey: key, municipalGrade: grade }]);
+    expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, storageKey)).toBe("original-signed-token");
+    await page.evaluate(k => {
+      const saved = JSON.parse(sessionStorage.getItem(k)!); saved.trackingActorKey = "user:2";
+      sessionStorage.setItem(k, JSON.stringify(saved));
+    }, storageKey);
+    await page.goto(url(key));
+    await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+    expect(await page.getByText("Released item 2", { exact: true }).count()).toBe(0);
+  });
+}, 30000);
 
 it.each([
   ["TX", "tx-wastewater-a", "select multiple answers"],

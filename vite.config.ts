@@ -213,7 +213,7 @@ export default defineConfig(({ command }) => ({
     ],
     fs: {
       strict: true,
-      deny: ["**/.*", "**/ny-grade-practice/**", "**/content/us-banks/**", "**/content/us-banks-addenda/**", "**/content/us-banks-v2/**", "**/content/exam-bank-*/**"],
+      deny: ["**/.*", "**/ny-grade-practice/**", "**/content/us-banks/**", "**/content/us-banks-addenda/**", "**/content/us-banks-v2/**", "**/content/exam-bank-*/**", "**/content/ca-mock-review-2026-12/**"],
     },
   },
 }));
