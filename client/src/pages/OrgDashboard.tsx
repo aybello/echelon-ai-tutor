@@ -317,7 +317,11 @@ function UsTeamCheckoutReturn({ sessionId, onReady, isCurrent }: {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
+export default function OrgDashboardRoute() {
+  return <OrgDashboard />;
+}
+
+function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [, navigate] = useLocation();
   const search = useSearch();
   const flexReturn = flexCheckoutReturn(search);
