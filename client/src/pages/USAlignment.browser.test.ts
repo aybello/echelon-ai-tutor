@@ -543,9 +543,15 @@ for (const width of [320, 390, 1280]) it(`keeps New York grade study separate fr
     await guide.locator('[data-ny-grade="2A"]').waitFor();
     await page.getByRole("link", { name: "View New York exam details" }).click();
     const back = page.getByRole("link", { name: "Return to Grade 2A study guide" });
-    expect(await back.getAttribute("href")).toBe("/us/courses?state=NY&stream=wastewater-treatment&grade=2A");
+    expect(await back.getAttribute("href")).toBe("/us/courses?state=NY&stream=wastewater-treatment&grade=2A#free-study");
     await back.click();
     await guide.locator('[data-ny-grade="2A"]').waitFor();
+    const returned = new URL(page.url());
+    expect(returned.searchParams.get("state")).toBe("NY");
+    expect(returned.searchParams.get("stream")).toBe("wastewater-treatment");
+    expect(returned.searchParams.get("grade")).toBe("2A");
+    expect(returned.hash).toBe("#free-study");
+    expect(await page.locator("[data-us-purchase]").count()).toBe(0);
     await page.getByLabel("Certification stream").selectOption("wastewater-collection");
     await page.locator('[data-ny-guide="wastewater-collection"]').waitFor();
     expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
