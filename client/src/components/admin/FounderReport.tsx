@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import type { readFounderReport } from "../../../../server/founderMetrics";
 import "./FounderReport.css";
@@ -40,9 +40,15 @@ function SpendEditor({data, currency, channel, close}: {
   }));
   const [values, setValues] = useState(() => original.map(row => row.cents === null ? "" : (row.cents / 100).toFixed(2)));
   const utils = trpc.useUtils();
+  const mounted = useRef(false);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   const save = trpc.admin.founder.saveSpend.useMutation({ onSuccess: async () => {
     await utils.admin.founder.report.invalidate();
-    close();
+    // Invalidation can outlive this form. Never close a later editor instance.
+    if (mounted.current) close();
   }});
   const entries = original.map((row, index) => ({...row, cents: spendCents(values[index])}))
     .filter((row, index) => row.cents !== original[index].cents);
